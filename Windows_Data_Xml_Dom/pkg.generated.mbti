@@ -58,7 +58,7 @@ pub fn xml_serialize(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Fa
 
 // Types and methods
 pub struct IXmlAttribute {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlAttribute::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlAttribute::from_com(@Win32Runtime.ComPtr) -> Self
@@ -71,7 +71,7 @@ pub fn IXmlAttribute::specified(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IXmlAttribute::value(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IXmlDocument {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlDocument::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocument::create_attribute(Self, String) -> IXmlAttribute raise @Win32Runtime.Win32Failure
@@ -97,7 +97,7 @@ pub fn IXmlDocument::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win
 pub fn IXmlDocument::release(Self) -> Unit
 
 pub struct IXmlDocumentIO {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlDocumentIO::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentIO::from_com(@Win32Runtime.ComPtr) -> Self
@@ -110,7 +110,7 @@ pub fn IXmlDocumentIO::save_to_file_async(Self, @Win32Runtime.ComPtr) -> @Win32R
 pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runtime.Guid
 
 pub struct IXmlDocumentStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlDocumentStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentStatics::from_com(@Win32Runtime.ComPtr) -> Self
@@ -131,7 +131,7 @@ pub fn IXmlDocumentStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runt
 pub fn IXmlDocumentStatics::release(Self) -> Unit
 
 pub struct IXmlElement {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlElement::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlElement::from_com(@Win32Runtime.ComPtr) -> Self
@@ -153,7 +153,7 @@ pub fn IXmlElement::set_attribute_ns(Self, @Win32Runtime.ComPtr, String, String)
 pub fn IXmlElement::tag_name(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IXmlNamedNodeMap {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlNamedNodeMap::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNamedNodeMap::from_com(@Win32Runtime.ComPtr) -> Self
@@ -170,7 +170,7 @@ pub fn IXmlNamedNodeMap::set_named_item(Self, IXmlNode) -> IXmlNode raise @Win32
 pub fn IXmlNamedNodeMap::set_named_item_ns(Self, IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure
 
 pub struct IXmlNode {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlNode::append_child(Self, Self) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::as_com(Self) -> @Win32Runtime.ComPtr
@@ -202,7 +202,7 @@ pub fn IXmlNode::set_node_value(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32
 pub fn IXmlNode::set_prefix(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IXmlNodeList {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlNodeList::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeList::from_com(@Win32Runtime.ComPtr) -> Self
@@ -213,7 +213,7 @@ pub fn IXmlNodeList::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win
 pub fn IXmlNodeList::release(Self) -> Unit
 
 pub struct IXmlNodeSelector {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlNodeSelector::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeSelector::from_com(@Win32Runtime.ComPtr) -> Self
@@ -226,7 +226,7 @@ pub fn IXmlNodeSelector::select_single_node(Self, String) -> IXmlNode raise @Win
 pub fn IXmlNodeSelector::select_single_node_ns(Self, String, @Win32Runtime.ComPtr) -> IXmlNode raise @Win32Runtime.Win32Failure
 
 pub struct IXmlNodeSerializer {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlNodeSerializer::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeSerializer::from_com(@Win32Runtime.ComPtr) -> Self
@@ -238,7 +238,7 @@ pub fn IXmlNodeSerializer::release(Self) -> Unit
 pub fn IXmlNodeSerializer::set_inner_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IXmlText {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IXmlText::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlText::from_com(@Win32Runtime.ComPtr) -> Self

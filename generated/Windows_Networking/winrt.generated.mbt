@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -71,7 +71,7 @@ pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 /// `Windows.Networking.IHostName` {bf8ecaad-ed96-49a7-9084-d416cae88dcb}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname>
 pub struct IHostName {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -147,15 +147,15 @@ pub fn IHostName::type_(self : IHostName) -> Int raise @Win32Runtime.Win32Failur
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// `IHostName::IsEqual` (vtable slot 11).
 pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(host_name.ptr)
+  defer @Win32Runtime.keep_alive_com(host_name.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(11, host_name.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(11, host_name.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -168,7 +168,7 @@ pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool rais
 /// `Windows.Networking.IHostNameFactory` {458c23ed-712f-4576-adf1-c20b2c643558}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory>
 pub struct IHostNameFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -221,7 +221,7 @@ pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : S
 /// `Windows.Networking.IHostNameStatics` {f68cd4bf-a388-4e8b-91ea-54dd6dd901c0}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics>
 pub struct IHostNameStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -265,7 +265,7 @@ pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(6, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 // ---------------------------------------------------------------------------

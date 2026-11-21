@@ -336,7 +336,7 @@ pub fn iid_idxgi_object() -> @Win32Runtime.Guid
 
 // Types and methods
 pub struct IDXGIAdapter {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDXGIAdapter::add_ref(Self) -> UInt32
 pub fn IDXGIAdapter::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -354,7 +354,7 @@ pub fn IDXGIAdapter::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IDXGIAdapter::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 
 pub struct IDXGIAdapter1 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDXGIAdapter1::add_ref(Self) -> UInt32
 pub fn IDXGIAdapter1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -373,7 +373,7 @@ pub fn IDXGIAdapter1::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IDXGIAdapter1::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 
 pub struct IDXGIFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDXGIFactory::add_ref(Self) -> UInt32
 pub fn IDXGIFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -393,7 +393,7 @@ pub fn IDXGIFactory::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IDXGIFactory::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 
 pub struct IDXGIFactory1 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDXGIFactory1::add_ref(Self) -> UInt32
 pub fn IDXGIFactory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -415,7 +415,7 @@ pub fn IDXGIFactory1::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IDXGIFactory1::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 
 pub struct IDXGIObject {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDXGIObject::add_ref(Self) -> UInt32
 pub fn IDXGIObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr

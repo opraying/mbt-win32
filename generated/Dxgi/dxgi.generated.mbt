@@ -525,15 +525,17 @@ pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIAdapter` (inherits `IDXGIObject`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter>
 pub struct IDXGIAdapter {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDXGIAdapter` (no QueryInterface).
 pub fn IDXGIAdapter::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIAdapter {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIAdapter::from_raw(raw : UInt64) -> IDXGIAdapter? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -542,16 +544,19 @@ pub fn IDXGIAdapter::from_raw(raw : UInt64) -> IDXGIAdapter? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIAdapter::as_com_ptr(self : IDXGIAdapter) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIAdapter::raw_ptr(self : IDXGIAdapter) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIAdapter::release(self : IDXGIAdapter) -> UInt32 {
   self.ptr.release()
 }
@@ -634,15 +639,17 @@ pub fn iid_idxgi_adapter1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIAdapter1` (inherits `IDXGIAdapter`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter1>
 pub struct IDXGIAdapter1 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDXGIAdapter1` (no QueryInterface).
 pub fn IDXGIAdapter1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIAdapter1 {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIAdapter1::from_raw(raw : UInt64) -> IDXGIAdapter1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -651,16 +658,19 @@ pub fn IDXGIAdapter1::from_raw(raw : UInt64) -> IDXGIAdapter1? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIAdapter1::as_com_ptr(self : IDXGIAdapter1) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIAdapter1::raw_ptr(self : IDXGIAdapter1) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIAdapter1::release(self : IDXGIAdapter1) -> UInt32 {
   self.ptr.release()
 }
@@ -749,15 +759,17 @@ pub fn iid_idxgi_factory() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIFactory` (inherits `IDXGIObject`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory>
 pub struct IDXGIFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDXGIFactory` (no QueryInterface).
 pub fn IDXGIFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIFactory {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIFactory::from_raw(raw : UInt64) -> IDXGIFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -766,16 +778,19 @@ pub fn IDXGIFactory::from_raw(raw : UInt64) -> IDXGIFactory? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIFactory::as_com_ptr(self : IDXGIFactory) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIFactory::raw_ptr(self : IDXGIFactory) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIFactory::release(self : IDXGIFactory) -> UInt32 {
   self.ptr.release()
 }
@@ -870,15 +885,17 @@ pub fn iid_idxgi_factory1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIFactory1` (inherits `IDXGIFactory`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory1>
 pub struct IDXGIFactory1 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDXGIFactory1` (no QueryInterface).
 pub fn IDXGIFactory1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIFactory1 {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIFactory1::from_raw(raw : UInt64) -> IDXGIFactory1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -887,16 +904,19 @@ pub fn IDXGIFactory1::from_raw(raw : UInt64) -> IDXGIFactory1? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIFactory1::as_com_ptr(self : IDXGIFactory1) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIFactory1::raw_ptr(self : IDXGIFactory1) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIFactory1::release(self : IDXGIFactory1) -> UInt32 {
   self.ptr.release()
 }
@@ -1003,15 +1023,17 @@ pub fn iid_idxgi_object() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIObject` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiobject>
 pub struct IDXGIObject {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDXGIObject` (no QueryInterface).
 pub fn IDXGIObject::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIObject {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIObject::from_raw(raw : UInt64) -> IDXGIObject? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -1020,16 +1042,19 @@ pub fn IDXGIObject::from_raw(raw : UInt64) -> IDXGIObject? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIObject::as_com_ptr(self : IDXGIObject) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIObject::raw_ptr(self : IDXGIObject) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIObject::release(self : IDXGIObject) -> UInt32 {
   self.ptr.release()
 }

@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -86,7 +86,7 @@ pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 /// `Windows.Foundation.Collections.IPropertySet` {8a43ed9f-f4e6-4421-acf9-1dab2986820c}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ipropertyset>
 pub struct IPropertySet {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -140,7 +140,7 @@ pub fn IPropertySet::release(self : IPropertySet) -> Unit {
 /// `Windows.Foundation.Collections.IIterable`1<String>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -198,7 +198,7 @@ pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
 /// `Windows.Foundation.Collections.IIterator`1<String>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -270,7 +270,7 @@ pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le(w_f0b, w_i * 8))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 // ---------------------------------------------------------------------------
@@ -281,7 +281,7 @@ pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -330,7 +330,7 @@ pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -358,7 +358,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> (UInt,
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0), w_out1[0] != b'\x00')
+  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
 }
 
 ///|
@@ -420,7 +420,7 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le(w_f1b, w_i * 8))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -434,10 +434,26 @@ pub fn IVector_String::replace_all(self : IVector_String, items : Array[String])
     w_hs0.push(w_h)
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_h.raw_ptr())
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
-  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0))
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
+  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
   @Win32Runtime.check_hresult(w_hr)
+}
+
+///|
+/// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
+pub fn IVector_String::to_array(self : IVector_String) -> Array[String] raise @Win32Runtime.Win32Failure {
+  let w_n = self.size().reinterpret_as_int()
+  let w_items : Array[String] = Array(capacity=w_n)
+  for w_i in 0..<w_n {
+    w_items.push(self.get_at(w_i.reinterpret_as_uint()))
+  }
+  w_items
+}
+
+///|
+/// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
+pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
 }
 
 // ---------------------------------------------------------------------------
@@ -448,7 +464,7 @@ pub fn IVector_String::replace_all(self : IVector_String, items : Array[String])
 /// `Windows.Foundation.Collections.IVectorView`1<String>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -497,7 +513,7 @@ pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -509,7 +525,7 @@ pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0), w_out1[0] != b'\x00')
+  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
 }
 
 ///|
@@ -523,7 +539,24 @@ pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UIn
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le(w_f1b, w_i * 8))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
+}
+
+///|
+/// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
+pub fn IVectorView_String::to_array(self : IVectorView_String) -> Array[String] raise @Win32Runtime.Win32Failure {
+  let w_n = self.size().reinterpret_as_int()
+  let w_items : Array[String] = Array(capacity=w_n)
+  for w_i in 0..<w_n {
+    w_items.push(self.get_at(w_i.reinterpret_as_uint()))
+  }
+  w_items
+}
+
+///|
+/// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
+pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
 }
 
 // ---------------------------------------------------------------------------
@@ -534,7 +567,7 @@ pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UIn
 /// `Windows.Foundation.Collections.IMap`2<String, String>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -585,7 +618,7 @@ pub fn IMap_String_String::size(self : IMap_String_String) -> UInt raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -652,7 +685,7 @@ pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32
 /// `Windows.Foundation.Collections.IMapView`2<String, String>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -703,7 +736,7 @@ pub fn IMapView_String_String::size(self : IMapView_String_String) -> UInt raise
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -742,7 +775,7 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, String>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -802,7 +835,7 @@ pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) ->
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -860,7 +893,7 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -939,7 +972,7 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(w_f0b, w_i * 8)).map(p => IKeyValuePair_String_String::from_com(p))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 // ---------------------------------------------------------------------------
@@ -950,7 +983,7 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
 /// `Windows.Foundation.Collections.IMap`2<String, Object>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1001,7 +1034,7 @@ pub fn IMap_String_Object::size(self : IMap_String_Object) -> UInt raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1067,7 +1100,7 @@ pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32
 /// `Windows.Foundation.Collections.IMapView`2<String, Object>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1118,7 +1151,7 @@ pub fn IMapView_String_Object::size(self : IMapView_String_Object) -> UInt raise
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1157,7 +1190,7 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
 /// `Windows.Foundation.Collections.IObservableMap`2<String, Object>` (`pinterface({65df2bf5-bf39-41b5-aebc-5a9d865e472b};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap`2>
 pub struct IObservableMap_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1198,7 +1231,7 @@ pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_Strin
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, vhnd.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1216,7 +1249,7 @@ pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_St
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, Object>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1276,7 +1309,7 @@ pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) ->
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1334,7 +1367,7 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1413,7 +1446,7 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(w_f0b, w_i * 8)).map(p => IKeyValuePair_String_Object::from_com(p))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 // ---------------------------------------------------------------------------
@@ -1424,7 +1457,7 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
 /// `Windows.Foundation.Collections.IMapChangedEventArgs`1<String>` (`pinterface({9939f4df-050a-4c0f-aa60-77075f9c4777};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs`1>
 pub struct IMapChangedEventArgs_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1464,7 +1497,7 @@ pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArg
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|

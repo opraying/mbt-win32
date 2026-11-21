@@ -112,7 +112,7 @@ pub struct CaptureStats {
 }
 
 pub struct IAudioCaptureClient {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAudioCaptureClient::add_ref(Self) -> UInt32
 pub fn IAudioCaptureClient::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -129,7 +129,7 @@ pub fn IAudioCaptureClient::release_buffer(Self, UInt32) -> Int32
 pub fn IAudioCaptureClient::release_packet(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IAudioClient {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAudioClient::add_ref(Self) -> UInt32
 pub fn IAudioClient::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -163,7 +163,7 @@ pub fn IAudioClient::stop(Self) -> Int32
 pub fn IAudioClient::stop_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IAudioClock {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAudioClock::add_ref(Self) -> UInt32
 pub fn IAudioClock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -177,7 +177,7 @@ pub fn IAudioClock::raw_ptr(Self) -> UInt64
 pub fn IAudioClock::release(Self) -> UInt32
 
 pub struct IAudioRenderClient {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAudioRenderClient::add_ref(Self) -> UInt32
 pub fn IAudioRenderClient::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -193,7 +193,7 @@ pub fn IAudioRenderClient::release_buffer(Self, UInt32, UInt32) -> Int32
 pub fn IAudioRenderClient::write_silence(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct ISimpleAudioVolume {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ISimpleAudioVolume::add_ref(Self) -> UInt32
 pub fn ISimpleAudioVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr

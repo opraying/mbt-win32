@@ -20,7 +20,7 @@ pub fn analytics_info_statics2() -> IAnalyticsInfoStatics2 raise @Win32Runtime.W
 
 // Types and methods
 pub struct IAnalyticsInfoStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAnalyticsInfoStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics::device_form(Self) -> String raise @Win32Runtime.Win32Failure
@@ -31,7 +31,7 @@ pub fn IAnalyticsInfoStatics::release(Self) -> Unit
 pub fn IAnalyticsInfoStatics::version_info(Self) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure
 
 pub struct IAnalyticsInfoStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAnalyticsInfoStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics2::from_com(@Win32Runtime.ComPtr) -> Self
@@ -43,7 +43,7 @@ pub fn IAnalyticsInfoStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32R
 pub fn IAnalyticsInfoStatics2::release(Self) -> Unit
 
 pub struct IAnalyticsVersionInfo {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAnalyticsVersionInfo::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsVersionInfo::device_family(Self) -> String raise @Win32Runtime.Win32Failure

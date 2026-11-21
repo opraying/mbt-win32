@@ -27,15 +27,17 @@ pub fn iid_i_audio_endpoint_volume() -> @Win32Runtime.Guid {
 /// COM interface `IAudioEndpointVolume` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nn-endpointvolume-iaudioendpointvolume>
 pub struct IAudioEndpointVolume {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IAudioEndpointVolume` (no QueryInterface).
 pub fn IAudioEndpointVolume::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioEndpointVolume {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IAudioEndpointVolume::from_raw(raw : UInt64) -> IAudioEndpointVolume? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -44,16 +46,19 @@ pub fn IAudioEndpointVolume::from_raw(raw : UInt64) -> IAudioEndpointVolume? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IAudioEndpointVolume::as_com_ptr(self : IAudioEndpointVolume) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IAudioEndpointVolume::raw_ptr(self : IAudioEndpointVolume) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IAudioEndpointVolume::release(self : IAudioEndpointVolume) -> UInt32 {
   self.ptr.release()
 }

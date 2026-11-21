@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -79,7 +79,7 @@ pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 /// `Windows.Data.Json.IJsonArray` {08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray>
 pub struct IJsonArray {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -146,7 +146,7 @@ pub fn IJsonArray::get_number_at(self : IJsonArray, index : UInt) -> Double rais
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(9, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u64_le(Bytes::from_array(w_out0), 0).reinterpret_as_double()
+  @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
 
 ///|
@@ -166,7 +166,7 @@ pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise
 /// `Windows.Data.Json.IJsonValue` {a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue>
 pub struct IJsonValue {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -206,7 +206,7 @@ pub fn IJsonValue::value_type(self : IJsonValue) -> Int raise @Win32Runtime.Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -233,7 +233,7 @@ pub fn IJsonValue::get_number(self : IJsonValue) -> Double raise @Win32Runtime.W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u64_le(Bytes::from_array(w_out0), 0).reinterpret_as_double()
+  @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
 
 ///|
@@ -271,7 +271,7 @@ pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runt
 /// `Windows.Data.Json.IJsonObject` {064e24dd-29c2-4f83-9ac1-9ee11578beb3}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject>
 pub struct IJsonObject {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -321,8 +321,8 @@ pub fn IJsonObject::get_named_value(self : IJsonObject, name : String) -> IJsonV
 pub fn IJsonObject::set_named_value(self : IJsonObject, name : String, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
-  defer @Win32Runtime.keep_alive_com(value.ptr)
-  let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), value.ptr.raw())
+  defer @Win32Runtime.keep_alive_com(value.as_com())
+  let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -367,7 +367,7 @@ pub fn IJsonObject::get_named_number(self : IJsonObject, name : String) -> Doubl
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(11, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u64_le(Bytes::from_array(w_out0), 0).reinterpret_as_double()
+  @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
 
 ///|
@@ -389,7 +389,7 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
 /// `Windows.Data.Json.IJsonArrayStatics` {db1434a9-e164-499f-93e2-8a8f49bb90ba}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics>
 pub struct IJsonArrayStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -454,7 +454,7 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
 /// `Windows.Data.Json.IJsonValueStatics` {5f6b544a-2f53-48e1-91a3-f78b50a6345c}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics>
 pub struct IJsonValueStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -548,7 +548,7 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
 /// `Windows.Data.Json.IJsonObjectStatics` {2289f159-54de-45d8-abcc-22603fa066a0}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics>
 pub struct IJsonObjectStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -613,7 +613,7 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
 /// `Windows.Data.Json.IJsonValueStatics2` {1d9ecbe4-3fe8-4335-8392-93d8e36865f0}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2>
 pub struct IJsonValueStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -667,7 +667,7 @@ pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJson
 /// `Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_IJsonValue {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -716,7 +716,7 @@ pub fn IVector_IJsonValue::size(self : IVector_IJsonValue) -> UInt raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -738,27 +738,27 @@ pub fn IVector_IJsonValue::get_view_result_iid() -> @Win32Runtime.Guid {
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
 pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValue) -> (UInt, Bool) raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(value.ptr)
+  defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, value.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.ptr.call3(9, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0), w_out1[0] != b'\x00')
+  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
 }
 
 ///|
 /// `IVector`1::SetAt` (vtable slot 10).
 pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(value.ptr)
-  let w_hr = self.ptr.call2(10, index.to_uint64(), value.ptr.raw())
+  defer @Win32Runtime.keep_alive_com(value.as_com())
+  let w_hr = self.ptr.call2(10, index.to_uint64(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
 ///|
 /// `IVector`1::InsertAt` (vtable slot 11).
 pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(value.ptr)
-  let w_hr = self.ptr.call2(11, index.to_uint64(), value.ptr.raw())
+  defer @Win32Runtime.keep_alive_com(value.as_com())
+  let w_hr = self.ptr.call2(11, index.to_uint64(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -772,8 +772,8 @@ pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) ->
 ///|
 /// `IVector`1::Append` (vtable slot 13).
 pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(value.ptr)
-  let w_hr = self.ptr.call1(13, value.ptr.raw())
+  defer @Win32Runtime.keep_alive_com(value.as_com())
+  let w_hr = self.ptr.call1(13, value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -802,21 +802,37 @@ pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UIn
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(w_f1b, w_i * 8)).map(p => IJsonValue::from_com(p))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// `IVector`1::ReplaceAll` (vtable slot 17).
 pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : Array[IJsonValue]) -> Unit raise @Win32Runtime.Win32Failure {
-  defer items.each(w_e => @Win32Runtime.keep_alive_com(w_e.ptr))
+  defer items.each(w_e => @Win32Runtime.keep_alive_com(w_e.as_com()))
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
   for w_i, w_e in items {
-    @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.ptr.raw())
+    @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.as_com().raw())
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
-  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0))
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
+  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
   @Win32Runtime.check_hresult(w_hr)
+}
+
+///|
+/// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
+pub fn IVector_IJsonValue::to_array(self : IVector_IJsonValue) -> Array[IJsonValue] raise @Win32Runtime.Win32Failure {
+  let w_n = self.size().reinterpret_as_int()
+  let w_items : Array[IJsonValue] = Array(capacity=w_n)
+  for w_i in 0..<w_n {
+    w_items.push(self.get_at(w_i.reinterpret_as_uint()))
+  }
+  w_items
+}
+
+///|
+/// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
+pub fn IVector_IJsonValue::iter(self : IVector_IJsonValue) -> Iter[IJsonValue] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
 }
 
 // ---------------------------------------------------------------------------

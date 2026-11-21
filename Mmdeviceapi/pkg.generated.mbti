@@ -88,7 +88,7 @@ pub struct AudioEndpointInfo {
 }
 
 pub struct IMMDevice {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMMDevice::activate(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
 pub fn IMMDevice::activate_interface(Self, @Win32Runtime.Guid, ctx? : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -108,7 +108,7 @@ pub fn IMMDevice::release(Self) -> UInt32
 pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub struct IMMDeviceCollection {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMMDeviceCollection::add_ref(Self) -> UInt32
 pub fn IMMDeviceCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -123,7 +123,7 @@ pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceCollection::release(Self) -> UInt32
 
 pub struct IMMDeviceEnumerator {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMMDeviceEnumerator::add_ref(Self) -> UInt32
 pub fn IMMDeviceEnumerator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -142,7 +142,7 @@ pub fn IMMDeviceEnumerator::release(Self) -> UInt32
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt64) -> Int32
 
 pub struct IMMEndpoint {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMMEndpoint::add_ref(Self) -> UInt32
 pub fn IMMEndpoint::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -154,7 +154,7 @@ pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
 pub fn IMMEndpoint::release(Self) -> UInt32
 
 pub struct IPropertyStore {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPropertyStore::add_ref(Self) -> UInt32
 pub fn IPropertyStore::as_com_ptr(Self) -> @Win32Runtime.ComPtr

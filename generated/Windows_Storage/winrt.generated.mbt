@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -135,7 +135,7 @@ pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int = 3
 /// `Windows.Storage.IStorageItem` {4207a996-ca2f-42f7-bde8-8b10457a7f30}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem>
 pub struct IStorageItem {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -284,7 +284,7 @@ pub fn IStorageItem::attributes(self : IStorageItem) -> UInt raise @Win32Runtime
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -293,7 +293,7 @@ pub fn IStorageItem::date_created(self : IStorageItem) -> Int64 raise @Win32Runt
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -313,7 +313,7 @@ pub fn IStorageItem::is_of_type(self : IStorageItem, type_ : UInt) -> Bool raise
 /// `Windows.Storage.IPathIOStatics` {0f2f3758-8ec7-4381-922b-8f6c07d288f3}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics>
 pub struct IPathIOStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -674,7 +674,7 @@ pub fn IPathIOStatics::write_bytes_async_completed_handler_iid() -> @Win32Runtim
 /// `Windows.Storage.IStorageFolder` {72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder>
 pub struct IStorageFolder {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -963,7 +963,7 @@ pub fn IStorageFolder::get_items_async_overload_default_start_and_count_complete
 /// `Windows.Storage.Search.IQueryOptions` {1e5e46ee-0f45-4838-a8e9-d0479d446c30}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions>
 pub struct IQueryOptions {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1019,7 +1019,7 @@ pub fn IQueryOptions::folder_depth(self : IQueryOptions) -> Int raise @Win32Runt
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1089,7 +1089,7 @@ pub fn IQueryOptions::indexer_option(self : IQueryOptions) -> Int raise @Win32Ru
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1130,7 +1130,7 @@ pub fn IQueryOptions::date_stack_option(self : IQueryOptions) -> Int raise @Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1174,7 +1174,7 @@ pub fn IQueryOptions::set_property_prefetch(self : IQueryOptions, options : UInt
 /// `Windows.Storage.IStorageFolderStatics` {08f327ff-85d5-48b9-aee9-28511e339f9f}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics>
 pub struct IStorageFolderStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1241,7 +1241,7 @@ pub fn IStorageFolderStatics::get_folder_from_path_async_completed_handler_iid()
 /// `Windows.Storage.IStorageFolderStatics2` {b4656dc3-71d2-467d-8b29-371f0f62bf6f}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics2>
 pub struct IStorageFolderStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1312,7 +1312,7 @@ pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_completed_han
 /// `Windows.Storage.Search.IQueryOptionsFactory` {032e1f8c-a9c1-4e71-8011-0dee9d4811a3}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptionsfactory>
 pub struct IQueryOptionsFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1373,7 +1373,7 @@ pub fn IQueryOptionsFactory::create_common_folder_query(self : IQueryOptionsFact
 /// `Windows.Foundation.IAsyncOperation`1<Windows.Storage.StorageFolder>` (`pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncoperation`1>
 pub struct IAsyncOperation_StorageFolder {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1454,7 +1454,7 @@ pub fn IAsyncOperation_StorageFolder::get_results(self : IAsyncOperation_Storage
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1503,7 +1503,7 @@ pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1531,7 +1531,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> (UInt,
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0), w_out1[0] != b'\x00')
+  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
 }
 
 ///|
@@ -1593,7 +1593,7 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le(w_f1b, w_i * 8))
   }
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1607,10 +1607,26 @@ pub fn IVector_String::replace_all(self : IVector_String, items : Array[String])
     w_hs0.push(w_h)
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_h.raw_ptr())
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
-  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0))
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
+  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
   @Win32Runtime.check_hresult(w_hr)
+}
+
+///|
+/// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.
+pub fn IVector_String::to_array(self : IVector_String) -> Array[String] raise @Win32Runtime.Win32Failure {
+  let w_n = self.size().reinterpret_as_int()
+  let w_items : Array[String] = Array(capacity=w_n)
+  for w_i in 0..<w_n {
+    w_items.push(self.get_at(w_i.reinterpret_as_uint()))
+  }
+  w_items
+}
+
+///|
+/// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).
+pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
 }
 
 // ---------------------------------------------------------------------------

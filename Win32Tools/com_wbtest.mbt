@@ -323,7 +323,7 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
   assert_true(mbt.contains("pub fn iid_id2d1_factory() -> @Win32Runtime.Guid"))
   assert_true(mbt.contains("0x770AAE78U"))
   assert_true(mbt.contains("0x06152247U"))
-  assert_true(mbt.contains("pub struct IDXGIFactory {\n  ptr : @Win32Runtime.ComPtr\n}"))
+  assert_true(mbt.contains("pub struct IDXGIFactory {\n  priv ptr : @Win32Runtime.ComPtr\n}"))
   assert_true(mbt.contains("pub fn IDXGIFactory::from_com_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::from_raw("))
   assert_true(mbt.contains("pub fn IDXGIFactory::as_com_ptr("))

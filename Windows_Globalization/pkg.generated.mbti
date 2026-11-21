@@ -66,7 +66,7 @@ pub fn language_tag_is_well_formed(String) -> Bool raise @Win32Runtime.Win32Fail
 
 // Types and methods
 pub struct IApplicationLanguagesStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IApplicationLanguagesStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IApplicationLanguagesStatics::from_com(@Win32Runtime.ComPtr) -> Self
@@ -81,7 +81,7 @@ pub fn IApplicationLanguagesStatics::release(Self) -> Unit
 pub fn IApplicationLanguagesStatics::set_primary_language_override(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IApplicationLanguagesStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IApplicationLanguagesStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IApplicationLanguagesStatics2::from_com(@Win32Runtime.ComPtr) -> Self
@@ -92,7 +92,7 @@ pub fn IApplicationLanguagesStatics2::query(@Win32Runtime.ComPtr) -> Self raise 
 pub fn IApplicationLanguagesStatics2::release(Self) -> Unit
 
 pub struct ICalendar {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ICalendar::add_days(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ICalendar::add_eras(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
@@ -200,7 +200,7 @@ pub fn ICalendar::year_as_string(Self) -> String raise @Win32Runtime.Win32Failur
 pub fn ICalendar::year_as_truncated_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
 
 pub struct ICalendarFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ICalendarFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICalendarFactory::create_calendar(Self, @Win32Runtime.ComPtr, String, String) -> ICalendar raise @Win32Runtime.Win32Failure
@@ -211,7 +211,7 @@ pub fn ICalendarFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime
 pub fn ICalendarFactory::release(Self) -> Unit
 
 pub struct ICalendarFactory2 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ICalendarFactory2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICalendarFactory2::create_calendar_with_time_zone(Self, @Win32Runtime.ComPtr, String, String, String) -> ICalendar raise @Win32Runtime.Win32Failure
@@ -221,7 +221,7 @@ pub fn ICalendarFactory2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtim
 pub fn ICalendarFactory2::release(Self) -> Unit
 
 pub struct ILanguage {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ILanguage::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguage::display_name(Self) -> String raise @Win32Runtime.Win32Failure
@@ -234,7 +234,7 @@ pub fn ILanguage::release(Self) -> Unit
 pub fn ILanguage::script(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct ILanguageFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ILanguageFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageFactory::create_language(Self, String) -> ILanguage raise @Win32Runtime.Win32Failure
@@ -244,7 +244,7 @@ pub fn ILanguageFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime
 pub fn ILanguageFactory::release(Self) -> Unit
 
 pub struct ILanguageStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ILanguageStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics::current_input_method_language_tag(Self) -> String raise @Win32Runtime.Win32Failure
@@ -255,7 +255,7 @@ pub fn ILanguageStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime
 pub fn ILanguageStatics::release(Self) -> Unit
 
 pub struct ILanguageStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ILanguageStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics2::from_com(@Win32Runtime.ComPtr) -> Self
@@ -265,7 +265,7 @@ pub fn ILanguageStatics2::release(Self) -> Unit
 pub fn ILanguageStatics2::try_set_input_method_language_tag(Self, String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub struct ILanguageStatics3 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ILanguageStatics3::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics3::from_com(@Win32Runtime.ComPtr) -> Self

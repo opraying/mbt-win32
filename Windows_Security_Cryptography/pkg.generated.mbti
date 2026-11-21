@@ -24,7 +24,7 @@ pub fn cryptographic_buffer_statics() -> ICryptographicBufferStatics raise @Win3
 
 // Types and methods
 pub struct IBuffer {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IBuffer::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IBuffer::capacity(Self) -> UInt32 raise @Win32Runtime.Win32Failure
@@ -36,7 +36,7 @@ pub fn IBuffer::release(Self) -> Unit
 pub fn IBuffer::set_length(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct ICryptographicBufferStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ICryptographicBufferStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICryptographicBufferStatics::compare(Self, IBuffer, IBuffer) -> Bool raise @Win32Runtime.Win32Failure

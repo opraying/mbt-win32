@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -107,7 +107,7 @@ pub const NODE_TYPE_NOTATION_NODE : Int = 12
 /// `Windows.Data.Xml.Dom.IXmlNode` {1c741d59-2122-47d5-a856-83f3d4214875}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnode>
 pub struct IXmlNode {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -164,7 +164,7 @@ pub fn IXmlNode::node_type(self : IXmlNode) -> Int raise @Win32Runtime.Win32Fail
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -260,10 +260,10 @@ pub fn IXmlNode::owner_document(self : IXmlNode) -> IXmlDocument? raise @Win32Ru
 ///|
 /// `IXmlNode::InsertBefore` (vtable slot 19).
 pub fn IXmlNode::insert_before(self : IXmlNode, new_child : IXmlNode, reference_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(new_child.ptr)
-  defer @Win32Runtime.keep_alive_com(reference_child.ptr)
+  defer @Win32Runtime.keep_alive_com(new_child.as_com())
+  defer @Win32Runtime.keep_alive_com(reference_child.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(19, new_child.ptr.raw(), reference_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(19, new_child.as_com().raw(), reference_child.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -271,10 +271,10 @@ pub fn IXmlNode::insert_before(self : IXmlNode, new_child : IXmlNode, reference_
 ///|
 /// `IXmlNode::ReplaceChild` (vtable slot 20).
 pub fn IXmlNode::replace_child(self : IXmlNode, new_child : IXmlNode, reference_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(new_child.ptr)
-  defer @Win32Runtime.keep_alive_com(reference_child.ptr)
+  defer @Win32Runtime.keep_alive_com(new_child.as_com())
+  defer @Win32Runtime.keep_alive_com(reference_child.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(20, new_child.ptr.raw(), reference_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(20, new_child.as_com().raw(), reference_child.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -282,9 +282,9 @@ pub fn IXmlNode::replace_child(self : IXmlNode, new_child : IXmlNode, reference_
 ///|
 /// `IXmlNode::RemoveChild` (vtable slot 21).
 pub fn IXmlNode::remove_child(self : IXmlNode, child_node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(child_node.ptr)
+  defer @Win32Runtime.keep_alive_com(child_node.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(21, child_node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(21, child_node.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -292,9 +292,9 @@ pub fn IXmlNode::remove_child(self : IXmlNode, child_node : IXmlNode) -> IXmlNod
 ///|
 /// `IXmlNode::AppendChild` (vtable slot 22).
 pub fn IXmlNode::append_child(self : IXmlNode, new_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(new_child.ptr)
+  defer @Win32Runtime.keep_alive_com(new_child.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(22, new_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(22, new_child.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -358,7 +358,7 @@ pub fn IXmlNode::set_prefix(self : IXmlNode, value : @Win32Runtime.ComPtr) -> Un
 /// `Windows.Data.Xml.Dom.IXmlText` {f931a4cb-308d-4760-a1d5-43b67450ac7e}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmltext>
 pub struct IXmlText {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -409,7 +409,7 @@ pub fn IXmlText::split_text(self : IXmlText, offset : UInt) -> IXmlText raise @W
 /// `Windows.Data.Xml.Dom.IXmlElement` {2dfb8a1f-6b10-4ef8-9f83-efcce8faec37}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlelement>
 pub struct IXmlElement {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -497,9 +497,9 @@ pub fn IXmlElement::get_attribute_node(self : IXmlElement, attribute_name : Stri
 ///|
 /// `IXmlElement::SetAttributeNode` (vtable slot 11).
 pub fn IXmlElement::set_attribute_node(self : IXmlElement, new_attribute : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(new_attribute.ptr)
+  defer @Win32Runtime.keep_alive_com(new_attribute.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(11, new_attribute.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(11, new_attribute.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlAttribute::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -507,9 +507,9 @@ pub fn IXmlElement::set_attribute_node(self : IXmlElement, new_attribute : IXmlA
 ///|
 /// `IXmlElement::RemoveAttributeNode` (vtable slot 12).
 pub fn IXmlElement::remove_attribute_node(self : IXmlElement, attribute_node : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(attribute_node.ptr)
+  defer @Win32Runtime.keep_alive_com(attribute_node.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(12, attribute_node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(12, attribute_node.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlAttribute::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -562,9 +562,9 @@ pub fn IXmlElement::remove_attribute_ns(self : IXmlElement, namespace_uri : @Win
 ///|
 /// `IXmlElement::SetAttributeNodeNS` (vtable slot 17).
 pub fn IXmlElement::set_attribute_node_ns(self : IXmlElement, new_attribute : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(new_attribute.ptr)
+  defer @Win32Runtime.keep_alive_com(new_attribute.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(17, new_attribute.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(17, new_attribute.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlAttribute::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -589,7 +589,7 @@ pub fn IXmlElement::get_attribute_node_ns(self : IXmlElement, namespace_uri : @W
 /// `Windows.Data.Xml.Dom.IXmlDocument` {f7f3a506-1e87-42d6-bcfb-b8c809fa5494}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocument>
 pub struct IXmlDocument {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -796,9 +796,9 @@ pub fn IXmlDocument::get_element_by_id(self : IXmlDocument, element_id : String)
 ///|
 /// `IXmlDocument::ImportNode` (vtable slot 22).
 pub fn IXmlDocument::import_node(self : IXmlDocument, node : IXmlNode, deep : Bool) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(node.ptr)
+  defer @Win32Runtime.keep_alive_com(node.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(22, node.ptr.raw(), (if deep { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(22, node.as_com().raw(), (if deep { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -811,7 +811,7 @@ pub fn IXmlDocument::import_node(self : IXmlDocument, node : IXmlNode, deep : Bo
 /// `Windows.Data.Xml.Dom.IXmlNodeList` {8c60ad77-83a4-4ec1-9c54-7ba429e13da6}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodelist>
 pub struct IXmlNodeList {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -851,7 +851,7 @@ pub fn IXmlNodeList::length(self : IXmlNodeList) -> UInt raise @Win32Runtime.Win
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -871,7 +871,7 @@ pub fn IXmlNodeList::item(self : IXmlNodeList, index : UInt) -> IXmlNode raise @
 /// `Windows.Data.Xml.Dom.IXmlAttribute` {ac144aa4-b4f1-4db6-b206-8a22c308db0a}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlattribute>
 pub struct IXmlAttribute {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -949,7 +949,7 @@ pub fn IXmlAttribute::set_value(self : IXmlAttribute, value : String) -> Unit ra
 /// `Windows.Data.Xml.Dom.IXmlDocumentIO` {6cd0e74e-ee65-4489-9ebf-ca43e87ba637}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentio>
 pub struct IXmlDocumentIO {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1027,7 +1027,7 @@ pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runti
 /// `Windows.Data.Xml.Dom.IXmlNamedNodeMap` {b3a69eb0-aab0-4b82-a6fa-b1453f7c021b}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnamednodemap>
 pub struct IXmlNamedNodeMap {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1067,7 +1067,7 @@ pub fn IXmlNamedNodeMap::length(self : IXmlNamedNodeMap) -> UInt raise @Win32Run
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1093,9 +1093,9 @@ pub fn IXmlNamedNodeMap::get_named_item(self : IXmlNamedNodeMap, name : String) 
 ///|
 /// `IXmlNamedNodeMap::SetNamedItem` (vtable slot 9).
 pub fn IXmlNamedNodeMap::set_named_item(self : IXmlNamedNodeMap, node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(node.ptr)
+  defer @Win32Runtime.keep_alive_com(node.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(9, node.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1138,9 +1138,9 @@ pub fn IXmlNamedNodeMap::remove_named_item_ns(self : IXmlNamedNodeMap, namespace
 ///|
 /// `IXmlNamedNodeMap::SetNamedItemNS` (vtable slot 13).
 pub fn IXmlNamedNodeMap::set_named_item_ns(self : IXmlNamedNodeMap, node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(node.ptr)
+  defer @Win32Runtime.keep_alive_com(node.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(13, node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(13, node.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IXmlNode::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1153,7 +1153,7 @@ pub fn IXmlNamedNodeMap::set_named_item_ns(self : IXmlNamedNodeMap, node : IXmlN
 /// `Windows.Data.Xml.Dom.IXmlNodeSelector` {63dbba8b-d0db-4fe1-b745-f9433afdc25b}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeselector>
 pub struct IXmlNodeSelector {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1241,7 +1241,7 @@ pub fn IXmlNodeSelector::select_nodes_ns(self : IXmlNodeSelector, xpath : String
 /// `Windows.Data.Xml.Dom.IXmlNodeSerializer` {5cc5b382-e6dd-4991-abef-06d8d2e7bd0c}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeserializer>
 pub struct IXmlNodeSerializer {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1310,7 +1310,7 @@ pub fn IXmlNodeSerializer::set_inner_text(self : IXmlNodeSerializer, value : Str
 /// `Windows.Data.Xml.Dom.IXmlDocumentStatics` {5543d254-d757-4b79-9539-232b18f50bf1}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics>
 pub struct IXmlDocumentStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|

@@ -74,7 +74,7 @@ pub fn storage_folder_statics2() -> IStorageFolderStatics2 raise @Win32Runtime.W
 
 // Types and methods
 pub struct IAsyncOperation_StorageFolder {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAsyncOperation_StorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncOperation_StorageFolder::completed(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
@@ -88,7 +88,7 @@ pub fn IAsyncOperation_StorageFolder::release(Self) -> Unit
 pub fn IAsyncOperation_StorageFolder::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IPathIOStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPathIOStatics::append_lines_async(Self, String, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPathIOStatics::append_lines_async_completed_handler_iid() -> @Win32Runtime.Guid
@@ -132,7 +132,7 @@ pub fn IPathIOStatics::write_text_with_encoding_async(Self, String, String, Int3
 pub fn IPathIOStatics::write_text_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
 
 pub struct IQueryOptions {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IQueryOptions::application_search_filter(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IQueryOptions::as_com(Self) -> @Win32Runtime.ComPtr
@@ -161,7 +161,7 @@ pub fn IQueryOptions::sort_order_result_iid() -> @Win32Runtime.Guid
 pub fn IQueryOptions::user_search_filter(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IQueryOptionsFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IQueryOptionsFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IQueryOptionsFactory::create_common_file_query(Self, Int32, @Win32Runtime.ComPtr) -> IQueryOptions raise @Win32Runtime.Win32Failure
@@ -172,7 +172,7 @@ pub fn IQueryOptionsFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Run
 pub fn IQueryOptionsFactory::release(Self) -> Unit
 
 pub struct IStorageFolder {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IStorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolder::create_file_async(Self, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -211,7 +211,7 @@ pub fn IStorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.W
 pub fn IStorageFolder::release(Self) -> Unit
 
 pub struct IStorageFolderStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IStorageFolderStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolderStatics::from_com(@Win32Runtime.ComPtr) -> Self
@@ -223,7 +223,7 @@ pub fn IStorageFolderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Ru
 pub fn IStorageFolderStatics::release(Self) -> Unit
 
 pub struct IStorageFolderStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IStorageFolderStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolderStatics2::from_com(@Win32Runtime.ComPtr) -> Self
@@ -235,7 +235,7 @@ pub fn IStorageFolderStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32R
 pub fn IStorageFolderStatics2::release(Self) -> Unit
 
 pub struct IStorageItem {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IStorageItem::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageItem::attributes(Self) -> UInt32 raise @Win32Runtime.Win32Failure
@@ -260,7 +260,7 @@ pub fn IStorageItem::rename_async_overload_default_options(Self, String) -> @Win
 pub fn IStorageItem::rename_async_overload_default_options_completed_handler_iid() -> @Win32Runtime.Guid
 
 pub struct IVector_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
@@ -273,6 +273,7 @@ pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid
 pub fn IVector_String::iid() -> @Win32Runtime.Guid
 pub fn IVector_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
 pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IVector_String::release(Self) -> Unit
 pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -280,6 +281,7 @@ pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Fail
 pub fn IVector_String::replace_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVector_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 
 // Type aliases
 

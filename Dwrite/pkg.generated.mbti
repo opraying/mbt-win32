@@ -72,7 +72,7 @@ pub fn iid_idwrite_factory() -> @Win32Runtime.Guid
 
 // Types and methods
 pub struct IDWriteFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDWriteFactory::add_ref(Self) -> UInt32
 pub fn IDWriteFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -105,7 +105,7 @@ pub fn IDWriteFactory::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory::unregister_font_file_loader(Self, UInt64) -> Int32
 
 pub struct IDWriteFontCollection {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDWriteFontCollection::add_ref(Self) -> UInt32
 pub fn IDWriteFontCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -120,7 +120,7 @@ pub fn IDWriteFontCollection::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontCollection::release(Self) -> UInt32
 
 pub struct IDWriteTextFormat {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IDWriteTextFormat::add_ref(Self) -> UInt32
 pub fn IDWriteTextFormat::as_com_ptr(Self) -> @Win32Runtime.ComPtr

@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -83,7 +83,7 @@ pub const DAY_OF_WEEK_SATURDAY : Int = 6
 /// `Windows.Globalization.ICalendar` {ca30221d-86d9-40fb-a26b-d44eb7cf08ea}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar>
 pub struct ICalendar {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -216,7 +216,7 @@ pub fn ICalendar::get_date_time(self : ICalendar) -> Int64 raise @Win32Runtime.W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -239,7 +239,7 @@ pub fn ICalendar::first_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Fa
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -248,7 +248,7 @@ pub fn ICalendar::last_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Fai
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -257,7 +257,7 @@ pub fn ICalendar::number_of_eras(self : ICalendar) -> Int raise @Win32Runtime.Wi
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -266,7 +266,7 @@ pub fn ICalendar::era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure 
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -307,7 +307,7 @@ pub fn ICalendar::first_year_in_this_era(self : ICalendar) -> Int raise @Win32Ru
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -316,7 +316,7 @@ pub fn ICalendar::last_year_in_this_era(self : ICalendar) -> Int raise @Win32Run
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -325,7 +325,7 @@ pub fn ICalendar::number_of_years_in_this_era(self : ICalendar) -> Int raise @Wi
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -334,7 +334,7 @@ pub fn ICalendar::year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -384,7 +384,7 @@ pub fn ICalendar::first_month_in_this_year(self : ICalendar) -> Int raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(36, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -393,7 +393,7 @@ pub fn ICalendar::last_month_in_this_year(self : ICalendar) -> Int raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(37, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -402,7 +402,7 @@ pub fn ICalendar::number_of_months_in_this_year(self : ICalendar) -> Int raise @
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(38, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -411,7 +411,7 @@ pub fn ICalendar::month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failur
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(39, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -495,7 +495,7 @@ pub fn ICalendar::first_day_in_this_month(self : ICalendar) -> Int raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(49, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -504,7 +504,7 @@ pub fn ICalendar::last_day_in_this_month(self : ICalendar) -> Int raise @Win32Ru
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(50, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -513,7 +513,7 @@ pub fn ICalendar::number_of_days_in_this_month(self : ICalendar) -> Int raise @W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(51, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -522,7 +522,7 @@ pub fn ICalendar::day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure 
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(52, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -563,7 +563,7 @@ pub fn ICalendar::day_of_week(self : ICalendar) -> Int raise @Win32Runtime.Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(57, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -608,7 +608,7 @@ pub fn ICalendar::first_period_in_this_day(self : ICalendar) -> Int raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(62, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -617,7 +617,7 @@ pub fn ICalendar::last_period_in_this_day(self : ICalendar) -> Int raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(63, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -626,7 +626,7 @@ pub fn ICalendar::number_of_periods_in_this_day(self : ICalendar) -> Int raise @
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(64, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -635,7 +635,7 @@ pub fn ICalendar::period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(65, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -676,7 +676,7 @@ pub fn ICalendar::first_hour_in_this_period(self : ICalendar) -> Int raise @Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(70, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -685,7 +685,7 @@ pub fn ICalendar::last_hour_in_this_period(self : ICalendar) -> Int raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(71, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -694,7 +694,7 @@ pub fn ICalendar::number_of_hours_in_this_period(self : ICalendar) -> Int raise 
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(72, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -703,7 +703,7 @@ pub fn ICalendar::hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(73, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -744,7 +744,7 @@ pub fn ICalendar::minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(78, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -785,7 +785,7 @@ pub fn ICalendar::second(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(83, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -826,7 +826,7 @@ pub fn ICalendar::nanosecond(self : ICalendar) -> Int raise @Win32Runtime.Win32F
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(88, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -864,11 +864,11 @@ pub fn ICalendar::nanosecond_as_padded_string(self : ICalendar, min_digits : Int
 ///|
 /// `ICalendar::Compare` (vtable slot 93).
 pub fn ICalendar::compare(self : ICalendar, other : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(other.ptr)
+  defer @Win32Runtime.keep_alive_com(other.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(93, other.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(93, other.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -877,14 +877,14 @@ pub fn ICalendar::compare_date_time(self : ICalendar, other : Int64) -> Int rais
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(94, other.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
 /// `ICalendar::CopyTo` (vtable slot 95).
 pub fn ICalendar::copy_to(self : ICalendar, other : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(other.ptr)
-  let w_hr = self.ptr.call1(95, other.ptr.raw())
+  defer @Win32Runtime.keep_alive_com(other.as_com())
+  let w_hr = self.ptr.call1(95, other.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -894,7 +894,7 @@ pub fn ICalendar::first_minute_in_this_hour(self : ICalendar) -> Int raise @Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(96, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -903,7 +903,7 @@ pub fn ICalendar::last_minute_in_this_hour(self : ICalendar) -> Int raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(97, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -912,7 +912,7 @@ pub fn ICalendar::number_of_minutes_in_this_hour(self : ICalendar) -> Int raise 
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(98, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -921,7 +921,7 @@ pub fn ICalendar::first_second_in_this_minute(self : ICalendar) -> Int raise @Wi
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(99, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -930,7 +930,7 @@ pub fn ICalendar::last_second_in_this_minute(self : ICalendar) -> Int raise @Win
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(100, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -939,7 +939,7 @@ pub fn ICalendar::number_of_seconds_in_this_minute(self : ICalendar) -> Int rais
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(101, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -968,7 +968,7 @@ pub fn ICalendar::is_daylight_saving_time(self : ICalendar) -> Bool raise @Win32
 /// `Windows.Globalization.ILanguage` {ea79a752-f7c2-4265-b1bd-c4dec4e4f080}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage>
 pub struct ILanguage {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1046,7 +1046,7 @@ pub fn ILanguage::script(self : ILanguage) -> String raise @Win32Runtime.Win32Fa
 /// `Windows.Globalization.ICalendarFactory` {83f58412-e56b-4c75-a66e-0f63d57758a6}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory>
 pub struct ICalendarFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1112,7 +1112,7 @@ pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @W
 /// `Windows.Globalization.ILanguageFactory` {9b0252ac-0c27-44f8-b792-9793fb66c63e}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagefactory>
 pub struct ILanguageFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1165,7 +1165,7 @@ pub fn ILanguageFactory::create_language(self : ILanguageFactory, language_tag :
 /// `Windows.Globalization.ILanguageStatics` {b23cd557-0865-46d4-89b8-d59be8990f0d}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics>
 pub struct ILanguageStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1227,7 +1227,7 @@ pub fn ILanguageStatics::current_input_method_language_tag(self : ILanguageStati
 /// `Windows.Globalization.ICalendarFactory2` {b44b378c-ca7e-4590-9e72-ea2bec1a5115}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory2>
 pub struct ICalendarFactory2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1285,7 +1285,7 @@ pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory
 /// `Windows.Globalization.ILanguageStatics2` {30199f6e-914b-4b2a-9d6e-e3b0e27dbe4f}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics2>
 pub struct ILanguageStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1338,7 +1338,7 @@ pub fn ILanguageStatics2::try_set_input_method_language_tag(self : ILanguageStat
 /// `Windows.Globalization.ILanguageStatics3` {d15ecb5a-71de-5752-9542-fac5b4f27261}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics3>
 pub struct ILanguageStatics3 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1397,7 +1397,7 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_re
 /// `Windows.Globalization.IApplicationLanguagesStatics` {75b40847-0a4c-4a92-9565-fd63c95f7aed}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics>
 pub struct IApplicationLanguagesStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1489,7 +1489,7 @@ pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Ru
 /// `Windows.Globalization.IApplicationLanguagesStatics2` {1df0de4f-072b-4d7b-8f06-cb2db40f2bb5}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics2>
 pub struct IApplicationLanguagesStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|

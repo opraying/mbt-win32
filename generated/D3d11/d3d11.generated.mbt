@@ -610,15 +610,17 @@ pub fn iid_id3d11_device() -> @Win32Runtime.Guid {
 /// COM interface `ID3D11Device` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11device>
 pub struct ID3D11Device {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11Device` (no QueryInterface).
 pub fn ID3D11Device::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11Device {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID3D11Device::from_raw(raw : UInt64) -> ID3D11Device? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -627,16 +629,19 @@ pub fn ID3D11Device::from_raw(raw : UInt64) -> ID3D11Device? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID3D11Device::as_com_ptr(self : ID3D11Device) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID3D11Device::raw_ptr(self : ID3D11Device) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID3D11Device::release(self : ID3D11Device) -> UInt32 {
   self.ptr.release()
 }
@@ -917,15 +922,17 @@ pub fn iid_id3d11_device_context() -> @Win32Runtime.Guid {
 /// COM interface `ID3D11DeviceContext` (inherits `ID3D11DeviceChild`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11devicecontext>
 pub struct ID3D11DeviceContext {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11DeviceContext` (no QueryInterface).
 pub fn ID3D11DeviceContext::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11DeviceContext {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID3D11DeviceContext::from_raw(raw : UInt64) -> ID3D11DeviceContext? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -934,16 +941,19 @@ pub fn ID3D11DeviceContext::from_raw(raw : UInt64) -> ID3D11DeviceContext? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID3D11DeviceContext::as_com_ptr(self : ID3D11DeviceContext) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID3D11DeviceContext::raw_ptr(self : ID3D11DeviceContext) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID3D11DeviceContext::release(self : ID3D11DeviceContext) -> UInt32 {
   self.ptr.release()
 }

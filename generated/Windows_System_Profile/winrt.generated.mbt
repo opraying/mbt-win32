@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -53,7 +53,7 @@ fn winrt_take_string(raw : UInt64) -> String {
 /// `Windows.System.Profile.IAnalyticsInfoStatics` {1d5ee066-188d-5ba9-4387-acaeb0e7e305}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics>
 pub struct IAnalyticsInfoStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -113,7 +113,7 @@ pub fn IAnalyticsInfoStatics::device_form(self : IAnalyticsInfoStatics) -> Strin
 /// `Windows.System.Profile.IAnalyticsVersionInfo` {926130b8-9955-4c74-bdc1-7cd0decf9b03}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo>
 pub struct IAnalyticsVersionInfo {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -173,7 +173,7 @@ pub fn IAnalyticsVersionInfo::device_family_version(self : IAnalyticsVersionInfo
 /// `Windows.System.Profile.IAnalyticsInfoStatics2` {101704ea-a7f9-46d2-ab94-016865afdb25}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics2>
 pub struct IAnalyticsInfoStatics2 {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|

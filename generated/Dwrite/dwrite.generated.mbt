@@ -118,15 +118,17 @@ pub fn iid_id_write_factory() -> @Win32Runtime.Guid {
 /// COM interface `IDWriteFactory` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefactory>
 pub struct IDWriteFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteFactory` (no QueryInterface).
 pub fn IDWriteFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteFactory {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDWriteFactory::from_raw(raw : UInt64) -> IDWriteFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -135,16 +137,19 @@ pub fn IDWriteFactory::from_raw(raw : UInt64) -> IDWriteFactory? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDWriteFactory::as_com_ptr(self : IDWriteFactory) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDWriteFactory::raw_ptr(self : IDWriteFactory) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDWriteFactory::release(self : IDWriteFactory) -> UInt32 {
   self.ptr.release()
 }
@@ -311,15 +316,17 @@ pub fn iid_id_write_font_collection() -> @Win32Runtime.Guid {
 /// COM interface `IDWriteFontCollection` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefontcollection>
 pub struct IDWriteFontCollection {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteFontCollection` (no QueryInterface).
 pub fn IDWriteFontCollection::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteFontCollection {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDWriteFontCollection::from_raw(raw : UInt64) -> IDWriteFontCollection? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -328,16 +335,19 @@ pub fn IDWriteFontCollection::from_raw(raw : UInt64) -> IDWriteFontCollection? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDWriteFontCollection::as_com_ptr(self : IDWriteFontCollection) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDWriteFontCollection::raw_ptr(self : IDWriteFontCollection) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDWriteFontCollection::release(self : IDWriteFontCollection) -> UInt32 {
   self.ptr.release()
 }
@@ -402,15 +412,17 @@ pub fn iid_id_write_text_format() -> @Win32Runtime.Guid {
 /// COM interface `IDWriteTextFormat` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritetextformat>
 pub struct IDWriteTextFormat {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IDWriteTextFormat` (no QueryInterface).
 pub fn IDWriteTextFormat::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDWriteTextFormat {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDWriteTextFormat::from_raw(raw : UInt64) -> IDWriteTextFormat? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -419,16 +431,19 @@ pub fn IDWriteTextFormat::from_raw(raw : UInt64) -> IDWriteTextFormat? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IDWriteTextFormat::as_com_ptr(self : IDWriteTextFormat) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDWriteTextFormat::raw_ptr(self : IDWriteTextFormat) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDWriteTextFormat::release(self : IDWriteTextFormat) -> UInt32 {
   self.ptr.release()
 }

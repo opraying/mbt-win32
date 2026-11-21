@@ -136,7 +136,7 @@ pub fn iid_iwic_stream() -> @Win32Runtime.Guid
 
 // Types and methods
 pub struct IWICBitmap {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICBitmap::add_ref(Self) -> UInt32
 pub fn IWICBitmap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -156,7 +156,7 @@ pub fn IWICBitmap::set_palette(Self, UInt64) -> Int32
 pub fn IWICBitmap::set_resolution(Self, Double, Double) -> Int32
 
 pub struct IWICBitmapEncoder {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICBitmapEncoder::add_ref(Self) -> UInt32
 pub fn IWICBitmapEncoder::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -178,7 +178,7 @@ pub fn IWICBitmapEncoder::set_preview(Self, UInt64) -> Int32
 pub fn IWICBitmapEncoder::set_thumbnail(Self, UInt64) -> Int32
 
 pub struct IWICBitmapFrameEncode {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICBitmapFrameEncode::add_ref(Self) -> UInt32
 pub fn IWICBitmapFrameEncode::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -200,7 +200,7 @@ pub fn IWICBitmapFrameEncode::write_pixels(Self, UInt32, UInt32, UInt32, UInt64)
 pub fn IWICBitmapFrameEncode::write_source(Self, UInt64, UInt64) -> Int32
 
 pub struct IWICBitmapLock {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICBitmapLock::add_ref(Self) -> UInt32
 pub fn IWICBitmapLock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -215,7 +215,7 @@ pub fn IWICBitmapLock::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapLock::release(Self) -> UInt32
 
 pub struct IWICBitmapSource {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICBitmapSource::add_ref(Self) -> UInt32
 pub fn IWICBitmapSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -231,7 +231,7 @@ pub fn IWICBitmapSource::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapSource::release(Self) -> UInt32
 
 pub struct IWICImagingFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICImagingFactory::add_ref(Self) -> UInt32
 pub fn IWICImagingFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -271,7 +271,7 @@ pub fn IWICImagingFactory::release(Self) -> UInt32
 pub fn IWICImagingFactory::save_bitmap_png(Self, UInt64, UInt32, UInt32, @Win32Runtime.Guid, String) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure
 
 pub struct IWICStream {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IWICStream::add_ref(Self) -> UInt32
 pub fn IWICStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr

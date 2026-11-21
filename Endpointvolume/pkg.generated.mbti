@@ -26,7 +26,7 @@ pub struct EndpointVolumeInfo {
 }
 
 pub struct IAudioEndpointVolume {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAudioEndpointVolume::add_ref(Self) -> UInt32
 pub fn IAudioEndpointVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr

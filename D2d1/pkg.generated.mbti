@@ -288,7 +288,7 @@ pub fn D2d1RectF::new(Float, Float, Float, Float) -> Self
 pub fn D2d1RectF::to_bytes(Self) -> Bytes
 
 pub struct ID2D1Bitmap {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1Bitmap::add_ref(Self) -> UInt32
 pub fn ID2D1Bitmap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -307,7 +307,7 @@ pub fn ID2D1Bitmap::raw_ptr(Self) -> UInt64
 pub fn ID2D1Bitmap::release(Self) -> UInt32
 
 pub struct ID2D1Factory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1Factory::add_ref(Self) -> UInt32
 pub fn ID2D1Factory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -333,7 +333,7 @@ pub fn ID2D1Factory::reload_system_metrics(Self) -> Int32
 pub fn ID2D1Factory::wic_render_target(Self, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
 
 pub struct ID2D1Image {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1Image::add_ref(Self) -> UInt32
 pub fn ID2D1Image::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -345,7 +345,7 @@ pub fn ID2D1Image::raw_ptr(Self) -> UInt64
 pub fn ID2D1Image::release(Self) -> UInt32
 
 pub struct ID2D1RenderTarget {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1RenderTarget::add_ref(Self) -> UInt32
 pub fn ID2D1RenderTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -415,7 +415,7 @@ pub fn ID2D1RenderTarget::solid_brush(Self, D2d1ColorF) -> ID2D1SolidColorBrush 
 pub fn ID2D1RenderTarget::stroke_rect(Self, D2d1RectF, ID2D1SolidColorBrush, Float) -> Unit
 
 pub struct ID2D1Resource {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1Resource::add_ref(Self) -> UInt32
 pub fn ID2D1Resource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -427,7 +427,7 @@ pub fn ID2D1Resource::raw_ptr(Self) -> UInt64
 pub fn ID2D1Resource::release(Self) -> UInt32
 
 pub struct ID2D1SolidColorBrush {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID2D1SolidColorBrush::add_ref(Self) -> UInt32
 pub fn ID2D1SolidColorBrush::as_com_ptr(Self) -> @Win32Runtime.ComPtr

@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Foundation"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -118,7 +119,7 @@ pub fn uri_runtime_class_factory() -> IUriRuntimeClassFactory raise @Win32Runtim
 
 // Types and methods
 pub struct IAsyncAction {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAsyncAction::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncAction::completed(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
@@ -130,7 +131,7 @@ pub fn IAsyncAction::release(Self) -> Unit
 pub fn IAsyncAction::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IAsyncInfo {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IAsyncInfo::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncInfo::cancel(Self) -> Unit raise @Win32Runtime.Win32Failure
@@ -144,7 +145,7 @@ pub fn IAsyncInfo::release(Self) -> Unit
 pub fn IAsyncInfo::status(Self) -> Int32 raise @Win32Runtime.Win32Failure
 
 pub struct IClosable {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IClosable::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IClosable::close(Self) -> Unit raise @Win32Runtime.Win32Failure
@@ -154,7 +155,7 @@ pub fn IClosable::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32F
 pub fn IClosable::release(Self) -> Unit
 
 pub struct IPropertyValue {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPropertyValue::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertyValue::from_com(@Win32Runtime.ComPtr) -> Self
@@ -202,7 +203,7 @@ pub fn IPropertyValue::release(Self) -> Unit
 pub fn IPropertyValue::type_(Self) -> Int32 raise @Win32Runtime.Win32Failure
 
 pub struct IPropertyValueStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPropertyValueStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertyValueStatics::create_boolean(Self, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -250,7 +251,7 @@ pub fn IPropertyValueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Ru
 pub fn IPropertyValueStatics::release(Self) -> Unit
 
 pub struct IStringable {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IStringable::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStringable::from_com(@Win32Runtime.ComPtr) -> Self
@@ -260,7 +261,7 @@ pub fn IStringable::release(Self) -> Unit
 pub fn IStringable::to_string(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IUriEscapeStatics {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IUriEscapeStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IUriEscapeStatics::escape_component(Self, String) -> String raise @Win32Runtime.Win32Failure
@@ -271,7 +272,7 @@ pub fn IUriEscapeStatics::release(Self) -> Unit
 pub fn IUriEscapeStatics::unescape_component(Self, String) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IUriRuntimeClass {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IUriRuntimeClass::absolute_uri(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::as_com(Self) -> @Win32Runtime.ComPtr
@@ -297,7 +298,7 @@ pub fn IUriRuntimeClass::suspicious(Self) -> Bool raise @Win32Runtime.Win32Failu
 pub fn IUriRuntimeClass::user_name(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IUriRuntimeClassFactory {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IUriRuntimeClassFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IUriRuntimeClassFactory::create_uri(Self, String) -> IUriRuntimeClass raise @Win32Runtime.Win32Failure
@@ -307,15 +308,16 @@ pub fn IUriRuntimeClassFactory::iid() -> @Win32Runtime.Guid
 pub fn IUriRuntimeClassFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClassFactory::release(Self) -> Unit
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct Point {
   x : Float
   y : Float
 }
 pub fn Point::equal(Self, Self) -> Bool
 pub fn Point::not_equal(Self, Self) -> Bool
+pub fn Point::to_repr(Self) -> @debug.Repr
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct Rect {
   x : Float
   y : Float
@@ -324,14 +326,16 @@ pub(all) struct Rect {
 }
 pub fn Rect::equal(Self, Self) -> Bool
 pub fn Rect::not_equal(Self, Self) -> Bool
+pub fn Rect::to_repr(Self) -> @debug.Repr
 
-#derive(Eq)
+#derive(Eq, @debug.Debug)
 pub(all) struct Size {
   width : Float
   height : Float
 }
 pub fn Size::equal(Self, Self) -> Bool
 pub fn Size::not_equal(Self, Self) -> Bool
+pub fn Size::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

@@ -94,15 +94,17 @@ pub fn iid_imm_device() -> @Win32Runtime.Guid {
 /// COM interface `IMMDevice` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevice>
 pub struct IMMDevice {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IMMDevice` (no QueryInterface).
 pub fn IMMDevice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDevice {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDevice::from_raw(raw : UInt64) -> IMMDevice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -111,16 +113,19 @@ pub fn IMMDevice::from_raw(raw : UInt64) -> IMMDevice? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDevice::as_com_ptr(self : IMMDevice) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDevice::raw_ptr(self : IMMDevice) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDevice::release(self : IMMDevice) -> UInt32 {
   self.ptr.release()
 }
@@ -185,15 +190,17 @@ pub fn iid_imm_device_collection() -> @Win32Runtime.Guid {
 /// COM interface `IMMDeviceCollection` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevicecollection>
 pub struct IMMDeviceCollection {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IMMDeviceCollection` (no QueryInterface).
 pub fn IMMDeviceCollection::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDeviceCollection {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDeviceCollection::from_raw(raw : UInt64) -> IMMDeviceCollection? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -202,16 +209,19 @@ pub fn IMMDeviceCollection::from_raw(raw : UInt64) -> IMMDeviceCollection? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDeviceCollection::as_com_ptr(self : IMMDeviceCollection) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDeviceCollection::raw_ptr(self : IMMDeviceCollection) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDeviceCollection::release(self : IMMDeviceCollection) -> UInt32 {
   self.ptr.release()
 }
@@ -264,15 +274,17 @@ pub fn iid_imm_device_enumerator() -> @Win32Runtime.Guid {
 /// COM interface `IMMDeviceEnumerator` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdeviceenumerator>
 pub struct IMMDeviceEnumerator {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IMMDeviceEnumerator` (no QueryInterface).
 pub fn IMMDeviceEnumerator::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDeviceEnumerator {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDeviceEnumerator::from_raw(raw : UInt64) -> IMMDeviceEnumerator? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -281,16 +293,19 @@ pub fn IMMDeviceEnumerator::from_raw(raw : UInt64) -> IMMDeviceEnumerator? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDeviceEnumerator::as_com_ptr(self : IMMDeviceEnumerator) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDeviceEnumerator::raw_ptr(self : IMMDeviceEnumerator) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDeviceEnumerator::release(self : IMMDeviceEnumerator) -> UInt32 {
   self.ptr.release()
 }
@@ -361,15 +376,17 @@ pub fn iid_imm_endpoint() -> @Win32Runtime.Guid {
 /// COM interface `IMMEndpoint` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immendpoint>
 pub struct IMMEndpoint {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IMMEndpoint` (no QueryInterface).
 pub fn IMMEndpoint::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMEndpoint {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMEndpoint::from_raw(raw : UInt64) -> IMMEndpoint? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -378,16 +395,19 @@ pub fn IMMEndpoint::from_raw(raw : UInt64) -> IMMEndpoint? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMEndpoint::as_com_ptr(self : IMMEndpoint) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMEndpoint::raw_ptr(self : IMMEndpoint) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMEndpoint::release(self : IMMEndpoint) -> UInt32 {
   self.ptr.release()
 }
@@ -434,15 +454,17 @@ pub fn iid_i_property_store() -> @Win32Runtime.Guid {
 /// COM interface `IPropertyStore` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystore>
 pub struct IPropertyStore {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IPropertyStore` (no QueryInterface).
 pub fn IPropertyStore::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyStore {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IPropertyStore::from_raw(raw : UInt64) -> IPropertyStore? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -451,16 +473,19 @@ pub fn IPropertyStore::from_raw(raw : UInt64) -> IPropertyStore? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyStore::as_com_ptr(self : IPropertyStore) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IPropertyStore::raw_ptr(self : IPropertyStore) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IPropertyStore::release(self : IPropertyStore) -> UInt32 {
   self.ptr.release()
 }

@@ -461,15 +461,17 @@ pub fn iid_id2d1_bitmap() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1Bitmap` (inherits `ID2D1Image`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1bitmap>
 pub struct ID2D1Bitmap {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1Bitmap` (no QueryInterface).
 pub fn ID2D1Bitmap::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1Bitmap {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1Bitmap::from_raw(raw : UInt64) -> ID2D1Bitmap? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -478,16 +480,19 @@ pub fn ID2D1Bitmap::from_raw(raw : UInt64) -> ID2D1Bitmap? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1Bitmap::as_com_ptr(self : ID2D1Bitmap) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1Bitmap::raw_ptr(self : ID2D1Bitmap) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1Bitmap::release(self : ID2D1Bitmap) -> UInt32 {
   self.ptr.release()
 }
@@ -588,15 +593,17 @@ pub fn iid_id2d1_factory() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1Factory` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1factory>
 pub struct ID2D1Factory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1Factory` (no QueryInterface).
 pub fn ID2D1Factory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1Factory {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1Factory::from_raw(raw : UInt64) -> ID2D1Factory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -605,16 +612,19 @@ pub fn ID2D1Factory::from_raw(raw : UInt64) -> ID2D1Factory? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1Factory::as_com_ptr(self : ID2D1Factory) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1Factory::raw_ptr(self : ID2D1Factory) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1Factory::release(self : ID2D1Factory) -> UInt32 {
   self.ptr.release()
 }
@@ -739,15 +749,17 @@ pub fn iid_id2d1_image() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1Image` (inherits `ID2D1Resource`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1image>
 pub struct ID2D1Image {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1Image` (no QueryInterface).
 pub fn ID2D1Image::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1Image {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1Image::from_raw(raw : UInt64) -> ID2D1Image? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -756,16 +768,19 @@ pub fn ID2D1Image::from_raw(raw : UInt64) -> ID2D1Image? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1Image::as_com_ptr(self : ID2D1Image) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1Image::raw_ptr(self : ID2D1Image) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1Image::release(self : ID2D1Image) -> UInt32 {
   self.ptr.release()
 }
@@ -812,15 +827,17 @@ pub fn iid_id2d1_render_target() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1RenderTarget` (inherits `ID2D1Resource`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1rendertarget>
 pub struct ID2D1RenderTarget {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1RenderTarget` (no QueryInterface).
 pub fn ID2D1RenderTarget::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1RenderTarget {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1RenderTarget::from_raw(raw : UInt64) -> ID2D1RenderTarget? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -829,16 +846,19 @@ pub fn ID2D1RenderTarget::from_raw(raw : UInt64) -> ID2D1RenderTarget? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1RenderTarget::as_com_ptr(self : ID2D1RenderTarget) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1RenderTarget::raw_ptr(self : ID2D1RenderTarget) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1RenderTarget::release(self : ID2D1RenderTarget) -> UInt32 {
   self.ptr.release()
 }
@@ -1220,15 +1240,17 @@ pub fn iid_id2d1_resource() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1Resource` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1resource>
 pub struct ID2D1Resource {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1Resource` (no QueryInterface).
 pub fn ID2D1Resource::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1Resource {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1Resource::from_raw(raw : UInt64) -> ID2D1Resource? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -1237,16 +1259,19 @@ pub fn ID2D1Resource::from_raw(raw : UInt64) -> ID2D1Resource? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1Resource::as_com_ptr(self : ID2D1Resource) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1Resource::raw_ptr(self : ID2D1Resource) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1Resource::release(self : ID2D1Resource) -> UInt32 {
   self.ptr.release()
 }
@@ -1293,15 +1318,17 @@ pub fn iid_id2d1_solid_color_brush() -> @Win32Runtime.Guid {
 /// COM interface `ID2D1SolidColorBrush` (inherits `ID2D1Brush`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1solidcolorbrush>
 pub struct ID2D1SolidColorBrush {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ID2D1SolidColorBrush` (no QueryInterface).
 pub fn ID2D1SolidColorBrush::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID2D1SolidColorBrush {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ID2D1SolidColorBrush::from_raw(raw : UInt64) -> ID2D1SolidColorBrush? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -1310,16 +1337,19 @@ pub fn ID2D1SolidColorBrush::from_raw(raw : UInt64) -> ID2D1SolidColorBrush? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ID2D1SolidColorBrush::as_com_ptr(self : ID2D1SolidColorBrush) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ID2D1SolidColorBrush::raw_ptr(self : ID2D1SolidColorBrush) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ID2D1SolidColorBrush::release(self : ID2D1SolidColorBrush) -> UInt32 {
   self.ptr.release()
 }

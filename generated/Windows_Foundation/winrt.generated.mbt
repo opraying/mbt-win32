@@ -16,7 +16,7 @@ fn winrt_guid(s : String) -> @Win32Runtime.Guid {
 
 ///|
 fn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {
-  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)
+  @Win32Runtime.read_u64_le_fixed(buf, 0)
 }
 
 ///|
@@ -87,7 +87,7 @@ fn[T] winrt_recv_array(
   size : Int,
   elem : (Bytes, Int) -> T,
 ) -> Array[T] {
-  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()
+  let n = @Win32Runtime.read_u32_le_fixed(n_buf, 0).reinterpret_as_int()
   let p = winrt_out_u64(p_buf)
   let raw = @Win32Runtime.ptr_read_bytes(p, n * size)
   winrt_co_task_mem_free(p)
@@ -97,7 +97,7 @@ fn[T] winrt_recv_array(
 ///|
 /// Take a UInt8 receive-array as `Bytes` (buffer `CoTaskMemFree`d).
 fn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes {
-  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()
+  let n = @Win32Runtime.read_u32_le_fixed(n_buf, 0).reinterpret_as_int()
   let p = winrt_out_u64(p_buf)
   let raw = @Win32Runtime.ptr_read_bytes(p, n)
   winrt_co_task_mem_free(p)
@@ -296,7 +296,7 @@ pub const PROPERTY_TYPE_OTHER_TYPE_ARRAY : Int = 1044
 /// `Windows.Foundation.IClosable` {30d5a829-7fa4-4026-83bb-d75bae4ea99e}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iclosable>
 pub struct IClosable {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -345,7 +345,7 @@ pub fn IClosable::close(self : IClosable) -> Unit raise @Win32Runtime.Win32Failu
 /// `Windows.Foundation.IAsyncInfo` {00000036-0000-0000-c000-000000000046}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo>
 pub struct IAsyncInfo {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -385,7 +385,7 @@ pub fn IAsyncInfo::id(self : IAsyncInfo) -> UInt raise @Win32Runtime.Win32Failur
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -394,7 +394,7 @@ pub fn IAsyncInfo::status(self : IAsyncInfo) -> Int raise @Win32Runtime.Win32Fai
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -403,7 +403,7 @@ pub fn IAsyncInfo::error_code(self : IAsyncInfo) -> Int raise @Win32Runtime.Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -428,7 +428,7 @@ pub fn IAsyncInfo::close(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Fai
 /// `Windows.Foundation.IStringable` {96369f54-8eb6-48f0-abce-c1b211e627c3}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.istringable>
 pub struct IStringable {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -479,7 +479,7 @@ pub fn IStringable::to_string(self : IStringable) -> String raise @Win32Runtime.
 /// `Windows.Foundation.IAsyncAction` {5a648006-843a-4da9-865b-9d26e5dfad7b}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction>
 pub struct IAsyncAction {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -545,7 +545,7 @@ pub fn IAsyncAction::get_results(self : IAsyncAction) -> Unit raise @Win32Runtim
 /// `Windows.Foundation.IPropertyValue` {4bd682dd-7554-40e9-9a9b-82654ede7e62}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue>
 pub struct IPropertyValue {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -585,7 +585,7 @@ pub fn IPropertyValue::type_(self : IPropertyValue) -> Int raise @Win32Runtime.W
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -612,7 +612,7 @@ pub fn IPropertyValue::get_int16(self : IPropertyValue) -> Int raise @Win32Runti
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i16_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i16_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -621,7 +621,7 @@ pub fn IPropertyValue::get_u_int16(self : IPropertyValue) -> UInt16 raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u16_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u16_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -630,7 +630,7 @@ pub fn IPropertyValue::get_int32(self : IPropertyValue) -> Int raise @Win32Runti
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -639,7 +639,7 @@ pub fn IPropertyValue::get_u_int32(self : IPropertyValue) -> UInt raise @Win32Ru
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -648,7 +648,7 @@ pub fn IPropertyValue::get_int64(self : IPropertyValue) -> Int64 raise @Win32Run
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -657,7 +657,7 @@ pub fn IPropertyValue::get_u_int64(self : IPropertyValue) -> UInt64 raise @Win32
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -666,7 +666,7 @@ pub fn IPropertyValue::get_single(self : IPropertyValue) -> Float raise @Win32Ru
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  Float::reinterpret_from_uint(@Win32Runtime.read_u32_le(Bytes::from_array(w_out0), 0))
+  Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(w_out0, 0))
 }
 
 ///|
@@ -675,7 +675,7 @@ pub fn IPropertyValue::get_double(self : IPropertyValue) -> Double raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u64_le(Bytes::from_array(w_out0), 0).reinterpret_as_double()
+  @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
 
 ///|
@@ -684,7 +684,7 @@ pub fn IPropertyValue::get_char16(self : IPropertyValue) -> UInt16 raise @Win32R
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_u16_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_u16_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -720,7 +720,7 @@ pub fn IPropertyValue::get_date_time(self : IPropertyValue) -> Int64 raise @Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -729,7 +729,7 @@ pub fn IPropertyValue::get_time_span(self : IPropertyValue) -> Int64 raise @Win3
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i64_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -957,7 +957,7 @@ pub fn IPropertyValue::get_rect_array(self : IPropertyValue) -> Array[Rect] rais
 /// `Windows.Foundation.IUriRuntimeClass` {9e365e57-48b2-4160-956f-c7385120bbfc}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass>
 pub struct IUriRuntimeClass {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1114,7 +1114,7 @@ pub fn IUriRuntimeClass::port(self : IUriRuntimeClass) -> Int raise @Win32Runtim
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le(Bytes::from_array(w_out0), 0)
+  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
 
 ///|
@@ -1129,9 +1129,9 @@ pub fn IUriRuntimeClass::suspicious(self : IUriRuntimeClass) -> Bool raise @Win3
 ///|
 /// `IUriRuntimeClass::Equals` (vtable slot 21).
 pub fn IUriRuntimeClass::equals(self : IUriRuntimeClass, p_uri : IUriRuntimeClass) -> Bool raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_com(p_uri.ptr)
+  defer @Win32Runtime.keep_alive_com(p_uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(21, p_uri.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(21, p_uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1155,7 +1155,7 @@ pub fn IUriRuntimeClass::combine_uri(self : IUriRuntimeClass, relative_uri : Str
 /// `Windows.Foundation.IUriEscapeStatics` {c1d432ba-c824-4452-a7fd-512bc3bbe9a1}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriescapestatics>
 pub struct IUriEscapeStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1219,7 +1219,7 @@ pub fn IUriEscapeStatics::escape_component(self : IUriEscapeStatics, to_escape :
 /// `Windows.Foundation.IPropertyValueStatics` {629bdbc8-d932-4ff4-96b9-8d96c5c1e858}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics>
 pub struct IPropertyValueStatics {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1417,7 +1417,7 @@ pub fn IPropertyValueStatics::create_point(self : IPropertyValueStatics, value :
   let w_v0 = FixedArray::make(8, b'\x00')
   winrt_write_point(w_v0, 0, value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(23, @Win32Runtime.struct_arg(Bytes::from_array(w_v0), 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(23, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1428,7 +1428,7 @@ pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : 
   let w_v0 = FixedArray::make(8, b'\x00')
   winrt_write_size(w_v0, 0, value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(24, @Win32Runtime.struct_arg(Bytes::from_array(w_v0), 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(24, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1438,10 +1438,9 @@ pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : 
 pub fn IPropertyValueStatics::create_rect(self : IPropertyValueStatics, value : Rect) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_v0 = FixedArray::make(16, b'\x00')
   winrt_write_rect(w_v0, 0, value)
-  let w_b0 = Bytes::from_array(w_v0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_v0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(25, @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call2(25, @Win32Runtime.fixed_bytes_ptr(w_v0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1463,10 +1462,9 @@ pub fn IPropertyValueStatics::create_int16_array(self : IPropertyValueStatics, v
   for w_i, w_e in value {
     @Win32Runtime.write_i16_le(w_a0, w_i * 2, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(27, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(27, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1478,10 +1476,9 @@ pub fn IPropertyValueStatics::create_u_int16_array(self : IPropertyValueStatics,
   for w_i, w_e in value {
     @Win32Runtime.write_u16_le(w_a0, w_i * 2, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(28, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(28, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1493,10 +1490,9 @@ pub fn IPropertyValueStatics::create_int32_array(self : IPropertyValueStatics, v
   for w_i, w_e in value {
     @Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(29, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(29, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1508,10 +1504,9 @@ pub fn IPropertyValueStatics::create_u_int32_array(self : IPropertyValueStatics,
   for w_i, w_e in value {
     @Win32Runtime.write_u32_le(w_a0, w_i * 4, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(30, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(30, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1523,10 +1518,9 @@ pub fn IPropertyValueStatics::create_int64_array(self : IPropertyValueStatics, v
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(31, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(31, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1538,10 +1532,9 @@ pub fn IPropertyValueStatics::create_u_int64_array(self : IPropertyValueStatics,
   for w_i, w_e in value {
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(32, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(32, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1553,10 +1546,9 @@ pub fn IPropertyValueStatics::create_single_array(self : IPropertyValueStatics, 
   for w_i, w_e in value {
     @Win32Runtime.write_f32_le(w_a0, w_i * 4, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(33, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(33, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1568,10 +1560,9 @@ pub fn IPropertyValueStatics::create_double_array(self : IPropertyValueStatics, 
   for w_i, w_e in value {
     @Win32Runtime.write_f64_le(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(34, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(34, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1583,10 +1574,9 @@ pub fn IPropertyValueStatics::create_char16_array(self : IPropertyValueStatics, 
   for w_i, w_e in value {
     @Win32Runtime.write_u16_le(w_a0, w_i * 2, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(35, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(35, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1598,10 +1588,9 @@ pub fn IPropertyValueStatics::create_boolean_array(self : IPropertyValueStatics,
   for w_i, w_e in value {
     w_a0[w_i * 1] = if w_e { b'\x01' } else { b'\x00' }
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(36, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(36, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1617,10 +1606,9 @@ pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, 
     w_hs0.push(w_h)
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_h.raw_ptr())
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(37, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(37, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1633,10 +1621,9 @@ pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStat
   for w_i, w_e in value {
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.raw())
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(38, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(38, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1648,10 +1635,9 @@ pub fn IPropertyValueStatics::create_guid_array(self : IPropertyValueStatics, va
   for w_i, w_e in value {
     winrt_put_guid(w_a0, w_i * 16, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(39, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(39, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1663,10 +1649,9 @@ pub fn IPropertyValueStatics::create_date_time_array(self : IPropertyValueStatic
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(40, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(40, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1678,10 +1663,9 @@ pub fn IPropertyValueStatics::create_time_span_array(self : IPropertyValueStatic
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(41, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(41, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1693,10 +1677,9 @@ pub fn IPropertyValueStatics::create_point_array(self : IPropertyValueStatics, v
   for w_i, w_e in value {
     winrt_write_point(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(42, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(42, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1708,10 +1691,9 @@ pub fn IPropertyValueStatics::create_size_array(self : IPropertyValueStatics, va
   for w_i, w_e in value {
     winrt_write_size(w_a0, w_i * 8, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(43, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(43, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1723,10 +1705,9 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
   for w_i, w_e in value {
     winrt_write_rect(w_a0, w_i * 16, w_e)
   }
-  let w_b0 = Bytes::from_array(w_a0)
-  defer @Win32Runtime.keep_alive(w_b0)
+  defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(44, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(44, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1739,7 +1720,7 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
 /// `Windows.Foundation.IUriRuntimeClassFactory` {44a9796f-723e-4fdf-a218-033e75b0c084}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclassfactory>
 pub struct IUriRuntimeClassFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1856,7 +1837,7 @@ pub fn property_value_statics() -> IPropertyValueStatics raise @Win32Runtime.Win
 ///|
 /// `Windows.Foundation.Rect` (WinRT struct; 16 bytes, align 4).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.rect>
-#derive(Eq)
+#derive(Eq, Debug)
 pub(all) struct Rect {
   x : Float
   y : Float
@@ -1866,6 +1847,9 @@ pub(all) struct Rect {
 
 ///|
 pub extend Rect with Eq::{equal, not_equal}
+
+///|
+pub extend Rect with @debug.Debug::{to_repr}
 
 ///|
 fn winrt_read_rect(b : Bytes, off : Int) -> Rect {
@@ -1883,7 +1867,7 @@ fn winrt_write_rect(buf : FixedArray[Byte], off : Int, v : Rect) -> Unit {
 ///|
 /// `Windows.Foundation.Size` (WinRT struct; 8 bytes, align 4).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.size>
-#derive(Eq)
+#derive(Eq, Debug)
 pub(all) struct Size {
   width : Float
   height : Float
@@ -1891,6 +1875,9 @@ pub(all) struct Size {
 
 ///|
 pub extend Size with Eq::{equal, not_equal}
+
+///|
+pub extend Size with @debug.Debug::{to_repr}
 
 ///|
 fn winrt_read_size(b : Bytes, off : Int) -> Size {
@@ -1906,7 +1893,7 @@ fn winrt_write_size(buf : FixedArray[Byte], off : Int, v : Size) -> Unit {
 ///|
 /// `Windows.Foundation.Point` (WinRT struct; 8 bytes, align 4).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.point>
-#derive(Eq)
+#derive(Eq, Debug)
 pub(all) struct Point {
   x : Float
   y : Float
@@ -1914,6 +1901,9 @@ pub(all) struct Point {
 
 ///|
 pub extend Point with Eq::{equal, not_equal}
+
+///|
+pub extend Point with @debug.Debug::{to_repr}
 
 ///|
 fn winrt_read_point(b : Bytes, off : Int) -> Point {

@@ -374,7 +374,7 @@ pub fn iid_id3d11_device_context() -> @Win32Runtime.Guid
 
 // Types and methods
 pub struct ID3D11Device {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID3D11Device::add_ref(Self) -> UInt32
 pub fn ID3D11Device::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -425,7 +425,7 @@ pub fn ID3D11Device::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11Device::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 
 pub struct ID3D11DeviceContext {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn ID3D11DeviceContext::add_ref(Self) -> UInt32
 pub fn ID3D11DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr

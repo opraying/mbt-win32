@@ -190,15 +190,17 @@ pub fn iid_i_file_dialog() -> @Win32Runtime.Guid {
 /// COM interface `IFileDialog` (inherits `IModalWindow`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog>
 pub struct IFileDialog {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IFileDialog` (no QueryInterface).
 pub fn IFileDialog::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileDialog {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileDialog::from_raw(raw : UInt64) -> IFileDialog? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -207,16 +209,19 @@ pub fn IFileDialog::from_raw(raw : UInt64) -> IFileDialog? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileDialog::as_com_ptr(self : IFileDialog) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileDialog::raw_ptr(self : IFileDialog) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileDialog::release(self : IFileDialog) -> UInt32 {
   self.ptr.release()
 }
@@ -401,15 +406,17 @@ pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid {
 /// COM interface `IFileOpenDialog` (inherits `IFileDialog`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileopendialog>
 pub struct IFileOpenDialog {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IFileOpenDialog` (no QueryInterface).
 pub fn IFileOpenDialog::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileOpenDialog {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileOpenDialog::from_raw(raw : UInt64) -> IFileOpenDialog? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -418,16 +425,19 @@ pub fn IFileOpenDialog::from_raw(raw : UInt64) -> IFileOpenDialog? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileOpenDialog::as_com_ptr(self : IFileOpenDialog) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileOpenDialog::raw_ptr(self : IFileOpenDialog) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileOpenDialog::release(self : IFileOpenDialog) -> UInt32 {
   self.ptr.release()
 }
@@ -624,15 +634,17 @@ pub fn iid_i_modal_window() -> @Win32Runtime.Guid {
 /// COM interface `IModalWindow` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-imodalwindow>
 pub struct IModalWindow {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IModalWindow` (no QueryInterface).
 pub fn IModalWindow::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IModalWindow {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IModalWindow::from_raw(raw : UInt64) -> IModalWindow? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -641,16 +653,19 @@ pub fn IModalWindow::from_raw(raw : UInt64) -> IModalWindow? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IModalWindow::as_com_ptr(self : IModalWindow) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IModalWindow::raw_ptr(self : IModalWindow) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IModalWindow::release(self : IModalWindow) -> UInt32 {
   self.ptr.release()
 }
@@ -697,15 +712,17 @@ pub fn iid_i_shell_item() -> @Win32Runtime.Guid {
 /// COM interface `IShellItem` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitem>
 pub struct IShellItem {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IShellItem` (no QueryInterface).
 pub fn IShellItem::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellItem {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellItem::from_raw(raw : UInt64) -> IShellItem? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -714,16 +731,19 @@ pub fn IShellItem::from_raw(raw : UInt64) -> IShellItem? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellItem::as_com_ptr(self : IShellItem) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellItem::raw_ptr(self : IShellItem) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellItem::release(self : IShellItem) -> UInt32 {
   self.ptr.release()
 }
@@ -794,15 +814,17 @@ pub fn iid_i_shell_link_w() -> @Win32Runtime.Guid {
 /// COM interface `IShellLinkW` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishelllinkw>
 pub struct IShellLinkW {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IShellLinkW` (no QueryInterface).
 pub fn IShellLinkW::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellLinkW {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellLinkW::from_raw(raw : UInt64) -> IShellLinkW? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -811,16 +833,19 @@ pub fn IShellLinkW::from_raw(raw : UInt64) -> IShellLinkW? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellLinkW::as_com_ptr(self : IShellLinkW) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellLinkW::raw_ptr(self : IShellLinkW) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellLinkW::release(self : IShellLinkW) -> UInt32 {
   self.ptr.release()
 }

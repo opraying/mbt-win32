@@ -42,7 +42,7 @@ pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure
 
 // Types and methods
 pub struct IIterable_IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterable_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_IKeyValuePair_String_Object::first(Self) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure
@@ -53,7 +53,7 @@ pub fn IIterable_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Sel
 pub fn IIterable_IKeyValuePair_String_Object::release(Self) -> Unit
 
 pub struct IIterable_IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterable_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_IKeyValuePair_String_String::first(Self) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure
@@ -64,7 +64,7 @@ pub fn IIterable_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Sel
 pub fn IIterable_IKeyValuePair_String_String::release(Self) -> Unit
 
 pub struct IIterable_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterable_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_String::first(Self) -> IIterator_String raise @Win32Runtime.Win32Failure
@@ -75,7 +75,7 @@ pub fn IIterable_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime
 pub fn IIterable_String::release(Self) -> Unit
 
 pub struct IIterator_IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterator_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_IKeyValuePair_String_Object::current(Self) -> IKeyValuePair_String_Object? raise @Win32Runtime.Win32Failure
@@ -89,7 +89,7 @@ pub fn IIterator_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Sel
 pub fn IIterator_IKeyValuePair_String_Object::release(Self) -> Unit
 
 pub struct IIterator_IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterator_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_IKeyValuePair_String_String::current(Self) -> IKeyValuePair_String_String? raise @Win32Runtime.Win32Failure
@@ -103,7 +103,7 @@ pub fn IIterator_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Sel
 pub fn IIterator_IKeyValuePair_String_String::release(Self) -> Unit
 
 pub struct IIterator_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IIterator_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_String::current(Self) -> String raise @Win32Runtime.Win32Failure
@@ -116,7 +116,7 @@ pub fn IIterator_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime
 pub fn IIterator_String::release(Self) -> Unit
 
 pub struct IKeyValuePair_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IKeyValuePair_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
@@ -127,7 +127,7 @@ pub fn IKeyValuePair_String_Object::release(Self) -> Unit
 pub fn IKeyValuePair_String_Object::value(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 
 pub struct IKeyValuePair_String_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IKeyValuePair_String_String::from_com(@Win32Runtime.ComPtr) -> Self
@@ -138,7 +138,7 @@ pub fn IKeyValuePair_String_String::release(Self) -> Unit
 pub fn IKeyValuePair_String_String::value(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub struct IMapChangedEventArgs_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMapChangedEventArgs_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapChangedEventArgs_String::collection_change(Self) -> Int32 raise @Win32Runtime.Win32Failure
@@ -149,7 +149,7 @@ pub fn IMapChangedEventArgs_String::query(@Win32Runtime.ComPtr) -> Self raise @W
 pub fn IMapChangedEventArgs_String::release(Self) -> Unit
 
 pub struct IMapView_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMapView_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapView_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
@@ -163,7 +163,7 @@ pub fn IMapView_String_Object::split(Self) -> (Self?, Self?) raise @Win32Runtime
 pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid
 
 pub struct IMapView_String_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMapView_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapView_String_String::from_com(@Win32Runtime.ComPtr) -> Self
@@ -177,7 +177,7 @@ pub fn IMapView_String_String::split(Self) -> (Self?, Self?) raise @Win32Runtime
 pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid
 
 pub struct IMap_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMap_String_Object::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
@@ -194,7 +194,7 @@ pub fn IMap_String_Object::remove(Self, String) -> Unit raise @Win32Runtime.Win3
 pub fn IMap_String_Object::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub struct IMap_String_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IMap_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMap_String_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
@@ -211,7 +211,7 @@ pub fn IMap_String_String::remove(Self, String) -> Unit raise @Win32Runtime.Win3
 pub fn IMap_String_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub struct IObservableMap_String_Object {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IObservableMap_String_Object::add_map_changed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn IObservableMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
@@ -222,7 +222,7 @@ pub fn IObservableMap_String_Object::release(Self) -> Unit
 pub fn IObservableMap_String_Object::remove_map_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct IPropertySet {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPropertySet::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertySet::from_com(@Win32Runtime.ComPtr) -> Self
@@ -231,7 +231,7 @@ pub fn IPropertySet::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win
 pub fn IPropertySet::release(Self) -> Unit
 
 pub struct IVectorView_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IVectorView_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVectorView_String::from_com(@Win32Runtime.ComPtr) -> Self
@@ -239,12 +239,14 @@ pub fn IVectorView_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Wi
 pub fn IVectorView_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::iid() -> @Win32Runtime.Guid
 pub fn IVectorView_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::release(Self) -> Unit
 pub fn IVectorView_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 
 pub struct IVector_String {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
@@ -257,6 +259,7 @@ pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid
 pub fn IVector_String::iid() -> @Win32Runtime.Guid
 pub fn IVector_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
 pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IVector_String::release(Self) -> Unit
 pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -264,6 +267,7 @@ pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Fail
 pub fn IVector_String::replace_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVector_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 
 // Type aliases
 

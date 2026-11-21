@@ -16,7 +16,7 @@ pub fn iid_i_persist_file() -> @Win32Runtime.Guid
 
 // Types and methods
 pub struct IPersistFile {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IPersistFile::add_ref(Self) -> UInt32
 pub fn IPersistFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr

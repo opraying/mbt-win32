@@ -97,15 +97,17 @@ pub fn iid_i_audio_capture_client() -> @Win32Runtime.Guid {
 /// COM interface `IAudioCaptureClient` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiocaptureclient>
 pub struct IAudioCaptureClient {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IAudioCaptureClient` (no QueryInterface).
 pub fn IAudioCaptureClient::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioCaptureClient {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IAudioCaptureClient::from_raw(raw : UInt64) -> IAudioCaptureClient? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -114,16 +116,19 @@ pub fn IAudioCaptureClient::from_raw(raw : UInt64) -> IAudioCaptureClient? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IAudioCaptureClient::as_com_ptr(self : IAudioCaptureClient) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IAudioCaptureClient::raw_ptr(self : IAudioCaptureClient) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IAudioCaptureClient::release(self : IAudioCaptureClient) -> UInt32 {
   self.ptr.release()
 }
@@ -182,15 +187,17 @@ pub fn iid_i_audio_client() -> @Win32Runtime.Guid {
 /// COM interface `IAudioClient` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient>
 pub struct IAudioClient {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IAudioClient` (no QueryInterface).
 pub fn IAudioClient::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioClient {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IAudioClient::from_raw(raw : UInt64) -> IAudioClient? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -199,16 +206,19 @@ pub fn IAudioClient::from_raw(raw : UInt64) -> IAudioClient? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IAudioClient::as_com_ptr(self : IAudioClient) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IAudioClient::raw_ptr(self : IAudioClient) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IAudioClient::release(self : IAudioClient) -> UInt32 {
   self.ptr.release()
 }
@@ -321,15 +331,17 @@ pub fn iid_i_audio_clock() -> @Win32Runtime.Guid {
 /// COM interface `IAudioClock` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclock>
 pub struct IAudioClock {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IAudioClock` (no QueryInterface).
 pub fn IAudioClock::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioClock {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IAudioClock::from_raw(raw : UInt64) -> IAudioClock? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -338,16 +350,19 @@ pub fn IAudioClock::from_raw(raw : UInt64) -> IAudioClock? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IAudioClock::as_com_ptr(self : IAudioClock) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IAudioClock::raw_ptr(self : IAudioClock) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IAudioClock::release(self : IAudioClock) -> UInt32 {
   self.ptr.release()
 }
@@ -406,15 +421,17 @@ pub fn iid_i_audio_render_client() -> @Win32Runtime.Guid {
 /// COM interface `IAudioRenderClient` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiorenderclient>
 pub struct IAudioRenderClient {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IAudioRenderClient` (no QueryInterface).
 pub fn IAudioRenderClient::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAudioRenderClient {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IAudioRenderClient::from_raw(raw : UInt64) -> IAudioRenderClient? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -423,16 +440,19 @@ pub fn IAudioRenderClient::from_raw(raw : UInt64) -> IAudioRenderClient? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IAudioRenderClient::as_com_ptr(self : IAudioRenderClient) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IAudioRenderClient::raw_ptr(self : IAudioRenderClient) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IAudioRenderClient::release(self : IAudioRenderClient) -> UInt32 {
   self.ptr.release()
 }
@@ -485,15 +505,17 @@ pub fn iid_i_simple_audio_volume() -> @Win32Runtime.Guid {
 /// COM interface `ISimpleAudioVolume` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-isimpleaudiovolume>
 pub struct ISimpleAudioVolume {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `ISimpleAudioVolume` (no QueryInterface).
 pub fn ISimpleAudioVolume::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ISimpleAudioVolume {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ISimpleAudioVolume::from_raw(raw : UInt64) -> ISimpleAudioVolume? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -502,16 +524,19 @@ pub fn ISimpleAudioVolume::from_raw(raw : UInt64) -> ISimpleAudioVolume? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn ISimpleAudioVolume::as_com_ptr(self : ISimpleAudioVolume) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ISimpleAudioVolume::raw_ptr(self : ISimpleAudioVolume) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ISimpleAudioVolume::release(self : ISimpleAudioVolume) -> UInt32 {
   self.ptr.release()
 }

@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "5"
+pub const WINRT_EMIT_SCHEMA : String = "7"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -882,7 +882,7 @@ fn rt_arg_expr(m : RtMap, v : String) -> String {
     "f4" => "@Win32Runtime.f32_arg(\{v})"
     "f8" => "@Win32Runtime.f64_arg(\{v})"
     "com" => "\{v}.raw()"
-    "wrap" => "\{v}.ptr.raw()"
+    "wrap" => "\{v}.as_com().raw()"
     _ => v
   }
 }
@@ -960,7 +960,7 @@ fn RtEmitter::write_stmt(
       "winrt_write_\{m.wrap}(\{buf}, \{o}, \{v})"
     }
     "com" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v}.raw())"
-    "wrap" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v}.ptr.raw())"
+    "wrap" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v}.as_com().raw())"
     _ => "()"
   }
 }
@@ -974,19 +974,18 @@ fn RtEmitter::out_expr(
   buf : String,
   opt : Bool,
 ) -> String {
-  let b = "Bytes::from_array(\{buf})"
   match m.code {
     "b1" => "\{buf}[0] != b'\\x00'"
     "u1" | "i1" => "\{buf}[0]"
-    "i2" => "@Win32Runtime.read_i16_le(\{b}, 0)"
-    "u2" | "c2" => "@Win32Runtime.read_u16_le(\{b}, 0)"
-    "i4" => "@Win32Runtime.read_i32_le(\{b}, 0)"
-    "u4" => "@Win32Runtime.read_u32_le(\{b}, 0)"
-    "i8" => "@Win32Runtime.read_i64_le(\{b}, 0)"
-    "u8" => "@Win32Runtime.read_u64_le(\{b}, 0)"
-    "f4" => "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le(\{b}, 0))"
-    "f8" => "@Win32Runtime.read_u64_le(\{b}, 0).reinterpret_as_double()"
-    "guid" | "struct" => self.read_expr(m, b, "0")
+    "i2" => "@Win32Runtime.read_i16_le_fixed(\{buf}, 0)"
+    "u2" | "c2" => "@Win32Runtime.read_u16_le_fixed(\{buf}, 0)"
+    "i4" => "@Win32Runtime.read_i32_le_fixed(\{buf}, 0)"
+    "u4" => "@Win32Runtime.read_u32_le_fixed(\{buf}, 0)"
+    "i8" => "@Win32Runtime.read_i64_le_fixed(\{buf}, 0)"
+    "u8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0)"
+    "f4" => "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(\{buf}, 0))"
+    "f8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0).reinterpret_as_double()"
+    "guid" | "struct" => self.read_expr(m, "Bytes::from_array(\{buf})", "0")
     "string" => {
       self.use_take_string = true
       self.use_out = true
@@ -1141,7 +1140,7 @@ fn RtEmitter::emit_method(
   m : RtMethod,
   mname : String,
   targs : Array[RtType],
-) -> Unit {
+) -> String? {
   let sig_params : Array[String] = []
   let prelude : Array[String] = []
   let post : Array[String] = []
@@ -1265,9 +1264,7 @@ fn RtEmitter::emit_method(
           let v = "w_v\{i}"
           prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
           prelude.push(self.write_stmt(mp, v, "0", pn))
-          args.push(
-            "@Win32Runtime.struct_arg(Bytes::from_array(\{v}), \{mp.size})",
-          )
+          args.push("@Win32Runtime.struct_arg_fixed(\{v}, \{mp.size})")
         } else {
           args.push(self.pinned_copy(mp, pn, i, prelude))
         }
@@ -1276,7 +1273,7 @@ fn RtEmitter::emit_method(
         args.push(rt_arg_expr(mp, pn))
       }
       "wrap" => {
-        prelude.push("defer @Win32Runtime.keep_alive_com(\{pn}.ptr)")
+        prelude.push("defer @Win32Runtime.keep_alive_com(\{pn}.as_com())")
         args.push(rt_arg_expr(mp, pn))
       }
       _ => {
@@ -1320,7 +1317,7 @@ fn RtEmitter::emit_method(
     self.line(
       "// skipped \{td.name}::\{m.name} (slot \{m.slot}): unsupported \{unsupported}",
     )
-    return
+    return None
   }
   self.nmethods = self.nmethods + 1
   let ret_ty = match outs.length() {
@@ -1378,6 +1375,7 @@ fn RtEmitter::emit_method(
   if outs.length() > 0 {
     self.emit_result_iids(wrapper, mname, outs[outs.length() - 1].ty)
   }
+  Some(ret_ty)
 }
 
 ///|
@@ -1389,17 +1387,17 @@ fn RtEmitter::pinned_copy(
   i : Int,
   prelude : Array[String],
 ) -> String {
-  let b = "w_b\{i}"
   if mp.code == "guid" {
+    let b = "w_b\{i}"
     prelude.push("let \{b} = \{pn}.to_bytes()")
-  } else {
-    let v = "w_v\{i}"
-    prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
-    prelude.push(self.write_stmt(mp, v, "0", pn))
-    prelude.push("let \{b} = Bytes::from_array(\{v})")
+    prelude.push("defer @Win32Runtime.keep_alive(\{b})")
+    return "@Win32Runtime.bytes_ptr(\{b})"
   }
-  prelude.push("defer @Win32Runtime.keep_alive(\{b})")
-  "@Win32Runtime.bytes_ptr(\{b})"
+  let v = "w_v\{i}"
+  prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
+  prelude.push(self.write_stmt(mp, v, "0", pn))
+  prelude.push("defer @Win32Runtime.keep_alive_fixed(\{v})")
+  "@Win32Runtime.fixed_bytes_ptr(\{v})"
 }
 
 ///|
@@ -1422,7 +1420,6 @@ fn RtEmitter::pass_array(
   }
   sig_params.push("\{pn} : Array[\{em.mbt}]")
   let a = "w_a\{i}"
-  let b = "w_b\{i}"
   if em.code == "string" {
     let hs = "w_hs\{i}"
     prelude.push("let \{hs} : Array[@Win32Runtime.HString] = []")
@@ -1438,7 +1435,7 @@ fn RtEmitter::pass_array(
       prelude.push("defer \{pn}.each(w_e => @Win32Runtime.keep_alive_com(w_e))")
     } else if em.code == "wrap" {
       prelude.push(
-        "defer \{pn}.each(w_e => @Win32Runtime.keep_alive_com(w_e.ptr))",
+        "defer \{pn}.each(w_e => @Win32Runtime.keep_alive_com(w_e.as_com()))",
       )
     }
     prelude.push(
@@ -1448,10 +1445,9 @@ fn RtEmitter::pass_array(
     prelude.push("  " + self.write_stmt(em, a, "w_i * \{em.size}", "w_e"))
     prelude.push("}")
   }
-  prelude.push("let \{b} = Bytes::from_array(\{a})")
-  prelude.push("defer @Win32Runtime.keep_alive(\{b})")
+  prelude.push("defer @Win32Runtime.keep_alive_fixed(\{a})")
   args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
-  args.push("@Win32Runtime.bytes_ptr(\{b})")
+  args.push("@Win32Runtime.fixed_bytes_ptr(\{a})")
 }
 
 ///|
@@ -1511,7 +1507,7 @@ fn RtEmitter::emit_wrapper(
   self.line("/// \{doc}: an owned interface pointer.")
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("pub struct \{wrapper} {")
-  self.line("  ptr : @Win32Runtime.ComPtr")
+  self.line("  priv ptr : @Win32Runtime.ComPtr")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -1567,6 +1563,7 @@ fn RtEmitter::emit_wrapper(
   self.line("  ignore(self.ptr.release())")
   self.line("}")
   let taken : Map[String, Bool] = Map([])
+  let emitted : Map[String, String] = Map([])
   for r in rt_reserved_methods() {
     taken.set(r, true)
   }
@@ -1580,8 +1577,55 @@ fn RtEmitter::emit_wrapper(
       mname = base + "_\{m.slot}"
     }
     taken.set(mname, true)
-    self.emit_method(td, wrapper, m, mname, targs)
+    if self.emit_method(td, wrapper, m, mname, targs) is Some(ret) {
+      emitted.set(mname, ret)
+    }
   }
+  self.emit_vector_iter(td, wrapper, emitted, taken)
+}
+
+///|
+/// `IVector<T>` / `IVectorView<T>` instances: `to_array()` + `iter()` over
+/// `Size()` / `GetAt(i)`, so callers can write `for x in v.iter() { ... }`.
+fn RtEmitter::emit_vector_iter(
+  self : RtEmitter,
+  td : RtTypeDef,
+  wrapper : String,
+  emitted : Map[String, String],
+  taken : Map[String, Bool],
+) -> Unit {
+  guard td.name == "IVector`1" || td.name == "IVectorView`1" else { return }
+  guard emitted.get("size") is Some("UInt") &&
+    emitted.get("get_at") is Some(elem) &&
+    !taken.contains("to_array") &&
+    !taken.contains("iter") else {
+    return
+  }
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Snapshot every element (`Size()` then `GetAt(0..Size)`) into an `Array`.",
+  )
+  self.line(
+    "pub fn \{wrapper}::to_array(self : \{wrapper}) -> Array[\{elem}] raise @Win32Runtime.Win32Failure {",
+  )
+  self.line("  let w_n = self.size().reinterpret_as_int()")
+  self.line("  let w_items : Array[\{elem}] = Array(capacity=w_n)")
+  self.line("  for w_i in 0..<w_n {")
+  self.line("    w_items.push(self.get_at(w_i.reinterpret_as_uint()))")
+  self.line("  }")
+  self.line("  w_items")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Iterate over a snapshot of the elements (`for x in v.iter() { ... }`).",
+  )
+  self.line(
+    "pub fn \{wrapper}::iter(self : \{wrapper}) -> Iter[\{elem}] raise @Win32Runtime.Win32Failure {",
+  )
+  self.line("  self.to_array().iter()")
+  self.line("}")
 }
 
 ///|
@@ -1646,7 +1690,10 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
     "/// `\{s.full}` (WinRT struct; \{s.size} bytes, align \{s.align}).",
   )
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{s.full.to_lower()}>")
-  self.line("#derive(Eq)")
+  // Debug for assert_eq / debug(); Hash only when every field is hashable
+  // (core has no `Hash for Float`).
+  let hashable = s.fields.iter().all(f => f.1.code != "f4" && f.1.code != "struct")
+  self.line(if hashable { "#derive(Eq, Hash, Debug)" } else { "#derive(Eq, Debug)" })
   self.line("pub(all) struct \{s.mbt} {")
   for f in s.fields {
     self.line("  \{f.0} : \{f.1.mbt}")
@@ -1655,6 +1702,14 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
   self.line("")
   self.line("///|")
   self.line("pub extend \{s.mbt} with Eq::{equal, not_equal}")
+  if hashable {
+    self.line("")
+    self.line("///|")
+    self.line("pub extend \{s.mbt} with Hash::{hash_combine, hash}")
+  }
+  self.line("")
+  self.line("///|")
+  self.line("pub extend \{s.mbt} with @debug.Debug::{to_repr}")
   if s.used_read {
     self.line("")
     self.line("///|")
@@ -1928,7 +1983,7 @@ pub fn emit_winrt_mbt(
   }
   if body.use_out {
     head.write_string(
-      "\n///|\nfn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {\n  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)\n}\n",
+      "\n///|\nfn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {\n  @Win32Runtime.read_u64_le_fixed(buf, 0)\n}\n",
     )
   }
   if body.use_adopt {
@@ -1963,12 +2018,12 @@ pub fn emit_winrt_mbt(
   }
   if body.use_recv {
     head.write_string(
-      "\n///|\n/// Take a receive-array (`UInt32* length, T** data`): decode every element\n/// (adopting HSTRINGs / interface pointers), then `CoTaskMemFree` the buffer.\nfn[T] winrt_recv_array(\n  n_buf : FixedArray[Byte],\n  p_buf : FixedArray[Byte],\n  size : Int,\n  elem : (Bytes, Int) -> T,\n) -> Array[T] {\n  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n * size)\n  winrt_co_task_mem_free(p)\n  Array::makei(n, i => elem(raw, i * size))\n}\n",
+      "\n///|\n/// Take a receive-array (`UInt32* length, T** data`): decode every element\n/// (adopting HSTRINGs / interface pointers), then `CoTaskMemFree` the buffer.\nfn[T] winrt_recv_array(\n  n_buf : FixedArray[Byte],\n  p_buf : FixedArray[Byte],\n  size : Int,\n  elem : (Bytes, Int) -> T,\n) -> Array[T] {\n  let n = @Win32Runtime.read_u32_le_fixed(n_buf, 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n * size)\n  winrt_co_task_mem_free(p)\n  Array::makei(n, i => elem(raw, i * size))\n}\n",
     )
   }
   if body.use_recv_bytes {
     head.write_string(
-      "\n///|\n/// Take a UInt8 receive-array as `Bytes` (buffer `CoTaskMemFree`d).\nfn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes {\n  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n)\n  winrt_co_task_mem_free(p)\n  raw\n}\n",
+      "\n///|\n/// Take a UInt8 receive-array as `Bytes` (buffer `CoTaskMemFree`d).\nfn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes {\n  let n = @Win32Runtime.read_u32_le_fixed(n_buf, 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n)\n  winrt_co_task_mem_free(p)\n  raw\n}\n",
     )
   }
   head.to_string() + body.out.to_string()

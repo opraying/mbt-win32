@@ -259,15 +259,17 @@ pub fn iid_iwic_bitmap() -> @Win32Runtime.Guid {
 /// COM interface `IWICBitmap` (inherits `IWICBitmapSource`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmap>
 pub struct IWICBitmap {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICBitmap` (no QueryInterface).
 pub fn IWICBitmap::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICBitmap {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICBitmap::from_raw(raw : UInt64) -> IWICBitmap? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -276,16 +278,19 @@ pub fn IWICBitmap::from_raw(raw : UInt64) -> IWICBitmap? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICBitmap::as_com_ptr(self : IWICBitmap) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICBitmap::raw_ptr(self : IWICBitmap) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICBitmap::release(self : IWICBitmap) -> UInt32 {
   self.ptr.release()
 }
@@ -374,15 +379,17 @@ pub fn iid_iwic_bitmap_encoder() -> @Win32Runtime.Guid {
 /// COM interface `IWICBitmapEncoder` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapencoder>
 pub struct IWICBitmapEncoder {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICBitmapEncoder` (no QueryInterface).
 pub fn IWICBitmapEncoder::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICBitmapEncoder {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICBitmapEncoder::from_raw(raw : UInt64) -> IWICBitmapEncoder? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -391,16 +398,19 @@ pub fn IWICBitmapEncoder::from_raw(raw : UInt64) -> IWICBitmapEncoder? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICBitmapEncoder::as_com_ptr(self : IWICBitmapEncoder) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICBitmapEncoder::raw_ptr(self : IWICBitmapEncoder) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICBitmapEncoder::release(self : IWICBitmapEncoder) -> UInt32 {
   self.ptr.release()
 }
@@ -501,15 +511,17 @@ pub fn iid_iwic_bitmap_frame_encode() -> @Win32Runtime.Guid {
 /// COM interface `IWICBitmapFrameEncode` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapframeencode>
 pub struct IWICBitmapFrameEncode {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICBitmapFrameEncode` (no QueryInterface).
 pub fn IWICBitmapFrameEncode::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICBitmapFrameEncode {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICBitmapFrameEncode::from_raw(raw : UInt64) -> IWICBitmapFrameEncode? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -518,16 +530,19 @@ pub fn IWICBitmapFrameEncode::from_raw(raw : UInt64) -> IWICBitmapFrameEncode? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICBitmapFrameEncode::as_com_ptr(self : IWICBitmapFrameEncode) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICBitmapFrameEncode::raw_ptr(self : IWICBitmapFrameEncode) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICBitmapFrameEncode::release(self : IWICBitmapFrameEncode) -> UInt32 {
   self.ptr.release()
 }
@@ -634,15 +649,17 @@ pub fn iid_iwic_bitmap_lock() -> @Win32Runtime.Guid {
 /// COM interface `IWICBitmapLock` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmaplock>
 pub struct IWICBitmapLock {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICBitmapLock` (no QueryInterface).
 pub fn IWICBitmapLock::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICBitmapLock {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICBitmapLock::from_raw(raw : UInt64) -> IWICBitmapLock? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -651,16 +668,19 @@ pub fn IWICBitmapLock::from_raw(raw : UInt64) -> IWICBitmapLock? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICBitmapLock::as_com_ptr(self : IWICBitmapLock) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICBitmapLock::raw_ptr(self : IWICBitmapLock) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICBitmapLock::release(self : IWICBitmapLock) -> UInt32 {
   self.ptr.release()
 }
@@ -725,15 +745,17 @@ pub fn iid_iwic_bitmap_source() -> @Win32Runtime.Guid {
 /// COM interface `IWICBitmapSource` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapsource>
 pub struct IWICBitmapSource {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICBitmapSource` (no QueryInterface).
 pub fn IWICBitmapSource::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICBitmapSource {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICBitmapSource::from_raw(raw : UInt64) -> IWICBitmapSource? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -742,16 +764,19 @@ pub fn IWICBitmapSource::from_raw(raw : UInt64) -> IWICBitmapSource? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICBitmapSource::as_com_ptr(self : IWICBitmapSource) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICBitmapSource::raw_ptr(self : IWICBitmapSource) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICBitmapSource::release(self : IWICBitmapSource) -> UInt32 {
   self.ptr.release()
 }
@@ -822,15 +847,17 @@ pub fn iid_iwic_imaging_factory() -> @Win32Runtime.Guid {
 /// COM interface `IWICImagingFactory` (inherits `IUnknown`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicimagingfactory>
 pub struct IWICImagingFactory {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICImagingFactory` (no QueryInterface).
 pub fn IWICImagingFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICImagingFactory {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICImagingFactory::from_raw(raw : UInt64) -> IWICImagingFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -839,16 +866,19 @@ pub fn IWICImagingFactory::from_raw(raw : UInt64) -> IWICImagingFactory? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICImagingFactory::as_com_ptr(self : IWICImagingFactory) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICImagingFactory::raw_ptr(self : IWICImagingFactory) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICImagingFactory::release(self : IWICImagingFactory) -> UInt32 {
   self.ptr.release()
 }
@@ -1039,15 +1069,17 @@ pub fn iid_iwic_stream() -> @Win32Runtime.Guid {
 /// COM interface `IWICStream` (inherits `IStream`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicstream>
 pub struct IWICStream {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IWICStream` (no QueryInterface).
 pub fn IWICStream::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWICStream {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWICStream::from_raw(raw : UInt64) -> IWICStream? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -1056,16 +1088,19 @@ pub fn IWICStream::from_raw(raw : UInt64) -> IWICStream? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IWICStream::as_com_ptr(self : IWICStream) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWICStream::raw_ptr(self : IWICStream) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWICStream::release(self : IWICStream) -> UInt32 {
   self.ptr.release()
 }

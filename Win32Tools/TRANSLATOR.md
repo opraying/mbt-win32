@@ -28,11 +28,11 @@ Typed helpers (`Result`, handles, strings) live outside the emitter for now; do 
 - COM interface auto-projection via optional `[interfaces]` in `translation-config.toml` (`names = ["IUnknown", "IDXGIObject", "IDXGIFactory", ...]` or `IFoo = true`; omitted = 100% backwards-compatible with no `@Win32Runtime` reference):
   - Extracts `[Guid(...)]` `CustomAttribute` → `pub fn iid_<snake>() -> @Win32Runtime.Guid`
   - Walks `InterfaceImpl` inheritance chain to compute exact 0-based vtable slot indices (`0=QueryInterface`, `1=AddRef`, `2=Release`, `3+=derived`)
-  - Emits thin `pub struct <InterfaceName> { ptr : @Win32Runtime.ComPtr }` with `from_com_ptr`, `from_raw`, `as_com_ptr`, `raw_ptr`, `release`, and vtable dispatch methods via `self.ptr.call0..call12(slot, ...)` for integer-only methods with 32-bit (or ignored) returns, and via the float-capable `self.ptr.callf_i64/f32/f64(slot, a0..a5, fp_mask)` (≤ 6 args) / `callf12_i64/f32/f64(slot, a0..a11, fp_mask)` (7..12 args) for methods with `r4`/`r8` params or `r4`/`r8`/64-bit/pointer returns; by-value struct params/returns are projected as `Bytes` (see "By-value structs"); methods with > 12 args or by-value structs of unknown size are skipped with a comment
+  - Emits thin `pub struct <InterfaceName> { priv ptr : @Win32Runtime.ComPtr }` (the pointer is reached only through `as_com_ptr` / `raw_ptr`) with documented `from_com_ptr`, `from_raw`, `as_com_ptr`, `raw_ptr`, `release`, and vtable dispatch methods via `self.ptr.call0..call12(slot, ...)` for integer-only methods with 32-bit (or ignored) returns, and via the float-capable `self.ptr.callf_i64/f32/f64(slot, a0..a5, fp_mask)` (≤ 6 args) / `callf12_i64/f32/f64(slot, a0..a11, fp_mask)` (7..12 args) for methods with `r4`/`r8` params or `r4`/`r8`/64-bit/pointer returns; by-value struct params/returns are projected as `Bytes` (see "By-value structs"); methods with > 12 args or by-value structs of unknown size are skipped with a comment
 - `[rename]` in `translation-config.toml` (`EnumWindows = "enum_windows_sys"`): Win32 API name → emitted Sys extern name, so a hand-written Typed wrapper can own the natural snake_case name without a private raw extern (Winuser `enum_windows` / `enum_child_windows` wrap `enum_windows_sys` / `enum_child_windows_sys`)
 - `[nogil]` in `translation-config.toml` (`WaitForSingleObject = true`): blocking APIs bind a generated GIL-releasing trampoline instead of the DLL export (see "GIL-releasing externs" below)
 - `SIZEOF_*` / `OFF_*` cover structs referenced by flat **and** COM signatures (by value or under a pointer), plus opt-in `[struct_layouts]` names and a bounded `[struct_closure] depth` through struct fields (see "Nested struct layouts" below)
-- emit-stamp (`EMIT_SCHEMA=13`) + WIR5 cache (`IR_CACHE_SCHEMA=wir6`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`)
+- emit-stamp (`EMIT_SCHEMA=15`) + WIR5 cache (`IR_CACHE_SCHEMA=wir6`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`)
 - `--with-deps` via `[required-crates]`
 
 ## Cannot (leave skipped)
@@ -254,9 +254,10 @@ is untouched.
 runtime class's default / `[Activatable(factory)]` / `[Static]` interfaces +
 same-namespace enums referenced by emitted methods.
 
-**Emit per interface** (non-generic, `[Guid]`): `pub struct IFoo { ptr : ComPtr }`,
+**Emit per interface** (non-generic, `[Guid]`): `pub struct IFoo { priv ptr : ComPtr }`,
 `IFoo::iid()`, `from_com` (adopt), `query` (QI, new ref), `as_com`, `release`,
-and one method per vtable slot. Slot = 6 + declaration index (WinRT interfaces
+and one method per vtable slot. Other packages reach the pointer only through
+`as_com()` (wrapper arguments are passed as `arg.as_com().raw()`). Slot = 6 + declaration index (WinRT interfaces
 never inherit vtables; slots 0–5 are IUnknown + IInspectable). Names:
 `[SpecialName] get_X` → `x`, `put_X` → `set_x`, `add_X`/`remove_X` → `add_x`/`remove_x`,
 `[Overload("N")]` → snake(N); collisions with the helpers get `_`.
@@ -269,7 +270,7 @@ never inherit vtables; slots 0–5 are IUnknown + IInspectable). Names:
 | enum | `Int` (`UInt` for flags); `pub const ENUM_VALUE` | integer |
 | 1-field primitive struct (DateTime, TimeSpan, EventRegistrationToken) | that primitive | same register class |
 | `Guid` | `@Win32Runtime.Guid` | in: pointer to a pinned 16-byte copy (x64: > 8 bytes); out / retval: 16-byte buffer |
-| multi-field plain-data struct (Point, Size, Rect, …) | generated `pub(all) struct` (natural x64 layout, `Eq`) | in: size 1/2/4/8 → raw bits in an integer register (`struct_arg`, even for float fields), else pointer to a pinned copy; out: size-byte buffer |
+| multi-field plain-data struct (Point, Size, Rect, …) | generated `pub(all) struct` (natural x64 layout, `Eq` + `Debug`, `Hash` when no `Float`/nested-struct field; the package's `moon.pkg` must import `moonbitlang/core/debug`) | in: size 1/2/4/8 → raw bits in an integer register (`struct_arg_fixed`, even for float fields), else pointer to a pinned `FixedArray` copy; out: size-byte buffer |
 | `[in] ref T` (plain data) | `T` | pointer to a pinned copy |
 | pass-array `T[]` | `Array[T]` (`Bytes` for UInt8) | `UInt32 length, T*` (packed copy; HSTRING elements created + deleted) |
 | fill-array `[out] T[]` | `Array[T]` (`Array[T?]` for interfaces), overwritten in place; its length is the capacity | `UInt32 capacity, T*` |
@@ -277,6 +278,12 @@ never inherit vtables; slots 0–5 are IUnknown + IInspectable). Names:
 | interface / runtime class in package | wrapper (`IFoo` / class default interface) | `ptr.raw()`; out: adopt |
 | configured generic instance (`[winrt] generics`) | its wrapper (`IVector_String`, …) | same |
 | other interface / Object / delegate / generic instance | `@Win32Runtime.ComPtr` | |
+
+Scalar out params / retvals are decoded straight from the `FixedArray[Byte]`
+out buffer (`read_*_le_fixed`, no per-call `Bytes::from_array`); pinned `[in]`
+copies and pass-arrays are `FixedArray`s kept alive with `keep_alive_fixed`.
+`IVector<T>` / `IVectorView<T>` instances also get `to_array()` and `iter()`
+(snapshot over `Size()` + `GetAt(i)`).
 
 Out params + return value → result (tuple when several). **Null interfaces
 (rule):** interface-typed `[out]` params (e.g. `TryParse(…, out JsonObject)`)

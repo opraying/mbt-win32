@@ -27,15 +27,17 @@ pub fn iid_i_persist_file() -> @Win32Runtime.Guid {
 /// COM interface `IPersistFile` (inherits `IPersist`).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersistfile>
 pub struct IPersistFile {
-  ptr : @Win32Runtime.ComPtr
+  priv ptr : @Win32Runtime.ComPtr
 }
 
 ///|
+/// Adopt an owned `ComPtr` that already is a `IPersistFile` (no QueryInterface).
 pub fn IPersistFile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPersistFile {
   { ptr, }
 }
 
 ///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IPersistFile::from_raw(raw : UInt64) -> IPersistFile? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
     Some(ptr) => Some({ ptr, })
@@ -44,16 +46,19 @@ pub fn IPersistFile::from_raw(raw : UInt64) -> IPersistFile? {
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn IPersistFile::as_com_ptr(self : IPersistFile) -> @Win32Runtime.ComPtr {
   self.ptr
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IPersistFile::raw_ptr(self : IPersistFile) -> UInt64 {
   self.ptr.raw()
 }
 
 ///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IPersistFile::release(self : IPersistFile) -> UInt32 {
   self.ptr.release()
 }

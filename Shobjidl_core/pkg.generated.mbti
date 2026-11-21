@@ -135,7 +135,7 @@ pub fn shell_link_new() -> IShellLinkW raise @Win32Runtime.Win32Failure
 
 // Types and methods
 pub struct IFileDialog {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IFileDialog::add_place(Self, UInt64, Int32) -> Int32
 pub fn IFileDialog::add_ref(Self) -> UInt32
@@ -170,7 +170,7 @@ pub fn IFileDialog::show(Self, UInt64) -> Int32
 pub fn IFileDialog::unadvise(Self, UInt32) -> Int32
 
 pub struct IFileOpenDialog {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IFileOpenDialog::add_place(Self, UInt64, Int32) -> Int32
 pub fn IFileOpenDialog::add_ref(Self) -> UInt32
@@ -215,7 +215,7 @@ pub fn IFileOpenDialog::show(Self, UInt64) -> Int32
 pub fn IFileOpenDialog::unadvise(Self, UInt32) -> Int32
 
 pub struct IModalWindow {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IModalWindow::add_ref(Self) -> UInt32
 pub fn IModalWindow::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -227,7 +227,7 @@ pub fn IModalWindow::release(Self) -> UInt32
 pub fn IModalWindow::show(Self, UInt64) -> Int32
 
 pub struct IShellItem {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IShellItem::add_ref(Self) -> UInt32
 pub fn IShellItem::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -244,7 +244,7 @@ pub fn IShellItem::raw_ptr(Self) -> UInt64
 pub fn IShellItem::release(Self) -> UInt32
 
 pub struct IShellLinkW {
-  ptr : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn IShellLinkW::add_ref(Self) -> UInt32
 pub fn IShellLinkW::arguments(Self) -> String raise @Win32Runtime.Win32Failure
