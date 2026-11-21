@@ -436,14 +436,15 @@ pub fn IJsonArrayStatics::parse(self : IJsonArrayStatics, input : String) -> IJs
 
 ///|
 /// `IJsonArrayStatics::TryParse` (vtable slot 7).
-pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) -> (IJsonArray?, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) -> IJsonArray? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonArray::from_com(p)), w_out1[0] != b'\x00')
+  let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonArray::from_com(p))
+  if w_out1[0] != b'\x00' { w_r0 } else { None }
 }
 
 // ---------------------------------------------------------------------------
@@ -501,14 +502,15 @@ pub fn IJsonValueStatics::parse(self : IJsonValueStatics, input : String) -> IJs
 
 ///|
 /// `IJsonValueStatics::TryParse` (vtable slot 7).
-pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) -> (IJsonValue?, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) -> IJsonValue? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonValue::from_com(p)), w_out1[0] != b'\x00')
+  let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonValue::from_com(p))
+  if w_out1[0] != b'\x00' { w_r0 } else { None }
 }
 
 ///|
@@ -595,14 +597,15 @@ pub fn IJsonObjectStatics::parse(self : IJsonObjectStatics, input : String) -> I
 
 ///|
 /// `IJsonObjectStatics::TryParse` (vtable slot 7).
-pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) -> (IJsonObject?, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) -> IJsonObject? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonObject::from_com(p)), w_out1[0] != b'\x00')
+  let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonObject::from_com(p))
+  if w_out1[0] != b'\x00' { w_r0 } else { None }
 }
 
 // ---------------------------------------------------------------------------
@@ -737,13 +740,14 @@ pub fn IVector_IJsonValue::get_view_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
-pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValue) -> (UInt, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValue) -> UInt? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
+  let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
+  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
 }
 
 ///|

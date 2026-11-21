@@ -351,14 +351,15 @@ pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
-pub fn IVector_String::index_of(self : IVector_String, value : String) -> (UInt, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
+  let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
+  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
 }
 
 ///|
@@ -518,14 +519,15 @@ pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32R
 
 ///|
 /// `IVectorView`1::IndexOf` (vtable slot 8).
-pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -> (UInt, Bool) raise @Win32Runtime.Win32Failure {
+pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
-  (@Win32Runtime.read_u32_le_fixed(w_out0, 0), w_out1[0] != b'\x00')
+  let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
+  if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
 }
 
 ///|

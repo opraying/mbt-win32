@@ -99,8 +99,10 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
       "self.ptr.call1(7, w_h0.raw_ptr())",
       // Double in-param uses the float-aware trampoline with bit 0 set.
        "self.ptr.callf_i64(8, @Win32Runtime.f64_arg(factor), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()",
-      // Out param + return value -> tuple; interface outs adopt into the wrapper.
-       "pub fn IFoo::try_get(self : IFoo, key : Int) -> (IFoo?, Bool) raise", "winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
+      // Try pattern (out param + Boolean retval) -> Option; interface outs
+      // adopt into the wrapper before the flag is checked (no leak on false).
+       "pub fn IFoo::try_get(self : IFoo, key : Int) -> IFoo? raise", "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
+      "if w_out1[0] != b'\\x00' { w_r0 } else { None }",
       // Generic instance: raw ComPtr + parameterized IID helpers.
        "pub fn IFoo::load_async(self : IFoo) -> @Win32Runtime.ComPtr raise", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"9fc2b0bb-e446-44e2-aa61-9cab8f636af2\"), [\"string\"])",
       "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",

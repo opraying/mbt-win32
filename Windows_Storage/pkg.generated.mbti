@@ -271,7 +271,7 @@ pub fn IVector_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Wi
 pub fn IVector_String::get_view(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid
 pub fn IVector_String::iid() -> @Win32Runtime.Guid
-pub fn IVector_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IVector_String::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure

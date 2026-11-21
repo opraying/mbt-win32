@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "7"
+pub const WINRT_EMIT_SCHEMA : String = "8"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1320,9 +1320,21 @@ fn RtEmitter::emit_method(
     return None
   }
   self.nmethods = self.nmethods + 1
+  // WinRT "Try" convention: `TryX(..., out T) -> Boolean` / `IndexOf(v, out
+  // UInt32) -> Boolean` project to `T?` (None when the flag is false).
+  let try_opt = outs.length() == 2 &&
+    outs[1].mbt == "Bool" &&
+    !outs[0].mbt.has_prefix("Array[") &&
+    (m.name.has_prefix("Try") || m.name == "IndexOf")
   let ret_ty = match outs.length() {
     0 => "Unit"
     1 => outs[0].mbt
+    _ if try_opt =>
+      if outs[0].mbt.has_suffix("?") {
+        outs[0].mbt
+      } else {
+        outs[0].mbt + "?"
+      }
     _ => "(" + outs.map(o => o.mbt).join(", ") + ")"
   }
   let kind = if propget {
@@ -1369,10 +1381,19 @@ fn RtEmitter::emit_method(
   match outs.length() {
     0 => ()
     1 => self.line("  " + outs[0].expr)
+    _ if try_opt => {
+      // Decode (and adopt) the out value first so a non-null pointer returned
+      // alongside `false` is still released.
+      self.line("  let w_r0 = \{outs[0].expr}")
+      let some = if outs[0].mbt.has_suffix("?") { "w_r0" } else { "Some(w_r0)" }
+      self.line("  if \{outs[1].expr} { \{some} } else { None }")
+    }
     _ => self.line("  (" + outs.map(o => o.expr).join(", ") + ")")
   }
   self.line("}")
-  if outs.length() > 0 {
+  if try_opt {
+    self.emit_result_iids(wrapper, mname, outs[0].ty)
+  } else if outs.length() > 0 {
     self.emit_result_iids(wrapper, mname, outs[outs.length() - 1].ty)
   }
   Some(ret_ty)

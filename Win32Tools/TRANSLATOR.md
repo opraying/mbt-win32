@@ -285,7 +285,10 @@ copies and pass-arrays are `FixedArray`s kept alive with `keep_alive_fixed`.
 `IVector<T>` / `IVectorView<T>` instances also get `to_array()` and `iter()`
 (snapshot over `Size()` + `GetAt(i)`).
 
-Out params + return value → result (tuple when several). **Null interfaces
+Out params + return value → result (tuple when several), except the WinRT
+"Try" convention: `TryX(…, out T) -> Boolean` and `IndexOf(v, out UInt32) -> Boolean`
+return `T?` (`None` when the flag is false; an interface out is adopted first, so
+nothing leaks). **Null interfaces
 (rule):** interface-typed `[out]` params (e.g. `TryParse(…, out JsonObject)`)
 and `[propget]` results (`get_X` properties: `Completed`, `FileTypeFilter`,
 `QueryParsed`, …) are `T?` (null → `None`); every other interface result

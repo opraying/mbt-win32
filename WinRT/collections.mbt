@@ -239,15 +239,6 @@ fn remove_bounds(
 }
 
 ///|
-fn index_of_result(r : (UInt, Bool)) -> UInt32? {
-  if r.1 {
-    Some(r.0)
-  } else {
-    None
-  }
-}
-
-///|
 /// `GetMany`-shaped bulk read into a buffer of `count` slots, truncated
 /// to the `actual` element count returned.
 fn get_many_with(
@@ -488,7 +479,7 @@ pub fn StringVectorView::index_of(
   self : StringVectorView,
   value : String,
 ) -> UInt32? raise @Win32Runtime.Win32Failure {
-  index_of_result(self.gen().index_of(value))
+  self.gen().index_of(value)
 }
 
 ///|
@@ -584,7 +575,7 @@ pub fn StringVector::index_of(
   self : StringVector,
   value : String,
 ) -> UInt32? raise @Win32Runtime.Win32Failure {
-  index_of_result(self.gen().index_of(value))
+  self.gen().index_of(value)
 }
 
 ///|

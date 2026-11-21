@@ -410,8 +410,8 @@ fn ivector_string_check() -> String raise @Win32Runtime.Win32Failure {
   filter.insert_at(0, ".log")
   let size = filter.size()
   let at1 = filter.get_at(1)
-  let (idx, found) = filter.index_of(".md")
-  let (_, missing) = filter.index_of(".exe")
+  let idx = filter.index_of(".md")
+  let missing = filter.index_of(".exe")
   let items = ["", "", "", "", ""]
   let got = filter.get_many(0, items)
   filter.replace_all([".a", ".b"])
@@ -422,9 +422,8 @@ fn ivector_string_check() -> String raise @Win32Runtime.Win32Failure {
   let size3 = filter.size()
   if size != 3U ||
     at1 != ".txt" ||
-    !found ||
-    idx != 2U ||
-    missing ||
+    idx != Some(2U) ||
+    missing is Some(_) ||
     got != 3U ||
     items != [".log", ".txt", ".md", "", ""] ||
     size2 != 2U ||
