@@ -2,9 +2,9 @@
 package "opraying/win32/Win32Tools"
 
 // Values
-pub const EMIT_SCHEMA : String = "15"
+pub const EMIT_SCHEMA : String = "21"
 
-pub const IR_CACHE_SCHEMA : String = "wir7"
+pub const IR_CACHE_SCHEMA : String = "wir8"
 
 pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
 
@@ -26,7 +26,7 @@ pub fn elapsed_us(Int64) -> Int32
 
 pub fn emit_link_json(UnitIr, String, Array[String]) -> String
 
-pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool) -> String
+pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool, typed? : Map[String, String]) -> String
 
 pub fn emit_nogil_c(UnitIr, String, Array[String], renames? : Map[String, String], raw? : RawPtrConfig) -> String
 
@@ -44,6 +44,8 @@ pub fn emit_stamp_store(String, String, Array[String], String) -> Unit
 
 pub fn emit_stamp_try_skip(String, String, String, String, Array[String], String) -> Bool
 
+pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, Int32], raw? : RawPtrConfig, doc_url? : String, narrow_strings? : Bool) -> Result[String, String]
+
 pub fn emit_winrt_link_json(String) -> String
 
 pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String]) -> String
@@ -55,6 +57,8 @@ pub fn fmt_ms(Int32) -> String
 pub fn gen_timing_enabled() -> Bool
 
 pub fn generated_mbt_path(String, TranslationConfig) -> String
+
+pub fn has_wide_twin(UnitIr, String) -> Bool
 
 pub fn infer_required_crates(String, Map[String, TranslationConfig], String) -> Array[String]
 
@@ -71,6 +75,10 @@ pub fn ir_cache_stats() -> (Int32, Int32)
 pub fn ir_cache_store(String, UnitIr) -> Unit
 
 pub fn ir_cache_try_load(String) -> UnitIr?
+
+pub fn is_ansi_api(String) -> Bool
+
+pub fn is_wide_api(String) -> Bool
 
 pub fn list_translation_configs() -> Array[String]
 
@@ -129,6 +137,14 @@ pub fn ty_simple(String) -> TypeIr
 pub fn ty_valuetype(String) -> TypeIr
 
 pub fn ty_void() -> TypeIr
+
+pub fn typed_default_name(String) -> String
+
+pub fn typed_name(UnitIr, String, String) -> String
+
+pub fn typed_problems(UnitIr, Map[String, String], Map[String, String], raw? : RawPtrConfig) -> Array[String]
+
+pub fn typed_renames(UnitIr, Map[String, String], Map[String, String]) -> Map[String, String]
 
 pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
 
@@ -308,6 +324,7 @@ pub struct TranslationConfig {
   raw_ptr_types : Array[String]
   struct_layouts : Array[String]
   mut struct_closure_depth : Int32
+  typed : Map[String, String]
 }
 
 pub struct TypeIr {
@@ -325,10 +342,12 @@ pub struct UnitIr {
   struct_offsets : Array[FieldOffsetIr]
   interfaces : Array[InterfaceIr]
   doc_urls : Map[String, String]
+  last_error : Map[String, Bool]
 }
 pub fn UnitIr::from_hir_bytes(Bytes) -> Result[Self, String]
 pub fn UnitIr::from_json_text(String, Map[String, Int32]) -> Result[Self, String]
 pub fn UnitIr::from_winmd_json_fast(String, Map[String, Int32]) -> Result[Self, String]
+pub fn UnitIr::sets_last_error(Self, String) -> Bool
 pub fn UnitIr::to_hir_bytes(Self) -> Bytes
 
 // Type aliases

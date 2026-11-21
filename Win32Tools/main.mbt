@@ -112,6 +112,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     struct_offsets: [],
     interfaces: [],
     doc_urls: Map([]),
+    last_error: Map([]),
   }
   let mut got = false
   if win32_file_exists(winmd_path) != 0 &&
@@ -337,9 +338,14 @@ fn generate_pkg(pkg : String) -> Unit {
   }
   mkdir_p(gen_dir)
   let t_emit = now_us()
+  let typed_errs = typed_problems(ir, cfg.typed, cfg.renames, raw~)
+  if typed_errs.length() > 0 {
+    die("\{pkg}/translation-config.toml: [typed] \{join_csv(typed_errs)}")
+  }
   write_out(mbt_out, emit_mbt(
       ir,
       pkg,
+      typed=cfg.typed,
       explicit_sizes=cfg.struct_sizes,
       renames=cfg.renames,
       nogil=cfg.nogil,

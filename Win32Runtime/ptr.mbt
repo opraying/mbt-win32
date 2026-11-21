@@ -61,3 +61,19 @@ pub fn cstr_ptr(b : Bytes) -> UInt64 {
 pub fn wide_cstr_ptr(b : Bytes) -> UInt64 {
   win32_bytes_ptr(b)
 }
+///|
+/// `wide_cstr_ptr` for an optional UTF-16 C string: `None` -> `NULL` (`0`).
+pub fn wide_cstr_ptr_opt(b : Bytes?) -> UInt64 {
+  match b {
+    Some(x) => wide_cstr_ptr(x)
+    None => 0UL
+  }
+}
+///|
+/// `cstr_ptr` for an optional narrow C string: `None` -> `NULL` (`0`).
+pub fn cstr_ptr_opt(b : Bytes?) -> UInt64 {
+  match b {
+    Some(x) => cstr_ptr(x)
+    None => 0UL
+  }
+}

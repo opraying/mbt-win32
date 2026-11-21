@@ -296,3 +296,10 @@ pub fn monotonic_now_ns() -> Int64 {
 pub fn write_i64_le(buf : FixedArray[Byte], off : Int, v : Int64) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }
+///|
+/// `keep_alive` for an optional buffer (no-op for `None`).
+pub fn keep_alive_opt(b : Bytes?) -> Unit {
+  if b is Some(x) {
+    keep_alive(x)
+  }
+}

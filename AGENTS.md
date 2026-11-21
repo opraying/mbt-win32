@@ -21,7 +21,7 @@ Twin of the Apple bindings repo (`opraying/objc2`): same packaging habits, diffe
 
 **Executable rules**
 
-1. **Generate only touches Sys.** `Win32Tools` may write `generated/<Pkg>/*.generated.mbt`, `link.json`, IR/emit caches, and the package symlink to the stub. It must **never** overwrite Typed hand-written `*.mbt` (e.g. `Foundation/constants.mbt`, `Fileapi/typed.mbt`).
+1. **Generate never touches hand-written code.** `Win32Tools` may write `generated/<Pkg>/*.generated.mbt` (Sys externs plus the metadata-derived idiomatic wrappers listed in `[typed]`, see `Win32Tools/TRANSLATOR.md`), `link.json`, IR/emit caches, and the package symlink to the stub. It must **never** overwrite Typed hand-written `*.mbt` (e.g. `Foundation/constants.mbt`, `Fileapi/typed.mbt`). New Typed code should prefer a `[typed]` entry over a hand-written wrapper.
 2. **Libraries consume Sys** (`@Sysinfoapi.get_tick_count`, …). Keep published crates free of Typed sugar unless they own that API surface.
 3. **Applications may prefer Typed** (`@Win32Runtime.check_win32_bool`, `@Foundation.INVALID_HANDLE_VALUE`, …). Prefer `raise Win32Failure` for new Typed wrappers (aligned with `CocoaError` / `JniError`).
 4. Put new Typed wrappers next to the Sys stub in the same package, or in `Win32Runtime` / `Foundation` when shared.

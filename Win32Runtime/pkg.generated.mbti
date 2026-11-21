@@ -39,11 +39,19 @@ pub fn bytes_ptr(Bytes) -> UInt64
 
 pub fn check_bool(Int32, String) -> Bool
 
+pub fn check_configret(UInt32) -> Unit raise Win32Failure
+
 pub fn check_hresult(Int32) -> Unit raise Win32Failure
+
+pub fn check_ntstatus(Int32) -> Unit raise Win32Failure
 
 pub fn check_win32_bool(Int32) -> Unit raise Win32Failure
 
+pub fn check_win32_error(UInt32) -> Unit raise Win32Failure
+
 pub fn check_win32_handle(UInt64) -> UInt64 raise Win32Failure
+
+pub fn configret_to_win32(UInt32) -> UInt32
 
 pub fn coord_pack(Int32, Int32) -> Int32
 
@@ -54,6 +62,8 @@ pub fn coord_x(Int32) -> Int32
 pub fn coord_y(Int32) -> Int32
 
 pub fn cstr_ptr(Bytes) -> UInt64
+
+pub fn cstr_ptr_opt(Bytes?) -> UInt64
 
 pub fn enum_proc_addr() -> UInt64
 
@@ -111,6 +121,8 @@ pub fn keep_alive_fixed(FixedArray[Byte]) -> Unit
 
 pub fn keep_alive_handle(OwnedHandle) -> Unit
 
+pub fn keep_alive_opt(Bytes?) -> Unit
+
 pub fn live_com_ptrs() -> Int64
 
 pub fn live_handles() -> Int64
@@ -162,6 +174,8 @@ pub fn ptr_write_u64(UInt64, UInt64) -> Unit
 pub fn ptr_write_u8(UInt64, Byte) -> Unit
 
 pub fn[T] raise_hresult(Int32) -> T raise Win32Failure
+
+pub fn[T] raise_not_implemented() -> T raise Win32Failure
 
 pub fn[T] raise_win32_error(UInt32) -> T raise Win32Failure
 
@@ -242,6 +256,8 @@ pub fn[T] unwrap_win32(Result[T, UInt32]) -> T raise Win32Failure
 pub fn wait_handle(OwnedHandle, UInt32) -> UInt32 raise Win32Failure
 
 pub fn wide_cstr_ptr(Bytes) -> UInt64
+
+pub fn wide_cstr_ptr_opt(Bytes?) -> UInt64
 
 pub fn win32_error_to_failure(UInt32) -> Win32Failure
 

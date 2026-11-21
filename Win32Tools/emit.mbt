@@ -735,7 +735,9 @@ pub fn emit_mbt(
   raw? : RawPtrConfig = RawPtrConfig::new(),
   layouts? : Array[String] = [],
   offset_scope? : Bool = false,
+  typed? : Map[String, String] = Map([]),
 ) -> String {
+  let renames = typed_renames(ir, typed, renames)
   let nogil_set : Map[String, Bool] = Map([])
   for n in nogil {
     nogil_set.set(n, true)
@@ -832,6 +834,27 @@ pub fn emit_mbt(
     out = out +
       emit_method(m, sizes=ir.struct_sizes, renames~, nogil_group~, raw~, doc_url~) +
       "\n"
+  }
+  // Idiomatic wrappers ([typed]), derived from the same metadata.
+  for m in sorted_methods(ir.methods) {
+    guard typed.get(m.name) is Some(explicit) else { continue }
+    let name = typed_name(ir, m.name, explicit)
+    let sys_name = method_sig(m, ir.struct_sizes, renames, raw).fn_name
+    let doc_url = ir.doc_urls.get(m.name).unwrap_or("")
+    match
+      emit_typed_wrapper(
+        m,
+        name,
+        sys_name,
+        ir.sets_last_error(m.name),
+        sizes=ir.struct_sizes,
+        raw~,
+        doc_url~,
+        narrow_strings=!has_wide_twin(ir, m.name),
+      ) {
+      Ok(s) => out = out + s + "\n"
+      Err(_) => () // reported by typed_problems before emitting
+    }
   }
   // Optional COM interface projections (only emitted when [interfaces] is configured).
   if ir.interfaces.length() > 0 {

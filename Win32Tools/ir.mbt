@@ -206,6 +206,15 @@ pub struct UnitIr {
   struct_offsets : Array[FieldOffsetIr]
   interfaces : Array[InterfaceIr]
   doc_urls : Map[String, String]
+  /// APIs whose ImplMap has `SupportsLastError` (`[DllImport(SetLastError=true)]`):
+  /// on failure they set the thread's last error (WIR8 trailing section).
+  last_error : Map[String, Bool]
+}
+
+///|
+/// Whether `api` reports failures through `GetLastError`.
+pub fn UnitIr::sets_last_error(self : UnitIr, api : String) -> Bool {
+  self.last_error.contains(api)
 }
 
 ///|

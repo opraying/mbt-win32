@@ -197,6 +197,11 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
     w.put_str(k)
     w.put_str(url)
   }
+  let sle = sort_strings(self.last_error.keys().collect())
+  w.put_u32(sle.length())
+  for k in sle {
+    w.put_str(k)
+  }
   Bytes::from_array(w.bytes[:])
 }
 
@@ -541,6 +546,21 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       i = i + 1
     }
   }
+  let last_error : Map[String, Bool] = Map([])
+  if r.i < data.length() {
+    let ns = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < ns {
+      match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => last_error.set(s, true)
+      }
+      i = i + 1
+    }
+  }
   Ok(
     {
       schema: schema,
@@ -551,6 +571,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       struct_offsets: offsets,
       interfaces: interfaces,
       doc_urls: doc_urls,
+      last_error: last_error,
     },
   )
 }

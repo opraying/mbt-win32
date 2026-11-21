@@ -42,6 +42,11 @@ pub struct TranslationConfig {
   /// from signature / `[struct_layouts]` structs this many levels and emit
   /// `SIZEOF_`/`OFF_` for every struct reached. 0 (default) = off.
   mut struct_closure_depth : Int
+  /// `[typed]`: APIs that also get an idiomatic wrapper derived from metadata
+  /// (`typed.mbt`). Value: wrapper name, or `""` for the default
+  /// (`FooW` -> `foo`; otherwise the snake name, and the raw extern moves to
+  /// `<name>_sys`). `CreateFileW = true` / `FlushFileBuffers = "flush"`.
+  typed : Map[String, String]
 }
 
 ///|
@@ -67,6 +72,7 @@ fn empty_config() -> TranslationConfig {
     raw_ptr_types: [],
     struct_layouts: [],
     struct_closure_depth: 0,
+    typed: Map([]),
   }
 }
 
@@ -283,6 +289,12 @@ pub fn parse_config(text : String) -> TranslationConfig {
               Some(n) => cfg.struct_closure_depth = n
               None => ()
             }
+          }
+        } else if section == "typed" {
+          if v == "true" || v == "True" {
+            cfg.typed.set(unquote(k), "")
+          } else if v != "false" && v != "False" {
+            cfg.typed.set(unquote(k), unquote(v))
           }
         } else if section == "rename" {
           let to = unquote(v)

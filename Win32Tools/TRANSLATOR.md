@@ -32,7 +32,7 @@ Typed helpers (`Result`, handles, strings) live outside the emitter for now; do 
 - `[rename]` in `translation-config.toml` (`EnumWindows = "enum_windows_sys"`): Win32 API name → emitted Sys extern name, so a hand-written Typed wrapper can own the natural snake_case name without a private raw extern (Winuser `enum_windows` / `enum_child_windows` wrap `enum_windows_sys` / `enum_child_windows_sys`)
 - `[nogil]` in `translation-config.toml` (`WaitForSingleObject = true`): blocking APIs bind a generated GIL-releasing trampoline instead of the DLL export (see "GIL-releasing externs" below)
 - `SIZEOF_*` / `OFF_*` cover structs referenced by flat **and** COM signatures (by value or under a pointer), plus opt-in `[struct_layouts]` names and a bounded `[struct_closure] depth` through struct fields (see "Nested struct layouts" below)
-- emit-stamp (`EMIT_SCHEMA=15`) + WIR5 cache (`IR_CACHE_SCHEMA=wir6`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`)
+- emit-stamp (`EMIT_SCHEMA=21`) + WIR5 cache (`IR_CACHE_SCHEMA=wir8`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
 - `--with-deps` via `[required-crates]`
 
 ## Cannot (leave skipped)
@@ -234,6 +234,35 @@ depth = 1
 
 Applied: Wincrypt `depth = 1` (`CERT_INFO`, `CRL_INFO`, `CTL_INFO`,
 `CERT_SIMPLE_CHAIN`, `CERT_TRUST_STATUS`).
+
+### Idiomatic wrappers (`[typed]`)
+
+`[typed]` lists allowlisted APIs that get, next to the raw Sys extern, a
+generated idiomatic wrapper whose signature comes from winmd metadata
+(`Win32Tools/typed.mbt`; IR `wir8` carries ImplMap `SupportsLastError`):
+
+| Metadata | Wrapper |
+|---|---|
+| `[In] PWSTR` | `String` (`name? : String` when `[Optional]`), via `to_wide_cstr` + `keep_alive` |
+| `[In] PSTR` on an API with no `W` twin (`GetProcAddress`) | `String` as UTF-8; `*A` / W-twinned APIs are rejected |
+| `BOOL` in | `Bool` |
+| `[Reserved]` | dropped (passes 0) |
+| other `[Optional]` pointer, `*flags` integer | labelled optional, default 0 |
+| `[Out]` scalar / handle pointer (`DWORD*`, `PHKEY`, `LARGE_INTEGER*`) | returned (up to 6, as a tuple) |
+| `BOOL` / `BOOLEAN` / `H*` / pointer return + `SetLastError` | `raise Win32Failure` (`check_win32_bool` / `check_win32_handle`) |
+| `HRESULT` / `WIN32_ERROR` / `NTSTATUS` / `CONFIGRET` | `raise Win32Failure` (`check_hresult` / `check_win32_error` / `check_ntstatus` / `check_configret`) |
+| `BOOL` without `SetLastError` | `Bool`; with `[Out]` values: `T?` (`Some` when `TRUE`) |
+| any other value with `[Out]` values | `(ret, outs…)` |
+
+Names: `FooW` → `foo` (raw `foo_w` unchanged). A non-suffixed API keeps its
+snake name and its raw extern moves to `<name>_sys` (the `[rename]`
+convention); when the stripped name is another API's raw name (`Module32FirstW`
+vs the ANSI `Module32First`) the wrapper keeps `_w`. `Api = "name"` picks an
+explicit name. Every wrapper has a non-Windows twin raising
+`ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
+Unprojectable entries and name collisions stop the generator. Hand-written
+`try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 21.
 
 ### Cache-state determinism
 

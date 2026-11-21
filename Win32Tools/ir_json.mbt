@@ -443,6 +443,16 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           }
         _ => ()
       }
+      let last_error : Map[String, Bool] = Map([])
+      match obj.get("last_error") {
+        Some(Array(arr)) =>
+          for v in arr {
+            if v is String(name) {
+              last_error.set(name, true)
+            }
+          }
+        _ => ()
+      }
       Ok(
         {
           schema: "mbtwin-ir5",
@@ -453,6 +463,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           struct_offsets: struct_offsets,
           interfaces: interfaces,
           doc_urls: doc_urls,
+          last_error: last_error,
         },
       )
     }

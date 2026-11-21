@@ -165,3 +165,54 @@ pub fn check_win32_handle(h : UInt64) -> UInt64 raise Win32Failure {
   }
   h
 }
+///|
+/// Raise `Win32Failure::Win32ErrorCode(code)` unless `code` is `ERROR_SUCCESS`
+/// (`0`). For APIs that return a `WIN32_ERROR` / `LSTATUS` (registry, …).
+pub fn check_win32_error(code : UInt32) -> Unit raise Win32Failure {
+  if code != 0U {
+    raise Win32ErrorCode(code)
+  }
+}
+
+///|
+/// Raise `Win32ErrorCode(ERROR_CALL_NOT_IMPLEMENTED)` (120). Generated
+/// idiomatic wrappers use it as their body on non-Windows hosts.
+pub fn[T] raise_not_implemented() -> T raise Win32Failure {
+  raise Win32ErrorCode(120U)
+}
+///|
+/// Raise `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when
+/// `!NT_SUCCESS(status)` (`status < 0`). For APIs returning `NTSTATUS`
+/// (`BCrypt*`, `Lsa*`).
+pub fn check_ntstatus(status : Int32) -> Unit raise Win32Failure {
+  if status < 0 {
+    raise HResultError(status | 0x10000000)
+  }
+}
+
+///|
+/// Win32 error for a Configuration Manager `CONFIGRET` (the common rows of
+/// `CM_MapCrToWin32Err`; anything else is `ERROR_GEN_FAILURE`).
+pub fn configret_to_win32(cr : UInt32) -> UInt32 {
+  match cr {
+    0U => 0U // CR_SUCCESS
+    2U => 8U // CR_OUT_OF_MEMORY -> ERROR_NOT_ENOUGH_MEMORY
+    3U => 1784U // CR_INVALID_POINTER -> ERROR_INVALID_USER_BUFFER
+    4U => 1004U // CR_INVALID_FLAG -> ERROR_INVALID_FLAGS
+    5U | 31U => 13U // CR_INVALID_DEVNODE / CR_INVALID_DATA -> ERROR_INVALID_DATA
+    13U | 37U => 1168U // CR_NO_SUCH_DEVNODE / CR_NO_SUCH_VALUE -> ERROR_NOT_FOUND
+    26U => 122U // CR_BUFFER_SMALL -> ERROR_INSUFFICIENT_BUFFER
+    36U | 46U => 2U // CR_DEVICE_NOT_THERE / CR_NO_SUCH_REGISTRY_KEY -> ERROR_FILE_NOT_FOUND
+    51U => 5U // CR_ACCESS_DENIED -> ERROR_ACCESS_DENIED
+    52U => 120U // CR_CALL_NOT_IMPLEMENTED -> ERROR_CALL_NOT_IMPLEMENTED
+    _ => 31U // ERROR_GEN_FAILURE
+  }
+}
+
+///|
+/// Raise `Win32ErrorCode(configret_to_win32(cr))` unless `cr` is `CR_SUCCESS`.
+pub fn check_configret(cr : UInt32) -> Unit raise Win32Failure {
+  if cr != 0U {
+    raise Win32ErrorCode(configret_to_win32(cr))
+  }
+}

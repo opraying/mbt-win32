@@ -13,6 +13,7 @@ fn abi_unit(
     struct_offsets: [],
     interfaces,
     doc_urls: Map([]),
+    last_error: Map([]),
   }
 }
 

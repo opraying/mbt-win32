@@ -1,0 +1,166 @@
+///|
+fn typed_m(name : String, ret : TypeIr, params : Array[ParamIr]) -> MethodIr {
+  { name, dll: "KERNEL32.dll", ret, params }
+}
+
+///|
+fn pwstr() -> TypeIr {
+  { kind: "ptr", name: "PWSTR", inner: Some(ty_simple("u2")) }
+}
+
+///|
+test "typed: names strip W, keep non-suffixed snake names" {
+  assert_true(is_wide_api("CreateFileW"))
+  assert_true(is_wide_api("DsCrackSpn3W"))
+  assert_true(!is_wide_api("ShowWindow"))
+  assert_true(is_ansi_api("CreateFileA"))
+  assert_true(is_ansi_api("DnsValidateName_A"))
+  assert_eq(typed_default_name("CreateFileW"), "create_file")
+  assert_eq(typed_default_name("DsCrackSpn3W"), "ds_crack_spn3")
+  assert_eq(typed_default_name("FlushFileBuffers"), "flush_file_buffers")
+}
+
+///|
+test "typed: BOOL + SetLastError raises, [In] PWSTR becomes String" {
+  let m = typed_m("DeleteFileW", ty_named("i4", "BOOL"), [
+    make_param("lpFileName", pwstr(), flags=0x1),
+  ])
+  let out = emit_typed_wrapper(m, "delete_file", "delete_file_w", true).unwrap()
+  assert_true(
+    out.contains(
+      "pub fn delete_file(file_name : String) -> Unit raise @Win32Runtime.Win32Failure {",
+    ),
+  )
+  assert_true(out.contains("let file_name_w = @Win32Runtime.to_wide_cstr(file_name)"))
+  assert_true(out.contains("defer @Win32Runtime.keep_alive(file_name_w)"))
+  assert_true(
+    out.contains(
+      "@Win32Runtime.check_win32_bool(delete_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w)))",
+    ),
+  )
+  // Host stub raises ERROR_CALL_NOT_IMPLEMENTED.
+  assert_true(out.contains("#cfg(not(platform=\"windows\"))"))
+  assert_true(out.contains("@Win32Runtime.raise_not_implemented()"))
+}
+
+///|
+test "typed: BOOL without SetLastError is Bool; with an [Out] it is an Option" {
+  let plain = typed_m("IsWindowVisible", ty_named("i4", "BOOL"), [
+    make_param("hWnd", ty_named("usize", "HWND"), flags=0x1),
+  ])
+  let s = emit_typed_wrapper(plain, "is_window_visible", "is_window_visible_sys", false).unwrap()
+  assert_true(s.contains("pub fn is_window_visible(h_wnd : UInt64) -> Bool {"))
+  assert_true(s.contains("is_window_visible_sys(h_wnd) != 0"))
+  let lookup = typed_m("GetThing", ty_named("i4", "BOOL"), [
+    make_param("pValue", ty_ptr(ty_simple("u4")), flags=PARAM_FLAG_OUT),
+  ])
+  let o = emit_typed_wrapper(lookup, "get_thing", "get_thing_sys", false).unwrap()
+  assert_true(o.contains("pub fn get_thing() -> UInt32? {"))
+  assert_true(o.contains("if ok { Some(@Win32Runtime.read_u32_le(p_value_out, 0)) } else { None }"))
+  assert_true(o.contains("  None\n}"))
+}
+
+///|
+test "typed: [Out] handle, optional string and flags get idiomatic shapes" {
+  let m = typed_m("RegOpenKeyExW", ty_named("u4", "WIN32_ERROR"), [
+    make_param("hKey", ty_named("usize", "HKEY"), flags=0x1),
+    make_param("lpSubKey", pwstr(), flags=0x1 | PARAM_FLAG_OPTIONAL),
+    make_param("dwFlags", ty_simple("u4"), flags=0x1),
+    make_param(
+      "phkResult",
+      ty_ptr({ kind: "ptr", name: "HKEY", inner: Some(ty_simple("void")) }),
+      flags=PARAM_FLAG_OUT,
+    ),
+  ])
+  let out = emit_typed_wrapper(m, "reg_open_key_ex", "reg_open_key_ex_w", false).unwrap()
+  assert_true(
+    out.contains(
+      "pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {",
+    ),
+  )
+  assert_true(out.contains("@Win32Runtime.wide_cstr_ptr_opt(sub_key_w)"))
+  assert_true(out.contains("@Win32Runtime.check_win32_error(reg_open_key_ex_w("))
+  assert_true(out.contains("@Win32Runtime.read_u64_le(phk_result_out, 0)"))
+}
+
+///|
+test "typed: HRESULT / NTSTATUS / CONFIGRET / reserved params" {
+  let hr = typed_m("CoThing", ty_named("i4", "HRESULT"), [
+    make_param("pvReserved", ty_ptr(ty_simple("void")), flags=PARAM_FLAG_RESERVED),
+  ])
+  let h = emit_typed_wrapper(hr, "co_thing", "co_thing_sys", false).unwrap()
+  assert_true(h.contains("pub fn co_thing() -> Unit raise @Win32Runtime.Win32Failure {"))
+  assert_true(h.contains("@Win32Runtime.check_hresult(co_thing_sys(0UL))"))
+  let nt = typed_m("BCryptThing", ty_named("i4", "NTSTATUS"), [])
+  assert_true(
+    emit_typed_wrapper(nt, "b_crypt_thing", "b_crypt_thing_sys", false)
+    .unwrap()
+    .contains("@Win32Runtime.check_ntstatus(b_crypt_thing_sys())"),
+  )
+  let cr = typed_m("CM_Thing", ty_named("u4", "CONFIGRET"), [])
+  assert_true(
+    emit_typed_wrapper(cr, "cm_thing", "cm_thing_sys", false)
+    .unwrap()
+    .contains("@Win32Runtime.check_configret(cm_thing_sys())"),
+  )
+}
+
+///|
+test "typed: ANSI-only strings rejected for A twins, UTF-8 for A-less APIs" {
+  let pstr : TypeIr = { kind: "ptr", name: "PSTR", inner: Some(ty_simple("u1")) }
+  let a = typed_m("FooA", ty_named("i4", "BOOL"), [make_param("lpName", pstr, flags=0x1)])
+  assert_true(emit_typed_wrapper(a, "foo", "foo_a", true) is Err(_))
+  let proc = typed_m("GetProcAddress", ty_simple("fnptr"), [
+    make_param("hModule", ty_named("usize", "HMODULE"), flags=0x1),
+    make_param("lpProcName", pstr, flags=0x1),
+  ])
+  let s = emit_typed_wrapper(proc, "get_proc_address", "get_proc_address_sys", true).unwrap()
+  assert_true(
+    s.contains(
+      "pub fn get_proc_address(h_module : UInt64, proc_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {",
+    ),
+  )
+  assert_true(s.contains("@Win32Runtime.to_cstr(proc_name)"))
+  assert_true(s.contains("@Win32Runtime.check_win32_handle(get_proc_address_sys("))
+  // A W twin makes the narrow form the ANSI one.
+  assert_true(
+    emit_typed_wrapper(proc, "x", "x_sys", true, narrow_strings=false) is Err(_),
+  )
+}
+
+///|
+test "typed: renames, collisions and the W fallback name" {
+  let ir : UnitIr = {
+    schema: "mbtwin-ir5",
+    source: "test",
+    methods: [
+      typed_m("Module32First", ty_named("i4", "BOOL"), []),
+      typed_m("Module32FirstW", ty_named("i4", "BOOL"), []),
+      typed_m("FlushFileBuffers", ty_named("i4", "BOOL"), []),
+    ],
+    struct_sizes: Map([]),
+    constants: [],
+    struct_offsets: [],
+    interfaces: [],
+    doc_urls: Map([]),
+    last_error: Map([("FlushFileBuffers", true)]),
+  }
+  assert_true(ir.sets_last_error("FlushFileBuffers"))
+  assert_true(!ir.sets_last_error("Module32First"))
+  // `module32_first` is the ANSI raw extern, so the W wrapper keeps `_w`.
+  assert_eq(typed_name(ir, "Module32FirstW", ""), "module32_first_w")
+  let typed : Map[String, String] = Map([("Module32FirstW", ""), ("FlushFileBuffers", "")])
+  let ren = typed_renames(ir, typed, Map([]))
+  assert_eq(ren.get("FlushFileBuffers"), Some("flush_file_buffers_sys"))
+  assert_eq(ren.get("Module32FirstW"), Some("module32_first_w_sys"))
+  assert_eq(typed_problems(ir, typed, Map([])), [])
+  let bad : Map[String, String] = Map([("Nope", ""), ("FlushFileBuffers", "module32_first")])
+  let probs = typed_problems(ir, bad, Map([]))
+  assert_eq(probs.length(), 2)
+  let mbt = emit_mbt(ir, "Fileapi", typed~)
+  assert_true(mbt.contains("pub extern \"C\" fn flush_file_buffers_sys() -> Int32 = \"FlushFileBuffers\""))
+  assert_true(mbt.contains("pub fn flush_file_buffers() -> Unit raise @Win32Runtime.Win32Failure {"))
+  // WIR8 keeps the SetLastError set.
+  let back = UnitIr::from_hir_bytes(ir.to_hir_bytes()).unwrap()
+  assert_true(back.sets_last_error("FlushFileBuffers"))
+}

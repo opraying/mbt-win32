@@ -34,6 +34,9 @@ trap cleanup EXIT
 git worktree add -q --detach "${WT}" HEAD
 # Carry uncommitted edits (tracked files only) into the scratch tree.
 git diff HEAD --binary | (cd "${WT}" && git apply --allow-empty)
+# New, not yet tracked sources are part of the working tree too.
+git ls-files --others --exclude-standard -z -- '*.mbt' '*.c' '*.h' '*.pkg' '*.json' \
+  | tar --null -T - -cf - | (cd "${WT}" && tar -xf -)
 
 cd "${WT}"
 # Package files only: the <Pkg>/*.generated.mbt symlinks point into generated/,

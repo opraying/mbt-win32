@@ -2346,6 +2346,7 @@ typedef struct {
   uint32_t method_rows;
   uint32_t ntdef;
   uint32_t *dll_of;          /* [method_rows + 1]: ModuleRef row for MethodDef */
+  uint8_t *sle_of;           /* [method_rows + 1]: ImplMap SupportsLastError (0x40) */
   uint32_t *method_by_name;  /* [method_rows]: 0-based MethodDef indices sorted by (name, !has_dll, row) */
   uint32_t *method_doc_blob; /* [method_rows + 1]: DocumentationAttribute blob idx */
   uint32_t *typedef_doc_blob;/* [ntdef + 1]: DocumentationAttribute blob idx */
@@ -2433,6 +2434,7 @@ static void winmd_cache_clear(void) {
   free(g_winmd_cache.method_doc_blob);
   free(g_winmd_cache.method_by_name);
   free(g_winmd_cache.dll_of);
+  free(g_winmd_cache.sle_of);
   free(g_winmd_cache.raw);
   free(g_winmd_cache.path);
   memset(&g_winmd_cache, 0, sizeof g_winmd_cache);
@@ -2465,10 +2467,12 @@ static WinmdCache *winmd_cache_get(const char *path) {
   g_winmd_cache.method_rows = method_rows;
   g_winmd_cache.ntdef = ntdef;
   g_winmd_cache.dll_of = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.sle_of = (uint8_t *)calloc(method_rows + 1u, 1u);
   g_winmd_cache.method_by_name = (uint32_t *)malloc((method_rows ? method_rows : 1u) * sizeof(uint32_t));
   g_winmd_cache.method_doc_blob = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.typedef_doc_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
-  if (!g_winmd_cache.path || !g_winmd_cache.dll_of || !g_winmd_cache.method_by_name ||
+  if (!g_winmd_cache.path || !g_winmd_cache.dll_of || !g_winmd_cache.sle_of ||
+      !g_winmd_cache.method_by_name ||
       !g_winmd_cache.method_doc_blob || !g_winmd_cache.typedef_doc_blob) {
     g_winmd_cache.ready = 1;
     winmd_cache_clear();
@@ -2480,13 +2484,18 @@ static WinmdCache *winmd_cache_get(const char *path) {
     uint32_t mref_sz = rows(&g_winmd_cache.w, T_ModuleRef) < (1u << 16) ? 2u : 4u;
     for (i = 0; i < rows(&g_winmd_cache.w, T_ImplMap); i++) {
       const uint8_t *row = g_winmd_cache.w.tdata[T_ImplMap] + (size_t)i * g_winmd_cache.w.rsz[T_ImplMap];
-      uint32_t mf, scope, tag, idx;
+      uint32_t mf, scope, tag, idx, mapping_flags;
+      mapping_flags = ru16(row);
       row += 2;
       mf = ridx(row, mf_sz); row += mf_sz;
       row += S;
       scope = ridx(row, mref_sz);
       tag = mf & 1u; idx = mf >> 1;
-      if (tag == 1u && idx >= 1u && idx <= method_rows) g_winmd_cache.dll_of[idx] = scope;
+      if (tag == 1u && idx >= 1u && idx <= method_rows) {
+        g_winmd_cache.dll_of[idx] = scope;
+        /* PInvokeAttributes.SupportsLastError: [DllImport(SetLastError = true)] */
+        g_winmd_cache.sle_of[idx] = (mapping_flags & 0x40u) ? 1u : 0u;
+      }
     }
   }
   /* 2. Build sorted MethodDef name index once for O(log N) allowlist lookup. */
@@ -2803,7 +2812,22 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       }
     }
   }
-  bputs(&b, "},\"missing\":[]}");
+  bputs(&b, "},\"last_error\":[");
+  {
+    int lfirst = 1;
+    uint32_t nsel = scan_methods ? (nf > 0 ? (uint32_t)nf : by_name_len) : 0u;
+    for (i = 0; i < nsel; i++) {
+      MethodBest *slot = nf > 0 ? &best[i] : &by_name[i];
+      if (slot->row < 0 || !wc->sle_of[slot->row + 1]) continue;
+      {
+        const uint8_t *row = w.tdata[T_MethodDef] + (size_t)slot->row * w.rsz[T_MethodDef] + 8;
+        if (!lfirst) bputc(&b, ',');
+        lfirst = 0;
+        bputj(&b, str_at(&w, ridx(row, S)));
+      }
+    }
+  }
+  bputs(&b, "],\"missing\":[]}");
   free(ref_td);
   free(best);
   free(by_name);
@@ -3056,6 +3080,26 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       b.data[doc_count_pos + 1] = (char)((ndocs >> 8) & 0xff);
       b.data[doc_count_pos + 2] = (char)((ndocs >> 16) & 0xff);
       b.data[doc_count_pos + 3] = (char)((ndocs >> 24) & 0xff);
+    }
+    /* Trailing last_error: selected methods with SupportsLastError (WIR8). */
+    {
+      size_t sle_count_pos = b.len;
+      uint32_t nsle = 0;
+      uint32_t nsel = scan_methods ? (nf > 0 ? (uint32_t)nf : by_name_len) : 0u;
+      wir_u32(&b, 0); /* placeholder */
+      for (i = 0; i < nsel; i++) {
+        MethodBest *slot = nf > 0 ? &best[i] : &by_name[i];
+        if (slot->row < 0 || !wc->sle_of[slot->row + 1]) continue;
+        {
+          const uint8_t *row = w.tdata[T_MethodDef] + (size_t)slot->row * w.rsz[T_MethodDef] + 8;
+          wir_str(&b, str_at(&w, ridx(row, S)));
+          nsle++;
+        }
+      }
+      b.data[sle_count_pos] = (char)(nsle & 0xff);
+      b.data[sle_count_pos + 1] = (char)((nsle >> 8) & 0xff);
+      b.data[sle_count_pos + 2] = (char)((nsle >> 16) & 0xff);
+      b.data[sle_count_pos + 3] = (char)((nsle >> 24) & 0xff);
     }
   }
 
