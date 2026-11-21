@@ -22,7 +22,7 @@ pub fn a_ds_decode_binary_data(String, Bytes, Bytes) -> Unit raise @Win32Runtime
 
 pub fn a_ds_encode_binary_data(UInt64, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn a_ds_get_last_error(Bytes, Bytes, UInt32, Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn a_ds_get_last_error(Bytes, FixedArray[Byte], UInt32, FixedArray[Byte], UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn alloc_a_ds_str(String) -> UInt64
 

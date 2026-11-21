@@ -143,17 +143,17 @@ pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : Bytes) -> UInt16? {
-  defer @Win32Runtime.keep_alive_opt(processor_masks)
-  let required_mask_count_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(required_mask_count_out)
-  let ok = get_numa_node_processor_mask2_sys(node_number, @Win32Runtime.bytes_ptr_opt(processor_masks), processor_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : FixedArray[Byte]) -> UInt16? {
+  defer @Win32Runtime.keep_alive_fixed_opt(processor_masks)
+  let required_mask_count_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
+  let ok = get_numa_node_processor_mask2_sys(node_number, @Win32Runtime.fixed_bytes_ptr_opt(processor_masks), processor_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : Bytes) -> UInt16? {
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : FixedArray[Byte]) -> UInt16? {
   ignore(node_number)
   ignore(processor_masks)
   ignore(processor_mask_count)
@@ -167,10 +167,10 @@ pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
 #cfg(platform="windows")
 pub fn get_numa_proximity_node_ex(proximity_id : UInt32) -> UInt16? {
-  let node_number_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(node_number_out)
-  let ok = get_numa_proximity_node_ex_sys(proximity_id, @Win32Runtime.bytes_ptr(node_number_out)) != 0
-  if ok { Some(@Win32Runtime.read_u16_le(node_number_out, 0)) } else { None }
+  let node_number_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(node_number_out)
+  let ok = get_numa_proximity_node_ex_sys(proximity_id, @Win32Runtime.fixed_bytes_ptr(node_number_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le_fixed(node_number_out, 0)) } else { None }
 }
 
 ///|

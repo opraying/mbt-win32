@@ -72,7 +72,7 @@ pub fn cf_dehydrate_placeholder(UInt64, Int64, Int64, dehydrate_flags? : Int32, 
 
 pub fn cf_disconnect_sync_root(Int64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cf_get_placeholder_info(UInt64, Int32, Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cf_get_placeholder_info(UInt64, Int32, FixedArray[Byte], UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn cf_get_platform_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

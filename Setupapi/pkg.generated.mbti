@@ -80,7 +80,7 @@ pub fn set_thread_log_token(UInt64) -> Unit
 
 pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn setup_copy_oem_inf(String, UInt32, UInt32, UInt32, oem_source_media_location? : String, destination_inf_file_name? : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+pub fn setup_copy_oem_inf(String, UInt32, UInt32, UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
 
 pub fn setup_destroy_disk_space_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

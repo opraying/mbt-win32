@@ -32,7 +32,7 @@ Typed helpers (`Result`, handles, strings) live outside the emitter for now; do 
 - `[rename]` in `translation-config.toml` (`EnumWindows = "enum_windows_sys"`): Win32 API name → emitted Sys extern name, so a hand-written Typed wrapper can own the natural snake_case name without a private raw extern (Winuser `enum_windows` / `enum_child_windows` wrap `enum_windows_sys` / `enum_child_windows_sys`)
 - `[nogil]` in `translation-config.toml` (`WaitForSingleObject = true`): blocking APIs bind a generated GIL-releasing trampoline instead of the DLL export (see "GIL-releasing externs" below)
 - `SIZEOF_*` / `OFF_*` cover structs referenced by flat **and** COM signatures (by value or under a pointer), plus opt-in `[struct_layouts]` names and a bounded `[struct_closure] depth` through struct fields (see "Nested struct layouts" below)
-- emit-stamp (`EMIT_SCHEMA=23`) + WIR5 cache (`IR_CACHE_SCHEMA=wir9`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
+- emit-stamp (`EMIT_SCHEMA=24`) + WIR5 cache (`IR_CACHE_SCHEMA=wir9`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
 - `--with-deps` via `[required-crates]`
 
 ## Cannot (leave skipped)
@@ -250,7 +250,7 @@ generated idiomatic wrapper whose signature comes from winmd metadata
 | `[Reserved]` | dropped (passes 0) |
 | other `[Optional]` pointer, `*flags` integer | labelled optional, default 0 |
 | `[Out]` scalar / handle pointer (`DWORD*`, `PHKEY`, `LARGE_INTEGER*`) | returned (up to 6, as a tuple) |
-| `[Out] PWSTR` / `PSTR` buffer, `[Out]` pointer with `[NativeArrayInfo]` / `[MemorySize]` | caller-sized `Bytes` (`name? : Bytes` when `[Optional]`), kept alive across the call; never decoded as a scalar |
+| `[Out] PWSTR` / `PSTR` buffer, `[Out]` pointer with `[NativeArrayInfo]` / `[MemorySize]` | caller-sized `FixedArray[Byte]` (`name? : FixedArray[Byte]` when `[Optional]`; `@Win32Runtime.wide_buffer(units)` makes one, `from_wide_fixed` / `from_cstr_fixed` decode it), kept alive with `keep_alive_fixed(_opt)`; never decoded as a scalar. Optional out-scalar scratch is a `FixedArray` too. The Sys externs keep `UInt64` / `Bytes`. |
 | `BOOL` / `BOOLEAN` / `H*` / pointer return + `SetLastError` | `raise Win32Failure` (`check_win32_bool` / `check_win32_handle`) |
 | `HRESULT` / `WIN32_ERROR` / `NTSTATUS` / `CONFIGRET` | `raise Win32Failure` (`check_hresult` / `check_win32_error` / `check_ntstatus` / `check_configret`) |
 | `BOOL` without `SetLastError` | `Bool`; with `[Out]` values: `T?` (`Some` when `TRUE`) |
@@ -267,7 +267,7 @@ unless that yields a keyword or a duplicate. Every wrapper has a non-Windows twi
 `ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
 Unprojectable entries and name collisions stop the generator. Hand-written
 `try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
-`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 23.
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 24.
 
 ### Cache-state determinism
 
@@ -294,14 +294,23 @@ and one method per vtable slot. Other packages reach the pointer only through
 `as_com()` (wrapper arguments are passed as `arg.as_com().raw()`). Slot = 6 + declaration index (WinRT interfaces
 never inherit vtables; slots 0–5 are IUnknown + IInspectable). Names:
 `[SpecialName] get_X` → `x`, `put_X` → `set_x`, `add_X`/`remove_X` → `add_x`/`remove_x`,
-`[Overload("N")]` → snake(N); collisions with the helpers get `_`.
+`[Overload("N")]` → snake(N) (a method whose metadata name is unique in the interface keeps it: `GetFilesAsyncOverloadDefaultOptionsStartAndCount` → `get_files_async`); collisions with the helpers get `_`.
+
+**Overload families** (same metadata name, each overload's parameters a strict
+prefix-extension of the previous one with the same types and the same return
+type, no array / byref params) become one public method: shared parameters
+positional, the extras labelled optional (`rename_async(desired_name, option? : NameCollisionOption)`).
+The overloads stay as private `<name>_slot<N>`; the dispatcher matches on which
+optionals are given and raises `E_INVALIDARG` for a combination no overload has.
 
 | WinRT | MoonBit | ABI |
 | --- | --- | --- |
 | `String` (HSTRING) | `String` | in: `HString::from_string` + `defer delete`; out: adopt + delete |
 | Boolean / UInt8 / Int16 / UInt16 / Char16 / Int32 / UInt32 / Int64 / UInt64 | `Bool` / `Byte` / `Int` / `UInt16` / `UInt16` / `Int` / `UInt` / `Int64` / `UInt64` | integer register |
 | Single / Double | `Float` / `Double` | `callf_i64` / `callf12_i64` with `fp_mask` |
-| enum | `Int` (`UInt` for flags); `pub const ENUM_VALUE` | integer |
+| enum (Int32) | generated `pub(all) enum Foo { A; B; Unrecognized(Int) }` with `to_int` / `from_int` / `name` / `Show`, `Eq` + `Hash` + `Debug`; `pub const FOO_A : Int` kept for `Int` interop | integer |
+| `[Flags]` enum (UInt32) | generated `pub(all) struct Foo(UInt)` with `Foo::a()` per member, `bits` / `from_bits` / `contains` / `is_empty`, `\|` / `&`, `Show` (`"ReadOnly \| Archive"`, unknown bits `0x…`); `pub const FOO_A : UInt` kept | integer |
+| async (`IAsyncAction`, `IAsyncOperation<T>`, `…WithProgress`) result | `@Win32Runtime.AsyncOperation[T]` (`Unit` for actions); see below | `put_Completed` / `GetResults` at slots 6 / 8 (8 / 10 for WithProgress) |
 | 1-field primitive struct (DateTime, TimeSpan, EventRegistrationToken) | that primitive | same register class |
 | `Guid` | `@Win32Runtime.Guid` | in: pointer to a pinned 16-byte copy (x64: > 8 bytes); out / retval: 16-byte buffer |
 | multi-field plain-data struct (Point, Size, Rect, …) | generated `pub(all) struct` (natural x64 layout, `Eq` + `Debug`, `Hash` when no `Float`/nested-struct field; the package's `moon.pkg` must import `moonbitlang/core/debug`) | in: size 1/2/4/8 → raw bits in an integer register (`struct_arg_fixed`, even for float fields), else pointer to a pinned `FixedArray` copy; out: size-byte buffer |
@@ -335,7 +344,22 @@ projected (`// skipped … unsupported …: struct …`).
 Generic-instance results also get `<method>_result_iid()` (`winrt_parameterized_iid` over the
 metadata signature) and, for `IAsyncOperation<T>`, `IAsyncOperationWithProgress<T, P>`,
 `IAsyncActionWithProgress<P>` and `IAsyncAction`, `<method>_completed_handler_iid()`
-for `@WinRT.await_async`. **Runtime classes:** `FOO_CLASS`, `FOO_SIG`,
+(kept for the deprecated `@WinRT.await_async`).
+
+**Async:** `AsyncOperation[T]` (`Win32Runtime/winrt_async.mbt`) owns the
+operation pointer: `wait(timeout_ms?)` (native completion handler + kernel
+event, GIL released), `wait_poll(timeout_ms?)`, `on_completed(cb)` (a
+`WinRtDelegate`; `cb` gets `Result[T, Win32Failure]` on the completing thread
+under the GIL, the delegate is closed first), `status` (`AsyncStatus`), `id`,
+`error_code`, `cancel`, `get_results`, `release` (idempotent; drops a pending
+callback). Errors raise `HResultError`: the operation's `ErrorCode`,
+`E_ASYNC_CANCELED` (`0x800704C7`) when canceled, `E_ASYNC_TIMEOUT`
+(`0x800705B4`) when the wait times out (the operation is canceled first).
+`live_winrt_async_handlers()` / `live_winrt_delegates()` count leaks; a fake
+`IAsyncOperation` in `winrt_async.c` drives the host unit tests.
+Cross-namespace enums are still `Int`.
+
+**Runtime classes:** `FOO_CLASS`, `FOO_SIG`,
 `foo_default_iid()`, `foo_new()` (RoActivateInstance → QI default),
 `foo_<factory|statics>()` (RoGetActivationFactory).
 

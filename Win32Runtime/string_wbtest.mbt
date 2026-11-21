@@ -43,3 +43,21 @@ test "with_wide_cstr and with_cstr read back via raw pointer" {
   assert_eq(ptr_read_wide_cstr(0UL), "")
   assert_eq(ptr_read_cstr(0UL), "")
 }
+///|
+test "wide_buffer / from_wide_fixed / from_cstr_fixed decode caller buffers" {
+  let buf = wide_buffer(8)
+  assert_eq(buf.length(), 16)
+  assert_eq(from_wide_fixed(buf), "")
+  let w = to_wide_cstr("ab✓")
+  for i in 0..<w.length() {
+    buf[i] = w[i]
+  }
+  assert_eq(from_wide_fixed(buf), "ab✓")
+  let n = FixedArray::make(8, b'\x00')
+  n[0] = b'h'
+  n[1] = b'i'
+  assert_eq(from_cstr_fixed(n), "hi")
+  assert_eq(fixed_bytes_ptr_opt(None), 0UL)
+  assert_true(fixed_bytes_ptr_opt(Some(n)) != 0UL)
+  keep_alive_fixed_opt(Some(n))
+}

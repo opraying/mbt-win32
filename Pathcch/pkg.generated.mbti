@@ -51,39 +51,39 @@ pub fn path_alloc_canonicalize(String, flags? : UInt32) -> UInt64 raise @Win32Ru
 
 pub fn path_alloc_combine(path_in? : String, more? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_add_backslash(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_add_backslash(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_add_extension(Bytes, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_add_extension(FixedArray[Byte], UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_append(Bytes, UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_append(FixedArray[Byte], UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_append_ex(Bytes, UInt64, more? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_append_ex(FixedArray[Byte], UInt64, more? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_canonicalize(Bytes, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_canonicalize(FixedArray[Byte], UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_canonicalize_ex(Bytes, UInt64, String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_canonicalize_ex(FixedArray[Byte], UInt64, String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_combine(Bytes, UInt64, path_in? : String, more? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_combine(FixedArray[Byte], UInt64, path_in? : String, more? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_combine_ex(Bytes, UInt64, path_in? : String, more? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_combine_ex(FixedArray[Byte], UInt64, path_in? : String, more? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn path_cch_find_extension(String, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn path_cch_is_root(path? : String) -> Bool
 
-pub fn path_cch_remove_backslash(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_remove_backslash(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_remove_extension(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_remove_extension(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_remove_file_spec(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_remove_file_spec(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_rename_extension(Bytes, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_rename_extension(FixedArray[Byte], UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn path_cch_skip_root(String) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_strip_prefix(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_strip_prefix(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_cch_strip_to_root(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn path_cch_strip_to_root(FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn path_is_unc_ex(String) -> UInt64?
 

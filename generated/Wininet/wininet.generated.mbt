@@ -383,14 +383,14 @@ pub fn internet_open(access_type : UInt32, agent? : String, proxy? : String, pro
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
 #cfg(platform="windows")
-pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(buffer)
-  @Win32Runtime.check_win32_bool(internet_query_option_w(internet, option, @Win32Runtime.bytes_ptr_opt(buffer), lpdw_buffer_length))
+pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(buffer)
+  @Win32Runtime.check_win32_bool(internet_query_option_w(internet, option, @Win32Runtime.fixed_bytes_ptr_opt(buffer), lpdw_buffer_length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, internet? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(internet)
   ignore(option)
   ignore(buffer)
@@ -405,16 +405,16 @@ pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, intern
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
-pub fn internet_read_file(file : UInt64, buffer : Bytes, number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(buffer)
+pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(buffer)
   let lpdw_number_of_bytes_read_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(internet_read_file_sys(file, @Win32Runtime.bytes_ptr(buffer), number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
+  @Win32Runtime.check_win32_bool(internet_read_file_sys(file, @Win32Runtime.fixed_bytes_ptr(buffer), number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
   @Win32Runtime.read_u32_le(lpdw_number_of_bytes_read_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn internet_read_file(file : UInt64, buffer : Bytes, number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(file)
   ignore(buffer)
   ignore(number_of_bytes_to_read)

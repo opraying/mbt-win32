@@ -452,7 +452,7 @@ pub fn file_title_a(Bytes, Bytes, UInt16) -> Int16
 #deprecated
 pub fn file_title_w(Bytes, Bytes, UInt16) -> Int16
 
-pub fn get_file_title(String, Bytes, UInt16) -> Int16
+pub fn get_file_title(String, FixedArray[Byte], UInt16) -> Int16
 
 pub fn print_dlg_ex(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

@@ -212,17 +212,17 @@ pub fn b_crypt_close_algorithm_provider(algorithm : UInt64, flags? : UInt32 = 0U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecrypt>
 #cfg(platform="windows")
-pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(pb_iv)
-  defer @Win32Runtime.keep_alive_opt(pb_output)
+pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_iv)
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_output)
   let pcb_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(b_crypt_decrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
+  @Win32Runtime.check_ntstatus(b_crypt_decrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
   @Win32Runtime.read_u32_le(pcb_result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(key)
   ignore(pb_input)
   ignore(cb_input)
@@ -242,16 +242,16 @@ pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_outpu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatehash>
 #cfg(platform="windows")
-pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_new_hash_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_opt(pb_hash_object)
-  @Win32Runtime.check_ntstatus(b_crypt_duplicate_hash_sys(hash, ph_new_hash_out, @Win32Runtime.bytes_ptr_opt(pb_hash_object), cb_hash_object, flags))
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_hash_object)
+  @Win32Runtime.check_ntstatus(b_crypt_duplicate_hash_sys(hash, ph_new_hash_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_hash_object), cb_hash_object, flags))
   @Win32Runtime.read_u64_le(ph_new_hash_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(hash)
   ignore(pb_hash_object)
   ignore(cb_hash_object)
@@ -266,16 +266,16 @@ pub fn b_crypt_duplicate_hash(hash : UInt64, cb_hash_object : UInt32, pb_hash_ob
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatekey>
 #cfg(platform="windows")
-pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_new_key_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_duplicate_key_sys(key, ph_new_key_out, @Win32Runtime.bytes_ptr_opt(pb_key_object), cb_key_object, flags))
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
+  @Win32Runtime.check_ntstatus(b_crypt_duplicate_key_sys(key, ph_new_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, flags))
   @Win32Runtime.read_u64_le(ph_new_key_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(key)
   ignore(pb_key_object)
   ignore(cb_key_object)
@@ -290,17 +290,17 @@ pub fn b_crypt_duplicate_key(key : UInt64, cb_key_object : UInt32, pb_key_object
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt>
 #cfg(platform="windows")
-pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(pb_iv)
-  defer @Win32Runtime.keep_alive_opt(pb_output)
+pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_iv)
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_output)
   let pcb_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_ntstatus(b_crypt_encrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
+  @Win32Runtime.check_ntstatus(b_crypt_encrypt_sys(key, pb_input, cb_input, padding_info, @Win32Runtime.fixed_bytes_ptr_opt(pb_iv), cb_iv, @Win32Runtime.fixed_bytes_ptr_opt(pb_output), cb_output, pcb_result_out, flags))
   @Win32Runtime.read_u32_le(pcb_result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_output : UInt32, pb_input? : UInt64 = 0UL, padding_info? : UInt64 = 0UL, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(key)
   ignore(pb_input)
   ignore(cb_input)
@@ -320,16 +320,16 @@ pub fn b_crypt_encrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_outpu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratesymmetrickey>
 #cfg(platform="windows")
-pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_key_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_generate_symmetric_key_sys(algorithm, ph_key_out, @Win32Runtime.bytes_ptr_opt(pb_key_object), cb_key_object, pb_secret, cb_secret, flags))
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
+  @Win32Runtime.check_ntstatus(b_crypt_generate_symmetric_key_sys(algorithm, ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_secret, cb_secret, flags))
   @Win32Runtime.read_u64_le(ph_key_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(algorithm)
   ignore(pb_key_object)
   ignore(cb_key_object)
@@ -345,14 +345,14 @@ pub fn b_crypt_generate_symmetric_key(algorithm : UInt64, cb_key_object : UInt32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcrypthash>
 #cfg(platform="windows")
-pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : Bytes, cb_output : UInt32, pb_secret? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(pb_output)
-  @Win32Runtime.check_ntstatus(b_crypt_hash_sys(algorithm, pb_secret, cb_secret, pb_input, cb_input, @Win32Runtime.bytes_ptr(pb_output), cb_output))
+pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : FixedArray[Byte], cb_output : UInt32, pb_secret? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(pb_output)
+  @Win32Runtime.check_ntstatus(b_crypt_hash_sys(algorithm, pb_secret, cb_secret, pb_input, cb_input, @Win32Runtime.fixed_bytes_ptr(pb_output), cb_output))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : Bytes, cb_output : UInt32, pb_secret? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : FixedArray[Byte], cb_output : UInt32, pb_secret? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(algorithm)
   ignore(pb_secret)
   ignore(cb_secret)
@@ -370,18 +370,18 @@ pub fn b_crypt_hash(algorithm : UInt64, cb_secret : UInt32, pb_input : UInt64, c
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptimportkey>
 #cfg(platform="windows")
-pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, import_key? : UInt64 = 0UL, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, import_key? : UInt64 = 0UL, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let blob_type_w = @Win32Runtime.to_wide_cstr(blob_type)
   defer @Win32Runtime.keep_alive(blob_type_w)
   let ph_key_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_opt(pb_key_object)
-  @Win32Runtime.check_ntstatus(b_crypt_import_key_sys(algorithm, import_key, @Win32Runtime.wide_cstr_ptr(blob_type_w), ph_key_out, @Win32Runtime.bytes_ptr_opt(pb_key_object), cb_key_object, pb_input, cb_input, flags))
+  defer @Win32Runtime.keep_alive_fixed_opt(pb_key_object)
+  @Win32Runtime.check_ntstatus(b_crypt_import_key_sys(algorithm, import_key, @Win32Runtime.wide_cstr_ptr(blob_type_w), ph_key_out, @Win32Runtime.fixed_bytes_ptr_opt(pb_key_object), cb_key_object, pb_input, cb_input, flags))
   @Win32Runtime.read_u64_le(ph_key_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, import_key? : UInt64 = 0UL, pb_key_object? : Bytes, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn b_crypt_import_key(algorithm : UInt64, blob_type : String, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, import_key? : UInt64 = 0UL, pb_key_object? : FixedArray[Byte], flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(algorithm)
   ignore(import_key)
   ignore(blob_type)

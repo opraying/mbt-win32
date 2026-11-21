@@ -162,32 +162,9 @@ pub fn sig_storage_folder() -> String {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `Windows.Foundation.AsyncStatus`.
-#derive(Eq, Debug)
-pub(all) enum AsyncStatus {
-  Started
-  Completed
-  Canceled
-  Error
-}
-
-///|
-pub extend AsyncStatus with Eq::{equal, not_equal}
-
-///|
-pub extend AsyncStatus with @debug.Debug::{to_repr}
-
-///|
-/// From a `@Windows_Foundation.ASYNC_STATUS_*` value.
-pub fn AsyncStatus::from_int(v : Int32) -> AsyncStatus? {
-  match v {
-    @Windows_Foundation.ASYNC_STATUS_STARTED => Some(Started)
-    @Windows_Foundation.ASYNC_STATUS_COMPLETED => Some(Completed)
-    @Windows_Foundation.ASYNC_STATUS_CANCELED => Some(Canceled)
-    @Windows_Foundation.ASYNC_STATUS_ERROR => Some(Error)
-    _ => None
-  }
-}
+/// `Windows.Foundation.AsyncStatus` (alias of `@Win32Runtime.AsyncStatus`, the
+/// status type of `@Win32Runtime.AsyncOperation`).
+pub type AsyncStatus = @Win32Runtime.AsyncStatus
 
 ///|
 /// How `await_async` observed completion.
@@ -211,6 +188,20 @@ pub fn AsyncWaitMode::name(self : AsyncWaitMode) -> String {
   match self {
     Handler => "handler"
     Poll => "poll"
+  }
+}
+
+///|
+/// Wait for a typed async operation with `mode` (`Handler` →
+/// `AsyncOperation::wait`, `Poll` → `AsyncOperation::wait_poll`).
+pub fn[T] async_wait_with(
+  op : @Win32Runtime.AsyncOperation[T],
+  mode : AsyncWaitMode,
+  timeout_ms : UInt32,
+) -> T raise @Win32Runtime.Win32Failure {
+  match mode {
+    Handler => op.wait(timeout_ms~)
+    Poll => op.wait_poll(timeout_ms~)
   }
 }
 
@@ -274,7 +265,7 @@ pub fn async_status(
 fn info_status(
   info : @Windows_Foundation.IAsyncInfo,
 ) -> AsyncStatus raise @Win32Runtime.Win32Failure {
-  match AsyncStatus::from_int(info.status()) {
+  match AsyncStatus::from_int(info.status().to_int()) {
     Some(s) => s
     None => @Win32Runtime.raise_hresult(E_FAIL)
   }
@@ -323,7 +314,7 @@ fn timed_out(
 /// `IAsyncInfo::get_ErrorCode` on `Error`, `E_ASYNC_CANCELED` on
 /// `Canceled`, and cancels + raises `E_ASYNC_TIMEOUT` after ~`timeout_ms`.
 /// Call the interface's `GetResults` afterwards (`async_operation_*`).
-pub fn await_async_poll(
+fn await_async_poll_impl(
   op : @Win32Runtime.ComPtr,
   timeout_ms : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -352,14 +343,15 @@ pub fn await_async_poll(
 ///|
 /// Wait for an async object via a native completion delegate: registers a C
 /// handler implementing `handler_iid` with `put_Completed` (slot 6 of
-/// `IAsyncOperation<T>` / `IAsyncAction` / `*WithProgress`) and blocks on
+/// `IAsyncOperation<T>` / `IAsyncAction` only: `*WithProgress` interfaces have
+/// `put_Completed` at slot 8) and blocks on
 /// its event with the GIL released. `handler_iid` is
 /// `iid_async_operation_completed_handler(sig)` for `IAsyncOperation<T>`,
 /// `iid_async_action_completed_handler()` for `IAsyncAction`, or a
 /// generated `*_completed_handler_iid()`.
 /// Errors/cancel/timeout raise exactly like `await_async_poll`. The handler
 /// stays referenced by the operation until the operation is released.
-pub fn await_async(
+fn await_async_impl(
   op : @Win32Runtime.ComPtr,
   handler_iid : @Win32Runtime.Guid,
   timeout_ms : UInt32,
@@ -388,8 +380,32 @@ pub fn await_async(
 }
 
 ///|
+/// Wait for a raw async `op` by polling `IAsyncInfo::get_Status` (see
+/// `AsyncOperation::wait_poll` for the typed form).
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
+pub fn await_async_poll(
+  op : @Win32Runtime.ComPtr,
+  timeout_ms : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  await_async_poll_impl(op, timeout_ms)
+}
+
+///|
+/// Wait for a raw `IAsyncOperation<T>` / `IAsyncAction` `op` via a native
+/// completion handler implementing `handler_iid` (see `AsyncOperation::wait`).
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
+pub fn await_async(
+  op : @Win32Runtime.ComPtr,
+  handler_iid : @Win32Runtime.Guid,
+  timeout_ms : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  await_async_impl(op, handler_iid, timeout_ms)
+}
+
+///|
 /// Wait using `mode`: `Handler` -> `await_async(op, handler_iid, ...)`,
 /// `Poll` -> `await_async_poll`.
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
 pub fn await_async_with(
   op : @Win32Runtime.ComPtr,
   mode : AsyncWaitMode,
@@ -397,13 +413,14 @@ pub fn await_async_with(
   timeout_ms : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   match mode {
-    Handler => await_async(op, handler_iid, timeout_ms)
-    Poll => await_async_poll(op, timeout_ms)
+    Handler => await_async_impl(op, handler_iid, timeout_ms)
+    Poll => await_async_poll_impl(op, timeout_ms)
   }
 }
 
 ///|
 /// `IAsyncOperation<T>::GetResults` (slot 8) for an interface-typed `T`.
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
 pub fn async_operation_get_object(
   op : @Win32Runtime.ComPtr,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
@@ -416,6 +433,7 @@ pub fn async_operation_get_object(
 
 ///|
 /// `IAsyncOperation<HSTRING>::GetResults` (slot 8).
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
 pub fn async_operation_get_string(
   op : @Win32Runtime.ComPtr,
 ) -> String raise @Win32Runtime.Win32Failure {
@@ -430,6 +448,7 @@ pub fn async_operation_get_string(
 
 ///|
 /// `IAsyncAction::GetResults` (generated `@Windows_Foundation.IAsyncAction`).
+#deprecated("use the `@Win32Runtime.AsyncOperation` returned by the generated method (`wait` / `on_completed`)")
 pub fn async_action_get_results(
   op : @Win32Runtime.ComPtr,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -508,14 +527,13 @@ pub fn json_stringify(
 // ---------------------------------------------------------------------------
 
 ///|
-/// `StorageFolder.GetFolderFromPathAsync(path)` -> owned
-/// `IAsyncOperation<StorageFolder>` (not yet awaited).
+/// `StorageFolder.GetFolderFromPathAsync(path)` (not yet awaited).
 pub fn storage_folder_get_from_path_async(
   path : String,
-) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+) -> @Win32Runtime.AsyncOperation[@Windows_Storage.IStorageFolder] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.storage_folder_statics()
   defer statics.release()
-  statics.get_folder_from_path_async(path).as_com()
+  statics.get_folder_from_path_async(path)
 }
 
 ///|
@@ -525,17 +543,9 @@ pub fn storage_folder_from_path(
   mode : AsyncWaitMode,
   timeout_ms : UInt32,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let statics = @Windows_Storage.storage_folder_statics()
-  defer statics.release()
-  let op = statics.get_folder_from_path_async(path)
+  let op = storage_folder_get_from_path_async(path)
   defer op.release()
-  await_async_with(
-    op.as_com(),
-    mode,
-    @Windows_Storage.IAsyncOperation_StorageFolder::completed_handler_iid(),
-    timeout_ms,
-  )
-  op.get_results().as_com()
+  async_wait_with(op, mode, timeout_ms).as_com()
 }
 
 ///|
@@ -559,21 +569,21 @@ pub fn storage_item_path(
 }
 
 ///|
-/// `PathIO.ReadTextAsync(path)` -> owned `IAsyncOperation<HSTRING>`.
+/// `PathIO.ReadTextAsync(path)` (not yet awaited).
 pub fn path_io_read_text_async(
   path : String,
-) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.path_io_statics()
   defer statics.release()
   statics.read_text_async(path)
 }
 
 ///|
-/// `PathIO.WriteTextAsync(path, contents)` -> owned `IAsyncAction`.
+/// `PathIO.WriteTextAsync(path, contents)` (not yet awaited).
 pub fn path_io_write_text_async(
   path : String,
   contents : String,
-) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.path_io_statics()
   defer statics.release()
   statics.write_text_async(path, contents)
@@ -587,14 +597,8 @@ pub fn path_io_read_text(
   timeout_ms : UInt32,
 ) -> String raise @Win32Runtime.Win32Failure {
   let op = path_io_read_text_async(path)
-  defer ignore(op.release())
-  await_async_with(
-    op,
-    mode,
-    @Windows_Storage.IPathIOStatics::read_text_async_completed_handler_iid(),
-    timeout_ms,
-  )
-  async_operation_get_string(op)
+  defer op.release()
+  async_wait_with(op, mode, timeout_ms)
 }
 
 ///|
@@ -606,12 +610,6 @@ pub fn path_io_write_text(
   timeout_ms : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let op = path_io_write_text_async(path, contents)
-  defer ignore(op.release())
-  await_async_with(
-    op,
-    mode,
-    @Windows_Storage.IPathIOStatics::write_text_async_completed_handler_iid(),
-    timeout_ms,
-  )
-  async_action_get_results(op)
+  defer op.release()
+  async_wait_with(op, mode, timeout_ms)
 }

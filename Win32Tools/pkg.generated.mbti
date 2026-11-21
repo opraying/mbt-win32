@@ -2,7 +2,7 @@
 package "opraying/win32/Win32Tools"
 
 // Values
-pub const EMIT_SCHEMA : String = "23"
+pub const EMIT_SCHEMA : String = "24"
 
 pub const IR_CACHE_SCHEMA : String = "wir9"
 
@@ -14,7 +14,7 @@ pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
-pub const WINRT_EMIT_SCHEMA : String = "10"
+pub const WINRT_EMIT_SCHEMA : String = "14"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 

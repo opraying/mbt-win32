@@ -81,14 +81,14 @@ pub fn mci_get_device_idw(device : String) -> UInt32 {
 /// `mciGetErrorStringW` (`WINMM.dll`), idiomatic form of the raw `mci_get_error_string_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn mci_get_error_string(mcierr : UInt32, text : Bytes, cch_text : UInt32) -> Bool {
-  defer @Win32Runtime.keep_alive(text)
-  mci_get_error_string_w(mcierr, @Win32Runtime.bytes_ptr(text), cch_text) != 0
+pub fn mci_get_error_string(mcierr : UInt32, text : FixedArray[Byte], cch_text : UInt32) -> Bool {
+  defer @Win32Runtime.keep_alive_fixed(text)
+  mci_get_error_string_w(mcierr, @Win32Runtime.fixed_bytes_ptr(text), cch_text) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn mci_get_error_string(mcierr : UInt32, text : Bytes, cch_text : UInt32) -> Bool {
+pub fn mci_get_error_string(mcierr : UInt32, text : FixedArray[Byte], cch_text : UInt32) -> Bool {
   ignore(mcierr)
   ignore(text)
   ignore(cch_text)
@@ -99,16 +99,16 @@ pub fn mci_get_error_string(mcierr : UInt32, text : Bytes, cch_text : UInt32) ->
 /// `mciSendStringW` (`WINMM.dll`), idiomatic form of the raw `mci_send_string_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn mci_send_string(lpstr_command : String, return_length : UInt32, lpstr_return_string? : Bytes, hwnd_callback? : UInt64 = 0UL) -> UInt32 {
+pub fn mci_send_string(lpstr_command : String, return_length : UInt32, lpstr_return_string? : FixedArray[Byte], hwnd_callback? : UInt64 = 0UL) -> UInt32 {
   let lpstr_command_w = @Win32Runtime.to_wide_cstr(lpstr_command)
   defer @Win32Runtime.keep_alive(lpstr_command_w)
-  defer @Win32Runtime.keep_alive_opt(lpstr_return_string)
-  mci_send_string_w(@Win32Runtime.wide_cstr_ptr(lpstr_command_w), @Win32Runtime.bytes_ptr_opt(lpstr_return_string), return_length, hwnd_callback)
+  defer @Win32Runtime.keep_alive_fixed_opt(lpstr_return_string)
+  mci_send_string_w(@Win32Runtime.wide_cstr_ptr(lpstr_command_w), @Win32Runtime.fixed_bytes_ptr_opt(lpstr_return_string), return_length, hwnd_callback)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn mci_send_string(lpstr_command : String, return_length : UInt32, lpstr_return_string? : Bytes, hwnd_callback? : UInt64 = 0UL) -> UInt32 {
+pub fn mci_send_string(lpstr_command : String, return_length : UInt32, lpstr_return_string? : FixedArray[Byte], hwnd_callback? : UInt64 = 0UL) -> UInt32 {
   ignore(lpstr_command)
   ignore(lpstr_return_string)
   ignore(return_length)

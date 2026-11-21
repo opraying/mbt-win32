@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Security_Cryptography"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -23,6 +24,25 @@ pub fn cryptographic_buffer_statics() -> ICryptographicBufferStatics raise @Win3
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum BinaryStringEncoding {
+  Utf8
+  Utf16LE
+  Utf16BE
+  Unrecognized(Int32)
+}
+pub fn BinaryStringEncoding::equal(Self, Self) -> Bool
+pub fn BinaryStringEncoding::from_int(Int32) -> Self
+pub fn BinaryStringEncoding::hash(Self) -> Int32
+pub fn BinaryStringEncoding::hash_combine(Self, Hasher) -> Unit
+pub fn BinaryStringEncoding::name(Self) -> String
+pub fn BinaryStringEncoding::not_equal(Self, Self) -> Bool
+pub fn BinaryStringEncoding::output(Self, &Logger) -> Unit
+pub fn BinaryStringEncoding::to_int(Self) -> Int32
+pub fn BinaryStringEncoding::to_repr(Self) -> @debug.Repr
+pub fn BinaryStringEncoding::to_string(Self) -> String
+pub impl Show for BinaryStringEncoding
+
 pub struct IBuffer {
   // private fields
 }
@@ -40,8 +60,8 @@ pub struct ICryptographicBufferStatics {
 }
 pub fn ICryptographicBufferStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICryptographicBufferStatics::compare(Self, IBuffer, IBuffer) -> Bool raise @Win32Runtime.Win32Failure
-pub fn ICryptographicBufferStatics::convert_binary_to_string(Self, Int32, IBuffer) -> String raise @Win32Runtime.Win32Failure
-pub fn ICryptographicBufferStatics::convert_string_to_binary(Self, String, Int32) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::convert_binary_to_string(Self, BinaryStringEncoding, IBuffer) -> String raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::convert_string_to_binary(Self, String, BinaryStringEncoding) -> IBuffer raise @Win32Runtime.Win32Failure
 pub fn ICryptographicBufferStatics::copy_to_byte_array(Self, IBuffer) -> Bytes raise @Win32Runtime.Win32Failure
 pub fn ICryptographicBufferStatics::copy_to_bytes(Self, IBuffer) -> Bytes raise @Win32Runtime.Win32Failure
 pub fn ICryptographicBufferStatics::create_from_byte_array(Self, Bytes) -> IBuffer raise @Win32Runtime.Win32Failure

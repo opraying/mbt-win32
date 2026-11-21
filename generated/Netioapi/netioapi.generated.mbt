@@ -377,14 +377,14 @@ pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(interface_alias)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.bytes_ptr(interface_alias), length))
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(interface_alias)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.fixed_bytes_ptr(interface_alias), length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
   ignore(interface_alias)
   ignore(length)
@@ -417,14 +417,14 @@ pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(interface_name)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.bytes_ptr(interface_name), length))
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(interface_name)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.fixed_bytes_ptr(interface_name), length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : FixedArray[Byte], length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
   ignore(interface_name)
   ignore(length)

@@ -17,6 +17,3 @@ import {
 
 supported_targets = "native"
 
-options(
-  "native-stub": [ "winrt_async.c", "winrt_event.c" ],
-)

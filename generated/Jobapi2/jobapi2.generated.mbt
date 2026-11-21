@@ -136,17 +136,17 @@ pub fn open_job_object(desired_access : UInt32, inherit_handle : Bool, name : St
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject>
 #cfg(platform="windows")
-pub fn query_information_job_object(job_object_information_class : Int32, job_object_information : Bytes, cb_job_object_information_length : UInt32, job? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(job_object_information)
-  let return_length_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(return_length_out)
-  @Win32Runtime.check_win32_bool(query_information_job_object_sys(job, job_object_information_class, @Win32Runtime.bytes_ptr(job_object_information), cb_job_object_information_length, @Win32Runtime.bytes_ptr(return_length_out)))
-  @Win32Runtime.read_u32_le(return_length_out, 0)
+pub fn query_information_job_object(job_object_information_class : Int32, job_object_information : FixedArray[Byte], cb_job_object_information_length : UInt32, job? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(job_object_information)
+  let return_length_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(return_length_out)
+  @Win32Runtime.check_win32_bool(query_information_job_object_sys(job, job_object_information_class, @Win32Runtime.fixed_bytes_ptr(job_object_information), cb_job_object_information_length, @Win32Runtime.fixed_bytes_ptr(return_length_out)))
+  @Win32Runtime.read_u32_le_fixed(return_length_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_information_job_object(job_object_information_class : Int32, job_object_information : Bytes, cb_job_object_information_length : UInt32, job? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn query_information_job_object(job_object_information_class : Int32, job_object_information : FixedArray[Byte], cb_job_object_information_length : UInt32, job? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(job)
   ignore(job_object_information_class)
   ignore(job_object_information)

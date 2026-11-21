@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Globalization"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -65,6 +66,29 @@ pub fn language_tag_is_well_formed(String) -> Bool raise @Win32Runtime.Win32Fail
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum DayOfWeek {
+  Sunday
+  Monday
+  Tuesday
+  Wednesday
+  Thursday
+  Friday
+  Saturday
+  Unrecognized(Int32)
+}
+pub fn DayOfWeek::equal(Self, Self) -> Bool
+pub fn DayOfWeek::from_int(Int32) -> Self
+pub fn DayOfWeek::hash(Self) -> Int32
+pub fn DayOfWeek::hash_combine(Self, Hasher) -> Unit
+pub fn DayOfWeek::name(Self) -> String
+pub fn DayOfWeek::not_equal(Self, Self) -> Bool
+pub fn DayOfWeek::output(Self, &Logger) -> Unit
+pub fn DayOfWeek::to_int(Self) -> Int32
+pub fn DayOfWeek::to_repr(Self) -> @debug.Repr
+pub fn DayOfWeek::to_string(Self) -> String
+pub impl Show for DayOfWeek
+
 pub struct IApplicationLanguagesStatics {
   // private fields
 }
@@ -114,14 +138,11 @@ pub fn ICalendar::copy_to(Self, Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ICalendar::day(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::day_as_padded_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::day_as_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::day_of_week(Self) -> Int32 raise @Win32Runtime.Win32Failure
-pub fn ICalendar::day_of_week_as_full_solo_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::day_of_week_as_full_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::day_of_week_as_solo_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::day_of_week_as_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::day_of_week(Self) -> DayOfWeek raise @Win32Runtime.Win32Failure
+pub fn ICalendar::day_of_week_as_solo_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::day_of_week_as_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::era(Self) -> Int32 raise @Win32Runtime.Win32Failure
-pub fn ICalendar::era_as_full_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::era_as_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::era_as_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::first_day_in_this_month(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::first_era(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::first_hour_in_this_period(Self) -> Int32 raise @Win32Runtime.Win32Failure
@@ -153,12 +174,10 @@ pub fn ICalendar::minute(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::minute_as_padded_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::minute_as_string(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::month(Self) -> Int32 raise @Win32Runtime.Win32Failure
-pub fn ICalendar::month_as_full_solo_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::month_as_full_string(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::month_as_numeric_string(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::month_as_padded_numeric_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::month_as_solo_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::month_as_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::month_as_solo_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::month_as_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::nanosecond(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::nanosecond_as_padded_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::nanosecond_as_string(Self) -> String raise @Win32Runtime.Win32Failure
@@ -172,8 +191,7 @@ pub fn ICalendar::number_of_seconds_in_this_minute(Self) -> Int32 raise @Win32Ru
 pub fn ICalendar::number_of_years_in_this_era(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::numeral_system(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::period(Self) -> Int32 raise @Win32Runtime.Win32Failure
-pub fn ICalendar::period_as_full_string(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn ICalendar::period_as_string(Self, Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn ICalendar::period_as_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn ICalendar::release(Self) -> Unit
 pub fn ICalendar::resolved_language(Self) -> String raise @Win32Runtime.Win32Failure

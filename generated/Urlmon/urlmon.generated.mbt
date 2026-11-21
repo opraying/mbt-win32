@@ -125,21 +125,21 @@ pub extern "C" fn url_mk_set_session_option(dw_option : UInt32, p_buffer : UInt6
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn co_internet_combine_url(base_url : String, relative_url : String, result : Bytes, cch_result : UInt32, combine_flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn co_internet_combine_url(base_url : String, relative_url : String, result : FixedArray[Byte], cch_result : UInt32, combine_flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   let base_url_w = @Win32Runtime.to_wide_cstr(base_url)
   defer @Win32Runtime.keep_alive(base_url_w)
   let relative_url_w = @Win32Runtime.to_wide_cstr(relative_url)
   defer @Win32Runtime.keep_alive(relative_url_w)
-  defer @Win32Runtime.keep_alive(result)
-  let pcch_result_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pcch_result_out)
-  @Win32Runtime.check_hresult(co_internet_combine_url_sys(@Win32Runtime.wide_cstr_ptr(base_url_w), @Win32Runtime.wide_cstr_ptr(relative_url_w), combine_flags, @Win32Runtime.bytes_ptr(result), cch_result, @Win32Runtime.bytes_ptr(pcch_result_out), 0U))
-  @Win32Runtime.read_u32_le(pcch_result_out, 0)
+  defer @Win32Runtime.keep_alive_fixed(result)
+  let pcch_result_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pcch_result_out)
+  @Win32Runtime.check_hresult(co_internet_combine_url_sys(@Win32Runtime.wide_cstr_ptr(base_url_w), @Win32Runtime.wide_cstr_ptr(relative_url_w), combine_flags, @Win32Runtime.fixed_bytes_ptr(result), cch_result, @Win32Runtime.fixed_bytes_ptr(pcch_result_out), 0U))
+  @Win32Runtime.read_u32_le_fixed(pcch_result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn co_internet_combine_url(base_url : String, relative_url : String, result : Bytes, cch_result : UInt32, combine_flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn co_internet_combine_url(base_url : String, relative_url : String, result : FixedArray[Byte], cch_result : UInt32, combine_flags? : UInt32 = 0U) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(base_url)
   ignore(relative_url)
   ignore(combine_flags)
@@ -269,14 +269,14 @@ pub fn is_valid_url(bc : UInt64, url : String, reserved : UInt32) -> Unit raise 
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn obtain_user_agent_string(option : UInt32, ua_out : Bytes, cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(ua_out)
-  @Win32Runtime.check_hresult(obtain_user_agent_string_sys(option, @Win32Runtime.bytes_ptr(ua_out), cb_size))
+pub fn obtain_user_agent_string(option : UInt32, ua_out : FixedArray[Byte], cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(ua_out)
+  @Win32Runtime.check_hresult(obtain_user_agent_string_sys(option, @Win32Runtime.fixed_bytes_ptr(ua_out), cb_size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn obtain_user_agent_string(option : UInt32, ua_out : Bytes, cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn obtain_user_agent_string(option : UInt32, ua_out : FixedArray[Byte], cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(option)
   ignore(ua_out)
   ignore(cb_size)

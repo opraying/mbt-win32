@@ -118,9 +118,9 @@ pub fn control_service(UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32F
 
 pub fn delete_service(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_service_display_name(UInt64, String, Bytes, display_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_service_display_name(UInt64, String, Bytes, display_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_service_key_name(UInt64, String, Bytes, service_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_service_key_name(UInt64, String, Bytes, service_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn list_services() -> Array[ServiceInfo] raise @Win32Runtime.Win32Failure
 

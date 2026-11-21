@@ -357,14 +357,14 @@ pub fn cm__get__dev_node__status(dn_dev_inst : UInt32, flags? : UInt32 = 0U) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_ida>
 #cfg(platform="windows")
-pub fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : Bytes, buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(buffer)
-  @Win32Runtime.check_configret(cm__get__device_ida_sys(dn_dev_inst, @Win32Runtime.bytes_ptr(buffer), buffer_len, flags))
+pub fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(buffer)
+  @Win32Runtime.check_configret(cm__get__device_ida_sys(dn_dev_inst, @Win32Runtime.fixed_bytes_ptr(buffer), buffer_len, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : Bytes, buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(buffer)
   ignore(buffer_len)
@@ -378,14 +378,14 @@ pub fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : Bytes, buffer_len : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw>
 #cfg(platform="windows")
-pub fn cm__get__device_idw(dn_dev_inst : UInt32, buffer : Bytes, buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(buffer)
-  @Win32Runtime.check_configret(cm__get__device_idw_sys(dn_dev_inst, @Win32Runtime.bytes_ptr(buffer), buffer_len, flags))
+pub fn cm__get__device_idw(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(buffer)
+  @Win32Runtime.check_configret(cm__get__device_idw_sys(dn_dev_inst, @Win32Runtime.fixed_bytes_ptr(buffer), buffer_len, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cm__get__device_idw(dn_dev_inst : UInt32, buffer : Bytes, buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn cm__get__device_idw(dn_dev_inst : UInt32, buffer : FixedArray[Byte], buffer_len : UInt32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(dn_dev_inst)
   ignore(buffer)
   ignore(buffer_len)

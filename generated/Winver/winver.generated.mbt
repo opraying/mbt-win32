@@ -169,16 +169,16 @@ pub extern "C" fn ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lpl
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
 #cfg(platform="windows")
-pub fn get_file_version_info_ex(filename : String, len : UInt32, data : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArray[Byte], flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   let filename_w = @Win32Runtime.to_wide_cstr(filename)
   defer @Win32Runtime.keep_alive(filename_w)
-  defer @Win32Runtime.keep_alive(data)
-  @Win32Runtime.check_win32_bool(get_file_version_info_ex_w(flags, @Win32Runtime.wide_cstr_ptr(filename_w), 0U, len, @Win32Runtime.bytes_ptr(data)))
+  defer @Win32Runtime.keep_alive_fixed(data)
+  @Win32Runtime.check_win32_bool(get_file_version_info_ex_w(flags, @Win32Runtime.wide_cstr_ptr(filename_w), 0U, len, @Win32Runtime.fixed_bytes_ptr(data)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_version_info_ex(filename : String, len : UInt32, data : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArray[Byte], flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(filename)
   ignore(len)
@@ -217,10 +217,10 @@ pub fn get_file_version_info_size_ex(filename : String, flags? : UInt32 = 0U) ->
 pub fn get_file_version_info_size(lptstr_filename : String) -> (UInt32, UInt32) {
   let lptstr_filename_w = @Win32Runtime.to_wide_cstr(lptstr_filename)
   defer @Win32Runtime.keep_alive(lptstr_filename_w)
-  let lpdw_handle_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(lpdw_handle_out)
-  let r = get_file_version_info_size_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), @Win32Runtime.bytes_ptr(lpdw_handle_out))
-  (r, @Win32Runtime.read_u32_le(lpdw_handle_out, 0))
+  let lpdw_handle_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(lpdw_handle_out)
+  let r = get_file_version_info_size_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), @Win32Runtime.fixed_bytes_ptr(lpdw_handle_out))
+  (r, @Win32Runtime.read_u32_le_fixed(lpdw_handle_out, 0))
 }
 
 ///|
@@ -236,16 +236,16 @@ pub fn get_file_version_info_size(lptstr_filename : String) -> (UInt32, UInt32) 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
 #cfg(platform="windows")
-pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let lptstr_filename_w = @Win32Runtime.to_wide_cstr(lptstr_filename)
   defer @Win32Runtime.keep_alive(lptstr_filename_w)
-  defer @Win32Runtime.keep_alive(data)
-  @Win32Runtime.check_win32_bool(get_file_version_info_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), 0U, len, @Win32Runtime.bytes_ptr(data)))
+  defer @Win32Runtime.keep_alive_fixed(data)
+  @Win32Runtime.check_win32_bool(get_file_version_info_w(@Win32Runtime.wide_cstr_ptr(lptstr_filename_w), 0U, len, @Win32Runtime.fixed_bytes_ptr(data)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(lptstr_filename)
   ignore(len)
   ignore(data)

@@ -129,6 +129,73 @@ pub const ASYNC_STATUS_ERROR : Int = 3
 /// `Windows.Foundation.AsyncStatus::Started` = `0`.
 pub const ASYNC_STATUS_STARTED : Int = 0
 
+///|
+/// `Windows.Foundation.AsyncStatus` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `ASYNC_STATUS_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.asyncstatus>
+#derive(Eq, Hash, Debug)
+pub(all) enum AsyncStatus {
+  Canceled
+  Completed
+  Error
+  Started
+  Unrecognized(Int)
+}
+
+///|
+pub extend AsyncStatus with Eq::{equal, not_equal}
+
+///|
+pub extend AsyncStatus with Hash::{hash_combine, hash}
+
+///|
+pub extend AsyncStatus with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn AsyncStatus::to_int(self : AsyncStatus) -> Int {
+  match self {
+    Canceled => 2
+    Completed => 1
+    Error => 3
+    Started => 0
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn AsyncStatus::from_int(v : Int) -> AsyncStatus {
+  match v {
+    2 => Canceled
+    1 => Completed
+    3 => Error
+    0 => Started
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn AsyncStatus::name(self : AsyncStatus) -> String {
+  match self {
+    Canceled => "Canceled"
+    Completed => "Completed"
+    Error => "Error"
+    Started => "Started"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for AsyncStatus with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend AsyncStatus with Show::{output, to_string}
+
 // `Windows.Foundation.PropertyType` (i4)
 
 ///|
@@ -295,6 +362,221 @@ pub const PROPERTY_TYPE_RECT_ARRAY : Int = 1043
 /// `Windows.Foundation.PropertyType::OtherTypeArray` = `1044`.
 pub const PROPERTY_TYPE_OTHER_TYPE_ARRAY : Int = 1044
 
+///|
+/// `Windows.Foundation.PropertyType` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `PROPERTY_TYPE_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.propertytype>
+#derive(Eq, Hash, Debug)
+pub(all) enum PropertyType {
+  Empty
+  UInt8
+  Int16
+  UInt16
+  Int32
+  UInt32
+  Int64
+  UInt64
+  Single
+  Double
+  Char16
+  Boolean
+  String
+  Inspectable
+  DateTime
+  TimeSpan
+  Guid
+  Point
+  Size
+  Rect
+  OtherType
+  UInt8Array
+  Int16Array
+  UInt16Array
+  Int32Array
+  UInt32Array
+  Int64Array
+  UInt64Array
+  SingleArray
+  DoubleArray
+  Char16Array
+  BooleanArray
+  StringArray
+  InspectableArray
+  DateTimeArray
+  TimeSpanArray
+  GuidArray
+  PointArray
+  SizeArray
+  RectArray
+  OtherTypeArray
+  Unrecognized(Int)
+}
+
+///|
+pub extend PropertyType with Eq::{equal, not_equal}
+
+///|
+pub extend PropertyType with Hash::{hash_combine, hash}
+
+///|
+pub extend PropertyType with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn PropertyType::to_int(self : PropertyType) -> Int {
+  match self {
+    Empty => 0
+    UInt8 => 1
+    Int16 => 2
+    UInt16 => 3
+    Int32 => 4
+    UInt32 => 5
+    Int64 => 6
+    UInt64 => 7
+    Single => 8
+    Double => 9
+    Char16 => 10
+    Boolean => 11
+    String => 12
+    Inspectable => 13
+    DateTime => 14
+    TimeSpan => 15
+    Guid => 16
+    Point => 17
+    Size => 18
+    Rect => 19
+    OtherType => 20
+    UInt8Array => 1025
+    Int16Array => 1026
+    UInt16Array => 1027
+    Int32Array => 1028
+    UInt32Array => 1029
+    Int64Array => 1030
+    UInt64Array => 1031
+    SingleArray => 1032
+    DoubleArray => 1033
+    Char16Array => 1034
+    BooleanArray => 1035
+    StringArray => 1036
+    InspectableArray => 1037
+    DateTimeArray => 1038
+    TimeSpanArray => 1039
+    GuidArray => 1040
+    PointArray => 1041
+    SizeArray => 1042
+    RectArray => 1043
+    OtherTypeArray => 1044
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn PropertyType::from_int(v : Int) -> PropertyType {
+  match v {
+    0 => Empty
+    1 => UInt8
+    2 => Int16
+    3 => UInt16
+    4 => Int32
+    5 => UInt32
+    6 => Int64
+    7 => UInt64
+    8 => Single
+    9 => Double
+    10 => Char16
+    11 => Boolean
+    12 => String
+    13 => Inspectable
+    14 => DateTime
+    15 => TimeSpan
+    16 => Guid
+    17 => Point
+    18 => Size
+    19 => Rect
+    20 => OtherType
+    1025 => UInt8Array
+    1026 => Int16Array
+    1027 => UInt16Array
+    1028 => Int32Array
+    1029 => UInt32Array
+    1030 => Int64Array
+    1031 => UInt64Array
+    1032 => SingleArray
+    1033 => DoubleArray
+    1034 => Char16Array
+    1035 => BooleanArray
+    1036 => StringArray
+    1037 => InspectableArray
+    1038 => DateTimeArray
+    1039 => TimeSpanArray
+    1040 => GuidArray
+    1041 => PointArray
+    1042 => SizeArray
+    1043 => RectArray
+    1044 => OtherTypeArray
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn PropertyType::name(self : PropertyType) -> String {
+  match self {
+    Empty => "Empty"
+    UInt8 => "UInt8"
+    Int16 => "Int16"
+    UInt16 => "UInt16"
+    Int32 => "Int32"
+    UInt32 => "UInt32"
+    Int64 => "Int64"
+    UInt64 => "UInt64"
+    Single => "Single"
+    Double => "Double"
+    Char16 => "Char16"
+    Boolean => "Boolean"
+    String => "String"
+    Inspectable => "Inspectable"
+    DateTime => "DateTime"
+    TimeSpan => "TimeSpan"
+    Guid => "Guid"
+    Point => "Point"
+    Size => "Size"
+    Rect => "Rect"
+    OtherType => "OtherType"
+    UInt8Array => "UInt8Array"
+    Int16Array => "Int16Array"
+    UInt16Array => "UInt16Array"
+    Int32Array => "Int32Array"
+    UInt32Array => "UInt32Array"
+    Int64Array => "Int64Array"
+    UInt64Array => "UInt64Array"
+    SingleArray => "SingleArray"
+    DoubleArray => "DoubleArray"
+    Char16Array => "Char16Array"
+    BooleanArray => "BooleanArray"
+    StringArray => "StringArray"
+    InspectableArray => "InspectableArray"
+    DateTimeArray => "DateTimeArray"
+    TimeSpanArray => "TimeSpanArray"
+    GuidArray => "GuidArray"
+    PointArray => "PointArray"
+    SizeArray => "SizeArray"
+    RectArray => "RectArray"
+    OtherTypeArray => "OtherTypeArray"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for PropertyType with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend PropertyType with Show::{output, to_string}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IClosable
 // ---------------------------------------------------------------------------
@@ -397,11 +679,11 @@ pub fn IAsyncInfo::id(self : IAsyncInfo) -> UInt raise @Win32Runtime.Win32Failur
 
 ///|
 /// `IAsyncInfo::get_Status` [propget] (vtable slot 7).
-pub fn IAsyncInfo::status(self : IAsyncInfo) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IAsyncInfo::status(self : IAsyncInfo) -> AsyncStatus raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
+  AsyncStatus::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
 
 ///|
@@ -588,11 +870,11 @@ pub fn IPropertyValue::release(self : IPropertyValue) -> Unit {
 
 ///|
 /// `IPropertyValue::get_Type` [propget] (vtable slot 6).
-pub fn IPropertyValue::type_(self : IPropertyValue) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValue::type_(self : IPropertyValue) -> PropertyType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
+  PropertyType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
 
 ///|

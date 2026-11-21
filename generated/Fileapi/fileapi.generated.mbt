@@ -374,14 +374,14 @@ pub fn flush_file_buffers(file : UInt64) -> Unit raise @Win32Runtime.Win32Failur
 pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   let directory_name_w = directory_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(directory_name_w)
-  let free_bytes_available_to_caller_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(free_bytes_available_to_caller_out)
-  let total_number_of_bytes_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(total_number_of_bytes_out)
-  let total_number_of_free_bytes_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(total_number_of_free_bytes_out)
-  @Win32Runtime.check_win32_bool(get_disk_free_space_ex_w(@Win32Runtime.wide_cstr_ptr_opt(directory_name_w), @Win32Runtime.bytes_ptr(free_bytes_available_to_caller_out), @Win32Runtime.bytes_ptr(total_number_of_bytes_out), @Win32Runtime.bytes_ptr(total_number_of_free_bytes_out)))
-  (@Win32Runtime.read_u64_le(free_bytes_available_to_caller_out, 0), @Win32Runtime.read_u64_le(total_number_of_bytes_out, 0), @Win32Runtime.read_u64_le(total_number_of_free_bytes_out, 0))
+  let free_bytes_available_to_caller_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(free_bytes_available_to_caller_out)
+  let total_number_of_bytes_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(total_number_of_bytes_out)
+  let total_number_of_free_bytes_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(total_number_of_free_bytes_out)
+  @Win32Runtime.check_win32_bool(get_disk_free_space_ex_w(@Win32Runtime.wide_cstr_ptr_opt(directory_name_w), @Win32Runtime.fixed_bytes_ptr(free_bytes_available_to_caller_out), @Win32Runtime.fixed_bytes_ptr(total_number_of_bytes_out), @Win32Runtime.fixed_bytes_ptr(total_number_of_free_bytes_out)))
+  (@Win32Runtime.read_u64_le_fixed(free_bytes_available_to_caller_out, 0), @Win32Runtime.read_u64_le_fixed(total_number_of_bytes_out, 0), @Win32Runtime.read_u64_le_fixed(total_number_of_free_bytes_out, 0))
 }
 
 ///|
@@ -473,10 +473,10 @@ pub fn set_end_of_file(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
 #cfg(platform="windows")
 pub fn set_file_pointer_ex(file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
-  let new_file_pointer_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(new_file_pointer_out)
-  @Win32Runtime.check_win32_bool(set_file_pointer_ex_sys(file, li_distance_to_move, @Win32Runtime.bytes_ptr(new_file_pointer_out), move_method))
-  @Win32Runtime.read_u64_le(new_file_pointer_out, 0).reinterpret_as_int64()
+  let new_file_pointer_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(new_file_pointer_out)
+  @Win32Runtime.check_win32_bool(set_file_pointer_ex_sys(file, li_distance_to_move, @Win32Runtime.fixed_bytes_ptr(new_file_pointer_out), move_method))
+  @Win32Runtime.read_u64_le_fixed(new_file_pointer_out, 0).reinterpret_as_int64()
 }
 
 ///|

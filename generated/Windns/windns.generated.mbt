@@ -247,16 +247,16 @@ pub extern "C" fn dns_write_question_to_buffer_w_sys(p_dns_buffer : Bytes, pdw_b
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
-pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : Bytes) -> Int32 {
+pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Int32 {
   let pws_adapter_name_w = pws_adapter_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(pws_adapter_name_w)
-  defer @Win32Runtime.keep_alive_opt(buffer)
-  dns_query_config_sys(config, flag, @Win32Runtime.wide_cstr_ptr_opt(pws_adapter_name_w), reserved, @Win32Runtime.bytes_ptr_opt(buffer), buf_len)
+  defer @Win32Runtime.keep_alive_fixed_opt(buffer)
+  dns_query_config_sys(config, flag, @Win32Runtime.wide_cstr_ptr_opt(pws_adapter_name_w), reserved, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buf_len)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : Bytes) -> Int32 {
+pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adapter_name? : String, reserved? : UInt64 = 0UL, buffer? : FixedArray[Byte]) -> Int32 {
   ignore(config)
   ignore(flag)
   ignore(pws_adapter_name)

@@ -22,7 +22,7 @@ pub fn create_job_object(job_attributes? : UInt64, name? : String) -> UInt64 rai
 
 pub fn open_job_object(UInt32, Bool, String) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn query_information_job_object(Int32, Bytes, UInt32, job? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn query_information_job_object(Int32, FixedArray[Byte], UInt32, job? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn set_information_job_object(UInt64, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

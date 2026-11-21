@@ -181,17 +181,17 @@ pub fn txf_log_destroy_read_context(txf_log_context : UInt64) -> Unit raise @Win
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogreadrecords>
 #cfg(platform="windows")
-pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(buffer)
+pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(buffer)
   let bytes_used_out = Bytes::make(8, b'\x00')
   let record_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(txf_log_read_records_sys(txf_log_context, buffer_length, @Win32Runtime.bytes_ptr(buffer), bytes_used_out, record_count_out))
+  @Win32Runtime.check_win32_bool(txf_log_read_records_sys(txf_log_context, buffer_length, @Win32Runtime.fixed_bytes_ptr(buffer), bytes_used_out, record_count_out))
   (@Win32Runtime.read_u32_le(bytes_used_out, 0), @Win32Runtime.read_u32_le(record_count_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(txf_log_context)
   ignore(buffer_length)
   ignore(buffer)
@@ -202,14 +202,14 @@ pub fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, bu
 /// `TxfLogRecordGetFileName` (`txfw32.dll`), idiomatic form of the raw `txf_log_record_get_file_name_sys`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, name_buffer : Bytes, name_buffer_length_in_bytes : Bytes, txf_id? : UInt64 = 0UL) -> Bool {
-  defer @Win32Runtime.keep_alive(name_buffer)
-  txf_log_record_get_file_name_sys(record_buffer, record_buffer_length_in_bytes, @Win32Runtime.bytes_ptr(name_buffer), name_buffer_length_in_bytes, txf_id) != 0
+pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, name_buffer : FixedArray[Byte], name_buffer_length_in_bytes : Bytes, txf_id? : UInt64 = 0UL) -> Bool {
+  defer @Win32Runtime.keep_alive_fixed(name_buffer)
+  txf_log_record_get_file_name_sys(record_buffer, record_buffer_length_in_bytes, @Win32Runtime.fixed_bytes_ptr(name_buffer), name_buffer_length_in_bytes, txf_id) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, name_buffer : Bytes, name_buffer_length_in_bytes : Bytes, txf_id? : UInt64 = 0UL) -> Bool {
+pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, name_buffer : FixedArray[Byte], name_buffer_length_in_bytes : Bytes, txf_id? : UInt64 = 0UL) -> Bool {
   ignore(record_buffer)
   ignore(record_buffer_length_in_bytes)
   ignore(name_buffer)
@@ -225,10 +225,10 @@ pub fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length
 #cfg(platform="windows")
 pub fn txf_log_record_get_generic_type(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32) -> (UInt32, Int64)? {
   let generic_type_out = Bytes::make(8, b'\x00')
-  let virtual_clock_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(virtual_clock_out)
-  let ok = txf_log_record_get_generic_type_sys(record_buffer, record_buffer_length_in_bytes, generic_type_out, @Win32Runtime.bytes_ptr(virtual_clock_out)) != 0
-  if ok { Some((@Win32Runtime.read_u32_le(generic_type_out, 0), @Win32Runtime.read_u64_le(virtual_clock_out, 0).reinterpret_as_int64())) } else { None }
+  let virtual_clock_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(virtual_clock_out)
+  let ok = txf_log_record_get_generic_type_sys(record_buffer, record_buffer_length_in_bytes, generic_type_out, @Win32Runtime.fixed_bytes_ptr(virtual_clock_out)) != 0
+  if ok { Some((@Win32Runtime.read_u32_le(generic_type_out, 0), @Win32Runtime.read_u64_le_fixed(virtual_clock_out, 0).reinterpret_as_int64())) } else { None }
 }
 
 ///|

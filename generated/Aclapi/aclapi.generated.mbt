@@ -550,17 +550,17 @@ pub fn get_inheritance_source(object_name : String, object_type : Int32, securit
 pub fn get_named_security_info(object_name : String, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   let object_name_w = @Win32Runtime.to_wide_cstr(object_name)
   defer @Win32Runtime.keep_alive(object_name_w)
-  let ppsid_owner_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(ppsid_owner_out)
-  let ppsid_group_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(ppsid_group_out)
-  let pp_dacl_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_dacl_out)
-  let pp_sacl_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_sacl_out)
+  let ppsid_owner_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(ppsid_owner_out)
+  let ppsid_group_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(ppsid_group_out)
+  let pp_dacl_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_dacl_out)
+  let pp_sacl_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_sacl_out)
   let pp_security_descriptor_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_named_security_info_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, @Win32Runtime.bytes_ptr(ppsid_owner_out), @Win32Runtime.bytes_ptr(ppsid_group_out), @Win32Runtime.bytes_ptr(pp_dacl_out), @Win32Runtime.bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
-  (@Win32Runtime.read_u64_le(ppsid_owner_out, 0), @Win32Runtime.read_u64_le(ppsid_group_out, 0), @Win32Runtime.read_u64_le(pp_dacl_out, 0), @Win32Runtime.read_u64_le(pp_sacl_out, 0), @Win32Runtime.read_u64_le(pp_security_descriptor_out, 0))
+  @Win32Runtime.check_win32_error(get_named_security_info_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
+  (@Win32Runtime.read_u64_le_fixed(ppsid_owner_out, 0), @Win32Runtime.read_u64_le_fixed(ppsid_group_out, 0), @Win32Runtime.read_u64_le_fixed(pp_dacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_sacl_out, 0), @Win32Runtime.read_u64_le(pp_security_descriptor_out, 0))
 }
 
 ///|
@@ -580,18 +580,18 @@ pub fn get_named_security_info(object_name : String, object_type : Int32, securi
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo>
 #cfg(platform="windows")
 pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let ppsid_owner_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(ppsid_owner_out)
-  let ppsid_group_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(ppsid_group_out)
-  let pp_dacl_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_dacl_out)
-  let pp_sacl_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_sacl_out)
-  let pp_security_descriptor_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_security_descriptor_out)
-  @Win32Runtime.check_win32_error(get_security_info_sys(handle, object_type, security_info, @Win32Runtime.bytes_ptr(ppsid_owner_out), @Win32Runtime.bytes_ptr(ppsid_group_out), @Win32Runtime.bytes_ptr(pp_dacl_out), @Win32Runtime.bytes_ptr(pp_sacl_out), @Win32Runtime.bytes_ptr(pp_security_descriptor_out)))
-  (@Win32Runtime.read_u64_le(ppsid_owner_out, 0), @Win32Runtime.read_u64_le(ppsid_group_out, 0), @Win32Runtime.read_u64_le(pp_dacl_out, 0), @Win32Runtime.read_u64_le(pp_sacl_out, 0), @Win32Runtime.read_u64_le(pp_security_descriptor_out, 0))
+  let ppsid_owner_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(ppsid_owner_out)
+  let ppsid_group_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(ppsid_group_out)
+  let pp_dacl_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_dacl_out)
+  let pp_sacl_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_sacl_out)
+  let pp_security_descriptor_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_security_descriptor_out)
+  @Win32Runtime.check_win32_error(get_security_info_sys(handle, object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), @Win32Runtime.fixed_bytes_ptr(pp_security_descriptor_out)))
+  (@Win32Runtime.read_u64_le_fixed(ppsid_owner_out, 0), @Win32Runtime.read_u64_le_fixed(ppsid_group_out, 0), @Win32Runtime.read_u64_le_fixed(pp_dacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_sacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_security_descriptor_out, 0))
 }
 
 ///|
@@ -611,18 +611,18 @@ pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : U
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-lookupsecuritydescriptorpartsw>
 #cfg(platform="windows")
 pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let pp_owner_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_owner_out)
-  let pp_group_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_group_out)
-  let count_of_access_entries_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(count_of_access_entries_out)
+  let pp_owner_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_owner_out)
+  let pp_group_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_group_out)
+  let count_of_access_entries_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(count_of_access_entries_out)
   let pp_list_of_access_entries_out = Bytes::make(8, b'\x00')
-  let count_of_audit_entries_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(count_of_audit_entries_out)
+  let count_of_audit_entries_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(count_of_audit_entries_out)
   let pp_list_of_audit_entries_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_w(@Win32Runtime.bytes_ptr(pp_owner_out), @Win32Runtime.bytes_ptr(pp_group_out), @Win32Runtime.bytes_ptr(count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.bytes_ptr(count_of_audit_entries_out), pp_list_of_audit_entries_out, sd))
-  (@Win32Runtime.read_u64_le(pp_owner_out, 0), @Win32Runtime.read_u64_le(pp_group_out, 0), @Win32Runtime.read_u32_le(count_of_access_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le(count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_audit_entries_out, 0))
+  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_w(@Win32Runtime.fixed_bytes_ptr(pp_owner_out), @Win32Runtime.fixed_bytes_ptr(pp_group_out), @Win32Runtime.fixed_bytes_ptr(count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.fixed_bytes_ptr(count_of_audit_entries_out), pp_list_of_audit_entries_out, sd))
+  (@Win32Runtime.read_u64_le_fixed(pp_owner_out, 0), @Win32Runtime.read_u64_le_fixed(pp_group_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_access_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le_fixed(count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_audit_entries_out, 0))
 }
 
 ///|

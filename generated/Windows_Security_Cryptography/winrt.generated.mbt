@@ -73,6 +73,69 @@ pub const BINARY_STRING_ENCODING_UTF16_LE : Int = 1
 /// `Windows.Security.Cryptography.BinaryStringEncoding::Utf16BE` = `2`.
 pub const BINARY_STRING_ENCODING_UTF16_BE : Int = 2
 
+///|
+/// `Windows.Security.Cryptography.BinaryStringEncoding` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `BINARY_STRING_ENCODING_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.binarystringencoding>
+#derive(Eq, Hash, Debug)
+pub(all) enum BinaryStringEncoding {
+  Utf8
+  Utf16LE
+  Utf16BE
+  Unrecognized(Int)
+}
+
+///|
+pub extend BinaryStringEncoding with Eq::{equal, not_equal}
+
+///|
+pub extend BinaryStringEncoding with Hash::{hash_combine, hash}
+
+///|
+pub extend BinaryStringEncoding with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn BinaryStringEncoding::to_int(self : BinaryStringEncoding) -> Int {
+  match self {
+    Utf8 => 0
+    Utf16LE => 1
+    Utf16BE => 2
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn BinaryStringEncoding::from_int(v : Int) -> BinaryStringEncoding {
+  match v {
+    0 => Utf8
+    1 => Utf16LE
+    2 => Utf16BE
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn BinaryStringEncoding::name(self : BinaryStringEncoding) -> String {
+  match self {
+    Utf8 => "Utf8"
+    Utf16LE => "Utf16LE"
+    Utf16BE => "Utf16BE"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for BinaryStringEncoding with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend BinaryStringEncoding with Show::{output, to_string}
+
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IBuffer
 // ---------------------------------------------------------------------------
@@ -276,21 +339,21 @@ pub fn ICryptographicBufferStatics::encode_to_base64_string(self : ICryptographi
 
 ///|
 /// `ICryptographicBufferStatics::ConvertStringToBinary` (vtable slot 15).
-pub fn ICryptographicBufferStatics::convert_string_to_binary(self : ICryptographicBufferStatics, value : String, encoding : Int) -> IBuffer raise @Win32Runtime.Win32Failure {
+pub fn ICryptographicBufferStatics::convert_string_to_binary(self : ICryptographicBufferStatics, value : String, encoding : BinaryStringEncoding) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(15, w_h0.raw_ptr(), encoding.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(15, w_h0.raw_ptr(), encoding.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
 
 ///|
 /// `ICryptographicBufferStatics::ConvertBinaryToString` (vtable slot 16).
-pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptographicBufferStatics, encoding : Int, buffer : IBuffer) -> String raise @Win32Runtime.Win32Failure {
+pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptographicBufferStatics, encoding : BinaryStringEncoding, buffer : IBuffer) -> String raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(16, encoding.reinterpret_as_uint().to_uint64(), buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.ptr.call3(16, encoding.to_int().reinterpret_as_uint().to_uint64(), buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }

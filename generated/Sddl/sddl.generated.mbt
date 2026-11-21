@@ -86,10 +86,10 @@ pub extern "C" fn convert_string_sid_to_sid_w(string_sid : UInt64, sid : Bytes) 
 #cfg(platform="windows")
 pub fn convert_security_descriptor_to_string_security_descriptor(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let string_security_descriptor_out = Bytes::make(8, b'\x00')
-  let string_security_descriptor_len_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(string_security_descriptor_len_out)
-  @Win32Runtime.check_win32_bool(convert_security_descriptor_to_string_security_descriptor_w(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor_out, @Win32Runtime.bytes_ptr(string_security_descriptor_len_out)))
-  (@Win32Runtime.read_u64_le(string_security_descriptor_out, 0), @Win32Runtime.read_u32_le(string_security_descriptor_len_out, 0))
+  let string_security_descriptor_len_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(string_security_descriptor_len_out)
+  @Win32Runtime.check_win32_bool(convert_security_descriptor_to_string_security_descriptor_w(security_descriptor, requested_string_sd_revision, security_information, string_security_descriptor_out, @Win32Runtime.fixed_bytes_ptr(string_security_descriptor_len_out)))
+  (@Win32Runtime.read_u64_le(string_security_descriptor_out, 0), @Win32Runtime.read_u32_le_fixed(string_security_descriptor_len_out, 0))
 }
 
 ///|
@@ -132,10 +132,10 @@ pub fn convert_string_security_descriptor_to_security_descriptor(string_security
   let string_security_descriptor_w = @Win32Runtime.to_wide_cstr(string_security_descriptor)
   defer @Win32Runtime.keep_alive(string_security_descriptor_w)
   let security_descriptor_out = Bytes::make(8, b'\x00')
-  let security_descriptor_size_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(security_descriptor_size_out)
-  @Win32Runtime.check_win32_bool(convert_string_security_descriptor_to_security_descriptor_w(@Win32Runtime.wide_cstr_ptr(string_security_descriptor_w), string_sd_revision, security_descriptor_out, @Win32Runtime.bytes_ptr(security_descriptor_size_out)))
-  (@Win32Runtime.read_u64_le(security_descriptor_out, 0), @Win32Runtime.read_u32_le(security_descriptor_size_out, 0))
+  let security_descriptor_size_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(security_descriptor_size_out)
+  @Win32Runtime.check_win32_bool(convert_string_security_descriptor_to_security_descriptor_w(@Win32Runtime.wide_cstr_ptr(string_security_descriptor_w), string_sd_revision, security_descriptor_out, @Win32Runtime.fixed_bytes_ptr(security_descriptor_size_out)))
+  (@Win32Runtime.read_u64_le(security_descriptor_out, 0), @Win32Runtime.read_u32_le_fixed(security_descriptor_size_out, 0))
 }
 
 ///|

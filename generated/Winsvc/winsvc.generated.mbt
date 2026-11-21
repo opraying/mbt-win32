@@ -342,16 +342,16 @@ pub fn delete_service(service : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicedisplaynamew>
 #cfg(platform="windows")
-pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
   defer @Win32Runtime.keep_alive(service_name_w)
-  defer @Win32Runtime.keep_alive_opt(display_name)
-  @Win32Runtime.check_win32_bool(get_service_display_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), @Win32Runtime.bytes_ptr_opt(display_name), lpcch_buffer))
+  defer @Win32Runtime.keep_alive_fixed_opt(display_name)
+  @Win32Runtime.check_win32_bool(get_service_display_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), @Win32Runtime.fixed_bytes_ptr_opt(display_name), lpcch_buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(sc_manager)
   ignore(service_name)
   ignore(display_name)
@@ -365,16 +365,16 @@ pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcc
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicekeynamew>
 #cfg(platform="windows")
-pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let display_name_w = @Win32Runtime.to_wide_cstr(display_name)
   defer @Win32Runtime.keep_alive(display_name_w)
-  defer @Win32Runtime.keep_alive_opt(service_name)
-  @Win32Runtime.check_win32_bool(get_service_key_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(display_name_w), @Win32Runtime.bytes_ptr_opt(service_name), lpcch_buffer))
+  defer @Win32Runtime.keep_alive_fixed_opt(service_name)
+  @Win32Runtime.check_win32_bool(get_service_key_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(display_name_w), @Win32Runtime.fixed_bytes_ptr_opt(service_name), lpcch_buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(sc_manager)
   ignore(display_name)
   ignore(service_name)

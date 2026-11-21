@@ -155,7 +155,7 @@ fn xml_check() -> String raise @Win32Runtime.Win32Failure {
   let n_by_tag = by_tag.length()
   by_tag.release()
   if n_items != 2U ||
-    second_kind != @Windows_Data_Xml_Dom.NODE_TYPE_ELEMENT_NODE ||
+    second_kind != @Windows_Data_Xml_Dom.NodeType::ElementNode ||
     beta != "beta" ||
     n_by_tag != 2U {
     abort(
@@ -181,8 +181,7 @@ fn globalization_check() -> String raise @Win32Runtime.Win32Failure {
     month > 12 ||
     day < 1 ||
     day > 31 ||
-    dow < @Windows_Globalization.DAY_OF_WEEK_SUNDAY ||
-    dow > @Windows_Globalization.DAY_OF_WEEK_SATURDAY {
+    dow is @Windows_Globalization.DayOfWeek::Unrecognized(_) {
     abort("Calendar mismatch: \{year}-\{month}-\{day} dow=\{dow}")
   }
   let lang = @Windows_Globalization.language_create("en-US")
@@ -219,9 +218,9 @@ fn networking_check() -> String raise @Win32Runtime.Win32Failure {
   h2.release()
   ip.release()
   if canonical != "localhost" ||
-    kind != @Windows_Networking.HOST_NAME_TYPE_DOMAIN_NAME ||
+    kind != @Windows_Networking.HostNameType::DomainName ||
     !equal ||
-    ip_kind != @Windows_Networking.HOST_NAME_TYPE_IPV4 {
+    ip_kind != @Windows_Networking.HostNameType::Ipv4 {
     abort(
       "HostName mismatch: canonical=\{canonical} type=\{kind} equal=\{equal} ip_type=\{ip_kind}",
     )
@@ -232,7 +231,7 @@ fn networking_check() -> String raise @Win32Runtime.Win32Failure {
 ///|
 #cfg(platform="windows")
 fn crypto_check() -> String raise @Win32Runtime.Win32Failure {
-  let enc = @Windows_Security_Cryptography.BINARY_STRING_ENCODING_UTF8
+  let enc = @Windows_Security_Cryptography.BinaryStringEncoding::Utf8
   let s = @Windows_Security_Cryptography.cryptographic_buffer_statics()
   defer s.release()
   let rnd = s.generate_random(16U)

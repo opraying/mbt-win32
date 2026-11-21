@@ -3,8 +3,8 @@ package "opraying/win32/WinRT"
 
 import {
   "moonbitlang/core/debug",
-  "moonbitlang/core/ref",
   "opraying/win32/Win32Runtime",
+  "opraying/win32/Windows_Storage",
 }
 
 // Values
@@ -40,20 +40,28 @@ pub const STORAGE_FOLDER_CLASS : String = "Windows.Storage.StorageFolder"
 
 pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
 
+#deprecated
 pub fn async_action_get_results(@Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn async_cancel(@Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn async_operation_get_object(@Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn async_operation_get_string(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
 
-pub fn async_status(@Win32Runtime.ComPtr) -> AsyncStatus raise @Win32Runtime.Win32Failure
+pub fn async_status(@Win32Runtime.ComPtr) -> @Win32Runtime.AsyncStatus raise @Win32Runtime.Win32Failure
 
+pub fn[T] async_wait_with(@Win32Runtime.AsyncOperation[T], AsyncWaitMode, UInt32) -> T raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn await_async(@Win32Runtime.ComPtr, @Win32Runtime.Guid, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn await_async_poll(@Win32Runtime.ComPtr, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn await_async_with(@Win32Runtime.ComPtr, AsyncWaitMode, @Win32Runtime.Guid, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn borrow_com(UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -156,11 +164,11 @@ pub fn observable_map_add_map_changed(@Win32Runtime.ComPtr, String, String, (Map
 
 pub fn path_io_read_text(String, AsyncWaitMode, UInt32) -> String raise @Win32Runtime.Win32Failure
 
-pub fn path_io_read_text_async(String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn path_io_read_text_async(String) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure
 
 pub fn path_io_write_text(String, String, AsyncWaitMode, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn path_io_write_text_async(String, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn path_io_write_text_async(String, String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
 
 pub fn property_value_create_bool(Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
@@ -190,7 +198,7 @@ pub fn sig_storage_folder() -> String
 
 pub fn storage_folder_from_path(String, AsyncWaitMode, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
-pub fn storage_folder_get_from_path_async(String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn storage_folder_get_from_path_async(String) -> @Win32Runtime.AsyncOperation[@Windows_Storage.IStorageFolder] raise @Win32Runtime.Win32Failure
 
 pub fn storage_item_name(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
 
@@ -201,18 +209,6 @@ pub fn string_iterable_to_array(@Win32Runtime.ComPtr) -> Array[String] raise @Wi
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
-pub(all) enum AsyncStatus {
-  Started
-  Completed
-  Canceled
-  Error
-}
-pub fn AsyncStatus::equal(Self, Self) -> Bool
-pub fn AsyncStatus::from_int(Int32) -> Self?
-pub fn AsyncStatus::not_equal(Self, Self) -> Bool
-pub fn AsyncStatus::to_repr(Self) -> @debug.Repr
-
 #derive(Eq, @debug.Debug)
 pub(all) enum AsyncWaitMode {
   Handler
@@ -235,16 +231,6 @@ pub fn CollectionChange::from_int(Int32) -> Self?
 pub fn CollectionChange::name(Self) -> String
 pub fn CollectionChange::not_equal(Self, Self) -> Bool
 pub fn CollectionChange::to_repr(Self) -> @debug.Repr
-
-pub struct EventDelegate {
-  com : @Win32Runtime.ComPtr
-  slot : UInt64
-  closed : @ref.Ref[Bool]
-}
-pub fn EventDelegate::close(Self) -> Unit
-pub fn EventDelegate::com(Self) -> @Win32Runtime.ComPtr
-pub fn EventDelegate::new(@Win32Runtime.Guid, (UInt64, UInt64) -> Int32) -> Self raise @Win32Runtime.Win32Failure
-pub fn EventDelegate::ref_count(Self) -> Int32
 
 pub struct InspectableMapView {
   // private fields
@@ -271,7 +257,7 @@ pub fn MapChangedEvent::to_repr(Self) -> @debug.Repr
 pub struct MapChangedRegistration {
   map : @Win32Runtime.ComPtr
   token : Int64
-  delegate : EventDelegate
+  delegate : @Win32Runtime.WinRtDelegate
 }
 pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn MapChangedRegistration::token(Self) -> Int64
@@ -379,6 +365,10 @@ pub fn StringVectorView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn StringVectorView::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 
 // Type aliases
+pub using @Win32Runtime {type AsyncStatus}
+
 pub type DelegateHandler = (UInt64, UInt64) -> Int32
+
+pub using @Win32Runtime {type WinRtDelegate as EventDelegate}
 
 // Traits

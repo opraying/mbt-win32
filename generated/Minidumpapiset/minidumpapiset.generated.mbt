@@ -79,10 +79,10 @@ pub extern "C" fn mini_dump_write_dump_sys(h_process : UInt64, process_id : UInt
 pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32) -> (UInt64, UInt64, UInt32)? {
   let dir_out = Bytes::make(8, b'\x00')
   let stream_pointer_out = Bytes::make(8, b'\x00')
-  let stream_size_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(stream_size_out)
-  let ok = mini_dump_read_dump_stream_sys(base_of_dump, stream_number, dir_out, stream_pointer_out, @Win32Runtime.bytes_ptr(stream_size_out)) != 0
-  if ok { Some((@Win32Runtime.read_u64_le(dir_out, 0), @Win32Runtime.read_u64_le(stream_pointer_out, 0), @Win32Runtime.read_u32_le(stream_size_out, 0))) } else { None }
+  let stream_size_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(stream_size_out)
+  let ok = mini_dump_read_dump_stream_sys(base_of_dump, stream_number, dir_out, stream_pointer_out, @Win32Runtime.fixed_bytes_ptr(stream_size_out)) != 0
+  if ok { Some((@Win32Runtime.read_u64_le(dir_out, 0), @Win32Runtime.read_u64_le(stream_pointer_out, 0), @Win32Runtime.read_u32_le_fixed(stream_size_out, 0))) } else { None }
 }
 
 ///|

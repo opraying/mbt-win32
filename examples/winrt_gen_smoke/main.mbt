@@ -1,7 +1,8 @@
 ///|
 /// WinRT projection smoke test: only generated bindings
 /// (`Windows_Foundation`, `Windows_Data_Json`, `Windows_Storage`, produced by
-/// Win32Tools from Windows.winmd) plus `@WinRT.await_async` for completion.
+/// Win32Tools from Windows.winmd); async methods return typed
+/// `@Win32Runtime.AsyncOperation[T]` values.
 ///
 /// On Windows 11 x64 + MSVC:
 /// - Uri factory: CreateUri -> host / port / scheme / path / query, IStringable
@@ -181,7 +182,7 @@ fn json_check() -> String raise @Win32Runtime.Win32Failure {
   if a0 != 1.5 ||
     a1 != "two" ||
     a2 ||
-    arr_kind != @Windows_Data_Json.JSON_VALUE_TYPE_ARRAY {
+    arr_kind != @Windows_Data_Json.JsonValueType::Array {
     abort("JsonArray mismatch: \{a0} \{a1} \{a2} kind=\{arr_kind}")
   }
   // JsonArray.Parse.
@@ -229,7 +230,7 @@ fn json_check() -> String raise @Win32Runtime.Win32Failure {
   let text = value.stringify()
   let kind = value.value_type()
   value.release()
-  if kind != @Windows_Data_Json.JSON_VALUE_TYPE_OBJECT {
+  if kind != @Windows_Data_Json.JsonValueType::Object {
     abort("IJsonValue::ValueType = \{kind}")
   }
   let obj2 = statics.parse(text)
@@ -290,7 +291,7 @@ fn property_value_check() -> Unit raise @Win32Runtime.Win32Failure {
   ignore(boxed.release())
   let vs = ps.get_string()
   ps.release()
-  if t32 != @Windows_Foundation.PROPERTY_TYPE_INT32 ||
+  if t32 != @Windows_Foundation.PropertyType::Int32 ||
     v32 != -7 ||
     vd != 3.5 ||
     vs != "pv" {
@@ -304,7 +305,7 @@ fn property_value_check() -> Unit raise @Win32Runtime.Win32Failure {
 fn[T] pv_round_trip(
   boxed : @Win32Runtime.ComPtr,
   get : (@Windows_Foundation.IPropertyValue) -> T raise @Win32Runtime.Win32Failure,
-) -> (Int, T) raise @Win32Runtime.Win32Failure {
+) -> (@Windows_Foundation.PropertyType, T) raise @Win32Runtime.Win32Failure {
   let pv = @Windows_Foundation.IPropertyValue::query(boxed)
   ignore(boxed.release())
   defer pv.release()
@@ -324,7 +325,7 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
     None => abort("Guid::parse")
   }
   let (gt, gv) = pv_round_trip(statics.create_guid(guid), pv => pv.get_guid())
-  if gt != @Windows_Foundation.PROPERTY_TYPE_GUID || gv != guid {
+  if gt != @Windows_Foundation.PropertyType::Guid || gv != guid {
     abort("PropertyValue Guid: type=\{gt} value=\{gv.to_string()}")
   }
   // Point: 8-byte struct in an integer register; Rect: 16 bytes by pointer.
@@ -334,7 +335,7 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
   let (_, rcv) = pv_round_trip(statics.create_rect(rc), pv => pv.get_rect())
   let sz : @Windows_Foundation.Size = { width: 640.0, height: 480.0 }
   let (_, szv) = pv_round_trip(statics.create_size(sz), pv => pv.get_size())
-  if ptt != @Windows_Foundation.PROPERTY_TYPE_POINT ||
+  if ptt != @Windows_Foundation.PropertyType::Point ||
     ptv != pt ||
     rcv != rc ||
     szv != sz {
@@ -353,7 +354,7 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
   // Pass-array Int32 -> receive-array (CoTaskMemFree'd).
   let ints = [7, -1, 2147483647, 0]
   let (it, iv) = pv_round_trip(statics.create_int32_array(ints), pv => pv.get_int32_array())
-  if it != @Windows_Foundation.PROPERTY_TYPE_INT32_ARRAY || iv != ints {
+  if it != @Windows_Foundation.PropertyType::Int32Array || iv != ints {
     abort(
       "PropertyValue Int32Array: type=\{it} value=\{iv.map(x => x.to_string()).join(",")}",
     )
@@ -445,27 +446,21 @@ fn storage_check() -> String raise @Win32Runtime.Win32Failure {
     abort("GetTempPathW failed")
   }
   let statics = @Windows_Storage.storage_folder_statics()
-  // IAsyncOperation<StorageFolder>: generated wrapper (typed GetResults).
+  // IAsyncOperation<StorageFolder>: the generated method returns a typed
+  // `AsyncOperation[IStorageFolder]`.
   let op = statics.get_folder_from_path_async(tmp)
   statics.release()
-  @WinRT.await_async(
-    op.as_com(),
-    @Windows_Storage.IAsyncOperation_StorageFolder::completed_handler_iid(),
-    timeout,
-  )
-  let info = @Windows_Foundation.IAsyncInfo::query(op.as_com())
-  let status = info.status()
-  info.release()
-  let folder = op.get_results()
+  let folder = op.wait(timeout_ms=timeout)
+  let status = op.status()
   op.release()
-  if status != @Windows_Foundation.ASYNC_STATUS_COMPLETED {
+  if status != Completed {
     abort("IAsyncInfo::Status = \{status}")
   }
   let item = @Windows_Storage.IStorageItem::query(folder.as_com())
   folder.release()
   let name = item.name()
   let path = item.path()
-  let is_folder = item.is_of_type(@Windows_Storage.STORAGE_ITEM_TYPES_FOLDER)
+  let is_folder = item.is_of_type(@Windows_Storage.StorageItemTypes::folder())
   item.release()
   if path.to_lower() != tmp.to_lower() || !is_folder {
     abort(
@@ -478,22 +473,12 @@ fn storage_check() -> String raise @Win32Runtime.Win32Failure {
   let contents = "generated WinRT ✓ 你好 🚀"
   let pio = @Windows_Storage.path_io_statics()
   let wop = pio.write_text_async(file, contents)
-  @WinRT.await_async(
-    wop,
-    @Windows_Storage.IPathIOStatics::write_text_async_completed_handler_iid(),
-    timeout,
-  )
-  @WinRT.async_action_get_results(wop)
-  ignore(wop.release())
+  wop.wait(timeout_ms=timeout)
+  wop.release()
   let rop = pio.read_text_async(file)
   pio.release()
-  @WinRT.await_async(
-    rop,
-    @Windows_Storage.IPathIOStatics::read_text_async_completed_handler_iid(),
-    timeout,
-  )
-  let read = @WinRT.async_operation_get_string(rop)
-  ignore(rop.release())
+  let read = rop.wait(timeout_ms=timeout)
+  rop.release()
   @Fileapi.delete_file(file) catch {
     e => abort("DeleteFileW failed: \{e}")
   }

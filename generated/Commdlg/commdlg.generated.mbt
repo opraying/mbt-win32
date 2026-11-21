@@ -836,16 +836,16 @@ pub extern "C" fn replace_text_w(param0 : Bytes) -> UInt64 = "ReplaceTextW"
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
 #cfg(platform="windows")
-pub fn get_file_title(param0 : String, buf : Bytes, cch_size : UInt16) -> Int16 {
+pub fn get_file_title(param0 : String, buf : FixedArray[Byte], cch_size : UInt16) -> Int16 {
   let param0_w = @Win32Runtime.to_wide_cstr(param0)
   defer @Win32Runtime.keep_alive(param0_w)
-  defer @Win32Runtime.keep_alive(buf)
-  get_file_title_w(@Win32Runtime.wide_cstr_ptr(param0_w), @Win32Runtime.bytes_ptr(buf), cch_size)
+  defer @Win32Runtime.keep_alive_fixed(buf)
+  get_file_title_w(@Win32Runtime.wide_cstr_ptr(param0_w), @Win32Runtime.fixed_bytes_ptr(buf), cch_size)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_title(param0 : String, buf : Bytes, cch_size : UInt16) -> Int16 {
+pub fn get_file_title(param0 : String, buf : FixedArray[Byte], cch_size : UInt16) -> Int16 {
   ignore(param0)
   ignore(buf)
   ignore(cch_size)

@@ -263,18 +263,18 @@ pub fn expunge_console_command_history(exe_name : String) -> Unit {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolealias>
 #cfg(platform="windows")
-pub fn get_console_alias(source : String, target_buffer : Bytes, target_buffer_length : UInt32, exe_name : String) -> UInt32 {
+pub fn get_console_alias(source : String, target_buffer : FixedArray[Byte], target_buffer_length : UInt32, exe_name : String) -> UInt32 {
   let source_w = @Win32Runtime.to_wide_cstr(source)
   defer @Win32Runtime.keep_alive(source_w)
-  defer @Win32Runtime.keep_alive(target_buffer)
+  defer @Win32Runtime.keep_alive_fixed(target_buffer)
   let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
   defer @Win32Runtime.keep_alive(exe_name_w)
-  get_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.bytes_ptr(target_buffer), target_buffer_length, @Win32Runtime.wide_cstr_ptr(exe_name_w))
+  get_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.fixed_bytes_ptr(target_buffer), target_buffer_length, @Win32Runtime.wide_cstr_ptr(exe_name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_console_alias(source : String, target_buffer : Bytes, target_buffer_length : UInt32, exe_name : String) -> UInt32 {
+pub fn get_console_alias(source : String, target_buffer : FixedArray[Byte], target_buffer_length : UInt32, exe_name : String) -> UInt32 {
   ignore(source)
   ignore(target_buffer)
   ignore(target_buffer_length)

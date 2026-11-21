@@ -19,9 +19,9 @@ pub fn get_error_string_w(UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn mci_get_device_idw(String) -> UInt32
 
-pub fn mci_get_error_string(UInt32, Bytes, UInt32) -> Bool
+pub fn mci_get_error_string(UInt32, FixedArray[Byte], UInt32) -> Bool
 
-pub fn mci_send_string(String, UInt32, lpstr_return_string? : Bytes, hwnd_callback? : UInt64) -> UInt32
+pub fn mci_send_string(String, UInt32, lpstr_return_string? : FixedArray[Byte], hwnd_callback? : UInt64) -> UInt32
 
 pub fn send_command_a(UInt32, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
 

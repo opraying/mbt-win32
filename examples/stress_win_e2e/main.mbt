@@ -9,7 +9,7 @@
 /// 3. GDI (`Wingdi.MemoryDC` + solid brush/pen/rectangle + close) churn.
 /// 4. Real COM + WinRT (`Windows_Data_Json`, `HString`, `WinRT.PropertySet` +
 ///    `EventDelegate` MapChanged, and `StorageFolder.GetFolderFromPathAsync` +
-///    `WinRT.await_async`) churn.
+///    `AsyncOperation::wait` / `on_completed`) churn.
 ///
 /// Prints live_handles, live_com_ptrs, live_hstrings, working-set RSS (KiB),
 /// and throughput (ops/sec) per round, asserting zero leaks after every round.
@@ -22,11 +22,12 @@ fn assert_clean(stage : String) -> Unit {
   let hs = @Win32Runtime.live_hstrings()
   let eh = @WinRT.live_event_handlers()
   let ed = @WinRT.live_event_delegates()
+  let ah = @Win32Runtime.live_winrt_async_handlers()
   let gs = @Win32Runtime.gil_sources()
   let held = @Win32Runtime.gil_held()
-  if h != 0L || com != 0L || hs != 0 || eh != 0 || ed != 0L || gs != 0L || held {
+  if h != 0L || com != 0L || hs != 0 || eh != 0 || ed != 0L || ah != 0L || gs != 0L || held {
     abort(
-      "\{stage}: leak/GIL invariant failed (h=\{h} com=\{com} hs=\{hs} eh=\{eh} ed=\{ed} gs=\{gs} held=\{held})",
+      "\{stage}: leak/GIL invariant failed (h=\{h} com=\{com} hs=\{hs} eh=\{eh} ed=\{ed} ah=\{ah} gs=\{gs} held=\{held})",
     )
   }
 }
@@ -41,7 +42,6 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
   let temp_dir = @Fileapi.temp_path_string()
   let folder_statics = @Windows_Storage.storage_folder_statics()
   let val_statics = @Windows_Data_Json.json_value_statics()
-  let folder_handler_iid = @Windows_Storage.IStorageFolderStatics::get_folder_from_path_async_completed_handler_iid()
 
   for round in 0..<rounds {
     let t0 = @Win32Runtime.monotonic_now_ns()
@@ -160,15 +160,36 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     }
     ops = ops + 25L
 
-    // WinRT IAsyncOperation<StorageFolder> + await_async
+    // WinRT IAsyncOperation<StorageFolder>: typed wait, completion callback
+    // (runs on a pool thread under the GIL) and cancel-before-completion.
     for _ in 0..<10 {
       let op = folder_statics.get_folder_from_path_async(temp_dir)
-      @WinRT.await_async(op.as_com(), folder_handler_iid, 10000U)
-      let folder = op.get_results()
+      let folder = op.wait(timeout_ms=10000)
       folder.release()
       op.release()
+      let cb = folder_statics.get_folder_from_path_async(temp_dir)
+      let fired : Ref[Int] = { val: 0 }
+      cb.on_completed(r => {
+        match r {
+          Ok(f) => f.release()
+          Err(_) => ()
+        }
+        fired.val += 1
+      })
+      let mut spins = 0
+      while fired.val == 0 && spins < 2000 {
+        @Win32Runtime.sleep_gil_released(1)
+        spins += 1
+      }
+      cb.release()
+      if fired.val != 1 {
+        abort("on_completed fired \{fired.val} times")
+      }
+      let dropped = folder_statics.get_folder_from_path_async(temp_dir)
+      dropped.cancel()
+      dropped.release()
     }
-    ops = ops + 10L
+    ops = ops + 30L
 
     let dt_ns = @Win32Runtime.monotonic_now_ns() - t0
     let ops_s = if dt_ns > 0L { ops * 1000000000L / dt_ns } else { 0L }

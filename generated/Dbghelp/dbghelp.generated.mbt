@@ -223,14 +223,14 @@ pub fn sym_cleanup(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw>
 #cfg(platform="windows")
-pub fn sym_get_search_path(process : UInt64, search_path_a : Bytes, search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(search_path_a)
-  @Win32Runtime.check_win32_bool(sym_get_search_path_w(process, @Win32Runtime.bytes_ptr(search_path_a), search_path_length))
+pub fn sym_get_search_path(process : UInt64, search_path_a : FixedArray[Byte], search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(search_path_a)
+  @Win32Runtime.check_win32_bool(sym_get_search_path_w(process, @Win32Runtime.fixed_bytes_ptr(search_path_a), search_path_length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_get_search_path(process : UInt64, search_path_a : Bytes, search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sym_get_search_path(process : UInt64, search_path_a : FixedArray[Byte], search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(search_path_a)
   ignore(search_path_length)
@@ -353,16 +353,16 @@ pub fn sym_unload_module64(process : UInt64, base_of_dll : UInt64) -> Unit raise
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew>
 #cfg(platform="windows")
-pub fn un_decorate_symbol_name_w(name : String, output_string : Bytes, max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
+pub fn un_decorate_symbol_name_w(name : String, output_string : FixedArray[Byte], max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
-  defer @Win32Runtime.keep_alive(output_string)
-  un_decorate_symbol_name_w_sys(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.bytes_ptr(output_string), max_string_length, flags)
+  defer @Win32Runtime.keep_alive_fixed(output_string)
+  un_decorate_symbol_name_w_sys(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.fixed_bytes_ptr(output_string), max_string_length, flags)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn un_decorate_symbol_name_w(name : String, output_string : Bytes, max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
+pub fn un_decorate_symbol_name_w(name : String, output_string : FixedArray[Byte], max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
   ignore(name)
   ignore(output_string)
   ignore(max_string_length)

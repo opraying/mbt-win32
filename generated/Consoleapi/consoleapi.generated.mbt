@@ -304,10 +304,10 @@ pub fn set_console_mode(console_handle : UInt64, mode : UInt32) -> Unit raise @W
 pub fn write_console(console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   let buffer_w = @Win32Runtime.to_wide_cstr(buffer)
   defer @Win32Runtime.keep_alive(buffer_w)
-  let number_of_chars_written_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(number_of_chars_written_out)
-  @Win32Runtime.check_win32_bool(write_console_w(console_output, @Win32Runtime.wide_cstr_ptr(buffer_w), number_of_chars_to_write, @Win32Runtime.bytes_ptr(number_of_chars_written_out), 0UL))
-  @Win32Runtime.read_u32_le(number_of_chars_written_out, 0)
+  let number_of_chars_written_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(number_of_chars_written_out)
+  @Win32Runtime.check_win32_bool(write_console_w(console_output, @Win32Runtime.wide_cstr_ptr(buffer_w), number_of_chars_to_write, @Win32Runtime.fixed_bytes_ptr(number_of_chars_written_out), 0UL))
+  @Win32Runtime.read_u32_le_fixed(number_of_chars_written_out, 0)
 }
 
 ///|

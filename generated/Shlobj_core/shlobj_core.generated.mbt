@@ -245,14 +245,14 @@ pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_folder_path(csidl : Int32, path : Bytes, token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(path)
-  @Win32Runtime.check_hresult(sh_get_folder_path_w(0UL, csidl, token, flags, @Win32Runtime.bytes_ptr(path)))
+pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(path)
+  @Win32Runtime.check_hresult(sh_get_folder_path_w(0UL, csidl, token, flags, @Win32Runtime.fixed_bytes_ptr(path)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_folder_path(csidl : Int32, path : Bytes, token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(csidl)
   ignore(token)
   ignore(flags)
@@ -265,14 +265,14 @@ pub fn sh_get_folder_path(csidl : Int32, path : Bytes, token? : UInt64 = 0UL, fl
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_special_folder_path(path : Bytes, csidl : Int32, create : Bool) -> Bool {
-  defer @Win32Runtime.keep_alive(path)
-  sh_get_special_folder_path_w(0UL, @Win32Runtime.bytes_ptr(path), csidl, if create { 1 } else { 0 }) != 0
+pub fn sh_get_special_folder_path(path : FixedArray[Byte], csidl : Int32, create : Bool) -> Bool {
+  defer @Win32Runtime.keep_alive_fixed(path)
+  sh_get_special_folder_path_w(0UL, @Win32Runtime.fixed_bytes_ptr(path), csidl, if create { 1 } else { 0 }) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_special_folder_path(path : Bytes, csidl : Int32, create : Bool) -> Bool {
+pub fn sh_get_special_folder_path(path : FixedArray[Byte], csidl : Int32, create : Bool) -> Bool {
   ignore(path)
   ignore(csidl)
   ignore(create)

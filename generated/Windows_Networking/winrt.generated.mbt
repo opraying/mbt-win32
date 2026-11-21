@@ -63,6 +63,73 @@ pub const HOST_NAME_TYPE_IPV6 : Int = 2
 /// `Windows.Networking.HostNameType::Bluetooth` = `3`.
 pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 
+///|
+/// `Windows.Networking.HostNameType` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `HOST_NAME_TYPE_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostnametype>
+#derive(Eq, Hash, Debug)
+pub(all) enum HostNameType {
+  DomainName
+  Ipv4
+  Ipv6
+  Bluetooth
+  Unrecognized(Int)
+}
+
+///|
+pub extend HostNameType with Eq::{equal, not_equal}
+
+///|
+pub extend HostNameType with Hash::{hash_combine, hash}
+
+///|
+pub extend HostNameType with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn HostNameType::to_int(self : HostNameType) -> Int {
+  match self {
+    DomainName => 0
+    Ipv4 => 1
+    Ipv6 => 2
+    Bluetooth => 3
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn HostNameType::from_int(v : Int) -> HostNameType {
+  match v {
+    0 => DomainName
+    1 => Ipv4
+    2 => Ipv6
+    3 => Bluetooth
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn HostNameType::name(self : HostNameType) -> String {
+  match self {
+    DomainName => "DomainName"
+    Ipv4 => "Ipv4"
+    Ipv6 => "Ipv6"
+    Bluetooth => "Bluetooth"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for HostNameType with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend HostNameType with Show::{output, to_string}
+
 // ---------------------------------------------------------------------------
 // Windows.Networking.IHostName
 // ---------------------------------------------------------------------------
@@ -143,11 +210,11 @@ pub fn IHostName::canonical_name(self : IHostName) -> String raise @Win32Runtime
 
 ///|
 /// `IHostName::get_Type` [propget] (vtable slot 10).
-pub fn IHostName::type_(self : IHostName) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IHostName::type_(self : IHostName) -> HostNameType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
+  HostNameType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
 
 ///|

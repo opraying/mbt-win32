@@ -200,17 +200,17 @@ pub fn create_io_completion_port(file_handle : UInt64, completion_key : UInt64, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-deviceiocontrol>
 #cfg(platform="windows")
-pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : Bytes, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(out_buffer)
-  let bytes_returned_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(bytes_returned_out)
-  @Win32Runtime.check_win32_bool(device_io_control_sys(device, io_control_code, in_buffer, in_buffer_size, @Win32Runtime.bytes_ptr_opt(out_buffer), out_buffer_size, @Win32Runtime.bytes_ptr(bytes_returned_out), overlapped))
-  @Win32Runtime.read_u32_le(bytes_returned_out, 0)
+pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(out_buffer)
+  let bytes_returned_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(bytes_returned_out)
+  @Win32Runtime.check_win32_bool(device_io_control_sys(device, io_control_code, in_buffer, in_buffer_size, @Win32Runtime.fixed_bytes_ptr_opt(out_buffer), out_buffer_size, @Win32Runtime.fixed_bytes_ptr(bytes_returned_out), overlapped))
+  @Win32Runtime.read_u32_le_fixed(bytes_returned_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : Bytes, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(device)
   ignore(io_control_code)
   ignore(in_buffer)

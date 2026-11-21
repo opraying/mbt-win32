@@ -63,6 +63,73 @@ pub const COLLECTION_CHANGE_ITEM_REMOVED : Int = 2
 /// `Windows.Foundation.Collections.CollectionChange::ItemChanged` = `3`.
 pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 
+///|
+/// `Windows.Foundation.Collections.CollectionChange` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `COLLECTION_CHANGE_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.collectionchange>
+#derive(Eq, Hash, Debug)
+pub(all) enum CollectionChange {
+  Reset
+  ItemInserted
+  ItemRemoved
+  ItemChanged
+  Unrecognized(Int)
+}
+
+///|
+pub extend CollectionChange with Eq::{equal, not_equal}
+
+///|
+pub extend CollectionChange with Hash::{hash_combine, hash}
+
+///|
+pub extend CollectionChange with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn CollectionChange::to_int(self : CollectionChange) -> Int {
+  match self {
+    Reset => 0
+    ItemInserted => 1
+    ItemRemoved => 2
+    ItemChanged => 3
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn CollectionChange::from_int(v : Int) -> CollectionChange {
+  match v {
+    0 => Reset
+    1 => ItemInserted
+    2 => ItemRemoved
+    3 => ItemChanged
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn CollectionChange::name(self : CollectionChange) -> String {
+  match self {
+    Reset => "Reset"
+    ItemInserted => "ItemInserted"
+    ItemRemoved => "ItemRemoved"
+    ItemChanged => "ItemChanged"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for CollectionChange with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend CollectionChange with Show::{output, to_string}
+
 // generic Windows.Foundation.Collections.IMap`2 {3c2925fe-8519-45c1-aa79-197b6718c1c1}: unconfigured instances are returned as ComPtr;
 // IID = @Win32Runtime.winrt_parameterized_iid(generic IID, [arg sigs]).
 
@@ -1490,11 +1557,11 @@ pub fn IMapChangedEventArgs_String::release(self : IMapChangedEventArgs_String) 
 
 ///|
 /// `IMapChangedEventArgs`1::get_CollectionChange` [propget] (vtable slot 6).
-pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArgs_String) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArgs_String) -> CollectionChange raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
+  CollectionChange::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
 
 ///|

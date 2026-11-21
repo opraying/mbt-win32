@@ -248,10 +248,10 @@ pub fn cf_connect_sync_root(sync_root_path : String, callback_table : Bytes, cal
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconverttoplaceholder>
 #cfg(platform="windows")
 pub fn cf_convert_to_placeholder(file_handle : UInt64, file_identity_length : UInt32, file_identity? : UInt64 = 0UL, convert_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Int64 raise @Win32Runtime.Win32Failure {
-  let convert_usn_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(convert_usn_out)
-  @Win32Runtime.check_hresult(cf_convert_to_placeholder_sys(file_handle, file_identity, file_identity_length, convert_flags, @Win32Runtime.bytes_ptr(convert_usn_out), overlapped))
-  @Win32Runtime.read_u64_le(convert_usn_out, 0).reinterpret_as_int64()
+  let convert_usn_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(convert_usn_out)
+  @Win32Runtime.check_hresult(cf_convert_to_placeholder_sys(file_handle, file_identity, file_identity_length, convert_flags, @Win32Runtime.fixed_bytes_ptr(convert_usn_out), overlapped))
+  @Win32Runtime.read_u64_le_fixed(convert_usn_out, 0).reinterpret_as_int64()
 }
 
 ///|
@@ -309,17 +309,17 @@ pub fn cf_disconnect_sync_root(connection_key : Int64) -> Unit raise @Win32Runti
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderinfo>
 #cfg(platform="windows")
-pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : Bytes, info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(info_buffer)
-  let returned_length_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(returned_length_out)
-  @Win32Runtime.check_hresult(cf_get_placeholder_info_sys(file_handle, info_class, @Win32Runtime.bytes_ptr(info_buffer), info_buffer_length, @Win32Runtime.bytes_ptr(returned_length_out)))
-  @Win32Runtime.read_u32_le(returned_length_out, 0)
+pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : FixedArray[Byte], info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(info_buffer)
+  let returned_length_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(returned_length_out)
+  @Win32Runtime.check_hresult(cf_get_placeholder_info_sys(file_handle, info_class, @Win32Runtime.fixed_bytes_ptr(info_buffer), info_buffer_length, @Win32Runtime.fixed_bytes_ptr(returned_length_out)))
+  @Win32Runtime.read_u32_le_fixed(returned_length_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : Bytes, info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : FixedArray[Byte], info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(file_handle)
   ignore(info_class)
   ignore(info_buffer)

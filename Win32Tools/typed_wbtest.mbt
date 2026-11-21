@@ -174,9 +174,9 @@ test "typed: [Out] string / array buffers stay caller-sized; optionals go last" 
     make_param("lpResult", pwstr(), flags=PARAM_FLAG_OUT),
   ])
   let out = emit_typed_wrapper(m, "find_executable", "find_executable_w", false).unwrap()
-  assert_true(out.contains("pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {"))
-  assert_true(out.contains("defer @Win32Runtime.keep_alive(result)"))
-  assert_true(out.contains("@Win32Runtime.bytes_ptr(result))"))
+  assert_true(out.contains("pub fn find_executable(file : String, result : FixedArray[Byte], directory? : String) -> UInt64 {"))
+  assert_true(out.contains("defer @Win32Runtime.keep_alive_fixed(result)"))
+  assert_true(out.contains("@Win32Runtime.fixed_bytes_ptr(result))"))
   assert_false(out.contains("result_out"))
   // [NativeArrayInfo] u4 out: caller buffer, not a scalar.
   let a = typed_m("GetThings", ty_named("i4", "BOOL"), [

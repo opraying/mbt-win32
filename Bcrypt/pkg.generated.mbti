@@ -20,19 +20,19 @@ pub fn aes_cbc_encrypt(Bytes, Bytes, Bytes, padding? : Bool) -> Bytes raise @Win
 
 pub fn b_crypt_close_algorithm_provider(UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_decrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_decrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_duplicate_hash(UInt64, UInt32, pb_hash_object? : Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_duplicate_hash(UInt64, UInt32, pb_hash_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_duplicate_key(UInt64, UInt32, pb_key_object? : Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_duplicate_key(UInt64, UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_encrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : Bytes, pb_output? : Bytes, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_encrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_generate_symmetric_key(UInt64, UInt32, UInt64, UInt32, pb_key_object? : Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_generate_symmetric_key(UInt64, UInt32, UInt64, UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_hash(UInt64, UInt32, UInt64, UInt32, Bytes, UInt32, pb_secret? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn b_crypt_hash(UInt64, UInt32, UInt64, UInt32, FixedArray[Byte], UInt32, pb_secret? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn b_crypt_import_key(UInt64, String, UInt32, UInt64, UInt32, import_key? : UInt64, pb_key_object? : Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn b_crypt_import_key(UInt64, String, UInt32, UInt64, UInt32, import_key? : UInt64, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn b_crypt_open_algorithm_provider(String, implementation? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 

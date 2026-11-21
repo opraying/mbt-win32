@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Networking"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -29,6 +30,26 @@ pub fn host_name_statics() -> IHostNameStatics raise @Win32Runtime.Win32Failure
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum HostNameType {
+  DomainName
+  Ipv4
+  Ipv6
+  Bluetooth
+  Unrecognized(Int32)
+}
+pub fn HostNameType::equal(Self, Self) -> Bool
+pub fn HostNameType::from_int(Int32) -> Self
+pub fn HostNameType::hash(Self) -> Int32
+pub fn HostNameType::hash_combine(Self, Hasher) -> Unit
+pub fn HostNameType::name(Self) -> String
+pub fn HostNameType::not_equal(Self, Self) -> Bool
+pub fn HostNameType::output(Self, &Logger) -> Unit
+pub fn HostNameType::to_int(Self) -> Int32
+pub fn HostNameType::to_repr(Self) -> @debug.Repr
+pub fn HostNameType::to_string(Self) -> String
+pub impl Show for HostNameType
+
 pub struct IHostName {
   // private fields
 }
@@ -42,7 +63,7 @@ pub fn IHostName::is_equal(Self, Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IHostName::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IHostName::raw_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IHostName::release(Self) -> Unit
-pub fn IHostName::type_(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IHostName::type_(Self) -> HostNameType raise @Win32Runtime.Win32Failure
 
 pub struct IHostNameFactory {
   // private fields

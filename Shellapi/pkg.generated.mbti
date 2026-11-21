@@ -90,7 +90,7 @@ pub fn command_line_to_argv(String) -> (UInt64, Int32) raise @Win32Runtime.Win32
 
 pub fn extract_icon(String, UInt32) -> UInt64
 
-pub fn find_executable(String, Bytes, directory? : String) -> UInt64
+pub fn find_executable(String, FixedArray[Byte], directory? : String) -> UInt64
 
 pub fn sh_empty_recycle_bin(hwnd? : UInt64, root_path? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

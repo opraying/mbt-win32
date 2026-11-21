@@ -1,4 +1,5 @@
-// Generic native WinRT delegate for Typed WinRT events (MapChanged, ...).
+// Generic native WinRT delegate (Win32Runtime WinRtDelegate: WinRT events such
+// as MapChanged, and AsyncOperation::on_completed callbacks).
 //
 // One C object implements every delegate whose Invoke takes two
 // pointer-sized arguments:
@@ -14,7 +15,7 @@
 // WNDPROC / thread-pool trampolines (Win32Runtime/runtime.c, tpool_gil.c):
 // a delegate is a GIL source (win32_gil_source_acquire; the creating thread
 // adopts the GIL while any source is live) until MoonBit detaches it
-// (win32_winrt_ev_detach from EventDelegate::close) or its last reference
+// (win32_winrt_ev_detach from WinRtDelegate::close) or its last reference
 // is released, and Invoke brackets the MoonBit dispatch with
 // win32_gil_callback_enter/exit. A detached delegate never enters MoonBit:
 // Invoke re-checks the flag with the GIL held, so a late Invoke from an event
@@ -40,7 +41,7 @@
 #define WINRT_EV_CALL
 #endif
 
-// Defined in Win32Runtime/runtime.c.
+// Defined in runtime.c (same package).
 int32_t win32_gil_callback_enter(void);
 void win32_gil_callback_exit(int32_t acquired);
 void win32_gil_source_acquire(void);

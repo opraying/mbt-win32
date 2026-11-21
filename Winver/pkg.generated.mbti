@@ -8,9 +8,9 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Winver"
 
-pub fn get_file_version_info(String, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_file_version_info(String, UInt32, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_file_version_info_ex(String, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_file_version_info_ex(String, UInt32, FixedArray[Byte], flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_file_version_info_size(String) -> (UInt32, UInt32)
 

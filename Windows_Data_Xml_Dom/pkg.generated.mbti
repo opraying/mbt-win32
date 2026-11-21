@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Data_Xml_Dom"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -102,11 +103,10 @@ pub struct IXmlDocumentIO {
 pub fn IXmlDocumentIO::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentIO::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IXmlDocumentIO::iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentIO::load_xml(Self, String) -> Unit raise @Win32Runtime.Win32Failure
-pub fn IXmlDocumentIO::load_xml_with_settings(Self, String, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXmlDocumentIO::load_xml(Self, String, load_settings? : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentIO::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentIO::release(Self) -> Unit
-pub fn IXmlDocumentIO::save_to_file_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXmlDocumentIO::save_to_file_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runtime.Guid
 
 pub struct IXmlDocumentStatics {
@@ -115,18 +115,12 @@ pub struct IXmlDocumentStatics {
 pub fn IXmlDocumentStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IXmlDocumentStatics::iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_file_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXmlDocumentStatics::load_from_file_async(Self, @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentStatics::load_from_file_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IXmlDocumentStatics::load_from_file_async_result_iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_file_with_settings_async(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IXmlDocumentStatics::load_from_file_with_settings_async_completed_handler_iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_file_with_settings_async_result_iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_uri_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXmlDocumentStatics::load_from_uri_async(Self, @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentStatics::load_from_uri_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IXmlDocumentStatics::load_from_uri_async_result_iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_uri_with_settings_async(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IXmlDocumentStatics::load_from_uri_with_settings_async_completed_handler_iid() -> @Win32Runtime.Guid
-pub fn IXmlDocumentStatics::load_from_uri_with_settings_async_result_iid() -> @Win32Runtime.Guid
 pub fn IXmlDocumentStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentStatics::release(Self) -> Unit
 
@@ -187,7 +181,7 @@ pub fn IXmlNode::local_name(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.W
 pub fn IXmlNode::namespace_uri(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::next_sibling(Self) -> Self? raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::node_name(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn IXmlNode::node_type(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IXmlNode::node_type(Self) -> NodeType raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::node_value(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::normalize(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::owner_document(Self) -> IXmlDocument? raise @Win32Runtime.Win32Failure
@@ -246,6 +240,35 @@ pub fn IXmlText::iid() -> @Win32Runtime.Guid
 pub fn IXmlText::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlText::release(Self) -> Unit
 pub fn IXmlText::split_text(Self, UInt32) -> Self raise @Win32Runtime.Win32Failure
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum NodeType {
+  Invalid
+  ElementNode
+  AttributeNode
+  TextNode
+  DataSectionNode
+  EntityReferenceNode
+  EntityNode
+  ProcessingInstructionNode
+  CommentNode
+  DocumentNode
+  DocumentTypeNode
+  DocumentFragmentNode
+  NotationNode
+  Unrecognized(Int32)
+}
+pub fn NodeType::equal(Self, Self) -> Bool
+pub fn NodeType::from_int(Int32) -> Self
+pub fn NodeType::hash(Self) -> Int32
+pub fn NodeType::hash_combine(Self, Hasher) -> Unit
+pub fn NodeType::name(Self) -> String
+pub fn NodeType::not_equal(Self, Self) -> Bool
+pub fn NodeType::output(Self, &Logger) -> Unit
+pub fn NodeType::to_int(Self) -> Int32
+pub fn NodeType::to_repr(Self) -> @debug.Repr
+pub fn NodeType::to_string(Self) -> String
+pub impl Show for NodeType
 
 // Type aliases
 

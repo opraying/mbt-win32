@@ -104,6 +104,7 @@ EXAMPLES=(
   examples/winrt_coll_smoke
   examples/winrt_gen_smoke
   examples/winrt_ns_smoke
+  examples/winrt_enum_async_smoke
   examples/gdi_smoke
   examples/security_smoke
   examples/gil_scope_smoke

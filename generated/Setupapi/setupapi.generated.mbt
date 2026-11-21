@@ -228,23 +228,23 @@ pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let source_inf_file_name_w = @Win32Runtime.to_wide_cstr(source_inf_file_name)
   defer @Win32Runtime.keep_alive(source_inf_file_name_w)
   let oem_source_media_location_w = oem_source_media_location.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(oem_source_media_location_w)
-  defer @Win32Runtime.keep_alive_opt(destination_inf_file_name)
-  let required_size_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(required_size_out)
-  let destination_inf_file_name_component_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(destination_inf_file_name_component_out)
-  @Win32Runtime.check_win32_bool(setup_copy_oem_inf_w(@Win32Runtime.wide_cstr_ptr(source_inf_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w), oem_source_media_type, copy_style, @Win32Runtime.bytes_ptr_opt(destination_inf_file_name), destination_inf_file_name_size, @Win32Runtime.bytes_ptr(required_size_out), @Win32Runtime.bytes_ptr(destination_inf_file_name_component_out)))
-  (@Win32Runtime.read_u32_le(required_size_out, 0), @Win32Runtime.read_u64_le(destination_inf_file_name_component_out, 0))
+  defer @Win32Runtime.keep_alive_fixed_opt(destination_inf_file_name)
+  let required_size_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(required_size_out)
+  let destination_inf_file_name_component_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(destination_inf_file_name_component_out)
+  @Win32Runtime.check_win32_bool(setup_copy_oem_inf_w(@Win32Runtime.wide_cstr_ptr(source_inf_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w), oem_source_media_type, copy_style, @Win32Runtime.fixed_bytes_ptr_opt(destination_inf_file_name), destination_inf_file_name_size, @Win32Runtime.fixed_bytes_ptr(required_size_out), @Win32Runtime.fixed_bytes_ptr(destination_inf_file_name_component_out)))
+  (@Win32Runtime.read_u32_le_fixed(required_size_out, 0), @Win32Runtime.read_u64_le_fixed(destination_inf_file_name_component_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(source_inf_file_name)
   ignore(oem_source_media_location)
   ignore(oem_source_media_type)
@@ -398,10 +398,10 @@ pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : 
   defer @Win32Runtime.keep_alive(file_name_w)
   let inf_class_w = inf_class.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(inf_class_w)
-  let error_line_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(error_line_out)
-  let r = @Win32Runtime.check_win32_handle(setup_open_inf_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(inf_class_w), inf_style, @Win32Runtime.bytes_ptr(error_line_out)))
-  (r, @Win32Runtime.read_u32_le(error_line_out, 0))
+  let error_line_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(error_line_out)
+  let r = @Win32Runtime.check_win32_handle(setup_open_inf_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(inf_class_w), inf_style, @Win32Runtime.fixed_bytes_ptr(error_line_out)))
+  (r, @Win32Runtime.read_u32_le_fixed(error_line_out, 0))
 }
 
 ///|

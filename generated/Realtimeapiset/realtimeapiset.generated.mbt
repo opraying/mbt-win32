@@ -88,10 +88,10 @@ pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_ti
 #cfg(platform="windows")
 pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   let performance_counter_value_out = Bytes::make(8, b'\x00')
-  let conversion_error_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(conversion_error_out)
-  @Win32Runtime.check_hresult(convert_auxiliary_counter_to_performance_counter_sys(ull_auxiliary_counter_value, performance_counter_value_out, @Win32Runtime.bytes_ptr(conversion_error_out)))
-  (@Win32Runtime.read_u64_le(performance_counter_value_out, 0), @Win32Runtime.read_u64_le(conversion_error_out, 0))
+  let conversion_error_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(conversion_error_out)
+  @Win32Runtime.check_hresult(convert_auxiliary_counter_to_performance_counter_sys(ull_auxiliary_counter_value, performance_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le(performance_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
 }
 
 ///|
@@ -110,10 +110,10 @@ pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_va
 #cfg(platform="windows")
 pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   let auxiliary_counter_value_out = Bytes::make(8, b'\x00')
-  let conversion_error_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(conversion_error_out)
-  @Win32Runtime.check_hresult(convert_performance_counter_to_auxiliary_counter_sys(ull_performance_counter_value, auxiliary_counter_value_out, @Win32Runtime.bytes_ptr(conversion_error_out)))
-  (@Win32Runtime.read_u64_le(auxiliary_counter_value_out, 0), @Win32Runtime.read_u64_le(conversion_error_out, 0))
+  let conversion_error_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(conversion_error_out)
+  @Win32Runtime.check_hresult(convert_performance_counter_to_auxiliary_counter_sys(ull_performance_counter_value, auxiliary_counter_value_out, @Win32Runtime.fixed_bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le(auxiliary_counter_value_out, 0), @Win32Runtime.read_u64_le_fixed(conversion_error_out, 0))
 }
 
 ///|

@@ -1,0 +1,17 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Datetimeapi",
+  "opraying/win32/Shlobj_core",
+  "opraying/win32/Windows_Foundation",
+  "opraying/win32/Windows_Storage",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")
+
+// Imports used only by #cfg(platform="windows") code look unused on other
+// hosts.
+warnings = "-unused_package"

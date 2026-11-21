@@ -35,7 +35,7 @@ pub struct IAnalyticsInfoStatics2 {
 }
 pub fn IAnalyticsInfoStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics2::from_com(@Win32Runtime.ComPtr) -> Self
-pub fn IAnalyticsInfoStatics2::get_system_properties_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsInfoStatics2::get_system_properties_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid

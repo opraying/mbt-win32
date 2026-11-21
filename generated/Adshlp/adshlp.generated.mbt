@@ -205,15 +205,15 @@ pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
-pub fn a_ds_get_last_error(error : Bytes, error_buf : Bytes, error_buf_len : UInt32, name_buf : Bytes, name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive(error_buf)
-  defer @Win32Runtime.keep_alive(name_buf)
-  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.bytes_ptr(error_buf), error_buf_len, @Win32Runtime.bytes_ptr(name_buf), name_buf_len))
+pub fn a_ds_get_last_error(error : Bytes, error_buf : FixedArray[Byte], error_buf_len : UInt32, name_buf : FixedArray[Byte], name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(error_buf)
+  defer @Win32Runtime.keep_alive_fixed(name_buf)
+  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.fixed_bytes_ptr(error_buf), error_buf_len, @Win32Runtime.fixed_bytes_ptr(name_buf), name_buf_len))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_get_last_error(error : Bytes, error_buf : Bytes, error_buf_len : UInt32, name_buf : Bytes, name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn a_ds_get_last_error(error : Bytes, error_buf : FixedArray[Byte], error_buf_len : UInt32, name_buf : FixedArray[Byte], name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(error)
   ignore(error_buf)
   ignore(error_buf_len)

@@ -303,3 +303,27 @@ pub fn keep_alive_opt(b : Bytes?) -> Unit {
     keep_alive(x)
   }
 }
+///|
+/// `keep_alive_fixed` for an optional caller buffer.
+pub fn keep_alive_fixed_opt(b : FixedArray[Byte]?) -> Unit {
+  match b {
+    Some(x) => keep_alive_fixed(x)
+    None => ()
+  }
+}
+
+///|
+/// `fixed_bytes_ptr` for an optional caller buffer: `None` -> `NULL` (`0`).
+pub fn fixed_bytes_ptr_opt(b : FixedArray[Byte]?) -> UInt64 {
+  match b {
+    Some(x) => fixed_bytes_ptr(x)
+    None => 0UL
+  }
+}
+
+///|
+/// A zeroed caller buffer for `units` UTF-16 code units (e.g. `MAX_PATH`), to
+/// pass to a wrapper's `[Out] PWSTR` parameter; decode with `from_wide_fixed`.
+pub fn wide_buffer(units : Int) -> FixedArray[Byte] {
+  FixedArray::make((if units < 0 { 0 } else { units }) * 2, b'\x00')
+}

@@ -150,9 +150,9 @@ pub fn sh_create_directory(String, hwnd? : UInt64) -> Int32
 
 pub fn sh_create_directory_ex(String, hwnd? : UInt64, psa? : UInt64) -> Int32
 
-pub fn sh_get_folder_path(Int32, Bytes, token? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sh_get_folder_path(Int32, FixedArray[Byte], token? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sh_get_special_folder_path(Bytes, Int32, Bool) -> Bool
+pub fn sh_get_special_folder_path(FixedArray[Byte], Int32, Bool) -> Bool
 
 // Errors
 

@@ -118,6 +118,26 @@ pub fn uri_runtime_class_factory() -> IUriRuntimeClassFactory raise @Win32Runtim
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum AsyncStatus {
+  Canceled
+  Completed
+  Error
+  Started
+  Unrecognized(Int32)
+}
+pub fn AsyncStatus::equal(Self, Self) -> Bool
+pub fn AsyncStatus::from_int(Int32) -> Self
+pub fn AsyncStatus::hash(Self) -> Int32
+pub fn AsyncStatus::hash_combine(Self, Hasher) -> Unit
+pub fn AsyncStatus::name(Self) -> String
+pub fn AsyncStatus::not_equal(Self, Self) -> Bool
+pub fn AsyncStatus::output(Self, &Logger) -> Unit
+pub fn AsyncStatus::to_int(Self) -> Int32
+pub fn AsyncStatus::to_repr(Self) -> @debug.Repr
+pub fn AsyncStatus::to_string(Self) -> String
+pub impl Show for AsyncStatus
+
 pub struct IAsyncAction {
   // private fields
 }
@@ -142,7 +162,7 @@ pub fn IAsyncInfo::id(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::iid() -> @Win32Runtime.Guid
 pub fn IAsyncInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::release(Self) -> Unit
-pub fn IAsyncInfo::status(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IAsyncInfo::status(Self) -> AsyncStatus raise @Win32Runtime.Win32Failure
 
 pub struct IClosable {
   // private fields
@@ -200,7 +220,7 @@ pub fn IPropertyValue::iid() -> @Win32Runtime.Guid
 pub fn IPropertyValue::is_numeric_scalar(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::release(Self) -> Unit
-pub fn IPropertyValue::type_(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IPropertyValue::type_(Self) -> PropertyType raise @Win32Runtime.Win32Failure
 
 pub struct IPropertyValueStatics {
   // private fields
@@ -316,6 +336,63 @@ pub(all) struct Point {
 pub fn Point::equal(Self, Self) -> Bool
 pub fn Point::not_equal(Self, Self) -> Bool
 pub fn Point::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum PropertyType {
+  Empty
+  UInt8
+  Int16
+  UInt16
+  Int32
+  UInt32
+  Int64
+  UInt64
+  Single
+  Double
+  Char16
+  Boolean
+  String
+  Inspectable
+  DateTime
+  TimeSpan
+  Guid
+  Point
+  Size
+  Rect
+  OtherType
+  UInt8Array
+  Int16Array
+  UInt16Array
+  Int32Array
+  UInt32Array
+  Int64Array
+  UInt64Array
+  SingleArray
+  DoubleArray
+  Char16Array
+  BooleanArray
+  StringArray
+  InspectableArray
+  DateTimeArray
+  TimeSpanArray
+  GuidArray
+  PointArray
+  SizeArray
+  RectArray
+  OtherTypeArray
+  Unrecognized(Int32)
+}
+pub fn PropertyType::equal(Self, Self) -> Bool
+pub fn PropertyType::from_int(Int32) -> Self
+pub fn PropertyType::hash(Self) -> Int32
+pub fn PropertyType::hash_combine(Self, Hasher) -> Unit
+pub fn PropertyType::name(Self) -> String
+pub fn PropertyType::not_equal(Self, Self) -> Bool
+pub fn PropertyType::output(Self, &Logger) -> Unit
+pub fn PropertyType::to_int(Self) -> Int32
+pub fn PropertyType::to_repr(Self) -> @debug.Repr
+pub fn PropertyType::to_string(Self) -> String
+pub impl Show for PropertyType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Rect {

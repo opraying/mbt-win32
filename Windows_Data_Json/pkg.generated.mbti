@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Data_Json"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -119,7 +120,7 @@ pub fn IJsonValue::iid() -> @Win32Runtime.Guid
 pub fn IJsonValue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IJsonValue::release(Self) -> Unit
 pub fn IJsonValue::stringify(Self) -> String raise @Win32Runtime.Win32Failure
-pub fn IJsonValue::value_type(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IJsonValue::value_type(Self) -> JsonValueType raise @Win32Runtime.Win32Failure
 
 pub struct IJsonValueStatics {
   // private fields
@@ -168,6 +169,28 @@ pub fn IVector_IJsonValue::replace_all(Self, Array[IJsonValue]) -> Unit raise @W
 pub fn IVector_IJsonValue::set_at(Self, UInt32, IJsonValue) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_IJsonValue::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVector_IJsonValue::to_array(Self) -> Array[IJsonValue] raise @Win32Runtime.Win32Failure
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum JsonValueType {
+  Null
+  Boolean
+  Number
+  String
+  Array
+  Object
+  Unrecognized(Int32)
+}
+pub fn JsonValueType::equal(Self, Self) -> Bool
+pub fn JsonValueType::from_int(Int32) -> Self
+pub fn JsonValueType::hash(Self) -> Int32
+pub fn JsonValueType::hash_combine(Self, Hasher) -> Unit
+pub fn JsonValueType::name(Self) -> String
+pub fn JsonValueType::not_equal(Self, Self) -> Bool
+pub fn JsonValueType::output(Self, &Logger) -> Unit
+pub fn JsonValueType::to_int(Self) -> Int32
+pub fn JsonValueType::to_repr(Self) -> @debug.Repr
+pub fn JsonValueType::to_string(Self) -> String
+pub impl Show for JsonValueType
 
 // Type aliases
 

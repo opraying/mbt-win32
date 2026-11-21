@@ -149,12 +149,12 @@ pub extern "C" fn imm_simulate_hot_key(param0 : UInt64, param1 : UInt32) -> Int3
 /// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
 #cfg(platform="windows")
 pub fn imm_get_conversion_status(param0 : UInt64) -> (UInt32, UInt32)? {
-  let lpfdw_conversion_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(lpfdw_conversion_out)
-  let lpfdw_sentence_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(lpfdw_sentence_out)
-  let ok = imm_get_conversion_status_sys(param0, @Win32Runtime.bytes_ptr(lpfdw_conversion_out), @Win32Runtime.bytes_ptr(lpfdw_sentence_out)) != 0
-  if ok { Some((@Win32Runtime.read_u32_le(lpfdw_conversion_out, 0), @Win32Runtime.read_u32_le(lpfdw_sentence_out, 0))) } else { None }
+  let lpfdw_conversion_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(lpfdw_conversion_out)
+  let lpfdw_sentence_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(lpfdw_sentence_out)
+  let ok = imm_get_conversion_status_sys(param0, @Win32Runtime.fixed_bytes_ptr(lpfdw_conversion_out), @Win32Runtime.fixed_bytes_ptr(lpfdw_sentence_out)) != 0
+  if ok { Some((@Win32Runtime.read_u32_le_fixed(lpfdw_conversion_out, 0), @Win32Runtime.read_u32_le_fixed(lpfdw_sentence_out, 0))) } else { None }
 }
 
 ///|

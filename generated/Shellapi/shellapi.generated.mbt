@@ -287,18 +287,18 @@ pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
-pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {
+pub fn find_executable(file : String, result : FixedArray[Byte], directory? : String) -> UInt64 {
   let file_w = @Win32Runtime.to_wide_cstr(file)
   defer @Win32Runtime.keep_alive(file_w)
   let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(directory_w)
-  defer @Win32Runtime.keep_alive(result)
-  find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.bytes_ptr(result))
+  defer @Win32Runtime.keep_alive_fixed(result)
+  find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.fixed_bytes_ptr(result))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {
+pub fn find_executable(file : String, result : FixedArray[Byte], directory? : String) -> UInt64 {
   ignore(file)
   ignore(directory)
   ignore(result)

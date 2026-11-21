@@ -132,9 +132,9 @@ pub fn evt_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn evt_next(UInt64, UInt32, Bytes, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn evt_next_channel_path(UInt64, UInt32, channel_path_buffer? : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn evt_next_channel_path(UInt64, UInt32, channel_path_buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn evt_render(UInt64, UInt64, UInt32, flags? : UInt32, buffer? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+pub fn evt_render(UInt64, UInt64, UInt32, flags? : UInt32, buffer? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
 
 pub fn evt_seek(UInt64, Int64, UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

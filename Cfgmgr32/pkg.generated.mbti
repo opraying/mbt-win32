@@ -28,9 +28,9 @@ pub fn cm__get__dev_node__status(UInt32, flags? : UInt32) -> (UInt32, UInt32) ra
 
 pub fn cm__get__device_id__size(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__device_ida(UInt32, Bytes, UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm__get__device_ida(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__device_idw(UInt32, Bytes, UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm__get__device_idw(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cm__get__parent(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 

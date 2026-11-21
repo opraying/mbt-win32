@@ -235,12 +235,12 @@ pub fn is_wow64_process(process : UInt64) -> Bool raise @Win32Runtime.Win32Failu
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2>
 #cfg(platform="windows")
 pub fn is_wow64_process2(process : UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
-  let process_machine_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(process_machine_out)
-  let native_machine_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(native_machine_out)
-  @Win32Runtime.check_win32_bool(is_wow64_process2_sys(process, @Win32Runtime.bytes_ptr(process_machine_out), @Win32Runtime.bytes_ptr(native_machine_out)))
-  (@Win32Runtime.read_u16_le(process_machine_out, 0), @Win32Runtime.read_u16_le(native_machine_out, 0))
+  let process_machine_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(process_machine_out)
+  let native_machine_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(native_machine_out)
+  @Win32Runtime.check_win32_bool(is_wow64_process2_sys(process, @Win32Runtime.fixed_bytes_ptr(process_machine_out), @Win32Runtime.fixed_bytes_ptr(native_machine_out)))
+  (@Win32Runtime.read_u16_le_fixed(process_machine_out, 0), @Win32Runtime.read_u16_le_fixed(native_machine_out, 0))
 }
 
 ///|

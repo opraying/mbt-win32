@@ -106,25 +106,25 @@ pub fn set_pipe_policy(UInt64, Byte, UInt32, UInt32, UInt64) -> Result[Unit, UIn
 
 pub fn win_usb__abort_pipe(UInt64, Byte) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn win_usb__control_transfer(UInt64, UInt64, UInt32, buffer? : Bytes, overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn win_usb__control_transfer(UInt64, UInt64, UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__flush_pipe(UInt64, Byte) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__get_associated_interface(UInt64, Byte) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn win_usb__get_descriptor(UInt64, Byte, Byte, UInt16, UInt32, buffer? : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn win_usb__get_descriptor(UInt64, Byte, Byte, UInt16, UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn win_usb__get_pipe_policy(UInt64, Byte, UInt32, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn win_usb__get_pipe_policy(UInt64, Byte, UInt32, Bytes, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__initialize(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn win_usb__query_device_information(UInt64, UInt32, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn win_usb__query_device_information(UInt64, UInt32, Bytes, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__query_interface_settings(UInt64, Byte, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__query_pipe(UInt64, Byte, Byte, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn win_usb__read_pipe(UInt64, Byte, UInt32, buffer? : Bytes, overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn win_usb__read_pipe(UInt64, Byte, UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn win_usb__reset_pipe(UInt64, Byte) -> Unit raise @Win32Runtime.Win32Failure
 

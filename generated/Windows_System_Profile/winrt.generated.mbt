@@ -209,12 +209,12 @@ pub fn IAnalyticsInfoStatics2::release(self : IAnalyticsInfoStatics2) -> Unit {
 
 ///|
 /// `IAnalyticsInfoStatics2::GetSystemPropertiesAsync` (vtable slot 6).
-pub fn IAnalyticsInfoStatics2::get_system_properties_async(self : IAnalyticsInfoStatics2, attribute_names : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IAnalyticsInfoStatics2::get_system_properties_async(self : IAnalyticsInfoStatics2, attribute_names : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(attribute_names)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, attribute_names.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_adopt(winrt_out_u64(w_out0))
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
 
 ///|
@@ -226,7 +226,7 @@ pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win3
 
 ///|
 /// IID of the completion handler for `get_system_properties_async`'s async result (pass to
-/// `@WinRT.await_async`).
+/// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
 }

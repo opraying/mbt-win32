@@ -80,7 +80,7 @@ pub fn close_decomp(UInt64) -> Result[Unit, UInt32]
 
 pub fn close_decompressor(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn compress(UInt64, UInt64, UInt64, uncompressed_data? : UInt64, compressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn compress(UInt64, UInt64, UInt64, uncompressed_data? : UInt64, compressed_buffer? : FixedArray[Byte]) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn copy(UInt64, UInt64, UInt64, Int32, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
@@ -90,7 +90,7 @@ pub fn create_compressor(UInt32, allocation_routines? : UInt64) -> UInt64 raise 
 
 pub fn create_decompressor(UInt32, allocation_routines? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn decompress(UInt64, UInt64, UInt64, compressed_data? : UInt64, uncompressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn decompress(UInt64, UInt64, UInt64, compressed_data? : UInt64, uncompressed_buffer? : FixedArray[Byte]) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn destroy(UInt64) -> Result[Unit, UInt32]
 
@@ -100,9 +100,9 @@ pub fn flush_folder(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
 pub fn is_cabinet(UInt64, Int64, UInt64) -> Result[Unit, UInt32]
 
-pub fn query_compressor_information(UInt64, Int32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn query_compressor_information(UInt64, Int32, FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn query_decompressor_information(UInt64, Int32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn query_decompressor_information(UInt64, Int32, FixedArray[Byte], UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn reset_comp(UInt64) -> Result[Unit, UInt32]

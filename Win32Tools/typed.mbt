@@ -298,6 +298,9 @@ pub fn emit_typed_wrapper(
       !is_string_buffer(nt) &&
       out_scalar(nt) is Some((oty, reader)) {
       let v = "\{pname}_out"
+      // An address-taking Sys param gets a mutable FixedArray scratch read in
+      // place; a Bytes-taking one (Sys stable) keeps the Bytes scratch.
+      let reader = if sys_ty == "Bytes" { reader } else { reader + "_fixed" }
       let read = if oty == "Bool" {
         "\{reader}(\{v}, 0) != 0"
       } else if oty == "Int64" {
@@ -305,13 +308,15 @@ pub fn emit_typed_wrapper(
       } else {
         "\{reader}(\{v}, 0)"
       }
-      let pre = ["let \{v} = Bytes::make(8, b'\\x00')"]
+      let pre = []
       let arg = if sys_ty == "Bytes" {
+        pre.push("let \{v} = Bytes::make(8, b'\\x00')")
         v
       } else {
         // [Optional] out pointer (Sys takes an address): always pass a buffer.
-        pre.push("defer @Win32Runtime.keep_alive(\{v})")
-        "@Win32Runtime.bytes_ptr(\{v})"
+        pre.push("let \{v} = FixedArray::make(8, b'\\x00')")
+        pre.push("defer @Win32Runtime.keep_alive_fixed(\{v})")
+        "@Win32Runtime.fixed_bytes_ptr(\{v})"
       }
       params.push({ sig: "", name: "", pre, arg })
       outs.push({ read, ty: oty })
@@ -326,21 +331,22 @@ pub fn emit_typed_wrapper(
       nt.kind == "ptr" &&
       (p.flags & PARAM_FLAG_OUT) != 0 &&
       ((p.flags & PARAM_FLAG_ARRAY) != 0 || is_string_buffer(nt)) {
-      // Caller-sized [Out] buffer passed by address in Sys: take `Bytes` and
-      // keep it alive across the call instead of a raw address.
+      // Caller-sized [Out] buffer passed by address in Sys: take a mutable
+      // `FixedArray[Byte]` (the callee writes into it) and keep it alive
+      // across the call instead of a raw address.
       if p.nullable() {
         params.push({
-          sig: "\{pname}? : Bytes",
+          sig: "\{pname}? : FixedArray[Byte]",
           name: pname,
-          pre: ["defer @Win32Runtime.keep_alive_opt(\{pname})"],
-          arg: "@Win32Runtime.bytes_ptr_opt(\{pname})",
+          pre: ["defer @Win32Runtime.keep_alive_fixed_opt(\{pname})"],
+          arg: "@Win32Runtime.fixed_bytes_ptr_opt(\{pname})",
         })
       } else {
         params.push({
-          sig: "\{pname} : Bytes",
+          sig: "\{pname} : FixedArray[Byte]",
           name: pname,
-          pre: ["defer @Win32Runtime.keep_alive(\{pname})"],
-          arg: "@Win32Runtime.bytes_ptr(\{pname})",
+          pre: ["defer @Win32Runtime.keep_alive_fixed(\{pname})"],
+          arg: "@Win32Runtime.fixed_bytes_ptr(\{pname})",
         })
       }
     } else if p.nullable() && sys_ty == "UInt64" && nt.kind == "ptr" {

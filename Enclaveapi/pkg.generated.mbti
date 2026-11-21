@@ -60,9 +60,9 @@ pub fn call_enclave(Int64, UInt64, Bool) -> UInt64 raise @Win32Runtime.Win32Fail
 
 pub fn delete_enclave(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn enclave_copy_into_enclave(Bytes, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn enclave_copy_into_enclave(FixedArray[Byte], UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn enclave_copy_out_of_enclave(Bytes, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn enclave_copy_out_of_enclave(FixedArray[Byte], UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn enclave_get_enclave_information(UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

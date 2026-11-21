@@ -384,10 +384,10 @@ pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_
 pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String) -> UInt64? {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
-  let pp_sign_context_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pp_sign_context_out)
-  let ok = crypt_ui_wiz_digital_sign_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), digital_sign_info, @Win32Runtime.bytes_ptr(pp_sign_context_out)) != 0
-  if ok { Some(@Win32Runtime.read_u64_le(pp_sign_context_out, 0)) } else { None }
+  let pp_sign_context_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pp_sign_context_out)
+  let ok = crypt_ui_wiz_digital_sign_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), digital_sign_info, @Win32Runtime.fixed_bytes_ptr(pp_sign_context_out)) != 0
+  if ok { Some(@Win32Runtime.read_u64_le_fixed(pp_sign_context_out, 0)) } else { None }
 }
 
 ///|

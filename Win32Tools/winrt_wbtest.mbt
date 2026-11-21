@@ -68,7 +68,7 @@ let winrt_fixture : String =
   #|   {"name":"put_Name","abi":"put_Name","special":1,"slot":7,"params":[{"name":"value","in":1,"out":0,"t":{"k":"string","sig":"string"}}],"ret":{"k":"void","sig":""}},
   #|   {"name":"Scale","abi":"Scale","special":0,"slot":8,"params":[{"name":"factor","in":1,"out":0,"t":{"k":"prim","t":"f8","sig":"f8"}}],"ret":{"k":"prim","t":"i4","sig":"i4"}},
   #|   {"name":"TryGet","abi":"TryGet","special":0,"slot":9,"params":[{"name":"key","in":1,"out":0,"t":{"k":"enum","n":"Test.Ns.Kind","u":"i4","sig":"enum(Test.Ns.Kind;i4)"}},{"name":"result","in":0,"out":1,"t":{"k":"byref","t":{"k":"iface","n":"Test.Ns.IFoo","sig":"{11111111-2222-3333-4444-555555555555}"}}}],"ret":{"k":"prim","t":"b1","sig":"b1"}},
-  #|   {"name":"LoadAsync","abi":"LoadAsync","special":0,"slot":10,"params":[],"ret":{"k":"ginst","n":"Windows.Foundation.IAsyncOperation_1","guid":"9fc2b0bb-e446-44e2-aa61-9cab8f636af2","args":[{"k":"string","sig":"string"}],"argsigs":["string"],"sig":"pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};string)","handler_guid":"fcdcf02c-e5d8-4478-915a-4d90b74b83a5"}},
+  #|   {"name":"LoadAsync","abi":"LoadAsync","special":0,"slot":10,"params":[],"ret":{"k":"ginst","n":"Windows.Foundation.IAsyncOperation`1","guid":"9fc2b0bb-e446-44e2-aa61-9cab8f636af2","args":[{"k":"string","sig":"string"}],"argsigs":["string"],"sig":"pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};string)","handler_guid":"fcdcf02c-e5d8-4478-915a-4d90b74b83a5"}},
   #|   {"name":"Bytes","abi":"Bytes","special":0,"slot":11,"params":[{"name":"data","in":1,"out":0,"t":{"k":"array","t":{"k":"prim","t":"u1","sig":"u1"},"sig":"?"}}],"ret":{"k":"void","sig":""}},
   #|   {"name":"Query","abi":"Query","special":0,"slot":12,"params":[],"ret":{"k":"void","sig":""}}
   #|  ]},
@@ -101,17 +101,18 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
        "self.ptr.callf_i64(8, @Win32Runtime.f64_arg(factor), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()",
       // Try pattern (out param + Boolean retval) -> Option; interface outs
       // adopt into the wrapper before the flag is checked (no leak on false).
-       "pub fn IFoo::try_get(self : IFoo, key : Int) -> IFoo? raise", "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
+       "pub fn IFoo::try_get(self : IFoo, key : Kind) -> IFoo? raise", "key.to_int().reinterpret_as_uint().to_uint64()", "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
       "if w_out1[0] != b'\\x00' { w_r0 } else { None }",
-      // Generic instance: raw ComPtr + parameterized IID helpers.
-       "pub fn IFoo::load_async(self : IFoo) -> @Win32Runtime.ComPtr raise", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"9fc2b0bb-e446-44e2-aa61-9cab8f636af2\"), [\"string\"])",
+      // IAsyncOperation<String> -> typed AsyncOperation + parameterized IID helpers.
+       "pub fn IFoo::load_async(self : IFoo) -> @Win32Runtime.AsyncOperation[String] raise",
+      "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"9fc2b0bb-e446-44e2-aa61-9cab8f636af2\"), [\"string\"])",
       "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
       // UInt8 pass-array -> Bytes (length + pointer).
        "pub fn IFoo::bytes(self : IFoo, data : Bytes) -> Unit raise", "self.ptr.call2(11, data.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(data))",
       // Reserved helper name collision -> suffix.
        "pub fn IFoo::query_(self : IFoo) -> Unit raise",
       // Enums and runtime classes.
-       "pub const KIND_SECOND : Int = -1", "pub const FOO_CLASS : String = \"Test.Ns.Foo\"",
+       "pub const KIND_SECOND : Int = -1", "pub(all) enum Kind {", "-1 => Second", "Unrecognized(v) => v", "pub const FOO_CLASS : String = \"Test.Ns.Foo\"",
       "pub const FOO_SIG : String = \"rc(Test.Ns.Foo;{11111111-2222-3333-4444-555555555555})\"",
       "pub fn foo_new() -> IFoo raise @Win32Runtime.Win32Failure {", "pub fn foo_statics() -> IFooStatics raise @Win32Runtime.Win32Failure {",
       "@Roapi.ro_get_activation_factory(FOO_CLASS, IFooStatics::iid())", "// methods=7 skipped=0",
@@ -438,4 +439,49 @@ test "winrt reader: struct fields, generic defs, refs (skipped when absent)" {
   )
   assert_true(out.contains("    w_items.push(self.get_at(w_i.reinterpret_as_uint()))"))
   assert_false(out.contains("IAsyncOperation_StorageFolder::iter("))
+}
+///|
+let winrt_fixture2 : String =
+  #|{"types":[
+  #| {"kind":"interface","ns":"Test.Ns","name":"IBar","guid":"22222222-2222-3333-4444-555555555555","generic":0,
+  #|  "methods":[
+  #|   {"name":"get_Attrs","abi":"get_Attrs","special":1,"slot":6,"params":[],"ret":{"k":"enum","n":"Test.Ns.Attrs","u":"u4","sig":"enum(Test.Ns.Attrs;u4)"}},
+  #|   {"name":"OpenOverloadDefault","abi":"Open","special":0,"slot":7,"params":[{"name":"name","in":1,"out":0,"t":{"k":"string","sig":"string"}}],"ret":{"k":"iface","n":"Windows.Foundation.IAsyncAction","sig":"{5a648006-843a-4da9-865b-9d26e5dfad7b}","handler_guid":"a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7"}},
+  #|   {"name":"Open","abi":"Open","special":0,"slot":8,"params":[{"name":"name","in":1,"out":0,"t":{"k":"string","sig":"string"}},{"name":"attrs","in":1,"out":0,"t":{"k":"enum","n":"Test.Ns.Attrs","u":"u4","sig":"enum(Test.Ns.Attrs;u4)"}}],"ret":{"k":"iface","n":"Windows.Foundation.IAsyncAction","sig":"{5a648006-843a-4da9-865b-9d26e5dfad7b}","handler_guid":"a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7"}},
+  #|   {"name":"FetchOverloadDefault","abi":"Fetch","special":0,"slot":9,"params":[],"ret":{"k":"ginst","n":"Windows.Foundation.IAsyncOperationWithProgress`2","guid":"b5d036d7-e297-498f-ba60-0289e76e23dd","args":[{"k":"prim","t":"u4","sig":"u4"},{"k":"prim","t":"u4","sig":"u4"}],"argsigs":["u4","u4"],"sig":"pinterface({b5d036d7-e297-498f-ba60-0289e76e23dd};u4;u4)","handler_guid":"e85df41d-6aa7-46e3-a8e2-f009d840c627"}}
+  #|  ]},
+  #| {"kind":"enum","ns":"Test.Ns","name":"Attrs","guid":"","u":"u4","values":[{"name":"None","value":0},{"name":"ReadOnly","value":1},{"name":"Hidden","value":2}]}
+  #|],"missing":[]}
+
+///|
+test "winrt emitter: flags enums, overload families, async shapes" {
+  let unit = match RtUnit::from_json_text(winrt_fixture2) {
+    Ok(u) => u
+    Err(e) => fail(e)
+  }
+  let out = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture2")
+  let missing : Array[String] = []
+  for
+    s in [
+      // [Flags] (UInt32) enum -> newtype struct with member constructors + BitOr.
+       "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs",
+      "pub impl BitOr for Attrs", "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
+      "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
+      // Overload family -> one public fn with labelled optional extras.
+       "pub fn IBar::open(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",
+      "Some(attrs) => self.open_slot8(name, attrs)", "None => self.open_slot7(name)",
+      "fn IBar::open_slot7(", "attrs.bits().to_uint64()",
+      // IAsyncAction: handler a4ed5c81, slots 6/8, no result.
+       "handler_iid=winrt_guid(\"a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7\"), completed_slot=6, results_slot=8, result_size=0, _ => ()",
+      // A single [Overload]-named method keeps the plain ABI name;
+      // WithProgress: put_Completed 8, GetResults 10.
+       "pub fn IBar::fetch(self : IBar) -> @Win32Runtime.AsyncOperation[UInt] raise",
+      "completed_slot=8, results_slot=10, result_size=8",
+    ] {
+    if !out.contains(s) {
+      missing.push(s)
+    }
+  }
+  assert_eq(missing, [])
+  assert_false(out.contains("pub fn IBar::open_overload_default"))
 }

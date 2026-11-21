@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Foundation_Collections"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -41,6 +42,26 @@ pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CollectionChange {
+  Reset
+  ItemInserted
+  ItemRemoved
+  ItemChanged
+  Unrecognized(Int32)
+}
+pub fn CollectionChange::equal(Self, Self) -> Bool
+pub fn CollectionChange::from_int(Int32) -> Self
+pub fn CollectionChange::hash(Self) -> Int32
+pub fn CollectionChange::hash_combine(Self, Hasher) -> Unit
+pub fn CollectionChange::name(Self) -> String
+pub fn CollectionChange::not_equal(Self, Self) -> Bool
+pub fn CollectionChange::output(Self, &Logger) -> Unit
+pub fn CollectionChange::to_int(Self) -> Int32
+pub fn CollectionChange::to_repr(Self) -> @debug.Repr
+pub fn CollectionChange::to_string(Self) -> String
+pub impl Show for CollectionChange
+
 pub struct IIterable_IKeyValuePair_String_Object {
   // private fields
 }
@@ -141,7 +162,7 @@ pub struct IMapChangedEventArgs_String {
   // private fields
 }
 pub fn IMapChangedEventArgs_String::as_com(Self) -> @Win32Runtime.ComPtr
-pub fn IMapChangedEventArgs_String::collection_change(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMapChangedEventArgs_String::collection_change(Self) -> CollectionChange raise @Win32Runtime.Win32Failure
 pub fn IMapChangedEventArgs_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IMapChangedEventArgs_String::iid() -> @Win32Runtime.Guid
 pub fn IMapChangedEventArgs_String::key(Self) -> String raise @Win32Runtime.Win32Failure

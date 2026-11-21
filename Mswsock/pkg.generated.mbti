@@ -86,9 +86,9 @@ pub fn accept_ex(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, UInt64) -> UInt
 
 pub fn accept_ex_sockaddrs(UInt64, UInt32, UInt32, UInt32, Bytes, Bytes, Bytes, Bytes) -> Unit
 
-pub fn get_address_by_name(UInt32, Bytes, UInt32, Bytes, Bytes, Bytes, service_name? : String, lpi_protocols? : UInt64, service_async_info? : UInt64, alias_buffer? : Bytes) -> Int32
+pub fn get_address_by_name(UInt32, Bytes, UInt32, FixedArray[Byte], Bytes, Bytes, service_name? : String, lpi_protocols? : UInt64, service_async_info? : UInt64, alias_buffer? : FixedArray[Byte]) -> Int32
 
-pub fn get_service(UInt32, Bytes, String, UInt32, Bytes, Bytes, service_async_info? : UInt64) -> Int32
+pub fn get_service(UInt32, Bytes, String, UInt32, FixedArray[Byte], Bytes, service_async_info? : UInt64) -> Int32
 
 pub fn get_type_by_name(String, Bytes) -> Int32
 

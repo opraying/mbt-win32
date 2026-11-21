@@ -20,73 +20,28 @@
 /// released).
 
 ///|
-#borrow(iid16)
-extern "C" fn winrt_ev_new_ffi(iid16 : Bytes, slot : UInt64) -> UInt64 = "win32_winrt_ev_new"
+/// Closure behind a native delegate (alias of `@Win32Runtime.DelegateHandler`):
+/// receives the two borrowed `Invoke` arguments as raw pointers (typically
+/// `sender` and `args`) and returns the `HRESULT` handed back to the event
+/// source. Use `borrow_com` to keep an argument beyond the call.
+pub type DelegateHandler = @Win32Runtime.DelegateHandler
 
 ///|
-extern "C" fn winrt_ev_bind_dispatch_ffi(
-  cb : FuncRef[(UInt64, UInt64, UInt64) -> Int32],
-) -> Unit = "win32_winrt_ev_bind_dispatch"
-
-///|
-extern "C" fn winrt_ev_detach_ffi(raw : UInt64) -> Unit = "win32_winrt_ev_detach"
-
-///|
-extern "C" fn winrt_ev_addref_ffi(raw : UInt64) -> UInt32 = "win32_winrt_ev_addref"
-
-///|
-extern "C" fn winrt_ev_refs_ffi(raw : UInt64) -> Int32 = "win32_winrt_ev_refs"
-
-///|
-extern "C" fn winrt_live_delegates_ffi() -> Int64 = "win32_winrt_live_delegates"
-
-///|
-/// Closure behind a native delegate: receives the two borrowed `Invoke`
-/// arguments as raw pointers (typically `sender` and `args`) and returns the
-/// `HRESULT` handed back to the event source. Use `borrow_com` to keep an
-/// argument beyond the call.
-pub type DelegateHandler = (UInt64, UInt64) -> Int32
-
-///|
-let ev_slots : Map[UInt64, DelegateHandler] = Map([])
-
-///|
-let ev_next_id : Ref[UInt64] = { val: 1UL, }
-
-///|
-let ev_bound : Ref[Bool] = { val: false, }
-
-///|
-/// Runs with the GIL held (from `ev_invoke`).
-fn ev_dispatch(slot : UInt64, a : UInt64, b : UInt64) -> Int32 {
-  match ev_slots.get(slot) {
-    Some(f) => f(a, b)
-    None => 0
-  }
-}
-
-///|
-fn ev_register(f : DelegateHandler) -> UInt64 {
-  if !ev_bound.val {
-    ev_bound.val = true
-    winrt_ev_bind_dispatch_ffi(fn(slot, a, b) { ev_dispatch(slot, a, b) })
-  }
-  let id = ev_next_id.val
-  ev_next_id.val = id + 1UL
-  ev_slots[id] = f
-  id
-}
+/// A native WinRT delegate (alias of `@Win32Runtime.WinRtDelegate`, which also
+/// backs `AsyncOperation::on_completed`): `EventDelegate::new(iid, handler)`,
+/// `com()`, `close()`, `ref_count()`.
+pub type EventDelegate = @Win32Runtime.WinRtDelegate
 
 ///|
 /// Registered delegate closures not yet closed (0 = no leaks).
-pub fn live_event_handlers() -> Int32 {
-  ev_slots.length()
+pub fn live_event_handlers() -> Int {
+  @Win32Runtime.live_winrt_delegate_handlers()
 }
 
 ///|
 /// Native delegate objects still referenced by MoonBit or an event source.
 pub fn live_event_delegates() -> Int64 {
-  winrt_live_delegates_ffi()
+  @Win32Runtime.live_winrt_delegates()
 }
 
 ///|
@@ -96,68 +51,7 @@ pub fn live_event_delegates() -> Int64 {
 pub fn borrow_com(
   raw : UInt64,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  if raw == 0UL {
-    @Win32Runtime.raise_hresult(E_POINTER)
-  }
-  ignore(winrt_ev_addref_ffi(raw))
-  adopt(raw)
-}
-
-///|
-/// A native WinRT delegate (`IUnknown` + `Invoke(this, a, b)`) answering
-/// `QueryInterface` for `iid`, `IUnknown` and `IAgileObject`.
-pub struct EventDelegate {
-  com : @Win32Runtime.ComPtr
-  slot : UInt64
-  closed : Ref[Bool]
-}
-
-///|
-/// Create a delegate implementing `iid` (e.g.
-/// `iid_map_changed_event_handler(WINRT_SIG_STRING, WINRT_SIG_OBJECT)`)
-/// that runs `handler`. Pass `com()` to an `add_*` event method; call
-/// `close()` once the event registration has been removed.
-pub fn EventDelegate::new(
-  iid : @Win32Runtime.Guid,
-  handler : DelegateHandler,
-) -> EventDelegate raise @Win32Runtime.Win32Failure {
-  let slot = ev_register(handler)
-  let raw = winrt_ev_new_ffi(iid.to_bytes(), slot)
-  if raw == 0UL {
-    ev_slots.remove(slot)
-    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
-  }
-  { com: adopt(raw), slot, closed: { val: false, }, }
-}
-
-///|
-/// The delegate's `IUnknown`/delegate-interface pointer (owned by this
-/// `EventDelegate`; do not release).
-pub fn EventDelegate::com(self : EventDelegate) -> @Win32Runtime.ComPtr {
-  self.com
-}
-
-///|
-/// Drop the MoonBit closure (later `Invoke`s become no-ops that never enter
-/// MoonBit), release the delegate's GIL source and this side's reference. The
-/// native object is freed once event sources release theirs. Idempotent.
-pub fn EventDelegate::close(self : EventDelegate) -> Unit {
-  if !self.closed.val {
-    self.closed.val = true
-    winrt_ev_detach_ffi(self.com.raw())
-    ev_slots.remove(self.slot)
-    ignore(self.com.release())
-  }
-}
-
-///|
-/// Native reference count of the delegate (diagnostics / tests).
-pub fn EventDelegate::ref_count(self : EventDelegate) -> Int32 {
-  if self.closed.val {
-    0
-  } else {
-    winrt_ev_refs_ffi(self.com.raw())
-  }
+  @Win32Runtime.borrow_com(raw)
 }
 
 // ---------------------------------------------------------------------------
@@ -230,7 +124,7 @@ pub fn map_changed_event_args_decode(
     borrow_com(raw_args),
   )
   defer args.release()
-  let change = match CollectionChange::from_int(args.collection_change()) {
+  let change = match CollectionChange::from_int(args.collection_change().to_int()) {
     Some(c) => c
     None => @Win32Runtime.raise_hresult(E_FAIL)
   }
@@ -302,7 +196,7 @@ pub fn observable_map_add_map_changed(
 pub fn MapChangedRegistration::remove(
   self : MapChangedRegistration,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  if self.delegate.closed.val {
+  if self.delegate.is_closed() {
     return
   }
   // Runs after remove_MapChanged, whether or not it raised.

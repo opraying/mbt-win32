@@ -1000,7 +1000,7 @@ fn[T] with_property_value(
 pub fn property_value_type(
   boxed : @Win32Runtime.ComPtr,
 ) -> Int32 raise @Win32Runtime.Win32Failure {
-  with_property_value(boxed, pv => pv.type_())
+  with_property_value(boxed, pv => pv.type_().to_int())
 }
 
 ///|

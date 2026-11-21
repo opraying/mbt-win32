@@ -188,10 +188,10 @@ pub extern "C" fn rtl_ipv6_string_to_address_w(s : UInt64, terminator : Bytes, a
 pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, address : Bytes) -> (Int32, UInt16) {
   let address_string_w = @Win32Runtime.to_wide_cstr(address_string)
   defer @Win32Runtime.keep_alive(address_string_w)
-  let port_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(port_out)
-  let r = rtl_ipv4_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), strict, address, @Win32Runtime.bytes_ptr(port_out))
-  (r, @Win32Runtime.read_u16_le(port_out, 0))
+  let port_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(port_out)
+  let r = rtl_ipv4_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), strict, address, @Win32Runtime.fixed_bytes_ptr(port_out))
+  (r, @Win32Runtime.read_u16_le_fixed(port_out, 0))
 }
 
 ///|
@@ -236,10 +236,10 @@ pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -
   let address_string_w = @Win32Runtime.to_wide_cstr(address_string)
   defer @Win32Runtime.keep_alive(address_string_w)
   let scope_id_out = Bytes::make(8, b'\x00')
-  let port_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(port_out)
-  let r = rtl_ipv6_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), address, scope_id_out, @Win32Runtime.bytes_ptr(port_out))
-  (r, @Win32Runtime.read_u32_le(scope_id_out, 0), @Win32Runtime.read_u16_le(port_out, 0))
+  let port_out = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(port_out)
+  let r = rtl_ipv6_string_to_address_ex_w(@Win32Runtime.wide_cstr_ptr(address_string_w), address, scope_id_out, @Win32Runtime.fixed_bytes_ptr(port_out))
+  (r, @Win32Runtime.read_u32_le(scope_id_out, 0), @Win32Runtime.read_u16_le_fixed(port_out, 0))
 }
 
 ///|

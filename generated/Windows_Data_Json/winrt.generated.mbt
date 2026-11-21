@@ -71,6 +71,81 @@ pub const JSON_VALUE_TYPE_ARRAY : Int = 4
 /// `Windows.Data.Json.JsonValueType::Object` = `5`.
 pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 
+///|
+/// `Windows.Data.Json.JsonValueType` (WinRT enum, Int32). `Unrecognized(v)` carries values
+/// newer than this projection; `to_int` / `from_int` give the ABI value
+/// (the `JSON_VALUE_TYPE_*` constants stay for `Int` interop).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvaluetype>
+#derive(Eq, Hash, Debug)
+pub(all) enum JsonValueType {
+  Null
+  Boolean
+  Number
+  String
+  Array
+  Object
+  Unrecognized(Int)
+}
+
+///|
+pub extend JsonValueType with Eq::{equal, not_equal}
+
+///|
+pub extend JsonValueType with Hash::{hash_combine, hash}
+
+///|
+pub extend JsonValueType with @debug.Debug::{to_repr}
+
+///|
+/// The ABI value.
+pub fn JsonValueType::to_int(self : JsonValueType) -> Int {
+  match self {
+    Null => 0
+    Boolean => 1
+    Number => 2
+    String => 3
+    Array => 4
+    Object => 5
+    Unrecognized(v) => v
+  }
+}
+
+///|
+/// From the ABI value (unknown values → `Unrecognized(v)`).
+pub fn JsonValueType::from_int(v : Int) -> JsonValueType {
+  match v {
+    0 => Null
+    1 => Boolean
+    2 => Number
+    3 => String
+    4 => Array
+    5 => Object
+    _ => Unrecognized(v)
+  }
+}
+
+///|
+/// The WinRT member name (`"Unrecognized(v)"` for unknown values).
+pub fn JsonValueType::name(self : JsonValueType) -> String {
+  match self {
+    Null => "Null"
+    Boolean => "Boolean"
+    Number => "Number"
+    String => "String"
+    Array => "Array"
+    Object => "Object"
+    Unrecognized(v) => "Unrecognized(\{v})"
+  }
+}
+
+///|
+pub impl Show for JsonValueType with output(self, logger) {
+  logger.write_string(self.name())
+}
+
+///|
+pub extend JsonValueType with Show::{output, to_string}
+
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonArray
 // ---------------------------------------------------------------------------
@@ -202,11 +277,11 @@ pub fn IJsonValue::release(self : IJsonValue) -> Unit {
 
 ///|
 /// `IJsonValue::get_ValueType` [propget] (vtable slot 6).
-pub fn IJsonValue::value_type(self : IJsonValue) -> Int raise @Win32Runtime.Win32Failure {
+pub fn IJsonValue::value_type(self : IJsonValue) -> JsonValueType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.read_i32_le_fixed(w_out0, 0)
+  JsonValueType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
 
 ///|

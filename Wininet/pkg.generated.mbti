@@ -30,9 +30,9 @@ pub fn internet_open(UInt32, agent? : String, proxy? : String, proxy_bypass? : S
 
 pub fn internet_open_url(UInt64, String, UInt32, UInt64, headers? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn internet_query_option(UInt32, Bytes, internet? : UInt64, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn internet_query_option(UInt32, Bytes, internet? : UInt64, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn internet_read_file(UInt64, Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn internet_read_file(UInt64, FixedArray[Byte], UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn internet_set_option(UInt32, UInt32, internet? : UInt64, buffer? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

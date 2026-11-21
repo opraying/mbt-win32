@@ -26,13 +26,13 @@ pub const WIN32_PACKAGE : String = "Winspool"
 
 pub fn close_printer(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn enum_printers(UInt32, UInt32, flags? : UInt32, name? : String, printer_enum? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+pub fn enum_printers(UInt32, UInt32, flags? : UInt32, name? : String, printer_enum? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
 
-pub fn get_default_printer(Bytes, buffer? : Bytes) -> Bool
+pub fn get_default_printer(Bytes, buffer? : FixedArray[Byte]) -> Bool
 
 pub fn open_printer(printer_name? : String, default? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn read_printer(UInt64, Bytes, UInt32) -> UInt32?
+pub fn read_printer(UInt64, FixedArray[Byte], UInt32) -> UInt32?
 
 pub fn try_abort_printer(UInt64) -> Result[Unit, UInt32]
 

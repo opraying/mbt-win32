@@ -84,6 +84,28 @@ pub fn to_cstr(s : String) -> Bytes {
 }
 
 ///|
+#borrow(b)
+extern "C" fn win32_wide_fixed_to_string_ffi(b : FixedArray[Byte]) -> String = "win32_wide_cstr_to_string"
+
+///|
+/// `from_wide_cstr` over a caller buffer filled by a wrapper's `[Out] PWSTR`
+/// parameter (stops at the first `0x0000` or the end of `b`; no copy).
+pub fn from_wide_fixed(b : FixedArray[Byte]) -> String {
+  win32_wide_fixed_to_string_ffi(b)
+}
+
+///|
+/// `from_cstr` (NUL-terminated UTF-8) over a caller buffer filled by a
+/// wrapper's `[Out] PSTR` parameter.
+pub fn from_cstr_fixed(b : FixedArray[Byte]) -> String {
+  let mut n = 0
+  while n < b.length() && b[n] != b'\x00' {
+    n = n + 1
+  }
+  from_cstr_slice(Bytes::makei(n, i => b[i]), n)
+}
+
+///|
 /// Decode `len` UTF-8 bytes from `b` into a MoonBit `String`.
 /// Invalid byte sequences are replaced with U+FFFD.
 pub fn from_cstr_slice(b : Bytes, len : Int) -> String {

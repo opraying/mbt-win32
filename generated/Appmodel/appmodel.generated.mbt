@@ -252,14 +252,14 @@ pub fn close_package_info(package_info_reference : Bytes) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
 #cfg(platform="windows")
-pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(application_user_model_id)
-  @Win32Runtime.check_win32_error(get_current_application_user_model_id_sys(application_user_model_id_length, @Win32Runtime.bytes_ptr_opt(application_user_model_id)))
+pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(application_user_model_id)
+  @Win32Runtime.check_win32_error(get_current_application_user_model_id_sys(application_user_model_id_length, @Win32Runtime.fixed_bytes_ptr_opt(application_user_model_id)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(application_user_model_id_length)
   ignore(application_user_model_id)
   @Win32Runtime.raise_not_implemented()
@@ -271,14 +271,14 @@ pub fn get_current_application_user_model_id(application_user_model_id_length : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
 #cfg(platform="windows")
-pub fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(package_family_name)
-  @Win32Runtime.check_win32_error(get_current_package_family_name_sys(package_family_name_length, @Win32Runtime.bytes_ptr_opt(package_family_name)))
+pub fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(package_family_name)
+  @Win32Runtime.check_win32_error(get_current_package_family_name_sys(package_family_name_length, @Win32Runtime.fixed_bytes_ptr_opt(package_family_name)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(package_family_name_length)
   ignore(package_family_name)
   @Win32Runtime.raise_not_implemented()
@@ -290,14 +290,14 @@ pub fn get_current_package_family_name(package_family_name_length : Bytes, packa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
 #cfg(platform="windows")
-pub fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(package_full_name)
-  @Win32Runtime.check_win32_error(get_current_package_full_name_sys(package_full_name_length, @Win32Runtime.bytes_ptr_opt(package_full_name)))
+pub fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(package_full_name)
+  @Win32Runtime.check_win32_error(get_current_package_full_name_sys(package_full_name_length, @Win32Runtime.fixed_bytes_ptr_opt(package_full_name)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(package_full_name_length)
   ignore(package_full_name)
   @Win32Runtime.raise_not_implemented()
@@ -309,14 +309,14 @@ pub fn get_current_package_full_name(package_full_name_length : Bytes, package_f
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
 #cfg(platform="windows")
-pub fn get_current_package_id(buffer_length : Bytes, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(buffer)
-  @Win32Runtime.check_win32_error(get_current_package_id_sys(buffer_length, @Win32Runtime.bytes_ptr_opt(buffer)))
+pub fn get_current_package_id(buffer_length : Bytes, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(buffer)
+  @Win32Runtime.check_win32_error(get_current_package_id_sys(buffer_length, @Win32Runtime.fixed_bytes_ptr_opt(buffer)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_package_id(buffer_length : Bytes, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_current_package_id(buffer_length : Bytes, buffer? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(buffer_length)
   ignore(buffer)
   @Win32Runtime.raise_not_implemented()
@@ -328,14 +328,14 @@ pub fn get_current_package_id(buffer_length : Bytes, buffer? : Bytes) -> Unit ra
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
 #cfg(platform="windows")
-pub fn get_current_package_path(path_length : Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  defer @Win32Runtime.keep_alive_opt(path)
-  @Win32Runtime.check_win32_error(get_current_package_path_sys(path_length, @Win32Runtime.bytes_ptr_opt(path)))
+pub fn get_current_package_path(path_length : Bytes, path? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed_opt(path)
+  @Win32Runtime.check_win32_error(get_current_package_path_sys(path_length, @Win32Runtime.fixed_bytes_ptr_opt(path)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_package_path(path_length : Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_current_package_path(path_length : Bytes, path? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path_length)
   ignore(path)
   @Win32Runtime.raise_not_implemented()
@@ -347,16 +347,16 @@ pub fn get_current_package_path(path_length : Bytes, path? : Bytes) -> Unit rais
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
 #cfg(platform="windows")
-pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes, path? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
   defer @Win32Runtime.keep_alive(package_full_name_w)
-  defer @Win32Runtime.keep_alive_opt(path)
-  @Win32Runtime.check_win32_error(get_package_path_by_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), path_length, @Win32Runtime.bytes_ptr_opt(path)))
+  defer @Win32Runtime.keep_alive_fixed_opt(path)
+  @Win32Runtime.check_win32_error(get_package_path_by_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), path_length, @Win32Runtime.fixed_bytes_ptr_opt(path)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes, path? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(package_full_name)
   ignore(path_length)
   ignore(path)
@@ -391,16 +391,16 @@ pub fn open_package_info_by_full_name(package_full_name : String) -> UInt64 rais
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
 #cfg(platform="windows")
-pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes, package_family_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
   defer @Win32Runtime.keep_alive(package_full_name_w)
-  defer @Win32Runtime.keep_alive_opt(package_family_name)
-  @Win32Runtime.check_win32_error(package_family_name_from_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), package_family_name_length, @Win32Runtime.bytes_ptr_opt(package_family_name)))
+  defer @Win32Runtime.keep_alive_fixed_opt(package_family_name)
+  @Win32Runtime.check_win32_error(package_family_name_from_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), package_family_name_length, @Win32Runtime.fixed_bytes_ptr_opt(package_family_name)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes, package_family_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(package_full_name)
   ignore(package_family_name_length)
   ignore(package_family_name)

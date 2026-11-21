@@ -73,7 +73,8 @@ DEFAULT_STEPS=(
   examples/threadpool_smoke examples/shell_smoke
   examples/audio_smoke examples/winrt_async_smoke examples/nogil_smoke
   examples/audio_capture_smoke examples/procinfo_smoke examples/winrt_coll_smoke
-  examples/winrt_gen_smoke examples/winrt_ns_smoke examples/gdi_smoke
+  examples/winrt_gen_smoke examples/winrt_ns_smoke examples/winrt_enum_async_smoke
+  examples/gdi_smoke
   examples/security_smoke examples/gil_scope_smoke
   examples/admin_smoke examples/http_smoke examples/sysmon_app
   examples/stress_win_e2e

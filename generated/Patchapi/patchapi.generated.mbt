@@ -239,16 +239,16 @@ pub fn extract_patch_header_to_file(patch_file_name : String, patch_header_file_
 /// `GetFilePatchSignatureW` (`mspatcha.dll`), idiomatic form of the raw `get_file_patch_signature_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn get_file_patch_signature(file_name : String, ignore_range_count : UInt32, retain_range_count : UInt32, signature_buffer_size : UInt32, signature_buffer : Bytes, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_array? : UInt64 = 0UL, retain_range_array? : UInt64 = 0UL) -> Bool {
+pub fn get_file_patch_signature(file_name : String, ignore_range_count : UInt32, retain_range_count : UInt32, signature_buffer_size : UInt32, signature_buffer : FixedArray[Byte], option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_array? : UInt64 = 0UL, retain_range_array? : UInt64 = 0UL) -> Bool {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  defer @Win32Runtime.keep_alive(signature_buffer)
-  get_file_patch_signature_w(@Win32Runtime.wide_cstr_ptr(file_name_w), option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, @Win32Runtime.bytes_ptr(signature_buffer)) != 0
+  defer @Win32Runtime.keep_alive_fixed(signature_buffer)
+  get_file_patch_signature_w(@Win32Runtime.wide_cstr_ptr(file_name_w), option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, @Win32Runtime.fixed_bytes_ptr(signature_buffer)) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_patch_signature(file_name : String, ignore_range_count : UInt32, retain_range_count : UInt32, signature_buffer_size : UInt32, signature_buffer : Bytes, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_array? : UInt64 = 0UL, retain_range_array? : UInt64 = 0UL) -> Bool {
+pub fn get_file_patch_signature(file_name : String, ignore_range_count : UInt32, retain_range_count : UInt32, signature_buffer_size : UInt32, signature_buffer : FixedArray[Byte], option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_array? : UInt64 = 0UL, retain_range_array? : UInt64 = 0UL) -> Bool {
   ignore(file_name)
   ignore(option_flags)
   ignore(option_data)
