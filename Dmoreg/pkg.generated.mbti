@@ -2,6 +2,12 @@
 package "opraying/win32/Dmoreg"
 
 // Values
+pub const OFF_DMO_PARTIAL_MEDIATYPE_subtype : Int32 = 16
+
+pub const OFF_DMO_PARTIAL_MEDIATYPE_type : Int32 = 0
+
+pub const SIZEOF_DMO_PARTIAL_MEDIATYPE : Int32 = 32
+
 pub const WIN32_PACKAGE : String = "Dmoreg"
 
 pub fn get_name(Bytes, UInt64) -> Result[Unit, Int32]

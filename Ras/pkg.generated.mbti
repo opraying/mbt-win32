@@ -18,6 +18,28 @@ pub const OFF_RASAUTODIALENTRYW_dwSize : Int32 = 0
 
 pub const OFF_RASAUTODIALENTRYW_szEntry : Int32 = 12
 
+pub const OFF_RASCONNA_dwFlags : Int32 = 696
+
+pub const OFF_RASCONNA_dwSize : Int32 = 0
+
+pub const OFF_RASCONNA_dwSubEntry : Int32 = 676
+
+pub const OFF_RASCONNA_guidCorrelationId : Int32 = 708
+
+pub const OFF_RASCONNA_guidEntry : Int32 = 680
+
+pub const OFF_RASCONNA_hrasconn : Int32 = 4
+
+pub const OFF_RASCONNA_luid : Int32 = 700
+
+pub const OFF_RASCONNA_szDeviceName : Int32 = 286
+
+pub const OFF_RASCONNA_szDeviceType : Int32 = 269
+
+pub const OFF_RASCONNA_szEntryName : Int32 = 12
+
+pub const OFF_RASCONNA_szPhonebook : Int32 = 415
+
 pub const OFF_RASCONNSTATUSA_dwError : Int32 = 8
 
 pub const OFF_RASCONNSTATUSA_dwSize : Int32 = 0
@@ -53,6 +75,28 @@ pub const OFF_RASCONNSTATUSW_szDeviceName : Int32 = 46
 pub const OFF_RASCONNSTATUSW_szDeviceType : Int32 = 12
 
 pub const OFF_RASCONNSTATUSW_szPhoneNumber : Int32 = 304
+
+pub const OFF_RASCONNW_dwFlags : Int32 = 1360
+
+pub const OFF_RASCONNW_dwSize : Int32 = 0
+
+pub const OFF_RASCONNW_dwSubEntry : Int32 = 1340
+
+pub const OFF_RASCONNW_guidCorrelationId : Int32 = 1372
+
+pub const OFF_RASCONNW_guidEntry : Int32 = 1344
+
+pub const OFF_RASCONNW_hrasconn : Int32 = 4
+
+pub const OFF_RASCONNW_luid : Int32 = 1364
+
+pub const OFF_RASCONNW_szDeviceName : Int32 = 560
+
+pub const OFF_RASCONNW_szDeviceType : Int32 = 526
+
+pub const OFF_RASCONNW_szEntryName : Int32 = 12
+
+pub const OFF_RASCONNW_szPhonebook : Int32 = 818
 
 pub const OFF_RASCREDENTIALSA_dwMask : Int32 = 4
 
@@ -168,6 +212,128 @@ pub const OFF_RASEAPUSERIDENTITYW_pbEapInfo : Int32 = 520
 
 pub const OFF_RASEAPUSERIDENTITYW_szUserName : Int32 = 0
 
+pub const OFF_RASENTRYA_IdiType : Int32 = 3468
+
+pub const OFF_RASENTRYA_IdrType : Int32 = 3472
+
+pub const OFF_RASENTRYA_dwAlternateOffset : Int32 = 156
+
+pub const OFF_RASENTRYA_dwChannels : Int32 = 1756
+
+pub const OFF_RASENTRYA_dwCountryCode : Int32 = 12
+
+pub const OFF_RASENTRYA_dwCountryID : Int32 = 8
+
+pub const OFF_RASENTRYA_dwCustomAuthKey : Int32 = 1804
+
+pub const OFF_RASENTRYA_dwDialExtraPercent : Int32 = 1776
+
+pub const OFF_RASENTRYA_dwDialExtraSampleSeconds : Int32 = 1780
+
+pub const OFF_RASENTRYA_dwDialMode : Int32 = 1772
+
+pub const OFF_RASENTRYA_dwEncryptionType : Int32 = 1800
+
+pub const OFF_RASENTRYA_dwFrameSize : Int32 = 180
+
+pub const OFF_RASENTRYA_dwFramingProtocol : Int32 = 188
+
+pub const OFF_RASENTRYA_dwHangUpExtraPercent : Int32 = 1784
+
+pub const OFF_RASENTRYA_dwHangUpExtraSampleSeconds : Int32 = 1788
+
+pub const OFF_RASENTRYA_dwIPv4InterfaceMetric : Int32 = 2916
+
+pub const OFF_RASENTRYA_dwIPv6InterfaceMetric : Int32 = 2920
+
+pub const OFF_RASENTRYA_dwIPv6PrefixLength : Int32 = 2940
+
+pub const OFF_RASENTRYA_dwIdleDisconnectSeconds : Int32 = 1792
+
+pub const OFF_RASENTRYA_dwNetworkOutageTime : Int32 = 2944
+
+pub const OFF_RASENTRYA_dwRedialCount : Int32 = 2876
+
+pub const OFF_RASENTRYA_dwRedialPause : Int32 = 2880
+
+pub const OFF_RASENTRYA_dwReserved1 : Int32 = 1760
+
+pub const OFF_RASENTRYA_dwReserved2 : Int32 = 1764
+
+pub const OFF_RASENTRYA_dwSize : Int32 = 0
+
+pub const OFF_RASENTRYA_dwSubEntries : Int32 = 1768
+
+pub const OFF_RASENTRYA_dwTcpWindowSize : Int32 = 2352
+
+pub const OFF_RASENTRYA_dwType : Int32 = 1796
+
+pub const OFF_RASENTRYA_dwVpnStrategy : Int32 = 2084
+
+pub const OFF_RASENTRYA_dwfNetProtocols : Int32 = 184
+
+pub const OFF_RASENTRYA_dwfOptions : Int32 = 4
+
+pub const OFF_RASENTRYA_dwfOptions2 : Int32 = 2088
+
+pub const OFF_RASENTRYA_dwfOptions3 : Int32 = 2092
+
+pub const OFF_RASENTRYA_fDisableIKEv2Fragmentation : Int32 = 3476
+
+pub const OFF_RASENTRYA_fIsImsConfig : Int32 = 3464
+
+pub const OFF_RASENTRYA_guidId : Int32 = 1808
+
+pub const OFF_RASENTRYA_ipaddr : Int32 = 160
+
+pub const OFF_RASENTRYA_ipaddrDns : Int32 = 164
+
+pub const OFF_RASENTRYA_ipaddrDnsAlt : Int32 = 168
+
+pub const OFF_RASENTRYA_ipaddrWins : Int32 = 172
+
+pub const OFF_RASENTRYA_ipaddrWinsAlt : Int32 = 176
+
+pub const OFF_RASENTRYA_ipv6addr : Int32 = 2924
+
+pub const OFF_RASENTRYA_ipv6addrDns : Int32 = 2884
+
+pub const OFF_RASENTRYA_ipv6addrDnsAlt : Int32 = 2900
+
+pub const OFF_RASENTRYA_szAreaCode : Int32 = 16
+
+pub const OFF_RASENTRYA_szAutodialDll : Int32 = 452
+
+pub const OFF_RASENTRYA_szAutodialFunc : Int32 = 712
+
+pub const OFF_RASENTRYA_szCustomDialDll : Int32 = 1824
+
+pub const OFF_RASENTRYA_szDeviceName : Int32 = 989
+
+pub const OFF_RASENTRYA_szDeviceType : Int32 = 972
+
+pub const OFF_RASENTRYA_szDnsSuffix : Int32 = 2096
+
+pub const OFF_RASENTRYA_szIDi : Int32 = 2948
+
+pub const OFF_RASENTRYA_szIDr : Int32 = 3205
+
+pub const OFF_RASENTRYA_szLocalPhoneNumber : Int32 = 27
+
+pub const OFF_RASENTRYA_szPrerequisiteEntry : Int32 = 2616
+
+pub const OFF_RASENTRYA_szPrerequisitePbk : Int32 = 2356
+
+pub const OFF_RASENTRYA_szScript : Int32 = 192
+
+pub const OFF_RASENTRYA_szX25Address : Int32 = 1151
+
+pub const OFF_RASENTRYA_szX25Facilities : Int32 = 1352
+
+pub const OFF_RASENTRYA_szX25PadType : Int32 = 1118
+
+pub const OFF_RASENTRYA_szX25UserData : Int32 = 1553
+
 pub const OFF_RASENTRYNAMEA_dwFlags : Int32 = 264
 
 pub const OFF_RASENTRYNAMEA_dwSize : Int32 = 0
@@ -260,9 +426,13 @@ pub const SIZEOF_RASAUTODIALENTRYA : Int32 = 272
 
 pub const SIZEOF_RASAUTODIALENTRYW : Int32 = 528
 
+pub const SIZEOF_RASCONNA : Int32 = 724
+
 pub const SIZEOF_RASCONNSTATUSA : Int32 = 332
 
 pub const SIZEOF_RASCONNSTATUSW : Int32 = 608
+
+pub const SIZEOF_RASCONNW : Int32 = 1388
 
 pub const SIZEOF_RASCREDENTIALSA : Int32 = 540
 
@@ -283,6 +453,8 @@ pub const SIZEOF_RASDIALPARAMSW : Int32 = 2120
 pub const SIZEOF_RASEAPUSERIDENTITYA : Int32 = 268
 
 pub const SIZEOF_RASEAPUSERIDENTITYW : Int32 = 524
+
+pub const SIZEOF_RASENTRYA : Int32 = 3480
 
 pub const SIZEOF_RASENTRYNAMEA : Int32 = 532
 

@@ -8,6 +8,8 @@ scripts/*
 *.md
 !README.md
 Win32Tools/
+examples/
+**/pkg.generated.mbti
 !/generated/**
 !**/*.generated.mbt
 !**/*.generated.c

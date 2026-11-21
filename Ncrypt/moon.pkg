@@ -3,3 +3,7 @@ supported_targets = "native"
 import {
   "opraying/win32/Win32Runtime",
 }
+
+// Imports used only by #cfg(platform="windows") Typed code look unused on
+// other hosts.
+warnings = "-unused_package"

@@ -2,6 +2,28 @@
 package "opraying/win32/Winbio"
 
 // Values
+pub const OFF_WINBIO_BSP_SCHEMA_BiometricFactor : Int32 = 0
+
+pub const OFF_WINBIO_BSP_SCHEMA_BspId : Int32 = 4
+
+pub const OFF_WINBIO_BSP_SCHEMA_Description : Int32 = 20
+
+pub const OFF_WINBIO_BSP_SCHEMA_Vendor : Int32 = 532
+
+pub const OFF_WINBIO_BSP_SCHEMA_Version : Int32 = 1044
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_Attributes : Int32 = 36
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_BiometricFactor : Int32 = 0
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 552
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_DataFormat : Int32 = 20
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_DatabaseId : Int32 = 4
+
+pub const OFF_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 40
+
 pub const OFF_WINBIO_UNIT_SCHEMA_BiometricFactor : Int32 = 8
 
 pub const OFF_WINBIO_UNIT_SCHEMA_Capabilities : Int32 = 16
@@ -23,6 +45,10 @@ pub const OFF_WINBIO_UNIT_SCHEMA_SensorSubType : Int32 = 12
 pub const OFF_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 2068
 
 pub const OFF_WINBIO_UNIT_SCHEMA_UnitId : Int32 = 0
+
+pub const SIZEOF_WINBIO_BSP_SCHEMA : Int32 = 1052
+
+pub const SIZEOF_WINBIO_STORAGE_SCHEMA : Int32 = 1064
 
 pub const SIZEOF_WINBIO_UNIT_SCHEMA : Int32 = 2588
 

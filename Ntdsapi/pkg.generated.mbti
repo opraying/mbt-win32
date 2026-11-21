@@ -6,7 +6,15 @@ pub const OFF_DS_NAME_RESULTW_cItems : Int32 = 0
 
 pub const OFF_DS_NAME_RESULTW_rItems : Int32 = 8
 
+pub const OFF_DS_SCHEMA_GUID_MAPW_guid : Int32 = 0
+
+pub const OFF_DS_SCHEMA_GUID_MAPW_guidType : Int32 = 16
+
+pub const OFF_DS_SCHEMA_GUID_MAPW_pName : Int32 = 24
+
 pub const SIZEOF_DS_NAME_RESULTW : Int32 = 16
+
+pub const SIZEOF_DS_SCHEMA_GUID_MAPW : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Ntdsapi"
 

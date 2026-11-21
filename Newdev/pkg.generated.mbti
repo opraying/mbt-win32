@@ -2,6 +2,14 @@
 package "opraying/win32/Newdev"
 
 // Values
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
+
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
 pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int32 = 16
 
 pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int32 = 1552
@@ -17,6 +25,8 @@ pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 1040
 pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int32 = 8
 
 pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int32 = 0
+
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
 
 pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int32 = 1568
 

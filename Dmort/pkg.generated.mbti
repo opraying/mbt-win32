@@ -2,6 +2,26 @@
 package "opraying/win32/Dmort"
 
 // Values
+pub const OFF_DMO_MEDIA_TYPE_bFixedSizeSamples : Int32 = 32
+
+pub const OFF_DMO_MEDIA_TYPE_bTemporalCompression : Int32 = 36
+
+pub const OFF_DMO_MEDIA_TYPE_cbFormat : Int32 = 72
+
+pub const OFF_DMO_MEDIA_TYPE_formattype : Int32 = 44
+
+pub const OFF_DMO_MEDIA_TYPE_lSampleSize : Int32 = 40
+
+pub const OFF_DMO_MEDIA_TYPE_majortype : Int32 = 0
+
+pub const OFF_DMO_MEDIA_TYPE_pUnk : Int32 = 64
+
+pub const OFF_DMO_MEDIA_TYPE_pbFormat : Int32 = 80
+
+pub const OFF_DMO_MEDIA_TYPE_subtype : Int32 = 16
+
+pub const SIZEOF_DMO_MEDIA_TYPE : Int32 = 88
+
 pub const WIN32_PACKAGE : String = "Dmort"
 
 pub fn try_mo_copy_media_type(Bytes, Bytes) -> Result[Unit, Int32]

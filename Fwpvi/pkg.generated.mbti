@@ -2,6 +2,74 @@
 package "opraying/win32/Fwpvi"
 
 // Values
+pub const OFF_FWPM_FILTER0_Anonymous : Int32 = 152
+
+pub const OFF_FWPM_FILTER0_action : Int32 = 128
+
+pub const OFF_FWPM_FILTER0_displayData : Int32 = 16
+
+pub const OFF_FWPM_FILTER0_effectiveWeight : Int32 = 184
+
+pub const OFF_FWPM_FILTER0_filterCondition : Int32 = 120
+
+pub const OFF_FWPM_FILTER0_filterId : Int32 = 176
+
+pub const OFF_FWPM_FILTER0_filterKey : Int32 = 0
+
+pub const OFF_FWPM_FILTER0_flags : Int32 = 32
+
+pub const OFF_FWPM_FILTER0_layerKey : Int32 = 64
+
+pub const OFF_FWPM_FILTER0_numFilterConditions : Int32 = 112
+
+pub const OFF_FWPM_FILTER0_providerData : Int32 = 48
+
+pub const OFF_FWPM_FILTER0_providerKey : Int32 = 40
+
+pub const OFF_FWPM_FILTER0_reserved : Int32 = 168
+
+pub const OFF_FWPM_FILTER0_subLayerKey : Int32 = 80
+
+pub const OFF_FWPM_FILTER0_weight : Int32 = 96
+
+pub const OFF_FWPM_PROVIDER0_displayData : Int32 = 16
+
+pub const OFF_FWPM_PROVIDER0_flags : Int32 = 32
+
+pub const OFF_FWPM_PROVIDER0_providerData : Int32 = 40
+
+pub const OFF_FWPM_PROVIDER0_providerKey : Int32 = 0
+
+pub const OFF_FWPM_PROVIDER0_serviceName : Int32 = 56
+
+pub const OFF_FWPM_SESSION0_displayData : Int32 = 16
+
+pub const OFF_FWPM_SESSION0_flags : Int32 = 32
+
+pub const OFF_FWPM_SESSION0_kernelMode : Int32 = 64
+
+pub const OFF_FWPM_SESSION0_processId : Int32 = 40
+
+pub const OFF_FWPM_SESSION0_sessionKey : Int32 = 0
+
+pub const OFF_FWPM_SESSION0_sid : Int32 = 48
+
+pub const OFF_FWPM_SESSION0_txnWaitTimeoutInMSec : Int32 = 36
+
+pub const OFF_FWPM_SESSION0_username : Int32 = 56
+
+pub const OFF_FWPM_SUBLAYER0_displayData : Int32 = 16
+
+pub const OFF_FWPM_SUBLAYER0_flags : Int32 = 32
+
+pub const OFF_FWPM_SUBLAYER0_providerData : Int32 = 48
+
+pub const OFF_FWPM_SUBLAYER0_providerKey : Int32 = 40
+
+pub const OFF_FWPM_SUBLAYER0_subLayerKey : Int32 = 0
+
+pub const OFF_FWPM_SUBLAYER0_weight : Int32 = 64
+
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Domain : Int32 = 16
 
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_DomainLength : Int32 = 24
@@ -15,6 +83,14 @@ pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_PasswordLength : Int32 = 40
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_User : Int32 = 0
 
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_UserLength : Int32 = 8
+
+pub const SIZEOF_FWPM_FILTER0 : Int32 = 200
+
+pub const SIZEOF_FWPM_PROVIDER0 : Int32 = 64
+
+pub const SIZEOF_FWPM_SESSION0 : Int32 = 72
+
+pub const SIZEOF_FWPM_SUBLAYER0 : Int32 = 72
 
 pub const SIZEOF_SEC_WINNT_AUTH_IDENTITY_W : Int32 = 48
 

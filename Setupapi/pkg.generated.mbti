@@ -10,7 +10,17 @@ pub const OFF_INFCONTEXT_Line : Int32 = 20
 
 pub const OFF_INFCONTEXT_Section : Int32 = 16
 
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
+
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
 pub const SIZEOF_INFCONTEXT : Int32 = 24
+
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Setupapi"
 

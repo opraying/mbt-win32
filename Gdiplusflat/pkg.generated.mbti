@@ -2,6 +2,12 @@
 package "opraying/win32/Gdiplusflat"
 
 // Values
+pub const OFF_EncoderParameters_Count : Int32 = 0
+
+pub const OFF_EncoderParameters_Parameter : Int32 = 8
+
+pub const SIZEOF_EncoderParameters : Int32 = 40
+
 pub const WIN32_PACKAGE : String = "Gdiplusflat"
 
 // Errors

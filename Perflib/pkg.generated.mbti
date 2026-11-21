@@ -2,6 +2,38 @@
 package "opraying/win32/Perflib"
 
 // Values
+pub const OFF_PERF_COUNTERSET_INFO_CounterSetGuid : Int32 = 0
+
+pub const OFF_PERF_COUNTERSET_INFO_InstanceType : Int32 = 36
+
+pub const OFF_PERF_COUNTERSET_INFO_NumCounters : Int32 = 32
+
+pub const OFF_PERF_COUNTERSET_INFO_ProviderGuid : Int32 = 16
+
+pub const OFF_PERF_COUNTERSET_INSTANCE_CounterSetGuid : Int32 = 0
+
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceId : Int32 = 20
+
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameOffset : Int32 = 24
+
+pub const OFF_PERF_COUNTERSET_INSTANCE_InstanceNameSize : Int32 = 28
+
+pub const OFF_PERF_COUNTERSET_INSTANCE_dwSize : Int32 = 16
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_CounterId : Int32 = 24
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_CounterSetGuid : Int32 = 0
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_Index : Int32 = 32
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_InstanceId : Int32 = 28
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_Reserved : Int32 = 36
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_Size : Int32 = 20
+
+pub const OFF_PERF_COUNTER_IDENTIFIER_Status : Int32 = 16
+
 pub const OFF_PERF_INSTANCE_HEADER_InstanceId : Int32 = 4
 
 pub const OFF_PERF_INSTANCE_HEADER_Size : Int32 = 0
@@ -17,6 +49,12 @@ pub const OFF_PERF_PROVIDER_CONTEXT_MemFreeRoutine : Int32 = 24
 pub const OFF_PERF_PROVIDER_CONTEXT_Reserved : Int32 = 4
 
 pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int32 = 32
+
+pub const SIZEOF_PERF_COUNTERSET_INFO : Int32 = 40
+
+pub const SIZEOF_PERF_COUNTERSET_INSTANCE : Int32 = 32
+
+pub const SIZEOF_PERF_COUNTER_IDENTIFIER : Int32 = 40
 
 pub const SIZEOF_PERF_INSTANCE_HEADER : Int32 = 8
 

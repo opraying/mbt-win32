@@ -12,9 +12,33 @@ pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int32 = 0
 
 pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int32 = 4
 
+pub const OFF_CRYPTCATMEMBER_cbStruct : Int32 = 0
+
+pub const OFF_CRYPTCATMEMBER_dwCertVersion : Int32 = 56
+
+pub const OFF_CRYPTCATMEMBER_dwReserved : Int32 = 60
+
+pub const OFF_CRYPTCATMEMBER_fdwMemberFlags : Int32 = 40
+
+pub const OFF_CRYPTCATMEMBER_gSubjectType : Int32 = 24
+
+pub const OFF_CRYPTCATMEMBER_hReserved : Int32 = 64
+
+pub const OFF_CRYPTCATMEMBER_pIndirectData : Int32 = 48
+
+pub const OFF_CRYPTCATMEMBER_pwszFileName : Int32 = 16
+
+pub const OFF_CRYPTCATMEMBER_pwszReferenceTag : Int32 = 8
+
+pub const OFF_CRYPTCATMEMBER_sEncodedIndirectData : Int32 = 72
+
+pub const OFF_CRYPTCATMEMBER_sEncodedMemberInfo : Int32 = 88
+
 pub const SIZEOF_CATALOG_INFO : Int32 = 524
 
 pub const SIZEOF_CERT_STRONG_SIGN_PARA : Int32 = 16
+
+pub const SIZEOF_CRYPTCATMEMBER : Int32 = 104
 
 pub const WIN32_PACKAGE : String = "Mscat"
 

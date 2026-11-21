@@ -2,6 +2,92 @@
 package "opraying/win32/Netioapi"
 
 // Values
+pub const OFF_MIB_IF_ROW2_AccessType : Int32 = 1144
+
+pub const OFF_MIB_IF_ROW2_AdminStatus : Int32 = 1160
+
+pub const OFF_MIB_IF_ROW2_Alias : Int32 = 28
+
+pub const OFF_MIB_IF_ROW2_ConnectionType : Int32 = 1184
+
+pub const OFF_MIB_IF_ROW2_Description : Int32 = 542
+
+pub const OFF_MIB_IF_ROW2_DirectionType : Int32 = 1148
+
+pub const OFF_MIB_IF_ROW2_InBroadcastOctets : Int32 = 1272
+
+pub const OFF_MIB_IF_ROW2_InDiscards : Int32 = 1232
+
+pub const OFF_MIB_IF_ROW2_InErrors : Int32 = 1240
+
+pub const OFF_MIB_IF_ROW2_InMulticastOctets : Int32 = 1264
+
+pub const OFF_MIB_IF_ROW2_InNUcastPkts : Int32 = 1224
+
+pub const OFF_MIB_IF_ROW2_InOctets : Int32 = 1208
+
+pub const OFF_MIB_IF_ROW2_InUcastOctets : Int32 = 1256
+
+pub const OFF_MIB_IF_ROW2_InUcastPkts : Int32 = 1216
+
+pub const OFF_MIB_IF_ROW2_InUnknownProtos : Int32 = 1248
+
+pub const OFF_MIB_IF_ROW2_InterfaceAndOperStatusFlags : Int32 = 1152
+
+pub const OFF_MIB_IF_ROW2_InterfaceGuid : Int32 = 12
+
+pub const OFF_MIB_IF_ROW2_InterfaceIndex : Int32 = 8
+
+pub const OFF_MIB_IF_ROW2_InterfaceLuid : Int32 = 0
+
+pub const OFF_MIB_IF_ROW2_MediaConnectState : Int32 = 1164
+
+pub const OFF_MIB_IF_ROW2_MediaType : Int32 = 1136
+
+pub const OFF_MIB_IF_ROW2_Mtu : Int32 = 1124
+
+pub const OFF_MIB_IF_ROW2_NetworkGuid : Int32 = 1168
+
+pub const OFF_MIB_IF_ROW2_OperStatus : Int32 = 1156
+
+pub const OFF_MIB_IF_ROW2_OutBroadcastOctets : Int32 = 1336
+
+pub const OFF_MIB_IF_ROW2_OutDiscards : Int32 = 1304
+
+pub const OFF_MIB_IF_ROW2_OutErrors : Int32 = 1312
+
+pub const OFF_MIB_IF_ROW2_OutMulticastOctets : Int32 = 1328
+
+pub const OFF_MIB_IF_ROW2_OutNUcastPkts : Int32 = 1296
+
+pub const OFF_MIB_IF_ROW2_OutOctets : Int32 = 1280
+
+pub const OFF_MIB_IF_ROW2_OutQLen : Int32 = 1344
+
+pub const OFF_MIB_IF_ROW2_OutUcastOctets : Int32 = 1320
+
+pub const OFF_MIB_IF_ROW2_OutUcastPkts : Int32 = 1288
+
+pub const OFF_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 1092
+
+pub const OFF_MIB_IF_ROW2_PhysicalAddress : Int32 = 1060
+
+pub const OFF_MIB_IF_ROW2_PhysicalAddressLength : Int32 = 1056
+
+pub const OFF_MIB_IF_ROW2_PhysicalMediumType : Int32 = 1140
+
+pub const OFF_MIB_IF_ROW2_ReceiveLinkSpeed : Int32 = 1200
+
+pub const OFF_MIB_IF_ROW2_TransmitLinkSpeed : Int32 = 1192
+
+pub const OFF_MIB_IF_ROW2_TunnelType : Int32 = 1132
+
+pub const OFF_MIB_IF_ROW2_Type : Int32 = 1128
+
+pub const OFF_MIB_IF_TABLE2_NumEntries : Int32 = 0
+
+pub const OFF_MIB_IF_TABLE2_Table : Int32 = 8
+
 pub const OFF_NET_LUID_LH_Info : Int32 = 0
 
 pub const OFF_NET_LUID_LH_Value : Int32 = 0
@@ -19,6 +105,8 @@ pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int32 = 10
 pub const SIZEOF_GUID : Int32 = 16
 
 pub const SIZEOF_MIB_IF_ROW2 : Int32 = 1352
+
+pub const SIZEOF_MIB_IF_TABLE2 : Int32 = 1360
 
 pub const SIZEOF_NET_LUID : Int32 = 8
 

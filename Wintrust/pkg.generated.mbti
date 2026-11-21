@@ -122,6 +122,14 @@ pub const OFF_CRYPT_PROVIDER_DATA_pszUsageOID : Int32 = 168
 
 pub const OFF_CRYPT_PROVIDER_DATA_sftSystemTime : Int32 = 180
 
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_gActionID : Int32 = 4
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefPolicyCallbackData : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefSIPClientData : Int32 = 32
+
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_cbStruct : Int32 = 0
 
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pgActionID : Int32 = 8
@@ -201,6 +209,8 @@ pub const SIZEOF_CERT_INFO : Int32 = 208
 pub const SIZEOF_CRYPT_PROVIDER_CERT : Int32 = 88
 
 pub const SIZEOF_CRYPT_PROVIDER_DATA : Int32 = 240
+
+pub const SIZEOF_CRYPT_PROVIDER_DEFUSAGE : Int32 = 40
 
 pub const SIZEOF_CRYPT_PROVIDER_REGDEFUSAGE : Int32 = 40
 

@@ -24,6 +24,22 @@ pub const OFF_CF_SYNC_POLICIES_Population : Int32 = 8
 
 pub const OFF_CF_SYNC_POLICIES_StructSize : Int32 = 0
 
+pub const OFF_CF_SYNC_REGISTRATION_FileIdentity : Int32 = 40
+
+pub const OFF_CF_SYNC_REGISTRATION_FileIdentityLength : Int32 = 48
+
+pub const OFF_CF_SYNC_REGISTRATION_ProviderId : Int32 = 52
+
+pub const OFF_CF_SYNC_REGISTRATION_ProviderName : Int32 = 8
+
+pub const OFF_CF_SYNC_REGISTRATION_ProviderVersion : Int32 = 16
+
+pub const OFF_CF_SYNC_REGISTRATION_StructSize : Int32 = 0
+
+pub const OFF_CF_SYNC_REGISTRATION_SyncRootIdentity : Int32 = 24
+
+pub const OFF_CF_SYNC_REGISTRATION_SyncRootIdentityLength : Int32 = 32
+
 pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
 
 pub const OFF_OVERLAPPED_Internal : Int32 = 0
@@ -37,6 +53,8 @@ pub const SIZEOF_CF_CALLBACK_REGISTRATION : Int32 = 16
 pub const SIZEOF_CF_PLATFORM_INFO : Int32 = 12
 
 pub const SIZEOF_CF_SYNC_POLICIES : Int32 = 24
+
+pub const SIZEOF_CF_SYNC_REGISTRATION : Int32 = 72
 
 pub const SIZEOF_OVERLAPPED : Int32 = 32
 

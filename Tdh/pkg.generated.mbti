@@ -8,7 +8,15 @@ pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8
 
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int32 = 12
 
+pub const OFF_PROVIDER_ENUMERATION_INFO_NumberOfProviders : Int32 = 0
+
+pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int32 = 4
+
+pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 8
+
 pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int32 = 16
+
+pub const SIZEOF_PROVIDER_ENUMERATION_INFO : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Tdh"
 

@@ -12,7 +12,13 @@ pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int32 = 9
 
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int32 = 10
 
+pub const OFF_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 4
+
+pub const OFF_WCM_PROFILE_INFO_LIST_dwNumberOfItems : Int32 = 0
+
 pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int32 = 12
+
+pub const SIZEOF_WCM_PROFILE_INFO_LIST : Int32 = 536
 
 pub const WIN32_PACKAGE : String = "Wcmapi"
 

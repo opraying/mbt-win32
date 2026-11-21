@@ -2,6 +2,18 @@
 package "opraying/win32/Evntrace"
 
 // Values
+pub const OFF_ENABLE_TRACE_PARAMETERS_ControlFlags : Int32 = 8
+
+pub const OFF_ENABLE_TRACE_PARAMETERS_EnableFilterDesc : Int32 = 32
+
+pub const OFF_ENABLE_TRACE_PARAMETERS_EnableProperty : Int32 = 4
+
+pub const OFF_ENABLE_TRACE_PARAMETERS_FilterDescCount : Int32 = 40
+
+pub const OFF_ENABLE_TRACE_PARAMETERS_SourceId : Int32 = 12
+
+pub const OFF_ENABLE_TRACE_PARAMETERS_Version : Int32 = 0
+
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0
 
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8
@@ -12,9 +24,63 @@ pub const OFF_EVENT_INSTANCE_INFO_InstanceId : Int32 = 8
 
 pub const OFF_EVENT_INSTANCE_INFO_RegHandle : Int32 = 0
 
+pub const OFF_EVENT_TRACE_PROPERTIES_Anonymous : Int32 = 76
+
+pub const OFF_EVENT_TRACE_PROPERTIES_BufferSize : Int32 = 48
+
+pub const OFF_EVENT_TRACE_PROPERTIES_BuffersWritten : Int32 = 92
+
+pub const OFF_EVENT_TRACE_PROPERTIES_EnableFlags : Int32 = 72
+
+pub const OFF_EVENT_TRACE_PROPERTIES_EventsLost : Int32 = 88
+
+pub const OFF_EVENT_TRACE_PROPERTIES_FlushTimer : Int32 = 68
+
+pub const OFF_EVENT_TRACE_PROPERTIES_FreeBuffers : Int32 = 84
+
+pub const OFF_EVENT_TRACE_PROPERTIES_LogBuffersLost : Int32 = 96
+
+pub const OFF_EVENT_TRACE_PROPERTIES_LogFileMode : Int32 = 64
+
+pub const OFF_EVENT_TRACE_PROPERTIES_LogFileNameOffset : Int32 = 112
+
+pub const OFF_EVENT_TRACE_PROPERTIES_LoggerNameOffset : Int32 = 116
+
+pub const OFF_EVENT_TRACE_PROPERTIES_LoggerThreadId : Int32 = 104
+
+pub const OFF_EVENT_TRACE_PROPERTIES_MaximumBuffers : Int32 = 56
+
+pub const OFF_EVENT_TRACE_PROPERTIES_MaximumFileSize : Int32 = 60
+
+pub const OFF_EVENT_TRACE_PROPERTIES_MinimumBuffers : Int32 = 52
+
+pub const OFF_EVENT_TRACE_PROPERTIES_NumberOfBuffers : Int32 = 80
+
+pub const OFF_EVENT_TRACE_PROPERTIES_RealTimeBuffersLost : Int32 = 100
+
+pub const OFF_EVENT_TRACE_PROPERTIES_Wnode : Int32 = 0
+
+pub const OFF_TRACE_GUID_PROPERTIES_EnableFlags : Int32 = 28
+
+pub const OFF_TRACE_GUID_PROPERTIES_EnableLevel : Int32 = 24
+
+pub const OFF_TRACE_GUID_PROPERTIES_Guid : Int32 = 0
+
+pub const OFF_TRACE_GUID_PROPERTIES_GuidType : Int32 = 16
+
+pub const OFF_TRACE_GUID_PROPERTIES_IsEnable : Int32 = 32
+
+pub const OFF_TRACE_GUID_PROPERTIES_LoggerId : Int32 = 20
+
+pub const SIZEOF_ENABLE_TRACE_PARAMETERS : Int32 = 48
+
 pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int32 = 16
 
 pub const SIZEOF_EVENT_INSTANCE_INFO : Int32 = 16
+
+pub const SIZEOF_EVENT_TRACE_PROPERTIES : Int32 = 120
+
+pub const SIZEOF_TRACE_GUID_PROPERTIES : Int32 = 36
 
 pub const WIN32_PACKAGE : String = "Evntrace"
 

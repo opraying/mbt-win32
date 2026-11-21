@@ -38,6 +38,10 @@ pub const OFF_QUERYCONTEXT_dwVersionHi : Int32 = 24
 
 pub const OFF_QUERYCONTEXT_dwVersionLo : Int32 = 28
 
+pub const OFF_uCLSSPEC_tagged_union : Int32 = 8
+
+pub const OFF_uCLSSPEC_tyspec : Int32 = 0
+
 pub const SIZEOF_BIND_OPTS : Int32 = 16
 
 pub const SIZEOF_COSERVERINFO : Int32 = 32
@@ -47,6 +51,8 @@ pub const SIZEOF_FILETIME : Int32 = 8
 pub const SIZEOF_MULTI_QI : Int32 = 24
 
 pub const SIZEOF_QUERYCONTEXT : Int32 = 32
+
+pub const SIZEOF_uCLSSPEC : Int32 = 40
 
 pub const WIN32_PACKAGE : String = "Objbase"
 
