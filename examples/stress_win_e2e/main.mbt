@@ -35,7 +35,7 @@ fn assert_clean(stage : String) -> Unit {
 #cfg(platform="windows")
 fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
   @Roapi.ro_init_mta()
-  defer @Roapi.ro_uninitialize()
+  defer @Roapi.ro_uninit()
 
   let rounds = 5
   let temp_dir = @Fileapi.temp_path_string()
@@ -116,8 +116,8 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
       let dc = @Wingdi.MemoryDC::new(64, 64)
       let brush = @Wingdi.GdiObject::solid_brush(@Wingdi.rgb(30, 144, 255))
       let pen = @Wingdi.GdiObject::pen(@Wingdi.PS_SOLID, 1, @Wingdi.rgb(255, 0, 0))
-      dc.with_object(pen, fn() {
-        dc.with_object(brush, fn() { dc.rectangle(4, 4, 60, 60) })
+      dc.with_object(pen, () => {
+        dc.with_object(brush, () => dc.rectangle(4, 4, 60, 60))
       })
       brush.close()
       pen.close()
@@ -150,10 +150,8 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     for _ in 0..<25 {
       let ps = @WinRT.PropertySet::new()
       let events : Ref[Int] = { val: 0 }
-      let reg = ps.on_map_changed(fn(_ev) { events.val += 1 })
-      let pv = @WinRT.PropertyValue::from_string("v")
-      ignore(ps.insert("a", pv.as_com()))
-      pv.release()
+      let reg = ps.add_map_changed(_ev => events.val += 1)
+      ignore(ps.insert_int32("a", 1))
       reg.remove()
       ps.release()
       if events.val != 1 {

@@ -76,6 +76,7 @@ DEFAULT_STEPS=(
   examples/winrt_gen_smoke examples/winrt_ns_smoke examples/gdi_smoke
   examples/security_smoke examples/gil_scope_smoke
   examples/admin_smoke examples/http_smoke examples/sysmon_app
+  examples/stress_win_e2e
 )
 if [[ $# -gt 0 ]]; then STEPS=("$@"); else STEPS=("${DEFAULT_STEPS[@]}"); fi
 
