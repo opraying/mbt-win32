@@ -310,7 +310,8 @@ optionals are given and raises `E_INVALIDARG` for a combination no overload has.
 | Single / Double | `Float` / `Double` | `callf_i64` / `callf12_i64` with `fp_mask` |
 | enum (Int32) | generated `pub(all) enum Foo { A; B; Unrecognized(Int) }` with `to_int` / `from_int` / `name` / `Show`, `Eq` + `Hash` + `Debug`; `pub const FOO_A : Int` kept for `Int` interop | integer |
 | `[Flags]` enum (UInt32) | generated `pub(all) struct Foo(UInt)` with `Foo::a()` per member, `bits` / `from_bits` / `contains` / `is_empty`, `\|` / `&`, `Show` (`"ReadOnly \| Archive"`, unknown bits `0x…`); `pub const FOO_A : UInt` kept | integer |
-| async (`IAsyncAction`, `IAsyncOperation<T>`, `…WithProgress`) result | `@Win32Runtime.AsyncOperation[T]` (`Unit` for actions); see below | `put_Completed` / `GetResults` at slots 6 / 8 (8 / 10 for WithProgress) |
+| async (`IAsyncAction`, `IAsyncOperation<T>`) result | `@Win32Runtime.AsyncOperation[T]` (`Unit` for actions); see below | `put_Completed` / `GetResults` at slots 6 / 8 |
+| `IAsyncOperationWithProgress<T, P>` / `IAsyncActionWithProgress<P>`, P an integer (`UInt32` / `UInt64` / `Int32` / `Int64`) | `@Win32Runtime.AsyncOperationWithProgress[T, P]` (other P: `AsyncOperation[T]`, progress not exposed) | `put_Progress` / `put_Completed` / `GetResults` at slots 6 / 8 / 10; the progress value is the handler's second integer argument |
 | 1-field primitive struct (DateTime, TimeSpan, EventRegistrationToken) | that primitive | same register class |
 | `Guid` | `@Win32Runtime.Guid` | in: pointer to a pinned 16-byte copy (x64: > 8 bytes); out / retval: 16-byte buffer |
 | multi-field plain-data struct (Point, Size, Rect, …) | generated `pub(all) struct` (natural x64 layout, `Eq` + `Debug`, `Hash` when no `Float`/nested-struct field; the package's `moon.pkg` must import `moonbitlang/core/debug`) | in: size 1/2/4/8 → raw bits in an integer register (`struct_arg_fixed`, even for float fields), else pointer to a pinned `FixedArray` copy; out: size-byte buffer |
@@ -357,7 +358,27 @@ callback). Errors raise `HResultError`: the operation's `ErrorCode`,
 (`0x800705B4`) when the wait times out (the operation is canceled first).
 `live_winrt_async_handlers()` / `live_winrt_delegates()` count leaks; a fake
 `IAsyncOperation` in `winrt_async.c` drives the host unit tests.
-Cross-namespace enums are still `Int`.
+`AsyncOperationWithProgress[T, P]` adds `on_progress(cb)` (a `WinRtDelegate`,
+like `on_completed`) and `attach_progress_waker` (native, GIL-free; used by
+`@Win32Async`); one progress consumer per operation.
+
+**Awaiting from `moonbitlang/core/async`** (`Win32Async`): `wait_async(op)` /
+`wait_async_with_progress(op, on_progress)` suspend the calling task instead of
+blocking the thread. The completion (and progress) handler is native and never
+enters MoonBit: it writes one byte to a private OS pipe (`AsyncWaker`) that the
+task reads through `@raw_fd.RawFdStream`, so the event loop never needs the GIL
+and other tasks keep running. Cancelling the task (`with_timeout`, a failing
+sibling in a task group) calls `IAsyncInfo::Cancel` before the cancellation
+propagates; closing the waker drops late signals. Progress runs on the awaiting
+task, coalesced to the newest report. The caller still `release()`s the
+operation. `live_winrt_async_wakers()` counts leaks; WinRT may release a
+cancelled operation's handlers (and their waker refs) a few ms after `Cancel`.
+
+**Cross-namespace types (`[winrt] deps`):** `deps = ["Windows_Foundation", "Windows_Storage_Streams"]`
+lists packages whose `translation-config.toml` `types` this package may
+reference: their enums become `@Pkg.Enum` (typed, not `Int`), their interfaces
+`@Pkg.IFoo`, their runtime classes `@Pkg.<default interface>`. The dep configs
+are part of the emit stamp; the package's `moon.pkg` must import the deps.
 
 **Runtime classes:** `FOO_CLASS`, `FOO_SIG`,
 `foo_default_iid()`, `foo_new()` (RoActivateInstance → QI default),
@@ -383,6 +404,30 @@ the definition with `T` substituted (nested instances get recomputed signatures)
 Any method in the package returning/taking that exact instance (matched by WinRT
 signature) uses the wrapper; unconfigured instances stay `ComPtr`. Unresolvable
 entries are emitted as a `// generic instantiation …: unresolved` comment.
+
+**Implementing interfaces in MoonBit (`[winrt] implement`):**
+`implement = ["IStringable", "IIterable_String"]` (wrapper names; generic
+instances included) adds `pub(all) struct <Wrapper>Impl` (one closure per
+implementable method, named like the client method) and
+`<Wrapper>::implement(impl_) -> @Win32Runtime.ComObject`. The object is the
+generic `com_object.c` type: one shared vtable of 64 thunks after
+QueryInterface / AddRef / Release, a built-in IInspectable (GetIids,
+GetRuntimeClassName = the interface name, GetTrustLevel), QI for the IID,
+IUnknown, IInspectable and IAgileObject; each thunk forwards (method index, six
+integer argument slots) under the GIL to the object's closure table (looked up
+by slot id, never a raw MoonBit pointer). Supported per method: integer / bool /
+enum / `[Flags]` / string / interface parameters (interfaces borrowed for the
+call; async results and unconfigured generic instances are `ComPtr`) and one
+such retval (strings and interfaces handed to the caller), at most
+six slots; anything else (floats, structs, arrays, extra `[out]`s) answers
+`E_NOTIMPL`. A raised `HResultError(hr)` becomes the returned HRESULT.
+`ComObject::close()` detaches the closures (calls then fail with
+`RO_E_CLOSED`, the GIL source is released); `into_com()` instead hands the
+reference to COM and unregisters the closures on the final Release (for objects
+returned from methods, e.g. `IIterable::First`). Counters:
+`live_com_objects()`, `live_com_object_handlers()`. `@WinRT.string_iterable`
+is the hand-written `IIterable<String>` built on it (`examples/winrt_impl_smoke`:
+Calendar iterates it).
 
 **Not yet:** structs with string / reference fields, by-ref in params of
 non-plain-data types, composable/derived classes, events beyond raw

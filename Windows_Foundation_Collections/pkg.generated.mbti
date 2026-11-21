@@ -92,8 +92,13 @@ pub fn IIterable_String::first(Self) -> IIterator_String raise @Win32Runtime.Win
 pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid
 pub fn IIterable_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IIterable_String::iid() -> @Win32Runtime.Guid
+pub fn IIterable_String::implement(IIterable_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IIterable_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IIterable_String::release(Self) -> Unit
+
+pub(all) struct IIterable_StringImpl {
+  first : () -> IIterator_String raise @Win32Runtime.Win32Failure
+}
 
 pub struct IIterator_IKeyValuePair_String_Object {
   // private fields
@@ -132,9 +137,16 @@ pub fn IIterator_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IIterator_String::get_many(Self, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::has_current(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::iid() -> @Win32Runtime.Guid
+pub fn IIterator_String::implement(IIterator_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::release(Self) -> Unit
+
+pub(all) struct IIterator_StringImpl {
+  current : () -> String raise @Win32Runtime.Win32Failure
+  has_current : () -> Bool raise @Win32Runtime.Win32Failure
+  move_next : () -> Bool raise @Win32Runtime.Win32Failure
+}
 
 pub struct IKeyValuePair_String_Object {
   // private fields

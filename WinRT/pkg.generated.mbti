@@ -204,6 +204,8 @@ pub fn storage_item_name(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win
 
 pub fn storage_item_path(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
 
+pub fn string_iterable(Array[String]) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+
 pub fn string_iterable_to_array(@Win32Runtime.ComPtr) -> Array[String] raise @Win32Runtime.Win32Failure
 
 // Errors

@@ -2152,6 +2152,34 @@ moonbit_string_t win32_hstring_to_string(void *obj) {
   return out;
 }
 
+/* Decode a borrowed raw HSTRING (e.g. an argument of a MoonBit-implemented
+ * COM method) without taking ownership. */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_hstring_raw_to_string(uint64_t raw) {
+  uint32_t len = 0;
+  const uint16_t *buf = raw == 0 ? NULL : hstring_raw_buffer((void *)(uintptr_t)raw, &len);
+  moonbit_string_t s = moonbit_make_string((int32_t)len, 0);
+  if (len > 0 && buf != NULL) {
+    memcpy(s, buf, (size_t)len * sizeof(uint16_t));
+  }
+  return s;
+}
+
+/* New raw HSTRING owned by the caller (not counted by live_hstrings): the
+ * result of a MoonBit-implemented COM method, freed by its COM caller. 0 for
+ * "" (the empty HSTRING) or on failure (win32_hstring_last_hr). */
+MOONBIT_FFI_EXPORT
+uint64_t win32_hstring_raw_from_string(moonbit_string_t s) {
+  int32_t len = Moonbit_array_length(s);
+  void *raw = NULL;
+  g_hstring_last_hr = 0;
+  if (len == 0) {
+    return 0;
+  }
+  g_hstring_last_hr = hstring_create_raw((const uint16_t *)s, (uint32_t)len, &raw);
+  return g_hstring_last_hr < 0 ? 0 : (uint64_t)(uintptr_t)raw;
+}
+
 MOONBIT_FFI_EXPORT
 int32_t win32_live_hstrings(void) {
   return (int32_t)atomic_load_i64(&g_live_hstrings);

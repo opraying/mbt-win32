@@ -15,6 +15,8 @@ pub const E_ASYNC_TIMEOUT : Int32 = 0x800705B4
 
 pub const E_ILLEGAL_DELEGATE_ASSIGNMENT : Int32 = 0x80000018
 
+pub const E_NOTIMPL : Int32 = 0x80004001
+
 pub const INFINITE_TIMEOUT : UInt32 = 0xFFFFFFFF
 
 pub const WAIT_OBJECT_0_RAW : UInt32 = 0
@@ -64,6 +66,10 @@ pub fn check_win32_bool(Int32) -> Unit raise Win32Failure
 pub fn check_win32_error(UInt32) -> Unit raise Win32Failure
 
 pub fn check_win32_handle(UInt64) -> UInt64 raise Win32Failure
+
+pub fn close_fd_bits(UInt64) -> Unit
+
+pub fn com_result(ComPtr) -> UInt64
 
 pub fn configret_to_win32(UInt32) -> UInt32
 
@@ -129,6 +135,10 @@ pub fn hresult_from_win32(UInt32) -> Int32
 
 pub fn hresult_ok(Int32) -> Bool
 
+pub fn hstring_arg(UInt64) -> String
+
+pub fn hstring_result(String) -> UInt64 raise Win32Failure
+
 pub fn iid_async_action_completed_handler_rt() -> Guid
 
 pub fn iid_iunknown() -> Guid
@@ -147,6 +157,10 @@ pub fn keep_alive_handle(OwnedHandle) -> Unit
 
 pub fn keep_alive_opt(Bytes?) -> Unit
 
+pub fn live_com_object_handlers() -> Int32
+
+pub fn live_com_objects() -> Int64
+
 pub fn live_com_ptrs() -> Int64
 
 pub fn live_handles() -> Int64
@@ -158,6 +172,8 @@ pub fn live_hstrings() -> Int32
 pub fn live_threads() -> Int32
 
 pub fn live_winrt_async_handlers() -> Int64
+
+pub fn live_winrt_async_wakers() -> Int64
 
 pub fn live_winrt_delegate_handlers() -> Int32
 
@@ -333,6 +349,14 @@ pub fn write_i32_le(FixedArray[Byte], Int32, Int32) -> Unit
 
 pub fn write_i64_le(FixedArray[Byte], Int32, Int64) -> Unit
 
+pub fn write_result_u16(UInt64, UInt16) -> Unit raise Win32Failure
+
+pub fn write_result_u32(UInt64, UInt32) -> Unit raise Win32Failure
+
+pub fn write_result_u64(UInt64, UInt64) -> Unit raise Win32Failure
+
+pub fn write_result_u8(UInt64, Byte) -> Unit raise Win32Failure
+
 pub fn write_u16_le(FixedArray[Byte], Int32, UInt16) -> Unit
 
 pub fn write_u32_le(FixedArray[Byte], Int32, UInt32) -> Unit
@@ -359,16 +383,38 @@ pub struct AsyncOperation[T] {
   // private fields
 }
 pub fn[T] AsyncOperation::as_com(Self[T]) -> ComPtr
+pub fn[T] AsyncOperation::attach_waker(Self[T], AsyncWaker) -> Unit raise Win32Failure
 pub fn[T] AsyncOperation::cancel(Self[T]) -> Unit raise Win32Failure
 pub fn[T] AsyncOperation::error_code(Self[T]) -> Int32 raise Win32Failure
 pub fn[T] AsyncOperation::get_results(Self[T]) -> T raise Win32Failure
 pub fn[T] AsyncOperation::id(Self[T]) -> UInt32 raise Win32Failure
 pub fn[T] AsyncOperation::new(ComPtr, handler_iid~ : Guid, completed_slot~ : Int32, results_slot~ : Int32, result_size~ : Int32, (FixedArray[Byte]) -> T raise Win32Failure) -> Self[T]
 pub fn[T] AsyncOperation::on_completed(Self[T], (Result[T, Win32Failure]) -> Unit) -> Unit raise Win32Failure
+pub fn[T] AsyncOperation::poll_result(Self[T]) -> T? raise Win32Failure
 pub fn[T] AsyncOperation::release(Self[T]) -> Unit
 pub fn[T] AsyncOperation::status(Self[T]) -> AsyncStatus raise Win32Failure
 pub fn[T] AsyncOperation::wait(Self[T], timeout_ms? : UInt32) -> T raise Win32Failure
 pub fn[T] AsyncOperation::wait_poll(Self[T], timeout_ms? : UInt32) -> T raise Win32Failure
+
+pub struct AsyncOperationWithProgress[T, P] {
+  // private fields
+}
+pub fn[T, P] AsyncOperationWithProgress::as_com(Self[T, P]) -> ComPtr
+pub fn[T, P] AsyncOperationWithProgress::attach_progress_waker(Self[T, P], AsyncWaker) -> AsyncProgressProbe[P] raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::cancel(Self[T, P]) -> Unit raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::new(ComPtr, handler_iid~ : Guid, progress_iid~ : Guid, result_size~ : Int32, (FixedArray[Byte]) -> T raise Win32Failure, (UInt64) -> P) -> Self[T, P]
+pub fn[T, P] AsyncOperationWithProgress::on_completed(Self[T, P], (Result[T, Win32Failure]) -> Unit) -> Unit raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::on_progress(Self[T, P], (P) -> Unit) -> Unit raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::operation(Self[T, P]) -> AsyncOperation[T]
+pub fn[T, P] AsyncOperationWithProgress::release(Self[T, P]) -> Unit
+pub fn[T, P] AsyncOperationWithProgress::status(Self[T, P]) -> AsyncStatus raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::wait(Self[T, P], timeout_ms? : UInt32) -> T raise Win32Failure
+pub fn[T, P] AsyncOperationWithProgress::wait_poll(Self[T, P], timeout_ms? : UInt32) -> T raise Win32Failure
+
+pub struct AsyncProgressProbe[P] {
+  // private fields
+}
+pub fn[P] AsyncProgressProbe::poll(Self[P]) -> P?
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum AsyncStatus {
@@ -388,6 +434,23 @@ pub fn AsyncStatus::to_int(Self) -> Int32
 pub fn AsyncStatus::to_repr(Self) -> @debug.Repr
 pub fn AsyncStatus::to_string(Self) -> String
 pub impl Show for AsyncStatus
+
+pub struct AsyncWaker {
+  // private fields
+}
+pub fn AsyncWaker::close(Self) -> Unit
+pub fn AsyncWaker::new() -> (Self, UInt64) raise Win32Failure
+pub fn AsyncWaker::rearm(Self) -> Unit
+
+pub struct ComObject {
+  // private fields
+}
+pub fn ComObject::close(Self) -> Unit
+pub fn ComObject::com(Self) -> ComPtr
+pub fn ComObject::into_com(Self) -> ComPtr raise Win32Failure
+pub fn ComObject::is_closed(Self) -> Bool
+pub fn ComObject::new(Array[Guid], Array[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String) -> Self raise Win32Failure
+pub fn ComObject::ref_count(Self) -> Int32
 
 pub type ComPtr
 pub fn ComPtr::call0(Self, Int32) -> Int32
@@ -635,6 +698,8 @@ pub fn WinRtDelegate::new(Guid, (UInt64, UInt64) -> Int32) -> Self raise Win32Fa
 pub fn WinRtDelegate::ref_count(Self) -> Int32
 
 // Type aliases
+pub type ComMethod = (FixedArray[UInt64]) -> Unit raise Win32Failure
+
 pub type DelegateHandler = (UInt64, UInt64) -> Int32
 
 pub type EnumProc = (UInt64) -> Bool raise Win32Failure

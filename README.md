@@ -38,6 +38,7 @@ moon run examples/hello --target native
 - [`Win32Runtime`](Win32Runtime/) — UTF-16LE strings, memory/pointers, `Win32Failure`, `OwnedHandle`, `ComPtr`, threads, and callback trampolines.
 - [`Foundation`](Foundation/) — shared Win32 constants and typedef aliases.
 - [`WinRT`](WinRT/) — WinRT activation, `HString`, async helpers, and collection adapters ([WinRT API reference](https://learn.microsoft.com/uwp/api/)).
+- [`Win32Async`](Win32Async/) — `wait_async` / `wait_async_with_progress`: await WinRT async operations from `moonbitlang/core/async` tasks (cancellation propagates).
 - [`Winuser`](Winuser/) — windows, messages, and display metrics ([winuser.h](https://learn.microsoft.com/windows/win32/api/winuser/)).
 - [`Winhttp`](Winhttp/) — HTTP client sessions and requests ([winhttp.h](https://learn.microsoft.com/windows/win32/api/winhttp/)).
 

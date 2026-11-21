@@ -1,0 +1,18 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Win32Async",
+  "opraying/win32/Roapi",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Windows_Storage",
+  "opraying/win32/Windows_Storage_Streams",
+  "opraying/win32/Windows_System",
+  "moonbitlang/core/async",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

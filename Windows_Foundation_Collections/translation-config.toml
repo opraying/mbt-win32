@@ -35,3 +35,5 @@ generics = [
   "Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>",
   "Windows.Foundation.Collections.IMapChangedEventArgs`1<String>",
 ]
+# Interfaces MoonBit code can implement (<Wrapper>Impl + <Wrapper>::implement).
+implement = ["IIterable_String", "IIterator_String"]

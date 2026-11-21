@@ -31,6 +31,35 @@ extern "C" fn winrt_async_handler_wait_ffi(
 extern "C" fn winrt_async_live_handlers_ffi() -> Int64 = "win32_winrt_live_handlers"
 
 ///|
+#borrow(iid16)
+extern "C" fn winrt_progress_handler_new_ffi(iid16 : Bytes) -> UInt64 = "win32_winrt_progress_handler_new"
+
+///|
+extern "C" fn winrt_progress_seq_ffi(raw : UInt64) -> Int = "win32_winrt_progress_seq"
+
+///|
+extern "C" fn winrt_progress_value_ffi(raw : UInt64) -> UInt64 = "win32_winrt_progress_value"
+
+///|
+extern "C" fn winrt_handler_set_waker_ffi(raw : UInt64, waker : UInt64) -> Int = "win32_winrt_handler_set_waker"
+
+///|
+#borrow(read_fd_out8)
+extern "C" fn winrt_waker_new_ffi(read_fd_out8 : FixedArray[Byte]) -> UInt64 = "win32_winrt_waker_new"
+
+///|
+extern "C" fn winrt_close_fd_bits_ffi(fd : UInt64) -> Unit = "win32_winrt_close_fd_bits"
+
+///|
+extern "C" fn winrt_waker_rearm_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_rearm"
+
+///|
+extern "C" fn winrt_waker_close_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_close"
+
+///|
+extern "C" fn winrt_live_wakers_ffi() -> Int64 = "win32_winrt_live_wakers"
+
+///|
 /// `Sleep(ms)` with the GIL released (polling waits).
 extern "C" fn sleep_ms_gil_released(ms : UInt) -> Unit = "win32_winrt_sleep_gil_released"
 
@@ -343,6 +372,43 @@ fn[T] AsyncOperation::attach_completion(
 }
 
 ///|
+/// The typed result if the operation has finished (raising like `wait` for
+/// `Error` / `Canceled`), `None` while it is still running. Never blocks.
+pub fn[T] AsyncOperation::poll_result(
+  self : AsyncOperation[T],
+) -> T? raise Win32Failure {
+  let st = self.status()
+  if st == Started {
+    None
+  } else {
+    Some(self.finish(st))
+  }
+}
+
+///|
+/// Signal `waker` (from the completing thread, without the GIL) when the
+/// operation finishes, at once if it already has. Used by `@Win32Async` to
+/// resume a `moonbitlang/core/async` task; at most one waker per operation.
+/// Raises `E_ILLEGAL_DELEGATE_ASSIGNMENT` after `on_completed` or a second
+/// waker.
+pub fn[T] AsyncOperation::attach_waker(
+  self : AsyncOperation[T],
+  waker : AsyncWaker,
+) -> Unit raise Win32Failure {
+  if self.callback.val is Some(_) {
+    raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
+  }
+  let h = match self.completion.val {
+    Some(h) => h
+    None => self.attach_completion()
+  }
+  if winrt_handler_set_waker_ffi(h.raw(), waker.raw) == 0 {
+    raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
+  }
+  keep_alive_com(h)
+}
+
+///|
 /// `wait` by polling `IAsyncInfo::get_Status` with GIL-releasing sleeps (1 ms
 /// doubling to 16 ms); no completion handler is attached.
 pub fn[T] AsyncOperation::wait_poll(
@@ -429,4 +495,246 @@ pub fn[T] AsyncOperation::release(self : AsyncOperation[T]) -> Unit {
 /// Native completion handlers still alive (leak checks).
 pub fn live_winrt_async_handlers() -> Int64 {
   winrt_async_live_handlers_ffi()
+}
+
+///|
+/// Wakes a `moonbitlang/core/async` task from any thread without the GIL: it
+/// owns the write end of a private OS pipe and writes one byte when a native
+/// completion / progress handler fires; the task reads the other end through
+/// `@raw_fd.RawFdStream`. Signals coalesce until `rearm`; `close` closes the
+/// write end (a blocked reader sees EOF; late signals are dropped). Built by
+/// `@Win32Async`; exposed so other bridges can reuse it.
+pub struct AsyncWaker {
+  priv raw : UInt64
+  priv closed : Ref[Bool]
+}
+
+///|
+/// A new waker and the raw bits of its pipe's read end (a POSIX fd set
+/// nonblocking, or a Windows `HANDLE`), which the caller owns: hand it to
+/// `@raw_fd.RawFdStream` or close it with `close_fd_bits`.
+pub fn AsyncWaker::new() -> (AsyncWaker, UInt64) raise Win32Failure {
+  let out = FixedArray::make(8, b'\x00')
+  let raw = winrt_waker_new_ffi(out)
+  if raw == 0UL {
+    raise_win32_error(get_last_error())
+  }
+  ({ raw, closed: { val: false } }, read_u64_le_fixed(out, 0))
+}
+
+///|
+/// Close a raw descriptor from `AsyncWaker::new` that was never handed over.
+pub fn close_fd_bits(fd : UInt64) -> Unit {
+  winrt_close_fd_bits_ffi(fd)
+}
+
+///|
+/// The reader consumed the wake byte: let the next signal write again.
+pub fn AsyncWaker::rearm(self : AsyncWaker) -> Unit {
+  if !self.closed.val {
+    winrt_waker_rearm_ffi(self.raw)
+  }
+}
+
+///|
+/// Stop writing and drop this reference (handlers holding the waker keep it
+/// alive but silent). Idempotent.
+pub fn AsyncWaker::close(self : AsyncWaker) -> Unit {
+  if !self.closed.val {
+    self.closed.val = true
+    winrt_waker_close_ffi(self.raw)
+  }
+}
+
+///|
+/// Live wakers (leak checks).
+pub fn live_winrt_async_wakers() -> Int64 {
+  winrt_live_wakers_ffi()
+}
+
+///|
+/// `IAsyncOperationWithProgress<T, P>` / `IAsyncActionWithProgress<P>`: an
+/// `AsyncOperation[T]` plus progress reports of type `P` (integer `P` of at
+/// most 8 bytes: `UInt`, `UInt64`, `Int`, `Int64`). `put_Progress` is slot 6,
+/// `put_Completed` 8, `GetResults` 10.
+pub struct AsyncOperationWithProgress[T, P] {
+  priv op : AsyncOperation[T]
+  priv progress_iid : Guid
+  priv decode_progress : (UInt64) -> P
+  priv progress : Ref[WinRtDelegate?]
+  priv probe : Ref[ComPtr?]
+}
+
+///|
+/// Adopt `ptr` (an owned `*WithProgress` object). `progress_iid` is the
+/// `AsyncOperationProgressHandler<T, P>` / `AsyncActionProgressHandler<P>`
+/// IID; `decode_progress` turns the raw 64-bit argument into `P`.
+pub fn[T, P] AsyncOperationWithProgress::new(
+  ptr : ComPtr,
+  handler_iid~ : Guid,
+  progress_iid~ : Guid,
+  result_size~ : Int,
+  decode : (FixedArray[Byte]) -> T raise Win32Failure,
+  decode_progress : (UInt64) -> P,
+) -> AsyncOperationWithProgress[T, P] {
+  {
+    op: AsyncOperation::new(
+      ptr,
+      handler_iid~,
+      completed_slot=8,
+      results_slot=10,
+      result_size~,
+      decode,
+    ),
+    progress_iid,
+    decode_progress,
+    progress: { val: None },
+    probe: { val: None },
+  }
+}
+
+///|
+/// The underlying operation (shares ownership; `release` either one once).
+pub fn[T, P] AsyncOperationWithProgress::operation(
+  self : AsyncOperationWithProgress[T, P],
+) -> AsyncOperation[T] {
+  self.op
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::as_com(
+  self : AsyncOperationWithProgress[T, P],
+) -> ComPtr {
+  self.op.as_com()
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::status(
+  self : AsyncOperationWithProgress[T, P],
+) -> AsyncStatus raise Win32Failure {
+  self.op.status()
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::cancel(
+  self : AsyncOperationWithProgress[T, P],
+) -> Unit raise Win32Failure {
+  self.op.cancel()
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::wait(
+  self : AsyncOperationWithProgress[T, P],
+  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+) -> T raise Win32Failure {
+  self.op.wait(timeout_ms~)
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::wait_poll(
+  self : AsyncOperationWithProgress[T, P],
+  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+) -> T raise Win32Failure {
+  self.op.wait_poll(timeout_ms~)
+}
+
+///|
+pub fn[T, P] AsyncOperationWithProgress::on_completed(
+  self : AsyncOperationWithProgress[T, P],
+  callback : (Result[T, Win32Failure]) -> Unit,
+) -> Unit raise Win32Failure {
+  self.op.on_completed(callback)
+}
+
+///|
+/// Run `callback` for each progress report (a `WinRtDelegate`: under the GIL
+/// on the reporting thread, so the home thread must be in a GIL-releasing call
+/// such as `wait`). One progress consumer per operation: raises
+/// `E_ILLEGAL_DELEGATE_ASSIGNMENT` when one is attached.
+pub fn[T, P] AsyncOperationWithProgress::on_progress(
+  self : AsyncOperationWithProgress[T, P],
+  callback : (P) -> Unit,
+) -> Unit raise Win32Failure {
+  if self.progress.val is Some(_) || self.probe.val is Some(_) {
+    raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
+  }
+  let decode = self.decode_progress
+  let d = WinRtDelegate::new(self.progress_iid, fn(_op, value) {
+    callback(decode(value))
+    0
+  })
+  self.progress.val = Some(d)
+  errdefer {
+    d.close()
+    self.progress.val = None
+  }
+  check_hresult(self.op.as_com().call1(6, d.com().raw()))
+}
+
+///|
+/// Native (GIL-free) progress handler recording the latest report and
+/// signalling `waker`; poll it with the returned probe (`@Win32Async`).
+pub fn[T, P] AsyncOperationWithProgress::attach_progress_waker(
+  self : AsyncOperationWithProgress[T, P],
+  waker : AsyncWaker,
+) -> AsyncProgressProbe[P] raise Win32Failure {
+  if self.progress.val is Some(_) || self.probe.val is Some(_) {
+    raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
+  }
+  let raw = winrt_progress_handler_new_ffi(self.progress_iid.to_bytes())
+  guard ComPtr::from_raw(raw) is Some(h) else {
+    raise_win32_error(get_last_error())
+  }
+  errdefer ignore(h.release())
+  if winrt_handler_set_waker_ffi(raw, waker.raw) == 0 {
+    raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
+  }
+  check_hresult(self.op.as_com().call1(6, raw))
+  self.probe.val = Some(h)
+  { h, decode: self.decode_progress, seen: { val: 0 } }
+}
+
+///|
+/// Release the operation, its progress delegate / handler and any pending
+/// completion callback. Idempotent.
+pub fn[T, P] AsyncOperationWithProgress::release(
+  self : AsyncOperationWithProgress[T, P],
+) -> Unit {
+  match self.progress.val {
+    Some(d) => {
+      d.close()
+      self.progress.val = None
+    }
+    None => ()
+  }
+  match self.probe.val {
+    Some(h) => {
+      ignore(h.release())
+      self.probe.val = None
+    }
+    None => ()
+  }
+  self.op.release()
+}
+
+///|
+/// Latest progress report of a native progress handler (see
+/// `attach_progress_waker`). Owned by the operation.
+pub struct AsyncProgressProbe[P] {
+  priv h : ComPtr
+  priv decode : (UInt64) -> P
+  priv seen : Ref[Int]
+}
+
+///|
+/// The latest report if one arrived since the previous `poll` (reports in
+/// between are coalesced), else `None`.
+pub fn[P] AsyncProgressProbe::poll(self : AsyncProgressProbe[P]) -> P? {
+  let seq = winrt_progress_seq_ffi(self.h.raw())
+  if seq == self.seen.val {
+    None
+  } else {
+    self.seen.val = seq
+    Some((self.decode)(winrt_progress_value_ffi(self.h.raw())))
+  }
 }

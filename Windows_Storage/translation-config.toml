@@ -13,12 +13,18 @@ types = [
   "IStorageFolder",
   "IStorageItem",
   "PathIO",
+  "StorageFile",
+  "IStorageFile",
+  "FileIO",
+  "FileAccessMode",
   # IVector<String> producer (QueryOptions.FileTypeFilter) for the smoke test.
   "Windows.Storage.Search.QueryOptions",
 ]
 # Generic instantiations projected as concrete wrappers (IID via
 # winrt_parameterized_iid); methods returning them use the wrapper.
+deps = ["Windows_Foundation", "Windows_Storage_Streams"]
 generics = [
+  "Windows.Foundation.Collections.IVectorView`1<Windows.Storage.StorageFile>",
   "Windows.Foundation.IAsyncOperation`1<Windows.Storage.StorageFolder>",
   "Windows.Foundation.Collections.IVector`1<String>",
 ]

@@ -1,0 +1,10 @@
+// WinRT projection of Windows.System: Sys = winrt.generated.mbt (generated from
+// Windows.winmd by Win32Tools). Activation goes through win32/Roapi.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+}
+
+supported_targets = "native"

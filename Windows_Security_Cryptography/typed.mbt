@@ -8,7 +8,7 @@
 pub fn ICryptographicBufferStatics::create_from_bytes(
   self : ICryptographicBufferStatics,
   data : Bytes,
-) -> IBuffer raise @Win32Runtime.Win32Failure {
+) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let out = FixedArray::make(8, b'\x00')
   let hr = self
     .as_com()
@@ -22,7 +22,7 @@ pub fn ICryptographicBufferStatics::create_from_bytes(
   @Win32Runtime.check_hresult(hr)
   let raw = @Win32Runtime.read_u64_le(Bytes::from_array(out), 0)
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(p) => IBuffer::from_com(p)
+    Some(p) => @Windows_Storage_Streams.IBuffer::from_com(p)
     None => @Win32Runtime.raise_hresult(0x80004003)
   }
 }
@@ -33,7 +33,7 @@ pub fn ICryptographicBufferStatics::create_from_bytes(
 #cfg(platform="windows")
 pub fn ICryptographicBufferStatics::copy_to_bytes(
   self : ICryptographicBufferStatics,
-  buffer : IBuffer,
+  buffer : @Windows_Storage_Streams.IBuffer,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let len_out = FixedArray::make(8, b'\x00')
   let ptr_out = FixedArray::make(8, b'\x00')
@@ -60,7 +60,7 @@ pub fn ICryptographicBufferStatics::copy_to_bytes(
 #cfg(not(platform="windows"))
 pub fn ICryptographicBufferStatics::copy_to_bytes(
   self : ICryptographicBufferStatics,
-  buffer : IBuffer,
+  buffer : @Windows_Storage_Streams.IBuffer,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(buffer)

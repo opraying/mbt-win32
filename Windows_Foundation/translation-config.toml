@@ -19,4 +19,7 @@ types = [
   "IStringable",
   "IClosable",
   "AsyncStatus",
+  "PropertyType",
 ]
+# Interfaces MoonBit code can implement (<Wrapper>Impl + <Wrapper>::implement).
+implement = ["IStringable", "IClosable"]

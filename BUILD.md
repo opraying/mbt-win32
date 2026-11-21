@@ -106,7 +106,21 @@ stub = "winrt.generated"
 [winrt]
 namespace = "Windows.Data.Json"
 types = ["JsonObject", "JsonArray", "JsonValue", "IJsonValue"]
+generics = ["Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>"]
+# Optional, single-line arrays (see Windows_Storage, Windows_Foundation):
+# deps = ["Windows_Foundation"]      # reference that package's types as @Pkg.Type
+# implement = ["IStringable"]        # IStringable::implement over MoonBit closures
 ```
+
+Generated WinRT packages: `Windows_Data_Json`, `Windows_Data_Xml_Dom`,
+`Windows_Foundation`, `Windows_Foundation_Collections`, `Windows_Globalization`,
+`Windows_Networking`, `Windows_Networking_Connectivity`,
+`Windows_Security_Cryptography`, `Windows_Storage`, `Windows_Storage_Streams`,
+`Windows_System`, `Windows_System_Profile`, `Windows_UI_Notifications`. A
+package's emit stamp covers its own config and every `deps` config, so editing
+a dep's `types` regenerates its dependents. `Win32Async` (not generated)
+bridges `AsyncOperation[T]` to `moonbitlang/core/async`; it needs
+`options("allow-experimental-packages": [...])` for the core async packages.
 
 `./scripts/win32-build.sh generate Windows_Data_Json` → `generated/Windows_Data_Json/winrt.generated.mbt`
 + `link.json` (stamp-cached like Win32 packages; bump `WINRT_EMIT_SCHEMA` on emitter changes).

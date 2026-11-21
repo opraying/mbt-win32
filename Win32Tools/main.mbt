@@ -387,9 +387,34 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
     print_stage_timing(pkg)
     return
   }
-  let config_text = match read_utf8_file(cfg_path) {
+  let mut config_text = match read_utf8_file(cfg_path) {
     Err(e) => die(e)
     Ok(t) => t
+  }
+  // `[winrt] deps`: types listed in a dep's config are referenced as
+  // `@Dep.Type`; the dep configs are part of the stamp input.
+  let externals : Map[String, String] = Map([])
+  for dep in cfg.winrt_deps {
+    let dep_path = "\{dep}/translation-config.toml"
+    let dep_text = match read_utf8_file(dep_path) {
+      Err(e) => die("\{cfg_path}: [winrt] deps: \{e}")
+      Ok(t) => t
+    }
+    let dep_cfg = parse_config(dep_text)
+    if dep_cfg.winrt_namespace.is_empty() {
+      die("\{cfg_path}: [winrt] deps: \{dep} is not a WinRT package")
+    }
+    for t in dep_cfg.winrt_types {
+      let full = if t.contains(".") {
+        t
+      } else {
+        "\{dep_cfg.winrt_namespace}.\{t}"
+      }
+      if !externals.contains(full) {
+        externals.set(full, dep)
+      }
+    }
+    config_text = config_text + "\n# dep \{dep}\n" + dep_text
   }
   // Stamp key: emitter schema + requested types (+ config text, winmd fingerprint).
   let stamp_key = ["winrt-emit=\{WINRT_EMIT_SCHEMA}"]
@@ -398,6 +423,9 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
   }
   for g in cfg.winrt_generics {
     stamp_key.push("generic=" + g)
+  }
+  for i in cfg.winrt_implement {
+    stamp_key.push("implement=" + i)
   }
   let reader_types = cfg.winrt_types.copy()
   match winrt_generic_inputs(cfg.winrt_generics) {
@@ -437,6 +465,8 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
       cfg.winrt_namespace,
       winmd,
       generics=cfg.winrt_generics,
+      externals~,
+      implement=cfg.winrt_implement,
     ),
   )
   write_out(link_out, emit_winrt_link_json("opraying/win32/\{pkg}"))

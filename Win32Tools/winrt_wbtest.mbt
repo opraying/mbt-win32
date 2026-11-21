@@ -466,7 +466,7 @@ test "winrt emitter: flags enums, overload families, async shapes" {
       // [Flags] (UInt32) enum -> newtype struct with member constructors + BitOr.
        "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs",
       "pub impl BitOr for Attrs", "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
-      "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
+      "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
       // Overload family -> one public fn with labelled optional extras.
        "pub fn IBar::open(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",
       "Some(attrs) => self.open_slot8(name, attrs)", "None => self.open_slot7(name)",
@@ -474,9 +474,11 @@ test "winrt emitter: flags enums, overload families, async shapes" {
       // IAsyncAction: handler a4ed5c81, slots 6/8, no result.
        "handler_iid=winrt_guid(\"a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7\"), completed_slot=6, results_slot=8, result_size=0, _ => ()",
       // A single [Overload]-named method keeps the plain ABI name;
-      // WithProgress: put_Completed 8, GetResults 10.
-       "pub fn IBar::fetch(self : IBar) -> @Win32Runtime.AsyncOperation[UInt] raise",
-      "completed_slot=8, results_slot=10, result_size=8",
+      // WithProgress<UInt, UInt>: typed progress (handler IID per instance).
+       "pub fn IBar::fetch(self : IBar) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise",
+      "@Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(",
+      "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"55690902-0aab-421a-8778-f8ce5026d758\"), [\"u4\", \"u4\"]), result_size=8, w_b => ",
+      ", v => v.to_uint())",
     ] {
     if !out.contains(s) {
       missing.push(s)
@@ -484,4 +486,43 @@ test "winrt emitter: flags enums, overload families, async shapes" {
   }
   assert_eq(missing, [])
   assert_false(out.contains("pub fn IBar::open_overload_default"))
+}
+///|
+test "winrt emitter: [winrt] implement" {
+  let unit = match RtUnit::from_json_text(winrt_fixture) {
+    Ok(u) => u
+    Err(e) => fail(e)
+  }
+  let out = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture", implement=[
+    "IFoo",
+  ])
+  let missing : Array[String] = []
+  for
+    s in [
+      "pub(all) struct IFooImpl {", "  name : () -> String raise @Win32Runtime.Win32Failure",
+      "  set_name : (String) -> Unit raise @Win32Runtime.Win32Failure", "  query : () -> Unit raise @Win32Runtime.Win32Failure",
+      "pub fn IFoo::implement(impl_ : IFooImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {",
+      "[IFoo::iid()],", "@Win32Runtime.write_result_u64(w_a[0], @Win32Runtime.hstring_result(w_r))",
+      "(impl_.set_name)(@Win32Runtime.hstring_arg(w_a[0]))", "inspectable=true,", "class_name=\"Test.Ns.IFoo\",",
+    ] {
+    if !out.contains(s) {
+      missing.push(s)
+    }
+  }
+  assert_eq(missing, [])
+  // Double parameter, out parameter, array: not implementable. An async
+  // result is an interface like any other (the closure returns the ComPtr).
+  assert_eq(
+    out.split("_ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)").count() -
+    1,
+    3,
+  )
+  assert_true(
+    out.contains("  load_async : () -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure"),
+  )
+  assert_false(out.contains("  scale :"))
+  assert_false(out.contains("  try_get :"))
+  // Not requested: no implement helpers.
+  let plain = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture")
+  assert_false(plain.contains("IFooImpl"))
 }

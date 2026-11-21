@@ -1,0 +1,232 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Windows_System"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const APP_MEMORY_USAGE_LEVEL_HIGH : Int32 = 2
+
+pub const APP_MEMORY_USAGE_LEVEL_LOW : Int32 = 0
+
+pub const APP_MEMORY_USAGE_LEVEL_MEDIUM : Int32 = 1
+
+pub const APP_MEMORY_USAGE_LEVEL_OVER_LIMIT : Int32 = 3
+
+pub const DISPATCHER_QUEUE_CLASS : String = "Windows.System.DispatcherQueue"
+
+pub const DISPATCHER_QUEUE_CONTROLLER_CLASS : String = "Windows.System.DispatcherQueueController"
+
+pub const DISPATCHER_QUEUE_CONTROLLER_SIG : String = "rc(Windows.System.DispatcherQueueController;{22f34e66-50db-4e36-a98d-61c01b384d20})"
+
+pub const DISPATCHER_QUEUE_PRIORITY_HIGH : Int32 = 10
+
+pub const DISPATCHER_QUEUE_PRIORITY_LOW : Int32 = -10
+
+pub const DISPATCHER_QUEUE_PRIORITY_NORMAL : Int32 = 0
+
+pub const DISPATCHER_QUEUE_SIG : String = "rc(Windows.System.DispatcherQueue;{603e88e4-a338-4ffe-a457-a5cfb9ceb899})"
+
+pub const MEMORY_MANAGER_CLASS : String = "Windows.System.MemoryManager"
+
+pub const MEMORY_MANAGER_SIG : String = "rc(Windows.System.MemoryManager;)"
+
+pub const PROCESSOR_ARCHITECTURE_ARM : Int32 = 5
+
+pub const PROCESSOR_ARCHITECTURE_ARM64 : Int32 = 12
+
+pub const PROCESSOR_ARCHITECTURE_NEUTRAL : Int32 = 11
+
+pub const PROCESSOR_ARCHITECTURE_UNKNOWN : Int32 = 65535
+
+pub const PROCESSOR_ARCHITECTURE_X64 : Int32 = 9
+
+pub const PROCESSOR_ARCHITECTURE_X86 : Int32 = 0
+
+pub const PROCESSOR_ARCHITECTURE_X86_ON_ARM64 : Int32 = 14
+
+pub const WINRT_NAMESPACE : String = "Windows.System"
+
+pub fn dispatcher_queue_controller_default_iid() -> @Win32Runtime.Guid
+
+pub fn dispatcher_queue_controller_statics() -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure
+
+pub fn dispatcher_queue_default_iid() -> @Win32Runtime.Guid
+
+pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure
+
+pub fn memory_manager_statics() -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure
+
+pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure
+
+pub fn memory_manager_statics3() -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure
+
+pub fn memory_manager_statics4() -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum AppMemoryUsageLevel {
+  Low
+  Medium
+  High
+  OverLimit
+  Unrecognized(Int32)
+}
+pub fn AppMemoryUsageLevel::equal(Self, Self) -> Bool
+pub fn AppMemoryUsageLevel::from_int(Int32) -> Self
+pub fn AppMemoryUsageLevel::hash(Self) -> Int32
+pub fn AppMemoryUsageLevel::hash_combine(Self, Hasher) -> Unit
+pub fn AppMemoryUsageLevel::name(Self) -> String
+pub fn AppMemoryUsageLevel::not_equal(Self, Self) -> Bool
+pub fn AppMemoryUsageLevel::output(Self, &Logger) -> Unit
+pub fn AppMemoryUsageLevel::to_int(Self) -> Int32
+pub fn AppMemoryUsageLevel::to_repr(Self) -> @debug.Repr
+pub fn AppMemoryUsageLevel::to_string(Self) -> String
+pub impl Show for AppMemoryUsageLevel
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum DispatcherQueuePriority {
+  Low
+  Normal
+  High
+  Unrecognized(Int32)
+}
+pub fn DispatcherQueuePriority::equal(Self, Self) -> Bool
+pub fn DispatcherQueuePriority::from_int(Int32) -> Self
+pub fn DispatcherQueuePriority::hash(Self) -> Int32
+pub fn DispatcherQueuePriority::hash_combine(Self, Hasher) -> Unit
+pub fn DispatcherQueuePriority::name(Self) -> String
+pub fn DispatcherQueuePriority::not_equal(Self, Self) -> Bool
+pub fn DispatcherQueuePriority::output(Self, &Logger) -> Unit
+pub fn DispatcherQueuePriority::to_int(Self) -> Int32
+pub fn DispatcherQueuePriority::to_repr(Self) -> @debug.Repr
+pub fn DispatcherQueuePriority::to_string(Self) -> String
+pub impl Show for DispatcherQueuePriority
+
+pub struct IDispatcherQueue {
+  // private fields
+}
+pub fn IDispatcherQueue::add_shutdown_completed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::add_shutdown_starting(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueue::create_timer(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueue::iid() -> @Win32Runtime.Guid
+pub fn IDispatcherQueue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::release(Self) -> Unit
+pub fn IDispatcherQueue::remove_shutdown_completed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::remove_shutdown_starting(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::try_enqueue(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueue::try_enqueue_with_priority(Self, DispatcherQueuePriority, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+
+pub struct IDispatcherQueueController {
+  // private fields
+}
+pub fn IDispatcherQueueController::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueController::dispatcher_queue(Self) -> IDispatcherQueue? raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueController::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueController::iid() -> @Win32Runtime.Guid
+pub fn IDispatcherQueueController::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueController::release(Self) -> Unit
+pub fn IDispatcherQueueController::shutdown_queue_async(Self) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueController::shutdown_queue_async_completed_handler_iid() -> @Win32Runtime.Guid
+
+pub struct IDispatcherQueueControllerStatics {
+  // private fields
+}
+pub fn IDispatcherQueueControllerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(Self) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueControllerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueControllerStatics::iid() -> @Win32Runtime.Guid
+pub fn IDispatcherQueueControllerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueControllerStatics::release(Self) -> Unit
+
+pub struct IDispatcherQueueStatics {
+  // private fields
+}
+pub fn IDispatcherQueueStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueStatics::get_for_current_thread(Self) -> IDispatcherQueue raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueStatics::iid() -> @Win32Runtime.Guid
+pub fn IDispatcherQueueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDispatcherQueueStatics::release(Self) -> Unit
+
+pub struct IMemoryManagerStatics {
+  // private fields
+}
+pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::add_app_memory_usage_increased(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::app_memory_usage(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::app_memory_usage_level(Self) -> AppMemoryUsageLevel raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::app_memory_usage_limit(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics::iid() -> @Win32Runtime.Guid
+pub fn IMemoryManagerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::release(Self) -> Unit
+pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct IMemoryManagerStatics2 {
+  // private fields
+}
+pub fn IMemoryManagerStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics2::get_app_memory_report(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics2::get_process_memory_report(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics2::iid() -> @Win32Runtime.Guid
+pub fn IMemoryManagerStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics2::release(Self) -> Unit
+
+pub struct IMemoryManagerStatics3 {
+  // private fields
+}
+pub fn IMemoryManagerStatics3::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics3::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics3::iid() -> @Win32Runtime.Guid
+pub fn IMemoryManagerStatics3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics3::release(Self) -> Unit
+pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+
+pub struct IMemoryManagerStatics4 {
+  // private fields
+}
+pub fn IMemoryManagerStatics4::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics4::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics4::iid() -> @Win32Runtime.Guid
+pub fn IMemoryManagerStatics4::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMemoryManagerStatics4::release(Self) -> Unit
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ProcessorArchitecture {
+  X86
+  Arm
+  X64
+  Neutral
+  Arm64
+  X86OnArm64
+  Unknown
+  Unrecognized(Int32)
+}
+pub fn ProcessorArchitecture::equal(Self, Self) -> Bool
+pub fn ProcessorArchitecture::from_int(Int32) -> Self
+pub fn ProcessorArchitecture::hash(Self) -> Int32
+pub fn ProcessorArchitecture::hash_combine(Self, Hasher) -> Unit
+pub fn ProcessorArchitecture::name(Self) -> String
+pub fn ProcessorArchitecture::not_equal(Self, Self) -> Bool
+pub fn ProcessorArchitecture::output(Self, &Logger) -> Unit
+pub fn ProcessorArchitecture::to_int(Self) -> Int32
+pub fn ProcessorArchitecture::to_repr(Self) -> @debug.Repr
+pub fn ProcessorArchitecture::to_string(Self) -> String
+pub impl Show for ProcessorArchitecture
+
+// Type aliases
+
+// Traits

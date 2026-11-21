@@ -9,6 +9,8 @@ import {
   "opraying/win32/WinRT",
   "opraying/win32/Windows_Data_Json",
   "opraying/win32/Windows_Storage",
+  "opraying/win32/Windows_Foundation",
+  "opraying/win32/Windows_Globalization",
 }
 
 supported_targets = "native"

@@ -28,6 +28,12 @@ pub struct TranslationConfig {
   /// `[winrt] generics`: generic interface instantiations to project as
   /// concrete wrappers (`"Windows.Foundation.Collections.IVector\u{60}1<String>"`).
   winrt_generics : Array[String]
+  /// `[winrt] deps`: other WinRT packages whose explicitly listed types are
+  /// referenced as `@Pkg.Type` instead of `Int` / `ComPtr`.
+  winrt_deps : Array[String]
+  /// `[winrt] implement`: wrapper names that get a MoonBit implementation
+  /// (`<Wrapper>Impl` + `<Wrapper>::implement`).
+  winrt_implement : Array[String]
   /// `[raw_ptr]`: API name → pointer params (winmd names) emitted as raw
   /// `UInt64` addresses instead of `#borrow Bytes` copies
   /// (`CertGetNameStringW = ["pCertContext"]`).
@@ -68,6 +74,8 @@ fn empty_config() -> TranslationConfig {
     winrt_namespace: "",
     winrt_types: [],
     winrt_generics: [],
+    winrt_deps: [],
+    winrt_implement: [],
     raw_ptr: Map([]),
     raw_ptr_types: [],
     struct_layouts: [],
@@ -236,6 +244,18 @@ pub fn parse_config(text : String) -> TranslationConfig {
                 parse_string_list_items(after_open, cfg.winrt_types)
                 in_winrt_types = true
               }
+            }
+          } else if k == "implement" && v.has_prefix("[") {
+            match v[1:].to_owned().split_once("]") {
+              Some((inner, _)) =>
+                parse_string_list_items(inner.to_owned(), cfg.winrt_implement)
+              None => ()
+            }
+          } else if k == "deps" && v.has_prefix("[") {
+            match v[1:].to_owned().split_once("]") {
+              Some((inner, _)) =>
+                parse_string_list_items(inner.to_owned(), cfg.winrt_deps)
+              None => ()
             }
           } else if k == "generics" && v.has_prefix("[") {
             let after_open = v[1:].to_owned()

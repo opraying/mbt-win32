@@ -40,7 +40,7 @@ fn check_iids() -> Unit {
       "bf8ecaad-ed96-49a7-9084-d416cae88dcb",
     ),
     (
-      @Windows_Security_Cryptography.IBuffer::iid(),
+      @Windows_Storage_Streams.IBuffer::iid(),
       "905a0fe0-bc53-11df-8c49-001e4fc686da",
     ),
   ]

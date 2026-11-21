@@ -357,6 +357,40 @@ pub fn string_iterable_to_array(
 }
 
 ///|
+/// A MoonBit-implemented `IIterable<HSTRING>` over a snapshot of `items`, to
+/// pass where WinRT takes `IIterable<String>` (`languages`, file type
+/// filters, ...): `obj.com()` is the borrowed argument. Each `First()` hands
+/// out a new MoonBit iterator object that unregisters itself on its final
+/// `Release`; `close()` the iterable when done (it lives on, refusing calls,
+/// while WinRT still holds it). `GetMany` answers `E_NOTIMPL`.
+pub fn string_iterable(
+  items : Array[String],
+) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+  let snapshot = items.copy()
+  @Windows_Foundation_Collections.IIterable_String::implement({
+    first: () => {
+      let pos : Ref[Int] = { val: 0 }
+      let it = @Windows_Foundation_Collections.IIterator_String::implement({
+        current: () => {
+          guard pos.val < snapshot.length() else {
+            @Win32Runtime.raise_hresult(0x8000000B) // E_BOUNDS
+          }
+          snapshot[pos.val]
+        },
+        has_current: () => pos.val < snapshot.length(),
+        move_next: () => {
+          if pos.val < snapshot.length() {
+            pos.val += 1
+          }
+          pos.val < snapshot.length()
+        },
+      })
+      @Windows_Foundation_Collections.IIterator_String::from_com(it.into_com())
+    },
+  })
+}
+
+///|
 /// An owned `IIterator<HSTRING>`
 /// (`@Windows_Foundation_Collections.IIterator_String`).
 pub struct StringIterator {

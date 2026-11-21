@@ -1,0 +1,1 @@
+../generated/Windows_Networking_Connectivity/winrt.generated.mbt

@@ -72,6 +72,11 @@ TIER1_PKGS=(
   Winevt
   Pdh
   Windows_Foundation_Collections
+  Windows_Storage_Streams
+  Windows_Networking_Connectivity
+  Windows_System
+  Windows_UI_Notifications
+  Win32Async
 )
 
 EXAMPLES=(
@@ -105,6 +110,8 @@ EXAMPLES=(
   examples/winrt_gen_smoke
   examples/winrt_ns_smoke
   examples/winrt_enum_async_smoke
+  examples/winrt_await_smoke
+  examples/winrt_impl_smoke
   examples/gdi_smoke
   examples/security_smoke
   examples/gil_scope_smoke
@@ -121,8 +128,8 @@ CHECK_FLAGS=(--deny-warn --warn-list -29)
 
 fail=0
 
-echo "==> 1. unit tests (Win32Tools, Win32Runtime, Winsock2, WinRT, Winhttp)"
-for p in Win32Tools Win32Runtime Winsock2 WinRT Winhttp; do
+echo "==> 1. unit tests (Win32Tools, Win32Runtime, Winsock2, WinRT, Winhttp, Win32Async)"
+for p in Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async; do
   out="$(moon test -p "opraying/win32/${p}" --target native 2>&1 || true)"
   line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
   echo "test ${p}: ${line:-ERROR}"

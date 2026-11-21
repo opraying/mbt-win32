@@ -11,5 +11,5 @@ namespace = "Windows.Security.Cryptography"
 types = [
   "CryptographicBuffer",
   "BinaryStringEncoding",
-  "Windows.Storage.Streams.IBuffer",
 ]
+deps = ["Windows_Storage_Streams"]

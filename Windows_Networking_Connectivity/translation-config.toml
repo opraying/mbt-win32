@@ -1,0 +1,24 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Networking_Connectivity"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Networking.Connectivity"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "NetworkInformation",
+  "ConnectionProfile",
+  "IConnectionProfile",
+  "NetworkConnectivityLevel",
+  "NetworkCostType",
+  "IConnectionCost",
+  "ConnectionCost",
+]
+# Types listed by these packages' configs are referenced as @Pkg.Type.
+deps = ["Windows_Foundation", "Windows_Networking"]
+generics = [
+  "Windows.Foundation.Collections.IVectorView`1<Windows.Networking.HostName>",
+]

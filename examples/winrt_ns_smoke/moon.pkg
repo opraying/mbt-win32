@@ -5,6 +5,7 @@ import {
   "opraying/win32/Windows_Globalization",
   "opraying/win32/Windows_Networking",
   "opraying/win32/Windows_Security_Cryptography",
+  "opraying/win32/Windows_Storage_Streams",
   "opraying/win32/Windows_System_Profile",
 }
 

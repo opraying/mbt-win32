@@ -1,0 +1,28 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Storage_Streams"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Storage.Streams"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "DataWriter",
+  "DataReader",
+  "IDataWriter",
+  "IDataReader",
+  "IBuffer",
+  "Buffer",
+  "IInputStream",
+  "IOutputStream",
+  "IRandomAccessStream",
+  "InMemoryRandomAccessStream",
+  "RandomAccessStream",
+  "UnicodeEncoding",
+  "ByteOrder",
+  "InputStreamOptions",
+]
+# Types listed by these packages' configs are referenced as @Pkg.Type.
+deps = ["Windows_Foundation"]

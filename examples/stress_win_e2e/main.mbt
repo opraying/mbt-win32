@@ -11,6 +11,9 @@
 ///    `EventDelegate` MapChanged, and `StorageFolder.GetFolderFromPathAsync` +
 ///    `AsyncOperation::wait` / `on_completed`) churn.
 ///
+/// 5. COM objects implemented in MoonBit (`@WinRT.string_iterable` consumed
+///    by Calendar, a generated `IStringable::implement` called from 4 threads).
+///
 /// Prints live_handles, live_com_ptrs, live_hstrings, working-set RSS (KiB),
 /// and throughput (ops/sec) per round, asserting zero leaks after every round.
 
@@ -25,9 +28,20 @@ fn assert_clean(stage : String) -> Unit {
   let ah = @Win32Runtime.live_winrt_async_handlers()
   let gs = @Win32Runtime.gil_sources()
   let held = @Win32Runtime.gil_held()
-  if h != 0L || com != 0L || hs != 0 || eh != 0 || ed != 0L || ah != 0L || gs != 0L || held {
+  let co = @Win32Runtime.live_com_objects()
+  let ch = @Win32Runtime.live_com_object_handlers()
+  if h != 0L ||
+    com != 0L ||
+    hs != 0 ||
+    eh != 0 ||
+    ed != 0L ||
+    ah != 0L ||
+    gs != 0L ||
+    held ||
+    co != 0L ||
+    ch != 0 {
     abort(
-      "\{stage}: leak/GIL invariant failed (h=\{h} com=\{com} hs=\{hs} eh=\{eh} ed=\{ed} ah=\{ah} gs=\{gs} held=\{held})",
+      "\{stage}: leak/GIL invariant failed (h=\{h} com=\{com} hs=\{hs} eh=\{eh} ed=\{ed} ah=\{ah} gs=\{gs} held=\{held} com_objects=\{co} com_handlers=\{ch})",
     )
   }
 }
@@ -190,6 +204,65 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
       dropped.release()
     }
     ops = ops + 30L
+
+    // 5. COM objects implemented in MoonBit: Windows iterating a MoonBit
+    // IIterable<String> (Calendar languages), and 4 Win32 threads calling a
+    // MoonBit IStringable concurrently while this thread parks with the GIL
+    // released.
+    let cal_factory = @Windows_Globalization.calendar_factory()
+    for i in 0..<50 {
+      let langs = if i % 2 == 0 { ["en-US", "fr-FR"] } else { ["de-DE"] }
+      let it = @WinRT.string_iterable(langs)
+      let cal = cal_factory.create_calendar_default_calendar_and_clock(it.com())
+      let echoed = match cal.languages() {
+        Some(v) => {
+          let a = @WinRT.string_iterable_to_array(v)
+          ignore(v.release())
+          a
+        }
+        None => []
+      }
+      cal.release()
+      it.close()
+      if echoed != langs {
+        abort("Calendar languages mismatch: \{echoed.join(",")}")
+      }
+    }
+    cal_factory.release()
+    ops = ops + 50L
+    let calls : Ref[Int] = { val: 0 }
+    let obj = @Windows_Foundation.IStringable::implement({
+      to_string: () => {
+        calls.val += 1
+        "mbt"
+      },
+    })
+    let sw = @Windows_Foundation.IStringable::query(obj.com())
+    let callers : Array[@Win32Runtime.OwnedHandle] = []
+    let bad : Ref[Int] = { val: 0 }
+    for _ in 0..<4 {
+      callers.push(
+        @Win32Runtime.spawn_thread(fn() {
+          for _ in 0..<250 {
+            let s = sw.to_string() catch { _ => "" }
+            if s != "mbt" {
+              bad.val += 1
+            }
+          }
+          0U
+        }),
+      )
+    }
+    for t in callers {
+      ignore(@Win32Runtime.join_thread(t))
+      ignore(t.close())
+    }
+    sw.release()
+    obj.close()
+    if calls.val != 1000 || bad.val != 0 {
+      abort("MoonBit IStringable calls=\{calls.val} bad=\{bad.val}")
+    }
+    ops = ops + 1000L
 
     let dt_ns = @Win32Runtime.monotonic_now_ns() - t0
     let ops_s = if dt_ns > 0L { ops * 1000000000L / dt_ns } else { 0L }

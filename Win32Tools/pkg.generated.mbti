@@ -14,7 +14,7 @@ pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
-pub const WINRT_EMIT_SCHEMA : String = "14"
+pub const WINRT_EMIT_SCHEMA : String = "17"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 
@@ -50,7 +50,7 @@ pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, I
 
 pub fn emit_winrt_link_json(String) -> String
 
-pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String]) -> String
+pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String], externals? : Map[String, String], implement? : Array[String]) -> String
 
 pub fn ensure_struct_sizes(UnitIr) -> UnitIr
 
@@ -322,6 +322,8 @@ pub struct TranslationConfig {
   mut winrt_namespace : String
   winrt_types : Array[String]
   winrt_generics : Array[String]
+  winrt_deps : Array[String]
+  winrt_implement : Array[String]
   raw_ptr : Map[String, Array[String]]
   raw_ptr_types : Array[String]
   struct_layouts : Array[String]

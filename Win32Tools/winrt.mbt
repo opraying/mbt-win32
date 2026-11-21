@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "14"
+pub const WINRT_EMIT_SCHEMA : String = "17"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -658,6 +658,8 @@ priv struct RtEmitter {
   structs : Map[String, RtStruct] // full name -> struct
   enums : Map[String, (String, String)] // full name -> (MoonBit type, i4 / u4)
   type_names : Map[String, Bool] // MoonBit type names already taken
+  externals : Map[String, String] // full name -> package of a [winrt] dep
+  implement : Map[String, Bool] // wrappers that get IFoo::implement
   mut out : StringBuilder
   mut use_guid : Bool
   mut use_out : Bool
@@ -750,7 +752,16 @@ fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
         // Projected (same-namespace) enum: typed MoonBit enum / flags newtype.
         Some((name, u)) =>
           Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4 })
-        None => if t.u == "u4" { rt_prim_map("u4") } else { rt_prim_map("i4") }
+        None =>
+          match self.externals.get(t.n) {
+            // Enum projected by a `[winrt] deps` package.
+            Some(p) => {
+              let name = "@\{p}.\{rt_short(t.n)}"
+              let u = if t.u == "u4" { "u4" } else { "i4" }
+              Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4 })
+            }
+            None => if t.u == "u4" { rt_prim_map("u4") } else { rt_prim_map("i4") }
+          }
       }
     "struct" =>
       match rt_prim_map(t.scalar) {
@@ -769,12 +780,34 @@ fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
     "iface" =>
       match self.ifaces.get(t.n) {
         Some(w) => Some(rt_ptr_map(w, "wrap", w))
-        None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+        None =>
+          match self.externals.get(t.n) {
+            Some(p) => {
+              let w = "@\{p}.\{rt_short(t.n)}"
+              Some(rt_ptr_map(w, "wrap", w))
+            }
+            None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+          }
       }
     "class" =>
       match self.ifaces.get(t.default_iface) {
         Some(w) => Some(rt_ptr_map(w, "wrap", w))
-        None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+        None =>
+          match
+            (
+              match self.externals.get(t.n) {
+                Some(p) => Some(p)
+                None => self.externals.get(t.default_iface)
+              },
+              t.default_iface,
+            ) {
+            // Runtime class of a dep package: its default interface wrapper.
+            (Some(p), d) if !d.is_empty() => {
+              let w = "@\{p}.\{rt_short(d)}"
+              Some(rt_ptr_map(w, "wrap", w))
+            }
+            _ => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+          }
       }
     _ => None
   }
@@ -787,17 +820,25 @@ fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
 /// `opt`: interface results may be null (`TryX` methods) → `T?`. `None` when
 /// `t` is not an async interface or its result type is not projectable.
 fn RtEmitter::async_map(self : RtEmitter, t : RtType, opt : Bool) -> RtMap? {
-  let (result, completed, results) = if t.k == "iface" &&
+  // (result type, completed slot, results slot, progress type + progress
+  // handler generic GUID for *WithProgress)
+  let (result, completed, results, progress) = if t.k == "iface" &&
     t.n == "Windows.Foundation.IAsyncAction" &&
     !t.handler_guid.is_empty() {
-    (None, 6, 8)
+    (None, 6, 8, None)
   } else if t.k == "ginst" && rt_sig_ok(t) && !t.handler_guid.is_empty() {
     match t.n {
       "Windows.Foundation.IAsyncOperation`1" if t.args.length() == 1 =>
-        (Some(t.args[0]), 6, 8)
+        (Some(t.args[0]), 6, 8, None)
       "Windows.Foundation.IAsyncOperationWithProgress`2" if t.args.length() == 2 =>
-        (Some(t.args[0]), 8, 10)
-      "Windows.Foundation.IAsyncActionWithProgress`1" => (None, 8, 10)
+        (
+          Some(t.args[0]),
+          8,
+          10,
+          Some((t.args[1], "55690902-0aab-421a-8778-f8ce5026d758")),
+        )
+      "Windows.Foundation.IAsyncActionWithProgress`1" if t.args.length() == 1 =>
+        (None, 8, 10, Some((t.args[0], "6d844858-0cff-4590-ae89-95a5a5c8b4b8")))
       _ => return None
     }
   } else {
@@ -821,13 +862,37 @@ fn RtEmitter::async_map(self : RtEmitter, t : RtType, opt : Bool) -> RtMap? {
       (ty, size, "w_b => \{self.out_expr(mp, "w_b", o)}")
     }
   }
-  Some({
-    mbt: "@Win32Runtime.AsyncOperation[\{ty}]",
-    code: "async",
-    wrap: "handler_iid=\{handler}, completed_slot=\{completed}, results_slot=\{results}, result_size=\{size}, \{decode}",
-    size: 8,
-    align: 8,
-  })
+  // Progress reports arrive by value in an integer register: integer P only
+  // (other P keep the plain AsyncOperation; progress is then unavailable).
+  let progress_decode = match progress {
+    Some((pt, _)) if pt.k == "prim" =>
+      match pt.t {
+        "u4" => Some(("UInt", "v => v.to_uint()"))
+        "u8" => Some(("UInt64", "v => v"))
+        "i4" => Some(("Int", "v => v.to_int()"))
+        "i8" => Some(("Int64", "v => v.reinterpret_as_int64()"))
+        _ => None
+      }
+    _ => None
+  }
+  match (progress, progress_decode) {
+    (Some((_, pguid)), Some((pty, pdec))) =>
+      Some({
+        mbt: "@Win32Runtime.AsyncOperationWithProgress[\{ty}, \{pty}]",
+        code: "async",
+        wrap: "AsyncOperationWithProgress::new|handler_iid=\{handler}, progress_iid=@Win32Runtime.winrt_parameterized_iid(\{rt_guid_lit(pguid)}, \{rt_argsigs_lit(t.argsigs)}), result_size=\{size}, \{decode}, \{pdec}",
+        size: 8,
+        align: 8,
+      })
+    _ =>
+      Some({
+        mbt: "@Win32Runtime.AsyncOperation[\{ty}]",
+        code: "async",
+        wrap: "AsyncOperation::new|handler_iid=\{handler}, completed_slot=\{completed}, results_slot=\{results}, result_size=\{size}, \{decode}",
+        size: 8,
+        align: 8,
+      })
+  }
 }
 
 ///|
@@ -989,7 +1054,7 @@ fn RtEmitter::read_expr(
     "i4" => "@Win32Runtime.read_i32_le\{sfx}(\{b}, \{o})"
     "u4" => "@Win32Runtime.read_u32_le\{sfx}(\{b}, \{o})"
     "ei4" => "\{m.wrap}::from_int(@Win32Runtime.read_i32_le\{sfx}(\{b}, \{o}))"
-    "eu4" => "\{m.wrap}(@Win32Runtime.read_u32_le\{sfx}(\{b}, \{o}))"
+    "eu4" => "\{m.wrap}::from_bits(@Win32Runtime.read_u32_le\{sfx}(\{b}, \{o}))"
     "i8" => "@Win32Runtime.read_i64_le\{sfx}(\{b}, \{o})"
     "u8" => "@Win32Runtime.read_u64_le\{sfx}(\{b}, \{o})"
     "f4" => "@Win32Runtime.read_f32_le\{sfx}(\{b}, \{o})"
@@ -1076,7 +1141,11 @@ fn RtEmitter::out_expr(
     "async" => {
       self.use_out = true
       self.use_adopt = true
-      "@Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(\{buf})), \{m.wrap})"
+      let (ctor, args) = match m.wrap.split_once("|") {
+        Some((c, a)) => (c.to_owned(), a.to_owned())
+        None => ("AsyncOperation::new", m.wrap)
+      }
+      "@Win32Runtime.\{ctor}(winrt_adopt(winrt_out_u64(\{buf})), \{args})"
     }
     "string" => {
       self.use_take_string = true
@@ -1738,6 +1807,210 @@ fn RtEmitter::emit_wrapper(
     }
   }
   self.emit_vector_iter(td, wrapper, emitted, taken)
+  if self.implement.contains(wrapper) {
+    self.emit_implement(td, wrapper, targs, title)
+  }
+}
+
+///|
+/// Decode raw argument slot `a` (a `UInt64`) as a parameter of map `m` for a
+/// MoonBit-implemented method; `None` when the type cannot be received by
+/// value in an integer register. Interface arguments are borrowed: the
+/// expression yields an owned wrapper the generated code releases after the
+/// call (bound in `pre`).
+fn RtEmitter::impl_arg(
+  self : RtEmitter,
+  m : RtMap,
+  a : String,
+  name : String,
+  pre : Array[String],
+) -> String? {
+  ignore(self)
+  match m.code {
+    "b1" => Some("(\{a} & 0xFFUL) != 0UL")
+    "u1" | "i1" => Some("\{a}.to_byte()")
+    "i2" => Some("(\{a}.to_int() << 16) >> 16")
+    "u2" | "c2" => Some("\{a}.to_uint16()")
+    "i4" => Some("\{a}.to_int()")
+    "u4" => Some("\{a}.to_uint()")
+    "i8" => Some("\{a}.reinterpret_as_int64()")
+    "u8" => Some(a)
+    "ei4" => Some("\{m.wrap}::from_int(\{a}.to_int())")
+    "eu4" => Some("\{m.wrap}::from_bits(\{a}.to_uint())")
+    "string" => Some("@Win32Runtime.hstring_arg(\{a})")
+    "com" => {
+      pre.push("let \{name} = @Win32Runtime.borrow_com(\{a})")
+      pre.push("defer ignore(\{name}.release())")
+      Some(name)
+    }
+    "wrap" => {
+      pre.push("let \{name} = \{m.wrap}::from_com(@Win32Runtime.borrow_com(\{a}))")
+      pre.push("defer \{name}.release()")
+      Some(name)
+    }
+    _ => None
+  }
+}
+
+///|
+/// Statement writing result `v` of map `m` through out pointer `p`; `None`
+/// when unsupported. Interface / string results pass ownership to the caller.
+fn rt_impl_result(m : RtMap, p : String, v : String) -> String? {
+  let w = "@Win32Runtime.write_result_"
+  match m.code {
+    "b1" => Some("\{w}u8(\{p}, if \{v} { b'\\x01' } else { b'\\x00' })")
+    "u1" | "i1" => Some("\{w}u8(\{p}, \{v})")
+    "i2" => Some("\{w}u16(\{p}, \{v}.to_uint16())")
+    "u2" | "c2" => Some("\{w}u16(\{p}, \{v})")
+    "i4" => Some("\{w}u32(\{p}, \{v}.reinterpret_as_uint())")
+    "u4" => Some("\{w}u32(\{p}, \{v})")
+    "i8" => Some("\{w}u64(\{p}, \{v}.reinterpret_as_uint64())")
+    "u8" => Some("\{w}u64(\{p}, \{v})")
+    "ei4" => Some("\{w}u32(\{p}, \{v}.to_int().reinterpret_as_uint())")
+    "eu4" => Some("\{w}u32(\{p}, \{v}.bits())")
+    "string" => Some("\{w}u64(\{p}, @Win32Runtime.hstring_result(\{v}))")
+    "com" => Some("\{w}u64(\{p}, @Win32Runtime.com_result(\{v}))")
+    "wrap" => Some("\{w}u64(\{p}, @Win32Runtime.com_result(\{v}.as_com()))")
+    _ => None
+  }
+}
+
+///|
+/// `[winrt] implement`: a handler struct `<Wrapper>Impl` (one closure per
+/// implementable method) and `<Wrapper>::implement` building a
+/// `@Win32Runtime.ComObject` whose vtable runs them. Methods taking or
+/// returning floats, structs, arrays or extra `out` parameters, or needing
+/// more than six argument slots, answer `E_NOTIMPL`.
+fn RtEmitter::emit_implement(
+  self : RtEmitter,
+  td : RtTypeDef,
+  wrapper : String,
+  targs : Array[RtType],
+  class_name : String,
+) -> Unit {
+  let methods = td.methods.copy()
+  methods.sort_by((a, b) => a.slot.compare(b.slot))
+  let fields : Array[String] = []
+  let bodies : Array[String] = []
+  let names : Map[String, Bool] = Map([])
+  let mut next_slot = 6
+  for m in methods {
+    while next_slot < m.slot {
+      bodies.push("_ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)")
+      next_slot = next_slot + 1
+    }
+    next_slot = m.slot + 1
+    let pre : Array[String] = []
+    let args : Array[String] = []
+    let tys : Array[String] = []
+    let mut ok = true
+    let mut i = 0
+    for p in m.params {
+      if p.is_out || !p.is_in {
+        ok = false
+        break
+      }
+      match self.map_type(rt_subst(p.ty, targs)) {
+        Some(mp) =>
+          match self.impl_arg(mp, "w_a[\{i}]", "w_p\{i}", pre) {
+            Some(e) => {
+              args.push(e)
+              tys.push(mp.mbt)
+            }
+            None => ok = false
+          }
+        None => ok = false
+      }
+      i = i + 1
+    }
+    let ret = rt_subst(m.ret, targs)
+    let (ret_ty, store) = if ret.k == "void" {
+      ("Unit", None)
+    } else {
+      match self.map_type(ret) {
+        Some(mp) if mp.code != "async" =>
+          match rt_impl_result(mp, "w_a[\{i}]", "w_r") {
+            Some(s) => (mp.mbt, Some(s))
+            None => {
+              ok = false
+              ("Unit", None)
+            }
+          }
+        _ => {
+          ok = false
+          ("Unit", None)
+        }
+      }
+    }
+    if store is Some(_) {
+      i = i + 1
+    }
+    if !ok || i > 6 {
+      bodies.push("_ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)")
+      continue
+    }
+    let mut fname = winrt_method_name(m.name, m.special)
+    if names.contains(fname) {
+      fname = fname + "_\{m.slot}"
+    }
+    names.set(fname, true)
+    fields.push(
+      "  \{fname} : (\{tys.join(", ")}) -> \{ret_ty} raise @Win32Runtime.Win32Failure",
+    )
+    let call = "(impl_.\{fname})(\{args.join(", ")})"
+    let lines : Array[String] = pre.copy()
+    match store {
+      Some(s) => {
+        lines.push("let w_r = \{call}")
+        lines.push(s)
+      }
+      None => lines.push(call)
+    }
+    let body = lines.join("\n      ")
+    let param = if body.contains("w_a[") { "w_a" } else { "_" }
+    bodies.push("\{param} => {\n      \{body}\n    }")
+  }
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Closures implementing `\{td.name}` in MoonBit (`\{wrapper}::implement`).",
+  )
+  self.line(
+    "/// Interface arguments are borrowed for the call (`query` / AddRef to keep",
+  )
+  self.line(
+    "/// them); returned interfaces and strings are owned and handed to the caller.",
+  )
+  self.line("pub(all) struct \{wrapper}Impl {")
+  for f in fields {
+    self.line(f)
+  }
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// A MoonBit COM object implementing `\{td.name}` with `impl_` (methods it cannot",
+  )
+  self.line(
+    "/// express answer `E_NOTIMPL`). `\{wrapper}::query(obj.com())` gives a client",
+  )
+  self.line(
+    "/// wrapper; `close()` the object when done (see `@Win32Runtime.ComObject`).",
+  )
+  self.line(
+    "pub fn \{wrapper}::implement(impl_ : \{wrapper}Impl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {",
+  )
+  self.line("  @Win32Runtime.ComObject::new(")
+  self.line("    [\{wrapper}::iid()],")
+  self.line("    [")
+  for b in bodies {
+    self.line("    \{b},")
+  }
+  self.line("    ],")
+  self.line("    inspectable=true,")
+  self.line("    class_name=\"\{class_name}\",")
+  self.line("  )")
+  self.line("}")
 }
 
 ///|
@@ -2414,6 +2687,8 @@ pub fn emit_winrt_mbt(
   ns : String,
   source : String,
   generics? : Array[String] = [],
+  externals? : Map[String, String] = Map([]),
+  implement? : Array[String] = [],
 ) -> String {
   let ifaces : Map[String, String] = Map([])
   let type_names : Map[String, Bool] = Map([])
@@ -2484,6 +2759,8 @@ pub fn emit_winrt_mbt(
     structs: Map([]),
     enums,
     type_names,
+    externals,
+    implement: Map(implement.map(n => (n, true))),
     out: StringBuilder(),
     use_guid: false,
     use_out: false,

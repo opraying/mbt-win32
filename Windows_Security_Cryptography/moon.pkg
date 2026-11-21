@@ -6,6 +6,7 @@ import {
   "opraying/win32/Win32Runtime",
   "opraying/win32/Roapi",
   "opraying/win32/Combaseapi",
+  "opraying/win32/Windows_Storage_Streams",
 }
 
 supported_targets = "native"

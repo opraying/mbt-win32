@@ -257,6 +257,32 @@ pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["string"])
 }
 
+///|
+/// Closures implementing `IIterable`1` in MoonBit (`IIterable_String::implement`).
+/// Interface arguments are borrowed for the call (`query` / AddRef to keep
+/// them); returned interfaces and strings are owned and handed to the caller.
+pub(all) struct IIterable_StringImpl {
+  first : () -> IIterator_String raise @Win32Runtime.Win32Failure
+}
+
+///|
+/// A MoonBit COM object implementing `IIterable`1` with `impl_` (methods it cannot
+/// express answer `E_NOTIMPL`). `IIterable_String::query(obj.com())` gives a client
+/// wrapper; `close()` the object when done (see `@Win32Runtime.ComObject`).
+pub fn IIterable_String::implement(impl_ : IIterable_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.ComObject::new(
+    [IIterable_String::iid()],
+    [
+    w_a => {
+      let w_r = (impl_.first)()
+      @Win32Runtime.write_result_u64(w_a[0], @Win32Runtime.com_result(w_r.as_com()))
+    },
+    ],
+    inspectable=true,
+    class_name="Windows.Foundation.Collections.IIterable`1<String>",
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IIterator`1<String>
 // ---------------------------------------------------------------------------
@@ -337,6 +363,43 @@ pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f0, w_i * 8))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
+}
+
+///|
+/// Closures implementing `IIterator`1` in MoonBit (`IIterator_String::implement`).
+/// Interface arguments are borrowed for the call (`query` / AddRef to keep
+/// them); returned interfaces and strings are owned and handed to the caller.
+pub(all) struct IIterator_StringImpl {
+  current : () -> String raise @Win32Runtime.Win32Failure
+  has_current : () -> Bool raise @Win32Runtime.Win32Failure
+  move_next : () -> Bool raise @Win32Runtime.Win32Failure
+}
+
+///|
+/// A MoonBit COM object implementing `IIterator`1` with `impl_` (methods it cannot
+/// express answer `E_NOTIMPL`). `IIterator_String::query(obj.com())` gives a client
+/// wrapper; `close()` the object when done (see `@Win32Runtime.ComObject`).
+pub fn IIterator_String::implement(impl_ : IIterator_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.ComObject::new(
+    [IIterator_String::iid()],
+    [
+    w_a => {
+      let w_r = (impl_.current)()
+      @Win32Runtime.write_result_u64(w_a[0], @Win32Runtime.hstring_result(w_r))
+    },
+    w_a => {
+      let w_r = (impl_.has_current)()
+      @Win32Runtime.write_result_u8(w_a[0], if w_r { b'\x01' } else { b'\x00' })
+    },
+    w_a => {
+      let w_r = (impl_.move_next)()
+      @Win32Runtime.write_result_u8(w_a[0], if w_r { b'\x01' } else { b'\x00' })
+    },
+    _ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),
+    ],
+    inspectable=true,
+    class_name="Windows.Foundation.Collections.IIterator`1<String>",
+  )
 }
 
 // ---------------------------------------------------------------------------

@@ -626,6 +626,31 @@ pub fn IClosable::close(self : IClosable) -> Unit raise @Win32Runtime.Win32Failu
   @Win32Runtime.check_hresult(w_hr)
 }
 
+///|
+/// Closures implementing `IClosable` in MoonBit (`IClosable::implement`).
+/// Interface arguments are borrowed for the call (`query` / AddRef to keep
+/// them); returned interfaces and strings are owned and handed to the caller.
+pub(all) struct IClosableImpl {
+  close : () -> Unit raise @Win32Runtime.Win32Failure
+}
+
+///|
+/// A MoonBit COM object implementing `IClosable` with `impl_` (methods it cannot
+/// express answer `E_NOTIMPL`). `IClosable::query(obj.com())` gives a client
+/// wrapper; `close()` the object when done (see `@Win32Runtime.ComObject`).
+pub fn IClosable::implement(impl_ : IClosableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.ComObject::new(
+    [IClosable::iid()],
+    [
+    _ => {
+      (impl_.close)()
+    },
+    ],
+    inspectable=true,
+    class_name="Windows.Foundation.IClosable",
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IAsyncInfo
 // ---------------------------------------------------------------------------
@@ -758,6 +783,32 @@ pub fn IStringable::to_string(self : IStringable) -> String raise @Win32Runtime.
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
+}
+
+///|
+/// Closures implementing `IStringable` in MoonBit (`IStringable::implement`).
+/// Interface arguments are borrowed for the call (`query` / AddRef to keep
+/// them); returned interfaces and strings are owned and handed to the caller.
+pub(all) struct IStringableImpl {
+  to_string : () -> String raise @Win32Runtime.Win32Failure
+}
+
+///|
+/// A MoonBit COM object implementing `IStringable` with `impl_` (methods it cannot
+/// express answer `E_NOTIMPL`). `IStringable::query(obj.com())` gives a client
+/// wrapper; `close()` the object when done (see `@Win32Runtime.ComObject`).
+pub fn IStringable::implement(impl_ : IStringableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.ComObject::new(
+    [IStringable::iid()],
+    [
+    w_a => {
+      let w_r = (impl_.to_string)()
+      @Win32Runtime.write_result_u64(w_a[0], @Win32Runtime.hstring_result(w_r))
+    },
+    ],
+    inspectable=true,
+    class_name="Windows.Foundation.IStringable",
+  )
 }
 
 // ---------------------------------------------------------------------------
