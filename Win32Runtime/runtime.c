@@ -170,14 +170,13 @@ void win32_gil_restore(int32_t token) {
   if (token <= 0) {
     return;
   }
-  /* Last source closed while we were parked: do not take the adoption back. */
-  if ((token & 1) && atomic_load_i64(&g_gil_sources) <= 0) {
-    token &= ~1;
-  }
-  if (token == 0) {
-    gil_maybe_drop();
-    return;
-  }
+#ifdef _WIN32
+  DWORD saved_err = GetLastError();
+#endif
+  /* Always re-acquire the GIL before checking g_gil_sources: a foreign
+   * callback may have decremented g_gil_sources to 0 while still holding the
+   * lock (before win32_gil_callback_exit). Acquiring first guarantees mutual
+   * exclusion; gil_maybe_drop() then immediately unlocks if sources == 0. */
   if (!GIL_HELD()) {
     gil_lock();
   }
@@ -186,6 +185,9 @@ void win32_gil_restore(int32_t token) {
     g_gil_base = 1;
   }
   gil_maybe_drop();
+#ifdef _WIN32
+  SetLastError(saved_err);
+#endif
 }
 
 MOONBIT_FFI_EXPORT
@@ -317,6 +319,85 @@ int32_t win32_test_gil_free_elsewhere(void) {
   return gil_run_probe(gil_probe_free_thread);
 }
 
+#ifndef _WIN32
+#include <unistd.h>
+#endif
+
+typedef struct {
+  volatile int64_t entered;
+  volatile int64_t in_callback;
+  volatile int64_t sources_dropped;
+} gil_restore_race_ctx_t;
+
+#ifdef _WIN32
+static DWORD WINAPI gil_restore_race_worker(LPVOID param) {
+#else
+static void *gil_restore_race_worker(void *param) {
+#endif
+  gil_restore_race_ctx_t *ctx = (gil_restore_race_ctx_t *)param;
+  int32_t acquired = win32_gil_callback_enter();
+  atomic_inc_i64(&ctx->in_callback);
+  atomic_inc_i64(&ctx->entered);
+  /* Drop the last source while still holding the GIL and executing work. */
+  win32_gil_source_release();
+  atomic_inc_i64(&ctx->sources_dropped);
+#ifdef _WIN32
+  Sleep(20);
+#else
+  usleep(20000);
+#endif
+  atomic_dec_i64(&ctx->in_callback);
+  win32_gil_callback_exit(acquired);
+#ifdef _WIN32
+  return 0;
+#else
+  return NULL;
+#endif
+}
+
+/* Regression test for the Scoped GIL restore race:
+ * Main thread adopts the GIL (1 source), releases it, and waits until a worker
+ * enters win32_gil_callback_enter and drops g_gil_sources to 0 while still
+ * inside the callback. Main then calls win32_gil_restore(tok) and checks that
+ * the worker has already exited (in_callback == 0). Returns 1 on pass. */
+MOONBIT_FFI_EXPORT
+int32_t win32_test_gil_restore_race(void) {
+  gil_restore_race_ctx_t ctx = {0, 0, 0};
+  win32_gil_source_acquire();
+  int32_t tok = win32_gil_release();
+#ifdef _WIN32
+  HANDLE h = CreateThread(NULL, 0, gil_restore_race_worker, &ctx, 0, NULL);
+  if (h == NULL) {
+    win32_gil_restore(tok);
+    win32_gil_source_release();
+    return 0;
+  }
+  while (atomic_load_i64(&ctx.sources_dropped) == 0) {
+    Sleep(1);
+  }
+#else
+  pthread_t t;
+  if (pthread_create(&t, NULL, gil_restore_race_worker, &ctx) != 0) {
+    win32_gil_restore(tok);
+    win32_gil_source_release();
+    return 0;
+  }
+  while (atomic_load_i64(&ctx.sources_dropped) == 0) {
+    usleep(1000);
+  }
+#endif
+  /* Worker dropped g_gil_sources to 0 but still holds the GIL for ~20ms. */
+  win32_gil_restore(tok);
+  int64_t still_in_cb = atomic_load_i64(&ctx.in_callback);
+#ifdef _WIN32
+  WaitForSingleObject(h, INFINITE);
+  CloseHandle(h);
+#else
+  pthread_join(t, NULL);
+#endif
+  return (still_in_cb == 0 && !GIL_HELD() && atomic_load_i64(&g_gil_sources) == 0) ? 1 : 0;
+}
+
 /* Simulate a foreign callback arriving on a fresh OS thread (must only be
  * called while no thread owns the GIL, else it blocks until released).
  * Returns bits: 1 acquired, 2 held inside, 4 foreign-flagged, 8 adopted by a
@@ -335,6 +416,11 @@ static volatile uint64_t g_keep_alive_sink = 0;
 MOONBIT_FFI_EXPORT
 void win32_keep_alive(moonbit_bytes_t b) {
   g_keep_alive_sink = (uint64_t)(uintptr_t)b;
+}
+
+MOONBIT_FFI_EXPORT
+void win32_keep_alive_com(void *obj) {
+  g_keep_alive_sink = (uint64_t)(uintptr_t)obj;
 }
 
 MOONBIT_FFI_EXPORT
@@ -454,7 +540,9 @@ static int32_t close_raw_handle(uint64_t h) {
 #ifdef _WIN32
   int32_t tok = win32_gil_release();
   BOOL ok = CloseHandle((HANDLE)(uintptr_t)h);
+  DWORD err = GetLastError();
   win32_gil_restore(tok);
+  SetLastError(err);
   return ok ? 1 : 0;
 #else
   (void)h;
@@ -1414,7 +1502,9 @@ MOONBIT_FFI_EXPORT
 uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
   int32_t tok = win32_gil_release();
   DWORD r = WaitForSingleObject((HANDLE)(uintptr_t)h, (DWORD)timeout_ms);
+  DWORD err = GetLastError();
   win32_gil_restore(tok);
+  SetLastError(err);
   return (uint32_t)r;
 }
 

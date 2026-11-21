@@ -103,6 +103,8 @@ pub fn join_thread(OwnedHandle) -> UInt32 raise Win32Failure
 
 pub fn keep_alive(Bytes) -> Unit
 
+pub fn keep_alive_com(ComPtr) -> Unit
+
 pub fn live_com_ptrs() -> Int64
 
 pub fn live_handles() -> Int64

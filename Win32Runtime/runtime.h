@@ -62,6 +62,13 @@ MOONBIT_FFI_EXPORT int64_t win32_gil_sources(void);
 MOONBIT_FFI_EXPORT int32_t win32_gil_adopted(void);
 MOONBIT_FFI_EXPORT int32_t win32_test_gil_free_elsewhere(void);
 MOONBIT_FFI_EXPORT int32_t win32_test_gil_foreign_callback(void);
+MOONBIT_FFI_EXPORT int32_t win32_test_gil_restore_race(void);
+
+/*
+ * Keep-alive barriers (Perceus RC): prevent the MoonBit compiler from dropping
+ * a ComPtr before a native call consuming its raw pointer returns.
+ */
+MOONBIT_FFI_EXPORT void win32_keep_alive_com(void *obj);
 
 /*
  * OwnedHandle: MoonBit external object wrapping a Win32 HANDLE.

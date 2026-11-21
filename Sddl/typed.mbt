@@ -103,6 +103,7 @@ pub fn string_security_descriptor_to_security_descriptor_a(
   security_descriptor : Bytes,
   security_descriptor_size : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(string_security_descriptor_z)
   @Win32Runtime.result_from_bool(
     convert_string_security_descriptor_to_security_descriptor_a(
       @Win32Runtime.cstr_ptr(string_security_descriptor_z),
@@ -134,6 +135,7 @@ pub fn string_security_descriptor_to_security_descriptor_w(
   security_descriptor : Bytes,
   security_descriptor_size : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(string_security_descriptor_w_z)
   @Win32Runtime.result_from_bool(
     convert_string_security_descriptor_to_security_descriptor_w(
       @Win32Runtime.wide_cstr_ptr(string_security_descriptor_w_z),
@@ -163,6 +165,7 @@ pub fn string_sid_to_sid_a(
   string_sid_z : Bytes,
   sid : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(string_sid_z)
   @Win32Runtime.result_from_bool(
     convert_string_sid_to_sid_a(@Win32Runtime.cstr_ptr(string_sid_z), sid),
   )
@@ -183,6 +186,7 @@ pub fn string_sid_to_sid_w(
   string_sid_w_z : Bytes,
   sid : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(string_sid_w_z)
   @Win32Runtime.result_from_bool(
     convert_string_sid_to_sid_w(@Win32Runtime.wide_cstr_ptr(string_sid_w_z), sid),
   )

@@ -5,6 +5,8 @@
 
 #cfg(platform="windows")
 pub fn try_create_gpo_link(lp_gpo : Bytes, lp_container : Bytes, f_high_priority : Int32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_gpo)
+  defer @Win32Runtime.keep_alive(lp_container)
   @Win32Runtime.result_from_hresult(create_gpo_link(@Win32Runtime.wide_cstr_ptr(lp_gpo), @Win32Runtime.wide_cstr_ptr(lp_container), f_high_priority))
 }
 
@@ -18,6 +20,8 @@ pub fn try_create_gpo_link(lp_gpo : Bytes, lp_container : Bytes, f_high_priority
 
 #cfg(platform="windows")
 pub fn try_delete_gpo_link(lp_gpo : Bytes, lp_container : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_gpo)
+  defer @Win32Runtime.keep_alive(lp_container)
   @Win32Runtime.result_from_hresult(delete_gpo_link(@Win32Runtime.wide_cstr_ptr(lp_gpo), @Win32Runtime.wide_cstr_ptr(lp_container)))
 }
 
@@ -30,6 +34,7 @@ pub fn try_delete_gpo_link(lp_gpo : Bytes, lp_container : Bytes) -> Result[Unit,
 
 #cfg(platform="windows")
 pub fn try_delete_all_gpo_links(lp_container : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_container)
   @Win32Runtime.result_from_hresult(delete_all_gpo_links(@Win32Runtime.wide_cstr_ptr(lp_container)))
 }
 
@@ -41,6 +46,8 @@ pub fn try_delete_all_gpo_links(lp_container : Bytes) -> Result[Unit, Int32] {
 
 #cfg(platform="windows")
 pub fn export_rsop_data(lp_name_space : Bytes, lp_file_name : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_name_space)
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_hresult(export_r_so_p_data(@Win32Runtime.wide_cstr_ptr(lp_name_space), @Win32Runtime.wide_cstr_ptr(lp_file_name)))
 }
 
@@ -53,6 +60,8 @@ pub fn export_rsop_data(lp_name_space : Bytes, lp_file_name : Bytes) -> Result[U
 
 #cfg(platform="windows")
 pub fn import_rsop_data(lp_name_space : Bytes, lp_file_name : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_name_space)
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_hresult(import_r_so_p_data(@Win32Runtime.wide_cstr_ptr(lp_name_space), @Win32Runtime.wide_cstr_ptr(lp_file_name)))
 }
 

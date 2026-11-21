@@ -148,6 +148,7 @@ pub fn IHostName::type_(self : IHostName) -> Int raise @Win32Runtime.Win32Failur
 ///|
 /// `IHostName::IsEqual` (vtable slot 11).
 pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(host_name.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(11, host_name.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

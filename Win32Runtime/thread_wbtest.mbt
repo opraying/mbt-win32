@@ -50,6 +50,18 @@ extern "C" fn test_gil_free_elsewhere_ffi() -> Int32 = "win32_test_gil_free_else
 extern "C" fn test_gil_foreign_callback_ffi() -> Int32 = "win32_test_gil_foreign_callback"
 
 ///|
+extern "C" fn test_gil_restore_race_ffi() -> Int32 = "win32_test_gil_restore_race"
+
+///|
+test "win32_gil_restore waits for exiting foreign callback when sources drop to 0" {
+  assert_false(gil_held())
+  assert_eq(test_gil_restore_race_ffi(), 1)
+  assert_eq(gil_sources(), 0L)
+  assert_false(gil_held())
+  assert_eq(test_gil_free_elsewhere_ffi(), 1)
+}
+
+///|
 test "with_threads adopts on entry, releases on exit, nests" {
   assert_false(gil_held())
   assert_eq(test_gil_free_elsewhere_ffi(), 1)

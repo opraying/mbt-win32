@@ -207,6 +207,7 @@ pub fn IAnalyticsInfoStatics2::release(self : IAnalyticsInfoStatics2) -> Unit {
 ///|
 /// `IAnalyticsInfoStatics2::GetSystemPropertiesAsync` (vtable slot 6).
 pub fn IAnalyticsInfoStatics2::get_system_properties_async(self : IAnalyticsInfoStatics2, attribute_names : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(attribute_names)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, attribute_names.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

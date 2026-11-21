@@ -189,7 +189,9 @@ int32_t win32_winrt_handler_wait(uint64_t raw, uint32_t timeout_ms) {
 #ifdef _WIN32
   int32_t tok = win32_gil_release();
   DWORD r = WaitForSingleObject(h->event, (DWORD)timeout_ms);
+  DWORD err = GetLastError();
   win32_gil_restore(tok);
+  SetLastError(err);
   if (r == WAIT_TIMEOUT) {
     return -1;
   }

@@ -3,6 +3,7 @@
 
 #cfg(platform="windows")
 pub fn add_counter_w(h_query : UInt64, sz_full_counter_path : Bytes, dw_user_data : UInt64, ph_counter : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(sz_full_counter_path)
   let st = pdh_add_counter_w(h_query, @Win32Runtime.wide_cstr_ptr(sz_full_counter_path), dw_user_data, ph_counter)
   if st == 0U {
     Ok(())
@@ -54,6 +55,7 @@ pub fn collect_query_data(h_query : UInt64) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn connect_machine_w(sz_machine_name : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(sz_machine_name)
   let st = pdh_connect_machine_w(@Win32Runtime.wide_cstr_ptr(sz_machine_name))
   if st == 0U {
     Ok(())
@@ -114,6 +116,8 @@ pub fn is_real_time_query(h_query : UInt64) -> Bool {
 
 #cfg(platform="windows")
 pub fn lookup_perf_index_by_name_w(sz_machine_name : Bytes, sz_name_buffer : Bytes, pdw_index : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(sz_machine_name)
+  defer @Win32Runtime.keep_alive(sz_name_buffer)
   let st = pdh_lookup_perf_index_by_name_w(@Win32Runtime.wide_cstr_ptr(sz_machine_name), @Win32Runtime.wide_cstr_ptr(sz_name_buffer), pdw_index)
   if st == 0U {
     Ok(())
@@ -132,6 +136,7 @@ pub fn lookup_perf_index_by_name_w(sz_machine_name : Bytes, sz_name_buffer : Byt
 
 #cfg(platform="windows")
 pub fn open_query_w(sz_data_source : Bytes, dw_user_data : UInt64, ph_query : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(sz_data_source)
   let st = pdh_open_query_w(@Win32Runtime.wide_cstr_ptr(sz_data_source), dw_user_data, ph_query)
   if st == 0U {
     Ok(())
@@ -166,6 +171,7 @@ pub fn remove_counter(h_counter : UInt64) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn validate_path_w(sz_full_path_buffer : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(sz_full_path_buffer)
   let st = pdh_validate_path_w(@Win32Runtime.wide_cstr_ptr(sz_full_path_buffer))
   if st == 0U {
     Ok(())

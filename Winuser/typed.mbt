@@ -7,6 +7,8 @@ pub fn message_a(
   caption_z : Bytes,
   u_type : UInt32,
 ) -> Int32 {
+  defer @Win32Runtime.keep_alive(text_z)
+  defer @Win32Runtime.keep_alive(caption_z)
   message_box_a(
     hwnd,
     @Win32Runtime.cstr_ptr(text_z),

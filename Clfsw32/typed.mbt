@@ -22,6 +22,7 @@ pub fn create(
   f_create_disposition : UInt,
   f_flags_and_attributes : UInt,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(log_file_name_w_z)
   @Win32Runtime.result_from_handle(
     create_log_file(
       @Win32Runtime.wide_cstr_ptr(log_file_name_w_z),
@@ -67,6 +68,7 @@ pub fn delete_by_handle(h_log : UInt64) -> Result[Unit, @Win32Runtime.Win32Error
 pub fn delete_file(
   log_file_name_w_z : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(log_file_name_w_z)
   @Win32Runtime.result_from_bool(
     delete_log_file(
       @Win32Runtime.wide_cstr_ptr(log_file_name_w_z),

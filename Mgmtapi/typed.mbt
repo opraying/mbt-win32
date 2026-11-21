@@ -43,6 +43,8 @@ pub fn try_snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Result[Unit, @Wi
 
 #cfg(platform="windows")
 pub fn try_snmp_mgr_open(lp_agent_address : Bytes, lp_agent_community : Bytes, n_time_out : Int32, n_retries : Int32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_agent_address)
+  defer @Win32Runtime.keep_alive(lp_agent_community)
   @Win32Runtime.result_from_handle(snmp_mgr_open(@Win32Runtime.cstr_ptr(lp_agent_address), @Win32Runtime.cstr_ptr(lp_agent_community), n_time_out, n_retries))
 }
 
@@ -57,6 +59,7 @@ pub fn try_snmp_mgr_open(lp_agent_address : Bytes, lp_agent_community : Bytes, n
 
 #cfg(platform="windows")
 pub fn try_snmp_mgr_str_to_oid(string_z : Bytes, oid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(string_z)
   @Win32Runtime.result_from_bool(snmp_mgr_str_to_oid(@Win32Runtime.cstr_ptr(string_z), oid))
 }
 

@@ -73,6 +73,7 @@ pub fn try_is_enclave_type_supported(fl_enclave_type : UInt32) -> Bool {
 
 #cfg(platform="windows")
 pub fn try_load_enclave_image_a(lp_enclave_address : UInt64, lp_image_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_image_name)
   @Win32Runtime.result_from_bool(load_enclave_image_a(lp_enclave_address, @Win32Runtime.cstr_ptr(lp_image_name)))
 }
 
@@ -85,6 +86,7 @@ pub fn try_load_enclave_image_a(lp_enclave_address : UInt64, lp_image_name : Byt
 
 #cfg(platform="windows")
 pub fn try_load_enclave_image_w(lp_enclave_address : UInt64, lp_image_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_image_name)
   @Win32Runtime.result_from_bool(load_enclave_image_w(lp_enclave_address, @Win32Runtime.wide_cstr_ptr(lp_image_name)))
 }
 

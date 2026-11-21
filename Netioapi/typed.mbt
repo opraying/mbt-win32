@@ -88,6 +88,7 @@ pub fn try_convert_interface_luid_to_index(interface_luid : Bytes, interface_ind
 
 #cfg(platform="windows")
 pub fn try_convert_interface_luid_to_name_w(interface_luid : Bytes, interface_name : Bytes, length : UInt64) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(interface_name)
   let st = convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.bytes_ptr(interface_name), length)
   if st == 0U {
     Ok(())
@@ -106,6 +107,7 @@ pub fn try_convert_interface_luid_to_name_w(interface_luid : Bytes, interface_na
 
 #cfg(platform="windows")
 pub fn try_convert_interface_name_to_luid_w(interface_name : Bytes, interface_luid : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(interface_name)
   let st = convert_interface_name_to_luid_w(@Win32Runtime.wide_cstr_ptr(interface_name), interface_luid)
   if st == 0U {
     Ok(())
@@ -264,6 +266,7 @@ pub fn try_if_indextoname(interface_index : UInt32, interface_name : UInt64) -> 
 
 #cfg(platform="windows")
 pub fn try_if_nametoindex(interface_name : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(interface_name)
   if_nametoindex(@Win32Runtime.cstr_ptr(interface_name))
 }
 

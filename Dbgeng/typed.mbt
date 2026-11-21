@@ -8,6 +8,7 @@ pub fn try_connect(
   interface_id : Bytes,
   interface_ : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(remote_options_z)
   @Win32Runtime.result_from_hresult(
     debug_connect(
       @Win32Runtime.cstr_ptr(remote_options_z),
@@ -35,6 +36,7 @@ pub fn try_connect_wide(
   interface_id : Bytes,
   interface_ : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(remote_options_w_z)
   @Win32Runtime.result_from_hresult(
     debug_connect_wide(
       @Win32Runtime.wide_cstr_ptr(remote_options_w_z),

@@ -131,6 +131,10 @@ extern "C" fn win32_live_com_ptrs_ffi() -> Int64 = "win32_live_com_ptrs"
 
 ///|
 #borrow(p)
+extern "C" fn win32_keep_alive_com_ffi(p : ComPtr) -> Unit = "win32_keep_alive_com"
+
+///|
+#borrow(p)
 extern "C" fn win32_com_call_0_ffi(p : ComPtr, slot : Int) -> Int32 = "win32_com_call_0"
 
 ///|
@@ -695,6 +699,13 @@ pub fn ComPtr::callf12_f64(
 /// Number of currently live (non-null, unreleased) `ComPtr` wrappers.
 pub fn live_com_ptrs() -> Int64 {
   win32_live_com_ptrs_ffi()
+}
+
+///|
+/// Prevent Perceus from dropping `p` (running `IUnknown::Release`) before this
+/// point. Use after calling a COM/WinRT method that consumed `p.raw()`.
+pub fn keep_alive_com(p : ComPtr) -> Unit {
+  win32_keep_alive_com_ffi(p)
 }
 
 ///|

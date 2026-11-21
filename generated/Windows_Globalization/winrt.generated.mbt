@@ -856,6 +856,7 @@ pub fn ICalendar::nanosecond_as_padded_string(self : ICalendar, min_digits : Int
 ///|
 /// `ICalendar::Compare` (vtable slot 93).
 pub fn ICalendar::compare(self : ICalendar, other : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(other.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(93, other.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -874,6 +875,7 @@ pub fn ICalendar::compare_date_time(self : ICalendar, other : Int64) -> Int rais
 ///|
 /// `ICalendar::CopyTo` (vtable slot 95).
 pub fn ICalendar::copy_to(self : ICalendar, other : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(other.ptr)
   let w_hr = self.ptr.call1(95, other.ptr.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -1071,6 +1073,7 @@ pub fn ICalendarFactory::release(self : ICalendarFactory) -> Unit {
 ///|
 /// `ICalendarFactory::CreateCalendarDefaultCalendarAndClock` (vtable slot 6).
 pub fn ICalendarFactory::create_calendar_default_calendar_and_clock(self : ICalendarFactory, languages : @Win32Runtime.ComPtr) -> ICalendar raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(languages)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, languages.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1080,6 +1083,7 @@ pub fn ICalendarFactory::create_calendar_default_calendar_and_clock(self : ICale
 ///|
 /// `ICalendarFactory::CreateCalendar` (vtable slot 7).
 pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @Win32Runtime.ComPtr, calendar : String, clock : String) -> ICalendar raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(languages)
   let w_h1 = @Win32Runtime.HString::from_string(calendar)
   defer w_h1.delete()
   let w_h2 = @Win32Runtime.HString::from_string(clock)
@@ -1247,6 +1251,7 @@ pub fn ICalendarFactory2::release(self : ICalendarFactory2) -> Unit {
 ///|
 /// `ICalendarFactory2::CreateCalendarWithTimeZone` (vtable slot 6).
 pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory2, languages : @Win32Runtime.ComPtr, calendar : String, clock : String, time_zone_id : String) -> ICalendar raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(languages)
   let w_h1 = @Win32Runtime.HString::from_string(calendar)
   defer w_h1.delete()
   let w_h2 = @Win32Runtime.HString::from_string(clock)
@@ -1355,6 +1360,7 @@ pub fn ILanguageStatics3::release(self : ILanguageStatics3) -> Unit {
 ///|
 /// `ILanguageStatics3::GetMuiCompatibleLanguageListFromLanguageTags` (vtable slot 6).
 pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags(self : ILanguageStatics3, language_tags : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(language_tags)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, language_tags.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1503,6 +1509,7 @@ pub fn IApplicationLanguagesStatics2::release(self : IApplicationLanguagesStatic
 ///|
 /// `IApplicationLanguagesStatics2::GetLanguagesForUser` (vtable slot 6).
 pub fn IApplicationLanguagesStatics2::get_languages_for_user(self : IApplicationLanguagesStatics2, user : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(user)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, user.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

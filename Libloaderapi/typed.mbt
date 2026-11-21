@@ -3,6 +3,7 @@
 
 #cfg(platform="windows")
 pub fn get_module(ansi_name_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(ansi_name_z)
   let h = get_module_handle_a(@Win32Runtime.cstr_ptr(ansi_name_z))
   @Win32Runtime.result_from_handle(h)
 }
@@ -15,6 +16,7 @@ pub fn get_module(ansi_name_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Erro
 
 #cfg(platform="windows")
 pub fn get_proc(hmodule : UInt64, ansi_name_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(ansi_name_z)
   let p = get_proc_address(hmodule, @Win32Runtime.cstr_ptr(ansi_name_z))
   @Win32Runtime.result_from_handle(p)
 }
@@ -28,6 +30,7 @@ pub fn get_proc(hmodule : UInt64, ansi_name_z : Bytes) -> Result[UInt64, @Win32R
 
 #cfg(platform="windows")
 pub fn try_add_dll_directory(new_directory_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(new_directory_w_z)
   @Win32Runtime.result_from_handle(add_dll_directory(@Win32Runtime.wide_cstr_ptr(new_directory_w_z)))
 }
 
@@ -76,6 +79,7 @@ pub fn try_get_module_handle_ex_w(dw_flags : UInt32, lp_module_name : UInt64, ph
 
 #cfg(platform="windows")
 pub fn try_load_library_ex_a(lp_lib_file_name_z : Bytes, h_file : UInt64, dw_flags : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_lib_file_name_z)
   @Win32Runtime.result_from_handle(load_library_ex_a(@Win32Runtime.cstr_ptr(lp_lib_file_name_z), h_file, dw_flags))
 }
 
@@ -89,6 +93,7 @@ pub fn try_load_library_ex_a(lp_lib_file_name_z : Bytes, h_file : UInt64, dw_fla
 
 #cfg(platform="windows")
 pub fn try_load_library_ex_w(lp_lib_file_name_z : Bytes, h_file : UInt64, dw_flags : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_lib_file_name_z)
   @Win32Runtime.result_from_handle(load_library_ex_w(@Win32Runtime.wide_cstr_ptr(lp_lib_file_name_z), h_file, dw_flags))
 }
 

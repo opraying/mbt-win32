@@ -312,6 +312,7 @@ pub fn IJsonObject::get_named_value(self : IJsonObject, name : String) -> IJsonV
 pub fn IJsonObject::set_named_value(self : IJsonObject, name : String, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(value.ptr)
   let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), value.ptr.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -723,6 +724,7 @@ pub fn IVector_IJsonValue::get_view_result_iid() -> @Win32Runtime.Guid {
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
 pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValue) -> (UInt, Bool) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, value.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
@@ -733,6 +735,7 @@ pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValu
 ///|
 /// `IVector`1::SetAt` (vtable slot 10).
 pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value.ptr)
   let w_hr = self.ptr.call2(10, index.to_uint64(), value.ptr.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -740,6 +743,7 @@ pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value
 ///|
 /// `IVector`1::InsertAt` (vtable slot 11).
 pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value.ptr)
   let w_hr = self.ptr.call2(11, index.to_uint64(), value.ptr.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -754,6 +758,7 @@ pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) ->
 ///|
 /// `IVector`1::Append` (vtable slot 13).
 pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value.ptr)
   let w_hr = self.ptr.call1(13, value.ptr.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -789,7 +794,7 @@ pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UIn
 ///|
 /// `IVector`1::ReplaceAll` (vtable slot 17).
 pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : Array[IJsonValue]) -> Unit raise @Win32Runtime.Win32Failure {
-  defer ignore(items)
+  defer items.each(w_e => @Win32Runtime.keep_alive_com(w_e.ptr))
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
   for w_i, w_e in items {
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.ptr.raw())

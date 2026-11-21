@@ -117,6 +117,7 @@ pub fn try_open_package_info_by_full_name(
   package_full_name_w_z : Bytes,
   package_info_reference : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(package_full_name_w_z)
   result_from_win32_error(
     open_package_info_by_full_name(
       @Win32Runtime.wide_cstr_ptr(package_full_name_w_z),
@@ -142,6 +143,7 @@ pub fn try_get_package_path_by_full_name(
   path_length : Bytes,
   path : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(package_full_name_w_z)
   result_from_win32_error(
     get_package_path_by_full_name(
       @Win32Runtime.wide_cstr_ptr(package_full_name_w_z),
@@ -169,6 +171,7 @@ pub fn try_package_family_name_from_full_name(
   package_family_name_length : Bytes,
   package_family_name : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(package_full_name_w_z)
   result_from_win32_error(
     package_family_name_from_full_name(
       @Win32Runtime.wide_cstr_ptr(package_full_name_w_z),
@@ -195,6 +198,7 @@ pub fn try_check_is_msix_package(
   package_full_name_w_z : Bytes,
   is_msix_package : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(package_full_name_w_z)
   @Win32Runtime.result_from_hresult(
     check_is_msix_package(
       @Win32Runtime.wide_cstr_ptr(package_full_name_w_z),

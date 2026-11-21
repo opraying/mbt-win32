@@ -38,6 +38,8 @@ pub fn try_delete_service(h_service : UInt64) -> Result[Unit, @Win32Runtime.Win3
 
 #cfg(platform="windows")
 pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : Bytes, lp_display_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_display_name)
+  defer @Win32Runtime.keep_alive(lp_service_name)
   @Win32Runtime.result_from_bool(get_service_display_name_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(lp_service_name), @Win32Runtime.bytes_ptr(lp_display_name), lpcch_buffer))
 }
 
@@ -52,6 +54,8 @@ pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : B
 
 #cfg(platform="windows")
 pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes, lp_service_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_service_name)
+  defer @Win32Runtime.keep_alive(lp_display_name)
   @Win32Runtime.result_from_bool(get_service_key_name_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(lp_display_name), @Win32Runtime.bytes_ptr(lp_service_name), lpcch_buffer))
 }
 
@@ -66,6 +70,8 @@ pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes
 
 #cfg(platform="windows")
 pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_machine_name)
+  defer @Win32Runtime.keep_alive(lp_database_name)
   @Win32Runtime.result_from_handle(open_sc_manager_w(@Win32Runtime.wide_cstr_ptr(lp_machine_name), @Win32Runtime.wide_cstr_ptr(lp_database_name), dw_desired_access))
 }
 
@@ -79,6 +85,7 @@ pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, 
 
 #cfg(platform="windows")
 pub fn try_open_service_w(h_sc_manager : UInt64, lp_service_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_service_name)
   @Win32Runtime.result_from_handle(open_service_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(lp_service_name), dw_desired_access))
 }
 

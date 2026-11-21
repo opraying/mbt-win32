@@ -172,6 +172,7 @@ pub fn try_locate_dev_node_w(
   device_id_w_z : Bytes,
   ul_flags : UInt,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(device_id_w_z)
   result_from_configret(
     cm__locate__dev_node_w(
       pdn_dev_inst,

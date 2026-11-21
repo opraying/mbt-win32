@@ -48,6 +48,7 @@ pub fn try_di_install_driver_w(
   flags : UInt,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(inf_path_w_z)
   @Win32Runtime.result_from_bool(
     di_install_driver_w(
       hwnd_parent,
@@ -184,6 +185,7 @@ pub fn try_di_uninstall_driver_w(
   flags : UInt,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(inf_path_w_z)
   @Win32Runtime.result_from_bool(
     di_uninstall_driver_w(
       hwnd_parent,
@@ -216,6 +218,8 @@ pub fn try_update_driver_for_plug_and_play_devices_w(
   install_flags : UInt,
   b_reboot_required : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(hardware_id_w_z)
+  defer @Win32Runtime.keep_alive(full_inf_path_w_z)
   @Win32Runtime.result_from_bool(
     update_driver_for_plug_and_play_devices_w(
       hwnd_parent,

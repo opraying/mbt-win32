@@ -102,6 +102,8 @@ pub fn get_thread_log_token() -> UInt64 {
 
 #cfg(platform="windows")
 pub fn open_inf_file_w(file_name : Bytes, inf_class : Bytes, inf_style : UInt, error_line : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(file_name)
+  defer @Win32Runtime.keep_alive(inf_class)
   @Win32Runtime.result_from_handle(setup_open_inf_file_w(@Win32Runtime.wide_cstr_ptr(file_name), @Win32Runtime.wide_cstr_ptr(inf_class), inf_style, error_line))
 }
 

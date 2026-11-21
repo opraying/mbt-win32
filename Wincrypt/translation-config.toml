@@ -43,6 +43,7 @@ PKCS_7_ASN_ENCODING = true
 # list in hidden memory next to the struct), never as a Bytes copy.
 [raw_ptr_types]
 CERT_CONTEXT = true
+CERT_CHAIN_CONTEXT = true
 
 # CERT_INFO (CERT_CONTEXT.pCertInfo), CRL_INFO, CTL_INFO: SIZEOF_/OFF_ for
 # structs reachable one pointer/field away from the signature structs.

@@ -40,7 +40,14 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `CoTaskMemFree` (receive-array buffers; ole32.lib via link.json).
+#cfg(platform="windows")
 extern "C" fn winrt_co_task_mem_free(p : UInt64) -> Unit = "CoTaskMemFree"
+
+///|
+#cfg(not(platform="windows"))
+fn winrt_co_task_mem_free(p : UInt64) -> Unit {
+  ignore(p)
+}
 
 ///|
 /// Take a UInt8 receive-array as `Bytes` (buffer `CoTaskMemFree`d).
@@ -173,6 +180,8 @@ pub fn ICryptographicBufferStatics::release(self : ICryptographicBufferStatics) 
 ///|
 /// `ICryptographicBufferStatics::Compare` (vtable slot 6).
 pub fn ICryptographicBufferStatics::compare(self : ICryptographicBufferStatics, object1 : IBuffer, object2 : IBuffer) -> Bool raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(object1.ptr)
+  defer @Win32Runtime.keep_alive_com(object2.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(6, object1.ptr.raw(), object2.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -210,6 +219,7 @@ pub fn ICryptographicBufferStatics::create_from_byte_array(self : ICryptographic
 ///|
 /// `ICryptographicBufferStatics::CopyToByteArray` (vtable slot 10).
 pub fn ICryptographicBufferStatics::copy_to_byte_array(self : ICryptographicBufferStatics, buffer : IBuffer) -> Bytes raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(buffer.ptr)
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(10, buffer.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
@@ -231,6 +241,7 @@ pub fn ICryptographicBufferStatics::decode_from_hex_string(self : ICryptographic
 ///|
 /// `ICryptographicBufferStatics::EncodeToHexString` (vtable slot 12).
 pub fn ICryptographicBufferStatics::encode_to_hex_string(self : ICryptographicBufferStatics, buffer : IBuffer) -> String raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(buffer.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(12, buffer.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -251,6 +262,7 @@ pub fn ICryptographicBufferStatics::decode_from_base64_string(self : ICryptograp
 ///|
 /// `ICryptographicBufferStatics::EncodeToBase64String` (vtable slot 14).
 pub fn ICryptographicBufferStatics::encode_to_base64_string(self : ICryptographicBufferStatics, buffer : IBuffer) -> String raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(buffer.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(14, buffer.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -271,6 +283,7 @@ pub fn ICryptographicBufferStatics::convert_string_to_binary(self : ICryptograph
 ///|
 /// `ICryptographicBufferStatics::ConvertBinaryToString` (vtable slot 16).
 pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptographicBufferStatics, encoding : Int, buffer : IBuffer) -> String raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(buffer.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(16, encoding.reinterpret_as_uint().to_uint64(), buffer.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

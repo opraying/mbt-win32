@@ -56,6 +56,7 @@ pub fn try_n_crypt_free_object(h_object : UInt64) -> Result[Unit, Int32] {
 
 #cfg(platform="windows")
 pub fn try_n_crypt_get_property(h_object : UInt64, psz_property : Bytes, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(psz_property)
   let st = n_crypt_get_property(h_object, @Win32Runtime.wide_cstr_ptr(psz_property), pb_output, cb_output, pcb_result, dw_flags)
   if st == 0 {
     Ok(())
@@ -77,6 +78,7 @@ pub fn try_n_crypt_get_property(h_object : UInt64, psz_property : Bytes, pb_outp
 
 #cfg(platform="windows")
 pub fn is_alg_supported(h_provider : UInt64, psz_alg_id : Bytes, dw_flags : UInt32) -> Bool {
+  defer @Win32Runtime.keep_alive(psz_alg_id)
   n_crypt_is_alg_supported(h_provider, @Win32Runtime.wide_cstr_ptr(psz_alg_id), dw_flags) == 0
 }
 
@@ -101,6 +103,7 @@ pub fn is_key_handle(h_key : UInt64) -> Bool {
 
 #cfg(platform="windows")
 pub fn try_n_crypt_open_storage_provider(ph_provider : Bytes, psz_provider_name : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(psz_provider_name)
   let st = n_crypt_open_storage_provider(ph_provider, @Win32Runtime.wide_cstr_ptr(psz_provider_name), dw_flags)
   if st == 0 {
     Ok(())
@@ -119,6 +122,7 @@ pub fn try_n_crypt_open_storage_provider(ph_provider : Bytes, psz_provider_name 
 
 #cfg(platform="windows")
 pub fn try_n_crypt_set_property(h_object : UInt64, psz_property : Bytes, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(psz_property)
   let st = n_crypt_set_property(h_object, @Win32Runtime.wide_cstr_ptr(psz_property), pb_input, cb_input, dw_flags)
   if st == 0 {
     Ok(())

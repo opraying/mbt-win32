@@ -13,6 +13,7 @@ pub fn try_create_named_pipe_w(
   n_default_time_out : UInt32,
   lp_security_attributes : UInt64,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name_w_z)
   @Win32Runtime.result_from_handle(
     create_named_pipe_w(
       @Win32Runtime.wide_cstr_ptr(name_w_z),
@@ -115,6 +116,7 @@ pub fn get_info(
 
 #cfg(platform="windows")
 pub fn wait_w(name_w_z : Bytes, n_time_out : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name_w_z)
   @Win32Runtime.result_from_bool(wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(name_w_z), n_time_out))
 }
 

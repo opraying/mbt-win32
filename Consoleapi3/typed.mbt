@@ -24,6 +24,7 @@ pub fn alias_exes_length_w() -> UInt32 {
 
 #cfg(platform="windows")
 pub fn aliases_length_w(exe_name_w_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(exe_name_w_z)
   get_console_aliases_length_w(@Win32Runtime.wide_cstr_ptr(exe_name_w_z))
 }
 
@@ -39,6 +40,9 @@ pub fn try_add_alias_w(
   target_w_z : Bytes,
   exe_name_w_z : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(source_w_z)
+  defer @Win32Runtime.keep_alive(target_w_z)
+  defer @Win32Runtime.keep_alive(exe_name_w_z)
   @Win32Runtime.result_from_bool(
     add_console_alias_w(
       @Win32Runtime.wide_cstr_ptr(source_w_z),
@@ -62,6 +66,7 @@ pub fn try_add_alias_w(
 
 #cfg(platform="windows")
 pub fn expunge_command_history_w(exe_name_w_z : Bytes) -> Unit {
+  defer @Win32Runtime.keep_alive(exe_name_w_z)
   expunge_console_command_history_w(@Win32Runtime.wide_cstr_ptr(exe_name_w_z))
 }
 
@@ -76,6 +81,9 @@ pub fn alias_w(
   target_buffer : Bytes,
   exe_name_w_z : Bytes,
 ) -> UInt32 {
+  defer @Win32Runtime.keep_alive(target_buffer)
+  defer @Win32Runtime.keep_alive(source_w_z)
+  defer @Win32Runtime.keep_alive(exe_name_w_z)
   get_console_alias_w(
     @Win32Runtime.wide_cstr_ptr(source_w_z),
     @Win32Runtime.bytes_ptr(target_buffer),
@@ -284,6 +292,7 @@ pub fn try_set_number_of_commands_w(
   number : UInt32,
   exe_name_w_z : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(exe_name_w_z)
   @Win32Runtime.result_from_bool(
     set_console_number_of_commands_w(number, @Win32Runtime.wide_cstr_ptr(exe_name_w_z)),
   )

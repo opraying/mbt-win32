@@ -40,6 +40,7 @@ pub fn try_register_sync_root(
   policies : Bytes,
   register_flags : Int32,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
     cf_register_sync_root(
       @Win32Runtime.wide_cstr_ptr(sync_root_path_w_z),
@@ -66,6 +67,7 @@ pub fn try_register_sync_root(
 
 #cfg(platform="windows")
 pub fn try_unregister_sync_root(sync_root_path_w_z : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
     cf_unregister_sync_root(@Win32Runtime.wide_cstr_ptr(sync_root_path_w_z)),
   )
@@ -85,6 +87,7 @@ pub fn try_connect_sync_root(
   connect_flags : Int32,
   connection_key : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
     cf_connect_sync_root(
       @Win32Runtime.wide_cstr_ptr(sync_root_path_w_z),
@@ -129,6 +132,7 @@ pub fn try_open_file_with_oplock(
   flags : Int32,
   protected_handle : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(file_path_w_z)
   @Win32Runtime.result_from_hresult(
     cf_open_file_with_oplock(
       @Win32Runtime.wide_cstr_ptr(file_path_w_z),

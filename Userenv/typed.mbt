@@ -16,6 +16,9 @@ pub fn try_create_environment_block(lp_environment : Bytes, h_token : UInt64, b_
 
 #cfg(platform="windows")
 pub fn try_delete_profile_w(lp_sid_string : Bytes, lp_profile_path : Bytes, lp_computer_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_sid_string)
+  defer @Win32Runtime.keep_alive(lp_profile_path)
+  defer @Win32Runtime.keep_alive(lp_computer_name)
   @Win32Runtime.result_from_bool(delete_profile_w(@Win32Runtime.wide_cstr_ptr(lp_sid_string), @Win32Runtime.wide_cstr_ptr(lp_profile_path), @Win32Runtime.wide_cstr_ptr(lp_computer_name)))
 }
 
@@ -51,6 +54,7 @@ pub fn try_enter_critical_policy_section(b_machine : Int32) -> Result[UInt64, @W
 
 #cfg(platform="windows")
 pub fn try_generate_gp_notification(b_machine : Int32, lpwsz_mgmt_product : Bytes, dw_mgmt_product_options : UInt32) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lpwsz_mgmt_product)
   generate_gp_notification(b_machine, @Win32Runtime.wide_cstr_ptr(lpwsz_mgmt_product), dw_mgmt_product_options)
 }
 

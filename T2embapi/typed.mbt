@@ -43,6 +43,7 @@ pub fn try_tt_delete_embedded_font(h_font_reference : UInt64, ul_flags : UInt32,
 
 #cfg(platform="windows")
 pub fn try_tt_enable_embedding_for_facename(lpsz_facename : Bytes, b_enable : Int32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lpsz_facename)
   let st = tt_enable_embedding_for_facename(@Win32Runtime.wide_cstr_ptr(lpsz_facename), b_enable)
   if st == 0 {
     Ok(())
@@ -77,6 +78,8 @@ pub fn try_tt_get_embedding_type(h_dc : UInt64, pul_embed_type : Bytes) -> Resul
 
 #cfg(platform="windows")
 pub fn try_tt_get_new_font_name(ph_font_reference : Bytes, wz_win_family_name : Bytes, cch_max_win_name : Int32, sz_mac_family_name : Bytes, cch_max_mac_name : Int32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(wz_win_family_name)
+  defer @Win32Runtime.keep_alive(sz_mac_family_name)
   let st = tt_get_new_font_name(ph_font_reference, @Win32Runtime.wide_cstr_ptr(wz_win_family_name), cch_max_win_name, @Win32Runtime.wide_cstr_ptr(sz_mac_family_name), cch_max_mac_name)
   if st == 0 {
     Ok(())
@@ -114,6 +117,7 @@ pub fn try_tt_is_embedding_enabled(h_dc : UInt64, pb_enabled : Bytes) -> Result[
 
 #cfg(platform="windows")
 pub fn try_tt_is_embedding_enabled_for_facename(lpsz_facename : Bytes, pb_enabled : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lpsz_facename)
   let st = tt_is_embedding_enabled_for_facename(@Win32Runtime.wide_cstr_ptr(lpsz_facename), pb_enabled)
   if st == 0 {
     Ok(())

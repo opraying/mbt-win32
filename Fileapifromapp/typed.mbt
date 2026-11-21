@@ -4,6 +4,8 @@
 
 #cfg(platform="windows")
 pub fn try_copy_file_from_app_w(lp_existing_file_name : Bytes, lp_new_file_name : Bytes, b_fail_if_exists : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_existing_file_name)
+  defer @Win32Runtime.keep_alive(lp_new_file_name)
   @Win32Runtime.result_from_bool(copy_file_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_existing_file_name), @Win32Runtime.wide_cstr_ptr(lp_new_file_name), b_fail_if_exists))
 }
 
@@ -17,6 +19,7 @@ pub fn try_copy_file_from_app_w(lp_existing_file_name : Bytes, lp_new_file_name 
 
 #cfg(platform="windows")
 pub fn try_create_directory_from_app_w(lp_path_name : Bytes, lp_security_attributes : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_path_name)
   @Win32Runtime.result_from_bool(create_directory_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_path_name), lp_security_attributes))
 }
 
@@ -29,6 +32,7 @@ pub fn try_create_directory_from_app_w(lp_path_name : Bytes, lp_security_attribu
 
 #cfg(platform="windows")
 pub fn try_create_file_from_app_w(lp_file_name : Bytes, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_handle(create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_file_name), dw_desired_access, dw_share_mode, lp_security_attributes, dw_creation_disposition, dw_flags_and_attributes, h_template_file))
 }
 
@@ -46,6 +50,7 @@ pub fn try_create_file_from_app_w(lp_file_name : Bytes, dw_desired_access : UInt
 
 #cfg(platform="windows")
 pub fn try_delete_file_from_app_w(lp_file_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_bool(delete_file_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_file_name)))
 }
 
@@ -57,6 +62,7 @@ pub fn try_delete_file_from_app_w(lp_file_name : Bytes) -> Result[Unit, @Win32Ru
 
 #cfg(platform="windows")
 pub fn try_get_file_attributes_ex_from_app_w(lp_file_name : Bytes, f_info_level_id : Int32, lp_file_information : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_bool(get_file_attributes_ex_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_file_name), f_info_level_id, lp_file_information))
 }
 
@@ -70,6 +76,8 @@ pub fn try_get_file_attributes_ex_from_app_w(lp_file_name : Bytes, f_info_level_
 
 #cfg(platform="windows")
 pub fn try_move_file_from_app_w(lp_existing_file_name : Bytes, lp_new_file_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_existing_file_name)
+  defer @Win32Runtime.keep_alive(lp_new_file_name)
   @Win32Runtime.result_from_bool(move_file_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_existing_file_name), @Win32Runtime.wide_cstr_ptr(lp_new_file_name)))
 }
 
@@ -82,6 +90,7 @@ pub fn try_move_file_from_app_w(lp_existing_file_name : Bytes, lp_new_file_name 
 
 #cfg(platform="windows")
 pub fn try_remove_directory_from_app_w(lp_path_name : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_path_name)
   @Win32Runtime.result_from_bool(remove_directory_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_path_name)))
 }
 
@@ -93,6 +102,7 @@ pub fn try_remove_directory_from_app_w(lp_path_name : Bytes) -> Result[Unit, @Wi
 
 #cfg(platform="windows")
 pub fn try_set_file_attributes_from_app_w(lp_file_name : Bytes, dw_file_attributes : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_bool(set_file_attributes_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_file_name), dw_file_attributes))
 }
 
@@ -105,6 +115,7 @@ pub fn try_set_file_attributes_from_app_w(lp_file_name : Bytes, dw_file_attribut
 
 #cfg(platform="windows")
 pub fn try_create_file2_from_app_w(lp_file_name : Bytes, dw_desired_access : UInt32, dw_share_mode : UInt32, dw_creation_disposition : UInt32, p_create_ex_params : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_file_name)
   @Win32Runtime.result_from_handle(create_file2_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_file_name), dw_desired_access, dw_share_mode, dw_creation_disposition, p_create_ex_params))
 }
 
@@ -120,6 +131,8 @@ pub fn try_create_file2_from_app_w(lp_file_name : Bytes, dw_desired_access : UIn
 
 #cfg(platform="windows")
 pub fn try_replace_file_from_app_w(lp_replaced_file_name : Bytes, lp_replacement_file_name : Bytes, lp_backup_file_name : UInt64, dw_replace_flags : UInt32, lp_exclude : UInt64, lp_reserved : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_replaced_file_name)
+  defer @Win32Runtime.keep_alive(lp_replacement_file_name)
   @Win32Runtime.result_from_bool(replace_file_from_app_w(@Win32Runtime.wide_cstr_ptr(lp_replaced_file_name), @Win32Runtime.wide_cstr_ptr(lp_replacement_file_name), lp_backup_file_name, dw_replace_flags, lp_exclude, lp_reserved))
 }
 

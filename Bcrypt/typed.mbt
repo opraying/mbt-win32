@@ -7,6 +7,7 @@ pub fn open_algorithm(
   alg_id_w_z : Bytes,
   flags : UInt,
 ) -> Result[UInt64, UInt32] {
+  defer @Win32Runtime.keep_alive(alg_id_w_z)
   let ph = Bytes::make(8, 0)
   let st = b_crypt_open_algorithm_provider(
     ph,
@@ -519,6 +520,7 @@ fn aes_cbc_run(
       out_len : Int32,
       pcb : Bytes,
     ) {
+      defer @Win32Runtime.keep_alive(iv_buf)
       if encrypt {
         b_crypt_encrypt(
           h_key,

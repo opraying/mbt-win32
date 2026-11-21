@@ -17,6 +17,7 @@ pub fn try_get_join_information(
   name_buffer : Bytes,
   buffer_type : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(server_w_z)
   status_ok(
     net_get_join_information(
       @Win32Runtime.wide_cstr_ptr(server_w_z),
@@ -45,6 +46,9 @@ pub fn try_unjoin_domain(
   password_w_z : Bytes,
   options : UInt32,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(server_w_z)
+  defer @Win32Runtime.keep_alive(account_w_z)
+  defer @Win32Runtime.keep_alive(password_w_z)
   status_ok(
     net_unjoin_domain(
       @Win32Runtime.wide_cstr_ptr(server_w_z),

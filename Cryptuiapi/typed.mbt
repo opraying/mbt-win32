@@ -45,6 +45,8 @@ pub fn dlg_select_certificate_from_store(
   dw_dont_use_column : UInt32,
   dw_flags : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(title_w_z)
+  defer @Win32Runtime.keep_alive(display_string_w_z)
   let p = crypt_ui_dlg_select_certificate_from_store(
     h_cert_store,
     hwnd,
@@ -107,6 +109,7 @@ pub fn dlg_view_context(
   title_w_z : Bytes,
   dw_flags : UInt32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(title_w_z)
   @Win32Runtime.result_from_bool(
     crypt_ui_dlg_view_context(
       dw_context_type,
@@ -143,6 +146,7 @@ pub fn wiz_digital_sign(
   p_digital_sign_info : Bytes,
   pp_sign_context : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
     crypt_ui_wiz_digital_sign(
       dw_flags,
@@ -178,6 +182,7 @@ pub fn wiz_export(
   p_export_info : Bytes,
   pvoid : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
     crypt_ui_wiz_export(
       dw_flags,
@@ -228,6 +233,7 @@ pub fn wiz_import(
   p_import_src : UInt64,
   h_dest_cert_store : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
     crypt_ui_wiz_import(
       dw_flags,

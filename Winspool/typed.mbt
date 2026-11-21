@@ -47,6 +47,7 @@ pub fn try_end_page_printer(h_printer : UInt64) -> Result[Unit, @Win32Runtime.Wi
 
 #cfg(platform="windows")
 pub fn try_enum_printers_w(flags : UInt32, name : Bytes, level : UInt32, p_printer_enum : UInt64, cb_buf : UInt32, pcb_needed : Bytes, pc_returned : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name)
   @Win32Runtime.result_from_bool(enum_printers_w(flags, @Win32Runtime.wide_cstr_ptr(name), level, p_printer_enum, cb_buf, pcb_needed, pc_returned))
 }
 
@@ -64,6 +65,7 @@ pub fn try_enum_printers_w(flags : UInt32, name : Bytes, level : UInt32, p_print
 
 #cfg(platform="windows")
 pub fn try_get_default_printer_a(psz_buffer : Bytes, pcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(psz_buffer)
   @Win32Runtime.result_from_bool(get_default_printer_a(@Win32Runtime.bytes_ptr(psz_buffer), pcch_buffer))
 }
 
@@ -76,6 +78,7 @@ pub fn try_get_default_printer_a(psz_buffer : Bytes, pcch_buffer : Bytes) -> Res
 
 #cfg(platform="windows")
 pub fn try_get_default_printer_w(psz_buffer : Bytes, pcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(psz_buffer)
   @Win32Runtime.result_from_bool(get_default_printer_w(@Win32Runtime.bytes_ptr(psz_buffer), pcch_buffer))
 }
 
@@ -88,6 +91,7 @@ pub fn try_get_default_printer_w(psz_buffer : Bytes, pcch_buffer : Bytes) -> Res
 
 #cfg(platform="windows")
 pub fn try_open_printer_a(p_printer_name : Bytes, ph_printer : Bytes, p_default : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(p_printer_name)
   @Win32Runtime.result_from_bool(open_printer_a(@Win32Runtime.cstr_ptr(p_printer_name), ph_printer, p_default))
 }
 
@@ -101,6 +105,7 @@ pub fn try_open_printer_a(p_printer_name : Bytes, ph_printer : Bytes, p_default 
 
 #cfg(platform="windows")
 pub fn try_open_printer_w(p_printer_name : Bytes, ph_printer : Bytes, p_default : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(p_printer_name)
   @Win32Runtime.result_from_bool(open_printer_w(@Win32Runtime.wide_cstr_ptr(p_printer_name), ph_printer, p_default))
 }
 

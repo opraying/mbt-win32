@@ -28,6 +28,7 @@ pub fn open_key_a(
   sub_key_z : Bytes,
   sam_desired : UInt,
 ) -> Result[UInt64, UInt32] {
+  defer @Win32Runtime.keep_alive(sub_key_z)
   let out = Bytes::make(8, 0)
   let st = reg_open_key_ex_a(
     h_key,

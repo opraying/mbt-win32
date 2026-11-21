@@ -10,6 +10,9 @@ pub fn deregister_dns_host_records_w(
   dsa_guid : UInt64,
   dns_host_name_w_z : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(server_name_w_z)
+  defer @Win32Runtime.keep_alive(dns_domain_name_w_z)
+  defer @Win32Runtime.keep_alive(dns_host_name_w_z)
   let st = ds_deregister_dns_host_records_w(
     @Win32Runtime.wide_cstr_ptr(server_name_w_z),
     @Win32Runtime.wide_cstr_ptr(dns_domain_name_w_z),
@@ -47,6 +50,7 @@ pub fn enumerate_domain_trusts_w(
   domains : Bytes,
   domain_count : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(server_name_w_z)
   let st = ds_enumerate_domain_trusts_w(
     @Win32Runtime.wide_cstr_ptr(server_name_w_z),
     flags,
@@ -93,6 +97,9 @@ pub fn get_dc_name_w(
   flags : UInt32,
   domain_controller_info : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(computer_name_w_z)
+  defer @Win32Runtime.keep_alive(domain_name_w_z)
+  defer @Win32Runtime.keep_alive(site_name_w_z)
   let st = ds_get_dc_name_w(
     @Win32Runtime.wide_cstr_ptr(computer_name_w_z),
     @Win32Runtime.wide_cstr_ptr(domain_name_w_z),
@@ -170,6 +177,9 @@ pub fn get_dc_open_w(
   dc_flags : UInt32,
   ret_get_dc_context : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(dns_name_w_z)
+  defer @Win32Runtime.keep_alive(site_name_w_z)
+  defer @Win32Runtime.keep_alive(dns_forest_name_w_z)
   let st = ds_get_dc_open_w(
     @Win32Runtime.wide_cstr_ptr(dns_name_w_z),
     option_flags,
@@ -212,6 +222,7 @@ pub fn get_dc_site_coverage_w(
   entry_count : Bytes,
   site_names : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(server_name_w_z)
   let st = ds_get_dc_site_coverage_w(
     @Win32Runtime.wide_cstr_ptr(server_name_w_z),
     entry_count,
@@ -241,6 +252,7 @@ pub fn get_site_name_w(
   computer_name_w_z : Bytes,
   site_name : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(computer_name_w_z)
   let st = ds_get_site_name_w(
     @Win32Runtime.wide_cstr_ptr(computer_name_w_z),
     site_name,
@@ -264,6 +276,7 @@ pub fn get_site_name_w(
 
 #cfg(platform="windows")
 pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(subnet_name_w_z)
   let st = ds_validate_subnet_name_w(@Win32Runtime.wide_cstr_ptr(subnet_name_w_z))
   if st == 0U {
     Ok(())

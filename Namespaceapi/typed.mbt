@@ -25,6 +25,7 @@ pub fn try_create_boundary_descriptor_w(
   name_w_z : Bytes,
   flags : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name_w_z)
   @Win32Runtime.result_from_handle(
     create_boundary_descriptor_w(@Win32Runtime.wide_cstr_ptr(name_w_z), flags),
   )
@@ -46,6 +47,7 @@ pub fn try_create_private_namespace_w(
   lp_boundary_descriptor : UInt64,
   alias_prefix_w_z : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(alias_prefix_w_z)
   @Win32Runtime.result_from_handle(
     create_private_namespace_w(
       lp_private_namespace_attributes,
@@ -82,6 +84,7 @@ pub fn try_open_private_namespace_w(
   lp_boundary_descriptor : UInt64,
   alias_prefix_w_z : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(alias_prefix_w_z)
   @Win32Runtime.result_from_handle(
     open_private_namespace_w(
       lp_boundary_descriptor,
@@ -130,6 +133,7 @@ pub fn try_add_integrity_label_to_boundary_descriptor(boundary_descriptor : Byte
 
 #cfg(platform="windows")
 pub fn try_create_boundary_descriptor_a(name_z : Bytes, flags : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name_z)
   @Win32Runtime.result_from_handle(create_boundary_descriptor_a(@Win32Runtime.cstr_ptr(name_z), flags))
 }
 
@@ -143,6 +147,7 @@ pub fn try_create_boundary_descriptor_a(name_z : Bytes, flags : UInt32) -> Resul
 
 #cfg(platform="windows")
 pub fn try_create_private_namespace_a(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, alias_prefix_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(alias_prefix_z)
   @Win32Runtime.result_from_handle(create_private_namespace_a(lp_private_namespace_attributes, lp_boundary_descriptor, @Win32Runtime.cstr_ptr(alias_prefix_z)))
 }
 
@@ -157,6 +162,7 @@ pub fn try_create_private_namespace_a(lp_private_namespace_attributes : UInt64, 
 
 #cfg(platform="windows")
 pub fn try_open_private_namespace_a(lp_boundary_descriptor : UInt64, alias_prefix_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(alias_prefix_z)
   @Win32Runtime.result_from_handle(open_private_namespace_a(lp_boundary_descriptor, @Win32Runtime.cstr_ptr(alias_prefix_z)))
 }
 

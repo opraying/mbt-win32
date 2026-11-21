@@ -4,6 +4,7 @@
 
 #cfg(platform="windows")
 pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
+  defer @Win32Runtime.keep_alive(app_name_w_z)
   let ctx = Bytes::make(8, 0)
   match @Win32Runtime.result_from_hresult(
     amsi_initialize(@Win32Runtime.wide_cstr_ptr(app_name_w_z), ctx),
@@ -64,6 +65,7 @@ pub fn try_scan_buffer(
   amsi_session : UInt64,
   result : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
     amsi_scan_buffer(
       amsi_context,
@@ -102,6 +104,8 @@ pub fn try_scan_string(
   amsi_session : UInt64,
   result : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(string_w_z)
+  defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
     amsi_scan_string(
       amsi_context,
@@ -137,6 +141,7 @@ pub fn try_notify_operation(
   content_name_w_z : Bytes,
   result : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
     amsi_notify_operation(
       amsi_context,

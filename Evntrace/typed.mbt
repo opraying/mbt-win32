@@ -19,6 +19,7 @@ pub fn try_close_trace(trace_handle : UInt64) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn try_control_trace_w(trace_id : UInt64, instance_name : Bytes, properties : Bytes, control_code : UInt) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(instance_name)
   let st = control_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr(instance_name), properties, control_code)
   if st == 0U {
     Ok(())
@@ -58,6 +59,7 @@ pub fn try_enable_trace(enable : UInt32, enable_flag : UInt32, enable_level : UI
 
 #cfg(platform="windows")
 pub fn try_flush_trace_w(trace_id : UInt64, instance_name : Bytes, properties : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(instance_name)
   let st = flush_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr(instance_name), properties)
   if st == 0U {
     Ok(())
@@ -114,6 +116,7 @@ pub fn try_get_trace_logger_handle(buffer : UInt64) -> Result[UInt64, @Win32Runt
 
 #cfg(platform="windows")
 pub fn try_query_trace_w(trace_id : UInt64, instance_name : Bytes, properties : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(instance_name)
   let st = query_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr(instance_name), properties)
   if st == 0U {
     Ok(())
@@ -148,6 +151,7 @@ pub fn try_remove_trace_callback(p_guid : Bytes) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn try_start_trace_w(trace_id : Bytes, instance_name : Bytes, properties : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(instance_name)
   let st = start_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr(instance_name), properties)
   if st == 0U {
     Ok(())
@@ -166,6 +170,7 @@ pub fn try_start_trace_w(trace_id : Bytes, instance_name : Bytes, properties : B
 
 #cfg(platform="windows")
 pub fn try_stop_trace_w(trace_id : UInt64, instance_name : Bytes, properties : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(instance_name)
   let st = stop_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr(instance_name), properties)
   if st == 0U {
     Ok(())

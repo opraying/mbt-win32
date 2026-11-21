@@ -102,6 +102,8 @@ pub fn try_save_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32E
 
 #cfg(platform="windows")
 pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
+  defer @Win32Runtime.keep_alive(buf)
+  defer @Win32Runtime.keep_alive(path_z)
   get_file_title_a(@Win32Runtime.cstr_ptr(path_z), @Win32Runtime.bytes_ptr(buf), cch_size)
 }
 
@@ -115,6 +117,8 @@ pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
 
 #cfg(platform="windows")
 pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
+  defer @Win32Runtime.keep_alive(buf)
+  defer @Win32Runtime.keep_alive(path_w_z)
   get_file_title_w(@Win32Runtime.wide_cstr_ptr(path_w_z), @Win32Runtime.bytes_ptr(buf), cch_size)
 }
 

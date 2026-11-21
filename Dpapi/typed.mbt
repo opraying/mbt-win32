@@ -7,6 +7,7 @@
 /// `DATA_BLOB` (`CRYPT_INTEGER_BLOB`) describing `data`; caller pins `data`.
 #cfg(platform="windows")
 fn data_blob(data : Bytes) -> Bytes {
+  defer @Win32Runtime.keep_alive(data)
   let blob = @Win32Runtime.struct_alloc(SIZEOF_CRYPT_INTEGER_BLOB)
   let p = @Win32Runtime.bytes_ptr(blob)
   @Win32Runtime.ptr_write_u32(

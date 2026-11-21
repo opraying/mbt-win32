@@ -844,6 +844,14 @@ static int sizeof_type_sig(StructSizeCtx *cx, const uint8_t **pp,
         if (resolved_td == 0) {
           resolved_td = resolve_typeref_to_typedef(cx->w, tidx);
         }
+        if (resolved_td == 0 && strcmp(rname, "Guid") == 0) {
+          const char *rns = str_at(cx->w, ridx(tr + ssz(cx->w), ssz(cx->w)));
+          if (strcmp(rns, "System") == 0) {
+            *out_sz = 16;
+            *out_al = 4;
+            return 0;
+          }
+        }
       } else {
         return -1;
       }

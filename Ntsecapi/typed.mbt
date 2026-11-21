@@ -17,6 +17,7 @@ pub fn set_global_sacl_a(
   object_type_name_z : Bytes,
   acl : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(object_type_name_z)
   @Win32Runtime.result_from_bool(
     audit_set_global_sacl_a(@Win32Runtime.cstr_ptr(object_type_name_z), acl).to_int(),
   )
@@ -37,6 +38,7 @@ pub fn set_global_sacl_w(
   object_type_name_w_z : Bytes,
   acl : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(object_type_name_w_z)
   @Win32Runtime.result_from_bool(
     audit_set_global_sacl_w(@Win32Runtime.wide_cstr_ptr(object_type_name_w_z), acl).to_int(),
   )

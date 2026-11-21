@@ -3,6 +3,7 @@
 
 #cfg(platform="windows")
 pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(delete_file_a(@Win32Runtime.cstr_ptr(path_z)))
 }
 
@@ -14,6 +15,7 @@ pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Erro
 
 #cfg(platform="windows")
 pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(delete_file_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
@@ -25,6 +27,7 @@ pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Erro
 
 #cfg(platform="windows")
 pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(path_z)
   get_file_attributes_a(@Win32Runtime.cstr_ptr(path_z))
 }
 
@@ -36,6 +39,7 @@ pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(path_z)
   get_file_attributes_w(@Win32Runtime.wide_cstr_ptr(path_z))
 }
 
@@ -96,6 +100,7 @@ pub fn try_create_file_w(
   dw_creation_disposition : UInt,
   dw_flags_and_attributes : UInt,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   let h = create_file_w(
     @Win32Runtime.wide_cstr_ptr(path_z),
     dw_desired_access,
@@ -126,6 +131,7 @@ pub fn try_create_file_w(
 
 #cfg(platform="windows")
 pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(
     create_directory_w(@Win32Runtime.wide_cstr_ptr(path_z), @Win32Runtime.null_ptr()),
   )
@@ -139,6 +145,7 @@ pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win3
 
 #cfg(platform="windows")
 pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(remove_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
@@ -458,6 +465,8 @@ pub fn write_handle_overlapped(
   data : Bytes,
   overlapped : Bytes,
 ) -> Bool raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(data)
+  defer @Win32Runtime.keep_alive(overlapped)
   let n = Bytes::make(4, b'\x00')
   let ok = write_file(
     h,

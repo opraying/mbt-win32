@@ -106,6 +106,7 @@ pub fn memory_status_ex_bytes() -> Bytes {
 
 #cfg(platform="windows")
 pub fn windows_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lp_buffer)
   get_windows_directory_w(@Win32Runtime.bytes_ptr(lp_buffer), u_size)
 }
 
@@ -118,6 +119,7 @@ pub fn windows_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn system_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lp_buffer)
   get_system_directory_w(@Win32Runtime.bytes_ptr(lp_buffer), u_size)
 }
 

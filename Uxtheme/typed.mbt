@@ -113,6 +113,7 @@ pub fn try_open_theme_data(
   hwnd : UInt64,
   class_list_w_z : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(class_list_w_z)
   @Win32Runtime.result_from_handle(
     open_theme_data(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z)),
   )
@@ -134,6 +135,8 @@ pub fn try_set_window_theme(
   sub_app_name_w_z : Bytes,
   sub_id_list_w_z : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(sub_app_name_w_z)
+  defer @Win32Runtime.keep_alive(sub_id_list_w_z)
   @Win32Runtime.result_from_hresult(
     set_window_theme(
       hwnd,
@@ -159,6 +162,7 @@ pub fn try_set_window_theme(
 
 #cfg(platform="windows")
 pub fn try_open_theme_data_ex(hwnd : UInt64, class_list_w_z : Bytes, dw_flags : UInt) -> UInt64 {
+  defer @Win32Runtime.keep_alive(class_list_w_z)
   open_theme_data_ex(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dw_flags)
 }
 
@@ -173,6 +177,7 @@ pub fn try_open_theme_data_ex(hwnd : UInt64, class_list_w_z : Bytes, dw_flags : 
 
 #cfg(platform="windows")
 pub fn try_open_theme_data_for_dpi(hwnd : UInt64, class_list_w_z : Bytes, dpi : UInt32) -> UInt64 {
+  defer @Win32Runtime.keep_alive(class_list_w_z)
   open_theme_data_for_dpi(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dpi)
 }
 

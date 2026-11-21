@@ -26,6 +26,7 @@ pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Run
 
 #cfg(platform="windows")
 pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(set_current_directory_a(@Win32Runtime.cstr_ptr(path_z)))
 }
 
@@ -37,6 +38,7 @@ pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error]
 
 #cfg(platform="windows")
 pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(set_current_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
@@ -48,6 +50,7 @@ pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error]
 
 #cfg(platform="windows")
 pub fn current_directory_a(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lp_buffer)
   get_current_directory_a(n_buffer_length, @Win32Runtime.bytes_ptr(lp_buffer))
 }
 
@@ -60,6 +63,7 @@ pub fn current_directory_a(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt3
 
 #cfg(platform="windows")
 pub fn current_directory_w(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lp_buffer)
   get_current_directory_w(n_buffer_length, @Win32Runtime.bytes_ptr(lp_buffer))
 }
 
@@ -85,6 +89,8 @@ pub fn try_set_environment_variable_w(
   name_z : Bytes,
   value_z : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(name_z)
+  defer @Win32Runtime.keep_alive(value_z)
   @Win32Runtime.result_from_bool(
     set_environment_variable_w(
       @Win32Runtime.wide_cstr_ptr(name_z),

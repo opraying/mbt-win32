@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "3"
+pub const WINRT_EMIT_SCHEMA : String = "4"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1271,6 +1271,14 @@ fn RtEmitter::emit_method(
         } else {
           args.push(self.pinned_copy(mp, pn, i, prelude))
         }
+      "com" => {
+        prelude.push("defer @Win32Runtime.keep_alive_com(\{pn})")
+        args.push(rt_arg_expr(mp, pn))
+      }
+      "wrap" => {
+        prelude.push("defer @Win32Runtime.keep_alive_com(\{pn}.ptr)")
+        args.push(rt_arg_expr(mp, pn))
+      }
       _ => {
         if mp.code == "f4" || mp.code == "f8" {
           fp_mask = fp_mask | (1 << args.length())
@@ -1426,8 +1434,12 @@ fn RtEmitter::pass_array(
     prelude.push("  @Win32Runtime.write_u64_le(\{a}, w_i * 8, w_h.raw_ptr())")
     prelude.push("}")
   } else {
-    if rt_is_iface(em) {
-      prelude.push("defer ignore(\{pn})")
+    if em.code == "com" {
+      prelude.push("defer \{pn}.each(w_e => @Win32Runtime.keep_alive_com(w_e))")
+    } else if em.code == "wrap" {
+      prelude.push(
+        "defer \{pn}.each(w_e => @Win32Runtime.keep_alive_com(w_e.ptr))",
+      )
     }
     prelude.push(
       "let \{a} = FixedArray::make(\{pn}.length() * \{em.size}, b'\\x00')",
@@ -1942,7 +1954,7 @@ pub fn emit_winrt_mbt(
   }
   if body.use_recv || body.use_recv_bytes {
     head.write_string(
-      "\n///|\n/// `CoTaskMemFree` (receive-array buffers; ole32.lib via link.json).\nextern \"C\" fn winrt_co_task_mem_free(p : UInt64) -> Unit = \"CoTaskMemFree\"\n",
+      "\n///|\n/// `CoTaskMemFree` (receive-array buffers; ole32.lib via link.json).\n#cfg(platform=\"windows\")\nextern \"C\" fn winrt_co_task_mem_free(p : UInt64) -> Unit = \"CoTaskMemFree\"\n\n///|\n#cfg(not(platform=\"windows\"))\nfn winrt_co_task_mem_free(p : UInt64) -> Unit {\n  ignore(p)\n}\n",
     )
   }
   if body.use_recv {

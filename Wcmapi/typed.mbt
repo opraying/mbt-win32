@@ -31,6 +31,7 @@ pub fn try_wcm_get_profile_list(p_reserved : UInt64, pp_profile_list : Bytes) ->
 
 #cfg(platform="windows")
 pub fn try_wcm_query_property(p_interface : UInt64, str_profile_name : Bytes, property : Int32, p_reserved : UInt64, pdw_data_size : Bytes, pp_data : Bytes) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(str_profile_name)
   let st = wcm_query_property(p_interface, @Win32Runtime.wide_cstr_ptr(str_profile_name), property, p_reserved, pdw_data_size, pp_data)
   if st == 0U {
     Ok(())
@@ -71,6 +72,7 @@ pub fn try_wcm_set_profile_list(p_profile_list : Bytes, dw_position : UInt32, f_
 
 #cfg(platform="windows")
 pub fn try_wcm_set_property(p_interface : UInt64, str_profile_name : Bytes, property : Int32, p_reserved : UInt64, dw_data_size : UInt32, pb_data : UInt64) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(str_profile_name)
   let st = wcm_set_property(p_interface, @Win32Runtime.wide_cstr_ptr(str_profile_name), property, p_reserved, dw_data_size, pb_data)
   if st == 0U {
     Ok(())

@@ -16,6 +16,7 @@ pub fn try_assign_process_to_job_object(h_job : UInt64, h_process : UInt64) -> R
 
 #cfg(platform="windows")
 pub fn try_create_job_object_w(lp_job_attributes : UInt64, lp_name : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_name)
   @Win32Runtime.result_from_handle(create_job_object_w(lp_job_attributes, @Win32Runtime.wide_cstr_ptr(lp_name)))
 }
 
@@ -38,6 +39,7 @@ pub fn try_free_memory_job_object(buffer : UInt64) -> Unit {
 
 #cfg(platform="windows")
 pub fn try_open_job_object_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_name)
   @Win32Runtime.result_from_handle(open_job_object_w(dw_desired_access, b_inherit_handle, @Win32Runtime.wide_cstr_ptr(lp_name)))
 }
 

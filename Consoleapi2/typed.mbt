@@ -96,6 +96,7 @@ pub fn set_text_attribute(h_console_output : UInt64, w_attributes : UInt16) -> R
 
 #cfg(platform="windows")
 pub fn set_title_a(title_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(title_z)
   @Win32Runtime.result_from_bool(set_console_title_a(@Win32Runtime.cstr_ptr(title_z)))
 }
 
@@ -107,6 +108,7 @@ pub fn set_title_a(title_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 #cfg(platform="windows")
 pub fn set_title_w(title_w_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(title_w_z)
   @Win32Runtime.result_from_bool(set_console_title_w(@Win32Runtime.wide_cstr_ptr(title_w_z)))
 }
 
@@ -129,6 +131,7 @@ pub fn largest_window_size(h_console_output : UInt64) -> Int32 {
 
 #cfg(platform="windows")
 pub fn title_a(buf : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(buf)
   get_console_title_a(@Win32Runtime.bytes_ptr(buf), buf.length().reinterpret_as_uint())
 }
 
@@ -140,6 +143,7 @@ pub fn title_a(buf : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn title_w(buf : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(buf)
   get_console_title_w(@Win32Runtime.bytes_ptr(buf), (buf.length() / 2).reinterpret_as_uint())
 }
 
@@ -151,6 +155,7 @@ pub fn title_w(buf : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn original_title_a(buf : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(buf)
   get_console_original_title_a(@Win32Runtime.bytes_ptr(buf), buf.length().reinterpret_as_uint())
 }
 
@@ -162,6 +167,7 @@ pub fn original_title_a(buf : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn original_title_w(buf : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(buf)
   get_console_original_title_w(@Win32Runtime.bytes_ptr(buf), (buf.length() / 2).reinterpret_as_uint())
 }
 

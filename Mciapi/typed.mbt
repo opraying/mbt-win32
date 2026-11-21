@@ -15,6 +15,7 @@ pub fn get_creator_task(mci_id : UInt32) -> UInt64 {
 
 #cfg(platform="windows")
 pub fn get_device_id_a(device_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(device_z)
   mci_get_device_ida(@Win32Runtime.cstr_ptr(device_z))
 }
 
@@ -26,6 +27,7 @@ pub fn get_device_id_a(device_z : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn get_device_id_w(device_w_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(device_w_z)
   mci_get_device_idw(@Win32Runtime.wide_cstr_ptr(device_w_z))
 }
 
@@ -142,6 +144,7 @@ pub fn send_string_a(
   u_return_length : UInt32,
   hwnd_callback : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(command_z)
   let st = mci_send_string_a(
     @Win32Runtime.cstr_ptr(command_z),
     lpstr_return_string,
@@ -176,6 +179,7 @@ pub fn send_string_w(
   u_return_length : UInt32,
   hwnd_callback : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(command_w_z)
   let st = mci_send_string_w(
     @Win32Runtime.wide_cstr_ptr(command_w_z),
     lpstr_return_string,

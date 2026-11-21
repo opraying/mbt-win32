@@ -59,6 +59,7 @@ pub fn try_safer_identify_level(dw_num_properties : UInt32, p_code_properties : 
 
 #cfg(platform="windows")
 pub fn try_safer_record_event_log_entry(h_level : UInt64, sz_target_path : Bytes, lp_reserved : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(sz_target_path)
   @Win32Runtime.result_from_bool(safer_record_event_log_entry(h_level, @Win32Runtime.wide_cstr_ptr(sz_target_path), lp_reserved))
 }
 
@@ -72,6 +73,7 @@ pub fn try_safer_record_event_log_entry(h_level : UInt64, sz_target_path : Bytes
 
 #cfg(platform="windows")
 pub fn try_saferi_is_executable_file_type(sz_full_pathname : Bytes, b_from_shell_execute : Byte) -> Bool {
+  defer @Win32Runtime.keep_alive(sz_full_pathname)
   @Win32Runtime.bool_from_win32(saferi_is_executable_file_type(@Win32Runtime.wide_cstr_ptr(sz_full_pathname), b_from_shell_execute))
 }
 

@@ -69,7 +69,14 @@ fn winrt_put_guid(buf : FixedArray[Byte], off : Int, g : @Win32Runtime.Guid) -> 
 
 ///|
 /// `CoTaskMemFree` (receive-array buffers; ole32.lib via link.json).
+#cfg(platform="windows")
 extern "C" fn winrt_co_task_mem_free(p : UInt64) -> Unit = "CoTaskMemFree"
+
+///|
+#cfg(not(platform="windows"))
+fn winrt_co_task_mem_free(p : UInt64) -> Unit {
+  ignore(p)
+}
 
 ///|
 /// Take a receive-array (`UInt32* length, T** data`): decode every element
@@ -460,6 +467,7 @@ pub fn IAsyncAction::release(self : IAsyncAction) -> Unit {
 ///|
 /// `IAsyncAction::put_Completed` [propput] (vtable slot 6).
 pub fn IAsyncAction::set_completed(self : IAsyncAction, handler : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(handler)
   let w_hr = self.ptr.call1(6, handler.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -1070,6 +1078,7 @@ pub fn IUriRuntimeClass::suspicious(self : IUriRuntimeClass) -> Bool raise @Win3
 ///|
 /// `IUriRuntimeClass::Equals` (vtable slot 21).
 pub fn IUriRuntimeClass::equals(self : IUriRuntimeClass, p_uri : IUriRuntimeClass) -> Bool raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_uri.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(21, p_uri.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1313,6 +1322,7 @@ pub fn IPropertyValueStatics::create_string(self : IPropertyValueStatics, value 
 ///|
 /// `IPropertyValueStatics::CreateInspectable` (vtable slot 19).
 pub fn IPropertyValueStatics::create_inspectable(self : IPropertyValueStatics, value : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(19, value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1565,7 +1575,7 @@ pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, 
 ///|
 /// `IPropertyValueStatics::CreateInspectableArray` (vtable slot 38).
 pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStatics, value : Array[@Win32Runtime.ComPtr]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  defer ignore(value)
+  defer value.each(w_e => @Win32Runtime.keep_alive_com(w_e))
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.raw())

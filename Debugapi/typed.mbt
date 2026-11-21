@@ -93,6 +93,7 @@ pub fn debugger_present() -> Bool {
 
 #cfg(platform="windows")
 pub fn output_string_a(msg_z : Bytes) -> Unit {
+  defer @Win32Runtime.keep_alive(msg_z)
   output_debug_string_a(@Win32Runtime.cstr_ptr(msg_z))
 }
 
@@ -103,6 +104,7 @@ pub fn output_string_a(msg_z : Bytes) -> Unit {
 
 #cfg(platform="windows")
 pub fn output_string_w(msg_w_z : Bytes) -> Unit {
+  defer @Win32Runtime.keep_alive(msg_w_z)
   output_debug_string_w(@Win32Runtime.wide_cstr_ptr(msg_w_z))
 }
 

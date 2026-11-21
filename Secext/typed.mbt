@@ -56,6 +56,7 @@ pub fn try_translate_name_w(
   lp_translated_name : UInt64,
   n_size : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(account_name_w_z)
   @Win32Runtime.result_from_bool(
     translate_name_w(
       @Win32Runtime.wide_cstr_ptr(account_name_w_z),

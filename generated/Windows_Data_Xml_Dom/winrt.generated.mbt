@@ -139,6 +139,7 @@ pub fn IXmlNode::node_value(self : IXmlNode) -> @Win32Runtime.ComPtr? raise @Win
 ///|
 /// `IXmlNode::put_NodeValue` [propput] (vtable slot 7).
 pub fn IXmlNode::set_node_value(self : IXmlNode, value : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value)
   let w_hr = self.ptr.call1(7, value.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -245,6 +246,8 @@ pub fn IXmlNode::owner_document(self : IXmlNode) -> IXmlDocument? raise @Win32Ru
 ///|
 /// `IXmlNode::InsertBefore` (vtable slot 19).
 pub fn IXmlNode::insert_before(self : IXmlNode, new_child : IXmlNode, reference_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(new_child.ptr)
+  defer @Win32Runtime.keep_alive_com(reference_child.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(19, new_child.ptr.raw(), reference_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -254,6 +257,8 @@ pub fn IXmlNode::insert_before(self : IXmlNode, new_child : IXmlNode, reference_
 ///|
 /// `IXmlNode::ReplaceChild` (vtable slot 20).
 pub fn IXmlNode::replace_child(self : IXmlNode, new_child : IXmlNode, reference_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(new_child.ptr)
+  defer @Win32Runtime.keep_alive_com(reference_child.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(20, new_child.ptr.raw(), reference_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -263,6 +268,7 @@ pub fn IXmlNode::replace_child(self : IXmlNode, new_child : IXmlNode, reference_
 ///|
 /// `IXmlNode::RemoveChild` (vtable slot 21).
 pub fn IXmlNode::remove_child(self : IXmlNode, child_node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(child_node.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(21, child_node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -272,6 +278,7 @@ pub fn IXmlNode::remove_child(self : IXmlNode, child_node : IXmlNode) -> IXmlNod
 ///|
 /// `IXmlNode::AppendChild` (vtable slot 22).
 pub fn IXmlNode::append_child(self : IXmlNode, new_child : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(new_child.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(22, new_child.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -324,6 +331,7 @@ pub fn IXmlNode::normalize(self : IXmlNode) -> Unit raise @Win32Runtime.Win32Fai
 ///|
 /// `IXmlNode::put_Prefix` [propput] (vtable slot 28).
 pub fn IXmlNode::set_prefix(self : IXmlNode, value : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(value)
   let w_hr = self.ptr.call1(28, value.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -473,6 +481,7 @@ pub fn IXmlElement::get_attribute_node(self : IXmlElement, attribute_name : Stri
 ///|
 /// `IXmlElement::SetAttributeNode` (vtable slot 11).
 pub fn IXmlElement::set_attribute_node(self : IXmlElement, new_attribute : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(new_attribute.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(11, new_attribute.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -482,6 +491,7 @@ pub fn IXmlElement::set_attribute_node(self : IXmlElement, new_attribute : IXmlA
 ///|
 /// `IXmlElement::RemoveAttributeNode` (vtable slot 12).
 pub fn IXmlElement::remove_attribute_node(self : IXmlElement, attribute_node : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(attribute_node.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(12, attribute_node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -502,6 +512,7 @@ pub fn IXmlElement::get_elements_by_tag_name(self : IXmlElement, tag_name : Stri
 ///|
 /// `IXmlElement::SetAttributeNS` (vtable slot 14).
 pub fn IXmlElement::set_attribute_ns(self : IXmlElement, namespace_uri : @Win32Runtime.ComPtr, qualified_name : String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(qualified_name)
   defer w_h1.delete()
   let w_h2 = @Win32Runtime.HString::from_string(value)
@@ -513,6 +524,7 @@ pub fn IXmlElement::set_attribute_ns(self : IXmlElement, namespace_uri : @Win32R
 ///|
 /// `IXmlElement::GetAttributeNS` (vtable slot 15).
 pub fn IXmlElement::get_attribute_ns(self : IXmlElement, namespace_uri : @Win32Runtime.ComPtr, local_name : String) -> String raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(local_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -524,6 +536,7 @@ pub fn IXmlElement::get_attribute_ns(self : IXmlElement, namespace_uri : @Win32R
 ///|
 /// `IXmlElement::RemoveAttributeNS` (vtable slot 16).
 pub fn IXmlElement::remove_attribute_ns(self : IXmlElement, namespace_uri : @Win32Runtime.ComPtr, local_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(local_name)
   defer w_h1.delete()
   let w_hr = self.ptr.call2(16, namespace_uri.raw(), w_h1.raw_ptr())
@@ -533,6 +546,7 @@ pub fn IXmlElement::remove_attribute_ns(self : IXmlElement, namespace_uri : @Win
 ///|
 /// `IXmlElement::SetAttributeNodeNS` (vtable slot 17).
 pub fn IXmlElement::set_attribute_node_ns(self : IXmlElement, new_attribute : IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(new_attribute.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(17, new_attribute.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -542,6 +556,7 @@ pub fn IXmlElement::set_attribute_node_ns(self : IXmlElement, new_attribute : IX
 ///|
 /// `IXmlElement::GetAttributeNodeNS` (vtable slot 18).
 pub fn IXmlElement::get_attribute_node_ns(self : IXmlElement, namespace_uri : @Win32Runtime.ComPtr, local_name : String) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(local_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -729,6 +744,7 @@ pub fn IXmlDocument::document_uri(self : IXmlDocument) -> String raise @Win32Run
 ///|
 /// `IXmlDocument::CreateAttributeNS` (vtable slot 19).
 pub fn IXmlDocument::create_attribute_ns(self : IXmlDocument, namespace_uri : @Win32Runtime.ComPtr, qualified_name : String) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(qualified_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -740,6 +756,7 @@ pub fn IXmlDocument::create_attribute_ns(self : IXmlDocument, namespace_uri : @W
 ///|
 /// `IXmlDocument::CreateElementNS` (vtable slot 20).
 pub fn IXmlDocument::create_element_ns(self : IXmlDocument, namespace_uri : @Win32Runtime.ComPtr, qualified_name : String) -> IXmlElement raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(qualified_name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -762,6 +779,7 @@ pub fn IXmlDocument::get_element_by_id(self : IXmlDocument, element_id : String)
 ///|
 /// `IXmlDocument::ImportNode` (vtable slot 22).
 pub fn IXmlDocument::import_node(self : IXmlDocument, node : IXmlNode, deep : Bool) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(node.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(22, node.ptr.raw(), (if deep { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -959,6 +977,7 @@ pub fn IXmlDocumentIO::load_xml(self : IXmlDocumentIO, xml : String) -> Unit rai
 pub fn IXmlDocumentIO::load_xml_with_settings(self : IXmlDocumentIO, xml : String, load_settings : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(xml)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(load_settings)
   let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), load_settings.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -966,6 +985,7 @@ pub fn IXmlDocumentIO::load_xml_with_settings(self : IXmlDocumentIO, xml : Strin
 ///|
 /// `IXmlDocumentIO::SaveToFileAsync` (vtable slot 8).
 pub fn IXmlDocumentIO::save_to_file_async(self : IXmlDocumentIO, file : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(file)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, file.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1052,6 +1072,7 @@ pub fn IXmlNamedNodeMap::get_named_item(self : IXmlNamedNodeMap, name : String) 
 ///|
 /// `IXmlNamedNodeMap::SetNamedItem` (vtable slot 9).
 pub fn IXmlNamedNodeMap::set_named_item(self : IXmlNamedNodeMap, node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(node.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(9, node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1072,6 +1093,7 @@ pub fn IXmlNamedNodeMap::remove_named_item(self : IXmlNamedNodeMap, name : Strin
 ///|
 /// `IXmlNamedNodeMap::GetNamedItemNS` (vtable slot 11).
 pub fn IXmlNamedNodeMap::get_named_item_ns(self : IXmlNamedNodeMap, namespace_uri : @Win32Runtime.ComPtr, name : String) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1083,6 +1105,7 @@ pub fn IXmlNamedNodeMap::get_named_item_ns(self : IXmlNamedNodeMap, namespace_ur
 ///|
 /// `IXmlNamedNodeMap::RemoveNamedItemNS` (vtable slot 12).
 pub fn IXmlNamedNodeMap::remove_named_item_ns(self : IXmlNamedNodeMap, namespace_uri : @Win32Runtime.ComPtr, name : String) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(namespace_uri)
   let w_h1 = @Win32Runtime.HString::from_string(name)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1094,6 +1117,7 @@ pub fn IXmlNamedNodeMap::remove_named_item_ns(self : IXmlNamedNodeMap, namespace
 ///|
 /// `IXmlNamedNodeMap::SetNamedItemNS` (vtable slot 13).
 pub fn IXmlNamedNodeMap::set_named_item_ns(self : IXmlNamedNodeMap, node : IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(node.ptr)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(13, node.ptr.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1168,6 +1192,7 @@ pub fn IXmlNodeSelector::select_nodes(self : IXmlNodeSelector, xpath : String) -
 pub fn IXmlNodeSelector::select_single_node_ns(self : IXmlNodeSelector, xpath : String, namespaces : @Win32Runtime.ComPtr) -> IXmlNode raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(xpath)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(namespaces)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(8, w_h0.raw_ptr(), namespaces.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1179,6 +1204,7 @@ pub fn IXmlNodeSelector::select_single_node_ns(self : IXmlNodeSelector, xpath : 
 pub fn IXmlNodeSelector::select_nodes_ns(self : IXmlNodeSelector, xpath : String, namespaces : @Win32Runtime.ComPtr) -> IXmlNodeList raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(xpath)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(namespaces)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, w_h0.raw_ptr(), namespaces.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1297,6 +1323,7 @@ pub fn IXmlDocumentStatics::release(self : IXmlDocumentStatics) -> Unit {
 ///|
 /// `IXmlDocumentStatics::LoadFromUriAsync` (vtable slot 6).
 pub fn IXmlDocumentStatics::load_from_uri_async(self : IXmlDocumentStatics, uri : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(uri)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, uri.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1320,6 +1347,8 @@ pub fn IXmlDocumentStatics::load_from_uri_async_completed_handler_iid() -> @Win3
 ///|
 /// `IXmlDocumentStatics::LoadFromUriWithSettingsAsync` (vtable slot 7).
 pub fn IXmlDocumentStatics::load_from_uri_with_settings_async(self : IXmlDocumentStatics, uri : @Win32Runtime.ComPtr, load_settings : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(uri)
+  defer @Win32Runtime.keep_alive_com(load_settings)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(7, uri.raw(), load_settings.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1343,6 +1372,7 @@ pub fn IXmlDocumentStatics::load_from_uri_with_settings_async_completed_handler_
 ///|
 /// `IXmlDocumentStatics::LoadFromFileAsync` (vtable slot 8).
 pub fn IXmlDocumentStatics::load_from_file_async(self : IXmlDocumentStatics, file : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(file)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, file.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1366,6 +1396,8 @@ pub fn IXmlDocumentStatics::load_from_file_async_completed_handler_iid() -> @Win
 ///|
 /// `IXmlDocumentStatics::LoadFromFileWithSettingsAsync` (vtable slot 9).
 pub fn IXmlDocumentStatics::load_from_file_with_settings_async(self : IXmlDocumentStatics, file : @Win32Runtime.ComPtr, load_settings : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(file)
+  defer @Win32Runtime.keep_alive_com(load_settings)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(9, file.raw(), load_settings.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

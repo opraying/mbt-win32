@@ -95,6 +95,7 @@ pub fn logoff_session(h_server : UInt64, session_id : UInt32, b_wait : Int32) ->
 
 #cfg(platform="windows")
 pub fn open_server_a(p_server_name : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(p_server_name)
   @Win32Runtime.result_from_handle(wts_open_server_a(@Win32Runtime.cstr_ptr(p_server_name)))
 }
 
@@ -106,6 +107,7 @@ pub fn open_server_a(p_server_name : Bytes) -> Result[UInt64, @Win32Runtime.Win3
 
 #cfg(platform="windows")
 pub fn open_server_w(p_server_name : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(p_server_name)
   @Win32Runtime.result_from_handle(wts_open_server_w(@Win32Runtime.wide_cstr_ptr(p_server_name)))
 }
 

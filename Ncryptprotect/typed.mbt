@@ -20,6 +20,7 @@ pub fn try_n_crypt_close_protection_descriptor(h_descriptor : UInt64) -> Result[
 
 #cfg(platform="windows")
 pub fn try_n_crypt_create_protection_descriptor(pwsz_descriptor_string : Bytes, dw_flags : UInt32, ph_descriptor : Bytes) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(pwsz_descriptor_string)
   let st = n_crypt_create_protection_descriptor(@Win32Runtime.wide_cstr_ptr(pwsz_descriptor_string), dw_flags, ph_descriptor)
   if st == 0 {
     Ok(())
@@ -80,6 +81,8 @@ pub fn try_n_crypt_protect_secret(h_descriptor : UInt64, dw_flags : UInt32, pb_d
 
 #cfg(platform="windows")
 pub fn try_n_crypt_query_protection_descriptor_name(pwsz_name : Bytes, pwsz_descriptor_string : Bytes, pc_descriptor_string : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(pwsz_descriptor_string)
+  defer @Win32Runtime.keep_alive(pwsz_name)
   let st = n_crypt_query_protection_descriptor_name(@Win32Runtime.wide_cstr_ptr(pwsz_name), @Win32Runtime.bytes_ptr(pwsz_descriptor_string), pc_descriptor_string, dw_flags)
   if st == 0 {
     Ok(())
@@ -99,6 +102,8 @@ pub fn try_n_crypt_query_protection_descriptor_name(pwsz_name : Bytes, pwsz_desc
 
 #cfg(platform="windows")
 pub fn try_n_crypt_register_protection_descriptor_name(pwsz_name : Bytes, pwsz_descriptor_string : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(pwsz_name)
+  defer @Win32Runtime.keep_alive(pwsz_descriptor_string)
   let st = n_crypt_register_protection_descriptor_name(@Win32Runtime.wide_cstr_ptr(pwsz_name), @Win32Runtime.wide_cstr_ptr(pwsz_descriptor_string), dw_flags)
   if st == 0 {
     Ok(())

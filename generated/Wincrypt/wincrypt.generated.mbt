@@ -5,6 +5,8 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wincrypt"
 
+/// sizeof(CERT_CHAIN_CONTEXT)
+pub const SIZEOF_CERT_CHAIN_CONTEXT : Int = 72
 /// sizeof(CERT_CONTEXT)
 pub const SIZEOF_CERT_CONTEXT : Int = 40
 /// sizeof(CERT_INFO)
@@ -24,6 +26,26 @@ pub const SIZEOF_CTL_CONTEXT : Int = 64
 /// sizeof(CTL_INFO)
 pub const SIZEOF_CTL_INFO : Int = 128
 
+/// offsetof(CERT_CHAIN_CONTEXT, cbSize)
+pub const OFF_CERT_CHAIN_CONTEXT_cbSize : Int = 0
+/// offsetof(CERT_CHAIN_CONTEXT, TrustStatus)
+pub const OFF_CERT_CHAIN_CONTEXT_TrustStatus : Int = 4
+/// offsetof(CERT_CHAIN_CONTEXT, cChain)
+pub const OFF_CERT_CHAIN_CONTEXT_cChain : Int = 12
+/// offsetof(CERT_CHAIN_CONTEXT, rgpChain)
+pub const OFF_CERT_CHAIN_CONTEXT_rgpChain : Int = 16
+/// offsetof(CERT_CHAIN_CONTEXT, cLowerQualityChainContext)
+pub const OFF_CERT_CHAIN_CONTEXT_cLowerQualityChainContext : Int = 24
+/// offsetof(CERT_CHAIN_CONTEXT, rgpLowerQualityChainContext)
+pub const OFF_CERT_CHAIN_CONTEXT_rgpLowerQualityChainContext : Int = 32
+/// offsetof(CERT_CHAIN_CONTEXT, fHasRevocationFreshnessTime)
+pub const OFF_CERT_CHAIN_CONTEXT_fHasRevocationFreshnessTime : Int = 40
+/// offsetof(CERT_CHAIN_CONTEXT, dwRevocationFreshnessTime)
+pub const OFF_CERT_CHAIN_CONTEXT_dwRevocationFreshnessTime : Int = 44
+/// offsetof(CERT_CHAIN_CONTEXT, dwCreateFlags)
+pub const OFF_CERT_CHAIN_CONTEXT_dwCreateFlags : Int = 48
+/// offsetof(CERT_CHAIN_CONTEXT, ChainId)
+pub const OFF_CERT_CHAIN_CONTEXT_ChainId : Int = 52
 /// offsetof(CERT_CONTEXT, dwCertEncodingType)
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
 /// offsetof(CERT_CONTEXT, pbCertEncoded)
@@ -202,10 +224,9 @@ pub extern "C" fn cert_free_crl_context(p_crl_context : UInt64) -> Int32 = "Cert
 pub extern "C" fn cert_free_ctl_context(p_ctl_context : UInt64) -> Int32 = "CertFreeCTLContext"
 
 // dll: CRYPT32.dll
-// p_chain_context: *CERT_CHAIN_CONTEXT (buffer)
+// p_chain_context: *CERT_CHAIN_CONTEXT (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
 #cfg(platform="windows")
-#borrow(p_chain_context)
-pub extern "C" fn cert_free_certificate_chain(p_chain_context : Bytes) -> Unit = "CertFreeCertificateChain"
+pub extern "C" fn cert_free_certificate_chain(p_chain_context : UInt64) -> Unit = "CertFreeCertificateChain"
 
 // dll: CRYPT32.dll
 // p_cert_context: *CERT_CONTEXT (addr; optional, 0=NULL)

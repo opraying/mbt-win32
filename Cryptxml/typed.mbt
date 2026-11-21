@@ -62,6 +62,7 @@ pub fn try_open_to_encode(
   p_encoded : UInt64,
   ph_signature : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(id_w_z)
   @Win32Runtime.result_from_hresult(
     crypt_xml_open_to_encode(
       p_config,
@@ -107,6 +108,9 @@ pub fn try_create_reference(
   rg_transform : UInt64,
   ph_reference : Bytes,
 ) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(id_w_z)
+  defer @Win32Runtime.keep_alive(uri_w_z)
+  defer @Win32Runtime.keep_alive(type_w_z)
   @Win32Runtime.result_from_hresult(
     crypt_xml_create_reference(
       h_crypt_xml,

@@ -4,6 +4,8 @@
 
 #cfg(platform="windows")
 pub fn try_a_ds_get_last_error(lp_error : Bytes, lp_error_buf : Bytes, dw_error_buf_len : UInt32, lp_name_buf : Bytes, dw_name_buf_len : UInt32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(lp_error_buf)
+  defer @Win32Runtime.keep_alive(lp_name_buf)
   @Win32Runtime.result_from_hresult(a_ds_get_last_error(lp_error, @Win32Runtime.bytes_ptr(lp_error_buf), dw_error_buf_len, @Win32Runtime.bytes_ptr(lp_name_buf), dw_name_buf_len))
 }
 
@@ -19,6 +21,8 @@ pub fn try_a_ds_get_last_error(lp_error : Bytes, lp_error_buf : Bytes, dw_error_
 
 #cfg(platform="windows")
 pub fn try_a_ds_set_last_error(dw_err : UInt32, psz_error : Bytes, psz_provider : Bytes) -> Unit {
+  defer @Win32Runtime.keep_alive(psz_error)
+  defer @Win32Runtime.keep_alive(psz_provider)
   a_ds_set_last_error(dw_err, @Win32Runtime.wide_cstr_ptr(psz_error), @Win32Runtime.wide_cstr_ptr(psz_provider))
 }
 
@@ -42,6 +46,7 @@ pub fn try_alloc_a_ds_mem(cb : UInt32) -> Result[UInt64, @Win32Runtime.Win32Erro
 
 #cfg(platform="windows")
 pub fn try_alloc_a_ds_str(p_str_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(p_str_w_z)
   @Win32Runtime.result_from_handle(alloc_a_ds_str(@Win32Runtime.wide_cstr_ptr(p_str_w_z)))
 }
 

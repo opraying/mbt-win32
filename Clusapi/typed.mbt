@@ -13,6 +13,7 @@ fn result_from_win32_error(st : UInt32) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn open(cluster_name_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(cluster_name_w_z)
   let h = open_cluster(@Win32Runtime.wide_cstr_ptr(cluster_name_w_z))
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
@@ -40,6 +41,7 @@ pub fn close(h_cluster : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 #cfg(platform="windows")
 pub fn open_group(h_cluster : UInt64, group_name_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(group_name_w_z)
   let h = open_cluster_group(h_cluster, @Win32Runtime.wide_cstr_ptr(group_name_w_z))
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
@@ -68,6 +70,7 @@ pub fn close_group(h_group : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 #cfg(platform="windows")
 pub fn open_node(h_cluster : UInt64, node_name_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(node_name_w_z)
   let h = open_cluster_node(h_cluster, @Win32Runtime.wide_cstr_ptr(node_name_w_z))
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
@@ -96,6 +99,7 @@ pub fn close_node(h_node : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 #cfg(platform="windows")
 pub fn open_resource(h_cluster : UInt64, resource_name_w_z : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(resource_name_w_z)
   let h = open_cluster_resource(h_cluster, @Win32Runtime.wide_cstr_ptr(resource_name_w_z))
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
@@ -162,6 +166,7 @@ pub fn try_get_node_cluster_state(
   node_name_w_z : Bytes,
   pdw_cluster_state : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(node_name_w_z)
   result_from_win32_error(
     get_node_cluster_state(@Win32Runtime.wide_cstr_ptr(node_name_w_z), pdw_cluster_state),
   )

@@ -3,6 +3,7 @@
 
 #cfg(platform="windows")
 pub fn try_command_line_to_argv_w(lp_cmd_line : Bytes, p_num_args : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_cmd_line)
   @Win32Runtime.result_from_handle(command_line_to_argv_w(@Win32Runtime.wide_cstr_ptr(lp_cmd_line), p_num_args))
 }
 
@@ -26,6 +27,7 @@ pub fn try_drag_finish(h_drop : UInt64) -> Unit {
 
 #cfg(platform="windows")
 pub fn try_drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file : Bytes, cch : UInt32) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lpsz_file)
   drag_query_file_a(h_drop, i_file, @Win32Runtime.bytes_ptr(lpsz_file), cch)
 }
 
@@ -40,6 +42,7 @@ pub fn try_drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file : Bytes
 
 #cfg(platform="windows")
 pub fn try_drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file : Bytes, cch : UInt32) -> UInt32 {
+  defer @Win32Runtime.keep_alive(lpsz_file)
   drag_query_file_w(h_drop, i_file, @Win32Runtime.bytes_ptr(lpsz_file), cch)
 }
 
@@ -54,6 +57,7 @@ pub fn try_drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file : Bytes
 
 #cfg(platform="windows")
 pub fn try_extract_icon_w(h_inst : UInt64, psz_exe_file_name : Bytes, n_icon_index : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(psz_exe_file_name)
   @Win32Runtime.result_from_handle(extract_icon_w(h_inst, @Win32Runtime.wide_cstr_ptr(psz_exe_file_name), n_icon_index))
 }
 
@@ -67,6 +71,9 @@ pub fn try_extract_icon_w(h_inst : UInt64, psz_exe_file_name : Bytes, n_icon_ind
 
 #cfg(platform="windows")
 pub fn try_find_executable_a(lp_file : Bytes, lp_directory : Bytes, lp_result : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_result)
+  defer @Win32Runtime.keep_alive(lp_file)
+  defer @Win32Runtime.keep_alive(lp_directory)
   @Win32Runtime.result_from_handle(find_executable_a(@Win32Runtime.cstr_ptr(lp_file), @Win32Runtime.cstr_ptr(lp_directory), @Win32Runtime.bytes_ptr(lp_result)))
 }
 
@@ -80,6 +87,9 @@ pub fn try_find_executable_a(lp_file : Bytes, lp_directory : Bytes, lp_result : 
 
 #cfg(platform="windows")
 pub fn try_find_executable_w(lp_file : Bytes, lp_directory : Bytes, lp_result : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_result)
+  defer @Win32Runtime.keep_alive(lp_file)
+  defer @Win32Runtime.keep_alive(lp_directory)
   @Win32Runtime.result_from_handle(find_executable_w(@Win32Runtime.wide_cstr_ptr(lp_file), @Win32Runtime.wide_cstr_ptr(lp_directory), @Win32Runtime.bytes_ptr(lp_result)))
 }
 
@@ -93,6 +103,7 @@ pub fn try_find_executable_w(lp_file : Bytes, lp_directory : Bytes, lp_result : 
 
 #cfg(platform="windows")
 pub fn try_sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
+  defer @Win32Runtime.keep_alive(psz_root_path)
   @Win32Runtime.result_from_hresult(sh_empty_recycle_bin_w(hwnd, @Win32Runtime.wide_cstr_ptr(psz_root_path), dw_flags))
 }
 
@@ -106,6 +117,8 @@ pub fn try_sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : Bytes, dw_flags
 
 #cfg(platform="windows")
 pub fn try_shell_about_w(h_wnd : UInt64, sz_app : Bytes, sz_other_stuff : Bytes, h_icon : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(sz_app)
+  defer @Win32Runtime.keep_alive(sz_other_stuff)
   @Win32Runtime.result_from_bool(shell_about_w(h_wnd, @Win32Runtime.wide_cstr_ptr(sz_app), @Win32Runtime.wide_cstr_ptr(sz_other_stuff), h_icon))
 }
 
@@ -120,6 +133,10 @@ pub fn try_shell_about_w(h_wnd : UInt64, sz_app : Bytes, sz_other_stuff : Bytes,
 
 #cfg(platform="windows")
 pub fn try_shell_execute_a(hwnd : UInt64, lp_operation : Bytes, lp_file : Bytes, lp_parameters : Bytes, lp_directory : Bytes, n_show_cmd : Int32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_operation)
+  defer @Win32Runtime.keep_alive(lp_file)
+  defer @Win32Runtime.keep_alive(lp_parameters)
+  defer @Win32Runtime.keep_alive(lp_directory)
   @Win32Runtime.result_from_handle(shell_execute_a(hwnd, @Win32Runtime.cstr_ptr(lp_operation), @Win32Runtime.cstr_ptr(lp_file), @Win32Runtime.cstr_ptr(lp_parameters), @Win32Runtime.cstr_ptr(lp_directory), n_show_cmd))
 }
 
@@ -136,6 +153,10 @@ pub fn try_shell_execute_a(hwnd : UInt64, lp_operation : Bytes, lp_file : Bytes,
 
 #cfg(platform="windows")
 pub fn try_shell_execute_w(hwnd : UInt64, lp_operation : Bytes, lp_file : Bytes, lp_parameters : Bytes, lp_directory : Bytes, n_show_cmd : Int32) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(lp_operation)
+  defer @Win32Runtime.keep_alive(lp_file)
+  defer @Win32Runtime.keep_alive(lp_parameters)
+  defer @Win32Runtime.keep_alive(lp_directory)
   @Win32Runtime.result_from_handle(shell_execute_w(hwnd, @Win32Runtime.wide_cstr_ptr(lp_operation), @Win32Runtime.wide_cstr_ptr(lp_file), @Win32Runtime.wide_cstr_ptr(lp_parameters), @Win32Runtime.wide_cstr_ptr(lp_directory), n_show_cmd))
 }
 

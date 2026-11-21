@@ -9,6 +9,7 @@ pub fn help_w(
   u_command : UInt32,
   dw_data : UInt64,
 ) -> UInt64 {
+  defer @Win32Runtime.keep_alive(file_w_z)
   html_help_w(hwnd_caller, @Win32Runtime.wide_cstr_ptr(file_w_z), u_command, dw_data)
 }
 

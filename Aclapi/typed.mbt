@@ -22,6 +22,7 @@ pub fn try_get_named_security_info_w(
   pp_sacl : UInt64,
   pp_security_descriptor : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(object_name_w_z)
   result_from_win32_error(
     get_named_security_info_w(
       @Win32Runtime.wide_cstr_ptr(object_name_w_z),
@@ -69,6 +70,7 @@ pub fn try_get_named_security_info_a(
   pp_sacl : UInt64,
   pp_security_descriptor : Bytes,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(object_name_z)
   result_from_win32_error(
     get_named_security_info_a(
       @Win32Runtime.cstr_ptr(object_name_z),
@@ -115,6 +117,7 @@ pub fn try_set_named_security_info_w(
   p_dacl : UInt64,
   p_sacl : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(object_name_w_z)
   result_from_win32_error(
     set_named_security_info_w(
       @Win32Runtime.wide_cstr_ptr(object_name_w_z),
@@ -158,6 +161,7 @@ pub fn try_set_named_security_info_a(
   p_dacl : UInt64,
   p_sacl : UInt64,
 ) -> Result[Unit, UInt32] {
+  defer @Win32Runtime.keep_alive(object_name_z)
   result_from_win32_error(
     set_named_security_info_a(
       @Win32Runtime.cstr_ptr(object_name_z),
@@ -362,6 +366,7 @@ pub fn try_free_inherited_from_array(
 
 #cfg(platform="windows")
 pub fn build_trustee_name_w(p_trustee : Bytes, name_w_z : Bytes) -> Unit {
+  defer @Win32Runtime.keep_alive(name_w_z)
   build_trustee_with_name_w(p_trustee, @Win32Runtime.wide_cstr_ptr(name_w_z))
 }
 
@@ -390,6 +395,7 @@ pub fn build_explicit_access_name_w(
   access_mode : Int32,
   inheritance : UInt,
 ) -> Unit {
+  defer @Win32Runtime.keep_alive(trustee_name_w_z)
   build_explicit_access_with_name_w(
     p_explicit_access,
     @Win32Runtime.wide_cstr_ptr(trustee_name_w_z),

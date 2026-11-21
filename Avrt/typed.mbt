@@ -36,6 +36,7 @@ pub fn set_mm_thread_characteristics_w(
   task_name_w_z : Bytes,
   task_index : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(task_name_w_z)
   let h = av_set_mm_thread_characteristics_w(
     @Win32Runtime.wide_cstr_ptr(task_name_w_z),
     task_index,
@@ -62,6 +63,7 @@ pub fn set_mm_thread_characteristics_a(
   task_name_z : Bytes,
   task_index : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(task_name_z)
   let h = av_set_mm_thread_characteristics_a(
     @Win32Runtime.cstr_ptr(task_name_z),
     task_index,
@@ -157,6 +159,8 @@ pub fn try_join_thread_ordering_group(context : Bytes, thread_ordering_guid : By
 
 #cfg(platform="windows")
 pub fn set_mm_max_thread_characteristics_a(first_task_z : Bytes, second_task_z : Bytes, task_index : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(first_task_z)
+  defer @Win32Runtime.keep_alive(second_task_z)
   let h = av_set_mm_max_thread_characteristics_a(@Win32Runtime.cstr_ptr(first_task_z), @Win32Runtime.cstr_ptr(second_task_z), task_index)
   if h == 0 { Err(@Win32Runtime.get_last_error()) } else { Ok(h) }
 }
@@ -171,6 +175,8 @@ pub fn set_mm_max_thread_characteristics_a(first_task_z : Bytes, second_task_z :
 
 #cfg(platform="windows")
 pub fn set_mm_max_thread_characteristics_w(first_task_z : Bytes, second_task_z : Bytes, task_index : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(first_task_z)
+  defer @Win32Runtime.keep_alive(second_task_z)
   let h = av_set_mm_max_thread_characteristics_w(@Win32Runtime.wide_cstr_ptr(first_task_z), @Win32Runtime.wide_cstr_ptr(second_task_z), task_index)
   if h == 0 { Err(@Win32Runtime.get_last_error()) } else { Ok(h) }
 }

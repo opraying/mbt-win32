@@ -10,6 +10,8 @@ pub fn try_date_format_a(
   format_z : Bytes,
   date_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(date_str)
+  defer @Win32Runtime.keep_alive(format_z)
   let n = get_date_format_a(
     locale,
     dw_flags,
@@ -49,6 +51,8 @@ pub fn try_date_format_w(
   format_w_z : Bytes,
   date_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(date_str)
+  defer @Win32Runtime.keep_alive(format_w_z)
   let n = get_date_format_w(
     locale,
     dw_flags,
@@ -89,6 +93,10 @@ pub fn try_date_format_ex(
   date_str : Bytes,
   calendar_w_z : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(date_str)
+  defer @Win32Runtime.keep_alive(locale_name_w_z)
+  defer @Win32Runtime.keep_alive(format_w_z)
+  defer @Win32Runtime.keep_alive(calendar_w_z)
   let n = get_date_format_ex(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,
@@ -131,6 +139,8 @@ pub fn try_time_format_a(
   format_z : Bytes,
   time_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(time_str)
+  defer @Win32Runtime.keep_alive(format_z)
   let n = get_time_format_a(
     locale,
     dw_flags,
@@ -170,6 +180,8 @@ pub fn try_time_format_w(
   format_w_z : Bytes,
   time_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(time_str)
+  defer @Win32Runtime.keep_alive(format_w_z)
   let n = get_time_format_w(
     locale,
     dw_flags,
@@ -209,6 +221,9 @@ pub fn try_time_format_ex(
   format_w_z : Bytes,
   time_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(time_str)
+  defer @Win32Runtime.keep_alive(locale_name_w_z)
+  defer @Win32Runtime.keep_alive(format_w_z)
   let n = get_time_format_ex(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,
@@ -249,6 +264,9 @@ pub fn try_duration_format_ex(
   format_w_z : Bytes,
   duration_str : Bytes,
 ) -> Result[Int32, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(duration_str)
+  defer @Win32Runtime.keep_alive(locale_name_w_z)
+  defer @Win32Runtime.keep_alive(format_w_z)
   let n = get_duration_format_ex(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,

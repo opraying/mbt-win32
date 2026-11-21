@@ -26,6 +26,26 @@ pub const CERT_SYSTEM_STORE_CURRENT_USER : UInt32 = 65536
 
 pub const CERT_SYSTEM_STORE_LOCAL_MACHINE : UInt32 = 131072
 
+pub const OFF_CERT_CHAIN_CONTEXT_ChainId : Int32 = 52
+
+pub const OFF_CERT_CHAIN_CONTEXT_TrustStatus : Int32 = 4
+
+pub const OFF_CERT_CHAIN_CONTEXT_cChain : Int32 = 12
+
+pub const OFF_CERT_CHAIN_CONTEXT_cLowerQualityChainContext : Int32 = 24
+
+pub const OFF_CERT_CHAIN_CONTEXT_cbSize : Int32 = 0
+
+pub const OFF_CERT_CHAIN_CONTEXT_dwCreateFlags : Int32 = 48
+
+pub const OFF_CERT_CHAIN_CONTEXT_dwRevocationFreshnessTime : Int32 = 44
+
+pub const OFF_CERT_CHAIN_CONTEXT_fHasRevocationFreshnessTime : Int32 = 40
+
+pub const OFF_CERT_CHAIN_CONTEXT_rgpChain : Int32 = 16
+
+pub const OFF_CERT_CHAIN_CONTEXT_rgpLowerQualityChainContext : Int32 = 32
+
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
 
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0
@@ -150,6 +170,8 @@ pub const OFF_CTL_INFO_rgExtension : Int32 = 120
 
 pub const PKCS_7_ASN_ENCODING : UInt32 = 65536
 
+pub const SIZEOF_CERT_CHAIN_CONTEXT : Int32 = 72
+
 pub const SIZEOF_CERT_CONTEXT : Int32 = 40
 
 pub const SIZEOF_CERT_INFO : Int32 = 208
@@ -180,7 +202,7 @@ pub fn close_store(UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn filetime_to_unix_seconds(@Win32Runtime.FileTime) -> Int64
 
-pub fn free_certificate_chain(Bytes) -> Unit
+pub fn free_certificate_chain(UInt64) -> Unit
 
 pub fn free_certificate_context(UInt64) -> Result[Unit, UInt32]
 

@@ -64,6 +64,7 @@ pub fn is_null(plsn : Bytes) -> Bool {
 
 #cfg(platform="windows")
 pub fn create_log(log_file_name_w_z : Bytes, f_desired_access : UInt32, dw_share_mode : UInt, psa_log_file : UInt64, f_create_disposition : UInt, f_flags_and_attributes : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(log_file_name_w_z)
   @Win32Runtime.result_from_handle(create_log_file(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), f_desired_access, dw_share_mode, psa_log_file, f_create_disposition, f_flags_and_attributes))
 }
 
@@ -118,6 +119,7 @@ pub fn try_delete_log_by_handle(h_log : UInt64) -> Result[Unit, @Win32Runtime.Wi
 
 #cfg(platform="windows")
 pub fn try_delete_log_file(log_file_name_w_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(log_file_name_w_z)
   @Win32Runtime.result_from_bool(delete_log_file(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), @Win32Runtime.null_ptr()))
 }
 
@@ -181,6 +183,7 @@ pub fn try_get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buf
 
 #cfg(platform="windows")
 pub fn try_validate_log(log_file_name_w_z : Bytes, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(log_file_name_w_z)
   @Win32Runtime.result_from_bool(validate_log(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), psa_log_file, pinfo_buffer, pcb_buffer))
 }
 

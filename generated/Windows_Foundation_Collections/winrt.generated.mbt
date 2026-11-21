@@ -1021,6 +1021,7 @@ pub fn IMap_String_Object::get_view_result_iid() -> @Win32Runtime.Guid {
 pub fn IMap_String_Object::insert(self : IMap_String_Object, key : String, value : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(value)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(10, w_h0.raw_ptr(), value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1176,6 +1177,7 @@ pub fn IObservableMap_String_Object::release(self : IObservableMap_String_Object
 ///|
 /// `IObservableMap`2::add_MapChanged` [event] (vtable slot 6).
 pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_String_Object, vhnd : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vhnd)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, vhnd.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)

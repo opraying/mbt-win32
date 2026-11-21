@@ -7,6 +7,7 @@ pub fn destination_reachable_w(
   destination_w_z : Bytes,
   lp_qoc_info : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(destination_w_z)
   @Win32Runtime.result_from_bool(
     is_destination_reachable_w(@Win32Runtime.wide_cstr_ptr(destination_w_z), lp_qoc_info),
   )

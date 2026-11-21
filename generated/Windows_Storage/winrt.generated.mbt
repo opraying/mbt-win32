@@ -512,6 +512,7 @@ pub fn IPathIOStatics::read_lines_with_encoding_async_completed_handler_iid() ->
 pub fn IPathIOStatics::write_lines_async(self : IPathIOStatics, absolute_path : String, lines : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(lines)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(14, w_h0.raw_ptr(), lines.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -530,6 +531,7 @@ pub fn IPathIOStatics::write_lines_async_completed_handler_iid() -> @Win32Runtim
 pub fn IPathIOStatics::write_lines_with_encoding_async(self : IPathIOStatics, absolute_path : String, lines : @Win32Runtime.ComPtr, encoding : Int) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(lines)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(15, w_h0.raw_ptr(), lines.raw(), encoding.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -548,6 +550,7 @@ pub fn IPathIOStatics::write_lines_with_encoding_async_completed_handler_iid() -
 pub fn IPathIOStatics::append_lines_async(self : IPathIOStatics, absolute_path : String, lines : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(lines)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(16, w_h0.raw_ptr(), lines.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -566,6 +569,7 @@ pub fn IPathIOStatics::append_lines_async_completed_handler_iid() -> @Win32Runti
 pub fn IPathIOStatics::append_lines_with_encoding_async(self : IPathIOStatics, absolute_path : String, lines : @Win32Runtime.ComPtr, encoding : Int) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(lines)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(17, w_h0.raw_ptr(), lines.raw(), encoding.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -609,6 +613,7 @@ pub fn IPathIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtim
 pub fn IPathIOStatics::write_buffer_async(self : IPathIOStatics, absolute_path : String, buffer : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(absolute_path)
   defer w_h0.delete()
+  defer @Win32Runtime.keep_alive_com(buffer)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(19, w_h0.raw_ptr(), buffer.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1134,6 +1139,7 @@ pub fn IQueryOptions::set_thumbnail_prefetch(self : IQueryOptions, mode : Int, r
 ///|
 /// `IQueryOptions::SetPropertyPrefetch` (vtable slot 23).
 pub fn IQueryOptions::set_property_prefetch(self : IQueryOptions, options : UInt, properties_to_retrieve : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(properties_to_retrieve)
   let w_hr = self.ptr.call2(23, options.to_uint64(), properties_to_retrieve.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
@@ -1248,6 +1254,7 @@ pub fn IStorageFolderStatics2::release(self : IStorageFolderStatics2) -> Unit {
 ///|
 /// `IStorageFolderStatics2::GetFolderFromPathForUserAsync` (vtable slot 6).
 pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async(self : IStorageFolderStatics2, user : @Win32Runtime.ComPtr, path : String) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(user)
   let w_h1 = @Win32Runtime.HString::from_string(path)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1317,6 +1324,7 @@ pub fn IQueryOptionsFactory::release(self : IQueryOptionsFactory) -> Unit {
 ///|
 /// `IQueryOptionsFactory::CreateCommonFileQuery` (vtable slot 6).
 pub fn IQueryOptionsFactory::create_common_file_query(self : IQueryOptionsFactory, query : Int, file_type_filter : @Win32Runtime.ComPtr) -> IQueryOptions raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(file_type_filter)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(6, query.reinterpret_as_uint().to_uint64(), file_type_filter.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
@@ -1382,6 +1390,7 @@ pub fn IAsyncOperation_StorageFolder::release(self : IAsyncOperation_StorageFold
 ///|
 /// `IAsyncOperation`1::put_Completed` [propput] (vtable slot 6).
 pub fn IAsyncOperation_StorageFolder::set_completed(self : IAsyncOperation_StorageFolder, handler : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(handler)
   let w_hr = self.ptr.call1(6, handler.raw())
   @Win32Runtime.check_hresult(w_hr)
 }

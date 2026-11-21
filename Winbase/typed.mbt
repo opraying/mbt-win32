@@ -37,6 +37,7 @@ pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Erro
 
 #cfg(platform="windows")
 pub fn add_atom(name_w_z : Bytes) -> UInt16 {
+  defer @Win32Runtime.keep_alive(name_w_z)
   add_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
 }
 
@@ -61,6 +62,7 @@ pub fn delete_atom_value(n_atom : UInt16) -> UInt16 {
 
 #cfg(platform="windows")
 pub fn find_atom(name_w_z : Bytes) -> UInt16 {
+  defer @Win32Runtime.keep_alive(name_w_z)
   find_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
 }
 
@@ -87,6 +89,7 @@ pub fn atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt3
 
 #cfg(platform="windows")
 pub fn global_add_atom(name_w_z : Bytes) -> UInt16 {
+  defer @Win32Runtime.keep_alive(name_w_z)
   global_add_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
 }
 
@@ -111,6 +114,7 @@ pub fn global_delete_atom_value(n_atom : UInt16) -> UInt16 {
 
 #cfg(platform="windows")
 pub fn global_find_atom(name_w_z : Bytes) -> UInt16 {
+  defer @Win32Runtime.keep_alive(name_w_z)
   global_find_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
 }
 

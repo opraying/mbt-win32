@@ -51,12 +51,12 @@ pub fn free_ctl_context(
 }
 
 #cfg(platform="windows")
-pub fn free_certificate_chain(p_chain_context : Bytes) -> Unit {
+pub fn free_certificate_chain(p_chain_context : UInt64) -> Unit {
   cert_free_certificate_chain(p_chain_context)
 }
 
 #cfg(not(platform="windows"))
-pub fn free_certificate_chain(p_chain_context : Bytes) -> Unit {
+pub fn free_certificate_chain(p_chain_context : UInt64) -> Unit {
   ignore(p_chain_context)
 }
 
@@ -77,6 +77,7 @@ pub fn free_certificate_context(
 
 #cfg(platform="windows")
 pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
+  defer @Win32Runtime.keep_alive(psz_obj_id_z)
   cert_oid_to_alg_id(@Win32Runtime.cstr_ptr(psz_obj_id_z))
 }
 

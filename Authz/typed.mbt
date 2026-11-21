@@ -76,6 +76,7 @@ pub fn try_initialize_resource_manager(
   resource_manager_name_w_z : Bytes,
   ph_authz_resource_manager : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(resource_manager_name_w_z)
   @Win32Runtime.result_from_bool(
     authz_initialize_resource_manager(
       flags,
@@ -134,6 +135,7 @@ pub fn try_uninstall_security_event_source(
   dw_flags : UInt32,
   event_source_name_w_z : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
+  defer @Win32Runtime.keep_alive(event_source_name_w_z)
   @Win32Runtime.result_from_bool(
     authz_uninstall_security_event_source(
       dw_flags,
