@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mmiscapi"
+
+// Values
+pub const OFF_MMCKINFO_ckid : Int32 = 0
+
+pub const OFF_MMCKINFO_cksize : Int32 = 4
+
+pub const OFF_MMCKINFO_dwDataOffset : Int32 = 12
+
+pub const OFF_MMCKINFO_dwFlags : Int32 = 16
+
+pub const OFF_MMCKINFO_fccType : Int32 = 8
+
+pub const OFF_MMIOINFO_adwInfo : Int32 = 72
+
+pub const OFF_MMIOINFO_cchBuffer : Int32 = 28
+
+pub const OFF_MMIOINFO_dwFlags : Int32 = 0
+
+pub const OFF_MMIOINFO_dwReserved1 : Int32 = 84
+
+pub const OFF_MMIOINFO_dwReserved2 : Int32 = 88
+
+pub const OFF_MMIOINFO_fccIOProc : Int32 = 4
+
+pub const OFF_MMIOINFO_hmmio : Int32 = 92
+
+pub const OFF_MMIOINFO_htask : Int32 = 20
+
+pub const OFF_MMIOINFO_lBufOffset : Int32 = 64
+
+pub const OFF_MMIOINFO_lDiskOffset : Int32 = 68
+
+pub const OFF_MMIOINFO_pIOProc : Int32 = 8
+
+pub const OFF_MMIOINFO_pchBuffer : Int32 = 32
+
+pub const OFF_MMIOINFO_pchEndRead : Int32 = 48
+
+pub const OFF_MMIOINFO_pchEndWrite : Int32 = 56
+
+pub const OFF_MMIOINFO_pchNext : Int32 = 40
+
+pub const OFF_MMIOINFO_wErrorRet : Int32 = 16
+
+pub const SIZEOF_MMCKINFO : Int32 = 20
+
+pub const SIZEOF_MMIOINFO : Int32 = 100
+
+pub const WIN32_PACKAGE : String = "Mmiscapi"
+
+pub fn open_w(UInt64, UInt64, UInt32) -> UInt64
+
+pub fn read(UInt64, UInt64, Int32) -> Int32
+
+pub fn seek(UInt64, Int32, Int32) -> Int32
+
+pub fn string_to_fourcc_a(UInt64, UInt32) -> UInt32
+
+pub fn string_to_fourcc_w(UInt64, UInt32) -> UInt32
+
+pub fn try_close(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_flush(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_mmio_rename_a(UInt64, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_mmio_rename_w(UInt64, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_snd_open_sound(UInt64, UInt64, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn write(UInt64, UInt64, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,13 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Foundation",
+  "win32/Combaseapi",
+  "win32/Fileapi",
+  "win32/D2d1",
+  "win32/Dwrite",
+  "win32/Wincodec",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

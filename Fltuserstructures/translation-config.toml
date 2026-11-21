@@ -1,0 +1,12 @@
+[unit]
+framework = "Fltuserstructures"
+rdl = "metadata/win32/fltuserstructures.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fltuserstructures.generated"
+
+[allowlist]
+# fltuserstructures.rdl is Filter Manager structs/enums/consts only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

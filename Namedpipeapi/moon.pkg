@@ -1,0 +1,10 @@
+supported_targets = "native"
+
+import {
+  "win32/Win32Runtime",
+  "win32/Fileapi",
+}
+
+options(
+  "native-stub": [ "nogil.generated.c" ],
+)

@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Wininet"
+
+// Values
+pub const WIN32_PACKAGE : String = "Wininet"
+
+pub fn check_connection_a(Bytes, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn close_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn connect_a(UInt64, Bytes, UInt16, Bytes, Bytes, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn connect_w(UInt64, Bytes, UInt16, Bytes, Bytes, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn get_last_response_info_a(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn open_a(Bytes, UInt32, Bytes, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn open_url_a(UInt64, Bytes, Bytes, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn open_url_w(UInt64, Bytes, Bytes, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn open_w(Bytes, UInt32, Bytes, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn query_option_a(UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn read_file(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_option_a(UInt64, UInt32, Bytes, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

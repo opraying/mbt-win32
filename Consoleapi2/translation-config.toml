@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Consoleapi2"
+rdl = "metadata/win32/consoleapi2.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "consoleapi2.generated"
+
+[allowlist]
+# COORD by-value / return: Int32 (low16=X high16=Y); see Win32Tools/TRANSLATOR.md
+# + @Win32Runtime.coord_pack. Still skipped: Fill*/Scroll* (need CHAR_INFO /
+# SMALL_RECT ptr mixtures), *ConsoleScreenBufferInfo*, Read/WriteConsoleOutput*.
+SetConsoleCursorPosition = true
+GetLargestConsoleWindowSize = true
+SetConsoleScreenBufferSize = true
+FlushConsoleInputBuffer = true
+GenerateConsoleCtrlEvent = true
+SetConsoleActiveScreenBuffer = true
+SetConsoleCP = true
+SetConsoleOutputCP = true
+SetConsoleTextAttribute = true
+SetConsoleTitleA = true
+SetConsoleTitleW = true
+GetConsoleTitleA = true
+GetConsoleTitleW = true
+GetConsoleOriginalTitleA = true
+GetConsoleOriginalTitleW = true
+
+[link]
+msvc_libs = "kernel32.lib"

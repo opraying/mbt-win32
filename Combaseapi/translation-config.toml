@@ -1,0 +1,22 @@
+[unit]
+framework = "Combaseapi"
+rdl = "metadata/win32/combaseapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "combaseapi.generated"
+
+[allowlist]
+CoInitializeEx = true
+CoUninitialize = true
+CoCreateInstance = true
+CoTaskMemAlloc = true
+CoTaskMemFree = true
+CLSIDFromString = true
+IIDFromString = true
+StringFromGUID2 = true
+
+[enums]
+COINIT = true
+CLSCTX = true
+
+[link]
+msvc_libs = "ole32.lib"

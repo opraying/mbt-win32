@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmsname"
+rdl = "metadata/win32/lmsname.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmsname.generated"
+
+[allowlist]
+# lmsname.rdl is LAN Manager service name string constants only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

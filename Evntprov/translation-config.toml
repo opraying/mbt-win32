@@ -1,0 +1,23 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Evntprov"
+rdl = "metadata/win32/evntprov.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "evntprov.generated"
+
+[allowlist]
+# Skipped: PENABLECALLBACK.
+EventRegister = true
+EventUnregister = true
+EventWrite = true
+EventWriteString = true
+EventWriteTransfer = true
+EventWriteEx = true
+EventEnabled = true
+EventProviderEnabled = true
+EventActivityIdControl = true
+EventSetInformation = true
+
+[link]
+msvc_libs = "advapi32.lib"

@@ -1,0 +1,10 @@
+import {
+  "win32/Sysinfoapi",
+  "win32/Errhandlingapi",
+  "win32/Synchapi",
+  "win32/Libloaderapi",
+  "win32/Handleapi",
+}
+
+pkgtype(kind: "executable")
+supported_targets = "native"

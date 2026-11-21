@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mciapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Mciapi"
+
+pub fn get_creator_task(UInt32) -> UInt64
+
+pub fn get_device_id_a(Bytes) -> UInt32
+
+pub fn get_device_id_w(Bytes) -> UInt32
+
+pub fn get_error_string_a(UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_error_string_w(UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn send_command_a(UInt32, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn send_command_w(UInt32, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn send_string_a(Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn send_string_w(Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,44 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Fileapi"
+rdl = "metadata/win32/fileapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fileapi.generated"
+
+[allowlist]
+AreFileApisANSI = true
+GetFileType = true
+GetFileAttributesA = true
+GetFileAttributesW = true
+DeleteFileA = true
+DeleteFileW = true
+FlushFileBuffers = true
+FindClose = true
+GetTempPathA = true
+GetTempPathW = true
+CreateFileA = true
+CreateFileW = true
+ReadFile = true
+WriteFile = true
+FindFirstFileW = true
+FindNextFileW = true
+CreateDirectoryW = true
+RemoveDirectoryW = true
+GetFileSize = true
+GetFileSizeEx = true
+SetFilePointerEx = true
+SetEndOfFile = true
+GetDiskFreeSpaceExW = true
+GetFullPathNameW = true
+GetLogicalDrives = true
+GetLogicalDriveStringsW = true
+
+[nogil]
+# Blocking APIs: the Sys extern binds a generated trampoline that releases the
+# MoonBit GIL around the call (generated/Fileapi/nogil.generated.c; TRANSLATOR.md).
+ReadFile = true
+WriteFile = true
+
+[link]
+msvc_libs = "kernel32.lib"

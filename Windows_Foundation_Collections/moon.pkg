@@ -1,0 +1,9 @@
+// WinRT projection of Windows.Foundation.Collections: Sys = winrt.generated.mbt
+// (generated from Windows.winmd by Win32Tools). Activation goes through win32/Roapi.
+
+import {
+  "win32/Win32Runtime",
+  "win32/Roapi",
+}
+
+supported_targets = "native"

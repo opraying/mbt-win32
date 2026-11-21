@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Usp10"
+rdl = "metadata/win32/usp10.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "usp10.generated"
+
+[allowlist]
+# Uniscribe Script* subset. Skipped: ScriptItemize/Shape/Place/TextOut (heavy SCRIPT_* structs), OpenType variants.
+ScriptIsComplex = true
+ScriptFreeCache = true
+ScriptRecordDigitSubstitution = true
+ScriptApplyDigitSubstitution = true
+ScriptLayout = true
+ScriptBreak = true
+ScriptGetProperties = true
+ScriptStringFree = true
+ScriptStringValidate = true
+ScriptCacheGetHeight = true
+ScriptGetFontProperties = true
+ScriptJustify = true
+
+[link]
+msvc_libs = "usp10.lib"

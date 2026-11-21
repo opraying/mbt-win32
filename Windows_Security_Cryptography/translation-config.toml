@@ -1,0 +1,15 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Security_Cryptography"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Security.Cryptography"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "CryptographicBuffer",
+  "BinaryStringEncoding",
+  "Windows.Storage.Streams.IBuffer",
+]

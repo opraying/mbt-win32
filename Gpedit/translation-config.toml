@@ -1,0 +1,29 @@
+[unit]
+framework = "Gpedit"
+rdl = "metadata/win32/gpedit.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gpedit.generated"
+
+[allowlist]
+# gpedit.dll exports + userenv GPO list helpers (Userenv skips GPO list/RSoP).
+BrowseForGPO = true
+CreateGPOLink = true
+DeleteAllGPOLinks = true
+DeleteGPOLink = true
+ExportRSoPData = true
+ImportRSoPData = true
+FreeGPOListW = true
+FreeGPOListA = true
+GetGPOListW = true
+GetGPOListA = true
+GetAppliedGPOListW = true
+GetAppliedGPOListA = true
+
+RsopAccessCheckByType = true
+RsopFileAccessCheck = true
+RsopResetPolicySettingStatus = true
+RsopSetPolicySettingStatus = true
+
+
+[link]
+msvc_libs = "gpedit.lib;userenv.lib"

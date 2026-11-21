@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Stringapiset"
+rdl = "metadata/win32/stringapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "stringapiset.generated"
+
+[allowlist]
+# stringapiset.h converters/comparers + nearby NLS string maps (Winnls skips formatters).
+MultiByteToWideChar = true
+WideCharToMultiByte = true
+CompareStringOrdinal = true
+CompareStringW = true
+CompareStringA = true
+CompareStringEx = true
+FoldStringW = true
+FoldStringA = true
+GetStringTypeW = true
+GetStringTypeExW = true
+GetStringTypeA = true
+GetStringTypeExA = true
+LCMapStringW = true
+LCMapStringEx = true
+
+[link]
+msvc_libs = "kernel32.lib"

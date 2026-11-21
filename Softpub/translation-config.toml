@@ -1,0 +1,13 @@
+[unit]
+framework = "Softpub"
+rdl = "metadata/win32/softpub.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "softpub.generated"
+
+[allowlist]
+# softpub.h is Authenticode policy-provider GUIDs + Softpub* entry-point names.
+# No windows-rs RDL; Softpub* are not winmd MethodDefs (string constants only).
+__no_methods__ = true
+
+[link]
+msvc_libs = "wintrust.lib"

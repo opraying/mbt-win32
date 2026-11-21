@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sensapi"
+rdl = "metadata/win32/sensapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sensapi.generated"
+
+[allowlist]
+# SENS network-alive helpers. Prefer W; skip A.
+IsNetworkAlive = true
+IsDestinationReachableW = true
+
+[link]
+msvc_libs = "sensapi.lib"

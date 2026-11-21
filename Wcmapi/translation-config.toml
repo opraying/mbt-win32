@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wcmapi"
+rdl = "metadata/win32/wcmapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wcmapi.generated"
+
+[allowlist]
+# Full wcmapi.dll surface (5) + OnDemandConnRouteHelper connectivity hints.
+WcmFreeMemory = true
+WcmGetProfileList = true
+WcmSetProfileList = true
+WcmQueryProperty = true
+WcmSetProperty = true
+OnDemandGetRoutingHint = true
+OnDemandRegisterNotification = true
+OnDemandUnRegisterNotification = true
+GetNetworkConnectivityHint = true
+GetNetworkConnectivityHintForInterface = true
+NotifyNetworkConnectivityHintChange = true
+
+[link]
+msvc_libs = "wcmapi.lib;OnDemandConnRouteHelper.lib;iphlpapi.lib"

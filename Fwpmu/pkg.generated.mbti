@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Fwpmu"
+
+// Values
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Domain : Int32 = 16
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_DomainLength : Int32 = 24
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Flags : Int32 = 44
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Password : Int32 = 32
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_PasswordLength : Int32 = 40
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_User : Int32 = 0
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_UserLength : Int32 = 8
+
+pub const SIZEOF_SEC_WINNT_AUTH_IDENTITY_W : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Fwpmu"
+
+pub fn callout_delete_by_id0(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn callout_delete_by_key0(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn engine_close0(UInt64) -> Result[Unit, UInt32]
+
+pub fn engine_open0(UInt64, UInt32, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn filter_add0(UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn filter_delete_by_id0(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn filter_delete_by_key0(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn free_memory0(Bytes) -> Unit
+
+pub fn provider_add0(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn provider_delete_by_key0(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn sub_layer_add0(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn sub_layer_delete_by_key0(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn transaction_abort0(UInt64) -> Result[Unit, UInt32]
+
+pub fn transaction_begin0(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn transaction_commit0(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

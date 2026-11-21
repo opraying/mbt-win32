@@ -1,0 +1,5 @@
+{
+  "package": "win32/Magnification",
+  "dlls": ["magnification.dll"],
+  "msvc_libs": ["magnification.lib"]
+}

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Lmaccess"
+
+// Values
+pub const WIN32_PACKAGE : String = "Lmaccess"
+
+pub fn group_add_user(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn group_del(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn group_del_user(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn local_group_del(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_dc_name(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_group_add(UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_local_group_add(UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_user_add(UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_user_change_password(UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn user_del(UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

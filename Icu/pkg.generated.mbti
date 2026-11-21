@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Icu"
+
+// Values
+pub const WIN32_PACKAGE : String = "Icu"
+
+pub fn char_digit_value(Int32) -> Int32
+
+pub fn char_type(Int32) -> Byte
+
+pub fn fold_case(Int32, UInt32) -> Int32
+
+pub fn has_binary_property(Int32, Int32) -> Bool
+
+pub fn is_alpha(Int32) -> Bool
+
+pub fn is_digit(Int32) -> Bool
+
+pub fn is_u_white_space(Int32) -> Bool
+
+pub fn strcmp(UInt64, UInt64) -> Int32
+
+pub fn strlen(UInt64) -> Int32
+
+pub fn to_lower(Int32) -> Int32
+
+pub fn to_upper(Int32) -> Int32
+
+pub fn try_u_char_direction(Int32) -> Int32
+
+pub fn try_u_char_mirror(Int32) -> Int32
+
+pub fn try_u_digit(Int32, Byte) -> Int32
+
+pub fn try_u_for_digit(Int32, Byte) -> Int32
+
+pub fn try_u_get_combining_class(Int32) -> Byte
+
+pub fn try_u_isalnum(Int32) -> Bool
+
+pub fn try_u_isblank(Int32) -> Bool
+
+pub fn try_u_islower(Int32) -> Bool
+
+pub fn try_u_ispunct(Int32) -> Bool
+
+pub fn try_u_isspace(Int32) -> Bool
+
+pub fn try_u_isupper(Int32) -> Bool
+
+pub fn try_u_totitle(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

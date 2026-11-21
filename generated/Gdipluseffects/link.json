@@ -1,0 +1,5 @@
+{
+  "package": "win32/Gdipluseffects",
+  "dlls": ["gdiplus.dll"],
+  "msvc_libs": ["gdiplus.lib"]
+}

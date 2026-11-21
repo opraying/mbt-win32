@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Lzexpand"
+
+// Values
+pub const OFF_OFSTRUCT_Reserved1 : Int32 = 4
+
+pub const OFF_OFSTRUCT_Reserved2 : Int32 = 6
+
+pub const OFF_OFSTRUCT_cBytes : Int32 = 0
+
+pub const OFF_OFSTRUCT_fFixedDisk : Int32 = 1
+
+pub const OFF_OFSTRUCT_nErrCode : Int32 = 2
+
+pub const OFF_OFSTRUCT_szPathName : Int32 = 8
+
+pub const SIZEOF_OFSTRUCT : Int32 = 136
+
+pub const WIN32_PACKAGE : String = "Lzexpand"
+
+pub fn lz_close_file(Int32) -> Unit
+
+pub fn lz_done_cleanup() -> Unit
+
+pub fn try_copy_lz_file(Int32, Int32) -> Result[Int32, Int32]
+
+pub fn try_get_expanded_name_a(UInt64, UInt64) -> Result[Int32, Int32]
+
+pub fn try_get_expanded_name_w(UInt64, UInt64) -> Result[Int32, Int32]
+
+pub fn try_lz_copy(Int32, Int32) -> Result[Int32, Int32]
+
+pub fn try_lz_init(Int32) -> Result[Int32, Int32]
+
+pub fn try_lz_open_file_a(UInt64, Bytes, UInt16) -> Result[Int32, Int32]
+
+pub fn try_lz_open_file_w(UInt64, Bytes, UInt16) -> Result[Int32, Int32]
+
+pub fn try_lz_read(Int32, UInt64, Int32) -> Result[Int32, Int32]
+
+pub fn try_lz_seek(Int32, Int32, Int32) -> Result[Int32, Int32]
+
+pub fn try_lz_start() -> Result[Int32, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

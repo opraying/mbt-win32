@@ -1,0 +1,237 @@
+///|
+/// \`THREAD_START_ROUTINE\` trampoline: run a MoonBit closure on a new OS thread.
+///
+/// Safety model (see \`runtime.c\` "THREAD_START_ROUTINE trampoline"):
+/// MoonBit's native runtime uses non-atomic reference counting but keeps no
+/// other per-thread state, so MoonBit code may run on several OS threads as
+/// long as execution is serialized by the GIL. Before any thread is spawned
+/// the main thread runs MoonBit *without* holding the GIL; \`spawn_thread\`
+/// therefore makes the calling thread adopt the GIL permanently. Consequences:
+///
+/// - Workers run MoonBit only while the spawning thread is parked inside a
+///   GIL-releasing stub: \`wait_handle\` / \`join_thread\`, \`OwnedHandle::close\`,
+///   COM \`call*\`, and the Typed Synchapi waits (\`@Synchapi.sleep_ms\`,
+///   \`wait_one\` / \`wait_any\` / \`wait_all\`, \`Event::wait\`, \`wait\`). Raw Sys
+///   externs (\`@Synchapi.sleep\`, \`wait_for_single_object\`,
+///   \`wait_for_multiple_objects\`) do NOT release the GIL — waiting on a worker
+///   through them deadlocks.
+/// - \`@Threadpoolapiset\` work items / timers follow the same model (creating
+///   one adopts the GIL; pool callbacks enter it).
+/// - MoonBit state shared between threads needs no extra lock (the GIL
+///   serializes it); only state observed across a GIL-releasing call can
+///   change underneath you.
+/// - This is concurrency (interleaving at blocking calls), not parallel
+///   MoonBit execution. Workers themselves may block in GIL-releasing stubs.
+/// - The closure must not raise (type \`() -> UInt32\`); its result becomes the
+///   thread exit code (\`GetExitCodeThread\`).
+
+///|
+pub type ThreadProc = () -> UInt32
+
+///|
+let thread_slots : Map[UInt64, ThreadProc] = Map([])
+
+///|
+let thread_next_id : Ref[UInt64] = { val: 1UL, }
+
+///|
+let thread_running : Ref[Int32] = { val: 0, }
+
+///|
+let thread_bound : Ref[Bool] = { val: false, }
+
+///|
+/// \`WaitForSingleObject\` result: the object is signaled.
+pub const WAIT_OBJECT_0_RAW : UInt32 = 0U
+
+///|
+/// \`WaitForSingleObject\` result: the timeout elapsed.
+pub const WAIT_TIMEOUT_RAW : UInt32 = 258U
+
+///|
+/// \`INFINITE\` timeout for \`wait_handle\`.
+pub const INFINITE_TIMEOUT : UInt32 = 0xFFFFFFFFU
+
+///|
+extern "C" fn win32_thread_bind_dispatch(
+  cb : FuncRef[(UInt64) -> UInt32],
+) -> Unit = "win32_thread_bind_dispatch"
+
+///|
+extern "C" fn win32_thread_spawn(slot : UInt64) -> UInt64 = "win32_thread_spawn"
+
+///|
+extern "C" fn win32_wait_handle(h : UInt64, timeout_ms : UInt32) -> UInt32 = "win32_wait_handle"
+
+///|
+#borrow(out_code)
+extern "C" fn win32_thread_exit_code(
+  h : UInt64,
+  out_code : FixedArray[UInt32],
+) -> Int32 = "win32_thread_exit_code"
+
+///|
+extern "C" fn win32_gil_held_ffi() -> Int32 = "win32_gil_held"
+
+///|
+/// Runs on the worker thread with the GIL held.
+fn thread_dispatch(slot_id : UInt64) -> UInt32 {
+  match thread_slots.get(slot_id) {
+    None => 0U
+    Some(f) => {
+      thread_slots.remove(slot_id)
+      thread_running.val += 1
+      let res = f()
+      thread_running.val -= 1
+      res
+    }
+  }
+}
+
+///|
+fn ensure_thread_bound() -> Unit {
+  if !thread_bound.val {
+    thread_bound.val = true
+    win32_thread_bind_dispatch(fn(slot_id) { thread_dispatch(slot_id) })
+  }
+}
+
+///|
+/// Start \`f\` on a new OS thread (\`CreateThread\`). Returns the thread
+/// \`HANDLE\` as an \`OwnedHandle\`; wait with \`wait_handle\` / \`join_thread\`
+/// and close it afterwards. Raises \`Win32ErrorCode(GetLastError())\` if the
+/// thread could not be created (the closure is then dropped, never run).
+pub fn spawn_thread(f : ThreadProc) -> OwnedHandle raise Win32Failure {
+  ensure_thread_bound()
+  let id = thread_next_id.val
+  thread_next_id.val = id + 1UL
+  thread_slots[id] = f
+  let raw = win32_thread_spawn(id)
+  if raw == 0UL {
+    let err = get_last_error()
+    thread_slots.remove(id)
+    raise Win32ErrorCode(err)
+  }
+  win32_handle_wrap_ffi(raw)
+}
+
+///|
+/// \`WaitForSingleObject\` with the GIL released (so spawned workers can run).
+/// Returns \`WAIT_OBJECT_0_RAW\` or \`WAIT_TIMEOUT_RAW\` (or another \`WAIT_*\`
+/// code such as \`WAIT_ABANDONED\`); raises on \`WAIT_FAILED\`.
+pub fn wait_handle(
+  h : OwnedHandle,
+  timeout_ms : UInt32,
+) -> UInt32 raise Win32Failure {
+  let r = win32_wait_handle(h.raw(), timeout_ms)
+  if r == 0xFFFFFFFFU {
+    raise Win32ErrorCode(get_last_error())
+  }
+  r
+}
+
+///|
+/// \`GetExitCodeThread\` (\`259\` = \`STILL_ACTIVE\` while running).
+pub fn thread_exit_code(h : OwnedHandle) -> UInt32 raise Win32Failure {
+  let out : FixedArray[UInt32] = FixedArray::make(1, 0U)
+  if win32_thread_exit_code(h.raw(), out) == 0 {
+    raise Win32ErrorCode(get_last_error())
+  }
+  out[0]
+}
+
+///|
+/// Wait (GIL released, no timeout) for the thread to finish and return its
+/// exit code. Does not close the handle.
+pub fn join_thread(h : OwnedHandle) -> UInt32 raise Win32Failure {
+  let _ = wait_handle(h, INFINITE_TIMEOUT)
+  thread_exit_code(h)
+}
+
+///|
+/// Spawned closures not yet started plus closures currently running.
+pub fn live_threads() -> Int32 {
+  thread_slots.length() + thread_running.val
+}
+
+///|
+/// Whether the current OS thread holds the MoonBit GIL.
+pub fn gil_held() -> Bool {
+  win32_gil_held_ffi() != 0
+}
+
+// ---------------------------------------------------------------------------
+// Scoped GIL ownership
+// ---------------------------------------------------------------------------
+
+///|
+extern "C" fn win32_gil_source_acquire_ffi() -> Unit = "win32_gil_source_acquire"
+
+///|
+extern "C" fn win32_gil_source_release_ffi() -> Unit = "win32_gil_source_release"
+
+///|
+extern "C" fn win32_gil_sources_ffi() -> Int64 = "win32_gil_sources"
+
+///|
+extern "C" fn win32_gil_adopted_ffi() -> Int32 = "win32_gil_adopted"
+
+///|
+/// Live foreign-callback sources (spawned threads whose closure has not yet
+/// returned, open thread-pool items, open WinRT delegates, open
+/// `ThreadScope`s). The GIL is adopted while this is non-zero.
+pub fn gil_sources() -> Int64 {
+  win32_gil_sources_ffi()
+}
+
+///|
+/// Whether the current OS thread has adopted the GIL because a source is
+/// live (the "home" thread outside callbacks). `false` inside a
+/// GIL-releasing call and on worker / pool threads.
+pub fn gil_adopted() -> Bool {
+  win32_gil_adopted_ffi() != 0
+}
+
+///|
+/// An explicit GIL-ownership scope: a source that keeps the current thread
+/// adopted from `enter()` to `close()`. Useful to keep one ownership
+/// window across several short-lived workers / pool items, or around raw Sys
+/// callbacks you wire up yourself. Scopes nest (reference counted). Always
+/// close it (no finalizer); prefer `with_threads`.
+pub struct ThreadScope {
+  open : Ref[Bool]
+}
+
+///|
+/// Open a scope: the calling thread adopts the GIL (if it is not already
+/// inside a foreign callback).
+pub fn ThreadScope::enter() -> ThreadScope {
+  win32_gil_source_acquire_ffi()
+  { open: { val: true } }
+}
+
+///|
+/// Close the scope. When it was the last live source the thread gives the
+/// GIL back immediately. Idempotent.
+pub fn ThreadScope::close(self : ThreadScope) -> Unit {
+  if self.open.val {
+    self.open.val = false
+    win32_gil_source_release_ffi()
+  }
+}
+
+///|
+/// Whether `close()` has not been called yet.
+pub fn ThreadScope::is_open(self : ThreadScope) -> Bool {
+  self.open.val
+}
+
+///|
+/// Run `f` inside a `ThreadScope`: the GIL is adopted on entry and given back
+/// on exit (also when `f` raises) once no worker / pool item / delegate
+/// created inside is still live. Nested calls are reference counted.
+pub fn[T] with_threads(f : () -> T raise?) -> T raise? {
+  let scope = ThreadScope::enter()
+  defer scope.close()
+  f()
+}

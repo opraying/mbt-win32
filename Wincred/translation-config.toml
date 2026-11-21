@@ -1,0 +1,34 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wincred"
+rdl = "metadata/win32/wincred.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wincred.generated"
+
+[allowlist]
+CredWriteW = true
+CredReadW = true
+CredDeleteW = true
+CredEnumerateW = true
+CredFree = true
+CredGetSessionTypes = true
+CredIsMarshaledCredentialW = true
+CredMarshalCredentialW = true
+CredUnmarshalCredentialW = true
+CredProtectW = true
+CredUnprotectW = true
+CredIsProtectedW = true
+CredFindBestCredentialW = true
+
+[constants]
+CRED_TYPE_GENERIC = true
+CRED_PERSIST_SESSION = true
+CRED_PERSIST_LOCAL_MACHINE = true
+CRED_PERSIST_ENTERPRISE = true
+CRED_MAX_CREDENTIAL_BLOB_SIZE = true
+
+# Skipped: A variants; CredUI* / Pack* (credui.dll).
+
+[link]
+msvc_libs = "advapi32.lib"

@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Processenv"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Processenv"
+
+pub fn command_line() -> String
+
+pub fn command_line_w() -> UInt64
+
+pub fn current_dir() -> String raise @Win32Runtime.Win32Failure
+
+pub fn current_directory_a(UInt32, Bytes) -> UInt32
+
+pub fn current_directory_w(UInt32, Bytes) -> UInt32
+
+pub fn env_get(String) -> String? raise @Win32Runtime.Win32Failure
+
+pub fn env_remove(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn env_set(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn env_vars() -> Array[(String, String)] raise @Win32Runtime.Win32Failure
+
+pub fn expand_env(String) -> String raise @Win32Runtime.Win32Failure
+
+pub fn set_current_dir(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_directory_a(Bytes) -> Result[Unit, UInt32]
+
+pub fn set_directory_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn set_std(UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn std_handle(UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_set_environment_variable_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

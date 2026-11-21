@@ -1,0 +1,28 @@
+[unit]
+framework = "Consoleapi"
+rdl = "metadata/win32/consoleapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "consoleapi.generated"
+
+[allowlist]
+AllocConsole = true
+FreeConsole = true
+AttachConsole = true
+GetConsoleCP = true
+GetConsoleOutputCP = true
+GetConsoleMode = true
+SetConsoleMode = true
+GetNumberOfConsoleInputEvents = true
+ReadConsoleA = true
+ReadConsoleW = true
+WriteConsoleA = true
+WriteConsoleW = true
+ReadConsoleInputA = true
+ReadConsoleInputW = true
+PeekConsoleInputA = true
+PeekConsoleInputW = true
+SetConsoleCtrlHandler = true
+# Skipped: ClosePseudoConsole / CreatePseudoConsole (HPCON); AllocConsoleWithOptions (struct).
+
+[link]
+msvc_libs = "kernel32.lib"

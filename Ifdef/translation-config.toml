@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ifdef"
+rdl = "metadata/win32/ifdef.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ifdef.generated"
+
+[allowlist]
+# ifdef.rdl is NET_IF* / IF_* interface index types (0 extern fns).
+# Curated NET_IF_* / IF_MAX_* in Ifdef/constants.mbt.
+# Netioapi / Iphlpapi own the real interface APIs.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

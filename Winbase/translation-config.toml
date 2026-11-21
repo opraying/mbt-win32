@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winbase"
+rdl = "metadata/win32/winbase.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winbase.generated"
+
+[allowlist]
+GetActiveProcessorCount = true
+GetActiveProcessorGroupCount = true
+GetMaximumProcessorCount = true
+GetMaximumProcessorGroupCount = true
+GetEnabledXStateFeatures = true
+MulDiv = true
+IsSystemResumeAutomatic = true
+GetSystemDEPPolicy = true
+ConvertFiberToThread = true
+PulseEvent = true
+AddAtomW = true
+DeleteAtom = true
+FindAtomW = true
+GetAtomNameW = true
+GlobalAddAtomW = true
+GlobalDeleteAtom = true
+GlobalFindAtomW = true
+InitAtomTable = true
+SetHandleCount = true
+SetThreadExecutionState = true
+LocalFree = true
+GetUserNameW = true
+QueryFullProcessImageNameW = true
+# Skipped: callback/COM-heavy and string-buffer APIs (FormatMessage*, RegisterWait*, copy/file helpers).
+
+[link]
+msvc_libs = "kernel32.lib;advapi32.lib"

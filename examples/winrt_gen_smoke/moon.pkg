@@ -1,0 +1,13 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Roapi",
+  "win32/WinRT",
+  "win32/Fileapi",
+  "win32/Windows_Data_Json",
+  "win32/Windows_Foundation",
+  "win32/Windows_Storage",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

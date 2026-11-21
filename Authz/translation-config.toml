@@ -1,0 +1,34 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Authz"
+rdl = "metadata/win32/authz.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "authz.generated"
+
+[allowlist]
+# Skipped: AccessCheck/CachedAccessCheck/EvaluateSacl/OpenObjectAudit (reply structs),
+# audit-event varargs, claim/security-attribute modifiers, CapChange callback.
+AuthzFreeContext = true
+AuthzFreeHandle = true
+AuthzFreeResourceManager = true
+AuthzFreeAuditEvent = true
+AuthzFreeCentralAccessPolicyCache = true
+AuthzInitializeResourceManager = true
+AuthzInitializeCompoundContext = true
+AuthzUninstallSecurityEventSource = true
+AuthzUnregisterSecurityEventSource = true
+AuthzUnregisterCapChangeNotification = true
+AuthzInitializeResourceManagerEx = true
+AuthzInitializeRemoteResourceManager = true
+AuthzInstallSecurityEventSource = true
+AuthzRegisterSecurityEventSource = true
+AuthzInitializeContextFromSid = true
+AuthzInitializeContextFromToken = true
+AuthzInitializeContextFromAuthzContext = true
+AuthzGetInformationFromContext = true
+AuthzAddSidsToContext = true
+AuthzSetAppContainerInformation = true
+
+[link]
+msvc_libs = "authz.lib"

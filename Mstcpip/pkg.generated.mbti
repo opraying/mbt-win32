@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mstcpip"
+
+// Values
+pub const OFF_IN6_ADDR_u : Int32 = 0
+
+pub const OFF_IN_ADDR_S_un : Int32 = 0
+
+pub const SIZEOF_IN6_ADDR : Int32 = 16
+
+pub const SIZEOF_IN_ADDR : Int32 = 4
+
+pub const WIN32_PACKAGE : String = "Mstcpip"
+
+pub fn ipv4_address_to_string_a(Bytes, UInt64) -> Result[UInt64, UInt32]
+
+pub fn ipv4_address_to_string_ex_a(Bytes, UInt16, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv4_address_to_string_ex_w(Bytes, UInt16, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv4_address_to_string_w(Bytes, UInt64) -> Result[UInt64, UInt32]
+
+pub fn ipv4_string_to_address_a(UInt64, Byte, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv4_string_to_address_ex_a(UInt64, Byte, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn ipv4_string_to_address_ex_w(UInt64, Byte, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn ipv4_string_to_address_w(UInt64, Byte, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv6_address_to_string_a(Bytes, UInt64) -> Result[UInt64, UInt32]
+
+pub fn ipv6_address_to_string_ex_a(Bytes, UInt32, UInt16, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv6_address_to_string_ex_w(Bytes, UInt32, UInt16, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv6_address_to_string_w(Bytes, UInt64) -> Result[UInt64, UInt32]
+
+pub fn ipv6_string_to_address_a(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn ipv6_string_to_address_ex_a(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn ipv6_string_to_address_ex_w(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn ipv6_string_to_address_w(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

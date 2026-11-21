@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Restartmanager"
+rdl = "metadata/win32/restartmanager.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "restartmanager.generated"
+
+[allowlist]
+# Restart Manager session APIs (all 11 exports).
+RmStartSession = true
+RmJoinSession = true
+RmEndSession = true
+RmRegisterResources = true
+RmGetList = true
+RmShutdown = true
+RmRestart = true
+RmCancelCurrentTask = true
+RmAddFilter = true
+RmRemoveFilter = true
+RmGetFilterList = true
+
+[link]
+msvc_libs = "rstrtmgr.lib"

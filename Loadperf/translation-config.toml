@@ -1,0 +1,23 @@
+[unit]
+framework = "Loadperf"
+rdl = "metadata/win32/loadperf.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "loadperf.generated"
+
+[allowlist]
+# No windows-rs RDL; loadperf.dll from winmd. Prefer W; keep a few A for parity.
+InstallPerfDllW = true
+LoadPerfCounterTextStringsW = true
+UnloadPerfCounterTextStringsW = true
+BackupPerfRegistryToFileW = true
+RestorePerfRegistryFromFileW = true
+UpdatePerfNameFilesW = true
+SetServiceAsTrustedW = true
+InstallPerfDllA = true
+LoadPerfCounterTextStringsA = true
+UnloadPerfCounterTextStringsA = true
+UpdatePerfNameFilesA = true
+SetServiceAsTrustedA = true
+
+[link]
+msvc_libs = "loadperf.lib"

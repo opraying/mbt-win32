@@ -1,0 +1,32 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Processtopologyapi"
+rdl = "metadata/win32/processtopologyapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "processtopologyapi.generated"
+
+[allowlist]
+GetProcessGroupAffinity = true
+GetThreadGroupAffinity = true
+# PreviousGroupAffinity is optional NULL in the C API; emit maps *GROUP_AFFINITY
+# to #borrow Bytes (cannot pass NULL). Callers must supply a SIZEOF_GROUP_AFFINITY
+# scratch buffer even when ignoring the previous affinity.
+SetThreadGroupAffinity = true
+GetProcessDefaultCpuSets = true
+SetProcessDefaultCpuSets = true
+GetThreadSelectedCpuSets = true
+SetThreadSelectedCpuSets = true
+GetSystemCpuSetInformation = true
+GetProcessDefaultCpuSetMasks = true
+SetProcessDefaultCpuSetMasks = true
+GetThreadSelectedCpuSetMasks = true
+SetThreadSelectedCpuSetMasks = true
+ReleaseExclusiveCpuSets = true
+
+[struct_sizes]
+# x64: KAFFINITY Mask (8) + WORD Group (2) + WORD Reserved[3] (6) = 16
+GROUP_AFFINITY = 16
+
+[link]
+msvc_libs = "kernel32.lib"

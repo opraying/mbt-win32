@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mmiscapi"
+rdl = "metadata/win32/mmiscapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mmiscapi.generated"
+
+[allowlist]
+# mmio* I/O + FOURCC/rename + sndOpenSound. Skip InstallIOProc / driver callbacks.
+mmioStringToFOURCCA = true
+mmioStringToFOURCCW = true
+mmioRenameA = true
+mmioRenameW = true
+sndOpenSound = true
+mmioOpenA = true
+mmioOpenW = true
+mmioClose = true
+mmioRead = true
+mmioWrite = true
+mmioSeek = true
+mmioFlush = true
+mmioDescend = true
+mmioAscend = true
+mmioCreateChunk = true
+mmioGetInfo = true
+mmioSetInfo = true
+
+[link]
+msvc_libs = "winmm.lib"

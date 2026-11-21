@@ -1,0 +1,26 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mmeapi"
+rdl = "metadata/win32/mmeapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mmeapi.generated"
+
+[allowlist]
+# Skip *Open/*Close/*Write and device handles (HMIDIIN/HWAVE*/HMIXER* need emit H*→usize).
+auxGetNumDevs = true
+auxGetVolume = true
+auxSetVolume = true
+auxOutMessage = true
+midiInGetNumDevs = true
+midiOutGetNumDevs = true
+waveInGetNumDevs = true
+waveOutGetNumDevs = true
+mixerGetNumDevs = true
+midiInGetErrorTextW = true
+midiOutGetErrorTextW = true
+waveInGetErrorTextW = true
+waveOutGetErrorTextW = true
+
+[link]
+msvc_libs = "winmm.lib"

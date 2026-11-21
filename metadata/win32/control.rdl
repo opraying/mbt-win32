@@ -1,0 +1,307 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const CLSID_FilgraphManager: GUID = 0xe436ebb3_524f_11ce_9f53_0020af0ba770;
+        const FilgraphManager: GUID = 0xe436ebb3_524f_11ce_9f53_0020af0ba770;
+        #[guid(0x56a868b9_0ad4_11ce_b03a_0020af0ba770)]
+        interface IAMCollection: IDispatch {
+            #[special]
+            fn get_Count(&self, #[out] #[retval] plCount: *mut LONG) -> HRESULT;
+            fn Item(&self, #[in] lItem: i32, #[out] #[retval] ppUnk: *mut IUnknown) -> HRESULT;
+            #[special]
+            fn get__NewEnum(&self, #[out] #[retval] ppUnk: *mut IUnknown) -> HRESULT;
+        }
+        #[guid(0xbc9bcf80_dcd2_11d2_abf6_00a0c905f375)]
+        interface IAMStats: IDispatch {
+            fn Reset(&self) -> HRESULT;
+            #[special]
+            fn get_Count(&self, #[out] #[retval] plCount: *mut LONG) -> HRESULT;
+            fn GetValueByIndex(&self, #[in] lIndex: i32, #[out] szName: *mut BSTR, #[out] lCount: *mut i32, #[out] dLast: *mut f64, #[out] dAverage: *mut f64, #[out] dStdDev: *mut f64, #[out] dMin: *mut f64, #[out] dMax: *mut f64) -> HRESULT;
+            fn GetValueByName(&self, #[in] szName: BSTR, #[out] lIndex: *mut i32, #[out] lCount: *mut i32, #[out] dLast: *mut f64, #[out] dAverage: *mut f64, #[out] dStdDev: *mut f64, #[out] dMin: *mut f64, #[out] dMax: *mut f64) -> HRESULT;
+            fn GetIndex(&self, #[in] szName: BSTR, #[in] lCreate: i32, #[out] plIndex: *mut i32) -> HRESULT;
+            fn AddValue(&self, #[in] lIndex: i32, #[in] dValue: f64) -> HRESULT;
+        }
+        #[guid(0x56a868b3_0ad4_11ce_b03a_0020af0ba770)]
+        interface IBasicAudio: IDispatch {
+            #[special]
+            fn put_Volume(&self, #[in] lVolume: i32) -> HRESULT;
+            #[special]
+            fn get_Volume(&self, #[out] #[retval] plVolume: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Balance(&self, #[in] lBalance: i32) -> HRESULT;
+            #[special]
+            fn get_Balance(&self, #[out] #[retval] plBalance: *mut i32) -> HRESULT;
+        }
+        #[guid(0x56a868b5_0ad4_11ce_b03a_0020af0ba770)]
+        interface IBasicVideo: IDispatch {
+            #[special]
+            fn get_AvgTimePerFrame(&self, #[out] #[retval] pAvgTimePerFrame: *mut REFTIME) -> HRESULT;
+            #[special]
+            fn get_BitRate(&self, #[out] #[retval] pBitRate: *mut i32) -> HRESULT;
+            #[special]
+            fn get_BitErrorRate(&self, #[out] #[retval] pBitErrorRate: *mut i32) -> HRESULT;
+            #[special]
+            fn get_VideoWidth(&self, #[out] #[retval] pVideoWidth: *mut i32) -> HRESULT;
+            #[special]
+            fn get_VideoHeight(&self, #[out] #[retval] pVideoHeight: *mut i32) -> HRESULT;
+            #[special]
+            fn put_SourceLeft(&self, #[in] SourceLeft: i32) -> HRESULT;
+            #[special]
+            fn get_SourceLeft(&self, #[out] #[retval] pSourceLeft: *mut i32) -> HRESULT;
+            #[special]
+            fn put_SourceWidth(&self, #[in] SourceWidth: i32) -> HRESULT;
+            #[special]
+            fn get_SourceWidth(&self, #[out] #[retval] pSourceWidth: *mut i32) -> HRESULT;
+            #[special]
+            fn put_SourceTop(&self, #[in] SourceTop: i32) -> HRESULT;
+            #[special]
+            fn get_SourceTop(&self, #[out] #[retval] pSourceTop: *mut i32) -> HRESULT;
+            #[special]
+            fn put_SourceHeight(&self, #[in] SourceHeight: i32) -> HRESULT;
+            #[special]
+            fn get_SourceHeight(&self, #[out] #[retval] pSourceHeight: *mut i32) -> HRESULT;
+            #[special]
+            fn put_DestinationLeft(&self, #[in] DestinationLeft: i32) -> HRESULT;
+            #[special]
+            fn get_DestinationLeft(&self, #[out] #[retval] pDestinationLeft: *mut i32) -> HRESULT;
+            #[special]
+            fn put_DestinationWidth(&self, #[in] DestinationWidth: i32) -> HRESULT;
+            #[special]
+            fn get_DestinationWidth(&self, #[out] #[retval] pDestinationWidth: *mut i32) -> HRESULT;
+            #[special]
+            fn put_DestinationTop(&self, #[in] DestinationTop: i32) -> HRESULT;
+            #[special]
+            fn get_DestinationTop(&self, #[out] #[retval] pDestinationTop: *mut i32) -> HRESULT;
+            #[special]
+            fn put_DestinationHeight(&self, #[in] DestinationHeight: i32) -> HRESULT;
+            #[special]
+            fn get_DestinationHeight(&self, #[out] #[retval] pDestinationHeight: *mut i32) -> HRESULT;
+            fn SetSourcePosition(&self, #[in] Left: i32, #[in] Top: i32, #[in] Width: i32, #[in] Height: i32) -> HRESULT;
+            fn GetSourcePosition(&self, #[out] pLeft: *mut i32, #[out] pTop: *mut i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn SetDefaultSourcePosition(&self) -> HRESULT;
+            fn SetDestinationPosition(&self, #[in] Left: i32, #[in] Top: i32, #[in] Width: i32, #[in] Height: i32) -> HRESULT;
+            fn GetDestinationPosition(&self, #[out] pLeft: *mut i32, #[out] pTop: *mut i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn SetDefaultDestinationPosition(&self) -> HRESULT;
+            fn GetVideoSize(&self, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn GetVideoPaletteEntries(&self, #[in] StartIndex: i32, #[in] Entries: i32, #[out] pRetrieved: *mut i32, #[out] pPalette: *mut i32) -> HRESULT;
+            fn GetCurrentImage(&self, #[in] #[out] pBufferSize: *mut i32, #[out] pDIBImage: *mut i32) -> HRESULT;
+            fn IsUsingDefaultSource(&self) -> HRESULT;
+            fn IsUsingDefaultDestination(&self) -> HRESULT;
+        }
+        #[guid(0x329bb360_f6ea_11d1_9038_00a0c9697298)]
+        interface IBasicVideo2: IBasicVideo {
+            fn GetPreferredAspectRatio(&self, #[out] plAspectX: *mut i32, #[out] plAspectY: *mut i32) -> HRESULT;
+        }
+        #[guid(0x56a868b8_0ad4_11ce_b03a_0020af0ba770)]
+        interface IDeferredCommand: IUnknown {
+            fn Cancel(&self) -> HRESULT;
+            fn Confidence(&self, #[out] pConfidence: *mut LONG) -> HRESULT;
+            fn Postpone(&self, #[in] newtime: REFTIME) -> HRESULT;
+            fn GetHResult(&self, #[out] phrResult: *mut HRESULT) -> HRESULT;
+        }
+        #[guid(0x56a868ba_0ad4_11ce_b03a_0020af0ba770)]
+        interface IFilterInfo: IDispatch {
+            fn FindPin(&self, #[in] strPinID: BSTR, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_Name(&self, #[out] #[retval] strName: *mut BSTR) -> HRESULT;
+            #[special]
+            fn get_VendorInfo(&self, #[out] #[retval] strVendorInfo: *mut BSTR) -> HRESULT;
+            #[special]
+            fn get_Filter(&self, #[out] #[retval] ppUnk: *mut IUnknown) -> HRESULT;
+            #[special]
+            fn get_Pins(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_IsFileSource(&self, #[out] #[retval] pbIsSource: *mut LONG) -> HRESULT;
+            #[special]
+            fn get_Filename(&self, #[out] #[retval] pstrFilename: *mut BSTR) -> HRESULT;
+            #[special]
+            fn put_Filename(&self, #[in] strFilename: BSTR) -> HRESULT;
+        }
+        const IID_IAMCollection: GUID = 0x56a868b9_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IAMStats: GUID = 0xbc9bcf80_dcd2_11d2_abf6_00a0c905f375;
+        const IID_IBasicAudio: GUID = 0x56a868b3_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IBasicVideo: GUID = 0x56a868b5_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IBasicVideo2: GUID = 0x329bb360_f6ea_11d1_9038_00a0c9697298;
+        const IID_IDeferredCommand: GUID = 0x56a868b8_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IFilterInfo: GUID = 0x56a868ba_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IMediaControl: GUID = 0x56a868b1_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IMediaEvent: GUID = 0x56a868b6_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IMediaEventEx: GUID = 0x56a868c0_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IMediaPosition: GUID = 0x56a868b2_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IMediaTypeInfo: GUID = 0x56a868bc_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IPinInfo: GUID = 0x56a868bd_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IQueueCommand: GUID = 0x56a868b7_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IRegFilterInfo: GUID = 0x56a868bb_0ad4_11ce_b03a_0020af0ba770;
+        const IID_IVideoWindow: GUID = 0x56a868b4_0ad4_11ce_b03a_0020af0ba770;
+        #[guid(0x56a868b1_0ad4_11ce_b03a_0020af0ba770)]
+        interface IMediaControl: IDispatch {
+            fn Run(&self) -> HRESULT;
+            fn Pause(&self) -> HRESULT;
+            fn Stop(&self) -> HRESULT;
+            fn GetState(&self, #[in] msTimeout: LONG, #[out] pfs: *mut OAFilterState) -> HRESULT;
+            fn RenderFile(&self, #[in] strFilename: BSTR) -> HRESULT;
+            fn AddSourceFilter(&self, #[in] strFilename: BSTR, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_FilterCollection(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_RegFilterCollection(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            fn StopWhenReady(&self) -> HRESULT;
+        }
+        #[guid(0x56a868b6_0ad4_11ce_b03a_0020af0ba770)]
+        interface IMediaEvent: IDispatch {
+            fn GetEventHandle(&self, #[out] hEvent: *mut OAEVENT) -> HRESULT;
+            fn GetEvent(&self, #[out] lEventCode: *mut i32, #[out] lParam1: *mut LONG_PTR, #[out] lParam2: *mut LONG_PTR, #[in] msTimeout: i32) -> HRESULT;
+            fn WaitForCompletion(&self, #[in] msTimeout: i32, #[out] pEvCode: *mut i32) -> HRESULT;
+            fn CancelDefaultHandling(&self, #[in] lEvCode: i32) -> HRESULT;
+            fn RestoreDefaultHandling(&self, #[in] lEvCode: i32) -> HRESULT;
+            fn FreeEventParams(&self, #[in] lEvCode: i32, #[in] lParam1: LONG_PTR, #[in] lParam2: LONG_PTR) -> HRESULT;
+        }
+        #[guid(0x56a868c0_0ad4_11ce_b03a_0020af0ba770)]
+        interface IMediaEventEx: IMediaEvent {
+            fn SetNotifyWindow(&self, #[in] hwnd: OAHWND, #[in] lMsg: i32, #[in] lInstanceData: LONG_PTR) -> HRESULT;
+            fn SetNotifyFlags(&self, #[in] lNoNotifyFlags: i32) -> HRESULT;
+            fn GetNotifyFlags(&self, #[out] lplNoNotifyFlags: *mut i32) -> HRESULT;
+        }
+        #[guid(0x56a868b2_0ad4_11ce_b03a_0020af0ba770)]
+        interface IMediaPosition: IDispatch {
+            #[special]
+            fn get_Duration(&self, #[out] #[retval] plength: *mut REFTIME) -> HRESULT;
+            #[special]
+            fn put_CurrentPosition(&self, #[in] llTime: REFTIME) -> HRESULT;
+            #[special]
+            fn get_CurrentPosition(&self, #[out] #[retval] pllTime: *mut REFTIME) -> HRESULT;
+            #[special]
+            fn get_StopTime(&self, #[out] #[retval] pllTime: *mut REFTIME) -> HRESULT;
+            #[special]
+            fn put_StopTime(&self, #[in] llTime: REFTIME) -> HRESULT;
+            #[special]
+            fn get_PrerollTime(&self, #[out] #[retval] pllTime: *mut REFTIME) -> HRESULT;
+            #[special]
+            fn put_PrerollTime(&self, #[in] llTime: REFTIME) -> HRESULT;
+            #[special]
+            fn put_Rate(&self, #[in] dRate: f64) -> HRESULT;
+            #[special]
+            fn get_Rate(&self, #[out] #[retval] pdRate: *mut f64) -> HRESULT;
+            fn CanSeekForward(&self, #[out] #[retval] pCanSeekForward: *mut LONG) -> HRESULT;
+            fn CanSeekBackward(&self, #[out] #[retval] pCanSeekBackward: *mut LONG) -> HRESULT;
+        }
+        #[guid(0x56a868bc_0ad4_11ce_b03a_0020af0ba770)]
+        interface IMediaTypeInfo: IDispatch {
+            #[special]
+            fn get_Type(&self, #[out] #[retval] strType: *mut BSTR) -> HRESULT;
+            #[special]
+            fn get_Subtype(&self, #[out] #[retval] strType: *mut BSTR) -> HRESULT;
+        }
+        #[guid(0x56a868bd_0ad4_11ce_b03a_0020af0ba770)]
+        interface IPinInfo: IDispatch {
+            #[special]
+            fn get_Pin(&self, #[out] #[retval] ppUnk: *mut IUnknown) -> HRESULT;
+            #[special]
+            fn get_ConnectedTo(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_ConnectionMediaType(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_FilterInfo(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            #[special]
+            fn get_Name(&self, #[out] #[retval] ppUnk: *mut BSTR) -> HRESULT;
+            #[special]
+            fn get_Direction(&self, #[out] #[retval] ppDirection: *mut LONG) -> HRESULT;
+            #[special]
+            fn get_PinID(&self, #[out] #[retval] strPinID: *mut BSTR) -> HRESULT;
+            #[special]
+            fn get_MediaTypes(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+            fn Connect(&self, #[in] #[opt] pPin: IUnknown) -> HRESULT;
+            fn ConnectDirect(&self, #[in] #[opt] pPin: IUnknown) -> HRESULT;
+            fn ConnectWithType(&self, #[in] #[opt] pPin: IUnknown, #[in] #[opt] pMediaType: IDispatch) -> HRESULT;
+            fn Disconnect(&self) -> HRESULT;
+            fn Render(&self) -> HRESULT;
+        }
+        #[guid(0x56a868b7_0ad4_11ce_b03a_0020af0ba770)]
+        interface IQueueCommand: IUnknown {
+            fn InvokeAtStreamTime(&self, #[out] pCmd: *mut IDeferredCommand, #[in] time: REFTIME, #[in] iid: *mut GUID, #[in] dispidMethod: i32, #[in] wFlags: i16, #[in] cArgs: i32, #[in] pDispParams: *mut VARIANT, #[in] #[out] pvarResult: *mut VARIANT, #[out] puArgErr: *mut i16) -> HRESULT;
+            fn InvokeAtPresentationTime(&self, #[out] pCmd: *mut IDeferredCommand, #[in] time: REFTIME, #[in] iid: *mut GUID, #[in] dispidMethod: i32, #[in] wFlags: i16, #[in] cArgs: i32, #[in] pDispParams: *mut VARIANT, #[in] #[out] pvarResult: *mut VARIANT, #[out] puArgErr: *mut i16) -> HRESULT;
+        }
+        #[guid(0x56a868bb_0ad4_11ce_b03a_0020af0ba770)]
+        interface IRegFilterInfo: IDispatch {
+            #[special]
+            fn get_Name(&self, #[out] #[retval] strName: *mut BSTR) -> HRESULT;
+            fn Filter(&self, #[out] #[retval] ppUnk: *mut IDispatch) -> HRESULT;
+        }
+        #[guid(0x56a868b4_0ad4_11ce_b03a_0020af0ba770)]
+        interface IVideoWindow: IDispatch {
+            #[special]
+            fn put_Caption(&self, #[in] strCaption: BSTR) -> HRESULT;
+            #[special]
+            fn get_Caption(&self, #[out] #[retval] strCaption: *mut BSTR) -> HRESULT;
+            #[special]
+            fn put_WindowStyle(&self, #[in] WindowStyle: i32) -> HRESULT;
+            #[special]
+            fn get_WindowStyle(&self, #[out] #[retval] WindowStyle: *mut i32) -> HRESULT;
+            #[special]
+            fn put_WindowStyleEx(&self, #[in] WindowStyleEx: i32) -> HRESULT;
+            #[special]
+            fn get_WindowStyleEx(&self, #[out] #[retval] WindowStyleEx: *mut i32) -> HRESULT;
+            #[special]
+            fn put_AutoShow(&self, #[in] AutoShow: i32) -> HRESULT;
+            #[special]
+            fn get_AutoShow(&self, #[out] #[retval] AutoShow: *mut i32) -> HRESULT;
+            #[special]
+            fn put_WindowState(&self, #[in] WindowState: i32) -> HRESULT;
+            #[special]
+            fn get_WindowState(&self, #[out] #[retval] WindowState: *mut i32) -> HRESULT;
+            #[special]
+            fn put_BackgroundPalette(&self, #[in] BackgroundPalette: i32) -> HRESULT;
+            #[special]
+            fn get_BackgroundPalette(&self, #[out] #[retval] pBackgroundPalette: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Visible(&self, #[in] Visible: i32) -> HRESULT;
+            #[special]
+            fn get_Visible(&self, #[out] #[retval] pVisible: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Left(&self, #[in] Left: i32) -> HRESULT;
+            #[special]
+            fn get_Left(&self, #[out] #[retval] pLeft: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Width(&self, #[in] Width: i32) -> HRESULT;
+            #[special]
+            fn get_Width(&self, #[out] #[retval] pWidth: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Top(&self, #[in] Top: i32) -> HRESULT;
+            #[special]
+            fn get_Top(&self, #[out] #[retval] pTop: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Height(&self, #[in] Height: i32) -> HRESULT;
+            #[special]
+            fn get_Height(&self, #[out] #[retval] pHeight: *mut i32) -> HRESULT;
+            #[special]
+            fn put_Owner(&self, #[in] Owner: OAHWND) -> HRESULT;
+            #[special]
+            fn get_Owner(&self, #[out] #[retval] Owner: *mut OAHWND) -> HRESULT;
+            #[special]
+            fn put_MessageDrain(&self, #[in] Drain: OAHWND) -> HRESULT;
+            #[special]
+            fn get_MessageDrain(&self, #[out] #[retval] Drain: *mut OAHWND) -> HRESULT;
+            #[special]
+            fn get_BorderColor(&self, #[out] #[retval] Color: *mut i32) -> HRESULT;
+            #[special]
+            fn put_BorderColor(&self, #[in] Color: i32) -> HRESULT;
+            #[special]
+            fn get_FullScreenMode(&self, #[out] #[retval] FullScreenMode: *mut i32) -> HRESULT;
+            #[special]
+            fn put_FullScreenMode(&self, #[in] FullScreenMode: i32) -> HRESULT;
+            fn SetWindowForeground(&self, #[in] Focus: i32) -> HRESULT;
+            fn NotifyOwnerMessage(&self, #[in] hwnd: OAHWND, #[in] uMsg: i32, #[in] wParam: LONG_PTR, #[in] lParam: LONG_PTR) -> HRESULT;
+            fn SetWindowPosition(&self, #[in] Left: i32, #[in] Top: i32, #[in] Width: i32, #[in] Height: i32) -> HRESULT;
+            fn GetWindowPosition(&self, #[out] pLeft: *mut i32, #[out] pTop: *mut i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn GetMinIdealImageSize(&self, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn GetMaxIdealImageSize(&self, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn GetRestorePosition(&self, #[out] pLeft: *mut i32, #[out] pTop: *mut i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32) -> HRESULT;
+            fn HideCursor(&self, #[in] HideCursor: i32) -> HRESULT;
+            fn IsCursorHidden(&self, #[out] CursorHidden: *mut i32) -> HRESULT;
+        }
+        const LIBID_QuartzTypeLib: GUID = 0x56a868b0_0ad4_11ce_b03a_0020af0ba770;
+        type OAEVENT = isize;
+        type OAFilterState = i32;
+        type OAHWND = isize;
+    }
+}

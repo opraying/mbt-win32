@@ -1,0 +1,36 @@
+[unit]
+framework = "Securitybaseapi"
+rdl = "metadata/win32/securitybaseapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "securitybaseapi.generated"
+
+[allowlist]
+AreAllAccessesGranted = true
+AreAnyAccessesGranted = true
+RevertToSelf = true
+ImpersonateSelf = true
+ImpersonateLoggedOnUser = true
+IsTokenRestricted = true
+IsValidSid = true
+IsValidAcl = true
+IsValidSecurityDescriptor = true
+GetLengthSid = true
+GetSidLengthRequired = true
+FreeSid = true
+DuplicateToken = true
+DuplicateTokenEx = true
+AdjustTokenPrivileges = true
+GetTokenInformation = true
+CheckTokenMembership = true
+CopySid = true
+EqualSid = true
+CreateWellKnownSid = true
+InitializeSecurityDescriptor = true
+InitializeAcl = true
+AddAccessAllowedAce = true
+GetSecurityDescriptorLength = true
+AllocateAndInitializeSid = true
+GetSidSubAuthorityCount = true
+
+[link]
+msvc_libs = "advapi32.lib"

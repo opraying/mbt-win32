@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Iketypes"
+
+// Values
+pub const IKEEXT_CERT_AUTH_ALLOW_HTTP_CERT_LOOKUP : Int32 = 16
+
+pub const IKEEXT_CERT_AUTH_DISABLE_SSL_CERT_VALIDATION : Int32 = 8
+
+pub const IKEEXT_CERT_AUTH_ENABLE_CRL_CHECK_STRONG : Int32 = 4
+
+pub const IKEEXT_CERT_AUTH_FLAG_DISABLE_CRL_CHECK : Int32 = 2
+
+pub const IKEEXT_CERT_AUTH_FLAG_DISABLE_REQUEST_PAYLOAD : Int32 = 64
+
+pub const IKEEXT_CERT_AUTH_FLAG_SSL_ONE_WAY : Int32 = 1
+
+pub const IKEEXT_CERT_AUTH_URL_CONTAINS_BUNDLE : Int32 = 32
+
+pub const IKEEXT_CERT_CREDENTIAL_FLAG_NAP_CERT : Int32 = 1
+
+pub const IKEEXT_CERT_FLAG_DISABLE_REQUEST_PAYLOAD : Int32 = 2
+
+pub const IKEEXT_CERT_FLAG_ENABLE_ACCOUNT_MAPPING : Int32 = 1
+
+pub const IKEEXT_CERT_FLAG_IGNORE_INIT_CERT_MAP_FAILURE : Int32 = 16
+
+pub const IKEEXT_CERT_FLAG_INTERMEDIATE_CA : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Iketypes"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

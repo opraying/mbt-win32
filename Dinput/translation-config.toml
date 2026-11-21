@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dinput"
+rdl = "metadata/win32/dinput.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dinput.generated"
+
+[allowlist]
+# DirectInput8 factory only. Interfaces / enum callbacks stay COM-side.
+DirectInput8Create = true
+# Skipped: IDirectInput* / LPDIENUM* callbacks.
+
+[link]
+msvc_libs = "dinput8.lib"

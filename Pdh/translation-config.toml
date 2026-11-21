@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Pdh"
+rdl = "metadata/win32/pdh.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "pdh.generated"
+
+[allowlist]
+# Skipped: Browse/Enum/Expand/Format (dialog + counter value structs), log/SQL helpers.
+PdhOpenQueryW = true
+PdhCloseQuery = true
+PdhCollectQueryData = true
+PdhAddCounterW = true
+PdhRemoveCounter = true
+PdhGetDllVersion = true
+PdhIsRealTimeQuery = true
+PdhConnectMachineW = true
+PdhValidatePathW = true
+PdhLookupPerfIndexByNameW = true
+PdhGetCounterTimeBase = true
+PdhAddEnglishCounterW = true
+PdhGetFormattedCounterValue = true
+
+[constants]
+PDH_FMT_DOUBLE = true
+PDH_FMT_LONG = true
+PDH_FMT_LARGE = true
+PDH_CSTATUS_VALID_DATA = true
+PDH_CSTATUS_NEW_DATA = true
+PDH_INVALID_DATA = true
+
+[required-crates]
+Synchapi = true
+
+[link]
+msvc_libs = "pdh.lib"

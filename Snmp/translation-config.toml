@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Snmp"
+rdl = "metadata/win32/snmp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "snmp.generated"
+
+[allowlist]
+# No windows-rs RDL; snmpapi.dll util helpers from winmd.
+SnmpUtilMemAlloc = true
+SnmpUtilMemFree = true
+SnmpUtilMemReAlloc = true
+SnmpUtilOidCpy = true
+SnmpUtilOidFree = true
+SnmpUtilOidCmp = true
+SnmpUtilOidNCmp = true
+SnmpUtilOidAppend = true
+SnmpUtilVarBindFree = true
+SnmpUtilVarBindListFree = true
+SnmpUtilAsnAnyFree = true
+SnmpUtilOctetsFree = true
+
+SnmpUtilAsnAnyCpy = true
+SnmpUtilOctetsCpy = true
+SnmpUtilOctetsCmp = true
+SnmpUtilOctetsNCmp = true
+SnmpUtilVarBindCpy = true
+SnmpUtilVarBindListCpy = true
+SnmpUtilOidToA = true
+SnmpUtilIdsToA = true
+SnmpUtilPrintOid = true
+SnmpUtilPrintAsnAny = true
+
+[link]
+msvc_libs = "snmpapi.lib"

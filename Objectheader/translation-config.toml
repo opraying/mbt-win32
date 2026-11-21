@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Objectheader"
+rdl = "metadata/win32/objectheader.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "objectheader.generated"
+
+[allowlist]
+# objectheader.rdl is NDIS_OBJECT_HEADER type + revision (0 extern DLL exports).
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,18 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmat"
+rdl = "metadata/win32/lmat.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmat.generated"
+
+[allowlist]
+# NetScheduleJob* AT service helpers via netapi32. Prefer W; skip A (none in RDL).
+NetScheduleJobAdd = true
+NetScheduleJobDel = true
+NetScheduleJobEnum = true
+NetScheduleJobGetInfo = true
+
+[link]
+msvc_libs = "netapi32.lib"
+supported_targets = "native"

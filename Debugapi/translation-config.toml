@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Debugapi"
+rdl = "metadata/win32/debugapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "debugapi.generated"
+
+[allowlist]
+IsDebuggerPresent = true
+DebugBreak = true
+OutputDebugStringA = true
+OutputDebugStringW = true
+DebugActiveProcess = true
+DebugActiveProcessStop = true
+ContinueDebugEvent = true
+CheckRemoteDebuggerPresent = true
+WaitForDebugEvent = true
+WaitForDebugEventEx = true
+DebugBreakProcess = true
+DebugSetProcessKillOnExit = true
+FlushInstructionCache = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,5 @@
+{
+  "package": "win32/Cfapi",
+  "dlls": ["cldapi.dll"],
+  "msvc_libs": ["cldapi.lib"]
+}

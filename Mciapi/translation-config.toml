@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mciapi"
+rdl = "metadata/win32/mciapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mciapi.generated"
+
+[allowlist]
+# Skipped: YIELDPROC / mciDriver* / mciSetYieldProc / command-resource loader.
+mciSendStringW = true
+mciSendStringA = true
+mciSendCommandW = true
+mciSendCommandA = true
+mciGetErrorStringW = true
+mciGetErrorStringA = true
+mciGetDeviceIDW = true
+mciGetDeviceIDA = true
+mciGetCreatorTask = true
+
+[link]
+msvc_libs = "winmm.lib"

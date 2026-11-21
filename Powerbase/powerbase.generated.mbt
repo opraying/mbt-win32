@@ -1,0 +1,1 @@
+../generated/Powerbase/powerbase.generated.mbt

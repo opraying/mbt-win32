@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Nb30"
+
+// Values
+pub const OFF_NCB_ncb_buffer : Int32 = 8
+
+pub const OFF_NCB_ncb_callname : Int32 = 18
+
+pub const OFF_NCB_ncb_cmd_cplt : Int32 = 65
+
+pub const OFF_NCB_ncb_command : Int32 = 0
+
+pub const OFF_NCB_ncb_event : Int32 = 88
+
+pub const OFF_NCB_ncb_lana_num : Int32 = 64
+
+pub const OFF_NCB_ncb_length : Int32 = 16
+
+pub const OFF_NCB_ncb_lsn : Int32 = 2
+
+pub const OFF_NCB_ncb_name : Int32 = 34
+
+pub const OFF_NCB_ncb_num : Int32 = 3
+
+pub const OFF_NCB_ncb_post : Int32 = 56
+
+pub const OFF_NCB_ncb_reserve : Int32 = 66
+
+pub const OFF_NCB_ncb_retcode : Int32 = 1
+
+pub const OFF_NCB_ncb_rto : Int32 = 50
+
+pub const OFF_NCB_ncb_sto : Int32 = 51
+
+pub const SIZEOF_NCB : Int32 = 96
+
+pub const WIN32_PACKAGE : String = "Nb30"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Datetimeapi"
+
+// Values
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Datetimeapi"
+
+pub fn try_date_format_a(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_date_format_ex(Bytes, UInt32, UInt64, Bytes, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_date_format_w(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_duration_format_ex(Bytes, UInt32, UInt64, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_time_format_a(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_time_format_ex(Bytes, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_time_format_w(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Roparameterizediid"
+rdl = "metadata/win32/roparameterizediid.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "roparameterizediid.generated"
+
+[allowlist]
+# roparameterizediid.rdl is IRo* COM + RoParameterized* exports; COM/WinRT projection not yet emitted — stub with no methods.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Memorybuffer"
+rdl = "metadata/win32/memorybuffer.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "memorybuffer.generated"
+
+[allowlist]
+# memorybuffer.rdl is IMemoryBufferByteAccess COM interface only (0 DLL exports). Full COM projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

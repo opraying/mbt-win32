@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Regbag"
+rdl = "metadata/win32/regbag.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "regbag.generated"
+
+[allowlist]
+# regbag.rdl is ICreatePropBagOnRegKey COM interface only (0 DLL exports). Full COM projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

@@ -1,0 +1,761 @@
+///|
+/// COM `GUID` / `IUnknown` / vtable dispatch foundation
+/// (mirrors objc2 `Object` + `send.m` trampolines and jni `JObject` + `invoke_*`).
+///
+/// `ComPtr` holds a `+1` COM interface pointer managed by a MoonBit external
+/// object finalizer (`IUnknown::Release`). `clone()` calls `AddRef`;
+/// `query_interface(iid)` calls `QueryInterface`; `call0`..`call12` (integer
+/// args) and `callf_*` / `callf12_*` (integer + `Float`/`Double` args) invoke
+/// arbitrary vtable slots while releasing the MoonBit GIL.
+
+///|
+/// Windows `GUID` (16-byte binary layout: `u32 LE, u16 LE, u16 LE, [u8; 8]`).
+#derive(Eq, Debug)
+pub struct Guid {
+  data1 : UInt32
+  data2 : UInt16
+  data3 : UInt16
+  data4 : Bytes
+}
+
+///|
+pub extend Guid with Eq::{equal, not_equal}
+
+///|
+pub extend Guid with @debug.Debug::{to_repr}
+
+///|
+pub fn Guid::new(
+  data1 : UInt32,
+  data2 : UInt16,
+  data3 : UInt16,
+  d4_0 : Byte,
+  d4_1 : Byte,
+  d4_2 : Byte,
+  d4_3 : Byte,
+  d4_4 : Byte,
+  d4_5 : Byte,
+  d4_6 : Byte,
+  d4_7 : Byte,
+) -> Guid {
+  let d4 = Bytes::from_array([
+    d4_0, d4_1, d4_2, d4_3, d4_4, d4_5, d4_6, d4_7,
+  ])
+  { data1, data2, data3, data4: d4 }
+}
+
+///|
+/// Encode as 16-byte Windows `GUID` binary layout.
+pub fn Guid::to_bytes(self : Guid) -> Bytes {
+  let buf = FixedArray::make(16, b'\x00')
+  write_u32_le(buf, 0, self.data1)
+  write_u16_le(buf, 4, self.data2)
+  write_u16_le(buf, 6, self.data3)
+  let mut i = 0
+  while i < 8 && i < self.data4.length() {
+    buf[8 + i] = self.data4[i]
+    i = i + 1
+  }
+  Bytes::from_array(buf)
+}
+
+///|
+/// Decode from 16-byte Windows `GUID` binary layout.
+pub fn Guid::from_bytes(b : Bytes) -> Guid? {
+  if b.length() < 16 {
+    return None
+  }
+  let d1 = read_u32_le(b, 0)
+  let d2 = read_u16_le(b, 4)
+  let d3 = read_u16_le(b, 6)
+  let d4 = FixedArray::make(8, b'\x00')
+  let mut i = 0
+  while i < 8 {
+    d4[i] = b[8 + i]
+    i = i + 1
+  }
+  Some({ data1: d1, data2: d2, data3: d3, data4: Bytes::from_array(d4) })
+}
+
+///|
+/// `IID_IUnknown` = `{00000000-0000-0000-C000-000000000046}`.
+pub fn iid_iunknown() -> Guid {
+  Guid::new(
+    0U,
+    0,
+    0,
+    b'\xC0',
+    b'\x00',
+    b'\x00',
+    b'\x00',
+    b'\x00',
+    b'\x00',
+    b'\x00',
+    b'\x46',
+  )
+}
+
+///|
+#external
+pub type ComPtr
+
+///|
+extern "C" fn win32_com_wrap_ffi(raw : UInt64) -> ComPtr = "win32_com_wrap"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_raw_ffi(p : ComPtr) -> UInt64 = "win32_com_raw"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_is_null_ffi(p : ComPtr) -> Int32 = "win32_com_is_null"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_clone_ffi(p : ComPtr) -> ComPtr = "win32_com_clone"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_release_ffi(p : ComPtr) -> UInt32 = "win32_com_release"
+
+///|
+#borrow(p, iid, out8)
+extern "C" fn win32_com_qi_ffi(
+  p : ComPtr,
+  iid : Bytes,
+  out8 : FixedArray[Byte],
+) -> Int32 = "win32_com_query_interface_bytes"
+
+///|
+extern "C" fn win32_live_com_ptrs_ffi() -> Int64 = "win32_live_com_ptrs"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_0_ffi(p : ComPtr, slot : Int) -> Int32 = "win32_com_call_0"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_1_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+) -> Int32 = "win32_com_call_1"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_2_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+) -> Int32 = "win32_com_call_2"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_3_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+) -> Int32 = "win32_com_call_3"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_4_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+) -> Int32 = "win32_com_call_4"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_5_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+) -> Int32 = "win32_com_call_5"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_6_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+) -> Int32 = "win32_com_call_6"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf_i64_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Int64 = "win32_com_callf_i64"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf_f32_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Float = "win32_com_callf_f32"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf_f64_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Double = "win32_com_callf_f64"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_7_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+) -> Int32 = "win32_com_call_7"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_8_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+) -> Int32 = "win32_com_call_8"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_9_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+) -> Int32 = "win32_com_call_9"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_10_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+) -> Int32 = "win32_com_call_10"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_11_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+) -> Int32 = "win32_com_call_11"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_12_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+) -> Int32 = "win32_com_call_12"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf12_i64_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Int64 = "win32_com_callf12_i64"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf12_f32_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Float = "win32_com_callf12_f32"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_callf12_f64_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Double = "win32_com_callf12_f64"
+
+///|
+/// Adopt an already-owned (`+1`) raw COM interface pointer.
+/// Returns `None` if `raw == 0UL`.
+pub fn ComPtr::from_raw(raw : UInt64) -> ComPtr? {
+  if raw == 0UL {
+    None
+  } else {
+    Some(win32_com_wrap_ffi(raw))
+  }
+}
+
+///|
+pub fn ComPtr::raw(self : ComPtr) -> UInt64 {
+  win32_com_raw_ffi(self)
+}
+
+///|
+pub fn ComPtr::is_null(self : ComPtr) -> Bool {
+  win32_com_is_null_ffi(self) != 0
+}
+
+///|
+/// Increment the COM reference count (`IUnknown::AddRef`) and return a new
+/// owned `ComPtr`.
+pub fn ComPtr::clone(self : ComPtr) -> ComPtr {
+  win32_com_clone_ffi(self)
+}
+
+///|
+/// Deterministically release the COM pointer (`IUnknown::Release`).
+/// Idempotent: subsequent calls return `0U`.
+pub fn ComPtr::release(self : ComPtr) -> UInt32 {
+  win32_com_release_ffi(self)
+}
+
+///|
+/// `IUnknown::QueryInterface` (vtable slot 0).
+pub fn ComPtr::query_interface(
+  self : ComPtr,
+  iid : Guid,
+) -> ComPtr raise Win32Failure {
+  let iid_bytes = iid.to_bytes()
+  let out8 = FixedArray::make(8, b'\x00')
+  let hr = win32_com_qi_ffi(self, iid_bytes, out8)
+  check_hresult(hr)
+  let raw = read_u64_le(Bytes::from_array(out8), 0)
+  if raw == 0UL {
+    raise HResultError((0x80004003U).reinterpret_as_int())
+  }
+  win32_com_wrap_ffi(raw)
+}
+
+///|
+pub fn ComPtr::call0(self : ComPtr, slot : Int) -> Int32 {
+  win32_com_call_0_ffi(self, slot)
+}
+
+///|
+pub fn ComPtr::call1(self : ComPtr, slot : Int, a0 : UInt64) -> Int32 {
+  win32_com_call_1_ffi(self, slot, a0)
+}
+
+///|
+pub fn ComPtr::call2(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+) -> Int32 {
+  win32_com_call_2_ffi(self, slot, a0, a1)
+}
+
+///|
+pub fn ComPtr::call3(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+) -> Int32 {
+  win32_com_call_3_ffi(self, slot, a0, a1, a2)
+}
+
+///|
+pub fn ComPtr::call4(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+) -> Int32 {
+  win32_com_call_4_ffi(self, slot, a0, a1, a2, a3)
+}
+
+///|
+pub fn ComPtr::call5(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+) -> Int32 {
+  win32_com_call_5_ffi(self, slot, a0, a1, a2, a3, a4)
+}
+
+///|
+pub fn ComPtr::call6(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+) -> Int32 {
+  win32_com_call_6_ffi(self, slot, a0, a1, a2, a3, a4, a5)
+}
+
+///|
+pub fn ComPtr::call7(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+) -> Int32 {
+  win32_com_call_7_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6)
+}
+
+///|
+pub fn ComPtr::call8(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+) -> Int32 {
+  win32_com_call_8_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7)
+}
+
+///|
+pub fn ComPtr::call9(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+) -> Int32 {
+  win32_com_call_9_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8)
+}
+
+///|
+pub fn ComPtr::call10(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+) -> Int32 {
+  win32_com_call_10_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9)
+}
+
+///|
+pub fn ComPtr::call11(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+) -> Int32 {
+  win32_com_call_11_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
+}
+
+///|
+pub fn ComPtr::call12(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+) -> Int32 {
+  win32_com_call_12_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+}
+
+///|
+/// `callf_i64` for vtable methods with up to 12 arguments (`a6`..`a11` are
+/// MSVC x64 stack slots; pad unused args with `0UL`).
+pub fn ComPtr::callf12_i64(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Int64 {
+  win32_com_callf12_i64_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, fp_mask)
+}
+
+///|
+/// `callf_f32` for vtable methods with up to 12 arguments.
+pub fn ComPtr::callf12_f32(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Float {
+  win32_com_callf12_f32_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, fp_mask)
+}
+
+///|
+/// `callf_f64` for vtable methods with up to 12 arguments.
+pub fn ComPtr::callf12_f64(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  a6 : UInt64,
+  a7 : UInt64,
+  a8 : UInt64,
+  a9 : UInt64,
+  a10 : UInt64,
+  a11 : UInt64,
+  fp_mask : Int,
+) -> Double {
+  win32_com_callf12_f64_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, fp_mask)
+}
+
+///|
+/// Number of currently live (non-null, unreleased) `ComPtr` wrappers.
+pub fn live_com_ptrs() -> Int64 {
+  win32_live_com_ptrs_ffi()
+}
+
+///|
+/// Raw argument bits of a `Float` for `callf_*` (IEEE bits in the low 32 bits).
+pub fn f32_arg(x : Float) -> UInt64 {
+  x.reinterpret_as_uint().to_uint64()
+}
+
+///|
+/// Raw argument bits of a `Double` for `callf_*`.
+pub fn f64_arg(x : Double) -> UInt64 {
+  x.reinterpret_as_uint64()
+}
+
+///|
+/// Float-capable vtable call returning the raw 64-bit integer register
+/// (truncate for `HRESULT`/`UInt32` returns). `a0`..`a5` are raw argument
+/// bits (use `f32_arg` / `f64_arg` for floating args; pad unused args with
+/// `0UL`); bit `i` of `fp_mask` marks `a_i` as `Float`/`Double`.
+pub fn ComPtr::callf_i64(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Int64 {
+  win32_com_callf_i64_ffi(self, slot, a0, a1, a2, a3, a4, a5, fp_mask)
+}
+
+///|
+/// Like `callf_i64` for methods returning `FLOAT` (`r4`).
+pub fn ComPtr::callf_f32(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Float {
+  win32_com_callf_f32_ffi(self, slot, a0, a1, a2, a3, a4, a5, fp_mask)
+}
+
+///|
+/// Like `callf_i64` for methods returning `DOUBLE` (`r8`).
+pub fn ComPtr::callf_f64(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+  a2 : UInt64,
+  a3 : UInt64,
+  a4 : UInt64,
+  a5 : UInt64,
+  fp_mask : Int,
+) -> Double {
+  win32_com_callf_f64_ffi(self, slot, a0, a1, a2, a3, a4, a5, fp_mask)
+}

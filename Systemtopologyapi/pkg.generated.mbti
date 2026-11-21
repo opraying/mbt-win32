@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Systemtopologyapi"
+
+// Values
+pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
+
+pub const OFF_GROUP_AFFINITY_Mask : Int32 = 0
+
+pub const OFF_GROUP_AFFINITY_Reserved : Int32 = 10
+
+pub const OFF_PROCESSOR_NUMBER_Group : Int32 = 0
+
+pub const OFF_PROCESSOR_NUMBER_Number : Int32 = 2
+
+pub const OFF_PROCESSOR_NUMBER_Reserved : Int32 = 3
+
+pub const SIZEOF_GROUP_AFFINITY : Int32 = 16
+
+pub const SIZEOF_PROCESSOR_NUMBER : Int32 = 4
+
+pub const WIN32_PACKAGE : String = "Systemtopologyapi"
+
+pub fn numa_highest_node_number(Bytes) -> Result[Unit, UInt32]
+
+pub fn numa_node_processor_mask2(UInt16, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
+
+pub fn numa_node_processor_mask_ex(UInt16, Bytes) -> Result[Unit, UInt32]
+
+pub fn numa_proximity_node_ex(UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

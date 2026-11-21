@@ -1,0 +1,12 @@
+[unit]
+framework = "Gdipluscolor"
+rdl = "metadata/win32/gdipluscolor.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdipluscolor.generated"
+
+[allowlist]
+# gdipluscolor.rdl is ColorChannelFlags enum only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

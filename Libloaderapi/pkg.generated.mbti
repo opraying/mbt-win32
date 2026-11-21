@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Libloaderapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Libloaderapi"
+
+pub fn get_module(Bytes) -> Result[UInt64, UInt32]
+
+pub fn get_proc(UInt64, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_add_dll_directory(Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_disable_thread_library_calls(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_module_handle_ex_a(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_module_handle_ex_w(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_load_library_ex_a(Bytes, UInt64, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_load_library_ex_w(Bytes, UInt64, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_load_resource(UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_remove_dll_directory(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_set_default_dll_directories(UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,5 @@
+{
+  "package": "win32/Rtworkq",
+  "dlls": ["rtworkq.dll"],
+  "msvc_libs": ["rtworkq.lib"]
+}

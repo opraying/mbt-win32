@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Prntvpt"
+rdl = "metadata/win32/prntvpt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "prntvpt.generated"
+
+[allowlist]
+# Print Ticket APIs (IStream args as opaque ptrs). All 11 prntvpt.dll exports.
+PTOpenProvider = true
+PTOpenProviderEx = true
+PTCloseProvider = true
+PTQuerySchemaVersionSupport = true
+PTReleaseMemory = true
+PTConvertDevModeToPrintTicket = true
+PTConvertPrintTicketToDevMode = true
+PTGetPrintCapabilities = true
+PTMergeAndValidatePrintTicket = true
+PTGetPrintDeviceCapabilities = true
+PTGetPrintDeviceResources = true
+
+[link]
+msvc_libs = "prntvpt.lib"

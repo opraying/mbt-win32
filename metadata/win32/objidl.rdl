@@ -1,0 +1,574 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[repr(i32)]
+        enum ADVF {
+            ADVF_NODATA = 1,
+            ADVF_PRIMEFIRST = 2,
+            ADVF_ONLYONCE = 4,
+            ADVF_DATAONSTOP = 64,
+            ADVFCACHE_NOHANDLER = 8,
+            ADVFCACHE_FORCEBUILTIN = 16,
+            ADVFCACHE_ONSAVE = 32,
+        }
+        type ASYNC_STGMEDIUM = uSTGMEDIUM;
+        #[repr(i32)]
+        enum ApplicationType {
+            ServerApplication = 0,
+            LibraryApplication = 1,
+        }
+        #[guid(0x00000150_0000_0000_c000_000000000046)]
+        interface AsyncIAdviseSink: IUnknown {
+            fn Begin_OnDataChange(&self, #[in] pFormatetc: *mut FORMATETC, #[in] pStgmed: *mut STGMEDIUM);
+            fn Finish_OnDataChange(&self);
+            fn Begin_OnViewChange(&self, #[in] dwAspect: DWORD, #[in] lindex: LONG);
+            fn Finish_OnViewChange(&self);
+            fn Begin_OnRename(&self, #[in] pmk: IMoniker);
+            fn Finish_OnRename(&self);
+            fn Begin_OnSave(&self);
+            fn Finish_OnSave(&self);
+            fn Begin_OnClose(&self);
+            fn Finish_OnClose(&self);
+        }
+        #[guid(0x00000151_0000_0000_c000_000000000046)]
+        interface AsyncIAdviseSink2: AsyncIAdviseSink {
+            fn Begin_OnLinkSrcChange(&self, #[in] pmk: IMoniker);
+            fn Finish_OnLinkSrcChange(&self);
+        }
+        #[repr(i32)]
+        enum BIND_FLAGS {
+            BIND_MAYBOTHERUSER = 1,
+            BIND_JUSTTESTEXISTENCE = 2,
+        }
+        #[packed(8)]
+        struct BIND_OPTS {
+            cbStruct: DWORD,
+            grfFlags: DWORD,
+            grfMode: DWORD,
+            dwTickCountDeadline: DWORD,
+        }
+        #[packed(8)]
+        struct BIND_OPTS2 {
+            #[base]
+            base: BIND_OPTS,
+            dwTrackFlags: DWORD,
+            dwClassContext: DWORD,
+            locale: LCID,
+            pServerInfo: *mut COSERVERINFO,
+        }
+        #[packed(8)]
+        struct BIND_OPTS3 {
+            #[base]
+            base: BIND_OPTS2,
+            hwnd: HWND,
+        }
+        #[repr(i32)]
+        enum CALLTYPE {
+            CALLTYPE_TOPLEVEL = 1,
+            CALLTYPE_NESTED = 2,
+            CALLTYPE_ASYNC = 3,
+            CALLTYPE_TOPLEVEL_CALLPENDING = 4,
+            CALLTYPE_ASYNC_CALLPENDING = 5,
+        }
+        #[repr(i32)]
+        enum DATADIR {
+            DATADIR_GET = 1,
+            DATADIR_SET = 2,
+        }
+        #[packed(8)]
+        struct DVTARGETDEVICE {
+            tdSize: DWORD,
+            tdDriverNameOffset: WORD,
+            tdDeviceNameOffset: WORD,
+            tdPortNameOffset: WORD,
+            tdExtDevmodeOffset: WORD,
+            tdData: [BYTE; 1],
+        }
+        #[packed(8)]
+        struct FLAG_STGMEDIUM {
+            ContextFlags: LONG,
+            fPassOwnership: LONG,
+            Stgmed: STGMEDIUM,
+        }
+        #[packed(8)]
+        struct FORMATETC {
+            cfFormat: CLIPFORMAT,
+            ptd: *mut DVTARGETDEVICE,
+            dwAspect: DWORD,
+            lindex: LONG,
+            tymed: DWORD,
+        }
+        #[packed(8)]
+        struct GDI_OBJECT {
+            #[packed(8)]
+            union __MIDL_IAdviseSink_0002 {
+                hBitmap: wireHBITMAP,
+                hPalette: wireHPALETTE,
+                hGeneric: wireHGLOBAL,
+            }
+            ObjectType: DWORD,
+            u: GDI_OBJECT::__MIDL_IAdviseSink_0002,
+        }
+        #[guid(0x0000010f_0000_0000_c000_000000000046)]
+        interface IAdviseSink: IUnknown {
+            fn OnDataChange(&self, #[in] pFormatetc: *mut FORMATETC, #[in] pStgmed: *mut STGMEDIUM);
+            fn OnViewChange(&self, #[in] dwAspect: DWORD, #[in] lindex: LONG);
+            fn OnRename(&self, #[in] pmk: IMoniker);
+            fn OnSave(&self);
+            fn OnClose(&self);
+        }
+        #[guid(0x00000125_0000_0000_c000_000000000046)]
+        interface IAdviseSink2: IAdviseSink {
+            fn OnLinkSrcChange(&self, #[in] pmk: IMoniker);
+        }
+        #[guid(0xa2f05a09_27a2_42b5_bc0e_ac163ef49d9b)]
+        interface IApartmentShutdown: IUnknown {
+            fn OnUninitialize(&self, #[in] ui64ApartmentIdentifier: UINT64);
+        }
+        #[guid(0x0000000e_0000_0000_c000_000000000046)]
+        interface IBindCtx: IUnknown {
+            fn RegisterObjectBound(&self, #[in] #[opt] punk: IUnknown) -> HRESULT;
+            fn RevokeObjectBound(&self, #[in] #[opt] punk: IUnknown) -> HRESULT;
+            fn ReleaseBoundObjects(&self) -> HRESULT;
+            fn SetBindOptions(&self, #[in] pbindopts: *mut BIND_OPTS) -> HRESULT;
+            fn GetBindOptions(&self, #[in] #[out] pbindopts: *mut BIND_OPTS) -> HRESULT;
+            fn GetRunningObjectTable(&self, #[out] #[retval] pprot: *mut IRunningObjectTable) -> HRESULT;
+            fn RegisterObjectParam(&self, #[in] pszKey: LPOLESTR, #[in] #[opt] punk: IUnknown) -> HRESULT;
+            fn GetObjectParam(&self, #[in] pszKey: LPOLESTR, #[out] #[retval] ppunk: *mut IUnknown) -> HRESULT;
+            fn EnumObjectParam(&self, #[out] #[retval] ppenum: *mut IEnumString) -> HRESULT;
+            fn RevokeObjectParam(&self, #[in] pszKey: LPOLESTR) -> HRESULT;
+        }
+        #[guid(0x30f3d47a_6447_11d1_8e3c_00c04fb9386d)]
+        interface IBlockingLock: IUnknown {
+            fn Lock(&self, #[in] dwTimeout: DWORD) -> HRESULT;
+            fn Unlock(&self) -> HRESULT;
+        }
+        #[guid(0x00000140_0000_0000_c000_000000000046)]
+        interface IClassActivator: IUnknown {
+            fn GetClassObject(&self, #[in] rclsid: &IID, #[in] dwClassContext: DWORD, #[in] locale: LCID, #[in] riid: &IID, #[iid_is] #[out] ppv: *mut *mut void) -> HRESULT;
+        }
+        #[guid(0x00000110_0000_0000_c000_000000000046)]
+        interface IDataAdviseHolder: IUnknown {
+            fn Advise(&self, #[in] #[opt] pDataObject: IDataObject, #[in] pFetc: *mut FORMATETC, #[in] advf: DWORD, #[in] pAdvise: IAdviseSink, #[out] pdwConnection: *mut DWORD) -> HRESULT;
+            fn Unadvise(&self, #[in] dwConnection: DWORD) -> HRESULT;
+            fn EnumAdvise(&self, #[out] #[retval] ppenumAdvise: *mut IEnumSTATDATA) -> HRESULT;
+            fn SendOnDataChange(&self, #[in] pDataObject: IDataObject, #[in] #[reserved] dwReserved: DWORD, #[in] advf: DWORD) -> HRESULT;
+        }
+        #[guid(0x0000010e_0000_0000_c000_000000000046)]
+        interface IDataObject: IUnknown {
+            fn GetData(&self, #[in] pformatetcIn: *mut FORMATETC, #[out] pmedium: *mut STGMEDIUM) -> HRESULT;
+            fn GetDataHere(&self, #[in] pformatetc: *mut FORMATETC, #[in] #[out] pmedium: *mut STGMEDIUM) -> HRESULT;
+            fn QueryGetData(&self, #[in] #[opt] pformatetc: *mut FORMATETC) -> HRESULT;
+            fn GetCanonicalFormatEtc(&self, #[in] #[opt] pformatectIn: *mut FORMATETC, #[out] pformatetcOut: *mut FORMATETC) -> HRESULT;
+            fn SetData(&self, #[in] pformatetc: *mut FORMATETC, #[in] pmedium: *mut STGMEDIUM, #[in] fRelease: BOOL) -> HRESULT;
+            fn EnumFormatEtc(&self, #[in] dwDirection: DWORD, #[out] #[retval] ppenumFormatEtc: *mut IEnumFORMATETC) -> HRESULT;
+            fn DAdvise(&self, #[in] pformatetc: *mut FORMATETC, #[in] advf: DWORD, #[in] #[opt] pAdvSink: IAdviseSink, #[out] pdwConnection: *mut DWORD) -> HRESULT;
+            fn DUnadvise(&self, #[in] dwConnection: DWORD) -> HRESULT;
+            fn EnumDAdvise(&self, #[out] #[retval] ppenumAdvise: *mut IEnumSTATDATA) -> HRESULT;
+        }
+        #[guid(0x0e6d4d92_6738_11cf_9608_00aa00680db4)]
+        interface IDirectWriterLock: IUnknown {
+            fn WaitForWriteAccess(&self, #[in] dwTimeout: DWORD) -> HRESULT;
+            fn ReleaseWriteAccess(&self) -> HRESULT;
+            fn HaveWriteAccess(&self) -> HRESULT;
+        }
+        #[guid(0x947990de_cc28_11d2_a0f7_00805f858fb1)]
+        interface IDummyHICONIncluder: IUnknown {
+            fn Dummy(&self, #[in] h1: HICON, #[in] h2: HDC) -> HRESULT;
+        }
+        #[guid(0x00000103_0000_0000_c000_000000000046)]
+        interface IEnumFORMATETC: IUnknown {
+            fn Next(&self, #[in] celt: ULONG, #[buffer(celt)] #[out] rgelt: *mut FORMATETC, #[opt] #[out] pceltFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] celt: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppenum: *mut IEnumFORMATETC) -> HRESULT;
+        }
+        #[guid(0x00000102_0000_0000_c000_000000000046)]
+        interface IEnumMoniker: IUnknown {
+            fn Next(&self, #[in] celt: ULONG, #[buffer(celt)] #[out] rgelt: *mut IMoniker, #[opt] #[out] pceltFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] celt: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppenum: *mut IEnumMoniker) -> HRESULT;
+        }
+        #[guid(0x00000105_0000_0000_c000_000000000046)]
+        interface IEnumSTATDATA: IUnknown {
+            fn Next(&self, #[in] celt: ULONG, #[buffer(celt)] #[out] rgelt: *mut STATDATA, #[opt] #[out] pceltFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] celt: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppenum: *mut IEnumSTATDATA) -> HRESULT;
+        }
+        #[guid(0x0000000d_0000_0000_c000_000000000046)]
+        interface IEnumSTATSTG: IUnknown {
+            fn Next(&self, #[in] celt: ULONG, #[buffer(celt)] #[out] rgelt: *mut STATSTG, #[opt] #[out] pceltFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] celt: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppenum: *mut IEnumSTATSTG) -> HRESULT;
+        }
+        #[guid(0x99caf010_415e_11cf_8814_00aa00b569f5)]
+        interface IFillLockBytes: IUnknown {
+            fn FillAppend(&self, #[buffer(bytes(cb))] #[in] pv: *const void, #[in] cb: ULONG, #[out] pcbWritten: *mut ULONG) -> HRESULT;
+            fn FillAt(&self, #[in] ulOffset: ULARGE_INTEGER, #[buffer(bytes(cb))] #[in] pv: *const void, #[in] cb: ULONG, #[out] pcbWritten: *mut ULONG) -> HRESULT;
+            fn SetFillSize(&self, #[in] ulSize: ULARGE_INTEGER) -> HRESULT;
+            fn Terminate(&self, #[in] bCanceled: BOOL) -> HRESULT;
+        }
+        #[guid(0x00000145_0000_0000_c000_000000000046)]
+        interface IForegroundTransfer: IUnknown {
+            fn AllowForegroundTransfer(&self, #[in] #[reserved] lpvReserved: *mut void) -> HRESULT;
+        }
+        #[guid(0x00000034_0000_0000_c000_000000000046)]
+        interface IInitializeSpy: IUnknown {
+            fn PreInitialize(&self, #[in] dwCoInit: DWORD, #[in] dwCurThreadAptRefs: DWORD) -> HRESULT;
+            fn PostInitialize(&self, #[in] hrCoInit: HRESULT, #[in] dwCoInit: DWORD, #[in] dwNewThreadAptRefs: DWORD) -> HRESULT;
+            fn PreUninitialize(&self, #[in] dwCurThreadAptRefs: DWORD) -> HRESULT;
+            fn PostUninitialize(&self, #[in] dwNewThreadAptRefs: DWORD) -> HRESULT;
+        }
+        #[guid(0x0e6d4d90_6738_11cf_9608_00aa00680db4)]
+        interface ILayoutStorage: IUnknown {
+            fn LayoutScript(&self, #[buffer(nEntries)] #[in] pStorageLayout: *mut StorageLayout, #[in] nEntries: DWORD, #[in] #[reserved] glfInterleavedFlag: DWORD) -> HRESULT;
+            fn BeginMonitor(&self) -> HRESULT;
+            fn EndMonitor(&self) -> HRESULT;
+            fn ReLayoutDocfile(&self, #[in] pwcsNewDfName: *mut OLECHAR) -> HRESULT;
+            fn ReLayoutDocfileOnILockBytes(&self, #[in] pILockBytes: ILockBytes) -> HRESULT;
+        }
+        #[guid(0x0000000a_0000_0000_c000_000000000046)]
+        interface ILockBytes: IUnknown {
+            fn ReadAt(&self, #[in] ulOffset: ULARGE_INTEGER, #[buffer(bytes(cb))] #[out] pv: *mut void, #[in] cb: ULONG, #[opt] #[out] pcbRead: *mut ULONG) -> HRESULT;
+            fn WriteAt(&self, #[in] ulOffset: ULARGE_INTEGER, #[buffer(bytes(cb))] #[in] pv: *const void, #[in] cb: ULONG, #[opt] #[out] pcbWritten: *mut ULONG) -> HRESULT;
+            fn Flush(&self) -> HRESULT;
+            fn SetSize(&self, #[in] cb: ULARGE_INTEGER) -> HRESULT;
+            fn LockRegion(&self, #[in] libOffset: ULARGE_INTEGER, #[in] cb: ULARGE_INTEGER, #[in] dwLockType: DWORD) -> HRESULT;
+            fn UnlockRegion(&self, #[in] libOffset: ULARGE_INTEGER, #[in] cb: ULARGE_INTEGER, #[in] dwLockType: DWORD) -> HRESULT;
+            fn Stat(&self, #[out] pstatstg: *mut STATSTG, #[in] grfStatFlag: DWORD) -> HRESULT;
+        }
+        #[guid(0x0000001d_0000_0000_c000_000000000046)]
+        interface IMallocSpy: IUnknown {
+            fn PreAlloc(&self, #[in] cbRequest: SIZE_T) -> SIZE_T;
+            fn PostAlloc(&self, #[in] pActual: *mut void) -> *mut void;
+            fn PreFree(&self, #[in] pRequest: *mut void, #[in] fSpyed: BOOL) -> *mut void;
+            fn PostFree(&self, #[in] fSpyed: BOOL);
+            fn PreRealloc(&self, #[in] pRequest: *mut void, #[in] cbRequest: SIZE_T, #[out] ppNewRequest: *mut *mut void, #[in] fSpyed: BOOL) -> SIZE_T;
+            fn PostRealloc(&self, #[in] pActual: *mut void, #[in] fSpyed: BOOL) -> *mut void;
+            fn PreGetSize(&self, #[in] pRequest: *mut void, #[in] fSpyed: BOOL) -> *mut void;
+            fn PostGetSize(&self, #[in] cbActual: SIZE_T, #[in] fSpyed: BOOL) -> SIZE_T;
+            fn PreDidAlloc(&self, #[in] pRequest: *mut void, #[in] fSpyed: BOOL) -> *mut void;
+            fn PostDidAlloc(&self, #[in] pRequest: *mut void, #[in] fSpyed: BOOL, #[in] fActual: i32) -> i32;
+            fn PreHeapMinimize(&self);
+            fn PostHeapMinimize(&self);
+        }
+        #[guid(0x00000016_0000_0000_c000_000000000046)]
+        interface IMessageFilter: IUnknown {
+            fn HandleInComingCall(&self, #[in] dwCallType: DWORD, #[in] htaskCaller: HTASK, #[in] dwTickCount: DWORD, #[in] #[opt] lpInterfaceInfo: LPINTERFACEINFO) -> DWORD;
+            fn RetryRejectedCall(&self, #[in] htaskCallee: HTASK, #[in] dwTickCount: DWORD, #[in] dwRejectType: DWORD) -> DWORD;
+            fn MessagePending(&self, #[in] htaskCallee: HTASK, #[in] dwTickCount: DWORD, #[in] dwPendingType: DWORD) -> DWORD;
+        }
+        #[guid(0x0000000f_0000_0000_c000_000000000046)]
+        interface IMoniker: IPersistStream {
+            fn BindToObject(&self, #[in] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[in] riidResult: &IID, #[iid_is] #[out] ppvResult: *mut *mut void) -> HRESULT;
+            fn BindToStorage(&self, #[in] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[in] riid: &IID, #[iid_is] #[out] ppvObj: *mut *mut void) -> HRESULT;
+            fn Reduce(&self, #[in] #[opt] pbc: IBindCtx, #[in] dwReduceHowFar: DWORD, #[in] #[incomplete] #[opt] #[out] ppmkToLeft: *mut IMoniker, #[out] #[retval] ppmkReduced: *mut IMoniker) -> HRESULT;
+            fn ComposeWith(&self, #[in] #[opt] pmkRight: IMoniker, #[in] fOnlyIfNotGeneric: BOOL, #[out] #[retval] ppmkComposite: *mut IMoniker) -> HRESULT;
+            fn Enum(&self, #[in] fForward: BOOL, #[out] #[retval] ppenumMoniker: *mut IEnumMoniker) -> HRESULT;
+            fn IsEqual(&self, #[in] #[opt] pmkOtherMoniker: IMoniker) -> HRESULT;
+            fn Hash(&self, #[out] pdwHash: *mut DWORD) -> HRESULT;
+            fn IsRunning(&self, #[in] #[opt] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[in] #[opt] pmkNewlyRunning: IMoniker) -> HRESULT;
+            fn GetTimeOfLastChange(&self, #[in] #[opt] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[out] pFileTime: *mut FILETIME) -> HRESULT;
+            fn Inverse(&self, #[out] #[retval] ppmk: *mut IMoniker) -> HRESULT;
+            fn CommonPrefixWith(&self, #[in] #[opt] pmkOther: IMoniker, #[out] #[retval] ppmkPrefix: *mut IMoniker) -> HRESULT;
+            fn RelativePathTo(&self, #[in] #[opt] pmkOther: IMoniker, #[out] #[retval] ppmkRelPath: *mut IMoniker) -> HRESULT;
+            fn GetDisplayName(&self, #[in] #[opt] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[out] ppszDisplayName: *mut LPOLESTR) -> HRESULT;
+            fn ParseDisplayName(&self, #[in] #[opt] pbc: IBindCtx, #[in] #[opt] pmkToLeft: IMoniker, #[in] pszDisplayName: LPOLESTR, #[out] pchEaten: *mut ULONG, #[out] #[retval] ppmkOut: *mut IMoniker) -> HRESULT;
+            fn IsSystemMoniker(&self, #[out] pdwMksys: *mut DWORD) -> HRESULT;
+        }
+        #[packed(8)]
+        struct INTERFACEINFO {
+            pUnk: IUnknown,
+            iid: IID,
+            wMethod: WORD,
+        }
+        #[guid(0x8d19c834_8879_11d1_83e9_00c04fc2c6d4)]
+        interface IOplockStorage: IUnknown {
+            fn CreateStorageEx(&self, #[in] pwcsName: LPCWSTR, #[in] grfMode: DWORD, #[in] stgfmt: DWORD, #[in] grfAttrs: DWORD, #[in] riid: &IID, #[iid_is] #[out] ppstgOpen: *mut *mut void) -> HRESULT;
+            fn OpenStorageEx(&self, #[in] pwcsName: LPCWSTR, #[in] grfMode: DWORD, #[in] stgfmt: DWORD, #[in] grfAttrs: DWORD, #[in] riid: &IID, #[iid_is] #[out] ppstgOpen: *mut *mut void) -> HRESULT;
+        }
+        #[guid(0x0000010c_0000_0000_c000_000000000046)]
+        interface IPersist: IUnknown {
+            fn GetClassID(&self, #[out] pClassID: *mut CLSID) -> HRESULT;
+        }
+        #[guid(0x0000010b_0000_0000_c000_000000000046)]
+        interface IPersistFile: IPersist {
+            fn IsDirty(&self) -> HRESULT;
+            fn Load(&self, #[in] pszFileName: LPCOLESTR, #[in] dwMode: DWORD) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pszFileName: LPCOLESTR, #[in] fRemember: BOOL) -> HRESULT;
+            fn SaveCompleted(&self, #[in] #[opt] pszFileName: LPCOLESTR) -> HRESULT;
+            fn GetCurFile(&self, #[out] ppszFileName: *mut LPOLESTR) -> HRESULT;
+        }
+        #[guid(0x0000010a_0000_0000_c000_000000000046)]
+        interface IPersistStorage: IPersist {
+            fn IsDirty(&self) -> HRESULT;
+            fn InitNew(&self, #[in] #[opt] pStg: IStorage) -> HRESULT;
+            fn Load(&self, #[in] #[opt] pStg: IStorage) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pStgSave: IStorage, #[in] fSameAsLoad: BOOL) -> HRESULT;
+            fn SaveCompleted(&self, #[in] #[opt] pStgNew: IStorage) -> HRESULT;
+            fn HandsOffStorage(&self) -> HRESULT;
+        }
+        #[guid(0x00000109_0000_0000_c000_000000000046)]
+        interface IPersistStream: IPersist {
+            fn IsDirty(&self) -> HRESULT;
+            fn Load(&self, #[in] #[opt] pStm: IStream) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pStm: IStream, #[in] fClearDirty: BOOL) -> HRESULT;
+            fn GetSizeMax(&self, #[out] pcbSize: *mut ULARGE_INTEGER) -> HRESULT;
+        }
+        #[guid(0x000001d5_0000_0000_c000_000000000046)]
+        interface IProcessLock: IUnknown {
+            fn AddRefOnProcess(&self) -> ULONG;
+            fn ReleaseRefOnProcess(&self) -> ULONG;
+        }
+        #[guid(0xa9d758a0_4617_11cf_95fc_00aa00680db4)]
+        interface IProgressNotify: IUnknown {
+            fn OnProgress(&self, #[in] dwProgressCurrent: DWORD, #[in] dwProgressMaximum: DWORD, #[in] fAccurate: BOOL, #[in] fOwner: BOOL) -> HRESULT;
+        }
+        #[guid(0xf29f6bc0_5021_11ce_aa15_00006901293f)]
+        interface IROTData: IUnknown {
+            fn GetComparisonData(&self, #[buffer(cbMax)] #[out] pbData: *mut byte, #[in] cbMax: ULONG, #[out] pcbData: *mut ULONG) -> HRESULT;
+        }
+        #[guid(0x00000012_0000_0000_c000_000000000046)]
+        interface IRootStorage: IUnknown {
+            fn SwitchToFile(&self, #[in] pszFile: LPOLESTR) -> HRESULT;
+        }
+        #[guid(0x00000126_0000_0000_c000_000000000046)]
+        interface IRunnableObject: IUnknown {
+            fn GetRunningClass(&self, #[out] lpClsid: LPCLSID) -> HRESULT;
+            fn Run(&self, #[in] #[opt] pbc: LPBINDCTX) -> HRESULT;
+            fn IsRunning(&self) -> BOOL;
+            fn LockRunning(&self, #[in] fLock: BOOL, #[in] fLastUnlockCloses: BOOL) -> HRESULT;
+            fn SetContainedObject(&self, #[in] fContained: BOOL) -> HRESULT;
+        }
+        #[guid(0x00000010_0000_0000_c000_000000000046)]
+        interface IRunningObjectTable: IUnknown {
+            fn Register(&self, #[in] grfFlags: DWORD, #[in] #[opt] punkObject: IUnknown, #[in] #[opt] pmkObjectName: IMoniker, #[out] pdwRegister: *mut DWORD) -> HRESULT;
+            fn Revoke(&self, #[in] dwRegister: DWORD) -> HRESULT;
+            fn IsRunning(&self, #[in] #[opt] pmkObjectName: IMoniker) -> HRESULT;
+            fn GetObject(&self, #[in] #[opt] pmkObjectName: IMoniker, #[out] #[retval] ppunkObject: *mut IUnknown) -> HRESULT;
+            fn NoteChangeTime(&self, #[in] dwRegister: DWORD, #[in] pfiletime: *mut FILETIME) -> HRESULT;
+            fn GetTimeOfLastChange(&self, #[in] #[opt] pmkObjectName: IMoniker, #[out] pfiletime: *mut FILETIME) -> HRESULT;
+            fn EnumRunning(&self, #[out] #[retval] ppenumMoniker: *mut IEnumMoniker) -> HRESULT;
+        }
+        #[guid(0x0000000b_0000_0000_c000_000000000046)]
+        interface IStorage: IUnknown {
+            fn CreateStream(&self, #[in] #[null_terminated] pwcsName: *const OLECHAR, #[in] grfMode: DWORD, #[in] reserved1: DWORD, #[in] reserved2: DWORD, #[out] #[retval] ppstm: *mut IStream) -> HRESULT;
+            fn OpenStream(&self, #[in] #[null_terminated] pwcsName: *const OLECHAR, #[in] #[reserved] reserved1: *mut void, #[in] grfMode: DWORD, #[in] reserved2: DWORD, #[out] #[retval] ppstm: *mut IStream) -> HRESULT;
+            fn CreateStorage(&self, #[in] #[null_terminated] pwcsName: *const OLECHAR, #[in] grfMode: DWORD, #[in] reserved1: DWORD, #[in] reserved2: DWORD, #[out] #[retval] ppstg: *mut IStorage) -> HRESULT;
+            fn OpenStorage(&self, #[in] #[null_terminated] #[opt] pwcsName: *const OLECHAR, #[in] #[opt] pstgPriority: IStorage, #[in] grfMode: DWORD, #[in] #[incomplete] #[opt] snbExclude: SNB, #[in] reserved: DWORD, #[out] #[retval] ppstg: *mut IStorage) -> HRESULT;
+            fn CopyTo(&self, #[in] ciidExclude: DWORD, #[buffer(ciidExclude)] #[in] #[opt] rgiidExclude: *const IID, #[in] #[opt] snbExclude: SNB, #[in] pstgDest: IStorage) -> HRESULT;
+            fn MoveElementTo(&self, #[in] #[null_terminated] pwcsName: *const OLECHAR, #[in] #[opt] pstgDest: IStorage, #[in] #[null_terminated] pwcsNewName: *const OLECHAR, #[in] grfFlags: DWORD) -> HRESULT;
+            fn Commit(&self, #[in] grfCommitFlags: DWORD) -> HRESULT;
+            fn Revert(&self) -> HRESULT;
+            fn EnumElements(&self, #[in] #[reserved] reserved1: DWORD, #[in] #[reserved] reserved2: *mut void, #[in] #[reserved] reserved3: DWORD, #[out] #[retval] ppenum: *mut IEnumSTATSTG) -> HRESULT;
+            fn DestroyElement(&self, #[in] #[null_terminated] pwcsName: *const OLECHAR) -> HRESULT;
+            fn RenameElement(&self, #[in] #[null_terminated] pwcsOldName: *const OLECHAR, #[in] #[null_terminated] pwcsNewName: *const OLECHAR) -> HRESULT;
+            fn SetElementTimes(&self, #[in] #[null_terminated] #[opt] pwcsName: *const OLECHAR, #[in] #[opt] pctime: *const FILETIME, #[in] #[opt] patime: *const FILETIME, #[in] #[opt] pmtime: *const FILETIME) -> HRESULT;
+            fn SetClass(&self, #[in] clsid: &IID) -> HRESULT;
+            fn SetStateBits(&self, #[in] grfStateBits: DWORD, #[in] grfMask: DWORD) -> HRESULT;
+            fn Stat(&self, #[out] pstatstg: *mut STATSTG, #[in] grfStatFlag: DWORD) -> HRESULT;
+        }
+        #[guid(0x000001d4_0000_0000_c000_000000000046)]
+        interface ISurrogateService: IUnknown {
+            fn Init(&self, #[in] rguidProcessID: &GUID, #[in] pProcessLock: IProcessLock, #[out] pfApplicationAware: *mut BOOL) -> HRESULT;
+            fn ApplicationLaunch(&self, #[in] rguidApplID: &GUID, #[in] appType: ApplicationType) -> HRESULT;
+            fn ApplicationFree(&self, #[in] rguidApplID: &GUID) -> HRESULT;
+            fn CatalogRefresh(&self, #[in] #[reserved] ulReserved: ULONG) -> HRESULT;
+            fn ProcessShutdown(&self, #[in] shutdownType: ShutdownType) -> HRESULT;
+        }
+        #[guid(0x969dc708_5c76_11d1_8d86_0000f804b057)]
+        interface IThumbnailExtractor: IUnknown {
+            fn ExtractThumbnail(&self, #[in] #[opt] pStg: IStorage, #[in] ulLength: ULONG, #[in] ulHeight: ULONG, #[out] pulOutputLength: *mut ULONG, #[out] pulOutputHeight: *mut ULONG, #[out] phOutputBitmap: *mut HBITMAP) -> HRESULT;
+            fn OnFileUpdated(&self, #[in] #[opt] pStg: IStorage) -> HRESULT;
+        }
+        #[guid(0xbc0bf6ae_8878_11d1_83e9_00c04fc2c6d4)]
+        interface ITimeAndNoticeControl: IUnknown {
+            fn SuppressChanges(&self, #[in] res1: DWORD, #[in] res2: DWORD) -> HRESULT;
+        }
+        #[guid(0x00000026_0000_0000_c000_000000000046)]
+        interface IUrlMon: IUnknown {
+            fn AsyncGetClassBits(&self, #[in] rclsid: &IID, #[in] #[opt] pszTYPE: LPCWSTR, #[in] #[opt] pszExt: LPCWSTR, #[in] dwFileVersionMS: DWORD, #[in] dwFileVersionLS: DWORD, #[in] #[opt] pszCodeBase: LPCWSTR, #[in] #[opt] pbc: IBindCtx, #[in] dwClassContext: DWORD, #[in] riid: &IID, #[in] flags: DWORD) -> HRESULT;
+        }
+        type LPADVISESINK = IAdviseSink;
+        type LPADVISESINK2 = IAdviseSink2;
+        type LPBC = IBindCtx;
+        type LPBINDCTX = IBindCtx;
+        type LPBIND_OPTS = *mut BIND_OPTS;
+        type LPBIND_OPTS2 = *mut BIND_OPTS2;
+        type LPBIND_OPTS3 = *mut BIND_OPTS3;
+        type LPCLIPFORMAT = *mut u16;
+        type LPDATAADVISEHOLDER = IDataAdviseHolder;
+        type LPDATAOBJECT = IDataObject;
+        type LPENUMFORMATETC = IEnumFORMATETC;
+        type LPENUMMONIKER = IEnumMoniker;
+        type LPENUMSTATDATA = IEnumSTATDATA;
+        type LPENUMSTATSTG = IEnumSTATSTG;
+        type LPFORMATETC = *mut FORMATETC;
+        type LPINITIALIZESPY = IInitializeSpy;
+        type LPINTERFACEINFO = *mut INTERFACEINFO;
+        type LPLOCKBYTES = ILockBytes;
+        type LPMALLOCSPY = IMallocSpy;
+        type LPMESSAGEFILTER = IMessageFilter;
+        type LPMONIKER = IMoniker;
+        type LPPERSIST = IPersist;
+        type LPPERSISTFILE = IPersistFile;
+        type LPPERSISTSTORAGE = IPersistStorage;
+        type LPPERSISTSTREAM = IPersistStream;
+        type LPROOTSTORAGE = IRootStorage;
+        type LPRUNNABLEOBJECT = IRunnableObject;
+        type LPRUNNINGOBJECTTABLE = IRunningObjectTable;
+        type LPSTATDATA = *mut STATDATA;
+        type LPSTGMEDIUM = *mut uSTGMEDIUM;
+        type LPSTORAGE = IStorage;
+        #[repr(i32)]
+        enum MKRREDUCE {
+            MKRREDUCE_ONE = 196608,
+            MKRREDUCE_TOUSER = 131072,
+            MKRREDUCE_THROUGHUSER = 65536,
+            MKRREDUCE_ALL = 0,
+        }
+        #[repr(i32)]
+        enum MKSYS {
+            MKSYS_NONE = 0,
+            MKSYS_GENERICCOMPOSITE = 1,
+            MKSYS_FILEMONIKER = 2,
+            MKSYS_ANTIMONIKER = 3,
+            MKSYS_ITEMMONIKER = 4,
+            MKSYS_POINTERMONIKER = 5,
+            MKSYS_CLASSMONIKER = 7,
+            MKSYS_OBJREFMONIKER = 8,
+            MKSYS_SESSIONMONIKER = 9,
+            MKSYS_LUAMONIKER = 10,
+        }
+        #[repr(i32)]
+        enum PENDINGMSG {
+            PENDINGMSG_CANCELCALL = 0,
+            PENDINGMSG_WAITNOPROCESS = 1,
+            PENDINGMSG_WAITDEFPROCESS = 2,
+        }
+        #[repr(i32)]
+        enum PENDINGTYPE {
+            PENDINGTYPE_TOPLEVEL = 1,
+            PENDINGTYPE_NESTED = 2,
+        }
+        #[packed(8)]
+        struct RemSNB {
+            ulCntStr: ULONG,
+            ulCntChar: ULONG,
+            rgString: [OLECHAR; 1],
+        }
+        #[packed(8)]
+        struct RemSTGMEDIUM {
+            tymed: DWORD,
+            dwHandleType: DWORD,
+            pData: ULONG,
+            pUnkForRelease: ULONG,
+            cbData: ULONG,
+            data: [byte; 1],
+        }
+        #[repr(i32)]
+        enum SERVERCALL {
+            SERVERCALL_ISHANDLED = 0,
+            SERVERCALL_REJECTED = 1,
+            SERVERCALL_RETRYLATER = 2,
+        }
+        type SNB = *mut *mut u16;
+        #[library("ole32.dll")]
+        extern fn SNB_UserFree(#[in] param0: *mut u32, #[in] param1: *mut SNB);
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn SNB_UserFree64(#[in] param0: *mut u32, #[in] param1: *mut SNB);
+        #[library("ole32.dll")]
+        extern fn SNB_UserMarshal(#[in] param0: *mut u32, #[in] #[incomplete] #[out] param1: *mut u8, #[in] param2: *mut SNB) -> *mut u8;
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn SNB_UserMarshal64(#[in] param0: *mut u32, #[in] #[incomplete] #[out] param1: *mut u8, #[in] param2: *mut SNB) -> *mut u8;
+        #[library("ole32.dll")]
+        extern fn SNB_UserSize(#[in] param0: *mut u32, param1: u32, #[in] param2: *mut SNB) -> u32;
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn SNB_UserSize64(#[in] param0: *mut u32, param1: u32, #[in] param2: *mut SNB) -> u32;
+        #[library("ole32.dll")]
+        extern fn SNB_UserUnmarshal(#[in] param0: *mut u32, #[buffer(0)] #[in] param1: *mut u8, #[out] param2: *mut SNB) -> *mut u8;
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn SNB_UserUnmarshal64(#[in] param0: *mut u32, #[buffer(0)] #[in] param1: *mut u8, #[out] param2: *mut SNB) -> *mut u8;
+        #[packed(8)]
+        struct STATDATA {
+            formatetc: FORMATETC,
+            advf: DWORD,
+            pAdvSink: IAdviseSink,
+            dwConnection: DWORD,
+        }
+        type STGMEDIUM = uSTGMEDIUM;
+        #[repr(i32)]
+        enum ShutdownType {
+            IdleShutdown = 0,
+            ForcedShutdown = 1,
+        }
+        #[packed(8)]
+        struct StorageLayout {
+            LayoutType: DWORD,
+            pwcsElementName: *mut OLECHAR,
+            cOffset: LARGE_INTEGER,
+            cBytes: LARGE_INTEGER,
+        }
+        #[repr(i32)]
+        enum TYMED {
+            TYMED_HGLOBAL = 1,
+            TYMED_FILE = 2,
+            TYMED_ISTREAM = 4,
+            TYMED_ISTORAGE = 8,
+            TYMED_GDI = 16,
+            TYMED_MFPICT = 32,
+            TYMED_ENHMF = 64,
+            TYMED_NULL = 0,
+        }
+        #[packed(8)]
+        struct uSTGMEDIUM {
+            tymed: DWORD,
+            Anonymous: #[packed(8)] union {
+                hBitmap: HBITMAP,
+                hMetaFilePict: HMETAFILEPICT,
+                hEnhMetaFile: HENHMETAFILE,
+                hGlobal: HGLOBAL,
+                lpszFileName: LPOLESTR,
+                pstm: IStream,
+                pstg: IStorage,
+            },
+            pUnkForRelease: IUnknown,
+        }
+        #[packed(8)]
+        struct userFLAG_STGMEDIUM {
+            ContextFlags: LONG,
+            fPassOwnership: LONG,
+            Stgmed: userSTGMEDIUM,
+        }
+        #[packed(8)]
+        struct userSTGMEDIUM {
+            #[packed(8)]
+            struct _STGMEDIUM_UNION {
+                #[packed(8)]
+                union __MIDL_IAdviseSink_0003 {
+                    hMetaFilePict: wireHMETAFILEPICT,
+                    hHEnhMetaFile: wireHENHMETAFILE,
+                    hGdiHandle: *mut GDI_OBJECT,
+                    hGlobal: wireHGLOBAL,
+                    lpszFileName: LPOLESTR,
+                    pstm: *mut BYTE_BLOB,
+                    pstg: *mut BYTE_BLOB,
+                }
+                tymed: DWORD,
+                u: userSTGMEDIUM::_STGMEDIUM_UNION::__MIDL_IAdviseSink_0003,
+            }
+            pUnkForRelease: IUnknown,
+        }
+        type wireASYNC_STGMEDIUM = *mut userSTGMEDIUM;
+        type wireFLAG_STGMEDIUM = *mut userFLAG_STGMEDIUM;
+        type wireSNB = *mut RemSNB;
+        type wireSTGMEDIUM = *mut userSTGMEDIUM;
+    }
+}

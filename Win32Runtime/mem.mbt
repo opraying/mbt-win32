@@ -1,0 +1,205 @@
+///|
+/// Little-endian buffer codecs and raw pointer read/write primitives
+/// (mirrors objc2 `Ptr` / `ptr_read_ptr` / `ptr_offset`).
+
+///|
+#borrow(b)
+extern "C" fn win32_keep_alive_ffi(b : Bytes) -> Unit = "win32_keep_alive"
+
+///|
+#borrow(b)
+extern "C" fn win32_fixed_bytes_ptr_ffi(b : FixedArray[Byte]) -> UInt64 = "win32_fixed_bytes_ptr"
+
+///|
+extern "C" fn win32_ptr_read_u8_ffi(addr : UInt64) -> UInt32 = "win32_ptr_read_u8"
+
+///|
+extern "C" fn win32_ptr_read_u16_ffi(addr : UInt64) -> UInt32 = "win32_ptr_read_u16"
+
+///|
+extern "C" fn win32_ptr_read_u32_ffi(addr : UInt64) -> UInt32 = "win32_ptr_read_u32"
+
+///|
+extern "C" fn win32_ptr_read_u64_ffi(addr : UInt64) -> UInt64 = "win32_ptr_read_u64"
+
+///|
+extern "C" fn win32_ptr_write_u8_ffi(addr : UInt64, v : UInt32) -> Unit = "win32_ptr_write_u8"
+
+///|
+extern "C" fn win32_ptr_write_u16_ffi(addr : UInt64, v : UInt32) -> Unit = "win32_ptr_write_u16"
+
+///|
+extern "C" fn win32_ptr_write_u32_ffi(addr : UInt64, v : UInt32) -> Unit = "win32_ptr_write_u32"
+
+///|
+extern "C" fn win32_ptr_write_u64_ffi(addr : UInt64, v : UInt64) -> Unit = "win32_ptr_write_u64"
+
+///|
+#borrow(dst)
+extern "C" fn win32_ptr_copy_to_bytes_ffi(
+  src : UInt64,
+  dst : FixedArray[Byte],
+  len : Int,
+) -> Unit = "win32_ptr_copy_to_bytes"
+
+///|
+#borrow(src)
+extern "C" fn win32_ptr_copy_from_bytes_ffi(
+  dst : UInt64,
+  src : Bytes,
+  len : Int,
+) -> Unit = "win32_ptr_copy_from_bytes"
+
+///|
+/// Prevent the compiler from dropping `b` before this point.
+/// Use after calling a Win32 API that consumed `bytes_ptr(b)` / `cstr_ptr(b)`.
+pub fn keep_alive(b : Bytes) -> Unit {
+  win32_keep_alive_ffi(b)
+}
+
+///|
+/// Raw payload address of a mutable `FixedArray[Byte]` buffer.
+/// Caller must keep `b` alive across the Win32 call.
+pub fn fixed_bytes_ptr(b : FixedArray[Byte]) -> UInt64 {
+  win32_fixed_bytes_ptr_ffi(b)
+}
+
+///|
+pub fn ptr_is_null(addr : UInt64) -> Bool {
+  addr == 0UL
+}
+
+///|
+/// Byte-offset a raw address (returns `0UL` if `addr` is NULL).
+pub fn ptr_offset(addr : UInt64, byte_offset : Int) -> UInt64 {
+  if addr == 0UL {
+    0UL
+  } else {
+    (addr.reinterpret_as_int64() + byte_offset.to_int64()).reinterpret_as_uint64()
+  }
+}
+
+///|
+pub fn ptr_read_u8(addr : UInt64) -> Byte {
+  (win32_ptr_read_u8_ffi(addr) & 0xFFU).reinterpret_as_int().to_byte()
+}
+
+///|
+pub fn ptr_read_u16(addr : UInt64) -> UInt16 {
+  (win32_ptr_read_u16_ffi(addr) & 0xFFFFU).reinterpret_as_int().to_uint16()
+}
+
+///|
+pub fn ptr_read_u32(addr : UInt64) -> UInt32 {
+  win32_ptr_read_u32_ffi(addr)
+}
+
+///|
+pub fn ptr_read_u64(addr : UInt64) -> UInt64 {
+  win32_ptr_read_u64_ffi(addr)
+}
+
+///|
+pub fn ptr_write_u8(addr : UInt64, v : Byte) -> Unit {
+  win32_ptr_write_u8_ffi(addr, v.to_int().reinterpret_as_uint())
+}
+
+///|
+pub fn ptr_write_u16(addr : UInt64, v : UInt16) -> Unit {
+  win32_ptr_write_u16_ffi(addr, v.to_int().reinterpret_as_uint())
+}
+
+///|
+pub fn ptr_write_u32(addr : UInt64, v : UInt32) -> Unit {
+  win32_ptr_write_u32_ffi(addr, v)
+}
+
+///|
+pub fn ptr_write_u64(addr : UInt64, v : UInt64) -> Unit {
+  win32_ptr_write_u64_ffi(addr, v)
+}
+
+///|
+/// Copy `len` bytes from raw address `src` into a fresh `Bytes`.
+/// Returns empty `Bytes` if `src == 0` or `len <= 0`.
+pub fn ptr_read_bytes(src : UInt64, len : Int) -> Bytes {
+  if src == 0UL || len <= 0 {
+    return Bytes::make(0, b'\x00')
+  }
+  let buf = FixedArray::make(len, b'\x00')
+  win32_ptr_copy_to_bytes_ffi(src, buf, len)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Copy `src.length()` bytes from `src` to raw address `dst`.
+pub fn ptr_write_bytes(dst : UInt64, src : Bytes) -> Unit {
+  if dst == 0UL || src.length() == 0 {
+    return
+  }
+  win32_ptr_copy_from_bytes_ffi(dst, src, src.length())
+}
+
+///|
+pub fn read_u16_le(b : Bytes, off : Int) -> UInt16 {
+  let b0 = b[off].to_int()
+  let b1 = b[off + 1].to_int()
+  (b0 | (b1 << 8)).to_uint16()
+}
+
+///|
+/// Read a signed 16-bit little-endian integer (sign-extended to `Int32`).
+pub fn read_i16_le(b : Bytes, off : Int) -> Int32 {
+  let u = read_u16_le(b, off).to_int()
+  (u << 16) >> 16
+}
+
+///|
+pub fn read_i32_le(b : Bytes, off : Int) -> Int32 {
+  read_u32_le(b, off).reinterpret_as_int()
+}
+
+///|
+pub fn read_i64_le(b : Bytes, off : Int) -> Int64 {
+  read_u64_le(b, off).reinterpret_as_int64()
+}
+
+///|
+pub fn write_u16_le(buf : FixedArray[Byte], off : Int, v : UInt16) -> Unit {
+  let x = v.to_int()
+  buf[off] = (x & 0xFF).to_byte()
+  buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
+}
+
+///|
+/// Write the low 16 bits of `v` as a little-endian signed 16-bit integer.
+pub fn write_i16_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
+  let x = v & 0xFFFF
+  buf[off] = (x & 0xFF).to_byte()
+  buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
+}
+
+///|
+pub fn write_u32_le(buf : FixedArray[Byte], off : Int, v : UInt32) -> Unit {
+  let x = v.reinterpret_as_int()
+  buf[off] = (x & 0xFF).to_byte()
+  buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
+  buf[off + 2] = ((x >> 16) & 0xFF).to_byte()
+  buf[off + 3] = ((x >> 24) & 0xFF).to_byte()
+}
+
+///|
+pub fn write_i32_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
+  write_u32_le(buf, off, v.reinterpret_as_uint())
+}
+
+///|
+pub fn write_u64_le(buf : FixedArray[Byte], off : Int, v : UInt64) -> Unit {
+  write_u32_le(buf, off, (v & 0xFFFFFFFFUL).to_uint())
+  write_u32_le(buf, off + 4, ((v >> 32) & 0xFFFFFFFFUL).to_uint())
+}
+
+///|
+pub fn write_i64_le(buf : FixedArray[Byte], off : Int, v : Int64) -> Unit {
+  write_u64_le(buf, off, v.reinterpret_as_uint64())
+}

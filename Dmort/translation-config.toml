@@ -1,0 +1,19 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dmort"
+rdl = "metadata/win32/dmort.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dmort.generated"
+
+[allowlist]
+# DMO_MEDIA_TYPE helpers via msdmo.
+MoCopyMediaType = true
+MoCreateMediaType = true
+MoDeleteMediaType = true
+MoDuplicateMediaType = true
+MoFreeMediaType = true
+MoInitMediaType = true
+
+[link]
+msvc_libs = "msdmo.lib"

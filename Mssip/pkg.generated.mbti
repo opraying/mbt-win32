@@ -1,0 +1,135 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mssip"
+
+// Values
+pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int32 = 0
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pgSubject : Int32 = 8
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszCreateFuncName : Int32 = 56
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszDLLFileName : Int32 = 16
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetCapFuncName : Int32 = 88
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetFuncName : Int32 = 40
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionName : Int32 = 32
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionNameFmt2 : Int32 = 80
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszMagicNumber : Int32 = 24
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszPutFuncName : Int32 = 48
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszRemoveFuncName : Int32 = 72
+
+pub const OFF_SIP_ADD_NEWPROVIDER_pwszVerifyFuncName : Int32 = 64
+
+pub const OFF_SIP_CAP_SET_V3_Anonymous : Int32 = 12
+
+pub const OFF_SIP_CAP_SET_V3_cbSize : Int32 = 0
+
+pub const OFF_SIP_CAP_SET_V3_dwVersion : Int32 = 4
+
+pub const OFF_SIP_CAP_SET_V3_isMultiSign : Int32 = 8
+
+pub const OFF_SIP_DISPATCH_INFO_cbSize : Int32 = 0
+
+pub const OFF_SIP_DISPATCH_INFO_hSIP : Int32 = 8
+
+pub const OFF_SIP_DISPATCH_INFO_pfCreate : Int32 = 32
+
+pub const OFF_SIP_DISPATCH_INFO_pfGet : Int32 = 16
+
+pub const OFF_SIP_DISPATCH_INFO_pfPut : Int32 = 24
+
+pub const OFF_SIP_DISPATCH_INFO_pfRemove : Int32 = 48
+
+pub const OFF_SIP_DISPATCH_INFO_pfVerify : Int32 = 40
+
+pub const OFF_SIP_INDIRECT_DATA_Data : Int32 = 0
+
+pub const OFF_SIP_INDIRECT_DATA_Digest : Int32 = 48
+
+pub const OFF_SIP_INDIRECT_DATA_DigestAlgorithm : Int32 = 24
+
+pub const OFF_SIP_SUBJECTINFO_Anonymous : Int32 = 112
+
+pub const OFF_SIP_SUBJECTINFO_DigestAlgorithm : Int32 = 56
+
+pub const OFF_SIP_SUBJECTINFO_cbSize : Int32 = 0
+
+pub const OFF_SIP_SUBJECTINFO_dwEncodingType : Int32 = 84
+
+pub const OFF_SIP_SUBJECTINFO_dwFlags : Int32 = 80
+
+pub const OFF_SIP_SUBJECTINFO_dwIndex : Int32 = 100
+
+pub const OFF_SIP_SUBJECTINFO_dwIntVersion : Int32 = 44
+
+pub const OFF_SIP_SUBJECTINFO_dwReserved1 : Int32 = 40
+
+pub const OFF_SIP_SUBJECTINFO_dwReserved2 : Int32 = 88
+
+pub const OFF_SIP_SUBJECTINFO_dwUnionChoice : Int32 = 104
+
+pub const OFF_SIP_SUBJECTINFO_fdwCAPISettings : Int32 = 92
+
+pub const OFF_SIP_SUBJECTINFO_fdwSecuritySettings : Int32 = 96
+
+pub const OFF_SIP_SUBJECTINFO_hFile : Int32 = 16
+
+pub const OFF_SIP_SUBJECTINFO_hProv : Int32 = 48
+
+pub const OFF_SIP_SUBJECTINFO_pClientData : Int32 = 120
+
+pub const OFF_SIP_SUBJECTINFO_pgSubjectType : Int32 = 8
+
+pub const OFF_SIP_SUBJECTINFO_pwsDisplayName : Int32 = 32
+
+pub const OFF_SIP_SUBJECTINFO_pwsFileName : Int32 = 24
+
+pub const SIZEOF_SIP_ADD_NEWPROVIDER : Int32 = 96
+
+pub const SIZEOF_SIP_CAP_SET_V3 : Int32 = 16
+
+pub const SIZEOF_SIP_DISPATCH_INFO : Int32 = 56
+
+pub const SIZEOF_SIP_INDIRECT_DATA : Int32 = 64
+
+pub const SIZEOF_SIP_SUBJECTINFO : Int32 = 128
+
+pub const WIN32_PACKAGE : String = "Mssip"
+
+pub fn add_provider(Bytes) -> Result[Unit, UInt32]
+
+pub fn create_indirect_data(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_caps(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_sealed_digest(Bytes, UInt64, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_signed_data_msg(Bytes, Bytes, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn load(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn put_signed_data_msg(Bytes, UInt32, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn remove_provider(Bytes) -> Result[Unit, UInt32]
+
+pub fn remove_signed_data_msg(Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn retrieve_subject_guid(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn retrieve_subject_guid_for_catalog_file(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn verify_indirect_data(Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

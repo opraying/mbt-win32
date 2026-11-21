@@ -1,0 +1,7 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Foundation",
+}
+
+pkgtype(kind: "executable")
+supported_targets = "native"

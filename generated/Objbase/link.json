@@ -1,0 +1,5 @@
+{
+  "package": "win32/Objbase",
+  "dlls": ["dflayout.dll", "ole32.dll"],
+  "msvc_libs": ["dflayout.lib", "ole32.lib"]
+}

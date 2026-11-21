@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ndisport"
+
+// Values
+pub const WIN32_PACKAGE : String = "Ndisport"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

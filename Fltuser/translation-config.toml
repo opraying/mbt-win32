@@ -1,0 +1,44 @@
+[unit]
+framework = "Fltuser"
+rdl = "metadata/win32/fltuser.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fltuser.generated"
+
+[allowlist]
+# Filter Manager user-mode (fltLib). All exports are Unicode already.
+FilterAttach = true
+FilterAttachAtAltitude = true
+FilterClose = true
+FilterConnectCommunicationPort = true
+FilterCreate = true
+FilterDetach = true
+FilterFindClose = true
+FilterFindFirst = true
+FilterFindNext = true
+FilterGetDosName = true
+FilterGetInformation = true
+FilterGetMessage = true
+FilterInstanceClose = true
+FilterInstanceCreate = true
+FilterInstanceFindClose = true
+FilterInstanceFindFirst = true
+FilterInstanceFindNext = true
+FilterInstanceGetInformation = true
+FilterLoad = true
+FilterReplyMessage = true
+FilterSendMessage = true
+FilterUnload = true
+FilterVolumeFindClose = true
+FilterVolumeFindFirst = true
+FilterVolumeFindNext = true
+FilterVolumeInstanceFindClose = true
+FilterVolumeInstanceFindFirst = true
+FilterVolumeInstanceFindNext = true
+
+[link]
+msvc_libs = "fltLib.lib"
+
+[required-crates]
+# OVERLAPPED used as Bytes (FilterGetMessage); inferred from winmd.
+Ioapiset = true
+Synchapi = true

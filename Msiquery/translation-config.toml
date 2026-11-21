@@ -1,0 +1,34 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Msiquery"
+rdl = "metadata/win32/msiquery.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "msiquery.generated"
+
+[allowlist]
+# Database / view / record core (W variants).
+MsiCreateRecord = true
+MsiDatabaseOpenViewW = true
+MsiViewExecute = true
+MsiViewFetch = true
+MsiViewClose = true
+MsiViewGetColumnInfo = true
+MsiDatabaseCommit = true
+MsiDatabaseGetPrimaryKeysW = true
+MsiDatabaseIsTablePersistentW = true
+MsiRecordGetFieldCount = true
+MsiRecordGetInteger = true
+MsiRecordSetInteger = true
+MsiRecordGetStringW = true
+MsiRecordSetStringW = true
+MsiRecordIsNull = true
+MsiRecordClearData = true
+MsiGetActiveDatabase = true
+MsiDoActionW = true
+MsiEvaluateConditionW = true
+MsiFormatRecordW = true
+MsiProcessMessage = true
+
+[link]
+msvc_libs = "msi.lib"

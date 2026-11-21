@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Endpointvolume"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "endpointvolume.generated"
+
+[allowlist]
+# endpointvolume.h is COM-only (IAudioEndpointVolume is obtained via
+# IMMDevice::Activate).
+
+[interfaces]
+names = ["IAudioEndpointVolume"]
+
+[link]
+msvc_libs = "ole32.lib"
+supported_targets = "native"

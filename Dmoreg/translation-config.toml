@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dmoreg"
+rdl = "metadata/win32/dmoreg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dmoreg.generated"
+
+[allowlist]
+# DMO category registration helpers. Skip Enum/GetTypes (enum/COM-ish outs).
+DMOGetName = true
+DMOUnregister = true
+DMORegister = true
+# Skipped: DMOEnum / DMOGetTypes (IEnumDMO / multi-buffer outs).
+
+[link]
+msvc_libs = "msdmo.lib"

@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Evntrace"
+rdl = "metadata/win32/evntrace.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "evntrace.generated"
+
+[allowlist]
+# Skipped: ProcessTrace/OpenTrace* (callbacks), RegisterTraceGuids*, TraceMessage varargs.
+CloseTrace = true
+UnregisterTraceGuids = true
+GetTraceEnableFlags = true
+GetTraceEnableLevel = true
+GetTraceLoggerHandle = true
+RemoveTraceCallback = true
+EnableTrace = true
+ControlTraceW = true
+StartTraceW = true
+StopTraceW = true
+FlushTraceW = true
+QueryTraceW = true
+
+ControlTraceA = true
+FlushTraceA = true
+QueryTraceA = true
+StopTraceA = true
+StartTraceA = true
+QueryAllTracesW = true
+EnableTraceEx = true
+EnableTraceEx2 = true
+EnumerateTraceGuids = true
+CreateTraceInstanceId = true
+
+[link]
+msvc_libs = "advapi32.lib"

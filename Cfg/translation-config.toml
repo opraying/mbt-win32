@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cfg"
+rdl = "metadata/win32/cfg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cfg.generated"
+
+[allowlist]
+# cfg.rdl is CM_PROB_* / DN_* / LCPRI_* device-node constants (0 extern fns).
+# Runtime cfgmgr APIs live in cfgmgr32. Curated problem codes in Cfg/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

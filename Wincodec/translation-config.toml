@@ -1,0 +1,28 @@
+[unit]
+framework = "Wincodec"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wincodec.generated"
+
+[allowlist]
+WICConvertBitmapSource = true
+WICCreateBitmapFromSection = true
+WICCreateBitmapFromSectionEx = true
+WICMapGuidToShortName = true
+WICMapShortNameToGuid = true
+WICMapSchemaToName = true
+WICGetMetadataContentSize = true
+WICSerializeMetadataContent = true
+
+[enums]
+WICBitmapCreateCacheOption = true
+WICBitmapLockFlags = true
+WICDecodeOptions = true
+WICBitmapDitherType = true
+WICBitmapPaletteType = true
+WICBitmapEncoderCacheOption = true
+
+[interfaces]
+names = ["IWICImagingFactory", "IWICBitmapSource", "IWICBitmap", "IWICBitmapLock", "IWICStream", "IWICBitmapEncoder", "IWICBitmapFrameEncode"]
+
+[link]
+msvc_libs = "windowscodecs.lib"

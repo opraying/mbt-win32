@@ -1,0 +1,1 @@
+../generated/Mprapidef/mprapidef.generated.mbt

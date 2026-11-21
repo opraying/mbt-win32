@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Hidpi"
+rdl = "metadata/win32/hidpi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "hidpi.generated"
+
+[allowlist]
+HidP_GetCaps = true
+HidP_GetButtonCaps = true
+HidP_GetValueCaps = true
+HidP_GetUsages = true
+HidP_GetUsageValue = true
+HidP_MaxUsageListLength = true
+HidP_MaxDataListLength = true
+HidP_InitializeReportForID = true
+HidP_SetUsages = true
+HidP_SetUsageValue = true
+HidP_UsageListDifference = true
+# Skipped: button/value arrays, scaled values, i8042 translate.
+
+[link]
+msvc_libs = "hid.lib"

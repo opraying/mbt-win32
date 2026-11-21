@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Secext"
+rdl = "metadata/win32/secext.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "secext.generated"
+
+[allowlist]
+# Extended name translation. Prefer W; skip A.
+GetUserNameExW = true
+GetComputerObjectNameW = true
+TranslateNameW = true
+
+[link]
+msvc_libs = "secur32.lib"

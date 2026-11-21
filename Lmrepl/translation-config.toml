@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmrepl"
+rdl = "metadata/win32/lmrepl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmrepl.generated"
+
+[allowlist]
+# NetRepl* replicator helpers via netapi32. Prefer W; skip A (none in RDL).
+NetReplExportDirAdd = true
+NetReplExportDirDel = true
+NetReplExportDirEnum = true
+NetReplExportDirGetInfo = true
+NetReplExportDirLock = true
+NetReplExportDirSetInfo = true
+NetReplExportDirUnlock = true
+NetReplGetInfo = true
+NetReplImportDirAdd = true
+NetReplImportDirDel = true
+NetReplImportDirEnum = true
+NetReplImportDirGetInfo = true
+NetReplImportDirLock = true
+NetReplImportDirUnlock = true
+NetReplSetInfo = true
+
+[link]
+msvc_libs = "netapi32.lib"
+supported_targets = "native"

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Processtopologyapi"
+
+// Values
+pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
+
+pub const OFF_GROUP_AFFINITY_Mask : Int32 = 0
+
+pub const OFF_GROUP_AFFINITY_Reserved : Int32 = 10
+
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int32 = 8
+
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Size : Int32 = 0
+
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Type : Int32 = 4
+
+pub const SIZEOF_GROUP_AFFINITY : Int32 = 16
+
+pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Processtopologyapi"
+
+pub fn try_get_process_default_cpu_set_masks(UInt64, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_thread_selected_cpu_set_masks(UInt64, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_release_exclusive_cpu_sets() -> Result[Unit, Int32]
+
+pub fn try_set_process_default_cpu_set_masks(UInt64, UInt64, UInt16) -> Result[Unit, UInt32]
+
+pub fn try_set_thread_selected_cpu_set_masks(UInt64, UInt64, UInt16) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

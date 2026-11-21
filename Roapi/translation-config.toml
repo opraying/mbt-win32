@@ -1,0 +1,15 @@
+[unit]
+framework = "Roapi"
+rdl = "metadata/win32/roapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "roapi.generated"
+
+[allowlist]
+# RoActivateInstance and RoGetActivationFactory take 64-bit HSTRING handles
+# (not yet lowered as UInt64 by Win32Tools) and are bound directly in typed.mbt
+# to avoid Sys/Typed name collisions and ensure exact x64 HSTRING ABI.
+RoInitialize = true
+RoUninitialize = true
+
+[link]
+msvc_libs = "runtimeobject.lib"

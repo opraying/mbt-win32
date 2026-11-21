@@ -1,0 +1,5 @@
+{
+  "package": "win32/Winver",
+  "dlls": ["kernel32.dll", "version.dll"],
+  "msvc_libs": ["kernel32.lib", "version.lib"]
+}

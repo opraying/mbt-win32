@@ -1,0 +1,11 @@
+[unit]
+framework = "Securityappcontainer"
+rdl = "metadata/win32/securityappcontainer.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "securityappcontainer.generated"
+
+[allowlist]
+GetAppContainerNamedObjectPath = true
+
+[link]
+msvc_libs = "kernel32.lib"

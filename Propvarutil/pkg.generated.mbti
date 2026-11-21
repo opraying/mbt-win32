@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Propvarutil"
+
+// Values
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
+pub const OFF_ITEMIDLIST_mkid : Int32 = 0
+
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
+pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int32 = 0
+
+pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 4
+
+pub const OFF_STRRET_Anonymous : Int32 = 8
+
+pub const OFF_STRRET_uType : Int32 = 0
+
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const SIZEOF_FILETIME : Int32 = 8
+
+pub const SIZEOF_ITEMIDLIST : Int32 = 3
+
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
+pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int32 = 8
+
+pub const SIZEOF_STRRET : Int32 = 272
+
+pub const SIZEOF_VARIANT : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Propvarutil"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

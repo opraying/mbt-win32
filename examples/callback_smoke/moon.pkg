@@ -1,0 +1,10 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Winuser",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

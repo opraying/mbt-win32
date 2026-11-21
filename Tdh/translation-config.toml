@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Tdh"
+rdl = "metadata/win32/tdh.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "tdh.generated"
+
+[allowlist]
+# Skipped: TdhGetEvent*/Format/Property (EVENT_RECORD graphs), payload-filter builders.
+TdhCloseDecodingHandle = true
+TdhOpenDecodingHandle = true
+TdhEnumerateProviders = true
+TdhLoadManifest = true
+TdhUnloadManifest = true
+TdhLoadManifestFromMemory = true
+TdhUnloadManifestFromMemory = true
+TdhDeletePayloadFilter = true
+TdhCleanupPayloadEventFilterDescriptor = true
+
+[link]
+msvc_libs = "tdh.lib"

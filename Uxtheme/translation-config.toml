@@ -1,0 +1,32 @@
+[unit]
+framework = "Uxtheme"
+rdl = "metadata/win32/uxtheme.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "uxtheme.generated"
+
+[allowlist]
+BufferedPaintInit = true
+BufferedPaintUnInit = true
+CloseThemeData = true
+IsAppThemed = true
+IsThemeActive = true
+OpenThemeData = true
+GetWindowTheme = true
+SetWindowTheme = true
+IsThemePartDefined = true
+IsThemeBackgroundPartiallyTransparent = true
+OpenThemeDataEx = true
+OpenThemeDataForDpi = true
+GetThemeColor = true
+GetThemeBool = true
+GetThemeInt = true
+GetThemeAppProperties = true
+SetThemeAppProperties = true
+EnableTheming = true
+DrawThemeParentBackground = true
+IsThemeDialogTextureEnabled = true
+GetThemeSysBool = true
+GetThemeSysColor = true
+
+[link]
+msvc_libs = "uxtheme.lib"

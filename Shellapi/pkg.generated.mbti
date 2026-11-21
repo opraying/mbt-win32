@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Shellapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const NIF_GUID : UInt32 = 32
+
+pub const NIF_ICON : UInt32 = 2
+
+pub const NIF_INFO : UInt32 = 16
+
+pub const NIF_MESSAGE : UInt32 = 1
+
+pub const NIF_REALTIME : UInt32 = 64
+
+pub const NIF_SHOWTIP : UInt32 = 128
+
+pub const NIF_STATE : UInt32 = 8
+
+pub const NIF_TIP : UInt32 = 4
+
+pub const NIIF_ERROR : UInt32 = 3
+
+pub const NIIF_ICON_MASK : UInt32 = 15
+
+pub const NIIF_INFO : UInt32 = 1
+
+pub const NIIF_LARGE_ICON : UInt32 = 32
+
+pub const NIIF_NONE : UInt32 = 0
+
+pub const NIIF_NOSOUND : UInt32 = 16
+
+pub const NIIF_RESPECT_QUIET_TIME : UInt32 = 128
+
+pub const NIIF_USER : UInt32 = 4
+
+pub const NIIF_WARNING : UInt32 = 2
+
+pub const NIM_ADD : UInt32 = 0
+
+pub const NIM_DELETE : UInt32 = 2
+
+pub const NIM_MODIFY : UInt32 = 1
+
+pub const NIM_SETFOCUS : UInt32 = 3
+
+pub const NIM_SETVERSION : UInt32 = 4
+
+pub const WIN32_PACKAGE : String = "Shellapi"
+
+pub fn command_line_args() -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn split_command_line(String) -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn try_command_line_to_argv_w(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_drag_finish(UInt64) -> Unit
+
+pub fn try_drag_query_file_a(UInt64, UInt32, Bytes, UInt32) -> UInt32
+
+pub fn try_drag_query_file_w(UInt64, UInt32, Bytes, UInt32) -> UInt32
+
+pub fn try_extract_icon_w(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_find_executable_a(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_find_executable_w(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_sh_empty_recycle_bin_w(UInt64, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_shell_about_w(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_shell_execute_a(UInt64, Bytes, Bytes, Bytes, Bytes, Int32) -> Result[UInt64, UInt32]
+
+pub fn try_shell_execute_w(UInt64, Bytes, Bytes, Bytes, Bytes, Int32) -> Result[UInt64, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

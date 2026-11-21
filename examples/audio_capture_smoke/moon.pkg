@@ -1,0 +1,11 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Combaseapi",
+  "win32/Mmdeviceapi",
+  "win32/Audioclient",
+  "win32/Endpointvolume",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

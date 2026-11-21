@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winscard"
+rdl = "metadata/win32/winscard.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winscard.generated"
+
+[allowlist]
+SCardEstablishContext = true
+SCardReleaseContext = true
+SCardIsValidContext = true
+SCardCancel = true
+SCardBeginTransaction = true
+SCardEndTransaction = true
+SCardDisconnect = true
+SCardFreeMemory = true
+SCardAudit = true
+SCardGetTransmitCount = true
+SCardReconnect = true
+# Skipped: SCardConnect*/List*/Status*/Transmit (reader-state structs); SCARDDLG.*
+
+[link]
+msvc_libs = "winscard.lib"

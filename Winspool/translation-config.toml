@@ -1,0 +1,22 @@
+[unit]
+framework = "Winspool"
+rdl = "metadata/win32/winspool.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winspool.generated"
+
+[allowlist]
+OpenPrinterW = true
+OpenPrinterA = true
+ClosePrinter = true
+GetDefaultPrinterW = true
+GetDefaultPrinterA = true
+StartPagePrinter = true
+EndPagePrinter = true
+EndDocPrinter = true
+AbortPrinter = true
+WritePrinter = true
+ReadPrinter = true
+EnumPrintersW = true
+
+[link]
+msvc_libs = "winspool.lib"

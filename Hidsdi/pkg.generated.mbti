@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Hidsdi"
+
+// Values
+pub const OFF_HIDD_ATTRIBUTES_ProductID : Int32 = 6
+
+pub const OFF_HIDD_ATTRIBUTES_Size : Int32 = 0
+
+pub const OFF_HIDD_ATTRIBUTES_VendorID : Int32 = 4
+
+pub const OFF_HIDD_ATTRIBUTES_VersionNumber : Int32 = 8
+
+pub const SIZEOF_HIDD_ATTRIBUTES : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Hidsdi"
+
+pub fn flush_queue(UInt64) -> Result[Unit, UInt32]
+
+pub fn free_preparsed_data(UInt64) -> Result[Unit, UInt32]
+
+pub fn get_attributes(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_feature(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_hid_guid(Bytes) -> Unit
+
+pub fn get_input_report(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_manufacturer_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_num_input_buffers(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_preparsed_data(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_product_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_serial_number_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_feature(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_num_input_buffers(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_output_report(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

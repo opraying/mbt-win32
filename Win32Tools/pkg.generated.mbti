@@ -1,0 +1,329 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Win32Tools"
+
+// Values
+pub const EMIT_SCHEMA : String = "13"
+
+pub const IR_CACHE_SCHEMA : String = "wir6"
+
+pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
+
+pub const PARAM_FLAG_OUT : Int32 = 0x2
+
+pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
+
+pub const WINRT_EMIT_SCHEMA : String = "3"
+
+pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
+
+pub fn collect_ptr_struct_names(UnitIr) -> Array[String]
+
+pub fn collect_referenced_struct_names(UnitIr) -> Map[String, Bool]
+
+pub fn copy_struct_sizes(Map[String, Int32]) -> Map[String, Int32]
+
+pub fn elapsed_us(Int64) -> Int32
+
+pub fn emit_link_json(UnitIr, String, Array[String]) -> String
+
+pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool) -> String
+
+pub fn emit_nogil_c(UnitIr, String, Array[String], renames? : Map[String, String], raw? : RawPtrConfig) -> String
+
+pub fn emit_stamp_digest(String) -> String
+
+pub fn emit_stamp_material(String, String, Array[String], String) -> String
+
+pub fn emit_stamp_reset_stats() -> Unit
+
+pub fn emit_stamp_skip_count() -> Int32
+
+pub fn emit_stamp_source_path(TranslationConfig) -> String
+
+pub fn emit_stamp_store(String, String, Array[String], String) -> Unit
+
+pub fn emit_stamp_try_skip(String, String, String, String, Array[String], String) -> Bool
+
+pub fn emit_winrt_link_json(String) -> String
+
+pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String]) -> String
+
+pub fn ensure_struct_sizes(UnitIr) -> UnitIr
+
+pub fn fmt_ms(Int32) -> String
+
+pub fn gen_timing_enabled() -> Bool
+
+pub fn generated_mbt_path(String, TranslationConfig) -> String
+
+pub fn infer_required_crates(String, Map[String, TranslationConfig], String) -> Array[String]
+
+pub fn infer_required_crates_for_pkg(String, Map[String, TranslationConfig]) -> Array[String]
+
+pub fn ir_cache_enabled() -> Bool
+
+pub fn ir_cache_path(String, Array[String], String, consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
+
+pub fn ir_cache_reset_stats() -> Unit
+
+pub fn ir_cache_stats() -> (Int32, Int32)
+
+pub fn ir_cache_store(String, UnitIr) -> Unit
+
+pub fn ir_cache_try_load(String) -> UnitIr?
+
+pub fn list_translation_configs() -> Array[String]
+
+pub fn load_config_file(String) -> Result[TranslationConfig, String]
+
+pub fn make_param(String, TypeIr, flags? : Int32) -> ParamIr
+
+pub fn mkdir_p(String) -> Unit
+
+pub fn nogil_moon_pkg_problems(String) -> Array[String]
+
+pub fn nogil_symbol(String, String) -> String
+
+pub fn nogil_unknown(UnitIr, Array[String]) -> Array[String]
+
+pub fn now_us() -> Int64
+
+pub fn param_arg_name(ParamIr, Int32) -> String
+
+pub fn parse_config(String) -> TranslationConfig
+
+pub fn parse_rdl(String, String, Array[String], Map[String, Int32]) -> UnitIr
+
+pub fn parse_winrt_generic(String) -> RtGenSpec?
+
+pub fn print_deps_line(String, Array[String], Array[String]) -> Unit
+
+pub fn raw_ptr_unknown(UnitIr, RawPtrConfig) -> Array[String]
+
+pub fn read_bytes_file(String) -> Bytes?
+
+pub fn read_generated_mbt(String, TranslationConfig) -> String
+
+pub fn read_utf8_file(String) -> Result[String, String]
+
+pub fn report_pkg_deps(String, Map[String, TranslationConfig]) -> Unit
+
+pub fn sanitize_param_name(String) -> String
+
+pub fn scan_ptr_type_refs(String) -> Array[String]
+
+pub fn symlink_or_copy(String, String) -> Result[Unit, String]
+
+pub fn ty_class(String) -> TypeIr
+
+pub fn ty_named(String, String) -> TypeIr
+
+pub fn ty_ptr(TypeIr) -> TypeIr
+
+pub fn ty_simple(String) -> TypeIr
+
+pub fn ty_valuetype(String) -> TypeIr
+
+pub fn ty_void() -> TypeIr
+
+pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
+
+pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> Bytes
+
+pub fn winrt_class_accessor(String, String) -> String
+
+pub fn winrt_generic_inputs(Array[String]) -> Result[Array[String], String]
+
+pub fn winrt_generic_wrapper_name(RtGenSpec) -> String
+
+pub fn winrt_ir_json(String, String, Array[String]) -> String
+
+pub fn winrt_method_name(String, Bool) -> String
+
+pub fn winrt_package_name(String) -> String
+
+pub fn winrt_screaming(String) -> String
+
+pub fn winrt_snake(String) -> String
+
+pub fn write_bytes_file(String, Bytes) -> Result[Unit, String]
+
+pub fn write_deps_sidecar(String, Array[String]) -> Unit
+
+pub fn write_utf8_file(String, String) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+pub struct ComMethodIr {
+  slot : Int32
+  name : String
+  ret : TypeIr
+  params : Array[ParamIr]
+}
+
+pub struct ConstIr {
+  name : String
+  ty : String
+  value : String
+}
+
+pub struct FieldOffsetIr {
+  struct_name : String
+  field_name : String
+  offset : Int32
+}
+
+pub struct GuidIr {
+  data1 : UInt32
+  data2 : UInt16
+  data3 : UInt16
+  data4 : Array[Byte]
+}
+
+type HirBuf
+
+type HirReader
+
+pub struct InterfaceIr {
+  name : String
+  ns : String
+  guid : GuidIr?
+  base : String
+  methods : Array[ComMethodIr]
+}
+
+pub struct MethodIr {
+  name : String
+  dll : String
+  ret : TypeIr
+  params : Array[ParamIr]
+}
+
+pub struct ParamIr {
+  name : String
+  ty : TypeIr
+  flags : Int32
+}
+pub fn ParamIr::nullable(Self) -> Bool
+
+pub struct RawPtrConfig {
+  params : Map[String, Array[String]]
+  types : Map[String, Bool]
+}
+pub fn RawPtrConfig::new(params? : Map[String, Array[String]], types? : Array[String]) -> Self
+
+pub struct RtField {
+  name : String
+  ty : RtType
+}
+
+pub struct RtGenSpec {
+  name : String
+  args : Array[RtGenSpec]
+}
+
+pub struct RtMethod {
+  name : String
+  abi : String
+  special : Bool
+  slot : Int32
+  params : Array[RtParam]
+  ret : RtType
+}
+
+pub struct RtParam {
+  name : String
+  is_in : Bool
+  is_out : Bool
+  ty : RtType
+}
+
+pub struct RtType {
+  k : String
+  t : String
+  n : String
+  sig : String
+  u : String
+  scalar : String
+  default_iface : String
+  guid : String
+  handler_guid : String
+  argsigs : Array[String]
+  args : Array[RtType]
+  idx : Int32
+  fields : Array[RtField]
+  inner : RtType?
+}
+
+pub struct RtTypeDef {
+  kind : String
+  ns : String
+  name : String
+  guid : String
+  generic : Bool
+  methods : Array[RtMethod]
+  default_iface : String
+  default_guid : String
+  sig : String
+  activatable : Array[String]
+  statics : Array[String]
+  u : String
+  values : Array[(String, Int64)]
+  handler_guid : String
+}
+pub fn RtTypeDef::full_name(Self) -> String
+
+pub struct RtUnit {
+  types : Array[RtTypeDef]
+  missing : Array[String]
+  refs : Map[String, RtType]
+}
+pub fn RtUnit::from_json_text(String) -> Result[Self, String]
+
+pub struct TranslationConfig {
+  mut framework : String
+  mut rdl : String
+  mut winmd : String
+  mut stub : String
+  allowlist : Array[String]
+  constants : Array[String]
+  enums : Array[String]
+  interfaces : Array[String]
+  struct_sizes : Map[String, Int32]
+  renames : Map[String, String]
+  msvc_libs : Array[String]
+  required_crates : Array[String]
+  nogil : Array[String]
+  mut winrt_namespace : String
+  winrt_types : Array[String]
+  winrt_generics : Array[String]
+  raw_ptr : Map[String, Array[String]]
+  raw_ptr_types : Array[String]
+  struct_layouts : Array[String]
+  mut struct_closure_depth : Int32
+}
+
+pub struct TypeIr {
+  kind : String
+  name : String
+  inner : TypeIr?
+}
+
+pub struct UnitIr {
+  schema : String
+  source : String
+  methods : Array[MethodIr]
+  struct_sizes : Map[String, Int32]
+  constants : Array[ConstIr]
+  struct_offsets : Array[FieldOffsetIr]
+  interfaces : Array[InterfaceIr]
+}
+pub fn UnitIr::from_hir_bytes(Bytes) -> Result[Self, String]
+pub fn UnitIr::from_json_text(String, Map[String, Int32]) -> Result[Self, String]
+pub fn UnitIr::from_winmd_json_fast(String, Map[String, Int32]) -> Result[Self, String]
+pub fn UnitIr::to_hir_bytes(Self) -> Bytes
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Iphlpapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Iphlpapi"
+
+pub fn friendly_if_index(UInt32) -> UInt32
+
+pub fn try_add_ip_address(UInt32, UInt32, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_create_proxy_arp_entry(UInt32, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_delete_ip_address(UInt32) -> Result[Unit, UInt32]
+
+pub fn try_delete_proxy_arp_entry(UInt32, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_flush_ip_net_table(UInt32) -> Result[Unit, UInt32]
+
+pub fn try_get_best_interface(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_number_of_interfaces(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_rtt_and_hop_count(UInt32, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_send_arp(UInt32, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_set_ip_ttl(UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

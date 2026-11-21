@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Intsafe"
+rdl = "metadata/win32/intsafe.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "intsafe.generated"
+
+[allowlist]
+# intsafe.rdl is constants only (0 extern fns; Int*Add etc. are inline).
+# Curated values in Intsafe/constants.mbt (x64 pointer-sized where duplicated).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

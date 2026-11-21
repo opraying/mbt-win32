@@ -1,0 +1,5 @@
+{
+  "package": "win32/Imapi2",
+  "dlls": [],
+  "msvc_libs": ["kernel32.lib"]
+}

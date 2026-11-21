@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Utilapiset"
+rdl = "metadata/win32/utilapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "utilapiset.generated"
+
+[allowlist]
+# Pointer encode/decode + classic IsBad* probes (Winbase skips these).
+Beep = true
+EncodePointer = true
+DecodePointer = true
+EncodeSystemPointer = true
+DecodeSystemPointer = true
+EncodeRemotePointer = true
+DecodeRemotePointer = true
+IsBadReadPtr = true
+IsBadWritePtr = true
+IsBadCodePtr = true
+IsBadStringPtrW = true
+IsBadStringPtrA = true
+
+[link]
+msvc_libs = "kernel32.lib;kernelbase.lib"

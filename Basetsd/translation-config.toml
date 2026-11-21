@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Basetsd"
+rdl = "metadata/win32/basetsd.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "basetsd.generated"
+
+[allowlist]
+# basetsd.rdl is typedefs / MAX* constants only (0 extern fns).
+# Curated x64 values in Basetsd/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

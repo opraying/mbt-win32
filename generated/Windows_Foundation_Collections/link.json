@@ -1,0 +1,5 @@
+{
+  "package": "win32/Windows_Foundation_Collections",
+  "dlls": [],
+  "msvc_libs": ["runtimeobject.lib", "ole32.lib"]
+}

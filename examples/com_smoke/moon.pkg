@@ -1,0 +1,12 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Winuser",
+  "win32/Combaseapi",
+  "win32/Dxgi",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

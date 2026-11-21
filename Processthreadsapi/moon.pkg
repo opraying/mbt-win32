@@ -1,0 +1,10 @@
+supported_targets = "native"
+
+import {
+  "win32/Win32Runtime",
+  "win32/Fileapi",
+  "win32/Handleapi",
+  "win32/Namedpipeapi",
+  "win32/Processenv",
+  "win32/Synchapi",
+}

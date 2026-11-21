@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Newdev"
+rdl = "metadata/win32/newdev.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "newdev.generated"
+
+[allowlist]
+DiInstallDevice = true
+DiInstallDriverW = true
+DiUninstallDevice = true
+DiUninstallDriverW = true
+DiRollbackDriver = true
+DiShowUpdateDevice = true
+UpdateDriverForPlugAndPlayDevicesW = true
+# Skipped: Di*A / DiShowUpdateDriver (A variants / UI-heavy).
+
+[link]
+msvc_libs = "newdev.lib"

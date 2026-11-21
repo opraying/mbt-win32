@@ -1,0 +1,431 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Win32Runtime"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+}
+
+// Values
+pub const INFINITE_TIMEOUT : UInt32 = 0xFFFFFFFF
+
+pub const WAIT_OBJECT_0_RAW : UInt32 = 0
+
+pub const WAIT_TIMEOUT_RAW : UInt32 = 258
+
+pub const WINRT_SIG_BOOL : String = "b1"
+
+pub const WINRT_SIG_F64 : String = "f8"
+
+pub const WINRT_SIG_GUID : String = "g16"
+
+pub const WINRT_SIG_I32 : String = "i4"
+
+pub const WINRT_SIG_I64 : String = "i8"
+
+pub const WINRT_SIG_OBJECT : String = "cinterface(IInspectable)"
+
+pub const WINRT_SIG_STRING : String = "string"
+
+pub const WINRT_SIG_U32 : String = "u4"
+
+pub const WINRT_SIG_U64 : String = "u8"
+
+pub const WNDPROC_DEFAULT : Int64 = -9223372036854775808
+
+pub fn bool_from_win32(Int32) -> Bool
+
+pub fn bytes_ptr(Bytes) -> UInt64
+
+pub fn check_bool(Int32, String) -> Bool
+
+pub fn check_hresult(Int32) -> Unit raise Win32Failure
+
+pub fn check_win32_bool(Int32) -> Unit raise Win32Failure
+
+pub fn check_win32_handle(UInt64) -> UInt64 raise Win32Failure
+
+pub fn coord_pack(Int32, Int32) -> Int32
+
+pub fn coord_unpack(Int32) -> (Int32, Int32)
+
+pub fn coord_x(Int32) -> Int32
+
+pub fn coord_y(Int32) -> Int32
+
+pub fn cstr_ptr(Bytes) -> UInt64
+
+pub fn enum_proc_addr() -> UInt64
+
+pub fn expect_bool(Int32, String) -> Bool
+
+pub fn f32_arg(Float) -> UInt64
+
+pub fn f64_arg(Double) -> UInt64
+
+pub fn[T] fail_last(String) -> T
+
+pub fn fixed_bytes_ptr(FixedArray[Byte]) -> UInt64
+
+pub fn from_cstr(Bytes) -> String
+
+pub fn from_cstr_slice(Bytes, Int32) -> String
+
+pub fn from_wide_cstr(Bytes) -> String
+
+pub fn from_wide_slice(Bytes, Int32) -> String
+
+pub fn get_last_error() -> UInt32
+
+pub fn get_message_nogil(Bytes, UInt64, UInt32, UInt32) -> Int32
+
+pub fn gil_adopted() -> Bool
+
+pub fn gil_held() -> Bool
+
+pub fn gil_sources() -> Int64
+
+pub fn hex_lower(Bytes) -> String
+
+pub fn hresult_code(Int32) -> Int32
+
+pub fn hresult_facility(Int32) -> Int32
+
+pub fn hresult_failed(Int32) -> Bool
+
+pub fn hresult_from_win32(UInt32) -> Int32
+
+pub fn hresult_ok(Int32) -> Bool
+
+pub fn iid_iunknown() -> Guid
+
+pub fn join_thread(OwnedHandle) -> UInt32 raise Win32Failure
+
+pub fn keep_alive(Bytes) -> Unit
+
+pub fn live_com_ptrs() -> Int64
+
+pub fn live_handles() -> Int64
+
+pub fn live_hstrings() -> Int32
+
+pub fn live_threads() -> Int32
+
+pub fn null_ptr() -> UInt64
+
+pub fn point_pack(Int32, Int32) -> Int64
+
+pub fn point_x(Int64) -> Int32
+
+pub fn point_y(Int64) -> Int32
+
+pub fn ptr_is_null(UInt64) -> Bool
+
+pub fn ptr_offset(UInt64, Int32) -> UInt64
+
+pub fn ptr_read_bytes(UInt64, Int32) -> Bytes
+
+pub fn ptr_read_cstr(UInt64, max_bytes? : Int32) -> String
+
+pub fn ptr_read_u16(UInt64) -> UInt16
+
+pub fn ptr_read_u32(UInt64) -> UInt32
+
+pub fn ptr_read_u64(UInt64) -> UInt64
+
+pub fn ptr_read_u8(UInt64) -> Byte
+
+pub fn ptr_read_wide_cstr(UInt64, max_units? : Int32) -> String
+
+pub fn ptr_write_bytes(UInt64, Bytes) -> Unit
+
+pub fn ptr_write_u16(UInt64, UInt16) -> Unit
+
+pub fn ptr_write_u32(UInt64, UInt32) -> Unit
+
+pub fn ptr_write_u64(UInt64, UInt64) -> Unit
+
+pub fn ptr_write_u8(UInt64, Byte) -> Unit
+
+pub fn[T] raise_hresult(Int32) -> T raise Win32Failure
+
+pub fn[T] raise_win32_error(UInt32) -> T raise Win32Failure
+
+pub fn read_f32_le(Bytes, Int32) -> Float
+
+pub fn read_f64_le(Bytes, Int32) -> Double
+
+pub fn read_i16_le(Bytes, Int32) -> Int32
+
+pub fn read_i32_le(Bytes, Int32) -> Int32
+
+pub fn read_i64_le(Bytes, Int32) -> Int64
+
+pub fn read_u16_le(Bytes, Int32) -> UInt16
+
+pub fn read_u32_le(Bytes, Int32) -> UInt32
+
+pub fn read_u64_le(Bytes, Int32) -> UInt64
+
+pub fn register_wndproc(UInt64, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Unit
+
+pub fn registered_enum_proc_count() -> Int32
+
+pub fn registered_wndproc_count() -> Int32
+
+pub fn result_from_bool(Int32) -> Result[Unit, UInt32]
+
+pub fn result_from_handle(UInt64) -> Result[UInt64, UInt32]
+
+pub fn result_from_hresult(Int32) -> Result[Unit, Int32]
+
+pub fn set_default_wndproc(((UInt64, UInt32, UInt64, UInt64) -> Int64)?) -> Unit
+
+pub fn set_last_error(UInt32) -> Unit
+
+pub fn sha1(Bytes) -> Bytes
+
+pub fn small_rect_pack(Int32, Int32, Int32, Int32) -> Int64
+
+pub fn spawn_thread(() -> UInt32) -> OwnedHandle raise Win32Failure
+
+pub fn struct_alloc(Int32) -> Bytes
+
+pub fn struct_arg(Bytes, Int32) -> UInt64
+
+pub fn struct_copy(Bytes, Int32) -> Bytes
+
+pub fn struct_from_bits(UInt64, Int32) -> Bytes
+
+pub fn succeeded(Int32) -> Bool
+
+pub fn thread_exit_code(OwnedHandle) -> UInt32 raise Win32Failure
+
+pub fn to_cstr(String) -> Bytes
+
+pub fn to_wide_cstr(String) -> Bytes
+
+pub fn unregister_wndproc(UInt64) -> Unit
+
+pub fn wait_handle(OwnedHandle, UInt32) -> UInt32 raise Win32Failure
+
+pub fn wide_cstr_ptr(Bytes) -> UInt64
+
+pub fn win32_mbt_wndproc_dispatch(UInt64, UInt32, UInt64, UInt64) -> Int64
+
+pub fn winrt_parameterized_iid(Guid, Array[String]) -> Guid
+
+pub fn winrt_sig_delegate(Guid) -> String
+
+pub fn winrt_sig_guid(Guid) -> String
+
+pub fn winrt_sig_pinterface(Guid, Array[String]) -> String
+
+pub fn winrt_sig_rc(String, Guid) -> String
+
+pub fn winrt_signature_iid(String) -> Guid
+
+pub fn[T] with_cstr(String, (UInt64) -> T raise?) -> T raise?
+
+pub fn with_enum_proc((UInt64) -> Bool raise Win32Failure, (UInt64, UInt64) -> Int32, check_result? : Bool) -> Bool raise Win32Failure
+
+pub fn[T] with_threads(() -> T raise?) -> T raise?
+
+pub fn[T] with_wide_cstr(String, (UInt64) -> T raise?) -> T raise?
+
+pub fn wndproc_addr() -> UInt64
+
+pub fn write_f32_le(FixedArray[Byte], Int32, Float) -> Unit
+
+pub fn write_f64_le(FixedArray[Byte], Int32, Double) -> Unit
+
+pub fn write_i16_le(FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn write_i32_le(FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn write_i64_le(FixedArray[Byte], Int32, Int64) -> Unit
+
+pub fn write_u16_le(FixedArray[Byte], Int32, UInt16) -> Unit
+
+pub fn write_u32_le(FixedArray[Byte], Int32, UInt32) -> Unit
+
+pub fn write_u64_le(FixedArray[Byte], Int32, UInt64) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror Win32Failure {
+  Win32ErrorCode(UInt32)
+  HResultError(Int32)
+}
+pub fn Win32Failure::equal(Self, Self) -> Bool
+pub fn Win32Failure::not_equal(Self, Self) -> Bool
+pub fn Win32Failure::output(Self, &Logger) -> Unit
+pub fn Win32Failure::to_repr(Self) -> @debug.Repr
+pub fn Win32Failure::to_string(Self) -> String
+pub impl Show for Win32Failure
+
+// Types and methods
+#external
+pub type ComPtr
+pub fn ComPtr::call0(Self, Int32) -> Int32
+pub fn ComPtr::call1(Self, Int32, UInt64) -> Int32
+pub fn ComPtr::call10(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call11(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call12(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call2(Self, Int32, UInt64, UInt64) -> Int32
+pub fn ComPtr::call3(Self, Int32, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call4(Self, Int32, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call5(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call6(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call7(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call8(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::call9(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ComPtr::callf12_f32(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Float
+pub fn ComPtr::callf12_f64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Double
+pub fn ComPtr::callf12_i64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Int64
+pub fn ComPtr::callf_f32(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Float
+pub fn ComPtr::callf_f64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Double
+pub fn ComPtr::callf_i64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Int64
+pub fn ComPtr::clone(Self) -> Self
+pub fn ComPtr::from_raw(UInt64) -> Self?
+pub fn ComPtr::is_null(Self) -> Bool
+pub fn ComPtr::query_interface(Self, Guid) -> Self raise Win32Failure
+pub fn ComPtr::raw(Self) -> UInt64
+pub fn ComPtr::release(Self) -> UInt32
+
+#derive(Eq, @debug.Debug)
+pub struct FileTime {
+  low : UInt32
+  high : UInt32
+}
+pub fn FileTime::equal(Self, Self) -> Bool
+pub fn FileTime::from_bytes(Bytes) -> Self?
+pub fn FileTime::from_u64(UInt64) -> Self
+pub fn FileTime::not_equal(Self, Self) -> Bool
+pub fn FileTime::to_bytes(Self) -> Bytes
+pub fn FileTime::to_repr(Self) -> @debug.Repr
+pub fn FileTime::to_u64(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct Guid {
+  data1 : UInt32
+  data2 : UInt16
+  data3 : UInt16
+  data4 : Bytes
+}
+pub fn Guid::equal(Self, Self) -> Bool
+pub fn Guid::from_bytes(Bytes) -> Self?
+pub fn Guid::new(UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte) -> Self
+pub fn Guid::not_equal(Self, Self) -> Bool
+pub fn Guid::parse(String) -> Self?
+pub fn Guid::to_bytes(Self) -> Bytes
+pub fn Guid::to_repr(Self) -> @debug.Repr
+pub fn Guid::to_string(Self) -> String
+
+#external
+pub type HString
+pub fn HString::delete(Self) -> Unit
+pub fn HString::from_raw(UInt64) -> Self
+pub fn HString::from_string(String) -> Self raise Win32Failure
+pub fn HString::is_empty(Self) -> Bool
+pub fn HString::raw_ptr(Self) -> UInt64
+pub fn HString::to_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct Luid {
+  low_part : UInt32
+  high_part : Int32
+}
+pub fn Luid::equal(Self, Self) -> Bool
+pub fn Luid::from_bytes(Bytes) -> Self?
+pub fn Luid::not_equal(Self, Self) -> Bool
+pub fn Luid::to_bytes(Self) -> Bytes
+pub fn Luid::to_repr(Self) -> @debug.Repr
+
+#external
+pub type OwnedHandle
+pub fn OwnedHandle::close(Self) -> Result[Unit, UInt32]
+pub fn OwnedHandle::from_raw(UInt64) -> Self?
+pub fn OwnedHandle::from_raw_checked(UInt64) -> Self raise Win32Failure
+pub fn OwnedHandle::is_valid(Self) -> Bool
+pub fn OwnedHandle::raw(Self) -> UInt64
+pub fn OwnedHandle::take(Self) -> UInt64
+
+#derive(Eq, @debug.Debug)
+pub struct Point {
+  x : Int32
+  y : Int32
+}
+pub fn Point::equal(Self, Self) -> Bool
+pub fn Point::from_bytes(Bytes) -> Self?
+pub fn Point::new(Int32, Int32) -> Self
+pub fn Point::not_equal(Self, Self) -> Bool
+pub fn Point::pack(Self) -> Int64
+pub fn Point::to_bytes(Self) -> Bytes
+pub fn Point::to_repr(Self) -> @debug.Repr
+pub fn Point::unpack(Int64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct Rect {
+  left : Int32
+  top : Int32
+  right : Int32
+  bottom : Int32
+}
+pub fn Rect::equal(Self, Self) -> Bool
+pub fn Rect::from_bytes(Bytes) -> Self?
+pub fn Rect::height(Self) -> Int32
+pub fn Rect::new(Int32, Int32, Int32, Int32) -> Self
+pub fn Rect::not_equal(Self, Self) -> Bool
+pub fn Rect::to_bytes(Self) -> Bytes
+pub fn Rect::to_repr(Self) -> @debug.Repr
+pub fn Rect::width(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub struct Size {
+  cx : Int32
+  cy : Int32
+}
+pub fn Size::equal(Self, Self) -> Bool
+pub fn Size::from_bytes(Bytes) -> Self?
+pub fn Size::new(Int32, Int32) -> Self
+pub fn Size::not_equal(Self, Self) -> Bool
+pub fn Size::pack(Self) -> Int64
+pub fn Size::to_bytes(Self) -> Bytes
+pub fn Size::to_repr(Self) -> @debug.Repr
+pub fn Size::unpack(Int64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct SystemTime {
+  year : UInt16
+  month : UInt16
+  day_of_week : UInt16
+  day : UInt16
+  hour : UInt16
+  minute : UInt16
+  second : UInt16
+  milliseconds : UInt16
+}
+pub fn SystemTime::equal(Self, Self) -> Bool
+pub fn SystemTime::from_bytes(Bytes) -> Self?
+pub fn SystemTime::not_equal(Self, Self) -> Bool
+pub fn SystemTime::to_bytes(Self) -> Bytes
+pub fn SystemTime::to_repr(Self) -> @debug.Repr
+
+pub struct ThreadScope {
+  open : @ref.Ref[Bool]
+}
+pub fn ThreadScope::close(Self) -> Unit
+pub fn ThreadScope::enter() -> Self
+pub fn ThreadScope::is_open(Self) -> Bool
+
+// Type aliases
+pub type EnumProc = (UInt64) -> Bool raise Win32Failure
+
+pub type ThreadProc = () -> UInt32
+
+pub type Win32Error = UInt32
+
+pub type WndProc = (UInt64, UInt32, UInt64, UInt64) -> Int64
+
+// Traits

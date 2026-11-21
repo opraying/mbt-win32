@@ -1,0 +1,16 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Combaseapi",
+  "win32/Knownfolders",
+  "win32/Shlobj_core",
+  "win32/Shobjidl_core",
+  "win32/Objidl",
+  "win32/Shlwapi",
+  "win32/Fileapi",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

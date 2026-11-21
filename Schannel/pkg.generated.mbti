@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Schannel"
+
+// Values
+pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
+
+pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0
+
+pub const OFF_CERT_CONTEXT_hCertStore : Int32 = 32
+
+pub const OFF_CERT_CONTEXT_pCertInfo : Int32 = 24
+
+pub const OFF_CERT_CONTEXT_pbCertEncoded : Int32 = 8
+
+pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int32 = 0
+
+pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int32 = 8
+
+pub const OFF_SCH_EXTENSION_DATA_ExtensionType : Int32 = 0
+
+pub const OFF_SCH_EXTENSION_DATA_cbExtData : Int32 = 16
+
+pub const OFF_SCH_EXTENSION_DATA_pExtData : Int32 = 8
+
+pub const OFF_X509Certificate_SerialNumber : Int32 = 4
+
+pub const OFF_X509Certificate_SignatureAlgorithm : Int32 = 20
+
+pub const OFF_X509Certificate_ValidFrom : Int32 = 24
+
+pub const OFF_X509Certificate_ValidUntil : Int32 = 32
+
+pub const OFF_X509Certificate_Version : Int32 = 0
+
+pub const OFF_X509Certificate_pPublicKey : Int32 = 56
+
+pub const OFF_X509Certificate_pszIssuer : Int32 = 40
+
+pub const OFF_X509Certificate_pszSubject : Int32 = 48
+
+pub const SIZEOF_CERT_CONTEXT : Int32 = 40
+
+pub const SIZEOF_CRYPT_INTEGER_BLOB : Int32 = 16
+
+pub const SIZEOF_SCH_EXTENSION_DATA : Int32 = 24
+
+pub const SIZEOF_X509Certificate : Int32 = 64
+
+pub const WIN32_PACKAGE : String = "Schannel"
+
+pub fn deserialize_certificate_store(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn get_extensions(UInt64, UInt32, Bytes, Byte, Bytes, Int32) -> Result[Unit, Int32]
+
+pub fn get_server_identity(UInt64, UInt32, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

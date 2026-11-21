@@ -1,0 +1,24 @@
+[unit]
+framework = "D2d1"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "d2d1.generated"
+
+[allowlist]
+D2D1CreateFactory = true
+D2D1MakeRotateMatrix = true
+D2D1MakeSkewMatrix = true
+D2D1InvertMatrix = true
+D2D1IsMatrixInvertible = true
+
+[enums]
+D2D1_FACTORY_TYPE = true
+D2D1_RENDER_TARGET_TYPE = true
+D2D1_ALPHA_MODE = true
+D2D1_RENDER_TARGET_USAGE = true
+D2D1_FEATURE_LEVEL = true
+
+[interfaces]
+names = ["ID2D1Factory", "ID2D1Resource", "ID2D1RenderTarget", "ID2D1SolidColorBrush", "ID2D1Image", "ID2D1Bitmap"]
+
+[link]
+msvc_libs = "d2d1.lib"

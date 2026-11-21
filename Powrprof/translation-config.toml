@@ -1,0 +1,19 @@
+[unit]
+framework = "Powrprof"
+rdl = "metadata/win32/powrprof.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "powrprof.generated"
+
+[allowlist]
+CanUserWritePwrScheme = true
+DeletePwrScheme = true
+DevicePowerClose = true
+DevicePowerOpen = true
+GetActivePwrScheme = true
+IsPwrHibernateAllowed = true
+IsPwrShutdownAllowed = true
+IsPwrSuspendAllowed = true
+GetPwrDiskSpindownRange = true
+
+[link]
+msvc_libs = "powrprof.lib"

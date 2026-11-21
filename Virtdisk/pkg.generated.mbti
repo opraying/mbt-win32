@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Virtdisk"
+
+// Values
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
+
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
+
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
+
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int32 = 16
+
+pub const OFF_VIRTUAL_DISK_PROGRESS_CurrentValue : Int32 = 8
+
+pub const OFF_VIRTUAL_DISK_PROGRESS_OperationStatus : Int32 = 0
+
+pub const SIZEOF_COMPACT_VIRTUAL_DISK_PARAMETERS : Int32 = 8
+
+pub const SIZEOF_EXPAND_VIRTUAL_DISK_PARAMETERS : Int32 = 16
+
+pub const SIZEOF_MERGE_VIRTUAL_DISK_PARAMETERS : Int32 = 12
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_RESIZE_VIRTUAL_DISK_PARAMETERS : Int32 = 16
+
+pub const SIZEOF_VIRTUAL_DISK_PROGRESS : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Virtdisk"
+
+pub fn add_parent(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn all_attached_physical_paths(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn break_mirror(UInt64) -> Result[Unit, UInt32]
+
+pub fn compact(UInt64, Int32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn complete_fork(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_metadata(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn detach(UInt64, Int32, UInt32) -> Result[Unit, UInt32]
+
+pub fn expand(UInt64, Int32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn merge(UInt64, Int32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn operation_progress(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn physical_path(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn resize(UInt64, Int32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_virtual_disk_information(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

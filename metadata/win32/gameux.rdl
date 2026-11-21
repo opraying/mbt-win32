@@ -1,0 +1,60 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[repr(i32)]
+        enum GAMESTATS_OPEN_RESULT {
+            GAMESTATS_OPEN_CREATED = 0,
+            GAMESTATS_OPEN_OPENED = 1,
+        }
+        #[repr(i32)]
+        enum GAMESTATS_OPEN_TYPE {
+            GAMESTATS_OPEN_OPENORCREATE = 0,
+            GAMESTATS_OPEN_OPENONLY = 1,
+        }
+        #[repr(i32)]
+        enum GAME_INSTALL_SCOPE {
+            GIS_NOT_INSTALLED = 1,
+            GIS_CURRENT_USER = 2,
+            GIS_ALL_USERS = 3,
+        }
+        const GameExplorer: GUID = 0x9a5ea990_3034_4d6f_9128_01f3c61022bc;
+        const GameStatistics: GUID = 0xdbc85a2c_c0dc_4961_b6e2_d28b62c11ad4;
+        #[encoding("utf-16")]
+        const ID_GDF_THUMBNAIL_STR: String = "__GDF_THUMBNAIL";
+        #[encoding("utf-16")]
+        const ID_GDF_XML_STR: String = "__GDF_XML";
+        #[guid(0xe7b2fb72_d728_49b3_a5f2_18ebf5f1349e)]
+        interface IGameExplorer: IUnknown {
+            fn AddGame(&self, #[in] bstrGDFBinaryPath: BSTR, #[in] bstrGameInstallDirectory: BSTR, #[in] installScope: GAME_INSTALL_SCOPE, #[in] #[out] pguidInstanceID: *mut GUID) -> HRESULT;
+            fn RemoveGame(&self, #[in] guidInstanceID: GUID) -> HRESULT;
+            fn UpdateGame(&self, #[in] guidInstanceID: GUID) -> HRESULT;
+            fn VerifyAccess(&self, #[in] bstrGDFBinaryPath: BSTR, #[out] pfHasAccess: *mut BOOL) -> HRESULT;
+        }
+        #[guid(0x86874aa7_a1ed_450d_a7eb_b89e20b2fff3)]
+        interface IGameExplorer2: IUnknown {
+            fn InstallGame(&self, #[in] #[null_terminated] binaryGDFPath: LPCWSTR, #[in] #[opt] installDirectory: LPCWSTR, #[in] installScope: GAME_INSTALL_SCOPE) -> HRESULT;
+            fn UninstallGame(&self, #[in] #[null_terminated] binaryGDFPath: LPCWSTR) -> HRESULT;
+            fn CheckAccess(&self, #[in] #[null_terminated] binaryGDFPath: LPCWSTR, #[out] #[retval] pHasAccess: *mut BOOL) -> HRESULT;
+        }
+        #[guid(0x3887c9ca_04a0_42ae_bc4c_5fa6c7721145)]
+        interface IGameStatistics: IUnknown {
+            fn GetMaxCategoryLength(&self, #[out] #[retval] cch: *mut UINT) -> HRESULT;
+            fn GetMaxNameLength(&self, #[out] #[retval] cch: *mut UINT) -> HRESULT;
+            fn GetMaxValueLength(&self, #[out] #[retval] cch: *mut UINT) -> HRESULT;
+            fn GetMaxCategories(&self, #[out] #[retval] pMax: *mut WORD) -> HRESULT;
+            fn GetMaxStatsPerCategory(&self, #[out] #[retval] pMax: *mut WORD) -> HRESULT;
+            fn SetCategoryTitle(&self, #[in] categoryIndex: WORD, #[in] #[null_terminated] title: LPCWSTR) -> HRESULT;
+            fn GetCategoryTitle(&self, #[in] categoryIndex: WORD, #[incomplete] #[out] #[retval] pTitle: *mut LPWSTR) -> HRESULT;
+            fn GetStatistic(&self, #[in] categoryIndex: WORD, #[in] statIndex: WORD, #[in] #[incomplete] #[out] pName: *mut LPWSTR, #[in] #[incomplete] #[out] pValue: *mut LPWSTR) -> HRESULT;
+            fn SetStatistic(&self, #[in] categoryIndex: WORD, #[in] statIndex: WORD, #[in] #[null_terminated] name: LPCWSTR, #[in] #[null_terminated] value: LPCWSTR) -> HRESULT;
+            fn Save(&self, #[in] trackChanges: BOOL) -> HRESULT;
+            fn SetLastPlayedCategory(&self, #[in] categoryIndex: UINT) -> HRESULT;
+            fn GetLastPlayedCategory(&self, #[out] #[retval] pCategoryIndex: *mut UINT) -> HRESULT;
+        }
+        #[guid(0xaff3ea11_e70e_407d_95dd_35e612c41ce2)]
+        interface IGameStatisticsMgr: IUnknown {
+            fn GetGameStatistics(&self, #[in] #[null_terminated] GDFBinaryPath: LPCWSTR, #[in] openType: GAMESTATS_OPEN_TYPE, #[out] pOpenResult: *mut GAMESTATS_OPEN_RESULT, #[out] #[retval] ppiStats: *mut IGameStatistics) -> HRESULT;
+            fn RemoveGameStatistics(&self, #[in] #[null_terminated] GDFBinaryPath: LPCWSTR) -> HRESULT;
+        }
+    }
+}

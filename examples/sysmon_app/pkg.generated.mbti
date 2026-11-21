@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/examples/sysmon_app"
+
+// Values
+
+// Errors
+
+// Types and methods
+type App
+
+type Gfx
+
+type Layout
+
+type Sampler
+
+type TopProc
+
+// Type aliases
+
+// Traits

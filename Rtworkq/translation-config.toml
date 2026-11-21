@@ -1,0 +1,47 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Rtworkq"
+rdl = "metadata/win32/rtworkq.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "rtworkq.generated"
+
+[allowlist]
+# Realtime work-queue (rtworkq.h).
+# libraries: RTWorkQ.DLL
+RtwqAddPeriodicCallback = true
+RtwqAllocateSerialWorkQueue = true
+RtwqAllocateWorkQueue = true
+RtwqBeginRegisterWorkQueueWithMMCSS = true
+RtwqBeginUnregisterWorkQueueWithMMCSS = true
+RtwqCancelDeadline = true
+RtwqCancelWorkItem = true
+RtwqCreateAsyncResult = true
+RtwqEndRegisterWorkQueueWithMMCSS = true
+RtwqGetWorkQueueMMCSSClass = true
+RtwqGetWorkQueueMMCSSPriority = true
+RtwqGetWorkQueueMMCSSTaskId = true
+RtwqInvokeCallback = true
+RtwqJoinWorkQueue = true
+RtwqLockPlatform = true
+RtwqLockSharedWorkQueue = true
+RtwqLockWorkQueue = true
+RtwqPutWaitingWorkItem = true
+RtwqPutWorkItem = true
+RtwqRegisterPlatformEvents = true
+RtwqRegisterPlatformWithMMCSS = true
+RtwqRemovePeriodicCallback = true
+RtwqScheduleWorkItem = true
+RtwqSetDeadline = true
+RtwqSetDeadline2 = true
+RtwqSetLongRunning = true
+RtwqShutdown = true
+RtwqStartup = true
+RtwqUnjoinWorkQueue = true
+RtwqUnlockPlatform = true
+RtwqUnlockWorkQueue = true
+RtwqUnregisterPlatformEvents = true
+RtwqUnregisterPlatformFromMMCSS = true
+
+[link]
+msvc_libs = "rtworkq.lib"

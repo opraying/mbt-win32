@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Authz"
+
+// Values
+pub const OFF_AUTHZ_INIT_INFO_pfnComputeDynamicGroups : Int32 = 24
+
+pub const OFF_AUTHZ_INIT_INFO_pfnDynamicAccessCheck : Int32 = 16
+
+pub const OFF_AUTHZ_INIT_INFO_pfnFreeCentralAccessPolicy : Int32 = 48
+
+pub const OFF_AUTHZ_INIT_INFO_pfnFreeDynamicGroups : Int32 = 32
+
+pub const OFF_AUTHZ_INIT_INFO_pfnGetCentralAccessPolicy : Int32 = 40
+
+pub const OFF_AUTHZ_INIT_INFO_szResourceManagerName : Int32 = 8
+
+pub const OFF_AUTHZ_INIT_INFO_version : Int32 = 0
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_Endpoint : Int32 = 32
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_NetworkAddr : Int32 = 24
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_ObjectUuid : Int32 = 8
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_Options : Int32 = 40
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_ProtSeq : Int32 = 16
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_ServerSpn : Int32 = 48
+
+pub const OFF_AUTHZ_RPC_INIT_INFO_CLIENT_version : Int32 = 0
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_Anonymous : Int32 = 48
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int32 = 64
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_dwFlags : Int32 = 0
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_dwObjectTypeNameCount : Int32 = 56
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szEventAccessStringsFile : Int32 = 32
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szEventMessageFile : Int32 = 16
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szEventSourceName : Int32 = 8
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szEventSourceXmlSchemaFile : Int32 = 24
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szExecutableImagePath : Int32 = 40
+
+pub const OFF_LUID_HighPart : Int32 = 4
+
+pub const OFF_LUID_LowPart : Int32 = 0
+
+pub const OFF_SID_AND_ATTRIBUTES_Attributes : Int32 = 8
+
+pub const OFF_SID_AND_ATTRIBUTES_Sid : Int32 = 0
+
+pub const SIZEOF_AUTHZ_INIT_INFO : Int32 = 56
+
+pub const SIZEOF_AUTHZ_RPC_INIT_INFO_CLIENT : Int32 = 56
+
+pub const SIZEOF_AUTHZ_SOURCE_SCHEMA_REGISTRATION : Int32 = 80
+
+pub const SIZEOF_LUID : Int32 = 8
+
+pub const SIZEOF_SID_AND_ATTRIBUTES : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Authz"
+
+pub fn free_audit_event(UInt64) -> Result[Unit, UInt32]
+
+pub fn free_central_access_policy_cache() -> Result[Unit, UInt32]
+
+pub fn free_context(UInt64) -> Result[Unit, UInt32]
+
+pub fn free_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn free_resource_manager(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_add_sids_to_context(UInt64, UInt64, UInt32, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_information_from_context(UInt64, Int32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_initialize_compound_context(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_context_from_authz_context(UInt32, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_context_from_sid(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_context_from_token(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_remote_resource_manager(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_resource_manager(UInt32, UInt64, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_initialize_resource_manager_ex(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_install_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_register_security_event_source(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_set_app_container_information(UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_uninstall_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_unregister_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn unregister_cap_change_notification(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

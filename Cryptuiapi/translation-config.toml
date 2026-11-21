@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cryptuiapi"
+rdl = "metadata/win32/cryptuiapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cryptuiapi.generated"
+
+[allowlist]
+# Crypto UI dialogs/wizards. Prefer W; skip A twin.
+CertSelectionGetSerializedBlob = true
+CryptUIDlgCertMgr = true
+CryptUIDlgSelectCertificateFromStore = true
+CryptUIDlgViewCertificateW = true
+CryptUIDlgViewContext = true
+CryptUIWizDigitalSign = true
+CryptUIWizExport = true
+CryptUIWizFreeDigitalSignContext = true
+CryptUIWizImport = true
+
+[link]
+msvc_libs = "cryptui.lib"

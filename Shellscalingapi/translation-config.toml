@@ -1,0 +1,28 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shellscalingapi"
+rdl = "metadata/win32/shellscalingapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shellscalingapi.generated"
+
+[allowlist]
+GetDpiForMonitor = true
+GetDpiForShellUIComponent = true
+GetProcessDpiAwareness = true
+GetScaleFactorForDevice = true
+GetScaleFactorForMonitor = true
+RegisterScaleChangeEvent = true
+UnregisterScaleChangeEvent = true
+RevokeScaleChangeNotifications = true
+RegisterScaleChangeNotifications = true
+# SetProcessDpiAwareness skipped: PROCESS_DPI_AWARENESS mis-normalized as ptr/Bytes.
+SetProcessDpiAwarenessContext = true
+GetDpiForSystem = true
+GetDpiForWindow = true
+GetSystemDpiForProcess = true
+GetThreadDpiAwarenessContext = true
+SetThreadDpiAwarenessContext = true
+
+[link]
+msvc_libs = "shcore.lib"

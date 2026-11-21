@@ -1,0 +1,30 @@
+[unit]
+framework = "Commdlg"
+rdl = "metadata/win32/commdlg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "commdlg.generated"
+
+[allowlist]
+CommDlgExtendedError = true
+GetFileTitleW = true
+GetFileTitleA = true
+GetOpenFileNameW = true
+GetOpenFileNameA = true
+GetSaveFileNameW = true
+GetSaveFileNameA = true
+ChooseColorW = true
+ChooseColorA = true
+ChooseFontW = true
+ChooseFontA = true
+FindTextA = true
+FindTextW = true
+ReplaceTextA = true
+ReplaceTextW = true
+PageSetupDlgA = true
+PageSetupDlgW = true
+PrintDlgA = true
+PrintDlgW = true
+PrintDlgExW = true
+
+[link]
+msvc_libs = "comdlg32.lib"

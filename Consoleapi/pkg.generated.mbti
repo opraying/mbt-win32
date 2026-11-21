@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Consoleapi"
+
+// Values
+pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwControlKeyState : Int32 = 12
+
+pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwCtrlWakeupMask : Int32 = 8
+
+pub const OFF_CONSOLE_READCONSOLE_CONTROL_nInitialChars : Int32 = 4
+
+pub const OFF_CONSOLE_READCONSOLE_CONTROL_nLength : Int32 = 0
+
+pub const OFF_INPUT_RECORD_Event : Int32 = 4
+
+pub const OFF_INPUT_RECORD_EventType : Int32 = 0
+
+pub const SIZEOF_CONSOLE_READCONSOLE_CONTROL : Int32 = 16
+
+pub const SIZEOF_INPUT_RECORD : Int32 = 20
+
+pub const WIN32_PACKAGE : String = "Consoleapi"
+
+pub fn alloc() -> Result[Unit, UInt32]
+
+pub fn attach(UInt32) -> Result[Unit, UInt32]
+
+pub fn free() -> Result[Unit, UInt32]
+
+pub fn input_cp() -> UInt32
+
+pub fn mode(UInt64) -> Result[UInt32, UInt32]
+
+pub fn output_cp() -> UInt32
+
+pub fn set_mode(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_read_console_a(UInt64, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_read_console_w(UInt64, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_set_console_ctrl_handler(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn try_write_console_a(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_write_console_w(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

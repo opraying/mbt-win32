@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Msacm"
+rdl = "metadata/win32/msacm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "msacm.generated"
+
+[allowlist]
+# Version/metrics + driver/stream lifecycle (skip *Enum* callback APIs for now).
+acmGetVersion = true
+acmMetrics = true
+acmDriverOpen = true
+acmDriverClose = true
+acmDriverID = true
+acmDriverMessage = true
+acmDriverRemove = true
+acmDriverPriority = true
+acmStreamClose = true
+acmStreamSize = true
+acmStreamReset = true
+acmStreamConvert = true
+acmStreamPrepareHeader = true
+acmStreamUnprepareHeader = true
+acmFormatSuggest = true
+acmFormatDetailsW = true
+acmFormatTagDetailsW = true
+acmFilterDetailsW = true
+acmFilterTagDetailsW = true
+acmDriverDetailsW = true
+
+[link]
+msvc_libs = "msacm32.lib"

@@ -1,0 +1,12 @@
+[unit]
+framework = "Faultrep"
+rdl = "metadata/win32/faultrep.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "faultrep.generated"
+
+[allowlist]
+# No windows-rs RDL; faultrep.dll ReportFault from winmd. Broader errorrep.h surface is under Errorrep.
+ReportFault = true
+
+[link]
+msvc_libs = "faultrep.lib"

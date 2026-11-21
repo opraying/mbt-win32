@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Perflib"
+rdl = "metadata/win32/perflib.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "perflib.generated"
+
+[allowlist]
+# Consumer/provider Perf* subset. Skipped: PerfQueryCounterData/Info structs, PerfStartProviderEx.
+PerfOpenQueryHandle = true
+PerfCloseQueryHandle = true
+PerfStartProvider = true
+PerfStopProvider = true
+PerfCreateInstance = true
+PerfDeleteInstance = true
+PerfEnumerateCounterSet = true
+PerfQueryInstance = true
+PerfSetULongCounterValue = true
+PerfIncrementULongCounterValue = true
+PerfDecrementULongCounterValue = true
+PerfAddCounters = true
+
+PerfDeleteCounters = true
+PerfDecrementULongLongCounterValue = true
+PerfIncrementULongLongCounterValue = true
+PerfSetULongLongCounterValue = true
+PerfEnumerateCounterSetInstances = true
+PerfSetCounterRefValue = true
+PerfSetCounterSetInfo = true
+PerfStartProviderEx = true
+PerfQueryCounterSetRegistrationInfo = true
+PerfQueryCounterInfo = true
+
+[link]
+msvc_libs = "advapi32.lib"

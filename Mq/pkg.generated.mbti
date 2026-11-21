@@ -1,0 +1,95 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mq"
+
+// Values
+pub const OFF_MQCOLUMNSET_aCol : Int32 = 8
+
+pub const OFF_MQCOLUMNSET_cCol : Int32 = 0
+
+pub const OFF_MQMGMTPROPS_aPropID : Int32 = 8
+
+pub const OFF_MQMGMTPROPS_aPropVar : Int32 = 16
+
+pub const OFF_MQMGMTPROPS_aStatus : Int32 = 24
+
+pub const OFF_MQMGMTPROPS_cProp : Int32 = 0
+
+pub const OFF_MQMSGPROPS_aPropID : Int32 = 8
+
+pub const OFF_MQMSGPROPS_aPropVar : Int32 = 16
+
+pub const OFF_MQMSGPROPS_aStatus : Int32 = 24
+
+pub const OFF_MQMSGPROPS_cProp : Int32 = 0
+
+pub const OFF_MQPRIVATEPROPS_aPropID : Int32 = 8
+
+pub const OFF_MQPRIVATEPROPS_aPropVar : Int32 = 16
+
+pub const OFF_MQPRIVATEPROPS_aStatus : Int32 = 24
+
+pub const OFF_MQPRIVATEPROPS_cProp : Int32 = 0
+
+pub const OFF_MQQMPROPS_aPropID : Int32 = 8
+
+pub const OFF_MQQMPROPS_aPropVar : Int32 = 16
+
+pub const OFF_MQQMPROPS_aStatus : Int32 = 24
+
+pub const OFF_MQQMPROPS_cProp : Int32 = 0
+
+pub const OFF_MQQUEUEPROPS_aPropID : Int32 = 8
+
+pub const OFF_MQQUEUEPROPS_aPropVar : Int32 = 16
+
+pub const OFF_MQQUEUEPROPS_aStatus : Int32 = 24
+
+pub const OFF_MQQUEUEPROPS_cProp : Int32 = 0
+
+pub const OFF_MQRESTRICTION_cRes : Int32 = 0
+
+pub const OFF_MQRESTRICTION_paPropRes : Int32 = 8
+
+pub const OFF_MQSORTSET_aCol : Int32 = 8
+
+pub const OFF_MQSORTSET_cCol : Int32 = 0
+
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
+pub const SIZEOF_MQCOLUMNSET : Int32 = 16
+
+pub const SIZEOF_MQMGMTPROPS : Int32 = 32
+
+pub const SIZEOF_MQMSGPROPS : Int32 = 32
+
+pub const SIZEOF_MQPRIVATEPROPS : Int32 = 32
+
+pub const SIZEOF_MQQMPROPS : Int32 = 32
+
+pub const SIZEOF_MQQUEUEPROPS : Int32 = 32
+
+pub const SIZEOF_MQRESTRICTION : Int32 = 16
+
+pub const SIZEOF_MQSORTSET : Int32 = 16
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Mq"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

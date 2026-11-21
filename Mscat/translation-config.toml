@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mscat"
+rdl = "metadata/win32/mscat.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mscat.generated"
+
+[allowlist]
+# Catalog admin + open/close (wintrust).
+CryptCATAdminAcquireContext = true
+CryptCATAdminAcquireContext2 = true
+CryptCATAdminReleaseContext = true
+CryptCATAdminAddCatalog = true
+CryptCATAdminRemoveCatalog = true
+CryptCATAdminEnumCatalogFromHash = true
+CryptCATAdminReleaseCatalogContext = true
+CryptCATAdminCalcHashFromFileHandle = true
+CryptCATAdminCalcHashFromFileHandle2 = true
+CryptCATAdminResolveCatalogPath = true
+CryptCATOpen = true
+CryptCATClose = true
+CryptCATPersistStore = true
+CryptCATEnumerateMember = true
+CryptCATGetMemberInfo = true
+CryptCATCatalogInfoFromContext = true
+
+[link]
+msvc_libs = "wintrust.lib"

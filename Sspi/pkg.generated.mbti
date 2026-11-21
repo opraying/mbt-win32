@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Sspi"
+
+// Values
+pub const OFF_SecBufferDesc_cBuffers : Int32 = 4
+
+pub const OFF_SecBufferDesc_pBuffers : Int32 = 8
+
+pub const OFF_SecBufferDesc_ulVersion : Int32 = 0
+
+pub const OFF_SecHandle_dwLower : Int32 = 0
+
+pub const OFF_SecHandle_dwUpper : Int32 = 8
+
+pub const OFF_SecPkgInfoW_Comment : Int32 = 24
+
+pub const OFF_SecPkgInfoW_Name : Int32 = 16
+
+pub const OFF_SecPkgInfoW_cbMaxToken : Int32 = 8
+
+pub const OFF_SecPkgInfoW_fCapabilities : Int32 = 0
+
+pub const OFF_SecPkgInfoW_wRPCID : Int32 = 6
+
+pub const OFF_SecPkgInfoW_wVersion : Int32 = 4
+
+pub const SIZEOF_SecBufferDesc : Int32 = 16
+
+pub const SIZEOF_SecHandle : Int32 = 16
+
+pub const SIZEOF_SecPkgInfoW : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Sspi"
+
+pub fn try_accept_security_context(UInt64, UInt64, UInt64, UInt32, UInt32, UInt64, UInt64, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn try_acquire_credentials_handle_w(UInt64, UInt64, UInt32, UInt64, UInt64, UInt64, UInt64, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn try_complete_auth_token(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_decrypt_message(Bytes, Bytes, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_delete_security_context(Bytes) -> Result[Unit, Int32]
+
+pub fn try_encrypt_message(Bytes, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_enumerate_security_packages_w(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_free_context_buffer(UInt64) -> Result[Unit, Int32]
+
+pub fn try_free_credentials_handle(Bytes) -> Result[Unit, Int32]
+
+pub fn try_impersonate_security_context(Bytes) -> Result[Unit, Int32]
+
+pub fn try_initialize_security_context_w(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, UInt64, UInt32, UInt64, UInt64, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn try_make_signature(Bytes, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_query_context_attributes_w(Bytes, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_query_credentials_attributes_w(Bytes, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_query_security_package_info_w(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_revert_security_context(Bytes) -> Result[Unit, Int32]
+
+pub fn try_verify_signature(Bytes, Bytes, UInt32, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

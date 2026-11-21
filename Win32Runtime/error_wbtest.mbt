@@ -1,0 +1,61 @@
+///|
+test "hresult macros and Win32Failure checks" {
+  assert_true(!hresult_failed(0))
+  assert_true(!hresult_failed(1))
+  let e_fail = (0x80004005U).reinterpret_as_int()
+  assert_true(hresult_failed(e_fail))
+  assert_eq(hresult_facility(e_fail), 0)
+  assert_eq(hresult_code(e_fail), 0x4005)
+  // HRESULT_FROM_WIN32(ERROR_ACCESS_DENIED = 5) == 0x80070005
+  let hr5 = hresult_from_win32(5U)
+  assert_eq(hr5, (0x80070005U).reinterpret_as_int())
+  assert_eq(hresult_facility(hr5), 7)
+  assert_eq(hresult_code(hr5), 5)
+  assert_eq(hresult_from_win32(0U), 0)
+}
+
+///|
+test "check_hresult and check_win32_bool raise Win32Failure" {
+  let ok = try {
+    check_hresult(0)
+    true
+  } catch {
+    _ => false
+  }
+  assert_true(ok)
+  let e_fail = (0x80004005U).reinterpret_as_int()
+  let got_hr = try {
+    check_hresult(e_fail)
+    0
+  } catch {
+    HResultError(hr) => hr
+    _ => 0
+  }
+  assert_eq(got_hr, e_fail)
+  set_last_error(2U)
+  let got_err = try {
+    check_win32_bool(0)
+    0U
+  } catch {
+    Win32ErrorCode(e) => e
+    _ => 0U
+  }
+  assert_eq(got_err, 2U)
+  set_last_error(6U)
+  let got_h_err = try {
+    let _ = check_win32_handle(@Foundation.INVALID_HANDLE_VALUE)
+    0U
+  } catch {
+    Win32ErrorCode(e) => e
+    _ => 0U
+  }
+  assert_eq(got_h_err, 6U)
+}
+
+///|
+test "raise_hresult / raise_win32_error raise the matching variant" {
+  let r1 : Result[Int, Win32Failure] = try Ok(raise_hresult(-2147467259)) catch { e => Err(e) } // E_FAIL
+  assert_eq(r1, Err(HResultError(-2147467259)))
+  let r2 : Result[String, Win32Failure] = try Ok(raise_win32_error(5U)) catch { e => Err(e) }
+  assert_eq(r2, Err(Win32ErrorCode(5U)))
+}

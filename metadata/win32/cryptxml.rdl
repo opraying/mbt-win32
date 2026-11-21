@@ -1,0 +1,421 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        struct CRYPT_XML_ALGORITHM {
+            cbSize: ULONG,
+            wszAlgorithm: LPCWSTR,
+            Encoded: CRYPT_XML_BLOB,
+        }
+        struct CRYPT_XML_ALGORITHM_INFO {
+            cbSize: DWORD,
+            wszAlgorithmURI: *mut WCHAR,
+            wszName: *mut WCHAR,
+            dwGroupId: DWORD,
+            wszCNGAlgid: *mut WCHAR,
+            wszCNGExtraAlgid: *mut WCHAR,
+            dwSignFlags: DWORD,
+            dwVerifyFlags: DWORD,
+            pvPaddingInfo: *mut void,
+            pvExtraInfo: *mut void,
+        }
+        const CRYPT_XML_ALGORITHM_INFO_FIND_BY_CNG_ALGID: i32 = 3;
+        const CRYPT_XML_ALGORITHM_INFO_FIND_BY_CNG_SIGN_ALGID: i32 = 4;
+        const CRYPT_XML_ALGORITHM_INFO_FIND_BY_NAME: i32 = 2;
+        const CRYPT_XML_ALGORITHM_INFO_FIND_BY_URI: i32 = 1;
+        struct CRYPT_XML_BLOB {
+            dwCharset: CRYPT_XML_CHARSET,
+            cbData: ULONG,
+            pbData: *mut BYTE,
+        }
+        const CRYPT_XML_BLOB_MAX: i32 = 2147483640;
+        #[repr(i32)]
+        enum CRYPT_XML_CHARSET {
+            CRYPT_XML_CHARSET_AUTO = 0,
+            CRYPT_XML_CHARSET_UTF8 = 1,
+            CRYPT_XML_CHARSET_UTF16LE = 2,
+            CRYPT_XML_CHARSET_UTF16BE = 3,
+        }
+        struct CRYPT_XML_CRYPTOGRAPHIC_INTERFACE {
+            cbSize: ULONG,
+            fpCryptXmlEncodeAlgorithm: CryptXmlDllEncodeAlgorithm,
+            fpCryptXmlCreateDigest: CryptXmlDllCreateDigest,
+            fpCryptXmlDigestData: CryptXmlDllDigestData,
+            fpCryptXmlFinalizeDigest: CryptXmlDllFinalizeDigest,
+            fpCryptXmlCloseDigest: CryptXmlDllCloseDigest,
+            fpCryptXmlSignData: CryptXmlDllSignData,
+            fpCryptXmlVerifySignature: CryptXmlDllVerifySignature,
+            fpCryptXmlGetAlgorithmInfo: CryptXmlDllGetAlgorithmInfo,
+        }
+        struct CRYPT_XML_DATA_BLOB {
+            cbData: ULONG,
+            pbData: *mut BYTE,
+        }
+        struct CRYPT_XML_DATA_PROVIDER {
+            pvCallbackState: *mut void,
+            cbBufferSize: ULONG,
+            pfnRead: PFN_CRYPT_XML_DATA_PROVIDER_READ,
+            pfnClose: PFN_CRYPT_XML_DATA_PROVIDER_CLOSE,
+        }
+        type CRYPT_XML_DIGEST = *mut void;
+        const CRYPT_XML_DIGEST_REFERENCE_DATA_TRANSFORMED: i32 = 1;
+        const CRYPT_XML_DIGEST_VALUE_MAX: i32 = 128;
+        struct CRYPT_XML_DOC_CTXT {
+            cbSize: ULONG,
+            hDocCtxt: HCRYPTXML,
+            pTransformsConfig: *mut CRYPT_XML_TRANSFORM_CHAIN_CONFIG,
+            cSignature: ULONG,
+            rgpSignature: *mut PCRYPT_XML_SIGNATURE,
+        }
+        const CRYPT_XML_E_ALGORITHM: HRESULT = -2146885372;
+        const CRYPT_XML_E_BASE: HRESULT = -2146885376;
+        const CRYPT_XML_E_ENCODING: HRESULT = -2146885373;
+        const CRYPT_XML_E_HANDLE: HRESULT = -2146885370;
+        const CRYPT_XML_E_HASH_FAILED: HRESULT = -2146885365;
+        const CRYPT_XML_E_INVALID_DIGEST: HRESULT = -2146885367;
+        const CRYPT_XML_E_INVALID_KEYVALUE: HRESULT = -2146885361;
+        const CRYPT_XML_E_INVALID_SIGNATURE: HRESULT = -2146885366;
+        const CRYPT_XML_E_LARGE: HRESULT = -2146885375;
+        const CRYPT_XML_E_LAST: HRESULT = -2146885358;
+        const CRYPT_XML_E_NON_UNIQUE_ID: HRESULT = -2146885358;
+        const CRYPT_XML_E_OPERATION: HRESULT = -2146885369;
+        const CRYPT_XML_E_SIGNER: HRESULT = -2146885359;
+        const CRYPT_XML_E_SIGN_FAILED: HRESULT = -2146885364;
+        const CRYPT_XML_E_TOO_MANY_SIGNATURES: HRESULT = -2146885362;
+        const CRYPT_XML_E_TOO_MANY_TRANSFORMS: HRESULT = -2146885374;
+        const CRYPT_XML_E_TRANSFORM: HRESULT = -2146885371;
+        const CRYPT_XML_E_UNEXPECTED_XML: HRESULT = -2146885360;
+        const CRYPT_XML_E_UNRESOLVED_REFERENCE: HRESULT = -2146885368;
+        const CRYPT_XML_E_VERIFY_FAILED: HRESULT = -2146885363;
+        const CRYPT_XML_FLAG_ADD_OBJECT_CREATE_COPY: i32 = 1;
+        const CRYPT_XML_FLAG_ALWAYS_RETURN_ENCODED_OBJECT: i32 = 1073741824;
+        const CRYPT_XML_FLAG_CREATE_REFERENCE_AS_OBJECT: i32 = 1;
+        const CRYPT_XML_FLAG_DISABLE_EXTENSIONS: i32 = 268435456;
+        const CRYPT_XML_FLAG_ECDSA_DSIG11: i32 = 67108864;
+        const CRYPT_XML_FLAG_ENFORCE_ID_NAME_FORMAT: i32 = 134217728;
+        const CRYPT_XML_FLAG_ENFORCE_ID_NCNAME_FORMAT: i32 = 536870912;
+        const CRYPT_XML_FLAG_NO_SERIALIZE: u32 = 2147483648;
+        const CRYPT_XML_GROUP_ID_HASH: i32 = 1;
+        const CRYPT_XML_GROUP_ID_SIGN: i32 = 2;
+        const CRYPT_XML_ID_MAX: i32 = 256;
+        struct CRYPT_XML_ISSUER_SERIAL {
+            wszIssuer: LPCWSTR,
+            wszSerial: LPCWSTR,
+        }
+        struct CRYPT_XML_KEYINFO_PARAM {
+            wszId: LPCWSTR,
+            wszKeyName: LPCWSTR,
+            SKI: CERT_BLOB,
+            wszSubjectName: LPCWSTR,
+            cCertificate: ULONG,
+            rgCertificate: *mut CERT_BLOB,
+            cCRL: ULONG,
+            rgCRL: *mut CERT_BLOB,
+        }
+        #[repr(i32)]
+        enum CRYPT_XML_KEYINFO_SPEC {
+            CRYPT_XML_KEYINFO_SPEC_NONE = 0,
+            CRYPT_XML_KEYINFO_SPEC_ENCODED = 1,
+            CRYPT_XML_KEYINFO_SPEC_PARAM = 2,
+        }
+        const CRYPT_XML_KEYINFO_TYPE_CUSTOM: i32 = 5;
+        const CRYPT_XML_KEYINFO_TYPE_KEYNAME: i32 = 1;
+        const CRYPT_XML_KEYINFO_TYPE_KEYVALUE: i32 = 2;
+        const CRYPT_XML_KEYINFO_TYPE_RETRIEVAL: i32 = 3;
+        const CRYPT_XML_KEYINFO_TYPE_X509DATA: i32 = 4;
+        struct CRYPT_XML_KEY_DSA_KEY_VALUE {
+            P: CRYPT_XML_DATA_BLOB,
+            Q: CRYPT_XML_DATA_BLOB,
+            G: CRYPT_XML_DATA_BLOB,
+            Y: CRYPT_XML_DATA_BLOB,
+            J: CRYPT_XML_DATA_BLOB,
+            Seed: CRYPT_XML_DATA_BLOB,
+            Counter: CRYPT_XML_DATA_BLOB,
+        }
+        struct CRYPT_XML_KEY_ECDSA_KEY_VALUE {
+            wszNamedCurve: LPCWSTR,
+            X: CRYPT_XML_DATA_BLOB,
+            Y: CRYPT_XML_DATA_BLOB,
+            ExplicitPara: CRYPT_XML_BLOB,
+        }
+        struct CRYPT_XML_KEY_INFO {
+            cbSize: ULONG,
+            wszId: LPCWSTR,
+            cKeyInfo: UINT,
+            rgKeyInfo: *mut CRYPT_XML_KEY_INFO_ITEM,
+            hVerifyKey: BCRYPT_KEY_HANDLE,
+        }
+        struct CRYPT_XML_KEY_INFO_ITEM {
+            dwType: DWORD,
+            Anonymous: union {
+                wszKeyName: LPCWSTR,
+                KeyValue: CRYPT_XML_KEY_VALUE,
+                RetrievalMethod: CRYPT_XML_BLOB,
+                X509Data: CRYPT_XML_X509DATA,
+                Custom: CRYPT_XML_BLOB,
+            },
+        }
+        struct CRYPT_XML_KEY_RSA_KEY_VALUE {
+            Modulus: CRYPT_XML_DATA_BLOB,
+            Exponent: CRYPT_XML_DATA_BLOB,
+        }
+        struct CRYPT_XML_KEY_VALUE {
+            dwType: DWORD,
+            Anonymous: union {
+                DSAKeyValue: CRYPT_XML_KEY_DSA_KEY_VALUE,
+                RSAKeyValue: CRYPT_XML_KEY_RSA_KEY_VALUE,
+                ECDSAKeyValue: CRYPT_XML_KEY_ECDSA_KEY_VALUE,
+                Custom: CRYPT_XML_BLOB,
+            },
+        }
+        const CRYPT_XML_KEY_VALUE_TYPE_CUSTOM: i32 = 4;
+        const CRYPT_XML_KEY_VALUE_TYPE_DSA: i32 = 1;
+        const CRYPT_XML_KEY_VALUE_TYPE_ECDSA: i32 = 3;
+        const CRYPT_XML_KEY_VALUE_TYPE_RSA: i32 = 2;
+        struct CRYPT_XML_OBJECT {
+            cbSize: ULONG,
+            hObject: HCRYPTXML,
+            wszId: LPCWSTR,
+            wszMimeType: LPCWSTR,
+            wszEncoding: LPCWSTR,
+            Manifest: CRYPT_XML_REFERENCES,
+            Encoded: CRYPT_XML_BLOB,
+        }
+        const CRYPT_XML_OBJECTS_MAX: i32 = 256;
+        struct CRYPT_XML_PROPERTY {
+            dwPropId: CRYPT_XML_PROPERTY_ID,
+            pvValue: *const void,
+            cbValue: ULONG,
+        }
+        #[repr(i32)]
+        enum CRYPT_XML_PROPERTY_ID {
+            CRYPT_XML_PROPERTY_MAX_HEAP_SIZE = 1,
+            CRYPT_XML_PROPERTY_SIGNATURE_LOCATION = 2,
+            CRYPT_XML_PROPERTY_MAX_SIGNATURES = 3,
+            CRYPT_XML_PROPERTY_DOC_DECLARATION = 4,
+            CRYPT_XML_PROPERTY_XML_OUTPUT_CHARSET = 5,
+        }
+        struct CRYPT_XML_REFERENCE {
+            cbSize: ULONG,
+            hReference: HCRYPTXML,
+            wszId: LPCWSTR,
+            wszUri: LPCWSTR,
+            wszType: LPCWSTR,
+            DigestMethod: CRYPT_XML_ALGORITHM,
+            DigestValue: CRYPT_DATA_BLOB,
+            cTransform: ULONG,
+            rgTransform: *mut CRYPT_XML_ALGORITHM,
+        }
+        struct CRYPT_XML_REFERENCES {
+            cReference: ULONG,
+            rgpReference: *mut PCRYPT_XML_REFERENCE,
+        }
+        const CRYPT_XML_REFERENCES_MAX: i32 = 32760;
+        struct CRYPT_XML_SIGNATURE {
+            cbSize: ULONG,
+            hSignature: HCRYPTXML,
+            wszId: LPCWSTR,
+            SignedInfo: CRYPT_XML_SIGNED_INFO,
+            SignatureValue: CRYPT_DATA_BLOB,
+            pKeyInfo: *mut CRYPT_XML_KEY_INFO,
+            cObject: ULONG,
+            rgpObject: *mut PCRYPT_XML_OBJECT,
+        }
+        const CRYPT_XML_SIGNATURES_MAX: i32 = 16;
+        const CRYPT_XML_SIGNATURE_VALUE_MAX: i32 = 2048;
+        struct CRYPT_XML_SIGNED_INFO {
+            cbSize: ULONG,
+            wszId: LPCWSTR,
+            Canonicalization: CRYPT_XML_ALGORITHM,
+            SignatureMethod: CRYPT_XML_ALGORITHM,
+            cReference: ULONG,
+            rgpReference: *mut PCRYPT_XML_REFERENCE,
+            Encoded: CRYPT_XML_BLOB,
+        }
+        const CRYPT_XML_SIGN_ADD_KEYVALUE: i32 = 1;
+        struct CRYPT_XML_STATUS {
+            cbSize: ULONG,
+            dwErrorStatus: DWORD,
+            dwInfoStatus: DWORD,
+        }
+        const CRYPT_XML_STATUS_DIGESTING: i32 = 4;
+        const CRYPT_XML_STATUS_DIGEST_VALID: i32 = 8;
+        const CRYPT_XML_STATUS_ERROR_DIGEST_INVALID: i32 = 2;
+        const CRYPT_XML_STATUS_ERROR_KEYINFO_NOT_PARSED: i32 = 131072;
+        const CRYPT_XML_STATUS_ERROR_NOT_RESOLVED: i32 = 1;
+        const CRYPT_XML_STATUS_ERROR_NOT_SUPPORTED_ALGORITHM: i32 = 4;
+        const CRYPT_XML_STATUS_ERROR_NOT_SUPPORTED_TRANSFORM: i32 = 8;
+        const CRYPT_XML_STATUS_ERROR_SIGNATURE_INVALID: i32 = 65536;
+        const CRYPT_XML_STATUS_INTERNAL_REFERENCE: i32 = 1;
+        const CRYPT_XML_STATUS_KEY_AVAILABLE: i32 = 2;
+        const CRYPT_XML_STATUS_NO_ERROR: i32 = 0;
+        const CRYPT_XML_STATUS_OPENED_TO_ENCODE: u32 = 2147483648;
+        const CRYPT_XML_STATUS_SIGNATURE_VALID: i32 = 65536;
+        struct CRYPT_XML_TRANSFORM_CHAIN_CONFIG {
+            cbSize: ULONG,
+            cTransformInfo: ULONG,
+            rgpTransformInfo: *mut PCRYPT_XML_TRANSFORM_INFO,
+        }
+        struct CRYPT_XML_TRANSFORM_INFO {
+            cbSize: ULONG,
+            wszAlgorithm: LPCWSTR,
+            cbBufferSize: ULONG,
+            dwFlags: DWORD,
+            pfnCreateTransform: PFN_CRYPT_XML_CREATE_TRANSFORM,
+        }
+        const CRYPT_XML_TRANSFORM_MAX: i32 = 16;
+        const CRYPT_XML_TRANSFORM_ON_NODESET: i32 = 2;
+        const CRYPT_XML_TRANSFORM_ON_STREAM: i32 = 1;
+        const CRYPT_XML_TRANSFORM_URI_QUERY_STRING: i32 = 4;
+        const CRYPT_XML_URI_MAX: i32 = 8192;
+        struct CRYPT_XML_X509DATA {
+            cX509Data: UINT,
+            rgX509Data: *mut CRYPT_XML_X509DATA_ITEM,
+        }
+        struct CRYPT_XML_X509DATA_ITEM {
+            dwType: DWORD,
+            Anonymous: union {
+                IssuerSerial: CRYPT_XML_ISSUER_SERIAL,
+                SKI: CRYPT_XML_DATA_BLOB,
+                wszSubjectName: LPCWSTR,
+                Certificate: CRYPT_XML_DATA_BLOB,
+                CRL: CRYPT_XML_DATA_BLOB,
+                Custom: CRYPT_XML_BLOB,
+            },
+        }
+        const CRYPT_XML_X509DATA_TYPE_CERTIFICATE: i32 = 4;
+        const CRYPT_XML_X509DATA_TYPE_CRL: i32 = 5;
+        const CRYPT_XML_X509DATA_TYPE_CUSTOM: i32 = 6;
+        const CRYPT_XML_X509DATA_TYPE_ISSUER_SERIAL: i32 = 1;
+        const CRYPT_XML_X509DATA_TYPE_SKI: i32 = 2;
+        const CRYPT_XML_X509DATA_TYPE_SUBJECT_NAME: i32 = 3;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlAddObject(#[in] hSignatureOrObject: HCRYPTXML, dwFlags: DWORD, #[buffer(cProperty)] #[in] #[opt] rgProperty: *const CRYPT_XML_PROPERTY, #[in] cProperty: ULONG, #[in] pEncoded: *const CRYPT_XML_BLOB, #[out] ppObject: *mut *const CRYPT_XML_OBJECT) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlClose(#[in] hCryptXml: HCRYPTXML) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlCreateReference(#[in] hCryptXml: HCRYPTXML, dwFlags: DWORD, #[in] #[opt] wszId: LPCWSTR, #[in] #[opt] wszURI: LPCWSTR, #[in] #[opt] wszType: LPCWSTR, #[in] pDigestMethod: *const CRYPT_XML_ALGORITHM, cTransform: ULONG, #[buffer(cTransform)] #[in] #[opt] rgTransform: *const CRYPT_XML_ALGORITHM, #[out] phReference: *mut HCRYPTXML) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlDigestReference(#[in] hReference: HCRYPTXML, dwFlags: DWORD, #[in] pDataProviderIn: *mut CRYPT_XML_DATA_PROVIDER) -> HRESULT;
+        extern fn CryptXmlDllCloseDigest(#[in] hDigest: CRYPT_XML_DIGEST) -> HRESULT;
+        extern fn CryptXmlDllCreateDigest(#[in] pDigestMethod: *const CRYPT_XML_ALGORITHM, #[incomplete] pcbSize: *mut ULONG, #[out] phDigest: *mut CRYPT_XML_DIGEST) -> HRESULT;
+        extern fn CryptXmlDllCreateKey(#[in] pEncoded: *const CRYPT_XML_BLOB, #[out] phKey: *mut BCRYPT_KEY_HANDLE) -> HRESULT;
+        extern fn CryptXmlDllDigestData(#[in] hDigest: CRYPT_XML_DIGEST, #[buffer(bytes(cbData))] #[in] pbData: *const BYTE, cbData: ULONG) -> HRESULT;
+        extern fn CryptXmlDllEncodeAlgorithm(#[in] pAlgInfo: *const CRYPT_XML_ALGORITHM_INFO, dwCharset: CRYPT_XML_CHARSET, #[in] #[out] pvCallbackState: *mut void, #[in] pfnWrite: PFN_CRYPT_XML_WRITE_CALLBACK) -> HRESULT;
+        extern fn CryptXmlDllEncodeKeyValue(#[in] hKey: NCRYPT_KEY_HANDLE, dwCharset: CRYPT_XML_CHARSET, #[in] #[out] pvCallbackState: *mut void, #[in] pfnWrite: PFN_CRYPT_XML_WRITE_CALLBACK) -> HRESULT;
+        extern fn CryptXmlDllFinalizeDigest(#[in] hDigest: CRYPT_XML_DIGEST, #[buffer(bytes(cbDigest))] #[out] pbDigest: *mut BYTE, cbDigest: ULONG) -> HRESULT;
+        extern fn CryptXmlDllGetAlgorithmInfo(#[in] pXmlAlgorithm: *const CRYPT_XML_ALGORITHM, #[out] ppAlgInfo: *mut *mut CRYPT_XML_ALGORITHM_INFO) -> HRESULT;
+        extern fn CryptXmlDllGetInterface(dwFlags: DWORD, #[in] pMethod: *const CRYPT_XML_ALGORITHM_INFO, #[out] pInterface: *mut CRYPT_XML_CRYPTOGRAPHIC_INTERFACE) -> HRESULT;
+        extern fn CryptXmlDllSignData(#[in] pSignatureMethod: *const CRYPT_XML_ALGORITHM, #[in] hCryptProvOrNCryptKey: HCRYPTPROV_OR_NCRYPT_KEY_HANDLE, #[in] dwKeySpec: DWORD, #[buffer(bytes(cbInput))] #[in] pbInput: *const BYTE, #[in] cbInput: ULONG, #[buffer(bytes(cbOutput))] #[opt] #[out] pbOutput: *mut BYTE, #[in] cbOutput: ULONG, #[incomplete] pcbResult: *mut ULONG) -> HRESULT;
+        extern fn CryptXmlDllVerifySignature(#[in] pSignatureMethod: *const CRYPT_XML_ALGORITHM, #[in] hKey: BCRYPT_KEY_HANDLE, #[buffer(bytes(cbInput))] #[in] pbInput: *const BYTE, #[in] cbInput: ULONG, #[buffer(bytes(cbSignature))] #[in] pbSignature: *const BYTE, #[in] cbSignature: ULONG) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlEncode(#[in] hCryptXml: HCRYPTXML, dwCharset: CRYPT_XML_CHARSET, #[buffer(cProperty)] #[in] #[opt] rgProperty: *const CRYPT_XML_PROPERTY, #[in] cProperty: ULONG, #[in] #[out] pvCallbackState: *mut void, #[in] pfnWrite: PFN_CRYPT_XML_WRITE_CALLBACK) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlEnumAlgorithmInfo(#[in] dwGroupId: DWORD, #[in] dwFlags: DWORD, #[in] #[opt] #[out] pvArg: *mut void, pfnEnumAlgInfo: PFN_CRYPT_XML_ENUM_ALG_INFO) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlFindAlgorithmInfo(#[in] dwFindByType: DWORD, #[in] pvFindBy: *const void, #[in] dwGroupId: DWORD, dwFlags: DWORD) -> *const CRYPT_XML_ALGORITHM_INFO;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetAlgorithmInfo(#[in] pXmlAlgorithm: *const CRYPT_XML_ALGORITHM, dwFlags: DWORD, #[out] ppAlgInfo: *mut *mut CRYPT_XML_ALGORITHM_INFO) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetDocContext(#[in] hCryptXml: HCRYPTXML, #[out] ppStruct: *mut *const CRYPT_XML_DOC_CTXT) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetReference(#[in] hCryptXml: HCRYPTXML, #[out] ppStruct: *mut *const CRYPT_XML_REFERENCE) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetSignature(#[in] hCryptXml: HCRYPTXML, #[out] ppStruct: *mut *const CRYPT_XML_SIGNATURE) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetStatus(#[in] hCryptXml: HCRYPTXML, #[out] pStatus: *mut CRYPT_XML_STATUS) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlGetTransforms(#[out] ppConfig: *mut *const CRYPT_XML_TRANSFORM_CHAIN_CONFIG) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlImportPublicKey(dwFlags: DWORD, #[in] pKeyValue: *const CRYPT_XML_KEY_VALUE, #[out] phKey: *mut BCRYPT_KEY_HANDLE) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlOpenToDecode(#[in] #[opt] pConfig: *const CRYPT_XML_TRANSFORM_CHAIN_CONFIG, dwFlags: DWORD, #[buffer(cProperty)] #[in] #[opt] rgProperty: *const CRYPT_XML_PROPERTY, #[in] cProperty: ULONG, #[in] pEncoded: *const CRYPT_XML_BLOB, #[out] phCryptXml: *mut HCRYPTXML) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlOpenToEncode(#[in] #[opt] pConfig: *const CRYPT_XML_TRANSFORM_CHAIN_CONFIG, dwFlags: DWORD, #[in] #[opt] wszId: LPCWSTR, #[buffer(cProperty)] #[in] #[opt] rgProperty: *const CRYPT_XML_PROPERTY, #[in] cProperty: ULONG, #[in] #[opt] pEncoded: *const CRYPT_XML_BLOB, #[out] phSignature: *mut HCRYPTXML) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlSetHMACSecret(#[in] hSignature: HCRYPTXML, #[buffer(bytes(cbSecret))] #[in] pbSecret: *const BYTE, cbSecret: ULONG) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlSign(#[in] hSignature: HCRYPTXML, #[in] #[opt] hKey: HCRYPTPROV_OR_NCRYPT_KEY_HANDLE, dwKeySpec: DWORD, dwFlags: DWORD, dwKeyInfoSpec: CRYPT_XML_KEYINFO_SPEC, #[in] #[opt] pvKeyInfoSpec: *const void, #[in] pSignatureMethod: *const CRYPT_XML_ALGORITHM, #[in] pCanonicalization: *const CRYPT_XML_ALGORITHM) -> HRESULT;
+        #[library("CRYPTXML.dll")]
+        extern fn CryptXmlVerifySignature(#[in] hSignature: HCRYPTXML, #[in] #[opt] hKey: BCRYPT_KEY_HANDLE, dwFlags: DWORD) -> HRESULT;
+        type HCRYPTXML = *mut void;
+        type PCRYPT_XML_ALGORITHM = *mut CRYPT_XML_ALGORITHM;
+        type PCRYPT_XML_ALGORITHM_INFO = *mut CRYPT_XML_ALGORITHM_INFO;
+        type PCRYPT_XML_BLOB = *mut CRYPT_XML_BLOB;
+        type PCRYPT_XML_CRYPTOGRAPHIC_INTERFACE = *mut CRYPT_XML_CRYPTOGRAPHIC_INTERFACE;
+        type PCRYPT_XML_CRYPTO_PROVIDER = *mut CRYPT_XML_CRYPTOGRAPHIC_INTERFACE;
+        type PCRYPT_XML_DATA_BLOB = *mut CRYPT_XML_DATA_BLOB;
+        type PCRYPT_XML_DATA_PROVIDER = *mut CRYPT_XML_DATA_PROVIDER;
+        type PCRYPT_XML_DOC_CTXT = *mut CRYPT_XML_DOC_CTXT;
+        type PCRYPT_XML_KEY_INFO = *mut CRYPT_XML_KEY_INFO;
+        type PCRYPT_XML_OBJECT = *mut CRYPT_XML_OBJECT;
+        type PCRYPT_XML_PROPERTY = *mut CRYPT_XML_PROPERTY;
+        type PCRYPT_XML_REFERENCE = *mut CRYPT_XML_REFERENCE;
+        type PCRYPT_XML_REFERENCES = *mut CRYPT_XML_REFERENCES;
+        type PCRYPT_XML_SIGNATURE = *mut CRYPT_XML_SIGNATURE;
+        type PCRYPT_XML_SIGNED_INFO = *mut CRYPT_XML_SIGNED_INFO;
+        type PCRYPT_XML_STATUS = *mut CRYPT_XML_STATUS;
+        type PCRYPT_XML_TRANSFORM_CHAIN_CONFIG = *mut CRYPT_XML_TRANSFORM_CHAIN_CONFIG;
+        type PCRYPT_XML_TRANSFORM_INFO = *mut CRYPT_XML_TRANSFORM_INFO;
+        extern fn PFN_CRYPT_XML_CREATE_TRANSFORM(#[in] pTransform: *const CRYPT_XML_ALGORITHM, #[in] pProviderIn: *mut CRYPT_XML_DATA_PROVIDER, #[out] pProviderOut: *mut CRYPT_XML_DATA_PROVIDER) -> HRESULT;
+        extern fn PFN_CRYPT_XML_DATA_PROVIDER_CLOSE(#[in] #[out] pvCallbackState: *mut void) -> HRESULT;
+        extern fn PFN_CRYPT_XML_DATA_PROVIDER_READ(#[in] #[out] pvCallbackState: *mut void, #[buffer(bytes(cbData))] #[out] pbData: *mut BYTE, #[in] cbData: ULONG, #[incomplete] pcbRead: *mut ULONG) -> HRESULT;
+        extern fn PFN_CRYPT_XML_ENUM_ALG_INFO(#[in] pInfo: *const CRYPT_XML_ALGORITHM_INFO, #[in] #[opt] #[out] pvArg: *mut void) -> BOOL;
+        extern fn PFN_CRYPT_XML_WRITE_CALLBACK(#[in] #[out] pvCallbackState: *mut void, #[buffer(bytes(cbData))] #[in] pbData: *const BYTE, cbData: ULONG) -> HRESULT;
+        #[encoding("utf-16")]
+        const wszURI_CANONICALIZATION_C14N: String = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315";
+        #[encoding("utf-16")]
+        const wszURI_CANONICALIZATION_C14NC: String = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments";
+        #[encoding("utf-16")]
+        const wszURI_CANONICALIZATION_EXSLUSIVE_C14N: String = "http://www.w3.org/2001/10/xml-exc-c14n#";
+        #[encoding("utf-16")]
+        const wszURI_CANONICALIZATION_EXSLUSIVE_C14NC: String = "http://www.w3.org/2001/10/xml-exc-c14n#WithComments";
+        #[encoding("utf-16")]
+        const wszURI_TRANSFORM_XPATH: String = "http://www.w3.org/TR/1999/REC-xpath-19991116";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_BASE64: String = "http://www.w3.org/2000/09/xmldsig#base64";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_DSA_SHA1: String = "http://www.w3.org/2000/09/xmldsig#dsa-sha1";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_ECDSA_SHA1: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha1";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_ECDSA_SHA256: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_ECDSA_SHA384: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_ECDSA_SHA512: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_HMAC_SHA1: String = "http://www.w3.org/2000/09/xmldsig#hmac-sha1";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_HMAC_SHA256: String = "http://www.w3.org/2001/04/xmldsig-more#hmac-sha256";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_HMAC_SHA384: String = "http://www.w3.org/2001/04/xmldsig-more#hmac-sha384";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_HMAC_SHA512: String = "http://www.w3.org/2001/04/xmldsig-more#hmac-sha512";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_RSA_SHA1: String = "http://www.w3.org/2000/09/xmldsig#rsa-sha1";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_RSA_SHA256: String = "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_RSA_SHA384: String = "http://www.w3.org/2001/04/xmldsig-more#rsa-sha384";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_RSA_SHA512: String = "http://www.w3.org/2001/04/xmldsig-more#rsa-sha512";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_SHA1: String = "http://www.w3.org/2000/09/xmldsig#sha1";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_SHA256: String = "http://www.w3.org/2001/04/xmlenc#sha256";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_SHA384: String = "http://www.w3.org/2001/04/xmldsig-more#sha384";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_DIGSIG_SHA512: String = "http://www.w3.org/2001/04/xmlenc#sha512";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_TRANSFORM_BASE64: String = "http://www.w3.org/2000/09/xmldsig#base64";
+        #[encoding("utf-16")]
+        const wszURI_XMLNS_TRANSFORM_ENVELOPED: String = "http://www.w3.org/2000/09/xmldsig#enveloped-signature";
+        #[encoding("utf-16")]
+        const wszXMLNS_DIGSIG: String = "http://www.w3.org/2000/09/xmldsig#";
+        #[encoding("utf-16")]
+        const wszXMLNS_DIGSIG_Id: String = "Id";
+        #[encoding("utf-16")]
+        const wszXMLNS_DIGSIG_SignatureProperties: String = "http://www.w3.org/2000/09/xmldsig#SignatureProperties";
+    }
+}

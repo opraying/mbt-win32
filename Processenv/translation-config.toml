@@ -1,0 +1,35 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Processenv"
+rdl = "metadata/win32/processenv.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "processenv.generated"
+
+[allowlist]
+GetCurrentDirectoryA = true
+GetCurrentDirectoryW = true
+GetStdHandle = true
+SetStdHandle = true
+SetCurrentDirectoryA = true
+SetCurrentDirectoryW = true
+GetEnvironmentVariableA = true
+GetEnvironmentVariableW = true
+ExpandEnvironmentStringsA = true
+ExpandEnvironmentStringsW = true
+GetCommandLineA = true
+GetCommandLineW = true
+GetEnvironmentStrings = true
+GetEnvironmentStringsW = true
+FreeEnvironmentStringsA = true
+FreeEnvironmentStringsW = true
+SetEnvironmentVariableA = true
+SetEnvironmentVariableW = true
+SearchPathA = true
+SearchPathW = true
+NeedCurrentDirectoryForExePathA = true
+NeedCurrentDirectoryForExePathW = true
+SetStdHandleEx = true
+
+[link]
+msvc_libs = "kernel32.lib"

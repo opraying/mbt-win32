@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "T2embapi"
+rdl = "metadata/win32/t2embapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "t2embapi.generated"
+
+[allowlist]
+# Skip TTEmbed*/TTLoad*/validation APIs that take WRITEEMBEDPROC/READEMBEDPROC callbacks. lib=t2embed.
+TTDeleteEmbeddedFont = true
+TTGetEmbeddingType = true
+TTIsEmbeddingEnabled = true
+TTIsEmbeddingEnabledForFacename = true
+TTEnableEmbeddingForFacename = true
+TTGetNewFontName = true
+TTCharToUnicode = true
+
+[link]
+msvc_libs = "t2embed.lib"

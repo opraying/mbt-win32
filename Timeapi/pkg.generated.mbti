@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Timeapi"
+
+// Values
+pub const OFF_MMTIME_u : Int32 = 4
+
+pub const OFF_MMTIME_wType : Int32 = 0
+
+pub const OFF_TIMECAPS_wPeriodMax : Int32 = 4
+
+pub const OFF_TIMECAPS_wPeriodMin : Int32 = 0
+
+pub const SIZEOF_LARGE_INTEGER : Int32 = 8
+
+pub const SIZEOF_MMTIME : Int32 = 12
+
+pub const SIZEOF_TIMECAPS : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Timeapi"
+
+pub fn begin_period(UInt32) -> Result[Unit, UInt32]
+
+pub fn end_period(UInt32) -> Result[Unit, UInt32]
+
+pub fn get_dev_caps(Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_system_time(Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_time() -> UInt32
+
+pub fn kill_event(UInt32) -> Result[Unit, UInt32]
+
+pub fn set_event(UInt32, UInt32, UInt64, UInt64, UInt32) -> UInt32
+
+pub fn tick_count() -> UInt32
+
+pub fn tick_count64() -> UInt64
+
+pub fn try_query_performance_counter(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_query_performance_frequency(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

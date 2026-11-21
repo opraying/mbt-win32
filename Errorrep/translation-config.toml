@@ -1,0 +1,15 @@
+[unit]
+framework = "Errorrep"
+rdl = "metadata/win32/errorrep.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "errorrep.generated"
+
+[allowlist]
+# No windows-rs RDL; errorrep.h APIs from winmd (faultrep.dll — only 4 exports).
+ReportFault = true
+AddERExcludedApplicationW = true
+AddERExcludedApplicationA = true
+WerReportHang = true
+
+[link]
+msvc_libs = "faultrep.lib"

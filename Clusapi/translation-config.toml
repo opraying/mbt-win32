@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Clusapi"
+rdl = "metadata/win32/clusapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "clusapi.generated"
+
+[allowlist]
+# Skipped: PCLUSAPI_* typedefs, notify/callback ports, ClusterReg* batch, Create/Destroy cluster, Ex2 variants.
+OpenCluster = true
+CloseCluster = true
+OpenClusterNode = true
+CloseClusterNode = true
+OpenClusterResource = true
+CloseClusterResource = true
+OpenClusterGroup = true
+CloseClusterGroup = true
+GetClusterInformation = true
+GetNodeClusterState = true
+GetClusterNodeState = true
+GetClusterResourceState = true
+GetClusterGroupState = true
+OnlineClusterResource = true
+OfflineClusterResource = true
+OnlineClusterGroup = true
+OfflineClusterGroup = true
+
+[link]
+msvc_libs = "clusapi.lib"

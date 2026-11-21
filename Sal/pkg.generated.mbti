@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Sal"
+
+// Values
+pub const WIN32_PACKAGE : String = "Sal"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

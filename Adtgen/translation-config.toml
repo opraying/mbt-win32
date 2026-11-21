@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Adtgen"
+rdl = "metadata/win32/adtgen.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "adtgen.generated"
+
+[allowlist]
+# adtgen.rdl is audit-generation structs/typedefs (0 DLL exports).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

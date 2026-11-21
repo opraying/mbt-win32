@@ -1,0 +1,304 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[packed(4)]
+        struct HIDP_BUTTON_ARRAY_DATA {
+            ArrayIndex: USHORT,
+            On: BOOLEAN,
+        }
+        #[packed(4)]
+        struct HIDP_BUTTON_CAPS {
+            UsagePage: USAGE,
+            ReportID: UCHAR,
+            IsAlias: BOOLEAN,
+            BitField: USHORT,
+            LinkCollection: USHORT,
+            LinkUsage: USAGE,
+            LinkUsagePage: USAGE,
+            IsRange: BOOLEAN,
+            IsStringRange: BOOLEAN,
+            IsDesignatorRange: BOOLEAN,
+            IsAbsolute: BOOLEAN,
+            ReportCount: USHORT,
+            Reserved2: USHORT,
+            Reserved: [ULONG; 9],
+            Anonymous: #[packed(4)] union {
+                Range: #[packed(4)] struct {
+                    UsageMin: USAGE,
+                    UsageMax: USAGE,
+                    StringMin: USHORT,
+                    StringMax: USHORT,
+                    DesignatorMin: USHORT,
+                    DesignatorMax: USHORT,
+                    DataIndexMin: USHORT,
+                    DataIndexMax: USHORT,
+                },
+                NotRange: #[packed(4)] struct {
+                    Usage: USAGE,
+                    Reserved1: USAGE,
+                    StringIndex: USHORT,
+                    Reserved2: USHORT,
+                    DesignatorIndex: USHORT,
+                    Reserved3: USHORT,
+                    DataIndex: USHORT,
+                    Reserved4: USHORT,
+                },
+            },
+        }
+        #[packed(4)]
+        struct HIDP_CAPS {
+            Usage: USAGE,
+            UsagePage: USAGE,
+            InputReportByteLength: USHORT,
+            OutputReportByteLength: USHORT,
+            FeatureReportByteLength: USHORT,
+            Reserved: [USHORT; 17],
+            NumberLinkCollectionNodes: USHORT,
+            NumberInputButtonCaps: USHORT,
+            NumberInputValueCaps: USHORT,
+            NumberInputDataIndices: USHORT,
+            NumberOutputButtonCaps: USHORT,
+            NumberOutputValueCaps: USHORT,
+            NumberOutputDataIndices: USHORT,
+            NumberFeatureButtonCaps: USHORT,
+            NumberFeatureValueCaps: USHORT,
+            NumberFeatureDataIndices: USHORT,
+        }
+        #[packed(4)]
+        struct HIDP_DATA {
+            DataIndex: USHORT,
+            Reserved: USHORT,
+            Anonymous: #[packed(4)] union {
+                RawValue: ULONG,
+                On: BOOLEAN,
+            },
+        }
+        #[packed(4)]
+        struct HIDP_EXTENDED_ATTRIBUTES {
+            NumGlobalUnknowns: UCHAR,
+            Reserved: [UCHAR; 3],
+            GlobalUnknowns: PHIDP_UNKNOWN_TOKEN,
+            Data: [ULONG; 1],
+        }
+        #[repr(i32)]
+        enum HIDP_KEYBOARD_DIRECTION {
+            HidP_Keyboard_Break = 0,
+            HidP_Keyboard_Make = 1,
+        }
+        #[packed(4)]
+        struct HIDP_KEYBOARD_MODIFIER_STATE {
+            Anonymous: #[packed(4)] union {
+                Anonymous: #[packed(4)] struct {
+                    _bitfield: u32 {
+                        LeftControl: ULONG: 1,
+                        LeftShift: ULONG: 1,
+                        LeftAlt: ULONG: 1,
+                        LeftGUI: ULONG: 1,
+                        RightControl: ULONG: 1,
+                        RightShift: ULONG: 1,
+                        RightAlt: ULONG: 1,
+                        RigthGUI: ULONG: 1,
+                        CapsLock: ULONG: 1,
+                        ScollLock: ULONG: 1,
+                        NumLock: ULONG: 1,
+                        Reserved: ULONG: 21,
+                    },
+                },
+                ul: ULONG,
+            },
+        }
+        #[packed(4)]
+        struct HIDP_LINK_COLLECTION_NODE {
+            LinkUsage: USAGE,
+            LinkUsagePage: USAGE,
+            Parent: USHORT,
+            NumberOfChildren: USHORT,
+            NextSibling: USHORT,
+            FirstChild: USHORT,
+            _bitfield: u32 {
+                CollectionType: ULONG: 8,
+                IsAlias: ULONG: 1,
+                Reserved: ULONG: 23,
+            },
+            UserContext: PVOID,
+        }
+        const HIDP_LINK_COLLECTION_ROOT: USHORT = 65535;
+        const HIDP_LINK_COLLECTION_UNSPECIFIED: USHORT = 0;
+        #[repr(i32)]
+        enum HIDP_REPORT_TYPE {
+            HidP_Input = 0,
+            HidP_Output = 1,
+            HidP_Feature = 2,
+        }
+        const HIDP_STATUS_BAD_LOG_PHY_VALUES: NTSTATUS = -1072627706;
+        const HIDP_STATUS_BUFFER_TOO_SMALL: NTSTATUS = -1072627705;
+        const HIDP_STATUS_BUTTON_NOT_PRESSED: NTSTATUS = -1072627697;
+        const HIDP_STATUS_DATA_INDEX_NOT_FOUND: NTSTATUS = -1072627699;
+        const HIDP_STATUS_DATA_INDEX_OUT_OF_RANGE: NTSTATUS = -1072627698;
+        const HIDP_STATUS_I8042_TRANS_UNKNOWN: NTSTATUS = -1072627703;
+        const HIDP_STATUS_I8242_TRANS_UNKNOWN: NTSTATUS = -1072627703;
+        const HIDP_STATUS_INCOMPATIBLE_REPORT_ID: NTSTATUS = -1072627702;
+        const HIDP_STATUS_INTERNAL_ERROR: NTSTATUS = -1072627704;
+        const HIDP_STATUS_INVALID_PREPARSED_DATA: NTSTATUS = -1072627711;
+        const HIDP_STATUS_INVALID_REPORT_LENGTH: NTSTATUS = -1072627709;
+        const HIDP_STATUS_INVALID_REPORT_TYPE: NTSTATUS = -1072627710;
+        const HIDP_STATUS_IS_VALUE_ARRAY: NTSTATUS = -1072627700;
+        const HIDP_STATUS_NOT_BUTTON_ARRAY: NTSTATUS = -1072627679;
+        const HIDP_STATUS_NOT_IMPLEMENTED: NTSTATUS = -1072627680;
+        const HIDP_STATUS_NOT_VALUE_ARRAY: NTSTATUS = -1072627701;
+        const HIDP_STATUS_NULL: NTSTATUS = -2146369535;
+        const HIDP_STATUS_REPORT_DOES_NOT_EXIST: NTSTATUS = -1072627696;
+        const HIDP_STATUS_SUCCESS: NTSTATUS = 1114112;
+        const HIDP_STATUS_USAGE_NOT_FOUND: NTSTATUS = -1072627708;
+        const HIDP_STATUS_VALUE_OUT_OF_RANGE: NTSTATUS = -1072627707;
+        #[packed(4)]
+        struct HIDP_UNKNOWN_TOKEN {
+            Token: UCHAR,
+            Reserved: [UCHAR; 3],
+            BitField: ULONG,
+        }
+        #[packed(4)]
+        struct HIDP_VALUE_CAPS {
+            UsagePage: USAGE,
+            ReportID: UCHAR,
+            IsAlias: BOOLEAN,
+            BitField: USHORT,
+            LinkCollection: USHORT,
+            LinkUsage: USAGE,
+            LinkUsagePage: USAGE,
+            IsRange: BOOLEAN,
+            IsStringRange: BOOLEAN,
+            IsDesignatorRange: BOOLEAN,
+            IsAbsolute: BOOLEAN,
+            HasNull: BOOLEAN,
+            Reserved: UCHAR,
+            BitSize: USHORT,
+            ReportCount: USHORT,
+            Reserved2: [USHORT; 5],
+            UnitsExp: ULONG,
+            Units: ULONG,
+            LogicalMin: LONG,
+            LogicalMax: LONG,
+            PhysicalMin: LONG,
+            PhysicalMax: LONG,
+            Anonymous: #[packed(4)] union {
+                Range: #[packed(4)] struct {
+                    UsageMin: USAGE,
+                    UsageMax: USAGE,
+                    StringMin: USHORT,
+                    StringMax: USHORT,
+                    DesignatorMin: USHORT,
+                    DesignatorMax: USHORT,
+                    DataIndexMin: USHORT,
+                    DataIndexMax: USHORT,
+                },
+                NotRange: #[packed(4)] struct {
+                    Usage: USAGE,
+                    Reserved1: USAGE,
+                    StringIndex: USHORT,
+                    Reserved2: USHORT,
+                    DesignatorIndex: USHORT,
+                    Reserved3: USHORT,
+                    DataIndex: USHORT,
+                    Reserved4: USHORT,
+                },
+            },
+        }
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetButtonArray(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[buffer(*ButtonDataLength)] #[out] ButtonData: PHIDP_BUTTON_ARRAY_DATA, #[in] #[out] ButtonDataLength: PUSHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetButtonCaps(#[in] ReportType: HIDP_REPORT_TYPE, #[buffer(*ButtonCapsLength)] #[out] ButtonCaps: PHIDP_BUTTON_CAPS, #[in] #[out] ButtonCapsLength: PUSHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetCaps(#[in] PreparsedData: PHIDP_PREPARSED_DATA, #[out] Capabilities: PHIDP_CAPS) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetData(#[in] ReportType: HIDP_REPORT_TYPE, #[buffer(*DataLength)] #[out] DataList: PHIDP_DATA, #[in] #[out] DataLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetExtendedAttributes(#[in] ReportType: HIDP_REPORT_TYPE, #[in] DataIndex: USHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(*LengthAttributes)] #[out] Attributes: PHIDP_EXTENDED_ATTRIBUTES, #[in] #[out] LengthAttributes: PULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetLinkCollectionNodes(#[buffer(*LinkCollectionNodesLength)] #[out] LinkCollectionNodes: PHIDP_LINK_COLLECTION_NODE, #[in] #[out] LinkCollectionNodesLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetScaledUsageValue(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[out] UsageValue: PLONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetSpecificButtonCaps(#[in] ReportType: HIDP_REPORT_TYPE, #[in] #[opt] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] #[opt] Usage: USAGE, #[buffer(*ButtonCapsLength)] #[out] ButtonCaps: PHIDP_BUTTON_CAPS, #[in] #[out] ButtonCapsLength: PUSHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetSpecificValueCaps(#[in] ReportType: HIDP_REPORT_TYPE, #[in] #[opt] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] #[opt] Usage: USAGE, #[buffer(*ValueCapsLength)] #[out] ValueCaps: PHIDP_VALUE_CAPS, #[in] #[out] ValueCapsLength: PUSHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetUsageValue(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[out] UsageValue: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetUsageValueArray(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[buffer(bytes(UsageValueByteLength))] #[in] #[out] UsageValue: PCHAR, #[in] UsageValueByteLength: USHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetUsages(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[buffer(*UsageLength)] #[out] UsageList: PUSAGE, #[in] #[out] UsageLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetUsagesEx(#[in] ReportType: HIDP_REPORT_TYPE, #[in] #[opt] LinkCollection: USHORT, #[buffer(*UsageLength)] #[in] #[out] ButtonList: PUSAGE_AND_PAGE, #[in] #[out] UsageLength: *mut ULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_GetValueCaps(#[in] ReportType: HIDP_REPORT_TYPE, #[buffer(*ValueCapsLength)] #[out] ValueCaps: PHIDP_VALUE_CAPS, #[in] #[out] ValueCapsLength: PUSHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_InitializeReportForID(#[in] ReportType: HIDP_REPORT_TYPE, #[in] ReportID: UCHAR, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        extern fn HidP_MaxDataListLength(#[in] ReportType: HIDP_REPORT_TYPE, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> ULONG;
+        #[library("HID.DLL")]
+        extern fn HidP_MaxUsageListLength(#[in] ReportType: HIDP_REPORT_TYPE, #[in] #[opt] UsagePage: USAGE, #[in] PreparsedData: PHIDP_PREPARSED_DATA) -> ULONG;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetButtonArray(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[buffer(ButtonDataLength)] #[in] ButtonData: PHIDP_BUTTON_ARRAY_DATA, #[in] ButtonDataLength: USHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetData(#[in] ReportType: HIDP_REPORT_TYPE, #[buffer(*DataLength)] #[in] #[out] DataList: PHIDP_DATA, #[in] #[out] DataLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetScaledUsageValue(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[in] UsageValue: LONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetUsageValue(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[in] UsageValue: ULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetUsageValueArray(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[in] Usage: USAGE, #[buffer(bytes(UsageValueByteLength))] #[in] UsageValue: PCHAR, #[in] UsageValueByteLength: USHORT, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] #[out] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_SetUsages(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[buffer(*UsageLength)] #[in] #[out] UsageList: PUSAGE, #[in] #[out] UsageLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_TranslateUsagesToI8042ScanCodes(#[buffer(UsageListLength)] #[in] ChangedUsageList: PUSAGE, #[in] UsageListLength: ULONG, #[in] KeyAction: HIDP_KEYBOARD_DIRECTION, #[in] #[out] ModifierState: PHIDP_KEYBOARD_MODIFIER_STATE, #[in] InsertCodesProcedure: PHIDP_INSERT_SCANCODES, #[in] #[opt] InsertCodesContext: PVOID) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_UnsetUsages(#[in] ReportType: HIDP_REPORT_TYPE, #[in] UsagePage: USAGE, #[in] #[opt] LinkCollection: USHORT, #[buffer(*UsageLength)] #[in] #[out] UsageList: PUSAGE, #[in] #[out] UsageLength: PULONG, #[in] PreparsedData: PHIDP_PREPARSED_DATA, #[buffer(bytes(ReportLength))] #[in] Report: PCHAR, #[in] ReportLength: ULONG) -> NTSTATUS;
+        #[library("HID.DLL")]
+        #[must_use]
+        extern fn HidP_UsageListDifference(#[buffer(UsageListLength)] #[in] PreviousUsageList: PUSAGE, #[buffer(UsageListLength)] #[in] CurrentUsageList: PUSAGE, #[buffer(UsageListLength)] #[out] BreakUsageList: PUSAGE, #[buffer(UsageListLength)] #[out] MakeUsageList: PUSAGE, #[in] UsageListLength: ULONG) -> NTSTATUS;
+        extern "C" fn PFN_HidP_GetVersionInternal(#[out] Version: *mut ULONG) -> NTSTATUS;
+        type PHIDP_BUTTON_ARRAY_DATA = *mut HIDP_BUTTON_ARRAY_DATA;
+        type PHIDP_BUTTON_CAPS = *mut HIDP_BUTTON_CAPS;
+        type PHIDP_CAPS = *mut HIDP_CAPS;
+        type PHIDP_DATA = *mut HIDP_DATA;
+        type PHIDP_EXTENDED_ATTRIBUTES = *mut HIDP_EXTENDED_ATTRIBUTES;
+        extern "C" fn PHIDP_INSERT_SCANCODES(#[in] #[opt] Context: PVOID, #[buffer(bytes(Length))] #[in] NewScanCodes: PCHAR, #[in] Length: ULONG) -> BOOLEAN;
+        type PHIDP_KEYBOARD_MODIFIER_STATE = *mut HIDP_KEYBOARD_MODIFIER_STATE;
+        type PHIDP_LINK_COLLECTION_NODE = *mut HIDP_LINK_COLLECTION_NODE;
+        type PHIDP_PREPARSED_DATA = *mut _HIDP_PREPARSED_DATA;
+        type PHIDP_REPORT_DESCRIPTOR = *mut u8;
+        type PHIDP_UNKNOWN_TOKEN = *mut HIDP_UNKNOWN_TOKEN;
+        type PHIDP_VALUE_CAPS = *mut HIDP_VALUE_CAPS;
+        type PUSAGE_AND_PAGE = *mut USAGE_AND_PAGE;
+        #[packed(4)]
+        struct USAGE_AND_PAGE {
+            Usage: USAGE,
+            UsagePage: USAGE,
+        }
+        struct _HIDP_PREPARSED_DATA {}
+    }
+}

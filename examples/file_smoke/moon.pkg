@@ -1,0 +1,11 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Fileapi",
+  "win32/Processenv",
+  "win32/Memoryapi",
+  "win32/Debugapi",
+  "win32/Stringapiset",
+}
+
+pkgtype(kind: "executable")
+supported_targets = "native"

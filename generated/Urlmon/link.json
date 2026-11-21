@@ -1,0 +1,5 @@
+{
+  "package": "win32/Urlmon",
+  "dlls": ["urlmon.dll"],
+  "msvc_libs": ["urlmon.lib"]
+}

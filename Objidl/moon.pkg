@@ -1,0 +1,5 @@
+import {
+  "win32/Win32Runtime",
+}
+
+supported_targets = "native"

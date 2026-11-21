@@ -1,0 +1,13 @@
+[unit]
+framework = "Filter"
+rdl = "metadata/win32/filter.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "filter.generated"
+
+[allowlist]
+# filter.rdl is IFilter / IPixelFilter COM only (0 DLL exports).
+# Full COM projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

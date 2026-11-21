@@ -1,0 +1,86 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sqlucode"
+rdl = "metadata/win32/sqlucode.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sqlucode.generated"
+
+[allowlist]
+# ODBC Unicode A/W entry points (sqlucode.h).
+# libraries: ODBC32.dll
+SQLBrowseConnectA = true
+SQLBrowseConnectW = true
+SQLColAttributeA = true
+SQLColAttributeW = true
+SQLColAttributesA = true
+SQLColAttributesW = true
+SQLColumnPrivilegesA = true
+SQLColumnPrivilegesW = true
+SQLColumnsA = true
+SQLColumnsW = true
+SQLConnectA = true
+SQLConnectW = true
+SQLDataSourcesA = true
+SQLDataSourcesW = true
+SQLDescribeColA = true
+SQLDescribeColW = true
+SQLDriverConnectA = true
+SQLDriverConnectW = true
+SQLDriversA = true
+SQLDriversW = true
+SQLErrorA = true
+SQLErrorW = true
+SQLExecDirectA = true
+SQLExecDirectW = true
+SQLForeignKeysA = true
+SQLForeignKeysW = true
+SQLGetConnectAttrA = true
+SQLGetConnectAttrW = true
+SQLGetConnectOptionA = true
+SQLGetConnectOptionW = true
+SQLGetCursorNameA = true
+SQLGetCursorNameW = true
+SQLGetDescFieldA = true
+SQLGetDescFieldW = true
+SQLGetDescRecA = true
+SQLGetDescRecW = true
+SQLGetDiagFieldA = true
+SQLGetDiagFieldW = true
+SQLGetDiagRecA = true
+SQLGetDiagRecW = true
+SQLGetInfoA = true
+SQLGetInfoW = true
+SQLGetStmtAttrA = true
+SQLGetStmtAttrW = true
+SQLGetTypeInfoA = true
+SQLGetTypeInfoW = true
+SQLNativeSqlA = true
+SQLNativeSqlW = true
+SQLPrepareA = true
+SQLPrepareW = true
+SQLPrimaryKeysA = true
+SQLPrimaryKeysW = true
+SQLProcedureColumnsA = true
+SQLProcedureColumnsW = true
+SQLProceduresA = true
+SQLProceduresW = true
+SQLSetConnectAttrA = true
+SQLSetConnectAttrW = true
+SQLSetConnectOptionA = true
+SQLSetConnectOptionW = true
+SQLSetCursorNameA = true
+SQLSetCursorNameW = true
+SQLSetDescFieldW = true
+SQLSetStmtAttrW = true
+SQLSpecialColumnsA = true
+SQLSpecialColumnsW = true
+SQLStatisticsA = true
+SQLStatisticsW = true
+SQLTablePrivilegesA = true
+SQLTablePrivilegesW = true
+SQLTablesA = true
+SQLTablesW = true
+
+[link]
+msvc_libs = "odbc32.lib"

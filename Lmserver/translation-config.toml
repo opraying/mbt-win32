@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmserver"
+rdl = "metadata/win32/lmserver.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmserver.generated"
+
+[allowlist]
+# NetServer* + SetServiceBits. Prefer W; skip A (none in RDL).
+NetServerComputerNameAdd = true
+NetServerComputerNameDel = true
+NetServerDiskEnum = true
+NetServerEnum = true
+NetServerGetInfo = true
+NetServerSetInfo = true
+NetServerTransportAdd = true
+NetServerTransportAddEx = true
+NetServerTransportDel = true
+NetServerTransportEnum = true
+SetServiceBits = true
+
+[link]
+msvc_libs = "netapi32.lib;advapi32.lib"
+supported_targets = "native"

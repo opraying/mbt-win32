@@ -1,0 +1,16 @@
+[unit]
+framework = "Gdipluseffects"
+rdl = "metadata/win32/gdipluseffects.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdipluseffects.generated"
+
+[allowlist]
+# GDI+ effects C API (all 5 exports).
+GdipCreateEffect = true
+GdipDeleteEffect = true
+GdipGetEffectParameterSize = true
+GdipGetEffectParameters = true
+GdipSetEffectParameters = true
+
+[link]
+msvc_libs = "gdiplus.lib"

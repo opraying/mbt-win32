@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Reason"
+rdl = "metadata/win32/reason.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "reason.generated"
+
+[allowlist]
+# reason.rdl is shutdown-reason constants only (0 extern fns).
+# Curated SHTDN_REASON_* in Reason/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

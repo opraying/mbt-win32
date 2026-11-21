@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winapifamily"
+rdl = "metadata/win32/winapifamily.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winapifamily.generated"
+
+[allowlist]
+# winapifamily.rdl is WINAPI_FAMILY_* / WINAPI_PARTITION_* compile-time constants
+# (0 extern fns). Curated FAMILY_* ints in Winapifamily/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

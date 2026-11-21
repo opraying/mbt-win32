@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Vdslun"
+rdl = "metadata/win32/vdslun.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "vdslun.generated"
+
+[allowlist]
+# vdslun.rdl is VDS LUN information types (0 extern fns; 1 const).
+# VER_VDS_LUN_INFORMATION in Vdslun/constants.mbt.
+# Structs (VDS_LUN_INFORMATION etc.) await struct emit.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

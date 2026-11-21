@@ -1,0 +1,37 @@
+[unit]
+framework = "Wininet"
+rdl = "metadata/win32/wininet.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wininet.generated"
+
+[allowlist]
+InternetCloseHandle = true
+InternetOpenA = true
+InternetOpenW = true
+InternetConnectA = true
+InternetConnectW = true
+InternetOpenUrlA = true
+InternetOpenUrlW = true
+InternetReadFile = true
+InternetQueryOptionA = true
+InternetSetOptionA = true
+InternetGetLastResponseInfoA = true
+InternetCheckConnectionA = true
+HttpOpenRequestA = true
+HttpOpenRequestW = true
+HttpSendRequestA = true
+HttpSendRequestW = true
+HttpQueryInfoA = true
+HttpQueryInfoW = true
+HttpAddRequestHeadersW = true
+InternetWriteFile = true
+InternetQueryDataAvailable = true
+InternetGetConnectedState = true
+InternetQueryOptionW = true
+InternetSetOptionW = true
+InternetCheckConnectionW = true
+InternetGetCookieW = true
+InternetSetCookieW = true
+
+[link]
+msvc_libs = "wininet.lib"

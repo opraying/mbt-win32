@@ -1,0 +1,31 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Certbcli"
+rdl = "metadata/win32/certbcli.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "certbcli.generated"
+
+[allowlist]
+# Core CertSrv backup/restore W APIs (certadm.dll). Skip FN* callback typedefs
+# and non-W import aliases.
+CertSrvIsServerOnlineW = true
+CertSrvBackupPrepareW = true
+CertSrvBackupEnd = true
+CertSrvBackupClose = true
+CertSrvBackupFree = true
+CertSrvBackupOpenFileW = true
+CertSrvBackupRead = true
+CertSrvBackupGetBackupLogsW = true
+CertSrvBackupGetDatabaseNamesW = true
+CertSrvBackupGetDynamicFileListW = true
+CertSrvBackupTruncateLogs = true
+CertSrvRestorePrepareW = true
+CertSrvRestoreEnd = true
+CertSrvRestoreGetDatabaseLocationsW = true
+CertSrvRestoreRegisterW = true
+CertSrvRestoreRegisterComplete = true
+CertSrvServerControlW = true
+
+[link]
+msvc_libs = "certadm.lib"

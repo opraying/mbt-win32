@@ -1,0 +1,5 @@
+{
+  "package": "win32/Processtopologyapi",
+  "dlls": ["api-ms-win-gaming-expandedresources-l1-1-0.dll", "kernel32.dll"],
+  "msvc_libs": ["kernel32.lib"]
+}

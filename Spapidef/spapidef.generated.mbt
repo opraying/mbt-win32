@@ -1,0 +1,1 @@
+../generated/Spapidef/spapidef.generated.mbt

@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Memoryapi"
+rdl = "metadata/win32/memoryapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "memoryapi.generated"
+
+[allowlist]
+GetLargePageMinimum = true
+GetProcessWorkingSetSize = true
+GetProcessWorkingSetSizeEx = true
+SetProcessWorkingSetSize = true
+SetProcessWorkingSetSizeEx = true
+GetSystemFileCacheSize = true
+SetSystemFileCacheSize = true
+GetMemoryErrorHandlingCapabilities = true
+VirtualQuery = true
+VirtualAlloc = true
+VirtualFree = true
+VirtualProtect = true
+VirtualLock = true
+VirtualUnlock = true
+VirtualQueryEx = true
+CreateFileMappingW = true
+OpenFileMappingW = true
+MapViewOfFile = true
+UnmapViewOfFile = true
+FlushViewOfFile = true
+ReadProcessMemory = true
+WriteProcessMemory = true
+
+[struct_sizes]
+MEMORY_BASIC_INFORMATION = 48
+
+[link]
+msvc_libs = "kernel32.lib"

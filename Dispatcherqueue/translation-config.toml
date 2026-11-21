@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dispatcherqueue"
+rdl = "metadata/win32/dispatcherqueue.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dispatcherqueue.generated"
+
+[allowlist]
+# dispatcherqueue.rdl is DispatcherQueueOptions + CreateDispatcherQueueController.
+# Create* takes by-value 12-byte options + COM out ptr — not yet emit-friendly.
+__no_methods__ = true
+
+[link]
+msvc_libs = "CoreMessaging.lib"

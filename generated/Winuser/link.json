@@ -1,0 +1,5 @@
+{
+  "package": "win32/Winuser",
+  "dlls": ["user32.dll"],
+  "msvc_libs": ["user32.lib"]
+}

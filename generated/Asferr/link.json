@@ -1,0 +1,5 @@
+{
+  "package": "win32/Asferr",
+  "dlls": [],
+  "msvc_libs": ["kernel32.lib"]
+}

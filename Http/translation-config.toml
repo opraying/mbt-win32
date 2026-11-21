@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Http"
+rdl = "metadata/win32/http.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "http.generated"
+
+[allowlist]
+# Skipped: property/config blobs, overlapped wait helpers, HttpDeclarePush/Delegate*, HttpGetExtension.
+HttpInitialize = true
+HttpTerminate = true
+HttpCreateServerSession = true
+HttpCloseServerSession = true
+HttpCreateUrlGroup = true
+HttpCloseUrlGroup = true
+HttpCreateRequestQueue = true
+HttpCloseRequestQueue = true
+HttpAddUrlToUrlGroup = true
+HttpRemoveUrlFromUrlGroup = true
+HttpReceiveHttpRequest = true
+HttpSendHttpResponse = true
+HttpReceiveRequestEntityBody = true
+HttpSendResponseEntityBody = true
+HttpShutdownRequestQueue = true
+HttpIsFeatureSupported = true
+
+[link]
+msvc_libs = "httpapi.lib"

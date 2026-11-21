@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Magnification"
+rdl = "metadata/win32/magnification.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "magnification.generated"
+
+[allowlist]
+# Prefer lifecycle / cursor; skip Mag*Window* RECT by-value and callback setters for now.
+MagInitialize = true
+MagUninitialize = true
+MagShowSystemCursor = true
+MagGetFullscreenTransform = true
+MagSetFullscreenTransform = true
+MagGetInputTransform = true
+MagSetInputTransform = true
+MagGetColorEffect = true
+MagSetColorEffect = true
+MagGetFullscreenColorEffect = true
+MagSetFullscreenColorEffect = true
+
+[link]
+msvc_libs = "Magnification.lib"

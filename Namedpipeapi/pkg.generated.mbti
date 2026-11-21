@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Namedpipeapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Namedpipeapi"
+
+pub fn create_anon_pipe(Bytes, Bytes, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn create_anonymous_pipe() -> (@Win32Runtime.OwnedHandle, @Win32Runtime.OwnedHandle) raise @Win32Runtime.Win32Failure
+
+pub fn disconnect(UInt64) -> Result[Unit, UInt32]
+
+pub fn get_info(UInt64, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn pipe_read(@Win32Runtime.OwnedHandle, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn pipe_read_to_end(@Win32Runtime.OwnedHandle) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn pipe_write(@Win32Runtime.OwnedHandle, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn try_create_named_pipe_w(Bytes, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn wait_w(Bytes, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

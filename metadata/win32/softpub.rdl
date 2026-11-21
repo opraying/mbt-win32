@@ -1,0 +1,6 @@
+// Win32 SoftPub policy provider (softpub.h); no windows-rs RDL — GUID/policy-provider names only; no MethodDefs.
+#[win32]
+mod Windows {
+    mod Win32 {
+    }
+}

@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Winsafer"
+
+// Values
+pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int32 = 104
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageHash : Int32 = 28
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImagePath : Int32 = 8
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageSize : Int32 = 96
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int32 = 168
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageMoniker : Int32 = 136
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageName : Int32 = 152
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackagePublisher : Int32 = 144
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageVersion : Int32 = 160
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_UrlZoneId : Int32 = 24
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_cbSize : Int32 = 0
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwCheckFlags : Int32 = 4
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwImageHashSize : Int32 = 92
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_dwWVTUIChoice : Int32 = 128
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_hImageFileHandle : Int32 = 16
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_hWndParent : Int32 = 120
+
+pub const OFF_SAFER_CODE_PROPERTIES_V2_pByteBlock : Int32 = 112
+
+pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int32 = 176
+
+pub const WIN32_PACKAGE : String = "Winsafer"
+
+pub fn try_safer_close_level(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_safer_compute_token_from_level(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_safer_create_level(UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_safer_identify_level(UInt32, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_safer_record_event_log_entry(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_saferi_is_executable_file_type(Bytes, Byte) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

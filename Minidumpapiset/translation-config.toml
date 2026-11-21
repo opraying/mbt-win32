@@ -1,0 +1,12 @@
+[unit]
+framework = "Minidumpapiset"
+rdl = "metadata/win32/minidumpapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "minidumpapiset.generated"
+
+[allowlist]
+MiniDumpWriteDump = true
+MiniDumpReadDumpStream = true
+
+[link]
+msvc_libs = "dbghelp.lib"

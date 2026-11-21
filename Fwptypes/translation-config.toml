@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Fwptypes"
+rdl = "metadata/win32/fwptypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fwptypes.generated"
+
+[allowlist]
+# fwptypes.rdl is WFP action/condition/filter types (0 extern fns).
+# Curated FWP_ACTION_* / FWP_CONDITION_FLAG_* in Fwptypes/constants.mbt.
+# Fwpmu owns the real WFP management APIs.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

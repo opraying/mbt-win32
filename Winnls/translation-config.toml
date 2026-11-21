@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winnls"
+rdl = "metadata/win32/winnls.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winnls.generated"
+
+[allowlist]
+GetACP = true
+GetOEMCP = true
+GetUserDefaultLCID = true
+GetSystemDefaultLCID = true
+GetUserDefaultLangID = true
+GetSystemDefaultLangID = true
+GetThreadLocale = true
+GetThreadUILanguage = true
+GetUserDefaultUILanguage = true
+GetSystemDefaultUILanguage = true
+IsValidCodePage = true
+IsDBCSLeadByte = true
+# Skipped: Enum* callbacks, string/buffer formatters, locale-name buffers.
+
+[link]
+msvc_libs = "kernel32.lib"

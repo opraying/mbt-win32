@@ -1,0 +1,18 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Strsafe"
+rdl = "metadata/win32/strsafe.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "strsafe.generated"
+
+[allowlist]
+# strsafe.rdl is constants / typedefs only (0 extern fns; StringCch* are
+# inline/static in the SDK headers). Win32Tools emits methods only — curated
+# STRSAFE_* values live in Strsafe/constants.mbt until const emit exists.
+#
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

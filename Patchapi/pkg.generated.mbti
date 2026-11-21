@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Patchapi"
+
+// Values
+pub const OFF_PATCH_IGNORE_RANGE_LengthInBytes : Int32 = 4
+
+pub const OFF_PATCH_IGNORE_RANGE_OffsetInOldFile : Int32 = 0
+
+pub const OFF_PATCH_OPTION_DATA_ExtendedOptionFlags : Int32 = 24
+
+pub const OFF_PATCH_OPTION_DATA_InterleaveMapArray : Int32 = 48
+
+pub const OFF_PATCH_OPTION_DATA_MaxLzxWindowSize : Int32 = 56
+
+pub const OFF_PATCH_OPTION_DATA_NewFileSymbolPath : Int32 = 8
+
+pub const OFF_PATCH_OPTION_DATA_OldFileSymbolPathArray : Int32 = 16
+
+pub const OFF_PATCH_OPTION_DATA_SizeOfThisStruct : Int32 = 0
+
+pub const OFF_PATCH_OPTION_DATA_SymLoadCallback : Int32 = 32
+
+pub const OFF_PATCH_OPTION_DATA_SymLoadContext : Int32 = 40
+
+pub const OFF_PATCH_OPTION_DATA_SymbolOptionFlags : Int32 = 4
+
+pub const OFF_PATCH_RETAIN_RANGE_LengthInBytes : Int32 = 4
+
+pub const OFF_PATCH_RETAIN_RANGE_OffsetInNewFile : Int32 = 8
+
+pub const OFF_PATCH_RETAIN_RANGE_OffsetInOldFile : Int32 = 0
+
+pub const SIZEOF_PATCH_IGNORE_RANGE : Int32 = 8
+
+pub const SIZEOF_PATCH_OPTION_DATA : Int32 = 64
+
+pub const SIZEOF_PATCH_RETAIN_RANGE : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Patchapi"
+
+pub fn try_apply_patch_to_file_a(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_apply_patch_to_file_by_handles(UInt64, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_apply_patch_to_file_w(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_create_patch_file_w(Bytes, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_extract_patch_header_to_file_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_file_patch_signature_w(Bytes, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_test_apply_patch_to_file_a(Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_test_apply_patch_to_file_by_handles(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_test_apply_patch_to_file_w(Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

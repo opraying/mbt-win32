@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Oleauto"
+
+// Values
+pub const OFF_CUSTDATA_cCustData : Int32 = 0
+
+pub const OFF_CUSTDATA_prgCustData : Int32 = 8
+
+pub const OFF_CY_Anonymous : Int32 = 0
+
+pub const OFF_CY_int64 : Int32 = 0
+
+pub const OFF_DECIMAL_Anonymous1 : Int32 = 2
+
+pub const OFF_DECIMAL_Anonymous2 : Int32 = 8
+
+pub const OFF_DECIMAL_Hi32 : Int32 = 4
+
+pub const OFF_DECIMAL_wReserved : Int32 = 0
+
+pub const OFF_DISPPARAMS_cArgs : Int32 = 16
+
+pub const OFF_DISPPARAMS_cNamedArgs : Int32 = 20
+
+pub const OFF_DISPPARAMS_rgdispidNamedArgs : Int32 = 8
+
+pub const OFF_DISPPARAMS_rgvarg : Int32 = 0
+
+pub const OFF_EXCEPINFO_bstrDescription : Int32 = 16
+
+pub const OFF_EXCEPINFO_bstrHelpFile : Int32 = 24
+
+pub const OFF_EXCEPINFO_bstrSource : Int32 = 8
+
+pub const OFF_EXCEPINFO_dwHelpContext : Int32 = 32
+
+pub const OFF_EXCEPINFO_pfnDeferredFillIn : Int32 = 48
+
+pub const OFF_EXCEPINFO_pvReserved : Int32 = 40
+
+pub const OFF_EXCEPINFO_scode : Int32 = 56
+
+pub const OFF_EXCEPINFO_wCode : Int32 = 0
+
+pub const OFF_EXCEPINFO_wReserved : Int32 = 2
+
+pub const OFF_INTERFACEDATA_cMembers : Int32 = 8
+
+pub const OFF_INTERFACEDATA_pmethdata : Int32 = 0
+
+pub const OFF_NUMPARSE_cDig : Int32 = 0
+
+pub const OFF_NUMPARSE_cchUsed : Int32 = 12
+
+pub const OFF_NUMPARSE_dwInFlags : Int32 = 4
+
+pub const OFF_NUMPARSE_dwOutFlags : Int32 = 8
+
+pub const OFF_NUMPARSE_nBaseShift : Int32 = 16
+
+pub const OFF_NUMPARSE_nPwr10 : Int32 = 20
+
+pub const OFF_SAFEARRAYBOUND_cElements : Int32 = 0
+
+pub const OFF_SAFEARRAYBOUND_lLbound : Int32 = 4
+
+pub const OFF_SAFEARRAY_cDims : Int32 = 0
+
+pub const OFF_SAFEARRAY_cLocks : Int32 = 8
+
+pub const OFF_SAFEARRAY_cbElements : Int32 = 4
+
+pub const OFF_SAFEARRAY_fFeatures : Int32 = 2
+
+pub const OFF_SAFEARRAY_pvData : Int32 = 16
+
+pub const OFF_SAFEARRAY_rgsabound : Int32 = 24
+
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
+pub const OFF_UDATE_st : Int32 = 0
+
+pub const OFF_UDATE_wDayOfYear : Int32 = 16
+
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const SIZEOF_CUSTDATA : Int32 = 16
+
+pub const SIZEOF_CY : Int32 = 8
+
+pub const SIZEOF_DECIMAL : Int32 = 16
+
+pub const SIZEOF_DISPPARAMS : Int32 = 24
+
+pub const SIZEOF_EXCEPINFO : Int32 = 64
+
+pub const SIZEOF_INTERFACEDATA : Int32 = 16
+
+pub const SIZEOF_NUMPARSE : Int32 = 24
+
+pub const SIZEOF_SAFEARRAY : Int32 = 32
+
+pub const SIZEOF_SAFEARRAYBOUND : Int32 = 8
+
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
+pub const SIZEOF_UDATE : Int32 = 18
+
+pub const SIZEOF_VARIANT : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Oleauto"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

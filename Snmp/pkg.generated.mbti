@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Snmp"
+
+// Values
+pub const OFF_AsnAny_asnType : Int32 = 0
+
+pub const OFF_AsnAny_asnValue : Int32 = 4
+
+pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0
+
+pub const OFF_AsnObjectIdentifier_ids : Int32 = 4
+
+pub const OFF_AsnOctetString_dynamic : Int32 = 12
+
+pub const OFF_AsnOctetString_length : Int32 = 8
+
+pub const OFF_AsnOctetString_stream : Int32 = 0
+
+pub const OFF_SnmpVarBindList_len : Int32 = 8
+
+pub const OFF_SnmpVarBindList_list : Int32 = 0
+
+pub const OFF_SnmpVarBind_name : Int32 = 0
+
+pub const OFF_SnmpVarBind_value : Int32 = 12
+
+pub const SIZEOF_AsnAny : Int32 = 20
+
+pub const SIZEOF_AsnObjectIdentifier : Int32 = 12
+
+pub const SIZEOF_AsnOctetString : Int32 = 16
+
+pub const SIZEOF_SnmpVarBind : Int32 = 32
+
+pub const SIZEOF_SnmpVarBindList : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Snmp"
+
+pub fn asn_any_cpy(Bytes, Bytes) -> Int32
+
+pub fn asn_any_free(Bytes) -> Unit
+
+pub fn ids_to_a(Bytes, UInt32) -> UInt64
+
+pub fn mem_alloc(UInt32) -> UInt64
+
+pub fn mem_free(UInt64) -> Unit
+
+pub fn mem_re_alloc(UInt64, UInt32) -> UInt64
+
+pub fn octets_cmp(Bytes, Bytes) -> Int32
+
+pub fn octets_cpy(Bytes, Bytes) -> Int32
+
+pub fn octets_free(Bytes) -> Unit
+
+pub fn octets_n_cmp(Bytes, Bytes, UInt32) -> Int32
+
+pub fn oid_append(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn oid_cmp(Bytes, Bytes) -> Int32
+
+pub fn oid_cpy(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn oid_free(Bytes) -> Unit
+
+pub fn oid_n_cmp(Bytes, Bytes, UInt32) -> Int32
+
+pub fn oid_to_a(Bytes) -> UInt64
+
+pub fn print_asn_any(Bytes) -> Unit
+
+pub fn print_oid(Bytes) -> Unit
+
+pub fn var_bind_cpy(Bytes, Bytes) -> Int32
+
+pub fn var_bind_free(Bytes) -> Unit
+
+pub fn var_bind_list_cpy(Bytes, Bytes) -> Int32
+
+pub fn var_bind_list_free(Bytes) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dpapi"
+rdl = "metadata/win32/dpapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dpapi.generated"
+
+[allowlist]
+CryptProtectMemory = true
+CryptUnprotectMemory = true
+CryptProtectData = true
+CryptUnprotectData = true
+# Skipped: CryptUpdateProtectedState (PSID + multi-out).
+
+[constants]
+CRYPTPROTECT_UI_FORBIDDEN = true
+CRYPTPROTECT_LOCAL_MACHINE = true
+CRYPTPROTECT_AUDIT = true
+
+[link]
+msvc_libs = "crypt32.lib"

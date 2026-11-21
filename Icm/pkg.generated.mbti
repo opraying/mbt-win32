@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Icm"
+
+// Values
+pub const OFF_PROFILEHEADER_phAttributes : Int32 = 56
+
+pub const OFF_PROFILEHEADER_phCMMType : Int32 = 4
+
+pub const OFF_PROFILEHEADER_phClass : Int32 = 12
+
+pub const OFF_PROFILEHEADER_phConnectionSpace : Int32 = 20
+
+pub const OFF_PROFILEHEADER_phCreator : Int32 = 80
+
+pub const OFF_PROFILEHEADER_phDataColorSpace : Int32 = 16
+
+pub const OFF_PROFILEHEADER_phDateTime : Int32 = 24
+
+pub const OFF_PROFILEHEADER_phIlluminant : Int32 = 68
+
+pub const OFF_PROFILEHEADER_phManufacturer : Int32 = 48
+
+pub const OFF_PROFILEHEADER_phModel : Int32 = 52
+
+pub const OFF_PROFILEHEADER_phPlatform : Int32 = 40
+
+pub const OFF_PROFILEHEADER_phProfileFlags : Int32 = 44
+
+pub const OFF_PROFILEHEADER_phRenderingIntent : Int32 = 64
+
+pub const OFF_PROFILEHEADER_phReserved : Int32 = 84
+
+pub const OFF_PROFILEHEADER_phSignature : Int32 = 36
+
+pub const OFF_PROFILEHEADER_phSize : Int32 = 0
+
+pub const OFF_PROFILEHEADER_phVersion : Int32 = 8
+
+pub const OFF_PROFILE_cbDataSize : Int32 = 16
+
+pub const OFF_PROFILE_dwType : Int32 = 0
+
+pub const OFF_PROFILE_pProfileData : Int32 = 8
+
+pub const SIZEOF_PROFILE : Int32 = 24
+
+pub const SIZEOF_PROFILEHEADER : Int32 = 128
+
+pub const WIN32_PACKAGE : String = "Icm"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

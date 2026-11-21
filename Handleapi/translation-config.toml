@@ -1,0 +1,17 @@
+[unit]
+framework = "Handleapi"
+rdl = "metadata/win32/handleapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "handleapi.generated"
+
+[allowlist]
+CloseHandle = true
+SetHandleInformation = true
+GetHandleInformation = true
+DuplicateHandle = true
+
+[constants]
+HANDLE_FLAG_INHERIT = true
+
+[link]
+msvc_libs = "kernel32.lib"

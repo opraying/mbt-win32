@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Lmshare"
+
+// Values
+pub const WIN32_PACKAGE : String = "Lmshare"
+
+pub fn connection_enum(UInt64, UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn file_close(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn file_enum(UInt64, UInt64, UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn file_get_info(UInt64, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn server_alias_add(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn server_alias_del(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn server_alias_enum(UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn session_del(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn session_enum(UInt64, UInt64, UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn session_get_info(UInt64, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn share_add(UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn share_check(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn share_del(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn share_del_ex(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn share_del_sticky(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn share_enum(UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn share_enum_sticky(UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn share_get_info(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn share_set_info(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

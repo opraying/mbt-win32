@@ -1,0 +1,12 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Foundation",
+  "win32/Libloaderapi",
+  "win32/Winuser",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

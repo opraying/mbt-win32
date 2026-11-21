@@ -1,0 +1,5 @@
+{
+  "package": "win32/Powersetting",
+  "dlls": ["powrprof.dll"],
+  "msvc_libs": ["powrprof.lib"]
+}

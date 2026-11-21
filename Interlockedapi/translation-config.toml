@@ -1,0 +1,34 @@
+# objc2-style per-package config. Win32Tools reads this.
+#
+# Not blocked: winmd/RDL expose real KERNEL32 SList APIs (not just intrinsics).
+# Classic InterlockedIncrement etc. are compiler intrinsics and absent here.
+
+[unit]
+framework = "Interlockedapi"
+rdl = "metadata/win32/interlockedapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "interlockedapi.generated"
+
+[allowlist]
+InitializeSListHead = true
+QueryDepthSList = true
+InterlockedFlushSList = true
+InterlockedPopEntrySList = true
+InterlockedPushEntrySList = true
+InterlockedPushListSList = true
+InterlockedPushListSListEx = true
+# ntdll Rtl* mirrors (same SList surface; Winnt/Winternl do not own these).
+RtlInitializeSListHead = true
+RtlQueryDepthSList = true
+RtlFirstEntrySList = true
+RtlInterlockedFlushSList = true
+RtlInterlockedPopEntrySList = true
+RtlInterlockedPushEntrySList = true
+RtlInterlockedPushListSListEx = true
+
+[struct_sizes]
+SLIST_HEADER = 16
+SLIST_ENTRY = 8
+
+[link]
+msvc_libs = "kernel32.lib;ntdll.lib"

@@ -1,0 +1,5 @@
+{
+  "package": "win32/Aclapi",
+  "dlls": ["advapi32.dll"],
+  "msvc_libs": ["advapi32.lib"]
+}

@@ -1,0 +1,32 @@
+[unit]
+framework = "Gdiplusflat"
+rdl = "metadata/win32/gdiplusflat.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusflat.generated"
+
+[allowlist]
+# GDI+ flat C API (gdiplus.dll). Curated ~20 for bitmap/graphics/draw smoke.
+# Startup/Shutdown live in gdiplusinit (not this package).
+GdipCreateBitmapFromFile = true
+GdipLoadImageFromFile = true
+GdipDisposeImage = true
+GdipGetImageWidth = true
+GdipGetImageHeight = true
+GdipGetImageGraphicsContext = true
+GdipDeleteGraphics = true
+GdipGraphicsClear = true
+GdipCreateSolidFill = true
+GdipDeleteBrush = true
+GdipCreatePen1 = true
+GdipDeletePen = true
+GdipFillRectangle = true
+GdipDrawRectangle = true
+GdipDrawImageRect = true
+GdipSaveImageToFile = true
+GdipCreateFromHDC = true
+GdipSetSmoothingMode = true
+GdipBitmapGetPixel = true
+GdipFlush = true
+
+[link]
+msvc_libs = "gdiplus.lib"

@@ -1,0 +1,14 @@
+[unit]
+framework = "Expandedresources"
+rdl = "metadata/win32/expandedresources.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "expandedresources.generated"
+
+[allowlist]
+# Gaming expanded-resources C API (all 3 exports).
+GetExpandedResourceExclusiveCpuCount = true
+HasExpandedResources = true
+ReleaseExclusiveCpuSets = true
+
+[link]
+msvc_libs = "WindowsApp.lib"

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Objidl"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const STGM_READ : UInt32 = 0
+
+pub const WIN32_PACKAGE : String = "Objidl"
+
+pub fn iid_i_persist_file() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IPersistFile {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IPersistFile::add_ref(Self) -> UInt32
+pub fn IPersistFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IPersistFile::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IPersistFile::from_raw(UInt64) -> Self?
+pub fn IPersistFile::get_class_id(Self, UInt64) -> Int32
+pub fn IPersistFile::get_cur_file(Self, UInt64) -> Int32
+pub fn IPersistFile::is_dirty(Self) -> Int32
+pub fn IPersistFile::load(Self, UInt64, UInt32) -> Int32
+pub fn IPersistFile::load_from(Self, String, mode? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPersistFile::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IPersistFile::raw_ptr(Self) -> UInt64
+pub fn IPersistFile::release(Self) -> UInt32
+pub fn IPersistFile::save(Self, UInt64, Int32) -> Int32
+pub fn IPersistFile::save_completed(Self, UInt64) -> Int32
+pub fn IPersistFile::save_to(Self, String, remember? : Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+// Type aliases
+
+// Traits

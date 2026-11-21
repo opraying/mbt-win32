@@ -1,0 +1,13 @@
+[unit]
+framework = "Fwpmtypes"
+rdl = "metadata/win32/fwpmtypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fwpmtypes.generated"
+
+[allowlist]
+# fwpmtypes.rdl is WFP management types only (0 extern fns).
+# Fwpmu/Fwpvi own the real WFP management APIs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

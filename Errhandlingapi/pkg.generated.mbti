@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Errhandlingapi"
+
+// Values
+pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int32 = 8
+
+pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int32 = 0
+
+pub const SIZEOF_EXCEPTION_POINTERS : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Errhandlingapi"
+
+pub fn last_error() -> UInt32
+
+pub fn set_error(UInt32) -> Unit
+
+pub fn try_add_vectored_continue_handler(UInt32, UInt64) -> UInt64
+
+pub fn try_add_vectored_exception_handler(UInt32, UInt64) -> UInt64
+
+pub fn try_fatal_app_exit_a(UInt32, UInt64) -> Unit
+
+pub fn try_fatal_app_exit_w(UInt32, UInt64) -> Unit
+
+pub fn try_raise_exception(UInt32, UInt32, UInt32, UInt64) -> Unit
+
+pub fn try_remove_vectored_continue_handler(UInt64) -> UInt32
+
+pub fn try_remove_vectored_exception_handler(UInt64) -> UInt32
+
+pub fn try_set_unhandled_exception_filter(UInt64) -> UInt64
+
+pub fn try_unhandled_exception_filter(Bytes) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

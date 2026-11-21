@@ -1,0 +1,23 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Datetimeapi"
+rdl = "metadata/win32/datetimeapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "datetimeapi.generated"
+
+[allowlist]
+GetDateFormatA = true
+GetDateFormatW = true
+GetDateFormatEx = true
+GetTimeFormatA = true
+GetTimeFormatW = true
+GetTimeFormatEx = true
+GetDurationFormatEx = true
+# Note: optional *SYSTEMTIME args emit as #borrow Bytes (NULL awkward).
+
+[struct_sizes]
+SYSTEMTIME = 16
+
+[link]
+msvc_libs = "kernel32.lib"

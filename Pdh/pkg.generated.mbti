@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Pdh"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int32 = 8
+
+pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int32 = 0
+
+pub const PDH_CSTATUS_NEW_DATA : UInt32 = 1
+
+pub const PDH_CSTATUS_VALID_DATA : UInt32 = 0
+
+pub const PDH_FMT_DOUBLE : UInt32 = 512
+
+pub const PDH_FMT_LARGE : UInt32 = 1024
+
+pub const PDH_FMT_LONG : UInt32 = 256
+
+pub const PDH_INVALID_DATA : UInt32 = 3221228486
+
+pub const SIZEOF_PDH_FMT_COUNTERVALUE : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Pdh"
+
+pub fn add_counter_w(UInt64, Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn check_pdh_status(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_query(UInt64) -> Result[Unit, UInt32]
+
+pub fn collect_query_data(UInt64) -> Result[Unit, UInt32]
+
+pub fn connect_machine_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn get_counter_time_base(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_dll_version(UInt64) -> Result[Unit, UInt32]
+
+pub fn is_real_time_query(UInt64) -> Bool
+
+pub fn live_pdh_queries() -> Int64
+
+pub fn lookup_perf_index_by_name_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn open_query_w(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn remove_counter(UInt64) -> Result[Unit, UInt32]
+
+pub fn validate_path_w(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+pub(all) struct PdhCounter {
+  raw : UInt64
+  path : String
+}
+pub fn PdhCounter::value_double(Self) -> Double raise @Win32Runtime.Win32Failure
+
+type PdhQuery
+pub fn PdhQuery::add_english_counter(Self, String) -> PdhCounter raise @Win32Runtime.Win32Failure
+pub fn PdhQuery::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PdhQuery::collect(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PdhQuery::is_open(Self) -> Bool
+pub fn PdhQuery::open() -> Self raise @Win32Runtime.Win32Failure
+pub fn PdhQuery::raw(Self) -> UInt64
+pub fn PdhQuery::sample(Self, interval_ms? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sspi"
+rdl = "metadata/win32/sspi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sspi.generated"
+
+[allowlist]
+AcquireCredentialsHandleW = true
+FreeCredentialsHandle = true
+InitializeSecurityContextW = true
+AcceptSecurityContext = true
+DeleteSecurityContext = true
+CompleteAuthToken = true
+QueryContextAttributesW = true
+QueryCredentialsAttributesW = true
+FreeContextBuffer = true
+EncryptMessage = true
+DecryptMessage = true
+MakeSignature = true
+VerifySignature = true
+EnumerateSecurityPackagesW = true
+QuerySecurityPackageInfoW = true
+ImpersonateSecurityContext = true
+RevertSecurityContext = true
+# Skipped: A variants; Sasl*; Sspi* identity helpers; SspiCli Ex variants.
+
+[link]
+msvc_libs = "secur32.lib"

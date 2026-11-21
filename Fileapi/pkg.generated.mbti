@@ -1,0 +1,122 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Fileapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 564
+
+pub const OFF_WIN32_FIND_DATAW_cFileName : Int32 = 44
+
+pub const OFF_WIN32_FIND_DATAW_dwFileAttributes : Int32 = 0
+
+pub const OFF_WIN32_FIND_DATAW_dwReserved0 : Int32 = 36
+
+pub const OFF_WIN32_FIND_DATAW_dwReserved1 : Int32 = 40
+
+pub const OFF_WIN32_FIND_DATAW_ftCreationTime : Int32 = 4
+
+pub const OFF_WIN32_FIND_DATAW_ftLastAccessTime : Int32 = 12
+
+pub const OFF_WIN32_FIND_DATAW_ftLastWriteTime : Int32 = 20
+
+pub const OFF_WIN32_FIND_DATAW_nFileSizeHigh : Int32 = 28
+
+pub const OFF_WIN32_FIND_DATAW_nFileSizeLow : Int32 = 32
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const SIZEOF_WIN32_FIND_DATAW : Int32 = 592
+
+pub const WIN32_PACKAGE : String = "Fileapi"
+
+pub fn are_ansi() -> Bool
+
+pub fn close_find(UInt64) -> Result[Unit, UInt32]
+
+pub fn create_directory(String) -> Result[Unit, UInt32]
+
+pub fn create_file_owned(String, UInt32, UInt32, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn delete_file(String) -> Result[Unit, UInt32]
+
+pub fn disk_free(String) -> DiskSpace raise @Win32Runtime.Win32Failure
+
+pub fn file_attributes(String) -> UInt32
+
+pub fn file_exists(String) -> Bool
+
+pub fn file_type(UInt64) -> UInt32
+
+pub fn flush(UInt64) -> Result[Unit, UInt32]
+
+pub fn logical_drive_mask() -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn logical_drives() -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn new_overlapped(UInt64) -> Bytes
+
+pub fn open_overlapped(String, Bool) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn read_file_bytes(String) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn read_handle(UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn read_handle_to_end(UInt64) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn remove_directory(String) -> Result[Unit, UInt32]
+
+pub fn set_end(UInt64) -> Result[Unit, UInt32]
+
+pub fn temp_path_string() -> String
+
+pub fn try_create_directory_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_create_file_w(Bytes, UInt32, UInt32, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_delete_file_a(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_delete_file_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_file_attributes_a(Bytes) -> UInt32
+
+pub fn try_get_file_attributes_w(Bytes) -> UInt32
+
+pub fn try_remove_directory_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn write_file_bytes(String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn write_handle(UInt64, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn write_handle_overlapped(UInt64, Bytes, Bytes) -> Bool raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub(all) struct DiskSpace {
+  free_to_caller : UInt64
+  total : UInt64
+  total_free : UInt64
+}
+
+// Type aliases
+
+// Traits

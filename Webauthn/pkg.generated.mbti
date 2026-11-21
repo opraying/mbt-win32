@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Webauthn"
+
+// Values
+pub const OFF_WEBAUTHN_ASSERTION_Credential : Int32 = 32
+
+pub const OFF_WEBAUTHN_ASSERTION_Extensions : Int32 = 72
+
+pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticationResponseJSON : Int32 = 152
+
+pub const OFF_WEBAUTHN_ASSERTION_cbAuthenticatorData : Int32 = 4
+
+pub const OFF_WEBAUTHN_ASSERTION_cbClientDataJSON : Int32 = 136
+
+pub const OFF_WEBAUTHN_ASSERTION_cbCredLargeBlob : Int32 = 88
+
+pub const OFF_WEBAUTHN_ASSERTION_cbSignature : Int32 = 16
+
+pub const OFF_WEBAUTHN_ASSERTION_cbUnsignedExtensionOutputs : Int32 = 124
+
+pub const OFF_WEBAUTHN_ASSERTION_cbUserId : Int32 = 56
+
+pub const OFF_WEBAUTHN_ASSERTION_dwCredLargeBlobStatus : Int32 = 104
+
+pub const OFF_WEBAUTHN_ASSERTION_dwUsedTransport : Int32 = 120
+
+pub const OFF_WEBAUTHN_ASSERTION_dwVersion : Int32 = 0
+
+pub const OFF_WEBAUTHN_ASSERTION_pHmacSecret : Int32 = 112
+
+pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticationResponseJSON : Int32 = 160
+
+pub const OFF_WEBAUTHN_ASSERTION_pbAuthenticatorData : Int32 = 8
+
+pub const OFF_WEBAUTHN_ASSERTION_pbClientDataJSON : Int32 = 144
+
+pub const OFF_WEBAUTHN_ASSERTION_pbCredLargeBlob : Int32 = 96
+
+pub const OFF_WEBAUTHN_ASSERTION_pbSignature : Int32 = 24
+
+pub const OFF_WEBAUTHN_ASSERTION_pbUnsignedExtensionOutputs : Int32 = 128
+
+pub const OFF_WEBAUTHN_ASSERTION_pbUserId : Int32 = 64
+
+pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_cAuthenticatorDetails : Int32 = 0
+
+pub const OFF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST_ppAuthenticatorDetails : Int32 = 8
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_Extensions : Int32 = 96
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bEpAtt : Int32 = 116
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bLargeBlobSupported : Int32 = 120
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bPrfEnabled : Int32 = 128
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bResidentKey : Int32 = 124
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_bThirdPartyPayment : Int32 = 152
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestation : Int32 = 32
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAttestationObject : Int32 = 64
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbAuthenticatorData : Int32 = 16
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbClientDataJSON : Int32 = 160
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbCredentialId : Int32 = 80
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbRegistrationResponseJSON : Int32 = 176
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_cbUnsignedExtensionOutputs : Int32 = 132
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwAttestationDecodeType : Int32 = 48
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwTransports : Int32 = 156
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwUsedTransport : Int32 = 112
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_dwVersion : Int32 = 0
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pHmacSecret : Int32 = 144
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestation : Int32 = 40
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAttestationObject : Int32 = 72
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbAuthenticatorData : Int32 = 24
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbClientDataJSON : Int32 = 168
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbCredentialId : Int32 = 88
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbRegistrationResponseJSON : Int32 = 184
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pbUnsignedExtensionOutputs : Int32 = 136
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pvAttestationDecode : Int32 = 56
+
+pub const OFF_WEBAUTHN_CREDENTIAL_ATTESTATION_pwszFormatType : Int32 = 8
+
+pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_cCredentialDetails : Int32 = 0
+
+pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_ppCredentialDetails : Int32 = 8
+
+pub const SIZEOF_WEBAUTHN_ASSERTION : Int32 = 168
+
+pub const SIZEOF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST : Int32 = 16
+
+pub const SIZEOF_WEBAUTHN_CREDENTIAL_ATTESTATION : Int32 = 192
+
+pub const SIZEOF_WEBAUTHN_CREDENTIAL_DETAILS_LIST : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Webauthn"
+
+pub fn cancel_current_operation(Bytes) -> Result[Unit, Int32]
+
+pub fn delete_platform_credential(UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn get_cancellation_id(Bytes) -> Result[Unit, Int32]
+
+pub fn get_w3c_exception_dom_error(Int32) -> Int32
+
+pub fn is_user_verifying_platform_authenticator_available(Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

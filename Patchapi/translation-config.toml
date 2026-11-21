@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Patchapi"
+rdl = "metadata/win32/patchapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "patchapi.generated"
+
+[allowlist]
+# mspatcha apply/test + mspatchc create/extract/signature (no *Ex callback / ByBuffers).
+ApplyPatchToFileW = true
+ApplyPatchToFileA = true
+ApplyPatchToFileByHandles = true
+TestApplyPatchToFileW = true
+TestApplyPatchToFileA = true
+TestApplyPatchToFileByHandles = true
+CreatePatchFileW = true
+CreatePatchFileA = true
+CreatePatchFileByHandles = true
+ExtractPatchHeaderToFileW = true
+ExtractPatchHeaderToFileA = true
+ExtractPatchHeaderToFileByHandles = true
+GetFilePatchSignatureW = true
+GetFilePatchSignatureA = true
+
+[link]
+msvc_libs = "mspatcha.lib;mspatchc.lib"

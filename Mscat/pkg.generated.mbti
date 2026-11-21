@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mscat"
+
+// Values
+pub const OFF_CATALOG_INFO_cbStruct : Int32 = 0
+
+pub const OFF_CATALOG_INFO_wszCatalogFile : Int32 = 4
+
+pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int32 = 8
+
+pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int32 = 0
+
+pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int32 = 4
+
+pub const SIZEOF_CATALOG_INFO : Int32 = 524
+
+pub const SIZEOF_CERT_STRONG_SIGN_PARA : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Mscat"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

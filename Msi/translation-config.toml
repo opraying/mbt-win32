@@ -1,0 +1,31 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Msi"
+rdl = "metadata/win32/msi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "msi.generated"
+
+[allowlist]
+# Core product/package query + handle lifecycle (W variants).
+MsiCloseHandle = true
+MsiCloseAllHandles = true
+MsiVerifyPackageW = true
+MsiInstallProductW = true
+MsiConfigureProductW = true
+MsiConfigureProductExW = true
+MsiReinstallProductW = true
+MsiGetProductInfoW = true
+MsiGetComponentPathW = true
+MsiLocateComponentW = true
+MsiQueryProductStateW = true
+MsiEnumProductsW = true
+MsiEnumFeaturesW = true
+MsiEnumComponentsW = true
+MsiGetFileVersionW = true
+MsiGetFileHashW = true
+MsiEnableLogW = true
+MsiSetInternalUI = true
+
+[link]
+msvc_libs = "msi.lib"

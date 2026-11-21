@@ -1,0 +1,5 @@
+{
+  "package": "win32/Shlwapi",
+  "dlls": ["shlwapi.dll"],
+  "msvc_libs": ["shlwapi.lib"]
+}

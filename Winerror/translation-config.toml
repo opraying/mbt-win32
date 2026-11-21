@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winerror"
+rdl = "metadata/win32/winerror.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winerror.generated"
+
+[allowlist]
+# winerror.rdl is ~7450 constants and 0 extern fns. Win32Tools currently emits
+# methods only (no Constant/Field projection from winmd/RDL), so nothing here
+# is generator-bindable. Curated ERROR_* / HRESULT values live in
+# Winerror/constants.mbt (hand-written, Foundation-style) until const emit exists.
+#
+# Sentinel keeps allowlist non-empty so IR cache is not shared with other
+# empty-allowlist packages (keyed by winmd+allowlist hash).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

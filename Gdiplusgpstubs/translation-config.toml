@@ -1,0 +1,12 @@
+[unit]
+framework = "Gdiplusgpstubs"
+rdl = "metadata/win32/gdiplusgpstubs.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusgpstubs.generated"
+
+[allowlist]
+# gdiplusgpstubs.rdl is Gp* opaque stubs only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

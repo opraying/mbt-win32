@@ -1,0 +1,101 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Winldap"
+
+// Values
+pub const OFF_LDAPMessage_Connection : Int32 = 40
+
+pub const OFF_LDAPMessage_ConnectionReferenced : Int32 = 64
+
+pub const OFF_LDAPMessage_Request : Int32 = 48
+
+pub const OFF_LDAPMessage_lm_ber : Int32 = 8
+
+pub const OFF_LDAPMessage_lm_chain : Int32 = 16
+
+pub const OFF_LDAPMessage_lm_chased : Int32 = 62
+
+pub const OFF_LDAPMessage_lm_eom : Int32 = 63
+
+pub const OFF_LDAPMessage_lm_msgid : Int32 = 0
+
+pub const OFF_LDAPMessage_lm_msgtype : Int32 = 4
+
+pub const OFF_LDAPMessage_lm_next : Int32 = 24
+
+pub const OFF_LDAPMessage_lm_referral : Int32 = 60
+
+pub const OFF_LDAPMessage_lm_returncode : Int32 = 56
+
+pub const OFF_LDAPMessage_lm_time : Int32 = 32
+
+pub const OFF_LDAP_Reserved3 : Int32 = 140
+
+pub const OFF_LDAP_ld_anonymousmaxvalrange : Int32 = 184
+
+pub const OFF_LDAP_ld_cldaptimeout : Int32 = 172
+
+pub const OFF_LDAP_ld_cldaptries : Int32 = 168
+
+pub const OFF_LDAP_ld_deref : Int32 = 104
+
+pub const OFF_LDAP_ld_errno : Int32 = 116
+
+pub const OFF_LDAP_ld_error : Int32 = 128
+
+pub const OFF_LDAP_ld_host : Int32 = 88
+
+pub const OFF_LDAP_ld_lberoptions : Int32 = 100
+
+pub const OFF_LDAP_ld_matched : Int32 = 120
+
+pub const OFF_LDAP_ld_msgid : Int32 = 136
+
+pub const OFF_LDAP_ld_options : Int32 = 180
+
+pub const OFF_LDAP_ld_refhoplimit : Int32 = 176
+
+pub const OFF_LDAP_ld_sb : Int32 = 0
+
+pub const OFF_LDAP_ld_sizelimit : Int32 = 112
+
+pub const OFF_LDAP_ld_timelimit : Int32 = 108
+
+pub const OFF_LDAP_ld_version : Int32 = 96
+
+pub const SIZEOF_LDAP : Int32 = 192
+
+pub const SIZEOF_LDAPMessage : Int32 = 72
+
+pub const WIN32_PACKAGE : String = "Winldap"
+
+pub fn abandon(Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn cleanup(UInt64) -> Result[Unit, UInt32]
+
+pub fn count_entries(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn count_references(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn err2string_w(UInt32) -> UInt64
+
+pub fn get_last_error() -> Result[Unit, UInt32]
+
+pub fn map_error_to_win32(UInt32) -> Result[Unit, UInt32]
+
+pub fn memfree(UInt64) -> Unit
+
+pub fn msgfree(Bytes) -> Result[Unit, UInt32]
+
+pub fn set_dbg_flags(UInt32) -> Result[Unit, UInt32]
+
+pub fn unbind(Bytes) -> Result[Unit, UInt32]
+
+pub fn unbind_s(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

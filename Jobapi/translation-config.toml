@@ -1,0 +1,13 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Jobapi"
+rdl = "metadata/win32/jobapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "jobapi.generated"
+
+[allowlist]
+IsProcessInJob = true
+
+[link]
+msvc_libs = "kernel32.lib"

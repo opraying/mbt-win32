@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wlanapi"
+rdl = "metadata/win32/wlanapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wlanapi.generated"
+
+[allowlist]
+# Skipped: WlanScan/Connect/Enum* (SSID/profile blobs), notification callbacks, hosted-network property structs.
+WlanOpenHandle = true
+WlanCloseHandle = true
+WlanFreeMemory = true
+WlanAllocateMemory = true
+WlanDisconnect = true
+WlanDeleteProfile = true
+WlanReasonCodeToString = true
+WFDOpenHandle = true
+WFDCloseHandle = true
+WFDCancelOpenSession = true
+WFDCloseSession = true
+WlanHostedNetworkForceStop = true
+
+[link]
+msvc_libs = "wlanapi.lib"

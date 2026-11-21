@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winsafer"
+rdl = "metadata/win32/winsafer.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winsafer.generated"
+
+[allowlist]
+# Software Restriction / SAFER level helpers via advapi32.
+SaferCloseLevel = true
+SaferCreateLevel = true
+SaferComputeTokenFromLevel = true
+SaferIdentifyLevel = true
+SaferRecordEventLogEntry = true
+SaferiIsExecutableFileType = true
+# Skipped: SaferGet/Set*Information (buffer/info-class heavy).
+
+[link]
+msvc_libs = "advapi32.lib"

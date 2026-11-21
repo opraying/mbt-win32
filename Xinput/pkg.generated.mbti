@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Xinput"
+
+// Values
+pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryLevel : Int32 = 1
+
+pub const OFF_XINPUT_BATTERY_INFORMATION_BatteryType : Int32 = 0
+
+pub const OFF_XINPUT_CAPABILITIES_Flags : Int32 = 2
+
+pub const OFF_XINPUT_CAPABILITIES_Gamepad : Int32 = 4
+
+pub const OFF_XINPUT_CAPABILITIES_SubType : Int32 = 1
+
+pub const OFF_XINPUT_CAPABILITIES_Type : Int32 = 0
+
+pub const OFF_XINPUT_CAPABILITIES_Vibration : Int32 = 16
+
+pub const OFF_XINPUT_KEYSTROKE_Flags : Int32 = 4
+
+pub const OFF_XINPUT_KEYSTROKE_HidCode : Int32 = 7
+
+pub const OFF_XINPUT_KEYSTROKE_Unicode : Int32 = 2
+
+pub const OFF_XINPUT_KEYSTROKE_UserIndex : Int32 = 6
+
+pub const OFF_XINPUT_KEYSTROKE_VirtualKey : Int32 = 0
+
+pub const OFF_XINPUT_STATE_Gamepad : Int32 = 4
+
+pub const OFF_XINPUT_STATE_dwPacketNumber : Int32 = 0
+
+pub const OFF_XINPUT_VIBRATION_wLeftMotorSpeed : Int32 = 0
+
+pub const OFF_XINPUT_VIBRATION_wRightMotorSpeed : Int32 = 2
+
+pub const SIZEOF_XINPUT_BATTERY_INFORMATION : Int32 = 2
+
+pub const SIZEOF_XINPUT_CAPABILITIES : Int32 = 20
+
+pub const SIZEOF_XINPUT_KEYSTROKE : Int32 = 8
+
+pub const SIZEOF_XINPUT_STATE : Int32 = 16
+
+pub const SIZEOF_XINPUT_VIBRATION : Int32 = 4
+
+pub const WIN32_PACKAGE : String = "Xinput"
+
+pub fn enable(Int32) -> Unit
+
+pub fn get_audio_device_ids(UInt32, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_battery_information(UInt32, Byte, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_capabilities(UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_keystroke(UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_state(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_state(UInt32, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

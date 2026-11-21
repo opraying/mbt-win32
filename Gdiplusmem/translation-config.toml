@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Gdiplusmem"
+rdl = "metadata/win32/gdiplusmem.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusmem.generated"
+
+[allowlist]
+# GDI+ heap helpers (gdiplus.dll).
+GdipAlloc = true
+GdipFree = true
+
+[link]
+msvc_libs = "gdiplus.lib"

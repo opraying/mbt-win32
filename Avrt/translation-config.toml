@@ -1,0 +1,24 @@
+[unit]
+framework = "Avrt"
+rdl = "metadata/win32/avrt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "avrt.generated"
+
+[allowlist]
+AvQuerySystemResponsiveness = true
+AvRevertMmThreadCharacteristics = true
+AvSetMmThreadCharacteristicsA = true
+AvSetMmThreadCharacteristicsW = true
+AvSetMmThreadPriority = true
+AvRtDeleteThreadOrderingGroup = true
+AvRtLeaveThreadOrderingGroup = true
+AvRtWaitOnThreadOrderingGroup = true
+AvRtCreateThreadOrderingGroup = true
+AvRtCreateThreadOrderingGroupExA = true
+AvRtCreateThreadOrderingGroupExW = true
+AvRtJoinThreadOrderingGroup = true
+AvSetMmMaxThreadCharacteristicsA = true
+AvSetMmMaxThreadCharacteristicsW = true
+
+[link]
+msvc_libs = "avrt.lib"

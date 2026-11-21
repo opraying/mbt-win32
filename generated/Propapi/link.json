@@ -1,0 +1,5 @@
+{
+  "package": "win32/Propapi",
+  "dlls": ["ole32.dll"],
+  "msvc_libs": ["ole32.lib"]
+}

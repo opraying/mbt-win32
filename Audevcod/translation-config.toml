@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Audevcod"
+rdl = "metadata/win32/audevcod.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "audevcod.generated"
+
+[allowlist]
+# audevcod.rdl is EC_SNDDEV_* / SNDDEV_ERR audio device event codes (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

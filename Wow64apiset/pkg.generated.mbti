@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Wow64apiset"
+
+// Values
+pub const OFF_WOW64_CONTEXT_ContextFlags : Int32 = 0
+
+pub const OFF_WOW64_CONTEXT_Dr0 : Int32 = 4
+
+pub const OFF_WOW64_CONTEXT_Dr1 : Int32 = 8
+
+pub const OFF_WOW64_CONTEXT_Dr2 : Int32 = 12
+
+pub const OFF_WOW64_CONTEXT_Dr3 : Int32 = 16
+
+pub const OFF_WOW64_CONTEXT_Dr6 : Int32 = 20
+
+pub const OFF_WOW64_CONTEXT_Dr7 : Int32 = 24
+
+pub const OFF_WOW64_CONTEXT_EFlags : Int32 = 192
+
+pub const OFF_WOW64_CONTEXT_Eax : Int32 = 176
+
+pub const OFF_WOW64_CONTEXT_Ebp : Int32 = 180
+
+pub const OFF_WOW64_CONTEXT_Ebx : Int32 = 164
+
+pub const OFF_WOW64_CONTEXT_Ecx : Int32 = 172
+
+pub const OFF_WOW64_CONTEXT_Edi : Int32 = 156
+
+pub const OFF_WOW64_CONTEXT_Edx : Int32 = 168
+
+pub const OFF_WOW64_CONTEXT_Eip : Int32 = 184
+
+pub const OFF_WOW64_CONTEXT_Esi : Int32 = 160
+
+pub const OFF_WOW64_CONTEXT_Esp : Int32 = 196
+
+pub const OFF_WOW64_CONTEXT_ExtendedRegisters : Int32 = 204
+
+pub const OFF_WOW64_CONTEXT_FloatSave : Int32 = 28
+
+pub const OFF_WOW64_CONTEXT_SegCs : Int32 = 188
+
+pub const OFF_WOW64_CONTEXT_SegDs : Int32 = 152
+
+pub const OFF_WOW64_CONTEXT_SegEs : Int32 = 148
+
+pub const OFF_WOW64_CONTEXT_SegFs : Int32 = 144
+
+pub const OFF_WOW64_CONTEXT_SegGs : Int32 = 140
+
+pub const OFF_WOW64_CONTEXT_SegSs : Int32 = 200
+
+pub const SIZEOF_WOW64_CONTEXT : Int32 = 716
+
+pub const WIN32_PACKAGE : String = "Wow64apiset"
+
+pub fn disable_fs_redirection(Bytes) -> Result[Unit, UInt32]
+
+pub fn enable_fs_redirection(Bool) -> Result[Unit, UInt32]
+
+pub fn guest_machine_supported(UInt16, Bytes) -> Result[Unit, Int32]
+
+pub fn process_is_wow64(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn process_is_wow64_2(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn revert_fs_redirection(UInt64) -> Result[Unit, UInt32]
+
+pub fn set_thread_default_guest_machine(UInt16) -> UInt16
+
+pub fn suspend_thread(UInt64) -> UInt32
+
+pub fn system_wow64_directory2_a(UInt64, UInt32, UInt16) -> Result[UInt32, UInt32]
+
+pub fn system_wow64_directory2_w(UInt64, UInt32, UInt16) -> Result[UInt32, UInt32]
+
+pub fn system_wow64_directory_a(UInt64, UInt32) -> Result[UInt32, UInt32]
+
+pub fn system_wow64_directory_w(UInt64, UInt32) -> Result[UInt32, UInt32]
+
+pub fn try_wow64_get_thread_context(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_wow64_set_thread_context(UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

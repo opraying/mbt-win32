@@ -1,0 +1,5 @@
+# On Windows+MSVC, moon already links kernel32.lib by default.
+# Do NOT pass gcc-style "-lkernel32" (MSVC link warns LNK4044 and ignores it).
+# Keep this package as a plain executable; add DLL libs via prebuild when needed.
+pkgtype(kind: "executable")
+supported_targets = "native"

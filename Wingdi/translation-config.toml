@@ -1,0 +1,54 @@
+[unit]
+framework = "Wingdi"
+rdl = "metadata/win32/wingdi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wingdi.generated"
+
+[allowlist]
+CreateCompatibleDC = true
+DeleteDC = true
+DeleteObject = true
+SelectObject = true
+BitBlt = true
+GetDeviceCaps = true
+GetStockObject = true
+CreateSolidBrush = true
+CreatePen = true
+SetBkMode = true
+SetTextColor = true
+GetPixel = true
+CreateCompatibleBitmap = true
+CreateDCW = true
+CreateFontW = true
+TextOutW = true
+GetTextExtentPoint32W = true
+Rectangle = true
+Ellipse = true
+MoveToEx = true
+LineTo = true
+SetBkColor = true
+StretchBlt = true
+SetPixel = true
+SaveDC = true
+RestoreDC = true
+PatBlt = true
+CreateDIBSection = true
+CreateFontIndirectW = true
+GdiFlush = true
+GetObjectW = true
+
+[enums]
+DIB_USAGE = true
+PEN_STYLE = true
+BACKGROUND_MODE = true
+ROP_CODE = true
+FONT_CHARSET = true
+FONT_QUALITY = true
+FONT_OUTPUT_PRECISION = true
+FONT_CLIP_PRECISION = true
+FONT_PITCH_AND_FAMILY = true
+GET_STOCK_OBJECT_FLAGS = true
+BI_COMPRESSION = true
+
+[link]
+msvc_libs = "gdi32.lib"

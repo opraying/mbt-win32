@@ -1,0 +1,5 @@
+{
+  "package": "win32/D3d11",
+  "dlls": ["d3d11.dll"],
+  "msvc_libs": ["d3d11.lib"]
+}

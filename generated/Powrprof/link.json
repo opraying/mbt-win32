@@ -1,0 +1,5 @@
+{
+  "package": "win32/Powrprof",
+  "dlls": ["powrprof.dll"],
+  "msvc_libs": ["powrprof.lib"]
+}

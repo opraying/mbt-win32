@@ -1,0 +1,23 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ntsecapi"
+rdl = "metadata/win32/ntsecapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ntsecapi.generated"
+
+[allowlist]
+# Skip LSA_HANDLE APIs (LsaClose/OpenPolicy/…) until emit maps LSA_HANDLE→usize.
+# Skip RtlGenRandom/SystemFunction036: winmd MethodDef name ≠ DLL export (needs ImplMap import name).
+AuditFree = true
+LsaFreeMemory = true
+LsaFreeReturnBuffer = true
+LsaNtStatusToWinError = true
+LsaConnectUntrusted = true
+LsaDeregisterLogonProcess = true
+LsaEnumerateLogonSessions = true
+AuditSetGlobalSaclW = true
+AuditSetGlobalSaclA = true
+
+[link]
+msvc_libs = "advapi32.lib;secur32.lib"

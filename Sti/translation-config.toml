@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sti"
+rdl = "metadata/win32/sti.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sti.generated"
+
+[allowlist]
+# sti.rdl: Still Image Object API entry points (STI.dll). COM IStillImage* left unbound.
+StiCreateInstance = true
+StiCreateInstanceW = true
+
+[link]
+msvc_libs = "sti.lib"

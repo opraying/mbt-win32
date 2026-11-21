@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cfapi"
+rdl = "metadata/win32/cfapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cfapi.generated"
+
+[allowlist]
+# Skipped: CF_CALLBACK / CfExecute callback path, progress reporters, correlation vectors.
+CfRegisterSyncRoot = true
+CfUnregisterSyncRoot = true
+CfConnectSyncRoot = true
+CfDisconnectSyncRoot = true
+CfOpenFileWithOplock = true
+CfCloseHandle = true
+CfGetPlatformInfo = true
+CfHydratePlaceholder = true
+CfDehydratePlaceholder = true
+CfConvertToPlaceholder = true
+CfRevertPlaceholder = true
+CfSetPinState = true
+CfGetPlaceholderInfo = true
+CfGetWin32HandleFromProtectedHandle = true
+CfReferenceProtectedHandle = true
+CfReleaseProtectedHandle = true
+
+[link]
+msvc_libs = "cldapi.lib"

@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Corecrt_wstdio"
+rdl = "metadata/win32/corecrt_wstdio.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "corecrt_wstdio.generated"
+
+[allowlist]
+# corecrt_wstdio.rdl is CRT FILE opaque typedef only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

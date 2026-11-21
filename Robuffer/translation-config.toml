@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Robuffer"
+rdl = "metadata/win32/robuffer.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "robuffer.generated"
+
+[allowlist]
+# robuffer.rdl is IBufferByteAccess COM + RoGetBufferMarshaler; COM/WinRT projection not yet emitted — stub with no methods.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

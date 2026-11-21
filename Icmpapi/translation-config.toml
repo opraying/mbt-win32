@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Icmpapi"
+rdl = "metadata/win32/icmpapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "icmpapi.generated"
+
+[allowlist]
+IcmpCreateFile = true
+Icmp6CreateFile = true
+IcmpCloseHandle = true
+IcmpParseReplies = true
+Icmp6ParseReplies = true
+IcmpSendEcho = true
+IcmpSendEcho2 = true
+IcmpSendEcho2Ex = true
+Icmp6SendEcho2 = true
+# SOCKADDR / IP_OPTION_INFORMATION / FARPROC emit as Bytes / UInt64.
+
+[link]
+msvc_libs = "iphlpapi.lib"

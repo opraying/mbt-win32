@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Usp10"
+
+// Values
+pub const OFF_SCRIPT_ANALYSIS__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_s : Int32 = 2
+
+pub const OFF_SCRIPT_CONTROL__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield1 : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield2 : Int32 = 4
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE_dwReserved : Int32 = 8
+
+pub const OFF_SCRIPT_FONTPROPERTIES_cBytes : Int32 = 0
+
+pub const OFF_SCRIPT_FONTPROPERTIES_iKashidaWidth : Int32 = 12
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgBlank : Int32 = 4
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgDefault : Int32 = 6
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgInvalid : Int32 = 8
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgKashida : Int32 = 10
+
+pub const OFF_SCRIPT_LOGATTR__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES__bitfield1 : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES__bitfield2 : Int32 = 4
+
+pub const OFF_SCRIPT_STATE__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR__bitfield : Int32 = 0
+
+pub const SIZEOF_SCRIPT_ANALYSIS : Int32 = 4
+
+pub const SIZEOF_SCRIPT_CONTROL : Int32 = 4
+
+pub const SIZEOF_SCRIPT_DIGITSUBSTITUTE : Int32 = 12
+
+pub const SIZEOF_SCRIPT_FONTPROPERTIES : Int32 = 16
+
+pub const SIZEOF_SCRIPT_LOGATTR : Int32 = 1
+
+pub const SIZEOF_SCRIPT_PROPERTIES : Int32 = 8
+
+pub const SIZEOF_SCRIPT_STATE : Int32 = 2
+
+pub const SIZEOF_SCRIPT_VISATTR : Int32 = 2
+
+pub const WIN32_PACKAGE : String = "Usp10"
+
+pub fn apply_digit_substitution(Bytes, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn break_chars(UInt64, Int32, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn cache_get_height(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn free_cache(Bytes) -> Result[Unit, Int32]
+
+pub fn get_font_properties(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn get_properties(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn is_complex(UInt64, Int32, UInt32) -> Result[Unit, Int32]
+
+pub fn justify(Bytes, Bytes, Int32, Int32, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn layout(Int32, UInt64, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn record_digit_substitution(UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn string_free(Bytes) -> Result[Unit, Int32]
+
+pub fn string_validate(UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,5 @@
+{
+  "package": "win32/Tlhelp32",
+  "dlls": ["kernel32.dll"],
+  "msvc_libs": ["kernel32.lib"]
+}

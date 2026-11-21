@@ -1,0 +1,38 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Threadpoolapiset"
+rdl = "metadata/win32/threadpoolapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "threadpoolapiset.generated"
+
+[allowlist]
+CreateThreadpool = true
+CloseThreadpool = true
+SetThreadpoolThreadMaximum = true
+SetThreadpoolThreadMinimum = true
+CreateThreadpoolCleanupGroup = true
+CloseThreadpoolCleanupGroup = true
+CloseThreadpoolCleanupGroupMembers = true
+CloseThreadpoolWork = true
+SubmitThreadpoolWork = true
+WaitForThreadpoolWorkCallbacks = true
+CloseThreadpoolTimer = true
+CloseThreadpoolWait = true
+CloseThreadpoolIo = true
+CancelThreadpoolIo = true
+StartThreadpoolIo = true
+IsThreadpoolTimerSet = true
+WaitForThreadpoolTimerCallbacks = true
+WaitForThreadpoolWaitCallbacks = true
+WaitForThreadpoolIoCallbacks = true
+CreateThreadpoolWork = true
+CreateThreadpoolTimer = true
+SetThreadpoolTimer = true
+SetThreadpoolTimerEx = true
+CreateThreadpoolWait = true
+SetThreadpoolWait = true
+TrySubmitThreadpoolCallback = true
+
+[link]
+msvc_libs = "kernel32.lib"

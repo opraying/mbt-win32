@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Qos2"
+rdl = "metadata/win32/qos2.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "qos2.generated"
+
+[allowlist]
+# qWAVE QoS2 flow APIs (all 11 exports).
+QOSCreateHandle = true
+QOSCloseHandle = true
+QOSAddSocketToFlow = true
+QOSRemoveSocketFromFlow = true
+QOSSetFlow = true
+QOSQueryFlow = true
+QOSNotifyFlow = true
+QOSCancel = true
+QOSEnumerateFlows = true
+QOSStartTrackingClient = true
+QOSStopTrackingClient = true
+
+[link]
+msvc_libs = "qwave.lib"

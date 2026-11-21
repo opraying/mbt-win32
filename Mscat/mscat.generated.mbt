@@ -1,0 +1,1 @@
+../generated/Mscat/mscat.generated.mbt

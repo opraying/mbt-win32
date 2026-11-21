@@ -1,0 +1,5 @@
+{
+  "package": "win32/Winstring",
+  "dlls": ["api-ms-win-core-winrt-string-l1-1-0.dll"],
+  "msvc_libs": ["windowsapp.lib"]
+}

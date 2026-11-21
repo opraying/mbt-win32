@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Udpmib"
+rdl = "metadata/win32/udpmib.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "udpmib.generated"
+
+[allowlist]
+# udpmib.rdl is MIB_UDP* table/row types (0 extern fns). Runtime APIs live in iphlpapi.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

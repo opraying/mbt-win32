@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Nldef"
+rdl = "metadata/win32/nldef.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "nldef.generated"
+
+[allowlist]
+# nldef.rdl is network-layer typedefs + a handful of consts (0 extern fns).
+# All numeric consts curated in Nldef/constants.mbt.
+# Enum shells (NL_*) await enum emit.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

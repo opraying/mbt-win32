@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winldap"
+rdl = "metadata/win32/winldap.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winldap.generated"
+
+[allowlist]
+LdapGetLastError = true
+LdapMapErrorToWin32 = true
+ldap_unbind = true
+ldap_unbind_s = true
+ldap_msgfree = true
+ldap_memfree = true
+ldap_abandon = true
+ldap_cleanup = true
+ldap_count_entries = true
+ldap_count_references = true
+ldap_set_dbg_flags = true
+ldap_err2stringW = true
+# Skipped: ldap_search*/bind*/init* (LDAP*/controls); A variants where W exists.
+
+[link]
+msvc_libs = "wldap32.lib"

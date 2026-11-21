@@ -1,0 +1,20 @@
+// Shared Win32 ABI helpers (objc2 Objc2Runtime analogue).
+
+import {
+  "moonbitlang/core/debug",
+  "win32/Errhandlingapi",
+  "win32/Foundation",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "ptr.c", "runtime.c" ],
+  link: {
+    "native": {
+      "exports": [
+        "win32_mbt_wndproc_dispatch",
+      ],
+    },
+  },
+)

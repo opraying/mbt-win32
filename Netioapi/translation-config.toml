@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Netioapi"
+rdl = "metadata/win32/netioapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "netioapi.generated"
+
+[allowlist]
+if_nametoindex = true
+if_indextoname = true
+ConvertInterfaceIndexToLuid = true
+ConvertInterfaceLuidToIndex = true
+ConvertIpv4MaskToLength = true
+ConvertLengthToIpv4Mask = true
+ConvertInterfaceNameToLuidW = true
+ConvertInterfaceLuidToNameW = true
+ConvertInterfaceAliasToLuid = true
+ConvertInterfaceLuidToAlias = true
+FreeMibTable = true
+CancelMibChangeNotify2 = true
+GetNetworkConnectivityHint = true
+GetDefaultCompartmentId = true
+GetCurrentThreadCompartmentId = true
+SetCurrentThreadCompartmentId = true
+GetIfEntry2 = true
+GetIfTable2 = true
+# Skipped: Notify* callbacks, Create/Delete* row mutators, DNS settings.
+
+[struct_sizes]
+NET_LUID = 8
+GUID = 16
+MIB_IF_ROW2 = 1352
+NL_NETWORK_CONNECTIVITY_HINT = 8
+
+[link]
+msvc_libs = "iphlpapi.lib"

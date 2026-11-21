@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Joystickapi"
+rdl = "metadata/win32/joystickapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "joystickapi.generated"
+
+[allowlist]
+# Prefer W + charset-neutral; keep A siblings for parity with playsound.
+joyGetNumDevs = true
+joyGetDevCapsW = true
+joyGetDevCapsA = true
+joyGetPos = true
+joyGetPosEx = true
+joyGetThreshold = true
+joySetThreshold = true
+joySetCapture = true
+joyReleaseCapture = true
+
+[link]
+msvc_libs = "winmm.lib"

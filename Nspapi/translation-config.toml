@@ -1,0 +1,16 @@
+[unit]
+framework = "Nspapi"
+rdl = "metadata/win32/nspapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "nspapi.generated"
+
+[allowlist]
+# No windows-rs RDL; legacy NSP helpers from winmd. Prefer W; skip A.
+# Skipped: EnumProtocols/SetService (not distinct MethodDefs; WSA* covers modern path).
+GetAddressByNameW = true
+GetNameByTypeW = true
+GetTypeByNameW = true
+GetServiceW = true
+
+[link]
+msvc_libs = "mswsock.lib"

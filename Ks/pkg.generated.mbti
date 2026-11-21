@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ks"
+
+// Values
+pub const WIN32_PACKAGE : String = "Ks"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

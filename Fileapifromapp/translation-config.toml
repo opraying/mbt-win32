@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Fileapifromapp"
+rdl = "metadata/win32/fileapifromapp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fileapifromapp.generated"
+
+[allowlist]
+CopyFileFromAppW = true
+CreateDirectoryFromAppW = true
+CreateFileFromAppW = true
+DeleteFileFromAppW = true
+GetFileAttributesExFromAppW = true
+MoveFileFromAppW = true
+RemoveDirectoryFromAppW = true
+SetFileAttributesFromAppW = true
+CreateFile2FromAppW = true
+FindFirstFileExFromAppW = true
+ReplaceFileFromAppW = true
+CreateFileMappingFromApp = true
+MapViewOfFileFromApp = true
+OpenFileMappingFromApp = true
+VirtualAllocFromApp = true
+VirtualProtectFromApp = true
+MapViewOfFile3FromApp = true
+VirtualAlloc2FromApp = true
+
+[link]
+msvc_libs = "windowsapp.lib"

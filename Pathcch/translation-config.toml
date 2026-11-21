@@ -1,0 +1,31 @@
+[unit]
+framework = "Pathcch"
+rdl = "metadata/win32/pathcch.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "pathcch.generated"
+
+[allowlist]
+PathCchIsRoot = true
+PathCchAddBackslash = true
+PathCchRemoveBackslash = true
+PathCchAppend = true
+PathCchCanonicalize = true
+PathCchCombine = true
+PathCchAddExtension = true
+PathCchRemoveExtension = true
+PathCchStripPrefix = true
+PathCchStripToRoot = true
+PathCchAppendEx = true
+PathCchCanonicalizeEx = true
+PathCchCombineEx = true
+PathCchRemoveFileSpec = true
+PathCchRenameExtension = true
+PathCchSkipRoot = true
+PathIsUNCEx = true
+PathCchFindExtension = true
+PathAllocCanonicalize = true
+PathAllocCombine = true
+# Skipped: *Ex out-end/remaining pointer variants when covered by non-Ex.
+
+[link]
+msvc_libs = "pathcch.lib"

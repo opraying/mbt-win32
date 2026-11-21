@@ -1,0 +1,200 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Tlhelp32"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_HEAPENTRY32_dwAddress : Int32 = 16
+
+pub const OFF_HEAPENTRY32_dwBlockSize : Int32 = 24
+
+pub const OFF_HEAPENTRY32_dwFlags : Int32 = 32
+
+pub const OFF_HEAPENTRY32_dwLockCount : Int32 = 36
+
+pub const OFF_HEAPENTRY32_dwResvd : Int32 = 40
+
+pub const OFF_HEAPENTRY32_dwSize : Int32 = 0
+
+pub const OFF_HEAPENTRY32_hHandle : Int32 = 8
+
+pub const OFF_HEAPENTRY32_th32HeapID : Int32 = 48
+
+pub const OFF_HEAPENTRY32_th32ProcessID : Int32 = 44
+
+pub const OFF_HEAPLIST32_dwFlags : Int32 = 24
+
+pub const OFF_HEAPLIST32_dwSize : Int32 = 0
+
+pub const OFF_HEAPLIST32_th32HeapID : Int32 = 16
+
+pub const OFF_HEAPLIST32_th32ProcessID : Int32 = 8
+
+pub const OFF_MODULEENTRY32W_GlblcntUsage : Int32 = 12
+
+pub const OFF_MODULEENTRY32W_ProccntUsage : Int32 = 16
+
+pub const OFF_MODULEENTRY32W_dwSize : Int32 = 0
+
+pub const OFF_MODULEENTRY32W_hModule : Int32 = 40
+
+pub const OFF_MODULEENTRY32W_modBaseAddr : Int32 = 24
+
+pub const OFF_MODULEENTRY32W_modBaseSize : Int32 = 32
+
+pub const OFF_MODULEENTRY32W_szExePath : Int32 = 560
+
+pub const OFF_MODULEENTRY32W_szModule : Int32 = 48
+
+pub const OFF_MODULEENTRY32W_th32ModuleID : Int32 = 4
+
+pub const OFF_MODULEENTRY32W_th32ProcessID : Int32 = 8
+
+pub const OFF_MODULEENTRY32_GlblcntUsage : Int32 = 12
+
+pub const OFF_MODULEENTRY32_ProccntUsage : Int32 = 16
+
+pub const OFF_MODULEENTRY32_dwSize : Int32 = 0
+
+pub const OFF_MODULEENTRY32_hModule : Int32 = 40
+
+pub const OFF_MODULEENTRY32_modBaseAddr : Int32 = 24
+
+pub const OFF_MODULEENTRY32_modBaseSize : Int32 = 32
+
+pub const OFF_MODULEENTRY32_szExePath : Int32 = 304
+
+pub const OFF_MODULEENTRY32_szModule : Int32 = 48
+
+pub const OFF_MODULEENTRY32_th32ModuleID : Int32 = 4
+
+pub const OFF_MODULEENTRY32_th32ProcessID : Int32 = 8
+
+pub const OFF_PROCESSENTRY32W_cntThreads : Int32 = 28
+
+pub const OFF_PROCESSENTRY32W_cntUsage : Int32 = 4
+
+pub const OFF_PROCESSENTRY32W_dwFlags : Int32 = 40
+
+pub const OFF_PROCESSENTRY32W_dwSize : Int32 = 0
+
+pub const OFF_PROCESSENTRY32W_pcPriClassBase : Int32 = 36
+
+pub const OFF_PROCESSENTRY32W_szExeFile : Int32 = 44
+
+pub const OFF_PROCESSENTRY32W_th32DefaultHeapID : Int32 = 16
+
+pub const OFF_PROCESSENTRY32W_th32ModuleID : Int32 = 24
+
+pub const OFF_PROCESSENTRY32W_th32ParentProcessID : Int32 = 32
+
+pub const OFF_PROCESSENTRY32W_th32ProcessID : Int32 = 8
+
+pub const OFF_PROCESSENTRY32_cntThreads : Int32 = 28
+
+pub const OFF_PROCESSENTRY32_cntUsage : Int32 = 4
+
+pub const OFF_PROCESSENTRY32_dwFlags : Int32 = 40
+
+pub const OFF_PROCESSENTRY32_dwSize : Int32 = 0
+
+pub const OFF_PROCESSENTRY32_pcPriClassBase : Int32 = 36
+
+pub const OFF_PROCESSENTRY32_szExeFile : Int32 = 44
+
+pub const OFF_PROCESSENTRY32_th32DefaultHeapID : Int32 = 16
+
+pub const OFF_PROCESSENTRY32_th32ModuleID : Int32 = 24
+
+pub const OFF_PROCESSENTRY32_th32ParentProcessID : Int32 = 32
+
+pub const OFF_PROCESSENTRY32_th32ProcessID : Int32 = 8
+
+pub const OFF_THREADENTRY32_cntUsage : Int32 = 4
+
+pub const OFF_THREADENTRY32_dwFlags : Int32 = 24
+
+pub const OFF_THREADENTRY32_dwSize : Int32 = 0
+
+pub const OFF_THREADENTRY32_th32OwnerProcessID : Int32 = 12
+
+pub const OFF_THREADENTRY32_th32ThreadID : Int32 = 8
+
+pub const OFF_THREADENTRY32_tpBasePri : Int32 = 16
+
+pub const OFF_THREADENTRY32_tpDeltaPri : Int32 = 20
+
+pub const SIZEOF_HEAPENTRY32 : Int32 = 56
+
+pub const SIZEOF_HEAPLIST32 : Int32 = 32
+
+pub const SIZEOF_MODULEENTRY32 : Int32 = 568
+
+pub const SIZEOF_MODULEENTRY32W : Int32 = 1080
+
+pub const SIZEOF_PROCESSENTRY32 : Int32 = 304
+
+pub const SIZEOF_PROCESSENTRY32W : Int32 = 568
+
+pub const SIZEOF_THREADENTRY32 : Int32 = 28
+
+pub const WIN32_PACKAGE : String = "Tlhelp32"
+
+pub fn create_snapshot(UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn list_modules(UInt32) -> Array[ModuleInfo] raise @Win32Runtime.Win32Failure
+
+pub fn list_processes() -> Array[ProcessInfo] raise @Win32Runtime.Win32Failure
+
+pub fn read_process_memory(UInt32, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_heap32_first(Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_heap32_list_first(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_heap32_list_next(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_heap32_next(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_module32_first(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_module32_first_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_module32_next(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_module32_next_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_process32_first(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_process32_first_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_process32_next(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_process32_next_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_thread32_first(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_thread32_next(UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+pub(all) struct ModuleInfo {
+  name : String
+  path : String
+  base : UInt64
+  size : UInt32
+}
+
+pub(all) struct ProcessInfo {
+  pid : UInt32
+  parent_pid : UInt32
+  threads : UInt32
+  exe_name : String
+}
+
+// Type aliases
+
+// Traits

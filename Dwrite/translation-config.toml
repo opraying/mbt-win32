@@ -1,0 +1,16 @@
+[unit]
+framework = "Dwrite"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dwrite.generated"
+
+[allowlist]
+DWriteCreateFactory = true
+
+[enums]
+DWRITE_FACTORY_TYPE = true
+
+[interfaces]
+names = ["IDWriteFactory", "IDWriteTextFormat", "IDWriteFontCollection"]
+
+[link]
+msvc_libs = "dwrite.lib"

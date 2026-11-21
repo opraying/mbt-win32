@@ -1,0 +1,51 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mq"
+rdl = "metadata/win32/mq.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mq.generated"
+
+[allowlist]
+# mqrt.dll MSMQ surface. Skipped: PMQRECEIVECALLBACK (fn-ptr typedef).
+MQADsPathToFormatName = true
+MQBeginTransaction = true
+MQCloseCursor = true
+MQCloseQueue = true
+MQCreateCursor = true
+MQCreateQueue = true
+MQDeleteQueue = true
+MQFreeMemory = true
+MQFreeSecurityContext = true
+MQGetMachineProperties = true
+MQGetOverlappedResult = true
+MQGetPrivateComputerInformation = true
+MQGetQueueProperties = true
+MQGetQueueSecurity = true
+MQGetSecurityContext = true
+MQGetSecurityContextEx = true
+MQHandleToFormatName = true
+MQInstanceToFormatName = true
+MQLocateBegin = true
+MQLocateEnd = true
+MQLocateNext = true
+MQMarkMessageRejected = true
+MQMgmtAction = true
+MQMgmtGetInfo = true
+MQMoveMessage = true
+MQOpenQueue = true
+MQPathNameToFormatName = true
+MQPurgeQueue = true
+MQReceiveMessage = true
+MQReceiveMessageByLookupId = true
+MQRegisterCertificate = true
+MQSendMessage = true
+MQSetQueueProperties = true
+MQSetQueueSecurity = true
+
+[link]
+msvc_libs = "mqrt.lib"
+
+[required-crates]
+# OVERLAPPED used as Bytes; inferred from winmd.
+Ioapiset = true

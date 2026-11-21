@@ -1,0 +1,5 @@
+{
+  "package": "win32/Userenv",
+  "dlls": ["userenv.dll"],
+  "msvc_libs": ["userenv.lib"]
+}

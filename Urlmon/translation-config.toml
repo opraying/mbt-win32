@@ -1,0 +1,27 @@
+[unit]
+framework = "Urlmon"
+rdl = "metadata/win32/urlmon.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "urlmon.generated"
+
+[allowlist]
+# URL / feature / download helpers. Skip COM-heavy moniker / bind / IUri-out paths.
+IsValidURL = true
+CoInternetIsFeatureEnabled = true
+CoInternetSetFeatureEnabled = true
+CoInternetCompareUrl = true
+CoInternetGetProtocolFlags = true
+CoInternetCombineUrl = true
+CoInternetParseUrl = true
+URLDownloadToFileW = true
+URLDownloadToFileA = true
+URLDownloadToCacheFileW = true
+ObtainUserAgentString = true
+UrlMkGetSessionOption = true
+UrlMkSetSessionOption = true
+FindMimeFromData = true
+IsLoggingEnabledW = true
+IsLoggingEnabledA = true
+
+[link]
+msvc_libs = "urlmon.lib"

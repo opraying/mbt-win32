@@ -1,0 +1,19 @@
+[unit]
+framework = "Ws2tcpip"
+rdl = "metadata/win32/ws2tcpip.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ws2tcpip.generated"
+
+[allowlist]
+GetAddrInfoW = true
+FreeAddrInfoW = true
+GetNameInfoW = true
+InetNtopW = true
+InetPtonW = true
+getaddrinfo = true
+freeaddrinfo = true
+inet_ntop = true
+inet_pton = true
+
+[link]
+msvc_libs = "ws2_32.lib"

@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Adshlp"
+
+// Values
+pub const OFF_ADSVALUE_Anonymous : Int32 = 8
+
+pub const OFF_ADSVALUE_dwType : Int32 = 0
+
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const SIZEOF_ADSVALUE : Int32 = 24
+
+pub const SIZEOF_VARIANT : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Adshlp"
+
+pub fn free_ads_values(Bytes, UInt32) -> Unit
+
+pub fn try_a_ds_decode_binary_data(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_a_ds_encode_binary_data(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_a_ds_get_last_error(Bytes, Bytes, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_a_ds_set_last_error(UInt32, Bytes, Bytes) -> Unit
+
+pub fn try_alloc_a_ds_mem(UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_alloc_a_ds_str(Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_free_a_ds_mem(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_free_a_ds_str(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_realloc_a_ds_mem(UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_realloc_a_ds_str(Bytes, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,26 @@
+[unit]
+framework = "Timeapi"
+rdl = "metadata/win32/timeapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "timeapi.generated"
+
+[allowlist]
+# Multimedia timer surface + common tick/QPC helpers (also in Sysinfoapi/Profileapi).
+timeBeginPeriod = true
+timeEndPeriod = true
+timeGetTime = true
+timeGetDevCaps = true
+timeGetSystemTime = true
+timeSetEvent = true
+timeKillEvent = true
+GetTickCount = true
+GetTickCount64 = true
+QueryPerformanceCounter = true
+QueryPerformanceFrequency = true
+
+[struct_sizes]
+TIMECAPS = 8
+LARGE_INTEGER = 8
+
+[link]
+msvc_libs = "winmm.lib;kernel32.lib"

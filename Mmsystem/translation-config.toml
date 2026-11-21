@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mmsystem"
+rdl = "metadata/win32/mmsystem.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mmsystem.generated"
+
+[allowlist]
+# mmsystem.rdl is a few GDI/ROP constants only (0 extern fns; multimedia APIs are in mmeapi/mmiscapi).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

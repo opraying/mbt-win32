@@ -1,0 +1,34 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Psapi"
+rdl = "metadata/win32/psapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "psapi.generated"
+
+[allowlist]
+# Use K32* MethodDef names so emit's = "Name" matches KERNEL32 exports.
+# Friendly aliases (EmptyWorkingSet → import K32EmptyWorkingSet) are not rewritten.
+# Skipped: EnumPageFiles* (callback), QueryWorkingSet* / GetWsChanges* (opaque buffers),
+# EnumDeviceDrivers / GetDeviceDriver* (driver enumeration).
+K32EmptyWorkingSet = true
+K32EnumProcesses = true
+K32EnumProcessModules = true
+K32EnumProcessModulesEx = true
+K32GetModuleBaseNameA = true
+K32GetModuleBaseNameW = true
+K32GetModuleFileNameExA = true
+K32GetModuleFileNameExW = true
+K32GetModuleInformation = true
+K32GetProcessImageFileNameA = true
+K32GetProcessImageFileNameW = true
+K32GetProcessMemoryInfo = true
+K32InitializeProcessForWsWatch = true
+K32GetPerformanceInfo = true
+
+[struct_sizes]
+MODULEINFO = 24
+PROCESS_MEMORY_COUNTERS = 72
+
+[link]
+msvc_libs = "kernel32.lib"

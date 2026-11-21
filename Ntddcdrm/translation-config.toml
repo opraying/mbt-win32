@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ntddcdrm"
+rdl = "metadata/win32/ntddcdrm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ntddcdrm.generated"
+
+[allowlist]
+# ntddcdrm.rdl is CD-ROM IOCTL/structs/constants (0 extern DLL exports).
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

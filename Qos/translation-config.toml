@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Qos"
+rdl = "metadata/win32/qos.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "qos.generated"
+
+[allowlist]
+# qos.rdl is FLOWSPEC / QOS_OBJECT_* typedefs + constants only (0 extern fns).
+# Runtime QOS APIs live in qos2 (qwave.dll). Sentinel keeps IR cache keyed.
+__no_methods__ = true
+
+[link]
+msvc_libs = "qwave.lib"

@@ -1,0 +1,27 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[library("api-ms-win-core-realtime-l1-1-2.dll")]
+        extern fn ConvertAuxiliaryCounterToPerformanceCounter(#[in] ullAuxiliaryCounterValue: ULONGLONG, #[out] lpPerformanceCounterValue: PULONGLONG, #[opt] #[out] lpConversionError: PULONGLONG) -> HRESULT;
+        #[library("api-ms-win-core-realtime-l1-1-2.dll")]
+        extern fn ConvertPerformanceCounterToAuxiliaryCounter(#[in] ullPerformanceCounterValue: ULONGLONG, #[out] lpAuxiliaryCounterValue: PULONGLONG, #[opt] #[out] lpConversionError: PULONGLONG) -> HRESULT;
+        #[library("api-ms-win-core-realtime-l1-1-2.dll")]
+        extern fn QueryAuxiliaryCounterFrequency(#[out] lpAuxiliaryCounterFrequency: PULONGLONG) -> HRESULT;
+        #[library("KERNEL32.dll")]
+        extern fn QueryIdleProcessorCycleTime(#[in] #[out] BufferLength: PULONG, #[buffer(bytes(*BufferLength))] #[opt] #[out] ProcessorIdleCycleTime: PULONG64) -> BOOL;
+        #[library("KERNEL32.dll")]
+        extern fn QueryIdleProcessorCycleTimeEx(#[in] Group: USHORT, #[in] #[out] BufferLength: PULONG, #[buffer(bytes(*BufferLength))] #[opt] #[out] ProcessorIdleCycleTime: PULONG64) -> BOOL;
+        #[library("api-ms-win-core-realtime-l1-1-1.dll")]
+        extern fn QueryInterruptTime(#[out] lpInterruptTime: PULONGLONG);
+        #[library("api-ms-win-core-realtime-l1-1-1.dll")]
+        extern fn QueryInterruptTimePrecise(#[out] lpInterruptTimePrecise: PULONGLONG);
+        #[library("KERNEL32.dll")]
+        extern fn QueryProcessCycleTime(#[in] ProcessHandle: HANDLE, #[out] CycleTime: PULONG64) -> BOOL;
+        #[library("KERNEL32.dll")]
+        extern fn QueryThreadCycleTime(#[in] ThreadHandle: HANDLE, #[out] CycleTime: PULONG64) -> BOOL;
+        #[library("KERNEL32.dll")]
+        extern fn QueryUnbiasedInterruptTime(#[out] UnbiasedTime: PULONGLONG) -> BOOL;
+        #[library("api-ms-win-core-realtime-l1-1-1.dll")]
+        extern fn QueryUnbiasedInterruptTimePrecise(#[out] lpUnbiasedInterruptTimePrecise: PULONGLONG);
+    }
+}

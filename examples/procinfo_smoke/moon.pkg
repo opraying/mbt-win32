@@ -1,0 +1,18 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Fileapi",
+  "win32/Processenv",
+  "win32/Processthreadsapi",
+  "win32/Psapi",
+  "win32/Securitybaseapi",
+  "win32/Shellapi",
+  "win32/Sysinfoapi",
+  "win32/Tlhelp32",
+  "win32/Winbase",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

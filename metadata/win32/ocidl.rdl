@@ -1,0 +1,601 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[repr(i32)]
+        enum ACTIVATEFLAGS {
+            ACTIVATE_WINDOWLESS = 1,
+        }
+        struct CADWORD {
+            cElems: ULONG,
+            pElems: *mut DWORD,
+        }
+        struct CALPOLESTR {
+            cElems: ULONG,
+            pElems: *mut LPOLESTR,
+        }
+        struct CAUUID {
+            cElems: ULONG,
+            pElems: *mut GUID,
+        }
+        struct CONNECTDATA {
+            pUnk: IUnknown,
+            dwCookie: DWORD,
+        }
+        struct CONTROLINFO {
+            cb: ULONG,
+            hAccel: HACCEL,
+            cAccel: USHORT,
+            dwFlags: DWORD,
+        }
+        #[repr(i32)]
+        enum CTRLINFO {
+            CTRLINFO_EATS_RETURN = 1,
+            CTRLINFO_EATS_ESCAPE = 2,
+        }
+        #[repr(i32)]
+        enum DVASPECT2 {
+            DVASPECT_OPAQUE = 16,
+            DVASPECT_TRANSPARENT = 32,
+        }
+        struct DVASPECTINFO {
+            cb: ULONG,
+            dwFlags: DWORD,
+        }
+        #[repr(i32)]
+        enum DVASPECTINFOFLAG {
+            DVASPECTINFOFLAG_CANOPTIMIZE = 1,
+        }
+        struct DVEXTENTINFO {
+            cb: ULONG,
+            dwExtentMode: DWORD,
+            sizelProposed: SIZEL,
+        }
+        #[repr(i32)]
+        enum DVEXTENTMODE {
+            DVEXTENT_CONTENT = 0,
+            DVEXTENT_INTEGRAL = 1,
+        }
+        #[repr(i32)]
+        enum GUIDKIND {
+            GUIDKIND_DEFAULT_SOURCE_DISP_IID = 1,
+        }
+        type HHANDLE = usize;
+        #[repr(i32)]
+        enum HITRESULT {
+            HITRESULT_OUTSIDE = 0,
+            HITRESULT_TRANSPARENT = 1,
+            HITRESULT_CLOSE = 2,
+            HITRESULT_HIT = 3,
+        }
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn HPALETTE_UserFree64(#[in] param0: *mut u32, #[in] param1: *mut HPALETTE);
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn HPALETTE_UserMarshal64(#[in] param0: *mut u32, #[in] #[incomplete] #[out] param1: *mut u8, #[in] param2: *mut HPALETTE) -> *mut u8;
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn HPALETTE_UserSize64(#[in] param0: *mut u32, param1: u32, #[in] param2: *mut HPALETTE) -> u32;
+        #[arch(X64 | Arm64)]
+        #[library("ole32.dll")]
+        extern fn HPALETTE_UserUnmarshal64(#[in] param0: *mut u32, #[buffer(0)] #[in] param1: *mut u8, #[out] param2: *mut HPALETTE) -> *mut u8;
+        #[library("ole32.dll")]
+        extern fn HRGN_UserFree(#[in] param0: *mut u32, #[in] param1: *mut HRGN);
+        #[arch(X64 | Arm64)]
+        #[library("api-ms-win-core-marshal-l1-1-0.dll")]
+        extern fn HRGN_UserFree64(#[in] param0: *mut u32, #[in] param1: *mut HRGN);
+        #[library("ole32.dll")]
+        extern fn HRGN_UserMarshal(#[in] param0: *mut u32, #[in] #[incomplete] #[out] param1: *mut u8, #[in] param2: *mut HRGN) -> *mut u8;
+        #[arch(X64 | Arm64)]
+        #[library("api-ms-win-core-marshal-l1-1-0.dll")]
+        extern fn HRGN_UserMarshal64(#[in] param0: *mut u32, #[in] #[incomplete] #[out] param1: *mut u8, #[in] param2: *mut HRGN) -> *mut u8;
+        #[library("ole32.dll")]
+        extern fn HRGN_UserSize(#[in] param0: *mut u32, param1: u32, #[in] param2: *mut HRGN) -> u32;
+        #[arch(X64 | Arm64)]
+        #[library("api-ms-win-core-marshal-l1-1-0.dll")]
+        extern fn HRGN_UserSize64(#[in] param0: *mut u32, param1: u32, #[in] param2: *mut HRGN) -> u32;
+        #[library("ole32.dll")]
+        extern fn HRGN_UserUnmarshal(#[in] param0: *mut u32, #[buffer(0)] #[in] param1: *mut u8, #[out] param2: *mut HRGN) -> *mut u8;
+        #[arch(X64 | Arm64)]
+        #[library("api-ms-win-core-marshal-l1-1-0.dll")]
+        extern fn HRGN_UserUnmarshal64(#[in] param0: *mut u32, #[buffer(0)] #[in] param1: *mut u8, #[out] param2: *mut HRGN) -> *mut u8;
+        #[guid(0x3af24290_0c96_11ce_a0cf_00aa00600ab8)]
+        interface IAdviseSinkEx: IAdviseSink {
+            fn OnViewStatusChange(&self, #[in] dwViewStatus: DWORD);
+        }
+        #[guid(0xb196b28f_bab4_101a_b69c_00aa00341d07)]
+        interface IClassFactory2: IClassFactory {
+            fn GetLicInfo(&self, #[in] #[out] pLicInfo: *mut LICINFO) -> HRESULT;
+            fn RequestLicKey(&self, #[in] dwReserved: DWORD, #[out] pBstrKey: *mut BSTR) -> HRESULT;
+            fn CreateInstanceLic(&self, #[in] #[opt] pUnkOuter: IUnknown, #[in] #[reserved] pUnkReserved: IUnknown, #[in] riid: &IID, #[in] bstrKey: BSTR, #[iid_is] #[out] ppvObj: *mut PVOID) -> HRESULT;
+        }
+        #[guid(0xb196b286_bab4_101a_b69c_00aa00341d07)]
+        interface IConnectionPoint: IUnknown {
+            fn GetConnectionInterface(&self, #[out] pIID: *mut IID) -> HRESULT;
+            fn GetConnectionPointContainer(&self, #[out] #[retval] ppCPC: *mut IConnectionPointContainer) -> HRESULT;
+            fn Advise(&self, #[in] #[opt] pUnkSink: IUnknown, #[out] pdwCookie: *mut DWORD) -> HRESULT;
+            fn Unadvise(&self, #[in] dwCookie: DWORD) -> HRESULT;
+            fn EnumConnections(&self, #[out] #[retval] ppEnum: *mut IEnumConnections) -> HRESULT;
+        }
+        #[guid(0xb196b284_bab4_101a_b69c_00aa00341d07)]
+        interface IConnectionPointContainer: IUnknown {
+            fn EnumConnectionPoints(&self, #[out] #[retval] ppEnum: *mut IEnumConnectionPoints) -> HRESULT;
+            fn FindConnectionPoint(&self, #[in] riid: &IID, #[out] #[retval] ppCP: *mut IConnectionPoint) -> HRESULT;
+        }
+        #[guid(0xb196b285_bab4_101a_b69c_00aa00341d07)]
+        interface IEnumConnectionPoints: IUnknown {
+            fn Next(&self, #[in] cConnections: ULONG, #[out] ppCP: *mut LPCONNECTIONPOINT, #[out] pcFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] cConnections: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppEnum: *mut IEnumConnectionPoints) -> HRESULT;
+        }
+        #[guid(0xb196b287_bab4_101a_b69c_00aa00341d07)]
+        interface IEnumConnections: IUnknown {
+            fn Next(&self, #[in] cConnections: ULONG, #[out] rgcd: LPCONNECTDATA, #[out] pcFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] cConnections: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppEnum: *mut IEnumConnections) -> HRESULT;
+        }
+        #[guid(0xb3e7c340_ef97_11ce_9bc9_00aa00608e01)]
+        interface IEnumOleUndoUnits: IUnknown {
+            fn Next(&self, #[in] cElt: ULONG, #[out] rgElt: *mut IOleUndoUnit, #[out] pcEltFetched: *mut ULONG) -> HRESULT;
+            fn Skip(&self, #[in] cElt: ULONG) -> HRESULT;
+            fn Reset(&self) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppEnum: *mut IEnumOleUndoUnits) -> HRESULT;
+        }
+        #[guid(0xbef6e002_a874_101a_8bba_00aa00300cab)]
+        interface IFont: IUnknown {
+            fn get_Name(&self, #[out] pName: *mut BSTR) -> HRESULT;
+            fn put_Name(&self, #[in] name: BSTR) -> HRESULT;
+            fn get_Size(&self, #[out] pSize: *mut CY) -> HRESULT;
+            fn put_Size(&self, #[in] size: CY) -> HRESULT;
+            fn get_Bold(&self, #[out] pBold: *mut BOOL) -> HRESULT;
+            fn put_Bold(&self, #[in] bold: BOOL) -> HRESULT;
+            fn get_Italic(&self, #[out] pItalic: *mut BOOL) -> HRESULT;
+            fn put_Italic(&self, #[in] italic: BOOL) -> HRESULT;
+            fn get_Underline(&self, #[out] pUnderline: *mut BOOL) -> HRESULT;
+            fn put_Underline(&self, #[in] underline: BOOL) -> HRESULT;
+            fn get_Strikethrough(&self, #[out] pStrikethrough: *mut BOOL) -> HRESULT;
+            fn put_Strikethrough(&self, #[in] strikethrough: BOOL) -> HRESULT;
+            fn get_Weight(&self, #[out] pWeight: *mut SHORT) -> HRESULT;
+            fn put_Weight(&self, #[in] weight: SHORT) -> HRESULT;
+            fn get_Charset(&self, #[out] pCharset: *mut SHORT) -> HRESULT;
+            fn put_Charset(&self, #[in] charset: SHORT) -> HRESULT;
+            fn get_hFont(&self, #[out] phFont: *mut HFONT) -> HRESULT;
+            fn Clone(&self, #[out] #[retval] ppFont: *mut IFont) -> HRESULT;
+            fn IsEqual(&self, #[in] #[opt] pFontOther: IFont) -> HRESULT;
+            fn SetRatio(&self, #[in] cyLogical: LONG, #[in] cyHimetric: LONG) -> HRESULT;
+            fn QueryTextMetrics(&self, #[out] pTM: *mut TEXTMETRICOLE) -> HRESULT;
+            fn AddRefHfont(&self, #[in] hFont: HFONT) -> HRESULT;
+            fn ReleaseHfont(&self, #[in] hFont: HFONT) -> HRESULT;
+            fn SetHdc(&self, #[in] hDC: HDC) -> HRESULT;
+        }
+        #[guid(0xbef6e003_a874_101a_8bba_00aa00300cab)]
+        interface IFontDisp: IDispatch {}
+        #[guid(0x4ef6100a_af88_11d0_9846_00c04fc29993)]
+        interface IFontEventsDisp: IDispatch {}
+        #[guid(0xfc4801a3_2ba9_11cf_a229_00aa003d7352)]
+        interface IObjectWithSite: IUnknown {
+            fn SetSite(&self, #[in] #[opt] pUnkSite: IUnknown) -> HRESULT;
+            fn GetSite(&self, #[in] riid: &IID, #[iid_is] #[out] ppvSite: *mut *mut void) -> HRESULT;
+        }
+        #[guid(0xb196b288_bab4_101a_b69c_00aa00341d07)]
+        interface IOleControl: IUnknown {
+            fn GetControlInfo(&self, #[in] #[out] pCI: *mut CONTROLINFO) -> HRESULT;
+            fn OnMnemonic(&self, #[in] pMsg: *mut MSG) -> HRESULT;
+            fn OnAmbientPropertyChange(&self, #[in] dispID: DISPID) -> HRESULT;
+            fn FreezeEvents(&self, #[in] bFreeze: BOOL) -> HRESULT;
+        }
+        #[guid(0xb196b289_bab4_101a_b69c_00aa00341d07)]
+        interface IOleControlSite: IUnknown {
+            fn OnControlInfoChanged(&self) -> HRESULT;
+            fn LockInPlaceActive(&self, #[in] fLock: BOOL) -> HRESULT;
+            fn GetExtendedControl(&self, #[out] #[retval] ppDisp: *mut IDispatch) -> HRESULT;
+            fn TransformCoords(&self, #[in] #[out] pPtlHimetric: *mut POINTL, #[in] #[out] pPtfContainer: *mut POINTF, #[in] dwFlags: DWORD) -> HRESULT;
+            fn TranslateAccelerator(&self, #[in] pMsg: *mut MSG, #[in] grfModifiers: DWORD) -> HRESULT;
+            fn OnFocus(&self, #[in] fGotFocus: BOOL) -> HRESULT;
+            fn ShowPropertyFrame(&self) -> HRESULT;
+        }
+        #[guid(0x1c2056cc_5ef4_101b_8bc8_00aa003e3b29)]
+        interface IOleInPlaceObjectWindowless: IOleInPlaceObject {
+            fn OnWindowMessage(&self, #[in] msg: UINT, #[in] wParam: WPARAM, #[in] lParam: LPARAM, #[out] plResult: *mut LRESULT) -> HRESULT;
+            fn GetDropTarget(&self, #[out] #[retval] ppDropTarget: *mut IDropTarget) -> HRESULT;
+        }
+        #[guid(0x9c2cad80_3424_11cf_b670_00aa004cd6d8)]
+        interface IOleInPlaceSiteEx: IOleInPlaceSite {
+            fn OnInPlaceActivateEx(&self, #[out] pfNoRedraw: *mut BOOL, #[in] dwFlags: DWORD) -> HRESULT;
+            fn OnInPlaceDeactivateEx(&self, #[in] fNoRedraw: BOOL) -> HRESULT;
+            fn RequestUIActivate(&self) -> HRESULT;
+        }
+        #[guid(0x922eada0_3424_11cf_b670_00aa004cd6d8)]
+        interface IOleInPlaceSiteWindowless: IOleInPlaceSiteEx {
+            fn CanWindowlessActivate(&self) -> HRESULT;
+            fn GetCapture(&self) -> HRESULT;
+            fn SetCapture(&self, #[in] fCapture: BOOL) -> HRESULT;
+            fn GetFocus(&self) -> HRESULT;
+            fn SetFocus(&self, #[in] fFocus: BOOL) -> HRESULT;
+            fn GetDC(&self, #[in] #[opt] pRect: LPCRECT, #[in] grfFlags: DWORD, #[out] phDC: *mut HDC) -> HRESULT;
+            fn ReleaseDC(&self, #[in] hDC: HDC) -> HRESULT;
+            fn InvalidateRect(&self, #[in] #[opt] pRect: LPCRECT, #[in] fErase: BOOL) -> HRESULT;
+            fn InvalidateRgn(&self, #[in] hRGN: HRGN, #[in] fErase: BOOL) -> HRESULT;
+            fn ScrollRect(&self, #[in] dx: INT, #[in] dy: INT, #[in] pRectScroll: LPCRECT, #[in] pRectClip: LPCRECT) -> HRESULT;
+            fn AdjustRect(&self, #[in] #[out] prc: LPRECT) -> HRESULT;
+            fn OnDefWindowMessage(&self, #[in] msg: UINT, #[in] wParam: WPARAM, #[in] lParam: LPARAM, #[out] plResult: *mut LRESULT) -> HRESULT;
+        }
+        #[guid(0xa1faf330_ef97_11ce_9bc9_00aa00608e01)]
+        interface IOleParentUndoUnit: IOleUndoUnit {
+            fn Open(&self, #[in] #[opt] pPUU: IOleParentUndoUnit) -> HRESULT;
+            fn Close(&self, #[in] #[opt] pPUU: IOleParentUndoUnit, #[in] fCommit: BOOL) -> HRESULT;
+            fn Add(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn FindUnit(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn GetParentState(&self, #[out] pdwState: *mut DWORD) -> HRESULT;
+        }
+        #[guid(0xd001f200_ef97_11ce_9bc9_00aa00608e01)]
+        interface IOleUndoManager: IUnknown {
+            fn Open(&self, #[in] #[opt] pPUU: IOleParentUndoUnit) -> HRESULT;
+            fn Close(&self, #[in] #[opt] pPUU: IOleParentUndoUnit, #[in] fCommit: BOOL) -> HRESULT;
+            fn Add(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn GetOpenParentState(&self, #[out] pdwState: *mut DWORD) -> HRESULT;
+            fn DiscardFrom(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn UndoTo(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn RedoTo(&self, #[in] #[opt] pUU: IOleUndoUnit) -> HRESULT;
+            fn EnumUndoable(&self, #[out] #[retval] ppEnum: *mut IEnumOleUndoUnits) -> HRESULT;
+            fn EnumRedoable(&self, #[out] #[retval] ppEnum: *mut IEnumOleUndoUnits) -> HRESULT;
+            fn GetLastUndoDescription(&self, #[out] pBstr: *mut BSTR) -> HRESULT;
+            fn GetLastRedoDescription(&self, #[out] pBstr: *mut BSTR) -> HRESULT;
+            fn Enable(&self, #[in] fEnable: BOOL) -> HRESULT;
+        }
+        #[guid(0x894ad3b0_ef97_11ce_9bc9_00aa00608e01)]
+        interface IOleUndoUnit: IUnknown {
+            fn Do(&self, #[in] #[opt] pUndoManager: IOleUndoManager) -> HRESULT;
+            fn GetDescription(&self, #[out] pBstr: *mut BSTR) -> HRESULT;
+            fn GetUnitType(&self, #[out] pClsid: *mut CLSID, #[out] plID: *mut LONG) -> HRESULT;
+            fn OnNextAdd(&self) -> HRESULT;
+        }
+        #[guid(0x376bd3aa_3845_101b_84ed_08002b2ec713)]
+        interface IPerPropertyBrowsing: IUnknown {
+            fn GetDisplayString(&self, #[in] dispID: DISPID, #[out] pBstr: *mut BSTR) -> HRESULT;
+            fn MapPropertyToPage(&self, #[in] dispID: DISPID, #[out] pClsid: *mut CLSID) -> HRESULT;
+            fn GetPredefinedStrings(&self, #[in] dispID: DISPID, #[out] pCaStringsOut: *mut CALPOLESTR, #[out] pCaCookiesOut: *mut CADWORD) -> HRESULT;
+            fn GetPredefinedValue(&self, #[in] dispID: DISPID, #[in] dwCookie: DWORD, #[out] pVarOut: *mut VARIANT) -> HRESULT;
+        }
+        #[guid(0xbd1ae5e0_a6ae_11ce_bd37_504200c10000)]
+        interface IPersistMemory: IPersist {
+            fn IsDirty(&self) -> HRESULT;
+            fn Load(&self, #[in] pMem: LPVOID, #[in] cbSize: ULONG) -> HRESULT;
+            fn Save(&self, #[out] pMem: LPVOID, #[in] fClearDirty: BOOL, #[in] cbSize: ULONG) -> HRESULT;
+            fn GetSizeMax(&self, #[out] pCbSize: *mut ULONG) -> HRESULT;
+            fn InitNew(&self) -> HRESULT;
+        }
+        #[guid(0x37d84f60_42cb_11ce_8135_00aa004bb851)]
+        interface IPersistPropertyBag: IPersist {
+            fn InitNew(&self) -> HRESULT;
+            fn Load(&self, #[in] #[opt] pPropBag: IPropertyBag, #[in] #[opt] pErrorLog: IErrorLog) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pPropBag: IPropertyBag, #[in] fClearDirty: BOOL, #[in] fSaveAllProperties: BOOL) -> HRESULT;
+        }
+        #[guid(0x22f55881_280b_11d0_a8a9_00a0c90c2004)]
+        interface IPersistPropertyBag2: IPersist {
+            fn InitNew(&self) -> HRESULT;
+            fn Load(&self, #[in] #[opt] pPropBag: IPropertyBag2, #[in] #[opt] pErrLog: IErrorLog) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pPropBag: IPropertyBag2, #[in] fClearDirty: BOOL, #[in] fSaveAllProperties: BOOL) -> HRESULT;
+            fn IsDirty(&self) -> HRESULT;
+        }
+        #[guid(0x7fd52380_4e07_101b_ae2d_08002b2ec713)]
+        interface IPersistStreamInit: IPersist {
+            fn IsDirty(&self) -> HRESULT;
+            fn Load(&self, #[in] #[opt] pStm: LPSTREAM) -> HRESULT;
+            fn Save(&self, #[in] #[opt] pStm: LPSTREAM, #[in] fClearDirty: BOOL) -> HRESULT;
+            fn GetSizeMax(&self, #[out] pCbSize: *mut ULARGE_INTEGER) -> HRESULT;
+            fn InitNew(&self) -> HRESULT;
+        }
+        #[guid(0x7bf80980_bf32_101a_8bbb_00aa00300cab)]
+        interface IPicture: IUnknown {
+            fn get_Handle(&self, #[out] pHandle: *mut OLE_HANDLE) -> HRESULT;
+            fn get_hPal(&self, #[out] phPal: *mut OLE_HANDLE) -> HRESULT;
+            fn get_Type(&self, #[out] pType: *mut SHORT) -> HRESULT;
+            fn get_Width(&self, #[out] pWidth: *mut OLE_XSIZE_HIMETRIC) -> HRESULT;
+            fn get_Height(&self, #[out] pHeight: *mut OLE_YSIZE_HIMETRIC) -> HRESULT;
+            fn Render(&self, #[in] hDC: HDC, #[in] x: LONG, #[in] y: LONG, #[in] cx: LONG, #[in] cy: LONG, #[in] xSrc: OLE_XPOS_HIMETRIC, #[in] ySrc: OLE_YPOS_HIMETRIC, #[in] cxSrc: OLE_XSIZE_HIMETRIC, #[in] cySrc: OLE_YSIZE_HIMETRIC, #[in] pRcWBounds: LPCRECT) -> HRESULT;
+            fn set_hPal(&self, #[in] hPal: OLE_HANDLE) -> HRESULT;
+            fn get_CurDC(&self, #[out] phDC: *mut HDC) -> HRESULT;
+            fn SelectPicture(&self, #[in] hDCIn: HDC, #[out] phDCOut: *mut HDC, #[out] phBmpOut: *mut OLE_HANDLE) -> HRESULT;
+            fn get_KeepOriginalFormat(&self, #[out] pKeep: *mut BOOL) -> HRESULT;
+            fn put_KeepOriginalFormat(&self, #[in] keep: BOOL) -> HRESULT;
+            fn PictureChanged(&self) -> HRESULT;
+            fn SaveAsFile(&self, #[in] #[opt] pStream: LPSTREAM, #[in] fSaveMemCopy: BOOL, #[out] pCbSize: *mut LONG) -> HRESULT;
+            fn get_Attributes(&self, #[out] pDwAttr: *mut DWORD) -> HRESULT;
+        }
+        #[guid(0xf5185dd8_2012_4b0b_aad9_f052c6bd482b)]
+        interface IPicture2: IUnknown {
+            fn get_Handle(&self, #[out] pHandle: *mut HHANDLE) -> HRESULT;
+            fn get_hPal(&self, #[out] phPal: *mut HHANDLE) -> HRESULT;
+            fn get_Type(&self, #[out] pType: *mut SHORT) -> HRESULT;
+            fn get_Width(&self, #[out] pWidth: *mut OLE_XSIZE_HIMETRIC) -> HRESULT;
+            fn get_Height(&self, #[out] pHeight: *mut OLE_YSIZE_HIMETRIC) -> HRESULT;
+            fn Render(&self, #[in] hDC: HDC, #[in] x: LONG, #[in] y: LONG, #[in] cx: LONG, #[in] cy: LONG, #[in] xSrc: OLE_XPOS_HIMETRIC, #[in] ySrc: OLE_YPOS_HIMETRIC, #[in] cxSrc: OLE_XSIZE_HIMETRIC, #[in] cySrc: OLE_YSIZE_HIMETRIC, #[in] pRcWBounds: LPCRECT) -> HRESULT;
+            fn set_hPal(&self, #[in] hPal: HHANDLE) -> HRESULT;
+            fn get_CurDC(&self, #[out] phDC: *mut HDC) -> HRESULT;
+            fn SelectPicture(&self, #[in] hDCIn: HDC, #[out] phDCOut: *mut HDC, #[out] phBmpOut: *mut HHANDLE) -> HRESULT;
+            fn get_KeepOriginalFormat(&self, #[out] pKeep: *mut BOOL) -> HRESULT;
+            fn put_KeepOriginalFormat(&self, #[in] keep: BOOL) -> HRESULT;
+            fn PictureChanged(&self) -> HRESULT;
+            fn SaveAsFile(&self, #[in] #[opt] pStream: LPSTREAM, #[in] fSaveMemCopy: BOOL, #[out] pCbSize: *mut LONG) -> HRESULT;
+            fn get_Attributes(&self, #[out] pDwAttr: *mut DWORD) -> HRESULT;
+        }
+        #[guid(0x7bf80981_bf32_101a_8bbb_00aa00300cab)]
+        interface IPictureDisp: IDispatch {}
+        #[guid(0x55980ba0_35aa_11cf_b671_00aa004cd6d8)]
+        interface IPointerInactive: IUnknown {
+            fn GetActivationPolicy(&self, #[out] pdwPolicy: *mut DWORD) -> HRESULT;
+            fn OnInactiveMouseMove(&self, #[in] pRectBounds: LPCRECT, #[in] x: LONG, #[in] y: LONG, #[in] grfKeyState: DWORD) -> HRESULT;
+            fn OnInactiveSetCursor(&self, #[in] pRectBounds: LPCRECT, #[in] x: LONG, #[in] y: LONG, #[in] dwMouseMsg: DWORD, #[in] fSetAlways: BOOL) -> HRESULT;
+        }
+        #[guid(0x22f55882_280b_11d0_a8a9_00a0c90c2004)]
+        interface IPropertyBag2: IUnknown {
+            fn Read(&self, #[in] cProperties: ULONG, #[buffer(cProperties)] #[in] pPropBag: *mut PROPBAG2, #[in] #[opt] pErrLog: IErrorLog, #[buffer(cProperties)] #[out] pvarValue: *mut VARIANT, #[buffer(cProperties)] #[in] #[opt] #[out] phrError: *mut HRESULT) -> HRESULT;
+            fn Write(&self, #[in] cProperties: ULONG, #[buffer(cProperties)] #[in] pPropBag: *mut PROPBAG2, #[buffer(cProperties)] #[in] pvarValue: *mut VARIANT) -> HRESULT;
+            fn CountProperties(&self, #[out] pcProperties: *mut ULONG) -> HRESULT;
+            fn GetPropertyInfo(&self, #[in] iProperty: ULONG, #[in] cProperties: ULONG, #[buffer(cProperties)] #[out] pPropBag: *mut PROPBAG2, #[out] pcProperties: *mut ULONG) -> HRESULT;
+            fn LoadObject(&self, #[in] pstrName: LPCOLESTR, #[in] dwHint: DWORD, #[in] #[opt] pUnkObject: IUnknown, #[in] #[opt] pErrLog: IErrorLog) -> HRESULT;
+        }
+        #[guid(0x9bfbbc02_eff1_101a_84ed_00aa00341d07)]
+        interface IPropertyNotifySink: IUnknown {
+            fn OnChanged(&self, #[in] dispID: DISPID) -> HRESULT;
+            fn OnRequestEdit(&self, #[in] dispID: DISPID) -> HRESULT;
+        }
+        #[guid(0xb196b28d_bab4_101a_b69c_00aa00341d07)]
+        interface IPropertyPage: IUnknown {
+            fn SetPageSite(&self, #[in] #[opt] pPageSite: IPropertyPageSite) -> HRESULT;
+            fn Activate(&self, #[in] hWndParent: HWND, #[in] pRect: LPCRECT, #[in] bModal: BOOL) -> HRESULT;
+            fn Deactivate(&self) -> HRESULT;
+            fn GetPageInfo(&self, #[out] pPageInfo: *mut PROPPAGEINFO) -> HRESULT;
+            fn SetObjects(&self, #[in] cObjects: ULONG, #[buffer(cObjects)] #[in] ppUnk: *mut IUnknown) -> HRESULT;
+            fn Show(&self, #[in] nCmdShow: UINT) -> HRESULT;
+            fn Move(&self, #[in] pRect: LPCRECT) -> HRESULT;
+            fn IsPageDirty(&self) -> HRESULT;
+            fn Apply(&self) -> HRESULT;
+            fn Help(&self, #[in] pszHelpDir: LPCOLESTR) -> HRESULT;
+            fn TranslateAccelerator(&self, #[in] pMsg: *mut MSG) -> HRESULT;
+        }
+        #[guid(0x01e44665_24ac_101b_84ed_08002b2ec713)]
+        interface IPropertyPage2: IPropertyPage {
+            fn EditProperty(&self, #[in] dispID: DISPID) -> HRESULT;
+        }
+        #[guid(0xb196b28c_bab4_101a_b69c_00aa00341d07)]
+        interface IPropertyPageSite: IUnknown {
+            fn OnStatusChange(&self, #[in] dwFlags: DWORD) -> HRESULT;
+            fn GetLocaleID(&self, #[out] pLocaleID: *mut LCID) -> HRESULT;
+            fn GetPageContainer(&self, #[out] #[retval] ppUnk: *mut IUnknown) -> HRESULT;
+            fn TranslateAccelerator(&self, #[in] pMsg: *mut MSG) -> HRESULT;
+        }
+        #[guid(0xb196b283_bab4_101a_b69c_00aa00341d07)]
+        interface IProvideClassInfo: IUnknown {
+            fn GetClassInfo(&self, #[out] #[retval] ppTI: *mut ITypeInfo) -> HRESULT;
+        }
+        #[guid(0xa6bc3ac0_dbaa_11ce_9de3_00aa004bb851)]
+        interface IProvideClassInfo2: IProvideClassInfo {
+            fn GetGUID(&self, #[in] dwGuidKind: DWORD, #[out] pGUID: *mut GUID) -> HRESULT;
+        }
+        #[guid(0xa7aba9c1_8983_11cf_8f20_00805f2cd064)]
+        interface IProvideMultipleClassInfo: IProvideClassInfo2 {
+            fn GetMultiTypeInfoCount(&self, #[out] pcti: *mut ULONG) -> HRESULT;
+            fn GetInfoOfIndex(&self, #[in] iti: ULONG, #[in] dwFlags: DWORD, #[out] pptiCoClass: *mut ITypeInfo, #[out] pdwTIFlags: *mut DWORD, #[out] pcdispidReserved: *mut ULONG, #[out] piidPrimary: *mut IID, #[out] piidSource: *mut IID) -> HRESULT;
+        }
+        #[guid(0xcf51ed10_62fe_11cf_bf86_00a0c9034836)]
+        interface IQuickActivate: IUnknown {
+            fn QuickActivate(&self, #[in] pQaContainer: *mut QACONTAINER, #[in] #[out] pQaControl: *mut QACONTROL) -> HRESULT;
+            fn SetContentExtent(&self, #[in] pSizel: LPSIZEL) -> HRESULT;
+            fn GetContentExtent(&self, #[out] pSizel: LPSIZEL) -> HRESULT;
+        }
+        #[guid(0x742b0e01_14e6_101b_914e_00aa00300cab)]
+        interface ISimpleFrameSite: IUnknown {
+            fn PreMessageFilter(&self, #[in] hWnd: HWND, #[in] msg: UINT, #[in] wp: WPARAM, #[in] lp: LPARAM, #[out] plResult: *mut LRESULT, #[out] pdwCookie: *mut DWORD) -> HRESULT;
+            fn PostMessageFilter(&self, #[in] hWnd: HWND, #[in] msg: UINT, #[in] wp: WPARAM, #[in] lp: LPARAM, #[out] plResult: *mut LRESULT, #[in] dwCookie: DWORD) -> HRESULT;
+        }
+        #[guid(0xb196b28b_bab4_101a_b69c_00aa00341d07)]
+        interface ISpecifyPropertyPages: IUnknown {
+            fn GetPages(&self, #[out] pPages: *mut CAUUID) -> HRESULT;
+        }
+        #[guid(0x3af24292_0c96_11ce_a0cf_00aa00600ab8)]
+        interface IViewObjectEx: IViewObject2 {
+            fn GetRect(&self, #[in] dwAspect: DWORD, #[out] pRect: LPRECTL) -> HRESULT;
+            fn GetViewStatus(&self, #[out] pdwStatus: *mut DWORD) -> HRESULT;
+            fn QueryHitPoint(&self, #[in] dwAspect: DWORD, #[in] pRectBounds: LPCRECT, #[in] ptlLoc: POINT, #[in] lCloseHint: LONG, #[out] pHitResult: *mut DWORD) -> HRESULT;
+            fn QueryHitRect(&self, #[in] dwAspect: DWORD, #[in] pRectBounds: LPCRECT, #[in] pRectLoc: LPCRECT, #[in] lCloseHint: LONG, #[out] pHitResult: *mut DWORD) -> HRESULT;
+            fn GetNaturalExtent(&self, #[in] dwAspect: DWORD, #[in] lindex: LONG, #[in] ptd: *mut DVTARGETDEVICE, #[in] hicTargetDev: HDC, #[in] pExtentInfo: *mut DVEXTENTINFO, #[out] pSizel: LPSIZEL) -> HRESULT;
+        }
+        struct LICINFO {
+            cbLicInfo: LONG,
+            fRuntimeKeyAvail: BOOL,
+            fLicVerified: BOOL,
+        }
+        type LPADVISESINKEX = IAdviseSinkEx;
+        type LPCADWORD = *mut CADWORD;
+        type LPCALPOLESTR = *mut CALPOLESTR;
+        type LPCAUUID = *mut CAUUID;
+        type LPCLASSFACTORY2 = IClassFactory2;
+        type LPCONNECTDATA = *mut CONNECTDATA;
+        type LPCONNECTIONPOINT = IConnectionPoint;
+        type LPCONNECTIONPOINTCONTAINER = IConnectionPointContainer;
+        type LPCONTROLINFO = *mut CONTROLINFO;
+        type LPENUMCONNECTIONPOINTS = IEnumConnectionPoints;
+        type LPENUMCONNECTIONS = IEnumConnections;
+        type LPENUMOLEUNDOUNITS = IEnumOleUndoUnits;
+        type LPFONT = IFont;
+        type LPFONTDISP = IFontDisp;
+        type LPFONTEVENTS = IFontEventsDisp;
+        type LPLICINFO = *mut LICINFO;
+        type LPOBJECTWITHSITE = IObjectWithSite;
+        type LPOLECONTROL = IOleControl;
+        type LPOLECONTROLSITE = IOleControlSite;
+        type LPOLEINPLACEOBJECTWINDOWLESS = IOleInPlaceObjectWindowless;
+        type LPOLEINPLACESITEEX = IOleInPlaceSiteEx;
+        type LPOLEINPLACESITEWINDOWLESS = IOleInPlaceSiteWindowless;
+        type LPOLEPARENTUNDOUNIT = IOleParentUndoUnit;
+        type LPOLEUNDOMANAGER = IOleUndoManager;
+        type LPOLEUNDOUNIT = IOleUndoUnit;
+        type LPPERPROPERTYBROWSING = IPerPropertyBrowsing;
+        type LPPERSISTMEMORY = IPersistMemory;
+        type LPPERSISTPROPERTYBAG = IPersistPropertyBag;
+        type LPPERSISTPROPERTYBAG2 = IPersistPropertyBag2;
+        type LPPERSISTSTREAMINIT = IPersistStreamInit;
+        type LPPICTURE = IPicture;
+        type LPPICTURE2 = IPicture2;
+        type LPPICTUREDISP = IPictureDisp;
+        type LPPOINTERINACTIVE = IPointerInactive;
+        type LPPOINTF = *mut POINTF;
+        type LPPROPERTYBAG2 = IPropertyBag2;
+        type LPPROPERTYNOTIFYSINK = IPropertyNotifySink;
+        type LPPROPERTYPAGE = IPropertyPage;
+        type LPPROPERTYPAGE2 = IPropertyPage2;
+        type LPPROPERTYPAGESITE = IPropertyPageSite;
+        type LPPROPPAGEINFO = *mut PROPPAGEINFO;
+        type LPPROVIDECLASSINFO = IProvideClassInfo;
+        type LPPROVIDECLASSINFO2 = IProvideClassInfo2;
+        type LPPROVIDEMULTIPLECLASSINFO = IProvideMultipleClassInfo;
+        type LPQUICKACTIVATE = IQuickActivate;
+        type LPSIMPLEFRAMESITE = ISimpleFrameSite;
+        type LPSPECIFYPROPERTYPAGES = ISpecifyPropertyPages;
+        type LPTEXTMETRICOLE = *mut TEXTMETRICW;
+        type LPVIEWOBJECTEX = IViewObjectEx;
+        const MULTICLASSINFO_GETIIDPRIMARY: i32 = 4;
+        const MULTICLASSINFO_GETIIDSOURCE: i32 = 8;
+        const MULTICLASSINFO_GETNUMRESERVEDDISPIDS: i32 = 2;
+        const MULTICLASSINFO_GETTYPEINFO: i32 = 1;
+        #[repr(i32)]
+        enum OLEDCFLAGS {
+            OLEDC_NODRAW = 1,
+            OLEDC_PAINTBKGND = 2,
+            OLEDC_OFFSCREEN = 4,
+        }
+        type OLE_COLOR = u32;
+        type OLE_HANDLE = u32;
+        type OLE_XPOS_HIMETRIC = i32;
+        type OLE_XSIZE_HIMETRIC = i32;
+        type OLE_YPOS_HIMETRIC = i32;
+        type OLE_YSIZE_HIMETRIC = i32;
+        type PCONNECTDATA = *mut CONNECTDATA;
+        type PCONNECTIONPOINT = IConnectionPoint;
+        type PCONNECTIONPOINTCONTAINER = IConnectionPointContainer;
+        type PENUMCONNECTIONPOINTS = IEnumConnectionPoints;
+        type PENUMCONNECTIONS = IEnumConnections;
+        #[repr(i32)]
+        enum PICTUREATTRIBUTES {
+            PICTURE_SCALABLE = 1,
+            PICTURE_TRANSPARENT = 2,
+        }
+        #[repr(i32)]
+        enum POINTERINACTIVE {
+            POINTERINACTIVE_ACTIVATEONENTRY = 1,
+            POINTERINACTIVE_DEACTIVATEONLEAVE = 2,
+            POINTERINACTIVE_ACTIVATEONDRAG = 4,
+        }
+        struct POINTF {
+            x: FLOAT,
+            y: FLOAT,
+        }
+        struct PROPBAG2 {
+            dwType: DWORD,
+            vt: VARTYPE,
+            cfType: CLIPFORMAT,
+            dwHint: DWORD,
+            pstrName: LPOLESTR,
+            clsid: CLSID,
+        }
+        #[repr(i32)]
+        enum PROPBAG2_TYPE {
+            PROPBAG2_TYPE_UNDEFINED = 0,
+            PROPBAG2_TYPE_DATA = 1,
+            PROPBAG2_TYPE_URL = 2,
+            PROPBAG2_TYPE_OBJECT = 3,
+            PROPBAG2_TYPE_STREAM = 4,
+            PROPBAG2_TYPE_STORAGE = 5,
+            PROPBAG2_TYPE_MONIKER = 6,
+        }
+        struct PROPPAGEINFO {
+            cb: ULONG,
+            pszTitle: LPOLESTR,
+            size: SIZE,
+            pszDocString: LPOLESTR,
+            pszHelpFile: LPOLESTR,
+            dwHelpContext: DWORD,
+        }
+        #[repr(i32)]
+        enum PROPPAGESTATUS {
+            PROPPAGESTATUS_DIRTY = 1,
+            PROPPAGESTATUS_VALIDATE = 2,
+            PROPPAGESTATUS_CLEAN = 4,
+        }
+        struct QACONTAINER {
+            cbSize: ULONG,
+            pClientSite: IOleClientSite,
+            pAdviseSink: IAdviseSinkEx,
+            pPropertyNotifySink: IPropertyNotifySink,
+            pUnkEventSink: IUnknown,
+            dwAmbientFlags: DWORD,
+            colorFore: OLE_COLOR,
+            colorBack: OLE_COLOR,
+            pFont: IFont,
+            pUndoMgr: IOleUndoManager,
+            dwAppearance: DWORD,
+            lcid: LONG,
+            hpal: HPALETTE,
+            pBindHost: IBindHost,
+            pOleControlSite: IOleControlSite,
+            pServiceProvider: IServiceProvider,
+        }
+        #[repr(i32)]
+        enum QACONTAINERFLAGS {
+            QACONTAINER_SHOWHATCHING = 1,
+            QACONTAINER_SHOWGRABHANDLES = 2,
+            QACONTAINER_USERMODE = 4,
+            QACONTAINER_DISPLAYASDEFAULT = 8,
+            QACONTAINER_UIDEAD = 16,
+            QACONTAINER_AUTOCLIP = 32,
+            QACONTAINER_MESSAGEREFLECT = 64,
+            QACONTAINER_SUPPORTSMNEMONICS = 128,
+        }
+        struct QACONTROL {
+            cbSize: ULONG,
+            dwMiscStatus: DWORD,
+            dwViewStatus: DWORD,
+            dwEventCookie: DWORD,
+            dwPropNotifyCookie: DWORD,
+            dwPointerActivationPolicy: DWORD,
+        }
+        #[repr(i32)]
+        enum READYSTATE {
+            READYSTATE_UNINITIALIZED = 0,
+            READYSTATE_LOADING = 1,
+            READYSTATE_LOADED = 2,
+            READYSTATE_INTERACTIVE = 3,
+            READYSTATE_COMPLETE = 4,
+        }
+        type TEXTMETRICOLE = TEXTMETRICW;
+        const TIFLAGS_EXTENDDISPATCHONLY: i32 = 1;
+        #[repr(i32)]
+        enum UASFLAGS {
+            UAS_NORMAL = 0,
+            UAS_BLOCKED = 1,
+            UAS_NOPARENTENABLE = 2,
+            UAS_MASK = 3,
+        }
+        #[repr(i32)]
+        enum VIEWSTATUS {
+            VIEWSTATUS_OPAQUE = 1,
+            VIEWSTATUS_SOLIDBKGND = 2,
+            VIEWSTATUS_DVASPECTOPAQUE = 4,
+            VIEWSTATUS_DVASPECTTRANSPARENT = 8,
+            VIEWSTATUS_SURFACE = 16,
+            VIEWSTATUS_3DSURFACE = 32,
+        }
+        #[repr(i32)]
+        enum XFORMCOORDS {
+            XFORMCOORDS_POSITION = 1,
+            XFORMCOORDS_SIZE = 2,
+            XFORMCOORDS_HIMETRICTOCONTAINER = 4,
+            XFORMCOORDS_CONTAINERTOHIMETRIC = 8,
+            XFORMCOORDS_EVENTCOMPAT = 16,
+        }
+    }
+}

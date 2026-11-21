@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Objidlbase"
+rdl = "metadata/win32/objidlbase.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "objidlbase.generated"
+
+[allowlist]
+# objidlbase.rdl is core COM interfaces/structs/enums (0 DLL exports projected as Sys methods).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

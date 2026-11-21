@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Httpext"
+
+// Values
+pub const OFF_EXTENSION_CONTROL_BLOCK_ConnID : Int32 = 8
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_GetServerVariable : Int32 = 160
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_ReadClient : Int32 = 176
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_ServerSupportFunction : Int32 = 184
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_WriteClient : Int32 = 168
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_cbAvailable : Int32 = 140
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_cbSize : Int32 = 0
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_cbTotalBytes : Int32 = 136
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_dwHttpStatusCode : Int32 = 16
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_dwVersion : Int32 = 4
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpbData : Int32 = 144
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszContentType : Int32 = 152
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszLogData : Int32 = 20
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszMethod : Int32 = 104
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszPathInfo : Int32 = 120
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszPathTranslated : Int32 = 128
+
+pub const OFF_EXTENSION_CONTROL_BLOCK_lpszQueryString : Int32 = 112
+
+pub const OFF_HSE_VERSION_INFO_dwExtensionVersion : Int32 = 0
+
+pub const OFF_HSE_VERSION_INFO_lpszExtensionDesc : Int32 = 4
+
+pub const SIZEOF_EXTENSION_CONTROL_BLOCK : Int32 = 192
+
+pub const SIZEOF_HSE_VERSION_INFO : Int32 = 260
+
+pub const WIN32_PACKAGE : String = "Httpext"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

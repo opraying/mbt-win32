@@ -1,0 +1,5 @@
+{
+  "package": "win32/Msi",
+  "dlls": ["msi.dll"],
+  "msvc_libs": ["msi.lib"]
+}

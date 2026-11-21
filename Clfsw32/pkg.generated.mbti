@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Clfsw32"
+
+// Values
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Clfsw32"
+
+pub fn close_and_reset(UInt64) -> Result[Unit, UInt32]
+
+pub fn create(Bytes, UInt32, UInt32, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn delete_by_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_file(Bytes) -> Result[Unit, UInt32]
+
+pub fn delete_marshalling_area(UInt64) -> Result[Unit, UInt32]
+
+pub fn flush_buffers(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_archive_mode(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn terminate_archive(UInt64) -> Result[Unit, UInt32]
+
+pub fn terminate_read(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

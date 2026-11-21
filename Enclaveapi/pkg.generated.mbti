@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Enclaveapi"
+
+// Values
+pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int32 = 64
+
+pub const OFF_ENCLAVE_IDENTITY_EnclaveSvn : Int32 = 128
+
+pub const OFF_ENCLAVE_IDENTITY_EnclaveType : Int32 = 148
+
+pub const OFF_ENCLAVE_IDENTITY_FamilyId : Int32 = 96
+
+pub const OFF_ENCLAVE_IDENTITY_Flags : Int32 = 140
+
+pub const OFF_ENCLAVE_IDENTITY_ImageId : Int32 = 112
+
+pub const OFF_ENCLAVE_IDENTITY_OwnerId : Int32 = 0
+
+pub const OFF_ENCLAVE_IDENTITY_PlatformSvn : Int32 = 136
+
+pub const OFF_ENCLAVE_IDENTITY_SecureKernelSvn : Int32 = 132
+
+pub const OFF_ENCLAVE_IDENTITY_SigningLevel : Int32 = 144
+
+pub const OFF_ENCLAVE_IDENTITY_UniqueId : Int32 = 32
+
+pub const OFF_ENCLAVE_INFORMATION_BaseAddress : Int32 = 8
+
+pub const OFF_ENCLAVE_INFORMATION_EnclaveType : Int32 = 0
+
+pub const OFF_ENCLAVE_INFORMATION_Identity : Int32 = 24
+
+pub const OFF_ENCLAVE_INFORMATION_Reserved : Int32 = 4
+
+pub const OFF_ENCLAVE_INFORMATION_Size : Int32 = 16
+
+pub const OFF_TRUSTLET_BINDING_DATA_Reserved1 : Int32 = 44
+
+pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int32 = 48
+
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletIdentity : Int32 = 0
+
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletSessionId : Int32 = 8
+
+pub const OFF_TRUSTLET_BINDING_DATA_TrustletSvn : Int32 = 40
+
+pub const SIZEOF_ENCLAVE_IDENTITY : Int32 = 152
+
+pub const SIZEOF_ENCLAVE_INFORMATION : Int32 = 176
+
+pub const SIZEOF_TRUSTLET_BINDING_DATA : Int32 = 56
+
+pub const WIN32_PACKAGE : String = "Enclaveapi"
+
+pub fn try_call_enclave(Int64, UInt64, Int32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_create_enclave(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_delete_enclave(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_enclave_copy_into_enclave(UInt64, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_enclave_copy_out_of_enclave(UInt64, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_enclave_get_enclave_information(UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_enclave_restrict_containing_process_access(Int32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_initialize_enclave(UInt64, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_is_enclave_type_supported(UInt32) -> Bool
+
+pub fn try_load_enclave_data(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_load_enclave_image_a(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_load_enclave_image_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_terminate_enclave(UInt64, Int32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

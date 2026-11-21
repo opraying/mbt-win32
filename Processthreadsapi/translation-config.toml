@@ -1,0 +1,43 @@
+[unit]
+framework = "Processthreadsapi"
+rdl = "metadata/win32/processthreadsapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "processthreadsapi.generated"
+
+[allowlist]
+GetCurrentProcessId = true
+GetCurrentThreadId = true
+GetCurrentProcess = true
+GetCurrentThread = true
+GetProcessId = true
+TlsAlloc = true
+TlsGetValue = true
+TlsSetValue = true
+TlsFree = true
+GetExitCodeProcess = true
+OpenProcess = true
+OpenThread = true
+TerminateProcess = true
+TerminateThread = true
+GetExitCodeThread = true
+GetThreadPriority = true
+SetThreadPriority = true
+GetPriorityClass = true
+SetPriorityClass = true
+ResumeThread = true
+SuspendThread = true
+SwitchToThread = true
+CreateProcessW = true
+OpenProcessToken = true
+GetSystemTimes = true
+
+[constants]
+STARTF_USESTDHANDLES = true
+CREATE_NO_WINDOW = true
+
+[struct_sizes]
+STARTUPINFOW = 104
+PROCESS_INFORMATION = 24
+
+[link]
+msvc_libs = "kernel32.lib;advapi32.lib"

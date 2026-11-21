@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Userenv"
+rdl = "metadata/win32/userenv.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "userenv.generated"
+
+[allowlist]
+# Skipped: Get*ProfileDirectory* (inout size + buffer), GPO list/RSop, AppContainer SID graphs, LoadUserProfile structs.
+CreateEnvironmentBlock = true
+DestroyEnvironmentBlock = true
+GetProfileType = true
+RefreshPolicy = true
+RefreshPolicyEx = true
+UnloadUserProfile = true
+EnterCriticalPolicySection = true
+LeaveCriticalPolicySection = true
+RegisterGPNotification = true
+UnregisterGPNotification = true
+DeleteProfileW = true
+GenerateGPNotification = true
+
+[link]
+msvc_libs = "userenv.lib"

@@ -1,0 +1,34 @@
+[unit]
+framework = "Gl"
+rdl = "metadata/win32/gl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gl.generated"
+
+[allowlist]
+# OpenGL 1.x core subset (opengl32.dll). Skip PFNGL* typedefs and pointer-heavy paths.
+glBegin = true
+glBindTexture = true
+glBlendFunc = true
+glClear = true
+glClearColor = true
+glClearDepth = true
+glColor3f = true
+glDeleteTextures = true
+glDepthFunc = true
+glDisable = true
+glDrawArrays = true
+glEnable = true
+glEnd = true
+glFinish = true
+glFlush = true
+glGenTextures = true
+glGetError = true
+glLoadIdentity = true
+glMatrixMode = true
+glOrtho = true
+glTexParameteri = true
+glVertex3f = true
+glViewport = true
+
+[link]
+msvc_libs = "opengl32.lib"

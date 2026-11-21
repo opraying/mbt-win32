@@ -1,0 +1,19 @@
+[unit]
+framework = "Commctrl"
+rdl = "metadata/win32/commctrl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "commctrl.generated"
+
+[allowlist]
+InitCommonControlsEx = true
+SetWindowSubclass = true
+RemoveWindowSubclass = true
+DefSubclassProc = true
+TaskDialog = true
+
+[enums]
+INITCOMMONCONTROLSEX_ICC = true
+TASKDIALOG_COMMON_BUTTON_FLAGS = true
+
+[link]
+msvc_libs = "comctl32.lib"

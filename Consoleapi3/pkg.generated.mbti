@@ -1,0 +1,95 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Consoleapi3"
+
+// Values
+pub const OFF_CONSOLE_FONT_INFOEX_FaceName : Int32 = 20
+
+pub const OFF_CONSOLE_FONT_INFOEX_FontFamily : Int32 = 12
+
+pub const OFF_CONSOLE_FONT_INFOEX_FontWeight : Int32 = 16
+
+pub const OFF_CONSOLE_FONT_INFOEX_cbSize : Int32 = 0
+
+pub const OFF_CONSOLE_FONT_INFOEX_dwFontSize : Int32 = 8
+
+pub const OFF_CONSOLE_FONT_INFOEX_nFont : Int32 = 4
+
+pub const OFF_CONSOLE_FONT_INFO_dwFontSize : Int32 = 4
+
+pub const OFF_CONSOLE_FONT_INFO_nFont : Int32 = 0
+
+pub const OFF_CONSOLE_HISTORY_INFO_HistoryBufferSize : Int32 = 4
+
+pub const OFF_CONSOLE_HISTORY_INFO_NumberOfHistoryBuffers : Int32 = 8
+
+pub const OFF_CONSOLE_HISTORY_INFO_cbSize : Int32 = 0
+
+pub const OFF_CONSOLE_HISTORY_INFO_dwFlags : Int32 = 12
+
+pub const OFF_CONSOLE_SELECTION_INFO_dwFlags : Int32 = 0
+
+pub const OFF_CONSOLE_SELECTION_INFO_dwSelectionAnchor : Int32 = 4
+
+pub const OFF_CONSOLE_SELECTION_INFO_srSelection : Int32 = 8
+
+pub const OFF_COORD_X : Int32 = 0
+
+pub const OFF_COORD_Y : Int32 = 2
+
+pub const SIZEOF_CONSOLE_FONT_INFO : Int32 = 8
+
+pub const SIZEOF_CONSOLE_FONT_INFOEX : Int32 = 84
+
+pub const SIZEOF_CONSOLE_HISTORY_INFO : Int32 = 16
+
+pub const SIZEOF_CONSOLE_SELECTION_INFO : Int32 = 16
+
+pub const SIZEOF_COORD : Int32 = 4
+
+pub const SIZEOF_SMALL_RECT : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Consoleapi3"
+
+pub fn alias_exes_length_w() -> UInt32
+
+pub fn alias_w(Bytes, Bytes, Bytes) -> UInt32
+
+pub fn aliases_length_w(Bytes) -> UInt32
+
+pub fn expunge_command_history_w(Bytes) -> Unit
+
+pub fn font_size(UInt64, UInt32) -> Int32
+
+pub fn process_list(Bytes, UInt32) -> UInt32
+
+pub fn try_add_alias_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_current_font(UInt64, Bool, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_current_font_ex(UInt64, Bool, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_display_mode(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_history_info(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_number_of_mouse_buttons(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_selection_info(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_set_current_font_ex(UInt64, Bool, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_set_display_mode(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_set_history_info(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_set_number_of_commands_w(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn window() -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

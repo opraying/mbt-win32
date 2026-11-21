@@ -1,0 +1,39 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shlobj_core"
+rdl = "metadata/win32/shlobj_core.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shlobj_core.generated"
+
+[allowlist]
+# shlobj_core.rdl mixes COM shell interfaces with plain SH*/IL*/Path* helpers.
+# Bound: non-COM SH*/IL*/Path* / IsUserAnAdmin (no IShell*/IID/IUnknown).
+# Curated CSIDL_*/SHCNE_*/SHCNF_* in Shlobj_core/constants.mbt.
+# Skipped: SHBind*/SHCreateShell*/SHGetDesktopFolder and other COM entry points.
+IsUserAnAdmin = true
+SHGetKnownFolderPath = true
+IsNetDrive = true
+RealDriveType = true
+PathIsExe = true
+ILFree = true
+ILGetSize = true
+ILIsEqual = true
+SHFree = true
+SHAlloc = true
+SHFlushSFCache = true
+SHRestricted = true
+SHCreateDirectory = true
+SHCreateDirectoryExW = true
+SHCreateDirectoryExA = true
+SHGetSpecialFolderPathW = true
+SHGetSpecialFolderPathA = true
+SHGetFolderPathW = true
+SHGetFolderPathA = true
+SHChangeNotify = true
+SHChangeNotifyDeregister = true
+RestartDialog = true
+RestartDialogEx = true
+
+[link]
+msvc_libs = "shell32.lib"

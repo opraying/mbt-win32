@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmshare"
+rdl = "metadata/win32/lmshare.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmshare.generated"
+
+[allowlist]
+NetShareAdd = true
+NetShareDel = true
+NetShareEnum = true
+NetShareGetInfo = true
+NetShareSetInfo = true
+NetShareCheck = true
+NetSessionEnum = true
+NetSessionDel = true
+NetSessionGetInfo = true
+NetFileEnum = true
+NetFileClose = true
+NetFileGetInfo = true
+# Skipped: NetServerAlias*; sticky/del-ex variants; NetConnectionEnum.
+
+NetConnectionEnum = true
+NetServerAliasAdd = true
+NetServerAliasDel = true
+NetServerAliasEnum = true
+NetShareDelEx = true
+NetShareDelSticky = true
+NetShareEnumSticky = true
+
+[link]
+msvc_libs = "netapi32.lib"

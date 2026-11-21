@@ -1,0 +1,5 @@
+{
+  "package": "win32/Dwmapi",
+  "dlls": ["dwmapi.dll"],
+  "msvc_libs": ["dwmapi.lib"]
+}

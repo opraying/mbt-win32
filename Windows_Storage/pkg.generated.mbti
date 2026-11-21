@@ -1,0 +1,286 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Windows_Storage"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const CREATION_COLLISION_OPTION_FAIL_IF_EXISTS : Int32 = 2
+
+pub const CREATION_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int32 = 0
+
+pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int32 = 3
+
+pub const CREATION_COLLISION_OPTION_REPLACE_EXISTING : Int32 = 1
+
+pub const FILE_ATTRIBUTES_ARCHIVE : UInt32 = 32
+
+pub const FILE_ATTRIBUTES_DIRECTORY : UInt32 = 16
+
+pub const FILE_ATTRIBUTES_LOCALLY_INCOMPLETE : UInt32 = 512
+
+pub const FILE_ATTRIBUTES_NORMAL : UInt32 = 0
+
+pub const FILE_ATTRIBUTES_READ_ONLY : UInt32 = 1
+
+pub const FILE_ATTRIBUTES_TEMPORARY : UInt32 = 256
+
+pub const NAME_COLLISION_OPTION_FAIL_IF_EXISTS : Int32 = 2
+
+pub const NAME_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int32 = 0
+
+pub const NAME_COLLISION_OPTION_REPLACE_EXISTING : Int32 = 1
+
+pub const PATH_IO_CLASS : String = "Windows.Storage.PathIO"
+
+pub const PATH_IO_SIG : String = "rc(Windows.Storage.PathIO;)"
+
+pub const QUERY_OPTIONS_CLASS : String = "Windows.Storage.Search.QueryOptions"
+
+pub const QUERY_OPTIONS_SIG : String = "rc(Windows.Storage.Search.QueryOptions;{1e5e46ee-0f45-4838-a8e9-d0479d446c30})"
+
+pub const STORAGE_DELETE_OPTION_DEFAULT : Int32 = 0
+
+pub const STORAGE_DELETE_OPTION_PERMANENT_DELETE : Int32 = 1
+
+pub const STORAGE_FOLDER_CLASS : String = "Windows.Storage.StorageFolder"
+
+pub const STORAGE_FOLDER_SIG : String = "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})"
+
+pub const STORAGE_ITEM_TYPES_FILE : UInt32 = 1
+
+pub const STORAGE_ITEM_TYPES_FOLDER : UInt32 = 2
+
+pub const STORAGE_ITEM_TYPES_NONE : UInt32 = 0
+
+pub const WINRT_NAMESPACE : String = "Windows.Storage"
+
+pub fn path_io_statics() -> IPathIOStatics raise @Win32Runtime.Win32Failure
+
+pub fn query_options_default_iid() -> @Win32Runtime.Guid
+
+pub fn query_options_factory() -> IQueryOptionsFactory raise @Win32Runtime.Win32Failure
+
+pub fn query_options_new() -> IQueryOptions raise @Win32Runtime.Win32Failure
+
+pub fn storage_folder_default_iid() -> @Win32Runtime.Guid
+
+pub fn storage_folder_statics() -> IStorageFolderStatics raise @Win32Runtime.Win32Failure
+
+pub fn storage_folder_statics2() -> IStorageFolderStatics2 raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IAsyncOperation_StorageFolder {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IAsyncOperation_StorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAsyncOperation_StorageFolder::completed(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IAsyncOperation_StorageFolder::completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IAsyncOperation_StorageFolder::completed_result_iid() -> @Win32Runtime.Guid
+pub fn IAsyncOperation_StorageFolder::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAsyncOperation_StorageFolder::get_results(Self) -> IStorageFolder raise @Win32Runtime.Win32Failure
+pub fn IAsyncOperation_StorageFolder::iid() -> @Win32Runtime.Guid
+pub fn IAsyncOperation_StorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IAsyncOperation_StorageFolder::release(Self) -> Unit
+pub fn IAsyncOperation_StorageFolder::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct IPathIOStatics {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IPathIOStatics::append_lines_async(Self, String, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::append_lines_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::append_lines_with_encoding_async(Self, String, @Win32Runtime.ComPtr, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::append_lines_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::append_text_async(Self, String, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::append_text_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::append_text_with_encoding_async(Self, String, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::append_text_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPathIOStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPathIOStatics::iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_buffer_async(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_buffer_async_result_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_lines_async(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_lines_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_lines_async_result_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_lines_with_encoding_async(Self, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_lines_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_lines_with_encoding_async_result_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_text_async(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_text_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_text_async_result_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_text_with_encoding_async(Self, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::read_text_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::read_text_with_encoding_async_result_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::release(Self) -> Unit
+pub fn IPathIOStatics::write_buffer_async(Self, String, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::write_bytes_async(Self, String, Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_bytes_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::write_lines_async(Self, String, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_lines_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::write_lines_with_encoding_async(Self, String, @Win32Runtime.ComPtr, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_lines_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::write_text_async(Self, String, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_text_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IPathIOStatics::write_text_with_encoding_async(Self, String, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPathIOStatics::write_text_with_encoding_async_completed_handler_iid() -> @Win32Runtime.Guid
+
+pub struct IQueryOptions {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IQueryOptions::application_search_filter(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IQueryOptions::date_stack_option(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::file_type_filter(Self) -> IVector_String? raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::file_type_filter_result_iid() -> @Win32Runtime.Guid
+pub fn IQueryOptions::folder_depth(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IQueryOptions::group_property_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::iid() -> @Win32Runtime.Guid
+pub fn IQueryOptions::indexer_option(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::language(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::load_from_string(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::release(Self) -> Unit
+pub fn IQueryOptions::save_to_string(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_application_search_filter(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_folder_depth(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_indexer_option(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_language(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_property_prefetch(Self, UInt32, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_thumbnail_prefetch(Self, Int32, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::set_user_search_filter(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::sort_order(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IQueryOptions::sort_order_result_iid() -> @Win32Runtime.Guid
+pub fn IQueryOptions::user_search_filter(Self) -> String raise @Win32Runtime.Win32Failure
+
+pub struct IQueryOptionsFactory {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IQueryOptionsFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IQueryOptionsFactory::create_common_file_query(Self, Int32, @Win32Runtime.ComPtr) -> IQueryOptions raise @Win32Runtime.Win32Failure
+pub fn IQueryOptionsFactory::create_common_folder_query(Self, Int32) -> IQueryOptions raise @Win32Runtime.Win32Failure
+pub fn IQueryOptionsFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IQueryOptionsFactory::iid() -> @Win32Runtime.Guid
+pub fn IQueryOptionsFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IQueryOptionsFactory::release(Self) -> Unit
+
+pub struct IStorageFolder {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IStorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStorageFolder::create_file_async(Self, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::create_file_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_file_async_overload_default_options(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::create_file_async_overload_default_options_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_file_async_overload_default_options_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_file_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_folder_async(Self, String, Int32) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::create_folder_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_folder_async_overload_default_options(Self, String) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::create_folder_async_overload_default_options_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_folder_async_overload_default_options_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::create_folder_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStorageFolder::get_file_async(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_file_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_file_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_files_async_overload_default_options_start_and_count(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_files_async_overload_default_options_start_and_count_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_files_async_overload_default_options_start_and_count_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_folder_async(Self, String) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_folder_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_folder_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_folders_async_overload_default_options_start_and_count(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_folders_async_overload_default_options_start_and_count_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_folders_async_overload_default_options_start_and_count_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_item_async(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_item_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_item_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_items_async_overload_default_start_and_count(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::get_items_async_overload_default_start_and_count_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::get_items_async_overload_default_start_and_count_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::release(Self) -> Unit
+
+pub struct IStorageFolderStatics {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IStorageFolderStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStorageFolderStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStorageFolderStatics::get_folder_from_path_async(Self, String) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure
+pub fn IStorageFolderStatics::get_folder_from_path_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics::get_folder_from_path_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics::iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IStorageFolderStatics::release(Self) -> Unit
+
+pub struct IStorageFolderStatics2 {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IStorageFolderStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStorageFolderStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async(Self, @Win32Runtime.ComPtr, String) -> IAsyncOperation_StorageFolder raise @Win32Runtime.Win32Failure
+pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics2::iid() -> @Win32Runtime.Guid
+pub fn IStorageFolderStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IStorageFolderStatics2::release(Self) -> Unit
+
+pub struct IStorageItem {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IStorageItem::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStorageItem::attributes(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::date_created(Self) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::delete_async(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::delete_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::delete_async_overload_default_options(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::delete_async_overload_default_options_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStorageItem::get_basic_properties_async(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::get_basic_properties_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::get_basic_properties_async_result_iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::is_of_type(Self, UInt32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::path(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::release(Self) -> Unit
+pub fn IStorageItem::rename_async(Self, String, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::rename_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IStorageItem::rename_async_overload_default_options(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IStorageItem::rename_async_overload_default_options_completed_handler_iid() -> @Win32Runtime.Guid
+
+pub struct IVector_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IVector_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IVector_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_view(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid
+pub fn IVector_String::iid() -> @Win32Runtime.Guid
+pub fn IVector_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IVector_String::release(Self) -> Unit
+pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::replace_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+// Type aliases
+
+// Traits

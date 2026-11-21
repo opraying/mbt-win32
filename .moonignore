@@ -1,0 +1,8 @@
+_cache/
+_build/
+_release/
+spikes/
+metadata/
+scripts/
+*.md
+Win32Tools/

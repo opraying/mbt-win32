@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winternl"
+rdl = "metadata/win32/winternl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winternl.generated"
+
+[allowlist]
+# Skipped: Nt* (no ImplMap / not projected from winmd for this allowlist),
+# RtlInit*/string conversions (ANSI_STRING/UNICODE_STRING graphs).
+RtlCharToInteger = true
+RtlFreeAnsiString = true
+RtlFreeOemString = true
+RtlFreeUnicodeString = true
+RtlLocalTimeToSystemTime = true
+RtlNtStatusToDosError = true
+RtlTimeToSecondsSince1970 = true
+RtlUniform = true
+RtlUnicodeToMultiByteSize = true
+RtlIsNameLegalDOS8Dot3 = true
+RtlConvertSidToUnicodeString = true
+
+[link]
+msvc_libs = "ntdll.lib"

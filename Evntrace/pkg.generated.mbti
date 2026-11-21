@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Evntrace"
+
+// Values
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0
+
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8
+
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int32 = 12
+
+pub const OFF_EVENT_INSTANCE_INFO_InstanceId : Int32 = 8
+
+pub const OFF_EVENT_INSTANCE_INFO_RegHandle : Int32 = 0
+
+pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int32 = 16
+
+pub const SIZEOF_EVENT_INSTANCE_INFO : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Evntrace"
+
+pub fn try_close_trace(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_control_trace_a(UInt64, UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_control_trace_w(UInt64, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_create_trace_instance_id(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_enable_trace(UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_enable_trace_ex(Bytes, UInt64, UInt64, UInt32, Byte, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_enable_trace_ex2(UInt64, Bytes, UInt32, Byte, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_enumerate_trace_guids(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_flush_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_flush_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_trace_enable_flags(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_trace_enable_level(UInt64) -> Byte
+
+pub fn try_get_trace_logger_handle(UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_query_all_traces_w(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_query_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_query_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_remove_trace_callback(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_start_trace_a(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_start_trace_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_stop_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_stop_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_unregister_trace_guids(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

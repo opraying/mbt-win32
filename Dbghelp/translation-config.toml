@@ -1,0 +1,35 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dbghelp"
+rdl = "metadata/win32/dbghelp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dbghelp.generated"
+
+[allowlist]
+SymInitializeW = true
+SymCleanup = true
+SymSetOptions = true
+SymGetOptions = true
+SymRefreshModuleList = true
+SymUnloadModule64 = true
+GetSymLoadError = true
+MakeSureDirectoryPathExists = true
+SymSetParentWindow = true
+SymMatchStringW = true
+UnDecorateSymbolNameW = true
+SymInitialize = true
+ImagehlpApiVersion = true
+ImageNtHeader = true
+ImageDirectoryEntryToData = true
+SymGetSearchPathW = true
+SymSetSearchPathW = true
+SymGetModuleBase64 = true
+UnDecorateSymbolName = true
+SymMatchFileNameW = true
+SymUnloadModule = true
+# Skipped: GetTimestampForLoadedLibrary (param name `module` → reserved warn);
+# StackWalk*/SymFrom*/Enum*/SymLoadModuleEx* (callbacks / IMAGEHLP_SYMBOL structs).
+
+[link]
+msvc_libs = "dbghelp.lib"

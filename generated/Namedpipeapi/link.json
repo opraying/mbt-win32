@@ -1,0 +1,5 @@
+{
+  "package": "win32/Namedpipeapi",
+  "dlls": ["advapi32.dll", "kernel32.dll"],
+  "msvc_libs": ["advapi32.lib", "kernel32.lib"]
+}

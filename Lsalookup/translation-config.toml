@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lsalookup"
+rdl = "metadata/win32/lsalookup.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lsalookup.generated"
+
+[allowlist]
+# lsalookup.rdl is LSA_* lookup structs/typedefs (0 DLL exports).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

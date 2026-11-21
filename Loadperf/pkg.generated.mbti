@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Loadperf"
+
+// Values
+pub const WIN32_PACKAGE : String = "Loadperf"
+
+pub fn backup_perf_registry_to_file(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn install_perf_dll(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn install_perf_dll_a_raw(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn load_perf_counter_text_strings(Bytes, Bool) -> Result[Unit, UInt32]
+
+pub fn load_perf_counter_text_strings_a_raw(Bytes, Bool) -> Result[Unit, UInt32]
+
+pub fn restore_perf_registry_from_file(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_service_as_trusted(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_service_as_trusted_a_raw(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn unload_perf_counter_text_strings(Bytes, Bool) -> Result[Unit, UInt32]
+
+pub fn unload_perf_counter_text_strings_a_raw(Bytes, Bool) -> Result[Unit, UInt32]
+
+pub fn update_perf_name_files(Bytes, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn update_perf_name_files_a_raw(Bytes, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

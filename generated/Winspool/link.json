@@ -1,0 +1,5 @@
+{
+  "package": "win32/Winspool",
+  "dlls": ["winspool.drv"],
+  "msvc_libs": ["winspool.lib"]
+}

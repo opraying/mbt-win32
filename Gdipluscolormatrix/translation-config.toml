@@ -1,0 +1,12 @@
+[unit]
+framework = "Gdipluscolormatrix"
+rdl = "metadata/win32/gdipluscolormatrix.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdipluscolormatrix.generated"
+
+[allowlist]
+# gdipluscolormatrix.rdl is ColorMatrix enums/struct only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

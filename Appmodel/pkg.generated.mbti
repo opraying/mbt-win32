@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Appmodel"
+
+// Values
+pub const OFF_PACKAGE_ID_name : Int32 = 16
+
+pub const OFF_PACKAGE_ID_processorArchitecture : Int32 = 4
+
+pub const OFF_PACKAGE_ID_publisher : Int32 = 24
+
+pub const OFF_PACKAGE_ID_publisherId : Int32 = 40
+
+pub const OFF_PACKAGE_ID_reserved : Int32 = 0
+
+pub const OFF_PACKAGE_ID_resourceId : Int32 = 32
+
+pub const OFF_PACKAGE_ID_version : Int32 = 8
+
+pub const SIZEOF_PACKAGE_ID : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Appmodel"
+
+pub fn try_check_is_msix_package(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_close_package_info(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_current_application_user_model_id(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_current_package_family_name(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_current_package_full_name(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_current_package_id(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_current_package_path(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_package_path_by_full_name(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_open_package_info_by_full_name(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_package_family_name_from_full_name(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

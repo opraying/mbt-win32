@@ -1,0 +1,5 @@
+{
+  "package": "win32/Qos",
+  "dlls": [],
+  "msvc_libs": ["qwave.lib"]
+}

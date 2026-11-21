@@ -1,0 +1,1 @@
+../generated/Minschannel/minschannel.generated.mbt

@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sherrors"
+rdl = "metadata/win32/sherrors.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sherrors.generated"
+
+[allowlist]
+# sherrors.rdl is shell/copy-engine HRESULT constants (0 extern fns).
+# Curated COPYENGINE_E_* / LIBRARY_E_* in Sherrors/constants.mbt.
+# Win32Tools does not yet project RDL constants; expand as callers need.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

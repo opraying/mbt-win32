@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ocidl"
+rdl = "metadata/win32/ocidl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ocidl.generated"
+
+[allowlist]
+# ocidl.rdl is OLE control interfaces + HPALETTE/HRGN UserMarshal helpers; Sys stub is types-only for now.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

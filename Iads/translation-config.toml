@@ -1,0 +1,13 @@
+[unit]
+framework = "Iads"
+rdl = "metadata/win32/iads.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "iads.generated"
+
+[allowlist]
+# iads.rdl is ADSI COM interfaces / enums only (0 DLL exports).
+# Full COM projection is not yet emitted. Helpers live in Adshlp.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

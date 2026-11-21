@@ -1,0 +1,28 @@
+[unit]
+framework = "Fwpvi"
+rdl = "metadata/win32/fwpvi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fwpvi.generated"
+
+[allowlist]
+# fwpvi.rdl exposes unversioned aliases with #[library(..., import="*0")].
+# Win32Tools RDL path does not yet rewrite import= to the DLL symbol, so bind
+# the versioned winmd exports (same curated set as Fwpmu) for a linkable Sys stub.
+FwpmEngineOpen0 = true
+FwpmEngineClose0 = true
+FwpmFreeMemory0 = true
+FwpmTransactionBegin0 = true
+FwpmTransactionCommit0 = true
+FwpmTransactionAbort0 = true
+FwpmFilterAdd0 = true
+FwpmFilterDeleteById0 = true
+FwpmFilterDeleteByKey0 = true
+FwpmSubLayerAdd0 = true
+FwpmSubLayerDeleteByKey0 = true
+FwpmProviderAdd0 = true
+FwpmProviderDeleteByKey0 = true
+FwpmCalloutDeleteById0 = true
+FwpmCalloutDeleteByKey0 = true
+
+[link]
+msvc_libs = "fwpuclnt.lib"

@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cderr"
+rdl = "metadata/win32/cderr.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cderr.generated"
+
+[allowlist]
+# cderr.rdl is CommDlg extended-error constants (0 extern fns).
+# Curated CDERR_* / PDERR_* / FNERR_* / FRERR_* / CFERR_* / CCERR_* in Cderr/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ipifcons"
+rdl = "metadata/win32/ipifcons.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ipifcons.generated"
+
+[allowlist]
+# ipifcons.rdl is IF_TYPE_* / MIB_IF_TYPE_* constants (0 extern fns).
+# Curated common media types + admin/connection status in Ipifcons/constants.mbt.
+# Full IF_TYPE table (~200) left in RDL until const emit exists.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

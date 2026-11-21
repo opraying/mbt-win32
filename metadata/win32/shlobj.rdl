@@ -1,0 +1,317 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[packed(8)]
+        struct AASHELLMENUFILENAME {
+            cbTotal: SHORT,
+            rgbReserved: [BYTE; 12],
+            szFileName: [WCHAR; 1],
+        }
+        #[packed(8)]
+        struct AASHELLMENUITEM {
+            lpReserved1: *mut void,
+            iReserved: i32,
+            uiReserved: UINT,
+            lpName: LPAASHELLMENUFILENAME,
+            psz: LPWSTR,
+        }
+        #[packed(8)]
+        struct BANDINFOSFB {
+            dwMask: DWORD,
+            dwStateMask: DWORD,
+            dwState: DWORD,
+            crBkgnd: COLORREF,
+            crBtnLt: COLORREF,
+            crBtnDk: COLORREF,
+            wViewMode: WORD,
+            wAlign: WORD,
+            psf: IShellFolder,
+            pidl: LPITEMIDLIST,
+        }
+        const BMICON_LARGE: i32 = 0;
+        const BMICON_SMALL: i32 = 1;
+        const CLOSEPROPS_DISCARD: i32 = 1;
+        const CLOSEPROPS_NONE: i32 = 0;
+        const DBCID_CLSIDOFBAR: i32 = 2;
+        const DBCID_EMPTY: i32 = 0;
+        const DBCID_GETBAR: i32 = 4;
+        const DBCID_ONDRAG: i32 = 1;
+        const DBCID_RESIZE: i32 = 3;
+        const DBCID_UPDATESIZE: i32 = 5;
+        const DBC_GS_IDEAL: i32 = 0;
+        const DBC_GS_SIZEDOWN: i32 = 1;
+        const DBC_HIDE: i32 = 0;
+        const DBC_SHOW: i32 = 1;
+        const DBC_SHOWOBSCURE: i32 = 2;
+        const DWFAF_AUTOHIDE: i32 = 16;
+        const DWFAF_GROUP1: i32 = 2;
+        const DWFAF_GROUP2: i32 = 4;
+        const DWFAF_HIDDEN: i32 = 1;
+        const DWFRF_DELETECONFIGDATA: i32 = 1;
+        const DWFRF_NORMAL: i32 = 0;
+        #[library("SHDOCVW.dll")]
+        extern fn DoPrivacyDlg(#[in] #[opt] hwndOwner: HWND, #[in] pszUrl: PCWSTR, #[in] pPrivacyEnum: *mut IEnumPrivacyRecords, fReportAllSites: BOOL) -> HRESULT;
+        const FCIDM_STATUS: i32 = 40961;
+        const FCIDM_TOOLBAR: i32 = 40960;
+        const GADOF_DIRTY: i32 = 1;
+        const GETPROPS_NONE: i32 = 0;
+        #[guid(0xb22754e2_4574_11d1_9888_006097deacf9)]
+        interface IADesktopP2: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn ReReadWallpaper(&self) -> HRESULT;
+            fn GetADObjectFlags(&self, #[out] pdwFlags: *mut DWORD, dwMask: DWORD) -> HRESULT;
+            fn UpdateAllDesktopSubscriptions(&self) -> HRESULT;
+            fn MakeDynamicChanges(&self, #[in] pOleObj: IOleObject) -> HRESULT;
+        }
+        #[guid(0x52502ee0_ec80_11d0_89ab_00c04fc2972d)]
+        interface IActiveDesktopP: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn SetSafeMode(&self, dwFlags: DWORD) -> HRESULT;
+            fn EnsureUpdateHTML(&self) -> HRESULT;
+            fn SetScheme(&self, #[in] pwszSchemeName: PCWSTR, dwFlags: DWORD) -> HRESULT;
+            fn GetScheme(&self, #[buffer(*pdwcchBuffer)] #[out] pwszSchemeName: PWSTR, #[in] #[out] pdwcchBuffer: *mut DWORD, dwFlags: DWORD) -> HRESULT;
+        }
+        #[guid(0x596a9a94_013e_11d1_8d34_00a0c90f2719)]
+        interface IBanneredBar: IUnknown {
+            fn SetIconSize(&self, iIcon: DWORD) -> HRESULT;
+            fn GetIconSize(&self, #[out] piIcon: *mut DWORD) -> HRESULT;
+            fn SetBitmap(&self, #[in] hBitmap: HBITMAP) -> HRESULT;
+            fn GetBitmap(&self, #[out] phBitmap: *mut HBITMAP) -> HRESULT;
+        }
+        #[guid(0xe8025004_1c42_11d2_be2c_00a0c9a83da1)]
+        interface IColumnProvider: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn Initialize(&self, #[in] psci: LPCSHCOLUMNINIT) -> HRESULT;
+            fn GetColumnInfo(&self, dwIndex: DWORD, #[out] psci: *mut SHCOLUMNINFO) -> HRESULT;
+            fn GetItemData(&self, #[in] pscid: LPCSHCOLUMNID, #[in] pscd: LPCSHCOLUMNDATA, #[out] pvarData: *mut VARIANT) -> HRESULT;
+        }
+        #[guid(0x000214ef_0000_0000_c000_000000000046)]
+        interface ICopyHookA: IUnknown {
+            fn CopyCallback(&self, #[in] #[opt] hwnd: HWND, wFunc: UINT, wFlags: UINT, #[in] pszSrcFile: PCSTR, dwSrcAttribs: DWORD, #[in] #[opt] pszDestFile: PCSTR, dwDestAttribs: DWORD) -> UINT;
+        }
+        #[guid(0x000214fc_0000_0000_c000_000000000046)]
+        interface ICopyHookW: IUnknown {
+            fn CopyCallback(&self, #[in] #[opt] hwnd: HWND, wFunc: UINT, wFlags: UINT, #[in] pszSrcFile: PCWSTR, dwSrcAttribs: DWORD, #[in] #[opt] pszDestFile: PCWSTR, dwDestAttribs: DWORD) -> UINT;
+        }
+        #[guid(0x91956d21_9276_11d1_921a_006097df5bd4)]
+        interface ICurrentWorkingDirectory: IUnknown {
+            fn GetDirectory(&self, #[buffer(cchSize)] #[out] pwzPath: PWSTR, cchSize: DWORD) -> HRESULT;
+            fn SetDirectory(&self, #[in] pwzPath: PCWSTR) -> HRESULT;
+        }
+        const IDC_OFFLINE_HAND: i32 = 103;
+        const IDC_PANTOOL_HAND_CLOSED: i32 = 105;
+        const IDC_PANTOOL_HAND_OPEN: i32 = 104;
+        #[guid(0xeb0fe175_1a3a_11d0_89b3_00a0c90a90ac)]
+        interface IDeskBarClient: IOleWindow {
+            fn SetDeskBarSite(&self, #[in] #[opt] punkSite: IUnknown) -> HRESULT;
+            fn SetModeDBC(&self, dwMode: DWORD) -> HRESULT;
+            fn UIActivateDBC(&self, dwState: DWORD) -> HRESULT;
+            fn GetSize(&self, dwWhich: DWORD, #[out] prc: LPRECT) -> HRESULT;
+        }
+        #[guid(0x87d605e0_c511_11cf_89a9_00a0c9054129)]
+        interface IDocViewSite: IUnknown {
+            fn OnSetTitle(&self, #[in] pvTitle: *mut VARIANTARG) -> HRESULT;
+        }
+        #[guid(0x47d2657a_7b27_11d0_8ca9_00a0c92dbfe8)]
+        interface IDockingWindowFrame: IOleWindow {
+            fn AddToolbar(&self, #[in] punkSrc: IUnknown, #[in] pwszItem: PCWSTR, dwAddFlags: DWORD) -> HRESULT;
+            fn RemoveToolbar(&self, #[in] punkSrc: IUnknown, dwRemoveFlags: DWORD) -> HRESULT;
+            fn FindToolbar(&self, #[in] pwszItem: PCWSTR, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+        }
+        struct IEnumPrivacyRecords {}
+        #[guid(0x4622ad16_ff23_11d0_8d34_00a0c90f2719)]
+        interface IInitializeObject: IUnknown {
+            fn Initialize(&self) -> HRESULT;
+        }
+        #[guid(0x000214e1_0000_0000_c000_000000000046)]
+        interface INewShortcutHookA: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn SetReferent(&self, #[in] pcszReferent: PCSTR, #[in] #[opt] hwnd: HWND) -> HRESULT;
+            fn GetReferent(&self, #[buffer(cchReferent)] #[out] pszReferent: PSTR, cchReferent: i32) -> HRESULT;
+            fn SetFolder(&self, #[in] pcszFolder: PCSTR) -> HRESULT;
+            fn GetFolder(&self, #[buffer(cchFolder)] #[out] pszFolder: PSTR, cchFolder: i32) -> HRESULT;
+            fn GetName(&self, #[buffer(cchName)] #[out] pszName: PSTR, cchName: i32) -> HRESULT;
+            fn GetExtension(&self, #[buffer(cchExtension)] #[out] pszExtension: PSTR, cchExtension: i32) -> HRESULT;
+        }
+        #[guid(0x000214f7_0000_0000_c000_000000000046)]
+        interface INewShortcutHookW: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppv: *mut *mut void) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn SetReferent(&self, #[in] pcszReferent: PCWSTR, #[in] #[opt] hwnd: HWND) -> HRESULT;
+            fn GetReferent(&self, #[buffer(cchReferent)] #[out] pszReferent: PWSTR, cchReferent: i32) -> HRESULT;
+            fn SetFolder(&self, #[in] pcszFolder: PCWSTR) -> HRESULT;
+            fn GetFolder(&self, #[buffer(cchFolder)] #[out] pszFolder: PWSTR, cchFolder: i32) -> HRESULT;
+            fn GetName(&self, #[buffer(cchName)] #[out] pszName: PWSTR, cchName: i32) -> HRESULT;
+            fn GetExtension(&self, #[buffer(cchExtension)] #[out] pszExtension: PWSTR, cchExtension: i32) -> HRESULT;
+        }
+        const ISFBVIEWMODE_LARGEICONS: i32 = 2;
+        const ISFBVIEWMODE_SMALLICONS: i32 = 1;
+        const ISFB_MASK_BKCOLOR: i32 = 2;
+        const ISFB_MASK_COLORS: i32 = 32;
+        const ISFB_MASK_IDLIST: i32 = 16;
+        const ISFB_MASK_SHELLFOLDER: i32 = 8;
+        const ISFB_MASK_STATE: i32 = 1;
+        const ISFB_MASK_VIEWMODE: i32 = 4;
+        const ISFB_STATE_ALLOWRENAME: i32 = 2;
+        const ISFB_STATE_BTNMINSIZE: i32 = 256;
+        const ISFB_STATE_CHANNELBAR: i32 = 16;
+        const ISFB_STATE_DEBOSSED: i32 = 1;
+        const ISFB_STATE_DEFAULT: i32 = 0;
+        const ISFB_STATE_FULLOPEN: i32 = 64;
+        const ISFB_STATE_NONAMESORT: i32 = 128;
+        const ISFB_STATE_NOSHOWTEXT: i32 = 4;
+        const ISFB_STATE_QLINKSMODE: i32 = 32;
+        #[guid(0x7fe80cc8_c247_11d0_b93a_00a0c90312e1)]
+        interface IShellFolderBand: IUnknown {
+            fn InitializeSFB(&self, #[in] #[opt] psf: IShellFolder, #[in] #[opt] pidl: LPCITEMIDLIST) -> HRESULT;
+            fn SetBandInfoSFB(&self, #[in] pbi: PBANDINFOSFB) -> HRESULT;
+            fn GetBandInfoSFB(&self, #[in] #[out] pbi: PBANDINFOSFB) -> HRESULT;
+        }
+        #[guid(0x4ea39266_7211_409f_b622_f63dbd16c533)]
+        interface IThumbnailCapture: IUnknown {
+            fn CaptureThumbnail(&self, #[in] pMaxSize: *const SIZE, #[in] pHTMLDoc2: IUnknown, #[out] phbmThumbnail: *mut HBITMAP) -> HRESULT;
+        }
+        #[library("SHDOCVW.dll")]
+        extern fn ImportPrivacySettings(#[in] pszFilename: PCWSTR, #[in] #[out] pfParsePrivacyPreferences: *mut BOOL, #[in] #[out] pfParsePerSiteRules: *mut BOOL) -> BOOL;
+        type LPAASHELLMENUFILENAME = *mut AASHELLMENUFILENAME;
+        type LPAASHELLMENUITEM = *mut AASHELLMENUITEM;
+        type LPACTIVEDESKTOPP = IActiveDesktopP;
+        type LPADESKTOPP2 = IADesktopP2;
+        type LPCOPYHOOKA = ICopyHookA;
+        type LPCOPYHOOKW = ICopyHookW;
+        type LPCSHCOLUMNDATA = *const SHCOLUMNDATA;
+        type LPCSHCOLUMNINFO = *const SHCOLUMNINFO;
+        type LPCSHCOLUMNINIT = *const SHCOLUMNINIT;
+        type LPSFV_SETITEMPOS = *mut SFV_SETITEMPOS;
+        type LPSHCOLUMNDATA = *mut SHCOLUMNDATA;
+        type LPSHCOLUMNINFO = *mut SHCOLUMNINFO;
+        type LPSHCOLUMNINIT = *mut SHCOLUMNINIT;
+        type LPSHChangeProductKeyAsIDList = *mut SHChangeProductKeyAsIDList;
+        type LPTBINFO = *mut TBINFO;
+        type LPTHUMBNAILCAPTURE = IThumbnailCapture;
+        const OPENPROPS_INHIBITPIF: i32 = 32768;
+        const OPENPROPS_NONE: i32 = 0;
+        const PANE_NAVIGATION: i32 = 5;
+        const PANE_NONE: DWORD = 4294967295;
+        const PANE_OFFLINE: i32 = 2;
+        const PANE_PRINTER: i32 = 3;
+        const PANE_PRIVACY: i32 = 7;
+        const PANE_PROGRESS: i32 = 6;
+        const PANE_SSL: i32 = 4;
+        const PANE_ZONE: i32 = 1;
+        type PBANDINFOSFB = *mut BANDINFOSFB;
+        type PCSFV_SETITEMPOS = *const SFV_SETITEMPOS;
+        #[library("SHELL32.dll")]
+        extern fn PathIsSlowA(#[in] pszFile: LPCSTR, dwAttr: DWORD) -> BOOL;
+        #[library("SHELL32.dll")]
+        extern fn PathIsSlowW(#[in] pszFile: LPCWSTR, dwAttr: DWORD) -> BOOL;
+        #[library("SHELL32.dll")]
+        extern fn PathQualify(#[in] #[out] psz: PWSTR);
+        const SCHEME_CREATE: i32 = 128;
+        const SCHEME_DISPLAY: i32 = 1;
+        const SCHEME_DONOTUSE: i32 = 64;
+        const SCHEME_EDIT: i32 = 2;
+        const SCHEME_GLOBAL: i32 = 8;
+        const SCHEME_LOCAL: i32 = 4;
+        const SCHEME_REFRESH: i32 = 16;
+        const SCHEME_UPDATE: i32 = 32;
+        const SETPROPS_NONE: i32 = 0;
+        const SFBID_PIDLCHANGED: i32 = 0;
+        const SFVM_ADDOBJECT: i32 = 3;
+        const SFVM_GETSELECTEDOBJECTS: i32 = 9;
+        const SFVM_REARRANGE: i32 = 1;
+        const SFVM_REMOVEOBJECT: i32 = 6;
+        const SFVM_SETCLIPBOARD: i32 = 16;
+        const SFVM_SETITEMPOS: i32 = 14;
+        const SFVM_SETPOINTS: i32 = 23;
+        const SFVM_UPDATEOBJECT: i32 = 7;
+        #[packed(8)]
+        struct SFV_SETITEMPOS {
+            pidl: LPCITEMIDLIST,
+            pt: POINT,
+        }
+        const SHCDF_UPDATEITEM: i32 = 1;
+        #[packed(8)]
+        struct SHCOLUMNDATA {
+            dwFlags: ULONG,
+            dwFileAttributes: DWORD,
+            dwReserved: ULONG,
+            pwszExt: *mut WCHAR,
+            wszFile: [WCHAR; 260],
+        }
+        #[packed(1)]
+        struct SHCOLUMNINFO {
+            scid: SHCOLUMNID,
+            vt: VARTYPE,
+            fmt: DWORD,
+            cChars: UINT,
+            csFlags: DWORD,
+            wszTitle: [WCHAR; 80],
+            wszDescription: [WCHAR; 128],
+        }
+        #[packed(8)]
+        struct SHCOLUMNINIT {
+            dwFlags: ULONG,
+            dwReserved: ULONG,
+            wszFolder: [WCHAR; 260],
+        }
+        #[library("SHELL32.dll")]
+        extern fn SHChangeNotifyRegisterThread(status: SCNRT_STATUS);
+        #[packed(1)]
+        struct SHChangeProductKeyAsIDList {
+            cb: USHORT,
+            wszProductKey: [WCHAR; 39],
+            cbZero: USHORT,
+        }
+        #[library("SHELL32.dll")]
+        extern fn SHCreatePropSheetExtArray(#[in] hKey: HKEY, #[in] #[opt] pszSubKey: PCWSTR, max_iface: UINT) -> HPSXA;
+        #[library("SHELL32.dll")]
+        extern fn SHCreateQueryCancelAutoPlayMoniker(#[out] #[retval] ppmoniker: *mut IMoniker) -> HRESULT;
+        #[library("SHELL32.dll")]
+        extern fn SHMultiFileProperties(#[in] pdtobj: IDataObject, dwFlags: DWORD) -> HRESULT;
+        #[library("SHELL32.dll")]
+        extern fn SHOpenPropSheetW(#[in] #[opt] pszCaption: LPCWSTR, #[buffer(ckeys)] #[in] #[opt] ahkeys: *mut HKEY, ckeys: UINT, #[in] #[opt] pclsidDefault: *const CLSID, #[in] pdtobj: IDataObject, #[in] #[opt] psb: IShellBrowser, #[in] #[opt] pStartPage: LPCWSTR) -> BOOL;
+        const SSM_CLEAR: i32 = 0;
+        const SSM_REFRESH: i32 = 2;
+        const SSM_SET: i32 = 1;
+        const SSM_UPDATE: i32 = 4;
+        #[library("SHDOCVW.dll")]
+        extern fn SoftwareUpdateMessageBox(#[in] #[opt] hWnd: HWND, #[in] pszDistUnit: PCWSTR, dwFlags: DWORD, #[opt] #[out] psdi: LPSOFTDISTINFO) -> DWORD;
+        const TBIF_APPEND: i32 = 0;
+        const TBIF_DEFAULT: i32 = 0;
+        const TBIF_INTERNETBAR: i32 = 65536;
+        const TBIF_NOTOOLBAR: i32 = 196608;
+        const TBIF_PREPEND: i32 = 1;
+        const TBIF_REPLACE: i32 = 2;
+        const TBIF_STANDARDTOOLBAR: i32 = 131072;
+        #[packed(8)]
+        struct TBINFO {
+            cbuttons: UINT,
+            uFlags: UINT,
+        }
+    }
+}

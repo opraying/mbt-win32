@@ -1,0 +1,26 @@
+[unit]
+framework = "Wintrust"
+rdl = "metadata/win32/wintrust.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wintrust.generated"
+
+[allowlist]
+WinVerifyTrust = true
+WinVerifyTrustEx = true
+WTHelperProvDataFromStateData = true
+OpenPersonalTrustDBDialog = true
+OpenPersonalTrustDBDialogEx = true
+WintrustGetRegPolicyFlags = true
+WintrustSetRegPolicyFlags = true
+WintrustAddActionID = true
+WTHelperCertCheckValidSignature = true
+WTHelperCertIsSelfSigned = true
+WTHelperGetProvCertFromChain = true
+WTHelperGetProvSignerFromChain = true
+WintrustRemoveActionID = true
+WintrustSetDefaultIncludePEPageHashes = true
+WintrustGetDefaultForUsage = true
+WintrustAddDefaultForUsage = true
+
+[link]
+msvc_libs = "wintrust.lib"

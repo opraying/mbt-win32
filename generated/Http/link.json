@@ -1,0 +1,5 @@
+{
+  "package": "win32/Http",
+  "dlls": ["httpapi.dll"],
+  "msvc_libs": ["httpapi.lib"]
+}

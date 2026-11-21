@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winefs"
+rdl = "metadata/win32/winefs.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winefs.generated"
+
+[allowlist]
+# EFS user/metadata helpers via advapi32.
+AddUsersToEncryptedFile = true
+RemoveUsersFromEncryptedFile = true
+QueryUsersOnEncryptedFile = true
+QueryRecoveryAgentsOnEncryptedFile = true
+FreeEncryptionCertificateHashList = true
+EncryptionDisable = true
+DuplicateEncryptionInfoFile = true
+SetUserFileEncryptionKey = true
+GetEncryptedFileMetadata = true
+SetEncryptedFileMetadata = true
+FreeEncryptedFileMetadata = true
+SetUserFileEncryptionKeyEx = true
+
+[link]
+msvc_libs = "advapi32.lib"

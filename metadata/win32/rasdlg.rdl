@@ -1,0 +1,127 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const RASDDFLAG_AoacRedial: i32 = 4;
+        const RASDDFLAG_LinkFailure: u32 = 2147483648;
+        const RASDDFLAG_NoPrompt: i32 = 2;
+        const RASDDFLAG_PositionDlg: i32 = 1;
+        const RASEDFLAG_IncomingConnection: i32 = 1024;
+        const RASEDFLAG_InternetEntry: i32 = 256;
+        const RASEDFLAG_NAT: i32 = 512;
+        const RASEDFLAG_NewBroadbandEntry: i32 = 128;
+        const RASEDFLAG_NewEntry: i32 = 2;
+        const RASEDFLAG_NewPhoneEntry: i32 = 16;
+        const RASEDFLAG_NewTunnelEntry: i32 = 32;
+        const RASEDFLAG_NoRename: i32 = 8;
+        const RASEDFLAG_PositionDlg: i32 = 1;
+        const RASEDFLAG_ShellOwned: i32 = 1073741824;
+        const RASNOUSER_SmartCard: i32 = 1;
+        const RASPBDEVENT_AddEntry: i32 = 1;
+        const RASPBDEVENT_DialEntry: i32 = 4;
+        const RASPBDEVENT_EditEntry: i32 = 2;
+        const RASPBDEVENT_EditGlobals: i32 = 5;
+        const RASPBDEVENT_NoUser: i32 = 6;
+        const RASPBDEVENT_NoUserEdit: i32 = 7;
+        const RASPBDEVENT_RemoveEntry: i32 = 3;
+        const RASPBDFLAG_ForceCloseOnDial: i32 = 2;
+        const RASPBDFLAG_NoUser: i32 = 16;
+        const RASPBDFLAG_PositionDlg: i32 = 1;
+        const RASPBDFLAG_UpdateDefaults: u32 = 2147483648;
+        extern fn RASPBDLGFUNCA(param0: ULONG_PTR, param1: DWORD, param2: LPSTR, param3: LPVOID);
+        extern fn RASPBDLGFUNCW(param0: ULONG_PTR, param1: DWORD, param2: LPWSTR, param3: LPVOID);
+        extern fn RasCustomDialDlgFn(hInstDll: HINSTANCE, dwFlags: DWORD, lpszPhonebook: LPWSTR, lpszEntry: LPWSTR, lpszPhoneNumber: LPWSTR, lpInfo: *mut tagRASDIALDLG, pvInfo: PVOID) -> BOOL;
+        extern fn RasCustomEntryDlgFn(hInstDll: HINSTANCE, lpszPhonebook: LPWSTR, lpszEntry: LPWSTR, lpInfo: *mut tagRASENTRYDLGA, dwFlags: DWORD) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasDialDlgA(#[in] #[opt] lpszPhonebook: LPSTR, #[in] #[opt] lpszEntry: LPSTR, #[in] #[opt] lpszPhoneNumber: LPSTR, #[in] #[out] lpInfo: *mut tagRASDIALDLG) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasDialDlgW(#[in] #[opt] lpszPhonebook: LPWSTR, #[in] #[opt] lpszEntry: LPWSTR, #[in] #[opt] lpszPhoneNumber: LPWSTR, #[in] #[out] lpInfo: *mut tagRASDIALDLG) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasEntryDlgA(#[in] #[opt] lpszPhonebook: LPSTR, #[in] #[opt] lpszEntry: LPSTR, lpInfo: *mut tagRASENTRYDLGA) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasEntryDlgW(#[in] #[opt] lpszPhonebook: LPWSTR, #[in] #[opt] lpszEntry: LPWSTR, lpInfo: *mut tagRASENTRYDLGW) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasPhonebookDlgA(#[in] #[opt] lpszPhonebook: LPSTR, #[in] #[opt] lpszEntry: LPSTR, lpInfo: *mut tagRASPBDLGA) -> BOOL;
+        #[library("RASDLG.dll")]
+        extern fn RasPhonebookDlgW(#[in] #[opt] lpszPhonebook: LPWSTR, #[in] #[opt] lpszEntry: LPWSTR, lpInfo: *mut tagRASPBDLGW) -> BOOL;
+        #[packed(4)]
+        struct tagRASDIALDLG {
+            dwSize: DWORD,
+            hwndOwner: HWND,
+            dwFlags: DWORD,
+            xDlg: LONG,
+            yDlg: LONG,
+            dwSubEntry: DWORD,
+            dwError: DWORD,
+            reserved: ULONG_PTR,
+            reserved2: ULONG_PTR,
+        }
+        #[packed(4)]
+        struct tagRASENTRYDLGA {
+            dwSize: DWORD,
+            hwndOwner: HWND,
+            dwFlags: DWORD,
+            xDlg: LONG,
+            yDlg: LONG,
+            szEntry: [CHAR; 257],
+            dwError: DWORD,
+            reserved: ULONG_PTR,
+            reserved2: ULONG_PTR,
+        }
+        #[packed(4)]
+        struct tagRASENTRYDLGW {
+            dwSize: DWORD,
+            hwndOwner: HWND,
+            dwFlags: DWORD,
+            xDlg: LONG,
+            yDlg: LONG,
+            szEntry: [WCHAR; 257],
+            dwError: DWORD,
+            reserved: ULONG_PTR,
+            reserved2: ULONG_PTR,
+        }
+        #[packed(4)]
+        struct tagRASNOUSERA {
+            dwSize: DWORD,
+            dwFlags: DWORD,
+            dwTimeoutMs: DWORD,
+            szUserName: [CHAR; 257],
+            szPassword: [CHAR; 257],
+            szDomain: [CHAR; 16],
+        }
+        #[packed(4)]
+        struct tagRASNOUSERW {
+            dwSize: DWORD,
+            dwFlags: DWORD,
+            dwTimeoutMs: DWORD,
+            szUserName: [WCHAR; 257],
+            szPassword: [WCHAR; 257],
+            szDomain: [WCHAR; 16],
+        }
+        #[packed(4)]
+        struct tagRASPBDLGA {
+            dwSize: DWORD,
+            hwndOwner: HWND,
+            dwFlags: DWORD,
+            xDlg: LONG,
+            yDlg: LONG,
+            dwCallbackId: ULONG_PTR,
+            pCallback: RASPBDLGFUNCA,
+            dwError: DWORD,
+            reserved: ULONG_PTR,
+            reserved2: ULONG_PTR,
+        }
+        #[packed(4)]
+        struct tagRASPBDLGW {
+            dwSize: DWORD,
+            hwndOwner: HWND,
+            dwFlags: DWORD,
+            xDlg: LONG,
+            yDlg: LONG,
+            dwCallbackId: ULONG_PTR,
+            pCallback: RASPBDLGFUNCW,
+            dwError: DWORD,
+            reserved: ULONG_PTR,
+            reserved2: ULONG_PTR,
+        }
+    }
+}

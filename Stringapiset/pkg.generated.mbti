@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Stringapiset"
+
+// Values
+pub const WIN32_PACKAGE : String = "Stringapiset"
+
+pub fn try_compare_string_ordinal(Bytes, Int32, Bytes, Int32, Int32) -> Result[Int32, UInt32]
+
+pub fn try_compare_string_w(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_fold_string_w(UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_get_string_type_ex_w(UInt32, UInt32, Bytes, Int32, UInt64) -> Result[Int32, UInt32]
+
+pub fn try_get_string_type_w(UInt32, Bytes, Int32, UInt64) -> Result[Int32, UInt32]
+
+pub fn try_lc_map_string_w(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_multi_byte_to_wide_char(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_wide_char_to_multi_byte(UInt32, UInt32, Bytes, Int32, Bytes, Int32, UInt64, UInt64) -> Result[Int32, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

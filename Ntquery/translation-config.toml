@@ -1,0 +1,18 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ntquery"
+rdl = "metadata/win32/ntquery.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ntquery.generated"
+
+[allowlist]
+# IFilter bind helpers (ntquery.h / query.dll).
+# libraries: query.dll
+BindIFilterFromStorage = true
+BindIFilterFromStream = true
+LoadIFilter = true
+LoadIFilterEx = true
+
+[link]
+msvc_libs = "query.lib"

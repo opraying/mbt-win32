@@ -1,0 +1,37 @@
+[unit]
+framework = "Bcrypt"
+rdl = "metadata/win32/bcrypt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "bcrypt.generated"
+
+[allowlist]
+BCryptOpenAlgorithmProvider = true
+BCryptCloseAlgorithmProvider = true
+BCryptGetProperty = true
+BCryptCreateHash = true
+BCryptDestroyHash = true
+BCryptHashData = true
+BCryptFinishHash = true
+BCryptGenRandom = true
+BCryptDestroyKey = true
+BCryptDestroySecret = true
+BCryptEncrypt = true
+BCryptDecrypt = true
+BCryptHash = true
+BCryptSetProperty = true
+BCryptFreeBuffer = true
+BCryptGenerateSymmetricKey = true
+BCryptDuplicateHash = true
+BCryptDuplicateKey = true
+BCryptSecretAgreement = true
+BCryptImportKey = true
+
+[constants]
+BCRYPT_USE_SYSTEM_PREFERRED_RNG = true
+BCRYPT_ALG_HANDLE_HMAC_FLAG = true
+BCRYPT_BLOCK_PADDING = true
+
+# Skipped: Enum*/Context* registration, multi-op, encapsulate (heavy buffers).
+
+[link]
+msvc_libs = "bcrypt.lib"

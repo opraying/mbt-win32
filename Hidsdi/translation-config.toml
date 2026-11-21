@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Hidsdi"
+rdl = "metadata/win32/hidsdi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "hidsdi.generated"
+
+[allowlist]
+HidD_GetHidGuid = true
+HidD_GetAttributes = true
+HidD_GetPreparsedData = true
+HidD_FreePreparsedData = true
+HidD_FlushQueue = true
+HidD_GetManufacturerString = true
+HidD_GetProductString = true
+HidD_GetSerialNumberString = true
+HidD_GetNumInputBuffers = true
+HidD_SetNumInputBuffers = true
+HidD_GetFeature = true
+HidD_SetFeature = true
+HidD_GetInputReport = true
+HidD_SetOutputReport = true
+# Skipped: configuration / indexed / physical / MsGenre.
+
+[link]
+msvc_libs = "hid.lib"

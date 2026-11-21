@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmalert"
+rdl = "metadata/win32/lmalert.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmalert.generated"
+
+[allowlist]
+NetAlertRaise = true
+NetAlertRaiseEx = true
+
+[link]
+msvc_libs = "netapi32.lib"

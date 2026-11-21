@@ -1,0 +1,13 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Nb30"
+rdl = "metadata/win32/nb30.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "nb30.generated"
+
+[allowlist]
+Netbios = true
+
+[link]
+msvc_libs = "netapi32.lib"

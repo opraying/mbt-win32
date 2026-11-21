@@ -1,0 +1,5 @@
+{
+  "package": "win32/Wcmapi",
+  "dlls": ["iphlpapi.dll", "ondemandconnroutehelper.dll", "wcmapi.dll"],
+  "msvc_libs": ["iphlpapi.lib", "ondemandconnroutehelper.lib", "wcmapi.lib"]
+}

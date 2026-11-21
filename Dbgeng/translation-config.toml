@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dbgeng"
+rdl = "metadata/win32/dbgeng.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dbgeng.generated"
+
+[allowlist]
+# dbgeng COM entry points (IDebugClient factories). Skipped: extension callbacks / COM ifaces.
+DebugConnect = true
+DebugConnectWide = true
+DebugCreate = true
+DebugCreateEx = true
+
+[link]
+msvc_libs = "dbgeng.lib"

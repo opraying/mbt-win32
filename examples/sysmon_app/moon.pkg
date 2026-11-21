@@ -1,0 +1,18 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Dwmapi",
+  "win32/Processenv",
+  "win32/Processthreadsapi",
+  "win32/Psapi",
+  "win32/Shellapi",
+  "win32/Sysinfoapi",
+  "win32/Tlhelp32",
+  "win32/Wingdi",
+  "win32/Winuser",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

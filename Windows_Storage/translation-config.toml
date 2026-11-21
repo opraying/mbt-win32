@@ -1,0 +1,24 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Storage"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Storage"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "StorageFolder",
+  "IStorageFolder",
+  "IStorageItem",
+  "PathIO",
+  # IVector<String> producer (QueryOptions.FileTypeFilter) for the smoke test.
+  "Windows.Storage.Search.QueryOptions",
+]
+# Generic instantiations projected as concrete wrappers (IID via
+# winrt_parameterized_iid); methods returning them use the wrapper.
+generics = [
+  "Windows.Foundation.IAsyncOperation`1<Windows.Storage.StorageFolder>",
+  "Windows.Foundation.Collections.IVector`1<String>",
+]

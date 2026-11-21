@@ -1,0 +1,13 @@
+[unit]
+framework = "Wincontypes"
+rdl = "metadata/win32/wincontypes.rdl"
+# Force RDL: empty allowlist + shared winmd cache key collides with Wincon.
+winmd = "_cache/force-rdl-Wincontypes.winmd"
+stub = "wincontypes.generated"
+
+# Types-only RDL (COORD/INPUT_RECORD/…); no extern fns to allowlist yet.
+# Translator emits methods only — empty stub until constants/structs emit lands.
+[allowlist]
+
+[link]
+msvc_libs = "kernel32.lib"

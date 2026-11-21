@@ -1,0 +1,20 @@
+[unit]
+framework = "Dxgi"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dxgi.generated"
+
+[allowlist]
+CreateDXGIFactory = true
+CreateDXGIFactory1 = true
+CreateDXGIFactory2 = true
+DXGIDeclareAdapterRemovalSupport = true
+
+[enums]
+DXGI_CREATE_FACTORY_FLAGS = true
+DXGI_FORMAT = true
+
+[interfaces]
+names = ["IDXGIObject", "IDXGIFactory", "IDXGIFactory1", "IDXGIAdapter", "IDXGIAdapter1"]
+
+[link]
+msvc_libs = "dxgi.lib"

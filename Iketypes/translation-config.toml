@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Iketypes"
+rdl = "metadata/win32/iketypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "iketypes.generated"
+
+[allowlist]
+# iketypes.rdl is IKE/AuthIP types + cert-auth flags (0 extern fns).
+# Curated IKEEXT_CERT_* in Iketypes/constants.mbt.
+# Fwpmu owns IKE policy management APIs.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

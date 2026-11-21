@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ntsecapi"
+
+// Values
+pub const OFF_ACL_AceCount : Int32 = 4
+
+pub const OFF_ACL_AclRevision : Int32 = 0
+
+pub const OFF_ACL_AclSize : Int32 = 2
+
+pub const OFF_ACL_Sbz1 : Int32 = 1
+
+pub const OFF_ACL_Sbz2 : Int32 = 6
+
+pub const OFF_LUID_HighPart : Int32 = 4
+
+pub const OFF_LUID_LowPart : Int32 = 0
+
+pub const SIZEOF_ACL : Int32 = 8
+
+pub const SIZEOF_LUID : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Ntsecapi"
+
+pub fn connect_untrusted(Bytes) -> Result[Unit, UInt32]
+
+pub fn deregister_logon_process(UInt64) -> Result[Unit, UInt32]
+
+pub fn enumerate_logon_sessions(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn free_audit(UInt64) -> Unit
+
+pub fn free_memory(UInt64) -> Result[Unit, UInt32]
+
+pub fn free_return_buffer(UInt64) -> Result[Unit, UInt32]
+
+pub fn nt_status_to_win_error(Int32) -> UInt32
+
+pub fn set_global_sacl_a(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_global_sacl_w(Bytes, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

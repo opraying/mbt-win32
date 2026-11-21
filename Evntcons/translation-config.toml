@@ -1,0 +1,18 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Evntcons"
+rdl = "metadata/win32/evntcons.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "evntcons.generated"
+
+[allowlist]
+# evntcons.rdl: ETW consumer flags + EventAccess* ACL helpers (3 extern fns).
+# Curated EVENT_ENABLE_PROPERTY_* in Evntcons/constants.mbt.
+# Bound: EventAccessControl / EventAccessQuery / EventAccessRemove.
+EventAccessControl = true
+EventAccessQuery = true
+EventAccessRemove = true
+
+[link]
+msvc_libs = "advapi32.lib"

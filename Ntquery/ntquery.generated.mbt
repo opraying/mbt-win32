@@ -1,0 +1,1 @@
+../generated/Ntquery/ntquery.generated.mbt

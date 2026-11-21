@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ioapiset"
+rdl = "metadata/win32/ioapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ioapiset.generated"
+
+[allowlist]
+CancelIo = true
+CancelIoEx = true
+CancelSynchronousIo = true
+CreateIoCompletionPort = true
+DeviceIoControl = true
+GetOverlappedResult = true
+GetOverlappedResultEx = true
+GetQueuedCompletionStatus = true
+GetQueuedCompletionStatusEx = true
+PostQueuedCompletionStatus = true
+# Optional OVERLAPPED* / buffers emit as Bytes (pass sized scratch; no NULL).
+
+[struct_sizes]
+OVERLAPPED = 32
+OVERLAPPED_ENTRY = 32
+
+[nogil]
+# Blocking APIs: the Sys extern binds a generated trampoline that releases the
+# MoonBit GIL around the call (generated/Ioapiset/nogil.generated.c; TRANSLATOR.md).
+GetQueuedCompletionStatus = true
+GetQueuedCompletionStatusEx = true
+
+[link]
+msvc_libs = "kernel32.lib"

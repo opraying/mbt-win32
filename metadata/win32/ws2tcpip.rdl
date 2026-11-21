@@ -1,0 +1,76 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        type ADDRINFO = ADDRINFOA;
+        type ADDRINFOEX = ADDRINFOEXA;
+        type ADDRINFOT = ADDRINFOA;
+        const EAI_AGAIN: i32 = 11002;
+        const EAI_BADFLAGS: i32 = 10022;
+        const EAI_FAIL: i32 = 11003;
+        const EAI_FAMILY: i32 = 10047;
+        const EAI_IPSECPOLICY: i32 = 11033;
+        const EAI_MEMORY: i32 = 8;
+        const EAI_NODATA: i32 = 11001;
+        const EAI_NONAME: i32 = 11001;
+        const EAI_NOSECURENAME: i32 = 11032;
+        const EAI_SERVICE: i32 = 10109;
+        const EAI_SOCKTYPE: i32 = 10044;
+        #[library("WS2_32.dll", import = "freeaddrinfo")]
+        extern fn FreeAddrInfoA(#[in] #[opt] pAddrInfo: PADDRINFOA);
+        #[deprecated("Use FreeAddrInfoExW() instead or define _WINSOCK_DEPRECATED_NO_WARNINGS to disable deprecated API warnings")]
+        #[library("WS2_32.dll")]
+        extern fn FreeAddrInfoEx(#[in] #[opt] pAddrInfoEx: PADDRINFOEXA);
+        #[library("WS2_32.dll")]
+        extern fn FreeAddrInfoExW(#[in] #[opt] pAddrInfoEx: PADDRINFOEXW);
+        #[library("WS2_32.dll")]
+        extern fn FreeAddrInfoW(#[in] #[opt] pAddrInfo: PADDRINFOW);
+        const GAI_STRERROR_BUFFER_SIZE: i32 = 1024;
+        #[library("WS2_32.dll", import = "getaddrinfo")]
+        extern fn GetAddrInfoA(#[in] #[opt] pNodeName: PCSTR, #[in] #[opt] pServiceName: PCSTR, #[in] #[opt] pHints: *const ADDRINFOA, #[out] ppResult: *mut PADDRINFOA) -> INT;
+        #[deprecated("Use GetAddrInfoExW() instead or define _WINSOCK_DEPRECATED_NO_WARNINGS to disable deprecated API warnings")]
+        #[library("WS2_32.dll")]
+        extern fn GetAddrInfoExA(#[in] #[opt] pName: PCSTR, #[in] #[opt] pServiceName: PCSTR, #[in] dwNameSpace: DWORD, #[in] #[opt] lpNspId: LPGUID, #[in] #[opt] hints: *const ADDRINFOEXA, #[out] ppResult: *mut PADDRINFOEXA, #[in] #[opt] timeout: *mut timeval, #[in] #[opt] lpOverlapped: LPOVERLAPPED, #[in] #[opt] lpCompletionRoutine: LPLOOKUPSERVICE_COMPLETION_ROUTINE, #[opt] #[out] lpNameHandle: LPHANDLE) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn GetAddrInfoExCancel(#[in] lpHandle: LPHANDLE) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn GetAddrInfoExOverlappedResult(#[in] lpOverlapped: LPOVERLAPPED) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn GetAddrInfoExW(#[in] #[opt] pName: PCWSTR, #[in] #[opt] pServiceName: PCWSTR, #[in] dwNameSpace: DWORD, #[in] #[opt] lpNspId: LPGUID, #[in] #[opt] hints: *const ADDRINFOEXW, #[out] ppResult: *mut PADDRINFOEXW, #[in] #[opt] timeout: *mut timeval, #[in] #[opt] lpOverlapped: LPOVERLAPPED, #[in] #[opt] lpCompletionRoutine: LPLOOKUPSERVICE_COMPLETION_ROUTINE, #[opt] #[out] lpHandle: LPHANDLE) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn GetAddrInfoW(#[in] #[opt] pNodeName: PCWSTR, #[in] #[opt] pServiceName: PCWSTR, #[in] #[opt] pHints: *const ADDRINFOW, #[out] ppResult: *mut PADDRINFOW) -> INT;
+        #[library("WS2_32.dll", import = "getnameinfo")]
+        extern fn GetNameInfoA(#[buffer(bytes(SockaddrLength))] #[in] pSockaddr: *const SOCKADDR, #[in] SockaddrLength: socklen_t, #[buffer(NodeBufferSize)] #[opt] #[out] pNodeBuffer: PCHAR, #[in] NodeBufferSize: DWORD, #[buffer(ServiceBufferSize)] #[opt] #[out] pServiceBuffer: PCHAR, #[in] ServiceBufferSize: DWORD, #[in] Flags: INT) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn GetNameInfoW(#[buffer(bytes(SockaddrLength))] #[in] pSockaddr: *const SOCKADDR, #[in] SockaddrLength: socklen_t, #[buffer(NodeBufferSize)] #[opt] #[out] pNodeBuffer: PWCHAR, #[in] NodeBufferSize: DWORD, #[buffer(ServiceBufferSize)] #[opt] #[out] pServiceBuffer: PWCHAR, #[in] ServiceBufferSize: DWORD, #[in] Flags: INT) -> INT;
+        #[library("WS2_32.dll", import = "inet_ntop")]
+        extern fn InetNtopA(#[in] Family: INT, #[in] pAddr: *const void, #[buffer(StringBufSize)] #[out] pStringBuf: PSTR, #[in] StringBufSize: size_t) -> PCSTR;
+        #[library("WS2_32.dll")]
+        extern fn InetNtopW(#[in] Family: INT, #[in] pAddr: *const void, #[buffer(StringBufSize)] #[out] pStringBuf: PWSTR, #[in] StringBufSize: size_t) -> PCWSTR;
+        #[library("WS2_32.dll", import = "inet_pton")]
+        extern fn InetPtonA(#[in] Family: INT, #[in] pszAddrString: PCSTR, #[incomplete] pAddrBuf: PVOID) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn InetPtonW(#[in] Family: INT, #[in] pszAddrString: PCWSTR, #[incomplete] pAddrBuf: PVOID) -> INT;
+        type LPADDRINFO = *mut ADDRINFOA;
+        extern fn LPLOOKUPSERVICE_COMPLETION_ROUTINE(#[in] dwError: DWORD, #[in] dwBytes: DWORD, #[in] lpOverlapped: LPWSAOVERLAPPED);
+        type PADDRINFOEX = *mut ADDRINFOEXA;
+        type PADDRINFOT = *mut ADDRINFOA;
+        #[deprecated("Use SetAddrInfoExW() instead or define _WINSOCK_DEPRECATED_NO_WARNINGS to disable deprecated API warnings")]
+        #[library("WS2_32.dll")]
+        extern fn SetAddrInfoExA(#[in] pName: PCSTR, #[in] #[opt] pServiceName: PCSTR, #[in] #[opt] pAddresses: *mut SOCKET_ADDRESS, #[in] dwAddressCount: DWORD, #[in] #[opt] lpBlob: LPBLOB, #[in] dwFlags: DWORD, #[in] dwNameSpace: DWORD, #[in] #[opt] lpNspId: LPGUID, #[in] #[opt] timeout: *mut timeval, #[in] #[opt] lpOverlapped: LPOVERLAPPED, #[in] #[opt] lpCompletionRoutine: LPLOOKUPSERVICE_COMPLETION_ROUTINE, #[opt] #[out] lpNameHandle: LPHANDLE) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn SetAddrInfoExW(#[in] pName: PCWSTR, #[in] #[opt] pServiceName: PCWSTR, #[in] #[opt] pAddresses: *mut SOCKET_ADDRESS, #[in] dwAddressCount: DWORD, #[in] #[opt] lpBlob: LPBLOB, #[in] dwFlags: DWORD, #[in] dwNameSpace: DWORD, #[in] #[opt] lpNspId: LPGUID, #[in] #[opt] timeout: *mut timeval, #[in] #[opt] lpOverlapped: LPOVERLAPPED, #[in] #[opt] lpCompletionRoutine: LPLOOKUPSERVICE_COMPLETION_ROUTINE, #[opt] #[out] lpNameHandle: LPHANDLE) -> INT;
+        const UDP_CHECKSUM_COVERAGE: i32 = 20;
+        const UDP_NOCHECKSUM: i32 = 1;
+        #[library("WS2_32.dll")]
+        extern fn freeaddrinfo(#[in] #[opt] pAddrInfo: PADDRINFOA);
+        #[library("WS2_32.dll")]
+        extern fn getaddrinfo(#[in] #[opt] pNodeName: PCSTR, #[in] #[opt] pServiceName: PCSTR, #[in] #[opt] pHints: *const ADDRINFOA, #[out] ppResult: *mut PADDRINFOA) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn getnameinfo(#[buffer(bytes(SockaddrLength))] #[in] pSockaddr: *const SOCKADDR, #[in] SockaddrLength: socklen_t, #[buffer(NodeBufferSize)] #[opt] #[out] pNodeBuffer: PCHAR, #[in] NodeBufferSize: DWORD, #[buffer(ServiceBufferSize)] #[opt] #[out] pServiceBuffer: PCHAR, #[in] ServiceBufferSize: DWORD, #[in] Flags: INT) -> INT;
+        #[library("WS2_32.dll")]
+        extern fn inet_ntop(#[in] Family: INT, #[in] pAddr: *const void, #[buffer(StringBufSize)] #[out] pStringBuf: PSTR, #[in] StringBufSize: size_t) -> PCSTR;
+        #[library("WS2_32.dll")]
+        extern fn inet_pton(#[in] Family: INT, #[in] pszAddrString: PCSTR, #[incomplete] pAddrBuf: PVOID) -> INT;
+        type socklen_t = i32;
+    }
+}

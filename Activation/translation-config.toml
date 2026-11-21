@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Activation"
+rdl = "metadata/win32/activation.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "activation.generated"
+
+[allowlist]
+# activation.rdl is IActivationFactory COM interface only (0 DLL exports).
+# Full COM/WinRT projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

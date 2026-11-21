@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Minschannel"
+rdl = "metadata/win32/minschannel.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "minschannel.generated"
+
+[allowlist]
+# minschannel.rdl is Schannel mini structs/constants (0 DLL exports).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

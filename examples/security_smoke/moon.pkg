@@ -1,0 +1,11 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Dpapi",
+  "win32/Wincrypt",
+  "win32/Wincred",
+  "win32/Bcrypt",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

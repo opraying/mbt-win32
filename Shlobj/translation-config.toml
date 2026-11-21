@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shlobj"
+rdl = "metadata/win32/shlobj.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shlobj.generated"
+
+[allowlist]
+# shlobj.rdl: leftover SH*/Path*/privacy C APIs beyond shlobj_core. COM I* interfaces unbound.
+DoPrivacyDlg = true
+ImportPrivacySettings = true
+PathIsSlowA = true
+PathIsSlowW = true
+PathQualify = true
+SHChangeNotifyRegisterThread = true
+SHCreatePropSheetExtArray = true
+SHCreateQueryCancelAutoPlayMoniker = true
+SHMultiFileProperties = true
+SHOpenPropSheetW = true
+SoftwareUpdateMessageBox = true
+
+[link]
+msvc_libs = "shell32.lib;shdocvw.lib"

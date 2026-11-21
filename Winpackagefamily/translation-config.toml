@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winpackagefamily"
+rdl = "metadata/win32/winpackagefamily.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winpackagefamily.generated"
+
+[allowlist]
+# winpackagefamily.rdl is WINAPI_PARTITION_PKG_* compile-time bools (0 extern fns).
+# Desktop SDK values are all false; no runtime constants curated.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,59 @@
+[unit]
+framework = "Winhttp"
+rdl = "metadata/win32/winhttp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winhttp.generated"
+
+[allowlist]
+WinHttpCheckPlatform = true
+WinHttpCloseHandle = true
+WinHttpConnect = true
+WinHttpOpen = true
+WinHttpOpenRequest = true
+WinHttpQueryDataAvailable = true
+WinHttpQueryHeaders = true
+WinHttpReadData = true
+WinHttpReceiveResponse = true
+WinHttpSendRequest = true
+WinHttpSetTimeouts = true
+WinHttpQueryOption = true
+WinHttpSetOption = true
+WinHttpCrackUrl = true
+WinHttpAddRequestHeaders = true
+
+[constants]
+WINHTTP_ACCESS_TYPE_DEFAULT_PROXY = true
+WINHTTP_ACCESS_TYPE_NO_PROXY = true
+WINHTTP_ACCESS_TYPE_NAMED_PROXY = true
+WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY = true
+WINHTTP_FLAG_SECURE = true
+WINHTTP_QUERY_CONTENT_TYPE = true
+WINHTTP_QUERY_CONTENT_LENGTH = true
+WINHTTP_QUERY_STATUS_CODE = true
+WINHTTP_QUERY_STATUS_TEXT = true
+WINHTTP_QUERY_RAW_HEADERS = true
+WINHTTP_QUERY_RAW_HEADERS_CRLF = true
+WINHTTP_QUERY_LOCATION = true
+WINHTTP_QUERY_SERVER = true
+WINHTTP_QUERY_FLAG_NUMBER = true
+WINHTTP_QUERY_FLAG_REQUEST_HEADERS = true
+WINHTTP_ADDREQ_FLAG_ADD = true
+WINHTTP_ADDREQ_FLAG_REPLACE = true
+WINHTTP_FLAG_REFRESH = true
+ERROR_WINHTTP_TIMEOUT = true
+ERROR_WINHTTP_INVALID_URL = true
+ERROR_WINHTTP_UNRECOGNIZED_SCHEME = true
+ERROR_WINHTTP_CANNOT_CONNECT = true
+INTERNET_DEFAULT_HTTP_PORT = true
+INTERNET_DEFAULT_HTTPS_PORT = true
+
+[nogil]
+# Blocking APIs: the Sys extern binds a generated trampoline that releases the
+# MoonBit GIL around the call (generated/Winhttp/nogil.generated.c; TRANSLATOR.md).
+WinHttpSendRequest = true
+WinHttpReceiveResponse = true
+WinHttpReadData = true
+WinHttpQueryDataAvailable = true
+
+[link]
+msvc_libs = "winhttp.lib"

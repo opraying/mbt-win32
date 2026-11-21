@@ -1,0 +1,5 @@
+{
+  "package": "win32/Cfgmgr32",
+  "dlls": ["cfgmgr32.dll"],
+  "msvc_libs": ["cfgmgr32.lib", "setupapi.lib"]
+}

@@ -1,0 +1,1 @@
+../generated/Hstring/hstring.generated.mbt

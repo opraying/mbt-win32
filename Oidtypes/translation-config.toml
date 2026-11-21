@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Oidtypes"
+rdl = "metadata/win32/oidtypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "oidtypes.generated"
+
+[allowlist]
+# oidtypes.rdl is NDIS_OID / NDIS_REQUEST_TYPE types (0 extern DLL exports).
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

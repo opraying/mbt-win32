@@ -1,0 +1,5 @@
+{
+  "package": "win32/Rasdlg",
+  "dlls": ["rasdlg.dll"],
+  "msvc_libs": ["rasdlg.lib"]
+}

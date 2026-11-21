@@ -1,0 +1,5 @@
+{
+  "package": "win32/Mmiscapi",
+  "dlls": ["api-ms-win-mm-misc-l1-1-1.dll", "winmm.dll"],
+  "msvc_libs": ["winmm.lib"]
+}

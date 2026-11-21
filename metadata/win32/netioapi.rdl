@@ -1,0 +1,664 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const ANY_SIZE: i32 = 1;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CancelMibChangeNotify2(#[in] NotificationHandle: HANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertCompartmentGuidToId(#[in] CompartmentGuid: *const GUID, #[out] CompartmentId: PNET_IF_COMPARTMENT_ID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertCompartmentIdToGuid(#[in] CompartmentId: NET_IF_COMPARTMENT_ID, #[out] CompartmentGuid: *mut GUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceAliasToLuid(#[in] #[null_terminated] InterfaceAlias: *const WCHAR, #[out] InterfaceLuid: PNET_LUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceGuidToLuid(#[in] InterfaceGuid: *const GUID, #[out] InterfaceLuid: PNET_LUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceIndexToLuid(#[in] InterfaceIndex: NET_IFINDEX, #[out] InterfaceLuid: PNET_LUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceLuidToAlias(#[in] InterfaceLuid: *const NET_LUID, #[buffer(Length)] #[out] InterfaceAlias: PWSTR, #[in] Length: SIZE_T) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceLuidToGuid(#[in] InterfaceLuid: *const NET_LUID, #[out] InterfaceGuid: *mut GUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceLuidToIndex(#[in] InterfaceLuid: *const NET_LUID, #[out] InterfaceIndex: PNET_IFINDEX) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceLuidToNameA(#[in] InterfaceLuid: *const NET_LUID, #[buffer(Length)] #[out] InterfaceName: PSTR, #[in] Length: SIZE_T) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceLuidToNameW(#[in] InterfaceLuid: *const NET_LUID, #[buffer(Length)] #[out] InterfaceName: PWSTR, #[in] Length: SIZE_T) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceNameToLuidA(#[in] #[null_terminated] InterfaceName: *const CHAR, #[out] InterfaceLuid: *mut NET_LUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertInterfaceNameToLuidW(#[in] #[null_terminated] InterfaceName: *const WCHAR, #[out] InterfaceLuid: *mut NET_LUID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertIpv4MaskToLength(#[in] Mask: ULONG, #[out] MaskLength: PUINT8) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn ConvertLengthToIpv4Mask(#[in] MaskLength: ULONG, #[out] Mask: PULONG) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateAnycastIpAddressEntry(#[in] Row: *const MIB_ANYCASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateFlVirtualInterface(#[in] Row: *const MIB_FL_VIRTUAL_INTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateIpForwardEntry2(#[in] Row: *const MIB_IPFORWARD_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateIpNetEntry2(#[in] Row: *const MIB_IPNET_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateSortedAddressPairs(#[in] #[opt] SourceAddressList: PSOCKADDR_IN6, #[in] SourceAddressCount: ULONG, #[in] DestinationAddressList: PSOCKADDR_IN6, #[in] DestinationAddressCount: ULONG, #[in] AddressSortOptions: ULONG, #[incomplete] #[out] SortedAddressPairList: *mut PSOCKADDR_IN6_PAIR, #[out] SortedAddressPairCount: *mut ULONG) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn CreateUnicastIpAddressEntry(#[in] Row: *const MIB_UNICASTIPADDRESS_ROW) -> NTSTATUS;
+        const DNS_DDR_ADAPTER_ENABLE: i32 = 1;
+        const DNS_DDR_ADAPTER_ENABLE_DOH: i32 = 1;
+        const DNS_DDR_ADAPTER_ENABLE_UDP_FALLBACK: i32 = 2;
+        const DNS_DDR_ADAPTER_MAKE_DDR_NON_BLOCKING: i32 = 4;
+        const DNS_DOH_AUTO_UPGRADE_SERVER: i32 = 8;
+        const DNS_DOH_POLICY_AUTO: i32 = 16;
+        const DNS_DOH_POLICY_BLOCK: i32 = 512;
+        const DNS_DOH_POLICY_DISABLE: i32 = 8;
+        const DNS_DOH_POLICY_NOT_CONFIGURED: i32 = 4;
+        const DNS_DOH_POLICY_REQUIRED: i32 = 32;
+        struct DNS_DOH_SERVER_SETTINGS {
+            Template: PWSTR,
+            Flags: ULONG64,
+        }
+        const DNS_DOH_SERVER_SETTINGS_ENABLE: i32 = 2;
+        const DNS_DOH_SERVER_SETTINGS_ENABLE_AUTO: i32 = 1;
+        const DNS_DOH_SERVER_SETTINGS_ENABLE_DDR: i32 = 16;
+        const DNS_DOH_SERVER_SETTINGS_FALLBACK_TO_UDP: i32 = 4;
+        const DNS_DOH_SERVER_SETTINGS_MAKE_DDR_NON_BLOCKING: i32 = 32;
+        const DNS_DOT_AUTO_UPGRADE_SERVER: i32 = 4;
+        const DNS_DOT_POLICY_BLOCK: i32 = 256;
+        struct DNS_DOT_SERVER_SETTINGS {
+            Hostname: PWSTR,
+            Flags: ULONG64,
+            Port: USHORT,
+        }
+        const DNS_DOT_SERVER_SETTINGS_ENABLE: i32 = 1;
+        const DNS_DOT_SERVER_SETTINGS_ENABLE_AUTO: i32 = 8;
+        const DNS_DOT_SERVER_SETTINGS_ENABLE_DDR: i32 = 16;
+        const DNS_DOT_SERVER_SETTINGS_FALLBACK_TO_UDP: i32 = 2;
+        const DNS_DOT_SERVER_SETTINGS_MAKE_DDR_NON_BLOCKING: i32 = 32;
+        const DNS_ENABLE_DDR: i32 = 64;
+        const DNS_ENABLE_DNR: i32 = 1024;
+        const DNS_ENABLE_DOH: i32 = 1;
+        const DNS_ENABLE_DOT: i32 = 128;
+        const DNS_ENCRYPTION_POLICY_AUTO: i32 = 16;
+        const DNS_ENCRYPTION_POLICY_DISABLE: i32 = 8;
+        const DNS_ENCRYPTION_POLICY_NOT_CONFIGURED: i32 = 4;
+        const DNS_ENCRYPTION_POLICY_REQUIRED: i32 = 32;
+        struct DNS_INTERFACE_SETTINGS {
+            Version: ULONG,
+            Flags: ULONG64,
+            Domain: PWSTR,
+            NameServer: PWSTR,
+            SearchList: PWSTR,
+            RegistrationEnabled: ULONG,
+            RegisterAdapterName: ULONG,
+            EnableLLMNR: ULONG,
+            QueryAdapterName: ULONG,
+            ProfileNameServer: PWSTR,
+        }
+        struct DNS_INTERFACE_SETTINGS3 {
+            Version: ULONG,
+            Flags: ULONG64,
+            Domain: PWSTR,
+            NameServer: PWSTR,
+            SearchList: PWSTR,
+            RegistrationEnabled: ULONG,
+            RegisterAdapterName: ULONG,
+            EnableLLMNR: ULONG,
+            QueryAdapterName: ULONG,
+            ProfileNameServer: PWSTR,
+            DisableUnconstrainedQueries: ULONG,
+            SupplementalSearchList: PWSTR,
+            cServerProperties: ULONG,
+            ServerProperties: *mut DNS_SERVER_PROPERTY,
+            cProfileServerProperties: ULONG,
+            ProfileServerProperties: *mut DNS_SERVER_PROPERTY,
+        }
+        struct DNS_INTERFACE_SETTINGS4 {
+            Version: ULONG,
+            Flags: ULONG64,
+            Domain: PWSTR,
+            NameServer: PWSTR,
+            SearchList: PWSTR,
+            RegistrationEnabled: ULONG,
+            RegisterAdapterName: ULONG,
+            EnableLLMNR: ULONG,
+            QueryAdapterName: ULONG,
+            ProfileNameServer: PWSTR,
+            DisableUnconstrainedQueries: ULONG,
+            SupplementalSearchList: PWSTR,
+            cServerProperties: ULONG,
+            ServerProperties: *mut DNS_SERVER_PROPERTY,
+            cProfileServerProperties: ULONG,
+            ProfileServerProperties: *mut DNS_SERVER_PROPERTY,
+            EncryptedDnsAdapterFlags: ULONG,
+        }
+        struct DNS_INTERFACE_SETTINGS_EX {
+            SettingsV1: DNS_INTERFACE_SETTINGS,
+            DisableUnconstrainedQueries: ULONG,
+            SupplementalSearchList: PWSTR,
+        }
+        const DNS_INTERFACE_SETTINGS_VERSION1: i32 = 1;
+        const DNS_INTERFACE_SETTINGS_VERSION2: i32 = 2;
+        const DNS_INTERFACE_SETTINGS_VERSION3: i32 = 3;
+        const DNS_INTERFACE_SETTINGS_VERSION4: i32 = 4;
+        struct DNS_SERVER_PROPERTY {
+            Version: ULONG,
+            ServerIndex: ULONG,
+            Type: DNS_SERVER_PROPERTY_TYPE,
+            Property: DNS_SERVER_PROPERTY_TYPES,
+        }
+        #[repr(i32)]
+        enum DNS_SERVER_PROPERTY_TYPE {
+            DnsServerInvalidProperty = 0,
+            DnsServerDohProperty = 1,
+            DnsServerDotProperty = 2,
+        }
+        union DNS_SERVER_PROPERTY_TYPES {
+            DohSettings: *mut DNS_DOH_SERVER_SETTINGS,
+            DotSettings: *mut DNS_DOT_SERVER_SETTINGS,
+        }
+        const DNS_SERVER_PROPERTY_VERSION1: i32 = 1;
+        struct DNS_SETTINGS {
+            Version: ULONG,
+            Flags: ULONG64,
+            Hostname: PWSTR,
+            Domain: PWSTR,
+            SearchList: PWSTR,
+        }
+        struct DNS_SETTINGS2 {
+            Version: ULONG,
+            Flags: ULONG64,
+            Hostname: PWSTR,
+            Domain: PWSTR,
+            SearchList: PWSTR,
+            SettingFlags: ULONG64,
+        }
+        const DNS_SETTINGS_ENABLE_LLMNR: i32 = 128;
+        const DNS_SETTINGS_QUERY_ADAPTER_NAME: i32 = 256;
+        const DNS_SETTINGS_VERSION1: i32 = 1;
+        const DNS_SETTINGS_VERSION2: i32 = 2;
+        const DNS_SETTING_DDR: i32 = 32768;
+        const DNS_SETTING_DISABLE_UNCONSTRAINED_QUERIES: i32 = 1024;
+        const DNS_SETTING_DOH: i32 = 4096;
+        const DNS_SETTING_DOH_PROFILE: i32 = 8192;
+        const DNS_SETTING_DOMAIN: i32 = 32;
+        const DNS_SETTING_DOT: i32 = 65536;
+        const DNS_SETTING_DOT_PROFILE: i32 = 131072;
+        const DNS_SETTING_ENCRYPTED_DNS_ADAPTER_FLAGS: i32 = 16384;
+        const DNS_SETTING_HOSTNAME: i32 = 64;
+        const DNS_SETTING_IPV6: i32 = 1;
+        const DNS_SETTING_NAMESERVER: i32 = 2;
+        const DNS_SETTING_PROFILE_NAMESERVER: i32 = 512;
+        const DNS_SETTING_REGISTER_ADAPTER_NAME: i32 = 16;
+        const DNS_SETTING_REGISTRATION_ENABLED: i32 = 8;
+        const DNS_SETTING_SEARCHLIST: i32 = 4;
+        const DNS_SETTING_SUPPLEMENTAL_SEARCH_LIST: i32 = 2048;
+        #[library("IPHLPAPI.DLL")]
+        extern fn DeleteAnycastIpAddressEntry(#[in] Row: *const MIB_ANYCASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn DeleteFlVirtualInterface(#[in] Row: *const MIB_FL_VIRTUAL_INTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn DeleteIpForwardEntry2(#[in] Row: *const MIB_IPFORWARD_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn DeleteIpNetEntry2(#[in] Row: *const MIB_IPNET_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn DeleteUnicastIpAddressEntry(#[in] Row: *const MIB_UNICASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn FlushIpNetTable2(#[in] Family: ADDRESS_FAMILY, #[in] InterfaceIndex: NET_IFINDEX) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn FlushIpPathTable(#[in] Family: ADDRESS_FAMILY) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn FreeDnsSettings(#[in] #[out] Settings: *mut DNS_SETTINGS);
+        #[library("IPHLPAPI.DLL")]
+        extern fn FreeInterfaceDnsSettings(#[in] #[out] Settings: *mut DNS_INTERFACE_SETTINGS);
+        #[library("IPHLPAPI.DLL")]
+        extern fn FreeMibTable(#[in] Memory: PVOID);
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetAnycastIpAddressEntry(#[in] #[out] Row: PMIB_ANYCASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetAnycastIpAddressTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_ANYCASTIPADDRESS_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetBestInterfaceEx(#[in] DestinationAddress: *mut SOCKADDR, #[out] BestIfIndex: PULONG) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetBestRoute2(#[in] #[opt] InterfaceLuid: *mut NET_LUID, #[in] InterfaceIndex: NET_IFINDEX, #[in] #[opt] SourceAddress: *const SOCKADDR_INET, #[in] DestinationAddress: *const SOCKADDR_INET, #[in] AddressSortOptions: ULONG, #[out] BestRoute: PMIB_IPFORWARD_ROW2, #[out] BestSourceAddress: *mut SOCKADDR_INET) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetCurrentThreadCompartmentId() -> NET_IF_COMPARTMENT_ID;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetCurrentThreadCompartmentScope(#[out] CompartmentScope: PNET_IF_COMPARTMENT_SCOPE, #[out] CompartmentId: PNET_IF_COMPARTMENT_ID);
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetDefaultCompartmentId() -> NET_IF_COMPARTMENT_ID;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetDnsSettings(#[in] #[out] Settings: *mut DNS_SETTINGS) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetFlVirtualInterface(#[in] #[out] Row: PMIB_FL_VIRTUAL_INTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetFlVirtualInterfaceTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_FL_VIRTUAL_INTERFACE_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIfEntry2(#[in] #[out] Row: PMIB_IF_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIfEntry2Ex(#[in] Level: MIB_IF_ENTRY_LEVEL, #[in] #[out] Row: PMIB_IF_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIfStackTable(#[out] Table: *mut PMIB_IFSTACK_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIfTable2(#[out] Table: *mut PMIB_IF_TABLE2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIfTable2Ex(#[in] Level: MIB_IF_TABLE_LEVEL, #[out] Table: *mut PMIB_IF_TABLE2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetInterfaceDnsSettings(#[in] Interface: GUID, #[in] #[out] Settings: *mut DNS_INTERFACE_SETTINGS) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetInvertedIfStackTable(#[out] Table: *mut PMIB_INVERTEDIFSTACK_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpForwardEntry2(#[in] #[out] Row: PMIB_IPFORWARD_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpForwardTable2(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_IPFORWARD_TABLE2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpInterfaceEntry(#[in] #[out] Row: PMIB_IPINTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpInterfaceTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_IPINTERFACE_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpNetEntry2(#[in] #[out] Row: PMIB_IPNET_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpNetTable2(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_IPNET_TABLE2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpNetworkConnectionBandwidthEstimates(#[in] InterfaceIndex: NET_IFINDEX, #[in] AddressFamily: ADDRESS_FAMILY, #[out] BandwidthEstimates: PMIB_IP_NETWORK_CONNECTION_BANDWIDTH_ESTIMATES) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpPathEntry(#[in] #[out] Row: PMIB_IPPATH_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetIpPathTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_IPPATH_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetJobCompartmentId(#[in] JobHandle: HANDLE) -> NET_IF_COMPARTMENT_ID;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetMulticastIpAddressEntry(#[in] #[out] Row: PMIB_MULTICASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetMulticastIpAddressTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_MULTICASTIPADDRESS_TABLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetNetworkConnectivityHint(#[out] ConnectivityHint: *mut NL_NETWORK_CONNECTIVITY_HINT) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetNetworkConnectivityHintForInterface(#[in] InterfaceIndex: NET_IFINDEX, #[out] ConnectivityHint: *mut NL_NETWORK_CONNECTIVITY_HINT) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetNetworkInformation(#[in] NetworkGuid: *const NET_IF_NETWORK_GUID, #[out] CompartmentId: PNET_IF_COMPARTMENT_ID, #[out] SiteId: PULONG, #[buffer(Length)] #[out] NetworkName: PWCHAR, #[in] Length: ULONG) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetSessionCompartmentId(#[in] SessionId: ULONG) -> NET_IF_COMPARTMENT_ID;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetTeredoPort(#[out] Port: *mut USHORT) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetUnicastIpAddressEntry(#[in] #[out] Row: PMIB_UNICASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn GetUnicastIpAddressTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_UNICASTIPADDRESS_TABLE) -> NTSTATUS;
+        const IF_NAMESIZE: i32 = 256;
+        struct IP_ADDRESS_PREFIX {
+            Prefix: SOCKADDR_INET,
+            PrefixLength: UINT8,
+        }
+        #[library("IPHLPAPI.DLL")]
+        extern fn InitializeFlVirtualInterfaceEntry(#[out] Row: PMIB_FL_VIRTUAL_INTERFACE_ROW);
+        #[library("IPHLPAPI.DLL")]
+        extern fn InitializeIpForwardEntry(#[out] Row: PMIB_IPFORWARD_ROW2);
+        #[library("IPHLPAPI.DLL")]
+        extern fn InitializeIpInterfaceEntry(#[in] #[out] Row: PMIB_IPINTERFACE_ROW);
+        #[library("IPHLPAPI.DLL")]
+        extern fn InitializeUnicastIpAddressEntry(#[out] Row: PMIB_UNICASTIPADDRESS_ROW);
+        struct MIB_ANYCASTIPADDRESS_ROW {
+            Address: SOCKADDR_INET,
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            ScopeId: SCOPE_ID,
+        }
+        struct MIB_ANYCASTIPADDRESS_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_ANYCASTIPADDRESS_ROW; 1],
+        }
+        struct MIB_FL_VIRTUAL_INTERFACE_ROW {
+            Family: ADDRESS_FAMILY,
+            IfLuid: IF_LUID,
+            VirtualIfId: ULONG,
+            CompartmentGuid: GUID,
+            IsolationMode: NET_FL_ISOLATION_MODE,
+            Origin: NET_FL_VIRTUAL_INTERFACE_ORIGIN,
+            VirtualIfLuid: IF_LUID,
+            VirtualIfIndex: IF_INDEX,
+            AllowLocalNd: BOOLEAN,
+            AttachedFlsnpiClients: ULONG,
+            FlsnpiClientConfigErrors: ULONG,
+            FlsnpiClientInjectErrors: ULONG64,
+            FlsnpiClientCloneErrors: ULONG64,
+            InFlsnpiIndicatedPackets: ULONG64,
+            InFlsnpiClientReturnedPackets: ULONG64,
+            InFlsnpiClientSilentlyDroppedPackets: ULONG64,
+            InFlsnpiClientDroppedPackets: ULONG64,
+            InFlsnpiClientInjectedPackets: ULONG64,
+            InFlsnpiClientClonedPackets: ULONG64,
+            OutFlsnpiIndicatedPackets: ULONG64,
+            OutFlsnpiClientReturnedPackets: ULONG64,
+            OutFlsnpiClientDroppedPackets: ULONG64,
+            OutFlsnpiClientSilentlyDroppedPackets: ULONG64,
+            OutFlsnpiClientInjectedPackets: ULONG64,
+            OutFlsnpiClientClonedPackets: ULONG64,
+            OutFlsnpiClientClonedPacketsForNbSplit: ULONG64,
+        }
+        struct MIB_FL_VIRTUAL_INTERFACE_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_FL_VIRTUAL_INTERFACE_ROW; 1],
+        }
+        struct MIB_IFSTACK_ROW {
+            HigherLayerInterfaceIndex: NET_IFINDEX,
+            LowerLayerInterfaceIndex: NET_IFINDEX,
+        }
+        struct MIB_IFSTACK_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_IFSTACK_ROW; 1],
+        }
+        #[repr(i32)]
+        enum MIB_IF_ENTRY_LEVEL {
+            MibIfEntryNormal = 0,
+            MibIfEntryNormalWithoutStatistics = 2,
+        }
+        struct MIB_IF_ROW2 {
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            InterfaceGuid: GUID,
+            Alias: [WCHAR; 257],
+            Description: [WCHAR; 257],
+            PhysicalAddressLength: ULONG,
+            PhysicalAddress: [UCHAR; 32],
+            PermanentPhysicalAddress: [UCHAR; 32],
+            Mtu: ULONG,
+            Type: IFTYPE,
+            TunnelType: TUNNEL_TYPE,
+            MediaType: NDIS_MEDIUM,
+            PhysicalMediumType: NDIS_PHYSICAL_MEDIUM,
+            AccessType: NET_IF_ACCESS_TYPE,
+            DirectionType: NET_IF_DIRECTION_TYPE,
+            InterfaceAndOperStatusFlags: struct {
+                _bitfield: u8 {
+                    HardwareInterface: BOOLEAN: 1,
+                    FilterInterface: BOOLEAN: 1,
+                    ConnectorPresent: BOOLEAN: 1,
+                    NotAuthenticated: BOOLEAN: 1,
+                    NotMediaConnected: BOOLEAN: 1,
+                    Paused: BOOLEAN: 1,
+                    LowPower: BOOLEAN: 1,
+                    EndPointInterface: BOOLEAN: 1,
+                },
+            },
+            OperStatus: IF_OPER_STATUS,
+            AdminStatus: NET_IF_ADMIN_STATUS,
+            MediaConnectState: NET_IF_MEDIA_CONNECT_STATE,
+            NetworkGuid: NET_IF_NETWORK_GUID,
+            ConnectionType: NET_IF_CONNECTION_TYPE,
+            TransmitLinkSpeed: ULONG64,
+            ReceiveLinkSpeed: ULONG64,
+            InOctets: ULONG64,
+            InUcastPkts: ULONG64,
+            InNUcastPkts: ULONG64,
+            InDiscards: ULONG64,
+            InErrors: ULONG64,
+            InUnknownProtos: ULONG64,
+            InUcastOctets: ULONG64,
+            InMulticastOctets: ULONG64,
+            InBroadcastOctets: ULONG64,
+            OutOctets: ULONG64,
+            OutUcastPkts: ULONG64,
+            OutNUcastPkts: ULONG64,
+            OutDiscards: ULONG64,
+            OutErrors: ULONG64,
+            OutUcastOctets: ULONG64,
+            OutMulticastOctets: ULONG64,
+            OutBroadcastOctets: ULONG64,
+            OutQLen: ULONG64,
+        }
+        struct MIB_IF_TABLE2 {
+            NumEntries: ULONG,
+            Table: [MIB_IF_ROW2; 1],
+        }
+        #[repr(i32)]
+        enum MIB_IF_TABLE_LEVEL {
+            MibIfTableNormal = 0,
+            MibIfTableRaw = 1,
+            MibIfTableNormalWithoutStatistics = 2,
+        }
+        const MIB_INVALID_TEREDO_PORT_NUMBER: i32 = 0;
+        struct MIB_INVERTEDIFSTACK_ROW {
+            LowerLayerInterfaceIndex: NET_IFINDEX,
+            HigherLayerInterfaceIndex: NET_IFINDEX,
+        }
+        struct MIB_INVERTEDIFSTACK_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_INVERTEDIFSTACK_ROW; 1],
+        }
+        struct MIB_IPFORWARD_ROW2 {
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            DestinationPrefix: IP_ADDRESS_PREFIX,
+            NextHop: SOCKADDR_INET,
+            SitePrefixLength: UCHAR,
+            ValidLifetime: ULONG,
+            PreferredLifetime: ULONG,
+            Metric: ULONG,
+            Protocol: NL_ROUTE_PROTOCOL,
+            Loopback: BOOLEAN,
+            AutoconfigureAddress: BOOLEAN,
+            Publish: BOOLEAN,
+            Immortal: BOOLEAN,
+            Age: ULONG,
+            Origin: NL_ROUTE_ORIGIN,
+        }
+        struct MIB_IPFORWARD_TABLE2 {
+            NumEntries: ULONG,
+            Table: [MIB_IPFORWARD_ROW2; 1],
+        }
+        struct MIB_IPINTERFACE_ROW {
+            Family: ADDRESS_FAMILY,
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            MaxReassemblySize: ULONG,
+            InterfaceIdentifier: ULONG64,
+            MinRouterAdvertisementInterval: ULONG,
+            MaxRouterAdvertisementInterval: ULONG,
+            AdvertisingEnabled: BOOLEAN,
+            ForwardingEnabled: BOOLEAN,
+            WeakHostSend: BOOLEAN,
+            WeakHostReceive: BOOLEAN,
+            UseAutomaticMetric: BOOLEAN,
+            UseNeighborUnreachabilityDetection: BOOLEAN,
+            ManagedAddressConfigurationSupported: BOOLEAN,
+            OtherStatefulConfigurationSupported: BOOLEAN,
+            AdvertiseDefaultRoute: BOOLEAN,
+            RouterDiscoveryBehavior: NL_ROUTER_DISCOVERY_BEHAVIOR,
+            DadTransmits: ULONG,
+            BaseReachableTime: ULONG,
+            RetransmitTime: ULONG,
+            PathMtuDiscoveryTimeout: ULONG,
+            LinkLocalAddressBehavior: NL_LINK_LOCAL_ADDRESS_BEHAVIOR,
+            LinkLocalAddressTimeout: ULONG,
+            ZoneIndices: [ULONG; 16],
+            SitePrefixLength: ULONG,
+            Metric: ULONG,
+            NlMtu: ULONG,
+            Connected: BOOLEAN,
+            SupportsWakeUpPatterns: BOOLEAN,
+            SupportsNeighborDiscovery: BOOLEAN,
+            SupportsRouterDiscovery: BOOLEAN,
+            ReachableTime: ULONG,
+            TransmitOffload: NL_INTERFACE_OFFLOAD_ROD,
+            ReceiveOffload: NL_INTERFACE_OFFLOAD_ROD,
+            DisableDefaultRoutes: BOOLEAN,
+        }
+        struct MIB_IPINTERFACE_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_IPINTERFACE_ROW; 1],
+        }
+        struct MIB_IPNET_ROW2 {
+            Address: SOCKADDR_INET,
+            InterfaceIndex: NET_IFINDEX,
+            InterfaceLuid: NET_LUID,
+            PhysicalAddress: [UCHAR; 32],
+            PhysicalAddressLength: ULONG,
+            State: NL_NEIGHBOR_STATE,
+            Anonymous: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        IsRouter: BOOLEAN: 1,
+                        IsUnreachable: BOOLEAN: 1,
+                    },
+                },
+                Flags: UCHAR,
+            },
+            ReachabilityTime: union {
+                LastReachable: ULONG,
+                LastUnreachable: ULONG,
+            },
+        }
+        struct MIB_IPNET_TABLE2 {
+            NumEntries: ULONG,
+            Table: [MIB_IPNET_ROW2; 1],
+        }
+        struct MIB_IPPATH_ROW {
+            Source: SOCKADDR_INET,
+            Destination: SOCKADDR_INET,
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            CurrentNextHop: SOCKADDR_INET,
+            PathMtu: ULONG,
+            RttMean: ULONG,
+            RttDeviation: ULONG,
+            Anonymous: union {
+                LastReachable: ULONG,
+                LastUnreachable: ULONG,
+            },
+            IsReachable: BOOLEAN,
+            LinkTransmitSpeed: ULONG64,
+            LinkReceiveSpeed: ULONG64,
+        }
+        struct MIB_IPPATH_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_IPPATH_ROW; 1],
+        }
+        struct MIB_IP_NETWORK_CONNECTION_BANDWIDTH_ESTIMATES {
+            InboundBandwidthInformation: NL_BANDWIDTH_INFORMATION,
+            OutboundBandwidthInformation: NL_BANDWIDTH_INFORMATION,
+        }
+        struct MIB_MULTICASTIPADDRESS_ROW {
+            Address: SOCKADDR_INET,
+            InterfaceIndex: NET_IFINDEX,
+            InterfaceLuid: NET_LUID,
+            ScopeId: SCOPE_ID,
+        }
+        struct MIB_MULTICASTIPADDRESS_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_MULTICASTIPADDRESS_ROW; 1],
+        }
+        #[repr(i32)]
+        enum MIB_NOTIFICATION_TYPE {
+            MibParameterNotification = 0,
+            MibAddInstance = 1,
+            MibDeleteInstance = 2,
+            MibInitialNotification = 3,
+        }
+        struct MIB_UNICASTIPADDRESS_ROW {
+            Address: SOCKADDR_INET,
+            InterfaceLuid: NET_LUID,
+            InterfaceIndex: NET_IFINDEX,
+            PrefixOrigin: NL_PREFIX_ORIGIN,
+            SuffixOrigin: NL_SUFFIX_ORIGIN,
+            ValidLifetime: ULONG,
+            PreferredLifetime: ULONG,
+            OnLinkPrefixLength: UINT8,
+            SkipAsSource: BOOLEAN,
+            DadState: NL_DAD_STATE,
+            ScopeId: SCOPE_ID,
+            CreationTimeStamp: LARGE_INTEGER,
+        }
+        struct MIB_UNICASTIPADDRESS_TABLE {
+            NumEntries: ULONG,
+            Table: [MIB_UNICASTIPADDRESS_ROW; 1],
+        }
+        #[repr(i32)]
+        enum NET_FL_ISOLATION_MODE {
+            NetFlIsolationModeNone = 0,
+            NetFlIsolationModeVlan = 1,
+            NetFlIsolationModeVsid = 2,
+        }
+        #[repr(i32)]
+        enum NET_FL_VIRTUAL_INTERFACE_ORIGIN {
+            NetFlVirtualInterfaceOriginOid = 0,
+            NetFlVirtualInterfaceOriginApi = 1,
+            NetFlVirtualInterfaceOriginDefault = 2,
+        }
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyIpInterfaceChange(#[in] Family: ADDRESS_FAMILY, #[in] Callback: PIPINTERFACE_CHANGE_CALLBACK, #[in] #[opt] CallerContext: PVOID, #[in] InitialNotification: BOOLEAN, #[in] #[out] NotificationHandle: *mut HANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyNetworkConnectivityHintChange(#[in] Callback: PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK, #[in] #[opt] CallerContext: PVOID, #[in] InitialNotification: BOOLEAN, #[out] NotificationHandle: PHANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyRouteChange2(#[in] AddressFamily: ADDRESS_FAMILY, #[in] Callback: PIPFORWARD_CHANGE_CALLBACK, #[in] CallerContext: PVOID, #[in] InitialNotification: BOOLEAN, #[in] #[out] NotificationHandle: *mut HANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyStableUnicastIpAddressTable(#[in] Family: ADDRESS_FAMILY, #[out] Table: *mut PMIB_UNICASTIPADDRESS_TABLE, #[in] CallerCallback: PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK, #[in] CallerContext: PVOID, #[in] #[out] NotificationHandle: *mut HANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyTeredoPortChange(#[in] Callback: PTEREDO_PORT_CHANGE_CALLBACK, #[in] CallerContext: PVOID, #[in] InitialNotification: BOOLEAN, #[in] #[out] NotificationHandle: *mut HANDLE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn NotifyUnicastIpAddressChange(#[in] Family: ADDRESS_FAMILY, #[in] Callback: PUNICAST_IPADDRESS_CHANGE_CALLBACK, #[in] #[opt] CallerContext: PVOID, #[in] InitialNotification: BOOLEAN, #[in] #[out] NotificationHandle: *mut HANDLE) -> NTSTATUS;
+        extern fn PIPFORWARD_CHANGE_CALLBACK(#[in] CallerContext: PVOID, #[in] #[opt] Row: PMIB_IPFORWARD_ROW2, #[in] NotificationType: MIB_NOTIFICATION_TYPE);
+        extern fn PIPINTERFACE_CHANGE_CALLBACK(#[in] CallerContext: PVOID, #[in] Row: PMIB_IPINTERFACE_ROW, #[in] NotificationType: MIB_NOTIFICATION_TYPE);
+        type PIP_ADDRESS_PREFIX = *mut IP_ADDRESS_PREFIX;
+        type PMIB_ANYCASTIPADDRESS_ROW = *mut MIB_ANYCASTIPADDRESS_ROW;
+        type PMIB_ANYCASTIPADDRESS_TABLE = *mut MIB_ANYCASTIPADDRESS_TABLE;
+        type PMIB_FL_VIRTUAL_INTERFACE_ROW = *mut MIB_FL_VIRTUAL_INTERFACE_ROW;
+        type PMIB_FL_VIRTUAL_INTERFACE_TABLE = *mut MIB_FL_VIRTUAL_INTERFACE_TABLE;
+        type PMIB_IFSTACK_ROW = *mut MIB_IFSTACK_ROW;
+        type PMIB_IFSTACK_TABLE = *mut MIB_IFSTACK_TABLE;
+        type PMIB_IF_ENTRY_LEVEL = *mut MIB_IF_ENTRY_LEVEL;
+        type PMIB_IF_ROW2 = *mut MIB_IF_ROW2;
+        type PMIB_IF_TABLE2 = *mut MIB_IF_TABLE2;
+        type PMIB_IF_TABLE_LEVEL = *mut MIB_IF_TABLE_LEVEL;
+        type PMIB_INVERTEDIFSTACK_ROW = *mut MIB_INVERTEDIFSTACK_ROW;
+        type PMIB_INVERTEDIFSTACK_TABLE = *mut MIB_INVERTEDIFSTACK_TABLE;
+        type PMIB_IPFORWARD_ROW2 = *mut MIB_IPFORWARD_ROW2;
+        type PMIB_IPFORWARD_TABLE2 = *mut MIB_IPFORWARD_TABLE2;
+        type PMIB_IPINTERFACE_ROW = *mut MIB_IPINTERFACE_ROW;
+        type PMIB_IPINTERFACE_TABLE = *mut MIB_IPINTERFACE_TABLE;
+        type PMIB_IPNET_ROW2 = *mut MIB_IPNET_ROW2;
+        type PMIB_IPNET_TABLE2 = *mut MIB_IPNET_TABLE2;
+        type PMIB_IPPATH_ROW = *mut MIB_IPPATH_ROW;
+        type PMIB_IPPATH_TABLE = *mut MIB_IPPATH_TABLE;
+        type PMIB_IP_NETWORK_CONNECTION_BANDWIDTH_ESTIMATES = *mut MIB_IP_NETWORK_CONNECTION_BANDWIDTH_ESTIMATES;
+        type PMIB_MULTICASTIPADDRESS_ROW = *mut MIB_MULTICASTIPADDRESS_ROW;
+        type PMIB_MULTICASTIPADDRESS_TABLE = *mut MIB_MULTICASTIPADDRESS_TABLE;
+        type PMIB_NOTIFICATION_TYPE = *mut MIB_NOTIFICATION_TYPE;
+        type PMIB_UNICASTIPADDRESS_ROW = *mut MIB_UNICASTIPADDRESS_ROW;
+        type PMIB_UNICASTIPADDRESS_TABLE = *mut MIB_UNICASTIPADDRESS_TABLE;
+        extern fn PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK(#[in] CallerContext: PVOID, #[in] ConnectivityHint: NL_NETWORK_CONNECTIVITY_HINT);
+        extern fn PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK(#[in] CallerContext: PVOID, #[in] AddressTable: PMIB_UNICASTIPADDRESS_TABLE);
+        extern fn PTEREDO_PORT_CHANGE_CALLBACK(#[in] CallerContext: PVOID, #[in] Port: USHORT, #[in] #[out] NotificationType: MIB_NOTIFICATION_TYPE);
+        extern fn PUNICAST_IPADDRESS_CHANGE_CALLBACK(#[in] CallerContext: PVOID, #[in] #[opt] Row: PMIB_UNICASTIPADDRESS_ROW, #[in] NotificationType: MIB_NOTIFICATION_TYPE);
+        #[library("IPHLPAPI.DLL")]
+        extern fn ResolveIpNetEntry2(#[in] #[out] Row: PMIB_IPNET_ROW2, #[in] #[opt] SourceAddress: *const SOCKADDR_INET) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetCurrentThreadCompartmentId(#[in] CompartmentId: NET_IF_COMPARTMENT_ID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetCurrentThreadCompartmentScope(#[in] CompartmentScope: NET_IF_COMPARTMENT_SCOPE) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetDnsSettings(#[in] Settings: *const DNS_SETTINGS) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetFlVirtualInterface(#[in] Row: *const MIB_FL_VIRTUAL_INTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetInterfaceDnsSettings(#[in] Interface: GUID, #[in] Settings: *const DNS_INTERFACE_SETTINGS) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetIpForwardEntry2(#[in] Route: *const MIB_IPFORWARD_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetIpInterfaceEntry(#[in] #[out] Row: PMIB_IPINTERFACE_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetIpNetEntry2(#[in] Row: PMIB_IPNET_ROW2) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetJobCompartmentId(#[in] JobHandle: HANDLE, #[in] CompartmentId: NET_IF_COMPARTMENT_ID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetNetworkInformation(#[in] NetworkGuid: *const NET_IF_NETWORK_GUID, #[in] CompartmentId: NET_IF_COMPARTMENT_ID, #[in] #[null_terminated] NetworkName: *const WCHAR) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetSessionCompartmentId(#[in] SessionId: ULONG, #[in] CompartmentId: NET_IF_COMPARTMENT_ID) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn SetUnicastIpAddressEntry(#[in] Row: *const MIB_UNICASTIPADDRESS_ROW) -> NTSTATUS;
+        #[library("IPHLPAPI.DLL")]
+        extern fn if_indextoname(#[in] InterfaceIndex: NET_IFINDEX, #[buffer(256)] #[out] InterfaceName: PCHAR) -> PCHAR;
+        #[library("IPHLPAPI.DLL")]
+        extern fn if_nametoindex(#[in] InterfaceName: PCSTR) -> NET_IFINDEX;
+    }
+}

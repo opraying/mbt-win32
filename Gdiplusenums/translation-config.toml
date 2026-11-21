@@ -1,0 +1,12 @@
+[unit]
+framework = "Gdiplusenums"
+rdl = "metadata/win32/gdiplusenums.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusenums.generated"
+
+[allowlist]
+# gdiplusenums.rdl is GDI+ enums/consts only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

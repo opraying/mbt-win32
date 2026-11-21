@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mlang"
+rdl = "metadata/win32/mlang.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mlang.generated"
+
+[allowlist]
+# mlang.rdl is CMLang* COM interfaces + MIMECPINFO types (0 C exports; COM is out of Sys emit).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

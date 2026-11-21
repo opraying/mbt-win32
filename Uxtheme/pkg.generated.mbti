@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Uxtheme"
+
+// Values
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
+pub const SIZEOF_RECT : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Uxtheme"
+
+pub fn app_themed() -> Bool
+
+pub fn apply_theme_app_properties(UInt32) -> Unit
+
+pub fn theme_active() -> Bool
+
+pub fn theme_app_properties() -> UInt32
+
+pub fn theme_background_partially_transparent(UInt64, Int32, Int32) -> Bool
+
+pub fn theme_bool(UInt64, Int32, Int32, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn theme_color(UInt64, Int32, Int32, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn theme_dialog_texture_enabled(UInt64) -> Bool
+
+pub fn theme_int(UInt64, Int32, Int32, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn theme_part_defined(UInt64, Int32, Int32) -> Bool
+
+pub fn theme_sys_bool(UInt64, Int32) -> Bool
+
+pub fn theme_sys_color(UInt64, Int32) -> UInt32
+
+pub fn try_buffered_paint_init() -> Result[Unit, Int32]
+
+pub fn try_buffered_paint_un_init() -> Result[Unit, Int32]
+
+pub fn try_close_theme_data(UInt64) -> Result[Unit, Int32]
+
+pub fn try_draw_theme_parent_background(UInt64, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_enable_theming(Int32) -> Result[Unit, Int32]
+
+pub fn try_open_theme_data(UInt64, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_open_theme_data_ex(UInt64, Bytes, UInt32) -> UInt64
+
+pub fn try_open_theme_data_for_dpi(UInt64, Bytes, UInt32) -> UInt64
+
+pub fn try_set_window_theme(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn window_theme(UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

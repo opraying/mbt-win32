@@ -1,0 +1,38 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Icu"
+rdl = "metadata/win32/icu.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "icu.generated"
+
+[allowlist]
+# Scalar ICU Unicode helpers from icuuc.dll. Skipped: converters/collators/break iterators (opaque structs / callbacks). Link needs icuuc.lib (may be absent on stock SDK — triage).
+u_errorName = true
+u_strlen = true
+u_strcmp = true
+u_isdigit = true
+u_isalpha = true
+u_tolower = true
+u_toupper = true
+u_charType = true
+u_charDigitValue = true
+u_isUWhiteSpace = true
+u_foldCase = true
+u_hasBinaryProperty = true
+
+u_isspace = true
+u_isblank = true
+u_ispunct = true
+u_isalnum = true
+u_isupper = true
+u_islower = true
+u_totitle = true
+u_charDirection = true
+u_charMirror = true
+u_getCombiningClass = true
+u_digit = true
+u_forDigit = true
+
+[link]
+msvc_libs = "icuuc.lib"

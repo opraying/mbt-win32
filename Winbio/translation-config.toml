@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winbio"
+rdl = "metadata/win32/winbio.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winbio.generated"
+
+[allowlist]
+# Session/focus/free helpers + sync enroll/enum. Skip *WithCallback / Async*.
+WinBioAcquireFocus = true
+WinBioReleaseFocus = true
+WinBioCloseSession = true
+WinBioCloseFramework = true
+WinBioCancel = true
+WinBioFree = true
+WinBioWait = true
+WinBioLocateSensor = true
+WinBioLockUnit = true
+WinBioUnlockUnit = true
+WinBioOpenSession = true
+WinBioEnumBiometricUnits = true
+WinBioEnumDatabases = true
+WinBioEnumServiceProviders = true
+WinBioEnrollBegin = true
+WinBioEnrollDiscard = true
+WinBioImproveBegin = true
+WinBioImproveEnd = true
+WinBioLogonIdentifiedUser = true
+WinBioIsESSCapable = true
+WinBioMonitorPresence = true
+WinBioUnregisterEventMonitor = true
+# Skipped: *WithCallback / Async* / Capture* / Identify* / Verify* (callback or heavy structs).
+
+[link]
+msvc_libs = "winbio.lib"

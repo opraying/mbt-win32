@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Powersetting"
+rdl = "metadata/win32/powersetting.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "powersetting.generated"
+
+[allowlist]
+# Power scheme get/set/read/write (+ index/name helpers from powrprof surface).
+# Notification callbacks live in Powerbase.
+PowerGetActiveScheme = true
+PowerSetActiveScheme = true
+PowerReadACValue = true
+PowerReadDCValue = true
+PowerWriteACValueIndex = true
+PowerWriteDCValueIndex = true
+PowerReadACValueIndex = true
+PowerReadDCValueIndex = true
+PowerReadACDefaultIndex = true
+PowerReadDCDefaultIndex = true
+PowerWriteACDefaultIndex = true
+PowerWriteDCDefaultIndex = true
+PowerReadFriendlyName = true
+PowerReadDescription = true
+PowerReadSettingAttributes = true
+PowerSettingAccessCheck = true
+
+[link]
+msvc_libs = "powrprof.lib"

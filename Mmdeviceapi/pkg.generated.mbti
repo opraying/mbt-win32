@@ -1,0 +1,171 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Mmdeviceapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const DEVICE_STATEMASK_ALL : UInt32 = 15
+
+pub const DEVICE_STATE_ACTIVE : UInt32 = 1
+
+pub const DEVICE_STATE_DISABLED : UInt32 = 2
+
+pub const DEVICE_STATE_NOTPRESENT : UInt32 = 4
+
+pub const DEVICE_STATE_UNPLUGGED : UInt32 = 8
+
+pub const EAll : Int32 = 2
+
+pub const ECapture : Int32 = 1
+
+pub const ECommunications : Int32 = 2
+
+pub const EConsole : Int32 = 0
+
+pub const EDataFlow_enum_count : Int32 = 3
+
+pub const EMultimedia : Int32 = 1
+
+pub const ERender : Int32 = 0
+
+pub const ERole_enum_count : Int32 = 3
+
+pub const E_NOTFOUND : Int32 = -2147023728
+
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
+pub const SIZEOF_PROPERTYKEY : Int32 = 20
+
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
+pub const STGM_READ : UInt32 = 0
+
+pub const VT_EMPTY : UInt16 = 0
+
+pub const VT_LPWSTR : UInt16 = 31
+
+pub const WIN32_PACKAGE : String = "Mmdeviceapi"
+
+pub fn clsid_mm_device_enumerator() -> @Win32Runtime.Guid
+
+pub fn default_capture_device() -> IMMDevice? raise @Win32Runtime.Win32Failure
+
+pub fn default_render_device() -> IMMDevice? raise @Win32Runtime.Win32Failure
+
+pub fn device_enumerator_new() -> IMMDeviceEnumerator raise @Win32Runtime.Win32Failure
+
+pub fn enumerate_capture_devices() -> Array[AudioEndpointInfo] raise @Win32Runtime.Win32Failure
+
+pub fn enumerate_render_devices() -> Array[AudioEndpointInfo] raise @Win32Runtime.Win32Failure
+
+pub fn iid_i_property_store() -> @Win32Runtime.Guid
+
+pub fn iid_imm_device() -> @Win32Runtime.Guid
+
+pub fn iid_imm_device_collection() -> @Win32Runtime.Guid
+
+pub fn iid_imm_device_enumerator() -> @Win32Runtime.Guid
+
+pub fn iid_imm_endpoint() -> @Win32Runtime.Guid
+
+pub fn pkey_device_friendly_name() -> Bytes
+
+pub fn property_key(@Win32Runtime.Guid, UInt32) -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct AudioEndpointInfo {
+  id : String
+  friendly_name : String
+  state : UInt32
+}
+
+pub struct IMMDevice {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMMDevice::activate(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn IMMDevice::activate_interface(Self, @Win32Runtime.Guid, ctx? : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::add_ref(Self) -> UInt32
+pub fn IMMDevice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMMDevice::friendly_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMMDevice::from_raw(UInt64) -> Self?
+pub fn IMMDevice::get_id(Self, UInt64) -> Int32
+pub fn IMMDevice::get_state(Self, UInt64) -> Int32
+pub fn IMMDevice::id(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::open_property_store(Self, UInt32, UInt64) -> Int32
+pub fn IMMDevice::property_store(Self) -> IPropertyStore raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDevice::raw_ptr(Self) -> UInt64
+pub fn IMMDevice::release(Self) -> UInt32
+pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct IMMDeviceCollection {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMMDeviceCollection::add_ref(Self) -> UInt32
+pub fn IMMDeviceCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMMDeviceCollection::at(Self, UInt32) -> IMMDevice raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::count(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMMDeviceCollection::from_raw(UInt64) -> Self?
+pub fn IMMDeviceCollection::get_count(Self, UInt64) -> Int32
+pub fn IMMDeviceCollection::item(Self, UInt32, UInt64) -> Int32
+pub fn IMMDeviceCollection::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
+pub fn IMMDeviceCollection::release(Self) -> UInt32
+
+pub struct IMMDeviceEnumerator {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMMDeviceEnumerator::add_ref(Self) -> UInt32
+pub fn IMMDeviceEnumerator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMMDeviceEnumerator::default_endpoint(Self, Int32, Int32) -> IMMDevice? raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::endpoint_infos(Self, Int32, UInt32) -> Array[AudioEndpointInfo] raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::endpoints(Self, Int32, UInt32) -> IMMDeviceCollection raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::enum_audio_endpoints(Self, Int32, UInt32, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMMDeviceEnumerator::from_raw(UInt64) -> Self?
+pub fn IMMDeviceEnumerator::get_default_audio_endpoint(Self, Int32, Int32, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::get_device(Self, UInt64, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::raw_ptr(Self) -> UInt64
+pub fn IMMDeviceEnumerator::register_endpoint_notification_callback(Self, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::release(Self) -> UInt32
+pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt64) -> Int32
+
+pub struct IMMEndpoint {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMMEndpoint::add_ref(Self) -> UInt32
+pub fn IMMEndpoint::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMMEndpoint::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMMEndpoint::from_raw(UInt64) -> Self?
+pub fn IMMEndpoint::get_data_flow(Self, UInt64) -> Int32
+pub fn IMMEndpoint::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
+pub fn IMMEndpoint::release(Self) -> UInt32
+
+pub struct IPropertyStore {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IPropertyStore::add_ref(Self) -> UInt32
+pub fn IPropertyStore::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IPropertyStore::commit(Self) -> Int32
+pub fn IPropertyStore::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IPropertyStore::from_raw(UInt64) -> Self?
+pub fn IPropertyStore::get_at(Self, UInt32, UInt64) -> Int32
+pub fn IPropertyStore::get_count(Self, UInt64) -> Int32
+pub fn IPropertyStore::get_string(Self, Bytes) -> String? raise @Win32Runtime.Win32Failure
+pub fn IPropertyStore::get_value(Self, UInt64, UInt64) -> Int32
+pub fn IPropertyStore::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IPropertyStore::raw_ptr(Self) -> UInt64
+pub fn IPropertyStore::release(Self) -> UInt32
+pub fn IPropertyStore::set_value(Self, UInt64, UInt64) -> Int32
+
+// Type aliases
+
+// Traits

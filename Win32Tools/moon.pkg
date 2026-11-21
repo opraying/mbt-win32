@@ -1,0 +1,15 @@
+// winmd/RDL translator + CLI. `moon run Win32Tools --target native -- generate`
+
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "winmd_ir.c", "timing.c", "winrt_ir.c" ],
+)

@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Verrsrc"
+rdl = "metadata/win32/verrsrc.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "verrsrc.generated"
+
+[allowlist]
+# verrsrc.rdl is version-resource constants only (VFT_*, VOS_*, VS_FFI_*).
+# Win32Tools currently emits methods only — no Constant projection yet.
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

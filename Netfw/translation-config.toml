@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Netfw"
+rdl = "metadata/win32/netfw.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "netfw.generated"
+
+[allowlist]
+# NetworkIsolation* C exports (COM firewall policy interfaces stay out of Sys).
+NetworkIsolationEnumAppContainers = true
+NetworkIsolationFreeAppContainers = true
+NetworkIsolationGetAppContainerConfig = true
+NetworkIsolationSetAppContainerConfig = true
+NetworkIsolationSetupAppContainerBinaries = true
+NetworkIsolationDiagnoseConnectFailureAndGetInfo = true
+NetworkIsolationRegisterForAppContainerChanges = true
+NetworkIsolationUnregisterForAppContainerChanges = true
+NetworkIsolationEnumerateAppContainerRules = true
+NetworkIsolationGetEnterpriseIdAsync = true
+NetworkIsolationGetEnterpriseIdClose = true
+
+[link]
+msvc_libs = "FirewallAPI.lib"

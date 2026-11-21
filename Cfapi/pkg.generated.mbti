@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Cfapi"
+
+// Values
+pub const OFF_CF_CALLBACK_REGISTRATION_Callback : Int32 = 8
+
+pub const OFF_CF_CALLBACK_REGISTRATION_Type : Int32 = 0
+
+pub const OFF_CF_PLATFORM_INFO_BuildNumber : Int32 = 0
+
+pub const OFF_CF_PLATFORM_INFO_IntegrationNumber : Int32 = 8
+
+pub const OFF_CF_PLATFORM_INFO_RevisionNumber : Int32 = 4
+
+pub const OFF_CF_SYNC_POLICIES_HardLink : Int32 = 16
+
+pub const OFF_CF_SYNC_POLICIES_Hydration : Int32 = 4
+
+pub const OFF_CF_SYNC_POLICIES_InSync : Int32 = 12
+
+pub const OFF_CF_SYNC_POLICIES_PlaceholderManagement : Int32 = 20
+
+pub const OFF_CF_SYNC_POLICIES_Population : Int32 = 8
+
+pub const OFF_CF_SYNC_POLICIES_StructSize : Int32 = 0
+
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const SIZEOF_CF_CALLBACK_REGISTRATION : Int32 = 16
+
+pub const SIZEOF_CF_PLATFORM_INFO : Int32 = 12
+
+pub const SIZEOF_CF_SYNC_POLICIES : Int32 = 24
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Cfapi"
+
+pub fn close(UInt64) -> Unit
+
+pub fn release_protected(UInt64) -> Unit
+
+pub fn try_connect_sync_root(Bytes, Bytes, UInt64, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_convert_to_placeholder(UInt64, UInt64, UInt32, Int32, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_dehydrate_placeholder(UInt64, Int64, Int64, Int32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_disconnect_sync_root(Int64) -> Result[Unit, Int32]
+
+pub fn try_get_placeholder_info(UInt64, Int32, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_get_platform_info(Bytes) -> Result[Unit, Int32]
+
+pub fn try_hydrate_placeholder(UInt64, Int64, Int64, Int32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_open_file_with_oplock(Bytes, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_reference_protected_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_register_sync_root(Bytes, Bytes, Bytes, Int32) -> Result[Unit, Int32]
+
+pub fn try_revert_placeholder(UInt64, Int32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_set_pin_state(UInt64, Int32, Int32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_unregister_sync_root(Bytes) -> Result[Unit, Int32]
+
+pub fn win32_handle_from_protected(UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

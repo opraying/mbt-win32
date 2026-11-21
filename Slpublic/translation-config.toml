@@ -1,0 +1,52 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Slpublic"
+rdl = "metadata/win32/slpublic.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "slpublic.generated"
+
+[allowlist]
+# Software Licensing API (slpublic.h).
+# libraries: SLC.dll, SLWGA.dll, api-ms-win-core-slapi-l1-1-0.dll, slcext.dll
+SLAcquireGenuineTicket = true
+SLActivateProduct = true
+SLClose = true
+SLConsumeRight = true
+SLDepositOfflineConfirmationId = true
+SLDepositOfflineConfirmationIdEx = true
+SLFireEvent = true
+SLGenerateOfflineInstallationId = true
+SLGenerateOfflineInstallationIdEx = true
+SLGetApplicationInformation = true
+SLGetGenuineInformation = true
+SLGetInstalledProductKeyIds = true
+SLGetLicense = true
+SLGetLicenseFileId = true
+SLGetLicenseInformation = true
+SLGetLicensingStatusInformation = true
+SLGetPKeyId = true
+SLGetPKeyInformation = true
+SLGetPolicyInformation = true
+SLGetPolicyInformationDWORD = true
+SLGetProductSkuInformation = true
+SLGetReferralInformation = true
+SLGetSLIDList = true
+SLGetServerStatus = true
+SLGetServiceInformation = true
+SLGetWindowsInformation = true
+SLGetWindowsInformationDWORD = true
+SLInstallLicense = true
+SLInstallProofOfPurchase = true
+SLIsGenuineLocal = true
+SLOpen = true
+SLQueryLicenseValueFromApp = true
+SLRegisterEvent = true
+SLSetCurrentProductKey = true
+SLSetGenuineInformation = true
+SLUninstallLicense = true
+SLUninstallProofOfPurchase = true
+SLUnregisterEvent = true
+
+[link]
+msvc_libs = "slc.lib;slcext.lib;slwga.lib"

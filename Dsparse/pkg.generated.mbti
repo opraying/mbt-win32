@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dsparse"
+
+// Values
+pub const WIN32_PACKAGE : String = "Dsparse"
+
+pub fn try_ds_crack_spn2w(Bytes, UInt32, UInt64, Bytes, UInt64, Bytes, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_ds_crack_spn3w(Bytes, UInt32, Bytes, Bytes, Bytes, Bytes, UInt64, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_ds_crack_spn4w(Bytes, UInt32, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_ds_crack_spn_w(Bytes, UInt64, Bytes, UInt64, Bytes, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_ds_crack_unquoted_mangled_rdn_w(Bytes, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_ds_get_rdn_w(Bytes, Bytes, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_ds_is_mangled_dn_w(Bytes, Int32) -> Bool
+
+pub fn try_ds_is_mangled_rdn_value_w(Bytes, UInt32, Int32) -> Bool
+
+pub fn try_ds_make_spn_w(Bytes, Bytes, Bytes, UInt16, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_ds_quote_rdn_value_w(UInt32, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_ds_unquote_rdn_value_w(UInt32, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

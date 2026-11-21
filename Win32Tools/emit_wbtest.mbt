@@ -1,0 +1,70 @@
+///|
+test "emit_link_json auto-infers msvc_libs from dlls and merges explicit libs" {
+  let ir : UnitIr = {
+    schema: "mbtwin-ir2",
+    source: "test",
+    methods: [
+      { name: "CreateNamedPipeW", dll: "KERNEL32.dll", ret: ty_simple("usize"), params: [] },
+      { name: "ImpersonateNamedPipeClient", dll: "ADVAPI32.dll", ret: ty_valuetype("BOOL"), params: [] },
+    ],
+    struct_sizes: Map([]),
+    constants: [],
+    struct_offsets: [],
+    interfaces: [],
+  }
+  let json = emit_link_json(ir, "win32/Namedpipeapi", ["kernel32.lib"])
+  assert_true(json.contains("\"advapi32.lib\""))
+  assert_true(json.contains("\"kernel32.lib\""))
+  assert_true(json.contains("\"advapi32.dll\""))
+  assert_true(json.contains("\"kernel32.dll\""))
+}
+
+///|
+test "emit_link_json maps special non-dll extensions and skips api-set dlls" {
+  let ir : UnitIr = {
+    schema: "mbtwin-ir2",
+    source: "test",
+    methods: [
+      { name: "OpenPrinterW", dll: "WINSPOOL.DRV", ret: ty_valuetype("BOOL"), params: [] },
+      { name: "ApiSetFn", dll: "api-ms-win-core-path-l1-1-0.dll", ret: ty_simple("i4"), params: [] },
+    ],
+    struct_sizes: Map([]),
+    constants: [],
+    struct_offsets: [],
+    interfaces: [],
+  }
+  let json = emit_link_json(ir, "win32/Winspool", [])
+  assert_true(json.contains("\"winspool.lib\""))
+  assert_true(!json.contains("api-ms-win-core-path-l1-1-0.lib"))
+}
+
+///|
+test "emit_mbt scopes SIZEOF_* to referenced structs and explicit overrides" {
+  let sizes : Map[String, Int] = Map([
+    ("SYSTEM_INFO", 48),
+    ("UNRELATED_GLOBAL", 16),
+    ("EXPLICIT_ONLY", 24),
+  ])
+  let ir : UnitIr = {
+    schema: "mbtwin-ir2",
+    source: "test",
+    methods: [
+      {
+        name: "GetSystemInfo",
+        dll: "KERNEL32.dll",
+        ret: ty_void(),
+        params: [make_param("lpSystemInfo", ty_ptr(ty_valuetype("SYSTEM_INFO")))],
+      },
+    ],
+    struct_sizes: sizes,
+    constants: [],
+    struct_offsets: [],
+    interfaces: [],
+  }
+  let explicit : Map[String, Int] = Map([("EXPLICIT_ONLY", 24)])
+  let mbt = emit_mbt(ir, "Sysinfoapi", explicit_sizes=explicit)
+  assert_true(mbt.contains("pub const WIN32_PACKAGE : String = \"Sysinfoapi\""))
+  assert_true(mbt.contains("SIZEOF_SYSTEM_INFO"))
+  assert_true(mbt.contains("SIZEOF_EXPLICIT_ONLY"))
+  assert_true(!mbt.contains("SIZEOF_UNRELATED_GLOBAL"))
+}

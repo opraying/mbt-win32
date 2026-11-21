@@ -1,0 +1,28 @@
+[unit]
+framework = "Winnt"
+rdl = "metadata/win32/winnt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winnt.generated"
+
+[allowlist]
+# winnt.rdl is mostly constants/typedefs; bind common Rtl* exports.
+# Skip SList (already in Interlockedapi) and callback typedefs.
+RtlCrc32 = true
+RtlCrc64 = true
+RtlGetProductInfo = true
+RtlCaptureStackBackTrace = true
+RtlCaptureContext = true
+RtlCompareMemory = true
+RtlAddFunctionTable = true
+RtlDeleteFunctionTable = true
+RtlInstallFunctionTableCallback = true
+RtlLookupFunctionEntry = true
+RtlPcToFileHeader = true
+RtlUnwindEx = true
+RtlInitUnicodeString = true
+RtlFreeUnicodeString = true
+RtlNtStatusToDosError = true
+RtlUniform = true
+
+[link]
+msvc_libs = "ntdll.lib"

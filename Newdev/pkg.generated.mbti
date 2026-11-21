@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Newdev"
+
+// Values
+pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int32 = 16
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int32 = 1552
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverType : Int32 = 4
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int32 = 1560
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 528
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 1040
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int32 = 8
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int32 = 0
+
+pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int32 = 1568
+
+pub const WIN32_PACKAGE : String = "Newdev"
+
+pub fn try_di_install_device(UInt64, UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_di_install_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_di_rollback_driver(UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_di_show_update_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_di_uninstall_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_di_uninstall_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_update_driver_for_plug_and_play_devices_w(UInt64, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

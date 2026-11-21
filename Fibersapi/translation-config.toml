@@ -1,0 +1,23 @@
+[unit]
+framework = "Fibersapi"
+rdl = "metadata/win32/fibersapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fibersapi.generated"
+
+[allowlist]
+ConvertThreadToFiber = true
+ConvertThreadToFiberEx = true
+ConvertFiberToThread = true
+CreateFiber = true
+CreateFiberEx = true
+DeleteFiber = true
+SwitchToFiber = true
+IsThreadAFiber = true
+FlsAlloc = true
+FlsFree = true
+FlsGetValue = true
+FlsGetValue2 = true
+FlsSetValue = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Certbcli"
+
+// Values
+pub const OFF_CSEDB_RSTMAPW_pwszDatabaseName : Int32 = 0
+
+pub const OFF_CSEDB_RSTMAPW_pwszNewDatabaseName : Int32 = 8
+
+pub const SIZEOF_CSEDB_RSTMAPW : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Certbcli"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

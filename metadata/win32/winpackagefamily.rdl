@@ -1,0 +1,29 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const WINAPI_PARTITION_PKG_APPRUNTIME: bool = false;
+        const WINAPI_PARTITION_PKG_APPXDEPLOYMENT: bool = false;
+        const WINAPI_PARTITION_PKG_BOOTABLESKU: bool = false;
+        const WINAPI_PARTITION_PKG_CLUSTER: bool = false;
+        const WINAPI_PARTITION_PKG_CMDTOOLS: bool = false;
+        const WINAPI_PARTITION_PKG_CORESETUP: bool = false;
+        const WINAPI_PARTITION_PKG_DISM: bool = false;
+        const WINAPI_PARTITION_PKG_ESENT: bool = false;
+        const WINAPI_PARTITION_PKG_EVENTLOGSERVICE: bool = false;
+        const WINAPI_PARTITION_PKG_ISCSI: bool = false;
+        const WINAPI_PARTITION_PKG_MPSSVC: bool = false;
+        const WINAPI_PARTITION_PKG_PERFCOUNTER: bool = false;
+        const WINAPI_PARTITION_PKG_REMOTEFS: bool = false;
+        const WINAPI_PARTITION_PKG_SECURESTARTUP: bool = false;
+        const WINAPI_PARTITION_PKG_STORAGE: bool = false;
+        const WINAPI_PARTITION_PKG_TRAFFIC: bool = false;
+        const WINAPI_PARTITION_PKG_VHD: bool = false;
+        const WINAPI_PARTITION_PKG_VSS: bool = false;
+        const WINAPI_PARTITION_PKG_WEBSERVICES: bool = false;
+        const WINAPI_PARTITION_PKG_WER: bool = false;
+        const WINAPI_PARTITION_PKG_WINMGMT: bool = false;
+        const WINAPI_PARTITION_PKG_WINTRUST: bool = false;
+        const WINAPI_PARTITION_PKG_WNV: bool = false;
+        const WINAPI_PARTITION_SERVER: bool = false;
+    }
+}

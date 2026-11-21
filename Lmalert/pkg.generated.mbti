@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Lmalert"
+
+// Values
+pub const WIN32_PACKAGE : String = "Lmalert"
+
+pub fn alert_raise(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn alert_raise_ex(UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

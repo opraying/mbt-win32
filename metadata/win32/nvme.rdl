@@ -1,0 +1,4727 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[packed(1)]
+        struct ACTIVE_LATENCY_CONFIGURATION {
+            Anonymous: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        Read0: USHORT: 1,
+                        Write0: USHORT: 1,
+                        Trim0: USHORT: 1,
+                        Read1: USHORT: 1,
+                        Write1: USHORT: 1,
+                        Trim1: USHORT: 1,
+                        Read2: USHORT: 1,
+                        Write2: USHORT: 1,
+                        Trim2: USHORT: 1,
+                        Read3: USHORT: 1,
+                        Write3: USHORT: 1,
+                        Trim3: USHORT: 1,
+                        Reserved: USHORT: 4,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+        }
+        #[packed(1)]
+        struct BUCKET_COUNTER {
+            Reserved: ULONG,
+            Trim: ULONG,
+            Write: ULONG,
+            Read: ULONG,
+        }
+        #[packed(1)]
+        struct DEBUG_BIT_FIELD {
+            _bitfield: u16 {
+                Read0: USHORT: 1,
+                Write0: USHORT: 1,
+                Trim0: USHORT: 1,
+                Read1: USHORT: 1,
+                Write1: USHORT: 1,
+                Trim1: USHORT: 1,
+                Read2: USHORT: 1,
+                Write2: USHORT: 1,
+                Trim2: USHORT: 1,
+                Read3: USHORT: 1,
+                Write3: USHORT: 1,
+                Trim3: USHORT: 1,
+                Reserved: USHORT: 4,
+            },
+        }
+        #[packed(1)]
+        struct DSSD_POWER_STATE_DESCRIPTOR {
+            _bitfield: u8 {
+                NvmePowerState: UCHAR: 5,
+                Reserved: UCHAR: 2,
+                ValidDSSDPowerState: UCHAR: 1,
+            },
+        }
+        #[packed(1)]
+        struct FIRMWARE_ACTIVATION_HISTORY_ENTRY {
+            VersionNumber: UCHAR,
+            Length: UCHAR,
+            Reserved0: USHORT,
+            ActivationCount: USHORT,
+            Timestamp: ULONGLONG,
+            Reserved1: ULONGLONG,
+            PowerCycleCount: ULONGLONG,
+            PreviousFirmware: ULONGLONG,
+            NewFirmware: ULONGLONG,
+            SlotNumber: UCHAR,
+            CommitActionType: UCHAR,
+            Result: USHORT,
+            Reserved2: [UCHAR; 14],
+        }
+        const FIRMWARE_ACTIVATION_HISTORY_ENTRY_VERSION_1: i32 = 1;
+        const GUID_MFND_CHILD_CONTROLLER_EVENT_LOG_PAGE: GUID = 0x98bcce18_a5f0_bf35_a544_d97f259d669c;
+        const GUID_MFND_CHILD_CONTROLLER_QOS_STAT_LOG_PAGE: GUID = 0x9cb5fa26_0652_4644_873e_400084575f0f;
+        const GUID_OCP_DEVICE_DEVICE_CAPABILITIES: GUID = 0x0d054297_e1d1_98c9_5d49_584b913c05b7;
+        const GUID_OCP_DEVICE_ERROR_RECOVERY: GUID = 0x2131d944_30fe_ae34_ab4d_fd3dba83195a;
+        const GUID_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY: GUID = 0x769a796d_dab4_a3f6_e24d_b28aacf31cd1;
+        const GUID_OCP_DEVICE_LATENCY_MONITOR: GUID = 0x8cc07a92_84d0_9c6c_7043_e6d4585ed485;
+        const GUID_OCP_DEVICE_SMART_INFORMATION: GUID = 0x2810afc5_bfea_a4f2_9c4f_6f7cc914d5af;
+        const GUID_OCP_DEVICE_TCG_CONFIGURATION: GUID = 0xbd244006_e07e_83e6_c047_54fa9d2ae054;
+        const GUID_OCP_DEVICE_TCG_HISTORY: GUID = 0x704b513e_09c6_9490_274e_d0969690d788;
+        const GUID_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS: GUID = 0x0e9c722f_2399_bb2c_6348_32d0b798bbc7;
+        const GUID_OCP_DSSD_SPECIFIC_INFORMATION: GUID = 0x5bd594c1_94e0_9447_a21d_29998f56be6f;
+        const GUID_WCS_DEVICE_ERROR_RECOVERY: GUID = 0x2131d944_30fe_ae34_ab4d_fd3dba83195a;
+        const GUID_WCS_DEVICE_SMART_ATTRIBUTES: GUID = 0x2810afc5_bfea_a4f2_9c4f_6f7cc914d5af;
+        struct IO_COMMAND_SET_VECTOR {
+            _bitfield: u64 {
+                NVMCommandSet: ULONGLONG: 1,
+                KVCommandSet: ULONGLONG: 1,
+                ZNCommandSet: ULONGLONG: 1,
+                Reserved: ULONGLONG: 61,
+            },
+        }
+        #[packed(1)]
+        struct LATENCY_MONITOR_FEATURE_STATUS {
+            Anonymous: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u8 {
+                        FeatureEnabled: UCHAR: 1,
+                        ActiveLatencyMode: UCHAR: 1,
+                        ActiveMeasuredLatency: UCHAR: 1,
+                        Reserved: UCHAR: 5,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+        }
+        #[packed(1)]
+        struct LATENCY_STAMP {
+            Trim3: ULONGLONG,
+            Write3: ULONGLONG,
+            Read3: ULONGLONG,
+            Trim2: ULONGLONG,
+            Write2: ULONGLONG,
+            Read2: ULONGLONG,
+            Trim1: ULONGLONG,
+            Write1: ULONGLONG,
+            Read1: ULONGLONG,
+            Trim0: ULONGLONG,
+            Write0: ULONGLONG,
+            Read0: ULONGLONG,
+        }
+        #[packed(1)]
+        struct LATENCY_STAMP_UNITS {
+            _bitfield: u16 {
+                Read0: USHORT: 1,
+                Write0: USHORT: 1,
+                Trim0: USHORT: 1,
+                Read1: USHORT: 1,
+                Write1: USHORT: 1,
+                Trim1: USHORT: 1,
+                Read2: USHORT: 1,
+                Write2: USHORT: 1,
+                Trim2: USHORT: 1,
+                Read3: USHORT: 1,
+                Write3: USHORT: 1,
+                Trim3: USHORT: 1,
+                Reserved: USHORT: 4,
+            },
+        }
+        #[packed(1)]
+        struct MEASURED_LATENCY {
+            Trim3: USHORT,
+            Write3: USHORT,
+            Read3: USHORT,
+            Trim2: USHORT,
+            Write2: USHORT,
+            Read2: USHORT,
+            Trim1: USHORT,
+            Write1: USHORT,
+            Read1: USHORT,
+            Trim0: USHORT,
+            Write0: USHORT,
+            Read0: USHORT,
+        }
+        #[repr(i32)]
+        enum NVMEOF_ADDRESS_FAMILY {
+            NvmeofAddressUnknown = 0,
+            NvmeofAddressIPv4 = 1,
+            NvmeofAddressIPv6 = 2,
+            NvmeofAddressIB = 3,
+            NvmeofAddressFC = 4,
+            NvmeofAddressLoopback = 254,
+            NvmeofAddressMax = 255,
+        }
+        const NVMEOF_ADMINQ_MAX_DEPTH: i32 = 4096;
+        const NVMEOF_ADMINQ_MIN_DEPTH: i32 = 32;
+        struct NVMEOF_AUTH_DHCHAP_CHALLENGE {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            HL: UCHAR,
+            Reserved1: UCHAR,
+            HashID: UCHAR,
+            DHgID: UCHAR,
+            DHVLEN: USHORT,
+            SEQNUM: ULONG,
+        }
+        struct NVMEOF_AUTH_DHCHAP_DESCRIPTOR {
+            AuthId: UCHAR,
+            Reserved0: UCHAR,
+            HALEN: UCHAR,
+            DHLEN: UCHAR,
+            IdList: [UCHAR; 60],
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_DHCHAP_GROUP_ID {
+            NvmeofAuthDHCHAPGroupNull = 0,
+            NvmeofAuthDHCHAPGroup2048 = 1,
+            NvmeofAuthDHCHAPGroup3072 = 2,
+            NvmeofAuthDHCHAPGroup4096 = 3,
+            NvmeofAuthDHCHAPGroup6144 = 4,
+            NvmeofAuthDHCHAPGroup8192 = 5,
+            NvmeofAuthDHCHAPGroupMax = 255,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_DHCHAP_HASH_ID {
+            NvmeofAuthDHCHAPHashReserved = 0,
+            NvmeofAuthDHCHAPHashSha256 = 1,
+            NvmeofAuthDHCHAPHashSha384 = 2,
+            NvmeofAuthDHCHAPHashSha512 = 3,
+            NvmeofAuthDHCHAPHashMax = 255,
+        }
+        struct NVMEOF_AUTH_DHCHAP_REPLY {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            HL: UCHAR,
+            Reserved1: UCHAR,
+            CVALID: UCHAR,
+            Reserved2: UCHAR,
+            DHVLEN: USHORT,
+            SEQNUM: ULONG,
+        }
+        struct NVMEOF_AUTH_DHCHAP_SUCCESS1 {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            HL: UCHAR,
+            Reserved1: UCHAR,
+            RVALID: UCHAR,
+            Reserved2: [UCHAR; 7],
+        }
+        struct NVMEOF_AUTH_DHCHAP_SUCCESS2 {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            Reserved1: [UCHAR; 10],
+        }
+        struct NVMEOF_AUTH_FAILURE {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            ReasonCode: UCHAR,
+            ReasonExplanation: UCHAR,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_FAIL_REASON_CODE {
+            NvmeofAuthFailureReasonFailed = 1,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_FAIL_REASON_EXPLANATION {
+            NvmeofAuthFailed = 1,
+            NvmeofAuthProtocolNotUsable = 2,
+            NvmeofAuthSecureChannelConcatMismatch = 3,
+            NvmeofAuthHashFunctionNotUsable = 4,
+            NvmeofAuthDHGroupNotUsable = 5,
+            NvmeofAuthIncorrectPayload = 6,
+            NvmeofAuthIncorrectProtocolMessage = 7,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_ID {
+            NvmeofAuthIdNegotiate = 0,
+            NvmeofAuthIdChallenge = 1,
+            NvmeofAuthIdReply = 2,
+            NvmeofAuthIdSuccess1 = 3,
+            NvmeofAuthIdSuccess2 = 4,
+            NvmeofAuthIdFailure2 = 240,
+            NvmeofAuthIdFailure1 = 241,
+        }
+        struct NVMEOF_AUTH_NEGOTIATE {
+            AUTH_TYPE: UCHAR,
+            AUTH_ID: UCHAR,
+            Reserved0: USHORT,
+            T_ID: USHORT,
+            SC_C: UCHAR,
+            NAPD: UCHAR,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_PROTOCOL {
+            NvmeofAuthProtocolDHCHAP = 233,
+        }
+        struct NVMEOF_AUTH_RECEIVE_COMMAND {
+            OPC: UCHAR,
+            Reserved0: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved1: [UCHAR; 19],
+            SGL1: NVME_SGL_DESC,
+            Reserved2: UCHAR,
+            SPSP0: UCHAR,
+            SPSP1: UCHAR,
+            SECP: UCHAR,
+            AL: ULONG,
+            Reserved3: [UCHAR; 16],
+        }
+        struct NVMEOF_AUTH_RECEIVE_RESPONSE {
+            Reserved0: ULONGLONG,
+            SQHD: USHORT,
+            Reserved1: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_SECURE_CHANNEL {
+            NvmeofAuthSCUnspecified = 0,
+            NvmeofAuthSCAuthRequired = 1,
+            NvmeofAuthSCAuthConcatSCRequired = 2,
+            NvmeofAuthSCReserved = 3,
+        }
+        struct NVMEOF_AUTH_SEND_COMMAND {
+            OPC: UCHAR,
+            Reserved0: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved1: [UCHAR; 19],
+            SGL1: NVME_SGL_DESC,
+            Reserved2: UCHAR,
+            SPSP0: UCHAR,
+            SPSP1: UCHAR,
+            SECP: UCHAR,
+            TL: ULONG,
+            Reserved3: [UCHAR; 16],
+        }
+        struct NVMEOF_AUTH_SEND_RESPONSE {
+            Reserved0: ULONGLONG,
+            SQHD: USHORT,
+            Reserved1: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        #[repr(i32)]
+        enum NVMEOF_AUTH_TYPE {
+            NvmeofAuthTypeCommonMessages = 0,
+            NvmeofAuthTypeDHCHAPMessages = 1,
+        }
+        struct NVMEOF_CONNECT_COMMAND {
+            OPC: UCHAR,
+            Reserved0: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved1: [UCHAR; 19],
+            SGL1: NVME_SGL_DESC,
+            RECFMT: USHORT,
+            QID: USHORT,
+            SQSIZE: USHORT,
+            CATTR: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        PriorityClass: UCHAR: 2,
+                        SqFlowControlDisable: UCHAR: 1,
+                        IoQueueDeletion: UCHAR: 1,
+                        Reserved: UCHAR: 4,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Reserved2: UCHAR,
+            KATO: ULONG,
+            Reserved3: [UCHAR; 12],
+        }
+        struct NVMEOF_CONNECT_DATA {
+            HOSTID: [UCHAR; 16],
+            CNTLID: USHORT,
+            Reserved0: [UCHAR; 238],
+            SUBNQN: [UCHAR; 256],
+            HOSTNQN: [UCHAR; 256],
+            Reserved1: [UCHAR; 256],
+        }
+        struct NVMEOF_CONNECT_RESPONSE {
+            SCSpecific: union {
+                Success: struct {
+                    CNTLID: USHORT,
+                    AUTHREQ: union {
+                        Anonymous: struct {
+                            _bitfield: u16 {
+                                Obsolete: USHORT: 1,
+                                ATR: USHORT: 1,
+                                ASCR: USHORT: 1,
+                                Reserved: USHORT: 13,
+                            },
+                        },
+                        AsUshort: USHORT,
+                    },
+                },
+                AsUlong: ULONG,
+            },
+            Reserved0: ULONG,
+            SQHD: USHORT,
+            Reserved1: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        #[encoding("ansi")]
+        const NVMEOF_DHCHAP_PREFIX_V1: String = "DHHC-1:";
+        const NVMEOF_DHCHAP_PROTOCOL_ID: i32 = 1;
+        const NVMEOF_DHCHAP_REPLY_CVAL_NOTVALID: i32 = 0;
+        const NVMEOF_DHCHAP_REPLY_CVAL_VALID: i32 = 1;
+        const NVMEOF_DHCHAP_SUCCESS1_RVAL_NOTVALID: i32 = 0;
+        const NVMEOF_DHCHAP_SUCCESS1_RVAL_VALID: i32 = 1;
+        struct NVMEOF_DISCONNECT_RESPONSE {
+            Reserved0: ULONGLONG,
+            SQHD: USHORT,
+            Reserved1: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        const NVMEOF_DISCOVERY_LOG_VERSION_0: i32 = 0;
+        #[encoding("ansi")]
+        const NVMEOF_DISCOVERY_NQN: String = "nqn.2014-08.org.nvmexpress.discovery";
+        struct NVMEOF_FABRICS_COMMAND {
+            OPC: UCHAR,
+            PSDT: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved: [UCHAR; 35],
+            Specific: [UCHAR; 24],
+        }
+        struct NVMEOF_FABRICS_RESPONSE {
+            Specific: [UCHAR; 8],
+            SQHD: USHORT,
+            Reserved: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        const NVMEOF_IOQ_MAX_DEPTH: i32 = 65536;
+        const NVMEOF_IOQ_MIN_DEPTH: i32 = 2;
+        struct NVMEOF_PROPERTY_GET_COMMAND {
+            OPC: UCHAR,
+            Reserved0: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved1: [UCHAR; 35],
+            ATTRIB: struct {
+                _bitfield: u8 {
+                    PropertySize: UCHAR: 3,
+                    Reserved: UCHAR: 5,
+                },
+            },
+            Reserved2: [UCHAR; 3],
+            OFST: ULONG,
+            Reserved3: [UCHAR; 16],
+        }
+        struct NVMEOF_PROPERTY_GET_RESPONSE {
+            VALUE: union {
+                FourBytes: struct {
+                    Value: ULONG,
+                    Reserved: ULONG,
+                },
+                EightBytes: ULONGLONG,
+            },
+            SQHD: USHORT,
+            Reserved0: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        struct NVMEOF_PROPERTY_SET_COMMAND {
+            OPC: UCHAR,
+            Reserved0: UCHAR,
+            CID: USHORT,
+            FCTYPE: UCHAR,
+            Reserved1: [UCHAR; 35],
+            ATTRIB: struct {
+                _bitfield: u8 {
+                    PropertySize: UCHAR: 3,
+                    Reserved: UCHAR: 5,
+                },
+            },
+            Reserved2: [UCHAR; 3],
+            OFST: ULONG,
+            VALUE: union {
+                FourBytes: struct {
+                    Value: ULONG,
+                    Reserved: ULONG,
+                },
+                EightBytes: ULONGLONG,
+            },
+            Reserved3: [UCHAR; 8],
+        }
+        struct NVMEOF_PROPERTY_SET_RESPONSE {
+            Reserved0: ULONGLONG,
+            SQHD: USHORT,
+            Reserved1: USHORT,
+            CID: USHORT,
+            STS: USHORT,
+        }
+        const NVMEOF_PROPERTY_SIZE_4Bytes: i32 = 0;
+        const NVMEOF_PROPERTY_SIZE_8Bytes: i32 = 1;
+        #[repr(i32)]
+        enum NVMEOF_SECURE_CHANNEL {
+            NvmeofSCUnspecified = 0,
+            NvmeofSCRequired = 1,
+            NvmeofSCNotRequired = 2,
+            NvmeofSCReserved = 3,
+        }
+        #[repr(i32)]
+        enum NVMEOF_SECURE_CHANNEL_PROTOCOL {
+            NvmeofSecureChannelConcatNone = 0,
+            NvmeofSecureChannelConcatWithTLS = 1,
+            NvmeofSecureChannelNewTLSPSK = 2,
+            NvmeofSecureChannelReplaceTLSPSK = 2,
+        }
+        #[repr(i32)]
+        enum NVMEOF_SUBSYSTEM_TYPE {
+            NvmeofSubsysTypeUnknown = 0,
+            NvmeofSubsysTypeDiscReferral = 1,
+            NvmeofSubsysTypeIo = 2,
+            NvmeofSubsysTypeDiscCurrent = 3,
+            NvmeofSubsysTypeMax = 255,
+        }
+        const NVMEOF_TRANSPORT_ADDR_MAX_LEN: i32 = 256;
+        const NVMEOF_TRANSPORT_SAS_MAX_LEN: i32 = 256;
+        const NVMEOF_TRANSPORT_SERVID_MAX_LEN: i32 = 32;
+        #[repr(i32)]
+        enum NVMEOF_TRANSPORT_TYPE {
+            NvmeofTransportUnknown = 0,
+            NvmeofTransportRdma = 1,
+            NvmeofTransportFC = 2,
+            NvmeofTransportTcp = 3,
+            NvmeofTransportLoopback = 254,
+            NvmeofTransportMax = 255,
+        }
+        #[repr(i32)]
+        enum NVME_ACCESS_FREQUENCIES {
+            NVME_ACCESS_FREQUENCY_NONE = 0,
+            NVME_ACCESS_FREQUENCY_TYPICAL = 1,
+            NVME_ACCESS_FREQUENCY_INFR_WRITE_INFR_READ = 2,
+            NVME_ACCESS_FREQUENCY_INFR_WRITE_FR_READ = 3,
+            NVME_ACCESS_FREQUENCY_FR_WRITE_INFR_READ = 4,
+            NVME_ACCESS_FREQUENCY_FR_WRITE_FR_READ = 5,
+            NVME_ACCESS_FREQUENCY_ONE_TIME_READ = 6,
+            NVME_ACCESS_FREQUENCY_SPECULATIVE_READ = 7,
+            NVME_ACCESS_FREQUENCY_WILL_BE_OVERWRITTEN = 8,
+        }
+        #[repr(i32)]
+        enum NVME_ACCESS_LATENCIES {
+            NVME_ACCESS_LATENCY_NONE = 0,
+            NVME_ACCESS_LATENCY_IDLE = 1,
+            NVME_ACCESS_LATENCY_NORMAL = 2,
+            NVME_ACCESS_LATENCY_LOW = 3,
+        }
+        struct NVME_ACTIVE_NAMESPACE_ID_LIST {
+            NSID: [ULONG; 1024],
+        }
+        const NVME_ADMINQ_ID: i32 = 0;
+        #[repr(i32)]
+        enum NVME_ADMIN_COMMANDS {
+            NVME_ADMIN_COMMAND_DELETE_IO_SQ = 0,
+            NVME_ADMIN_COMMAND_CREATE_IO_SQ = 1,
+            NVME_ADMIN_COMMAND_GET_LOG_PAGE = 2,
+            NVME_ADMIN_COMMAND_DELETE_IO_CQ = 4,
+            NVME_ADMIN_COMMAND_CREATE_IO_CQ = 5,
+            NVME_ADMIN_COMMAND_IDENTIFY = 6,
+            NVME_ADMIN_COMMAND_ABORT = 8,
+            NVME_ADMIN_COMMAND_SET_FEATURES = 9,
+            NVME_ADMIN_COMMAND_GET_FEATURES = 10,
+            NVME_ADMIN_COMMAND_ASYNC_EVENT_REQUEST = 12,
+            NVME_ADMIN_COMMAND_NAMESPACE_MANAGEMENT = 13,
+            NVME_ADMIN_COMMAND_FIRMWARE_ACTIVATE = 16,
+            NVME_ADMIN_COMMAND_FIRMWARE_COMMIT = 16,
+            NVME_ADMIN_COMMAND_FIRMWARE_IMAGE_DOWNLOAD = 17,
+            NVME_ADMIN_COMMAND_DEVICE_SELF_TEST = 20,
+            NVME_ADMIN_COMMAND_NAMESPACE_ATTACHMENT = 21,
+            NVME_ADMIN_COMMAND_KEEP_ALIVE = 24,
+            NVME_ADMIN_COMMAND_DIRECTIVE_SEND = 25,
+            NVME_ADMIN_COMMAND_DIRECTIVE_RECEIVE = 26,
+            NVME_ADMIN_COMMAND_VIRTUALIZATION_MANAGEMENT = 28,
+            NVME_ADMIN_COMMAND_NVME_MI_SEND = 29,
+            NVME_ADMIN_COMMAND_NVME_MI_RECEIVE = 30,
+            NVME_ADMIN_COMMAND_DISCOVERY_INFO_MGMT = 33,
+            NVME_ADMIN_COMMAND_DOORBELL_BUFFER_CONFIG = 124,
+            NVME_ADMIN_COMMAND_FABRICS = 127,
+            NVME_ADMIN_COMMAND_FORMAT_NVM = 128,
+            NVME_ADMIN_COMMAND_SECURITY_SEND = 129,
+            NVME_ADMIN_COMMAND_SECURITY_RECEIVE = 130,
+            NVME_ADMIN_COMMAND_SANITIZE = 132,
+            NVME_ADMIN_COMMAND_GET_LBA_STATUS = 134,
+        }
+        union NVME_ADMIN_COMPLETION_QUEUE_BASE_ADDRESS {
+            Anonymous: struct {
+                _bitfield: u64 {
+                    Reserved0: ULONGLONG: 12,
+                    ACQB: ULONGLONG: 52,
+                },
+            },
+            AsUlonglong: ULONGLONG,
+        }
+        union NVME_ADMIN_QUEUE_ATTRIBUTES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ASQS: ULONG: 12,
+                    Reserved0: ULONG: 4,
+                    ACQS: ULONG: 12,
+                    Reserved1: ULONG: 4,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_ADMIN_SUBMISSION_QUEUE_BASE_ADDRESS {
+            Anonymous: struct {
+                _bitfield: u64 {
+                    Reserved0: ULONGLONG: 12,
+                    ASQB: ULONGLONG: 52,
+                },
+            },
+            AsUlonglong: ULONGLONG,
+        }
+        #[repr(i32)]
+        enum NVME_AMS_OPTION {
+            NVME_AMS_ROUND_ROBIN = 0,
+            NVME_AMS_WEIGHTED_ROUND_ROBIN_URGENT = 1,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_ERROR_STATUS_CODES {
+            NVME_ASYNC_ERROR_WRITE_TO_INVALID_DOORBELL_REGISTER = 0,
+            NVME_ASYNC_ERROR_INVALID_DOORBELL_WRITE_VALUE = 1,
+            NVME_ASYNC_ERROR_DIAG_FAILURE = 2,
+            NVME_ASYNC_ERROR_PERSISTENT_INTERNAL_DEVICE_ERROR = 3,
+            NVME_ASYNC_ERROR_TRANSIENT_INTERNAL_DEVICE_ERROR = 4,
+            NVME_ASYNC_ERROR_FIRMWARE_IMAGE_LOAD_ERROR = 5,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_HEALTH_STATUS_CODES {
+            NVME_ASYNC_HEALTH_NVM_SUBSYSTEM_RELIABILITY = 0,
+            NVME_ASYNC_HEALTH_TEMPERATURE_THRESHOLD = 1,
+            NVME_ASYNC_HEALTH_SPARE_BELOW_THRESHOLD = 2,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_IMMEDIATE_STATUS_CODES {
+            NVME_ASYNC_IMMEDIATE_NVM_SUBSYSTEM_NORMAL_SHUTDOWN = 0,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_IO_COMMAND_SET_STATUS_CODES {
+            NVME_ASYNC_IO_CMD_SET_RESERVATION_LOG_PAGE_AVAILABLE = 0,
+            NVME_ASYNC_IO_CMD_SANITIZE_OPERATION_COMPLETED = 1,
+            NVME_ASYNC_IO_CMD_SANITIZE_OPERATION_COMPLETED_WITH_UNEXPECTED_DEALLOCATION = 2,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_NOTICE_CODES {
+            NVME_ASYNC_NOTICE_NAMESPACE_ATTRIBUTE_CHANGED = 0,
+            NVME_ASYNC_NOTICE_FIRMWARE_ACTIVATION_STARTING = 1,
+            NVME_ASYNC_NOTICE_TELEMETRY_LOG_CHANGED = 2,
+            NVME_ASYNC_NOTICE_ASYMMETRIC_ACCESS_CHANGE = 3,
+            NVME_ASYNC_NOTICE_PREDICTABLE_LATENCY_EVENT_AGGREGATE_LOG_CHANGE = 4,
+            NVME_ASYNC_NOTICE_LBA_STATUS_INFORMATION_ALERT = 5,
+            NVME_ASYNC_NOTICE_ENDURANCE_GROUP_EVENT_AGGREGATE_LOG_CHANGE = 6,
+            NVME_ASYNC_NOTICE_ZONE_DESCRIPTOR_CHANGED = 239,
+            NVME_ASYNC_NOTICE_DISCOVERY_LOG_PAGE_CHANGED = 240,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_TYPES {
+            NVME_ASYNC_EVENT_TYPE_ERROR_STATUS = 0,
+            NVME_ASYNC_EVENT_TYPE_HEALTH_STATUS = 1,
+            NVME_ASYNC_EVENT_TYPE_NOTICE = 2,
+            NVME_ASYNC_EVENT_TYPE_IMMEDIATE = 3,
+            NVME_ASYNC_EVENT_TYPE_IO_COMMAND_SET_STATUS = 6,
+            NVME_ASYNC_EVENT_TYPE_VENDOR_SPECIFIC = 7,
+        }
+        #[repr(i32)]
+        enum NVME_ASYNC_EVENT_TYPE_VENDOR_SPECIFIC_CODES {
+            NVME_ASYNC_EVENT_TYPE_VENDOR_SPECIFIC_RESERVED = 0,
+            NVME_ASYNC_EVENT_TYPE_VENDOR_SPECIFIC_DEVICE_PANIC = 1,
+        }
+        struct NVME_AUTO_POWER_STATE_TRANSITION_ENTRY {
+            _bitfield: u32 {
+                Reserved0: ULONG: 3,
+                IdleTransitionPowerState: ULONG: 5,
+                IdleTimePriorToTransition: ULONG: 24,
+            },
+            Reserved1: ULONG,
+        }
+        union NVME_BOOT_PARTITION_INFORMATION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    BPSZ: ULONG: 15,
+                    Reserved0: ULONG: 9,
+                    BRS: ULONG: 2,
+                    Reserved1: ULONG: 5,
+                    ABPID: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_BOOT_PARTITION_LOG {
+            LogIdentifier: UCHAR,
+            Reserved0: [UCHAR; 3],
+            BpInfo: NVME_BOOT_PARTITION_INFORMATION,
+            Reserved1: [UCHAR; 8],
+            BootPartitionData: [UCHAR; 1],
+        }
+        #[repr(i32)]
+        enum NVME_CC_SHN_SHUTDOWN_NOTIFICATIONS {
+            NVME_CC_SHN_NO_NOTIFICATION = 0,
+            NVME_CC_SHN_NORMAL_SHUTDOWN = 1,
+            NVME_CC_SHN_ABRUPT_SHUTDOWN = 2,
+        }
+        union NVME_CDW0_FEATURE_DSSD_POWER_STATE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    DSSDPowerState: ULONG: 7,
+                    Reserved0: ULONG: 25,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW0_FEATURE_ENABLE_IEEE1667_SILO {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Enabled: ULONG: 3,
+                    Reserved0: ULONG: 29,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        type NVME_CDW0_FEATURE_ERROR_INJECTION = NVME_CDW11_FEATURE_ERROR_INJECTION;
+        union NVME_CDW0_FEATURE_READONLY_WRITETHROUGH_MODE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    EOLBehavior: ULONG: 3,
+                    Reserved0: ULONG: 29,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW0_RESERVATION_PERSISTENCE {
+            _bitfield: u32 {
+                PTPL: ULONG: 1,
+                Reserved: ULONG: 31,
+            },
+        }
+        union NVME_CDW10_ABORT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    SQID: ULONG: 8,
+                    CID: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_CREATE_IO_QUEUE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    QID: ULONG: 16,
+                    QSIZE: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_DATASET_MANAGEMENT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NR: ULONG: 8,
+                    Reserved: ULONG: 24,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_DELETE_IO_QUEUE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    QID: ULONG: 16,
+                    Reserved: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_DEVICE_SELF_TEST {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    STC: ULONG: 4,
+                    Reserved: ULONG: 28,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW10_DIRECTIVE_RECEIVE {
+            NUMD: ULONG,
+        }
+        struct NVME_CDW10_DIRECTIVE_SEND {
+            NUMD: ULONG,
+        }
+        union NVME_CDW10_DISCOVERY_INFO_MGMT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    TAS: ULONG: 4,
+                    Reserved: ULONG: 28,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_FIRMWARE_ACTIVATE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    FS: ULONG: 3,
+                    AA: ULONG: 3,
+                    Reserved: ULONG: 25,
+                    BPID: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW10_FIRMWARE_DOWNLOAD {
+            NUMD: ULONG,
+        }
+        union NVME_CDW10_FORMAT_NVM {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LBAF: ULONG: 4,
+                    MS: ULONG: 1,
+                    PI: ULONG: 3,
+                    PIL: ULONG: 1,
+                    SES: ULONG: 3,
+                    ZF: ULONG: 2,
+                    Reserved: ULONG: 18,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_GET_FEATURES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    FID: ULONG: 8,
+                    SEL: ULONG: 3,
+                    Reserved0: ULONG: 21,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_GET_LOG_PAGE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LID: ULONG: 8,
+                    Reserved0: ULONG: 8,
+                    NUMD: ULONG: 12,
+                    Reserved1: ULONG: 4,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_GET_LOG_PAGE_V121 {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LID: ULONG: 8,
+                    Reserved0: ULONG: 8,
+                    NUMDL: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_GET_LOG_PAGE_V13 {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LID: ULONG: 8,
+                    LSP: ULONG: 4,
+                    Reserved0: ULONG: 3,
+                    RAE: ULONG: 1,
+                    NUMDL: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_GET_LOG_PAGE_V20 {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LID: ULONG: 8,
+                    LSP: ULONG: 7,
+                    RAE: ULONG: 1,
+                    NUMDL: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_IDENTIFY {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    CNS: ULONG: 8,
+                    Reserved: ULONG: 8,
+                    CNTID: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        const NVME_CDW10_LSP_ACTION_ESTABLISH_CONTEXT_AND_READ_512_BYTES_OF_HEADER: i32 = 3;
+        const NVME_CDW10_LSP_ACTION_ESTABLISH_CONTEXT_AND_READ_LOG_DATA: i32 = 1;
+        const NVME_CDW10_LSP_ACTION_READ_LOG_DATA: i32 = 0;
+        const NVME_CDW10_LSP_ACTION_RELEASE_CONTEXT: i32 = 2;
+        const NVME_CDW10_LSP_BOOT_PARTITION_0: i32 = 0;
+        const NVME_CDW10_LSP_BOOT_PARTITION_1: i32 = 1;
+        union NVME_CDW10_RESERVATION_ACQUIRE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    RACQA: ULONG: 3,
+                    IEKEY: ULONG: 1,
+                    Reserved: ULONG: 4,
+                    RTYPE: ULONG: 8,
+                    Reserved1: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_RESERVATION_REGISTER {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    RREGA: ULONG: 3,
+                    IEKEY: ULONG: 1,
+                    Reserved: ULONG: 26,
+                    CPTPL: ULONG: 2,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_RESERVATION_RELEASE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    RRELA: ULONG: 3,
+                    IEKEY: ULONG: 1,
+                    Reserved: ULONG: 4,
+                    RTYPE: ULONG: 8,
+                    Reserved1: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_RESERVATION_REPORT {
+            Anonymous: struct {
+                NUMD: ULONG,
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_SANITIZE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    SANACT: ULONG: 3,
+                    AUSE: ULONG: 1,
+                    OWPASS: ULONG: 4,
+                    OIPBP: ULONG: 1,
+                    NDAS: ULONG: 1,
+                    Reserved: ULONG: 22,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_SECURITY_SEND_RECEIVE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 8,
+                    SPSP: ULONG: 16,
+                    SECP: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW10_SET_FEATURES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    FID: ULONG: 8,
+                    Reserved0: ULONG: 23,
+                    SV: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW10_ZONE_APPEND {
+            SLBA: ULONGLONG,
+        }
+        struct NVME_CDW10_ZONE_MANAGEMENT_RECEIVE {
+            SLBA: ULONGLONG,
+        }
+        struct NVME_CDW10_ZONE_MANAGEMENT_SEND {
+            SLBA: ULONGLONG,
+        }
+        union NVME_CDW11_CREATE_IO_CQ {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    PC: ULONG: 1,
+                    IEN: ULONG: 1,
+                    Reserved0: ULONG: 14,
+                    IV: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_CREATE_IO_SQ {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    PC: ULONG: 1,
+                    QPRIO: ULONG: 2,
+                    Reserved0: ULONG: 13,
+                    CQID: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_DATASET_MANAGEMENT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    IDR: ULONG: 1,
+                    IDW: ULONG: 1,
+                    AD: ULONG: 1,
+                    Reserved: ULONG: 29,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_DIRECTIVE_RECEIVE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    DOPER: ULONG: 8,
+                    DTYPE: ULONG: 8,
+                    DSPEC: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_DIRECTIVE_SEND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    DOPER: ULONG: 8,
+                    DTYPE: ULONG: 8,
+                    DSPEC: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURES {
+            NumberOfQueues: NVME_CDW11_FEATURE_NUMBER_OF_QUEUES,
+            InterruptCoalescing: NVME_CDW11_FEATURE_INTERRUPT_COALESCING,
+            InterruptVectorConfig: NVME_CDW11_FEATURE_INTERRUPT_VECTOR_CONFIG,
+            LbaRangeType: NVME_CDW11_FEATURE_LBA_RANGE_TYPE,
+            Arbitration: NVME_CDW11_FEATURE_ARBITRATION,
+            VolatileWriteCache: NVME_CDW11_FEATURE_VOLATILE_WRITE_CACHE,
+            AsyncEventConfig: NVME_CDW11_FEATURE_ASYNC_EVENT_CONFIG,
+            PowerManagement: NVME_CDW11_FEATURE_POWER_MANAGEMENT,
+            AutoPowerStateTransition: NVME_CDW11_FEATURE_AUTO_POWER_STATE_TRANSITION,
+            TemperatureThreshold: NVME_CDW11_FEATURE_TEMPERATURE_THRESHOLD,
+            ErrorRecovery: NVME_CDW11_FEATURE_ERROR_RECOVERY,
+            HostMemoryBuffer: NVME_CDW11_FEATURE_HOST_MEMORY_BUFFER,
+            WriteAtomicityNormal: NVME_CDW11_FEATURE_WRITE_ATOMICITY_NORMAL,
+            NonOperationalPowerState: NVME_CDW11_FEATURE_NON_OPERATIONAL_POWER_STATE,
+            IoCommandSetProfile: NVME_CDW11_FEATURE_IO_COMMAND_SET_PROFILE,
+            ErrorInjection: NVME_CDW11_FEATURE_ERROR_INJECTION,
+            HostIdentifier: NVME_CDW11_FEATURE_HOST_IDENTIFIER,
+            ReservationPersistence: NVME_CDW11_FEATURE_RESERVATION_PERSISTENCE,
+            ReservationNotificationMask: NVME_CDW11_FEATURE_RESERVATION_NOTIFICATION_MASK,
+            GetHostMetadata: NVME_CDW11_FEATURE_GET_HOST_METADATA,
+            SetHostMetadata: NVME_CDW11_FEATURE_SET_HOST_METADATA,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_ARBITRATION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    AB: ULONG: 3,
+                    Reserved0: ULONG: 5,
+                    LPW: ULONG: 8,
+                    MPW: ULONG: 8,
+                    HPW: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_ASYNC_EVENT_CONFIG {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    CriticalWarnings: ULONG: 8,
+                    NsAttributeNotices: ULONG: 1,
+                    FwActivationNotices: ULONG: 1,
+                    TelemetryLogNotices: ULONG: 1,
+                    ANAChangeNotices: ULONG: 1,
+                    PredictableLogChangeNotices: ULONG: 1,
+                    LBAStatusNotices: ULONG: 1,
+                    EnduranceEventNotices: ULONG: 1,
+                    NormalNVMSubsystemShutdown: ULONG: 1,
+                    Reserved0: ULONG: 11,
+                    ZoneDescriptorNotices: ULONG: 1,
+                    Reserved1: ULONG: 3,
+                    DiscoveryLogPageChange: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_AUTO_POWER_STATE_TRANSITION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    APSTE: ULONG: 1,
+                    Reserved0: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_CLEAR_FW_UPDATE_HISTORY {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 31,
+                    Clear: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_CLEAR_PCIE_CORRECTABLE_ERROR_COUNTERS {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 31,
+                    Clear: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_ENABLE_IEEE1667_SILO {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 31,
+                    Enable: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_ERROR_INJECTION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NUM: ULONG: 7,
+                    Reserved0: ULONG: 25,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_ERROR_RECOVERY {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    TLER: ULONG: 16,
+                    DULBE: ULONG: 1,
+                    Reserved0: ULONG: 15,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_GET_HOST_METADATA {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    GDHM: ULONG: 1,
+                    Reserved: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW11_FEATURE_HOST_IDENTIFIER {
+            _bitfield: u32 {
+                EXHID: ULONG: 1,
+                Reserved: ULONG: 31,
+            },
+        }
+        union NVME_CDW11_FEATURE_HOST_MEMORY_BUFFER {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    EHM: ULONG: 1,
+                    MR: ULONG: 1,
+                    Reserved: ULONG: 30,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_INTERRUPT_COALESCING {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    THR: ULONG: 8,
+                    TIME: ULONG: 8,
+                    Reserved0: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_INTERRUPT_VECTOR_CONFIG {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    IV: ULONG: 16,
+                    CD: ULONG: 1,
+                    Reserved0: ULONG: 15,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_IO_COMMAND_SET_PROFILE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    IOCSCI: ULONG: 8,
+                    Reserved: ULONG: 24,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_LBA_RANGE_TYPE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NUM: ULONG: 6,
+                    Reserved0: ULONG: 26,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_NON_OPERATIONAL_POWER_STATE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NOPPME: ULONG: 1,
+                    Reserved0: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_NUMBER_OF_QUEUES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NSQ: ULONG: 16,
+                    NCQ: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_POWER_MANAGEMENT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    PS: ULONG: 5,
+                    Reserved0: ULONG: 27,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_READONLY_WRITETHROUGH_MODE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 30,
+                    EOLBehavior: ULONG: 2,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW11_FEATURE_RESERVATION_NOTIFICATION_MASK {
+            _bitfield: u32 {
+                Reserved: ULONG: 1,
+                REGPRE: ULONG: 1,
+                RESREL: ULONG: 1,
+                RESPRE: ULONG: 1,
+                Reserved1: ULONG: 28,
+            },
+        }
+        struct NVME_CDW11_FEATURE_RESERVATION_PERSISTENCE {
+            _bitfield: u32 {
+                PTPL: ULONG: 1,
+                Reserved: ULONG: 31,
+            },
+        }
+        union NVME_CDW11_FEATURE_SET_HOST_METADATA {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 13,
+                    EA: ULONG: 2,
+                    Reserved1: ULONG: 17,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_SUPPORTED_CAPABILITY {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    SAVE: ULONG: 1,
+                    NSS: ULONG: 1,
+                    MOD: ULONG: 1,
+                    Reserved0: ULONG: 29,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_TEMPERATURE_THRESHOLD {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    TMPTH: ULONG: 16,
+                    TMPSEL: ULONG: 4,
+                    THSEL: ULONG: 2,
+                    Reserved0: ULONG: 10,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_VOLATILE_WRITE_CACHE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    WCE: ULONG: 1,
+                    Reserved0: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_FEATURE_WRITE_ATOMICITY_NORMAL {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    DN: ULONG: 1,
+                    Reserved0: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW11_FIRMWARE_DOWNLOAD {
+            OFST: ULONG,
+        }
+        union NVME_CDW11_GET_LOG_PAGE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NUMDU: ULONG: 16,
+                    LogSpecificIdentifier: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_IDENTIFY {
+            Anonymous: struct {
+                NVMSETID: USHORT,
+                Reserved: USHORT,
+            },
+            Anonymous2: struct {
+                _bitfield: u32 {
+                    CNSID: ULONG: 16,
+                    Reserved2: ULONG: 8,
+                    CSI: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_RESERVATION_REPORT {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    EDS: ULONG: 1,
+                    Reserved: ULONG: 31,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW11_SANITIZE {
+            Anonymous: struct {
+                OVRPAT: ULONG,
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CDW11_SECURITY_RECEIVE {
+            AL: ULONG,
+        }
+        struct NVME_CDW11_SECURITY_SEND {
+            TL: ULONG,
+        }
+        union NVME_CDW12_DIRECTIVE_RECEIVE {
+            AllocateResources: NVME_CDW12_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NSR: ULONG: 16,
+                    Reserved: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_DIRECTIVE_SEND {
+            EnableDirective: NVME_CDW12_DIRECTIVE_SEND_IDENTIFY_ENABLE_DIRECTIVE,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_DIRECTIVE_SEND_IDENTIFY_ENABLE_DIRECTIVE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ENDIR: ULONG: 1,
+                    Reserved0: ULONG: 7,
+                    DTYPE: ULONG: 8,
+                    Reserved1: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_FEATURES {
+            HostMemoryBuffer: NVME_CDW12_FEATURE_HOST_MEMORY_BUFFER,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_FEATURE_HOST_MEMORY_BUFFER {
+            Anonymous: struct {
+                HSIZE: ULONG,
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_GET_LOG_PAGE {
+            LPOL: ULONG,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_READ_WRITE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NLB: ULONG: 16,
+                    Reserved0: ULONG: 4,
+                    DTYPE: ULONG: 4,
+                    Reserved1: ULONG: 2,
+                    PRINFO: ULONG: 4,
+                    FUA: ULONG: 1,
+                    LR: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_VERIFYCOMMAND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NLB: ULONG: 16,
+                    Reserved: ULONG: 10,
+                    PRINFO: ULONG: 4,
+                    FUA: ULONG: 1,
+                    LR: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW12_ZONE_APPEND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NLB: ULONG: 16,
+                    Reserved: ULONG: 9,
+                    PIREMAP: ULONG: 1,
+                    PRINFO: ULONG: 4,
+                    FUA: ULONG: 1,
+                    LR: ULONG: 1,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_FEATURES {
+            HostMemoryBuffer: NVME_CDW13_FEATURE_HOST_MEMORY_BUFFER,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_FEATURE_HOST_MEMORY_BUFFER {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    Reserved: ULONG: 4,
+                    HMDLLA: ULONG: 28,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_GET_LOG_PAGE {
+            LPOU: ULONG,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_READ_WRITE {
+            Anonymous: struct {
+                DSM: struct {
+                    _bitfield: u8 {
+                        AccessFrequency: UCHAR: 4,
+                        AccessLatency: UCHAR: 2,
+                        SequentialRequest: UCHAR: 1,
+                        Incompressible: UCHAR: 1,
+                    },
+                },
+                Reserved: UCHAR,
+                DSPEC: USHORT,
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_ZONE_MANAGEMENT_RECEIVE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ZRA: ULONG: 8,
+                    ZRASpecific: ULONG: 8,
+                    Partial: ULONG: 1,
+                    Reserved: ULONG: 15,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW13_ZONE_MANAGEMENT_SEND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ZSA: ULONG: 8,
+                    SelectAll: ULONG: 1,
+                    Reserved: ULONG: 23,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW14_FEATURES {
+            HostMemoryBuffer: NVME_CDW14_FEATURE_HOST_MEMORY_BUFFER,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW14_FEATURE_HOST_MEMORY_BUFFER {
+            Anonymous: struct {
+                HMDLUA: ULONG,
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW14_GET_LOG_PAGE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    UUIDIndex: ULONG: 7,
+                    Reserved: ULONG: 16,
+                    OT: ULONG: 1,
+                    CommandSetIdentifier: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW14_GET_LOG_PAGE_V20 {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    UUIDIndex: ULONG: 7,
+                    Reserved: ULONG: 16,
+                    OffsetType: ULONG: 1,
+                    CommandSetIdentifier: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW14_IDENTIFY {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    UUIDIndex: ULONG: 7,
+                    Reserved: ULONG: 25,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW15_FEATURES {
+            HostMemoryBuffer: NVME_CDW15_FEATURE_HOST_MEMORY_BUFFER,
+            AsUlong: ULONG,
+        }
+        union NVME_CDW15_FEATURE_HOST_MEMORY_BUFFER {
+            Anonymous: struct {
+                HMDLEC: ULONG,
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW15_READ_WRITE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ELBAT: ULONG: 16,
+                    ELBATM: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW15_VERIFY_COMMAND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    ELBAT: ULONG: 16,
+                    ELBATM: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CDW15_ZONE_APPEND {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    LBAT: ULONG: 16,
+                    LBATM: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CHANGED_NAMESPACE_LIST_LOG {
+            NSID: [ULONG; 1024],
+        }
+        struct NVME_CHANGED_ZONE_LIST_LOG {
+            ZoneIdentifiersCount: USHORT,
+            Reserved: [UCHAR; 6],
+            ZoneIdentifier: [ULONGLONG; 511],
+        }
+        #[repr(i32)]
+        enum NVME_CMBSZ_SIZE_UNITS {
+            NVME_CMBSZ_SIZE_UNITS_4KB = 0,
+            NVME_CMBSZ_SIZE_UNITS_64KB = 1,
+            NVME_CMBSZ_SIZE_UNITS_1MB = 2,
+            NVME_CMBSZ_SIZE_UNITS_16MB = 3,
+            NVME_CMBSZ_SIZE_UNITS_256MB = 4,
+            NVME_CMBSZ_SIZE_UNITS_4GB = 5,
+            NVME_CMBSZ_SIZE_UNITS_64GB = 6,
+        }
+        struct NVME_COMMAND {
+            CDW0: NVME_COMMAND_DWORD0,
+            NSID: ULONG,
+            Reserved0: [ULONG; 2],
+            MPTR: ULONGLONG,
+            Anonymous: union {
+                Anonymous: struct {
+                    PRP1: ULONGLONG,
+                    PRP2: ULONGLONG,
+                },
+                SGL1: [ULONGLONG; 2],
+            },
+            u: union {
+                GENERAL: struct {
+                    CDW10: ULONG,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                IDENTIFY: struct {
+                    CDW10: NVME_CDW10_IDENTIFY,
+                    CDW11: NVME_CDW11_IDENTIFY,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    Anonymous: union {
+                        CDW14: ULONG,
+                        CDW14_V20: NVME_CDW14_IDENTIFY,
+                    },
+                    CDW15: ULONG,
+                },
+                ABORT: struct {
+                    CDW10: NVME_CDW10_ABORT,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                GETFEATURES: struct {
+                    CDW10: NVME_CDW10_GET_FEATURES,
+                    CDW11: NVME_CDW11_FEATURES,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                SETFEATURES: struct {
+                    CDW10: NVME_CDW10_SET_FEATURES,
+                    CDW11: NVME_CDW11_FEATURES,
+                    CDW12: NVME_CDW12_FEATURES,
+                    CDW13: NVME_CDW13_FEATURES,
+                    CDW14: NVME_CDW14_FEATURES,
+                    CDW15: NVME_CDW15_FEATURES,
+                },
+                GETLOGPAGE: struct {
+                    Anonymous: union {
+                        CDW10: NVME_CDW10_GET_LOG_PAGE,
+                        CDW10_V121: NVME_CDW10_GET_LOG_PAGE_V121,
+                        CDW10_V13: NVME_CDW10_GET_LOG_PAGE_V13,
+                        CDW10_V20: NVME_CDW10_GET_LOG_PAGE_V20,
+                    },
+                    CDW11: NVME_CDW11_GET_LOG_PAGE,
+                    CDW12: NVME_CDW12_GET_LOG_PAGE,
+                    CDW13: NVME_CDW13_GET_LOG_PAGE,
+                    Anonymous2: union {
+                        CDW14: NVME_CDW14_GET_LOG_PAGE,
+                        CDW14_V20: NVME_CDW14_GET_LOG_PAGE_V20,
+                    },
+                    CDW15: ULONG,
+                },
+                CREATEIOCQ: struct {
+                    CDW10: NVME_CDW10_CREATE_IO_QUEUE,
+                    CDW11: NVME_CDW11_CREATE_IO_CQ,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                CREATEIOSQ: struct {
+                    CDW10: NVME_CDW10_CREATE_IO_QUEUE,
+                    CDW11: NVME_CDW11_CREATE_IO_SQ,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                DELETEIOQUEUE: struct {
+                    CDW10: NVME_CDW10_DELETE_IO_QUEUE,
+                },
+                DATASETMANAGEMENT: struct {
+                    CDW10: NVME_CDW10_DATASET_MANAGEMENT,
+                    CDW11: NVME_CDW11_DATASET_MANAGEMENT,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                SECURITYSEND: struct {
+                    CDW10: NVME_CDW10_SECURITY_SEND_RECEIVE,
+                    CDW11: NVME_CDW11_SECURITY_SEND,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                SECURITYRECEIVE: struct {
+                    CDW10: NVME_CDW10_SECURITY_SEND_RECEIVE,
+                    CDW11: NVME_CDW11_SECURITY_RECEIVE,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                FIRMWAREDOWNLOAD: struct {
+                    CDW10: NVME_CDW10_FIRMWARE_DOWNLOAD,
+                    CDW11: NVME_CDW11_FIRMWARE_DOWNLOAD,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                FIRMWAREACTIVATE: struct {
+                    CDW10: NVME_CDW10_FIRMWARE_ACTIVATE,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                FORMATNVM: struct {
+                    CDW10: NVME_CDW10_FORMAT_NVM,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                DIRECTIVERECEIVE: struct {
+                    CDW10: NVME_CDW10_DIRECTIVE_RECEIVE,
+                    CDW11: NVME_CDW11_DIRECTIVE_RECEIVE,
+                    CDW12: NVME_CDW12_DIRECTIVE_RECEIVE,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                DIRECTIVESEND: struct {
+                    CDW10: NVME_CDW10_DIRECTIVE_SEND,
+                    CDW11: NVME_CDW11_DIRECTIVE_SEND,
+                    CDW12: NVME_CDW12_DIRECTIVE_SEND,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                SANITIZE: struct {
+                    CDW10: NVME_CDW10_SANITIZE,
+                    CDW11: NVME_CDW11_SANITIZE,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                READWRITE: struct {
+                    LBALOW: ULONG,
+                    LBAHIGH: ULONG,
+                    CDW12: NVME_CDW12_READ_WRITE,
+                    CDW13: NVME_CDW13_READ_WRITE,
+                    CDW14: ULONG,
+                    CDW15: NVME_CDW15_READ_WRITE,
+                },
+                RESERVATIONACQUIRE: struct {
+                    CDW10: NVME_CDW10_RESERVATION_ACQUIRE,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                RESERVATIONREGISTER: struct {
+                    CDW10: NVME_CDW10_RESERVATION_REGISTER,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                RESERVATIONRELEASE: struct {
+                    CDW10: NVME_CDW10_RESERVATION_RELEASE,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                RESERVATIONREPORT: struct {
+                    CDW10: NVME_CDW10_RESERVATION_REPORT,
+                    CDW11: NVME_CDW11_RESERVATION_REPORT,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                ZONEMANAGEMENTSEND: struct {
+                    CDW1011: NVME_CDW10_ZONE_MANAGEMENT_SEND,
+                    CDW12: ULONG,
+                    CDW13: NVME_CDW13_ZONE_MANAGEMENT_SEND,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                ZONEMANAGEMENTRECEIVE: struct {
+                    CDW1011: NVME_CDW10_ZONE_MANAGEMENT_RECEIVE,
+                    DWORDCOUNT: ULONG,
+                    CDW13: NVME_CDW13_ZONE_MANAGEMENT_RECEIVE,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                ZONEAPPEND: struct {
+                    CDW1011: NVME_CDW10_ZONE_APPEND,
+                    CDW12: NVME_CDW12_ZONE_APPEND,
+                    CDW13: ULONG,
+                    ILBRT: ULONG,
+                    CDW15: NVME_CDW15_ZONE_APPEND,
+                },
+                DEVICESELFTEST: struct {
+                    CDW10: NVME_CDW10_DEVICE_SELF_TEST,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                DISCOVERYINFOMGMT: struct {
+                    CDW10: NVME_CDW10_DISCOVERY_INFO_MGMT,
+                    CDW11: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                VENDORSPECIFIC: struct {
+                    NDT: ULONG,
+                    NDM: ULONG,
+                    CDW12: ULONG,
+                    CDW13: ULONG,
+                    CDW14: ULONG,
+                    CDW15: ULONG,
+                },
+                VERIFYCOMMAND: struct {
+                    LBALOW: ULONG,
+                    LBAHIGH: ULONG,
+                    CDW12: NVME_CDW12_VERIFYCOMMAND,
+                    CDW13: ULONG,
+                    EILBRT: ULONG,
+                    CDW15: NVME_CDW15_VERIFY_COMMAND,
+                },
+            },
+        }
+        union NVME_COMMAND_DWORD0 {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    OPC: ULONG: 8,
+                    FUSE: ULONG: 2,
+                    Reserved0: ULONG: 4,
+                    PSDT: ULONG: 2,
+                    CID: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_COMMAND_EFFECTS_DATA {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    CSUPP: ULONG: 1,
+                    LBCC: ULONG: 1,
+                    NCC: ULONG: 1,
+                    NIC: ULONG: 1,
+                    CCC: ULONG: 1,
+                    Reserved: ULONG: 11,
+                    CSE: ULONG: 3,
+                    UUIDSelectionSupported: ULONG: 1,
+                    CSPNamespace: ULONG: 1,
+                    CSPController: ULONG: 1,
+                    CSPNVMSet: ULONG: 1,
+                    CSPEnduranceGroup: ULONG: 1,
+                    CSPDomain: ULONG: 1,
+                    CSPNVMSubsystem: ULONG: 1,
+                    CSPReserved: ULONG: 6,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_COMMAND_EFFECTS_LOG {
+            ACS: [NVME_COMMAND_EFFECTS_DATA; 256],
+            IOCS: [NVME_COMMAND_EFFECTS_DATA; 256],
+            Reserved: [UCHAR; 2048],
+        }
+        #[repr(i32)]
+        enum NVME_COMMAND_EFFECT_SBUMISSION_EXECUTION_LIMITS {
+            NVME_COMMAND_EFFECT_SBUMISSION_EXECUTION_LIMIT_NONE = 0,
+            NVME_COMMAND_EFFECT_SBUMISSION_EXECUTION_LIMIT_SINGLE_PER_NAMESPACE = 1,
+            NVME_COMMAND_EFFECT_SBUMISSION_EXECUTION_LIMIT_SINGLE_PER_CONTROLLER = 2,
+        }
+        #[repr(i32)]
+        enum NVME_COMMAND_SET_IDENTIFIERS {
+            NVME_COMMAND_SET_NVM = 0,
+            NVME_COMMAND_SET_KEY_VALUE = 1,
+            NVME_COMMAND_SET_ZONED_NAMESPACE = 2,
+        }
+        union NVME_COMMAND_STATUS {
+            Anonymous: struct {
+                _bitfield: u16 {
+                    P: USHORT: 1,
+                    SC: USHORT: 8,
+                    SCT: USHORT: 3,
+                    CRD: USHORT: 2,
+                    M: USHORT: 1,
+                    DNR: USHORT: 1,
+                },
+            },
+            AsUshort: USHORT,
+        }
+        struct NVME_COMPLETION_DW0_ASYNC_EVENT_REQUEST {
+            _bitfield: u32 {
+                AsyncEventType: ULONG: 3,
+                Reserved0: ULONG: 5,
+                AsyncEventInfo: ULONG: 8,
+                LogPage: ULONG: 8,
+                Reserved1: ULONG: 8,
+            },
+        }
+        struct NVME_COMPLETION_DW0_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    NSA: ULONG: 16,
+                    Reserved: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_COMPLETION_ENTRY {
+            DW0: ULONG,
+            DW1: ULONG,
+            DW2: union {
+                Anonymous: struct {
+                    SQHD: USHORT,
+                    SQID: USHORT,
+                },
+                AsUlong: ULONG,
+            },
+            DW3: union {
+                Anonymous: struct {
+                    CID: USHORT,
+                    Status: NVME_COMMAND_STATUS,
+                },
+                AsUlong: ULONG,
+            },
+        }
+        union NVME_COMPLETION_QUEUE_HEAD_DOORBELL {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    CQH: ULONG: 16,
+                    Reserved0: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CONTEXT_ATTRIBUTES {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    AccessFrequency: ULONG: 4,
+                    AccessLatency: ULONG: 2,
+                    Reserved0: ULONG: 2,
+                    SequentialReadRange: ULONG: 1,
+                    SequentialWriteRange: ULONG: 1,
+                    WritePrepare: ULONG: 1,
+                    Reserved1: ULONG: 13,
+                    CommandAccessSize: ULONG: 8,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CONTROLLER_CAPABILITIES {
+            Anonymous: struct {
+                _bitfield: u64 {
+                    MQES: ULONGLONG: 16,
+                    CQR: ULONGLONG: 1,
+                    AMS_WeightedRoundRobinWithUrgent: ULONGLONG: 1,
+                    AMS_VendorSpecific: ULONGLONG: 1,
+                    Reserved0: ULONGLONG: 5,
+                    TO: ULONGLONG: 8,
+                    DSTRD: ULONGLONG: 4,
+                    NSSRS: ULONGLONG: 1,
+                    CSS_NVM: ULONGLONG: 1,
+                    CSS_Reserved0: ULONGLONG: 1,
+                    CSS_Reserved1: ULONGLONG: 1,
+                    CSS_Reserved2: ULONGLONG: 1,
+                    CSS_Reserved3: ULONGLONG: 1,
+                    CSS_Reserved4: ULONGLONG: 1,
+                    CSS_MultipleIo: ULONGLONG: 1,
+                    CSS_AdminOnly: ULONGLONG: 1,
+                    BPS: ULONGLONG: 1,
+                    CPS: ULONGLONG: 2,
+                    MPSMIN: ULONGLONG: 4,
+                    MPSMAX: ULONGLONG: 4,
+                    PMRS: ULONGLONG: 1,
+                    CMBS: ULONGLONG: 1,
+                    NSSS: ULONGLONG: 1,
+                    CRWMS: ULONGLONG: 1,
+                    CRIMS: ULONGLONG: 1,
+                    Reserved2: ULONGLONG: 3,
+                },
+            },
+            AsUlonglong: ULONGLONG,
+        }
+        union NVME_CONTROLLER_CONFIGURATION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    EN: ULONG: 1,
+                    Reserved0: ULONG: 3,
+                    CSS: ULONG: 3,
+                    MPS: ULONG: 4,
+                    AMS: ULONG: 3,
+                    SHN: ULONG: 2,
+                    IOSQES: ULONG: 4,
+                    IOCQES: ULONG: 4,
+                    CRIME: ULONG: 1,
+                    Reserved1: ULONG: 7,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        const NVME_CONTROLLER_ID_DYN: i32 = 65535;
+        const NVME_CONTROLLER_ID_MAX: i32 = 65519;
+        const NVME_CONTROLLER_ID_MIN: i32 = 0;
+        const NVME_CONTROLLER_ID_STAT_PERSIST: i32 = 65534;
+        struct NVME_CONTROLLER_LIST {
+            NumberOfIdentifiers: USHORT,
+            ControllerID: [USHORT; 2047],
+        }
+        union NVME_CONTROLLER_MEMORY_BUFFER_LOCATION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    BIR: ULONG: 3,
+                    Reserved: ULONG: 9,
+                    OFST: ULONG: 20,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        union NVME_CONTROLLER_MEMORY_BUFFER_SIZE {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    SQS: ULONG: 1,
+                    CQS: ULONG: 1,
+                    LISTS: ULONG: 1,
+                    RDS: ULONG: 1,
+                    WDS: ULONG: 1,
+                    Reserved: ULONG: 3,
+                    SZU: ULONG: 4,
+                    SZ: ULONG: 20,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        #[repr(i32)]
+        enum NVME_CONTROLLER_METADATA_ELEMENT_TYPES {
+            NVME_CONTROLLER_METADATA_OPERATING_SYSTEM_CONTROLLER_NAME = 1,
+            NVME_CONTROLLER_METADATA_OPERATING_SYSTEM_DRIVER_NAME = 2,
+            NVME_CONTROLLER_METADATA_OPERATING_SYSTEM_DRIVER_VERSION = 3,
+            NVME_CONTROLLER_METADATA_PREBOOT_CONTROLLER_NAME = 4,
+            NVME_CONTROLLER_METADATA_PREBOOT_DRIVER_NAME = 5,
+            NVME_CONTROLLER_METADATA_PREBOOT_DRIVER_VERSION = 6,
+            NVME_CONTROLLER_METADATA_SYSTEM_PROCESSOR_MODEL = 7,
+            NVME_CONTROLLER_METADATA_CHIPSET_DRIVER_NAME = 8,
+            NVME_CONTROLLER_METADATA_CHIPSET_DRIVER_VERSION = 9,
+            NVME_CONTROLLER_METADATA_OPERATING_SYSTEM_NAME_AND_BUILD = 10,
+            NVME_CONTROLLER_METADATA_SYSTEM_PRODUCT_NAME = 11,
+            NVME_CONTROLLER_METADATA_FIRMWARE_VERSION = 12,
+            NVME_CONTROLLER_METADATA_OPERATING_SYSTEM_DRIVER_FILENAME = 13,
+            NVME_CONTROLLER_METADATA_DISPLAY_DRIVER_NAME = 14,
+            NVME_CONTROLLER_METADATA_DISPLAY_DRIVER_VERSION = 15,
+            NVME_CONTROLLER_METADATA_HOST_DETERMINED_FAILURE_RECORD = 16,
+        }
+        union NVME_CONTROLLER_READY_TIMEOUTS {
+            Anonymous: struct {
+                CRWMT: USHORT,
+                CRIMT: USHORT,
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_CONTROLLER_REGISTERS {
+            CAP: NVME_CONTROLLER_CAPABILITIES,
+            VS: NVME_VERSION,
+            INTMS: ULONG,
+            INTMC: ULONG,
+            CC: NVME_CONTROLLER_CONFIGURATION,
+            Reserved0: ULONG,
+            CSTS: NVME_CONTROLLER_STATUS,
+            NSSR: NVME_NVM_SUBSYSTEM_RESET,
+            AQA: NVME_ADMIN_QUEUE_ATTRIBUTES,
+            ASQ: NVME_ADMIN_SUBMISSION_QUEUE_BASE_ADDRESS,
+            ACQ: NVME_ADMIN_COMPLETION_QUEUE_BASE_ADDRESS,
+            CMBLOC: NVME_CONTROLLER_MEMORY_BUFFER_LOCATION,
+            CMBSZ: NVME_CONTROLLER_MEMORY_BUFFER_SIZE,
+            BPINFO: NVME_BOOT_PARTITION_INFORMATION,
+            Reserved1: [ULONG; 8],
+            NSSD: NVME_NVM_SUBSYSTEM_SHUTDOWN,
+            CRTO: NVME_CONTROLLER_READY_TIMEOUTS,
+            Reserved2: [ULONG; 933],
+            Reserved3: [ULONG; 64],
+            Doorbells: [ULONG; 0],
+        }
+        union NVME_CONTROLLER_STATUS {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    RDY: ULONG: 1,
+                    CFS: ULONG: 1,
+                    SHST: ULONG: 2,
+                    NSSRO: ULONG: 1,
+                    PP: ULONG: 1,
+                    ST: ULONG: 1,
+                    Reserved0: ULONG: 25,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        #[repr(i32)]
+        enum NVME_CONTROLLER_TYPE {
+            NvmeCtrlNotReported = 0,
+            NvmeCtrlIO = 1,
+            NvmeCtrlDiscovery = 2,
+            NvmeCtrlAdmin = 3,
+            NvmeCtrlReservedMin = 4,
+            NvmeCtrlReservedMax = 255,
+        }
+        #[repr(i32)]
+        enum NVME_CPS_VALUE {
+            NVME_CPS_NOT_REPORTED = 0,
+            NVME_CPS_CONTROLLER_SCOPE = 1,
+            NVME_CPS_DOMAIN_SCOPE = 2,
+            NVME_CPS_SUBSYSTEM_SCOPE = 3,
+        }
+        #[repr(i32)]
+        enum NVME_CSS_COMMAND_SETS {
+            NVME_CSS_NVM_COMMAND_SET = 0,
+            NVME_CSS_ALL_SUPPORTED_IO_COMMAND_SET = 6,
+            NVME_CSS_ADMIN_COMMAND_SET_ONLY = 7,
+        }
+        #[repr(i32)]
+        enum NVME_CSTS_SHST_SHUTDOWN_STATUS {
+            NVME_CSTS_SHST_NO_SHUTDOWN = 0,
+            NVME_CSTS_SHST_SHUTDOWN_IN_PROCESS = 1,
+            NVME_CSTS_SHST_SHUTDOWN_COMPLETED = 2,
+        }
+        #[repr(i32)]
+        enum NVME_DEALLOCATE_READ_BEHAVIOR {
+            NVME_READ_BEHAVIOR_NOT_REPORTED = 0,
+            NVME_READ_BEHAVIOR_RETURN_ZERO = 1,
+            NVME_READ_BEHAVIOR_RETURN_ONES = 2,
+        }
+        #[packed(1)]
+        struct NVME_DEVICE_SELF_TEST_LOG {
+            CurrentOperation: #[packed(1)] struct {
+                _bitfield: u8 {
+                    Status: UCHAR: 4,
+                    Reserved: UCHAR: 4,
+                },
+            },
+            CurrentCompletion: #[packed(1)] struct {
+                _bitfield: u8 {
+                    CompletePercent: UCHAR: 7,
+                    Reserved: UCHAR: 1,
+                },
+            },
+            Reserved: [UCHAR; 2],
+            ResultData: [NVME_DEVICE_SELF_TEST_RESULT_DATA; 20],
+        }
+        #[packed(1)]
+        struct NVME_DEVICE_SELF_TEST_RESULT_DATA {
+            Status: #[packed(1)] struct {
+                _bitfield: u8 {
+                    Result: UCHAR: 4,
+                    CodeValue: UCHAR: 4,
+                },
+            },
+            SegmentNumber: UCHAR,
+            ValidDiagnostics: #[packed(1)] struct {
+                _bitfield: u8 {
+                    NSIDValid: UCHAR: 1,
+                    FLBAValid: UCHAR: 1,
+                    SCTValid: UCHAR: 1,
+                    SCValid: UCHAR: 1,
+                    Reserved: UCHAR: 4,
+                },
+            },
+            Reserved: UCHAR,
+            POH: ULONGLONG,
+            NSID: ULONG,
+            FailingLBA: ULONGLONG,
+            StatusCodeType: #[packed(1)] struct {
+                _bitfield: u8 {
+                    AdditionalInfo: UCHAR: 3,
+                    Reserved: UCHAR: 5,
+                },
+            },
+            StatusCode: UCHAR,
+            VendorSpecific: USHORT,
+        }
+        struct NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS {
+            DirectivesSupported: NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS_DESCRIPTOR,
+            DirectivesEnabled: NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS_DESCRIPTOR,
+        }
+        struct NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS_DESCRIPTOR {
+            _bitfield: u8 {
+                Identify: UCHAR: 1,
+                Streams: UCHAR: 1,
+                Reserved0: UCHAR: 6,
+            },
+            Reserved1: [UCHAR; 31],
+        }
+        #[repr(i32)]
+        enum NVME_DIRECTIVE_RECEIVE_IDENTIFY_OPERATIONS {
+            NVME_DIRECTIVE_RECEIVE_IDENTIFY_OPERATION_RETURN_PARAMETERS = 1,
+        }
+        #[repr(i32)]
+        enum NVME_DIRECTIVE_RECEIVE_STREAMS_OPERATIONS {
+            NVME_DIRECTIVE_RECEIVE_STREAMS_OPERATION_RETURN_PARAMETERS = 1,
+            NVME_DIRECTIVE_RECEIVE_STREAMS_OPERATION_GET_STATUS = 2,
+            NVME_DIRECTIVE_RECEIVE_STREAMS_OPERATION_ALLOCATE_RESOURCES = 3,
+        }
+        #[repr(i32)]
+        enum NVME_DIRECTIVE_SEND_IDENTIFY_OPERATIONS {
+            NVME_DIRECTIVE_SEND_IDENTIFY_OPERATION_ENABLE_DIRECTIVE = 1,
+        }
+        #[repr(i32)]
+        enum NVME_DIRECTIVE_SEND_STREAMS_OPERATIONS {
+            NVME_DIRECTIVE_SEND_STREAMS_OPERATION_RELEASE_IDENTIFIER = 1,
+            NVME_DIRECTIVE_SEND_STREAMS_OPERATION_RELEASE_RESOURCES = 2,
+        }
+        struct NVME_DIRECTIVE_STREAMS_GET_STATUS_DATA {
+            OpenStreamCount: USHORT,
+            StreamIdentifiers: [USHORT; 65535],
+        }
+        struct NVME_DIRECTIVE_STREAMS_RETURN_PARAMETERS {
+            MSL: USHORT,
+            NSSA: USHORT,
+            NSSO: USHORT,
+            Reserved0: [UCHAR; 10],
+            SWS: ULONG,
+            SGS: USHORT,
+            NSA: USHORT,
+            NSO: USHORT,
+            Reserved1: [UCHAR; 6],
+        }
+        #[repr(i32)]
+        enum NVME_DIRECTIVE_TYPES {
+            NVME_DIRECTIVE_TYPE_IDENTIFY = 0,
+            NVME_DIRECTIVE_TYPE_STREAMS = 1,
+        }
+        struct NVME_DISCOVERY_ENTRY {
+            TRTYPE: UCHAR,
+            ADRFAM: UCHAR,
+            SUBTYPE: UCHAR,
+            TREQ: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        SecureChannel: UCHAR: 2,
+                        SqFlowControlDisable: UCHAR: 1,
+                        ZeroHostIdSupport: UCHAR: 1,
+                        AuthAndSecureChannel: UCHAR: 2,
+                        Reserved: UCHAR: 2,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            PORTID: USHORT,
+            CNTLID: USHORT,
+            ASQSZ: USHORT,
+            EFLAGS: union {
+                Anonymous: struct {
+                    _bitfield: u16 {
+                        DuplicateReturnedInfo: USHORT: 1,
+                        ExplicitPersistentConnectionSupport: USHORT: 1,
+                        NoCDCConnectivity: USHORT: 1,
+                        Reserved: USHORT: 13,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            Reserved0: [UCHAR; 20],
+            TRSVCID: [UCHAR; 32],
+            Reserved1: [UCHAR; 192],
+            NQN: [UCHAR; 256],
+            TRADDR: [UCHAR; 256],
+            TSAS: [UCHAR; 256],
+        }
+        struct NVME_DISCOVERY_HEADER {
+            GENCTR: ULONGLONG,
+            NUMREC: ULONGLONG,
+            RECFMT: USHORT,
+            DLPF: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        Extended: UCHAR: 1,
+                        PortLocal: UCHAR: 1,
+                        AllSubsystems: UCHAR: 1,
+                        Reserved: UCHAR: 5,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Reserved0: UCHAR,
+            TDLPL: ULONG,
+            Reserved1: [UCHAR; 1000],
+        }
+        #[repr(i32)]
+        enum NVME_DISCOVERY_INFO_ENTITY_TYPES {
+            NVME_DISCOVERY_INFO_ENTITY_TYPE_RESERVED = 0,
+            NVME_DISCOVERY_INFO_ENTITY_TYPE_HOST = 1,
+            NVME_DISCOVERY_INFO_ENTITY_TYPE_DDC = 2,
+            NVME_DISCOVERY_INFO_ENTITY_TYPE_CDC = 3,
+        }
+        #[repr(i32)]
+        enum NVME_DISCOVERY_INFO_ENTRY_FORMATS {
+            NVME_DISCOVERY_INFO_ENTRY_FORMAT_RESERVED = 0,
+            NVME_DISCOVERY_INFO_ENTRY_FORMAT_BASIC = 1,
+            NVME_DISCOVERY_INFO_ENTRY_FORMAT_EXTENDED = 2,
+        }
+        const NVME_DISCOVERY_INFO_MGMT_EKTYPE_PORTID: i32 = 63;
+        const NVME_DISCOVERY_INFO_MGMT_EKTYPE_TRADDR: i32 = 95;
+        struct NVME_DISCOVERY_INFO_MGMT_HEADER {
+            TDL: ULONG,
+            Reserved0: ULONG,
+            NUMENT: ULONGLONG,
+            ENTFMT: USHORT,
+            ETYPE: USHORT,
+            PORTLCL: UCHAR,
+            Reserved1: UCHAR,
+            EKTYPE: union {
+                Anonymous: struct {
+                    _bitfield: u16 {
+                        NQN: USHORT: 1,
+                        TSAS: USHORT: 1,
+                        TRSVCID: USHORT: 1,
+                        ADRFAM: USHORT: 1,
+                        TRTYPE: USHORT: 1,
+                        PORTID: USHORT: 1,
+                        TRADDR: USHORT: 1,
+                        Reserved: USHORT: 9,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            EID: [UCHAR; 256],
+            ENAME: [UCHAR; 256],
+            EVER: [UCHAR; 64],
+            Reserved2: [UCHAR; 424],
+        }
+        #[repr(i32)]
+        enum NVME_DISCOVERY_INFO_MGMT_TASK {
+            NVME_DISCOVERY_INFO_MGMT_TASK_REGISTER = 0,
+            NVME_DISCOVERY_INFO_MGMT_TASK_DEREGISTER = 1,
+            NVME_DISCOVERY_INFO_MGMT_TASK_UPDATE = 2,
+        }
+        #[repr(i32)]
+        enum NVME_DISC_CTRL_TYPE {
+            NvmeDiscCtrlTypeUnspecified = 0,
+            NvmeDiscCtrlTypeDDC = 1,
+            NvmeDiscCtrlTypeCDC = 2,
+            NvmeDiscCtrlTypeReserved1 = 3,
+            NvmeDiscCtrlTypeReservedMax = 255,
+        }
+        #[packed(1)]
+        struct NVME_ENDURANCE_GROUP_LOG {
+            Reserved0: ULONG,
+            AvailableSpareThreshold: UCHAR,
+            PercentageUsed: UCHAR,
+            Reserved1: [UCHAR; 26],
+            EnduranceEstimate: [UCHAR; 16],
+            DataUnitsRead: [UCHAR; 16],
+            DataUnitsWritten: [UCHAR; 16],
+            MediaUnitsWritten: [UCHAR; 16],
+            Reserved2: [UCHAR; 416],
+        }
+        struct NVME_ERROR_INFO_LOG {
+            ErrorCount: ULONGLONG,
+            SQID: USHORT,
+            CMDID: USHORT,
+            Status: NVME_COMMAND_STATUS,
+            ParameterErrorLocation: struct {
+                _bitfield: u16 {
+                    Byte: USHORT: 8,
+                    Bit: USHORT: 3,
+                    Reserved: USHORT: 5,
+                },
+            },
+            Lba: ULONGLONG,
+            NameSpace: ULONG,
+            VendorInfoAvailable: UCHAR,
+            TRTYPE: UCHAR,
+            Reserved0: [UCHAR; 2],
+            CommandSpecificInfo: ULONGLONG,
+            TransportTypeSpecificInfo: USHORT,
+            Reserved1: [UCHAR; 22],
+        }
+        struct NVME_ERROR_INJECTION_ENTRY {
+            Flags: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        Enable: UCHAR: 1,
+                        SingleInstance: UCHAR: 1,
+                        Reserved0: UCHAR: 6,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Reserved1: UCHAR,
+            ErrorInjectionType: USHORT,
+            ErrorInjectionTypeSpecific: [UCHAR; 28],
+        }
+        #[repr(i32)]
+        enum NVME_ERROR_INJECTION_TYPES {
+            NVME_ERROR_INJECTION_TYPE_RESERVED0 = 0,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_CPU_CONTROLLER_HANG = 1,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_NAND_HANG = 2,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_PLP_DEFECT = 3,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_LOGICAL_FW_ERROR = 4,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_DRAM_CORRUPTION_CRITICAL = 5,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_DRAM_CORRUPTION_NONCRITICAL = 6,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_NAND_CORRUPTION = 7,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_SRAM_CORRUPTION = 8,
+            NVME_ERROR_INJECTION_TYPE_DEVICE_PANIC_HW_MALFUNCTION = 9,
+            NVME_ERROR_INJECTION_TYPE_RESERVED1 = 10,
+            NVME_ERROR_INJECTION_TYPE_MAX = 65535,
+        }
+        struct NVME_EXTENDED_ATTR {
+            EXATTYPE: USHORT,
+            EXATLEN: USHORT,
+            EXATVAL: [UCHAR; 0],
+        }
+        #[repr(i32)]
+        enum NVME_EXTENDED_ATTR_TYPE {
+            NvmeExtAttrReserved0 = 0,
+            NvmeExtAttrHostId = 1,
+            NvmeExtAttrAdminLabelAscii = 2,
+            NvmeExtAttrAdminLabelUtf8 = 3,
+            NvmeExtAttrReservedStart = 4,
+            NvmeExtAttrReservedEnd = 65279,
+            NvmeExtAttrVendorStart = 65280,
+            NvmeExtAttrVendorEnd = 65535,
+        }
+        struct NVME_EXTENDED_DISCOVERY_ENTRY {
+            TRTYPE: UCHAR,
+            ADRFAM: UCHAR,
+            SUBTYPE: UCHAR,
+            TREQ: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        SecureChannel: UCHAR: 2,
+                        SqFlowControlDisable: UCHAR: 1,
+                        ZeroHostIdSupport: UCHAR: 1,
+                        AuthAndSecureChannel: UCHAR: 2,
+                        Reserved: UCHAR: 2,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            PORTID: USHORT,
+            CNTLID: USHORT,
+            ASQSZ: USHORT,
+            EFLAGS: union {
+                Anonymous: struct {
+                    _bitfield: u16 {
+                        DuplicateReturnedInfo: USHORT: 1,
+                        ExplicitPersistentConnectionSupport: USHORT: 1,
+                        NoCDCConnectivity: USHORT: 1,
+                        Reserved: USHORT: 13,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            Reserved0: [UCHAR; 20],
+            TRSVCID: [UCHAR; 32],
+            Reserved1: [UCHAR; 192],
+            NQN: [UCHAR; 256],
+            TRADDR: [UCHAR; 256],
+            TSAS: [UCHAR; 256],
+            TEL: ULONG,
+            NUMEXAT: USHORT,
+            Reserved2: USHORT,
+        }
+        const NVME_EXTENDED_HOST_IDENTIFIER_SIZE: i32 = 16;
+        struct NVME_EXTENDED_REPORT_ZONE_INFO {
+            ZoneCount: ULONGLONG,
+            Reserved: [ULONGLONG; 7],
+            Desc: [NVME_ZONE_EXTENDED_REPORT_ZONE_DESC; 1],
+        }
+        #[repr(i32)]
+        enum NVME_FABRICS_COMMAND_TYPE {
+            NVME_FABRICS_COMMAND_PROPERTY_SET = 0,
+            NVME_FABRICS_COMMAND_CONNECT = 1,
+            NVME_FABRICS_COMMAND_PROPERTY_GET = 4,
+            NVME_FABRICS_COMMAND_AUTH_SEND = 5,
+            NVME_FABRICS_COMMAND_AUTH_RECV = 6,
+            NVME_FABRICS_COMMAND_DISCONNECT = 8,
+        }
+        #[repr(i32)]
+        enum NVME_FEATURES {
+            NVME_FEATURE_ARBITRATION = 1,
+            NVME_FEATURE_POWER_MANAGEMENT = 2,
+            NVME_FEATURE_LBA_RANGE_TYPE = 3,
+            NVME_FEATURE_TEMPERATURE_THRESHOLD = 4,
+            NVME_FEATURE_ERROR_RECOVERY = 5,
+            NVME_FEATURE_VOLATILE_WRITE_CACHE = 6,
+            NVME_FEATURE_NUMBER_OF_QUEUES = 7,
+            NVME_FEATURE_INTERRUPT_COALESCING = 8,
+            NVME_FEATURE_INTERRUPT_VECTOR_CONFIG = 9,
+            NVME_FEATURE_WRITE_ATOMICITY = 10,
+            NVME_FEATURE_ASYNC_EVENT_CONFIG = 11,
+            NVME_FEATURE_AUTONOMOUS_POWER_STATE_TRANSITION = 12,
+            NVME_FEATURE_HOST_MEMORY_BUFFER = 13,
+            NVME_FEATURE_TIMESTAMP = 14,
+            NVME_FEATURE_KEEP_ALIVE = 15,
+            NVME_FEATURE_HOST_CONTROLLED_THERMAL_MANAGEMENT = 16,
+            NVME_FEATURE_NONOPERATIONAL_POWER_STATE = 17,
+            NVME_FEATURE_READ_RECOVERY_LEVEL_CONFIG = 18,
+            NVME_FEATURE_PREDICTABLE_LATENCY_MODE_CONFIG = 19,
+            NVME_FEATURE_PREDICTABLE_LATENCY_MODE_WINDOW = 20,
+            NVME_FEATURE_LBA_STATUS_INFORMATION_REPORT_INTERVAL = 21,
+            NVME_FEATURE_HOST_BEHAVIOR_SUPPORT = 22,
+            NVME_FEATURE_SANITIZE_CONFIG = 23,
+            NVME_FEATURE_ENDURANCE_GROUP_EVENT_CONFIG = 24,
+            NVME_FEATURE_IO_COMMAND_SET_PROFILE = 25,
+            NVME_FEATURE_ENHANCED_CONTROLLER_METADATA = 125,
+            NVME_FEATURE_CONTROLLER_METADATA = 126,
+            NVME_FEATURE_NAMESPACE_METADATA = 127,
+            NVME_FEATURE_NVM_SOFTWARE_PROGRESS_MARKER = 128,
+            NVME_FEATURE_NVM_HOST_IDENTIFIER = 129,
+            NVME_FEATURE_NVM_RESERVATION_NOTIFICATION_MASK = 130,
+            NVME_FEATURE_NVM_RESERVATION_PERSISTANCE = 131,
+            NVME_FEATURE_NVM_NAMESPACE_WRITE_PROTECTION_CONFIG = 132,
+            NVME_FEATURE_ERROR_INJECTION = 192,
+            NVME_FEATURE_CLEAR_FW_UPDATE_HISTORY = 193,
+            NVME_FEATURE_READONLY_WRITETHROUGH_MODE = 194,
+            NVME_FEATURE_CLEAR_PCIE_CORRECTABLE_ERROR_COUNTERS = 195,
+            NVME_FEATURE_ENABLE_IEEE1667_SILO = 196,
+            NVME_FEATURE_LATENCY_MONITOR = 197,
+            NVME_FEATURE_PLP_HEALTH_CHECK_INTERVAL = 198,
+            NVME_FEATURE_DSSD_POWER_STATE = 199,
+        }
+        struct NVME_FEATURE_HOST_IDENTIFIER_DATA {
+            HOSTID: [UCHAR; 16],
+        }
+        struct NVME_FEATURE_HOST_METADATA_DATA {
+            NumberOfMetadataElementDescriptors: UCHAR,
+            Reserved0: UCHAR,
+            MetadataElementDescriptors: [UCHAR; 4094],
+        }
+        struct NVME_FEATURE_IDENTIFIERS_EFFECTS_LOG {
+            FeatureIdentifierSupported: [NVME_FID_SUPPORTED_AND_EFFECTS; 256],
+        }
+        #[repr(i32)]
+        enum NVME_FEATURE_VALUE_CODES {
+            NVME_FEATURE_VALUE_CURRENT = 0,
+            NVME_FEATURE_VALUE_DEFAULT = 1,
+            NVME_FEATURE_VALUE_SAVED = 2,
+            NVME_FEATURE_VALUE_SUPPORTED_CAPABILITIES = 3,
+        }
+        struct NVME_FID_SUPPORTED_AND_EFFECTS {
+            _bitfield: u32 {
+                FSUPP: ULONG: 1,
+                UDCC: ULONG: 1,
+                NCC: ULONG: 1,
+                NIC: ULONG: 1,
+                CCC: ULONG: 1,
+                Reserved: ULONG: 14,
+                UUIDSelectionSupported: ULONG: 1,
+                FSPNamespace: ULONG: 1,
+                FSPController: ULONG: 1,
+                FSPNVMSet: ULONG: 1,
+                FSPEnduranceGroup: ULONG: 1,
+                FSPDomain: ULONG: 1,
+                FSPNVMSubsystem: ULONG: 1,
+                FSPReserved: ULONG: 6,
+            },
+        }
+        #[repr(i32)]
+        enum NVME_FIRMWARE_ACTIVATE_ACTIONS {
+            NVME_FIRMWARE_ACTIVATE_ACTION_DOWNLOAD_TO_SLOT = 0,
+            NVME_FIRMWARE_ACTIVATE_ACTION_DOWNLOAD_TO_SLOT_AND_ACTIVATE = 1,
+            NVME_FIRMWARE_ACTIVATE_ACTION_ACTIVATE = 2,
+            NVME_FIRMWARE_ACTIVATE_ACTION_DOWNLOAD_TO_SLOT_AND_ACTIVATE_IMMEDIATE = 3,
+            NVME_FIRMWARE_ACTIVATE_ACTION_REPLACE_BOOT_PARTITION = 6,
+            NVME_FIRMWARE_ACTIVATE_ACTION_ACTIVATE_BOOT_PARTITION = 7,
+        }
+        struct NVME_FIRMWARE_SLOT_INFO_LOG {
+            AFI: struct {
+                _bitfield: u8 {
+                    ActiveSlot: UCHAR: 3,
+                    Reserved0: UCHAR: 1,
+                    PendingActivateSlot: UCHAR: 3,
+                    Reserved1: UCHAR: 1,
+                },
+            },
+            Reserved0: [UCHAR; 7],
+            FRS: [ULONGLONG; 7],
+            Reserved1: [UCHAR; 448],
+        }
+        #[repr(i32)]
+        enum NVME_FUSED_OPERATION_CODES {
+            NVME_FUSED_OPERATION_NORMAL = 0,
+            NVME_FUSED_OPERATION_FIRST_CMD = 1,
+            NVME_FUSED_OPERATION_SECOND_CMD = 2,
+        }
+        struct NVME_GET_FEATURE_TIMESTAMP {
+            Anonymous: struct {
+                _bitfield: u64 {
+                    Timestamp: ULONGLONG: 48,
+                    Synch: ULONGLONG: 1,
+                    Origin: ULONGLONG: 3,
+                    Reserved: ULONGLONG: 12,
+                },
+            },
+            AsUlonglong: ULONGLONG,
+        }
+        struct NVME_HEALTH_INFO_LOG {
+            CriticalWarning: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        AvailableSpaceLow: UCHAR: 1,
+                        TemperatureThreshold: UCHAR: 1,
+                        ReliabilityDegraded: UCHAR: 1,
+                        ReadOnly: UCHAR: 1,
+                        VolatileMemoryBackupDeviceFailed: UCHAR: 1,
+                        Reserved: UCHAR: 3,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Temperature: [UCHAR; 2],
+            AvailableSpare: UCHAR,
+            AvailableSpareThreshold: UCHAR,
+            PercentageUsed: UCHAR,
+            Reserved0: [UCHAR; 26],
+            DataUnitRead: [UCHAR; 16],
+            DataUnitWritten: [UCHAR; 16],
+            HostReadCommands: [UCHAR; 16],
+            HostWrittenCommands: [UCHAR; 16],
+            ControllerBusyTime: [UCHAR; 16],
+            PowerCycle: [UCHAR; 16],
+            PowerOnHours: [UCHAR; 16],
+            UnsafeShutdowns: [UCHAR; 16],
+            MediaErrors: [UCHAR; 16],
+            ErrorInfoLogEntryCount: [UCHAR; 16],
+            WarningCompositeTemperatureTime: ULONG,
+            CriticalCompositeTemperatureTime: ULONG,
+            TemperatureSensor1: USHORT,
+            TemperatureSensor2: USHORT,
+            TemperatureSensor3: USHORT,
+            TemperatureSensor4: USHORT,
+            TemperatureSensor5: USHORT,
+            TemperatureSensor6: USHORT,
+            TemperatureSensor7: USHORT,
+            TemperatureSensor8: USHORT,
+            Reserved1: [UCHAR; 296],
+        }
+        struct NVME_HOST_BEHAVIOR_SUPPORT_DATA {
+            ACRE: UCHAR,
+            ETDAS: UCHAR,
+            LBAFEE: UCHAR,
+            Reserved: [UCHAR; 509],
+        }
+        const NVME_HOST_IDENTIFIER_SIZE: i32 = 8;
+        struct NVME_HOST_MEMORY_BUFFER_DESCRIPTOR_ENTRY {
+            BADD: ULONGLONG,
+            BSIZE: ULONG,
+            Reserved: ULONG,
+        }
+        #[repr(i32)]
+        enum NVME_HOST_METADATA_ELEMENT_ACTIONS {
+            NVME_HOST_METADATA_ADD_REPLACE_ENTRY = 0,
+            NVME_HOST_METADATA_DELETE_ENTRY_MULTIPLE = 1,
+            NVME_HOST_METADATA_ADD_ENTRY_MULTIPLE = 2,
+        }
+        struct NVME_HOST_METADATA_ELEMENT_DESCRIPTOR {
+            _bitfield: u32 {
+                ET: ULONG: 6,
+                Reserved0: ULONG: 2,
+                ER: ULONG: 4,
+                Reserved1: ULONG: 4,
+                ELEN: ULONG: 16,
+            },
+            EVAL: [UCHAR; 1],
+        }
+        #[repr(i32)]
+        enum NVME_IDENTIFIER_TYPE {
+            NVME_IDENTIFIER_TYPE_EUI64 = 1,
+            NVME_IDENTIFIER_TYPE_NGUID = 2,
+            NVME_IDENTIFIER_TYPE_UUID = 3,
+            NVME_IDENTIFIER_TYPE_CSI = 4,
+        }
+        #[repr(i32)]
+        enum NVME_IDENTIFIER_TYPE_LENGTH {
+            NVME_IDENTIFIER_TYPE_EUI64_LENGTH = 8,
+            NVME_IDENTIFIER_TYPE_NGUID_LENGTH = 16,
+            NVME_IDENTIFIER_TYPE_UUID_LENGTH = 16,
+            NVME_IDENTIFIER_TYPE_CSI_LENGTH = 1,
+        }
+        #[repr(i32)]
+        enum NVME_IDENTIFY_CNS_CODES {
+            NVME_IDENTIFY_CNS_SPECIFIC_NAMESPACE = 0,
+            NVME_IDENTIFY_CNS_CONTROLLER = 1,
+            NVME_IDENTIFY_CNS_ACTIVE_NAMESPACES = 2,
+            NVME_IDENTIFY_CNS_DESCRIPTOR_NAMESPACE = 3,
+            NVME_IDENTIFY_CNS_NVM_SET = 4,
+            NVME_IDENTIFY_CNS_SPECIFIC_NAMESPACE_IO_COMMAND_SET = 5,
+            NVME_IDENTIFY_CNS_SPECIFIC_CONTROLLER_IO_COMMAND_SET = 6,
+            NVME_IDENTIFY_CNS_ACTIVE_NAMESPACE_LIST_IO_COMMAND_SET = 7,
+            NVME_IDENTIFY_CNS_ALLOCATED_NAMESPACE_LIST = 16,
+            NVME_IDENTIFY_CNS_ALLOCATED_NAMESPACE = 17,
+            NVME_IDENTIFY_CNS_CONTROLLER_LIST_OF_NSID = 18,
+            NVME_IDENTIFY_CNS_CONTROLLER_LIST_OF_NVM_SUBSYSTEM = 19,
+            NVME_IDENTIFY_CNS_PRIMARY_CONTROLLER_CAPABILITIES = 20,
+            NVME_IDENTIFY_CNS_SECONDARY_CONTROLLER_LIST = 21,
+            NVME_IDENTIFY_CNS_NAMESPACE_GRANULARITY_LIST = 22,
+            NVME_IDENTIFY_CNS_UUID_LIST = 23,
+            NVME_IDENTIFY_CNS_DOMAIN_LIST = 24,
+            NVME_IDENTIFY_CNS_ENDURANCE_GROUP_LIST = 25,
+            NVME_IDENTIFY_CNS_ALLOCATED_NAMSPACE_LIST_IO_COMMAND_SET = 26,
+            NVME_IDENTIFY_CNS_ALLOCATED_NAMESPACE_IO_COMMAND_SET = 27,
+            NVME_IDENTIFY_CNS_IO_COMMAND_SET = 28,
+        }
+        const NVME_IDENTIFY_CNS_DESCRIPTOR_NAMESPACE_SIZE: i32 = 4096;
+        struct NVME_IDENTIFY_CONTROLLER_DATA {
+            VID: USHORT,
+            SSVID: USHORT,
+            SN: [UCHAR; 20],
+            MN: [UCHAR; 40],
+            FR: [UCHAR; 8],
+            RAB: UCHAR,
+            IEEE: [UCHAR; 3],
+            CMIC: struct {
+                _bitfield: u8 {
+                    MultiPorts: UCHAR: 1,
+                    MultiControllers: UCHAR: 1,
+                    SRIOV: UCHAR: 1,
+                    ANAR: UCHAR: 1,
+                    Reserved: UCHAR: 4,
+                },
+            },
+            MDTS: UCHAR,
+            CNTLID: USHORT,
+            VER: ULONG,
+            RTD3R: ULONG,
+            RTD3E: ULONG,
+            OAES: struct {
+                _bitfield: u32 {
+                    Reserved0: ULONG: 8,
+                    NamespaceAttributeChanged: ULONG: 1,
+                    FirmwareActivation: ULONG: 1,
+                    Reserved1: ULONG: 1,
+                    AsymmetricAccessChanged: ULONG: 1,
+                    PredictableLatencyAggregateLogChanged: ULONG: 1,
+                    LbaStatusChanged: ULONG: 1,
+                    EnduranceGroupAggregateLogChanged: ULONG: 1,
+                    NormalNvmSubsystemShutdown: ULONG: 1,
+                    Reserved2: ULONG: 11,
+                    ZoneInformation: ULONG: 1,
+                    Reserved3: ULONG: 3,
+                    DiscoveryLogChanged: ULONG: 1,
+                },
+            },
+            CTRATT: struct {
+                _bitfield: u32 {
+                    HostIdentifier128Bit: ULONG: 1,
+                    NOPSPMode: ULONG: 1,
+                    NVMSets: ULONG: 1,
+                    ReadRecoveryLevels: ULONG: 1,
+                    EnduranceGroups: ULONG: 1,
+                    PredictableLatencyMode: ULONG: 1,
+                    TBKAS: ULONG: 1,
+                    NamespaceGranularity: ULONG: 1,
+                    SQAssociations: ULONG: 1,
+                    UUIDList: ULONG: 1,
+                    MultiDomainSubsystem: ULONG: 1,
+                    FixedCapacityManagement: ULONG: 1,
+                    VariableCapacityManagement: ULONG: 1,
+                    DeleteEnduranceGroup: ULONG: 1,
+                    DeleteNVMSet: ULONG: 1,
+                    ELBAS: ULONG: 1,
+                    Reserved0: ULONG: 16,
+                },
+            },
+            RRLS: struct {
+                _bitfield: u16 {
+                    ReadRecoveryLevel0: USHORT: 1,
+                    ReadRecoveryLevel1: USHORT: 1,
+                    ReadRecoveryLevel2: USHORT: 1,
+                    ReadRecoveryLevel3: USHORT: 1,
+                    ReadRecoveryLevel4: USHORT: 1,
+                    ReadRecoveryLevel5: USHORT: 1,
+                    ReadRecoveryLevel6: USHORT: 1,
+                    ReadRecoveryLevel7: USHORT: 1,
+                    ReadRecoveryLevel8: USHORT: 1,
+                    ReadRecoveryLevel9: USHORT: 1,
+                    ReadRecoveryLevel10: USHORT: 1,
+                    ReadRecoveryLevel11: USHORT: 1,
+                    ReadRecoveryLevel12: USHORT: 1,
+                    ReadRecoveryLevel13: USHORT: 1,
+                    ReadRecoveryLevel14: USHORT: 1,
+                    ReadRecoveryLevel15: USHORT: 1,
+                },
+            },
+            Reserved0: [UCHAR; 9],
+            CNTRLTYPE: UCHAR,
+            FGUID: [UCHAR; 16],
+            CRDT1: USHORT,
+            CRDT2: USHORT,
+            CRDT3: USHORT,
+            Reserved1: [UCHAR; 106],
+            ReservedForManagement: [UCHAR; 13],
+            NVMSR: UCHAR,
+            VWCI: UCHAR,
+            MEC: UCHAR,
+            OACS: struct {
+                _bitfield: u16 {
+                    SecurityCommands: USHORT: 1,
+                    FormatNVM: USHORT: 1,
+                    FirmwareCommands: USHORT: 1,
+                    NamespaceCommands: USHORT: 1,
+                    DeviceSelfTest: USHORT: 1,
+                    Directives: USHORT: 1,
+                    NVMeMICommands: USHORT: 1,
+                    VirtualizationMgmt: USHORT: 1,
+                    DoorBellBufferConfig: USHORT: 1,
+                    GetLBAStatus: USHORT: 1,
+                    CommandFeatureLockdown: USHORT: 1,
+                    Reserved: USHORT: 5,
+                },
+            },
+            ACL: UCHAR,
+            AERL: UCHAR,
+            FRMW: struct {
+                _bitfield: u8 {
+                    Slot1ReadOnly: UCHAR: 1,
+                    SlotCount: UCHAR: 3,
+                    ActivationWithoutReset: UCHAR: 1,
+                    Reserved: UCHAR: 3,
+                },
+            },
+            LPA: struct {
+                _bitfield: u8 {
+                    SmartPagePerNamespace: UCHAR: 1,
+                    CommandEffectsLog: UCHAR: 1,
+                    LogPageExtendedData: UCHAR: 1,
+                    TelemetrySupport: UCHAR: 1,
+                    PersistentEventLog: UCHAR: 1,
+                    SupportedLogPages: UCHAR: 1,
+                    TelemetryDataArea4: UCHAR: 1,
+                    Reserved1: UCHAR: 1,
+                },
+            },
+            ELPE: UCHAR,
+            NPSS: UCHAR,
+            AVSCC: struct {
+                _bitfield: u8 {
+                    CommandFormatInSpec: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            APSTA: struct {
+                _bitfield: u8 {
+                    Supported: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            WCTEMP: USHORT,
+            CCTEMP: USHORT,
+            MTFA: USHORT,
+            HMPRE: ULONG,
+            HMMIN: ULONG,
+            TNVMCAP: [UCHAR; 16],
+            UNVMCAP: [UCHAR; 16],
+            RPMBS: struct {
+                _bitfield: u32 {
+                    RPMBUnitCount: ULONG: 3,
+                    AuthenticationMethod: ULONG: 3,
+                    Reserved0: ULONG: 10,
+                    TotalSize: ULONG: 8,
+                    AccessSize: ULONG: 8,
+                },
+            },
+            EDSTT: USHORT,
+            DSTO: UCHAR,
+            FWUG: UCHAR,
+            KAS: USHORT,
+            HCTMA: struct {
+                _bitfield: u16 {
+                    Supported: USHORT: 1,
+                    Reserved: USHORT: 15,
+                },
+            },
+            MNTMT: USHORT,
+            MXTMT: USHORT,
+            SANICAP: struct {
+                _bitfield: u32 {
+                    CryptoErase: ULONG: 1,
+                    BlockErase: ULONG: 1,
+                    Overwrite: ULONG: 1,
+                    Reserved: ULONG: 26,
+                    NDI: ULONG: 1,
+                    NODMMAS: ULONG: 2,
+                },
+            },
+            HMMINDS: ULONG,
+            HMMAXD: USHORT,
+            NSETIDMAX: USHORT,
+            ENDGIDMAX: USHORT,
+            ANATT: UCHAR,
+            ANACAP: struct {
+                _bitfield: u8 {
+                    OptimizedState: UCHAR: 1,
+                    NonOptimizedState: UCHAR: 1,
+                    InaccessibleState: UCHAR: 1,
+                    PersistentLossState: UCHAR: 1,
+                    ChangeState: UCHAR: 1,
+                    Reserved: UCHAR: 1,
+                    StaticANAGRPID: UCHAR: 1,
+                    SupportNonZeroANAGRPID: UCHAR: 1,
+                },
+            },
+            ANAGRPMAX: ULONG,
+            NANAGRPID: ULONG,
+            PELS: ULONG,
+            DomainId: USHORT,
+            Reserved2: [UCHAR; 10],
+            MEGCAP: [UCHAR; 16],
+            TMPTHHA: UCHAR,
+            Reserved3: UCHAR,
+            CQT: USHORT,
+            Reserved4: [UCHAR; 124],
+            SQES: struct {
+                _bitfield: u8 {
+                    RequiredEntrySize: UCHAR: 4,
+                    MaxEntrySize: UCHAR: 4,
+                },
+            },
+            CQES: struct {
+                _bitfield: u8 {
+                    RequiredEntrySize: UCHAR: 4,
+                    MaxEntrySize: UCHAR: 4,
+                },
+            },
+            MAXCMD: USHORT,
+            NN: ULONG,
+            ONCS: struct {
+                _bitfield: u16 {
+                    Compare: USHORT: 1,
+                    WriteUncorrectable: USHORT: 1,
+                    DatasetManagement: USHORT: 1,
+                    WriteZeroes: USHORT: 1,
+                    FeatureField: USHORT: 1,
+                    Reservations: USHORT: 1,
+                    Timestamp: USHORT: 1,
+                    Verify: USHORT: 1,
+                    Reserved: USHORT: 8,
+                },
+            },
+            FUSES: struct {
+                _bitfield: u16 {
+                    CompareAndWrite: USHORT: 1,
+                    Reserved: USHORT: 15,
+                },
+            },
+            FNA: struct {
+                _bitfield: u8 {
+                    FormatApplyToAll: UCHAR: 1,
+                    SecureEraseApplyToAll: UCHAR: 1,
+                    CryptographicEraseSupported: UCHAR: 1,
+                    FormatSupportNSIDAllF: UCHAR: 1,
+                    Reserved: UCHAR: 4,
+                },
+            },
+            VWC: struct {
+                _bitfield: u8 {
+                    Present: UCHAR: 1,
+                    FlushBehavior: UCHAR: 2,
+                    Reserved: UCHAR: 5,
+                },
+            },
+            AWUN: USHORT,
+            AWUPF: USHORT,
+            NVSCC: struct {
+                _bitfield: u8 {
+                    CommandFormatInSpec: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            NWPC: struct {
+                _bitfield: u8 {
+                    WriteProtect: UCHAR: 1,
+                    UntilPowerCycle: UCHAR: 1,
+                    Permanent: UCHAR: 1,
+                    Reserved: UCHAR: 5,
+                },
+            },
+            ACWU: USHORT,
+            CopyDescFormats: USHORT,
+            SGLS: struct {
+                _bitfield: u32 {
+                    SGLSupported: ULONG: 2,
+                    KeyedSGLData: ULONG: 1,
+                    Reserved0: ULONG: 13,
+                    BitBucketDescrSupported: ULONG: 1,
+                    ByteAlignedContiguousPhysicalBuffer: ULONG: 1,
+                    SGLLengthLargerThanDataLength: ULONG: 1,
+                    MPTRSGLDescriptor: ULONG: 1,
+                    AddressFieldSGLDataBlock: ULONG: 1,
+                    TransportSGLData: ULONG: 1,
+                    Reserved1: ULONG: 10,
+                },
+            },
+            MNAN: ULONG,
+            MAXDNA: [UCHAR; 16],
+            MAXCNA: ULONG,
+            Reserved6: [UCHAR; 204],
+            SUBNQN: [UCHAR; 256],
+            Reserved7: [UCHAR; 768],
+            IOCCSZ: ULONG,
+            IORCSZ: ULONG,
+            ICDOFF: USHORT,
+            FCATT: struct {
+                _bitfield: u8 {
+                    StaticControllerModel: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            MSDBD: UCHAR,
+            OFCS: struct {
+                _bitfield: u16 {
+                    IOQueueDeletion: USHORT: 1,
+                    Reserved: USHORT: 15,
+                },
+            },
+            DCTYPE: UCHAR,
+            Reserved8: [UCHAR; 241],
+            PDS: [NVME_POWER_STATE_DESC; 32],
+            VS: [UCHAR; 1024],
+        }
+        struct NVME_IDENTIFY_IO_COMMAND_SET {
+            IOCommandSetVector: [IO_COMMAND_SET_VECTOR; 512],
+        }
+        struct NVME_IDENTIFY_NAMESPACE_DATA {
+            NSZE: ULONGLONG,
+            NCAP: ULONGLONG,
+            NUSE: ULONGLONG,
+            NSFEAT: struct {
+                _bitfield: u8 {
+                    ThinProvisioning: UCHAR: 1,
+                    NameSpaceAtomicWriteUnit: UCHAR: 1,
+                    DeallocatedOrUnwrittenError: UCHAR: 1,
+                    SkipReuseUI: UCHAR: 1,
+                    NameSpaceIoOptimization: UCHAR: 1,
+                    Reserved: UCHAR: 3,
+                },
+            },
+            NLBAF: UCHAR,
+            FLBAS: struct {
+                _bitfield: u8 {
+                    LbaFormatIndex: UCHAR: 4,
+                    MetadataInExtendedDataLBA: UCHAR: 1,
+                    LbaFormatIndexMS: UCHAR: 2,
+                    Reserved: UCHAR: 1,
+                },
+            },
+            MC: struct {
+                _bitfield: u8 {
+                    MetadataInExtendedDataLBA: UCHAR: 1,
+                    MetadataInSeparateBuffer: UCHAR: 1,
+                    Reserved: UCHAR: 6,
+                },
+            },
+            DPC: struct {
+                _bitfield: u8 {
+                    ProtectionInfoType1: UCHAR: 1,
+                    ProtectionInfoType2: UCHAR: 1,
+                    ProtectionInfoType3: UCHAR: 1,
+                    InfoAtBeginningOfMetadata: UCHAR: 1,
+                    InfoAtEndOfMetadata: UCHAR: 1,
+                    Reserved: UCHAR: 3,
+                },
+            },
+            DPS: struct {
+                _bitfield: u8 {
+                    ProtectionInfoTypeEnabled: UCHAR: 3,
+                    InfoAtBeginningOfMetadata: UCHAR: 1,
+                    Reserved: UCHAR: 4,
+                },
+            },
+            NMIC: struct {
+                _bitfield: u8 {
+                    SharedNameSpace: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            RESCAP: NVM_RESERVATION_CAPABILITIES,
+            FPI: struct {
+                _bitfield: u8 {
+                    PercentageRemained: UCHAR: 7,
+                    Supported: UCHAR: 1,
+                },
+            },
+            DLFEAT: struct {
+                _bitfield: u8 {
+                    ReadBehavior: UCHAR: 3,
+                    WriteZeroes: UCHAR: 1,
+                    GuardFieldWithCRC: UCHAR: 1,
+                    Reserved: UCHAR: 3,
+                },
+            },
+            NAWUN: USHORT,
+            NAWUPF: USHORT,
+            NACWU: USHORT,
+            NABSN: USHORT,
+            NABO: USHORT,
+            NABSPF: USHORT,
+            NOIOB: USHORT,
+            NVMCAP: [UCHAR; 16],
+            NPWG: USHORT,
+            NPWA: USHORT,
+            NPDG: USHORT,
+            NPDA: USHORT,
+            NOWS: USHORT,
+            MSSRL: USHORT,
+            MCL: ULONG,
+            MSRC: UCHAR,
+            Reserved2: [UCHAR; 11],
+            ANAGRPID: ULONG,
+            Reserved3: [UCHAR; 3],
+            NSATTR: struct {
+                _bitfield: u8 {
+                    WriteProtected: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            NVMSETID: USHORT,
+            ENDGID: USHORT,
+            NGUID: [UCHAR; 16],
+            EUI64: [UCHAR; 8],
+            LBAF: [NVME_LBA_FORMAT; 64],
+            VS: [UCHAR; 3712],
+        }
+        struct NVME_IDENTIFY_NAMESPACE_DESCRIPTOR {
+            NIDT: UCHAR,
+            NIDL: UCHAR,
+            Reserved: [UCHAR; 2],
+            NID: [UCHAR; 1],
+        }
+        struct NVME_IDENTIFY_NVM_SPECIFIC_CONTROLLER_IO_COMMAND_SET {
+            VSL: UCHAR,
+            WZSL: UCHAR,
+            WUSL: UCHAR,
+            DMRL: UCHAR,
+            DMRSL: ULONG,
+            DMSL: ULONGLONG,
+            Reserved: [UCHAR; 4080],
+        }
+        struct NVME_IDENTIFY_SPECIFIC_NAMESPACE_IO_COMMAND_SET {
+            ZOC: struct {
+                _bitfield: u16 {
+                    VariableZoneCapacity: USHORT: 1,
+                    ZoneExcursions: USHORT: 1,
+                    Reserved: USHORT: 14,
+                },
+            },
+            OZCS: struct {
+                _bitfield: u16 {
+                    ReadAcrossZoneBoundaries: USHORT: 1,
+                    Reserved: USHORT: 15,
+                },
+            },
+            MAR: ULONG,
+            MOR: ULONG,
+            RRL: ULONG,
+            FRL: ULONG,
+            Reserved0: [UCHAR; 2796],
+            LBAEF: [NVME_LBA_ZONE_FORMAT; 16],
+            Reserved1: [UCHAR; 768],
+            VS: [UCHAR; 256],
+        }
+        struct NVME_IDENTIFY_ZNS_SPECIFIC_CONTROLLER_IO_COMMAND_SET {
+            ZASL: UCHAR,
+            Reserved: [UCHAR; 4095],
+        }
+        #[packed(1)]
+        struct NVME_LATENCY_MONITORING_ENTRY {
+            ActiveBucketTimerThreshold: USHORT,
+            ActiveThresholdA: UCHAR,
+            ActiveThresholdB: UCHAR,
+            ActiveThresholdC: UCHAR,
+            ActiveThresholdD: UCHAR,
+            ActiveLatencyConfig: USHORT,
+            ActiveLatencyMinimumWindow: UCHAR,
+            DebugLogTriggerEnable: USHORT,
+            DiscardDebugLog: UCHAR,
+            LatencyMonitorFeatureEnable: UCHAR,
+            Reserved0: [UCHAR; 4083],
+        }
+        union NVME_LBA_FORMAT {
+            Anonymous: struct {
+                MS: USHORT,
+                LBADS: UCHAR,
+                _bitfield: u8 {
+                    RP: UCHAR: 2,
+                    Reserved0: UCHAR: 6,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_LBA_RANGE {
+            Attributes: NVME_CONTEXT_ATTRIBUTES,
+            LogicalBlockCount: ULONG,
+            StartingLBA: ULONGLONG,
+        }
+        struct NVME_LBA_RANGET_TYPE_ENTRY {
+            Type: UCHAR,
+            Attributes: struct {
+                _bitfield: u8 {
+                    MayOverwritten: UCHAR: 1,
+                    Hidden: UCHAR: 1,
+                    Reserved: UCHAR: 6,
+                },
+            },
+            Reserved0: [UCHAR; 14],
+            SLBA: ULONGLONG,
+            NLB: ULONGLONG,
+            GUID: [UCHAR; 16],
+            Reserved1: [UCHAR; 16],
+        }
+        #[repr(i32)]
+        enum NVME_LBA_RANGE_TYPES {
+            NVME_LBA_RANGE_TYPE_RESERVED = 0,
+            NVME_LBA_RANGE_TYPE_FILESYSTEM = 1,
+            NVME_LBA_RANGE_TYPE_RAID = 2,
+            NVME_LBA_RANGE_TYPE_CACHE = 3,
+            NVME_LBA_RANGE_TYPE_PAGE_SWAP_FILE = 4,
+        }
+        struct NVME_LBA_ZONE_FORMAT {
+            ZoneSize: ULONGLONG,
+            ZDES: UCHAR,
+            Reserved: [UCHAR; 7],
+        }
+        struct NVME_LID_SPECIFIC_PERSISTENT_EVENT_LOG {
+            _bitfield: u16 {
+                EstablishContextAndRead512BytesOfHeaderSupported: USHORT: 1,
+                Reserved: USHORT: 15,
+            },
+        }
+        struct NVME_LID_SUPPORTED_AND_EFFECTS {
+            _bitfield: u32 {
+                LSUPP: ULONG: 1,
+                IOS: ULONG: 1,
+                Reserved: ULONG: 14,
+                LIDSpecific: ULONG: 16,
+            },
+        }
+        #[repr(i32)]
+        enum NVME_LOG_PAGES {
+            NVME_LOG_PAGE_SUPPORTED_LOG_PAGES = 0,
+            NVME_LOG_PAGE_ERROR_INFO = 1,
+            NVME_LOG_PAGE_HEALTH_INFO = 2,
+            NVME_LOG_PAGE_FIRMWARE_SLOT_INFO = 3,
+            NVME_LOG_PAGE_CHANGED_NAMESPACE_LIST = 4,
+            NVME_LOG_PAGE_COMMAND_EFFECTS = 5,
+            NVME_LOG_PAGE_DEVICE_SELF_TEST = 6,
+            NVME_LOG_PAGE_TELEMETRY_HOST_INITIATED = 7,
+            NVME_LOG_PAGE_TELEMETRY_CTLR_INITIATED = 8,
+            NVME_LOG_PAGE_ENDURANCE_GROUP_INFORMATION = 9,
+            NVME_LOG_PAGE_PREDICTABLE_LATENCY_NVM_SET = 10,
+            NVME_LOG_PAGE_PREDICTABLE_LATENCY_EVENT_AGGREGATE = 11,
+            NVME_LOG_PAGE_ASYMMETRIC_NAMESPACE_ACCESS = 12,
+            NVME_LOG_PAGE_PERSISTENT_EVENT_LOG = 13,
+            NVME_LOG_PAGE_LBA_STATUS_INFORMATION = 14,
+            NVME_LOG_PAGE_ENDURANCE_GROUP_EVENT_AGGREGATE = 15,
+            NVME_LOG_PAGE_MEDIA_UNIT_STATUS = 16,
+            NVME_LOG_PAGE_SUPPORTED_CAPACITY_CONFIGURATION_LIST = 17,
+            NVME_LOG_PAGE_FEATURE_IDENTIFIERS_SUPPORTED_AND_EFFECTS = 18,
+            NVME_LOG_PAGE_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS = 19,
+            NVME_LOG_PAGE_COMMAND_AND_FEATURE_LOCKDOWN = 20,
+            NVME_LOG_PAGE_BOOT_PARTITION = 21,
+            NVME_LOG_PAGE_ROTATIONAL_MEDIA_INFORMATION = 22,
+            NVME_LOG_PAGE_DISCOVERY = 112,
+            NVME_LOG_PAGE_RESERVATION_NOTIFICATION = 128,
+            NVME_LOG_PAGE_SANITIZE_STATUS = 129,
+            NVME_LOG_PAGE_CHANGED_ZONE_LIST = 191,
+        }
+        const NVME_LOG_PAGE_WCS_DEVICE_ERROR_RECOVERY: NVME_VENDOR_LOG_PAGES = 193;
+        const NVME_LOG_PAGE_WCS_DEVICE_SMART_ATTRIBUTES: NVME_VENDOR_LOG_PAGES = 192;
+        const NVME_MAX_HOST_IDENTIFIER_SIZE: i32 = 16;
+        const NVME_MAX_LOG_PAGE_IDENTIFIER: i32 = 255;
+        const NVME_MAX_LOG_SIZE: i32 = 4096;
+        const NVME_MAX_UUID_INDEX: i32 = 127;
+        const NVME_NAMESPACE_ALL: u32 = 4294967295;
+        #[repr(i32)]
+        enum NVME_NAMESPACE_METADATA_ELEMENT_TYPES {
+            NVME_NAMESPACE_METADATA_OPERATING_SYSTEM_NAMESPACE_NAME = 1,
+            NVME_NAMESPACE_METADATA_PREBOOT_NAMESPACE_NAME = 2,
+            NVME_NAMESPACE_METADATA_OPERATING_SYSTEM_NAMESPACE_NAME_QUALIFIER_1 = 3,
+            NVME_NAMESPACE_METADATA_OPERATING_SYSTEM_NAMESPACE_NAME_QUALIFIER_2 = 4,
+        }
+        #[repr(i32)]
+        enum NVME_NO_DEALLOCATE_MODIFIES_MEDIA_AFTER_SANITIZE {
+            NVME_MEDIA_ADDITIONALLY_MODIFIED_AFTER_SANITIZE_NOT_DEFINED = 0,
+            NVME_MEDIA_NOT_ADDITIONALLY_MODIFIED_AFTER_SANITIZE = 1,
+            NVME_MEDIA_ADDITIONALLY_MOFIDIED_AFTER_SANITIZE = 2,
+        }
+        const NVME_NQN_MAX_LEN: i32 = 256;
+        const NVME_NQN_NAME_MAX_LEN: i32 = 223;
+        const NVME_NUM_FID_SUPPORTED: i32 = 256;
+        const NVME_NUM_LOG_PAGE_IDENTIFIERS: i32 = 256;
+        const NVME_NUM_NVME_MI_COMMANDS_SUPPORTED: i32 = 256;
+        const NVME_NUM_UUID_LIST_ENTRIES: i32 = 128;
+        struct NVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS {
+            _bitfield: u32 {
+                CSUPP: ULONG: 1,
+                UDCC: ULONG: 1,
+                NCC: ULONG: 1,
+                NIC: ULONG: 1,
+                CCC: ULONG: 1,
+                Reserved: ULONG: 15,
+                CSPNamespace: ULONG: 1,
+                CSPController: ULONG: 1,
+                CSPNVMSet: ULONG: 1,
+                CSPEnduranceGroup: ULONG: 1,
+                CSPDomain: ULONG: 1,
+                CSPNVMSubsystem: ULONG: 1,
+                CSPReserved: ULONG: 6,
+            },
+        }
+        struct NVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS_LOG {
+            ManagementInterfaceCommandSupported: [NVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS; 256],
+            Reserved: [UCHAR; 3072],
+        }
+        #[repr(i32)]
+        enum NVME_NVM_COMMANDS {
+            NVME_NVM_COMMAND_FLUSH = 0,
+            NVME_NVM_COMMAND_WRITE = 1,
+            NVME_NVM_COMMAND_READ = 2,
+            NVME_NVM_COMMAND_WRITE_UNCORRECTABLE = 4,
+            NVME_NVM_COMMAND_COMPARE = 5,
+            NVME_NVM_COMMAND_WRITE_ZEROES = 8,
+            NVME_NVM_COMMAND_DATASET_MANAGEMENT = 9,
+            NVME_NVM_COMMAND_VERIFY = 12,
+            NVME_NVM_COMMAND_RESERVATION_REGISTER = 13,
+            NVME_NVM_COMMAND_RESERVATION_REPORT = 14,
+            NVME_NVM_COMMAND_RESERVATION_ACQUIRE = 17,
+            NVME_NVM_COMMAND_RESERVATION_RELEASE = 21,
+            NVME_NVM_COMMAND_COPY = 25,
+            NVME_NVM_COMMAND_ZONE_MANAGEMENT_SEND = 121,
+            NVME_NVM_COMMAND_ZONE_MANAGEMENT_RECEIVE = 122,
+            NVME_NVM_COMMAND_ZONE_APPEND = 125,
+        }
+        #[repr(i32)]
+        enum NVME_NVM_QUEUE_PRIORITIES {
+            NVME_NVM_QUEUE_PRIORITY_URGENT = 0,
+            NVME_NVM_QUEUE_PRIORITY_HIGH = 1,
+            NVME_NVM_QUEUE_PRIORITY_MEDIUM = 2,
+            NVME_NVM_QUEUE_PRIORITY_LOW = 3,
+        }
+        struct NVME_NVM_SUBSYSTEM_RESET {
+            NSSRC: ULONG,
+        }
+        struct NVME_NVM_SUBSYSTEM_SHUTDOWN {
+            NSSC: ULONG,
+        }
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_CAPABILITIES_LOG {
+            PciePorts: USHORT,
+            OobMgmtSupport: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        MctpOverSMBusSupported: USHORT: 1,
+                        MctpOverPcieVDMSupported: USHORT: 1,
+                        BasicMgmtCommandSupported: USHORT: 1,
+                        Reserved: USHORT: 12,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            WriteZeroesCommand: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        Supported: USHORT: 1,
+                        DEACBitSupported: USHORT: 1,
+                        FUABitSupported: USHORT: 1,
+                        NvmeIo5Met: USHORT: 1,
+                        NvmeIo6Met: USHORT: 1,
+                        Reserved: USHORT: 10,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            SanitizeCommand: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        Supported: USHORT: 1,
+                        CryptoEraseSupported: USHORT: 1,
+                        BlockEraseSupported: USHORT: 1,
+                        OverwriteSupported: USHORT: 1,
+                        DeallocateLbaSupported: USHORT: 1,
+                        Reserved: USHORT: 10,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            DatasetMgmtCommand: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        Supported: USHORT: 1,
+                        AttribDeallocateSupported: USHORT: 1,
+                        Reserved: USHORT: 13,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            WriteUncorrectableCommand: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        Supported: USHORT: 1,
+                        SingleLBASupported: USHORT: 1,
+                        MaxLBASupported: USHORT: 1,
+                        NvmeIo14Met: USHORT: 1,
+                        Reserved: USHORT: 11,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            FusedCommand: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u16 {
+                        CWFusedSupported: USHORT: 1,
+                        Reserved: USHORT: 14,
+                        CompliesWithSpec: USHORT: 1,
+                    },
+                },
+                AsUshort: USHORT,
+            },
+            MinimumValidDSSDPowerState: USHORT,
+            Reserved0: UCHAR,
+            DssdDescriptors: [DSSD_POWER_STATE_DESCRIPTOR; 127],
+            Reserved1: [UCHAR; 3934],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_CAPABILITIES_LOG_VERSION_1: i32 = 1;
+        const NVME_OCP_DEVICE_DSSD_SPEC_MAJOR_VERSION_0: i32 = 0;
+        const NVME_OCP_DEVICE_DSSD_SPEC_MAJOR_VERSION_2: i32 = 2;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_ERROR_RECOVERY_LOG_V2 {
+            PanicResetWaitTime: USHORT,
+            PanicResetAction: NVME_WCS_DEVICE_RESET_ACTION,
+            DeviceRecoveryAction1: UCHAR,
+            PanicId: ULONGLONG,
+            DeviceCapabilities: NVME_WCS_DEVICE_CAPABILITIES,
+            VendorSpecificRecoveryCode: UCHAR,
+            Reserved0: [UCHAR; 3],
+            VendorSpecificCommandCDW12: ULONG,
+            VendorSpecificCommandCDW13: ULONG,
+            VendorSpecificCommandTimeout: UCHAR,
+            DeviceRecoveryAction2: UCHAR,
+            DeviceRecoveryAction2Timeout: UCHAR,
+            Reserved1: [UCHAR; 463],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_ERROR_RECOVERY_LOG_VERSION_2: i32 = 2;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY_LOG {
+            LID: UCHAR,
+            Reserved0: [UCHAR; 3],
+            ValidNumberOfEntries: ULONG,
+            Entries: [FIRMWARE_ACTIVATION_HISTORY_ENTRY; 20],
+            Reserved1: [UCHAR; 2790],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY_LOG_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_LATENCY_MONITOR_LOG {
+            FeatureStatus: LATENCY_MONITOR_FEATURE_STATUS,
+            Reserved0: UCHAR,
+            ActiveBucketTimer: USHORT,
+            ActiveBucketTimerThreshold: USHORT,
+            ActiveThresholdA: UCHAR,
+            ActiveThresholdB: UCHAR,
+            ActiveThresholdC: UCHAR,
+            ActiveThresholdD: UCHAR,
+            ActiveLatencyConfig: ACTIVE_LATENCY_CONFIGURATION,
+            ActiveLatencyMinimumWindow: UCHAR,
+            Reserved1: [UCHAR; 19],
+            ActiveBucketCounter0: BUCKET_COUNTER,
+            ActiveBucketCounter1: BUCKET_COUNTER,
+            ActiveBucketCounter2: BUCKET_COUNTER,
+            ActiveBucketCounter3: BUCKET_COUNTER,
+            ActiveLatencyStamp: LATENCY_STAMP,
+            ActiveMeasuredLatency: MEASURED_LATENCY,
+            ActiveLatencyStampUnits: LATENCY_STAMP_UNITS,
+            Reserved2: [UCHAR; 22],
+            StaticBucketCounter0: BUCKET_COUNTER,
+            StaticBucketCounter1: BUCKET_COUNTER,
+            StaticBucketCounter2: BUCKET_COUNTER,
+            StaticBucketCounter3: BUCKET_COUNTER,
+            StaticLatencyStamp: LATENCY_STAMP,
+            StaticMeasuredLatency: MEASURED_LATENCY,
+            StaticLatencyStampUnits: LATENCY_STAMP_UNITS,
+            Reserved3: [UCHAR; 22],
+            DebugLogTriggerEnable: DEBUG_BIT_FIELD,
+            DebugLogMeasuredLatency: USHORT,
+            DebugLogLatencyStamp: ULONGLONG,
+            DebugLogPointer: USHORT,
+            DebugCounterTriggerSource: DEBUG_BIT_FIELD,
+            DebugLogStampUnits: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u8 {
+                        BasedOnTimestamp: UCHAR: 1,
+                        Reserved: UCHAR: 7,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Reserved4: [UCHAR; 29],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_LATENCY_MONITOR_LOG_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_SMART_INFORMATION_LOG_V3 {
+            MediaUnitsWritten: [UCHAR; 16],
+            MediaUnitsRead: [UCHAR; 16],
+            BadUserNANDBlockCount: #[packed(1)] struct {
+                RawCount: [UCHAR; 6],
+                Normalized: [UCHAR; 2],
+            },
+            BadSystemNANDBlockCount: #[packed(1)] struct {
+                RawCount: [UCHAR; 6],
+                Normalized: [UCHAR; 2],
+            },
+            XORRecoveryCount: ULONGLONG,
+            UnrecoverableReadErrorCount: ULONGLONG,
+            SoftECCErrorCount: ULONGLONG,
+            EndToEndCorrectionCounts: #[packed(1)] struct {
+                DetectedCounts: ULONG,
+                CorrectedCounts: ULONG,
+            },
+            PercentageSystemDataUsed: UCHAR,
+            RefreshCount: [UCHAR; 7],
+            UserDataEraseCounts: #[packed(1)] struct {
+                MaximumCount: ULONG,
+                MinimumCount: ULONG,
+            },
+            ThermalThrottling: #[packed(1)] struct {
+                EventCount: UCHAR,
+                Status: UCHAR,
+            },
+            DSSDSpecVersion: #[packed(1)] struct {
+                Errata: UCHAR,
+                PointVersion: USHORT,
+                MinorVersion: USHORT,
+                MajorVersion: UCHAR,
+            },
+            PCIeCorrectableErrorCount: ULONGLONG,
+            IncompleteShutdownCount: ULONG,
+            Reserved1: ULONG,
+            PercentageFreeBlocks: UCHAR,
+            Reserved2: [UCHAR; 7],
+            CapacitorHealth: USHORT,
+            NvmeErrata: UCHAR,
+            Reserved3: [UCHAR; 5],
+            UnalignedIOCount: ULONGLONG,
+            SecurityVersionNumber: ULONGLONG,
+            NUSE: ULONGLONG,
+            PLPStartCount: [UCHAR; 16],
+            EnduranceEstimate: [UCHAR; 16],
+            PCIeLinkRetrainingCount: ULONGLONG,
+            PowerStateChangeCount: ULONGLONG,
+            Reserved4: [UCHAR; 286],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_SMART_INFORMATION_LOG_VERSION_3: i32 = 3;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_TCG_CONFIGURATION_LOG {
+            State: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    _bitfield: u8 {
+                        CPINSIDValue: UCHAR: 1,
+                        CPINSIDBlocked: UCHAR: 1,
+                        LockingEnabled: UCHAR: 1,
+                        SUMOwner: UCHAR: 1,
+                        Reserved: UCHAR: 4,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+            Reserved0: [UCHAR; 3],
+            LSPActivationCount: UCHAR,
+            TPRevertCount: UCHAR,
+            LSPRevertCount: UCHAR,
+            LOCount: UCHAR,
+            SUMLOCount: UCHAR,
+            RPLOCount: UCHAR,
+            NPLOCount: UCHAR,
+            RLLOCount: UCHAR,
+            WLLOCount: UCHAR,
+            RULOCount: UCHAR,
+            WULOCount: UCHAR,
+            Reserved1: UCHAR,
+            SIDAuthTryCount: ULONG,
+            SIDAuthTryLimit: ULONG,
+            ResetCount: ULONG,
+            ResetLockCount: ULONG,
+            Reserved2: [UCHAR; 462],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_TCG_CONFIGURATION_LOG_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_TCG_HISTORY_LOG {
+            LID: UCHAR,
+            Reserved0: [UCHAR; 3],
+            HistoryEntryCount: ULONG,
+            HistoryEntries: [TCG_HISTORY_ENTRY; 84],
+            Reserved1: [UCHAR; 38],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_TCG_HISTORY_LOG_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct NVME_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS_LOG {
+            UnsupportedCount: USHORT,
+            Reserved0: [UCHAR; 14],
+            UnsupportedReqList: [UNSUPPORTED_REQUIREMENT; 253],
+            Reserved1: [UCHAR; 14],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS_LOG_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct NVME_PERSISTENT_EVENT_LOG_EVENT_HEADER {
+            EventType: UCHAR,
+            EventTypeRevision: UCHAR,
+            EventHeaderLength: UCHAR,
+            Reserved0: UCHAR,
+            ControllerIdentifier: USHORT,
+            EventTimestamp: ULONGLONG,
+            Reserved1: [UCHAR; 6],
+            VendorSpecificInformationLength: USHORT,
+            EventLength: USHORT,
+        }
+        #[repr(i32)]
+        enum NVME_PERSISTENT_EVENT_LOG_EVENT_TYPES {
+            NVME_PERSISTENT_EVENT_TYPE_RESERVED0 = 0,
+            NVME_PERSISTENT_EVENT_TYPE_SMART_HEALTH_LOG_SNAPSHOT = 1,
+            NVME_PERSISTENT_EVENT_TYPE_FIRMWARE_COMMIT = 2,
+            NVME_PERSISTENT_EVENT_TYPE_TIMESTAMP_CHANGE = 3,
+            NVME_PERSISTENT_EVENT_TYPE_POWER_ON_OR_RESET = 4,
+            NVME_PERSISTENT_EVENT_TYPE_NVM_SUBSYSTEM_HARDWARE_ERROR = 5,
+            NVME_PERSISTENT_EVENT_TYPE_CHANGE_NAMESPACE = 6,
+            NVME_PERSISTENT_EVENT_TYPE_FORMAT_NVM_START = 7,
+            NVME_PERSISTENT_EVENT_TYPE_FORMAT_NVM_COMPLETION = 8,
+            NVME_PERSISTENT_EVENT_TYPE_SANITIZE_START = 9,
+            NVME_PERSISTENT_EVENT_TYPE_SANITIZE_COMPLETION = 10,
+            NVME_PERSISTENT_EVENT_TYPE_SET_FEATURE = 11,
+            NVME_PERSISTENT_EVENT_TYPE_TELEMETRY_LOG_CREATED = 12,
+            NVME_PERSISTENT_EVENT_TYPE_THERMAL_EXCURSION = 13,
+            NVME_PERSISTENT_EVENT_TYPE_RESERVED1_BEGIN = 14,
+            NVME_PERSISTENT_EVENT_TYPE_RESERVED1_END = 221,
+            NVME_PERSISTENT_EVENT_TYPE_VENDOR_SPECIFIC_EVENT = 222,
+            NVME_PERSISTENT_EVENT_TYPE_TCG_DEFINED = 223,
+            NVME_PERSISTENT_EVENT_TYPE_RESERVED2_BEGIN = 224,
+            NVME_PERSISTENT_EVENT_TYPE_RESERVED2_END = 255,
+            NVME_PERSISTENT_EVENT_TYPE_MAX = 255,
+        }
+        #[packed(1)]
+        struct NVME_PERSISTENT_EVENT_LOG_HEADER {
+            LogIdentifier: UCHAR,
+            Reserved0: [UCHAR; 3],
+            TotalNumberOfEvents: ULONG,
+            TotalLogLength: ULONGLONG,
+            LogRevision: UCHAR,
+            Reserved1: UCHAR,
+            LogHeaderLength: USHORT,
+            Timestamp: ULONGLONG,
+            PowerOnHours: [UCHAR; 16],
+            PowerCycleCount: ULONGLONG,
+            PciVendorId: USHORT,
+            PciSubsystemVendorId: USHORT,
+            SerialNumber: [UCHAR; 20],
+            ModelNumber: [UCHAR; 40],
+            NVMSubsystemNVMeQualifiedName: [UCHAR; 256],
+            Reserved: [UCHAR; 108],
+            SupportedEventsBitmap: [UCHAR; 32],
+        }
+        struct NVME_POWER_STATE_DESC {
+            MP: USHORT,
+            Reserved0: UCHAR,
+            _bitfield1: u8 {
+                MPS: UCHAR: 1,
+                NOPS: UCHAR: 1,
+                Reserved1: UCHAR: 6,
+            },
+            ENLAT: ULONG,
+            EXLAT: ULONG,
+            _bitfield2: u8 {
+                RRT: UCHAR: 5,
+                Reserved2: UCHAR: 3,
+            },
+            _bitfield3: u8 {
+                RRL: UCHAR: 5,
+                Reserved3: UCHAR: 3,
+            },
+            _bitfield4: u8 {
+                RWT: UCHAR: 5,
+                Reserved4: UCHAR: 3,
+            },
+            _bitfield5: u8 {
+                RWL: UCHAR: 5,
+                Reserved5: UCHAR: 3,
+            },
+            IDLP: USHORT,
+            _bitfield6: u8 {
+                Reserved6: UCHAR: 6,
+                IPS: UCHAR: 2,
+            },
+            Reserved7: UCHAR,
+            ACTP: USHORT,
+            _bitfield7: u8 {
+                APW: UCHAR: 3,
+                Reserved8: UCHAR: 3,
+                APS: UCHAR: 2,
+            },
+            Reserved9: [UCHAR; 9],
+        }
+        #[repr(i32)]
+        enum NVME_PROPERTY_OFFSET {
+            NvmePropCAP = 0,
+            NvmePropVS = 8,
+            NvmePropINTMS = 12,
+            NvmePropINTMC = 16,
+            NvmePropCC = 20,
+            NvmePropCSTS = 28,
+            NvmePropNSSR = 32,
+            NvmePropAQA = 36,
+            NvmePropASQ = 40,
+            NvmePropACQ = 48,
+            NvmePropCMBLOC = 56,
+            NvmePropCMBSZ = 60,
+            NvmePropBPINFO = 64,
+            NvmePropBPRSEL = 68,
+            NvmePropBPMBL = 72,
+            NvmePropCMBMSC = 80,
+            NvmePropCMBSTS = 88,
+            NvmePropCMBEBS = 92,
+            NvmePropCMBSWTP = 96,
+            NvmePropNSSD = 100,
+            NvmePropCRTO = 104,
+            NvmePropPMRCAP = 3584,
+            NvmePropPMRCTL = 3588,
+            NvmePropPMRSTS = 3592,
+            NvmePropPMREBS = 3596,
+            NvmePropPMRSWTP = 3600,
+            NvmePropPMRMSCL = 3604,
+            NvmePropPMRMSCU = 3608,
+        }
+        #[repr(i32)]
+        enum NVME_PROTECTION_INFORMATION_TYPES {
+            NVME_PROTECTION_INFORMATION_NOT_ENABLED = 0,
+            NVME_PROTECTION_INFORMATION_TYPE1 = 1,
+            NVME_PROTECTION_INFORMATION_TYPE2 = 2,
+            NVME_PROTECTION_INFORMATION_TYPE3 = 3,
+        }
+        union NVME_PRP_ENTRY {
+            Anonymous: struct {
+                _bitfield: u64 {
+                    Reserved0: ULONGLONG: 2,
+                    PBAO: ULONGLONG: 62,
+                },
+            },
+            AsUlonglong: ULONGLONG,
+        }
+        const NVME_PSDT_XFER_PRP: i32 = 0;
+        const NVME_PSDT_XFER_RESERVED: i32 = 3;
+        const NVME_PSDT_XFER_SGL_BYTE: i32 = 1;
+        const NVME_PSDT_XFER_SGL_QWORD: i32 = 2;
+        #[repr(i32)]
+        enum NVME_RDMA_KEYED_SGL_DESC_SUBTYPE {
+            NvmeRdmaKeyedSglDescSubtypeInvalidate = 15,
+        }
+        struct NVME_REGISTERED_CONTROLLER_DATA {
+            CNTLID: USHORT,
+            RCSTS: struct {
+                _bitfield: u8 {
+                    HoldReservation: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            Reserved: [UCHAR; 5],
+            HOSTID: [UCHAR; 8],
+            RKEY: ULONGLONG,
+        }
+        struct NVME_REGISTERED_CONTROLLER_EXTENDED_DATA {
+            CNTLID: USHORT,
+            RCSTS: struct {
+                _bitfield: u8 {
+                    HoldReservation: UCHAR: 1,
+                    Reserved: UCHAR: 7,
+                },
+            },
+            Reserved: [UCHAR; 5],
+            RKEY: ULONGLONG,
+            HOSTID: [UCHAR; 16],
+            Reserved1: [UCHAR; 32],
+        }
+        struct NVME_REPORT_ZONE_INFO {
+            ZoneCount: ULONGLONG,
+            Reserved: [ULONGLONG; 7],
+            ZoneDescriptor: [NVME_ZONE_DESCRIPTOR; 1],
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_ACQUIRE_ACTIONS {
+            NVME_RESERVATION_ACQUIRE_ACTION_ACQUIRE = 0,
+            NVME_RESERVATION_ACQUIRE_ACTION_PREEMPT = 1,
+            NVME_RESERVATION_ACQUIRE_ACTION_PREEMPT_AND_ABORT = 2,
+        }
+        struct NVME_RESERVATION_ACQUIRE_DATA_STRUCTURE {
+            CRKEY: ULONGLONG,
+            PRKEY: ULONGLONG,
+        }
+        struct NVME_RESERVATION_NOTIFICATION_LOG {
+            LogPageCount: ULONGLONG,
+            LogPageType: UCHAR,
+            AvailableLogPageCount: UCHAR,
+            Reserved0: [UCHAR; 2],
+            NameSpaceId: ULONG,
+            Reserved1: [UCHAR; 48],
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_NOTIFICATION_TYPES {
+            NVME_RESERVATION_NOTIFICATION_TYPE_EMPTY_LOG_PAGE = 0,
+            NVME_RESERVATION_NOTIFICATION_TYPE_REGISTRATION_PREEMPTED = 1,
+            NVME_RESERVATION_NOTIFICATION_TYPE_REGISTRATION_RELEASED = 2,
+            NVME_RESERVATION_NOTIFICATION_TYPE_RESERVATION_PREEPMPTED = 3,
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_REGISTER_ACTIONS {
+            NVME_RESERVATION_REGISTER_ACTION_REGISTER = 0,
+            NVME_RESERVATION_REGISTER_ACTION_UNREGISTER = 1,
+            NVME_RESERVATION_REGISTER_ACTION_REPLACE = 2,
+        }
+        struct NVME_RESERVATION_REGISTER_DATA_STRUCTURE {
+            CRKEY: ULONGLONG,
+            NRKEY: ULONGLONG,
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_REGISTER_PTPL_STATE_CHANGES {
+            NVME_RESERVATION_REGISTER_PTPL_STATE_NO_CHANGE = 0,
+            NVME_RESERVATION_REGISTER_PTPL_STATE_RESERVED = 1,
+            NVME_RESERVATION_REGISTER_PTPL_STATE_SET_TO_0 = 2,
+            NVME_RESERVATION_REGISTER_PTPL_STATE_SET_TO_1 = 3,
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_RELEASE_ACTIONS {
+            NVME_RESERVATION_RELEASE_ACTION_RELEASE = 0,
+            NVME_RESERVATION_RELEASE_ACTION_CLEAR = 1,
+        }
+        struct NVME_RESERVATION_RELEASE_DATA_STRUCTURE {
+            CRKEY: ULONGLONG,
+        }
+        struct NVME_RESERVATION_REPORT_STATUS_DATA_STRUCTURE {
+            Header: NVME_RESERVATION_REPORT_STATUS_HEADER,
+            RegisteredControllersData: [NVME_REGISTERED_CONTROLLER_DATA; 1],
+        }
+        struct NVME_RESERVATION_REPORT_STATUS_EXTENDED_DATA_STRUCTURE {
+            Header: NVME_RESERVATION_REPORT_STATUS_HEADER,
+            Reserved1: [UCHAR; 40],
+            RegisteredControllersExtendedData: [NVME_REGISTERED_CONTROLLER_EXTENDED_DATA; 1],
+        }
+        #[packed(1)]
+        struct NVME_RESERVATION_REPORT_STATUS_HEADER {
+            GEN: ULONG,
+            RTYPE: UCHAR,
+            REGCTL: USHORT,
+            Reserved: [UCHAR; 2],
+            PTPLS: UCHAR,
+            Reserved1: [UCHAR; 14],
+        }
+        #[repr(i32)]
+        enum NVME_RESERVATION_TYPES {
+            NVME_RESERVATION_TYPE_RESERVED = 0,
+            NVME_RESERVATION_TYPE_WRITE_EXCLUSIVE = 1,
+            NVME_RESERVATION_TYPE_EXCLUSIVE_ACCESS = 2,
+            NVME_RESERVATION_TYPE_WRITE_EXCLUSIVE_REGISTRANTS_ONLY = 3,
+            NVME_RESERVATION_TYPE_EXCLUSIVE_ACCESS_REGISTRANTS_ONLY = 4,
+            NVME_RESERVATION_TYPE_WRITE_EXCLUSIVE_ALL_REGISTRANTS = 5,
+            NVME_RESERVATION_TYPE_EXCLUSIVE_ACCESS_ALL_REGISTRANTS = 6,
+        }
+        #[repr(i32)]
+        enum NVME_SANITIZE_ACTION {
+            NVME_SANITIZE_ACTION_RESERVED = 0,
+            NVME_SANITIZE_ACTION_EXIT_FAILURE_MODE = 1,
+            NVME_SANITIZE_ACTION_START_BLOCK_ERASE_SANITIZE = 2,
+            NVME_SANITIZE_ACTION_START_OVERWRITE_SANITIZE = 3,
+            NVME_SANITIZE_ACTION_START_CRYPTO_ERASE_SANITIZE = 4,
+        }
+        #[repr(i32)]
+        enum NVME_SANITIZE_OPERATION_STATUS {
+            NVME_SANITIZE_OPERATION_NONE = 0,
+            NVME_SANITIZE_OPERATION_SUCCEEDED = 1,
+            NVME_SANITIZE_OPERATION_IN_PROGRESS = 2,
+            NVME_SANITIZE_OPERATION_FAILED = 3,
+            NVME_SANITIZE_OPERATION_SUCCEEDED_WITH_FORCED_DEALLOCATION = 4,
+        }
+        struct NVME_SANITIZE_STATUS {
+            _bitfield: u16 {
+                MostRecentSanitizeOperationStatus: USHORT: 3,
+                NumberCompletedPassesOfOverwrite: USHORT: 4,
+                GlobalDataErased: USHORT: 1,
+                Reserved: USHORT: 8,
+            },
+        }
+        struct NVME_SANITIZE_STATUS_LOG {
+            SPROG: USHORT,
+            SSTAT: NVME_SANITIZE_STATUS,
+            SCDW10: ULONG,
+            EstimatedTimeForOverwrite: ULONG,
+            EstimatedTimeForBlockErase: ULONG,
+            EstimatedTimeForCryptoErase: ULONG,
+            EstimatedTimeForOverwriteWithNoDeallocateMediaModification: ULONG,
+            EstimatedTimeForBlockEraseWithNoDeallocateMediaModification: ULONG,
+            EstimatedTimeForCryptoEraseWithNoDeallocateMediaModification: ULONG,
+            Reserved: [UCHAR; 480],
+        }
+        struct NVME_SCSI_NAME_STRING {
+            PCIVendorID: [CHAR; 4],
+            ModelNumber: [CHAR; 40],
+            NamespaceID: [CHAR; 4],
+            SerialNumber: [CHAR; 20],
+        }
+        #[repr(i32)]
+        enum NVME_SECURE_ERASE_SETTINGS {
+            NVME_SECURE_ERASE_NONE = 0,
+            NVME_SECURE_ERASE_USER_DATA = 1,
+            NVME_SECURE_ERASE_CRYPTOGRAPHIC = 2,
+        }
+        struct NVME_SET_ATTRIBUTES_ENTRY {
+            Identifier: USHORT,
+            ENDGID: USHORT,
+            Reserved1: ULONG,
+            Random4KBReadTypical: ULONG,
+            OptimalWriteSize: ULONG,
+            TotalCapacity: [UCHAR; 16],
+            UnallocatedCapacity: [UCHAR; 16],
+            Reserved2: [UCHAR; 80],
+        }
+        struct NVME_SGL_DESC {
+            Reserved0: [UCHAR; 15],
+            Identifier: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        SubType: UCHAR: 4,
+                        Type: UCHAR: 4,
+                    },
+                },
+                AsUchar: UCHAR,
+            },
+        }
+        #[repr(i32)]
+        enum NVME_SGL_DESC_SUBTYPE {
+            NvmeSglDescSubtypeAddress = 0,
+            NvmeSglDescSubtypeOffset = 1,
+            NvmeSglDescSubtypeTransportA = 10,
+            NvmeSglDescSubtypeTransportB = 11,
+            NvmeSglDescSubtypeTransportC = 12,
+            NvmeSglDescSubtypeTransportD = 13,
+            NvmeSglDescSubtypeTransportE = 14,
+            NvmeSglDescSubtypeTransportF = 15,
+        }
+        #[repr(i32)]
+        enum NVME_SGL_DESC_TYPE {
+            NvmeSglDescTypeDataBlock = 0,
+            NvmeSglDescTypeBitBucket = 1,
+            NvmeSglDescTypeSegment = 2,
+            NvmeSglDescTypeLastSegment = 3,
+            NvmeSglDescTypeKeyedDataBlock = 4,
+            NvmeSglDescTypeTransportDataBlock = 5,
+            NvmeSglDescTypeMax = 15,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_COMMAND_SPECIFIC_CODES {
+            NVME_STATUS_COMPLETION_QUEUE_INVALID = 0,
+            NVME_STATUS_INVALID_QUEUE_IDENTIFIER = 1,
+            NVME_STATUS_MAX_QUEUE_SIZE_EXCEEDED = 2,
+            NVME_STATUS_ABORT_COMMAND_LIMIT_EXCEEDED = 3,
+            NVME_STATUS_ASYNC_EVENT_REQUEST_LIMIT_EXCEEDED = 5,
+            NVME_STATUS_INVALID_FIRMWARE_SLOT = 6,
+            NVME_STATUS_INVALID_FIRMWARE_IMAGE = 7,
+            NVME_STATUS_INVALID_INTERRUPT_VECTOR = 8,
+            NVME_STATUS_INVALID_LOG_PAGE = 9,
+            NVME_STATUS_INVALID_FORMAT = 10,
+            NVME_STATUS_FIRMWARE_ACTIVATION_REQUIRES_CONVENTIONAL_RESET = 11,
+            NVME_STATUS_INVALID_QUEUE_DELETION = 12,
+            NVME_STATUS_FEATURE_ID_NOT_SAVEABLE = 13,
+            NVME_STATUS_FEATURE_NOT_CHANGEABLE = 14,
+            NVME_STATUS_FEATURE_NOT_NAMESPACE_SPECIFIC = 15,
+            NVME_STATUS_FIRMWARE_ACTIVATION_REQUIRES_NVM_SUBSYSTEM_RESET = 16,
+            NVME_STATUS_FIRMWARE_ACTIVATION_REQUIRES_RESET = 17,
+            NVME_STATUS_FIRMWARE_ACTIVATION_REQUIRES_MAX_TIME_VIOLATION = 18,
+            NVME_STATUS_FIRMWARE_ACTIVATION_PROHIBITED = 19,
+            NVME_STATUS_OVERLAPPING_RANGE = 20,
+            NVME_STATUS_NAMESPACE_INSUFFICIENT_CAPACITY = 21,
+            NVME_STATUS_NAMESPACE_IDENTIFIER_UNAVAILABLE = 22,
+            NVME_STATUS_NAMESPACE_ALREADY_ATTACHED = 24,
+            NVME_STATUS_NAMESPACE_IS_PRIVATE = 25,
+            NVME_STATUS_NAMESPACE_NOT_ATTACHED = 26,
+            NVME_STATUS_NAMESPACE_THIN_PROVISIONING_NOT_SUPPORTED = 27,
+            NVME_STATUS_CONTROLLER_LIST_INVALID = 28,
+            NVME_STATUS_DEVICE_SELF_TEST_IN_PROGRESS = 29,
+            NVME_STATUS_BOOT_PARTITION_WRITE_PROHIBITED = 30,
+            NVME_STATUS_INVALID_CONTROLLER_IDENTIFIER = 31,
+            NVME_STATUS_INVALID_SECONDARY_CONTROLLER_STATE = 32,
+            NVME_STATUS_INVALID_NUMBER_OF_CONTROLLER_RESOURCES = 33,
+            NVME_STATUS_INVALID_RESOURCE_IDENTIFIER = 34,
+            NVME_STATUS_SANITIZE_PROHIBITED_ON_PERSISTENT_MEMORY = 35,
+            NVME_STATUS_INVALID_ANA_GROUP_IDENTIFIER = 36,
+            NVME_STATUS_ANA_ATTACH_FAILED = 37,
+            NVME_STATUS_INSUFFICIENT_CAPACITY = 38,
+            NVME_STATUS_NAMESPACE_ATTACHMENT_LIMIT_EXCEEDED = 39,
+            NVME_STATUS_PROHIBITION_NOT_SUPPORTED = 40,
+            NVME_IO_COMMAND_SET_NOT_SUPPORTED = 41,
+            NVME_IO_COMMAND_SET_NOT_ENABLED = 42,
+            NVME_IO_COMMAND_SET_COMBINATION_REJECTED = 43,
+            NVME_IO_COMMAND_SET_INVALID = 44,
+            NVME_STATUS_INVALID_DISCOVERY_INFORMATION = 47,
+            NVME_STATUS_INSUFFICIENT_DISCOVERY_RESOURCES = 50,
+            NVME_STATUS_STREAM_RESOURCE_ALLOCATION_FAILED = 127,
+            NVME_STATUS_ZONE_INVALID_FORMAT = 127,
+            NVME_STATUS_NVM_CONFLICTING_ATTRIBUTES = 128,
+            NVME_STATUS_NVM_INVALID_PROTECTION_INFORMATION = 129,
+            NVME_STATUS_NVM_ATTEMPTED_WRITE_TO_READ_ONLY_RANGE = 130,
+            NVME_STATUS_NVM_COMMAND_SIZE_LIMIT_EXCEEDED = 131,
+            NVME_STATUS_ZONE_BOUNDARY_ERROR = 184,
+            NVME_STATUS_ZONE_FULL = 185,
+            NVME_STATUS_ZONE_READ_ONLY = 186,
+            NVME_STATUS_ZONE_OFFLINE = 187,
+            NVME_STATUS_ZONE_INVALID_WRITE = 188,
+            NVME_STATUS_ZONE_TOO_MANY_ACTIVE = 189,
+            NVME_STATUS_ZONE_TOO_MANY_OPEN = 190,
+            NVME_STATUS_ZONE_INVALID_STATE_TRANSITION = 191,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_FABRIC_COMMAND_CODES {
+            NVME_STATUS_INCOMPATIBLE_FORMAT = 128,
+            NVME_STATUS_CONTROLLER_BUSY = 129,
+            NVME_STATUS_CONNECT_INVALID_PARAMETERS = 130,
+            NVME_STATUS_CONNECT_RESTART_DISCOVERY = 131,
+            NVME_STATUS_CONNECT_INVALID_HOST = 132,
+            NVME_STATUS_INVALID_QUEUE_TYPE = 133,
+            NVME_STATUS_DISCOVER_RESTART = 144,
+            NVME_STATUS_AUTHENTICATION_REQUIRED = 145,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_GENERIC_COMMAND_CODES {
+            NVME_STATUS_SUCCESS_COMPLETION = 0,
+            NVME_STATUS_INVALID_COMMAND_OPCODE = 1,
+            NVME_STATUS_INVALID_FIELD_IN_COMMAND = 2,
+            NVME_STATUS_COMMAND_ID_CONFLICT = 3,
+            NVME_STATUS_DATA_TRANSFER_ERROR = 4,
+            NVME_STATUS_COMMAND_ABORTED_DUE_TO_POWER_LOSS_NOTIFICATION = 5,
+            NVME_STATUS_INTERNAL_DEVICE_ERROR = 6,
+            NVME_STATUS_COMMAND_ABORT_REQUESTED = 7,
+            NVME_STATUS_COMMAND_ABORTED_DUE_TO_SQ_DELETION = 8,
+            NVME_STATUS_COMMAND_ABORTED_DUE_TO_FAILED_FUSED_COMMAND = 9,
+            NVME_STATUS_COMMAND_ABORTED_DUE_TO_FAILED_MISSING_COMMAND = 10,
+            NVME_STATUS_INVALID_NAMESPACE_OR_FORMAT = 11,
+            NVME_STATUS_COMMAND_SEQUENCE_ERROR = 12,
+            NVME_STATUS_INVALID_SGL_LAST_SEGMENT_DESCR = 13,
+            NVME_STATUS_INVALID_NUMBER_OF_SGL_DESCR = 14,
+            NVME_STATUS_DATA_SGL_LENGTH_INVALID = 15,
+            NVME_STATUS_METADATA_SGL_LENGTH_INVALID = 16,
+            NVME_STATUS_SGL_DESCR_TYPE_INVALID = 17,
+            NVME_STATUS_INVALID_USE_OF_CONTROLLER_MEMORY_BUFFER = 18,
+            NVME_STATUS_PRP_OFFSET_INVALID = 19,
+            NVME_STATUS_ATOMIC_WRITE_UNIT_EXCEEDED = 20,
+            NVME_STATUS_OPERATION_DENIED = 21,
+            NVME_STATUS_SGL_OFFSET_INVALID = 22,
+            NVME_STATUS_RESERVED = 23,
+            NVME_STATUS_HOST_IDENTIFIER_INCONSISTENT_FORMAT = 24,
+            NVME_STATUS_KEEP_ALIVE_TIMEOUT_EXPIRED = 25,
+            NVME_STATUS_KEEP_ALIVE_TIMEOUT_INVALID = 26,
+            NVME_STATUS_COMMAND_ABORTED_DUE_TO_PREEMPT_ABORT = 27,
+            NVME_STATUS_SANITIZE_FAILED = 28,
+            NVME_STATUS_SANITIZE_IN_PROGRESS = 29,
+            NVME_STATUS_SGL_DATA_BLOCK_GRANULARITY_INVALID = 30,
+            NVME_STATUS_COMMAND_NOT_SUPPORTED_FOR_QUEUE_IN_CMB = 31,
+            NVME_STATUS_NAMESPACE_IS_WRITE_PROTECTED = 32,
+            NVME_STATUS_COMMAND_INTERRUPTED = 33,
+            NVME_STATUS_TRANSIENT_TRANSPORT_ERROR = 34,
+            NVME_STATUS_COMMAND_PROHIBITED_BY_LOCKDOWN = 35,
+            NVME_STATUS_ADMIN_COMMAND_MEDIA_NOT_READY = 36,
+            NVME_STATUS_DIRECTIVE_TYPE_INVALID = 112,
+            NVME_STATUS_DIRECTIVE_ID_INVALID = 113,
+            NVME_STATUS_NVM_LBA_OUT_OF_RANGE = 128,
+            NVME_STATUS_NVM_CAPACITY_EXCEEDED = 129,
+            NVME_STATUS_NVM_NAMESPACE_NOT_READY = 130,
+            NVME_STATUS_NVM_RESERVATION_CONFLICT = 131,
+            NVME_STATUS_FORMAT_IN_PROGRESS = 132,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_MEDIA_ERROR_CODES {
+            NVME_STATUS_NVM_WRITE_FAULT = 128,
+            NVME_STATUS_NVM_UNRECOVERED_READ_ERROR = 129,
+            NVME_STATUS_NVM_END_TO_END_GUARD_CHECK_ERROR = 130,
+            NVME_STATUS_NVM_END_TO_END_APPLICATION_TAG_CHECK_ERROR = 131,
+            NVME_STATUS_NVM_END_TO_END_REFERENCE_TAG_CHECK_ERROR = 132,
+            NVME_STATUS_NVM_COMPARE_FAILURE = 133,
+            NVME_STATUS_NVM_ACCESS_DENIED = 134,
+            NVME_STATUS_NVM_DEALLOCATED_OR_UNWRITTEN_LOGICAL_BLOCK = 135,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_PATH_ERROR_CODES {
+            NVME_STATUS_INTERNAL_PATH_ERROR = 0,
+            NVME_STATUS_ASYMMETRIC_ACCESS_PERSISTENT_LOSS = 1,
+            NVME_STATUS_ASYMMETRIC_ACCESS_INACCESSIBLE = 2,
+            NVME_STATUS_ASYMMETRIC_ACCESS_TRANSITION = 3,
+            NVME_STATUS_CONTROLLER_PATHING_ERROR = 96,
+            NVME_STATUS_HOST_PATHING_ERROR = 112,
+            NVME_STATUS_COMMAND_ABORTED_BY_HOST = 113,
+        }
+        #[repr(i32)]
+        enum NVME_STATUS_TYPES {
+            NVME_STATUS_TYPE_GENERIC_COMMAND = 0,
+            NVME_STATUS_TYPE_COMMAND_SPECIFIC = 1,
+            NVME_STATUS_TYPE_MEDIA_ERROR = 2,
+            NVME_STATUS_TYPE_PATH_RELATED = 3,
+            NVME_STATUS_TYPE_VENDOR_SPECIFIC = 7,
+        }
+        const NVME_STREAMS_GET_STATUS_MAX_IDS: i32 = 65535;
+        const NVME_STREAMS_ID_MAX: i32 = 65535;
+        const NVME_STREAMS_ID_MIN: i32 = 1;
+        union NVME_SUBMISSION_QUEUE_TAIL_DOORBELL {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    SQT: ULONG: 16,
+                    Reserved0: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_SUPPORTED_LOG_PAGES_LOG {
+            LogPageIdentifierSupported: [NVME_LID_SUPPORTED_AND_EFFECTS; 256],
+        }
+        struct NVME_TELEMETRY_CONTROLLER_INITIATED_LOG {
+            LogIdentifier: UCHAR,
+            Reserved0: [UCHAR; 4],
+            OrganizationID: [UCHAR; 3],
+            Area1LastBlock: USHORT,
+            Area2LastBlock: USHORT,
+            Area3LastBlock: USHORT,
+            Reserved1: [UCHAR; 2],
+            Area4LastBlock: ULONG,
+            Reserved2: [UCHAR; 362],
+            ControllerInitiatedDataAvailable: UCHAR,
+            ControllerInitiatedDataGenerationNumber: UCHAR,
+            ReasonIdentifier: [UCHAR; 128],
+        }
+        const NVME_TELEMETRY_DATA_BLOCK_SIZE: i32 = 512;
+        struct NVME_TELEMETRY_HOST_INITIATED_LOG {
+            LogIdentifier: UCHAR,
+            Reserved0: [UCHAR; 4],
+            OrganizationID: [UCHAR; 3],
+            Area1LastBlock: USHORT,
+            Area2LastBlock: USHORT,
+            Area3LastBlock: USHORT,
+            Reserved1: [UCHAR; 2],
+            Area4LastBlock: ULONG,
+            Reserved2: [UCHAR; 361],
+            HostInitiatedDataGenerationNumber: UCHAR,
+            ControllerInitiatedDataAvailable: UCHAR,
+            ControllerInitiatedDataGenerationNumber: UCHAR,
+            ReasonIdentifier: [UCHAR; 128],
+        }
+        #[repr(i32)]
+        enum NVME_TEMPERATURE_THRESHOLD_TYPES {
+            NVME_TEMPERATURE_OVER_THRESHOLD = 0,
+            NVME_TEMPERATURE_UNDER_THRESHOLD = 1,
+        }
+        const NVME_UUID_ASSOCIATION_NONE: i32 = 0;
+        const NVME_UUID_ASSOCIATION_PCI_SUBSYSTEM_VID: i32 = 2;
+        const NVME_UUID_ASSOCIATION_PCI_VID: i32 = 1;
+        const NVME_UUID_ASSOCIATION_RESERVED: i32 = 3;
+        struct NVME_UUID_LIST {
+            UUID: [NVME_UUID_LIST_ENTRY; 128],
+        }
+        struct NVME_UUID_LIST_ENTRY {
+            _bitfield: u8 {
+                IdentifierAssociation: UCHAR: 2,
+                Reserved: UCHAR: 6,
+            },
+            Reserved1: [UCHAR; 15],
+            UUID: [UCHAR; 16],
+        }
+        #[repr(i32)]
+        enum NVME_VENDOR_LOG_PAGES {
+            NVME_LOG_PAGE_OCP_DEVICE_SMART_INFORMATION = 192,
+            NVME_LOG_PAGE_OCP_DEVICE_ERROR_RECOVERY = 193,
+            NVME_LOG_PAGE_OCP_FIRMWARE_ACTIVATION_HISTORY = 194,
+            NVME_LOG_PAGE_OCP_LATENCY_MONITOR = 195,
+            NVME_LOG_PAGE_OCP_DEVICE_CAPABILITIES = 196,
+            NVME_LOG_PAGE_OCP_UNSUPPORTED_REQUIREMENTS = 197,
+            NVME_LOG_PAGE_OCP_TCG_CONFIGURATION = 200,
+            NVME_LOG_PAGE_OCP_TCG_HISTORY = 201,
+        }
+        const NVME_VENDOR_SPECIFIC_ADMIN_COMMAND_MAX_OPCODE: i32 = 255;
+        const NVME_VENDOR_SPECIFIC_ADMIN_COMMAND_MIN_OPCODE: i32 = 192;
+        const NVME_VENDOR_SPECIFIC_FEATURE_MAX_IDENTIFIER: i32 = 255;
+        const NVME_VENDOR_SPECIFIC_FEATURE_MIN_IDENTIFIER: i32 = 192;
+        const NVME_VENDOR_SPECIFIC_LOG_PAGE_MAX_IDENTIFIER: i32 = 255;
+        const NVME_VENDOR_SPECIFIC_LOG_PAGE_MIN_IDENTIFIER: i32 = 192;
+        const NVME_VENDOR_SPECIFIC_NVM_COMMAND_MAX_OPCODE: i32 = 255;
+        const NVME_VENDOR_SPECIFIC_NVM_COMMAND_MIN_OPCODE: i32 = 128;
+        union NVME_VERSION {
+            Anonymous: struct {
+                _bitfield: u32 {
+                    TER: ULONG: 8,
+                    MNR: ULONG: 8,
+                    MJR: ULONG: 16,
+                },
+            },
+            AsUlong: ULONG,
+        }
+        struct NVME_WCS_DEVICE_CAPABILITIES {
+            Anonymous: union {
+                Anonymous: struct {
+                    _bitfield: u32 {
+                        PanicAEN: ULONG: 1,
+                        PanicCFS: ULONG: 1,
+                        Reserved: ULONG: 30,
+                    },
+                },
+                AsULONG: ULONG,
+            },
+        }
+        #[packed(1)]
+        struct NVME_WCS_DEVICE_ERROR_RECOVERY_LOG {
+            PanicResetWaitTime: USHORT,
+            PanicResetAction: NVME_WCS_DEVICE_RESET_ACTION,
+            DriveRecoveryAction: UCHAR,
+            PanicId: ULONGLONG,
+            DeviceCapabilities: NVME_WCS_DEVICE_CAPABILITIES,
+            VendorSpecificRecoveryCode: UCHAR,
+            Reserved0: [UCHAR; 3],
+            VendorSpecificCommandCDW12: ULONG,
+            VendorSpecificCommandCDW13: ULONG,
+            Reserved1: [UCHAR; 466],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        type NVME_WCS_DEVICE_ERROR_RECOVERY_LOG_V1 = NVME_WCS_DEVICE_ERROR_RECOVERY_LOG;
+        const NVME_WCS_DEVICE_ERROR_RECOVERY_LOG_VERSION_1: i32 = 1;
+        #[repr(i32)]
+        enum NVME_WCS_DEVICE_RECOVERY_ACTION1 {
+            NVMeDeviceRecoveryNoAction = 0,
+            NVMeDeviceRecoveryFormatNVM = 1,
+            NVMeDeviceRecoveryVendorSpecificCommand = 2,
+            NVMeDeviceRecoveryVendorAnalysis = 3,
+            NVMeDeviceRecoveryDeviceReplacement = 4,
+            NVMeDeviceRecoverySanitize = 5,
+            NVMeDeviceRecovery1Max = 15,
+        }
+        #[repr(i32)]
+        enum NVME_WCS_DEVICE_RECOVERY_ACTION2 {
+            NVMeDeviceRecoveryControllerReset = 0,
+            NVMeDeviceRecoverySubsystemReset = 1,
+            NVMeDeviceRecoveryPcieFunctionReset = 2,
+            NVMeDeviceRecoveryPERST = 3,
+            NVMeDeviceRecoveryPowerCycle = 4,
+            NVMeDeviceRecoveryPcieHotReset = 5,
+            NVMeDeviceRecovery2Max = 15,
+        }
+        struct NVME_WCS_DEVICE_RESET_ACTION {
+            Anonymous: union {
+                Anonymous: struct {
+                    _bitfield: u8 {
+                        ControllerReset: UCHAR: 1,
+                        NVMeSubsystemReset: UCHAR: 1,
+                        PCIeFLR: UCHAR: 1,
+                        PERST: UCHAR: 1,
+                        PowerCycle: UCHAR: 1,
+                        PCIeConventionalHotReset: UCHAR: 1,
+                        Reserved: UCHAR: 2,
+                    },
+                },
+                AsUCHAR: UCHAR,
+            },
+        }
+        #[packed(1)]
+        struct NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG {
+            VersionSpecificData: [UCHAR; 494],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        #[packed(1)]
+        struct NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG_V2 {
+            MediaUnitsWritten: [UCHAR; 16],
+            MediaUnitsRead: [UCHAR; 16],
+            BadUserNANDBlockCount: #[packed(1)] struct {
+                RawCount: [UCHAR; 6],
+                Normalized: [UCHAR; 2],
+            },
+            BadSystemNANDBlockCount: #[packed(1)] struct {
+                RawCount: [UCHAR; 6],
+                Normalized: [UCHAR; 2],
+            },
+            XORRecoveryCount: ULONGLONG,
+            UnrecoverableReadErrorCount: ULONGLONG,
+            SoftECCErrorCount: ULONGLONG,
+            EndToEndCorrectionCounts: #[packed(1)] struct {
+                DetectedCounts: ULONG,
+                CorrectedCounts: ULONG,
+            },
+            PercentageSystemDataUsed: UCHAR,
+            RefreshCount: [UCHAR; 7],
+            UserDataEraseCounts: #[packed(1)] struct {
+                MaximumCount: ULONG,
+                MinimumCount: ULONG,
+            },
+            ThermalThrottling: #[packed(1)] struct {
+                EventCount: UCHAR,
+                Status: UCHAR,
+            },
+            Reserved0: [UCHAR; 6],
+            PCIeCorrectableErrorCount: ULONGLONG,
+            IncompleteShutdownCount: ULONG,
+            Reserved1: ULONG,
+            PercentageFreeBlocks: UCHAR,
+            Reserved2: [UCHAR; 7],
+            CapacitorHealth: USHORT,
+            Reserved3: [UCHAR; 6],
+            UnalignedIOCount: ULONGLONG,
+            SecurityVersionNumber: ULONGLONG,
+            NUSE: ULONGLONG,
+            PLPStartCount: [UCHAR; 16],
+            EnduranceEstimate: [UCHAR; 16],
+            Reserved4: [UCHAR; 302],
+            LogPageVersionNumber: USHORT,
+            LogPageGUID: GUID,
+        }
+        const NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG_VERSION_2: i32 = 2;
+        struct NVME_ZONE_DESCRIPTOR {
+            Anonymous: struct {
+                _bitfield: u8 {
+                    ZT: UCHAR: 4,
+                    Reserved1: UCHAR: 4,
+                },
+            },
+            Anonymous2: struct {
+                _bitfield: u8 {
+                    Reserved2: UCHAR: 4,
+                    ZS: UCHAR: 4,
+                },
+            },
+            ZA: struct {
+                _bitfield: u8 {
+                    ZFC: UCHAR: 1,
+                    FZR: UCHAR: 1,
+                    RZR: UCHAR: 1,
+                    Reserved: UCHAR: 4,
+                    ZDEV: UCHAR: 1,
+                },
+            },
+            Reserved3: [UCHAR; 5],
+            ZCAP: ULONGLONG,
+            ZSLBA: ULONGLONG,
+            WritePointer: ULONGLONG,
+            Reserved4: [UCHAR; 32],
+        }
+        struct NVME_ZONE_DESCRIPTOR_EXTENSION {
+            ZoneDescriptorExtensionInfo: [UCHAR; 64],
+        }
+        struct NVME_ZONE_EXTENDED_REPORT_ZONE_DESC {
+            ZoneDescriptor: NVME_ZONE_DESCRIPTOR,
+            ZoneDescriptorExtension: [NVME_ZONE_DESCRIPTOR_EXTENSION; 1],
+        }
+        #[repr(i32)]
+        enum NVME_ZONE_RECEIVE_ACTION {
+            NVME_ZONE_RECEIVE_REPORT_ZONES = 0,
+            NVME_ZONE_RECEIVE_EXTENDED_REPORT_ZONES = 1,
+        }
+        #[repr(i32)]
+        enum NVME_ZONE_RECEIVE_ACTION_SPECIFIC {
+            NVME_ZRA_ALL_ZONES = 0,
+            NVME_ZRA_EMPTY_STATE_ZONES = 1,
+            NVME_ZRA_IO_STATE_ZONES = 2,
+            NVME_ZRA_EO_STATE_ZONES = 3,
+            NVME_ZRA_CLOSED_STATE_ZONES = 4,
+            NVME_ZRA_FULL_STATE_ZONES = 5,
+            NVME_ZRA_RO_STATE_ZONES = 6,
+            NVME_ZRA_OFFLINE_STATE_ZONES = 7,
+        }
+        #[repr(i32)]
+        enum NVME_ZONE_SEND_ACTION {
+            NVME_ZONE_SEND_CLOSE = 1,
+            NVME_ZONE_SEND_FINISH = 2,
+            NVME_ZONE_SEND_OPEN = 3,
+            NVME_ZONE_SEND_RESET = 4,
+            NVME_ZONE_SEND_OFFLINE = 5,
+            NVME_ZONE_SEND_SET_ZONE_DESCRIPTOR = 16,
+        }
+        union NVM_RESERVATION_CAPABILITIES {
+            Anonymous: struct {
+                _bitfield: u8 {
+                    PersistThroughPowerLoss: UCHAR: 1,
+                    WriteExclusiveReservation: UCHAR: 1,
+                    ExclusiveAccessReservation: UCHAR: 1,
+                    WriteExclusiveRegistrantsOnlyReservation: UCHAR: 1,
+                    ExclusiveAccessRegistrantsOnlyReservation: UCHAR: 1,
+                    WriteExclusiveAllRegistrantsReservation: UCHAR: 1,
+                    ExclusiveAccessAllRegistrantsReservation: UCHAR: 1,
+                    Reserved: UCHAR: 1,
+                },
+            },
+            AsUchar: UCHAR,
+        }
+        struct NVM_SET_LIST {
+            IdentifierCount: UCHAR,
+            Reserved: [UCHAR; 127],
+            Entry: [NVME_SET_ATTRIBUTES_ENTRY; 1],
+        }
+        const NVM_SUBSYSTEM_SHUTDOWN_ABRUPT: i32 = 1096970356;
+        const NVM_SUBSYSTEM_SHUTDOWN_NORMAL: i32 = 1316121964;
+        type PACTIVE_LATENCY_CONFIGURATION = *mut ACTIVE_LATENCY_CONFIGURATION;
+        type PBUCKET_COUNTER = *mut BUCKET_COUNTER;
+        type PDEBUG_BIT_FIELD = *mut DEBUG_BIT_FIELD;
+        type PDSSD_POWER_STATE_DESCRIPTOR = *mut DSSD_POWER_STATE_DESCRIPTOR;
+        type PFIRMWARE_ACTIVATION_HISTORY_ENTRY = *mut FIRMWARE_ACTIVATION_HISTORY_ENTRY;
+        type PIO_COMMAND_SET_VECTOR = *mut IO_COMMAND_SET_VECTOR;
+        type PLATENCY_MONITOR_FEATURE_STATUS = *mut LATENCY_MONITOR_FEATURE_STATUS;
+        type PLATENCY_STAMP = *mut LATENCY_STAMP;
+        type PLATENCY_STAMP_UNITS = *mut LATENCY_STAMP_UNITS;
+        type PMEASURED_LATENCY = *mut MEASURED_LATENCY;
+        type PNVMEOF_AUTH_DHCHAP_CHALLENGE = *mut NVMEOF_AUTH_DHCHAP_CHALLENGE;
+        type PNVMEOF_AUTH_DHCHAP_DESCRIPTOR = *mut NVMEOF_AUTH_DHCHAP_DESCRIPTOR;
+        type PNVMEOF_AUTH_DHCHAP_REPLY = *mut NVMEOF_AUTH_DHCHAP_REPLY;
+        type PNVMEOF_AUTH_DHCHAP_SUCCESS1 = *mut NVMEOF_AUTH_DHCHAP_SUCCESS1;
+        type PNVMEOF_AUTH_DHCHAP_SUCCESS2 = *mut NVMEOF_AUTH_DHCHAP_SUCCESS2;
+        type PNVMEOF_AUTH_FAILURE = *mut NVMEOF_AUTH_FAILURE;
+        type PNVMEOF_AUTH_NEGOTIATE = *mut NVMEOF_AUTH_NEGOTIATE;
+        type PNVMEOF_AUTH_RECEIVE_COMMAND = *mut NVMEOF_AUTH_RECEIVE_COMMAND;
+        type PNVMEOF_AUTH_RECEIVE_RESPONSE = *mut NVMEOF_AUTH_RECEIVE_RESPONSE;
+        type PNVMEOF_AUTH_SEND_COMMAND = *mut NVMEOF_AUTH_SEND_COMMAND;
+        type PNVMEOF_AUTH_SEND_RESPONSE = *mut NVMEOF_AUTH_SEND_RESPONSE;
+        type PNVMEOF_CONNECT_COMMAND = *mut NVMEOF_CONNECT_COMMAND;
+        type PNVMEOF_CONNECT_DATA = *mut NVMEOF_CONNECT_DATA;
+        type PNVMEOF_CONNECT_RESPONSE = *mut NVMEOF_CONNECT_RESPONSE;
+        type PNVMEOF_DISCONNECT_RESPONSE = *mut NVMEOF_DISCONNECT_RESPONSE;
+        type PNVMEOF_FABRICS_COMMAND = *mut NVMEOF_FABRICS_COMMAND;
+        type PNVMEOF_FABRICS_RESPONSE = *mut NVMEOF_FABRICS_RESPONSE;
+        type PNVMEOF_PROPERTY_GET_COMMAND = *mut NVMEOF_PROPERTY_GET_COMMAND;
+        type PNVMEOF_PROPERTY_GET_RESPONSE = *mut NVMEOF_PROPERTY_GET_RESPONSE;
+        type PNVMEOF_PROPERTY_SET_COMMAND = *mut NVMEOF_PROPERTY_SET_COMMAND;
+        type PNVMEOF_PROPERTY_SET_RESPONSE = *mut NVMEOF_PROPERTY_SET_RESPONSE;
+        type PNVME_ACTIVE_NAMESPACE_ID_LIST = *mut NVME_ACTIVE_NAMESPACE_ID_LIST;
+        type PNVME_ADMIN_COMPLETION_QUEUE_BASE_ADDRESS = *mut NVME_ADMIN_COMPLETION_QUEUE_BASE_ADDRESS;
+        type PNVME_ADMIN_QUEUE_ATTRIBUTES = *mut NVME_ADMIN_QUEUE_ATTRIBUTES;
+        type PNVME_ADMIN_SUBMISSION_QUEUE_BASE_ADDRESS = *mut NVME_ADMIN_SUBMISSION_QUEUE_BASE_ADDRESS;
+        type PNVME_AUTO_POWER_STATE_TRANSITION_ENTRY = *mut NVME_AUTO_POWER_STATE_TRANSITION_ENTRY;
+        type PNVME_BOOT_PARTITION_INFORMATION = *mut NVME_BOOT_PARTITION_INFORMATION;
+        type PNVME_BOOT_PARTITION_LOG = *mut NVME_BOOT_PARTITION_LOG;
+        type PNVME_CDW0_FEATURE_DSSD_POWER_STATE = *mut NVME_CDW0_FEATURE_DSSD_POWER_STATE;
+        type PNVME_CDW0_FEATURE_ENABLE_IEEE1667_SILO = *mut NVME_CDW0_FEATURE_ENABLE_IEEE1667_SILO;
+        type PNVME_CDW0_FEATURE_ERROR_INJECTION = *mut NVME_CDW11_FEATURE_ERROR_INJECTION;
+        type PNVME_CDW0_FEATURE_READONLY_WRITETHROUGH_MODE = *mut NVME_CDW0_FEATURE_READONLY_WRITETHROUGH_MODE;
+        type PNVME_CDW0_RESERVATION_PERSISTENCE = *mut NVME_CDW0_RESERVATION_PERSISTENCE;
+        type PNVME_CDW10_ABORT = *mut NVME_CDW10_ABORT;
+        type PNVME_CDW10_CREATE_IO_QUEUE = *mut NVME_CDW10_CREATE_IO_QUEUE;
+        type PNVME_CDW10_DATASET_MANAGEMENT = *mut NVME_CDW10_DATASET_MANAGEMENT;
+        type PNVME_CDW10_DELETE_IO_QUEUE = *mut NVME_CDW10_DELETE_IO_QUEUE;
+        type PNVME_CDW10_DEVICE_SELF_TEST = *mut NVME_CDW10_DEVICE_SELF_TEST;
+        type PNVME_CDW10_DIRECTIVE_RECEIVE = *mut NVME_CDW10_DIRECTIVE_RECEIVE;
+        type PNVME_CDW10_DIRECTIVE_SEND = *mut NVME_CDW10_DIRECTIVE_SEND;
+        type PNVME_CDW10_DISCOVERY_INFO_MGMT = *mut NVME_CDW10_DISCOVERY_INFO_MGMT;
+        type PNVME_CDW10_FIRMWARE_ACTIVATE = *mut NVME_CDW10_FIRMWARE_ACTIVATE;
+        type PNVME_CDW10_FIRMWARE_DOWNLOAD = *mut NVME_CDW10_FIRMWARE_DOWNLOAD;
+        type PNVME_CDW10_FORMAT_NVM = *mut NVME_CDW10_FORMAT_NVM;
+        type PNVME_CDW10_GET_FEATURES = *mut NVME_CDW10_GET_FEATURES;
+        type PNVME_CDW10_GET_LOG_PAGE = *mut NVME_CDW10_GET_LOG_PAGE;
+        type PNVME_CDW10_GET_LOG_PAGE_V121 = *mut NVME_CDW10_GET_LOG_PAGE_V121;
+        type PNVME_CDW10_GET_LOG_PAGE_V13 = *mut NVME_CDW10_GET_LOG_PAGE_V13;
+        type PNVME_CDW10_GET_LOG_PAGE_V20 = *mut NVME_CDW10_GET_LOG_PAGE_V20;
+        type PNVME_CDW10_IDENTIFY = *mut NVME_CDW10_IDENTIFY;
+        type PNVME_CDW10_RESERVATION_ACQUIRE = *mut NVME_CDW10_RESERVATION_ACQUIRE;
+        type PNVME_CDW10_RESERVATION_REGISTER = *mut NVME_CDW10_RESERVATION_REGISTER;
+        type PNVME_CDW10_RESERVATION_RELEASE = *mut NVME_CDW10_RESERVATION_RELEASE;
+        type PNVME_CDW10_RESERVATION_REPORT = *mut NVME_CDW10_RESERVATION_REPORT;
+        type PNVME_CDW10_SANITIZE = *mut NVME_CDW10_SANITIZE;
+        type PNVME_CDW10_SECURITY_SEND_RECEIVE = *mut NVME_CDW10_SECURITY_SEND_RECEIVE;
+        type PNVME_CDW10_SET_FEATURES = *mut NVME_CDW10_SET_FEATURES;
+        type PNVME_CDW10_ZONE_APPEND = *mut NVME_CDW10_ZONE_APPEND;
+        type PNVME_CDW10_ZONE_MANAGEMENT_RECEIVE = *mut NVME_CDW10_ZONE_MANAGEMENT_RECEIVE;
+        type PNVME_CDW10_ZONE_MANAGEMENT_SEND = *mut NVME_CDW10_ZONE_MANAGEMENT_SEND;
+        type PNVME_CDW11_CREATE_IO_CQ = *mut NVME_CDW11_CREATE_IO_CQ;
+        type PNVME_CDW11_CREATE_IO_SQ = *mut NVME_CDW11_CREATE_IO_SQ;
+        type PNVME_CDW11_DATASET_MANAGEMENT = *mut NVME_CDW11_DATASET_MANAGEMENT;
+        type PNVME_CDW11_DIRECTIVE_RECEIVE = *mut NVME_CDW11_DIRECTIVE_RECEIVE;
+        type PNVME_CDW11_DIRECTIVE_SEND = *mut NVME_CDW11_DIRECTIVE_SEND;
+        type PNVME_CDW11_FEATURES = *mut NVME_CDW11_FEATURES;
+        type PNVME_CDW11_FEATURE_ARBITRATION = *mut NVME_CDW11_FEATURE_ARBITRATION;
+        type PNVME_CDW11_FEATURE_ASYNC_EVENT_CONFIG = *mut NVME_CDW11_FEATURE_ASYNC_EVENT_CONFIG;
+        type PNVME_CDW11_FEATURE_AUTO_POWER_STATE_TRANSITION = *mut NVME_CDW11_FEATURE_AUTO_POWER_STATE_TRANSITION;
+        type PNVME_CDW11_FEATURE_CLEAR_FW_UPDATE_HISTORY = *mut NVME_CDW11_FEATURE_CLEAR_FW_UPDATE_HISTORY;
+        type PNVME_CDW11_FEATURE_CLEAR_PCIE_CORRECTABLE_ERROR_COUNTERS = *mut NVME_CDW11_FEATURE_CLEAR_PCIE_CORRECTABLE_ERROR_COUNTERS;
+        type PNVME_CDW11_FEATURE_ENABLE_IEEE1667_SILO = *mut NVME_CDW11_FEATURE_ENABLE_IEEE1667_SILO;
+        type PNVME_CDW11_FEATURE_ERROR_INJECTION = *mut NVME_CDW11_FEATURE_ERROR_INJECTION;
+        type PNVME_CDW11_FEATURE_ERROR_RECOVERY = *mut NVME_CDW11_FEATURE_ERROR_RECOVERY;
+        type PNVME_CDW11_FEATURE_GET_HOST_METADATA = *mut NVME_CDW11_FEATURE_GET_HOST_METADATA;
+        type PNVME_CDW11_FEATURE_HOST_IDENTIFIER = *mut NVME_CDW11_FEATURE_HOST_IDENTIFIER;
+        type PNVME_CDW11_FEATURE_HOST_MEMORY_BUFFER = *mut NVME_CDW11_FEATURE_HOST_MEMORY_BUFFER;
+        type PNVME_CDW11_FEATURE_INTERRUPT_COALESCING = *mut NVME_CDW11_FEATURE_INTERRUPT_COALESCING;
+        type PNVME_CDW11_FEATURE_INTERRUPT_VECTOR_CONFIG = *mut NVME_CDW11_FEATURE_INTERRUPT_VECTOR_CONFIG;
+        type PNVME_CDW11_FEATURE_IO_COMMAND_SET_PROFILE = *mut NVME_CDW11_FEATURE_IO_COMMAND_SET_PROFILE;
+        type PNVME_CDW11_FEATURE_LBA_RANGE_TYPE = *mut NVME_CDW11_FEATURE_LBA_RANGE_TYPE;
+        type PNVME_CDW11_FEATURE_NON_OPERATIONAL_POWER_STATE = *mut NVME_CDW11_FEATURE_NON_OPERATIONAL_POWER_STATE;
+        type PNVME_CDW11_FEATURE_NUMBER_OF_QUEUES = *mut NVME_CDW11_FEATURE_NUMBER_OF_QUEUES;
+        type PNVME_CDW11_FEATURE_POWER_MANAGEMENT = *mut NVME_CDW11_FEATURE_POWER_MANAGEMENT;
+        type PNVME_CDW11_FEATURE_READONLY_WRITETHROUGH_MODE = *mut NVME_CDW11_FEATURE_READONLY_WRITETHROUGH_MODE;
+        type PNVME_CDW11_FEATURE_RESERVATION_NOTIFICATION_MASK = *mut NVME_CDW11_FEATURE_RESERVATION_NOTIFICATION_MASK;
+        type PNVME_CDW11_FEATURE_RESERVATION_PERSISTENCE = *mut NVME_CDW11_FEATURE_RESERVATION_PERSISTENCE;
+        type PNVME_CDW11_FEATURE_SET_HOST_METADATA = *mut NVME_CDW11_FEATURE_SET_HOST_METADATA;
+        type PNVME_CDW11_FEATURE_SUPPORTED_CAPABILITY = *mut NVME_CDW11_FEATURE_SUPPORTED_CAPABILITY;
+        type PNVME_CDW11_FEATURE_TEMPERATURE_THRESHOLD = *mut NVME_CDW11_FEATURE_TEMPERATURE_THRESHOLD;
+        type PNVME_CDW11_FEATURE_VOLATILE_WRITE_CACHE = *mut NVME_CDW11_FEATURE_VOLATILE_WRITE_CACHE;
+        type PNVME_CDW11_FEATURE_WRITE_ATOMICITY_NORMAL = *mut NVME_CDW11_FEATURE_WRITE_ATOMICITY_NORMAL;
+        type PNVME_CDW11_FIRMWARE_DOWNLOAD = *mut NVME_CDW11_FIRMWARE_DOWNLOAD;
+        type PNVME_CDW11_GET_LOG_PAGE = *mut NVME_CDW11_GET_LOG_PAGE;
+        type PNVME_CDW11_IDENTIFY = *mut NVME_CDW11_IDENTIFY;
+        type PNVME_CDW11_RESERVATION_REPORT = *mut NVME_CDW11_RESERVATION_REPORT;
+        type PNVME_CDW11_SECURITY_RECEIVE = *mut NVME_CDW11_SECURITY_RECEIVE;
+        type PNVME_CDW11_SECURITY_SEND = *mut NVME_CDW11_SECURITY_SEND;
+        type PNVME_CDW12_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES = *mut NVME_CDW12_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES;
+        type PNVME_CDW12_DIRECTIVE_SEND_IDENTIFY_ENABLE_DIRECTIVE = *mut NVME_CDW12_DIRECTIVE_SEND_IDENTIFY_ENABLE_DIRECTIVE;
+        type PNVME_CDW12_FEATURES = *mut NVME_CDW12_FEATURES;
+        type PNVME_CDW12_FEATURE_HOST_MEMORY_BUFFER = *mut NVME_CDW12_FEATURE_HOST_MEMORY_BUFFER;
+        type PNVME_CDW12_GET_LOG_PAGE = *mut NVME_CDW12_GET_LOG_PAGE;
+        type PNVME_CDW12_READ_WRITE = *mut NVME_CDW12_READ_WRITE;
+        type PNVME_CDW12_VERIFYCOMMAND = *mut NVME_CDW12_VERIFYCOMMAND;
+        type PNVME_CDW12_ZONE_APPEND = *mut NVME_CDW12_ZONE_APPEND;
+        type PNVME_CDW13_FEATURES = *mut NVME_CDW13_FEATURES;
+        type PNVME_CDW13_FEATURE_HOST_MEMORY_BUFFER = *mut NVME_CDW13_FEATURE_HOST_MEMORY_BUFFER;
+        type PNVME_CDW13_GET_LOG_PAGE = *mut NVME_CDW13_GET_LOG_PAGE;
+        type PNVME_CDW13_READ_WRITE = *mut NVME_CDW13_READ_WRITE;
+        type PNVME_CDW13_ZONE_MANAGEMENT_RECEIVE = *mut NVME_CDW13_ZONE_MANAGEMENT_RECEIVE;
+        type PNVME_CDW13_ZONE_MANAGEMENT_SEND = *mut NVME_CDW13_ZONE_MANAGEMENT_SEND;
+        type PNVME_CDW14_FEATURES = *mut NVME_CDW14_FEATURES;
+        type PNVME_CDW14_FEATURE_HOST_MEMORY_BUFFER = *mut NVME_CDW14_FEATURE_HOST_MEMORY_BUFFER;
+        type PNVME_CDW14_GET_LOG_PAGE = *mut NVME_CDW14_GET_LOG_PAGE;
+        type PNVME_CDW14_GET_LOG_PAGE_V20 = *mut NVME_CDW14_GET_LOG_PAGE_V20;
+        type PNVME_CDW14_IDENTIFY = *mut NVME_CDW14_IDENTIFY;
+        type PNVME_CDW15_FEATURES = *mut NVME_CDW15_FEATURES;
+        type PNVME_CDW15_FEATURE_HOST_MEMORY_BUFFER = *mut NVME_CDW15_FEATURE_HOST_MEMORY_BUFFER;
+        type PNVME_CDW15_READ_WRITE = *mut NVME_CDW15_READ_WRITE;
+        type PNVME_CDW15_VERIFY_COMMAND = *mut NVME_CDW15_VERIFY_COMMAND;
+        type PNVME_CDW15_ZONE_APPEND = *mut NVME_CDW15_ZONE_APPEND;
+        type PNVME_CHANGED_NAMESPACE_LIST_LOG = *mut NVME_CHANGED_NAMESPACE_LIST_LOG;
+        type PNVME_CHANGED_ZONE_LIST_LOG = *mut NVME_CHANGED_ZONE_LIST_LOG;
+        type PNVME_COMMAND = *mut NVME_COMMAND;
+        type PNVME_COMMAND_DWORD0 = *mut NVME_COMMAND_DWORD0;
+        type PNVME_COMMAND_EFFECTS_DATA = *mut NVME_COMMAND_EFFECTS_DATA;
+        type PNVME_COMMAND_EFFECTS_LOG = *mut NVME_COMMAND_EFFECTS_LOG;
+        type PNVME_COMMAND_STATUS = *mut NVME_COMMAND_STATUS;
+        type PNVME_COMPLETION_DW0_ASYNC_EVENT_REQUEST = *mut NVME_COMPLETION_DW0_ASYNC_EVENT_REQUEST;
+        type PNVME_COMPLETION_DW0_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES = *mut NVME_COMPLETION_DW0_DIRECTIVE_RECEIVE_STREAMS_ALLOCATE_RESOURCES;
+        type PNVME_COMPLETION_ENTRY = *mut NVME_COMPLETION_ENTRY;
+        type PNVME_COMPLETION_QUEUE_HEAD_DOORBELL = *mut NVME_COMPLETION_QUEUE_HEAD_DOORBELL;
+        type PNVME_CONTEXT_ATTRIBUTES = *mut NVME_CONTEXT_ATTRIBUTES;
+        type PNVME_CONTROLLER_CAPABILITIES = *mut NVME_CONTROLLER_CAPABILITIES;
+        type PNVME_CONTROLLER_CONFIGURATION = *mut NVME_CONTROLLER_CONFIGURATION;
+        type PNVME_CONTROLLER_LIST = *mut NVME_CONTROLLER_LIST;
+        type PNVME_CONTROLLER_MEMORY_BUFFER_LOCATION = *mut NVME_CONTROLLER_MEMORY_BUFFER_LOCATION;
+        type PNVME_CONTROLLER_MEMORY_BUFFER_SIZE = *mut NVME_CONTROLLER_MEMORY_BUFFER_SIZE;
+        type PNVME_CONTROLLER_READY_TIMEOUTS = *mut NVME_CONTROLLER_READY_TIMEOUTS;
+        type PNVME_CONTROLLER_REGISTERS = *mut NVME_CONTROLLER_REGISTERS;
+        type PNVME_CONTROLLER_STATUS = *mut NVME_CONTROLLER_STATUS;
+        type PNVME_DEVICE_SELF_TEST_LOG = *mut NVME_DEVICE_SELF_TEST_LOG;
+        type PNVME_DEVICE_SELF_TEST_RESULT_DATA = *mut NVME_DEVICE_SELF_TEST_RESULT_DATA;
+        type PNVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS = *mut NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS;
+        type PNVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS_DESCRIPTOR = *mut NVME_DIRECTIVE_IDENTIFY_RETURN_PARAMETERS_DESCRIPTOR;
+        type PNVME_DIRECTIVE_STREAMS_GET_STATUS_DATA = *mut NVME_DIRECTIVE_STREAMS_GET_STATUS_DATA;
+        type PNVME_DIRECTIVE_STREAMS_RETURN_PARAMETERS = *mut NVME_DIRECTIVE_STREAMS_RETURN_PARAMETERS;
+        type PNVME_DISCOVERY_ENTRY = *mut NVME_DISCOVERY_ENTRY;
+        type PNVME_DISCOVERY_HEADER = *mut NVME_DISCOVERY_HEADER;
+        type PNVME_DISCOVERY_INFO_MGMT_HEADER = *mut NVME_DISCOVERY_INFO_MGMT_HEADER;
+        type PNVME_ENDURANCE_GROUP_LOG = *mut NVME_ENDURANCE_GROUP_LOG;
+        type PNVME_ERROR_INFO_LOG = *mut NVME_ERROR_INFO_LOG;
+        type PNVME_ERROR_INJECTION_ENTRY = *mut NVME_ERROR_INJECTION_ENTRY;
+        type PNVME_EXTENDED_ATTR = *mut NVME_EXTENDED_ATTR;
+        type PNVME_EXTENDED_DISCOVERY_ENTRY = *mut NVME_EXTENDED_DISCOVERY_ENTRY;
+        type PNVME_EXTENDED_REPORT_ZONE_INFO = *mut NVME_EXTENDED_REPORT_ZONE_INFO;
+        type PNVME_FEATURE_HOST_IDENTIFIER_DATA = *mut NVME_FEATURE_HOST_IDENTIFIER_DATA;
+        type PNVME_FEATURE_HOST_METADATA_DATA = *mut NVME_FEATURE_HOST_METADATA_DATA;
+        type PNVME_FEATURE_IDENTIFIERS_EFFECTS_LOG = *mut NVME_FEATURE_IDENTIFIERS_EFFECTS_LOG;
+        type PNVME_FID_SUPPORTED_AND_EFFECTS = *mut NVME_FID_SUPPORTED_AND_EFFECTS;
+        type PNVME_FIRMWARE_SLOT_INFO_LOG = *mut NVME_FIRMWARE_SLOT_INFO_LOG;
+        type PNVME_GET_FEATURE_TIMESTAMP = *mut NVME_GET_FEATURE_TIMESTAMP;
+        type PNVME_HEALTH_INFO_LOG = *mut NVME_HEALTH_INFO_LOG;
+        type PNVME_HOST_BEHAVIOR_SUPPORT_DATA = *mut NVME_HOST_BEHAVIOR_SUPPORT_DATA;
+        type PNVME_HOST_MEMORY_BUFFER_DESCRIPTOR_ENTRY = *mut NVME_HOST_MEMORY_BUFFER_DESCRIPTOR_ENTRY;
+        type PNVME_HOST_METADATA_ELEMENT_DESCRIPTOR = *mut NVME_HOST_METADATA_ELEMENT_DESCRIPTOR;
+        type PNVME_IDENTIFY_CONTROLLER_DATA = *mut NVME_IDENTIFY_CONTROLLER_DATA;
+        type PNVME_IDENTIFY_IO_COMMAND_SET = *mut NVME_IDENTIFY_IO_COMMAND_SET;
+        type PNVME_IDENTIFY_NAMESPACE_DATA = *mut NVME_IDENTIFY_NAMESPACE_DATA;
+        type PNVME_IDENTIFY_NAMESPACE_DESCRIPTOR = *mut NVME_IDENTIFY_NAMESPACE_DESCRIPTOR;
+        type PNVME_IDENTIFY_NVM_SPECIFIC_CONTROLLER_IO_COMMAND_SET = *mut NVME_IDENTIFY_NVM_SPECIFIC_CONTROLLER_IO_COMMAND_SET;
+        type PNVME_IDENTIFY_SPECIFIC_NAMESPACE_IO_COMMAND_SET = *mut NVME_IDENTIFY_SPECIFIC_NAMESPACE_IO_COMMAND_SET;
+        type PNVME_IDENTIFY_ZNS_SPECIFIC_CONTROLLER_IO_COMMAND_SET = *mut NVME_IDENTIFY_ZNS_SPECIFIC_CONTROLLER_IO_COMMAND_SET;
+        type PNVME_LATENCY_MONITORING_ENTRY = *mut NVME_LATENCY_MONITORING_ENTRY;
+        type PNVME_LBA_FORMAT = *mut NVME_LBA_FORMAT;
+        type PNVME_LBA_RANGE = *mut NVME_LBA_RANGE;
+        type PNVME_LBA_RANGET_TYPE_ENTRY = *mut NVME_LBA_RANGET_TYPE_ENTRY;
+        type PNVME_LBA_ZONE_FORMAT = *mut NVME_LBA_ZONE_FORMAT;
+        type PNVME_LID_SPECIFIC_PERSISTENT_EVENT_LOG = *mut NVME_LID_SPECIFIC_PERSISTENT_EVENT_LOG;
+        type PNVME_LID_SUPPORTED_AND_EFFECTS = *mut NVME_LID_SUPPORTED_AND_EFFECTS;
+        type PNVME_NO_DEALLOCATE_MODIFIES_MEDIA_AFTER_SANITIZE = *mut NVME_NO_DEALLOCATE_MODIFIES_MEDIA_AFTER_SANITIZE;
+        type PNVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS = *mut NVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS;
+        type PNVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS_LOG = *mut NVME_NVME_MI_COMMANDS_SUPPORTED_AND_EFFECTS_LOG;
+        type PNVME_NVM_SUBSYSTEM_RESET = *mut NVME_NVM_SUBSYSTEM_RESET;
+        type PNVME_NVM_SUBSYSTEM_SHUTDOWN = *mut NVME_NVM_SUBSYSTEM_SHUTDOWN;
+        type PNVME_OCP_DEVICE_CAPABILITIES_LOG = *mut NVME_OCP_DEVICE_CAPABILITIES_LOG;
+        type PNVME_OCP_DEVICE_ERROR_RECOVERY_LOG_V2 = *mut NVME_OCP_DEVICE_ERROR_RECOVERY_LOG_V2;
+        type PNVME_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY_LOG = *mut NVME_OCP_DEVICE_FIRMWARE_ACTIVATION_HISTORY_LOG;
+        type PNVME_OCP_DEVICE_LATENCY_MONITOR_LOG = *mut NVME_OCP_DEVICE_LATENCY_MONITOR_LOG;
+        type PNVME_OCP_DEVICE_SMART_INFORMATION_LOG_V3 = *mut NVME_OCP_DEVICE_SMART_INFORMATION_LOG_V3;
+        type PNVME_OCP_DEVICE_TCG_CONFIGURATION_LOG = *mut NVME_OCP_DEVICE_TCG_CONFIGURATION_LOG;
+        type PNVME_OCP_DEVICE_TCG_HISTORY_LOG = *mut NVME_OCP_DEVICE_TCG_HISTORY_LOG;
+        type PNVME_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS_LOG = *mut NVME_OCP_DEVICE_UNSUPPORTED_REQUIREMENTS_LOG;
+        type PNVME_PERSISTENT_EVENT_LOG_EVENT_HEADER = *mut NVME_PERSISTENT_EVENT_LOG_EVENT_HEADER;
+        type PNVME_PERSISTENT_EVENT_LOG_HEADER = *mut NVME_PERSISTENT_EVENT_LOG_HEADER;
+        type PNVME_POWER_STATE_DESC = *mut NVME_POWER_STATE_DESC;
+        type PNVME_PRP_ENTRY = *mut NVME_PRP_ENTRY;
+        type PNVME_REGISTERED_CONTROLLER_DATA = *mut NVME_REGISTERED_CONTROLLER_DATA;
+        type PNVME_REGISTERED_CONTROLLER_EXTENDED_DATA = *mut NVME_REGISTERED_CONTROLLER_EXTENDED_DATA;
+        type PNVME_REPORT_ZONE_INFO = *mut NVME_REPORT_ZONE_INFO;
+        type PNVME_RESERVATION_ACQUIRE_DATA_STRUCTURE = *mut NVME_RESERVATION_ACQUIRE_DATA_STRUCTURE;
+        type PNVME_RESERVATION_CAPABILITIES = *mut NVM_RESERVATION_CAPABILITIES;
+        type PNVME_RESERVATION_NOTIFICATION_LOG = *mut NVME_RESERVATION_NOTIFICATION_LOG;
+        type PNVME_RESERVATION_REGISTER_DATA_STRUCTURE = *mut NVME_RESERVATION_REGISTER_DATA_STRUCTURE;
+        type PNVME_RESERVATION_RELEASE_DATA_STRUCTURE = *mut NVME_RESERVATION_RELEASE_DATA_STRUCTURE;
+        type PNVME_RESERVATION_REPORT_STATUS_DATA_STRUCTURE = *mut NVME_RESERVATION_REPORT_STATUS_DATA_STRUCTURE;
+        type PNVME_RESERVATION_REPORT_STATUS_EXTENDED_DATA_STRUCTURE = *mut NVME_RESERVATION_REPORT_STATUS_EXTENDED_DATA_STRUCTURE;
+        type PNVME_RESERVATION_REPORT_STATUS_HEADER = *mut NVME_RESERVATION_REPORT_STATUS_HEADER;
+        type PNVME_SANITIZE_ACTION = *mut NVME_SANITIZE_ACTION;
+        type PNVME_SANITIZE_OPERATION_STATUS = *mut NVME_SANITIZE_OPERATION_STATUS;
+        type PNVME_SANITIZE_STATUS = *mut NVME_SANITIZE_STATUS;
+        type PNVME_SANITIZE_STATUS_LOG = *mut NVME_SANITIZE_STATUS_LOG;
+        type PNVME_SCSI_NAME_STRING = *mut NVME_SCSI_NAME_STRING;
+        type PNVME_SET_ATTRIBUTES_ENTRY = *mut NVME_SET_ATTRIBUTES_ENTRY;
+        type PNVME_SGL_DESC = *mut NVME_SGL_DESC;
+        type PNVME_SUBMISSION_QUEUE_TAIL_DOORBELL = *mut NVME_SUBMISSION_QUEUE_TAIL_DOORBELL;
+        type PNVME_SUPPORTED_LOG_PAGES_LOG = *mut NVME_SUPPORTED_LOG_PAGES_LOG;
+        type PNVME_TELEMETRY_CONTROLLER_INITIATED_LOG = *mut NVME_TELEMETRY_CONTROLLER_INITIATED_LOG;
+        type PNVME_TELEMETRY_HOST_INITIATED_LOG = *mut NVME_TELEMETRY_HOST_INITIATED_LOG;
+        type PNVME_UUID_LIST = *mut NVME_UUID_LIST;
+        type PNVME_UUID_LIST_ENTRY = *mut NVME_UUID_LIST_ENTRY;
+        type PNVME_VERSION = *mut NVME_VERSION;
+        type PNVME_WCS_DEVICE_CAPABILITIES = *mut NVME_WCS_DEVICE_CAPABILITIES;
+        type PNVME_WCS_DEVICE_ERROR_RECOVERY_LOG = *mut NVME_WCS_DEVICE_ERROR_RECOVERY_LOG;
+        type PNVME_WCS_DEVICE_ERROR_RECOVERY_LOG_V1 = *mut NVME_WCS_DEVICE_ERROR_RECOVERY_LOG;
+        type PNVME_WCS_DEVICE_RECOVERY_ACTION1 = *mut NVME_WCS_DEVICE_RECOVERY_ACTION1;
+        type PNVME_WCS_DEVICE_RECOVERY_ACTION2 = *mut NVME_WCS_DEVICE_RECOVERY_ACTION2;
+        type PNVME_WCS_DEVICE_RESET_ACTION = *mut NVME_WCS_DEVICE_RESET_ACTION;
+        type PNVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG = *mut NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG;
+        type PNVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG_V2 = *mut NVME_WCS_DEVICE_SMART_ATTRIBUTES_LOG_V2;
+        type PNVME_ZONE_DESCRIPTOR = *mut NVME_ZONE_DESCRIPTOR;
+        type PNVME_ZONE_DESCRIPTOR_EXTENSION = *mut NVME_ZONE_DESCRIPTOR_EXTENSION;
+        type PNVME_ZONE_EXTENDED_REPORT_ZONE_DESC = *mut NVME_ZONE_EXTENDED_REPORT_ZONE_DESC;
+        type PNVM_SET_LIST = *mut NVM_SET_LIST;
+        type PTCG_ACTIVATE_METHOD_SPECIFIC = *mut TCG_ACTIVATE_METHOD_SPECIFIC;
+        type PTCG_ASSIGN_METHOD_SPECIFIC = *mut TCG_ASSIGN_METHOD_SPECIFIC;
+        type PTCG_AUTH_METHOD_SPECIFIC = *mut TCG_AUTH_METHOD_SPECIFIC;
+        type PTCG_BLOCKSID_METHOD_SPECIFIC = *mut TCG_BLOCKSID_METHOD_SPECIFIC;
+        type PTCG_HISTORY_ENTRY = *mut TCG_HISTORY_ENTRY;
+        type PTCG_REACTIVATE_METHOD_SPECIFIC = *mut TCG_REACTIVATE_METHOD_SPECIFIC;
+        type PUNSUPPORTED_REQUIREMENT = *mut UNSUPPORTED_REQUIREMENT;
+        #[packed(1)]
+        struct TCG_ACTIVATE_METHOD_SPECIFIC {
+            RangeStartLengthPolicy: UCHAR,
+        }
+        #[packed(1)]
+        struct TCG_ASSIGN_METHOD_SPECIFIC {
+            NamespaceId: ULONG,
+        }
+        #[packed(1)]
+        struct TCG_AUTH_METHOD_SPECIFIC {
+            AuthorityId: ULONGLONG,
+            TriesCount: UCHAR,
+        }
+        #[packed(1)]
+        struct TCG_BLOCKSID_METHOD_SPECIFIC {
+            ClearEvents: UCHAR,
+        }
+        #[packed(1)]
+        struct TCG_HISTORY_ENTRY {
+            VersionNumber: UCHAR,
+            EntryLength: UCHAR,
+            PowerCycleCount: USHORT,
+            TcgCommandCount: ULONG,
+            TcgCommandCompletionTS: ULONGLONG,
+            InvokingId: ULONGLONG,
+            MethodId: ULONGLONG,
+            ComId: USHORT,
+            ProtocolId: UCHAR,
+            TcgStatus: UCHAR,
+            ProcessTime: USHORT,
+            CommandSpecific: [UCHAR; 10],
+        }
+        const TCG_HISTORY_ENTRY_VERSION_1: i32 = 1;
+        #[packed(1)]
+        struct TCG_REACTIVATE_METHOD_SPECIFIC {
+            RangeStartLengthPolicy: UCHAR,
+        }
+        #[packed(1)]
+        struct UNSUPPORTED_REQUIREMENT {
+            ReqId: [UCHAR; 16],
+        }
+        const ZDES_SIZE_MULTIPLIER_IN_BYTES: i32 = 64;
+        #[repr(i32)]
+        enum ZONE_STATE {
+            NVME_STATE_ZSE = 1,
+            NVME_STATE_ZSIO = 2,
+            NVME_STATE_ZSEO = 3,
+            NVME_STATE_ZSC = 4,
+            NVME_STATE_ZSRO = 13,
+            NVME_STATE_ZSF = 14,
+            NVME_STATE_ZSO = 15,
+        }
+    }
+}

@@ -1,0 +1,12 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Ioapiset",
+  "win32/Fileapi",
+  "win32/Namedpipeapi",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

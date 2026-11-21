@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Minidumpapiset"
+
+// Values
+pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int32 = 8
+
+pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackRoutine : Int32 = 0
+
+pub const OFF_MINIDUMP_DIRECTORY_Location : Int32 = 4
+
+pub const OFF_MINIDUMP_DIRECTORY_StreamType : Int32 = 0
+
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ClientPointers : Int32 = 12
+
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ExceptionPointers : Int32 = 4
+
+pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ThreadId : Int32 = 0
+
+pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int32 = 4
+
+pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamCount : Int32 = 0
+
+pub const SIZEOF_MINIDUMP_CALLBACK_INFORMATION : Int32 = 16
+
+pub const SIZEOF_MINIDUMP_DIRECTORY : Int32 = 12
+
+pub const SIZEOF_MINIDUMP_EXCEPTION_INFORMATION : Int32 = 16
+
+pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Minidumpapiset"
+
+pub fn read_dump_stream(UInt64, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn write_dump(UInt64, UInt32, UInt64, Int32, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

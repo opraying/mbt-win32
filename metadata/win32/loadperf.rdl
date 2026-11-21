@@ -1,0 +1,6 @@
+// Win32 Load Performance Counters API (loadperf.h); no windows-rs RDL — stub for config path only; methods come from winmd.
+#[win32]
+mod Windows {
+    mod Win32 {
+    }
+}

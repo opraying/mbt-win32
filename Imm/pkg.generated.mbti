@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Imm"
+
+// Values
+pub const WIN32_PACKAGE : String = "Imm"
+
+pub fn associate_context(UInt64, UInt64) -> UInt64
+
+pub fn associate_context_ex(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn create_context() -> UInt64
+
+pub fn destroy_context(UInt64) -> Result[Unit, UInt32]
+
+pub fn disable_ime(UInt32) -> Result[Unit, UInt32]
+
+pub fn disable_legacy_ime() -> Result[Unit, UInt32]
+
+pub fn disable_text_frame_service(UInt32) -> Result[Unit, UInt32]
+
+pub fn get_composition_string_w(UInt64, UInt32, UInt64, UInt32) -> Int32
+
+pub fn get_context(UInt64) -> UInt64
+
+pub fn get_conversion_status(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_default_ime_wnd(UInt64) -> UInt64
+
+pub fn get_description_w(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn get_ime_file_name_w(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn get_open_status(UInt64) -> Bool
+
+pub fn get_property(UInt64, UInt32) -> UInt32
+
+pub fn get_virtual_key(UInt64) -> UInt32
+
+pub fn is_ime(UInt64) -> Bool
+
+pub fn notify_ime(UInt64, UInt32, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn release_context(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_conversion_status(UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_open_status(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn simulate_hot_key(UInt64, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

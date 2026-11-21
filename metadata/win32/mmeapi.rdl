@@ -1,0 +1,1183 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        type AUXCAPS = AUXCAPSA;
+        type AUXCAPS2 = AUXCAPS2A;
+        #[packed(1)]
+        struct AUXCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            wTechnology: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct AUXCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            wTechnology: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct AUXCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            wTechnology: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+        }
+        #[packed(1)]
+        struct AUXCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            wTechnology: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+        }
+        const AUXCAPS_AUXIN: i32 = 2;
+        const AUXCAPS_CDAUDIO: i32 = 1;
+        const AUXCAPS_LRVOLUME: i32 = 2;
+        const AUXCAPS_VOLUME: i32 = 1;
+        const AUX_MAPPER: UINT = 4294967295;
+        type HMIDI = *mut HMIDI__;
+        type HMIDIIN = *mut HMIDIIN__;
+        #[packed(1)]
+        struct HMIDIIN__ {
+            unused: i32,
+        }
+        type HMIDIOUT = *mut HMIDIOUT__;
+        #[packed(1)]
+        struct HMIDIOUT__ {
+            unused: i32,
+        }
+        type HMIDISTRM = *mut HMIDISTRM__;
+        #[packed(1)]
+        struct HMIDISTRM__ {
+            unused: i32,
+        }
+        #[packed(1)]
+        struct HMIDI__ {
+            unused: i32,
+        }
+        type HMIXER = *mut HMIXER__;
+        type HMIXEROBJ = *mut HMIXEROBJ__;
+        #[packed(1)]
+        struct HMIXEROBJ__ {
+            unused: i32,
+        }
+        #[packed(1)]
+        struct HMIXER__ {
+            unused: i32,
+        }
+        type HWAVE = *mut HWAVE__;
+        type HWAVEIN = *mut HWAVEIN__;
+        #[packed(1)]
+        struct HWAVEIN__ {
+            unused: i32,
+        }
+        type HWAVEOUT = *mut HWAVEOUT__;
+        #[packed(1)]
+        struct HWAVEOUT__ {
+            unused: i32,
+        }
+        #[packed(1)]
+        struct HWAVE__ {
+            unused: i32,
+        }
+        type KEYARRAY = [u16; 128];
+        type LPAUXCAPS = *mut AUXCAPSA;
+        type LPAUXCAPS2 = *mut AUXCAPS2A;
+        type LPAUXCAPS2A = *mut AUXCAPS2A;
+        type LPAUXCAPS2W = *mut AUXCAPS2W;
+        type LPAUXCAPSA = *mut AUXCAPSA;
+        type LPAUXCAPSW = *mut AUXCAPSW;
+        type LPCWAVEFORMATEX = *const WAVEFORMATEX;
+        type LPHMIDI = *mut *mut HMIDI__;
+        type LPHMIDIIN = *mut *mut HMIDIIN__;
+        type LPHMIDIOUT = *mut *mut HMIDIOUT__;
+        type LPHMIDISTRM = *mut *mut HMIDISTRM__;
+        type LPHMIXER = *mut *mut HMIXER__;
+        type LPHMIXEROBJ = *mut *mut HMIXEROBJ__;
+        type LPHWAVEIN = *mut *mut HWAVEIN__;
+        type LPHWAVEOUT = *mut *mut HWAVEOUT__;
+        type LPKEYARRAY = *mut u16;
+        extern fn LPMIDICALLBACK(hdrvr: HDRVR, uMsg: UINT, dwUser: DWORD_PTR, dw1: DWORD_PTR, dw2: DWORD_PTR);
+        type LPMIDIHDR = *mut MIDIHDR;
+        type LPMIDIINCAPS = *mut MIDIINCAPSA;
+        type LPMIDIINCAPS2 = *mut MIDIINCAPS2A;
+        type LPMIDIINCAPS2A = *mut MIDIINCAPS2A;
+        type LPMIDIINCAPS2W = *mut MIDIINCAPS2W;
+        type LPMIDIINCAPSA = *mut MIDIINCAPSA;
+        type LPMIDIINCAPSW = *mut MIDIINCAPSW;
+        type LPMIDIOUTCAPS = *mut MIDIOUTCAPSA;
+        type LPMIDIOUTCAPS2 = *mut MIDIOUTCAPS2A;
+        type LPMIDIOUTCAPS2A = *mut MIDIOUTCAPS2A;
+        type LPMIDIOUTCAPS2W = *mut MIDIOUTCAPS2W;
+        type LPMIDIOUTCAPSA = *mut MIDIOUTCAPSA;
+        type LPMIDIOUTCAPSW = *mut MIDIOUTCAPSW;
+        type LPMIDIPROPTEMPO = *mut MIDIPROPTEMPO;
+        type LPMIDIPROPTIMEDIV = *mut MIDIPROPTIMEDIV;
+        type LPMIXERCAPS = *mut MIXERCAPSA;
+        type LPMIXERCAPS2 = *mut MIXERCAPS2A;
+        type LPMIXERCAPS2A = *mut MIXERCAPS2A;
+        type LPMIXERCAPS2W = *mut MIXERCAPS2W;
+        type LPMIXERCAPSA = *mut MIXERCAPSA;
+        type LPMIXERCAPSW = *mut MIXERCAPSW;
+        type LPMIXERCONTROL = *mut MIXERCONTROLA;
+        type LPMIXERCONTROLA = *mut MIXERCONTROLA;
+        type LPMIXERCONTROLDETAILS = *mut MIXERCONTROLDETAILS;
+        type LPMIXERCONTROLDETAILS_BOOLEAN = *mut MIXERCONTROLDETAILS_BOOLEAN;
+        type LPMIXERCONTROLDETAILS_LISTTEXT = *mut MIXERCONTROLDETAILS_LISTTEXTA;
+        type LPMIXERCONTROLDETAILS_LISTTEXTA = *mut MIXERCONTROLDETAILS_LISTTEXTA;
+        type LPMIXERCONTROLDETAILS_LISTTEXTW = *mut MIXERCONTROLDETAILS_LISTTEXTW;
+        type LPMIXERCONTROLDETAILS_SIGNED = *mut MIXERCONTROLDETAILS_SIGNED;
+        type LPMIXERCONTROLDETAILS_UNSIGNED = *mut MIXERCONTROLDETAILS_UNSIGNED;
+        type LPMIXERCONTROLW = *mut MIXERCONTROLW;
+        type LPMIXERLINE = *mut MIXERLINEA;
+        type LPMIXERLINEA = *mut MIXERLINEA;
+        type LPMIXERLINECONTROLS = *mut MIXERLINECONTROLSA;
+        type LPMIXERLINECONTROLSA = *mut MIXERLINECONTROLSA;
+        type LPMIXERLINECONTROLSW = *mut MIXERLINECONTROLSW;
+        type LPMIXERLINEW = *mut MIXERLINEW;
+        type LPPATCHARRAY = *mut u16;
+        type LPPCMWAVEFORMAT = *mut PCMWAVEFORMAT;
+        extern fn LPWAVECALLBACK(hdrvr: HDRVR, uMsg: UINT, dwUser: DWORD_PTR, dw1: DWORD_PTR, dw2: DWORD_PTR);
+        type LPWAVEFORMAT = *mut WAVEFORMAT;
+        type LPWAVEFORMATEX = *mut WAVEFORMATEX;
+        type LPWAVEHDR = *mut WAVEHDR;
+        type LPWAVEINCAPS = *mut WAVEINCAPSA;
+        type LPWAVEINCAPS2 = *mut WAVEINCAPS2A;
+        type LPWAVEINCAPS2A = *mut WAVEINCAPS2A;
+        type LPWAVEINCAPS2W = *mut WAVEINCAPS2W;
+        type LPWAVEINCAPSA = *mut WAVEINCAPSA;
+        type LPWAVEINCAPSW = *mut WAVEINCAPSW;
+        type LPWAVEOUTCAPS = *mut WAVEOUTCAPSA;
+        type LPWAVEOUTCAPS2 = *mut WAVEOUTCAPS2A;
+        type LPWAVEOUTCAPS2A = *mut WAVEOUTCAPS2A;
+        type LPWAVEOUTCAPS2W = *mut WAVEOUTCAPS2W;
+        type LPWAVEOUTCAPSA = *mut WAVEOUTCAPSA;
+        type LPWAVEOUTCAPSW = *mut WAVEOUTCAPSW;
+        const MEVT_COMMENT: BYTE = 130;
+        const MEVT_F_CALLBACK: i32 = 1073741824;
+        const MEVT_F_LONG: u32 = 2147483648;
+        const MEVT_F_SHORT: i32 = 0;
+        const MEVT_LONGMSG: BYTE = 128;
+        const MEVT_NOP: BYTE = 2;
+        const MEVT_SHORTMSG: BYTE = 0;
+        const MEVT_TEMPO: BYTE = 1;
+        const MEVT_VERSION: BYTE = 132;
+        const MHDR_DONE: i32 = 1;
+        const MHDR_INQUEUE: i32 = 4;
+        const MHDR_ISSTRM: i32 = 8;
+        const MHDR_PREPARED: i32 = 2;
+        extern fn MIDICALLBACK(hdrvr: HDRVR, uMsg: UINT, dwUser: DWORD_PTR, dw1: DWORD_PTR, dw2: DWORD_PTR);
+        const MIDICAPS_CACHE: i32 = 4;
+        const MIDICAPS_LRVOLUME: i32 = 2;
+        const MIDICAPS_STREAM: i32 = 8;
+        const MIDICAPS_VOLUME: i32 = 1;
+        const MIDIERR_BADOPENMODE: i32 = 70;
+        const MIDIERR_DONT_CONTINUE: i32 = 71;
+        const MIDIERR_INVALIDSETUP: i32 = 69;
+        const MIDIERR_LASTERROR: i32 = 71;
+        const MIDIERR_NODEVICE: i32 = 68;
+        const MIDIERR_NOMAP: i32 = 66;
+        const MIDIERR_NOTREADY: i32 = 67;
+        const MIDIERR_STILLPLAYING: i32 = 65;
+        const MIDIERR_UNPREPARED: i32 = 64;
+        #[packed(1)]
+        struct MIDIEVENT {
+            dwDeltaTime: DWORD,
+            dwStreamID: DWORD,
+            dwEvent: DWORD,
+            dwParms: [DWORD; 1],
+        }
+        #[packed(1)]
+        struct MIDIHDR {
+            lpData: LPSTR,
+            dwBufferLength: DWORD,
+            dwBytesRecorded: DWORD,
+            dwUser: DWORD_PTR,
+            dwFlags: DWORD,
+            lpNext: *mut MIDIHDR,
+            reserved: DWORD_PTR,
+            dwOffset: DWORD,
+            dwReserved: [DWORD_PTR; 8],
+        }
+        type MIDIINCAPS = MIDIINCAPSA;
+        type MIDIINCAPS2 = MIDIINCAPS2A;
+        #[packed(1)]
+        struct MIDIINCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIDIINCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIDIINCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwSupport: DWORD,
+        }
+        #[packed(1)]
+        struct MIDIINCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwSupport: DWORD,
+        }
+        const MIDIMAPPER: UINT = 4294967295;
+        type MIDIOUTCAPS = MIDIOUTCAPSA;
+        type MIDIOUTCAPS2 = MIDIOUTCAPS2A;
+        #[packed(1)]
+        struct MIDIOUTCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            wTechnology: WORD,
+            wVoices: WORD,
+            wNotes: WORD,
+            wChannelMask: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIDIOUTCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            wTechnology: WORD,
+            wVoices: WORD,
+            wNotes: WORD,
+            wChannelMask: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIDIOUTCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            wTechnology: WORD,
+            wVoices: WORD,
+            wNotes: WORD,
+            wChannelMask: WORD,
+            dwSupport: DWORD,
+        }
+        #[packed(1)]
+        struct MIDIOUTCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            wTechnology: WORD,
+            wVoices: WORD,
+            wNotes: WORD,
+            wChannelMask: WORD,
+            dwSupport: DWORD,
+        }
+        const MIDIPATCHSIZE: i32 = 128;
+        #[packed(1)]
+        struct MIDIPROPTEMPO {
+            cbStruct: DWORD,
+            dwTempo: DWORD,
+        }
+        #[packed(1)]
+        struct MIDIPROPTIMEDIV {
+            cbStruct: DWORD,
+            dwTimeDiv: DWORD,
+        }
+        const MIDIPROP_GET: i32 = 1073741824;
+        const MIDIPROP_SET: u32 = 2147483648;
+        const MIDIPROP_TEMPO: i32 = 2;
+        const MIDIPROP_TIMEDIV: i32 = 1;
+        #[packed(1)]
+        struct MIDISTRMBUFFVER {
+            dwVersion: DWORD,
+            dwMid: DWORD,
+            dwOEMVersion: DWORD,
+        }
+        const MIDISTRM_ERROR: i32 = -2;
+        const MIDI_CACHE_ALL: i32 = 1;
+        const MIDI_CACHE_BESTFIT: i32 = 2;
+        const MIDI_CACHE_QUERY: i32 = 3;
+        const MIDI_IO_STATUS: i32 = 32;
+        const MIDI_MAPPER: UINT = 4294967295;
+        const MIDI_UNCACHE: i32 = 4;
+        const MIM_CLOSE: i32 = 962;
+        const MIM_DATA: i32 = 963;
+        const MIM_ERROR: i32 = 965;
+        const MIM_LONGDATA: i32 = 964;
+        const MIM_LONGERROR: i32 = 966;
+        const MIM_MOREDATA: i32 = 972;
+        const MIM_OPEN: i32 = 961;
+        type MIXERCAPS = MIXERCAPSA;
+        type MIXERCAPS2 = MIXERCAPS2A;
+        #[packed(1)]
+        struct MIXERCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            fdwSupport: DWORD,
+            cDestinations: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIXERCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            fdwSupport: DWORD,
+            cDestinations: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct MIXERCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            fdwSupport: DWORD,
+            cDestinations: DWORD,
+        }
+        #[packed(1)]
+        struct MIXERCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            fdwSupport: DWORD,
+            cDestinations: DWORD,
+        }
+        type MIXERCONTROL = MIXERCONTROLA;
+        #[packed(1)]
+        struct MIXERCONTROLA {
+            cbStruct: DWORD,
+            dwControlID: DWORD,
+            dwControlType: DWORD,
+            fdwControl: DWORD,
+            cMultipleItems: DWORD,
+            szShortName: [CHAR; 16],
+            szName: [CHAR; 64],
+            Bounds: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    lMinimum: LONG,
+                    lMaximum: LONG,
+                },
+                Anonymous2: #[packed(1)] struct {
+                    dwMinimum: DWORD,
+                    dwMaximum: DWORD,
+                },
+                dwReserved: [DWORD; 6],
+            },
+            Metrics: #[packed(1)] union {
+                cSteps: DWORD,
+                cbCustomData: DWORD,
+                dwReserved: [DWORD; 6],
+            },
+        }
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS {
+            cbStruct: DWORD,
+            dwControlID: DWORD,
+            cChannels: DWORD,
+            Anonymous: #[packed(1)] union {
+                hwndOwner: HWND,
+                cMultipleItems: DWORD,
+            },
+            cbDetails: DWORD,
+            paDetails: LPVOID,
+        }
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS_BOOLEAN {
+            fValue: LONG,
+        }
+        type MIXERCONTROLDETAILS_LISTTEXT = MIXERCONTROLDETAILS_LISTTEXTA;
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS_LISTTEXTA {
+            dwParam1: DWORD,
+            dwParam2: DWORD,
+            szName: [CHAR; 64],
+        }
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS_LISTTEXTW {
+            dwParam1: DWORD,
+            dwParam2: DWORD,
+            szName: [WCHAR; 64],
+        }
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS_SIGNED {
+            lValue: LONG,
+        }
+        #[packed(1)]
+        struct MIXERCONTROLDETAILS_UNSIGNED {
+            dwValue: DWORD,
+        }
+        #[packed(1)]
+        struct MIXERCONTROLW {
+            cbStruct: DWORD,
+            dwControlID: DWORD,
+            dwControlType: DWORD,
+            fdwControl: DWORD,
+            cMultipleItems: DWORD,
+            szShortName: [WCHAR; 16],
+            szName: [WCHAR; 64],
+            Bounds: #[packed(1)] union {
+                Anonymous: #[packed(1)] struct {
+                    lMinimum: LONG,
+                    lMaximum: LONG,
+                },
+                Anonymous2: #[packed(1)] struct {
+                    dwMinimum: DWORD,
+                    dwMaximum: DWORD,
+                },
+                dwReserved: [DWORD; 6],
+            },
+            Metrics: #[packed(1)] union {
+                cSteps: DWORD,
+                cbCustomData: DWORD,
+                dwReserved: [DWORD; 6],
+            },
+        }
+        const MIXERCONTROL_CONTROLF_DISABLED: u32 = 2147483648;
+        const MIXERCONTROL_CONTROLF_MULTIPLE: i32 = 2;
+        const MIXERCONTROL_CONTROLF_UNIFORM: i32 = 1;
+        const MIXERCONTROL_CONTROLTYPE_BASS: i32 = 1342373890;
+        const MIXERCONTROL_CONTROLTYPE_BASS_BOOST: i32 = 536945271;
+        const MIXERCONTROL_CONTROLTYPE_BOOLEAN: i32 = 536936448;
+        const MIXERCONTROL_CONTROLTYPE_BOOLEANMETER: i32 = 268500992;
+        const MIXERCONTROL_CONTROLTYPE_BUTTON: i32 = 553713664;
+        const MIXERCONTROL_CONTROLTYPE_CUSTOM: i32 = 0;
+        const MIXERCONTROL_CONTROLTYPE_DECIBELS: i32 = 805568512;
+        const MIXERCONTROL_CONTROLTYPE_EQUALIZER: i32 = 1342373892;
+        const MIXERCONTROL_CONTROLTYPE_FADER: i32 = 1342373888;
+        const MIXERCONTROL_CONTROLTYPE_LOUDNESS: i32 = 536936452;
+        const MIXERCONTROL_CONTROLTYPE_MICROTIME: i32 = 1610809344;
+        const MIXERCONTROL_CONTROLTYPE_MILLITIME: i32 = 1627586560;
+        const MIXERCONTROL_CONTROLTYPE_MIXER: i32 = 1895890945;
+        const MIXERCONTROL_CONTROLTYPE_MONO: i32 = 536936451;
+        const MIXERCONTROL_CONTROLTYPE_MULTIPLESELECT: i32 = 1895890944;
+        const MIXERCONTROL_CONTROLTYPE_MUTE: i32 = 536936450;
+        const MIXERCONTROL_CONTROLTYPE_MUX: i32 = 1879113729;
+        const MIXERCONTROL_CONTROLTYPE_ONOFF: i32 = 536936449;
+        const MIXERCONTROL_CONTROLTYPE_PAN: i32 = 1073872897;
+        const MIXERCONTROL_CONTROLTYPE_PEAKMETER: i32 = 268566529;
+        const MIXERCONTROL_CONTROLTYPE_PERCENT: i32 = 805634048;
+        const MIXERCONTROL_CONTROLTYPE_QSOUNDPAN: i32 = 1073872898;
+        const MIXERCONTROL_CONTROLTYPE_SIGNED: i32 = 805437440;
+        const MIXERCONTROL_CONTROLTYPE_SIGNEDMETER: i32 = 268566528;
+        const MIXERCONTROL_CONTROLTYPE_SINGLESELECT: i32 = 1879113728;
+        const MIXERCONTROL_CONTROLTYPE_SLIDER: i32 = 1073872896;
+        const MIXERCONTROL_CONTROLTYPE_STEREOENH: i32 = 536936453;
+        const MIXERCONTROL_CONTROLTYPE_TREBLE: i32 = 1342373891;
+        const MIXERCONTROL_CONTROLTYPE_UNSIGNED: i32 = 805502976;
+        const MIXERCONTROL_CONTROLTYPE_UNSIGNEDMETER: i32 = 268632064;
+        const MIXERCONTROL_CONTROLTYPE_VOLUME: i32 = 1342373889;
+        const MIXERCONTROL_CT_CLASS_CUSTOM: i32 = 0;
+        const MIXERCONTROL_CT_CLASS_FADER: i32 = 1342177280;
+        const MIXERCONTROL_CT_CLASS_LIST: i32 = 1879048192;
+        const MIXERCONTROL_CT_CLASS_MASK: u32 = 4026531840;
+        const MIXERCONTROL_CT_CLASS_METER: i32 = 268435456;
+        const MIXERCONTROL_CT_CLASS_NUMBER: i32 = 805306368;
+        const MIXERCONTROL_CT_CLASS_SLIDER: i32 = 1073741824;
+        const MIXERCONTROL_CT_CLASS_SWITCH: i32 = 536870912;
+        const MIXERCONTROL_CT_CLASS_TIME: i32 = 1610612736;
+        const MIXERCONTROL_CT_SC_LIST_MULTIPLE: i32 = 16777216;
+        const MIXERCONTROL_CT_SC_LIST_SINGLE: i32 = 0;
+        const MIXERCONTROL_CT_SC_METER_POLLED: i32 = 0;
+        const MIXERCONTROL_CT_SC_SWITCH_BOOLEAN: i32 = 0;
+        const MIXERCONTROL_CT_SC_SWITCH_BUTTON: i32 = 16777216;
+        const MIXERCONTROL_CT_SC_TIME_MICROSECS: i32 = 0;
+        const MIXERCONTROL_CT_SC_TIME_MILLISECS: i32 = 16777216;
+        const MIXERCONTROL_CT_SUBCLASS_MASK: i32 = 251658240;
+        const MIXERCONTROL_CT_UNITS_BOOLEAN: i32 = 65536;
+        const MIXERCONTROL_CT_UNITS_CUSTOM: i32 = 0;
+        const MIXERCONTROL_CT_UNITS_DECIBELS: i32 = 262144;
+        const MIXERCONTROL_CT_UNITS_MASK: i32 = 16711680;
+        const MIXERCONTROL_CT_UNITS_PERCENT: i32 = 327680;
+        const MIXERCONTROL_CT_UNITS_SIGNED: i32 = 131072;
+        const MIXERCONTROL_CT_UNITS_UNSIGNED: i32 = 196608;
+        type MIXERLINE = MIXERLINEA;
+        #[packed(1)]
+        struct MIXERLINEA {
+            cbStruct: DWORD,
+            dwDestination: DWORD,
+            dwSource: DWORD,
+            dwLineID: DWORD,
+            fdwLine: DWORD,
+            dwUser: DWORD_PTR,
+            dwComponentType: DWORD,
+            cChannels: DWORD,
+            cConnections: DWORD,
+            cControls: DWORD,
+            szShortName: [CHAR; 16],
+            szName: [CHAR; 64],
+            Target: #[packed(1)] struct {
+                dwType: DWORD,
+                dwDeviceID: DWORD,
+                wMid: WORD,
+                wPid: WORD,
+                vDriverVersion: MMVERSION,
+                szPname: [CHAR; 32],
+            },
+        }
+        type MIXERLINECONTROLS = MIXERLINECONTROLSA;
+        #[packed(1)]
+        struct MIXERLINECONTROLSA {
+            cbStruct: DWORD,
+            dwLineID: DWORD,
+            Anonymous: #[packed(1)] union {
+                dwControlID: DWORD,
+                dwControlType: DWORD,
+            },
+            cControls: DWORD,
+            cbmxctrl: DWORD,
+            pamxctrl: LPMIXERCONTROLA,
+        }
+        #[packed(1)]
+        struct MIXERLINECONTROLSW {
+            cbStruct: DWORD,
+            dwLineID: DWORD,
+            Anonymous: #[packed(1)] union {
+                dwControlID: DWORD,
+                dwControlType: DWORD,
+            },
+            cControls: DWORD,
+            cbmxctrl: DWORD,
+            pamxctrl: LPMIXERCONTROLW,
+        }
+        #[packed(1)]
+        struct MIXERLINEW {
+            cbStruct: DWORD,
+            dwDestination: DWORD,
+            dwSource: DWORD,
+            dwLineID: DWORD,
+            fdwLine: DWORD,
+            dwUser: DWORD_PTR,
+            dwComponentType: DWORD,
+            cChannels: DWORD,
+            cConnections: DWORD,
+            cControls: DWORD,
+            szShortName: [WCHAR; 16],
+            szName: [WCHAR; 64],
+            Target: #[packed(1)] struct {
+                dwType: DWORD,
+                dwDeviceID: DWORD,
+                wMid: WORD,
+                wPid: WORD,
+                vDriverVersion: MMVERSION,
+                szPname: [WCHAR; 32],
+            },
+        }
+        const MIXERLINE_COMPONENTTYPE_DST_DIGITAL: i32 = 1;
+        const MIXERLINE_COMPONENTTYPE_DST_FIRST: i32 = 0;
+        const MIXERLINE_COMPONENTTYPE_DST_HEADPHONES: i32 = 5;
+        const MIXERLINE_COMPONENTTYPE_DST_LAST: i32 = 8;
+        const MIXERLINE_COMPONENTTYPE_DST_LINE: i32 = 2;
+        const MIXERLINE_COMPONENTTYPE_DST_MONITOR: i32 = 3;
+        const MIXERLINE_COMPONENTTYPE_DST_SPEAKERS: i32 = 4;
+        const MIXERLINE_COMPONENTTYPE_DST_TELEPHONE: i32 = 6;
+        const MIXERLINE_COMPONENTTYPE_DST_UNDEFINED: i32 = 0;
+        const MIXERLINE_COMPONENTTYPE_DST_VOICEIN: i32 = 8;
+        const MIXERLINE_COMPONENTTYPE_DST_WAVEIN: i32 = 7;
+        const MIXERLINE_COMPONENTTYPE_SRC_ANALOG: i32 = 4106;
+        const MIXERLINE_COMPONENTTYPE_SRC_AUXILIARY: i32 = 4105;
+        const MIXERLINE_COMPONENTTYPE_SRC_COMPACTDISC: i32 = 4101;
+        const MIXERLINE_COMPONENTTYPE_SRC_DIGITAL: i32 = 4097;
+        const MIXERLINE_COMPONENTTYPE_SRC_FIRST: i32 = 4096;
+        const MIXERLINE_COMPONENTTYPE_SRC_LAST: i32 = 4106;
+        const MIXERLINE_COMPONENTTYPE_SRC_LINE: i32 = 4098;
+        const MIXERLINE_COMPONENTTYPE_SRC_MICROPHONE: i32 = 4099;
+        const MIXERLINE_COMPONENTTYPE_SRC_PCSPEAKER: i32 = 4103;
+        const MIXERLINE_COMPONENTTYPE_SRC_SYNTHESIZER: i32 = 4100;
+        const MIXERLINE_COMPONENTTYPE_SRC_TELEPHONE: i32 = 4102;
+        const MIXERLINE_COMPONENTTYPE_SRC_UNDEFINED: i32 = 4096;
+        const MIXERLINE_COMPONENTTYPE_SRC_WAVEOUT: i32 = 4104;
+        const MIXERLINE_LINEF_ACTIVE: i32 = 1;
+        const MIXERLINE_LINEF_DISCONNECTED: i32 = 32768;
+        const MIXERLINE_LINEF_SOURCE: u32 = 2147483648;
+        const MIXERLINE_TARGETTYPE_AUX: i32 = 5;
+        const MIXERLINE_TARGETTYPE_MIDIIN: i32 = 4;
+        const MIXERLINE_TARGETTYPE_MIDIOUT: i32 = 3;
+        const MIXERLINE_TARGETTYPE_UNDEFINED: i32 = 0;
+        const MIXERLINE_TARGETTYPE_WAVEIN: i32 = 2;
+        const MIXERLINE_TARGETTYPE_WAVEOUT: i32 = 1;
+        const MIXERR_INVALCONTROL: i32 = 1025;
+        const MIXERR_INVALLINE: i32 = 1024;
+        const MIXERR_INVALVALUE: i32 = 1026;
+        const MIXERR_LASTERROR: i32 = 1026;
+        const MIXER_GETCONTROLDETAILSF_LISTTEXT: i32 = 1;
+        const MIXER_GETCONTROLDETAILSF_QUERYMASK: i32 = 15;
+        const MIXER_GETCONTROLDETAILSF_VALUE: i32 = 0;
+        const MIXER_GETLINECONTROLSF_ALL: i32 = 0;
+        const MIXER_GETLINECONTROLSF_ONEBYID: i32 = 1;
+        const MIXER_GETLINECONTROLSF_ONEBYTYPE: i32 = 2;
+        const MIXER_GETLINECONTROLSF_QUERYMASK: i32 = 15;
+        const MIXER_GETLINEINFOF_COMPONENTTYPE: i32 = 3;
+        const MIXER_GETLINEINFOF_DESTINATION: i32 = 0;
+        const MIXER_GETLINEINFOF_LINEID: i32 = 2;
+        const MIXER_GETLINEINFOF_QUERYMASK: i32 = 15;
+        const MIXER_GETLINEINFOF_SOURCE: i32 = 1;
+        const MIXER_GETLINEINFOF_TARGETTYPE: i32 = 4;
+        const MIXER_LONG_NAME_CHARS: i32 = 64;
+        const MIXER_OBJECTF_AUX: i32 = 1342177280;
+        const MIXER_OBJECTF_HANDLE: u32 = 2147483648;
+        const MIXER_OBJECTF_HMIDIIN: u32 = 3221225472;
+        const MIXER_OBJECTF_HMIDIOUT: u32 = 2952790016;
+        const MIXER_OBJECTF_HMIXER: u32 = 2147483648;
+        const MIXER_OBJECTF_HWAVEIN: u32 = 2684354560;
+        const MIXER_OBJECTF_HWAVEOUT: u32 = 2415919104;
+        const MIXER_OBJECTF_MIDIIN: i32 = 1073741824;
+        const MIXER_OBJECTF_MIDIOUT: i32 = 805306368;
+        const MIXER_OBJECTF_MIXER: i32 = 0;
+        const MIXER_OBJECTF_WAVEIN: i32 = 536870912;
+        const MIXER_OBJECTF_WAVEOUT: i32 = 268435456;
+        const MIXER_SETCONTROLDETAILSF_CUSTOM: i32 = 1;
+        const MIXER_SETCONTROLDETAILSF_QUERYMASK: i32 = 15;
+        const MIXER_SETCONTROLDETAILSF_VALUE: i32 = 0;
+        const MIXER_SHORT_NAME_CHARS: i32 = 16;
+        const MOD_FMSYNTH: i32 = 4;
+        const MOD_MAPPER: i32 = 5;
+        const MOD_MIDIPORT: i32 = 1;
+        const MOD_SQSYNTH: i32 = 3;
+        const MOD_SWSYNTH: i32 = 7;
+        const MOD_SYNTH: i32 = 2;
+        const MOD_WAVETABLE: i32 = 6;
+        const MOM_CLOSE: i32 = 968;
+        const MOM_DONE: i32 = 969;
+        const MOM_OPEN: i32 = 967;
+        const MOM_POSITIONCB: i32 = 970;
+        type NPAUXCAPS = *mut AUXCAPSA;
+        type NPAUXCAPS2 = *mut AUXCAPS2A;
+        type NPAUXCAPS2A = *mut AUXCAPS2A;
+        type NPAUXCAPS2W = *mut AUXCAPS2W;
+        type NPAUXCAPSA = *mut AUXCAPSA;
+        type NPAUXCAPSW = *mut AUXCAPSW;
+        type NPMIDIHDR = *mut MIDIHDR;
+        type NPMIDIINCAPS = *mut MIDIINCAPSA;
+        type NPMIDIINCAPS2 = *mut MIDIINCAPS2A;
+        type NPMIDIINCAPS2A = *mut MIDIINCAPS2A;
+        type NPMIDIINCAPS2W = *mut MIDIINCAPS2W;
+        type NPMIDIINCAPSA = *mut MIDIINCAPSA;
+        type NPMIDIINCAPSW = *mut MIDIINCAPSW;
+        type NPMIDIOUTCAPS = *mut MIDIOUTCAPSA;
+        type NPMIDIOUTCAPS2 = *mut MIDIOUTCAPS2A;
+        type NPMIDIOUTCAPS2A = *mut MIDIOUTCAPS2A;
+        type NPMIDIOUTCAPS2W = *mut MIDIOUTCAPS2W;
+        type NPMIDIOUTCAPSA = *mut MIDIOUTCAPSA;
+        type NPMIDIOUTCAPSW = *mut MIDIOUTCAPSW;
+        type NPPCMWAVEFORMAT = *mut PCMWAVEFORMAT;
+        type NPWAVEFORMAT = *mut WAVEFORMAT;
+        type NPWAVEFORMATEX = *mut WAVEFORMATEX;
+        type NPWAVEHDR = *mut WAVEHDR;
+        type NPWAVEINCAPS = *mut WAVEINCAPSA;
+        type NPWAVEINCAPS2 = *mut WAVEINCAPS2A;
+        type NPWAVEINCAPS2A = *mut WAVEINCAPS2A;
+        type NPWAVEINCAPS2W = *mut WAVEINCAPS2W;
+        type NPWAVEINCAPSA = *mut WAVEINCAPSA;
+        type NPWAVEINCAPSW = *mut WAVEINCAPSW;
+        type NPWAVEOUTCAPS = *mut WAVEOUTCAPSA;
+        type NPWAVEOUTCAPS2 = *mut WAVEOUTCAPS2A;
+        type NPWAVEOUTCAPS2A = *mut WAVEOUTCAPS2A;
+        type NPWAVEOUTCAPS2W = *mut WAVEOUTCAPS2W;
+        type NPWAVEOUTCAPSA = *mut WAVEOUTCAPSA;
+        type NPWAVEOUTCAPSW = *mut WAVEOUTCAPSW;
+        type PATCHARRAY = [u16; 128];
+        type PAUXCAPS = *mut AUXCAPSA;
+        type PAUXCAPS2 = *mut AUXCAPS2A;
+        type PAUXCAPS2A = *mut AUXCAPS2A;
+        type PAUXCAPS2W = *mut AUXCAPS2W;
+        type PAUXCAPSA = *mut AUXCAPSA;
+        type PAUXCAPSW = *mut AUXCAPSW;
+        #[packed(1)]
+        struct PCMWAVEFORMAT {
+            wf: WAVEFORMAT,
+            wBitsPerSample: WORD,
+        }
+        type PMIDIHDR = *mut MIDIHDR;
+        type PMIDIINCAPS = *mut MIDIINCAPSA;
+        type PMIDIINCAPS2 = *mut MIDIINCAPS2A;
+        type PMIDIINCAPS2A = *mut MIDIINCAPS2A;
+        type PMIDIINCAPS2W = *mut MIDIINCAPS2W;
+        type PMIDIINCAPSA = *mut MIDIINCAPSA;
+        type PMIDIINCAPSW = *mut MIDIINCAPSW;
+        type PMIDIOUTCAPS = *mut MIDIOUTCAPSA;
+        type PMIDIOUTCAPS2 = *mut MIDIOUTCAPS2A;
+        type PMIDIOUTCAPS2A = *mut MIDIOUTCAPS2A;
+        type PMIDIOUTCAPS2W = *mut MIDIOUTCAPS2W;
+        type PMIDIOUTCAPSA = *mut MIDIOUTCAPSA;
+        type PMIDIOUTCAPSW = *mut MIDIOUTCAPSW;
+        type PMIXERCAPS = *mut MIXERCAPSA;
+        type PMIXERCAPS2 = *mut MIXERCAPS2A;
+        type PMIXERCAPS2A = *mut MIXERCAPS2A;
+        type PMIXERCAPS2W = *mut MIXERCAPS2W;
+        type PMIXERCAPSA = *mut MIXERCAPSA;
+        type PMIXERCAPSW = *mut MIXERCAPSW;
+        type PMIXERCONTROL = *mut MIXERCONTROLA;
+        type PMIXERCONTROLA = *mut MIXERCONTROLA;
+        type PMIXERCONTROLDETAILS = *mut MIXERCONTROLDETAILS;
+        type PMIXERCONTROLDETAILS_BOOLEAN = *mut MIXERCONTROLDETAILS_BOOLEAN;
+        type PMIXERCONTROLDETAILS_LISTTEXT = *mut MIXERCONTROLDETAILS_LISTTEXTA;
+        type PMIXERCONTROLDETAILS_LISTTEXTA = *mut MIXERCONTROLDETAILS_LISTTEXTA;
+        type PMIXERCONTROLDETAILS_LISTTEXTW = *mut MIXERCONTROLDETAILS_LISTTEXTW;
+        type PMIXERCONTROLDETAILS_SIGNED = *mut MIXERCONTROLDETAILS_SIGNED;
+        type PMIXERCONTROLDETAILS_UNSIGNED = *mut MIXERCONTROLDETAILS_UNSIGNED;
+        type PMIXERCONTROLW = *mut MIXERCONTROLW;
+        type PMIXERLINE = *mut MIXERLINEA;
+        type PMIXERLINEA = *mut MIXERLINEA;
+        type PMIXERLINECONTROLS = *mut MIXERLINECONTROLSA;
+        type PMIXERLINECONTROLSA = *mut MIXERLINECONTROLSA;
+        type PMIXERLINECONTROLSW = *mut MIXERLINECONTROLSW;
+        type PMIXERLINEW = *mut MIXERLINEW;
+        type PPCMWAVEFORMAT = *mut PCMWAVEFORMAT;
+        type PWAVEFORMAT = *mut WAVEFORMAT;
+        type PWAVEFORMATEX = *mut WAVEFORMATEX;
+        type PWAVEHDR = *mut WAVEHDR;
+        type PWAVEINCAPS = *mut WAVEINCAPSA;
+        type PWAVEINCAPS2 = *mut WAVEINCAPS2A;
+        type PWAVEINCAPS2A = *mut WAVEINCAPS2A;
+        type PWAVEINCAPS2W = *mut WAVEINCAPS2W;
+        type PWAVEINCAPSA = *mut WAVEINCAPSA;
+        type PWAVEINCAPSW = *mut WAVEINCAPSW;
+        type PWAVEOUTCAPS = *mut WAVEOUTCAPSA;
+        type PWAVEOUTCAPS2 = *mut WAVEOUTCAPS2A;
+        type PWAVEOUTCAPS2A = *mut WAVEOUTCAPS2A;
+        type PWAVEOUTCAPS2W = *mut WAVEOUTCAPS2W;
+        type PWAVEOUTCAPSA = *mut WAVEOUTCAPSA;
+        type PWAVEOUTCAPSW = *mut WAVEOUTCAPSW;
+        extern fn WAVECALLBACK(hdrvr: HDRVR, uMsg: UINT, dwUser: DWORD_PTR, dw1: DWORD_PTR, dw2: DWORD_PTR);
+        const WAVECAPS_LRVOLUME: i32 = 8;
+        const WAVECAPS_PITCH: i32 = 1;
+        const WAVECAPS_PLAYBACKRATE: i32 = 2;
+        const WAVECAPS_SAMPLEACCURATE: i32 = 32;
+        const WAVECAPS_SYNC: i32 = 16;
+        const WAVECAPS_VOLUME: i32 = 4;
+        #[packed(1)]
+        struct WAVEFORMAT {
+            wFormatTag: WORD,
+            nChannels: WORD,
+            nSamplesPerSec: DWORD,
+            nAvgBytesPerSec: DWORD,
+            nBlockAlign: WORD,
+        }
+        #[packed(1)]
+        struct WAVEFORMATEX {
+            wFormatTag: WORD,
+            nChannels: WORD,
+            nSamplesPerSec: DWORD,
+            nAvgBytesPerSec: DWORD,
+            nBlockAlign: WORD,
+            wBitsPerSample: WORD,
+            cbSize: WORD,
+        }
+        #[packed(1)]
+        struct WAVEHDR {
+            lpData: LPSTR,
+            dwBufferLength: DWORD,
+            dwBytesRecorded: DWORD,
+            dwUser: DWORD_PTR,
+            dwFlags: DWORD,
+            dwLoops: DWORD,
+            lpNext: *mut WAVEHDR,
+            reserved: DWORD_PTR,
+        }
+        type WAVEINCAPS = WAVEINCAPSA;
+        type WAVEINCAPS2 = WAVEINCAPS2A;
+        #[packed(1)]
+        struct WAVEINCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct WAVEINCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct WAVEINCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+        }
+        #[packed(1)]
+        struct WAVEINCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+        }
+        type WAVEOUTCAPS = WAVEOUTCAPSA;
+        type WAVEOUTCAPS2 = WAVEOUTCAPS2A;
+        #[packed(1)]
+        struct WAVEOUTCAPS2A {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct WAVEOUTCAPS2W {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+            ManufacturerGuid: GUID,
+            ProductGuid: GUID,
+            NameGuid: GUID,
+        }
+        #[packed(1)]
+        struct WAVEOUTCAPSA {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [CHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+        }
+        #[packed(1)]
+        struct WAVEOUTCAPSW {
+            wMid: WORD,
+            wPid: WORD,
+            vDriverVersion: MMVERSION,
+            szPname: [WCHAR; 32],
+            dwFormats: DWORD,
+            wChannels: WORD,
+            wReserved1: WORD,
+            dwSupport: DWORD,
+        }
+        const WAVERR_BADFORMAT: i32 = 32;
+        const WAVERR_LASTERROR: i32 = 35;
+        const WAVERR_STILLPLAYING: i32 = 33;
+        const WAVERR_SYNC: i32 = 35;
+        const WAVERR_UNPREPARED: i32 = 34;
+        const WAVE_ALLOWSYNC: i32 = 2;
+        const WAVE_FORMAT_1M08: i32 = 1;
+        const WAVE_FORMAT_1M16: i32 = 4;
+        const WAVE_FORMAT_1S08: i32 = 2;
+        const WAVE_FORMAT_1S16: i32 = 8;
+        const WAVE_FORMAT_2M08: i32 = 16;
+        const WAVE_FORMAT_2M16: i32 = 64;
+        const WAVE_FORMAT_2S08: i32 = 32;
+        const WAVE_FORMAT_2S16: i32 = 128;
+        const WAVE_FORMAT_44M08: i32 = 256;
+        const WAVE_FORMAT_44M16: i32 = 1024;
+        const WAVE_FORMAT_44S08: i32 = 512;
+        const WAVE_FORMAT_44S16: i32 = 2048;
+        const WAVE_FORMAT_48M08: i32 = 4096;
+        const WAVE_FORMAT_48M16: i32 = 16384;
+        const WAVE_FORMAT_48S08: i32 = 8192;
+        const WAVE_FORMAT_48S16: i32 = 32768;
+        const WAVE_FORMAT_4M08: i32 = 256;
+        const WAVE_FORMAT_4M16: i32 = 1024;
+        const WAVE_FORMAT_4S08: i32 = 512;
+        const WAVE_FORMAT_4S16: i32 = 2048;
+        const WAVE_FORMAT_96M08: i32 = 65536;
+        const WAVE_FORMAT_96M16: i32 = 262144;
+        const WAVE_FORMAT_96S08: i32 = 131072;
+        const WAVE_FORMAT_96S16: i32 = 524288;
+        const WAVE_FORMAT_DIRECT: i32 = 8;
+        const WAVE_FORMAT_DIRECT_QUERY: i32 = 9;
+        const WAVE_FORMAT_PCM: i32 = 1;
+        const WAVE_FORMAT_QUERY: i32 = 1;
+        const WAVE_INVALIDFORMAT: i32 = 0;
+        const WAVE_MAPPED: i32 = 4;
+        const WAVE_MAPPED_DEFAULT_COMMUNICATION_DEVICE: i32 = 16;
+        const WAVE_MAPPER: UINT = 4294967295;
+        const WHDR_BEGINLOOP: i32 = 4;
+        const WHDR_DONE: i32 = 1;
+        const WHDR_ENDLOOP: i32 = 8;
+        const WHDR_INQUEUE: i32 = 16;
+        const WHDR_PREPARED: i32 = 2;
+        const WIM_CLOSE: i32 = 959;
+        const WIM_DATA: i32 = 960;
+        const WIM_OPEN: i32 = 958;
+        const WOM_CLOSE: i32 = 956;
+        const WOM_DONE: i32 = 957;
+        const WOM_OPEN: i32 = 955;
+        #[library("WINMM.dll")]
+        extern fn auxGetDevCapsA(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbac))] #[out] pac: LPAUXCAPSA, #[in] cbac: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn auxGetDevCapsW(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbac))] #[out] pac: LPAUXCAPSW, #[in] cbac: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn auxGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn auxGetVolume(#[in] uDeviceID: UINT, #[out] pdwVolume: LPDWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn auxOutMessage(#[in] uDeviceID: UINT, #[in] uMsg: UINT, #[in] #[opt] dw1: DWORD_PTR, #[in] #[opt] dw2: DWORD_PTR) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn auxSetVolume(#[in] uDeviceID: UINT, #[in] dwVolume: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiConnect(#[in] hmi: HMIDI, #[in] hmo: HMIDIOUT, #[in] #[opt] pReserved: LPVOID) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiDisconnect(#[in] hmi: HMIDI, #[in] hmo: HMIDIOUT, #[in] #[opt] pReserved: LPVOID) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInAddBuffer(#[in] hmi: HMIDIIN, #[buffer(bytes(cbmh))] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInClose(#[in] hmi: HMIDIIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetDevCapsA(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbmic))] #[out] pmic: LPMIDIINCAPSA, #[in] cbmic: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetDevCapsW(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbmic))] #[out] pmic: LPMIDIINCAPSW, #[in] cbmic: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetErrorTextA(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetErrorTextW(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPWSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetID(#[in] hmi: HMIDIIN, #[out] puDeviceID: LPUINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn midiInMessage(#[in] #[opt] hmi: HMIDIIN, #[in] uMsg: UINT, #[in] #[opt] dw1: DWORD_PTR, #[in] #[opt] dw2: DWORD_PTR) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInOpen(#[out] phmi: LPHMIDIIN, #[in] uDeviceID: UINT, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInPrepareHeader(#[in] hmi: HMIDIIN, #[buffer(bytes(cbmh))] #[in] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInReset(#[in] hmi: HMIDIIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInStart(#[in] hmi: HMIDIIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInStop(#[in] hmi: HMIDIIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiInUnprepareHeader(#[in] hmi: HMIDIIN, #[buffer(bytes(cbmh))] #[in] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutCacheDrumPatches(#[in] hmo: HMIDIOUT, #[in] uPatch: UINT, #[buffer(128)] #[in] pwkya: LPWORD, #[in] fuCache: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutCachePatches(#[in] hmo: HMIDIOUT, #[in] uBank: UINT, #[buffer(128)] #[in] pwpa: LPWORD, #[in] fuCache: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutClose(#[in] hmo: HMIDIOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetDevCapsA(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbmoc))] #[out] pmoc: LPMIDIOUTCAPSA, #[in] cbmoc: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetDevCapsW(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbmoc))] #[out] pmoc: LPMIDIOUTCAPSW, #[in] cbmoc: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetErrorTextA(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetErrorTextW(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPWSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetID(#[in] hmo: HMIDIOUT, #[out] puDeviceID: LPUINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn midiOutGetVolume(#[in] #[opt] hmo: HMIDIOUT, #[out] pdwVolume: LPDWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutLongMsg(#[in] hmo: HMIDIOUT, #[buffer(bytes(cbmh))] #[in] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutMessage(#[in] #[opt] hmo: HMIDIOUT, #[in] uMsg: UINT, #[in] #[opt] dw1: DWORD_PTR, #[in] #[opt] dw2: DWORD_PTR) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutOpen(#[out] phmo: LPHMIDIOUT, #[in] uDeviceID: UINT, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutPrepareHeader(#[in] hmo: HMIDIOUT, #[buffer(bytes(cbmh))] #[in] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutReset(#[in] hmo: HMIDIOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutSetVolume(#[in] #[opt] hmo: HMIDIOUT, #[in] dwVolume: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutShortMsg(#[in] hmo: HMIDIOUT, #[in] dwMsg: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiOutUnprepareHeader(#[in] hmo: HMIDIOUT, #[buffer(bytes(cbmh))] #[in] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamClose(#[in] hms: HMIDISTRM) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamOpen(#[out] phms: LPHMIDISTRM, #[buffer(cMidi)] #[in] #[out] puDeviceID: LPUINT, #[in] cMidi: DWORD, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamOut(#[in] hms: HMIDISTRM, #[buffer(bytes(cbmh))] #[out] pmh: LPMIDIHDR, #[in] cbmh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamPause(#[in] hms: HMIDISTRM) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamPosition(#[in] hms: HMIDISTRM, #[buffer(bytes(cbmmt))] #[out] lpmmt: LPMMTIME, #[in] cbmmt: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamProperty(#[in] hms: HMIDISTRM, #[in] #[incomplete] #[out] lppropdata: LPBYTE, #[in] dwProperty: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamRestart(#[in] hms: HMIDISTRM) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn midiStreamStop(#[in] hms: HMIDISTRM) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerClose(#[in] hmx: HMIXER) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetControlDetailsA(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxcd: LPMIXERCONTROLDETAILS, #[in] fdwDetails: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetControlDetailsW(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxcd: LPMIXERCONTROLDETAILS, #[in] fdwDetails: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetDevCapsA(#[in] uMxId: UINT_PTR, #[buffer(bytes(cbmxcaps))] #[out] pmxcaps: LPMIXERCAPSA, #[in] cbmxcaps: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetDevCapsW(#[in] uMxId: UINT_PTR, #[buffer(bytes(cbmxcaps))] #[out] pmxcaps: LPMIXERCAPSW, #[in] cbmxcaps: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetID(#[in] #[opt] hmxobj: HMIXEROBJ, #[out] puMxId: *mut UINT, #[in] fdwId: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetLineControlsA(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxlc: LPMIXERLINECONTROLSA, #[in] fdwControls: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetLineControlsW(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxlc: LPMIXERLINECONTROLSW, #[in] fdwControls: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetLineInfoA(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxl: LPMIXERLINEA, #[in] fdwInfo: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetLineInfoW(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] #[out] pmxl: LPMIXERLINEW, #[in] fdwInfo: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn mixerMessage(#[in] #[opt] hmx: HMIXER, #[in] uMsg: UINT, #[in] #[opt] dwParam1: DWORD_PTR, #[in] #[opt] dwParam2: DWORD_PTR) -> DWORD;
+        #[library("WINMM.dll")]
+        extern fn mixerOpen(#[opt] #[out] phmx: LPHMIXER, #[in] uMxId: UINT, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn mixerSetControlDetails(#[in] #[opt] hmxobj: HMIXEROBJ, #[in] pmxcd: LPMIXERCONTROLDETAILS, #[in] fdwDetails: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInAddBuffer(#[in] hwi: HWAVEIN, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInClose(#[in] hwi: HWAVEIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetDevCapsA(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbwic))] #[out] pwic: LPWAVEINCAPSA, #[in] cbwic: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetDevCapsW(#[in] uDeviceID: UINT_PTR, #[buffer(bytes(cbwic))] #[out] pwic: LPWAVEINCAPSW, #[in] cbwic: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetErrorTextA(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetErrorTextW(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPWSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetID(#[in] hwi: HWAVEIN, #[in] puDeviceID: LPUINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn waveInGetPosition(#[in] hwi: HWAVEIN, #[buffer(bytes(cbmmt))] #[in] #[out] pmmt: LPMMTIME, #[in] cbmmt: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInMessage(#[in] #[opt] hwi: HWAVEIN, #[in] uMsg: UINT, #[in] #[opt] dw1: DWORD_PTR, #[in] #[opt] dw2: DWORD_PTR) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInOpen(#[opt] #[out] phwi: LPHWAVEIN, #[in] uDeviceID: UINT, #[in] pwfx: LPCWAVEFORMATEX, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInPrepareHeader(#[in] hwi: HWAVEIN, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInReset(#[in] hwi: HWAVEIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInStart(#[in] hwi: HWAVEIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInStop(#[in] hwi: HWAVEIN) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveInUnprepareHeader(#[in] hwi: HWAVEIN, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutBreakLoop(#[in] hwo: HWAVEOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutClose(#[in] hwo: HWAVEOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetDevCapsA(#[in] uDeviceID: UINT_PTR, #[out] pwoc: LPWAVEOUTCAPSA, #[in] cbwoc: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetDevCapsW(#[in] uDeviceID: UINT_PTR, #[out] pwoc: LPWAVEOUTCAPSW, #[in] cbwoc: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetErrorTextA(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetErrorTextW(#[in] mmrError: MMRESULT, #[buffer(cchText)] #[out] pszText: LPWSTR, #[in] cchText: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetID(#[in] hwo: HWAVEOUT, #[out] puDeviceID: LPUINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetNumDevs() -> UINT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetPitch(#[in] hwo: HWAVEOUT, #[out] pdwPitch: LPDWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetPlaybackRate(#[in] hwo: HWAVEOUT, #[out] pdwRate: LPDWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetPosition(#[in] hwo: HWAVEOUT, #[buffer(bytes(cbmmt))] #[in] #[out] pmmt: LPMMTIME, #[in] cbmmt: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutGetVolume(#[in] #[opt] hwo: HWAVEOUT, #[out] pdwVolume: LPDWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutMessage(#[in] #[opt] hwo: HWAVEOUT, #[in] uMsg: UINT, #[in] dw1: DWORD_PTR, #[in] dw2: DWORD_PTR) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutOpen(#[opt] #[out] phwo: LPHWAVEOUT, #[in] uDeviceID: UINT, #[in] pwfx: LPCWAVEFORMATEX, #[in] #[opt] dwCallback: DWORD_PTR, #[in] #[opt] dwInstance: DWORD_PTR, #[in] fdwOpen: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutPause(#[in] hwo: HWAVEOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutPrepareHeader(#[in] hwo: HWAVEOUT, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutReset(#[in] hwo: HWAVEOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutRestart(#[in] hwo: HWAVEOUT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutSetPitch(#[in] hwo: HWAVEOUT, #[in] dwPitch: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutSetPlaybackRate(#[in] hwo: HWAVEOUT, #[in] dwRate: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutSetVolume(#[in] #[opt] hwo: HWAVEOUT, #[in] dwVolume: DWORD) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutUnprepareHeader(#[in] hwo: HWAVEOUT, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+        #[library("WINMM.dll")]
+        extern fn waveOutWrite(#[in] hwo: HWAVEOUT, #[buffer(bytes(cbwh))] #[in] #[out] pwh: LPWAVEHDR, #[in] cbwh: UINT) -> MMRESULT;
+    }
+}

@@ -1,0 +1,41 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Aclapi"
+rdl = "metadata/win32/aclapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "aclapi.generated"
+
+[allowlist]
+GetNamedSecurityInfoW = true
+GetNamedSecurityInfoA = true
+SetNamedSecurityInfoW = true
+SetNamedSecurityInfoA = true
+GetSecurityInfo = true
+SetSecurityInfo = true
+SetEntriesInAclW = true
+GetExplicitEntriesFromAclW = true
+BuildTrusteeWithNameW = true
+BuildTrusteeWithSidW = true
+BuildExplicitAccessWithNameW = true
+FreeInheritedFromArray = true
+# Skipped: Tree* / BuildImpersonate* / ObjectsAnd* (heavy out-pointer graphs).
+
+BuildTrusteeWithNameA = true
+BuildTrusteeWithSidA = true
+BuildExplicitAccessWithNameA = true
+GetExplicitEntriesFromAclA = true
+SetEntriesInAclA = true
+GetEffectiveRightsFromAclW = true
+GetAuditedPermissionsFromAclW = true
+GetInheritanceSourceW = true
+BuildSecurityDescriptorW = true
+LookupSecurityDescriptorPartsW = true
+[struct_sizes]
+TRUSTEE_W = 32
+EXPLICIT_ACCESS_W = 48
+INHERITED_FROMW = 16
+
+
+[link]
+msvc_libs = "advapi32.lib"

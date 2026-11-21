@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Websocket"
+rdl = "metadata/win32/websocket.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "websocket.generated"
+
+[allowlist]
+WebSocketAbortHandle = true
+WebSocketDeleteHandle = true
+WebSocketEndServerHandshake = true
+WebSocketCompleteAction = true
+WebSocketCreateServerHandle = true
+WebSocketCreateClientHandle = true
+WebSocketReceive = true
+WebSocketSend = true
+WebSocketGetGlobalProperty = true
+# Skipped: Begin*Handshake / GetAction (HTTP header / buffer arrays).
+
+[link]
+msvc_libs = "websocket.lib"

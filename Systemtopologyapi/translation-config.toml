@@ -1,0 +1,25 @@
+[unit]
+framework = "Systemtopologyapi"
+rdl = "metadata/win32/systemtopologyapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "systemtopologyapi.generated"
+
+[allowlist]
+GetNumaHighestNodeNumber = true
+GetNumaNodeProcessorMaskEx = true
+GetNumaProximityNodeEx = true
+GetNumaNodeProcessorMask2 = true
+GetNumaNodeProcessorMask = true
+GetNumaProximityNode = true
+GetNumaProcessorNode = true
+GetNumaProcessorNodeEx = true
+GetNumaNodeNumberFromHandle = true
+GetNumaAvailableMemoryNode = true
+GetNumaAvailableMemoryNodeEx = true
+# Skipped: GetNumaNodeMemory* (api-ms-win-core-memory latency/bandwidth).
+
+[struct_sizes]
+GROUP_AFFINITY = 16
+
+[link]
+msvc_libs = "kernel32.lib"

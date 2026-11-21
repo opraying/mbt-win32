@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winstring"
+rdl = "metadata/win32/winstring.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winstring.generated"
+
+[allowlist]
+# WinRT HSTRING helpers (api-ms-win-core-winrt-string). Skip Inspect* callbacks.
+WindowsCreateString = true
+WindowsDeleteString = true
+WindowsDuplicateString = true
+WindowsGetStringLen = true
+WindowsGetStringRawBuffer = true
+WindowsIsStringEmpty = true
+WindowsCompareStringOrdinal = true
+WindowsConcatString = true
+WindowsSubstring = true
+WindowsSubstringWithSpecifiedLength = true
+WindowsReplaceString = true
+WindowsTrimStringStart = true
+WindowsTrimStringEnd = true
+WindowsStringHasEmbeddedNull = true
+WindowsDeleteStringBuffer = true
+# Skipped: WindowsInspectString* (callback), CreateStringReference / Preallocate / Promote (header/buffer out).
+
+[link]
+msvc_libs = "WindowsApp.lib"

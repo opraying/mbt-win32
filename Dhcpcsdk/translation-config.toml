@@ -1,0 +1,28 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dhcpcsdk"
+rdl = "metadata/win32/dhcpcsdk.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dhcpcsdk.generated"
+
+[allowlist]
+# No windows-rs RDL; methods from winmd (dhcpcsvc / dhcpcsvc6). Prefer CApi + request helpers.
+DhcpCApiInitialize = true
+DhcpCApiCleanup = true
+DhcpRemoveDNSRegistrations = true
+DhcpUndoRequestParams = true
+DhcpRequestParams = true
+DhcpRegisterParamChange = true
+DhcpDeRegisterParamChange = true
+DhcpGetOriginalSubnetMask = true
+Dhcpv6CApiInitialize = true
+Dhcpv6CApiCleanup = true
+Dhcpv6RequestParams = true
+Dhcpv6RequestPrefix = true
+Dhcpv6RenewPrefix = true
+Dhcpv6ReleasePrefix = true
+# Skipped: Mcast* (separate multicast lease surface).
+
+[link]
+msvc_libs = "dhcpcsvc.lib;dhcpcsvc6.lib"

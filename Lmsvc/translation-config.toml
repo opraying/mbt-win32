@@ -1,0 +1,18 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmsvc"
+rdl = "metadata/win32/lmsvc.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmsvc.generated"
+
+[allowlist]
+# Legacy NetService* helpers via netapi32. Prefer W; skip A (none in RDL).
+NetServiceControl = true
+NetServiceEnum = true
+NetServiceGetInfo = true
+NetServiceInstall = true
+
+[link]
+msvc_libs = "netapi32.lib"
+supported_targets = "native"

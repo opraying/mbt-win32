@@ -1,0 +1,39 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dwmapi"
+rdl = "metadata/win32/dwmapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dwmapi.generated"
+
+[allowlist]
+# Skipped: Thumbnail/Dx frame/gesture APIs (SIZE/DWM_* structs, DirectX timing).
+DwmFlush = true
+DwmIsCompositionEnabled = true
+DwmEnableComposition = true
+DwmEnableMMCSS = true
+DwmGetColorizationColor = true
+DwmInvalidateIconicBitmaps = true
+DwmUnregisterThumbnail = true
+DwmAttachMilContent = true
+DwmDetachMilContent = true
+DwmGetWindowAttribute = true
+DwmSetWindowAttribute = true
+DwmExtendFrameIntoClientArea = true
+
+DwmEnableBlurBehindWindow = true
+DwmDefWindowProc = true
+DwmRegisterThumbnail = true
+DwmQueryThumbnailSourceSize = true
+DwmUpdateThumbnailProperties = true
+DwmGetTransportAttributes = true
+DwmTransitionOwnedWindow = true
+DwmGetUnmetTabRequirements = true
+DwmSetIconicThumbnail = true
+DwmSetIconicLivePreviewBitmap = true
+
+[enums]
+DWMWINDOWATTRIBUTE = true
+
+[link]
+msvc_libs = "dwmapi.lib"

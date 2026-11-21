@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Amsi"
+rdl = "metadata/win32/amsi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "amsi.generated"
+
+[allowlist]
+# AMSI C session/scan APIs (not COM IAntimalware*).
+AmsiInitialize = true
+AmsiUninitialize = true
+AmsiOpenSession = true
+AmsiCloseSession = true
+AmsiScanBuffer = true
+AmsiScanString = true
+AmsiNotifyOperation = true
+
+[link]
+msvc_libs = "amsi.lib"

@@ -1,0 +1,29 @@
+.direnv/
+.DS_Store
+target/
+_build/
+.mooncakes/
+**/.moon/
+*.o
+*.a
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb
+*.dSYM/
+.build/
+scratchpad/**
+!scratchpad/.gitkeep
+scripts/logs/
+
+# Tracked on purpose (do NOT ignore): generated/<Pkg>/*.generated.mbt +
+# link.json (Sys stubs, single copy), <Pkg>/*.generated.mbt symlinks, and
+# **/pkg.generated.mbti (API snapshot). Consumers never run Win32Tools.
+# Packaging (`moon package`) uses `.moonignore`, not this file.
+
+# winmd + WIR IR / emit-stamp / deps cache (Win32Tools). Local only; see BUILD.md.
+/_cache/
+
+# Consumer SDK staging (scripts/pack-sdk.sh).
+/_release/

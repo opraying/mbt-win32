@@ -1,0 +1,5 @@
+{
+  "package": "win32/Utilapiset",
+  "dlls": ["api-ms-win-core-util-l1-1-1.dll", "kernel32.dll"],
+  "msvc_libs": ["kernel32.lib", "kernelbase.lib"]
+}

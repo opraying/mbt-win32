@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ncryptprotect"
+rdl = "metadata/win32/ncryptprotect.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ncryptprotect.generated"
+
+[allowlist]
+NCryptCloseProtectionDescriptor = true
+NCryptCreateProtectionDescriptor = true
+NCryptGetProtectionDescriptorInfo = true
+NCryptProtectSecret = true
+NCryptUnprotectSecret = true
+NCryptQueryProtectionDescriptorName = true
+NCryptRegisterProtectionDescriptorName = true
+NCryptStreamClose = true
+NCryptStreamOpenToProtect = true
+NCryptStreamOpenToUnprotect = true
+NCryptStreamOpenToUnprotectEx = true
+NCryptStreamUpdate = true
+
+[link]
+msvc_libs = "ncrypt.lib"

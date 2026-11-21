@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Profileapi"
+rdl = "metadata/win32/profileapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "profileapi.generated"
+
+[allowlist]
+QueryPerformanceCounter = true
+QueryPerformanceFrequency = true
+
+[struct_sizes]
+LARGE_INTEGER = 8
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,18 @@
+[unit]
+framework = "Wscapi"
+rdl = "metadata/win32/wscapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wscapi.generated"
+
+[allowlist]
+# Full WSCAPI.dll surface (6 exports). No further non-COM MethodDefs in winmd.
+WscGetAntiMalwareUri = true
+WscGetSecurityProviderHealth = true
+WscQueryAntiMalwareUri = true
+WscRegisterForUserNotifications = true
+WscUnRegisterChanges = true
+WscRegisterForChanges = true
+# Callback address emits as Bytes (#borrow); callers pass FARPROC scratch.
+
+[link]
+msvc_libs = "wscapi.lib"

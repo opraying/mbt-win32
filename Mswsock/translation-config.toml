@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mswsock"
+rdl = "metadata/win32/mswsock.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mswsock.generated"
+
+[allowlist]
+# MSWSOCK.dll exports. Skipped: LPFN_* function-pointer typedefs (ConnectEx/RIO/…); prefer W + A mirrors.
+AcceptEx = true
+GetAcceptExSockaddrs = true
+TransmitFile = true
+WSARecvEx = true
+EnumProtocolsW = true
+GetAddressByNameW = true
+GetNameByTypeW = true
+GetTypeByNameW = true
+GetServiceW = true
+SetServiceW = true
+EnumProtocolsA = true
+GetAddressByNameA = true
+GetNameByTypeA = true
+GetTypeByNameA = true
+GetServiceA = true
+SetServiceA = true
+
+[link]
+msvc_libs = "mswsock.lib"
+
+[required-crates]
+# OVERLAPPED used as Bytes; inferred from winmd.
+Ioapiset = true

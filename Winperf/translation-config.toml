@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winperf"
+rdl = "metadata/win32/winperf.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winperf.generated"
+
+[allowlist]
+# winperf.rdl is PERF_* counter types/constants + PM_*_PROC callbacks (0 DLL exports).
+# Runtime perf APIs live in perflib / pdh / loadperf.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Corewindow"
+rdl = "metadata/win32/corewindow.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "corewindow.generated"
+
+[allowlist]
+# corewindow.rdl is ICore*Interop COM interfaces only (0 DLL exports).
+# Full COM/WinRT projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

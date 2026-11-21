@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Commctrl"
+
+// Values
+pub const ICC_ANIMATE_CLASS : UInt32 = 128
+
+pub const ICC_BAR_CLASSES : UInt32 = 4
+
+pub const ICC_COOL_CLASSES : UInt32 = 1024
+
+pub const ICC_DATE_CLASSES : UInt32 = 256
+
+pub const ICC_HOTKEY_CLASS : UInt32 = 64
+
+pub const ICC_INTERNET_CLASSES : UInt32 = 2048
+
+pub const ICC_LINK_CLASS : UInt32 = 32768
+
+pub const ICC_LISTVIEW_CLASSES : UInt32 = 1
+
+pub const ICC_NATIVEFNTCTL_CLASS : UInt32 = 8192
+
+pub const ICC_PAGESCROLLER_CLASS : UInt32 = 4096
+
+pub const ICC_PROGRESS_CLASS : UInt32 = 32
+
+pub const ICC_STANDARD_CLASSES : UInt32 = 16384
+
+pub const ICC_TAB_CLASSES : UInt32 = 8
+
+pub const ICC_TREEVIEW_CLASSES : UInt32 = 2
+
+pub const ICC_UPDOWN_CLASS : UInt32 = 16
+
+pub const ICC_USEREX_CLASSES : UInt32 = 512
+
+pub const ICC_WIN95_CLASSES : UInt32 = 255
+
+pub const OFF_INITCOMMONCONTROLSEX_dwICC : Int32 = 4
+
+pub const OFF_INITCOMMONCONTROLSEX_dwSize : Int32 = 0
+
+pub const SIZEOF_INITCOMMONCONTROLSEX : Int32 = 8
+
+pub const TDCBF_ABORT_BUTTON : Int32 = 65536
+
+pub const TDCBF_CANCEL_BUTTON : Int32 = 8
+
+pub const TDCBF_CLOSE_BUTTON : Int32 = 32
+
+pub const TDCBF_CONTINUE_BUTTON : Int32 = 524288
+
+pub const TDCBF_HELP_BUTTON : Int32 = 1048576
+
+pub const TDCBF_IGNORE_BUTTON : Int32 = 131072
+
+pub const TDCBF_NO_BUTTON : Int32 = 4
+
+pub const TDCBF_OK_BUTTON : Int32 = 1
+
+pub const TDCBF_RETRY_BUTTON : Int32 = 16
+
+pub const TDCBF_TRYAGAIN_BUTTON : Int32 = 262144
+
+pub const TDCBF_YES_BUTTON : Int32 = 2
+
+pub const WIN32_PACKAGE : String = "Commctrl"
+
+pub fn init_common_controls(UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

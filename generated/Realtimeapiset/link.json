@@ -1,0 +1,5 @@
+{
+  "package": "win32/Realtimeapiset",
+  "dlls": ["api-ms-win-core-realtime-l1-1-1.dll", "api-ms-win-core-realtime-l1-1-2.dll", "kernel32.dll"],
+  "msvc_libs": ["kernel32.lib"]
+}

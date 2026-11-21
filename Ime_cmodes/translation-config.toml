@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ime_cmodes"
+rdl = "metadata/win32/ime_cmodes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ime_cmodes.generated"
+
+[allowlist]
+# ime_cmodes.rdl is IME_CMODE_* conversion-mode flags (0 extern fns).
+# Imm owns the runtime Imm* APIs. Curated flags in Ime_cmodes/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

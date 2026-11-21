@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Powerbase"
+rdl = "metadata/win32/powerbase.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "powerbase.generated"
+
+[allowlist]
+# Power information base (powrprof). Scheme/setting Read/Write live in Powersetting/Powrprof.
+CallNtPowerInformation = true
+GetPwrCapabilities = true
+PowerDeterminePlatformRoleEx = true
+PowerDeterminePlatformRole = true
+PowerRegisterSuspendResumeNotification = true
+PowerUnregisterSuspendResumeNotification = true
+PowerRegisterForEffectivePowerModeNotifications = true
+PowerUnregisterFromEffectivePowerModeNotifications = true
+PowerEnumerate = true
+PowerReportThermalEvent = true
+PowerGetUserConfiguredACPowerMode = true
+PowerGetUserConfiguredDCPowerMode = true
+
+PowerSetUserConfiguredACPowerMode = true
+PowerSetUserConfiguredDCPowerMode = true
+PowerSettingRegisterNotification = true
+PowerSettingUnregisterNotification = true
+EnumPwrSchemes = true
+GetCurrentPowerPolicies = true
+IsAdminOverrideActive = true
+DevicePowerEnumDevices = true
+PowerReplaceDefaultPowerSchemes = true
+PowerRestoreDefaultPowerSchemes = true
+
+[link]
+msvc_libs = "powrprof.lib"

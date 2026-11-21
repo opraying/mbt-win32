@@ -1,0 +1,9 @@
+import {
+  "win32/Sysinfoapi",
+  "win32/Synchapi",
+  "win32/Handleapi",
+  "win32/Profileapi",
+}
+
+pkgtype(kind: "executable")
+supported_targets = "native"

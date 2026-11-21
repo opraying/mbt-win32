@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shobjidl_core"
+rdl = "metadata/win32/shobjidl_core.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shobjidl_core.generated"
+
+[allowlist]
+# shobjidl_core.rdl: Shell COM interfaces + SHCreateItem* entry points.
+SHCreateItemFromParsingName = true
+
+[enums]
+SIGDN = true
+FILEOPENDIALOGOPTIONS = true
+
+[interfaces]
+names = ["IShellItem", "IShellLinkW", "IModalWindow", "IFileDialog", "IFileOpenDialog"]
+
+[link]
+msvc_libs = "shell32.lib"
+supported_targets = "native"

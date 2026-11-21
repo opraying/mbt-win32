@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ipexport"
+rdl = "metadata/win32/ipexport.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ipexport.generated"
+
+[allowlist]
+# ipexport.rdl is ICMP/IP status codes + echo reply types (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

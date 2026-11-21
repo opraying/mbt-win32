@@ -1,0 +1,32 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Webservices"
+rdl = "metadata/win32/webservices.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "webservices.generated"
+
+[allowlist]
+# webservices.rdl is large (WWSAPI). Bound a small lifecycle subset:
+# error/heap/reader/writer create+free (+ free for channel/message/…).
+# Skipped: channel/proxy/host open/send and callback typedefs.
+WsCreateError = true
+WsFreeError = true
+WsResetError = true
+WsCopyError = true
+WsCreateHeap = true
+WsFreeHeap = true
+WsResetHeap = true
+WsCreateReader = true
+WsFreeReader = true
+WsCreateWriter = true
+WsFreeWriter = true
+WsFreeChannel = true
+WsFreeMessage = true
+WsFreeListener = true
+WsFreeMetadata = true
+WsFreeServiceHost = true
+WsFreeServiceProxy = true
+
+[link]
+msvc_libs = "webservices.lib"

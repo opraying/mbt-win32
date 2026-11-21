@@ -1,0 +1,153 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Cryptuiapi"
+
+// Values
+pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
+
+pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0
+
+pub const OFF_CERT_CONTEXT_hCertStore : Int32 = 32
+
+pub const OFF_CERT_CONTEXT_pCertInfo : Int32 = 24
+
+pub const OFF_CERT_CONTEXT_pbCertEncoded : Int32 = 8
+
+pub const OFF_CERT_SELECTUI_INPUT_cChain : Int32 = 16
+
+pub const OFF_CERT_SELECTUI_INPUT_hStore : Int32 = 0
+
+pub const OFF_CERT_SELECTUI_INPUT_prgpChain : Int32 = 8
+
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwFlags : Int32 = 16
+
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_hwndParent : Int32 = 8
+
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pszInitUsageOID : Int32 = 32
+
+pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pwszTitle : Int32 = 24
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_Anonymous : Int32 = 56
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPropSheetPages : Int32 = 96
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPurposes : Int32 = 48
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cStores : Int32 = 84
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwFlags : Int32 = 16
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fCounterSigner : Int32 = 76
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int32 = 64
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hwndParent : Int32 = 8
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCert : Int32 = 72
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCounterSigner : Int32 = 80
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxSigner : Int32 = 68
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_nStartPage : Int32 = 112
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCertContext : Int32 = 32
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgPropSheetPages : Int32 = 104
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rghStores : Int32 = 88
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgszPurposes : Int32 = 40
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_szTitle : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_cbBlob : Int32 = 4
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_pbBlob : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous1 : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous2 : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwAdditionalCertChoice : Int32 = 40
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSigningCertChoice : Int32 = 16
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int32 = 4
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignExtInfo : Int32 = 48
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int32 = 32
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_Anonymous : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int32 = 32
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int32 = 16
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pwszExportFileName : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_rghStores : Int32 = 40
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_Anonymous : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int32 = 16
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSize : Int32 = 0
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int32 = 4
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int32 = 24
+
+pub const SIZEOF_CERT_CONTEXT : Int32 = 40
+
+pub const SIZEOF_CERT_SELECTUI_INPUT : Int32 = 24
+
+pub const SIZEOF_CRYPTUI_CERT_MGR_STRUCT : Int32 = 40
+
+pub const SIZEOF_CRYPTUI_VIEWCERTIFICATE_STRUCTW : Int32 = 120
+
+pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT : Int32 = 16
+
+pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO : Int32 = 56
+
+pub const SIZEOF_CRYPTUI_WIZ_EXPORT_INFO : Int32 = 48
+
+pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Cryptuiapi"
+
+pub fn dlg_cert_mgr(Bytes) -> Result[Unit, UInt32]
+
+pub fn dlg_select_certificate_from_store(UInt64, UInt64, Bytes, Bytes, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn dlg_view_certificate_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn dlg_view_context(UInt32, UInt64, UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn selection_get_serialized_blob(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn wiz_digital_sign(UInt32, UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn wiz_export(UInt32, UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn wiz_free_digital_sign_context(Bytes) -> Result[Unit, UInt32]
+
+pub fn wiz_import(UInt32, UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

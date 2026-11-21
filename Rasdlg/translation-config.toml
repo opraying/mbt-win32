@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Rasdlg"
+rdl = "metadata/win32/rasdlg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "rasdlg.generated"
+
+[allowlist]
+# RAS dial/entry/phonebook dialogs (rasdlg.h).
+# libraries: RASDLG.dll
+RasDialDlgA = true
+RasDialDlgW = true
+RasEntryDlgA = true
+RasEntryDlgW = true
+RasPhonebookDlgA = true
+RasPhonebookDlgW = true
+
+[link]
+msvc_libs = "rasdlg.lib"

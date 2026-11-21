@@ -1,0 +1,38 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Namedpipeapi"
+rdl = "metadata/win32/namedpipeapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "namedpipeapi.generated"
+
+[allowlist]
+DisconnectNamedPipe = true
+WaitNamedPipeW = true
+CreateNamedPipeW = true
+CreatePipe = true
+GetNamedPipeInfo = true
+ConnectNamedPipe = true
+CallNamedPipeW = true
+PeekNamedPipe = true
+TransactNamedPipe = true
+SetNamedPipeHandleState = true
+GetNamedPipeHandleStateW = true
+GetNamedPipeClientComputerNameW = true
+GetNamedPipeClientProcessId = true
+GetNamedPipeClientSessionId = true
+GetNamedPipeServerProcessId = true
+GetNamedPipeServerSessionId = true
+ImpersonateNamedPipeClient = true
+# Prefer W; skip A variants.
+
+[struct_sizes]
+SECURITY_ATTRIBUTES = 24
+
+[nogil]
+# Blocking APIs: the Sys extern binds a generated trampoline that releases the
+# MoonBit GIL around the call (generated/Namedpipeapi/nogil.generated.c; TRANSLATOR.md).
+ConnectNamedPipe = true
+
+[link]
+msvc_libs = "kernel32.lib"

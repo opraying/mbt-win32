@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mmiscapi2"
+rdl = "metadata/win32/mmiscapi2.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mmiscapi2.generated"
+
+[allowlist]
+# Multimedia timer kill. Skipped: timeSetEvent (callback).
+timeKillEvent = true
+
+[link]
+msvc_libs = "winmm.lib"

@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Hidclass"
+rdl = "metadata/win32/hidclass.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "hidclass.generated"
+
+[allowlist]
+# hidclass.rdl is HID DEVPKEY_* / GUID constants + HID_XFER_PACKET types (0 extern fns).
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

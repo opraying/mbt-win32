@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Enclaveapi"
+rdl = "metadata/win32/enclaveapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "enclaveapi.generated"
+
+[allowlist]
+IsEnclaveTypeSupported = true
+CreateEnclave = true
+InitializeEnclave = true
+DeleteEnclave = true
+TerminateEnclave = true
+LoadEnclaveImageW = true
+LoadEnclaveImageA = true
+CallEnclave = true
+LoadEnclaveData = true
+EnclaveCopyIntoEnclave = true
+EnclaveCopyOutOfEnclave = true
+EnclaveRestrictContainingProcessAccess = true
+EnclaveGetEnclaveInformation = true
+EnclaveGetAttestationReport = true
+EnclaveVerifyAttestationReport = true
+EnclaveSealData = true
+EnclaveUnsealData = true
+EnclaveEncryptDataForTrustlet = true
+
+[link]
+msvc_libs = "kernel32.lib"

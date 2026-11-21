@@ -1,0 +1,45 @@
+///|
+test "wide_cstr roundtrip ascii, bmp, surrogate pairs" {
+  let samples = ["", "hi", "C:\\Windows\\System32\\kernel32.dll", "中文测试", "🚀✨"]
+  for s in samples {
+    let w = to_wide_cstr(s)
+    // Must end with 0x0000 terminator
+    assert_true(w.length() >= 2)
+    assert_eq(w[w.length() - 2], b'\x00')
+    assert_eq(w[w.length() - 1], b'\x00')
+    assert_eq(from_wide_cstr(w), s)
+  }
+}
+
+///|
+test "to_wide_cstr exact UTF-16LE bytes for hi" {
+  let w = to_wide_cstr("hi")
+  assert_eq(w, b"\x68\x00\x69\x00\x00\x00")
+}
+
+///|
+test "cstr roundtrip utf8" {
+  let samples = ["", "kernel32.dll", "中文UTF8", "🔥"]
+  for s in samples {
+    let c = to_cstr(s)
+    assert_true(c.length() >= 1)
+    assert_eq(c[c.length() - 1], b'\x00')
+    assert_eq(from_cstr(c), s)
+  }
+}
+
+///|
+test "with_wide_cstr and with_cstr read back via raw pointer" {
+  let w_back = with_wide_cstr("hello_宽字符", addr => {
+    assert_true(!ptr_is_null(addr))
+    ptr_read_wide_cstr(addr)
+  })
+  assert_eq(w_back, "hello_宽字符")
+  let c_back = with_cstr("hello_utf8", addr => {
+    assert_true(!ptr_is_null(addr))
+    ptr_read_cstr(addr)
+  })
+  assert_eq(c_back, "hello_utf8")
+  assert_eq(ptr_read_wide_cstr(0UL), "")
+  assert_eq(ptr_read_cstr(0UL), "")
+}

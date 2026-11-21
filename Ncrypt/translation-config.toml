@@ -1,0 +1,30 @@
+[unit]
+framework = "Ncrypt"
+rdl = "metadata/win32/ncrypt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ncrypt.generated"
+
+[allowlist]
+NCryptFreeObject = true
+NCryptGetProperty = true
+NCryptSetProperty = true
+NCryptOpenStorageProvider = true
+NCryptEnumAlgorithms = true
+NCryptFreeBuffer = true
+NCryptIsKeyHandle = true
+NCryptIsAlgSupported = true
+NCryptOpenKey = true
+NCryptCreatePersistedKey = true
+NCryptFinalizeKey = true
+NCryptDeleteKey = true
+NCryptEncrypt = true
+NCryptDecrypt = true
+NCryptSignHash = true
+NCryptVerifySignature = true
+NCryptExportKey = true
+NCryptImportKey = true
+NCryptEnumKeys = true
+NCryptEnumStorageProviders = true
+
+[link]
+msvc_libs = "ncrypt.lib"

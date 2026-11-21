@@ -1,0 +1,5 @@
+{
+  "package": "win32/Pathcch",
+  "dlls": ["api-ms-win-core-path-l1-1-0.dll"],
+  "msvc_libs": ["pathcch.lib"]
+}

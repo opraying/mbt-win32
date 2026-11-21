@@ -1,0 +1,22 @@
+// Typed WinRT helpers: async (IAsyncInfo / IAsyncOperation<T> / IAsyncAction)
+// with a native completion handler, native event delegates, and ergonomic
+// wrappers (StringMap, PropertySet, StringVector, json_*, storage_*,
+// path_io_*) over the generated Windows_* projections.
+// Import direction: WinRT (Typed) -> Windows_* (Sys, generated); the
+// generated packages never import WinRT.
+
+import {
+  "win32/Win32Runtime",
+  "win32/Synchapi",
+  "win32/Windows_Data_Json",
+  "win32/Windows_Foundation",
+  "win32/Windows_Foundation_Collections",
+  "win32/Windows_Storage",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "winrt_async.c", "winrt_event.c" ],
+)

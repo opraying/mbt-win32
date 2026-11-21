@@ -1,0 +1,217 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const AMDDS_ALL: i32 = 255;
+        const AMDDS_DCIPS: i32 = 1;
+        const AMDDS_DEFAULT: i32 = 255;
+        const AMDDS_NONE: i32 = 0;
+        const AMDDS_PRIMARY: i32 = 3;
+        const AMDDS_PS: i32 = 2;
+        const AMDDS_RGB: i32 = 84;
+        const AMDDS_RGBFLP: i32 = 64;
+        const AMDDS_RGBOFF: i32 = 16;
+        const AMDDS_RGBOVR: i32 = 4;
+        const AMDDS_YUV: i32 = 168;
+        const AMDDS_YUVFLP: i32 = 128;
+        const AMDDS_YUVOFF: i32 = 32;
+        const AMDDS_YUVOVR: i32 = 8;
+        struct AM_FRAMESTEP_STEP {
+            dwFramesToStep: DWORD,
+        }
+        #[repr(i32)]
+        enum AM_PROPERTY_FRAMESTEP {
+            AM_PROPERTY_FRAMESTEP_STEP = 1,
+            AM_PROPERTY_FRAMESTEP_CANCEL = 2,
+            AM_PROPERTY_FRAMESTEP_CANSTEP = 3,
+            AM_PROPERTY_FRAMESTEP_CANSTEPMULTIPLE = 4,
+        }
+        struct ANALOGVIDEOINFO {
+            rcSource: RECT,
+            rcTarget: RECT,
+            dwActiveWidth: DWORD,
+            dwActiveHeight: DWORD,
+            AvgTimePerFrame: REFERENCE_TIME,
+        }
+        #[guid(0x61ded640_e912_11ce_a099_00aa00479a58)]
+        interface IBaseVideoMixer: IUnknown {
+            fn SetLeadPin(&self, iPin: i32) -> HRESULT;
+            fn GetLeadPin(&self, #[out] piPin: *mut i32) -> HRESULT;
+            fn GetInputPinCount(&self, #[out] piPinCount: *mut i32) -> HRESULT;
+            fn IsUsingClock(&self, #[out] pbValue: *mut i32) -> HRESULT;
+            fn SetUsingClock(&self, bValue: i32) -> HRESULT;
+            fn GetClockPeriod(&self, #[out] pbValue: *mut i32) -> HRESULT;
+            fn SetClockPeriod(&self, bValue: i32) -> HRESULT;
+        }
+        #[guid(0x36d39eb0_dd75_11ce_bf0e_00aa0055595a)]
+        interface IDirectDrawVideo: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn GetSwitches(&self, #[out] pSwitches: *mut DWORD) -> HRESULT;
+            fn SetSwitches(&self, Switches: DWORD) -> HRESULT;
+            fn GetCaps(&self, #[out] pCaps: *mut DDCAPS) -> HRESULT;
+            fn GetEmulatedCaps(&self, #[out] pCaps: *mut DDCAPS) -> HRESULT;
+            fn GetSurfaceDesc(&self, #[in] #[out] pSurfaceDesc: *mut DDSURFACEDESC) -> HRESULT;
+            fn GetFourCCCodes(&self, #[out] pCount: *mut DWORD, #[out] pCodes: *mut DWORD) -> HRESULT;
+            fn SetDirectDraw(&self, pDirectDraw: LPDIRECTDRAW) -> HRESULT;
+            fn GetDirectDraw(&self, #[out] #[retval] ppDirectDraw: *mut LPDIRECTDRAW) -> HRESULT;
+            fn GetSurfaceType(&self, #[out] pSurfaceType: *mut DWORD) -> HRESULT;
+            fn SetDefault(&self) -> HRESULT;
+            fn UseScanLine(&self, UseScanLine: i32) -> HRESULT;
+            fn CanUseScanLine(&self, #[out] UseScanLine: *mut i32) -> HRESULT;
+            fn UseOverlayStretch(&self, UseOverlayStretch: i32) -> HRESULT;
+            fn CanUseOverlayStretch(&self, #[out] UseOverlayStretch: *mut i32) -> HRESULT;
+            fn UseWhenFullScreen(&self, UseWhenFullScreen: i32) -> HRESULT;
+            fn WillUseFullScreen(&self, #[out] UseWhenFullScreen: *mut i32) -> HRESULT;
+        }
+        #[guid(0xdd1d7110_7836_11cf_bf47_00aa0055595a)]
+        interface IFullScreenVideo: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn CountModes(&self, #[out] pModes: *mut i32) -> HRESULT;
+            fn GetModeInfo(&self, Mode: i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32, #[out] pDepth: *mut i32) -> HRESULT;
+            fn GetCurrentMode(&self, #[out] pMode: *mut i32) -> HRESULT;
+            fn IsModeAvailable(&self, Mode: i32) -> HRESULT;
+            fn IsModeEnabled(&self, Mode: i32) -> HRESULT;
+            fn SetEnabled(&self, Mode: i32, bEnabled: i32) -> HRESULT;
+            fn GetClipFactor(&self, #[out] pClipFactor: *mut i32) -> HRESULT;
+            fn SetClipFactor(&self, ClipFactor: i32) -> HRESULT;
+            fn SetMessageDrain(&self, hwnd: HWND) -> HRESULT;
+            fn GetMessageDrain(&self, #[out] hwnd: *mut HWND) -> HRESULT;
+            fn SetMonitor(&self, Monitor: i32) -> HRESULT;
+            fn GetMonitor(&self, #[out] Monitor: *mut i32) -> HRESULT;
+            fn HideOnDeactivate(&self, Hide: i32) -> HRESULT;
+            fn IsHideOnDeactivate(&self) -> HRESULT;
+            fn SetCaption(&self, #[in] strCaption: BSTR) -> HRESULT;
+            fn GetCaption(&self, #[out] pstrCaption: *mut BSTR) -> HRESULT;
+            fn SetDefault(&self) -> HRESULT;
+        }
+        #[guid(0x53479470_f1dd_11cf_bc42_00aa00ac74f6)]
+        interface IFullScreenVideoEx: IFullScreenVideo {
+            #[override_slot(0)]
+            fn QueryInterface(&self, riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            #[override_slot(3)]
+            fn CountModes(&self, #[out] pModes: *mut i32) -> HRESULT;
+            #[override_slot(4)]
+            fn GetModeInfo(&self, Mode: i32, #[out] pWidth: *mut i32, #[out] pHeight: *mut i32, #[out] pDepth: *mut i32) -> HRESULT;
+            #[override_slot(5)]
+            fn GetCurrentMode(&self, #[out] pMode: *mut i32) -> HRESULT;
+            #[override_slot(6)]
+            fn IsModeAvailable(&self, Mode: i32) -> HRESULT;
+            #[override_slot(7)]
+            fn IsModeEnabled(&self, Mode: i32) -> HRESULT;
+            #[override_slot(8)]
+            fn SetEnabled(&self, Mode: i32, bEnabled: i32) -> HRESULT;
+            #[override_slot(9)]
+            fn GetClipFactor(&self, #[out] pClipFactor: *mut i32) -> HRESULT;
+            #[override_slot(10)]
+            fn SetClipFactor(&self, ClipFactor: i32) -> HRESULT;
+            #[override_slot(11)]
+            fn SetMessageDrain(&self, hwnd: HWND) -> HRESULT;
+            #[override_slot(12)]
+            fn GetMessageDrain(&self, #[out] hwnd: *mut HWND) -> HRESULT;
+            #[override_slot(13)]
+            fn SetMonitor(&self, Monitor: i32) -> HRESULT;
+            #[override_slot(14)]
+            fn GetMonitor(&self, #[out] Monitor: *mut i32) -> HRESULT;
+            #[override_slot(15)]
+            fn HideOnDeactivate(&self, Hide: i32) -> HRESULT;
+            #[override_slot(16)]
+            fn IsHideOnDeactivate(&self) -> HRESULT;
+            #[override_slot(17)]
+            fn SetCaption(&self, #[in] strCaption: BSTR) -> HRESULT;
+            #[override_slot(18)]
+            fn GetCaption(&self, #[out] pstrCaption: *mut BSTR) -> HRESULT;
+            #[override_slot(19)]
+            fn SetDefault(&self) -> HRESULT;
+            fn SetAcceleratorTable(&self, hwnd: HWND, hAccel: HACCEL) -> HRESULT;
+            fn GetAcceleratorTable(&self, #[out] phwnd: *mut HWND, phAccel: *mut HACCEL) -> HRESULT;
+            fn KeepPixelAspectRatio(&self, KeepAspect: i32) -> HRESULT;
+            fn IsKeepPixelAspectRatio(&self, #[out] pKeepAspect: *mut i32) -> HRESULT;
+        }
+        #[guid(0x1bd0ecb0_f8e2_11ce_aac6_0020af0b99a3)]
+        interface IQualProp: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn get_FramesDroppedInRenderer(&self, #[out] pcFrames: *mut i32) -> HRESULT;
+            fn get_FramesDrawn(&self, #[out] pcFramesDrawn: *mut i32) -> HRESULT;
+            fn get_AvgFrameRate(&self, #[out] piAvgFrameRate: *mut i32) -> HRESULT;
+            fn get_Jitter(&self, #[out] iJitter: *mut i32) -> HRESULT;
+            fn get_AvgSyncOffset(&self, #[out] piAvg: *mut i32) -> HRESULT;
+            fn get_DevSyncOffset(&self, #[out] piDev: *mut i32) -> HRESULT;
+        }
+        const MAX_SIZE_MPEG1_SEQUENCE_INFO: i32 = 140;
+        struct MPEG1VIDEOINFO {
+            hdr: VIDEOINFOHEADER,
+            dwStartTimeCode: DWORD,
+            cbSequenceHeader: DWORD,
+            bSequenceHeader: [BYTE; 1],
+        }
+        #[arch(X64 | Arm64)]
+        const SIZE_EGA_PALETTE: u64 = 64;
+        #[arch(X86)]
+        const SIZE_EGA_PALETTE: u32 = 64;
+        #[arch(X64 | Arm64)]
+        const SIZE_MASKS: u64 = 12;
+        #[arch(X86)]
+        const SIZE_MASKS: u32 = 12;
+        #[arch(X64 | Arm64)]
+        const SIZE_PALETTE: u64 = 1024;
+        #[arch(X86)]
+        const SIZE_PALETTE: u32 = 1024;
+        const SIZE_PREHEADER: LONG = 48;
+        #[arch(X64 | Arm64)]
+        const SIZE_VIDEOHEADER: u64 = 88;
+        #[arch(X86)]
+        const SIZE_VIDEOHEADER: u32 = 88;
+        struct TRUECOLORINFO {
+            dwBitMasks: [DWORD; 3],
+            bmiColors: [RGBQUAD; 256],
+        }
+        struct VIDEOINFO {
+            rcSource: RECT,
+            rcTarget: RECT,
+            dwBitRate: DWORD,
+            dwBitErrorRate: DWORD,
+            AvgTimePerFrame: REFERENCE_TIME,
+            bmiHeader: BITMAPINFOHEADER,
+            Anonymous: union {
+                bmiColors: [RGBQUAD; 256],
+                dwBitMasks: [DWORD; 3],
+                TrueColorInfo: TRUECOLORINFO,
+            },
+        }
+        struct VIDEOINFOHEADER {
+            rcSource: RECT,
+            rcTarget: RECT,
+            dwBitRate: DWORD,
+            dwBitErrorRate: DWORD,
+            AvgTimePerFrame: REFERENCE_TIME,
+            bmiHeader: BITMAPINFOHEADER,
+        }
+        const iBLUE: i32 = 2;
+        const iEGA_COLORS: i32 = 16;
+        const iGREEN: i32 = 1;
+        const iMASK_COLORS: i32 = 3;
+        const iMAXBITS: i32 = 8;
+        const iPALETTE: i32 = 8;
+        const iPALETTE_COLORS: i32 = 256;
+        const iRED: i32 = 0;
+        const iTRUECOLOR: i32 = 16;
+    }
+}

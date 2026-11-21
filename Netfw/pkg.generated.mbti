@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Netfw"
+
+// Values
+pub const OFF_INET_FIREWALL_APP_CONTAINER_appContainerName : Int32 = 16
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_appContainerSid : Int32 = 0
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_binaries : Int32 = 56
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_capabilities : Int32 = 40
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_description : Int32 = 32
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_displayName : Int32 = 24
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_packageFullName : Int32 = 80
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_userSid : Int32 = 8
+
+pub const OFF_INET_FIREWALL_APP_CONTAINER_workingDirectory : Int32 = 72
+
+pub const OFF_SID_AND_ATTRIBUTES_Attributes : Int32 = 8
+
+pub const OFF_SID_AND_ATTRIBUTES_Sid : Int32 = 0
+
+pub const SIZEOF_INET_FIREWALL_APP_CONTAINER : Int32 = 88
+
+pub const SIZEOF_SID_AND_ATTRIBUTES : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Netfw"
+
+pub fn try_network_isolation_enumerate_app_container_rules(Bytes) -> Result[Unit, Int32]
+
+pub fn try_network_isolation_get_enterprise_id_async(UInt64, UInt32, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_network_isolation_get_enterprise_id_close(UInt64, Int32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,91 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Windns"
+
+// Values
+pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int32 = 0
+
+pub const OFF_DNS_CONNECTION_NAME_LIST_pNames : Int32 = 8
+
+pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int32 = 16
+
+pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int32 = 24
+
+pub const OFF_DNS_CUSTOM_SERVER_dwServerType : Int32 = 0
+
+pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int32 = 8
+
+pub const OFF_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 12
+
+pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int32 = 0
+
+pub const OFF_DNS_QUERY_CANCEL_Reserved : Int32 = 0
+
+pub const OFF_DNS_RECORDA_Data : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Flags : Int32 = 20
+
+pub const OFF_DNS_RECORDA_dwReserved : Int32 = 28
+
+pub const OFF_DNS_RECORDA_dwTtl : Int32 = 24
+
+pub const OFF_DNS_RECORDA_pName : Int32 = 8
+
+pub const OFF_DNS_RECORDA_pNext : Int32 = 0
+
+pub const OFF_DNS_RECORDA_wDataLength : Int32 = 18
+
+pub const OFF_DNS_RECORDA_wType : Int32 = 16
+
+pub const SIZEOF_DNS_CONNECTION_NAME_LIST : Int32 = 16
+
+pub const SIZEOF_DNS_CUSTOM_SERVER : Int32 = 56
+
+pub const SIZEOF_DNS_MESSAGE_BUFFER : Int32 = 13
+
+pub const SIZEOF_DNS_QUERY_CANCEL : Int32 = 32
+
+pub const SIZEOF_DNS_RECORDA : Int32 = 88
+
+pub const WIN32_PACKAGE : String = "Windns"
+
+pub fn acquire_context_handle_a(UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn acquire_context_handle_w(UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn cancel_query(Bytes) -> Result[Unit, Int32]
+
+pub fn connection_free_name_list(Bytes) -> Unit
+
+pub fn extract_records_from_message_w(Bytes, UInt16, Bytes) -> Result[Unit, Int32]
+
+pub fn free_custom_servers(Bytes, Bytes) -> Unit
+
+pub fn is_flat_record(Bytes, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn name_compare_a(UInt64, UInt64) -> Bool
+
+pub fn name_compare_w(UInt64, UInt64) -> Bool
+
+pub fn query_config(Int32, UInt32, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn record_compare(Bytes, Bytes) -> Bool
+
+pub fn record_copy_ex(Bytes, Int32, Int32) -> UInt64
+
+pub fn record_set_detach(Bytes) -> UInt64
+
+pub fn try_write_question_to_buffer_utf8(Bytes, Bytes, UInt64, UInt16, UInt16, Int32) -> Result[Unit, UInt32]
+
+pub fn try_write_question_to_buffer_w(Bytes, Bytes, UInt64, UInt16, UInt16, Int32) -> Result[Unit, UInt32]
+
+pub fn validate_name_a(UInt64, Int32) -> Result[Unit, Int32]
+
+pub fn validate_name_w(UInt64, Int32) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

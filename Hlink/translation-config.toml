@@ -1,0 +1,18 @@
+[unit]
+framework = "Hlink"
+rdl = "metadata/win32/hlink.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "hlink.generated"
+
+[allowlist]
+# Hyperlink helpers without IUnknown/IHlink/IMoniker args. Full COM projection later.
+HlinkCreateShortcutFromString = true
+HlinkGetSpecialReference = true
+HlinkGetValueFromParams = true
+HlinkIsShortcut = true
+HlinkResolveShortcutToString = true
+HlinkSetSpecialReference = true
+HlinkTranslateURL = true
+
+[link]
+msvc_libs = "hlink.lib"

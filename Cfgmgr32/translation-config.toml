@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cfgmgr32"
+rdl = "metadata/win32/cfgmgr32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cfgmgr32.generated"
+
+[allowlist]
+# Skipped: Range/log-conf/resource descriptors, machine-ex variants, class-property buffers,
+# CM_Request_Eject_PC / CM_Reenumerate_DevNode.
+CMP_WaitNoPendingInstallEvents = true
+CM_Locate_DevNodeW = true
+CM_Get_Parent = true
+CM_Get_Child = true
+CM_Get_Sibling = true
+CM_Get_Depth = true
+CM_Enable_DevNode = true
+CM_Disable_DevNode = true
+CM_Get_Device_ID_Size = true
+CM_Get_Device_IDW = true
+CM_Is_Dock_Station_Present = true
+CM_MapCrToWin32Err = true
+
+CM_Locate_DevNodeA = true
+CM_Get_Device_IDA = true
+CM_Get_Parent_Ex = true
+CM_Get_Child_Ex = true
+CM_Get_Sibling_Ex = true
+CM_Get_Depth_Ex = true
+CM_Enable_DevNode_Ex = true
+CM_Disable_DevNode_Ex = true
+CM_Get_DevNode_Status = true
+CM_Is_Dock_Station_Present_Ex = true
+
+[link]
+msvc_libs = "setupapi.lib"

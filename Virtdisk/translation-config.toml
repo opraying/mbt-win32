@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Virtdisk"
+rdl = "metadata/win32/virtdisk.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "virtdisk.generated"
+
+[allowlist]
+BreakMirrorVirtualDisk = true
+CompleteForkVirtualDisk = true
+DetachVirtualDisk = true
+DeleteVirtualDiskMetadata = true
+GetVirtualDiskPhysicalPath = true
+GetAllAttachedVirtualDiskPhysicalPaths = true
+CompactVirtualDisk = true
+GetVirtualDiskOperationProgress = true
+AddVirtualDiskParent = true
+ExpandVirtualDisk = true
+GetVirtualDiskInformation = true
+MergeVirtualDisk = true
+ResizeVirtualDisk = true
+EnumerateVirtualDiskMetadata = true
+GetVirtualDiskMetadata = true
+SetVirtualDiskMetadata = true
+# Skipped: Open/Create/AttachVirtualDisk (option structs); Surface/Unsurface (not in winmd).
+
+[link]
+msvc_libs = "virtdisk.lib"

@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Webauthn"
+rdl = "metadata/win32/webauthn.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "webauthn.generated"
+
+[allowlist]
+WebAuthNGetApiVersionNumber = true
+WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable = true
+WebAuthNGetErrorName = true
+WebAuthNGetW3CExceptionDOMError = true
+WebAuthNGetCancellationId = true
+WebAuthNCancelCurrentOperation = true
+WebAuthNFreeAssertion = true
+WebAuthNFreeCredentialAttestation = true
+WebAuthNFreeAuthenticatorList = true
+WebAuthNFreePlatformCredentialList = true
+WebAuthNDeletePlatformCredential = true
+# Skipped: MakeCredential / GetAssertion / list queries (heavy option structs).
+
+[link]
+msvc_libs = "webauthn.lib"

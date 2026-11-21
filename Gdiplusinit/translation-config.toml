@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Gdiplusinit"
+rdl = "metadata/win32/gdiplusinit.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusinit.generated"
+
+[allowlist]
+# GDI+ startup/shutdown (gdiplus.dll). Callbacks are types, not DLL exports.
+GdiplusStartup = true
+GdiplusShutdown = true
+
+[link]
+msvc_libs = "gdiplus.lib"

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Utilapiset"
+
+// Values
+pub const WIN32_PACKAGE : String = "Utilapiset"
+
+pub fn bad_read_ptr(UInt64, UInt64) -> Bool
+
+pub fn bad_string_ptr_w(UInt64, UInt64) -> Bool
+
+pub fn bad_write_ptr(UInt64, UInt64) -> Bool
+
+pub fn try_beep(UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_decode_pointer(UInt64) -> UInt64
+
+pub fn try_decode_remote_pointer(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_decode_system_pointer(UInt64) -> UInt64
+
+pub fn try_encode_pointer(UInt64) -> UInt64
+
+pub fn try_encode_remote_pointer(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_encode_system_pointer(UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

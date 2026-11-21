@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Winnetwk"
+
+// Values
+pub const WIN32_PACKAGE : String = "Winnetwk"
+
+pub fn cancel_connection2a(UInt64, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn cancel_connection2w(UInt64, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn cancel_connection_a(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn cancel_connection_w(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn close_enum(UInt64) -> Result[Unit, UInt32]
+
+pub fn get_connection_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_connection_w(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_user_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_user_w(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

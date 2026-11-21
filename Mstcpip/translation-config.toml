@@ -1,0 +1,26 @@
+[unit]
+framework = "Mstcpip"
+rdl = "metadata/win32/mstcpip.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mstcpip.generated"
+
+[allowlist]
+RtlIpv4AddressToStringA = true
+RtlIpv4AddressToStringW = true
+RtlIpv4StringToAddressA = true
+RtlIpv4StringToAddressW = true
+RtlIpv6AddressToStringA = true
+RtlIpv6AddressToStringW = true
+RtlIpv6StringToAddressA = true
+RtlIpv6StringToAddressW = true
+RtlIpv4AddressToStringExA = true
+RtlIpv4StringToAddressExA = true
+RtlIpv4AddressToStringExW = true
+RtlIpv4StringToAddressExW = true
+RtlIpv6AddressToStringExA = true
+RtlIpv6AddressToStringExW = true
+RtlIpv6StringToAddressExA = true
+RtlIpv6StringToAddressExW = true
+
+[link]
+msvc_libs = "ntdll.lib"

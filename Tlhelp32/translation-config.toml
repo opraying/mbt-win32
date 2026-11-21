@@ -1,0 +1,26 @@
+[unit]
+framework = "Tlhelp32"
+rdl = "metadata/win32/tlhelp32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "tlhelp32.generated"
+
+[allowlist]
+CreateToolhelp32Snapshot = true
+Process32FirstW = true
+Process32NextW = true
+Module32FirstW = true
+Module32NextW = true
+Thread32First = true
+Thread32Next = true
+Toolhelp32ReadProcessMemory = true
+Process32First = true
+Process32Next = true
+Heap32First = true
+Heap32Next = true
+Heap32ListFirst = true
+Heap32ListNext = true
+Module32First = true
+Module32Next = true
+
+[link]
+msvc_libs = "kernel32.lib"

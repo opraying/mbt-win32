@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Nldef"
+
+// Values
+pub const NET_IF_CURRENT_SESSION : UInt32 = 4294967295
+
+pub const NL_MAX_METRIC_COMPONENT : UInt32 = 2147483647
+
+pub const NlpoDhcp : Int32 = 3
+
+pub const NlpoManual : Int32 = 1
+
+pub const NlpoOther : Int32 = 0
+
+pub const NlpoRouterAdvertisement : Int32 = 4
+
+pub const NlpoWellKnown : Int32 = 2
+
+pub const WIN32_PACKAGE : String = "Nldef"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

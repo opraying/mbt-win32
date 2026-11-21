@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ncrypt"
+
+// Values
+pub const OFF_BCryptBufferDesc_cBuffers : Int32 = 4
+
+pub const OFF_BCryptBufferDesc_pBuffers : Int32 = 8
+
+pub const OFF_BCryptBufferDesc_ulVersion : Int32 = 0
+
+pub const OFF_NCryptAlgorithmName_dwAlgOperations : Int32 = 12
+
+pub const OFF_NCryptAlgorithmName_dwClass : Int32 = 8
+
+pub const OFF_NCryptAlgorithmName_dwFlags : Int32 = 16
+
+pub const OFF_NCryptAlgorithmName_pszName : Int32 = 0
+
+pub const OFF_NCryptKeyName_dwFlags : Int32 = 20
+
+pub const OFF_NCryptKeyName_dwLegacyKeySpec : Int32 = 16
+
+pub const OFF_NCryptKeyName_pszAlgid : Int32 = 8
+
+pub const OFF_NCryptKeyName_pszName : Int32 = 0
+
+pub const OFF_NCryptProviderName_pszComment : Int32 = 8
+
+pub const OFF_NCryptProviderName_pszName : Int32 = 0
+
+pub const SIZEOF_BCryptBufferDesc : Int32 = 16
+
+pub const SIZEOF_NCryptAlgorithmName : Int32 = 24
+
+pub const SIZEOF_NCryptKeyName : Int32 = 24
+
+pub const SIZEOF_NCryptProviderName : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Ncrypt"
+
+pub fn is_alg_supported(UInt64, Bytes, UInt32) -> Bool
+
+pub fn is_key_handle(UInt64) -> Bool
+
+pub fn try_n_crypt_create_persisted_key(UInt64, Bytes, UInt64, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_decrypt(UInt64, UInt64, UInt32, UInt64, UInt64, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_delete_key(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_encrypt(UInt64, UInt64, UInt32, UInt64, UInt64, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_enum_algorithms(UInt64, UInt32, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_finalize_key(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_free_buffer(UInt64) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_free_object(UInt64) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_get_property(UInt64, Bytes, UInt64, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_open_key(UInt64, Bytes, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_open_storage_provider(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_set_property(UInt64, Bytes, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

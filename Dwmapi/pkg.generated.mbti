@@ -1,0 +1,163 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dwmapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const DWMWA_ALLOW_NCPAINT : Int32 = 4
+
+pub const DWMWA_BORDER_COLOR : Int32 = 34
+
+pub const DWMWA_BORDER_MARGINS : Int32 = 40
+
+pub const DWMWA_CAPTION_BUTTON_BOUNDS : Int32 = 5
+
+pub const DWMWA_CAPTION_COLOR : Int32 = 35
+
+pub const DWMWA_CLOAK : Int32 = 13
+
+pub const DWMWA_CLOAKED : Int32 = 14
+
+pub const DWMWA_DISALLOW_PEEK : Int32 = 11
+
+pub const DWMWA_EXCLUDED_FROM_PEEK : Int32 = 12
+
+pub const DWMWA_EXTENDED_FRAME_BOUNDS : Int32 = 9
+
+pub const DWMWA_FLIP3D_POLICY : Int32 = 8
+
+pub const DWMWA_FORCE_ICONIC_REPRESENTATION : Int32 = 7
+
+pub const DWMWA_FREEZE_REPRESENTATION : Int32 = 15
+
+pub const DWMWA_HAS_ICONIC_BITMAP : Int32 = 10
+
+pub const DWMWA_LAST : Int32 = 41
+
+pub const DWMWA_NCRENDERING_ENABLED : Int32 = 1
+
+pub const DWMWA_NCRENDERING_POLICY : Int32 = 2
+
+pub const DWMWA_NONCLIENT_RTL_LAYOUT : Int32 = 6
+
+pub const DWMWA_PASSIVE_UPDATE_MODE : Int32 = 16
+
+pub const DWMWA_REDIRECTIONBITMAP_ALPHA : Int32 = 39
+
+pub const DWMWA_SYSTEMBACKDROP_TYPE : Int32 = 38
+
+pub const DWMWA_TEXT_COLOR : Int32 = 36
+
+pub const DWMWA_TRANSITIONS_FORCEDISABLED : Int32 = 3
+
+pub const DWMWA_USE_HOSTBACKDROPBRUSH : Int32 = 17
+
+pub const DWMWA_USE_IMMERSIVE_DARK_MODE : Int32 = 20
+
+pub const DWMWA_VISIBLE_FRAME_BORDER_THICKNESS : Int32 = 37
+
+pub const DWMWA_WINDOW_CORNER_PREFERENCE : Int32 = 33
+
+pub const OFF_DWM_BLURBEHIND_dwFlags : Int32 = 0
+
+pub const OFF_DWM_BLURBEHIND_fEnable : Int32 = 4
+
+pub const OFF_DWM_BLURBEHIND_fTransitionOnMaximized : Int32 = 16
+
+pub const OFF_DWM_BLURBEHIND_hRgnBlur : Int32 = 8
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_dwFlags : Int32 = 0
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_fSourceClientAreaOnly : Int32 = 41
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_fVisible : Int32 = 37
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_opacity : Int32 = 36
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcDestination : Int32 = 4
+
+pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcSource : Int32 = 20
+
+pub const OFF_MARGINS_cxLeftWidth : Int32 = 0
+
+pub const OFF_MARGINS_cxRightWidth : Int32 = 4
+
+pub const OFF_MARGINS_cyBottomHeight : Int32 = 12
+
+pub const OFF_MARGINS_cyTopHeight : Int32 = 8
+
+pub const OFF_POINT_x : Int32 = 0
+
+pub const OFF_POINT_y : Int32 = 4
+
+pub const OFF_SIZE_cx : Int32 = 0
+
+pub const OFF_SIZE_cy : Int32 = 4
+
+pub const SIZEOF_DWM_BLURBEHIND : Int32 = 20
+
+pub const SIZEOF_DWM_THUMBNAIL_PROPERTIES : Int32 = 45
+
+pub const SIZEOF_MARGINS : Int32 = 16
+
+pub const SIZEOF_POINT : Int32 = 8
+
+pub const SIZEOF_SIZE : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Dwmapi"
+
+pub fn attach_mil_content(UInt64) -> Result[Unit, Int32]
+
+pub fn def_window_proc(UInt64, UInt32, UInt64, Int64, Bytes) -> Result[Unit, Int32]
+
+pub fn detach_mil_content(UInt64) -> Result[Unit, Int32]
+
+pub fn enable_blur_behind_window(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn enable_composition(UInt32) -> Result[Unit, Int32]
+
+pub fn enable_mmcss(Int32) -> Result[Unit, Int32]
+
+pub fn extend_frame_into_client_area(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn flush() -> Result[Unit, Int32]
+
+pub fn get_colorization_color(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn get_transport_attributes(Bytes, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn get_unmet_tab_requirements(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn get_window_attribute(UInt64, UInt32, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn invalidate_iconic_bitmaps(UInt64) -> Result[Unit, Int32]
+
+pub fn is_composition_enabled() -> Bool
+
+pub fn query_thumbnail_source_size(Int64, Bytes) -> Result[Unit, Int32]
+
+pub fn register_thumbnail(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn set_iconic_live_preview_bitmap(UInt64, UInt64, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn set_iconic_thumbnail(UInt64, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn set_window_attribute(UInt64, UInt32, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn set_window_dark_mode(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn transition_owned_window(UInt64, Int32) -> Result[Unit, Int32]
+
+pub fn unregister_thumbnail(Int64) -> Result[Unit, Int32]
+
+pub fn update_thumbnail_properties(Int64, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

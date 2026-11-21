@@ -1,0 +1,24 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Data_Xml_Dom"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Data.Xml.Dom"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "XmlDocument",
+  "IXmlDocument",
+  "IXmlDocumentIO",
+  "IXmlNode",
+  "IXmlElement",
+  "IXmlAttribute",
+  "IXmlText",
+  "IXmlNodeSelector",
+  "IXmlNodeSerializer",
+  "IXmlNodeList",
+  "IXmlNamedNodeMap",
+  "NodeType",
+]

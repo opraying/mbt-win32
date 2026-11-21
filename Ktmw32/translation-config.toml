@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ktmw32"
+rdl = "metadata/win32/ktmw32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ktmw32.generated"
+
+[allowlist]
+CommitTransaction = true
+CommitTransactionAsync = true
+RollbackTransaction = true
+RollbackTransactionAsync = true
+RecoverResourceManager = true
+RecoverTransactionManager = true
+RecoverEnlistment = true
+CreateTransaction = true
+OpenTransaction = true
+GetTransactionId = true
+CreateTransactionManager = true
+OpenTransactionManager = true
+GetTransactionManagerId = true
+CommitComplete = true
+CommitEnlistment = true
+PrepareComplete = true
+PrepareEnlistment = true
+RollbackComplete = true
+RollbackEnlistment = true
+SetTransactionInformation = true
+# Skipped: CreateEnlistment/ResourceManager* SECURITY_ATTRIBUTES+GUID-heavy; GetNotification* async.
+
+[link]
+msvc_libs = "ktmw32.lib"

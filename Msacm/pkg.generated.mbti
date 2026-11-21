@@ -1,0 +1,153 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Msacm"
+
+// Values
+pub const OFF_ACMDRIVERDETAILSW_cFilterTags : Int32 = 32
+
+pub const OFF_ACMDRIVERDETAILSW_cFormatTags : Int32 = 28
+
+pub const OFF_ACMDRIVERDETAILSW_cbStruct : Int32 = 0
+
+pub const OFF_ACMDRIVERDETAILSW_fccComp : Int32 = 8
+
+pub const OFF_ACMDRIVERDETAILSW_fccType : Int32 = 4
+
+pub const OFF_ACMDRIVERDETAILSW_fdwSupport : Int32 = 24
+
+pub const OFF_ACMDRIVERDETAILSW_hicon : Int32 = 36
+
+pub const OFF_ACMDRIVERDETAILSW_szCopyright : Int32 = 364
+
+pub const OFF_ACMDRIVERDETAILSW_szFeatures : Int32 = 780
+
+pub const OFF_ACMDRIVERDETAILSW_szLicensing : Int32 = 524
+
+pub const OFF_ACMDRIVERDETAILSW_szLongName : Int32 = 108
+
+pub const OFF_ACMDRIVERDETAILSW_szShortName : Int32 = 44
+
+pub const OFF_ACMDRIVERDETAILSW_vdwACM : Int32 = 16
+
+pub const OFF_ACMDRIVERDETAILSW_vdwDriver : Int32 = 20
+
+pub const OFF_ACMDRIVERDETAILSW_wMid : Int32 = 12
+
+pub const OFF_ACMDRIVERDETAILSW_wPid : Int32 = 14
+
+pub const OFF_ACMFILTERDETAILSW_cbStruct : Int32 = 0
+
+pub const OFF_ACMFILTERDETAILSW_cbwfltr : Int32 = 24
+
+pub const OFF_ACMFILTERDETAILSW_dwFilterIndex : Int32 = 4
+
+pub const OFF_ACMFILTERDETAILSW_dwFilterTag : Int32 = 8
+
+pub const OFF_ACMFILTERDETAILSW_fdwSupport : Int32 = 12
+
+pub const OFF_ACMFILTERDETAILSW_pwfltr : Int32 = 16
+
+pub const OFF_ACMFILTERDETAILSW_szFilter : Int32 = 28
+
+pub const OFF_ACMFILTERTAGDETAILSW_cStandardFilters : Int32 = 20
+
+pub const OFF_ACMFILTERTAGDETAILSW_cbFilterSize : Int32 = 12
+
+pub const OFF_ACMFILTERTAGDETAILSW_cbStruct : Int32 = 0
+
+pub const OFF_ACMFILTERTAGDETAILSW_dwFilterTag : Int32 = 8
+
+pub const OFF_ACMFILTERTAGDETAILSW_dwFilterTagIndex : Int32 = 4
+
+pub const OFF_ACMFILTERTAGDETAILSW_fdwSupport : Int32 = 16
+
+pub const OFF_ACMFILTERTAGDETAILSW_szFilterTag : Int32 = 24
+
+pub const OFF_ACMFORMATTAGDETAILSW_cStandardFormats : Int32 = 20
+
+pub const OFF_ACMFORMATTAGDETAILSW_cbFormatSize : Int32 = 12
+
+pub const OFF_ACMFORMATTAGDETAILSW_cbStruct : Int32 = 0
+
+pub const OFF_ACMFORMATTAGDETAILSW_dwFormatTag : Int32 = 8
+
+pub const OFF_ACMFORMATTAGDETAILSW_dwFormatTagIndex : Int32 = 4
+
+pub const OFF_ACMFORMATTAGDETAILSW_fdwSupport : Int32 = 16
+
+pub const OFF_ACMFORMATTAGDETAILSW_szFormatTag : Int32 = 24
+
+pub const OFF_ACMSTREAMHEADER_cbDstLength : Int32 = 48
+
+pub const OFF_ACMSTREAMHEADER_cbDstLengthUsed : Int32 = 52
+
+pub const OFF_ACMSTREAMHEADER_cbSrcLength : Int32 = 24
+
+pub const OFF_ACMSTREAMHEADER_cbSrcLengthUsed : Int32 = 28
+
+pub const OFF_ACMSTREAMHEADER_cbStruct : Int32 = 0
+
+pub const OFF_ACMSTREAMHEADER_dwDstUser : Int32 = 56
+
+pub const OFF_ACMSTREAMHEADER_dwReservedDriver : Int32 = 64
+
+pub const OFF_ACMSTREAMHEADER_dwSrcUser : Int32 = 32
+
+pub const OFF_ACMSTREAMHEADER_dwUser : Int32 = 8
+
+pub const OFF_ACMSTREAMHEADER_fdwStatus : Int32 = 4
+
+pub const OFF_ACMSTREAMHEADER_pbDst : Int32 = 40
+
+pub const OFF_ACMSTREAMHEADER_pbSrc : Int32 = 16
+
+pub const OFF_WAVEFORMATEX_cbSize : Int32 = 16
+
+pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int32 = 8
+
+pub const OFF_WAVEFORMATEX_nBlockAlign : Int32 = 12
+
+pub const OFF_WAVEFORMATEX_nChannels : Int32 = 2
+
+pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int32 = 4
+
+pub const OFF_WAVEFORMATEX_wBitsPerSample : Int32 = 14
+
+pub const OFF_WAVEFORMATEX_wFormatTag : Int32 = 0
+
+pub const OFF_tACMFORMATDETAILSW_cbStruct : Int32 = 0
+
+pub const OFF_tACMFORMATDETAILSW_cbwfx : Int32 = 24
+
+pub const OFF_tACMFORMATDETAILSW_dwFormatIndex : Int32 = 4
+
+pub const OFF_tACMFORMATDETAILSW_dwFormatTag : Int32 = 8
+
+pub const OFF_tACMFORMATDETAILSW_fdwSupport : Int32 = 12
+
+pub const OFF_tACMFORMATDETAILSW_pwfx : Int32 = 16
+
+pub const OFF_tACMFORMATDETAILSW_szFormat : Int32 = 28
+
+pub const SIZEOF_ACMDRIVERDETAILSW : Int32 = 1804
+
+pub const SIZEOF_ACMFILTERDETAILSW : Int32 = 284
+
+pub const SIZEOF_ACMFILTERTAGDETAILSW : Int32 = 120
+
+pub const SIZEOF_ACMFORMATTAGDETAILSW : Int32 = 120
+
+pub const SIZEOF_ACMSTREAMHEADER : Int32 = 124
+
+pub const SIZEOF_WAVEFORMATEX : Int32 = 18
+
+pub const SIZEOF_tACMFORMATDETAILSW : Int32 = 284
+
+pub const WIN32_PACKAGE : String = "Msacm"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,21 @@
+# Exclusive claim was `mpr` (MPR.dll). RDL stem is winnetwk → package Winnetwk.
+[unit]
+framework = "Winnetwk"
+rdl = "metadata/win32/winnetwk.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winnetwk.generated"
+
+[allowlist]
+# Simple WNet* disconnect / enum / user helpers.
+WNetCancelConnectionA = true
+WNetCancelConnectionW = true
+WNetCancelConnection2A = true
+WNetCancelConnection2W = true
+WNetCloseEnum = true
+WNetGetUserA = true
+WNetGetUserW = true
+WNetGetConnectionA = true
+WNetGetConnectionW = true
+
+[link]
+msvc_libs = "mpr.lib"

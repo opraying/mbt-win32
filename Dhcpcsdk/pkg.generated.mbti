@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dhcpcsdk"
+
+// Values
+pub const OFF_DHCPCAPI_CLASSID_Data : Int32 = 8
+
+pub const OFF_DHCPCAPI_CLASSID_Flags : Int32 = 0
+
+pub const OFF_DHCPCAPI_CLASSID_nBytesData : Int32 = 16
+
+pub const OFF_DHCPCAPI_PARAMS_ARRAY_Params : Int32 = 8
+
+pub const OFF_DHCPCAPI_PARAMS_ARRAY_nParams : Int32 = 0
+
+pub const OFF_DHCPV6CAPI_CLASSID_Data : Int32 = 8
+
+pub const OFF_DHCPV6CAPI_CLASSID_Flags : Int32 = 0
+
+pub const OFF_DHCPV6CAPI_CLASSID_nBytesData : Int32 = 16
+
+pub const OFF_DHCPV6CAPI_PARAMS_ARRAY_Params : Int32 = 8
+
+pub const OFF_DHCPV6CAPI_PARAMS_ARRAY_nParams : Int32 = 0
+
+pub const OFF_DHCPV6PrefixLeaseInformation_LastRenewalTime : Int32 = 48
+
+pub const OFF_DHCPV6PrefixLeaseInformation_MaxLeaseExpirationTime : Int32 = 40
+
+pub const OFF_DHCPV6PrefixLeaseInformation_ServerId : Int32 = 64
+
+pub const OFF_DHCPV6PrefixLeaseInformation_ServerIdLen : Int32 = 72
+
+pub const OFF_DHCPV6PrefixLeaseInformation_T1 : Int32 = 24
+
+pub const OFF_DHCPV6PrefixLeaseInformation_T2 : Int32 = 32
+
+pub const OFF_DHCPV6PrefixLeaseInformation_iaid : Int32 = 16
+
+pub const OFF_DHCPV6PrefixLeaseInformation_nPrefixes : Int32 = 0
+
+pub const OFF_DHCPV6PrefixLeaseInformation_prefixArray : Int32 = 8
+
+pub const OFF_DHCPV6PrefixLeaseInformation_status : Int32 = 56
+
+pub const SIZEOF_DHCPCAPI_CLASSID : Int32 = 24
+
+pub const SIZEOF_DHCPCAPI_PARAMS_ARRAY : Int32 = 16
+
+pub const SIZEOF_DHCPV6CAPI_CLASSID : Int32 = 24
+
+pub const SIZEOF_DHCPV6CAPI_PARAMS_ARRAY : Int32 = 16
+
+pub const SIZEOF_DHCPV6PrefixLeaseInformation : Int32 = 80
+
+pub const WIN32_PACKAGE : String = "Dhcpcsdk"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

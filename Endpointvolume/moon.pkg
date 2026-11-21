@@ -1,0 +1,7 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Combaseapi",
+  "win32/Mmdeviceapi",
+}
+
+supported_targets = "native"

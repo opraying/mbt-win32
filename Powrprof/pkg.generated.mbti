@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Powrprof"
+
+// Values
+pub const WIN32_PACKAGE : String = "Powrprof"
+
+pub fn try_can_user_write_pwr_scheme() -> Bool
+
+pub fn try_delete_pwr_scheme(UInt32) -> Result[Unit, UInt32]
+
+pub fn try_device_power_close() -> Result[Unit, UInt32]
+
+pub fn try_device_power_open(UInt32) -> Result[Unit, UInt32]
+
+pub fn try_get_active_pwr_scheme(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_pwr_disk_spindown_range(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_is_pwr_hibernate_allowed() -> Bool
+
+pub fn try_is_pwr_shutdown_allowed() -> Bool
+
+pub fn try_is_pwr_suspend_allowed() -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

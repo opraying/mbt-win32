@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sqltypes"
+rdl = "metadata/win32/sqltypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sqltypes.generated"
+
+[allowlist]
+# sqltypes.rdl is ODBC typedefs/handles only (0 DLL exports).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

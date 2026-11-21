@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Traffic"
+
+// Values
+pub const OFF_ENUMERATION_BUFFER_FlowName : Int32 = 10
+
+pub const OFF_ENUMERATION_BUFFER_FlowNameLength : Int32 = 8
+
+pub const OFF_ENUMERATION_BUFFER_GenericFilter : Int32 = 544
+
+pub const OFF_ENUMERATION_BUFFER_Length : Int32 = 0
+
+pub const OFF_ENUMERATION_BUFFER_NumberOfFilters : Int32 = 536
+
+pub const OFF_ENUMERATION_BUFFER_OwnerProcessId : Int32 = 4
+
+pub const OFF_ENUMERATION_BUFFER_pFlow : Int32 = 528
+
+pub const OFF_TCI_CLIENT_FUNC_LIST_ClAddFlowCompleteHandler : Int32 = 8
+
+pub const OFF_TCI_CLIENT_FUNC_LIST_ClDeleteFlowCompleteHandler : Int32 = 24
+
+pub const OFF_TCI_CLIENT_FUNC_LIST_ClModifyFlowCompleteHandler : Int32 = 16
+
+pub const OFF_TCI_CLIENT_FUNC_LIST_ClNotifyHandler : Int32 = 0
+
+pub const OFF_TC_GEN_FILTER_AddressType : Int32 = 0
+
+pub const OFF_TC_GEN_FILTER_Mask : Int32 = 16
+
+pub const OFF_TC_GEN_FILTER_Pattern : Int32 = 8
+
+pub const OFF_TC_GEN_FILTER_PatternSize : Int32 = 4
+
+pub const OFF_TC_GEN_FLOW_ReceivingFlowspec : Int32 = 32
+
+pub const OFF_TC_GEN_FLOW_SendingFlowspec : Int32 = 0
+
+pub const OFF_TC_GEN_FLOW_TcObjects : Int32 = 68
+
+pub const OFF_TC_GEN_FLOW_TcObjectsLength : Int32 = 64
+
+pub const OFF_TC_IFC_DESCRIPTOR_AddressListDesc : Int32 = 24
+
+pub const OFF_TC_IFC_DESCRIPTOR_Length : Int32 = 0
+
+pub const OFF_TC_IFC_DESCRIPTOR_pInterfaceID : Int32 = 16
+
+pub const OFF_TC_IFC_DESCRIPTOR_pInterfaceName : Int32 = 8
+
+pub const SIZEOF_ENUMERATION_BUFFER : Int32 = 568
+
+pub const SIZEOF_TCI_CLIENT_FUNC_LIST : Int32 = 32
+
+pub const SIZEOF_TC_GEN_FILTER : Int32 = 24
+
+pub const SIZEOF_TC_GEN_FLOW : Int32 = 76
+
+pub const SIZEOF_TC_IFC_DESCRIPTOR : Int32 = 40
+
+pub const WIN32_PACKAGE : String = "Traffic"
+
+pub fn add_filter(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn add_flow(UInt64, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn close_interface(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_filter(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_flow(UInt64) -> Result[Unit, UInt32]
+
+pub fn deregister_client(UInt64) -> Result[Unit, UInt32]
+
+pub fn enumerate_flows(UInt64, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn enumerate_interfaces(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_flow_name_w(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn modify_flow(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn open_interface_w(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn register_client(UInt32, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

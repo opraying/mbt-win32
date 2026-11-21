@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Wct"
+
+// Values
+pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectStatus : Int32 = 4
+
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectType : Int32 = 0
+
+pub const SIZEOF_WAITCHAIN_NODE_INFO : Int32 = 280
+
+pub const WIN32_PACKAGE : String = "Wct"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

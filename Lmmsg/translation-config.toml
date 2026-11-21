@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmmsg"
+rdl = "metadata/win32/lmmsg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmmsg.generated"
+
+[allowlist]
+NetMessageBufferSend = true
+NetMessageNameAdd = true
+NetMessageNameDel = true
+# Skipped: NetMessageNameEnum / GetInfo (resume/buffer outs).
+
+[link]
+msvc_libs = "netapi32.lib"

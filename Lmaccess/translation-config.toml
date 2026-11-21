@@ -1,0 +1,27 @@
+[unit]
+framework = "Lmaccess"
+rdl = "metadata/win32/lmaccess.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmaccess.generated"
+
+[allowlist]
+# Net* user/group helpers. Buffer-enum / SID-heavy paths emit as Bytes/UInt64.
+NetUserDel = true
+NetUserAdd = true
+NetUserChangePassword = true
+NetUserGetInfo = true
+NetUserSetInfo = true
+NetUserEnum = true
+NetGroupDel = true
+NetGroupAdd = true
+NetGroupAddUser = true
+NetGroupDelUser = true
+NetLocalGroupDel = true
+NetLocalGroupAdd = true
+NetLocalGroupAddMembers = true
+NetLocalGroupDelMembers = true
+NetGetDCName = true
+NetGetAnyDCName = true
+
+[link]
+msvc_libs = "netapi32.lib"

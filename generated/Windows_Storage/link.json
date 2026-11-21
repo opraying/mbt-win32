@@ -1,0 +1,5 @@
+{
+  "package": "win32/Windows_Storage",
+  "dlls": [],
+  "msvc_libs": ["runtimeobject.lib", "ole32.lib"]
+}

@@ -1,0 +1,55 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Objbase"
+rdl = "metadata/win32/objbase.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "objbase.generated"
+
+[allowlist]
+# ole32 COM init/moniker/storage helpers. Skipped: none from RDL extern surface (dflayout StgOpenLayoutDocfile included).
+BindMoniker = true
+CoAllowSetForegroundWindow = true
+CoBuildVersion = true
+CoDosDateTimeToFileTime = true
+CoFileTimeToDosDateTime = true
+CoFreeAllLibraries = true
+CoFreeLibrary = true
+CoGetInstanceFromFile = true
+CoGetInstanceFromIStorage = true
+CoGetObject = true
+CoGetSystemSecurityPermissions = true
+CoInitialize = true
+CoInstall = true
+CoIsOle1Class = true
+CoLoadLibrary = true
+CoRegisterChannelHook = true
+CoRegisterInitializeSpy = true
+CoRegisterMallocSpy = true
+CoRegisterMessageFilter = true
+CoRevokeInitializeSpy = true
+CoRevokeMallocSpy = true
+CoTreatAsClass = true
+CreateAntiMoniker = true
+CreateBindCtx = true
+CreateClassMoniker = true
+CreateDataCache = true
+CreateFileMoniker = true
+CreateGenericComposite = true
+CreateItemMoniker = true
+CreateObjrefMoniker = true
+CreatePointerMoniker = true
+CreateStdProgressIndicator = true
+DcomChannelSetHResult = true
+GetClassFile = true
+GetRunningObjectTable = true
+MkParseDisplayName = true
+MonikerCommonPrefixWith = true
+MonikerRelativePathTo = true
+StgGetIFillLockBytesOnFile = true
+StgGetIFillLockBytesOnILockBytes = true
+StgOpenAsyncDocfileOnIFillLockBytes = true
+StgOpenLayoutDocfile = true
+
+[link]
+msvc_libs = "ole32.lib;dflayout.lib"

@@ -1,0 +1,179 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Prsht"
+
+// Values
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int32 = 24
+
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous2 : Int32 = 48
+
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous3 : Int32 = 56
+
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous4 : Int32 = 72
+
+pub const OFF_PROPSHEETHEADERA_V2_Anonymous5 : Int32 = 88
+
+pub const OFF_PROPSHEETHEADERA_V2_dwFlags : Int32 = 4
+
+pub const OFF_PROPSHEETHEADERA_V2_dwSize : Int32 = 0
+
+pub const OFF_PROPSHEETHEADERA_V2_hInstance : Int32 = 16
+
+pub const OFF_PROPSHEETHEADERA_V2_hplWatermark : Int32 = 80
+
+pub const OFF_PROPSHEETHEADERA_V2_hwndParent : Int32 = 8
+
+pub const OFF_PROPSHEETHEADERA_V2_nPages : Int32 = 40
+
+pub const OFF_PROPSHEETHEADERA_V2_pfnCallback : Int32 = 64
+
+pub const OFF_PROPSHEETHEADERA_V2_pszCaption : Int32 = 32
+
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous1 : Int32 = 24
+
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous2 : Int32 = 48
+
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous3 : Int32 = 56
+
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous4 : Int32 = 72
+
+pub const OFF_PROPSHEETHEADERW_V2_Anonymous5 : Int32 = 88
+
+pub const OFF_PROPSHEETHEADERW_V2_dwFlags : Int32 = 4
+
+pub const OFF_PROPSHEETHEADERW_V2_dwSize : Int32 = 0
+
+pub const OFF_PROPSHEETHEADERW_V2_hInstance : Int32 = 16
+
+pub const OFF_PROPSHEETHEADERW_V2_hplWatermark : Int32 = 80
+
+pub const OFF_PROPSHEETHEADERW_V2_hwndParent : Int32 = 8
+
+pub const OFF_PROPSHEETHEADERW_V2_nPages : Int32 = 40
+
+pub const OFF_PROPSHEETHEADERW_V2_pfnCallback : Int32 = 64
+
+pub const OFF_PROPSHEETHEADERW_V2_pszCaption : Int32 = 32
+
+pub const OFF_PROPSHEETPAGEA_Anonymous1 : Int32 = 16
+
+pub const OFF_PROPSHEETPAGEA_Anonymous2 : Int32 = 24
+
+pub const OFF_PROPSHEETPAGEA_Anonymous3 : Int32 = 96
+
+pub const OFF_PROPSHEETPAGEA_dwFlags : Int32 = 4
+
+pub const OFF_PROPSHEETPAGEA_dwSize : Int32 = 0
+
+pub const OFF_PROPSHEETPAGEA_hActCtx : Int32 = 88
+
+pub const OFF_PROPSHEETPAGEA_hInstance : Int32 = 8
+
+pub const OFF_PROPSHEETPAGEA_lParam : Int32 = 48
+
+pub const OFF_PROPSHEETPAGEA_pcRefParent : Int32 = 64
+
+pub const OFF_PROPSHEETPAGEA_pfnCallback : Int32 = 56
+
+pub const OFF_PROPSHEETPAGEA_pfnDlgProc : Int32 = 40
+
+pub const OFF_PROPSHEETPAGEA_pszHeaderSubTitle : Int32 = 80
+
+pub const OFF_PROPSHEETPAGEA_pszHeaderTitle : Int32 = 72
+
+pub const OFF_PROPSHEETPAGEA_pszTitle : Int32 = 32
+
+pub const OFF_PROPSHEETPAGEW_Anonymous1 : Int32 = 16
+
+pub const OFF_PROPSHEETPAGEW_Anonymous2 : Int32 = 24
+
+pub const OFF_PROPSHEETPAGEW_Anonymous3 : Int32 = 96
+
+pub const OFF_PROPSHEETPAGEW_dwFlags : Int32 = 4
+
+pub const OFF_PROPSHEETPAGEW_dwSize : Int32 = 0
+
+pub const OFF_PROPSHEETPAGEW_hActCtx : Int32 = 88
+
+pub const OFF_PROPSHEETPAGEW_hInstance : Int32 = 8
+
+pub const OFF_PROPSHEETPAGEW_lParam : Int32 = 48
+
+pub const OFF_PROPSHEETPAGEW_pcRefParent : Int32 = 64
+
+pub const OFF_PROPSHEETPAGEW_pfnCallback : Int32 = 56
+
+pub const OFF_PROPSHEETPAGEW_pfnDlgProc : Int32 = 40
+
+pub const OFF_PROPSHEETPAGEW_pszHeaderSubTitle : Int32 = 80
+
+pub const OFF_PROPSHEETPAGEW_pszHeaderTitle : Int32 = 72
+
+pub const OFF_PROPSHEETPAGEW_pszTitle : Int32 = 32
+
+pub const OFF_PROPSHEETUI_INFO_Flags : Int32 = 4
+
+pub const OFF_PROPSHEETUI_INFO_Reason : Int32 = 6
+
+pub const OFF_PROPSHEETUI_INFO_Result : Int32 = 40
+
+pub const OFF_PROPSHEETUI_INFO_UserData : Int32 = 32
+
+pub const OFF_PROPSHEETUI_INFO_Version : Int32 = 2
+
+pub const OFF_PROPSHEETUI_INFO_cbSize : Int32 = 0
+
+pub const OFF_PROPSHEETUI_INFO_hComPropSheet : Int32 = 8
+
+pub const OFF_PROPSHEETUI_INFO_lParamInit : Int32 = 24
+
+pub const OFF_PROPSHEETUI_INFO_pfnComPropSheet : Int32 = 16
+
+pub const SIZEOF_PROPSHEETHEADERA_V2 : Int32 = 96
+
+pub const SIZEOF_PROPSHEETHEADERW_V2 : Int32 = 96
+
+pub const SIZEOF_PROPSHEETPAGEA : Int32 = 104
+
+pub const SIZEOF_PROPSHEETPAGEW : Int32 = 104
+
+pub const SIZEOF_PROPSHEETUI_INFO : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Prsht"
+
+pub fn try_common_property_sheet_uia(UInt64, UInt64, Int64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_common_property_sheet_uiw(UInt64, UInt64, Int64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_create_browser_prop_sheet_ext(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_create_property_sheet_page_a(Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_create_property_sheet_page_w(Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_create_property_sheet_pages(UInt64, UInt64) -> Int32
+
+pub fn try_destroy_property_sheet_page(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_device_property_sheets(Bytes, Int64) -> Int32
+
+pub fn try_document_property_sheets(Bytes, Int64) -> Int32
+
+pub fn try_property_sheet_a(Bytes) -> Int64
+
+pub fn try_property_sheet_w(Bytes) -> Int64
+
+pub fn try_sh_add_from_prop_sheet_ext_array(UInt64, UInt64, Int64) -> UInt32
+
+pub fn try_sh_create_prop_sheet_ext_array(UInt64, UInt64, UInt32) -> UInt64
+
+pub fn try_sh_destroy_prop_sheet_ext_array(UInt64) -> Unit
+
+pub fn try_sh_open_prop_sheet_w(UInt64, UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

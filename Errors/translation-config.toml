@@ -1,0 +1,12 @@
+[unit]
+framework = "Errors"
+rdl = "metadata/win32/errors.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "errors.generated"
+
+[allowlist]
+# DirectShow AMGetErrorText. Prefer W; skip A and callback typedefs.
+AMGetErrorTextW = true
+
+[link]
+msvc_libs = "quartz.lib"

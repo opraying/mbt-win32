@@ -1,0 +1,21 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sddl"
+rdl = "metadata/win32/sddl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sddl.generated"
+
+[allowlist]
+# Module is Convert* only (8 APIs); already at full coverage.
+ConvertSidToStringSidW = true
+ConvertSidToStringSidA = true
+ConvertStringSidToSidW = true
+ConvertStringSidToSidA = true
+ConvertSecurityDescriptorToStringSecurityDescriptorW = true
+ConvertSecurityDescriptorToStringSecurityDescriptorA = true
+ConvertStringSecurityDescriptorToSecurityDescriptorW = true
+ConvertStringSecurityDescriptorToSecurityDescriptorA = true
+
+[link]
+msvc_libs = "advapi32.lib"

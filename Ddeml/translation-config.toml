@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ddeml"
+rdl = "metadata/win32/ddeml.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ddeml.generated"
+
+[allowlist]
+# DDEML conversation/data helpers. Prefer W; skip A and callback init.
+DdeUninitialize = true
+DdeGetLastError = true
+DdeDisconnect = true
+DdeDisconnectList = true
+DdeFreeDataHandle = true
+DdeFreeStringHandle = true
+DdeKeepStringHandle = true
+DdeCmpStringHandles = true
+DdeCreateStringHandleW = true
+DdeQueryStringW = true
+DdeAbandonTransaction = true
+DdeEnableCallback = true
+DdeImpersonateClient = true
+DdeReconnect = true
+DdeUnaccessData = true
+# Skipped: DdeInitialize* (PFNCALLBACK), DdeConnect*/ClientTransaction (CONVCONTEXT), Access/Add/GetData buffers.
+
+[link]
+msvc_libs = "user32.lib"

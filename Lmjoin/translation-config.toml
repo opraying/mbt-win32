@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmjoin"
+rdl = "metadata/win32/lmjoin.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmjoin.generated"
+
+[allowlist]
+# Domain join / provisioning helpers via netapi32. Prefer W; skip A (none in RDL).
+NetAddAlternateComputerName = true
+NetCreateProvisioningPackage = true
+NetEnumerateComputerNames = true
+NetFreeAadJoinInformation = true
+NetGetAadJoinInformation = true
+NetGetJoinInformation = true
+NetGetJoinableOUs = true
+NetJoinDomain = true
+NetProvisionComputerAccount = true
+NetRemoveAlternateComputerName = true
+NetRenameMachineInDomain = true
+NetRequestOfflineDomainJoin = true
+NetRequestProvisioningPackageInstall = true
+NetSetPrimaryComputerName = true
+NetUnjoinDomain = true
+NetValidateName = true
+
+[link]
+msvc_libs = "netapi32.lib"
+supported_targets = "native"

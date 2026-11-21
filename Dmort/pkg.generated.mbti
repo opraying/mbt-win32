@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dmort"
+
+// Values
+pub const WIN32_PACKAGE : String = "Dmort"
+
+pub fn try_mo_copy_media_type(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_mo_create_media_type(Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_mo_delete_media_type(Bytes) -> Result[Unit, Int32]
+
+pub fn try_mo_duplicate_media_type(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_mo_free_media_type(Bytes) -> Result[Unit, Int32]
+
+pub fn try_mo_init_media_type(Bytes, UInt32) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

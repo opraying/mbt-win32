@@ -1,0 +1,32 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dde"
+rdl = "metadata/win32/dde.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dde.generated"
+
+[allowlist]
+# DDE lParam pack helpers + QoS + DDEML subset not yet in Ddeml allowlist.
+# Struct-bitfield DDE* types await struct emit.
+FreeDDElParam = true
+PackDDElParam = true
+ReuseDDElParam = true
+UnpackDDElParam = true
+ImpersonateDdeClientWindow = true
+DdeSetQualityOfService = true
+DdeInitializeW = true
+DdeConnect = true
+DdeConnectList = true
+DdeClientTransaction = true
+DdeCreateDataHandle = true
+DdeAccessData = true
+DdeAddData = true
+DdeGetData = true
+DdeNameService = true
+DdePostAdvise = true
+DdeQueryConvInfo = true
+DdeSetUserHandle = true
+
+[link]
+msvc_libs = "user32.lib"

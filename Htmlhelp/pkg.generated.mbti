@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Htmlhelp"
+
+// Values
+pub const WIN32_PACKAGE : String = "Htmlhelp"
+
+pub fn help_w(UInt64, Bytes, UInt32, UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

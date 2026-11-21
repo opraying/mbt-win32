@@ -1,0 +1,38 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[library("WINMM.dll")]
+        extern fn PlaySoundA(#[in] #[opt] pszSound: LPCSTR, #[in] #[opt] hmod: HMODULE, #[in] fdwSound: DWORD) -> BOOL;
+        #[library("WINMM.dll")]
+        extern fn PlaySoundW(#[in] #[opt] pszSound: LPCWSTR, #[in] #[opt] hmod: HMODULE, #[in] fdwSound: DWORD) -> BOOL;
+        const SND_ALIAS: i32 = 65536;
+        const SND_ALIAS_ID: i32 = 1114112;
+        const SND_ALIAS_START: i32 = 0;
+        const SND_ALIAS_SYSTEMASTERISK: DWORD = 10835;
+        const SND_ALIAS_SYSTEMDEFAULT: DWORD = 17491;
+        const SND_ALIAS_SYSTEMEXCLAMATION: DWORD = 8531;
+        const SND_ALIAS_SYSTEMEXIT: DWORD = 17747;
+        const SND_ALIAS_SYSTEMHAND: DWORD = 18515;
+        const SND_ALIAS_SYSTEMQUESTION: DWORD = 16211;
+        const SND_ALIAS_SYSTEMSTART: DWORD = 21331;
+        const SND_ALIAS_SYSTEMWELCOME: DWORD = 22355;
+        const SND_APPLICATION: i32 = 128;
+        const SND_ASYNC: i32 = 1;
+        const SND_FILENAME: i32 = 131072;
+        const SND_LOOP: i32 = 8;
+        const SND_MEMORY: i32 = 4;
+        const SND_NODEFAULT: i32 = 2;
+        const SND_NOSTOP: i32 = 16;
+        const SND_NOWAIT: i32 = 8192;
+        const SND_PURGE: i32 = 64;
+        const SND_RESOURCE: i32 = 262148;
+        const SND_RING: i32 = 1048576;
+        const SND_SENTRY: i32 = 524288;
+        const SND_SYNC: i32 = 0;
+        const SND_SYSTEM: i32 = 2097152;
+        #[library("WINMM.dll")]
+        extern fn sndPlaySoundA(#[in] #[opt] pszSound: LPCSTR, #[in] fuSound: UINT) -> BOOL;
+        #[library("WINMM.dll")]
+        extern fn sndPlaySoundW(#[in] #[opt] pszSound: LPCWSTR, #[in] fuSound: UINT) -> BOOL;
+    }
+}

@@ -1,0 +1,30 @@
+[unit]
+framework = "Libloaderapi"
+rdl = "metadata/win32/libloaderapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "libloaderapi.generated"
+
+[allowlist]
+GetModuleHandleA = true
+GetModuleHandleW = true
+LoadLibraryA = true
+LoadLibraryW = true
+FreeLibrary = true
+GetProcAddress = true
+GetModuleFileNameA = true
+GetModuleFileNameW = true
+AddDllDirectory = true
+DisableThreadLibraryCalls = true
+GetModuleHandleExA = true
+GetModuleHandleExW = true
+LoadLibraryExA = true
+LoadLibraryExW = true
+RemoveDllDirectory = true
+SetDefaultDllDirectories = true
+FindResourceW = true
+FindResourceExW = true
+LoadResource = true
+SizeofResource = true
+
+[link]
+msvc_libs = "kernel32.lib"

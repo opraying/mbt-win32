@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Windowsx"
+rdl = "metadata/win32/windowsx.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "windowsx.generated"
+
+[allowlist]
+# windowsx.rdl is the legacy WM_CTLCOLOR constant only (0 extern fns).
+# Message crackers / macros are not projected. Curated in Windowsx/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

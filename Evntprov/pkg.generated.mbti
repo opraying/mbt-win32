@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Evntprov"
+
+// Values
+pub const OFF_EVENT_DATA_DESCRIPTOR_Anonymous : Int32 = 12
+
+pub const OFF_EVENT_DATA_DESCRIPTOR_Ptr : Int32 = 0
+
+pub const OFF_EVENT_DATA_DESCRIPTOR_Size : Int32 = 8
+
+pub const OFF_EVENT_DESCRIPTOR_Channel : Int32 = 3
+
+pub const OFF_EVENT_DESCRIPTOR_Id : Int32 = 0
+
+pub const OFF_EVENT_DESCRIPTOR_Keyword : Int32 = 8
+
+pub const OFF_EVENT_DESCRIPTOR_Level : Int32 = 4
+
+pub const OFF_EVENT_DESCRIPTOR_Opcode : Int32 = 5
+
+pub const OFF_EVENT_DESCRIPTOR_Task : Int32 = 6
+
+pub const OFF_EVENT_DESCRIPTOR_Version : Int32 = 2
+
+pub const SIZEOF_EVENT_DATA_DESCRIPTOR : Int32 = 16
+
+pub const SIZEOF_EVENT_DESCRIPTOR : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Evntprov"
+
+pub fn activity_id_control(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn enabled(Int64, Bytes) -> Bool
+
+pub fn provider_enabled(Int64, Byte, UInt64) -> Bool
+
+pub fn register(Bytes, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_information(Int64, Int32, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn unregister(Int64) -> Result[Unit, UInt32]
+
+pub fn write(Int64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn write_ex(Int64, Bytes, UInt64, UInt32, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn write_string(Int64, Byte, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn write_transfer(Int64, Bytes, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

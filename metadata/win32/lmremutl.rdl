@@ -1,0 +1,37 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const ALLOCATE_RESPONSE: i32 = 2;
+        type DESC_CHAR = i8;
+        type LPDESC = *mut i8;
+        type LPTIME_OF_DAY_INFO = *mut TIME_OF_DAY_INFO;
+        const NO_PERMISSION_REQUIRED: i32 = 1;
+        #[library("NETAPI32.dll")]
+        extern fn NetRemoteComputerSupports(UncServerName: LPCWSTR, OptionsWanted: DWORD, OptionsSupported: LPDWORD) -> DWORD;
+        #[library("NETAPI32.dll")]
+        #[must_use]
+        extern fn NetRemoteTOD(#[in] #[opt] UncServerName: LPCWSTR, #[incomplete] #[out] BufferPtr: *mut LPBYTE) -> DWORD;
+        type PTIME_OF_DAY_INFO = *mut TIME_OF_DAY_INFO;
+        const SUPPORTS_ANY: u32 = 4294967295;
+        const SUPPORTS_LOCAL: i32 = 32;
+        const SUPPORTS_REMOTE_ADMIN_PROTOCOL: i32 = 2;
+        const SUPPORTS_RPC: i32 = 4;
+        const SUPPORTS_SAM_PROTOCOL: i32 = 8;
+        const SUPPORTS_UNICODE: i32 = 16;
+        struct TIME_OF_DAY_INFO {
+            tod_elapsedt: DWORD,
+            tod_msecs: DWORD,
+            tod_hours: DWORD,
+            tod_mins: DWORD,
+            tod_secs: DWORD,
+            tod_hunds: DWORD,
+            tod_timezone: LONG,
+            tod_tinterval: DWORD,
+            tod_day: DWORD,
+            tod_month: DWORD,
+            tod_year: DWORD,
+            tod_weekday: DWORD,
+        }
+        const USE_SPECIFIC_TRANSPORT: u32 = 2147483648;
+    }
+}

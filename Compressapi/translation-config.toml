@@ -1,0 +1,34 @@
+[unit]
+framework = "Compressapi"
+rdl = "metadata/win32/compressapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "compressapi.generated"
+
+[allowlist]
+CloseCompressor = true
+CloseDecompressor = true
+CreateCompressor = true
+CreateDecompressor = true
+ResetCompressor = true
+ResetDecompressor = true
+QueryCompressorInformation = true
+QueryDecompressorInformation = true
+Compress = true
+Decompress = true
+SetCompressorInformation = true
+SetDecompressorInformation = true
+
+FCIDestroy = true
+FDIDestroy = true
+FDIIsCabinet = true
+FCIFlushCabinet = true
+FCIFlushFolder = true
+FDITruncateCabinet = true
+FCICreate = true
+FDICreate = true
+
+FCIAddFile = true
+FDICopy = true
+
+[link]
+msvc_libs = "cabinet.lib"

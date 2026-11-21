@@ -1,0 +1,5 @@
+{
+  "package": "win32/Usbspec",
+  "dlls": [],
+  "msvc_libs": ["kernel32.lib"]
+}

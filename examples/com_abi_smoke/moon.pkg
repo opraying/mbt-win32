@@ -1,0 +1,13 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Combaseapi",
+  "win32/Wincodec",
+  "win32/D2d1",
+  "win32/Dwrite",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

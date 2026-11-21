@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mssip"
+rdl = "metadata/win32/mssip.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mssip.generated"
+
+[allowlist]
+# Subject Interface Package (SIP) APIs via crypt32. Skipped: pfn* callback typedefs.
+CryptSIPAddProvider = true
+CryptSIPRemoveProvider = true
+CryptSIPLoad = true
+CryptSIPRetrieveSubjectGuid = true
+CryptSIPRetrieveSubjectGuidForCatalogFile = true
+CryptSIPCreateIndirectData = true
+CryptSIPVerifyIndirectData = true
+CryptSIPGetCaps = true
+CryptSIPGetSignedDataMsg = true
+CryptSIPRemoveSignedDataMsg = true
+CryptSIPPutSignedDataMsg = true
+CryptSIPGetSealedDigest = true
+
+[link]
+msvc_libs = "crypt32.lib"

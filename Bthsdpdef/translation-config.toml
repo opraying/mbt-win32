@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Bthsdpdef"
+rdl = "metadata/win32/bthsdpdef.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "bthsdpdef.generated"
+
+[allowlist]
+# bthsdpdef.rdl is Bluetooth SDP structs/enums only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

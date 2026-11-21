@@ -1,0 +1,270 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Windows_Foundation_Collections"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const COLLECTION_CHANGE_ITEM_CHANGED : Int32 = 3
+
+pub const COLLECTION_CHANGE_ITEM_INSERTED : Int32 = 1
+
+pub const COLLECTION_CHANGE_ITEM_REMOVED : Int32 = 2
+
+pub const COLLECTION_CHANGE_RESET : Int32 = 0
+
+pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
+
+pub const PROPERTY_SET_SIG : String = "rc(Windows.Foundation.Collections.PropertySet;{8a43ed9f-f4e6-4421-acf9-1dab2986820c})"
+
+pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
+
+pub const STRING_MAP_SIG : String = "rc(Windows.Foundation.Collections.StringMap;pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string))"
+
+pub const VALUE_SET_CLASS : String = "Windows.Foundation.Collections.ValueSet"
+
+pub const VALUE_SET_SIG : String = "rc(Windows.Foundation.Collections.ValueSet;{8a43ed9f-f4e6-4421-acf9-1dab2986820c})"
+
+pub const WINRT_NAMESPACE : String = "Windows.Foundation.Collections"
+
+pub fn property_set_default_iid() -> @Win32Runtime.Guid
+
+pub fn property_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure
+
+pub fn string_map_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn value_set_default_iid() -> @Win32Runtime.Guid
+
+pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IIterable_IKeyValuePair_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterable_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterable_IKeyValuePair_String_Object::first(Self) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure
+pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtime.Guid
+pub fn IIterable_IKeyValuePair_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterable_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IIterable_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterable_IKeyValuePair_String_Object::release(Self) -> Unit
+
+pub struct IIterable_IKeyValuePair_String_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterable_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterable_IKeyValuePair_String_String::first(Self) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure
+pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtime.Guid
+pub fn IIterable_IKeyValuePair_String_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterable_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
+pub fn IIterable_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterable_IKeyValuePair_String_String::release(Self) -> Unit
+
+pub struct IIterable_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterable_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterable_String::first(Self) -> IIterator_String raise @Win32Runtime.Win32Failure
+pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid
+pub fn IIterable_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterable_String::iid() -> @Win32Runtime.Guid
+pub fn IIterable_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterable_String::release(Self) -> Unit
+
+pub struct IIterator_IKeyValuePair_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterator_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterator_IKeyValuePair_String_Object::current(Self) -> IKeyValuePair_String_Object? raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_Object::current_result_iid() -> @Win32Runtime.Guid
+pub fn IIterator_IKeyValuePair_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterator_IKeyValuePair_String_Object::get_many(Self, Array[IKeyValuePair_String_Object?]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_Object::has_current(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IIterator_IKeyValuePair_String_Object::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_Object::release(Self) -> Unit
+
+pub struct IIterator_IKeyValuePair_String_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterator_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterator_IKeyValuePair_String_String::current(Self) -> IKeyValuePair_String_String? raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_String::current_result_iid() -> @Win32Runtime.Guid
+pub fn IIterator_IKeyValuePair_String_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterator_IKeyValuePair_String_String::get_many(Self, Array[IKeyValuePair_String_String?]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_String::has_current(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
+pub fn IIterator_IKeyValuePair_String_String::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterator_IKeyValuePair_String_String::release(Self) -> Unit
+
+pub struct IIterator_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IIterator_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IIterator_String::current(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IIterator_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IIterator_String::get_many(Self, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IIterator_String::has_current(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_String::iid() -> @Win32Runtime.Guid
+pub fn IIterator_String::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IIterator_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IIterator_String::release(Self) -> Unit
+
+pub struct IKeyValuePair_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IKeyValuePair_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IKeyValuePair_String_Object::key(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IKeyValuePair_String_Object::release(Self) -> Unit
+pub fn IKeyValuePair_String_Object::value(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+
+pub struct IKeyValuePair_String_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IKeyValuePair_String_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
+pub fn IKeyValuePair_String_String::key(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IKeyValuePair_String_String::release(Self) -> Unit
+pub fn IKeyValuePair_String_String::value(Self) -> String raise @Win32Runtime.Win32Failure
+
+pub struct IMapChangedEventArgs_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMapChangedEventArgs_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMapChangedEventArgs_String::collection_change(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMapChangedEventArgs_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMapChangedEventArgs_String::iid() -> @Win32Runtime.Guid
+pub fn IMapChangedEventArgs_String::key(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IMapChangedEventArgs_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMapChangedEventArgs_String::release(Self) -> Unit
+
+pub struct IMapView_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMapView_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMapView_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMapView_String_Object::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IMapView_String_Object::lookup(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_Object::release(Self) -> Unit
+pub fn IMapView_String_Object::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_Object::split(Self) -> (Self?, Self?) raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid
+
+pub struct IMapView_String_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMapView_String_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMapView_String_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMapView_String_String::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_String::iid() -> @Win32Runtime.Guid
+pub fn IMapView_String_String::lookup(Self, String) -> String raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_String::release(Self) -> Unit
+pub fn IMapView_String_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_String::split(Self) -> (Self?, Self?) raise @Win32Runtime.Win32Failure
+pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid
+
+pub struct IMap_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMap_String_Object::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMap_String_Object::get_view(Self) -> IMapView_String_Object raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::get_view_result_iid() -> @Win32Runtime.Guid
+pub fn IMap_String_Object::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IMap_String_Object::insert(Self, String, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::lookup(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::release(Self) -> Unit
+pub fn IMap_String_Object::remove(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMap_String_Object::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct IMap_String_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IMap_String_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMap_String_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMap_String_String::get_view(Self) -> IMapView_String_String raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::get_view_result_iid() -> @Win32Runtime.Guid
+pub fn IMap_String_String::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::iid() -> @Win32Runtime.Guid
+pub fn IMap_String_String::insert(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::lookup(Self, String) -> String raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::release(Self) -> Unit
+pub fn IMap_String_String::remove(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMap_String_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct IObservableMap_String_Object {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IObservableMap_String_Object::add_map_changed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IObservableMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IObservableMap_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IObservableMap_String_Object::iid() -> @Win32Runtime.Guid
+pub fn IObservableMap_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IObservableMap_String_Object::release(Self) -> Unit
+pub fn IObservableMap_String_Object::remove_map_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct IPropertySet {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IPropertySet::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPropertySet::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPropertySet::iid() -> @Win32Runtime.Guid
+pub fn IPropertySet::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IPropertySet::release(Self) -> Unit
+
+pub struct IVectorView_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IVectorView_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IVectorView_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IVectorView_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::iid() -> @Win32Runtime.Guid
+pub fn IVectorView_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IVectorView_String::release(Self) -> Unit
+pub fn IVectorView_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct IVector_String {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IVector_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IVector_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_view(Self) -> IVectorView_String raise @Win32Runtime.Win32Failure
+pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid
+pub fn IVector_String::iid() -> @Win32Runtime.Guid
+pub fn IVector_String::index_of(Self, String) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IVector_String::release(Self) -> Unit
+pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::replace_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+// Type aliases
+
+// Traits

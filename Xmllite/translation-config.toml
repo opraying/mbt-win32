@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Xmllite"
+rdl = "metadata/win32/xmllite.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "xmllite.generated"
+
+[allowlist]
+# XmlLite reader/writer factories (xmllite.h).
+# libraries: XmlLite.dll
+CreateXmlReader = true
+CreateXmlReaderInputWithEncodingCodePage = true
+CreateXmlReaderInputWithEncodingName = true
+CreateXmlWriter = true
+CreateXmlWriterOutputWithEncodingCodePage = true
+CreateXmlWriterOutputWithEncodingName = true
+
+[link]
+msvc_libs = "xmllite.lib"

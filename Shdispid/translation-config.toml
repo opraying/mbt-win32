@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shdispid"
+rdl = "metadata/win32/shdispid.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shdispid.generated"
+
+[allowlist]
+# shdispid.rdl is shell DISPID_* constants only (0 DLL exports).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

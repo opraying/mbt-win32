@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Gdiplusimaging"
+rdl = "metadata/win32/gdiplusimaging.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusimaging.generated"
+
+[allowlist]
+# gdiplusimaging.rdl is imaging structs/enums/consts only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

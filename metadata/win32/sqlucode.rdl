@@ -1,0 +1,195 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[library("ODBC32.dll")]
+        extern fn SQLBrowseConnectA(hdbc: SQLHDBC, #[buffer(cbConnStrIn)] #[in] szConnStrIn: *mut SQLCHAR, cbConnStrIn: SQLSMALLINT, #[buffer(cbConnStrOutMax)] #[opt] #[out] szConnStrOut: *mut SQLCHAR, cbConnStrOutMax: SQLSMALLINT, #[opt] #[out] pcbConnStrOut: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLBrowseConnectW(hdbc: SQLHDBC, #[buffer(cchConnStrIn)] #[in] szConnStrIn: *mut SQLWCHAR, cchConnStrIn: SQLSMALLINT, #[buffer(cchConnStrOutMax)] #[opt] #[out] szConnStrOut: *mut SQLWCHAR, cchConnStrOutMax: SQLSMALLINT, #[opt] #[out] pcchConnStrOut: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributeA(hstmt: SQLHSTMT, iCol: SQLSMALLINT, iField: SQLSMALLINT, #[buffer(bytes(cbCharAttrMax))] #[opt] #[out] pCharAttr: SQLPOINTER, cbCharAttrMax: SQLSMALLINT, #[opt] #[out] pcbCharAttr: *mut SQLSMALLINT, #[opt] #[out] pNumAttr: *mut SQLLEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributeA(hstmt: SQLHSTMT, iCol: SQLSMALLINT, iField: SQLSMALLINT, #[buffer(bytes(cbCharAttrMax))] #[opt] #[out] pCharAttr: SQLPOINTER, cbCharAttrMax: SQLSMALLINT, #[opt] #[out] pcbCharAttr: *mut SQLSMALLINT, #[opt] #[out] pNumAttr: SQLPOINTER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributeW(hstmt: SQLHSTMT, iCol: SQLUSMALLINT, iField: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] pCharAttr: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbCharAttr: *mut SQLSMALLINT, #[opt] #[out] pNumAttr: *mut SQLLEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributeW(hstmt: SQLHSTMT, iCol: SQLUSMALLINT, iField: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] pCharAttr: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbCharAttr: *mut SQLSMALLINT, #[opt] #[out] pNumAttr: SQLPOINTER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributesA(hstmt: SQLHSTMT, icol: SQLUSMALLINT, fDescType: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] rgbDesc: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbDesc: *mut SQLSMALLINT, #[opt] #[out] pfDesc: *mut SQLLEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributesA(hstmt: SQLHSTMT, icol: SQLUSMALLINT, fDescType: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] rgbDesc: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbDesc: *mut SQLSMALLINT, #[opt] #[out] pfDesc: *mut SQLINTEGER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributesW(hstmt: SQLHSTMT, icol: SQLUSMALLINT, fDescType: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] rgbDesc: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbDesc: *mut SQLSMALLINT, #[opt] #[out] pfDesc: *mut SQLLEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLColAttributesW(hstmt: SQLHSTMT, icol: SQLUSMALLINT, fDescType: SQLUSMALLINT, #[buffer(bytes(cbDescMax))] #[opt] #[out] rgbDesc: SQLPOINTER, cbDescMax: SQLSMALLINT, #[opt] #[out] pcbDesc: *mut SQLSMALLINT, #[opt] #[out] pfDesc: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLColumnPrivilegesA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT, #[buffer(cbColumnName)] #[in] #[opt] szColumnName: *mut SQLCHAR, cbColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLColumnPrivilegesW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT, #[buffer(cchColumnName)] #[in] #[opt] szColumnName: *mut SQLWCHAR, cchColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLColumnsA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT, #[buffer(cbColumnName)] #[in] #[opt] szColumnName: *mut SQLCHAR, cbColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLColumnsW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT, #[buffer(cchColumnName)] #[in] #[opt] szColumnName: *mut SQLWCHAR, cchColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLConnectA(hdbc: SQLHDBC, #[buffer(cbDSN)] #[in] szDSN: *mut SQLCHAR, cbDSN: SQLSMALLINT, #[buffer(cbUID)] #[in] szUID: *mut SQLCHAR, cbUID: SQLSMALLINT, #[buffer(cbAuthStr)] #[in] szAuthStr: *mut SQLCHAR, cbAuthStr: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLConnectW(hdbc: SQLHDBC, #[buffer(cchDSN)] #[in] szDSN: *mut SQLWCHAR, cchDSN: SQLSMALLINT, #[buffer(cchUID)] #[in] szUID: *mut SQLWCHAR, cchUID: SQLSMALLINT, #[buffer(cchAuthStr)] #[in] szAuthStr: *mut SQLWCHAR, cchAuthStr: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDataSourcesA(henv: SQLHENV, fDirection: SQLUSMALLINT, #[buffer(cbDSNMax)] #[opt] #[out] szDSN: *mut SQLCHAR, cbDSNMax: SQLSMALLINT, pcbDSN: *mut SQLSMALLINT, #[buffer(cbDescriptionMax)] #[opt] #[out] szDescription: *mut SQLCHAR, cbDescriptionMax: SQLSMALLINT, pcbDescription: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDataSourcesW(henv: SQLHENV, fDirection: SQLUSMALLINT, #[buffer(cchDSNMax)] #[opt] #[out] szDSN: *mut SQLWCHAR, cchDSNMax: SQLSMALLINT, #[opt] #[out] pcchDSN: *mut SQLSMALLINT, #[buffer(cchDescriptionMax)] #[opt] #[out] wszDescription: *mut SQLWCHAR, cchDescriptionMax: SQLSMALLINT, #[opt] #[out] pcchDescription: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLDescribeColA(hstmt: SQLHSTMT, icol: SQLUSMALLINT, #[buffer(cbColNameMax)] #[opt] #[out] szColName: *mut SQLCHAR, cbColNameMax: SQLSMALLINT, #[opt] #[out] pcbColName: *mut SQLSMALLINT, #[opt] #[out] pfSqlType: *mut SQLSMALLINT, #[opt] #[out] pcbColDef: *mut SQLULEN, #[opt] #[out] pibScale: *mut SQLSMALLINT, #[opt] #[out] pfNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLDescribeColA(hstmt: SQLHSTMT, icol: SQLUSMALLINT, #[buffer(cbColNameMax)] #[opt] #[out] szColName: *mut SQLCHAR, cbColNameMax: SQLSMALLINT, #[opt] #[out] pcbColName: *mut SQLSMALLINT, #[opt] #[out] pfSqlType: *mut SQLSMALLINT, #[opt] #[out] pcbColDef: *mut SQLUINTEGER, #[opt] #[out] pibScale: *mut SQLSMALLINT, #[opt] #[out] pfNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLDescribeColW(hstmt: SQLHSTMT, icol: SQLUSMALLINT, #[buffer(cchColNameMax)] #[opt] #[out] szColName: *mut SQLWCHAR, cchColNameMax: SQLSMALLINT, #[opt] #[out] pcchColName: *mut SQLSMALLINT, #[opt] #[out] pfSqlType: *mut SQLSMALLINT, #[opt] #[out] pcbColDef: *mut SQLULEN, #[opt] #[out] pibScale: *mut SQLSMALLINT, #[opt] #[out] pfNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLDescribeColW(hstmt: SQLHSTMT, icol: SQLUSMALLINT, #[buffer(cchColNameMax)] #[opt] #[out] szColName: *mut SQLWCHAR, cchColNameMax: SQLSMALLINT, #[opt] #[out] pcchColName: *mut SQLSMALLINT, #[opt] #[out] pfSqlType: *mut SQLSMALLINT, #[opt] #[out] pcbColDef: *mut SQLUINTEGER, #[opt] #[out] pibScale: *mut SQLSMALLINT, #[opt] #[out] pfNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDriverConnectA(hdbc: SQLHDBC, hwnd: SQLHWND, #[buffer(cbConnStrIn)] #[in] szConnStrIn: *mut SQLCHAR, cbConnStrIn: SQLSMALLINT, #[buffer(cbConnStrOutMax)] #[opt] #[out] szConnStrOut: *mut SQLCHAR, cbConnStrOutMax: SQLSMALLINT, #[opt] #[out] pcbConnStrOut: *mut SQLSMALLINT, fDriverCompletion: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDriverConnectW(hdbc: SQLHDBC, hwnd: SQLHWND, #[buffer(cchConnStrIn)] #[in] szConnStrIn: *mut SQLWCHAR, cchConnStrIn: SQLSMALLINT, #[buffer(cchConnStrOutMax)] #[opt] #[out] szConnStrOut: *mut SQLWCHAR, cchConnStrOutMax: SQLSMALLINT, #[opt] #[out] pcchConnStrOut: *mut SQLSMALLINT, fDriverCompletion: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDriversA(henv: SQLHENV, fDirection: SQLUSMALLINT, #[buffer(cbDriverDescMax)] #[opt] #[out] szDriverDesc: *mut SQLCHAR, cbDriverDescMax: SQLSMALLINT, #[opt] #[out] pcbDriverDesc: *mut SQLSMALLINT, #[buffer(cbDrvrAttrMax)] #[opt] #[out] szDriverAttributes: *mut SQLCHAR, cbDrvrAttrMax: SQLSMALLINT, #[opt] #[out] pcbDrvrAttr: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLDriversW(henv: SQLHENV, fDirection: SQLUSMALLINT, #[buffer(cchDriverDescMax)] #[opt] #[out] szDriverDesc: *mut SQLWCHAR, cchDriverDescMax: SQLSMALLINT, #[opt] #[out] pcchDriverDesc: *mut SQLSMALLINT, #[buffer(cchDrvrAttrMax)] #[opt] #[out] szDriverAttributes: *mut SQLWCHAR, cchDrvrAttrMax: SQLSMALLINT, #[opt] #[out] pcchDrvrAttr: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLErrorA(henv: SQLHENV, hdbc: SQLHDBC, hstmt: SQLHSTMT, #[buffer(6)] #[out] szSqlState: *mut SQLCHAR, #[opt] #[out] pfNativeError: *mut SQLINTEGER, #[buffer(cbErrorMsgMax)] #[opt] #[out] szErrorMsg: *mut SQLCHAR, cbErrorMsgMax: SQLSMALLINT, #[opt] #[out] pcbErrorMsg: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLErrorW(henv: SQLHENV, hdbc: SQLHDBC, hstmt: SQLHSTMT, #[buffer(6)] #[out] wszSqlState: *mut SQLWCHAR, #[opt] #[out] pfNativeError: *mut SQLINTEGER, #[buffer(cchErrorMsgMax)] #[opt] #[out] wszErrorMsg: *mut SQLWCHAR, cchErrorMsgMax: SQLSMALLINT, #[opt] #[out] pcchErrorMsg: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLExecDirectA(hstmt: SQLHSTMT, #[buffer(cbSqlStr)] #[in] #[opt] szSqlStr: *mut SQLCHAR, cbSqlStr: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLExecDirectW(hstmt: SQLHSTMT, #[buffer(TextLength)] #[in] #[opt] szSqlStr: *mut SQLWCHAR, TextLength: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLForeignKeysA(hstmt: SQLHSTMT, #[buffer(cbPkCatalogName)] #[in] #[opt] szPkCatalogName: *mut SQLCHAR, cbPkCatalogName: SQLSMALLINT, #[buffer(cbPkSchemaName)] #[in] #[opt] szPkSchemaName: *mut SQLCHAR, cbPkSchemaName: SQLSMALLINT, #[buffer(cbPkTableName)] #[in] #[opt] szPkTableName: *mut SQLCHAR, cbPkTableName: SQLSMALLINT, #[buffer(cbFkCatalogName)] #[in] #[opt] szFkCatalogName: *mut SQLCHAR, cbFkCatalogName: SQLSMALLINT, #[buffer(cbFkSchemaName)] #[in] #[opt] szFkSchemaName: *mut SQLCHAR, cbFkSchemaName: SQLSMALLINT, #[buffer(cbFkTableName)] #[in] #[opt] szFkTableName: *mut SQLCHAR, cbFkTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLForeignKeysW(hstmt: SQLHSTMT, #[buffer(cchPkCatalogName)] #[in] #[opt] szPkCatalogName: *mut SQLWCHAR, cchPkCatalogName: SQLSMALLINT, #[buffer(cchPkSchemaName)] #[in] #[opt] szPkSchemaName: *mut SQLWCHAR, cchPkSchemaName: SQLSMALLINT, #[buffer(cchPkTableName)] #[in] #[opt] szPkTableName: *mut SQLWCHAR, cchPkTableName: SQLSMALLINT, #[buffer(cchFkCatalogName)] #[in] #[opt] szFkCatalogName: *mut SQLWCHAR, cchFkCatalogName: SQLSMALLINT, #[buffer(cchFkSchemaName)] #[in] #[opt] szFkSchemaName: *mut SQLWCHAR, cchFkSchemaName: SQLSMALLINT, #[buffer(cchFkTableName)] #[in] #[opt] szFkTableName: *mut SQLWCHAR, cchFkTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetConnectAttrA(hdbc: SQLHDBC, fAttribute: SQLINTEGER, #[incomplete] #[opt] #[out] rgbValue: SQLPOINTER, cbValueMax: SQLINTEGER, #[opt] #[out] pcbValue: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetConnectAttrW(hdbc: SQLHDBC, fAttribute: SQLINTEGER, #[incomplete] #[opt] #[out] rgbValue: SQLPOINTER, cbValueMax: SQLINTEGER, #[opt] #[out] pcbValue: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetConnectOptionA(hdbc: SQLHDBC, fOption: SQLUSMALLINT, pvParam: SQLPOINTER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetConnectOptionW(hdbc: SQLHDBC, fOption: SQLUSMALLINT, pvParam: SQLPOINTER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetCursorNameA(hstmt: SQLHSTMT, #[buffer(cbCursorMax)] #[opt] #[out] szCursor: *mut SQLCHAR, cbCursorMax: SQLSMALLINT, #[opt] #[out] pcbCursor: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetCursorNameW(hstmt: SQLHSTMT, #[buffer(cchCursorMax)] #[opt] #[out] szCursor: *mut SQLWCHAR, cchCursorMax: SQLSMALLINT, #[opt] #[out] pcchCursor: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescFieldA(hdesc: SQLHDESC, iRecord: SQLSMALLINT, iField: SQLSMALLINT, #[incomplete] #[opt] #[out] rgbValue: SQLPOINTER, cbBufferLength: SQLINTEGER, #[opt] #[out] StringLength: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescFieldW(hdesc: SQLHDESC, iRecord: SQLSMALLINT, iField: SQLSMALLINT, #[incomplete] #[opt] #[out] rgbValue: SQLPOINTER, cbBufferLength: SQLINTEGER, #[opt] #[out] StringLength: *mut SQLINTEGER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescRecA(hdesc: SQLHDESC, iRecord: SQLSMALLINT, #[buffer(cbNameMax)] #[opt] #[out] szName: *mut SQLCHAR, cbNameMax: SQLSMALLINT, #[opt] #[out] pcbName: *mut SQLSMALLINT, #[opt] #[out] pfType: *mut SQLSMALLINT, #[opt] #[out] pfSubType: *mut SQLSMALLINT, #[opt] #[out] pLength: *mut SQLLEN, #[opt] #[out] pPrecision: *mut SQLSMALLINT, #[opt] #[out] pScale: *mut SQLSMALLINT, #[opt] #[out] pNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescRecA(hdesc: SQLHDESC, iRecord: SQLSMALLINT, #[buffer(cbNameMax)] #[opt] #[out] szName: *mut SQLCHAR, cbNameMax: SQLSMALLINT, #[opt] #[out] pcbName: *mut SQLSMALLINT, #[opt] #[out] pfType: *mut SQLSMALLINT, #[opt] #[out] pfSubType: *mut SQLSMALLINT, #[opt] #[out] pLength: *mut SQLINTEGER, #[opt] #[out] pPrecision: *mut SQLSMALLINT, #[opt] #[out] pScale: *mut SQLSMALLINT, #[opt] #[out] pNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescRecW(hdesc: SQLHDESC, iRecord: SQLSMALLINT, #[buffer(cchNameMax)] #[opt] #[out] szName: *mut SQLWCHAR, cchNameMax: SQLSMALLINT, #[opt] #[out] pcchName: *mut SQLSMALLINT, #[opt] #[out] pfType: *mut SQLSMALLINT, #[opt] #[out] pfSubType: *mut SQLSMALLINT, #[opt] #[out] pLength: *mut SQLLEN, #[opt] #[out] pPrecision: *mut SQLSMALLINT, #[opt] #[out] pScale: *mut SQLSMALLINT, #[opt] #[out] pNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDescRecW(hdesc: SQLHDESC, iRecord: SQLSMALLINT, #[buffer(cchNameMax)] #[opt] #[out] szName: *mut SQLWCHAR, cchNameMax: SQLSMALLINT, #[opt] #[out] pcchName: *mut SQLSMALLINT, #[opt] #[out] pfType: *mut SQLSMALLINT, #[opt] #[out] pfSubType: *mut SQLSMALLINT, #[opt] #[out] pLength: *mut SQLINTEGER, #[opt] #[out] pPrecision: *mut SQLSMALLINT, #[opt] #[out] pScale: *mut SQLSMALLINT, #[opt] #[out] pNullable: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDiagFieldA(fHandleType: SQLSMALLINT, handle: SQLHANDLE, iRecord: SQLSMALLINT, fDiagField: SQLSMALLINT, #[incomplete] #[opt] #[out] rgbDiagInfo: SQLPOINTER, cbDiagInfoMax: SQLSMALLINT, #[opt] #[out] pcbDiagInfo: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDiagFieldW(fHandleType: SQLSMALLINT, handle: SQLHANDLE, iRecord: SQLSMALLINT, fDiagField: SQLSMALLINT, #[incomplete] #[opt] #[out] rgbDiagInfo: SQLPOINTER, cbBufferLength: SQLSMALLINT, #[opt] #[out] pcbStringLength: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDiagRecA(fHandleType: SQLSMALLINT, handle: SQLHANDLE, iRecord: SQLSMALLINT, #[buffer(6)] #[opt] #[out] szSqlState: *mut SQLCHAR, pfNativeError: *mut SQLINTEGER, #[buffer(cbErrorMsgMax)] #[opt] #[out] szErrorMsg: *mut SQLCHAR, cbErrorMsgMax: SQLSMALLINT, pcbErrorMsg: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetDiagRecW(fHandleType: SQLSMALLINT, handle: SQLHANDLE, iRecord: SQLSMALLINT, #[buffer(6)] #[opt] #[out] szSqlState: *mut SQLWCHAR, pfNativeError: *mut SQLINTEGER, #[buffer(cchErrorMsgMax)] #[opt] #[out] szErrorMsg: *mut SQLWCHAR, cchErrorMsgMax: SQLSMALLINT, pcchErrorMsg: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetInfoA(hdbc: SQLHDBC, fInfoType: SQLUSMALLINT, #[buffer(bytes(cbInfoValueMax))] #[opt] #[out] rgbInfoValue: SQLPOINTER, cbInfoValueMax: SQLSMALLINT, #[opt] #[out] pcbInfoValue: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetInfoW(hdbc: SQLHDBC, fInfoType: SQLUSMALLINT, #[buffer(bytes(cbInfoValueMax))] #[opt] #[out] rgbInfoValue: SQLPOINTER, cbInfoValueMax: SQLSMALLINT, #[opt] #[out] pcbInfoValue: *mut SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetStmtAttrA(hstmt: SQLHSTMT, fAttribute: SQLINTEGER, rgbValue: SQLPOINTER, cbValueMax: SQLINTEGER, pcbValue: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetStmtAttrW(hstmt: SQLHSTMT, fAttribute: SQLINTEGER, rgbValue: SQLPOINTER, cbValueMax: SQLINTEGER, pcbValue: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetTypeInfoA(StatementHandle: SQLHSTMT, DataType: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLGetTypeInfoW(StatementHandle: SQLHSTMT, DataType: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLNativeSqlA(hdbc: SQLHDBC, #[buffer(cbSqlStrIn)] #[in] szSqlStrIn: *mut SQLCHAR, cbSqlStrIn: SQLINTEGER, #[buffer(cbSqlStrMax)] #[opt] #[out] szSqlStr: *mut SQLCHAR, cbSqlStrMax: SQLINTEGER, pcbSqlStr: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLNativeSqlW(hdbc: SQLHDBC, #[buffer(cchSqlStrIn)] #[in] szSqlStrIn: *mut SQLWCHAR, cchSqlStrIn: SQLINTEGER, #[buffer(cchSqlStrMax)] #[opt] #[out] szSqlStr: *mut SQLWCHAR, cchSqlStrMax: SQLINTEGER, pcchSqlStr: *mut SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLPrepareA(hstmt: SQLHSTMT, #[buffer(cbSqlStr)] #[in] szSqlStr: *mut SQLCHAR, cbSqlStr: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLPrepareW(hstmt: SQLHSTMT, #[buffer(cchSqlStr)] #[in] szSqlStr: *mut SQLWCHAR, cchSqlStr: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLPrimaryKeysA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLPrimaryKeysW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLProcedureColumnsA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbProcName)] #[in] #[opt] szProcName: *mut SQLCHAR, cbProcName: SQLSMALLINT, #[buffer(cbColumnName)] #[in] #[opt] szColumnName: *mut SQLCHAR, cbColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLProcedureColumnsW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchProcName)] #[in] #[opt] szProcName: *mut SQLWCHAR, cchProcName: SQLSMALLINT, #[buffer(cchColumnName)] #[in] #[opt] szColumnName: *mut SQLWCHAR, cchColumnName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLProceduresA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbProcName)] #[in] #[opt] szProcName: *mut SQLCHAR, cbProcName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLProceduresW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchProcName)] #[in] #[opt] szProcName: *mut SQLWCHAR, cchProcName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectAttrA(hdbc: SQLHDBC, fAttribute: SQLINTEGER, #[buffer(bytes(cbValue))] #[in] #[opt] rgbValue: SQLPOINTER, cbValue: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectAttrW(hdbc: SQLHDBC, fAttribute: SQLINTEGER, #[buffer(bytes(cbValue))] #[in] #[opt] rgbValue: SQLPOINTER, cbValue: SQLINTEGER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectOptionA(hdbc: SQLHDBC, fOption: SQLUSMALLINT, vParam: SQLULEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectOptionA(hdbc: SQLHDBC, fOption: SQLUSMALLINT, vParam: SQLUINTEGER) -> SQLRETURN;
+        #[arch(X64 | Arm64)]
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectOptionW(hdbc: SQLHDBC, fOption: SQLUSMALLINT, vParam: SQLULEN) -> SQLRETURN;
+        #[arch(X86)]
+        #[library("ODBC32.dll")]
+        extern fn SQLSetConnectOptionW(hdbc: SQLHDBC, fOption: SQLUSMALLINT, vParam: SQLUINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetCursorNameA(hstmt: SQLHSTMT, #[buffer(cbCursor)] #[in] szCursor: *mut SQLCHAR, cbCursor: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetCursorNameW(hstmt: SQLHSTMT, #[buffer(cchCursor)] #[in] szCursor: *mut SQLWCHAR, cchCursor: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetDescFieldW(DescriptorHandle: SQLHDESC, RecNumber: SQLSMALLINT, FieldIdentifier: SQLSMALLINT, Value: SQLPOINTER, BufferLength: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSetStmtAttrW(hstmt: SQLHSTMT, fAttribute: SQLINTEGER, rgbValue: SQLPOINTER, cbValueMax: SQLINTEGER) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSpecialColumnsA(hstmt: SQLHSTMT, fColType: SQLUSMALLINT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT, fScope: SQLUSMALLINT, fNullable: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLSpecialColumnsW(hstmt: SQLHSTMT, fColType: SQLUSMALLINT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT, fScope: SQLUSMALLINT, fNullable: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLStatisticsA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT, fUnique: SQLUSMALLINT, fAccuracy: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLStatisticsW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT, fUnique: SQLUSMALLINT, fAccuracy: SQLUSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLTablePrivilegesA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLTablePrivilegesW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLTablesA(hstmt: SQLHSTMT, #[buffer(cbCatalogName)] #[in] #[opt] szCatalogName: *mut SQLCHAR, cbCatalogName: SQLSMALLINT, #[buffer(cbSchemaName)] #[in] #[opt] szSchemaName: *mut SQLCHAR, cbSchemaName: SQLSMALLINT, #[buffer(cbTableName)] #[in] #[opt] szTableName: *mut SQLCHAR, cbTableName: SQLSMALLINT, #[buffer(cbTableType)] #[in] #[opt] szTableType: *mut SQLCHAR, cbTableType: SQLSMALLINT) -> SQLRETURN;
+        #[library("ODBC32.dll")]
+        extern fn SQLTablesW(hstmt: SQLHSTMT, #[buffer(cchCatalogName)] #[in] #[opt] szCatalogName: *mut SQLWCHAR, cchCatalogName: SQLSMALLINT, #[buffer(cchSchemaName)] #[in] #[opt] szSchemaName: *mut SQLWCHAR, cchSchemaName: SQLSMALLINT, #[buffer(cchTableName)] #[in] #[opt] szTableName: *mut SQLWCHAR, cchTableName: SQLSMALLINT, #[buffer(cchTableType)] #[in] #[opt] szTableType: *mut SQLWCHAR, cchTableType: SQLSMALLINT) -> SQLRETURN;
+        const SQL_C_TCHAR: i32 = 1;
+        const SQL_C_WCHAR: i32 = -8;
+        const SQL_SQLSTATE_SIZEW: i32 = 10;
+        const SQL_WCHAR: i32 = -8;
+        const SQL_WLONGVARCHAR: i32 = -10;
+        const SQL_WVARCHAR: i32 = -9;
+    }
+}

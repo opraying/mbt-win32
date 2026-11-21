@@ -1,0 +1,5 @@
+{
+  "package": "win32/Audioclient",
+  "dlls": [],
+  "msvc_libs": ["ole32.lib"]
+}

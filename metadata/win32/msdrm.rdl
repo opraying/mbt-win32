@@ -1,0 +1,173 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[library("msdrm.dll")]
+        extern fn DRMAcquireAdvisories(hLicenseStorage: DRMHSESSION, #[in] wszLicense: PWSTR, #[in] #[opt] wszURL: PWSTR, pvContext: *mut void) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMAcquireIssuanceLicenseTemplate(hClient: DRMHSESSION, uFlags: UINT, pvReserved: *mut void, cTemplates: UINT, #[buffer(cTemplates)] #[in] #[opt] pwszTemplateIds: *mut PWSTR, #[in] wszUrl: PWSTR, pvContext: *mut void) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMAcquireLicense(hSession: DRMHSESSION, uFlags: UINT, #[in] #[opt] wszGroupIdentityCredential: PWSTR, #[in] #[opt] wszRequestedRights: PWSTR, #[in] #[opt] wszCustomData: PWSTR, #[in] #[opt] wszURL: PWSTR, pvContext: *mut void) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMActivate(hClient: DRMHSESSION, uFlags: UINT, uLangID: UINT, pActServInfo: *mut DRM_ACTSERV_INFO, pvContext: *mut void, hParentWnd: HWND) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMAddLicense(hLicenseStorage: DRMHSESSION, uFlags: UINT, #[in] wszLicense: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMAddRightWithUser(hIssuanceLicense: DRMPUBHANDLE, hRight: DRMPUBHANDLE, hUser: DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMAttest(hEnablingPrincipal: DRMHANDLE, #[in] wszData: PWSTR, eType: DRMATTESTTYPE, #[in] #[out] pcAttestedBlob: *mut UINT, #[buffer(*pcAttestedBlob)] #[out] wszAttestedBlob: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCheckSecurity(hEnv: DRMENVHANDLE, cLevel: UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMClearAllRights(hIssuanceLicense: DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCloseEnvironmentHandle(hEnv: DRMENVHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCloseHandle(handle: DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMClosePubHandle(hPub: DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCloseQueryHandle(hQuery: DRMQUERYHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCloseSession(hSession: DRMHSESSION) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMConstructCertificateChain(cCertificates: UINT, #[buffer(cCertificates)] #[in] rgwszCertificates: *mut PWSTR, pcChain: *mut UINT, #[buffer(*pcChain)] #[opt] #[out] wszChain: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateBoundLicense(hEnv: DRMENVHANDLE, pParams: *mut DRMBOUNDLICENSEPARAMS, #[in] wszLicenseChain: PWSTR, phBoundLicense: *mut DRMHANDLE, phErrorLog: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateClientSession(pfnCallback: DRMCALLBACK, uCallbackVersion: UINT, #[in] wszGroupIDProviderType: PWSTR, #[in] #[opt] wszGroupID: PWSTR, phClient: *mut DRMHSESSION) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateEnablingBitsDecryptor(hBoundLicense: DRMHANDLE, #[in] #[opt] wszRight: PWSTR, hAuxLib: DRMHANDLE, #[in] #[opt] wszAuxPlug: PWSTR, phDecryptor: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateEnablingBitsEncryptor(hBoundLicense: DRMHANDLE, #[in] #[opt] wszRight: PWSTR, hAuxLib: DRMHANDLE, #[in] #[opt] wszAuxPlug: PWSTR, phEncryptor: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateEnablingPrincipal(hEnv: DRMENVHANDLE, hLibrary: DRMHANDLE, #[in] wszObject: PWSTR, pidPrincipal: *mut DRMID, #[in] wszCredentials: PWSTR, phEnablingPrincipal: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateIssuanceLicense(pstTimeFrom: *mut SYSTEMTIME, pstTimeUntil: *mut SYSTEMTIME, #[in] #[opt] wszReferralInfoName: PWSTR, #[in] #[opt] wszReferralInfoURL: PWSTR, hOwner: DRMPUBHANDLE, #[in] #[opt] wszIssuanceLicense: PWSTR, hBoundLicense: DRMHANDLE, phIssuanceLicense: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateLicenseStorageSession(hEnv: DRMENVHANDLE, hDefaultLibrary: DRMHANDLE, hClient: DRMHSESSION, uFlags: UINT, #[in] wszIssuanceLicense: PWSTR, phLicenseStorage: *mut DRMHSESSION) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateRight(#[in] wszRightName: PWSTR, pstFrom: *mut SYSTEMTIME, pstUntil: *mut SYSTEMTIME, cExtendedInfo: UINT, #[buffer(cExtendedInfo)] #[in] #[opt] pwszExtendedInfoName: *mut PWSTR, #[buffer(cExtendedInfo)] #[in] #[opt] pwszExtendedInfoValue: *mut PWSTR, phRight: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMCreateUser(#[in] #[opt] wszUserName: PWSTR, #[in] #[opt] wszUserId: PWSTR, #[in] #[opt] wszUserIdType: PWSTR, phUser: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDecode(#[in] wszAlgID: PWSTR, #[in] wszEncodedString: PWSTR, puDecodedDataLen: *mut UINT, pbDecodedData: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDeconstructCertificateChain(#[in] wszChain: PWSTR, iWhich: UINT, pcCert: *mut UINT, #[buffer(*pcCert)] #[opt] #[out] wszCert: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDecrypt(hCryptoProvider: DRMHANDLE, iPosition: UINT, cNumInBytes: UINT, pbInData: *mut BYTE, pcNumOutBytes: *mut UINT, pbOutData: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDeleteLicense(hSession: DRMHSESSION, #[in] wszLicenseId: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDuplicateEnvironmentHandle(hToCopy: DRMENVHANDLE, phCopy: *mut DRMENVHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDuplicateHandle(hToCopy: DRMHANDLE, phCopy: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDuplicatePubHandle(hPubIn: DRMPUBHANDLE, phPubOut: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMDuplicateSession(hSessionIn: DRMHSESSION, phSessionOut: *mut DRMHSESSION) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMEncode(#[in] wszAlgID: PWSTR, uDataLen: UINT, pbDecodedData: *mut BYTE, puEncodedStringLen: *mut UINT, #[buffer(*puEncodedStringLen)] #[opt] #[out] wszEncodedString: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMEncrypt(hCryptoProvider: DRMHANDLE, iPosition: UINT, cNumInBytes: UINT, pbInData: *mut BYTE, pcNumOutBytes: *mut UINT, pbOutData: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMEnumerateLicense(hSession: DRMHSESSION, uFlags: UINT, uIndex: UINT, pfSharedFlag: *mut BOOL, puCertificateDataLen: *mut UINT, #[buffer(*puCertificateDataLen)] #[opt] #[out] wszCertificateData: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetApplicationSpecificData(hIssuanceLicense: DRMPUBHANDLE, uIndex: UINT, puNameLength: *mut UINT, #[buffer(*puNameLength)] #[opt] #[out] wszName: PWSTR, puValueLength: *mut UINT, #[buffer(*puValueLength)] #[opt] #[out] wszValue: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetBoundLicenseAttribute(hQueryRoot: DRMHANDLE, #[in] wszAttribute: PWSTR, iWhich: UINT, peEncoding: *mut DRMENCODINGTYPE, pcBuffer: *mut UINT, pbBuffer: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetBoundLicenseAttributeCount(hQueryRoot: DRMHANDLE, #[in] wszAttribute: PWSTR, pcAttributes: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetBoundLicenseObject(hQueryRoot: DRMHANDLE, #[in] wszSubObjectType: PWSTR, iWhich: UINT, phSubObject: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetBoundLicenseObjectCount(hQueryRoot: DRMHANDLE, #[in] wszSubObjectType: PWSTR, pcSubObjects: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetCertificateChainCount(#[in] wszChain: PWSTR, pcCertCount: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetClientVersion(pDRMClientVersionInfo: *mut DRM_CLIENT_VERSION_INFO) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetEnvironmentInfo(handle: DRMENVHANDLE, #[in] #[opt] wszAttribute: PWSTR, peEncoding: *mut DRMENCODINGTYPE, pcBuffer: *mut UINT, pbBuffer: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetInfo(#[in] handle: DRMHANDLE, #[in] wszAttribute: PWSTR, #[in] peEncoding: *mut DRMENCODINGTYPE, #[in] #[out] pcBuffer: *mut UINT, pbBuffer: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetIntervalTime(hIssuanceLicense: DRMPUBHANDLE, pcDays: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetIssuanceLicenseInfo(hIssuanceLicense: DRMPUBHANDLE, pstTimeFrom: *mut SYSTEMTIME, pstTimeUntil: *mut SYSTEMTIME, uFlags: UINT, puDistributionPointNameLength: *mut UINT, #[buffer(*puDistributionPointNameLength)] #[opt] #[out] wszDistributionPointName: PWSTR, puDistributionPointURLLength: *mut UINT, #[buffer(*puDistributionPointURLLength)] #[opt] #[out] wszDistributionPointURL: PWSTR, phOwner: *mut DRMPUBHANDLE, pfOfficial: *mut BOOL) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetIssuanceLicenseTemplate(hIssuanceLicense: DRMPUBHANDLE, puIssuanceLicenseTemplateLength: *mut UINT, #[buffer(*puIssuanceLicenseTemplateLength)] #[opt] #[out] wszIssuanceLicenseTemplate: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetMetaData(hIssuanceLicense: DRMPUBHANDLE, puContentIdLength: *mut UINT, #[buffer(*puContentIdLength)] #[opt] #[out] wszContentId: PWSTR, puContentIdTypeLength: *mut UINT, #[buffer(*puContentIdTypeLength)] #[opt] #[out] wszContentIdType: PWSTR, puSKUIdLength: *mut UINT, #[buffer(*puSKUIdLength)] #[opt] #[out] wszSKUId: PWSTR, puSKUIdTypeLength: *mut UINT, #[buffer(*puSKUIdTypeLength)] #[opt] #[out] wszSKUIdType: PWSTR, puContentTypeLength: *mut UINT, #[buffer(*puContentTypeLength)] #[opt] #[out] wszContentType: PWSTR, puContentNameLength: *mut UINT, #[buffer(*puContentNameLength)] #[opt] #[out] wszContentName: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetNameAndDescription(hIssuanceLicense: DRMPUBHANDLE, uIndex: UINT, pulcid: *mut UINT, puNameLength: *mut UINT, #[buffer(*puNameLength)] #[opt] #[out] wszName: PWSTR, puDescriptionLength: *mut UINT, #[buffer(*puDescriptionLength)] #[opt] #[out] wszDescription: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetOwnerLicense(hIssuanceLicense: DRMPUBHANDLE, puOwnerLicenseLength: *mut UINT, #[buffer(*puOwnerLicenseLength)] #[opt] #[out] wszOwnerLicense: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetProcAddress(hLibrary: DRMHANDLE, #[in] wszProcName: PWSTR, ppfnProcAddress: *mut FARPROC) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetRevocationPoint(hIssuanceLicense: DRMPUBHANDLE, puIdLength: *mut UINT, #[buffer(*puIdLength)] #[opt] #[out] wszId: PWSTR, puIdTypeLength: *mut UINT, #[buffer(*puIdTypeLength)] #[opt] #[out] wszIdType: PWSTR, puURLLength: *mut UINT, #[buffer(*puURLLength)] #[opt] #[out] wszRL: PWSTR, pstFrequency: *mut SYSTEMTIME, puNameLength: *mut UINT, #[buffer(*puNameLength)] #[opt] #[out] wszName: PWSTR, puPublicKeyLength: *mut UINT, #[buffer(*puPublicKeyLength)] #[opt] #[out] wszPublicKey: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetRightExtendedInfo(hRight: DRMPUBHANDLE, uIndex: UINT, puExtendedInfoNameLength: *mut UINT, #[buffer(*puExtendedInfoNameLength)] #[opt] #[out] wszExtendedInfoName: PWSTR, puExtendedInfoValueLength: *mut UINT, #[buffer(*puExtendedInfoValueLength)] #[opt] #[out] wszExtendedInfoValue: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetRightInfo(hRight: DRMPUBHANDLE, puRightNameLength: *mut UINT, #[buffer(*puRightNameLength)] #[opt] #[out] wszRightName: PWSTR, pstFrom: *mut SYSTEMTIME, pstUntil: *mut SYSTEMTIME) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetSecurityProvider(uFlags: UINT, puTypeLen: *mut UINT, #[buffer(*puTypeLen)] #[opt] #[out] wszType: PWSTR, puPathLen: *mut UINT, #[buffer(*puPathLen)] #[opt] #[out] wszPath: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetServiceLocation(hClient: DRMHSESSION, uServiceType: UINT, uServiceLocation: UINT, #[in] #[opt] wszIssuanceLicense: PWSTR, puServiceURLLength: *mut UINT, #[buffer(*puServiceURLLength)] #[opt] #[out] wszServiceURL: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetSignedIssuanceLicense(hEnv: DRMENVHANDLE, hIssuanceLicense: DRMPUBHANDLE, uFlags: UINT, pbSymKey: *mut BYTE, cbSymKey: UINT, #[in] #[opt] wszSymKeyType: PWSTR, #[in] #[opt] wszClientLicensorCertificate: PWSTR, pfnCallback: DRMCALLBACK, #[in] #[opt] wszURL: PWSTR, pvContext: *mut void) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetSignedIssuanceLicenseEx(hEnv: DRMENVHANDLE, hIssuanceLicense: DRMPUBHANDLE, uFlags: UINT, #[buffer(bytes(cbSymKey))] #[in] #[opt] pbSymKey: *mut BYTE, cbSymKey: UINT, #[in] #[opt] wszSymKeyType: PWSTR, #[in] #[opt] pvReserved: PVOID, #[in] hEnablingPrincipal: DRMHANDLE, #[in] hBoundLicenseCLC: DRMHANDLE, #[in] pfnCallback: DRMCALLBACK, #[in] pvContext: PVOID) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetTime(hEnv: DRMENVHANDLE, eTimerIdType: DRMTIMETYPE, poTimeObject: *mut SYSTEMTIME) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUnboundLicenseAttribute(hQueryRoot: DRMQUERYHANDLE, #[in] wszAttributeType: PWSTR, iWhich: UINT, peEncoding: *mut DRMENCODINGTYPE, pcBuffer: *mut UINT, pbBuffer: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUnboundLicenseAttributeCount(hQueryRoot: DRMQUERYHANDLE, #[in] wszAttributeType: PWSTR, pcAttributes: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUnboundLicenseObject(hQueryRoot: DRMQUERYHANDLE, #[in] wszSubObjectType: PWSTR, iIndex: UINT, phSubQuery: *mut DRMQUERYHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUnboundLicenseObjectCount(hQueryRoot: DRMQUERYHANDLE, #[in] wszSubObjectType: PWSTR, pcSubObjects: *mut UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUsagePolicy(hIssuanceLicense: DRMPUBHANDLE, uIndex: UINT, peUsagePolicyType: *mut DRM_USAGEPOLICY_TYPE, pfExclusion: *mut BOOL, puNameLength: *mut UINT, #[buffer(*puNameLength)] #[opt] #[out] wszName: PWSTR, puMinVersionLength: *mut UINT, #[buffer(*puMinVersionLength)] #[opt] #[out] wszMinVersion: PWSTR, puMaxVersionLength: *mut UINT, #[buffer(*puMaxVersionLength)] #[opt] #[out] wszMaxVersion: PWSTR, puPublicKeyLength: *mut UINT, #[buffer(*puPublicKeyLength)] #[opt] #[out] wszPublicKey: PWSTR, puDigestAlgorithmLength: *mut UINT, #[buffer(*puDigestAlgorithmLength)] #[opt] #[out] wszDigestAlgorithm: PWSTR, pcbDigest: *mut UINT, pbDigest: *mut BYTE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUserInfo(hUser: DRMPUBHANDLE, puUserNameLength: *mut UINT, #[buffer(*puUserNameLength)] #[opt] #[out] wszUserName: PWSTR, puUserIdLength: *mut UINT, #[buffer(*puUserIdLength)] #[opt] #[out] wszUserId: PWSTR, puUserIdTypeLength: *mut UINT, #[buffer(*puUserIdTypeLength)] #[opt] #[out] wszUserIdType: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUserRights(hIssuanceLicense: DRMPUBHANDLE, hUser: DRMPUBHANDLE, uIndex: UINT, phRight: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMGetUsers(hIssuanceLicense: DRMPUBHANDLE, uIndex: UINT, phUser: *mut DRMPUBHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMInitEnvironment(eSecurityProviderType: DRMSECURITYPROVIDERTYPE, eSpecification: DRMSPECTYPE, #[in] #[opt] wszSecurityProvider: PWSTR, #[in] #[opt] wszManifestCredentials: PWSTR, #[in] wszMachineCredentials: PWSTR, phEnv: *mut DRMENVHANDLE, phDefaultLibrary: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMIsActivated(hClient: DRMHSESSION, uFlags: UINT, pActServInfo: *mut DRM_ACTSERV_INFO) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMIsWindowProtected(hwnd: HWND, pfProtected: *mut BOOL) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMLoadLibrary(hEnv: DRMENVHANDLE, eSpecification: DRMSPECTYPE, #[in] wszLibraryProvider: PWSTR, #[in] #[opt] wszCredentials: PWSTR, phLibrary: *mut DRMHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMParseUnboundLicense(#[in] wszCertificate: PWSTR, phQueryRoot: *mut DRMQUERYHANDLE) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMRegisterContent(fRegister: BOOL) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMRegisterProtectedWindow(hEnv: DRMENVHANDLE, hwnd: HWND) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMRegisterRevocationList(hEnv: DRMENVHANDLE, #[in] #[opt] wszRevocationList: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMRepair() -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetApplicationSpecificData(hIssuanceLicense: DRMPUBHANDLE, fDelete: BOOL, #[in] #[opt] wszName: PWSTR, #[in] #[opt] wszValue: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetGlobalOptions(eGlobalOptions: DRMGLOBALOPTIONS, pvdata: LPVOID, dwlen: DWORD) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetIntervalTime(hIssuanceLicense: DRMPUBHANDLE, cDays: UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetMetaData(hIssuanceLicense: DRMPUBHANDLE, #[in] wszContentId: PWSTR, #[in] wszContentIdType: PWSTR, #[in] #[opt] wszSKUId: PWSTR, #[in] #[opt] wszSKUIdType: PWSTR, #[in] #[opt] wszContentType: PWSTR, #[in] #[opt] wszContentName: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetNameAndDescription(hIssuanceLicense: DRMPUBHANDLE, fDelete: BOOL, lcid: UINT, #[in] #[opt] wszName: PWSTR, #[in] #[opt] wszDescription: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetRevocationPoint(hIssuanceLicense: DRMPUBHANDLE, fDelete: BOOL, #[in] wszId: PWSTR, #[in] wszIdType: PWSTR, #[in] wszURL: PWSTR, pstFrequency: *mut SYSTEMTIME, #[in] #[opt] wszName: PWSTR, #[in] #[opt] wszPublicKey: PWSTR) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMSetUsagePolicy(hIssuanceLicense: DRMPUBHANDLE, eUsagePolicyType: DRM_USAGEPOLICY_TYPE, fDelete: BOOL, fExclusion: BOOL, #[in] #[opt] wszName: PWSTR, #[in] #[opt] wszMinVersion: PWSTR, #[in] #[opt] wszMaxVersion: PWSTR, #[in] #[opt] wszPublicKey: PWSTR, #[in] #[opt] wszDigestAlgorithm: PWSTR, pbDigest: *mut BYTE, cbDigest: UINT) -> HRESULT;
+        #[library("msdrm.dll")]
+        extern fn DRMVerify(#[in] #[opt] wszData: PWSTR, pcAttestedData: *mut UINT, #[buffer(*pcAttestedData)] #[opt] #[out] wszAttestedData: PWSTR, peType: *mut DRMATTESTTYPE, pcPrincipal: *mut UINT, #[buffer(*pcPrincipal)] #[opt] #[out] wszPrincipal: PWSTR, pcManifest: *mut UINT, #[buffer(*pcManifest)] #[opt] #[out] wszManifest: PWSTR) -> HRESULT;
+    }
+}

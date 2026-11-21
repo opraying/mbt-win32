@@ -1,0 +1,5 @@
+{
+  "package": "win32/Authz",
+  "dlls": ["authz.dll"],
+  "msvc_libs": ["authz.lib"]
+}

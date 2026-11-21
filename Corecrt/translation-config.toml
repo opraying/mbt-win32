@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Corecrt"
+rdl = "metadata/win32/corecrt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "corecrt.generated"
+
+[allowlist]
+# corecrt.rdl is CRT time_t / __time64_t typedef aliases only (0 extern fns).
+# No constants to curate; CRT runtime APIs are outside Win32 Sys.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

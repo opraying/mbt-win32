@@ -1,0 +1,13 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Roapi",
+  "win32/Windows_Data_Xml_Dom",
+  "win32/Windows_Globalization",
+  "win32/Windows_Networking",
+  "win32/Windows_Security_Cryptography",
+  "win32/Windows_System_Profile",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

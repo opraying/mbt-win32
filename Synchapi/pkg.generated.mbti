@@ -1,0 +1,90 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Synchapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const INFINITE_WAIT : UInt32 = 0xFFFFFFFF
+
+pub const OFF_CRITICAL_SECTION_DebugInfo : Int32 = 0
+
+pub const OFF_CRITICAL_SECTION_LockCount : Int32 = 8
+
+pub const OFF_CRITICAL_SECTION_LockSemaphore : Int32 = 24
+
+pub const OFF_CRITICAL_SECTION_OwningThread : Int32 = 16
+
+pub const OFF_CRITICAL_SECTION_RecursionCount : Int32 = 12
+
+pub const OFF_CRITICAL_SECTION_SpinCount : Int32 = 32
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_CRITICAL_SECTION : Int32 = 40
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Synchapi"
+
+pub fn create_auto_reset_event_owned(String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn create_manual_reset_event() -> Result[UInt64, UInt32]
+
+pub fn create_manual_reset_event_owned(String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn create_mutex_owned(Bool, String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn release(UInt64) -> Result[Unit, UInt32]
+
+pub fn reset(UInt64) -> Result[Unit, UInt32]
+
+pub fn set(UInt64) -> Result[Unit, UInt32]
+
+pub fn sleep_ms(UInt32) -> Unit
+
+pub fn try_create_mutex_w(Bool) -> Result[UInt64, UInt32]
+
+pub fn wait(UInt64, UInt32) -> UInt32
+
+pub fn wait_all(Array[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
+
+pub fn wait_any(Array[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
+
+pub fn wait_one(@Win32Runtime.OwnedHandle, UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
+
+pub fn wait_owned(@Win32Runtime.OwnedHandle, UInt32) -> UInt32
+
+// Errors
+
+// Types and methods
+pub struct Event {
+  handle : @Win32Runtime.OwnedHandle
+}
+pub fn Event::close(Self) -> Unit
+pub fn Event::handle(Self) -> @Win32Runtime.OwnedHandle
+pub fn Event::new(Bool, Bool) -> Self raise @Win32Runtime.Win32Failure
+pub fn Event::reset(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Event::set(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Event::wait(Self, UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+#derive(Eq)
+pub(all) enum WaitResult {
+  Signaled(Int32)
+  Abandoned(Int32)
+  TimedOut
+}
+pub fn WaitResult::equal(Self, Self) -> Bool
+pub fn WaitResult::not_equal(Self, Self) -> Bool
+pub fn WaitResult::output(Self, &Logger) -> Unit
+pub fn WaitResult::to_string(Self) -> String
+pub impl Show for WaitResult
+
+// Type aliases
+
+// Traits

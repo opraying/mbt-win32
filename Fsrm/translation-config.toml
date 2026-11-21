@@ -1,0 +1,13 @@
+[unit]
+framework = "Fsrm"
+rdl = "metadata/win32/fsrm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fsrm.generated"
+
+[allowlist]
+# fsrm.rdl is FSRM DISPID consts + IFsrm* COM (0 DLL exports).
+# Full COM projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,13 @@
+[unit]
+framework = "Gameux"
+rdl = "metadata/win32/gameux.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gameux.generated"
+
+[allowlist]
+# gameux.rdl is IGameExplorer / IGameStatistics COM only (0 DLL exports).
+# Full COM projection is not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

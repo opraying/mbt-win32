@@ -1,0 +1,5 @@
+{
+  "package": "win32/Afunix",
+  "dlls": [],
+  "msvc_libs": ["ws2_32.lib"]
+}

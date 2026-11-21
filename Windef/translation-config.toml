@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Windef"
+rdl = "metadata/win32/windef.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "windef.generated"
+
+[allowlist]
+# windef.rdl is GDI/USER handle typedefs + DPI_AWARENESS_* constants (0 extern fns).
+# Handle types are not yet projected; curated DPI context sentinels in Windef/constants.mbt.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

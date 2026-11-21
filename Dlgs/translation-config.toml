@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dlgs"
+rdl = "metadata/win32/dlgs.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dlgs.generated"
+
+[allowlist]
+# dlgs.rdl is common-dialog template ordinals + control IDs (0 extern fns).
+# Curated *DLGORD / FILEOPENORD / PRINT* in Dlgs/constants.mbt.
+# chx*/cmb*/edt* control-ID table left in RDL until const emit exists.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

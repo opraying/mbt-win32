@@ -1,0 +1,1966 @@
+///|
+/// WinRT metadata projection: `Windows.winmd` (union metadata) → JSON
+/// (`winrt_ir.c`) → `RtUnit` → `generated/<Pkg>/winrt.generated.mbt`.
+///
+/// Requested in `<Pkg>/translation-config.toml`:
+///
+/// ```toml
+/// [winrt]
+/// namespace = "Windows.Data.Json"
+/// types = ["JsonObject", "IJsonValue"]   # short (in namespace) or full names
+/// generics = ["Windows.Foundation.Collections.IVector\u{60}1<String>"]  # optional
+/// ```
+///
+/// Runtime classes pull in their default / factory / statics interfaces, and
+/// interfaces pull in the same-namespace enums they use.
+
+///|
+/// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
+pub const WINRT_EMIT_SCHEMA : String = "3"
+
+///|
+#borrow(path, ns, types_csv)
+extern "C" fn win32_winrt_ir_json(
+  path : String,
+  ns : String,
+  types_csv : String,
+) -> String = "win32_winrt_ir_json"
+
+///|
+/// Raw JSON for `types` in namespace `ns` (empty string on read/parse failure).
+pub fn winrt_ir_json(
+  path : String,
+  ns : String,
+  types : Array[String],
+) -> String {
+  win32_winrt_ir_json(path, ns, allow_csv(types))
+}
+
+///|
+/// A WinRT type reference (parameter / return).
+pub struct RtType {
+  /// void prim string object guid enum struct iface class delegate ginst
+  /// array byref ptr var unknown
+  k : String
+  /// `prim`: i1 u1 i2 u2 i4 u4 i8 u8 f4 f8 b1 c2
+  t : String
+  /// full name (enum / struct / iface / class / delegate / ginst)
+  n : String
+  /// WinRT type signature (`?` when not expressible)
+  sig : String
+  /// enum underlying (i4 / u4)
+  u : String
+  /// struct with one primitive field: that primitive
+  scalar : String
+  /// class: default interface full name
+  default_iface : String
+  /// ginst: generic definition IID; iface/delegate: IID
+  guid : String
+  /// async interfaces: completion handler (generic) IID
+  handler_guid : String
+  /// ginst: argument signatures
+  argsigs : Array[String]
+  /// ginst: argument types (may contain `var` inside generic definitions)
+  args : Array[RtType]
+  /// var: generic parameter index
+  idx : Int
+  /// struct: instance fields in layout order
+  fields : Array[RtField]
+  /// byref / array element
+  inner : RtType?
+}
+
+///|
+/// One WinRT struct field.
+pub struct RtField {
+  name : String
+  ty : RtType
+}
+
+///|
+pub struct RtParam {
+  name : String
+  is_in : Bool
+  is_out : Bool
+  ty : RtType
+}
+
+///|
+pub struct RtMethod {
+  /// OverloadAttribute name when present, else the metadata name
+  name : String
+  abi : String
+  special : Bool
+  slot : Int32
+  params : Array[RtParam]
+  ret : RtType
+}
+
+///|
+pub struct RtTypeDef {
+  kind : String
+  ns : String
+  name : String
+  guid : String
+  generic : Bool
+  methods : Array[RtMethod]
+  default_iface : String
+  default_guid : String
+  sig : String
+  activatable : Array[String]
+  statics : Array[String]
+  u : String
+  values : Array[(String, Int64)]
+  /// generic async interface: completion handler (generic) IID
+  handler_guid : String
+}
+
+///|
+pub fn RtTypeDef::full_name(self : RtTypeDef) -> String {
+  self.ns + "." + self.name
+}
+
+///|
+pub struct RtUnit {
+  types : Array[RtTypeDef]
+  missing : Array[String]
+  /// `=Full.Name` type references (generic arguments), by name
+  refs : Map[String, RtType]
+}
+
+///|
+fn rt_str(obj : Map[String, Json], key : String) -> String {
+  match obj.get(key) {
+    Some(String(s)) => s
+    _ => ""
+  }
+}
+
+///|
+fn rt_num(obj : Map[String, Json], key : String) -> Double {
+  match obj.get(key) {
+    Some(Number(n, ..)) => n
+    _ => 0.0
+  }
+}
+
+///|
+fn rt_arr(obj : Map[String, Json], key : String) -> Array[Json] {
+  match obj.get(key) {
+    Some(Array(a)) => a
+    _ => []
+  }
+}
+
+///|
+fn rt_strs(obj : Map[String, Json], key : String) -> Array[String] {
+  let out : Array[String] = []
+  for j in rt_arr(obj, key) {
+    match j {
+      String(s) => out.push(s)
+      _ => ()
+    }
+  }
+  out
+}
+
+///|
+fn rt_unknown() -> RtType {
+  {
+    k: "unknown",
+    t: "",
+    n: "",
+    sig: "?",
+    u: "",
+    scalar: "",
+    default_iface: "",
+    guid: "",
+    handler_guid: "",
+    argsigs: [],
+    args: [],
+    idx: -1,
+    fields: [],
+    inner: None,
+  }
+}
+
+///|
+fn rt_type_from_json(j : Json) -> RtType {
+  match j {
+    Object(obj) =>
+      {
+        k: rt_str(obj, "k"),
+        t: rt_str(obj, "t"),
+        n: rt_str(obj, "n"),
+        sig: rt_str(obj, "sig"),
+        u: rt_str(obj, "u"),
+        scalar: rt_str(obj, "scalar"),
+        default_iface: rt_str(obj, "default"),
+        guid: rt_str(obj, "guid"),
+        handler_guid: rt_str(obj, "handler_guid"),
+        argsigs: rt_strs(obj, "argsigs"),
+        args: rt_arr(obj, "args").map(rt_type_from_json),
+        idx: match obj.get("i") {
+          Some(Number(n, ..)) => n.to_int()
+          _ => -1
+        },
+        fields: rt_arr(obj, "fields").filter_map(fj => match fj {
+          Object(f) =>
+            Some({
+              name: rt_str(f, "name"),
+              ty: match f.get("t") {
+                Some(t) => rt_type_from_json(t)
+                None => rt_unknown()
+              },
+            })
+          _ => None
+        }),
+        inner: match obj.get("t") {
+          Some(Object(_) as inner) => Some(rt_type_from_json(inner))
+          _ => None
+        },
+      }
+    _ => rt_unknown()
+  }
+}
+
+///|
+fn rt_method_from_json(j : Json) -> RtMethod? {
+  guard j is Object(obj) else { return None }
+  let params : Array[RtParam] = []
+  for pj in rt_arr(obj, "params") {
+    guard pj is Object(p) else { continue }
+    params.push({
+      name: rt_str(p, "name"),
+      is_in: rt_num(p, "in") != 0.0,
+      is_out: rt_num(p, "out") != 0.0,
+      ty: match p.get("t") {
+        Some(t) => rt_type_from_json(t)
+        None => rt_unknown()
+      },
+    })
+  }
+  Some({
+    name: rt_str(obj, "name"),
+    abi: rt_str(obj, "abi"),
+    special: rt_num(obj, "special") != 0.0,
+    slot: rt_num(obj, "slot").to_int(),
+    params,
+    ret: match obj.get("ret") {
+      Some(t) => rt_type_from_json(t)
+      None => rt_unknown()
+    },
+  })
+}
+
+///|
+/// Parse the JSON produced by `win32_winrt_ir_json`.
+pub fn RtUnit::from_json_text(text : String) -> Result[RtUnit, String] {
+  if text.is_empty() {
+    return Err("empty WinRT IR (winmd unreadable?)")
+  }
+  let root = @json.parse(text) catch { e => return Err("WinRT IR JSON: \{e}") }
+  guard root is Object(obj) else { return Err("WinRT IR: expected object") }
+  let types : Array[RtTypeDef] = []
+  for tj in rt_arr(obj, "types") {
+    guard tj is Object(t) else { continue }
+    let methods : Array[RtMethod] = []
+    for mj in rt_arr(t, "methods") {
+      match rt_method_from_json(mj) {
+        Some(m) => methods.push(m)
+        None => ()
+      }
+    }
+    let values : Array[(String, Int64)] = []
+    for vj in rt_arr(t, "values") {
+      guard vj is Object(v) else { continue }
+      values.push((rt_str(v, "name"), rt_num(v, "value").to_int64()))
+    }
+    types.push({
+      kind: rt_str(t, "kind"),
+      ns: rt_str(t, "ns"),
+      name: rt_str(t, "name"),
+      guid: rt_str(t, "guid"),
+      generic: rt_num(t, "generic") != 0.0,
+      methods,
+      default_iface: rt_str(t, "default"),
+      default_guid: rt_str(t, "default_guid"),
+      sig: rt_str(t, "sig"),
+      activatable: rt_strs(t, "activatable"),
+      statics: rt_strs(t, "statics"),
+      u: rt_str(t, "u"),
+      values,
+      handler_guid: rt_str(t, "handler_guid"),
+    })
+  }
+  let refs : Map[String, RtType] = Map([])
+  for rj in rt_arr(obj, "refs") {
+    guard rj is Object(r) else { continue }
+    match r.get("t") {
+      Some(t) => refs.set(rt_str(r, "name"), rt_type_from_json(t))
+      None => ()
+    }
+  }
+  Ok({ types, missing: rt_strs(obj, "missing"), refs })
+}
+
+// ---------------------------------------------------------------------------
+// Naming
+// ---------------------------------------------------------------------------
+
+///|
+/// `GetNamedString` → `get_named_string`, `PathIO` → `path_io`,
+/// `IPv4Address` → `i_pv4_address`, `Statics2` → `statics2`.
+pub fn winrt_snake(name : String) -> String {
+  let chars = name.to_array()
+  let sb = StringBuilder()
+  let n = chars.length()
+  for i = 0; i < n; i = i + 1 {
+    let ch = chars[i]
+    let upper = ch >= 'A' && ch <= 'Z'
+    if upper && i > 0 {
+      let prev = chars[i - 1]
+      let prev_lower = (prev >= 'a' && prev <= 'z') ||
+        (prev >= '0' && prev <= '9')
+      let prev_upper = prev >= 'A' && prev <= 'Z'
+      let next_lower = i + 1 < n && chars[i + 1] >= 'a' && chars[i + 1] <= 'z'
+      if prev_lower || (prev_upper && next_lower) {
+        sb.write_char('_')
+      }
+    }
+    if upper {
+      sb.write_char(Int32::unsafe_to_char(ch.to_int() + 32))
+    } else if ch == '\u{60}' || ch == '.' {
+      sb.write_char('_')
+    } else {
+      sb.write_char(ch)
+    }
+  }
+  sb.to_string()
+}
+
+///|
+/// `JsonValueType` → `JSON_VALUE_TYPE`.
+pub fn winrt_screaming(name : String) -> String {
+  winrt_snake(name).to_upper()
+}
+
+///|
+fn rt_keywords() -> Map[String, Bool] {
+  let m : Map[String, Bool] = Map([])
+  for
+    k in [
+      "as", "async", "break", "catch", "const", "continue", "defer", "derive", "else",
+      "enum", "extern", "false", "fn", "for", "guard", "if", "impl", "import", "in",
+      "init", "is", "let", "letrec", "loop", "main", "match", "mut", "noraise", "priv",
+      "pub", "raise", "return", "self", "struct", "suberror", "test", "trait", "true",
+      "try", "type", "typealias", "using", "where", "while", "with", "lexmatch",
+      "fnalias", "traitalias", "module", "package", "virtual", "readonly", "sealed",
+      "static", "abstract", "macro", "unsafe", "extends", "throw", "of", "local",
+      "ref", "method", "Self",
+    ] {
+    m.set(k, true)
+  }
+  m
+}
+
+///|
+fn rt_ident(name : String) -> String {
+  if rt_keywords().contains(name) {
+    name + "_"
+  } else {
+    name
+  }
+}
+
+///|
+/// MoonBit method name for a WinRT method: `get_Name` [propget] → `name`,
+/// `put_Name` [propput] → `set_name`, `add_X` / `remove_X` (events) →
+/// `add_x` / `remove_x`, anything else → snake case.
+pub fn winrt_method_name(name : String, special : Bool) -> String {
+  if special {
+    if name.has_prefix("get_") {
+      return rt_ident(winrt_snake(name[4:].to_owned()))
+    }
+    if name.has_prefix("put_") {
+      return "set_" + winrt_snake(name[4:].to_owned())
+    }
+    if name.has_prefix("add_") {
+      return "add_" + winrt_snake(name[4:].to_owned())
+    }
+    if name.has_prefix("remove_") {
+      return "remove_" + winrt_snake(name[7:].to_owned())
+    }
+  }
+  rt_ident(winrt_snake(name))
+}
+
+///|
+/// `Windows.Data.Json` → `Windows_Data_Json`.
+pub fn winrt_package_name(ns : String) -> String {
+  ns.replace_all(old=".", new="_")
+}
+
+///|
+fn rt_short(full : String) -> String {
+  match full.rev_find(".") {
+    Some(i) => full[i + 1:].to_owned()
+    None => full
+  }
+}
+
+///|
+/// Accessor name for a class's factory / statics interface:
+/// (`StorageFolder`, `IStorageFolderStatics2`) → `storage_folder_statics2`,
+/// (`Uri`, `IUriEscapeStatics`) → `uri_escape_statics`.
+pub fn winrt_class_accessor(class_name : String, iface_full : String) -> String {
+  let short = rt_short(iface_full)
+  let bare = if short.has_prefix("I") { short[1:].to_owned() } else { short }
+  let rest = if bare.has_prefix(class_name) &&
+    bare.length() > class_name.length() {
+    bare[class_name.length():].to_owned()
+  } else {
+    bare
+  }
+  winrt_snake(class_name) + "_" + winrt_snake(rest)
+}
+
+// ---------------------------------------------------------------------------
+// Generic instantiations (`[winrt] generics`)
+// ---------------------------------------------------------------------------
+
+///|
+/// A parsed `[winrt] generics` entry (`Ns.IVector`1<String>`): a generic
+/// definition full name with arguments, or a leaf argument type name.
+pub struct RtGenSpec {
+  name : String
+  args : Array[RtGenSpec]
+}
+
+///|
+fn rt_parse_spec(chars : Array[Char], pos : Ref[Int]) -> RtGenSpec? {
+  let sb = StringBuilder()
+  while pos.val < chars.length() {
+    let ch = chars[pos.val]
+    if ch == '<' || ch == ',' || ch == '>' {
+      break
+    }
+    sb.write_char(ch)
+    pos.val = pos.val + 1
+  }
+  let name = sb.to_string().trim().to_owned()
+  if name.is_empty() {
+    return None
+  }
+  let args : Array[RtGenSpec] = []
+  if pos.val < chars.length() && chars[pos.val] == '<' {
+    pos.val = pos.val + 1
+    while true {
+      match rt_parse_spec(chars, pos) {
+        Some(a) => args.push(a)
+        None => return None
+      }
+      if pos.val >= chars.length() {
+        return None
+      }
+      let ch = chars[pos.val]
+      pos.val = pos.val + 1
+      if ch == '>' {
+        break
+      }
+      if ch != ',' {
+        return None
+      }
+    }
+  }
+  Some({ name, args })
+}
+
+///|
+/// Parse `Windows.Foundation.Collections.IVector`1<String>` (arguments: WinRT
+/// builtin names `String` `Int32` `Boolean` `Double` `Object` `Guid` …, full type names,
+/// or nested instantiations). `None` when malformed or not generic.
+pub fn parse_winrt_generic(s : String) -> RtGenSpec? {
+  let chars = s.to_array()
+  let pos : Ref[Int] = { val: 0 }
+  match rt_parse_spec(chars, pos) {
+    Some(sp) if pos.val == chars.length() && sp.args.length() > 0 => Some(sp)
+    _ => None
+  }
+}
+
+///|
+fn rt_mk(k : String, t : String, sig : String) -> RtType {
+  { ..rt_unknown(), k, t, sig }
+}
+
+///|
+/// WinRT builtin type names usable as generic arguments.
+fn rt_builtin(name : String) -> RtType? {
+  let prim = match name {
+    "Boolean" => "b1"
+    "UInt8" => "u1"
+    "Int16" => "i2"
+    "UInt16" => "u2"
+    "Char16" => "c2"
+    "Int32" => "i4"
+    "UInt32" => "u4"
+    "Int64" => "i8"
+    "UInt64" => "u8"
+    "Single" => "f4"
+    "Double" => "f8"
+    _ => ""
+  }
+  if !prim.is_empty() {
+    return Some(rt_mk("prim", prim, prim))
+  }
+  match name {
+    "String" => Some(rt_mk("string", "", "string"))
+    "Object" => Some(rt_mk("object", "", "cinterface(IInspectable)"))
+    "Guid" => Some(rt_mk("guid", "", "g16"))
+    _ => None
+  }
+}
+
+///|
+fn rt_collect_spec(sp : RtGenSpec, out : Array[String], seen : Map[String, Bool]) -> Unit {
+  let tok = if sp.args.length() > 0 {
+    sp.name
+  } else if rt_builtin(sp.name) is Some(_) {
+    ""
+  } else {
+    "=" + sp.name
+  }
+  if !tok.is_empty() && !seen.contains(tok) {
+    seen.set(tok, true)
+    out.push(tok)
+  }
+  for a in sp.args {
+    rt_collect_spec(a, out, seen)
+  }
+}
+
+///|
+/// Extra reader inputs for `generics`: generic definitions (emitted as types)
+/// and `=Full.Name` references for non-builtin arguments.
+pub fn winrt_generic_inputs(generics : Array[String]) -> Result[Array[String], String] {
+  let out : Array[String] = []
+  let seen : Map[String, Bool] = Map([])
+  for g in generics {
+    match parse_winrt_generic(g) {
+      Some(sp) => rt_collect_spec(sp, out, seen)
+      None => return Err("malformed [winrt] generics entry: " + g)
+    }
+  }
+  Ok(out)
+}
+
+///|
+/// `IVector`1` → `IVector`.
+fn rt_generic_base(short : String) -> String {
+  match short.find("\u{60}") {
+    Some(i) => short[:i].to_owned()
+    None => short
+  }
+}
+
+///|
+/// Wrapper type name of an instantiation: `IVector_String`,
+/// `IAsyncOperation_StorageFolder`, `IMap_String_Object`.
+pub fn winrt_generic_wrapper_name(sp : RtGenSpec) -> String {
+  let base = rt_generic_base(rt_short(sp.name))
+  if sp.args.is_empty() {
+    base
+  } else {
+    base + "_" + sp.args.map(winrt_generic_wrapper_name).join("_")
+  }
+}
+
+///|
+fn rt_pinterface_sig(guid : String, argsigs : Array[String]) -> String {
+  if guid.is_empty() {
+    "?"
+  } else {
+    "pinterface({" + guid + "};" + argsigs.join(";") + ")"
+  }
+}
+
+///|
+/// Substitute generic parameters (`var i` → `targs[i]`), recomputing
+/// generic-instance signatures.
+fn rt_subst(t : RtType, targs : Array[RtType]) -> RtType {
+  if targs.is_empty() {
+    return t
+  }
+  match t.k {
+    "var" => if t.idx >= 0 && t.idx < targs.length() { targs[t.idx] } else { t }
+    "byref" | "array" | "ptr" =>
+      { ..t, inner: t.inner.map(i => rt_subst(i, targs)) }
+    "ginst" =>
+      if t.args.is_empty() {
+        t
+      } else {
+        let args = t.args.map(a => rt_subst(a, targs))
+        let argsigs = args.map(a => a.sig)
+        { ..t, args, argsigs, sig: rt_pinterface_sig(t.guid, argsigs) }
+      }
+    _ => t
+  }
+}
+
+///|
+/// A configured instantiation, resolved.
+priv struct RtInst {
+  display : String
+  wrapper : String
+  def : RtTypeDef
+  args : Array[RtType]
+  sig : String
+}
+
+// ---------------------------------------------------------------------------
+// Emit
+// ---------------------------------------------------------------------------
+
+///|
+/// How one WinRT type maps onto MoonBit + the vtable ABI.
+priv struct RtMap {
+  /// MoonBit type
+  mbt : String
+  /// prim code for scalars (b1 i4 f8 ...), "string", "com", "wrap", "guid",
+  /// "struct"
+  code : String
+  /// wrapper type name (code "wrap") / struct helper suffix (code "struct")
+  wrap : String
+  /// ABI size / alignment of one value (8 for pointers / HSTRING)
+  size : Int
+  align : Int
+}
+
+///|
+/// A projected multi-field WinRT struct.
+priv struct RtStruct {
+  mbt : String
+  snake : String
+  full : String
+  size : Int
+  align : Int
+  fields : Array[(String, RtMap, Int)]
+  mut used_read : Bool
+  mut used_write : Bool
+}
+
+///|
+priv struct RtEmitter {
+  ifaces : Map[String, String] // full name -> wrapper type
+  ginsts : Map[String, String] // instance signature -> wrapper type
+  structs : Map[String, RtStruct] // full name -> struct
+  type_names : Map[String, Bool] // MoonBit type names already taken
+  out : StringBuilder
+  mut use_guid : Bool
+  mut use_out : Bool
+  mut use_adopt : Bool
+  mut use_adopt_opt : Bool
+  mut use_take_string : Bool
+  mut use_guid_at : Bool
+  mut use_put_guid : Bool
+  mut use_recv : Bool
+  mut use_recv_bytes : Bool
+  mut nmethods : Int32
+  mut nskipped : Int32
+}
+
+///|
+fn rt_prim_mbt(p : String) -> String? {
+  match p {
+    "b1" => Some("Bool")
+    "u1" => Some("Byte")
+    "i1" => Some("Byte")
+    "i2" => Some("Int")
+    "u2" => Some("UInt16")
+    "c2" => Some("UInt16")
+    "i4" => Some("Int")
+    "u4" => Some("UInt")
+    "i8" => Some("Int64")
+    "u8" => Some("UInt64")
+    "f4" => Some("Float")
+    "f8" => Some("Double")
+    _ => None
+  }
+}
+
+///|
+fn rt_prim_size(p : String) -> Int {
+  match p {
+    "b1" | "u1" | "i1" => 1
+    "i2" | "u2" | "c2" => 2
+    "i4" | "u4" | "f4" => 4
+    _ => 8
+  }
+}
+
+///|
+fn rt_prim_map(code : String) -> RtMap? {
+  match rt_prim_mbt(code) {
+    Some(m) => {
+      let n = rt_prim_size(code)
+      Some({ mbt: m, code, wrap: "", size: n, align: n })
+    }
+    None => None
+  }
+}
+
+///|
+fn rt_ptr_map(mbt : String, code : String, wrap : String) -> RtMap {
+  { mbt, code, wrap, size: 8, align: 8 }
+}
+
+///|
+/// Plain-data codes (no ownership): may live in structs / by-copy buffers.
+fn rt_is_value(m : RtMap) -> Bool {
+  match m.code {
+    "string" | "com" | "wrap" => false
+    _ => true
+  }
+}
+
+///|
+fn rt_is_iface(m : RtMap) -> Bool {
+  m.code == "com" || m.code == "wrap"
+}
+
+///|
+fn rt_align_up(n : Int, a : Int) -> Int {
+  if a <= 1 {
+    n
+  } else {
+    (n + a - 1) / a * a
+  }
+}
+
+///|
+fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
+  match t.k {
+    "prim" => rt_prim_map(t.t)
+    "enum" => if t.u == "u4" { rt_prim_map("u4") } else { rt_prim_map("i4") }
+    "struct" =>
+      match rt_prim_map(t.scalar) {
+        Some(m) => Some(m)
+        None => self.struct_map(t)
+      }
+    "guid" =>
+      Some({ mbt: "@Win32Runtime.Guid", code: "guid", wrap: "", size: 16, align: 4 })
+    "string" => Some(rt_ptr_map("String", "string", ""))
+    "object" | "delegate" => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+    "ginst" =>
+      match self.ginsts.get(t.sig) {
+        Some(w) => Some(rt_ptr_map(w, "wrap", w))
+        None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+      }
+    "iface" =>
+      match self.ifaces.get(t.n) {
+        Some(w) => Some(rt_ptr_map(w, "wrap", w))
+        None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+      }
+    "class" =>
+      match self.ifaces.get(t.default_iface) {
+        Some(w) => Some(rt_ptr_map(w, "wrap", w))
+        None => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
+      }
+    _ => None
+  }
+}
+
+///|
+/// Multi-field struct of plain-data fields → a generated MoonBit struct
+/// (natural x64 layout). `None` for structs holding strings / references.
+fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
+  let s = match self.structs.get(t.n) {
+    Some(s) => s
+    None => {
+      if t.fields.is_empty() {
+        return None
+      }
+      let fields : Array[(String, RtMap, Int)] = []
+      let mut off = 0
+      let mut align = 1
+      for f in t.fields {
+        guard self.map_type(f.ty) is Some(m) && rt_is_value(m) else {
+          return None
+        }
+        off = rt_align_up(off, m.align)
+        fields.push((rt_ident(winrt_snake(f.name)), m, off))
+        off = off + m.size
+        if m.align > align {
+          align = m.align
+        }
+      }
+      let short = rt_short(t.n)
+      let mbt = if self.type_names.contains(short) {
+        winrt_package_name(t.n)
+      } else {
+        short
+      }
+      self.type_names.set(mbt, true)
+      let s : RtStruct = {
+        mbt,
+        snake: winrt_snake(mbt),
+        full: t.n,
+        size: rt_align_up(off, align),
+        align,
+        fields,
+        used_read: false,
+        used_write: false,
+      }
+      self.structs.set(t.n, s)
+      s
+    }
+  }
+  Some({ mbt: s.mbt, code: "struct", wrap: s.snake, size: s.size, align: s.align })
+}
+
+///|
+/// Record that the read (or write) helper of a struct / Guid is emitted.
+fn RtEmitter::mark(self : RtEmitter, m : RtMap, write : Bool) -> Unit {
+  if m.code == "guid" {
+    if write {
+      self.use_put_guid = true
+    } else {
+      self.use_guid_at = true
+    }
+    return
+  }
+  if m.code != "struct" {
+    return
+  }
+  for _, s in self.structs {
+    if s.snake == m.wrap {
+      if write {
+        s.used_write = true
+      } else {
+        s.used_read = true
+      }
+      for f in s.fields {
+        self.mark(f.1, write)
+      }
+    }
+  }
+}
+
+///|
+fn rt_describe(t : RtType) -> String {
+  match t.k {
+    "prim" => t.t
+    "byref" | "array" | "ptr" =>
+      match t.inner {
+        Some(i) => t.k + " " + rt_describe(i)
+        None => t.k
+      }
+    "" => "?"
+    _ => if t.n.is_empty() { t.k } else { t.k + " " + t.n }
+  }
+}
+
+///|
+fn RtEmitter::line(self : RtEmitter, s : String) -> Unit {
+  self.out.write_string(s)
+  self.out.write_char('\n')
+}
+
+///|
+/// Expression converting MoonBit value `v` of `m` into a raw UInt64 arg.
+fn rt_arg_expr(m : RtMap, v : String) -> String {
+  match m.code {
+    "b1" => "(if \{v} { 1UL } else { 0UL })"
+    "u1" | "i1" => "\{v}.to_uint64()"
+    "i2" => "\{v}.reinterpret_as_uint().to_uint64()"
+    "u2" | "c2" => "\{v}.to_uint64()"
+    "i4" => "\{v}.reinterpret_as_uint().to_uint64()"
+    "u4" => "\{v}.to_uint64()"
+    "i8" => "\{v}.reinterpret_as_uint64()"
+    "u8" => v
+    "f4" => "@Win32Runtime.f32_arg(\{v})"
+    "f8" => "@Win32Runtime.f64_arg(\{v})"
+    "com" => "\{v}.raw()"
+    "wrap" => "\{v}.ptr.raw()"
+    _ => v
+  }
+}
+
+///|
+fn rt_off(base : String, n : Int) -> String {
+  if n == 0 {
+    base
+  } else {
+    "\{base} + \{n}"
+  }
+}
+
+///|
+/// Expression reading one `m` from `Bytes` `b` at offset `o`. Strings and
+/// interface pointers are adopted (receive-array elements).
+fn RtEmitter::read_expr(self : RtEmitter, m : RtMap, b : String, o : String) -> String {
+  match m.code {
+    "b1" => "(\{b}[\{o}] != b'\\x00')"
+    "u1" | "i1" => "\{b}[\{o}]"
+    "i2" => "@Win32Runtime.read_i16_le(\{b}, \{o})"
+    "u2" | "c2" => "@Win32Runtime.read_u16_le(\{b}, \{o})"
+    "i4" => "@Win32Runtime.read_i32_le(\{b}, \{o})"
+    "u4" => "@Win32Runtime.read_u32_le(\{b}, \{o})"
+    "i8" => "@Win32Runtime.read_i64_le(\{b}, \{o})"
+    "u8" => "@Win32Runtime.read_u64_le(\{b}, \{o})"
+    "f4" => "@Win32Runtime.read_f32_le(\{b}, \{o})"
+    "f8" => "@Win32Runtime.read_f64_le(\{b}, \{o})"
+    "guid" => {
+      self.mark(m, false)
+      "winrt_guid_at(\{b}, \{o})"
+    }
+    "struct" => {
+      self.mark(m, false)
+      "winrt_read_\{m.wrap}(\{b}, \{o})"
+    }
+    "string" => {
+      self.use_take_string = true
+      "winrt_take_string(@Win32Runtime.read_u64_le(\{b}, \{o}))"
+    }
+    "com" => "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(\{b}, \{o}))"
+    "wrap" =>
+      "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(\{b}, \{o})).map(p => \{m.wrap}::from_com(p))"
+    _ => "()"
+  }
+}
+
+///|
+/// Statement writing `v` (plain data or a borrowed interface) into
+/// `FixedArray[Byte]` `buf` at offset `o`.
+fn RtEmitter::write_stmt(
+  self : RtEmitter,
+  m : RtMap,
+  buf : String,
+  o : String,
+  v : String,
+) -> String {
+  match m.code {
+    "b1" => "\{buf}[\{o}] = if \{v} { b'\\x01' } else { b'\\x00' }"
+    "u1" | "i1" => "\{buf}[\{o}] = \{v}"
+    "i2" => "@Win32Runtime.write_i16_le(\{buf}, \{o}, \{v})"
+    "u2" | "c2" => "@Win32Runtime.write_u16_le(\{buf}, \{o}, \{v})"
+    "i4" => "@Win32Runtime.write_i32_le(\{buf}, \{o}, \{v})"
+    "u4" => "@Win32Runtime.write_u32_le(\{buf}, \{o}, \{v})"
+    "i8" => "@Win32Runtime.write_i64_le(\{buf}, \{o}, \{v})"
+    "u8" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v})"
+    "f4" => "@Win32Runtime.write_f32_le(\{buf}, \{o}, \{v})"
+    "f8" => "@Win32Runtime.write_f64_le(\{buf}, \{o}, \{v})"
+    "guid" => {
+      self.mark(m, true)
+      "winrt_put_guid(\{buf}, \{o}, \{v})"
+    }
+    "struct" => {
+      self.mark(m, true)
+      "winrt_write_\{m.wrap}(\{buf}, \{o}, \{v})"
+    }
+    "com" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v}.raw())"
+    "wrap" => "@Win32Runtime.write_u64_le(\{buf}, \{o}, \{v}.ptr.raw())"
+    _ => "()"
+  }
+}
+
+///|
+/// Expression decoding out buffer `buf` as `m` (`opt`: a null interface is
+/// `None` instead of E_POINTER).
+fn RtEmitter::out_expr(
+  self : RtEmitter,
+  m : RtMap,
+  buf : String,
+  opt : Bool,
+) -> String {
+  let b = "Bytes::from_array(\{buf})"
+  match m.code {
+    "b1" => "\{buf}[0] != b'\\x00'"
+    "u1" | "i1" => "\{buf}[0]"
+    "i2" => "@Win32Runtime.read_i16_le(\{b}, 0)"
+    "u2" | "c2" => "@Win32Runtime.read_u16_le(\{b}, 0)"
+    "i4" => "@Win32Runtime.read_i32_le(\{b}, 0)"
+    "u4" => "@Win32Runtime.read_u32_le(\{b}, 0)"
+    "i8" => "@Win32Runtime.read_i64_le(\{b}, 0)"
+    "u8" => "@Win32Runtime.read_u64_le(\{b}, 0)"
+    "f4" => "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le(\{b}, 0))"
+    "f8" => "@Win32Runtime.read_u64_le(\{b}, 0).reinterpret_as_double()"
+    "guid" | "struct" => self.read_expr(m, b, "0")
+    "string" => {
+      self.use_take_string = true
+      self.use_out = true
+      "winrt_take_string(winrt_out_u64(\{buf}))"
+    }
+    "com" => {
+      self.use_out = true
+      if opt {
+        self.use_adopt_opt = true
+        "winrt_adopt_opt(winrt_out_u64(\{buf}))"
+      } else {
+        self.use_adopt = true
+        "winrt_adopt(winrt_out_u64(\{buf}))"
+      }
+    }
+    "wrap" => {
+      self.use_out = true
+      if opt {
+        self.use_adopt_opt = true
+        "winrt_adopt_opt(winrt_out_u64(\{buf})).map(p => \{m.wrap}::from_com(p))"
+      } else {
+        self.use_adopt = true
+        "\{m.wrap}::from_com(winrt_adopt(winrt_out_u64(\{buf})))"
+      }
+    }
+    _ => "()"
+  }
+}
+
+///|
+fn rt_reserved_methods() -> Array[String] {
+  ["iid", "from_com", "query", "as_com", "release", "completed_handler_iid"]
+}
+
+///|
+/// One method output: a value out buffer, or a receive array.
+priv struct RtOut {
+  /// MoonBit result type
+  mbt : String
+  /// result expression (after the call)
+  expr : String
+  ty : RtType
+}
+
+///|
+fn rt_guid_lit(g : String) -> String {
+  "winrt_guid(\"\{g}\")"
+}
+
+///|
+fn rt_sig_ok(t : RtType) -> Bool {
+  if t.guid.is_empty() {
+    return false
+  }
+  for s in t.argsigs {
+    if s.contains("?") {
+      return false
+    }
+  }
+  true
+}
+
+///|
+fn rt_argsigs_lit(argsigs : Array[String]) -> String {
+  let sb = StringBuilder()
+  sb.write_string("[")
+  for i, s in argsigs {
+    if i > 0 {
+      sb.write_string(", ")
+    }
+    sb.write_string("\"")
+    sb.write_string(s)
+    sb.write_string("\"")
+  }
+  sb.write_string("]")
+  sb.to_string()
+}
+
+///|
+/// IID helpers for a method returning a generic instance (`IAsyncOperation<T>`
+/// / `IVector<T>` / ...) or `IAsyncAction`.
+fn RtEmitter::emit_result_iids(
+  self : RtEmitter,
+  wrapper : String,
+  mname : String,
+  t : RtType,
+) -> Unit {
+  if t.k == "ginst" && rt_sig_ok(t) {
+    self.use_guid = true
+    self.line("")
+    self.line("///|")
+    self.line("/// IID of the `\{t.n}` instance returned by `\{mname}`")
+    self.line("/// (signature `\{t.sig}`).")
+    self.line(
+      "pub fn \{wrapper}::\{mname}_result_iid() -> @Win32Runtime.Guid {",
+    )
+    self.line(
+      "  @Win32Runtime.winrt_parameterized_iid(\{rt_guid_lit(t.guid)}, \{rt_argsigs_lit(t.argsigs)})",
+    )
+    self.line("}")
+    if !t.handler_guid.is_empty() {
+      self.line("")
+      self.line("///|")
+      self.line(
+        "/// IID of the completion handler for `\{mname}`'s async result (pass to",
+      )
+      self.line("/// `@WinRT.await_async`).")
+      self.line(
+        "pub fn \{wrapper}::\{mname}_completed_handler_iid() -> @Win32Runtime.Guid {",
+      )
+      self.line(
+        "  @Win32Runtime.winrt_parameterized_iid(\{rt_guid_lit(t.handler_guid)}, \{rt_argsigs_lit(t.argsigs)})",
+      )
+      self.line("}")
+    }
+  } else if t.k == "iface" && !t.handler_guid.is_empty() {
+    self.use_guid = true
+    self.line("")
+    self.line("///|")
+    self.line(
+      "/// IID of the completion handler for `\{mname}`'s `\{t.n}` (pass to",
+    )
+    self.line("/// `@WinRT.await_async`).")
+    self.line(
+      "pub fn \{wrapper}::\{mname}_completed_handler_iid() -> @Win32Runtime.Guid {",
+    )
+    self.line("  \{rt_guid_lit(t.handler_guid)}")
+    self.line("}")
+  }
+}
+
+///|
+/// Lower one method onto the vtable ABI and emit it (or a `// skipped` line).
+///
+/// * in values → MoonBit params (HSTRING / Guid / by-value struct copies are
+///   pinned until the call returns); `[in] ref T` → pointer to a copy.
+/// * Guid / structs > 8 bytes (or not 1/2/4/8) → pointer to a caller copy;
+///   1/2/4/8-byte structs → their raw bits in an integer register (MSVC x64).
+/// * pass-array `T[]` → `(UInt32 length, T*)`; MoonBit `Array[T]` (`Bytes` for UInt8).
+/// * fill-array `[out] T[]` → `(UInt32 capacity, T*)`; MoonBit `Array[T]` overwritten
+///   in place (its length is the capacity; `Array[T?]` for interfaces).
+/// * receive-array `[out] T[]&` / `T[]` return → `(UInt32*, T**)`; result `Array[T]`
+///   (`Bytes` for UInt8, `Array[T?]` for interfaces); elements adopted, buffer
+///   `CoTaskMemFree`d.
+/// * out params + return value → result (tuple when several). Interface-typed
+///   `[out]` params and `[propget]` results are `T?` (null → `None`); other
+///   interface results raise E_POINTER on null.
+fn RtEmitter::emit_method(
+  self : RtEmitter,
+  td : RtTypeDef,
+  wrapper : String,
+  m : RtMethod,
+  mname : String,
+  targs : Array[RtType],
+) -> Unit {
+  let sig_params : Array[String] = []
+  let prelude : Array[String] = []
+  let post : Array[String] = []
+  let args : Array[String] = []
+  let outs : Array[RtOut] = []
+  let mut fp_mask = 0
+  let mut unsupported = ""
+  let used : Map[String, Bool] = Map([])
+  let propget = m.special && m.abi.has_prefix("get_")
+  // Value out buffer (≥ 8 bytes) → RtOut.
+  fn value_out(mp : RtMap, ty : RtType, opt : Bool) -> (RtOut, String) {
+    let buf = "w_out\{outs.length()}"
+    let n = if mp.size < 8 { 8 } else { mp.size }
+    prelude.push("let \{buf} = FixedArray::make(\{n}, b'\\x00')")
+    args.push("@Win32Runtime.fixed_bytes_ptr(\{buf})")
+    let o = opt && rt_is_iface(mp)
+    ({ mbt: if o { mp.mbt + "?" } else { mp.mbt }, expr: "", ty }, buf)
+  }
+  for i, p in m.params {
+    let t = rt_subst(p.ty, targs)
+    let base = if p.name.is_empty() {
+      "arg\{i}"
+    } else {
+      winrt_snake(p.name)
+    }
+    let mut pn = rt_ident(base)
+    if pn.has_prefix("w_") || used.contains(pn) {
+      pn = pn + "_\{i}"
+    }
+    // Receive array: [out] T[]& (byref array).
+    if t.k == "byref" && t.inner is Some(arr) && arr.k == "array" {
+      guard p.is_out else {
+        unsupported = "by-ref in array " + p.name
+        break
+      }
+      guard arr.inner is Some(et) && self.map_type(et) is Some(em) else {
+        unsupported = "out " + p.name + ": " + rt_describe(arr)
+        break
+      }
+      outs.push(self.recv_out(em, arr, outs.length(), prelude, args))
+      continue
+    }
+    if t.k == "byref" || p.is_out {
+      let inner = match t.inner {
+        Some(x) if t.k == "byref" => x
+        _ => t
+      }
+      if p.is_out && inner.k == "array" {
+        // Fill array: [out] T[] (caller-allocated).
+        guard inner.inner is Some(et) && self.map_type(et) is Some(em) else {
+          unsupported = "fill " + p.name + ": " + rt_describe(inner)
+          break
+        }
+        used.set(pn, true)
+        let et = if rt_is_iface(em) { em.mbt + "?" } else { em.mbt }
+        sig_params.push("\{pn} : Array[\{et}]")
+        let fb = "w_f\{i}"
+        prelude.push(
+          "let \{fb} = FixedArray::make(\{pn}.length() * \{em.size}, b'\\x00')",
+        )
+        args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
+        args.push("@Win32Runtime.fixed_bytes_ptr(\{fb})")
+        post.push("let \{fb}b = Bytes::from_array(\{fb})")
+        post.push(
+          "for w_i = 0; w_i < \{pn}.length(); w_i = w_i + 1 {",
+        )
+        post.push(
+          "  \{pn}[w_i] = \{self.read_expr(em, fb + "b", "w_i * \{em.size}")}",
+        )
+        post.push("}")
+        continue
+      }
+      guard self.map_type(inner) is Some(mp) else {
+        unsupported = (if p.is_out { "out " } else { "by-ref in " }) +
+          p.name +
+          ": " +
+          rt_describe(inner)
+        break
+      }
+      if !p.is_out {
+        // [in] ref T: pointer to a pinned copy.
+        if !rt_is_value(mp) {
+          unsupported = "by-ref in param " + p.name + ": " + rt_describe(inner)
+          break
+        }
+        used.set(pn, true)
+        sig_params.push("\{pn} : \{mp.mbt}")
+        args.push(self.pinned_copy(mp, pn, i, prelude))
+        continue
+      }
+      let (o, buf) = value_out(mp, inner, true)
+      outs.push({ ..o, expr: self.out_expr(mp, buf, rt_is_iface(mp)) })
+      continue
+    }
+    if t.k == "array" {
+      // Pass array: T[] in.
+      guard t.inner is Some(et) && self.map_type(et) is Some(em) else {
+        unsupported = p.name + ": " + rt_describe(t)
+        break
+      }
+      used.set(pn, true)
+      self.pass_array(em, pn, i, sig_params, prelude, args)
+      continue
+    }
+    guard self.map_type(t) is Some(mp) else {
+      unsupported = p.name + ": " + rt_describe(t)
+      break
+    }
+    used.set(pn, true)
+    sig_params.push("\{pn} : \{mp.mbt}")
+    match mp.code {
+      "string" => {
+        let h = "w_h\{i}"
+        prelude.push("let \{h} = @Win32Runtime.HString::from_string(\{pn})")
+        prelude.push("defer \{h}.delete()")
+        args.push("\{h}.raw_ptr()")
+      }
+      "guid" => args.push(self.pinned_copy(mp, pn, i, prelude))
+      "struct" =>
+        if mp.size == 1 || mp.size == 2 || mp.size == 4 || mp.size == 8 {
+          let v = "w_v\{i}"
+          prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
+          prelude.push(self.write_stmt(mp, v, "0", pn))
+          args.push(
+            "@Win32Runtime.struct_arg(Bytes::from_array(\{v}), \{mp.size})",
+          )
+        } else {
+          args.push(self.pinned_copy(mp, pn, i, prelude))
+        }
+      _ => {
+        if mp.code == "f4" || mp.code == "f8" {
+          fp_mask = fp_mask | (1 << args.length())
+        }
+        args.push(rt_arg_expr(mp, pn))
+      }
+    }
+  }
+  if unsupported.is_empty() && m.ret.k != "void" {
+    let rt = rt_subst(m.ret, targs)
+    if rt.k == "array" {
+      let em = match rt.inner {
+        Some(et) => self.map_type(et)
+        None => None
+      }
+      match em {
+        Some(em) => outs.push(self.recv_out(em, rt, outs.length(), prelude, args))
+        None => unsupported = "return " + rt_describe(rt)
+      }
+    } else {
+      match self.map_type(rt) {
+        None => unsupported = "return " + rt_describe(rt)
+        Some(mp) => {
+          let (o, buf) = value_out(mp, rt, propget)
+          outs.push({
+            ..o,
+            expr: self.out_expr(mp, buf, propget && rt_is_iface(mp)),
+          })
+        }
+      }
+    }
+  }
+  if unsupported.is_empty() && args.length() > 12 {
+    unsupported = "more than 12 ABI arguments"
+  }
+  if !unsupported.is_empty() {
+    self.nskipped = self.nskipped + 1
+    self.line("")
+    self.line(
+      "// skipped \{td.name}::\{m.name} (slot \{m.slot}): unsupported \{unsupported}",
+    )
+    return
+  }
+  self.nmethods = self.nmethods + 1
+  let ret_ty = match outs.length() {
+    0 => "Unit"
+    1 => outs[0].mbt
+    _ => "(" + outs.map(o => o.mbt).join(", ") + ")"
+  }
+  let kind = if propget {
+    " [propget]"
+  } else if m.special && m.abi.has_prefix("put_") {
+    " [propput]"
+  } else if m.special {
+    " [event]"
+  } else {
+    ""
+  }
+  self.line("")
+  self.line("///|")
+  self.line("/// `\{td.name}::\{m.name}`\{kind} (vtable slot \{m.slot}).")
+  let params_s = if sig_params.length() == 0 {
+    ""
+  } else {
+    ", " + sig_params.join(", ")
+  }
+  self.line(
+    "pub fn \{wrapper}::\{mname}(self : \{wrapper}\{params_s}) -> \{ret_ty} raise @Win32Runtime.Win32Failure {",
+  )
+  for s in prelude {
+    self.line("  " + s)
+  }
+  let call = if fp_mask != 0 {
+    let padded = args.copy()
+    let width = if args.length() <= 6 { 6 } else { 12 }
+    while padded.length() < width {
+      padded.push("0UL")
+    }
+    let f = if width == 6 { "callf_i64" } else { "callf12_i64" }
+    "self.ptr.\{f}(\{m.slot}, \{padded.join(", ")}, \{fp_mask}).to_int()"
+  } else if args.length() == 0 {
+    "self.ptr.call0(\{m.slot})"
+  } else {
+    "self.ptr.call\{args.length()}(\{m.slot}, \{args.join(", ")})"
+  }
+  self.line("  let w_hr = \{call}")
+  self.line("  @Win32Runtime.check_hresult(w_hr)")
+  for s in post {
+    self.line("  " + s)
+  }
+  match outs.length() {
+    0 => ()
+    1 => self.line("  " + outs[0].expr)
+    _ => self.line("  (" + outs.map(o => o.expr).join(", ") + ")")
+  }
+  self.line("}")
+  if outs.length() > 0 {
+    self.emit_result_iids(wrapper, mname, outs[outs.length() - 1].ty)
+  }
+}
+
+///|
+/// Pin a copy of plain-data value `pn` and return its address expression.
+fn RtEmitter::pinned_copy(
+  self : RtEmitter,
+  mp : RtMap,
+  pn : String,
+  i : Int,
+  prelude : Array[String],
+) -> String {
+  let b = "w_b\{i}"
+  if mp.code == "guid" {
+    prelude.push("let \{b} = \{pn}.to_bytes()")
+  } else {
+    let v = "w_v\{i}"
+    prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
+    prelude.push(self.write_stmt(mp, v, "0", pn))
+    prelude.push("let \{b} = Bytes::from_array(\{v})")
+  }
+  prelude.push("defer @Win32Runtime.keep_alive(\{b})")
+  "@Win32Runtime.bytes_ptr(\{b})"
+}
+
+///|
+/// Pass-array parameter `pn` of element `em`.
+fn RtEmitter::pass_array(
+  self : RtEmitter,
+  em : RtMap,
+  pn : String,
+  i : Int,
+  sig_params : Array[String],
+  prelude : Array[String],
+  args : Array[String],
+) -> Unit {
+  if em.code == "u1" {
+    sig_params.push("\{pn} : Bytes")
+    prelude.push("defer @Win32Runtime.keep_alive(\{pn})")
+    args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
+    args.push("@Win32Runtime.bytes_ptr(\{pn})")
+    return
+  }
+  sig_params.push("\{pn} : Array[\{em.mbt}]")
+  let a = "w_a\{i}"
+  let b = "w_b\{i}"
+  if em.code == "string" {
+    let hs = "w_hs\{i}"
+    prelude.push("let \{hs} : Array[@Win32Runtime.HString] = []")
+    prelude.push("defer \{hs}.each(h => h.delete())")
+    prelude.push("let \{a} = FixedArray::make(\{pn}.length() * 8, b'\\x00')")
+    prelude.push("for w_i, w_e in \{pn} {")
+    prelude.push("  let w_h = @Win32Runtime.HString::from_string(w_e)")
+    prelude.push("  \{hs}.push(w_h)")
+    prelude.push("  @Win32Runtime.write_u64_le(\{a}, w_i * 8, w_h.raw_ptr())")
+    prelude.push("}")
+  } else {
+    if rt_is_iface(em) {
+      prelude.push("defer ignore(\{pn})")
+    }
+    prelude.push(
+      "let \{a} = FixedArray::make(\{pn}.length() * \{em.size}, b'\\x00')",
+    )
+    prelude.push("for w_i, w_e in \{pn} {")
+    prelude.push("  " + self.write_stmt(em, a, "w_i * \{em.size}", "w_e"))
+    prelude.push("}")
+  }
+  prelude.push("let \{b} = Bytes::from_array(\{a})")
+  prelude.push("defer @Win32Runtime.keep_alive(\{b})")
+  args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
+  args.push("@Win32Runtime.bytes_ptr(\{b})")
+}
+
+///|
+/// Receive-array output (`UInt32* length, T** data`).
+fn RtEmitter::recv_out(
+  self : RtEmitter,
+  em : RtMap,
+  arr : RtType,
+  k : Int,
+  prelude : Array[String],
+  args : Array[String],
+) -> RtOut {
+  let nb = "w_n\{k}"
+  let pb = "w_p\{k}"
+  prelude.push("let \{nb} = FixedArray::make(8, b'\\x00')")
+  prelude.push("let \{pb} = FixedArray::make(8, b'\\x00')")
+  args.push("@Win32Runtime.fixed_bytes_ptr(\{nb})")
+  args.push("@Win32Runtime.fixed_bytes_ptr(\{pb})")
+  self.use_out = true
+  if em.code == "u1" {
+    self.use_recv_bytes = true
+    return { mbt: "Bytes", expr: "winrt_recv_bytes(\{nb}, \{pb})", ty: arr }
+  }
+  self.use_recv = true
+  let elem = self.read_expr(em, "w_b", "w_o")
+  let et = if rt_is_iface(em) { em.mbt + "?" } else { em.mbt }
+  {
+    mbt: "Array[\{et}]",
+    expr: "winrt_recv_array(\{nb}, \{pb}, \{em.size}, (w_b, w_o) => \{elem})",
+    ty: arr,
+  }
+}
+
+///|
+/// Emit an interface wrapper (struct + iid + helpers + one fn per method).
+fn RtEmitter::emit_wrapper(
+  self : RtEmitter,
+  td : RtTypeDef,
+  wrapper : String,
+  title : String,
+  doc : String,
+  iid_expr : String,
+  targs : Array[RtType],
+  handler_iid : String,
+) -> Unit {
+  self.use_guid = true
+  self.line("")
+  self.line(
+    "// ---------------------------------------------------------------------------",
+  )
+  self.line("// \{title}")
+  self.line(
+    "// ---------------------------------------------------------------------------",
+  )
+  self.line("")
+  self.line("///|")
+  self.line("/// \{doc}: an owned interface pointer.")
+  self.line("pub struct \{wrapper} {")
+  self.line("  ptr : @Win32Runtime.ComPtr")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("/// IID of `\{td.name}`.")
+  self.line("pub fn \{wrapper}::iid() -> @Win32Runtime.Guid {")
+  self.line("  \{iid_expr}")
+  self.line("}")
+  if !handler_iid.is_empty() {
+    self.line("")
+    self.line("///|")
+    self.line(
+      "/// IID of this operation's completion handler (pass to `@WinRT.await_async`).",
+    )
+    self.line(
+      "pub fn \{wrapper}::completed_handler_iid() -> @Win32Runtime.Guid {",
+    )
+    self.line("  \{handler_iid}")
+    self.line("}")
+  }
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Adopt an owned pointer that already is a `\{td.name}` (no QueryInterface).",
+  )
+  self.line(
+    "pub fn \{wrapper}::from_com(ptr : @Win32Runtime.ComPtr) -> \{wrapper} {",
+  )
+  self.line("  \{wrapper}::{ ptr, }")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// `QueryInterface` `obj` for `\{td.name}` (new reference; `obj` stays owned",
+  )
+  self.line("/// by the caller).")
+  self.line(
+    "pub fn \{wrapper}::query(obj : @Win32Runtime.ComPtr) -> \{wrapper} raise @Win32Runtime.Win32Failure {",
+  )
+  self.line("  \{wrapper}::{ ptr: obj.query_interface(\{wrapper}::iid()) }")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("/// The underlying `ComPtr` (still owned by `self`).")
+  self.line(
+    "pub fn \{wrapper}::as_com(self : \{wrapper}) -> @Win32Runtime.ComPtr {",
+  )
+  self.line("  self.ptr")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("/// Release the interface pointer.")
+  self.line("pub fn \{wrapper}::release(self : \{wrapper}) -> Unit {")
+  self.line("  ignore(self.ptr.release())")
+  self.line("}")
+  let taken : Map[String, Bool] = Map([])
+  for r in rt_reserved_methods() {
+    taken.set(r, true)
+  }
+  for m in td.methods {
+    let base = winrt_method_name(m.name, m.special)
+    let mut mname = base
+    if taken.contains(mname) {
+      mname = base + "_"
+    }
+    if taken.contains(mname) {
+      mname = base + "_\{m.slot}"
+    }
+    taken.set(mname, true)
+    self.emit_method(td, wrapper, m, mname, targs)
+  }
+}
+
+///|
+fn RtEmitter::emit_interface(self : RtEmitter, td : RtTypeDef) -> Unit {
+  let wrapper = match self.ifaces.get(td.full_name()) {
+    Some(w) => w
+    None => return
+  }
+  self.emit_wrapper(
+    td,
+    wrapper,
+    td.full_name(),
+    "\u{60}\{td.full_name()}\u{60} {\{td.guid}}",
+    rt_guid_lit(td.guid),
+    [],
+    "",
+  )
+}
+
+///|
+fn RtEmitter::emit_instance(self : RtEmitter, inst : RtInst) -> Unit {
+  let argsigs = inst.args.map(a => a.sig)
+  let lit = rt_argsigs_lit(argsigs)
+  let iid = "@Win32Runtime.winrt_parameterized_iid(\{rt_guid_lit(inst.def.guid)}, \{lit})"
+  let handler = if inst.def.handler_guid.is_empty() {
+    ""
+  } else {
+    "@Win32Runtime.winrt_parameterized_iid(\{rt_guid_lit(inst.def.handler_guid)}, \{lit})"
+  }
+  self.emit_wrapper(
+    inst.def,
+    inst.wrapper,
+    inst.display,
+    "\u{60}\{inst.display}\u{60} (\u{60}\{inst.sig}\u{60})",
+    iid,
+    inst.args,
+    handler,
+  )
+}
+
+///|
+fn RtEmitter::emit_enum(self : RtEmitter, td : RtTypeDef) -> Unit {
+  let prefix = winrt_screaming(td.name)
+  let ty = if td.u == "u4" { "UInt" } else { "Int" }
+  self.line("")
+  self.line("// `\{td.full_name()}` (\{td.u})")
+  for v in td.values {
+    let (name, value) = v
+    let lit = if td.u == "u4" { "\{value}U" } else { value.to_string() }
+    self.line("")
+    self.line("///|")
+    self.line("pub const \{prefix}_\{winrt_screaming(name)} : \{ty} = \{lit}")
+  }
+}
+
+///|
+fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// `\{s.full}` (WinRT struct; \{s.size} bytes, align \{s.align}).",
+  )
+  self.line("#derive(Eq)")
+  self.line("pub(all) struct \{s.mbt} {")
+  for f in s.fields {
+    self.line("  \{f.0} : \{f.1.mbt}")
+  }
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("pub extend \{s.mbt} with Eq::{equal, not_equal}")
+  if s.used_read {
+    self.line("")
+    self.line("///|")
+    self.line("fn winrt_read_\{s.snake}(b : Bytes, off : Int) -> \{s.mbt} {")
+    let parts = s.fields.map(f => "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2))}")
+    self.line("  \{s.mbt}::{ \{parts.join(", ")} }")
+    self.line("}")
+  }
+  if s.used_write {
+    self.line("")
+    self.line("///|")
+    self.line(
+      "fn winrt_write_\{s.snake}(buf : FixedArray[Byte], off : Int, v : \{s.mbt}) -> Unit {",
+    )
+    for f in s.fields {
+      self.line("  " + self.write_stmt(f.1, "buf", rt_off("off", f.2), "v.\{f.0}"))
+    }
+    self.line("}")
+  }
+}
+
+///|
+fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
+  let snake = winrt_snake(td.name)
+  let screaming = winrt_screaming(td.name)
+  let cls_const = "\{screaming}_CLASS"
+  self.line("")
+  self.line(
+    "// ---------------------------------------------------------------------------",
+  )
+  self.line("// runtime class \{td.full_name()}")
+  self.line(
+    "// ---------------------------------------------------------------------------",
+  )
+  self.line("")
+  self.line("///|")
+  self.line("/// Runtime class name of `\{td.full_name()}`.")
+  self.line("pub const \{cls_const} : String = \"\{td.full_name()}\"")
+  if !td.sig.is_empty() && !td.sig.contains("?") {
+    self.line("")
+    self.line("///|")
+    self.line(
+      "/// WinRT signature of `\{td.name}` (for parameterized IIDs, e.g.",
+    )
+    self.line("/// `IAsyncOperation<\{td.name}>`).")
+    self.line("pub const \{screaming}_SIG : String = \"\{td.sig}\"")
+  }
+  let default_wrap = self.ifaces.get(td.default_iface)
+  if !td.default_guid.is_empty() {
+    self.use_guid = true
+    self.line("")
+    self.line("///|")
+    self.line("/// IID of the default interface `\{td.default_iface}`.")
+    self.line("pub fn \{snake}_default_iid() -> @Win32Runtime.Guid {")
+    self.line("  \{rt_guid_lit(td.default_guid)}")
+    self.line("}")
+  }
+  for f in td.activatable {
+    if f.is_empty() {
+      self.line("")
+      self.line("///|")
+      self.line(
+        "/// `RoActivateInstance(\"\{td.full_name()}\")` → default interface.",
+      )
+      match default_wrap {
+        Some(w) => {
+          self.line(
+            "pub fn \{snake}_new() -> \{w} raise @Win32Runtime.Win32Failure {",
+          )
+          self.line("  let obj = @Roapi.ro_activate_instance(\{cls_const})")
+          self.line("  defer ignore(obj.release())")
+          self.line("  \{w}::query(obj)")
+          self.line("}")
+        }
+        None => {
+          self.line(
+            "pub fn \{snake}_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {",
+          )
+          self.line("  @Roapi.ro_activate_instance(\{cls_const})")
+          self.line("}")
+        }
+      }
+    } else {
+      self.emit_factory(td, cls_const, f, "activation factory")
+    }
+  }
+  for s in td.statics {
+    self.emit_factory(td, cls_const, s, "statics")
+  }
+}
+
+///|
+fn RtEmitter::emit_factory(
+  self : RtEmitter,
+  td : RtTypeDef,
+  cls_const : String,
+  iface : String,
+  what : String,
+) -> Unit {
+  let acc = winrt_class_accessor(td.name, iface)
+  self.line("")
+  self.line("///|")
+  match self.ifaces.get(iface) {
+    Some(w) => {
+      self.line(
+        "/// `\{td.name}` \{what} (`\{rt_short(iface)}`, via RoGetActivationFactory).",
+      )
+      self.line("pub fn \{acc}() -> \{w} raise @Win32Runtime.Win32Failure {")
+      self.line(
+        "  \{w}::from_com(@Roapi.ro_get_activation_factory(\{cls_const}, \{w}::iid()))",
+      )
+      self.line("}")
+    }
+    None => self.line("// \{acc}: `\{iface}` not projected in this package")
+  }
+}
+
+///|
+fn rt_sorted_types(types : Array[RtTypeDef], kind : String) -> Array[RtTypeDef] {
+  let out = types.filter(t => t.kind == kind)
+  out.sort_by((a, b) => a.full_name().compare(b.full_name()))
+  out
+}
+
+///|
+/// Emit `winrt.generated.mbt` for `unit`. `source` is the winmd path shown in
+/// the header; `generics` are the configured instantiations (`[winrt] generics`).
+pub fn emit_winrt_mbt(
+  unit : RtUnit,
+  pkg : String,
+  ns : String,
+  source : String,
+  generics? : Array[String] = [],
+) -> String {
+  let ifaces : Map[String, String] = Map([])
+  let type_names : Map[String, Bool] = Map([])
+  let defs : Map[String, RtTypeDef] = Map([])
+  for t in unit.types {
+    if t.kind == "interface" && !t.generic && !t.guid.is_empty() {
+      ifaces.set(t.full_name(), t.name)
+      type_names.set(t.name, true)
+    }
+    if t.kind == "interface" && t.generic {
+      defs.set(t.full_name(), t)
+    }
+  }
+  // Resolve configured instantiations (type args: builtins, refs, nested).
+  fn resolve(sp : RtGenSpec) -> RtType? {
+    if sp.args.is_empty() {
+      match rt_builtin(sp.name) {
+        Some(t) => Some(t)
+        None => unit.refs.get(sp.name)
+      }
+    } else {
+      guard defs.get(sp.name) is Some(d) else { return None }
+      let args : Array[RtType] = []
+      for a in sp.args {
+        guard resolve(a) is Some(t) else { return None }
+        args.push(t)
+      }
+      let argsigs = args.map(a => a.sig)
+      Some({
+        ..rt_unknown(),
+        k: "ginst",
+        n: d.full_name(),
+        guid: d.guid,
+        handler_guid: d.handler_guid,
+        args,
+        argsigs,
+        sig: rt_pinterface_sig(d.guid, argsigs),
+      })
+    }
+  }
+  let insts : Array[RtInst] = []
+  let ginsts : Map[String, String] = Map([])
+  let bad : Array[String] = []
+  for g in generics {
+    guard parse_winrt_generic(g) is Some(sp) &&
+      defs.get(sp.name) is Some(d) &&
+      resolve(sp) is Some(t) &&
+      !t.sig.contains("?") else {
+      bad.push(g)
+      continue
+    }
+    let wrapper = winrt_generic_wrapper_name(sp)
+    if ginsts.contains(t.sig) || type_names.contains(wrapper) {
+      continue
+    }
+    ginsts.set(t.sig, wrapper)
+    type_names.set(wrapper, true)
+    insts.push({ display: g, wrapper, def: d, args: t.args, sig: t.sig })
+  }
+  let body : RtEmitter = {
+    ifaces,
+    ginsts,
+    structs: Map([]),
+    type_names,
+    out: StringBuilder(),
+    use_guid: false,
+    use_out: false,
+    use_adopt: false,
+    use_adopt_opt: false,
+    use_take_string: false,
+    use_guid_at: false,
+    use_put_guid: false,
+    use_recv: false,
+    use_recv_bytes: false,
+    nmethods: 0,
+    nskipped: 0,
+  }
+  for g in bad {
+    body.line("")
+    body.line("// generic instantiation \{g}: unresolved (check [winrt] generics)")
+  }
+  for t in rt_sorted_types(unit.types, "enum") {
+    body.emit_enum(t)
+  }
+  for t in rt_sorted_types(unit.types, "interface") {
+    if t.generic {
+      body.line("")
+      body.line(
+        "// generic \{t.full_name()} {\{t.guid}}: unconfigured instances are returned as ComPtr;",
+      )
+      body.line(
+        "// IID = @Win32Runtime.winrt_parameterized_iid(generic IID, [arg sigs]).",
+      )
+      continue
+    }
+    body.emit_interface(t)
+  }
+  for inst in insts {
+    body.emit_instance(inst)
+  }
+  for t in rt_sorted_types(unit.types, "class") {
+    body.emit_class(t)
+  }
+  let structs : Array[RtStruct] = []
+  for _, s in body.structs {
+    structs.push(s)
+  }
+  structs.sort_by((a, b) => a.mbt.compare(b.mbt))
+  if structs.length() > 0 {
+    body.line("")
+    body.line(
+      "// ---------------------------------------------------------------------------",
+    )
+    body.line("// structs")
+    body.line(
+      "// ---------------------------------------------------------------------------",
+    )
+  }
+  for s in structs {
+    body.emit_struct(s)
+  }
+  let head = StringBuilder()
+  head.write_string(
+    "// Generated by Win32Tools (WinRT projection). Do not edit.\n",
+  )
+  head.write_string("// winrt namespace=\{ns} group=\{pkg}\n")
+  head.write_string("// source=\{source}\n")
+  head.write_string(
+    "// methods=\{body.nmethods} skipped=\{body.nskipped} (see \"skipped\" comments)\n",
+  )
+  head.write_string("\n///|\n")
+  head.write_string("pub const WINRT_NAMESPACE : String = \"\{ns}\"\n")
+  if body.use_guid {
+    head.write_string(
+      "\n///|\nfn winrt_guid(s : String) -> @Win32Runtime.Guid {\n  match @Win32Runtime.Guid::parse(s) {\n    Some(g) => g\n    None => abort(\"WinRT: malformed GUID literal \" + s)\n  }\n}\n",
+    )
+  }
+  if body.use_out {
+    head.write_string(
+      "\n///|\nfn winrt_out_u64(buf : FixedArray[Byte]) -> UInt64 {\n  @Win32Runtime.read_u64_le(Bytes::from_array(buf), 0)\n}\n",
+    )
+  }
+  if body.use_adopt {
+    head.write_string(
+      "\n///|\n/// Adopt a returned interface pointer; a null result raises E_POINTER.\nfn winrt_adopt(\n  raw : UInt64,\n) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  match @Win32Runtime.ComPtr::from_raw(raw) {\n    Some(p) => p\n    None => @Win32Runtime.raise_hresult(0x80004003)\n  }\n}\n",
+    )
+  }
+  if body.use_adopt_opt {
+    head.write_string(
+      "\n///|\n/// Adopt a returned interface pointer that may legitimately be null\n/// (`[propget]` results and `[out]` params).\nfn winrt_adopt_opt(raw : UInt64) -> @Win32Runtime.ComPtr? {\n  @Win32Runtime.ComPtr::from_raw(raw)\n}\n",
+    )
+  }
+  if body.use_take_string {
+    head.write_string(
+      "\n///|\n/// Decode and delete a returned HSTRING (0 = empty string).\nfn winrt_take_string(raw : UInt64) -> String {\n  let h = @Win32Runtime.HString::from_raw(raw)\n  defer h.delete()\n  h.to_string()\n}\n",
+    )
+  }
+  if body.use_guid_at {
+    head.write_string(
+      "\n///|\n/// Decode a 16-byte GUID at `off`.\nfn winrt_guid_at(b : Bytes, off : Int) -> @Win32Runtime.Guid {\n  let g = FixedArray::make(16, b'\\x00')\n  for i = 0; i < 16; i = i + 1 {\n    g[i] = b[off + i]\n  }\n  match @Win32Runtime.Guid::from_bytes(Bytes::from_array(g)) {\n    Some(v) => v\n    None => abort(\"WinRT: short GUID buffer\")\n  }\n}\n",
+    )
+  }
+  if body.use_put_guid {
+    head.write_string(
+      "\n///|\n/// Encode a GUID (16 bytes) at `off`.\nfn winrt_put_guid(buf : FixedArray[Byte], off : Int, g : @Win32Runtime.Guid) -> Unit {\n  let b = g.to_bytes()\n  for i = 0; i < 16; i = i + 1 {\n    buf[off + i] = b[i]\n  }\n}\n",
+    )
+  }
+  if body.use_recv || body.use_recv_bytes {
+    head.write_string(
+      "\n///|\n/// `CoTaskMemFree` (receive-array buffers; ole32.lib via link.json).\nextern \"C\" fn winrt_co_task_mem_free(p : UInt64) -> Unit = \"CoTaskMemFree\"\n",
+    )
+  }
+  if body.use_recv {
+    head.write_string(
+      "\n///|\n/// Take a receive-array (`UInt32* length, T** data`): decode every element\n/// (adopting HSTRINGs / interface pointers), then `CoTaskMemFree` the buffer.\nfn[T] winrt_recv_array(\n  n_buf : FixedArray[Byte],\n  p_buf : FixedArray[Byte],\n  size : Int,\n  elem : (Bytes, Int) -> T,\n) -> Array[T] {\n  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n * size)\n  winrt_co_task_mem_free(p)\n  Array::makei(n, i => elem(raw, i * size))\n}\n",
+    )
+  }
+  if body.use_recv_bytes {
+    head.write_string(
+      "\n///|\n/// Take a UInt8 receive-array as `Bytes` (buffer `CoTaskMemFree`d).\nfn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes {\n  let n = @Win32Runtime.read_u32_le(Bytes::from_array(n_buf), 0).reinterpret_as_int()\n  let p = winrt_out_u64(p_buf)\n  let raw = @Win32Runtime.ptr_read_bytes(p, n)\n  winrt_co_task_mem_free(p)\n  raw\n}\n",
+    )
+  }
+  head.to_string() + body.out.to_string()
+}
+
+///|
+/// `generated/<Pkg>/link.json` for a WinRT package (activation goes through
+/// `win32/Roapi`, which carries runtimeobject.lib).
+pub fn emit_winrt_link_json(pkg_name : String) -> String {
+  "{\n  \"package\": \"\{pkg_name}\",\n  \"dlls\": [],\n  \"msvc_libs\": [\"runtimeobject.lib\", \"ole32.lib\"]\n}\n"
+}

@@ -1,0 +1,16 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Eaptypes"
+rdl = "metadata/win32/eaptypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "eaptypes.generated"
+
+[allowlist]
+# eaptypes.rdl is EAP host/peer types + flags (0 extern fns).
+# Curated EAP_FLAG_* / EAPHOST_* in Eaptypes/constants.mbt.
+# Types (EAP_METHOD_INFO etc.) await struct emit; not generator-bindable yet.
+# __no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

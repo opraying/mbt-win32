@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Windows_Security_Cryptography"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const BINARY_STRING_ENCODING_UTF16_BE : Int32 = 2
+
+pub const BINARY_STRING_ENCODING_UTF16_LE : Int32 = 1
+
+pub const BINARY_STRING_ENCODING_UTF8 : Int32 = 0
+
+pub const CRYPTOGRAPHIC_BUFFER_CLASS : String = "Windows.Security.Cryptography.CryptographicBuffer"
+
+pub const CRYPTOGRAPHIC_BUFFER_SIG : String = "rc(Windows.Security.Cryptography.CryptographicBuffer;)"
+
+pub const WINRT_NAMESPACE : String = "Windows.Security.Cryptography"
+
+pub fn cryptographic_buffer_statics() -> ICryptographicBufferStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IBuffer {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IBuffer::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IBuffer::capacity(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IBuffer::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IBuffer::iid() -> @Win32Runtime.Guid
+pub fn IBuffer::length(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IBuffer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IBuffer::release(Self) -> Unit
+pub fn IBuffer::set_length(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct ICryptographicBufferStatics {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn ICryptographicBufferStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ICryptographicBufferStatics::compare(Self, IBuffer, IBuffer) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::convert_binary_to_string(Self, Int32, IBuffer) -> String raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::convert_string_to_binary(Self, String, Int32) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::copy_to_byte_array(Self, IBuffer) -> Bytes raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::copy_to_bytes(Self, IBuffer) -> Bytes raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::create_from_byte_array(Self, Bytes) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::create_from_bytes(Self, Bytes) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::decode_from_base64_string(Self, String) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::decode_from_hex_string(Self, String) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::encode_to_base64_string(Self, IBuffer) -> String raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::encode_to_hex_string(Self, IBuffer) -> String raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ICryptographicBufferStatics::generate_random(Self, UInt32) -> IBuffer raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::generate_random_number(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::iid() -> @Win32Runtime.Guid
+pub fn ICryptographicBufferStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ICryptographicBufferStatics::release(Self) -> Unit
+
+// Type aliases
+
+// Traits

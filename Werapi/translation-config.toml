@@ -1,0 +1,26 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Werapi"
+rdl = "metadata/win32/werapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "werapi.generated"
+
+[allowlist]
+# WER register/store subset (kernel32+wer). Skipped: WerReportCreate/Submit metadata
+# structs, runtime exception modules, dump helpers.
+WerGetFlags = true
+WerSetFlags = true
+WerRegisterFile = true
+WerUnregisterFile = true
+WerRegisterMemoryBlock = true
+WerUnregisterMemoryBlock = true
+WerAddExcludedApplication = true
+WerRemoveExcludedApplication = true
+WerReportCloseHandle = true
+WerStoreOpen = true
+WerStoreClose = true
+WerStorePurge = true
+
+[link]
+msvc_libs = "wer.lib"

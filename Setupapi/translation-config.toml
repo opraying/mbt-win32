@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Setupapi"
+rdl = "metadata/win32/setupapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "setupapi.generated"
+
+[allowlist]
+# Skipped: SetupDiEnum*/Get* (SP_DEVINFO_DATA), file-queue callbacks, class-installer flows.
+SetupCloseInfFile = true
+SetupCloseFileQueue = true
+SetupCloseLog = true
+SetupOpenLog = true
+SetupCancelTemporarySourceList = true
+SetupDestroyDiskSpaceList = true
+SetupDiCreateDeviceInfoList = true
+SetupDiDestroyDeviceInfoList = true
+SetupDiDeleteDeviceInfo = true
+SetupGetThreadLogToken = true
+SetupSetThreadLogToken = true
+SetupOpenInfFileW = true
+
+SetupOpenInfFileA = true
+SetupOpenFileQueue = true
+SetupFindFirstLineW = true
+SetupFindNextLine = true
+SetupGetLineCountW = true
+SetupGetFieldCount = true
+SetupTerminateFileLog = true
+SetupLogErrorW = true
+SetupCopyOEMInfW = true
+SetupUninstallOEMInfW = true
+
+[link]
+msvc_libs = "setupapi.lib"

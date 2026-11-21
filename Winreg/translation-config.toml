@@ -1,0 +1,45 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winreg"
+rdl = "metadata/win32/winreg.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winreg.generated"
+
+[allowlist]
+RegCloseKey = true
+RegOpenKeyExW = true
+RegOpenKeyExA = true
+RegCreateKeyExW = true
+RegDeleteKeyW = true
+RegDeleteKeyA = true
+RegDeleteValueW = true
+RegQueryValueExW = true
+RegSetValueExW = true
+RegFlushKey = true
+RegGetValueW = true
+RegEnumKeyExW = true
+RegEnumValueW = true
+RegConnectRegistryW = true
+RegDisablePredefinedCacheEx = true
+AbortSystemShutdownW = true
+RegDeleteTreeW = true
+# Skipped for now: Transacted/MUI/security/reflection long-tail; Initiate*Shutdown.
+
+[constants]
+REG_SZ = true
+REG_DWORD = true
+REG_OPTION_NON_VOLATILE = true
+KEY_READ = true
+KEY_WRITE = true
+KEY_ALL_ACCESS = true
+RRF_RT_REG_SZ = true
+RRF_RT_REG_DWORD = true
+ERROR_FILE_NOT_FOUND = true
+
+[struct_sizes]
+SECURITY_ATTRIBUTES = 24
+FILETIME = 8
+
+[link]
+msvc_libs = "advapi32.lib"

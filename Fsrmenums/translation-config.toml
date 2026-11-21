@@ -1,0 +1,12 @@
+[unit]
+framework = "Fsrmenums"
+rdl = "metadata/win32/fsrmenums.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fsrmenums.generated"
+
+[allowlist]
+# fsrmenums.rdl is FSRM enums only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

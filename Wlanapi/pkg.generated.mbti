@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Wlanapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Wlanapi"
+
+pub fn allocate_memory(UInt32) -> UInt64
+
+pub fn cancel_open_session(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_session(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_profile(UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn disconnect(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn free_memory(UInt64) -> Unit
+
+pub fn hosted_network_force_stop(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn open_handle(UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn reason_code_to_string(UInt32, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_wlan_close_handle(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_wlan_open_handle(UInt32, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

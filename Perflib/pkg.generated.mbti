@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Perflib"
+
+// Values
+pub const OFF_PERF_INSTANCE_HEADER_InstanceId : Int32 = 4
+
+pub const OFF_PERF_INSTANCE_HEADER_Size : Int32 = 0
+
+pub const OFF_PERF_PROVIDER_CONTEXT_ContextSize : Int32 = 0
+
+pub const OFF_PERF_PROVIDER_CONTEXT_ControlCallback : Int32 = 8
+
+pub const OFF_PERF_PROVIDER_CONTEXT_MemAllocRoutine : Int32 = 16
+
+pub const OFF_PERF_PROVIDER_CONTEXT_MemFreeRoutine : Int32 = 24
+
+pub const OFF_PERF_PROVIDER_CONTEXT_Reserved : Int32 = 4
+
+pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int32 = 32
+
+pub const SIZEOF_PERF_INSTANCE_HEADER : Int32 = 8
+
+pub const SIZEOF_PERF_PROVIDER_CONTEXT : Int32 = 40
+
+pub const WIN32_PACKAGE : String = "Perflib"
+
+pub fn add_counters(UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn close_query_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn create_instance(UInt64, Bytes, UInt64, UInt32) -> UInt64
+
+pub fn decrement_u_long_counter_value(UInt64, Bytes, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn decrement_u_long_long_counter_value(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_counters(UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn delete_instance(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn enumerate_counter_set(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn enumerate_counter_set_instances(UInt64, Bytes, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn increment_u_long_counter_value(UInt64, Bytes, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn increment_u_long_long_counter_value(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn open_query_handle(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn query_counter_info(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn query_counter_set_registration_info(UInt64, Bytes, Int32, UInt32, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn query_instance(UInt64, Bytes, UInt64, UInt32) -> UInt64
+
+pub fn set_counter_ref_value(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_counter_set_info(UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_u_long_counter_value(UInt64, Bytes, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_u_long_long_counter_value(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn start_provider(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn start_provider_ex(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn stop_provider(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

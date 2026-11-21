@@ -1,0 +1,28 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mgmtapi"
+rdl = "metadata/win32/mgmtapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mgmtapi.generated"
+
+[allowlist]
+# mgmtapi.dll SnmpMgr* + snmpapi.dll util helpers commonly paired with Mgr sessions.
+SnmpMgrOpen = true
+SnmpMgrClose = true
+SnmpMgrOidToStr = true
+SnmpMgrStrToOid = true
+SnmpMgrTrapListen = true
+SnmpMgrGetTrap = true
+SnmpMgrGetTrapEx = true
+SnmpMgrCtl = true
+SnmpMgrRequest = true
+SnmpUtilOidCpy = true
+SnmpUtilOidFree = true
+SnmpUtilOidCmp = true
+SnmpUtilMemAlloc = true
+SnmpUtilMemFree = true
+SnmpUtilVarBindFree = true
+
+[link]
+msvc_libs = "mgmtapi.lib;snmpapi.lib"

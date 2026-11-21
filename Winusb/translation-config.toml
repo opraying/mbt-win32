@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winusb"
+rdl = "metadata/win32/winusb.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winusb.generated"
+
+[allowlist]
+WinUsb_Initialize = true
+WinUsb_Free = true
+WinUsb_AbortPipe = true
+WinUsb_FlushPipe = true
+WinUsb_ResetPipe = true
+WinUsb_ControlTransfer = true
+WinUsb_ReadPipe = true
+WinUsb_WritePipe = true
+WinUsb_GetDescriptor = true
+WinUsb_QueryDeviceInformation = true
+WinUsb_QueryInterfaceSettings = true
+WinUsb_QueryPipe = true
+WinUsb_GetPipePolicy = true
+WinUsb_SetPipePolicy = true
+WinUsb_GetAssociatedInterface = true
+WinUsb_SetCurrentAlternateSetting = true
+# Skipped: isochronous / time-sync / parse helpers.
+
+[link]
+msvc_libs = "winusb.lib"

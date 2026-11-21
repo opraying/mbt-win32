@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Urlmon"
+
+// Values
+pub const WIN32_PACKAGE : String = "Urlmon"
+
+pub fn logging_enabled_w(Bytes) -> Bool
+
+pub fn try_co_internet_combine_url(Bytes, Bytes, UInt32, Bytes, UInt32, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_co_internet_compare_url(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_co_internet_get_protocol_flags(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_co_internet_is_feature_enabled(Int32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_co_internet_set_feature_enabled(Int32, UInt32, Int32) -> Result[Unit, Int32]
+
+pub fn try_is_valid_url(UInt64, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_obtain_user_agent_string(UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_url_download_to_file_w(UInt64, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

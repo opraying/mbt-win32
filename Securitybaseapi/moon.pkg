@@ -1,0 +1,8 @@
+supported_targets = "native"
+
+import {
+  "win32/Win32Runtime",
+  "win32/Winbase",
+  "win32/Sddl",
+  "win32/Processthreadsapi",
+}

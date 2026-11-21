@@ -1,0 +1,5 @@
+{
+  "package": "win32/Prntvpt",
+  "dlls": ["prntvpt.dll"],
+  "msvc_libs": ["prntvpt.lib"]
+}

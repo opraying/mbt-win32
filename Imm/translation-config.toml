@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Imm"
+rdl = "metadata/win32/imm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "imm.generated"
+
+[allowlist]
+ImmCreateContext = true
+ImmDestroyContext = true
+ImmGetContext = true
+ImmReleaseContext = true
+ImmGetOpenStatus = true
+ImmSetOpenStatus = true
+ImmDisableIME = true
+ImmDisableLegacyIME = true
+ImmIsIME = true
+ImmGetVirtualKey = true
+ImmAssociateContext = true
+ImmNotifyIME = true
+# Skipped: Imm*Candidate*/Composition*/Enum*/Escape*/Register* (structs/callbacks).
+
+ImmAssociateContextEx = true
+ImmGetConversionStatus = true
+ImmSetConversionStatus = true
+ImmGetDefaultIMEWnd = true
+ImmGetDescriptionW = true
+ImmGetIMEFileNameW = true
+ImmGetCompositionStringW = true
+ImmGetProperty = true
+ImmSimulateHotKey = true
+ImmDisableTextFrameService = true
+
+[link]
+msvc_libs = "imm32.lib"

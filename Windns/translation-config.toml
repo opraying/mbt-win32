@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Windns"
+rdl = "metadata/win32/windns.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "windns.generated"
+
+[allowlist]
+DnsFree = true
+DnsReleaseContextHandle = true
+DnsFreeProxyName = true
+DnsNameCompare_A = true
+DnsNameCompare_W = true
+DnsValidateName_A = true
+DnsValidateName_W = true
+DnsCancelQuery = true
+DnsRecordCompare = true
+DnsAcquireContextHandle_W = true
+DnsAcquireContextHandle_A = true
+DnsQueryConfig = true
+DnsRecordCopyEx = true
+DnsRecordSetDetach = true
+DnsWriteQuestionToBuffer_W = true
+DnsWriteQuestionToBuffer_UTF8 = true
+DnsExtractRecordsFromMessage_W = true
+DnsFreeCustomServers = true
+DnsIsFlatRecord = true
+DnsConnectionFreeNameList = true
+# Skipped: DnsQuery*/DnsService*/DnsConnection* set/get (record blobs / callbacks).
+
+[link]
+msvc_libs = "dnsapi.lib"

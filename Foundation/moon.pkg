@@ -1,0 +1,3 @@
+// Shared Win32 constants / docs (@Foundation). Hand-written; not generated.
+
+supported_targets = "native"

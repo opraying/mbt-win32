@@ -1,0 +1,14 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Synchapi",
+  "win32/Sysinfoapi",
+  "win32/Threadpoolapiset",
+  "win32/Roapi",
+  "win32/WinRT",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Lmjoin"
+
+// Values
+pub const OFF_DSREG_JOIN_INFO_joinType : Int32 = 0
+
+pub const OFF_DSREG_JOIN_INFO_pJoinCertificate : Int32 = 8
+
+pub const OFF_DSREG_JOIN_INFO_pUserInfo : Int32 = 88
+
+pub const OFF_DSREG_JOIN_INFO_pszDeviceId : Int32 = 16
+
+pub const OFF_DSREG_JOIN_INFO_pszIdpDomain : Int32 = 24
+
+pub const OFF_DSREG_JOIN_INFO_pszJoinUserEmail : Int32 = 40
+
+pub const OFF_DSREG_JOIN_INFO_pszMdmComplianceUrl : Int32 = 72
+
+pub const OFF_DSREG_JOIN_INFO_pszMdmEnrollmentUrl : Int32 = 56
+
+pub const OFF_DSREG_JOIN_INFO_pszMdmTermsOfUseUrl : Int32 = 64
+
+pub const OFF_DSREG_JOIN_INFO_pszTenantDisplayName : Int32 = 48
+
+pub const OFF_DSREG_JOIN_INFO_pszTenantId : Int32 = 32
+
+pub const OFF_DSREG_JOIN_INFO_pszUserSettingSyncUrl : Int32 = 80
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aCertTemplateNames : Int32 = 48
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyNames : Int32 = 64
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_aMachinePolicyPaths : Int32 = 80
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cCertTemplateNames : Int32 = 56
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyNames : Int32 = 72
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_cMachinePolicyPaths : Int32 = 88
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwProvisionOptions : Int32 = 40
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_dwVersion : Int32 = 0
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDcName : Int32 = 32
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpDomain : Int32 = 8
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpHostName : Int32 = 16
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpMachineAccountOU : Int32 = 24
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpNetbiosName : Int32 = 96
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpPrimaryDNSDomain : Int32 = 112
+
+pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpSiteName : Int32 = 104
+
+pub const SIZEOF_DSREG_JOIN_INFO : Int32 = 96
+
+pub const SIZEOF_NETSETUP_PROVISIONING_PARAMS : Int32 = 120
+
+pub const WIN32_PACKAGE : String = "Lmjoin"
+
+pub fn try_get_join_information(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_unjoin_domain(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,33 @@
+[unit]
+framework = "Shlwapi"
+rdl = "metadata/win32/shlwapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shlwapi.generated"
+
+[allowlist]
+PathFileExistsA = true
+PathFileExistsW = true
+PathIsRelativeA = true
+PathIsRelativeW = true
+PathIsRootA = true
+PathIsRootW = true
+PathGetDriveNumberA = true
+PathGetDriveNumberW = true
+PathIsUNCA = true
+PathIsUNCW = true
+PathIsURLA = true
+PathIsURLW = true
+
+PathCanonicalizeA = true
+PathCanonicalizeW = true
+PathCombineA = true
+PathCombineW = true
+PathAppendA = true
+PathAppendW = true
+PathRemoveFileSpecA = true
+PathRemoveFileSpecW = true
+PathIsDirectoryA = true
+PathIsDirectoryW = true
+
+[link]
+msvc_libs = "shlwapi.lib"

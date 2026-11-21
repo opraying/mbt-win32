@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Adshlp"
+rdl = "metadata/win32/adshlp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "adshlp.generated"
+
+[allowlist]
+# Prefer mem/str/binary helpers; skip ADsGetObject/OpenObject/enumerator/VARIANT converters.
+AllocADsMem = true
+FreeADsMem = true
+AllocADsStr = true
+FreeADsStr = true
+ReallocADsMem = true
+ReallocADsStr = true
+ADsSetLastError = true
+ADsGetLastError = true
+ADsEncodeBinaryData = true
+ADsDecodeBinaryData = true
+AdsFreeAdsValues = true
+ADsBuildVarArrayInt = true
+ADsBuildVarArrayStr = true
+ADsFreeEnumerator = true
+BinarySDToSecurityDescriptor = true
+SecurityDescriptorToBinarySD = true
+
+[link]
+msvc_libs = "activeds.lib"

@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Msdrm"
+rdl = "metadata/win32/msdrm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "msdrm.generated"
+
+[allowlist]
+# Session / handle lifecycle + a few queries.
+DRMCloseHandle = true
+DRMCloseSession = true
+DRMCloseEnvironmentHandle = true
+DRMClosePubHandle = true
+DRMCloseQueryHandle = true
+DRMCheckSecurity = true
+DRMGetTime = true
+DRMIsActivated = true
+DRMGetUnboundLicenseObjectCount = true
+DRMCreateClientSession = true
+DRMCreateLicenseStorageSession = true
+DRMDuplicateHandle = true
+DRMDuplicateSession = true
+DRMDuplicateEnvironmentHandle = true
+DRMGetSecurityProvider = true
+DRMSetGlobalOptions = true
+
+[link]
+msvc_libs = "msdrm.lib"

@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Txfw32"
+rdl = "metadata/win32/txfw32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "txfw32.generated"
+
+[allowlist]
+# Full small surface (9 exports).
+TxfGetThreadMiniVersionForCreate = true
+TxfSetThreadMiniVersionForCreate = true
+TxfLogCreateFileReadContext = true
+TxfLogCreateRangeReadContext = true
+TxfLogDestroyReadContext = true
+TxfLogReadRecords = true
+TxfLogRecordGetFileName = true
+TxfLogRecordGetGenericType = true
+TxfReadMetadataInfo = true
+
+[link]
+msvc_libs = "txfw32.lib"

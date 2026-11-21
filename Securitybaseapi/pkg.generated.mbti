@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Securitybaseapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_ACL_AceCount : Int32 = 4
+
+pub const OFF_ACL_AclRevision : Int32 = 0
+
+pub const OFF_ACL_AclSize : Int32 = 2
+
+pub const OFF_ACL_Sbz1 : Int32 = 1
+
+pub const OFF_ACL_Sbz2 : Int32 = 6
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const OFF_TOKEN_PRIVILEGES_PrivilegeCount : Int32 = 0
+
+pub const OFF_TOKEN_PRIVILEGES_Privileges : Int32 = 4
+
+pub const SIZEOF_ACL : Int32 = 8
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const SIZEOF_TOKEN_PRIVILEGES : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Securitybaseapi"
+
+pub fn current_user_sid() -> String raise @Win32Runtime.Win32Failure
+
+pub fn is_elevated() -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn sid_to_string(UInt64) -> String raise @Win32Runtime.Win32Failure
+
+pub fn try_are_all_accesses_granted(UInt32, UInt32) -> Bool
+
+pub fn try_are_any_accesses_granted(UInt32, UInt32) -> Bool
+
+pub fn try_free_sid(UInt64) -> UInt64
+
+pub fn try_get_length_sid(UInt64) -> UInt32
+
+pub fn try_get_sid_length_required(Byte) -> UInt32
+
+pub fn try_impersonate_logged_on_user(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_impersonate_self(Int32) -> Result[Unit, UInt32]
+
+pub fn try_is_token_restricted(UInt64) -> Bool
+
+pub fn try_is_valid_acl(Bytes) -> Bool
+
+pub fn try_is_valid_security_descriptor(UInt64) -> Bool
+
+pub fn try_is_valid_sid(UInt64) -> Bool
+
+pub fn try_revert_to_self() -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

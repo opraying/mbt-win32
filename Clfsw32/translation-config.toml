@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Clfsw32"
+rdl = "metadata/win32/clfsw32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "clfsw32.generated"
+
+[allowlist]
+CloseAndResetLogFile = true
+DeleteLogByHandle = true
+DeleteLogFile = true
+DeleteLogMarshallingArea = true
+TerminateLogArchive = true
+TerminateReadLog = true
+FlushLogBuffers = true
+CreateLogFile = true
+SetLogArchiveMode = true
+# Skipped: Read/Write/Reserve*Log (CLFS_* structs / OVERLAPPED-heavy).
+
+[link]
+msvc_libs = "clfsw32.lib"

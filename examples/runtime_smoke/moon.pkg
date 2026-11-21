@@ -1,0 +1,15 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Foundation",
+  "win32/Fileapi",
+  "win32/Synchapi",
+  "win32/Sysinfoapi",
+  "win32/Winuser",
+  "win32/Objbase",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

@@ -1,0 +1,10 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Roapi",
+  "win32/WinRT",
+  "win32/Fileapi",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

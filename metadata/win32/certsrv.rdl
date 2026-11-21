@@ -1,0 +1,1410 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        struct CAINFO {
+            cbSize: DWORD,
+            CAType: ENUM_CATYPES,
+            cCASignatureCerts: DWORD,
+            cCAExchangeCerts: DWORD,
+            cExitModules: DWORD,
+            lPropIdMax: LONG,
+            lRoleSeparationEnabled: LONG,
+            cKRACertUsedCount: DWORD,
+            cKRACertCount: DWORD,
+            fAdvancedServer: DWORD,
+        }
+        const CAPATHLENGTH_INFINITE: u32 = 4294967295;
+        const CCLOCKSKEWMINUTESDEFAULT: i32 = 10;
+        const CERTLOG_ERROR: DWORD = 2;
+        const CERTLOG_EXHAUSTIVE: DWORD = 5;
+        const CERTLOG_MINIMAL: DWORD = 0;
+        const CERTLOG_TERSE: DWORD = 1;
+        const CERTLOG_VERBOSE: DWORD = 4;
+        const CERTLOG_WARNING: DWORD = 3;
+        #[encoding("ansi")]
+        const CONFIGURATION_REG_DISABLE_HTTPSONLY: String = "DisableHTTPSOnly";
+        #[encoding("ansi")]
+        const CONFIGURATION_REG_EPTOKENCHECKVALUE: String = "EPTokenCheckValue";
+        #[encoding("ansi")]
+        const CONFIGURATION_STATUS_PARENT_REG_PATH: String = "Software\\Microsoft\\ADCS";
+        #[encoding("ansi")]
+        const CONFIGURATION_STATUS_REG_VALUE_NAME: String = "ConfigurationStatus";
+        const CPF_BADURL_ERROR: i32 = 32;
+        const CPF_BASE: i32 = 1;
+        const CPF_CASTORE_ERROR: i32 = 16;
+        const CPF_COMPLETE: i32 = 4;
+        const CPF_DELTA: i32 = 2;
+        const CPF_FILE_ERROR: i32 = 512;
+        const CPF_FTP_ERROR: i32 = 1024;
+        const CPF_HTTP_ERROR: i32 = 2048;
+        const CPF_LDAP_ERROR: i32 = 256;
+        const CPF_MANUAL: i32 = 64;
+        const CPF_POSTPONED_BASE_FILE_ERROR: i32 = 8192;
+        const CPF_POSTPONED_BASE_LDAP_ERROR: i32 = 4096;
+        const CPF_SHADOW: i32 = 8;
+        const CPF_SIGNATURE_ERROR: i32 = 128;
+        const CRLF_ALLOW_REQUEST_ATTRIBUTE_SUBJECT: i32 = 65536;
+        const CRLF_BUILD_ROOTCA_CRLENTRIES_BASEDONKEY: i32 = 2097152;
+        const CRLF_CONTAINS_ONLY_CACERTS: i32 = 16777216;
+        const CRLF_CONTAINS_ONLY_USERCERTS: i32 = 33554432;
+        const CRLF_CRLNUMBER_CRITICAL: i32 = 4;
+        const CRLF_DELETE_EXPIRED_CRLS: i32 = 2;
+        const CRLF_DELTA_USE_OLDEST_UNEXPIRED_BASE: i32 = 1;
+        const CRLF_DISABLE_CHAIN_VERIFICATION: i32 = 1048576;
+        const CRLF_DISABLE_RDN_REORDER: i32 = 2048;
+        const CRLF_DISABLE_ROOT_CROSS_CERTS: i32 = 4096;
+        const CRLF_ENABLE_CRL_PARTITION: i32 = 4194304;
+        const CRLF_ENFORCE_ENROLLMENT_AGENT: i32 = 1024;
+        const CRLF_IGNORE_CROSS_CERT_TRUST_ERROR: i32 = 256;
+        const CRLF_IGNORE_INVALID_POLICIES: i32 = 16;
+        const CRLF_IGNORE_UNKNOWN_CMC_ATTRIBUTES: i32 = 128;
+        const CRLF_LOG_FULL_RESPONSE: i32 = 8192;
+        const CRLF_PARTITION_ZERO_EXCLUSIVE: i32 = 8388608;
+        const CRLF_PRESERVE_EXPIRED_CA_CERTS: i32 = 262144;
+        const CRLF_PRESERVE_REVOKED_CA_CERTS: i32 = 524288;
+        const CRLF_PUBLISH_EXPIRED_CERT_CRLS: i32 = 512;
+        const CRLF_REBUILD_MODIFIED_SUBJECT_ONLY: i32 = 32;
+        const CRLF_REVCHECK_IGNORE_NOREVCHECK: i32 = 131072;
+        const CRLF_REVCHECK_IGNORE_OFFLINE: i32 = 8;
+        const CRLF_SAVE_FAILED_CERTS: i32 = 64;
+        const CRLF_USE_CROSS_CERT_TEMPLATE: i32 = 32768;
+        const CRLF_USE_XCHG_CERT_TEMPLATE: i32 = 16384;
+        const CR_FLG_CACROSSCERT: i32 = 128;
+        const CR_FLG_CAXCHGCERT: i32 = 8;
+        const CR_FLG_CHALLENGEPENDING: i32 = 1024;
+        const CR_FLG_CHALLENGESATISFIED: i32 = 2048;
+        const CR_FLG_DEFINEDCACERT: i32 = 512;
+        const CR_FLG_ENFORCEUTF8: i32 = 256;
+        const CR_FLG_ENROLLONBEHALFOF: i32 = 16;
+        const CR_FLG_FORCETELETEX: i32 = 1;
+        const CR_FLG_FORCEUTF8: i32 = 4;
+        const CR_FLG_PUBLISHERROR: u32 = 2147483648;
+        const CR_FLG_RENEWAL: i32 = 2;
+        const CR_FLG_SUBJECTUNMODIFIED: i32 = 32;
+        const CR_FLG_TRUSTEKCERT: i32 = 8192;
+        const CR_FLG_TRUSTEKKEY: i32 = 16384;
+        const CR_FLG_TRUSTONUSE: i32 = 4096;
+        const CR_FLG_VALIDENCRYPTEDKEYHASH: i32 = 64;
+        const CSURL_ADDTOCERTCDP: i32 = 2;
+        const CSURL_ADDTOCERTOCSP: i32 = 32;
+        const CSURL_ADDTOCRLCDP: i32 = 8;
+        const CSURL_ADDTOFRESHESTCRL: i32 = 4;
+        const CSURL_ADDTOIDP: i32 = 128;
+        const CSURL_PUBLISHRETRY: i32 = 16;
+        const CSURL_SERVERPUBLISH: i32 = 1;
+        const CSURL_SERVERPUBLISHDELTA: i32 = 64;
+        const CSVER_MAJOR: i32 = 7;
+        const CSVER_MAJOR_LONGHORN: i32 = 3;
+        const CSVER_MAJOR_THRESHOLD: i32 = 7;
+        const CSVER_MAJOR_WHISTLER: i32 = 2;
+        const CSVER_MAJOR_WIN2K: i32 = 1;
+        const CSVER_MAJOR_WIN7: i32 = 4;
+        const CSVER_MAJOR_WIN8: i32 = 5;
+        const CSVER_MAJOR_WINBLUE: i32 = 6;
+        const CSVER_MINOR: i32 = 1;
+        const CSVER_MINOR_LONGHORN_BETA1: i32 = 1;
+        const CSVER_MINOR_THRESHOLD: i32 = 1;
+        const CSVER_MINOR_WHISTLER_BETA2: i32 = 1;
+        const CSVER_MINOR_WHISTLER_BETA3: i32 = 2;
+        const CSVER_MINOR_WIN2K: i32 = 1;
+        const CSVER_MINOR_WIN7: i32 = 1;
+        const CSVER_MINOR_WIN8: i32 = 1;
+        const CSVER_MINOR_WINBLUE: i32 = 1;
+        const CVIEWAGEMINUTESDEFAULT: i32 = 16;
+        const CVIEWIDLEMINUTESDEFAULT: i32 = 8;
+        const DBFLAGS_CHECKPOINTDEPTH60MB: i32 = 32;
+        const DBFLAGS_CIRCULARLOGGING: i32 = 4;
+        const DBFLAGS_CREATEIFNEEDED: i32 = 2;
+        const DBFLAGS_DEFAULT: i32 = 176;
+        const DBFLAGS_DISABLESNAPSHOTBACKUP: i32 = 1024;
+        const DBFLAGS_ENABLEVOLATILEREQUESTS: i32 = 2048;
+        const DBFLAGS_LAZYFLUSH: i32 = 8;
+        const DBFLAGS_LOGBUFFERSHUGE: i32 = 128;
+        const DBFLAGS_LOGBUFFERSLARGE: i32 = 64;
+        const DBFLAGS_LOGFILESIZE16MB: i32 = 256;
+        const DBFLAGS_MAXCACHESIZEX100: i32 = 16;
+        const DBFLAGS_MULTITHREADTRANSACTIONS: i32 = 512;
+        const DBFLAGS_READONLY: i32 = 1;
+        const DBG_CERTSRV: i32 = 0;
+        const DBSESSIONCOUNTDEFAULT: i32 = 100;
+        const DB_DISP_ACTIVE: i32 = 8;
+        const DB_DISP_CA_CERT: i32 = 15;
+        const DB_DISP_CA_CERT_CHAIN: i32 = 16;
+        const DB_DISP_DENIED: i32 = 31;
+        const DB_DISP_ERROR: i32 = 30;
+        const DB_DISP_FOREIGN: i32 = 12;
+        const DB_DISP_ISSUED: i32 = 20;
+        const DB_DISP_KRA_CERT: i32 = 17;
+        const DB_DISP_LOG_FAILED_MIN: i32 = 30;
+        const DB_DISP_LOG_MIN: i32 = 20;
+        const DB_DISP_PENDING: i32 = 9;
+        const DB_DISP_QUEUE_MAX: i32 = 9;
+        const DB_DISP_REVOKED: i32 = 21;
+        const EDITF_ADDOLDCERTTYPE: i32 = 16;
+        const EDITF_ADDOLDKEYUSAGE: i32 = 8;
+        const EDITF_ATTRIBUTECA: i32 = 512;
+        const EDITF_ATTRIBUTEEKU: i32 = 32768;
+        const EDITF_ATTRIBUTEENDDATE: i32 = 32;
+        const EDITF_ATTRIBUTESUBJECTALTNAME2: i32 = 262144;
+        const EDITF_AUDITCERTTEMPLATELOAD: i32 = 2097152;
+        const EDITF_BASICCONSTRAINTSCA: i32 = 128;
+        const EDITF_BASICCONSTRAINTSCRITICAL: i32 = 64;
+        const EDITF_DEFAULT_ENTERPRISE: i32 = 1114446;
+        const EDITF_DEFAULT_STANDALONE: i32 = 33774;
+        const EDITF_DISABLEEXTENSIONLIST: i32 = 4;
+        const EDITF_DISABLELDAPPACKAGELIST: i32 = 8388608;
+        const EDITF_DISABLEOLDOSCNUPN: i32 = 4194304;
+        const EDITF_EMAILOPTIONAL: i32 = 131072;
+        const EDITF_ENABLEAKICRITICAL: i32 = 8192;
+        const EDITF_ENABLEAKIISSUERNAME: i32 = 2048;
+        const EDITF_ENABLEAKIISSUERSERIAL: i32 = 4096;
+        const EDITF_ENABLEAKIKEYID: i32 = 256;
+        const EDITF_ENABLECHASECLIENTDC: i32 = 1048576;
+        const EDITF_ENABLEDEFAULTSMIME: i32 = 65536;
+        const EDITF_ENABLEKEYENCIPHERMENTCACERT: i32 = 134217728;
+        const EDITF_ENABLELDAPREFERRALS: i32 = 524288;
+        const EDITF_ENABLEOCSPREVNOCHECK: i32 = 33554432;
+        const EDITF_ENABLERENEWONBEHALFOF: i32 = 67108864;
+        const EDITF_ENABLEREQUESTEXTENSIONS: i32 = 1;
+        const EDITF_ENABLEUPNMAP: i32 = 16777216;
+        const EDITF_IGNOREREQUESTERGROUP: i32 = 1024;
+        const EDITF_REQUESTEXTENSIONLIST: i32 = 2;
+        const EDITF_SERVERUPGRADED: i32 = 16384;
+        #[repr(i32)]
+        enum ENUM_CATYPES {
+            ENUM_ENTERPRISE_ROOTCA = 0,
+            ENUM_ENTERPRISE_SUBCA = 1,
+            ENUM_STANDALONE_ROOTCA = 3,
+            ENUM_STANDALONE_SUBCA = 4,
+            ENUM_UNKNOWN_CA = 5,
+        }
+        const EP_TOKENCHECK_DEFAULT_VALUE: i32 = 2;
+        const EXITPUB_ACTIVEDIRECTORY: i32 = 2;
+        const EXITPUB_DEFAULT_ENTERPRISE: i32 = 2;
+        const EXITPUB_DEFAULT_STANDALONE: i32 = 1;
+        const EXITPUB_FILE: i32 = 1;
+        const EXITPUB_REMOVEOLDCERTS: i32 = 16;
+        const EXTENSION_CRITICAL_FLAG: i32 = 1;
+        const EXTENSION_DELETE_FLAG: i32 = 4;
+        const EXTENSION_DISABLE_FLAG: i32 = 2;
+        const EXTENSION_ORIGIN_ADMIN: i32 = 196608;
+        const EXTENSION_ORIGIN_CACERT: i32 = 589824;
+        const EXTENSION_ORIGIN_CMC: i32 = 524288;
+        const EXTENSION_ORIGIN_IMPORTEDCERT: i32 = 393216;
+        const EXTENSION_ORIGIN_MASK: i32 = 983040;
+        const EXTENSION_ORIGIN_PKCS7: i32 = 458752;
+        const EXTENSION_ORIGIN_POLICY: i32 = 131072;
+        const EXTENSION_ORIGIN_RENEWALCERT: i32 = 327680;
+        const EXTENSION_ORIGIN_REQUEST: i32 = 65536;
+        const EXTENSION_ORIGIN_SERVER: i32 = 262144;
+        const EXTENSION_POLICY_MASK: i32 = 65535;
+        const IF_DEFAULT: i32 = 1601;
+        const IF_ENABLEADMINASAUDITOR: i32 = 4096;
+        const IF_ENABLEEXITKEYRETRIEVAL: i32 = 2048;
+        const IF_ENABLEPRESIGNSUPPORT: i32 = 8192;
+        const IF_ENFORCEENCRYPTICERTADMIN: i32 = 1024;
+        const IF_ENFORCEENCRYPTICERTREQUEST: i32 = 512;
+        const IF_LOCKICERTREQUEST: i32 = 1;
+        const IF_NOLOCALICERTADMIN: i32 = 32;
+        const IF_NOLOCALICERTADMINBACKUP: i32 = 128;
+        const IF_NOLOCALICERTREQUEST: i32 = 4;
+        const IF_NOREMOTEICERTADMIN: i32 = 16;
+        const IF_NOREMOTEICERTADMINBACKUP: i32 = 64;
+        const IF_NOREMOTEICERTREQUEST: i32 = 2;
+        const IF_NORPCICERTREQUEST: i32 = 8;
+        const IF_NOSNAPSHOTBACKUP: i32 = 256;
+        const ISSCERT_DEFAULT_DS: i32 = 256;
+        const ISSCERT_DEFAULT_NODS: i32 = 256;
+        const ISSCERT_ENABLE: i32 = 256;
+        const ISSCERT_FILEURL_OLD: i32 = 8;
+        const ISSCERT_FTPURL_OLD: i32 = 4;
+        const ISSCERT_HTTPURL_OLD: i32 = 2;
+        const ISSCERT_LDAPURL_OLD: i32 = 1;
+        const ISSCERT_URLMASK_OLD: i32 = 255;
+        const KRAF_DISABLEUSEDEFAULTPROVIDER: i32 = 8;
+        const KRAF_ENABLEARCHIVEALL: i32 = 4;
+        const KRAF_ENABLEFOREIGN: i32 = 1;
+        const KRAF_SAVEBADREQUESTKEY: i32 = 2;
+        const KR_ENABLE_MACHINE: i32 = 1;
+        const KR_ENABLE_USER: i32 = 2;
+        const LDAPF_SIGNDISABLE: i32 = 2;
+        const LDAPF_SSLENABLE: i32 = 1;
+        const MAXINCOMINGALLOCSIZEDEFAULT: i32 = 65536;
+        const MAXINCOMINGMESSAGESIZEDEFAULT: i32 = 65536;
+        const PROCFLG_ENFORCEGOODKEYS: i32 = 1;
+        const PROCFLG_NONE: i32 = 0;
+        const PROPCALLER_ADMIN: i32 = 1024;
+        const PROPCALLER_EXIT: i32 = 768;
+        const PROPCALLER_MASK: i32 = 3840;
+        const PROPCALLER_POLICY: i32 = 512;
+        const PROPCALLER_REQUEST: i32 = 1280;
+        const PROPCALLER_SERVER: i32 = 256;
+        const PROPFLAGS_INDEXED: i32 = 65536;
+        const PROPTYPE_BINARY: i32 = 3;
+        const PROPTYPE_DATE: i32 = 2;
+        const PROPTYPE_LONG: i32 = 1;
+        const PROPTYPE_MASK: i32 = 255;
+        const PROPTYPE_STRING: i32 = 4;
+        const REQDISP_DEFAULT_ENTERPRISE: i32 = 1;
+        const REQDISP_DEFAULT_STANDALONE: i32 = 257;
+        const REQDISP_DENY: i32 = 2;
+        const REQDISP_ISSUE: i32 = 1;
+        const REQDISP_MASK: i32 = 255;
+        const REQDISP_PENDING: i32 = 0;
+        const REQDISP_PENDINGFIRST: i32 = 256;
+        const REQDISP_USEREQUESTATTRIBUTE: i32 = 3;
+        const REVEXT_ASPENABLE: i32 = 512;
+        const REVEXT_CDPENABLE: i32 = 256;
+        const REVEXT_CDPFILEURL_OLD: i32 = 8;
+        const REVEXT_CDPFTPURL_OLD: i32 = 4;
+        const REVEXT_CDPHTTPURL_OLD: i32 = 2;
+        const REVEXT_CDPLDAPURL_OLD: i32 = 1;
+        const REVEXT_CDPURLMASK_OLD: i32 = 255;
+        const REVEXT_DEFAULT_DS: i32 = 256;
+        const REVEXT_DEFAULT_NODS: i32 = 256;
+        const SETUP_ATTEMPT_VROOT_CREATE: i32 = 128;
+        const SETUP_CLIENT_FLAG: i32 = 2;
+        const SETUP_CREATEDB_FLAG: i32 = 64;
+        const SETUP_DCOM_SECURITY_UPDATED_FLAG: i32 = 8192;
+        const SETUP_DENIED_FLAG: i32 = 32;
+        const SETUP_FORCECRL_FLAG: i32 = 256;
+        const SETUP_ONLINE_FLAG: i32 = 16;
+        const SETUP_REQUEST_FLAG: i32 = 8;
+        const SETUP_SECURITY_CHANGED: i32 = 4096;
+        const SETUP_SERVER_FLAG: i32 = 1;
+        const SETUP_SERVER_IS_UP_TO_DATE_FLAG: i32 = 16384;
+        const SETUP_SERVER_UPGRADED_FLAG: i32 = 1024;
+        const SETUP_SUSPEND_FLAG: i32 = 4;
+        const SETUP_UPDATE_CAOBJECT_SVRTYPE: i32 = 512;
+        const SETUP_W2K_SECURITY_NOT_UPGRADED_FLAG: i32 = 2048;
+        const TP_MACHINEPOLICY: i32 = 1;
+        const VR_INSTANT_BAD: i32 = 2;
+        const VR_INSTANT_OK: i32 = 1;
+        const VR_PENDING: i32 = 0;
+        const dwCAXCHGOVERLAPPERIODCOUNTDEFAULT: i32 = 1;
+        const dwCAXCHGVALIDITYPERIODCOUNTDEFAULT: i32 = 1;
+        const dwCRLDELTAOVERLAPPERIODCOUNTDEFAULT: i32 = 0;
+        const dwCRLDELTAPERIODCOUNTDEFAULT: i32 = 1;
+        const dwCRLOVERLAPPERIODCOUNTDEFAULT: i32 = 0;
+        const dwCRLPERIODCOUNTDEFAULT: i32 = 1;
+        const dwVALIDITYPERIODCOUNTDEFAULT_ENTERPRISE: i32 = 2;
+        const dwVALIDITYPERIODCOUNTDEFAULT_ROOT: i32 = 5;
+        const dwVALIDITYPERIODCOUNTDEFAULT_STANDALONE: i32 = 1;
+        #[encoding("ansi")]
+        const szDBBASENAMEPARM: String = "edb";
+        #[encoding("ansi")]
+        const szNAMESEPARATORDEFAULT: String = "\n";
+        #[encoding("ansi")]
+        const szPROPASNTAG: String = "{asn}";
+        #[encoding("ansi")]
+        const wszAT_EKCERTINF: String = "@EKCert";
+        #[encoding("ansi")]
+        const wszAT_TESTROOT: String = "@TestRoot";
+        #[encoding("utf-16")]
+        const wszCAPOLICYFILE: String = "CAPolicy.inf";
+        #[encoding("ansi")]
+        const wszCAXCHGOVERLAPPERIODSTRINGDEFAULT: String = "Days";
+        #[encoding("ansi")]
+        const wszCAXCHGVALIDITYPERIODSTRINGDEFAULT: String = "Weeks";
+        #[encoding("ansi")]
+        const wszCERTEXITMODULE_POSTFIX: String = ".Exit";
+        #[encoding("ansi")]
+        const wszCERTIFICATETRANSPARENCYFLAGS: String = "CertificateTransparencyFlags";
+        #[encoding("ansi")]
+        const wszCERTMANAGEEXIT_POSTFIX: String = ".ExitManage";
+        #[encoding("ansi")]
+        const wszCERTMANAGEPOLICY_POSTFIX: String = ".PolicyManage";
+        #[encoding("ansi")]
+        const wszCERTMANAGE_SUFFIX: String = "Manage";
+        #[encoding("ansi")]
+        const wszCERTPOLICYMODULE_POSTFIX: String = ".Policy";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE: String = "RequestType";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_CLIENT: String = "Client";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_CODESIGN: String = "CodeSign";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_CUSTOMER: String = "SetCustomer";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_MERCHANT: String = "SetMerchant";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_PAYMENT: String = "SetPayment";
+        #[encoding("utf-16")]
+        const wszCERT_TYPE_SERVER: String = "Server";
+        #[encoding("utf-16")]
+        const wszCERT_VERSION: String = "Version";
+        #[encoding("utf-16")]
+        const wszCERT_VERSION_1: String = "1";
+        #[encoding("utf-16")]
+        const wszCERT_VERSION_2: String = "2";
+        #[encoding("utf-16")]
+        const wszCERT_VERSION_3: String = "3";
+        #[encoding("ansi")]
+        const wszCLASS_CERTADMIN: String = "CertificateAuthority.Admin";
+        #[encoding("ansi")]
+        const wszCLASS_CERTCONFIG: String = "CertificateAuthority.Config";
+        #[encoding("ansi")]
+        const wszCLASS_CERTDBMEM: String = "CertificateAuthority.DBMem";
+        #[encoding("ansi")]
+        const wszCLASS_CERTENCODE: String = "CertificateAuthority.Encode";
+        #[encoding("ansi")]
+        const wszCLASS_CERTEXIT: String = "CertificateAuthority_MicrosoftDefault.Exit";
+        #[encoding("ansi")]
+        const wszCLASS_CERTGETCONFIG: String = "CertificateAuthority.GetConfig";
+        #[encoding("ansi")]
+        const wszCLASS_CERTMANAGEEXITMODULE: String = "CertificateAuthority_MicrosoftDefault.ExitManage";
+        #[encoding("ansi")]
+        const wszCLASS_CERTMANAGEPOLICYMODULE: String = "CertificateAuthority_MicrosoftDefault.PolicyManage";
+        #[encoding("ansi")]
+        const wszCLASS_CERTPOLICY: String = "CertificateAuthority_MicrosoftDefault.Policy";
+        #[encoding("ansi")]
+        const wszCLASS_CERTREQUEST: String = "CertificateAuthority.Request";
+        #[encoding("ansi")]
+        const wszCLASS_CERTSERVEREXIT: String = "CertificateAuthority.ServerExit";
+        #[encoding("ansi")]
+        const wszCLASS_CERTSERVERPOLICY: String = "CertificateAuthority.ServerPolicy";
+        #[encoding("ansi")]
+        const wszCLASS_CERTVIEW: String = "CertificateAuthority.View";
+        #[encoding("ansi")]
+        const wszCNGENCRYPTIONALGORITHM: String = "CNGEncryptionAlgorithm";
+        #[encoding("ansi")]
+        const wszCNGHASHALGORITHM: String = "CNGHashAlgorithm";
+        #[encoding("ansi")]
+        const wszCNGPUBLICKEYALGORITHM: String = "CNGPublicKeyAlgorithm";
+        #[encoding("ansi")]
+        const wszCRLDELTAOVERLAPPERIODSTRINGDEFAULT: String = "Minutes";
+        #[encoding("ansi")]
+        const wszCRLDELTAPERIODSTRINGDEFAULT: String = "Days";
+        #[encoding("ansi")]
+        const wszCRLOVERLAPPERIODSTRINGDEFAULT: String = "Hours";
+        #[encoding("ansi")]
+        const wszCRLPERIODSTRINGDEFAULT: String = "Weeks";
+        #[encoding("ansi")]
+        const wszCRLPUBLISHRETRYCOUNT: String = "CRLPublishRetryCount";
+        #[encoding("ansi")]
+        const wszCRTFILENAMEEXT: String = ".crt";
+        #[encoding("ansi")]
+        const wszDATFILENAMEEXT: String = ".dat";
+        #[encoding("ansi")]
+        const wszDBBACKUPCERTBACKDAT: String = "certbkxp.dat";
+        #[encoding("ansi")]
+        const wszDBBACKUPSUBDIR: String = "DataBase";
+        #[encoding("ansi")]
+        const wszDBBASENAMEPARM: String = "edb";
+        #[encoding("ansi")]
+        const wszDBFILENAMEEXT: String = ".edb";
+        #[encoding("ansi")]
+        const wszENCRYPTIONALGORITHM: String = "EncryptionAlgorithm";
+        #[encoding("ansi")]
+        const wszENROLLMENTAGENTRIGHTS: String = "EnrollmentAgentRights";
+        #[encoding("ansi")]
+        const wszHASHALGORITHM: String = "HashAlgorithm";
+        #[encoding("ansi")]
+        const wszINFKEY_ALTERNATESIGNATUREALGORITHM: String = "AlternateSignatureAlgorithm";
+        #[encoding("utf-16")]
+        const wszINFKEY_ATTESTPRIVATEKEY: String = "AttestPrivateKey";
+        #[encoding("utf-16")]
+        const wszINFKEY_CACAPABILITIES: String = "CACapabilities";
+        #[encoding("utf-16")]
+        const wszINFKEY_CACERTS: String = "CACerts";
+        #[encoding("utf-16")]
+        const wszINFKEY_CATHUMBPRINT: String = "CAThumbprint";
+        #[encoding("utf-16")]
+        const wszINFKEY_CCDPSYNCDELTATIME: String = "SyncDeltaTime";
+        #[encoding("utf-16")]
+        const wszINFKEY_CHALLENGEPASSWORD: String = "ChallengePassword";
+        #[encoding("utf-16")]
+        const wszINFKEY_CONTINUE: String = "_continue_";
+        #[encoding("utf-16")]
+        const wszINFKEY_CRITICAL: String = "Critical";
+        #[encoding("ansi")]
+        const wszINFKEY_CRLDELTAPERIODCOUNT: String = "CRLDeltaPeriodUnits";
+        #[encoding("ansi")]
+        const wszINFKEY_CRLDELTAPERIODSTRING: String = "CRLDeltaPeriod";
+        #[encoding("ansi")]
+        const wszINFKEY_CRLPERIODCOUNT: String = "CRLPeriodUnits";
+        #[encoding("ansi")]
+        const wszINFKEY_CRLPERIODSTRING: String = "CRLPeriod";
+        #[encoding("utf-16")]
+        const wszINFKEY_DIRECTORYNAME: String = "DirectoryName";
+        #[encoding("utf-16")]
+        const wszINFKEY_DNS: String = "DNS";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS: String = "EccKeyParameters";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERSTYPE: String = "EccKeyParametersType";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_A: String = "EccKeyParameters_A";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_B: String = "EccKeyParameters_B";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_BASE: String = "EccKeyParameters_Base";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_COFACTOR: String = "EccKeyParameters_Cofactor";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_ORDER: String = "EccKeyParameters_Order";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_P: String = "EccKeyParameters_P";
+        #[encoding("utf-16")]
+        const wszINFKEY_ECCKEYPARAMETERS_SEED: String = "EccKeyParameters_Seed";
+        #[encoding("utf-16")]
+        const wszINFKEY_EMAIL: String = "EMail";
+        #[encoding("utf-16")]
+        const wszINFKEY_EMPTY: String = "Empty";
+        #[encoding("utf-16")]
+        const wszINFKEY_ENABLEKEYCOUNTING: String = "EnableKeyCounting";
+        #[encoding("utf-16")]
+        const wszINFKEY_ENCRYPTIONALGORITHM: String = "EncryptionAlgorithm";
+        #[encoding("utf-16")]
+        const wszINFKEY_ENCRYPTIONLENGTH: String = "EncryptionLength";
+        #[encoding("utf-16")]
+        const wszINFKEY_EXCLUDE: String = "Exclude";
+        #[encoding("utf-16")]
+        const wszINFKEY_EXPORTABLE: String = "Exportable";
+        #[encoding("utf-16")]
+        const wszINFKEY_EXPORTABLEENCRYPTED: String = "ExportableEncrypted";
+        #[encoding("utf-16")]
+        const wszINFKEY_FLAGS: String = "Flags";
+        #[encoding("utf-16")]
+        const wszINFKEY_FORCEUTF8: String = "ForceUTF8";
+        #[encoding("utf-16")]
+        const wszINFKEY_FRIENDLYNAME: String = "FriendlyName";
+        #[encoding("utf-16")]
+        const wszINFKEY_HASHALGORITHM: String = "HashAlgorithm";
+        #[encoding("utf-16")]
+        const wszINFKEY_INCLUDE: String = "Include";
+        #[encoding("utf-16")]
+        const wszINFKEY_INHIBITPOLICYMAPPING: String = "InhibitPolicyMapping";
+        #[encoding("utf-16")]
+        const wszINFKEY_IPADDRESS: String = "IPAddress";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYALGORITHM: String = "KeyAlgorithm";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYALGORITHMPARMETERS: String = "KeyAlgorithmParameters";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYCONTAINER: String = "KeyContainer";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYLENGTH: String = "KeyLength";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYPROTECTION: String = "KeyProtection";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYUSAGEEXTENSION: String = "KeyUsage";
+        #[encoding("utf-16")]
+        const wszINFKEY_KEYUSAGEPROPERTY: String = "KeyUsageProperty";
+        #[encoding("utf-16")]
+        const wszINFKEY_LEGACYKEYSPEC: String = "KeySpec";
+        #[encoding("utf-16")]
+        const wszINFKEY_LOADDEFAULTTEMPLATES: String = "LoadDefaultTemplates";
+        #[encoding("utf-16")]
+        const wszINFKEY_MACHINEKEYSET: String = "MachineKeySet";
+        #[encoding("utf-16")]
+        const wszINFKEY_NOTAFTER: String = "NotAfter";
+        #[encoding("utf-16")]
+        const wszINFKEY_NOTBEFORE: String = "NotBefore";
+        #[encoding("utf-16")]
+        const wszINFKEY_NOTICE: String = "Notice";
+        #[encoding("utf-16")]
+        const wszINFKEY_OID: String = "OID";
+        #[encoding("utf-16")]
+        const wszINFKEY_OTHERNAME: String = "OtherName";
+        #[encoding("utf-16")]
+        const wszINFKEY_PATHLENGTH: String = "PathLength";
+        #[encoding("utf-16")]
+        const wszINFKEY_POLICIES: String = "Policies";
+        #[encoding("utf-16")]
+        const wszINFKEY_PRIVATEKEYARCHIVE: String = "PrivateKeyArchive";
+        #[encoding("utf-16")]
+        const wszINFKEY_PROVIDERNAME: String = "ProviderName";
+        #[encoding("utf-16")]
+        const wszINFKEY_PROVIDERTYPE: String = "ProviderType";
+        #[encoding("utf-16")]
+        const wszINFKEY_PUBLICKEY: String = "PublicKey";
+        #[encoding("utf-16")]
+        const wszINFKEY_PUBLICKEYPARAMETERS: String = "PublicKeyParameters";
+        #[encoding("utf-16")]
+        const wszINFKEY_READERNAME: String = "ReaderName";
+        #[encoding("utf-16")]
+        const wszINFKEY_REGISTEREDID: String = "RegisteredId";
+        #[encoding("utf-16")]
+        const wszINFKEY_RENEWALCERT: String = "RenewalCert";
+        #[encoding("utf-16")]
+        const wszINFKEY_RENEWALKEYLENGTH: String = "RenewalKeyLength";
+        #[encoding("utf-16")]
+        const wszINFKEY_RENEWALVALIDITYPERIODCOUNT: String = "RenewalValidityPeriodUnits";
+        #[encoding("utf-16")]
+        const wszINFKEY_RENEWALVALIDITYPERIODSTRING: String = "RenewalValidityPeriod";
+        #[encoding("ansi")]
+        const wszINFKEY_REQUESTERNAME: String = "RequesterName";
+        #[encoding("utf-16")]
+        const wszINFKEY_REQUESTTYPE: String = "RequestType";
+        #[encoding("utf-16")]
+        const wszINFKEY_REQUIREEXPLICITPOLICY: String = "RequireExplicitPolicy";
+        #[encoding("utf-16")]
+        const wszINFKEY_SECURITYDESCRIPTOR: String = "SecurityDescriptor";
+        #[encoding("utf-16")]
+        const wszINFKEY_SERIALNUMBER: String = "SerialNumber";
+        #[encoding("utf-16")]
+        const wszINFKEY_SHOWALLCSPS: String = "ShowAllCSPs";
+        #[encoding("utf-16")]
+        const wszINFKEY_SILENT: String = "Silent";
+        #[encoding("utf-16")]
+        const wszINFKEY_SMIME: String = "SMIME";
+        #[encoding("utf-16")]
+        const wszINFKEY_SUBJECT: String = "Subject";
+        #[encoding("utf-16")]
+        const wszINFKEY_SUBJECTNAMEFLAGS: String = "SubjectNameFlags";
+        #[encoding("utf-16")]
+        const wszINFKEY_SUBTREE: String = "SubTree";
+        #[encoding("utf-16")]
+        const wszINFKEY_SUPPRESSDEFAULTS: String = "SuppressDefaults";
+        #[encoding("utf-16")]
+        const wszINFKEY_UICONTEXTMESSAGE: String = "UIContextMessage";
+        #[encoding("utf-16")]
+        const wszINFKEY_UPN: String = "UPN";
+        #[encoding("utf-16")]
+        const wszINFKEY_URL: String = "URL";
+        #[encoding("utf-16")]
+        const wszINFKEY_USEEXISTINGKEY: String = "UseExistingKeySet";
+        #[encoding("utf-16")]
+        const wszINFKEY_USERPROTECTED: String = "UserProtected";
+        #[encoding("utf-16")]
+        const wszINFKEY_UTF8: String = "UTF8";
+        #[encoding("utf-16")]
+        const wszINFKEY_X500NAMEFLAGS: String = "X500NameFlags";
+        #[encoding("utf-16")]
+        const wszINFSECTION_AIA: String = "AuthorityInformationAccess";
+        #[encoding("utf-16")]
+        const wszINFSECTION_APPLICATIONPOLICYCONSTRAINTS: String = "ApplicationPolicyConstraintsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_APPLICATIONPOLICYMAPPINGS: String = "ApplicationPolicyMappingsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_APPLICATIONPOLICYSTATEMENT: String = "ApplicationPolicyStatementExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_BASICCONSTRAINTS: String = "BasicConstraintsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_CAPOLICY: String = "CAPolicy";
+        #[encoding("utf-16")]
+        const wszINFSECTION_CCDP: String = "CrossCertificateDistributionPointsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_CDP: String = "CRLDistributionPoint";
+        #[encoding("utf-16")]
+        const wszINFSECTION_CERTSERVER: String = "certsrv_server";
+        #[encoding("utf-16")]
+        const wszINFSECTION_EKU: String = "EnhancedKeyUsageExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_EXTENSIONS: String = "Extensions";
+        #[encoding("utf-16")]
+        const wszINFSECTION_NAMECONSTRAINTS: String = "NameConstraintsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_NEWREQUEST: String = "NewRequest";
+        #[encoding("utf-16")]
+        const wszINFSECTION_POLICYCONSTRAINTS: String = "PolicyConstraintsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_POLICYMAPPINGS: String = "PolicyMappingsExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_POLICYSTATEMENT: String = "PolicyStatementExtension";
+        #[encoding("utf-16")]
+        const wszINFSECTION_PROPERTIES: String = "Properties";
+        #[encoding("utf-16")]
+        const wszINFSECTION_REQUESTATTRIBUTES: String = "RequestAttributes";
+        #[encoding("utf-16")]
+        const wszINFVALUE_ENDORSEMENTKEY: String = "EndorsementKey";
+        #[encoding("utf-16")]
+        const wszINFVALUE_REQUESTTYPE_CERT: String = "Cert";
+        #[encoding("utf-16")]
+        const wszINFVALUE_REQUESTTYPE_CMC: String = "CMC";
+        #[encoding("utf-16")]
+        const wszINFVALUE_REQUESTTYPE_PKCS10: String = "PKCS10";
+        #[encoding("utf-16")]
+        const wszINFVALUE_REQUESTTYPE_PKCS7: String = "PKCS7";
+        #[encoding("utf-16")]
+        const wszINFVALUE_REQUESTTYPE_SCEP: String = "SCEP";
+        #[encoding("ansi")]
+        const wszLDAPSESSIONOPTIONVALUE: String = "LDAPSessionOptionValue";
+        #[encoding("ansi")]
+        const wszLOCALIZEDTIMEPERIODUNITS: String = "LocalizedTimePeriodUnits";
+        #[encoding("ansi")]
+        const wszLOGFILENAMEEXT: String = ".log";
+        #[encoding("ansi")]
+        const wszLOGPATH: String = "CertLog";
+        #[encoding("ansi")]
+        const wszMACHINEKEYSET: String = "MachineKeyset";
+        #[encoding("ansi")]
+        const wszMICROSOFTCERTMODULE_PREFIX: String = "CertificateAuthority_MicrosoftDefault";
+        #[encoding("ansi")]
+        const wszNAMESEPARATORDEFAULT: String = "\n";
+        #[encoding("ansi")]
+        const wszNETSCAPEREVOCATIONTYPE: String = "Netscape";
+        #[encoding("ansi")]
+        const wszPERIODDAYS: String = "Days";
+        #[encoding("ansi")]
+        const wszPERIODHOURS: String = "Hours";
+        #[encoding("ansi")]
+        const wszPERIODMINUTES: String = "Minutes";
+        #[encoding("ansi")]
+        const wszPERIODMONTHS: String = "Months";
+        #[encoding("ansi")]
+        const wszPERIODSECONDS: String = "Seconds";
+        #[encoding("ansi")]
+        const wszPERIODWEEKS: String = "Weeks";
+        #[encoding("ansi")]
+        const wszPERIODYEARS: String = "Years";
+        #[encoding("ansi")]
+        const wszPFXFILENAMEEXT: String = ".p12";
+        #[encoding("ansi")]
+        const wszPROPASNTAG: String = "{asn}";
+        #[encoding("ansi")]
+        const wszPROPATTESTATIONCHALLENGE: String = "AttestationChallenge";
+        #[encoding("ansi")]
+        const wszPROPATTRIBNAME: String = "AttributeName";
+        #[encoding("ansi")]
+        const wszPROPATTRIBREQUESTID: String = "AttributeRequestId";
+        #[encoding("ansi")]
+        const wszPROPATTRIBVALUE: String = "AttributeValue";
+        #[encoding("ansi")]
+        const wszPROPCALLERNAME: String = "CallerName";
+        #[encoding("ansi")]
+        const wszPROPCATYPE: String = "CAType";
+        #[encoding("ansi")]
+        const wszPROPCERTCLIENTMACHINE: String = "ccm";
+        #[encoding("ansi")]
+        const wszPROPCERTCOUNT: String = "CertCount";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEENROLLMENTFLAGS: String = "EnrollmentFlags";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEGENERALFLAGS: String = "GeneralFlags";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEHASH: String = "CertificateHash";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATENOTAFTERDATE: String = "NotAfter";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATENOTBEFOREDATE: String = "NotBefore";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEPRIVATEKEYFLAGS: String = "PrivatekeyFlags";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEPUBLICKEYALGORITHM: String = "PublicKeyAlgorithm";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEPUBLICKEYLENGTH: String = "PublicKeyLength";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATERAWPUBLICKEY: String = "RawPublicKey";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATERAWPUBLICKEYALGORITHMPARAMETERS: String = "RawPublicKeyAlgorithmParameters";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATERAWSMIMECAPABILITIES: String = "RawSMIMECapabilities";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEREQUESTID: String = "RequestID";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATESERIALNUMBER: String = "SerialNumber";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATESUBJECTKEYIDENTIFIER: String = "SubjectKeyIdentifier";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATETEMPLATE: String = "CertificateTemplate";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATETYPE: String = "CertificateType";
+        #[encoding("ansi")]
+        const wszPROPCERTIFICATEUPN: String = "UPN";
+        #[encoding("ansi")]
+        const wszPROPCERTSTATE: String = "CertState";
+        #[encoding("ansi")]
+        const wszPROPCERTSUFFIX: String = "CertSuffix";
+        #[encoding("ansi")]
+        const wszPROPCERTTEMPLATE: String = "CertificateTemplate";
+        #[encoding("ansi")]
+        const wszPROPCERTTYPE: String = "CertType";
+        #[encoding("ansi")]
+        const wszPROPCERTUSAGE: String = "CertificateUsage";
+        #[encoding("ansi")]
+        const wszPROPCHALLENGE: String = "Challenge";
+        #[encoding("ansi")]
+        const wszPROPCLIENTBROWSERMACHINE: String = "cbm";
+        #[encoding("utf-16")]
+        const wszPROPCLIENTDCDNS: String = "cdc";
+        #[encoding("ansi")]
+        const wszPROPCOMMONNAME: String = "CommonName";
+        #[encoding("ansi")]
+        const wszPROPCONFIGDN: String = "ConfigDN";
+        #[encoding("ansi")]
+        const wszPROPCOUNTRY: String = "Country";
+        #[encoding("ansi")]
+        const wszPROPCRITICALTAG: String = "{critical}";
+        #[encoding("ansi")]
+        const wszPROPCRLCOUNT: String = "CRLCount";
+        #[encoding("ansi")]
+        const wszPROPCRLEFFECTIVE: String = "CRLEffective";
+        #[encoding("ansi")]
+        const wszPROPCRLINDEX: String = "CRLIndex";
+        #[encoding("ansi")]
+        const wszPROPCRLLASTPUBLISHED: String = "CRLLastPublished";
+        #[encoding("ansi")]
+        const wszPROPCRLMINBASE: String = "CRLMinBase";
+        #[encoding("ansi")]
+        const wszPROPCRLNAMEID: String = "CRLNameId";
+        #[encoding("ansi")]
+        const wszPROPCRLNEXTPUBLISH: String = "CRLNextPublish";
+        #[encoding("ansi")]
+        const wszPROPCRLNEXTUPDATE: String = "CRLNextUpdate";
+        #[encoding("ansi")]
+        const wszPROPCRLNUMBER: String = "CRLNumber";
+        #[encoding("ansi")]
+        const wszPROPCRLPARTITIONINDEX: String = "CRLPartitionIndex";
+        #[encoding("ansi")]
+        const wszPROPCRLPROPAGATIONCOMPLETE: String = "CRLPropagationComplete";
+        #[encoding("ansi")]
+        const wszPROPCRLPUBLISHATTEMPTS: String = "CRLPublishAttempts";
+        #[encoding("ansi")]
+        const wszPROPCRLPUBLISHERROR: String = "CRLPublishError";
+        #[encoding("ansi")]
+        const wszPROPCRLPUBLISHFLAGS: String = "CRLPublishFlags";
+        #[encoding("ansi")]
+        const wszPROPCRLPUBLISHSTATUSCODE: String = "CRLPublishStatusCode";
+        #[encoding("ansi")]
+        const wszPROPCRLRAWCRL: String = "CRLRawCRL";
+        #[encoding("ansi")]
+        const wszPROPCRLROWID: String = "CRLRowId";
+        #[encoding("ansi")]
+        const wszPROPCRLSTATE: String = "CRLState";
+        #[encoding("ansi")]
+        const wszPROPCRLSUFFIX: String = "CRLSuffix";
+        #[encoding("ansi")]
+        const wszPROPCRLTHISPUBLISH: String = "CRLThisPublish";
+        #[encoding("ansi")]
+        const wszPROPCRLTHISUPDATE: String = "CRLThisUpdate";
+        #[encoding("ansi")]
+        const wszPROPCROSSFOREST: String = "CrossForest";
+        #[encoding("ansi")]
+        const wszPROPDCNAME: String = "DCName";
+        #[encoding("ansi")]
+        const wszPROPDECIMALTAG: String = "{decimal}";
+        #[encoding("ansi")]
+        const wszPROPDELTACRLSDISABLED: String = "fDeltaCRLsDisabled";
+        #[encoding("ansi")]
+        const wszPROPDEVICESERIALNUMBER: String = "DeviceSerialNumber";
+        #[encoding("ansi")]
+        const wszPROPDISPOSITION: String = "Disposition";
+        #[encoding("ansi")]
+        const wszPROPDISPOSITIONDENY: String = "Deny";
+        #[encoding("ansi")]
+        const wszPROPDISPOSITIONPENDING: String = "Pending";
+        #[encoding("ansi")]
+        const wszPROPDISTINGUISHEDNAME: String = "DistinguishedName";
+        #[encoding("ansi")]
+        const wszPROPDN: String = "dn";
+        #[encoding("ansi")]
+        const wszPROPDNS: String = "dns";
+        #[encoding("ansi")]
+        const wszPROPDOMAINCOMPONENT: String = "DomainComponent";
+        #[encoding("ansi")]
+        const wszPROPDOMAINDN: String = "DomainDN";
+        #[encoding("ansi")]
+        const wszPROPEMAIL: String = "EMail";
+        #[encoding("ansi")]
+        const wszPROPENDORSEMENTCERTIFICATEHASH: String = "EndorsementCertificateHash";
+        #[encoding("ansi")]
+        const wszPROPENDORSEMENTKEYHASH: String = "EndorsementKeyHash";
+        #[encoding("ansi")]
+        const wszPROPEVENTLOGERROR: String = "EventLogError";
+        #[encoding("ansi")]
+        const wszPROPEVENTLOGEXHAUSTIVE: String = "EventLogExhaustive";
+        #[encoding("ansi")]
+        const wszPROPEVENTLOGTERSE: String = "EventLogTerse";
+        #[encoding("ansi")]
+        const wszPROPEVENTLOGVERBOSE: String = "EventLogVerbose";
+        #[encoding("ansi")]
+        const wszPROPEVENTLOGWARNING: String = "EventLogWarning";
+        #[encoding("ansi")]
+        const wszPROPEXITCERTFILE: String = "CertFile";
+        #[encoding("ansi")]
+        const wszPROPEXPECTEDCHALLENGE: String = "ExpectedChallenge";
+        #[encoding("ansi")]
+        const wszPROPEXPIRATIONDATE: String = "ExpirationDate";
+        #[encoding("ansi")]
+        const wszPROPEXTFLAGS: String = "ExtensionFlags";
+        #[encoding("ansi")]
+        const wszPROPEXTNAME: String = "ExtensionName";
+        #[encoding("ansi")]
+        const wszPROPEXTRAWVALUE: String = "ExtensionRawValue";
+        #[encoding("ansi")]
+        const wszPROPEXTREQUESTID: String = "ExtensionRequestId";
+        #[encoding("ansi")]
+        const wszPROPFILETAG: String = "{file}";
+        #[encoding("ansi")]
+        const wszPROPGIVENNAME: String = "GivenName";
+        #[encoding("ansi")]
+        const wszPROPGUID: String = "guid";
+        #[encoding("ansi")]
+        const wszPROPHEXTAG: String = "{hex}";
+        #[encoding("ansi")]
+        const wszPROPINITIALS: String = "Initials";
+        #[encoding("ansi")]
+        const wszPROPIPADDRESS: String = "ipaddress";
+        #[encoding("ansi")]
+        const wszPROPKEYARCHIVED: String = "KeyArchived";
+        #[encoding("ansi")]
+        const wszPROPLINTCERTIFICATE: String = "LintCertificate";
+        #[encoding("ansi")]
+        const wszPROPLINTERCERTIFICATE: String = "LinterCertificate";
+        #[encoding("ansi")]
+        const wszPROPLOCALITY: String = "Locality";
+        #[encoding("ansi")]
+        const wszPROPLOGLEVEL: String = "LogLevel";
+        #[encoding("ansi")]
+        const wszPROPMACHINEDNSNAME: String = "MachineDNSName";
+        #[encoding("ansi")]
+        const wszPROPMODULEREGLOC: String = "ModuleRegistryLocation";
+        #[encoding("ansi")]
+        const wszPROPNAMETYPE: String = "NameType";
+        #[encoding("ansi")]
+        const wszPROPOCTETTAG: String = "{octet}";
+        #[encoding("ansi")]
+        const wszPROPOFFICER: String = "Officer";
+        #[encoding("ansi")]
+        const wszPROPOID: String = "oid";
+        #[encoding("ansi")]
+        const wszPROPORGANIZATION: String = "Organization";
+        #[encoding("ansi")]
+        const wszPROPORGUNIT: String = "OrgUnit";
+        #[encoding("ansi")]
+        const wszPROPPUBLISHEXPIREDCERTINCRL: String = "PublishExpiredCertInCRL";
+        #[encoding("ansi")]
+        const wszPROPRAWCACERTIFICATE: String = "RawCACertificate";
+        #[encoding("ansi")]
+        const wszPROPRAWCERTIFICATE: String = "RawCertificate";
+        #[encoding("ansi")]
+        const wszPROPRAWCRL: String = "RawCRL";
+        #[encoding("ansi")]
+        const wszPROPRAWDELTACRL: String = "RawDeltaCRL";
+        #[encoding("ansi")]
+        const wszPROPRAWNAME: String = "RawName";
+        #[encoding("ansi")]
+        const wszPROPRAWPRECERTIFICATE: String = "RawPrecertificate";
+        #[encoding("ansi")]
+        const wszPROPREQUESTARCHIVEDKEY: String = "ArchivedKey";
+        #[encoding("ansi")]
+        const wszPROPREQUESTATTRIBUTES: String = "RequestAttributes";
+        #[encoding("ansi")]
+        const wszPROPREQUESTCSPPROVIDER: String = "RequestCSPProvider";
+        #[encoding("ansi")]
+        const wszPROPREQUESTDISPOSITION: String = "Disposition";
+        #[encoding("ansi")]
+        const wszPROPREQUESTDISPOSITIONMESSAGE: String = "DispositionMessage";
+        #[encoding("ansi")]
+        const wszPROPREQUESTDOT: String = "Request.";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERCAACCESS: String = "RequesterCAAccess";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERDN: String = "RequesterDN";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERNAME: String = "RequesterName";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERNAMEFROMOLDCERTIFICATE: String = "RequesterNameFromOldCertificate";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERSAMNAME: String = "RequesterSAMName";
+        #[encoding("ansi")]
+        const wszPROPREQUESTERUPN: String = "RequesterUPN";
+        #[encoding("ansi")]
+        const wszPROPREQUESTFLAGS: String = "RequestFlags";
+        #[encoding("ansi")]
+        const wszPROPREQUESTKEYRECOVERYHASHES: String = "KeyRecoveryHashes";
+        #[encoding("utf-16")]
+        const wszPROPREQUESTMACHINEDNS: String = "rmd";
+        #[encoding("ansi")]
+        const wszPROPREQUESTOSVERSION: String = "RequestOSVersion";
+        #[encoding("ansi")]
+        const wszPROPREQUESTRAWARCHIVEDKEY: String = "RawArchivedKey";
+        #[encoding("ansi")]
+        const wszPROPREQUESTRAWOLDCERTIFICATE: String = "RawOldCertificate";
+        #[encoding("ansi")]
+        const wszPROPREQUESTRAWREQUEST: String = "RawRequest";
+        #[encoding("ansi")]
+        const wszPROPREQUESTREQUESTID: String = "RequestID";
+        #[encoding("ansi")]
+        const wszPROPREQUESTRESOLVEDWHEN: String = "ResolvedWhen";
+        #[encoding("ansi")]
+        const wszPROPREQUESTREVOKEDEFFECTIVEWHEN: String = "RevokedEffectiveWhen";
+        #[encoding("ansi")]
+        const wszPROPREQUESTREVOKEDREASON: String = "RevokedReason";
+        #[encoding("ansi")]
+        const wszPROPREQUESTREVOKEDWHEN: String = "RevokedWhen";
+        #[encoding("ansi")]
+        const wszPROPREQUESTSTATUSCODE: String = "StatusCode";
+        #[encoding("ansi")]
+        const wszPROPREQUESTSUBMITTEDWHEN: String = "SubmittedWhen";
+        #[encoding("ansi")]
+        const wszPROPREQUESTTYPE: String = "RequestType";
+        #[encoding("ansi")]
+        const wszPROPSANITIZEDCANAME: String = "SanitizedCAName";
+        #[encoding("ansi")]
+        const wszPROPSANITIZEDSHORTNAME: String = "SanitizedShortName";
+        #[encoding("ansi")]
+        const wszPROPSEAUDITFILTER: String = "SEAuditFilter";
+        #[encoding("ansi")]
+        const wszPROPSEAUDITID: String = "SEAuditId";
+        #[encoding("ansi")]
+        const wszPROPSERVERUPGRADED: String = "fServerUpgraded";
+        #[encoding("ansi")]
+        const wszPROPSESSIONCOUNT: String = "SessionCount";
+        #[encoding("ansi")]
+        const wszPROPSIGNERAPPLICATIONPOLICIES: String = "SignerApplicationPolicies";
+        #[encoding("ansi")]
+        const wszPROPSIGNERPOLICIES: String = "SignerPolicies";
+        #[encoding("ansi")]
+        const wszPROPSTATE: String = "State";
+        #[encoding("ansi")]
+        const wszPROPSTREETADDRESS: String = "StreetAddress";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTALTNAME2: String = "san";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTCOMMONNAME: String = "Subject.CommonName";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTCOUNTRY: String = "Subject.Country";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTDEVICESERIALNUMBER: String = "Subject.DeviceSerialNumber";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTDISTINGUISHEDNAME: String = "Subject.DistinguishedName";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTDOMAINCOMPONENT: String = "Subject.DomainComponent";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTDOT: String = "Subject.";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTEMAIL: String = "Subject.EMail";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTGIVENNAME: String = "Subject.GivenName";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTINITIALS: String = "Subject.Initials";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTLOCALITY: String = "Subject.Locality";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTORGANIZATION: String = "Subject.Organization";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTORGUNIT: String = "Subject.OrgUnit";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTRAWNAME: String = "Subject.RawName";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTSTATE: String = "Subject.State";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTSTREETADDRESS: String = "Subject.StreetAddress";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTSURNAME: String = "Subject.SurName";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTTITLE: String = "Subject.Title";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTUNSTRUCTUREDADDRESS: String = "Subject.UnstructuredAddress";
+        #[encoding("ansi")]
+        const wszPROPSUBJECTUNSTRUCTUREDNAME: String = "Subject.UnstructuredName";
+        #[encoding("ansi")]
+        const wszPROPSURNAME: String = "SurName";
+        #[encoding("ansi")]
+        const wszPROPTEMPLATECHANGESEQUENCENUMBER: String = "TemplateChangeSequenceNumber";
+        #[encoding("ansi")]
+        const wszPROPTEXTTAG: String = "{text}";
+        #[encoding("ansi")]
+        const wszPROPTITLE: String = "Title";
+        #[encoding("ansi")]
+        const wszPROPUNSTRUCTUREDADDRESS: String = "UnstructuredAddress";
+        #[encoding("ansi")]
+        const wszPROPUNSTRUCTUREDNAME: String = "UnstructuredName";
+        #[encoding("ansi")]
+        const wszPROPUPN: String = "upn";
+        #[encoding("ansi")]
+        const wszPROPURL: String = "url";
+        #[encoding("ansi")]
+        const wszPROPUSEDS: String = "fUseDS";
+        #[encoding("ansi")]
+        const wszPROPUSERDN: String = "UserDN";
+        #[encoding("ansi")]
+        const wszPROPUTF8TAG: String = "{utf8}";
+        #[encoding("ansi")]
+        const wszPROPVALIDITYPERIODCOUNT: String = "ValidityPeriodUnits";
+        #[encoding("ansi")]
+        const wszPROPVALIDITYPERIODSTRING: String = "ValidityPeriod";
+        #[encoding("ansi")]
+        const wszPROPVOLATILEMODE: String = "VolatileMode";
+        #[encoding("ansi")]
+        const wszREGACTIVE: String = "Active";
+        #[encoding("ansi")]
+        const wszREGAELOGLEVEL_OLD: String = "AEEventLogLevel";
+        #[encoding("ansi")]
+        const wszREGAIKCLOUDCAURL: String = "AIKCloudCAURL";
+        #[encoding("ansi")]
+        const wszREGAIKKEYALGORITHM: String = "AIKKeyAlgorithm";
+        #[encoding("ansi")]
+        const wszREGAIKKEYLENGTH: String = "AIKKeyLength";
+        #[encoding("utf-16")]
+        const wszREGALLPROVIDERS: String = "All";
+        #[encoding("ansi")]
+        const wszREGALTERNATEPUBLISHDOMAINS: String = "AlternatePublishDomains";
+        #[encoding("ansi")]
+        const wszREGALTERNATESIGNATUREALGORITHM: String = "AlternateSignatureAlgorithm";
+        #[encoding("ansi")]
+        const wszREGAUDITFILTER: String = "AuditFilter";
+        #[encoding("ansi")]
+        const wszREGB2ICERTMANAGEMODULE: String = "ICertManageModule";
+        #[encoding("ansi")]
+        const wszREGBACKUPLOGDIRECTORY: String = "BackupLogDirectory";
+        #[encoding("ansi")]
+        const wszREGCACERTFILENAME: String = "CACertFileName";
+        #[encoding("ansi")]
+        const wszREGCACERTHASH: String = "CACertHash";
+        #[encoding("ansi")]
+        const wszREGCACERTPUBLICATIONURLS: String = "CACertPublicationURLs";
+        #[encoding("ansi")]
+        const wszREGCADESCRIPTION: String = "CADescription";
+        #[encoding("ansi")]
+        const wszREGCAPATHLENGTH: String = "CAPathLength";
+        #[encoding("ansi")]
+        const wszREGCASECURITY: String = "Security";
+        #[encoding("ansi")]
+        const wszREGCASERIALNUMBER: String = "CACertSerialNumber";
+        #[encoding("ansi")]
+        const wszREGCASERVERNAME: String = "CAServerName";
+        #[encoding("ansi")]
+        const wszREGCATYPE: String = "CAType";
+        #[encoding("ansi")]
+        const wszREGCAUSEDS: String = "UseDS";
+        #[encoding("ansi")]
+        const wszREGCAXCHGCERTHASH: String = "CAXchgCertHash";
+        #[encoding("ansi")]
+        const wszREGCAXCHGOVERLAPPERIODCOUNT: String = "CAXchgOverlapPeriodUnits";
+        #[encoding("ansi")]
+        const wszREGCAXCHGOVERLAPPERIODSTRING: String = "CAXchgOverlapPeriod";
+        #[encoding("ansi")]
+        const wszREGCAXCHGVALIDITYPERIODCOUNT: String = "CAXchgValidityPeriodUnits";
+        #[encoding("ansi")]
+        const wszREGCAXCHGVALIDITYPERIODSTRING: String = "CAXchgValidityPeriod";
+        #[encoding("ansi")]
+        const wszREGCERTENROLLCOMPATIBLE: String = "CertEnrollCompatible";
+        #[encoding("ansi")]
+        const wszREGCERTIFICATETRANSPARENCYINFOOID: String = "CTInformationExtensionOid";
+        #[encoding("ansi")]
+        const wszREGCERTPUBLISHFLAGS: String = "PublishCertFlags";
+        #[encoding("ansi")]
+        const wszREGCERTSRVDEBUG: String = "Debug";
+        #[encoding("ansi")]
+        const wszREGCHECKPOINTFILE: String = "CheckPointFile";
+        #[encoding("ansi")]
+        const wszREGCLOCKSKEWMINUTES: String = "ClockSkewMinutes";
+        #[encoding("ansi")]
+        const wszREGCOMMONNAME: String = "CommonName";
+        #[encoding("ansi")]
+        const wszREGCRLATTEMPTREPUBLISH: String = "CRLAttemptRepublish";
+        #[encoding("ansi")]
+        const wszREGCRLCURRENTPARTITION: String = "CRLCurrentPartition";
+        #[encoding("ansi")]
+        const wszREGCRLDELTANEXTPUBLISH: String = "CRLDeltaNextPublish";
+        #[encoding("ansi")]
+        const wszREGCRLDELTAOVERLAPPERIODCOUNT: String = "CRLDeltaOverlapUnits";
+        #[encoding("ansi")]
+        const wszREGCRLDELTAOVERLAPPERIODSTRING: String = "CRLDeltaOverlapPeriod";
+        #[encoding("ansi")]
+        const wszREGCRLDELTAPERIODCOUNT: String = "CRLDeltaPeriodUnits";
+        #[encoding("ansi")]
+        const wszREGCRLDELTAPERIODSTRING: String = "CRLDeltaPeriod";
+        #[encoding("ansi")]
+        const wszREGCRLEDITFLAGS: String = "CRLEditFlags";
+        #[encoding("ansi")]
+        const wszREGCRLFLAGS: String = "CRLFlags";
+        #[encoding("ansi")]
+        const wszREGCRLMAXPARTITIONS: String = "CRLMaxPartitions";
+        #[encoding("ansi")]
+        const wszREGCRLNEXTPUBLISH: String = "CRLNextPublish";
+        #[encoding("ansi")]
+        const wszREGCRLOVERLAPPERIODCOUNT: String = "CRLOverlapUnits";
+        #[encoding("ansi")]
+        const wszREGCRLOVERLAPPERIODSTRING: String = "CRLOverlapPeriod";
+        #[encoding("ansi")]
+        const wszREGCRLPATH_OLD: String = "CRLPath";
+        #[encoding("ansi")]
+        const wszREGCRLPERIODCOUNT: String = "CRLPeriodUnits";
+        #[encoding("ansi")]
+        const wszREGCRLPERIODSTRING: String = "CRLPeriod";
+        #[encoding("ansi")]
+        const wszREGCRLPUBLICATIONURLS: String = "CRLPublicationURLs";
+        #[encoding("ansi")]
+        const wszREGCRLSUSPENDEDPARTITIONS: String = "CRLSuspendedPartitions";
+        #[encoding("ansi")]
+        const wszREGDATABASERECOVERED: String = "DatabaseRecovered";
+        #[encoding("ansi")]
+        const wszREGDBDIRECTORY: String = "DBDirectory";
+        #[encoding("ansi")]
+        const wszREGDBFLAGS: String = "DBFlags";
+        #[encoding("ansi")]
+        const wszREGDBLASTFULLBACKUP: String = "DBLastFullBackup";
+        #[encoding("ansi")]
+        const wszREGDBLASTINCREMENTALBACKUP: String = "DBLastIncrementalBackup";
+        #[encoding("ansi")]
+        const wszREGDBLASTRECOVERY: String = "DBLastRecovery";
+        #[encoding("ansi")]
+        const wszREGDBLOGDIRECTORY: String = "DBLogDirectory";
+        #[encoding("ansi")]
+        const wszREGDBMAXREADSESSIONCOUNT: String = "DBMaxReadSessionCount";
+        #[encoding("ansi")]
+        const wszREGDBSESSIONCOUNT: String = "DBSessionCount";
+        #[encoding("ansi")]
+        const wszREGDBSYSDIRECTORY: String = "DBSystemDirectory";
+        #[encoding("ansi")]
+        const wszREGDBTEMPDIRECTORY: String = "DBTempDirectory";
+        #[encoding("ansi")]
+        const wszREGDEFAULTSMIME: String = "DefaultSMIME";
+        #[encoding("ansi")]
+        const wszREGDIRECTORY: String = "ConfigurationDirectory";
+        #[encoding("ansi")]
+        const wszREGDISABLEEXTENSIONLIST: String = "DisableExtensionList";
+        #[encoding("ansi")]
+        const wszREGDSCONFIGDN: String = "DSConfigDN";
+        #[encoding("ansi")]
+        const wszREGDSDOMAINDN: String = "DSDomainDN";
+        #[encoding("ansi")]
+        const wszREGEDITFLAGS: String = "EditFlags";
+        #[encoding("ansi")]
+        const wszREGEKPUBLISTDIRECTORIES: String = "EndorsementKeyListDirectories";
+        #[encoding("ansi")]
+        const wszREGEKUOIDSFORPUBLISHEXPIREDCERTINCRL: String = "EKUOIDsForPublishExpiredCertInCRL";
+        #[encoding("ansi")]
+        const wszREGEKUOIDSFORVOLATILEREQUESTS: String = "EKUOIDsforVolatileRequests";
+        #[encoding("ansi")]
+        const wszREGENABLED: String = "Enabled";
+        #[encoding("ansi")]
+        const wszREGENABLEDEKUFORDEFINEDCACERT: String = "EnabledEKUForDefinedCACert";
+        #[encoding("ansi")]
+        const wszREGENABLEENROLLEEREQUESTEXTENSIONLIST: String = "EnableEnrolleeRequestExtensionList";
+        #[encoding("ansi")]
+        const wszREGENABLEREQUESTEXTENSIONLIST: String = "EnableRequestExtensionList";
+        #[encoding("ansi")]
+        const wszREGENFORCEX500NAMELENGTHS: String = "EnforceX500NameLengths";
+        #[encoding("ansi")]
+        const wszREGENROLLFLAGS: String = "EnrollFlags";
+        #[encoding("utf-16")]
+        const wszREGEXITBODYARG: String = "BodyArg";
+        #[encoding("utf-16")]
+        const wszREGEXITBODYFORMAT: String = "BodyFormat";
+        #[encoding("utf-16")]
+        const wszREGEXITCRLISSUEDKEY: String = "CRLIssued";
+        #[encoding("utf-16")]
+        const wszREGEXITDENIEDKEY: String = "Denied";
+        #[encoding("utf-16")]
+        const wszREGEXITIMPORTEDKEY: String = "Imported";
+        #[encoding("utf-16")]
+        const wszREGEXITISSUEDKEY: String = "Issued";
+        #[encoding("utf-16")]
+        const wszREGEXITPENDINGKEY: String = "Pending";
+        #[encoding("utf-16")]
+        const wszREGEXITPROPNOTFOUND: String = "???";
+        #[encoding("utf-16")]
+        const wszREGEXITREVOKEDKEY: String = "Revoked";
+        #[encoding("utf-16")]
+        const wszREGEXITSHUTDOWNKEY: String = "Shutdown";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPAUTHENTICATE: String = "SMTPAuthenticate";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPCC: String = "Cc";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPEVENTFILTER: String = "EventFilter";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPFROM: String = "From";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPKEY: String = "SMTP";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPSERVER: String = "SMTPServer";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPTEMPLATES: String = "Templates";
+        #[encoding("utf-16")]
+        const wszREGEXITSMTPTO: String = "To";
+        #[encoding("utf-16")]
+        const wszREGEXITSTARTUPKEY: String = "Startup";
+        #[encoding("utf-16")]
+        const wszREGEXITTITLEARG: String = "TitleArg";
+        #[encoding("utf-16")]
+        const wszREGEXITTITLEFORMAT: String = "TitleFormat";
+        #[encoding("ansi")]
+        const wszREGFILEISSUERCERTURL_OLD: String = "FileIssuerCertURL";
+        #[encoding("ansi")]
+        const wszREGFILEREVOCATIONCRLURL_OLD: String = "FileRevocationCRLURL";
+        #[encoding("ansi")]
+        const wszREGFORCETELETEX: String = "ForceTeletex";
+        #[encoding("ansi")]
+        const wszREGFTPISSUERCERTURL_OLD: String = "FTPIssuerCertURL";
+        #[encoding("ansi")]
+        const wszREGFTPREVOCATIONCRLURL_OLD: String = "FTPRevocationCRLURL";
+        #[encoding("ansi")]
+        const wszREGHIGHLOGNUMBER: String = "HighLogNumber";
+        #[encoding("ansi")]
+        const wszREGHIGHSERIAL: String = "HighSerial";
+        #[encoding("ansi")]
+        const wszREGINTERFACEFLAGS: String = "InterfaceFlags";
+        #[encoding("ansi")]
+        const wszREGISSUERCERTURLFLAGS: String = "IssuerCertURLFlags";
+        #[encoding("ansi")]
+        const wszREGISSUERCERTURL_OLD: String = "IssuerCertURL";
+        #[encoding("ansi")]
+        const wszREGKEYBASE: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc";
+        #[encoding("ansi")]
+        const wszREGKEYCERTSVCPATH: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc";
+        #[encoding("ansi")]
+        const wszREGKEYCONFIG: String = "Configuration";
+        #[encoding("ansi")]
+        const wszREGKEYCONFIGCANAME: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration\\";
+        #[encoding("ansi")]
+        const wszREGKEYCONFIGPATH: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration";
+        #[encoding("ansi")]
+        const wszREGKEYCONFIGPATH_BS: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration\\";
+        #[encoding("ansi")]
+        const wszREGKEYCONFIGRESTORE: String = "SYSTEM\\CurrentControlSet\\Services\\CertSvc\\Configuration\\RestoreInProgress";
+        #[encoding("ansi")]
+        const wszREGKEYCSP: String = "CSP";
+        #[encoding("ansi")]
+        const wszREGKEYDBPARAMETERS: String = "DBParameters";
+        #[encoding("utf-16")]
+        const wszREGKEYDISALLOWEDSCEPALGS: String = "Software\\Microsoft\\Cryptography\\AutoEnrollment\\DisallowedSCEPAlgorithms";
+        #[encoding("ansi")]
+        const wszREGKEYENCRYPTIONCSP: String = "EncryptionCSP";
+        #[encoding("utf-16")]
+        const wszREGKEYENROLLMENT: String = "Software\\Microsoft\\Cryptography\\AutoEnrollment";
+        #[encoding("ansi")]
+        const wszREGKEYEXITMODULES: String = "ExitModules";
+        #[encoding("utf-16")]
+        const wszREGKEYGROUPPOLICYENROLLMENT: String = "Software\\Policies\\Microsoft\\Cryptography\\AutoEnrollment";
+        #[encoding("ansi")]
+        const wszREGKEYNOSYSTEMCERTSVCPATH: String = "CurrentControlSet\\Services\\CertSvc";
+        #[encoding("ansi")]
+        const wszREGKEYPOLICYMODULES: String = "PolicyModules";
+        #[encoding("ansi")]
+        const wszREGKEYREPAIR: String = "KeyRepair";
+        #[encoding("ansi")]
+        const wszREGKEYRESTOREINPROGRESS: String = "RestoreInProgress";
+        #[encoding("ansi")]
+        const wszREGKEYSIZE: String = "KeySize";
+        #[encoding("utf-16")]
+        const wszREGKEYTEMPLATEPOLICY: String = "Software\\Microsoft\\Cryptography\\AutoEnrollment\\TemplatePolicy";
+        #[encoding("ansi")]
+        const wszREGKRACERTCOUNT: String = "KRACertCount";
+        #[encoding("ansi")]
+        const wszREGKRACERTHASH: String = "KRACertHash";
+        #[encoding("ansi")]
+        const wszREGKRAFLAGS: String = "KRAFlags";
+        #[encoding("ansi")]
+        const wszREGLDAPFLAGS: String = "LDAPFlags";
+        #[encoding("ansi")]
+        const wszREGLDAPISSUERCERTURL_OLD: String = "LDAPIssuerCertURL";
+        #[encoding("ansi")]
+        const wszREGLDAPREVOCATIONCRLURL_OLD: String = "LDAPRevocationCRLURL";
+        #[encoding("ansi")]
+        const wszREGLDAPREVOCATIONDNTEMPLATE_OLD: String = "LDAPRevocationDNTemplate";
+        #[encoding("ansi")]
+        const wszREGLDAPREVOCATIONDN_OLD: String = "LDAPRevocationDN";
+        #[encoding("ansi")]
+        const wszREGLDAPSESSIONOPTIONS: String = "LDAPSessionOptions";
+        #[encoding("ansi")]
+        const wszREGLOGLEVEL: String = "LogLevel";
+        #[encoding("ansi")]
+        const wszREGLOGPATH: String = "LogPath";
+        #[encoding("ansi")]
+        const wszREGLOWLOGNUMBER: String = "LowLogNumber";
+        #[encoding("ansi")]
+        const wszREGMAXINCOMINGALLOCSIZE: String = "MaxIncomingAllocSize";
+        #[encoding("ansi")]
+        const wszREGMAXINCOMINGMESSAGESIZE: String = "MaxIncomingMessageSize";
+        #[encoding("ansi")]
+        const wszREGMAXPENDINGREQUESTDAYS: String = "MaxPendingRequestDays";
+        #[encoding("ansi")]
+        const wszREGMAXSCTLISTSIZE: String = "MaxSCTListSize";
+        #[encoding("ansi")]
+        const wszREGNAMESEPARATOR: String = "SubjectNameSeparator";
+        #[encoding("ansi")]
+        const wszREGNETSCAPECERTTYPE: String = "NetscapeCertType";
+        #[encoding("ansi")]
+        const wszREGOFFICERRIGHTS: String = "OfficerRights";
+        #[encoding("ansi")]
+        const wszREGPARENTCAMACHINE: String = "ParentCAMachine";
+        #[encoding("ansi")]
+        const wszREGPARENTCANAME: String = "ParentCAName";
+        #[encoding("ansi")]
+        const wszREGPOLICYFLAGS: String = "PolicyFlags";
+        #[encoding("ansi")]
+        const wszREGPRESERVESCEPDUMMYCERTS: String = "PreserveSCEPDummyCerts";
+        #[encoding("ansi")]
+        const wszREGPROCESSINGFLAGS: String = "ProcessingFlags";
+        #[encoding("ansi")]
+        const wszREGPROVIDER: String = "Provider";
+        #[encoding("ansi")]
+        const wszREGPROVIDERTYPE: String = "ProviderType";
+        #[encoding("ansi")]
+        const wszREGREQUESTDISPOSITION: String = "RequestDisposition";
+        #[encoding("ansi")]
+        const wszREGREQUESTFILENAME: String = "RequestFileName";
+        #[encoding("ansi")]
+        const wszREGREQUESTID: String = "RequestId";
+        #[encoding("ansi")]
+        const wszREGREQUESTKEYCONTAINER: String = "RequestKeyContainer";
+        #[encoding("ansi")]
+        const wszREGREQUESTKEYINDEX: String = "RequestKeyIndex";
+        #[encoding("ansi")]
+        const wszREGRESTOREMAP: String = "RestoreMap";
+        #[encoding("ansi")]
+        const wszREGRESTOREMAPCOUNT: String = "RestoreMapCount";
+        #[encoding("ansi")]
+        const wszREGRESTORESTATUS: String = "RestoreStatus";
+        #[encoding("ansi")]
+        const wszREGREVOCATIONCRLURL_OLD: String = "RevocationCRLURL";
+        #[encoding("ansi")]
+        const wszREGREVOCATIONTYPE: String = "RevocationType";
+        #[encoding("ansi")]
+        const wszREGREVOCATIONURL: String = "RevocationURL";
+        #[encoding("ansi")]
+        const wszREGROLESEPARATIONENABLED: String = "RoleSeparationEnabled";
+        #[encoding("ansi")]
+        const wszREGSETUPSTATUS: String = "SetupStatus";
+        #[encoding("ansi")]
+        const wszREGSP4DEFAULTCONFIGURATION: String = "DefaultConfiguration";
+        #[encoding("ansi")]
+        const wszREGSP4KEYSETNAME: String = "KeySetName";
+        #[encoding("ansi")]
+        const wszREGSP4NAMES: String = "Names";
+        #[encoding("ansi")]
+        const wszREGSP4QUERIES: String = "Queries";
+        #[encoding("ansi")]
+        const wszREGSP4SUBJECTNAMESEPARATOR: String = "SubjectNameSeparator";
+        #[encoding("ansi")]
+        const wszREGSUBJECTALTNAME: String = "SubjectAltName";
+        #[encoding("ansi")]
+        const wszREGSUBJECTALTNAME2: String = "SubjectAltName2";
+        #[encoding("ansi")]
+        const wszREGSUBJECTTEMPLATE: String = "SubjectTemplate";
+        #[encoding("ansi")]
+        const wszREGSYMMETRICKEYSIZE: String = "SymmetricKeySize";
+        #[encoding("ansi")]
+        const wszREGUNICODE: String = "Unicode";
+        #[encoding("ansi")]
+        const wszREGUPNMAP: String = "UPNMap";
+        #[encoding("ansi")]
+        const wszREGUSEDEFINEDCACERTINREQ: String = "UseDefinedCACertInRequest";
+        #[encoding("ansi")]
+        const wszREGVALIDITYPERIODCOUNT: String = "ValidityPeriodUnits";
+        #[encoding("ansi")]
+        const wszREGVALIDITYPERIODSTRING: String = "ValidityPeriod";
+        #[encoding("ansi")]
+        const wszREGVERIFYFLAGS: String = "VerifyFlags";
+        #[encoding("ansi")]
+        const wszREGVERSION: String = "Version";
+        #[encoding("ansi")]
+        const wszREGVIEWAGEMINUTES: String = "ViewAgeMinutes";
+        #[encoding("ansi")]
+        const wszREGVIEWIDLEMINUTES: String = "ViewIdleMinutes";
+        #[encoding("ansi")]
+        const wszREGWEBCLIENTCAMACHINE: String = "WebClientCAMachine";
+        #[encoding("ansi")]
+        const wszREGWEBCLIENTCANAME: String = "WebClientCAName";
+        #[encoding("ansi")]
+        const wszREGWEBCLIENTCATYPE: String = "WebClientCAType";
+        #[encoding("ansi")]
+        const wszSECUREDATTRIBUTES: String = "SignedAttributes";
+        #[encoding("ansi")]
+        const wszSERVICE_NAME: String = "CertSvc";
+        #[encoding("ansi")]
+        const wszVALIDITYPERIODSTRINGDEFAULT: String = "Years";
+        #[encoding("utf-16")]
+        const wszzDEFAULTEKUOIDSFORPUBLISHEXPIREDCERTINCRL: String = "1.3.6.1.5.5.7.3.3\x001.3.6.1.4.1.311.61.1.1\0";
+        #[encoding("ansi")]
+        const wszzDEFAULTSIGNEDATTRIBUTES: String = "RequesterName\0";
+    }
+}

@@ -1,0 +1,29 @@
+[unit]
+framework = "Shellapi"
+rdl = "metadata/win32/shellapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shellapi.generated"
+
+[allowlist]
+ShellExecuteW = true
+ShellExecuteA = true
+CommandLineToArgvW = true
+DragFinish = true
+DragQueryFileW = true
+DragQueryFileA = true
+FindExecutableW = true
+FindExecutableA = true
+ExtractIconW = true
+ShellAboutW = true
+SHEmptyRecycleBinW = true
+Shell_NotifyIconW = true
+ExtractIconExW = true
+DragAcceptFiles = true
+
+[enums]
+NOTIFY_ICON_MESSAGE = true
+NOTIFY_ICON_DATA_FLAGS = true
+NOTIFY_ICON_INFOTIP_FLAGS = true
+
+[link]
+msvc_libs = "shell32.lib"

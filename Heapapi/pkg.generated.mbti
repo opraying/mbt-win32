@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Heapapi"
+
+// Values
+pub const OFF_HEAP_SUMMARY_cb : Int32 = 0
+
+pub const OFF_HEAP_SUMMARY_cbAllocated : Int32 = 8
+
+pub const OFF_HEAP_SUMMARY_cbCommitted : Int32 = 16
+
+pub const OFF_HEAP_SUMMARY_cbMaxReserve : Int32 = 32
+
+pub const OFF_HEAP_SUMMARY_cbReserved : Int32 = 24
+
+pub const OFF_PROCESS_HEAP_ENTRY_Anonymous : Int32 = 16
+
+pub const OFF_PROCESS_HEAP_ENTRY_cbData : Int32 = 8
+
+pub const OFF_PROCESS_HEAP_ENTRY_cbOverhead : Int32 = 12
+
+pub const OFF_PROCESS_HEAP_ENTRY_iRegionIndex : Int32 = 13
+
+pub const OFF_PROCESS_HEAP_ENTRY_lpData : Int32 = 0
+
+pub const OFF_PROCESS_HEAP_ENTRY_wFlags : Int32 = 14
+
+pub const SIZEOF_HEAP_SUMMARY : Int32 = 40
+
+pub const SIZEOF_PROCESS_HEAP_ENTRY : Int32 = 40
+
+pub const WIN32_PACKAGE : String = "Heapapi"
+
+pub fn alloc(UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn compact(UInt64, UInt32) -> UInt64
+
+pub fn create(UInt32, UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn destroy(UInt64) -> Result[Unit, UInt32]
+
+pub fn free(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn process_heap() -> UInt64
+
+pub fn realloc(UInt64, UInt32, UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn size(UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_lock(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_summary(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_unlock(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_validate(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_walk(UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

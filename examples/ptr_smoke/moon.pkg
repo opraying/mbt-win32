@@ -1,0 +1,8 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Foundation",
+  "win32/Libloaderapi",
+}
+
+pkgtype(kind: "executable")
+supported_targets = "native"

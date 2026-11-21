@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mprapi"
+rdl = "metadata/win32/mprapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mprapi.generated"
+
+[allowlist]
+# Skip handle-heavy MprAdminServer*/Interface* for now.
+MprAdminBufferFree = true
+MprAdminGetErrorString = true
+MprAdminIsServiceRunning = true
+MprAdminIsServiceInitialized = true
+MprConfigBufferFree = true
+MprConfigServerDisconnect = true
+MprInfoCreate = true
+MprInfoDelete = true
+MprInfoDuplicate = true
+MprInfoRemoveAll = true
+MprInfoBlockQuerySize = true
+
+[link]
+msvc_libs = "mprapi.lib"

@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Errorrep"
+
+// Values
+pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int32 = 8
+
+pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int32 = 0
+
+pub const SIZEOF_EXCEPTION_POINTERS : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Errorrep"
+
+pub fn try_add_er_excluded_application_w(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_wer_report_hang(UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

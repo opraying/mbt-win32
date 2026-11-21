@@ -1,0 +1,101 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Esent"
+
+// Values
+pub const OFF_JET_COLUMNDEF_cbMax : Int32 = 20
+
+pub const OFF_JET_COLUMNDEF_cbStruct : Int32 = 0
+
+pub const OFF_JET_COLUMNDEF_coltyp : Int32 = 8
+
+pub const OFF_JET_COLUMNDEF_columnid : Int32 = 4
+
+pub const OFF_JET_COLUMNDEF_cp : Int32 = 16
+
+pub const OFF_JET_COLUMNDEF_grbit : Int32 = 24
+
+pub const OFF_JET_COLUMNDEF_langid : Int32 = 14
+
+pub const OFF_JET_COLUMNDEF_wCollate : Int32 = 18
+
+pub const OFF_JET_COLUMNDEF_wCountry : Int32 = 12
+
+pub const OFF_JET_RETINFO_cbStruct : Int32 = 0
+
+pub const OFF_JET_RETINFO_columnidNextTagged : Int32 = 12
+
+pub const OFF_JET_RETINFO_ibLongValue : Int32 = 4
+
+pub const OFF_JET_RETINFO_itagSequence : Int32 = 8
+
+pub const OFF_JET_SETINFO_cbStruct : Int32 = 0
+
+pub const OFF_JET_SETINFO_ibLongValue : Int32 = 4
+
+pub const OFF_JET_SETINFO_itagSequence : Int32 = 8
+
+pub const SIZEOF_JET_COLUMNDEF : Int32 = 28
+
+pub const SIZEOF_JET_RETINFO : Int32 = 16
+
+pub const SIZEOF_JET_SETINFO : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Esent"
+
+pub fn try_jet_add_column_w(UInt64, UInt64, Bytes, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_attach_database2w(UInt64, Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_begin_session_w(UInt64, Bytes, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_jet_begin_transaction(UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_close_database(UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_close_table(UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_commit_transaction(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_create_database2w(UInt64, Bytes, UInt32, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_create_instance2w(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_create_table_w(UInt64, UInt32, Bytes, UInt32, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_jet_delete(UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_detach_database2w(UInt64, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_end_session(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_get_table_column_info_w(UInt64, UInt64, Bytes, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_init(UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_move(UInt64, UInt64, Int32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_open_database_w(UInt64, Bytes, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_open_table_w(UInt64, UInt32, Bytes, UInt64, UInt32, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_jet_prepare_update(UInt64, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_retrieve_column(UInt64, UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_rollback(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_set_column(UInt64, UInt64, UInt32, UInt64, UInt32, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_term(UInt64) -> Result[Unit, Int32]
+
+pub fn try_jet_term2(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn try_jet_update(UInt64, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Setupapi"
+
+// Values
+pub const OFF_INFCONTEXT_CurrentInf : Int32 = 8
+
+pub const OFF_INFCONTEXT_Inf : Int32 = 0
+
+pub const OFF_INFCONTEXT_Line : Int32 = 20
+
+pub const OFF_INFCONTEXT_Section : Int32 = 16
+
+pub const SIZEOF_INFCONTEXT : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Setupapi"
+
+pub fn cancel_temporary_source_list() -> Result[Unit, UInt32]
+
+pub fn close_file_queue(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_inf_file(UInt64) -> Unit
+
+pub fn close_log() -> Unit
+
+pub fn copy_oem_inf_w(UInt64, UInt64, UInt32, UInt32, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn destroy_disk_space_list(UInt64) -> Result[Unit, UInt32]
+
+pub fn di_create_device_info_list(UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn di_delete_device_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn di_destroy_device_info_list(UInt64) -> Result[Unit, UInt32]
+
+pub fn find_first_line_w(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn find_next_line(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_field_count(Bytes) -> UInt32
+
+pub fn get_line_count_w(UInt64, UInt64) -> Int32
+
+pub fn get_thread_log_token() -> UInt64
+
+pub fn log_error_w(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn open_file_queue() -> UInt64
+
+pub fn open_inf_file_a(UInt64, UInt64, UInt32, UInt64) -> UInt64
+
+pub fn open_inf_file_w(Bytes, Bytes, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+pub fn open_log(Int32) -> Result[Unit, UInt32]
+
+pub fn set_thread_log_token(UInt64) -> Unit
+
+pub fn terminate_file_log(UInt64) -> Result[Unit, UInt32]
+
+pub fn uninstall_oem_inf_w(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

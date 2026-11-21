@@ -1,0 +1,12 @@
+[unit]
+framework = "Htmlhelp"
+rdl = "metadata/win32/htmlhelp.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "htmlhelp.generated"
+
+[allowlist]
+# No windows-rs RDL; HtmlHelp from winmd (hhctrl.ocx / htmlhelp.lib). Prefer W; skip A.
+HtmlHelpW = true
+
+[link]
+msvc_libs = "htmlhelp.lib"

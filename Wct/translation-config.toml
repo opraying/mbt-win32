@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wct"
+rdl = "metadata/win32/wct.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wct.generated"
+
+[allowlist]
+# wct.rdl: Wait Chain Traversal (ADVAPI32). Skipped callback typedefs PWAITCHAINCALLBACK / PCOGET*.
+CloseThreadWaitChainSession = true
+GetThreadWaitChain = true
+OpenThreadWaitChainSession = true
+RegisterWaitChainCOMCallback = true
+
+[link]
+msvc_libs = "advapi32.lib"

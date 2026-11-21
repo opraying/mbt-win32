@@ -1,0 +1,23 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dsgetdc"
+rdl = "metadata/win32/dsgetdc.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dsgetdc.generated"
+
+[allowlist]
+# Domain-controller location helpers via netapi32 (W variants).
+DsGetDcNameW = true
+DsGetSiteNameW = true
+DsValidateSubnetNameW = true
+DsGetDcSiteCoverageW = true
+DsEnumerateDomainTrustsW = true
+DsDeregisterDnsHostRecordsW = true
+DsGetDcOpenW = true
+DsGetDcNextW = true
+DsGetDcCloseW = true
+# Skipped: A variants; AddressToSiteNames*; ForestTrust* (heavy structs).
+
+[link]
+msvc_libs = "netapi32.lib"

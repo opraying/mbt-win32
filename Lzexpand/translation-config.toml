@@ -1,0 +1,22 @@
+[unit]
+framework = "Lzexpand"
+rdl = "metadata/win32/lzexpand.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lzexpand.generated"
+
+[allowlist]
+LZClose = true
+LZDone = true
+LZStart = true
+LZSeek = true
+LZCopy = true
+LZInit = true
+LZRead = true
+CopyLZFile = true
+GetExpandedNameA = true
+GetExpandedNameW = true
+LZOpenFileA = true
+LZOpenFileW = true
+
+[link]
+msvc_libs = "lz32.lib"

@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sqlext"
+rdl = "metadata/win32/sqlext.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sqlext.generated"
+
+[allowlist]
+# ODBC extended API (sqlext.h).
+# libraries: ODBC32.dll
+ODBCGetTryWaitValue = true
+ODBCSetTryWaitValue = true
+SQLAllocHandleStd = true
+SQLBindParameter = true
+SQLBrowseConnect = true
+SQLBulkOperations = true
+SQLColAttributes = true
+SQLColumnPrivileges = true
+SQLDescribeParam = true
+SQLDriverConnect = true
+SQLDrivers = true
+SQLExtendedFetch = true
+SQLForeignKeys = true
+SQLMoreResults = true
+SQLNativeSql = true
+SQLNumParams = true
+SQLParamOptions = true
+SQLPrimaryKeys = true
+SQLProcedureColumns = true
+SQLProcedures = true
+SQLSetPos = true
+SQLSetScrollOptions = true
+SQLTablePrivileges = true
+
+[link]
+msvc_libs = "odbc32.lib"

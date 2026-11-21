@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Cryptxml"
+rdl = "metadata/win32/cryptxml.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "cryptxml.generated"
+
+[allowlist]
+# Skipped: CryptXmlDll* plugin callbacks, PFN_* transform/provider callbacks.
+CryptXmlOpenToEncode = true
+CryptXmlOpenToDecode = true
+CryptXmlClose = true
+CryptXmlCreateReference = true
+CryptXmlAddObject = true
+CryptXmlSign = true
+CryptXmlVerifySignature = true
+CryptXmlEncode = true
+CryptXmlDigestReference = true
+CryptXmlGetStatus = true
+CryptXmlGetSignature = true
+CryptXmlGetDocContext = true
+CryptXmlSetHMACSecret = true
+CryptXmlImportPublicKey = true
+
+[link]
+msvc_libs = "cryptxml.lib"

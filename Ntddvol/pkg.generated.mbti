@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ntddvol"
+
+// Values
+pub const WIN32_PACKAGE : String = "Ntddvol"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

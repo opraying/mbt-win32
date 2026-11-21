@@ -1,0 +1,309 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Ras"
+
+// Values
+pub const OFF_RASAUTODIALENTRYA_dwDialingLocation : Int32 = 8
+
+pub const OFF_RASAUTODIALENTRYA_dwFlags : Int32 = 4
+
+pub const OFF_RASAUTODIALENTRYA_dwSize : Int32 = 0
+
+pub const OFF_RASAUTODIALENTRYA_szEntry : Int32 = 12
+
+pub const OFF_RASAUTODIALENTRYW_dwDialingLocation : Int32 = 8
+
+pub const OFF_RASAUTODIALENTRYW_dwFlags : Int32 = 4
+
+pub const OFF_RASAUTODIALENTRYW_dwSize : Int32 = 0
+
+pub const OFF_RASAUTODIALENTRYW_szEntry : Int32 = 12
+
+pub const OFF_RASCONNSTATUSA_dwError : Int32 = 8
+
+pub const OFF_RASCONNSTATUSA_dwSize : Int32 = 0
+
+pub const OFF_RASCONNSTATUSA_localEndPoint : Int32 = 288
+
+pub const OFF_RASCONNSTATUSA_rasconnstate : Int32 = 4
+
+pub const OFF_RASCONNSTATUSA_rasconnsubstate : Int32 = 328
+
+pub const OFF_RASCONNSTATUSA_remoteEndPoint : Int32 = 308
+
+pub const OFF_RASCONNSTATUSA_szDeviceName : Int32 = 29
+
+pub const OFF_RASCONNSTATUSA_szDeviceType : Int32 = 12
+
+pub const OFF_RASCONNSTATUSA_szPhoneNumber : Int32 = 158
+
+pub const OFF_RASCONNSTATUSW_dwError : Int32 = 8
+
+pub const OFF_RASCONNSTATUSW_dwSize : Int32 = 0
+
+pub const OFF_RASCONNSTATUSW_localEndPoint : Int32 = 564
+
+pub const OFF_RASCONNSTATUSW_rasconnstate : Int32 = 4
+
+pub const OFF_RASCONNSTATUSW_rasconnsubstate : Int32 = 604
+
+pub const OFF_RASCONNSTATUSW_remoteEndPoint : Int32 = 584
+
+pub const OFF_RASCONNSTATUSW_szDeviceName : Int32 = 46
+
+pub const OFF_RASCONNSTATUSW_szDeviceType : Int32 = 12
+
+pub const OFF_RASCONNSTATUSW_szPhoneNumber : Int32 = 304
+
+pub const OFF_RASCREDENTIALSA_dwMask : Int32 = 4
+
+pub const OFF_RASCREDENTIALSA_dwSize : Int32 = 0
+
+pub const OFF_RASCREDENTIALSA_szDomain : Int32 = 522
+
+pub const OFF_RASCREDENTIALSA_szPassword : Int32 = 265
+
+pub const OFF_RASCREDENTIALSA_szUserName : Int32 = 8
+
+pub const OFF_RASCREDENTIALSW_dwMask : Int32 = 4
+
+pub const OFF_RASCREDENTIALSW_dwSize : Int32 = 0
+
+pub const OFF_RASCREDENTIALSW_szDomain : Int32 = 1036
+
+pub const OFF_RASCREDENTIALSW_szPassword : Int32 = 522
+
+pub const OFF_RASCREDENTIALSW_szUserName : Int32 = 8
+
+pub const OFF_RASCTRYINFO_dwCountryCode : Int32 = 12
+
+pub const OFF_RASCTRYINFO_dwCountryID : Int32 = 4
+
+pub const OFF_RASCTRYINFO_dwCountryNameOffset : Int32 = 16
+
+pub const OFF_RASCTRYINFO_dwNextCountryID : Int32 = 8
+
+pub const OFF_RASCTRYINFO_dwSize : Int32 = 0
+
+pub const OFF_RASDEVINFOA_dwSize : Int32 = 0
+
+pub const OFF_RASDEVINFOA_szDeviceName : Int32 = 21
+
+pub const OFF_RASDEVINFOA_szDeviceType : Int32 = 4
+
+pub const OFF_RASDEVINFOW_dwSize : Int32 = 0
+
+pub const OFF_RASDEVINFOW_szDeviceName : Int32 = 38
+
+pub const OFF_RASDEVINFOW_szDeviceType : Int32 = 4
+
+pub const OFF_RASDIALEXTENSIONS_RasDevSpecificInfo : Int32 = 48
+
+pub const OFF_RASDIALEXTENSIONS_RasEapInfo : Int32 = 32
+
+pub const OFF_RASDIALEXTENSIONS_dwSize : Int32 = 0
+
+pub const OFF_RASDIALEXTENSIONS_dwfOptions : Int32 = 4
+
+pub const OFF_RASDIALEXTENSIONS_fSkipPppAuth : Int32 = 44
+
+pub const OFF_RASDIALEXTENSIONS_hwndParent : Int32 = 8
+
+pub const OFF_RASDIALEXTENSIONS_reserved : Int32 = 16
+
+pub const OFF_RASDIALEXTENSIONS_reserved1 : Int32 = 24
+
+pub const OFF_RASDIALPARAMSA_dwCallbackId : Int32 = 1056
+
+pub const OFF_RASDIALPARAMSA_dwIfIndex : Int32 = 1064
+
+pub const OFF_RASDIALPARAMSA_dwSize : Int32 = 0
+
+pub const OFF_RASDIALPARAMSA_dwSubEntry : Int32 = 1052
+
+pub const OFF_RASDIALPARAMSA_szCallbackNumber : Int32 = 390
+
+pub const OFF_RASDIALPARAMSA_szDomain : Int32 = 1033
+
+pub const OFF_RASDIALPARAMSA_szEncPassword : Int32 = 1068
+
+pub const OFF_RASDIALPARAMSA_szEntryName : Int32 = 4
+
+pub const OFF_RASDIALPARAMSA_szPassword : Int32 = 776
+
+pub const OFF_RASDIALPARAMSA_szPhoneNumber : Int32 = 261
+
+pub const OFF_RASDIALPARAMSA_szUserName : Int32 = 519
+
+pub const OFF_RASDIALPARAMSW_dwCallbackId : Int32 = 2100
+
+pub const OFF_RASDIALPARAMSW_dwIfIndex : Int32 = 2108
+
+pub const OFF_RASDIALPARAMSW_dwSize : Int32 = 0
+
+pub const OFF_RASDIALPARAMSW_dwSubEntry : Int32 = 2096
+
+pub const OFF_RASDIALPARAMSW_szCallbackNumber : Int32 = 776
+
+pub const OFF_RASDIALPARAMSW_szDomain : Int32 = 2062
+
+pub const OFF_RASDIALPARAMSW_szEncPassword : Int32 = 2112
+
+pub const OFF_RASDIALPARAMSW_szEntryName : Int32 = 4
+
+pub const OFF_RASDIALPARAMSW_szPassword : Int32 = 1548
+
+pub const OFF_RASDIALPARAMSW_szPhoneNumber : Int32 = 518
+
+pub const OFF_RASDIALPARAMSW_szUserName : Int32 = 1034
+
+pub const OFF_RASEAPUSERIDENTITYA_dwSizeofEapInfo : Int32 = 260
+
+pub const OFF_RASEAPUSERIDENTITYA_pbEapInfo : Int32 = 264
+
+pub const OFF_RASEAPUSERIDENTITYA_szUserName : Int32 = 0
+
+pub const OFF_RASEAPUSERIDENTITYW_dwSizeofEapInfo : Int32 = 516
+
+pub const OFF_RASEAPUSERIDENTITYW_pbEapInfo : Int32 = 520
+
+pub const OFF_RASEAPUSERIDENTITYW_szUserName : Int32 = 0
+
+pub const OFF_RASENTRYNAMEA_dwFlags : Int32 = 264
+
+pub const OFF_RASENTRYNAMEA_dwSize : Int32 = 0
+
+pub const OFF_RASENTRYNAMEA_szEntryName : Int32 = 4
+
+pub const OFF_RASENTRYNAMEA_szPhonebookPath : Int32 = 268
+
+pub const OFF_RASENTRYNAMEW_dwFlags : Int32 = 520
+
+pub const OFF_RASENTRYNAMEW_dwSize : Int32 = 0
+
+pub const OFF_RASENTRYNAMEW_szEntryName : Int32 = 4
+
+pub const OFF_RASENTRYNAMEW_szPhonebookPath : Int32 = 524
+
+pub const OFF_RASSUBENTRYA_dwAlternateOffset : Int32 = 284
+
+pub const OFF_RASSUBENTRYA_dwSize : Int32 = 0
+
+pub const OFF_RASSUBENTRYA_dwfFlags : Int32 = 4
+
+pub const OFF_RASSUBENTRYA_szDeviceName : Int32 = 25
+
+pub const OFF_RASSUBENTRYA_szDeviceType : Int32 = 8
+
+pub const OFF_RASSUBENTRYA_szLocalPhoneNumber : Int32 = 154
+
+pub const OFF_RASSUBENTRYW_dwAlternateOffset : Int32 = 560
+
+pub const OFF_RASSUBENTRYW_dwSize : Int32 = 0
+
+pub const OFF_RASSUBENTRYW_dwfFlags : Int32 = 4
+
+pub const OFF_RASSUBENTRYW_szDeviceName : Int32 = 42
+
+pub const OFF_RASSUBENTRYW_szDeviceType : Int32 = 8
+
+pub const OFF_RASSUBENTRYW_szLocalPhoneNumber : Int32 = 300
+
+pub const OFF_RASUPDATECONN_dwFlags : Int32 = 8
+
+pub const OFF_RASUPDATECONN_dwIfIndex : Int32 = 12
+
+pub const OFF_RASUPDATECONN_dwSize : Int32 = 4
+
+pub const OFF_RASUPDATECONN_localEndPoint : Int32 = 16
+
+pub const OFF_RASUPDATECONN_remoteEndPoint : Int32 = 36
+
+pub const OFF_RASUPDATECONN_version : Int32 = 0
+
+pub const OFF_RAS_PROJECTION_INFO_Anonymous : Int32 = 8
+
+pub const OFF_RAS_PROJECTION_INFO_type : Int32 = 4
+
+pub const OFF_RAS_PROJECTION_INFO_version : Int32 = 0
+
+pub const OFF_RAS_STATS_dwAlignmentErr : Int32 = 28
+
+pub const OFF_RAS_STATS_dwBps : Int32 = 52
+
+pub const OFF_RAS_STATS_dwBufferOverrunErr : Int32 = 40
+
+pub const OFF_RAS_STATS_dwBytesRcved : Int32 = 8
+
+pub const OFF_RAS_STATS_dwBytesXmited : Int32 = 4
+
+pub const OFF_RAS_STATS_dwCompressionRatioIn : Int32 = 44
+
+pub const OFF_RAS_STATS_dwCompressionRatioOut : Int32 = 48
+
+pub const OFF_RAS_STATS_dwConnectDuration : Int32 = 56
+
+pub const OFF_RAS_STATS_dwCrcErr : Int32 = 20
+
+pub const OFF_RAS_STATS_dwFramesRcved : Int32 = 16
+
+pub const OFF_RAS_STATS_dwFramesXmited : Int32 = 12
+
+pub const OFF_RAS_STATS_dwFramingErr : Int32 = 36
+
+pub const OFF_RAS_STATS_dwHardwareOverrunErr : Int32 = 32
+
+pub const OFF_RAS_STATS_dwSize : Int32 = 0
+
+pub const OFF_RAS_STATS_dwTimeoutErr : Int32 = 24
+
+pub const SIZEOF_RASAUTODIALENTRYA : Int32 = 272
+
+pub const SIZEOF_RASAUTODIALENTRYW : Int32 = 528
+
+pub const SIZEOF_RASCONNSTATUSA : Int32 = 332
+
+pub const SIZEOF_RASCONNSTATUSW : Int32 = 608
+
+pub const SIZEOF_RASCREDENTIALSA : Int32 = 540
+
+pub const SIZEOF_RASCREDENTIALSW : Int32 = 1068
+
+pub const SIZEOF_RASCTRYINFO : Int32 = 20
+
+pub const SIZEOF_RASDEVINFOA : Int32 = 152
+
+pub const SIZEOF_RASDEVINFOW : Int32 = 296
+
+pub const SIZEOF_RASDIALEXTENSIONS : Int32 = 60
+
+pub const SIZEOF_RASDIALPARAMSA : Int32 = 1076
+
+pub const SIZEOF_RASDIALPARAMSW : Int32 = 2120
+
+pub const SIZEOF_RASEAPUSERIDENTITYA : Int32 = 268
+
+pub const SIZEOF_RASEAPUSERIDENTITYW : Int32 = 524
+
+pub const SIZEOF_RASENTRYNAMEA : Int32 = 532
+
+pub const SIZEOF_RASENTRYNAMEW : Int32 = 1048
+
+pub const SIZEOF_RASSUBENTRYA : Int32 = 288
+
+pub const SIZEOF_RASSUBENTRYW : Int32 = 564
+
+pub const SIZEOF_RASUPDATECONN : Int32 = 56
+
+pub const SIZEOF_RAS_PROJECTION_INFO : Int32 = 108
+
+pub const SIZEOF_RAS_STATS : Int32 = 60
+
+pub const WIN32_PACKAGE : String = "Ras"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

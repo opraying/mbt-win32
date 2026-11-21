@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Playsoundapi"
+rdl = "metadata/win32/playsoundapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "playsoundapi.generated"
+
+[allowlist]
+# Full small surface (4 exports).
+PlaySoundW = true
+PlaySoundA = true
+sndPlaySoundW = true
+sndPlaySoundA = true
+
+[link]
+msvc_libs = "winmm.lib"

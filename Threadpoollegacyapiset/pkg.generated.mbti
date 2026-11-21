@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Threadpoollegacyapiset"
+
+// Values
+pub const WIN32_PACKAGE : String = "Threadpoollegacyapiset"
+
+pub fn try_change_timer_queue_timer(UInt64, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_create_timer_queue() -> Result[UInt64, UInt32]
+
+pub fn try_delete_timer_queue(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_delete_timer_queue_ex(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_delete_timer_queue_timer(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_unregister_wait_ex(UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

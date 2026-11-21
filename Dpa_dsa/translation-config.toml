@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dpa_dsa"
+rdl = "metadata/win32/dpa_dsa.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dpa_dsa.generated"
+
+[allowlist]
+# Dynamic pointer/structure arrays via comctl32. Skip callback/stream/merge/sort paths.
+DPA_Clone = true
+DPA_Create = true
+DPA_CreateEx = true
+DPA_DeleteAllPtrs = true
+DPA_DeletePtr = true
+DPA_Destroy = true
+DPA_GetPtr = true
+DPA_GetPtrIndex = true
+DPA_GetSize = true
+DPA_Grow = true
+DPA_InsertPtr = true
+DPA_SetPtr = true
+DSA_Clone = true
+DSA_Create = true
+DSA_DeleteAllItems = true
+DSA_DeleteItem = true
+DSA_Destroy = true
+DSA_GetItem = true
+DSA_GetItemPtr = true
+DSA_GetSize = true
+DSA_InsertItem = true
+DSA_SetItem = true
+Str_SetPtrW = true
+# Skipped: *Callback / *Stream / Merge / Search / Sort (PFN* callbacks).
+
+[link]
+msvc_libs = "comctl32.lib"

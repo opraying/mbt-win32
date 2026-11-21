@@ -1,0 +1,38 @@
+[unit]
+framework = "Winsvc"
+rdl = "metadata/win32/winsvc.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winsvc.generated"
+
+[allowlist]
+CloseServiceHandle = true
+OpenSCManagerW = true
+OpenServiceW = true
+StartServiceW = true
+ControlService = true
+DeleteService = true
+QueryServiceStatus = true
+StartServiceCtrlDispatcherW = true
+SetServiceStatus = true
+GetServiceDisplayNameW = true
+GetServiceKeyNameW = true
+EnumServicesStatusExW = true
+QueryServiceStatusEx = true
+QueryServiceConfigW = true
+
+[constants]
+SC_MANAGER_CONNECT = true
+SC_MANAGER_ENUMERATE_SERVICE = true
+SERVICE_QUERY_STATUS = true
+SERVICE_QUERY_CONFIG = true
+
+[enums]
+SC_ENUM_TYPE = true
+SC_STATUS_TYPE = true
+ENUM_SERVICE_TYPE = true
+ENUM_SERVICE_STATE = true
+SERVICE_STATUS_CURRENT_STATE = true
+SERVICE_START_TYPE = true
+
+[link]
+msvc_libs = "advapi32.lib"

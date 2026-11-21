@@ -1,0 +1,36 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Dhcpsapi"
+rdl = "metadata/win32/dhcpsapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dhcpsapi.generated"
+
+[allowlist]
+# DHCP server admin subset (version/servers/subnets/free). Broader option/filter blobs later.
+DhcpGetVersion = true
+DhcpEnumServers = true
+DhcpAddServer = true
+DhcpDeleteServer = true
+DhcpRpcFreeMemory = true
+DhcpCreateSubnet = true
+DhcpDeleteSubnet = true
+DhcpEnumSubnets = true
+DhcpGetSubnetInfo = true
+DhcpSetSubnetInfo = true
+DhcpServerRedoAuthorization = true
+DhcpGetServerSpecificStrings = true
+
+DhcpDsInit = true
+DhcpDsCleanup = true
+DhcpEnumSubnetClients = true
+DhcpGetClientInfo = true
+DhcpDeleteClientInfo = true
+DhcpCreateClientInfo = true
+DhcpCreateSubnetV6 = true
+DhcpDeleteSubnetV6 = true
+DhcpGetOptionValue = true
+DhcpSetOptionValue = true
+
+[link]
+msvc_libs = "dhcpsapi.lib"

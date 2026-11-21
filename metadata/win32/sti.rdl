@@ -1,0 +1,235 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const CLSID_Sti: GUID = 0xb323f8e0_2e68_11d0_90ea_00aa0060f86c;
+        type DIAG = STI_DIAG;
+        const GUID_DeviceArrivedLaunch: GUID = 0x740d9ee6_70f1_11d1_ad10_00a02438ad48;
+        const GUID_STIUserDefined1: GUID = 0xc00eb795_8c6e_11d2_977a_0000f87a926f;
+        const GUID_STIUserDefined2: GUID = 0xc77ae9c5_8c6e_11d2_977a_0000f87a926f;
+        const GUID_STIUserDefined3: GUID = 0xc77ae9c6_8c6e_11d2_977a_0000f87a926f;
+        const GUID_ScanFaxImage: GUID = 0xc00eb793_8c6e_11d2_977a_0000f87a926f;
+        const GUID_ScanImage: GUID = 0xa6c5a715_8c6e_11d2_977a_0000f87a926f;
+        const GUID_ScanPrintImage: GUID = 0xb441f425_8c6e_11d2_977a_0000f87a926f;
+        const IID_IStiDevice: GUID = 0x6cfa5a80_2dc8_11d0_90ea_00aa0060f86c;
+        const IID_IStillImageW: GUID = 0x641bd880_2dc8_11d0_90ea_00aa0060f86c;
+        #[guid(0x6cfa5a80_2dc8_11d0_90ea_00aa0060f86c)]
+        interface IStiDevice: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn Initialize(&self, #[in] hinst: HINSTANCE, #[in] pwszDeviceName: LPCWSTR, dwVersion: DWORD, dwMode: DWORD) -> HRESULT;
+            fn GetCapabilities(&self, #[in] #[out] pDevCaps: PSTI_DEV_CAPS) -> HRESULT;
+            fn GetStatus(&self, #[in] #[out] pDevStatus: PSTI_DEVICE_STATUS) -> HRESULT;
+            fn DeviceReset(&self) -> HRESULT;
+            fn Diagnostic(&self, #[in] #[out] pBuffer: LPSTI_DIAG) -> HRESULT;
+            fn Escape(&self, EscapeFunction: STI_RAW_CONTROL_CODE, #[buffer(bytes(cbInDataSize))] #[in] lpInData: LPVOID, cbInDataSize: DWORD, #[buffer(bytes(dwOutDataSize))] #[in] #[out] pOutData: LPVOID, dwOutDataSize: DWORD, #[out] pdwActualData: LPDWORD) -> HRESULT;
+            fn GetLastError(&self, #[out] pdwLastDeviceError: LPDWORD) -> HRESULT;
+            fn LockDevice(&self, dwTimeOut: DWORD) -> HRESULT;
+            fn UnLockDevice(&self) -> HRESULT;
+            fn RawReadData(&self, #[buffer(bytes(*lpdwNumberOfBytes))] #[in] #[out] lpBuffer: LPVOID, #[in] #[out] lpdwNumberOfBytes: LPDWORD, #[in] #[opt] lpOverlapped: LPOVERLAPPED) -> HRESULT;
+            fn RawWriteData(&self, #[buffer(bytes(nNumberOfBytes))] #[in] lpBuffer: LPVOID, nNumberOfBytes: DWORD, #[in] #[opt] lpOverlapped: LPOVERLAPPED) -> HRESULT;
+            fn RawReadCommand(&self, #[buffer(bytes(*lpdwNumberOfBytes))] #[in] #[out] lpBuffer: LPVOID, #[in] #[out] lpdwNumberOfBytes: LPDWORD, #[in] #[opt] lpOverlapped: LPOVERLAPPED) -> HRESULT;
+            fn RawWriteCommand(&self, #[buffer(bytes(nNumberOfBytes))] #[in] lpBuffer: LPVOID, nNumberOfBytes: DWORD, #[in] #[opt] lpOverlapped: LPOVERLAPPED) -> HRESULT;
+            fn Subscribe(&self, #[in] #[out] lpSubsribe: LPSTISUBSCRIBE) -> HRESULT;
+            fn GetLastNotificationData(&self, #[out] lpNotify: LPSTINOTIFY) -> HRESULT;
+            fn UnSubscribe(&self) -> HRESULT;
+            fn GetLastErrorInfo(&self, #[out] pLastErrorInfo: *mut STI_ERROR_INFO) -> HRESULT;
+        }
+        struct IStiDeviceW {}
+        #[guid(0x641bd880_2dc8_11d0_90ea_00aa0060f86c)]
+        interface IStillImageW: IUnknown {
+            #[override_slot(0)]
+            fn QueryInterface(&self, #[in] riid: &IID, #[out] ppvObj: *mut LPVOID) -> HRESULT;
+            #[override_slot(1)]
+            fn AddRef(&self) -> ULONG;
+            #[override_slot(2)]
+            fn Release(&self) -> ULONG;
+            fn Initialize(&self, #[in] hinst: HINSTANCE, dwVersion: DWORD) -> HRESULT;
+            fn GetDeviceList(&self, dwType: DWORD, dwFlags: DWORD, #[out] pdwItemsReturned: *mut DWORD, #[out] ppBuffer: *mut LPVOID) -> HRESULT;
+            fn GetDeviceInfo(&self, #[in] pwszDeviceName: LPWSTR, #[out] ppBuffer: *mut LPVOID) -> HRESULT;
+            fn CreateDevice(&self, #[in] pwszDeviceName: LPWSTR, dwMode: DWORD, #[out] pDevice: *mut PSTIDEVICE, #[in] #[opt] punkOuter: LPUNKNOWN) -> HRESULT;
+            fn GetDeviceValue(&self, #[in] pwszDeviceName: LPWSTR, #[in] pValueName: LPWSTR, #[out] pType: LPDWORD, #[buffer(bytes(*cbData))] #[out] pData: LPBYTE, #[in] #[out] cbData: LPDWORD) -> HRESULT;
+            fn SetDeviceValue(&self, #[in] pwszDeviceName: LPWSTR, #[in] pValueName: LPWSTR, Type: DWORD, #[buffer(bytes(cbData))] #[in] pData: LPBYTE, cbData: DWORD) -> HRESULT;
+            fn GetSTILaunchInformation(&self, #[buffer(128)] #[out] pwszDeviceName: LPWSTR, #[opt] #[out] pdwEventCode: *mut DWORD, #[buffer(128)] #[out] pwszEventName: LPWSTR) -> HRESULT;
+            fn RegisterLaunchApplication(&self, #[in] pwszAppName: LPWSTR, #[in] pwszCommandLine: LPWSTR) -> HRESULT;
+            fn UnregisterLaunchApplication(&self, #[in] pwszAppName: LPWSTR) -> HRESULT;
+            fn EnableHwNotifications(&self, #[in] pwszDeviceName: LPCWSTR, bNewState: BOOL) -> HRESULT;
+            fn GetHwNotificationState(&self, #[in] pwszDeviceName: LPCWSTR, #[out] pbCurrentState: *mut BOOL) -> HRESULT;
+            fn RefreshDeviceBus(&self, #[in] pwszDeviceName: LPCWSTR) -> HRESULT;
+            fn LaunchApplicationForDevice(&self, #[in] pwszDeviceName: LPWSTR, #[in] pwszAppName: LPWSTR, #[in] pStiNotify: LPSTINOTIFY) -> HRESULT;
+            fn SetupDeviceParameters(&self, #[in] #[out] param0: PSTI_DEVICE_INFORMATIONW) -> HRESULT;
+            fn WriteToErrorLog(&self, dwMessageType: DWORD, #[in] pszMessage: LPCWSTR) -> HRESULT;
+        }
+        type LPDIAG = *mut STI_DIAG;
+        type LPSTILLIMAGE = IStillImageW;
+        type LPSTILLIMAGEDEVICE = IStiDevice;
+        type LPSTILLIMAGEW = IStillImageW;
+        type LPSTINOTIFY = *mut STINOTIFY;
+        type LPSTISUBSCRIBE = *mut STISUBSCRIBE;
+        type LPSTI_DIAG = *mut STI_DIAG;
+        const MAX_NOTIFICATION_DATA: i32 = 64;
+        type PSTI = IStillImageW;
+        type PSTIDEVICE = IStiDevice;
+        type PSTIDEVICEW = *mut IStiDeviceW;
+        type PSTIW = IStillImageW;
+        type PSTI_DEVICE_INFORMATION = *mut STI_DEVICE_INFORMATIONW;
+        type PSTI_DEVICE_INFORMATIONW = *mut STI_DEVICE_INFORMATIONW;
+        type PSTI_DEVICE_STATUS = *mut STI_DEVICE_STATUS;
+        type PSTI_DEV_CAPS = *mut STI_DEV_CAPS;
+        type PSTI_ERROR_INFO = *mut STI_ERROR_INFOW;
+        type PSTI_ERROR_INFOW = *mut STI_ERROR_INFOW;
+        type PSTI_WIA_DEVICE_INFORMATION = *mut STI_WIA_DEVICE_INFORMATIONW;
+        type PSTI_WIA_DEVICE_INFORMATIONW = *mut STI_WIA_DEVICE_INFORMATIONW;
+        const STIEDFL_ALLDEVICES: i32 = 0;
+        const STIEDFL_ATTACHEDONLY: i32 = 1;
+        #[packed(8)]
+        struct STINOTIFY {
+            dwSize: DWORD,
+            guidNotificationCode: GUID,
+            abNotificationData: [BYTE; 64],
+        }
+        #[packed(8)]
+        struct STISUBSCRIBE {
+            dwSize: DWORD,
+            dwFlags: DWORD,
+            dwFilter: DWORD,
+            hWndNotify: HWND,
+            hEvent: HANDLE,
+            uiNotificationMessage: UINT,
+        }
+        #[encoding("ansi")]
+        const STI_ADD_DEVICE_BROADCAST_ACTION: String = "Arrival";
+        #[encoding("ansi")]
+        const STI_ADD_DEVICE_BROADCAST_STRING: String = "STI\\Arrival\\%s";
+        const STI_DEVICE_CREATE_BOTH: i32 = 3;
+        const STI_DEVICE_CREATE_DATA: i32 = 2;
+        const STI_DEVICE_CREATE_MASK: i32 = 65535;
+        const STI_DEVICE_CREATE_STATUS: i32 = 1;
+        type STI_DEVICE_INFORMATION = STI_DEVICE_INFORMATIONW;
+        #[packed(8)]
+        struct STI_DEVICE_INFORMATIONW {
+            dwSize: DWORD,
+            DeviceType: STI_DEVICE_TYPE,
+            szDeviceInternalName: [WCHAR; 128],
+            DeviceCapabilities: STI_DEV_CAPS,
+            dwHardwareConfiguration: DWORD,
+            pszVendorDescription: LPWSTR,
+            pszDeviceDescription: LPWSTR,
+            pszPortName: LPWSTR,
+            pszPropProvider: LPWSTR,
+            pszLocalName: LPWSTR,
+        }
+        #[repr(i32)]
+        enum STI_DEVICE_MJ_TYPE {
+            StiDeviceTypeDefault = 0,
+            StiDeviceTypeScanner = 1,
+            StiDeviceTypeDigitalCamera = 2,
+            StiDeviceTypeStreamingVideo = 3,
+        }
+        #[packed(8)]
+        struct STI_DEVICE_STATUS {
+            dwSize: DWORD,
+            StatusMask: DWORD,
+            dwOnlineState: DWORD,
+            dwHardwareStatusCode: DWORD,
+            dwEventHandlingState: DWORD,
+            dwPollingInterval: DWORD,
+        }
+        type STI_DEVICE_TYPE = u32;
+        const STI_DEVSTATUS_EVENTS_STATE: i32 = 2;
+        const STI_DEVSTATUS_ONLINE_STATE: i32 = 1;
+        #[packed(8)]
+        struct STI_DEV_CAPS {
+            dwGeneric: DWORD,
+        }
+        #[packed(8)]
+        struct STI_DIAG {
+            dwSize: DWORD,
+            dwBasicDiagCode: DWORD,
+            dwVendorDiagCode: DWORD,
+            dwStatusMask: DWORD,
+            sErrorInfo: STI_ERROR_INFO,
+        }
+        const STI_DIAGCODE_HWPRESENCE: i32 = 1;
+        type STI_ERROR_INFO = STI_ERROR_INFOW;
+        #[packed(8)]
+        struct STI_ERROR_INFOW {
+            dwSize: DWORD,
+            dwGenericError: DWORD,
+            dwVendorError: DWORD,
+            szExtendedErrorText: [WCHAR; 255],
+        }
+        const STI_EVENTHANDLING_ENABLED: i32 = 1;
+        const STI_EVENTHANDLING_PENDING: i32 = 4;
+        const STI_EVENTHANDLING_POLLING: i32 = 2;
+        const STI_GENCAP_AUTO_PORTSELECT: i32 = 8;
+        const STI_GENCAP_COMMON_MASK: DWORD = 255;
+        const STI_GENCAP_GENERATE_ARRIVALEVENT: i32 = 4;
+        const STI_GENCAP_NOTIFICATIONS: i32 = 1;
+        const STI_GENCAP_POLLING_NEEDED: i32 = 2;
+        const STI_GENCAP_SUBSET: i32 = 32;
+        const STI_GENCAP_WIA: i32 = 16;
+        const STI_HW_CONFIG_PARALLEL: i32 = 16;
+        const STI_HW_CONFIG_SCSI: i32 = 2;
+        const STI_HW_CONFIG_SERIAL: i32 = 8;
+        const STI_HW_CONFIG_UNKNOWN: i32 = 1;
+        const STI_HW_CONFIG_USB: i32 = 4;
+        const STI_MAX_INTERNAL_NAME_LENGTH: i32 = 128;
+        const STI_ONLINESTATE_BUSY: i32 = 256;
+        const STI_ONLINESTATE_ERROR: i32 = 4;
+        const STI_ONLINESTATE_INITIALIZING: i32 = 1024;
+        const STI_ONLINESTATE_IO_ACTIVE: i32 = 128;
+        const STI_ONLINESTATE_OFFLINE: i32 = 64;
+        const STI_ONLINESTATE_OPERATIONAL: i32 = 1;
+        const STI_ONLINESTATE_PAPER_JAM: i32 = 16;
+        const STI_ONLINESTATE_PAPER_PROBLEM: i32 = 32;
+        const STI_ONLINESTATE_PAUSED: i32 = 8;
+        const STI_ONLINESTATE_PENDING: i32 = 2;
+        const STI_ONLINESTATE_POWER_SAVE: i32 = 8192;
+        const STI_ONLINESTATE_TRANSFERRING: i32 = 512;
+        const STI_ONLINESTATE_USER_INTERVENTION: i32 = 4096;
+        const STI_ONLINESTATE_WARMING_UP: i32 = 2048;
+        type STI_RAW_CONTROL_CODE = u32;
+        const STI_RAW_RESERVED: i32 = 4096;
+        #[encoding("ansi")]
+        const STI_REMOVE_DEVICE_BROADCAST_ACTION: String = "Removal";
+        #[encoding("ansi")]
+        const STI_REMOVE_DEVICE_BROADCAST_STRING: String = "STI\\Removal\\%s";
+        const STI_SUBSCRIBE_FLAG_EVENT: i32 = 2;
+        const STI_SUBSCRIBE_FLAG_WINDOW: i32 = 1;
+        const STI_TRACE_ERROR: i32 = 4;
+        const STI_TRACE_INFORMATION: i32 = 1;
+        const STI_TRACE_WARNING: i32 = 2;
+        const STI_UNICODE: i32 = 1;
+        const STI_VERSION: i32 = 2;
+        const STI_VERSION_3: i32 = 16777219;
+        const STI_VERSION_FLAG_MASK: u32 = 4278190080;
+        const STI_VERSION_FLAG_UNICODE: i32 = 16777216;
+        const STI_VERSION_MIN_ALLOWED: i32 = 2;
+        const STI_VERSION_REAL: i32 = 2;
+        type STI_WIA_DEVICE_INFORMATION = STI_WIA_DEVICE_INFORMATIONW;
+        #[packed(8)]
+        struct STI_WIA_DEVICE_INFORMATIONW {
+            dwSize: DWORD,
+            DeviceType: STI_DEVICE_TYPE,
+            szDeviceInternalName: [WCHAR; 128],
+            DeviceCapabilities: STI_DEV_CAPS,
+            dwHardwareConfiguration: DWORD,
+            pszVendorDescription: LPWSTR,
+            pszDeviceDescription: LPWSTR,
+            pszPortName: LPWSTR,
+            pszPropProvider: LPWSTR,
+            pszLocalName: LPWSTR,
+            pszUiDll: LPWSTR,
+            pszServer: LPWSTR,
+        }
+        #[library("STI.dll", import = "StiCreateInstanceW")]
+        extern fn StiCreateInstance(hinst: HINSTANCE, dwVer: DWORD, ppSti: *mut IStillImageW, punkOuter: LPUNKNOWN) -> HRESULT;
+        #[library("STI.dll")]
+        extern fn StiCreateInstanceW(hinst: HINSTANCE, dwVer: DWORD, ppSti: *mut IStillImageW, punkOuter: LPUNKNOWN) -> HRESULT;
+        const WIA_INCOMPAT_XP: i32 = 1;
+    }
+}

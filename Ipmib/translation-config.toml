@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ipmib"
+rdl = "metadata/win32/ipmib.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ipmib.generated"
+
+[allowlist]
+# ipmib.rdl is MIB_IP*/TCP*/UDP* table types (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

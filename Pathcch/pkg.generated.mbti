@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Pathcch"
+
+// Values
+pub const WIN32_PACKAGE : String = "Pathcch"
+
+pub fn add_backslash(Bytes) -> Result[Unit, Int32]
+
+pub fn add_extension(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn alloc_canonicalize(Bytes, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn alloc_combine(Bytes, Bytes, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn append(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn append_ex(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn canonicalize(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn canonicalize_ex(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn combine(Bytes, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn combine_ex(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn find_extension(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn is_root(Bytes) -> Bool
+
+pub fn is_unc_ex(Bytes, UInt64) -> Bool
+
+pub fn remove_backslash(Bytes) -> Result[Unit, Int32]
+
+pub fn remove_extension(Bytes) -> Result[Unit, Int32]
+
+pub fn remove_file_spec(Bytes) -> Result[Unit, Int32]
+
+pub fn rename_extension(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn skip_root(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn strip_prefix(Bytes) -> Result[Unit, Int32]
+
+pub fn strip_to_root(Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

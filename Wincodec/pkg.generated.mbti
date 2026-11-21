@@ -1,0 +1,287 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Wincodec"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_WICRect_Height : Int32 = 12
+
+pub const OFF_WICRect_Width : Int32 = 8
+
+pub const OFF_WICRect_X : Int32 = 0
+
+pub const OFF_WICRect_Y : Int32 = 4
+
+pub const SIZEOF_WICRect : Int32 = 16
+
+pub const WICBitmapCacheOnDemand : Int32 = 1
+
+pub const WICBitmapCacheOnLoad : Int32 = 2
+
+pub const WICBitmapDitherTypeDualSpiral4x4 : Int32 = 6
+
+pub const WICBitmapDitherTypeDualSpiral8x8 : Int32 = 7
+
+pub const WICBitmapDitherTypeErrorDiffusion : Int32 = 8
+
+pub const WICBitmapDitherTypeNone : Int32 = 0
+
+pub const WICBitmapDitherTypeOrdered16x16 : Int32 = 3
+
+pub const WICBitmapDitherTypeOrdered4x4 : Int32 = 1
+
+pub const WICBitmapDitherTypeOrdered8x8 : Int32 = 2
+
+pub const WICBitmapDitherTypeSolid : Int32 = 0
+
+pub const WICBitmapDitherTypeSpiral4x4 : Int32 = 4
+
+pub const WICBitmapDitherTypeSpiral8x8 : Int32 = 5
+
+pub const WICBitmapEncoderCacheInMemory : Int32 = 0
+
+pub const WICBitmapEncoderCacheTempFile : Int32 = 1
+
+pub const WICBitmapEncoderNoCache : Int32 = 2
+
+pub const WICBitmapLockRead : Int32 = 1
+
+pub const WICBitmapLockWrite : Int32 = 2
+
+pub const WICBitmapNoCache : Int32 = 0
+
+pub const WICBitmapPaletteTypeCustom : Int32 = 0
+
+pub const WICBitmapPaletteTypeFixedBW : Int32 = 2
+
+pub const WICBitmapPaletteTypeFixedGray16 : Int32 = 11
+
+pub const WICBitmapPaletteTypeFixedGray256 : Int32 = 12
+
+pub const WICBitmapPaletteTypeFixedGray4 : Int32 = 10
+
+pub const WICBitmapPaletteTypeFixedHalftone125 : Int32 = 6
+
+pub const WICBitmapPaletteTypeFixedHalftone216 : Int32 = 7
+
+pub const WICBitmapPaletteTypeFixedHalftone252 : Int32 = 8
+
+pub const WICBitmapPaletteTypeFixedHalftone256 : Int32 = 9
+
+pub const WICBitmapPaletteTypeFixedHalftone27 : Int32 = 4
+
+pub const WICBitmapPaletteTypeFixedHalftone64 : Int32 = 5
+
+pub const WICBitmapPaletteTypeFixedHalftone8 : Int32 = 3
+
+pub const WICBitmapPaletteTypeFixedWebPalette : Int32 = 7
+
+pub const WICBitmapPaletteTypeMedianCut : Int32 = 1
+
+pub const WICDecodeMetadataCacheOnDemand : Int32 = 0
+
+pub const WICDecodeMetadataCacheOnLoad : Int32 = 1
+
+pub const WIN32_PACKAGE : String = "Wincodec"
+
+pub fn clsid_wic_imaging_factory() -> @Win32Runtime.Guid
+
+pub fn guid_container_format_png() -> @Win32Runtime.Guid
+
+pub fn guid_wic_pixel_format_32bpp_bgra() -> @Win32Runtime.Guid
+
+pub fn guid_wic_pixel_format_32bpp_pbgra() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_bitmap() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_bitmap_encoder() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_bitmap_frame_encode() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_bitmap_lock() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_bitmap_source() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_imaging_factory() -> @Win32Runtime.Guid
+
+pub fn iid_iwic_stream() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IWICBitmap {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICBitmap::add_ref(Self) -> UInt32
+pub fn IWICBitmap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICBitmap::copy_palette(Self, UInt64) -> Int32
+pub fn IWICBitmap::copy_pixels(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IWICBitmap::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICBitmap::from_raw(UInt64) -> Self?
+pub fn IWICBitmap::get_pixel_format(Self, UInt64) -> Int32
+pub fn IWICBitmap::get_resolution(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmap::get_size(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmap::lock(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn IWICBitmap::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmap::raw_ptr(Self) -> UInt64
+pub fn IWICBitmap::read_pixel_u32(Self, Int32, Int32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IWICBitmap::release(Self) -> UInt32
+pub fn IWICBitmap::set_palette(Self, UInt64) -> Int32
+pub fn IWICBitmap::set_resolution(Self, Double, Double) -> Int32
+
+pub struct IWICBitmapEncoder {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICBitmapEncoder::add_ref(Self) -> UInt32
+pub fn IWICBitmapEncoder::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICBitmapEncoder::commit(Self) -> Int32
+pub fn IWICBitmapEncoder::create_new_frame(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapEncoder::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICBitmapEncoder::from_raw(UInt64) -> Self?
+pub fn IWICBitmapEncoder::get_container_format(Self, UInt64) -> Int32
+pub fn IWICBitmapEncoder::get_encoder_info(Self, UInt64) -> Int32
+pub fn IWICBitmapEncoder::get_metadata_query_writer(Self, UInt64) -> Int32
+pub fn IWICBitmapEncoder::initialize(Self, UInt64, Int32) -> Int32
+pub fn IWICBitmapEncoder::new_frame(Self) -> IWICBitmapFrameEncode raise @Win32Runtime.Win32Failure
+pub fn IWICBitmapEncoder::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapEncoder::raw_ptr(Self) -> UInt64
+pub fn IWICBitmapEncoder::release(Self) -> UInt32
+pub fn IWICBitmapEncoder::set_color_contexts(Self, UInt32, UInt64) -> Int32
+pub fn IWICBitmapEncoder::set_palette(Self, UInt64) -> Int32
+pub fn IWICBitmapEncoder::set_preview(Self, UInt64) -> Int32
+pub fn IWICBitmapEncoder::set_thumbnail(Self, UInt64) -> Int32
+
+pub struct IWICBitmapFrameEncode {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICBitmapFrameEncode::add_ref(Self) -> UInt32
+pub fn IWICBitmapFrameEncode::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICBitmapFrameEncode::commit(Self) -> Int32
+pub fn IWICBitmapFrameEncode::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICBitmapFrameEncode::from_raw(UInt64) -> Self?
+pub fn IWICBitmapFrameEncode::get_metadata_query_writer(Self, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::initialize(Self, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::raw_ptr(Self) -> UInt64
+pub fn IWICBitmapFrameEncode::release(Self) -> UInt32
+pub fn IWICBitmapFrameEncode::set_color_contexts(Self, UInt32, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::set_palette(Self, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::set_pixel_format(Self, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::set_resolution(Self, Double, Double) -> Int32
+pub fn IWICBitmapFrameEncode::set_size(Self, UInt32, UInt32) -> Int32
+pub fn IWICBitmapFrameEncode::set_thumbnail(Self, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::write_pixels(Self, UInt32, UInt32, UInt32, UInt64) -> Int32
+pub fn IWICBitmapFrameEncode::write_source(Self, UInt64, UInt64) -> Int32
+
+pub struct IWICBitmapLock {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICBitmapLock::add_ref(Self) -> UInt32
+pub fn IWICBitmapLock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICBitmapLock::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICBitmapLock::from_raw(UInt64) -> Self?
+pub fn IWICBitmapLock::get_data_pointer(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapLock::get_pixel_format(Self, UInt64) -> Int32
+pub fn IWICBitmapLock::get_size(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapLock::get_stride(Self, UInt64) -> Int32
+pub fn IWICBitmapLock::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapLock::raw_ptr(Self) -> UInt64
+pub fn IWICBitmapLock::release(Self) -> UInt32
+
+pub struct IWICBitmapSource {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICBitmapSource::add_ref(Self) -> UInt32
+pub fn IWICBitmapSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICBitmapSource::copy_palette(Self, UInt64) -> Int32
+pub fn IWICBitmapSource::copy_pixels(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IWICBitmapSource::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICBitmapSource::from_raw(UInt64) -> Self?
+pub fn IWICBitmapSource::get_pixel_format(Self, UInt64) -> Int32
+pub fn IWICBitmapSource::get_resolution(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapSource::get_size(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapSource::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICBitmapSource::raw_ptr(Self) -> UInt64
+pub fn IWICBitmapSource::release(Self) -> UInt32
+
+pub struct IWICImagingFactory {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICImagingFactory::add_ref(Self) -> UInt32
+pub fn IWICImagingFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICImagingFactory::create_bitmap(Self, UInt32, UInt32, UInt64, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_clipper(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_flip_rotator(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_from_hbitmap(Self, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_from_hicon(Self, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_from_memory(Self, UInt32, UInt32, UInt64, UInt32, UInt32, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_from_source(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_from_source_rect(Self, UInt64, UInt32, UInt32, UInt32, UInt32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_bitmap_scaler(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_color_context(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_color_transformer(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_component_enumerator(Self, UInt32, UInt32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_component_info(Self, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_decoder(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_decoder_from_file_handle(Self, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_decoder_from_filename(Self, UInt64, UInt64, UInt32, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_decoder_from_stream(Self, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn IWICImagingFactory::create_encoder(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_fast_metadata_encoder_from_decoder(Self, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_fast_metadata_encoder_from_frame_decode(Self, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_format_converter(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_palette(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::create_query_writer(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_query_writer_from_reader(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::create_stream(Self, UInt64) -> Int32
+pub fn IWICImagingFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICImagingFactory::from_raw(UInt64) -> Self?
+pub fn IWICImagingFactory::new_bitmap(Self, UInt32, UInt32, @Win32Runtime.Guid, cache_option? : Int32) -> IWICBitmap raise @Win32Runtime.Win32Failure
+pub fn IWICImagingFactory::new_encoder(Self, @Win32Runtime.Guid) -> IWICBitmapEncoder raise @Win32Runtime.Win32Failure
+pub fn IWICImagingFactory::new_stream(Self) -> IWICStream raise @Win32Runtime.Win32Failure
+pub fn IWICImagingFactory::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICImagingFactory::raw_ptr(Self) -> UInt64
+pub fn IWICImagingFactory::release(Self) -> UInt32
+pub fn IWICImagingFactory::save_bitmap_png(Self, UInt64, UInt32, UInt32, @Win32Runtime.Guid, String) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure
+
+pub struct IWICStream {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IWICStream::add_ref(Self) -> UInt32
+pub fn IWICStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IWICStream::clone(Self, UInt64) -> Int32
+pub fn IWICStream::commit(Self, UInt32) -> Int32
+pub fn IWICStream::copy_to(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICStream::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWICStream::from_raw(UInt64) -> Self?
+pub fn IWICStream::init_from_path(Self, String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWICStream::initialize_from_filename(Self, UInt64, UInt32) -> Int32
+pub fn IWICStream::initialize_from_i_stream(Self, UInt64) -> Int32
+pub fn IWICStream::initialize_from_i_stream_region(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IWICStream::initialize_from_memory(Self, UInt64, UInt32) -> Int32
+pub fn IWICStream::lock_region(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IWICStream::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IWICStream::raw_ptr(Self) -> UInt64
+pub fn IWICStream::read(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn IWICStream::release(Self) -> UInt32
+pub fn IWICStream::revert(Self) -> Int32
+pub fn IWICStream::seek(Self, Int64, UInt32, UInt64) -> Int32
+pub fn IWICStream::set_size(Self, UInt64) -> Int32
+pub fn IWICStream::stat(Self, UInt64, UInt32) -> Int32
+pub fn IWICStream::unlock_region(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IWICStream::write(Self, UInt64, UInt32, UInt64) -> Int32
+
+pub struct WicRect {
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+}
+pub fn WicRect::new(Int32, Int32, Int32, Int32) -> Self
+pub fn WicRect::to_bytes(Self) -> Bytes
+
+// Type aliases
+
+// Traits

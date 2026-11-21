@@ -1,0 +1,145 @@
+[unit]
+framework = "Winuser"
+rdl = "metadata/win32/winuser.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winuser.generated"
+
+[allowlist]
+MsgWaitForMultipleObjects = true
+MsgWaitForMultipleObjectsEx = true
+WaitMessage = true
+EnumWindows = true
+EnumChildWindows = true
+MessageBoxW = true
+MessageBoxA = true
+MessageBeep = true
+GetSystemMetrics = true
+GetDesktopWindow = true
+GetForegroundWindow = true
+SetForegroundWindow = true
+IsWindow = true
+ShowWindow = true
+GetAsyncKeyState = true
+GetCursorPos = true
+SetCursorPos = true
+GetMessageW = true
+PeekMessageW = true
+TranslateMessage = true
+DispatchMessageW = true
+PostQuitMessage = true
+PostMessageW = true
+SendMessageW = true
+DefWindowProcW = true
+CreateWindowExW = true
+DestroyWindow = true
+UpdateWindow = true
+GetClientRect = true
+GetWindowRect = true
+GetDC = true
+ReleaseDC = true
+RegisterClassExW = true
+UnregisterClassW = true
+BeginPaint = true
+EndPaint = true
+InvalidateRect = true
+SetTimer = true
+KillTimer = true
+SetWindowLongPtrW = true
+GetWindowLongPtrW = true
+LoadCursorW = true
+LoadIconW = true
+CreatePopupMenu = true
+DestroyMenu = true
+AppendMenuW = true
+TrackPopupMenu = true
+GetWindowTextW = true
+GetWindowTextLengthW = true
+SetWindowTextW = true
+SetWindowPos = true
+MoveWindow = true
+GetMessagePos = true
+OpenClipboard = true
+CloseClipboard = true
+EmptyClipboard = true
+GetClipboardData = true
+SetClipboardData = true
+GetDpiForWindow = true
+SetProcessDpiAwarenessContext = true
+FillRect = true
+FrameRect = true
+DrawTextW = true
+GetGuiResources = true
+GetProcessWindowStation = true
+GetUserObjectInformationW = true
+
+# Sys extern names that would clash with Typed wrappers in typed.mbt.
+[rename]
+EnumWindows = "enum_windows_sys"
+EnumChildWindows = "enum_child_windows_sys"
+
+[constants]
+WM_NULL = true
+WM_CREATE = true
+WM_DESTROY = true
+WM_MOVE = true
+WM_SIZE = true
+WM_ACTIVATE = true
+WM_SETFOCUS = true
+WM_KILLFOCUS = true
+WM_ENABLE = true
+WM_SETTEXT = true
+WM_GETTEXT = true
+WM_PAINT = true
+WM_CLOSE = true
+WM_QUIT = true
+WM_ERASEBKGND = true
+WM_SHOWWINDOW = true
+WM_SETCURSOR = true
+WM_GETMINMAXINFO = true
+WM_KEYDOWN = true
+WM_KEYUP = true
+WM_CHAR = true
+WM_SYSKEYDOWN = true
+WM_SYSKEYUP = true
+WM_COMMAND = true
+WM_SYSCOMMAND = true
+WM_TIMER = true
+WM_HSCROLL = true
+WM_VSCROLL = true
+WM_MOUSEMOVE = true
+WM_LBUTTONDOWN = true
+WM_LBUTTONUP = true
+WM_RBUTTONDOWN = true
+WM_RBUTTONUP = true
+WM_MBUTTONDOWN = true
+WM_MBUTTONUP = true
+WM_MOUSEWHEEL = true
+WM_DPICHANGED = true
+WM_USER = true
+WM_APP = true
+CW_USEDEFAULT = true
+CF_UNICODETEXT = true
+DPI_AWARENESS_CONTEXT_UNAWARE = true
+DPI_AWARENESS_CONTEXT_SYSTEM_AWARE = true
+DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE = true
+DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = true
+DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED = true
+
+[enums]
+WINDOW_STYLE = true
+SHOW_WINDOW_CMD = true
+SYSTEM_METRICS_INDEX = true
+MESSAGEBOX_STYLE = true
+DRAW_TEXT_FORMAT = true
+GET_GUI_RESOURCES_FLAGS = true
+
+[nogil]
+# Blocking APIs: the Sys extern binds a generated trampoline that releases the
+# MoonBit GIL around the call (generated/Winuser/nogil.generated.c; TRANSLATOR.md).
+GetMessageW = true
+MsgWaitForMultipleObjects = true
+MsgWaitForMultipleObjectsEx = true
+WaitMessage = true
+
+[link]
+msvc_libs = "user32.lib"

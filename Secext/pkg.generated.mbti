@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Secext"
+
+// Values
+pub const WIN32_PACKAGE : String = "Secext"
+
+pub fn computer_object_name_w(Int32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_translate_name_w(Bytes, Int32, Int32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn user_name_ex_w(Int32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

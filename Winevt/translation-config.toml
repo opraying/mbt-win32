@@ -1,0 +1,39 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winevt"
+rdl = "metadata/win32/winevt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winevt.generated"
+
+[allowlist]
+# Skipped: EvtSubscribe (callback), EvtFormatMessage/metadata enums, channel-config mutators.
+EvtQuery = true
+EvtNext = true
+EvtClose = true
+EvtRender = true
+EvtSeek = true
+EvtCancel = true
+EvtOpenLog = true
+EvtOpenSession = true
+EvtCreateBookmark = true
+EvtUpdateBookmark = true
+EvtOpenChannelEnum = true
+EvtNextChannelPath = true
+EvtGetExtendedStatus = true
+EvtCreateRenderContext = true
+
+[enums]
+EVT_QUERY_FLAGS = true
+EVT_RENDER_FLAGS = true
+EVT_RENDER_CONTEXT_FLAGS = true
+EVT_SYSTEM_PROPERTY_ID = true
+EVT_VARIANT_TYPE = true
+
+[nogil]
+# EvtNext can block (timeout) while the service fetches records.
+EvtNext = true
+EvtQuery = true
+
+[link]
+msvc_libs = "wevtapi.lib"

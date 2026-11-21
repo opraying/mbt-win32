@@ -1,0 +1,37 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sysinfoapi"
+rdl = "metadata/win32/sysinfoapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sysinfoapi.generated"
+
+[allowlist]
+GetTickCount = true
+GetTickCount64 = true
+GetSystemInfo = true
+GetNativeSystemInfo = true
+GetLocalTime = true
+SetLocalTime = true
+GetSystemTime = true
+SetSystemTime = true
+GetSystemTimeAsFileTime = true
+GetSystemTimePreciseAsFileTime = true
+GetPhysicallyInstalledSystemMemory = true
+GetWindowsDirectoryW = true
+GetSystemDirectoryW = true
+GetSystemWindowsDirectoryW = true
+GlobalMemoryStatusEx = true
+GetComputerNameExW = true
+GetProductInfo = true
+GetVersionExW = true
+
+[struct_sizes]
+SYSTEM_INFO = 48
+SYSTEMTIME = 16
+FILETIME = 8
+MEMORYSTATUSEX = 64
+OSVERSIONINFOEXW = 284
+
+[link]
+msvc_libs = "kernel32.lib"

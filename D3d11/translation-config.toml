@@ -1,0 +1,22 @@
+[unit]
+framework = "D3d11"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "d3d11.generated"
+
+[allowlist]
+D3D11CreateDevice = true
+D3D11CreateDeviceAndSwapChain = true
+
+[constants]
+D3D11_SDK_VERSION = true
+
+[enums]
+D3D11_CREATE_DEVICE_FLAG = true
+D3D_DRIVER_TYPE = true
+D3D_FEATURE_LEVEL = true
+
+[interfaces]
+names = ["ID3D11Device", "ID3D11DeviceContext"]
+
+[link]
+msvc_libs = "d3d11.lib"

@@ -1,0 +1,12 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Winreg",
+  "win32/Bcrypt",
+  "win32/Processthreadsapi",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

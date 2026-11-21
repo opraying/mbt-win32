@@ -1,0 +1,36 @@
+[unit]
+framework = "Esent"
+rdl = "metadata/win32/esent.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "esent.generated"
+
+[allowlist]
+# ESENT Jet* lifecycle / table / column W subset. Skip A twins, undecorated A-aliases, callbacks.
+JetCreateInstance2W = true
+JetInit = true
+JetTerm = true
+JetTerm2 = true
+JetBeginSessionW = true
+JetEndSession = true
+JetCreateDatabase2W = true
+JetAttachDatabase2W = true
+JetDetachDatabase2W = true
+JetOpenDatabaseW = true
+JetCloseDatabase = true
+JetCreateTableW = true
+JetOpenTableW = true
+JetCloseTable = true
+JetAddColumnW = true
+JetGetTableColumnInfoW = true
+JetBeginTransaction = true
+JetCommitTransaction = true
+JetRollback = true
+JetMove = true
+JetPrepareUpdate = true
+JetSetColumn = true
+JetRetrieveColumn = true
+JetUpdate = true
+JetDelete = true
+
+[link]
+msvc_libs = "esent.lib"

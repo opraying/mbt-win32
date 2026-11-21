@@ -1,0 +1,37 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Foundation_Collections"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Foundation.Collections"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "StringMap",
+  "PropertySet",
+  "ValueSet",
+  "IPropertySet",
+  "CollectionChange",
+]
+# Concrete instantiations used by @WinRT (StringMap, PropertySet,
+# StringVector(View), MapChanged).
+generics = [
+  "Windows.Foundation.Collections.IIterable`1<String>",
+  "Windows.Foundation.Collections.IIterator`1<String>",
+  "Windows.Foundation.Collections.IVector`1<String>",
+  "Windows.Foundation.Collections.IVectorView`1<String>",
+  "Windows.Foundation.Collections.IMap`2<String, String>",
+  "Windows.Foundation.Collections.IMapView`2<String, String>",
+  "Windows.Foundation.Collections.IKeyValuePair`2<String, String>",
+  "Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>",
+  "Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>",
+  "Windows.Foundation.Collections.IMap`2<String, Object>",
+  "Windows.Foundation.Collections.IMapView`2<String, Object>",
+  "Windows.Foundation.Collections.IObservableMap`2<String, Object>",
+  "Windows.Foundation.Collections.IKeyValuePair`2<String, Object>",
+  "Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>",
+  "Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>",
+  "Windows.Foundation.Collections.IMapChangedEventArgs`1<String>",
+]

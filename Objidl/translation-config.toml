@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Objidl"
+rdl = "metadata/win32/objidl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "objidl.generated"
+
+[allowlist]
+# objidl.rdl is COM/OLE interfaces + SNB UserMarshal helpers; Sys stub is types-only for now.
+__no_methods__ = true
+
+[interfaces]
+names = ["IPersistFile"]
+
+[link]
+msvc_libs = "kernel32.lib"

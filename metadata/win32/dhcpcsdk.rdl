@@ -1,0 +1,6 @@
+// Win32 DHCP client API (dhcpcsdk.h); no windows-rs RDL — stub for config path only; methods come from winmd.
+#[win32]
+mod Windows {
+    mod Win32 {
+    }
+}

@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Intsafe"
+
+// Values
+pub const BYTE_ERROR : Int32 = 255
+
+pub const BYTE_MAX : Int32 = 255
+
+pub const DWORD64_MAX : UInt64 = 18446744073709551615
+
+pub const DWORD_ERROR : UInt32 = 4294967295
+
+pub const INT16_ERROR : Int32 = -1
+
+pub const INT16_MAX : Int32 = 32767
+
+pub const INT16_MIN : Int32 = -32768
+
+pub const INT32_ERROR : Int32 = -1
+
+pub const INT32_MAX : Int32 = 2147483647
+
+pub const INT32_MIN : Int32 = -2147483648
+
+pub const INT8_ERROR : Int32 = -1
+
+pub const INT8_MAX : Int32 = 127
+
+pub const INT8_MIN : Int32 = -128
+
+pub const INTSAFE_E_ARITHMETIC_OVERFLOW : Int32 = -2147024362
+
+pub const INT_ERROR : Int32 = -1
+
+pub const SIZE_T_MAX : UInt64 = 18446744073709551615
+
+pub const UINT_PTR_MAX : UInt64 = 18446744073709551615
+
+pub const WIN32_PACKAGE : String = "Intsafe"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

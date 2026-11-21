@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Ntdsapi"
+rdl = "metadata/win32/ntdsapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ntdsapi.generated"
+
+[allowlist]
+# AD DS bind/crack/list W subset. Skip A twins and replica/spn long-tail.
+DsBindW = true
+DsBindWithSpnW = true
+DsBindWithSpnExW = true
+DsUnBindW = true
+DsBindingSetTimeout = true
+DsCrackNamesW = true
+DsFreeNameResultW = true
+DsGetDomainControllerInfoW = true
+DsFreeDomainControllerInfoW = true
+DsListSitesW = true
+DsListServersInSiteW = true
+DsListDomainsInSiteW = true
+DsMapSchemaGuidsW = true
+DsFreeSchemaGuidMapW = true
+
+[link]
+msvc_libs = "ntdsapi.lib"

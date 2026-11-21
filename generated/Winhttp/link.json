@@ -1,0 +1,5 @@
+{
+  "package": "win32/Winhttp",
+  "dlls": ["winhttp.dll"],
+  "msvc_libs": ["winhttp.lib"]
+}

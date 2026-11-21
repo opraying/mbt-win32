@@ -1,0 +1,19 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Xinput"
+rdl = "metadata/win32/xinput.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "xinput.generated"
+
+[allowlist]
+XInputEnable = true
+XInputGetState = true
+XInputSetState = true
+XInputGetCapabilities = true
+XInputGetBatteryInformation = true
+XInputGetKeystroke = true
+XInputGetAudioDeviceIds = true
+
+[link]
+msvc_libs = "xinput.lib"

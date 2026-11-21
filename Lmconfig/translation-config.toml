@@ -1,0 +1,17 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmconfig"
+rdl = "metadata/win32/lmconfig.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmconfig.generated"
+
+[allowlist]
+# NetConfig* helpers via netapi32. Prefer W; skip A (none in RDL).
+NetConfigGet = true
+NetConfigGetAll = true
+NetConfigSet = true
+
+[link]
+msvc_libs = "netapi32.lib"
+supported_targets = "native"

@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dsgetdc"
+
+// Values
+pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int32 = 8
+
+pub const OFF_SOCKET_ADDRESS_lpSockaddr : Int32 = 0
+
+pub const SIZEOF_SOCKET_ADDRESS : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Dsgetdc"
+
+pub fn deregister_dns_host_records_w(Bytes, Bytes, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn enumerate_domain_trusts_w(Bytes, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_dc_close_w(UInt64) -> Unit
+
+pub fn get_dc_name_w(Bytes, Bytes, UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_dc_next_w(UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_dc_open_w(Bytes, UInt32, Bytes, UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_dc_site_coverage_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_site_name_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn validate_subnet_name_w(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

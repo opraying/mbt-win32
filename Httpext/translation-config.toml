@@ -1,0 +1,13 @@
+[unit]
+framework = "Httpext"
+rdl = "metadata/win32/httpext.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "httpext.generated"
+
+[allowlist]
+# ISAPI extension entry points (RpcProxy.dll). Skip PFN_* callback typedefs.
+GetExtensionVersion = true
+HttpExtensionProc = true
+
+[link]
+msvc_libs = "RpcProxy.lib"

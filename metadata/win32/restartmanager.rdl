@@ -1,0 +1,115 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        const CCH_RM_MAX_APP_NAME: i32 = 255;
+        const CCH_RM_MAX_SVC_NAME: i32 = 63;
+        #[arch(X64 | Arm64)]
+        const CCH_RM_SESSION_KEY: u64 = 32;
+        #[arch(X86)]
+        const CCH_RM_SESSION_KEY: u32 = 32;
+        type PRM_FILTER_INFO = *mut RM_FILTER_INFO;
+        type PRM_PROCESS_INFO = *mut RM_PROCESS_INFO;
+        type PRM_UNIQUE_PROCESS = *mut RM_UNIQUE_PROCESS;
+        #[repr(i32)]
+        enum RM_APP_STATUS {
+            RmStatusUnknown = 0,
+            RmStatusRunning = 1,
+            RmStatusStopped = 2,
+            RmStatusStoppedOther = 4,
+            RmStatusRestarted = 8,
+            RmStatusErrorOnStop = 16,
+            RmStatusErrorOnRestart = 32,
+            RmStatusShutdownMasked = 64,
+            RmStatusRestartMasked = 128,
+        }
+        #[repr(i32)]
+        enum RM_APP_TYPE {
+            RmUnknownApp = 0,
+            RmMainWindow = 1,
+            RmOtherWindow = 2,
+            RmService = 3,
+            RmExplorer = 4,
+            RmConsole = 5,
+            RmCritical = 1000,
+        }
+        #[repr(i32)]
+        enum RM_FILTER_ACTION {
+            RmInvalidFilterAction = 0,
+            RmNoRestart = 1,
+            RmNoShutdown = 2,
+        }
+        struct RM_FILTER_INFO {
+            FilterAction: RM_FILTER_ACTION,
+            FilterTrigger: RM_FILTER_TRIGGER,
+            cbNextOffset: DWORD,
+            Anonymous: union {
+                strFilename: LPWSTR,
+                Process: RM_UNIQUE_PROCESS,
+                strServiceShortName: LPWSTR,
+            },
+        }
+        #[repr(i32)]
+        enum RM_FILTER_TRIGGER {
+            RmFilterTriggerInvalid = 0,
+            RmFilterTriggerFile = 1,
+            RmFilterTriggerProcess = 2,
+            RmFilterTriggerService = 3,
+        }
+        const RM_INVALID_PROCESS: i32 = -1;
+        const RM_INVALID_TS_SESSION: i32 = -1;
+        struct RM_PROCESS_INFO {
+            Process: RM_UNIQUE_PROCESS,
+            strAppName: [WCHAR; 256],
+            strServiceShortName: [WCHAR; 64],
+            ApplicationType: RM_APP_TYPE,
+            AppStatus: ULONG,
+            TSSessionId: DWORD,
+            bRestartable: BOOL,
+        }
+        #[repr(i32)]
+        enum RM_REBOOT_REASON {
+            RmRebootReasonNone = 0,
+            RmRebootReasonPermissionDenied = 1,
+            RmRebootReasonSessionMismatch = 2,
+            RmRebootReasonCriticalProcess = 4,
+            RmRebootReasonCriticalService = 8,
+            RmRebootReasonDetectedSelf = 16,
+        }
+        #[arch(X64 | Arm64)]
+        const RM_SESSION_KEY_LEN: u64 = 16;
+        #[arch(X86)]
+        const RM_SESSION_KEY_LEN: u32 = 16;
+        #[repr(i32)]
+        enum RM_SHUTDOWN_TYPE {
+            RmForceShutdown = 1,
+            RmShutdownOnlyRegistered = 16,
+        }
+        struct RM_UNIQUE_PROCESS {
+            dwProcessId: DWORD,
+            ProcessStartTime: FILETIME,
+        }
+        extern "C" fn RM_WRITE_STATUS_CALLBACK(#[in] nPercentComplete: UINT);
+        #[library("RstrtMgr.DLL")]
+        extern fn RmAddFilter(#[in] dwSessionHandle: DWORD, #[in] #[opt] strModuleName: LPCWSTR, #[in] #[opt] pProcess: *mut RM_UNIQUE_PROCESS, #[in] #[opt] strServiceShortName: LPCWSTR, #[in] FilterAction: RM_FILTER_ACTION) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmCancelCurrentTask(#[in] dwSessionHandle: DWORD) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmEndSession(#[in] dwSessionHandle: DWORD) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmGetFilterList(#[in] dwSessionHandle: DWORD, #[buffer(bytes(cbFilterBuf))] #[opt] #[out] pbFilterBuf: PBYTE, #[in] cbFilterBuf: DWORD, #[out] cbFilterBufNeeded: LPDWORD) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmGetList(#[in] dwSessionHandle: DWORD, #[out] pnProcInfoNeeded: *mut UINT, #[in] #[out] pnProcInfo: *mut UINT, #[buffer(*pnProcInfo)] #[in] #[opt] #[out] rgAffectedApps: *mut RM_PROCESS_INFO, #[out] lpdwRebootReasons: LPDWORD) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmJoinSession(#[out] pSessionHandle: *mut DWORD, #[in] #[incomplete] strSessionKey: *const WCHAR) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmRegisterResources(#[in] dwSessionHandle: DWORD, #[in] nFiles: UINT, #[buffer(nFiles)] #[in] #[opt] rgsFileNames: *mut LPCWSTR, #[in] nApplications: UINT, #[buffer(nApplications)] #[in] #[opt] rgApplications: *mut RM_UNIQUE_PROCESS, #[in] nServices: UINT, #[buffer(nServices)] #[in] #[opt] rgsServiceNames: *mut LPCWSTR) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmRemoveFilter(#[in] dwSessionHandle: DWORD, #[in] #[opt] strModuleName: LPCWSTR, #[in] #[opt] pProcess: *mut RM_UNIQUE_PROCESS, #[in] #[opt] strServiceShortName: LPCWSTR) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmRestart(#[in] dwSessionHandle: DWORD, #[reserved] dwRestartFlags: DWORD, #[in] #[opt] fnStatus: RM_WRITE_STATUS_CALLBACK) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmShutdown(#[in] dwSessionHandle: DWORD, #[in] lActionFlags: ULONG, #[in] #[opt] fnStatus: RM_WRITE_STATUS_CALLBACK) -> DWORD;
+        #[library("RstrtMgr.DLL")]
+        extern fn RmStartSession(#[out] pSessionHandle: *mut DWORD, #[reserved] dwSessionFlags: DWORD, #[incomplete] #[out] strSessionKey: *mut WCHAR) -> DWORD;
+    }
+}

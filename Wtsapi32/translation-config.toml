@@ -1,0 +1,26 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wtsapi32"
+rdl = "metadata/win32/wtsapi32.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wtsapi32.generated"
+
+[allowlist]
+# Skipped: Enumerate*/Query* (session info structs), cloud-auth, virtual-channel I/O buffers,
+# WTSTerminateProcess / WTSRegisterSessionNotification*.
+WTSCloseServer = true
+WTSFreeMemory = true
+WTSOpenServerW = true
+WTSOpenServerA = true
+WTSDisconnectSession = true
+WTSLogoffSession = true
+WTSActiveSessionExists = true
+WTSEnableChildSessions = true
+WTSIsChildSessionsEnabled = true
+WTSGetChildSessionId = true
+WTSVirtualChannelClose = true
+WTSUnRegisterSessionNotification = true
+
+[link]
+msvc_libs = "wtsapi32.lib"

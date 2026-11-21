@@ -1,0 +1,29 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Mmdeviceapi"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mmdeviceapi.generated"
+
+[allowlist]
+# mmdeviceapi.h is COM-only; PropVariantClear (propidl.h, ole32) frees the
+# PROPVARIANTs returned by IPropertyStore::GetValue on device property stores.
+PropVariantClear = true
+
+[constants]
+DEVICE_STATE_ACTIVE = true
+DEVICE_STATE_DISABLED = true
+DEVICE_STATE_NOTPRESENT = true
+DEVICE_STATE_UNPLUGGED = true
+DEVICE_STATEMASK_ALL = true
+
+[enums]
+EDataFlow = true
+ERole = true
+
+[interfaces]
+names = ["IMMDeviceEnumerator", "IMMDeviceCollection", "IMMDevice", "IMMEndpoint", "IPropertyStore"]
+
+[link]
+msvc_libs = "ole32.lib"
+supported_targets = "native"

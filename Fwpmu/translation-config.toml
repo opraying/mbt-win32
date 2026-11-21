@@ -1,0 +1,28 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Fwpmu"
+rdl = "metadata/win32/fwpmu.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "fwpmu.generated"
+
+[allowlist]
+# Skipped: *Subscribe* callbacks, IPsec/Ikeext COM-ish blobs, security-info getters/setters, enum/get-by-* heavy structs.
+FwpmEngineOpen0 = true
+FwpmEngineClose0 = true
+FwpmFreeMemory0 = true
+FwpmTransactionBegin0 = true
+FwpmTransactionCommit0 = true
+FwpmTransactionAbort0 = true
+FwpmFilterAdd0 = true
+FwpmFilterDeleteById0 = true
+FwpmFilterDeleteByKey0 = true
+FwpmSubLayerAdd0 = true
+FwpmSubLayerDeleteByKey0 = true
+FwpmProviderAdd0 = true
+FwpmProviderDeleteByKey0 = true
+FwpmCalloutDeleteById0 = true
+FwpmCalloutDeleteByKey0 = true
+
+[link]
+msvc_libs = "fwpuclnt.lib"

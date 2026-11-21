@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Amsi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Amsi"
+
+pub fn close_session(UInt64, UInt64) -> Unit
+
+pub fn initialize(Bytes) -> Result[Int32, Int32]
+
+pub fn open_session(UInt64) -> Result[Int32, Int32]
+
+pub fn try_notify_operation(UInt64, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_scan_buffer(UInt64, UInt64, UInt32, Bytes, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_scan_string(UInt64, Bytes, Bytes, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn uninitialize(UInt64) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

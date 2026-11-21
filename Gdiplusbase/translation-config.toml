@@ -1,0 +1,12 @@
+[unit]
+framework = "Gdiplusbase"
+rdl = "metadata/win32/gdiplusbase.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "gdiplusbase.generated"
+
+[allowlist]
+# gdiplusbase.rdl is GdiplusBase struct only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

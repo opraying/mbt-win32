@@ -1,0 +1,5 @@
+{
+  "package": "win32/Webservices",
+  "dlls": ["webservices.dll"],
+  "msvc_libs": ["webservices.lib"]
+}

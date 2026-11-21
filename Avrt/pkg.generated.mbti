@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Avrt"
+
+// Values
+pub const WIN32_PACKAGE : String = "Avrt"
+
+pub fn delete_thread_ordering_group(UInt64) -> Result[Unit, UInt32]
+
+pub fn leave_thread_ordering_group(UInt64) -> Result[Unit, UInt32]
+
+pub fn revert_mm_thread_characteristics(UInt64) -> Result[Unit, UInt32]
+
+pub fn set_mm_max_thread_characteristics_a(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn set_mm_max_thread_characteristics_w(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn set_mm_thread_characteristics_a(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn set_mm_thread_characteristics_w(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn set_mm_thread_priority(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn try_create_thread_ordering_group(Bytes, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_join_thread_ordering_group(Bytes, Bytes, Int32) -> Result[Unit, UInt32]
+
+pub fn try_query_system_responsiveness(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn wait_on_thread_ordering_group(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,26 @@
+[unit]
+framework = "Errhandlingapi"
+rdl = "metadata/win32/errhandlingapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "errhandlingapi.generated"
+
+[allowlist]
+GetLastError = true
+SetLastError = true
+GetErrorMode = true
+SetErrorMode = true
+GetThreadErrorMode = true
+SetThreadErrorMode = true
+FatalAppExitA = true
+FatalAppExitW = true
+RaiseException = true
+SetUnhandledExceptionFilter = true
+UnhandledExceptionFilter = true
+AddVectoredExceptionHandler = true
+RemoveVectoredExceptionHandler = true
+AddVectoredContinueHandler = true
+RemoveVectoredContinueHandler = true
+# Skipped: RaiseFailFastException (CONTEXT*); TerminateProcessOnMemoryExhaustion.
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,12 @@
+[unit]
+framework = "Excpt"
+rdl = "metadata/win32/excpt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "excpt.generated"
+
+[allowlist]
+# excpt.rdl is EXCEPTION_DISPOSITION enum only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

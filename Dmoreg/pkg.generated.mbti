@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dmoreg"
+
+// Values
+pub const WIN32_PACKAGE : String = "Dmoreg"
+
+pub fn get_name(Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn register(UInt64, Bytes, Bytes, UInt32, UInt32, Bytes, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn unregister(Bytes, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Msi"
+
+// Values
+pub const OFF_MSIFILEHASHINFO_dwData : Int32 = 4
+
+pub const OFF_MSIFILEHASHINFO_dwFileHashInfoSize : Int32 = 0
+
+pub const SIZEOF_MSIFILEHASHINFO : Int32 = 20
+
+pub const WIN32_PACKAGE : String = "Msi"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

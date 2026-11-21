@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shdeprecated"
+rdl = "metadata/win32/shdeprecated.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shdeprecated.generated"
+
+[allowlist]
+# shdeprecated.rdl is deprecated shell COM/structs + browser constants; COM projection not yet emitted.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

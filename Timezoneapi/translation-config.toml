@@ -1,0 +1,33 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Timezoneapi"
+rdl = "metadata/win32/timezoneapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "timezoneapi.generated"
+
+[allowlist]
+GetTimeZoneInformation = true
+GetDynamicTimeZoneInformation = true
+FileTimeToSystemTime = true
+SystemTimeToFileTime = true
+EnumDynamicTimeZoneInformation = true
+GetDynamicTimeZoneInformationEffectiveYears = true
+GetTimeZoneInformationForYear = true
+SetTimeZoneInformation = true
+SetDynamicTimeZoneInformation = true
+LocalFileTimeToLocalSystemTime = true
+LocalSystemTimeToLocalFileTime = true
+SystemTimeToTzSpecificLocalTime = true
+SystemTimeToTzSpecificLocalTimeEx = true
+TzSpecificLocalTimeToSystemTime = true
+# Optional TIME_ZONE_INFORMATION* still maps to Bytes (pass sized buffer; no NULL).
+
+[struct_sizes]
+TIME_ZONE_INFORMATION = 172
+DYNAMIC_TIME_ZONE_INFORMATION = 432
+SYSTEMTIME = 16
+FILETIME = 8
+
+[link]
+msvc_libs = "kernel32.lib"

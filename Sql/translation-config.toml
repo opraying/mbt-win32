@@ -1,0 +1,73 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Sql"
+rdl = "metadata/win32/sql.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "sql.generated"
+
+[allowlist]
+# ODBC core API (sql.h).
+# libraries: ODBC32.dll
+SQLAllocConnect = true
+SQLAllocEnv = true
+SQLAllocHandle = true
+SQLAllocStmt = true
+SQLBindCol = true
+SQLBindParam = true
+SQLCancel = true
+SQLCancelHandle = true
+SQLCloseCursor = true
+SQLColAttribute = true
+SQLColumns = true
+SQLCompleteAsync = true
+SQLConnect = true
+SQLCopyDesc = true
+SQLDataSources = true
+SQLDescribeCol = true
+SQLDisconnect = true
+SQLEndTran = true
+SQLError = true
+SQLExecDirect = true
+SQLExecute = true
+SQLFetch = true
+SQLFetchScroll = true
+SQLFreeConnect = true
+SQLFreeEnv = true
+SQLFreeHandle = true
+SQLFreeStmt = true
+SQLGetConnectAttr = true
+SQLGetConnectOption = true
+SQLGetCursorName = true
+SQLGetData = true
+SQLGetDescField = true
+SQLGetDescRec = true
+SQLGetDiagField = true
+SQLGetDiagRec = true
+SQLGetEnvAttr = true
+SQLGetFunctions = true
+SQLGetInfo = true
+SQLGetStmtAttr = true
+SQLGetStmtOption = true
+SQLGetTypeInfo = true
+SQLNumResultCols = true
+SQLParamData = true
+SQLPrepare = true
+SQLPutData = true
+SQLRowCount = true
+SQLSetConnectAttr = true
+SQLSetConnectOption = true
+SQLSetCursorName = true
+SQLSetDescField = true
+SQLSetDescRec = true
+SQLSetEnvAttr = true
+SQLSetParam = true
+SQLSetStmtAttr = true
+SQLSetStmtOption = true
+SQLSpecialColumns = true
+SQLStatistics = true
+SQLTables = true
+SQLTransact = true
+
+[link]
+msvc_libs = "odbc32.lib"

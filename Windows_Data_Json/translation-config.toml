@@ -1,0 +1,20 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_Data_Json"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Data.Json"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "JsonObject",
+  "JsonArray",
+  "JsonValue",
+  "IJsonValue",
+]
+# JsonArray implements IVector<IJsonValue>.
+generics = [
+  "Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>",
+]

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Magnification"
+
+// Values
+pub const OFF_MAGCOLOREFFECT_transform : Int32 = 0
+
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
+pub const SIZEOF_MAGCOLOREFFECT : Int32 = 100
+
+pub const SIZEOF_RECT : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Magnification"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

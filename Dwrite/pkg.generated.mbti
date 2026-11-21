@@ -1,0 +1,160 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dwrite"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const DWRITE_FACTORY_TYPE_ISOLATED : Int32 = 1
+
+pub const DWRITE_FACTORY_TYPE_SHARED : Int32 = 0
+
+pub const OFF_DWRITE_GLYPH_RUN_bidiLevel : Int32 = 44
+
+pub const OFF_DWRITE_GLYPH_RUN_fontEmSize : Int32 = 8
+
+pub const OFF_DWRITE_GLYPH_RUN_fontFace : Int32 = 0
+
+pub const OFF_DWRITE_GLYPH_RUN_glyphAdvances : Int32 = 24
+
+pub const OFF_DWRITE_GLYPH_RUN_glyphCount : Int32 = 12
+
+pub const OFF_DWRITE_GLYPH_RUN_glyphIndices : Int32 = 16
+
+pub const OFF_DWRITE_GLYPH_RUN_glyphOffsets : Int32 = 32
+
+pub const OFF_DWRITE_GLYPH_RUN_isSideways : Int32 = 40
+
+pub const OFF_DWRITE_MATRIX_dx : Int32 = 16
+
+pub const OFF_DWRITE_MATRIX_dy : Int32 = 20
+
+pub const OFF_DWRITE_MATRIX_m11 : Int32 = 0
+
+pub const OFF_DWRITE_MATRIX_m12 : Int32 = 4
+
+pub const OFF_DWRITE_MATRIX_m21 : Int32 = 8
+
+pub const OFF_DWRITE_MATRIX_m22 : Int32 = 12
+
+pub const OFF_DWRITE_TRIMMING_delimiter : Int32 = 4
+
+pub const OFF_DWRITE_TRIMMING_delimiterCount : Int32 = 8
+
+pub const OFF_DWRITE_TRIMMING_granularity : Int32 = 0
+
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
+pub const SIZEOF_DWRITE_GLYPH_RUN : Int32 = 48
+
+pub const SIZEOF_DWRITE_MATRIX : Int32 = 24
+
+pub const SIZEOF_DWRITE_TRIMMING : Int32 = 12
+
+pub const SIZEOF_FILETIME : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Dwrite"
+
+pub fn create_factory(Int32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn iid_id_write_factory() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_font_collection() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_text_format() -> @Win32Runtime.Guid
+
+pub fn iid_idwrite_factory() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IDWriteFactory {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IDWriteFactory::add_ref(Self) -> UInt32
+pub fn IDWriteFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IDWriteFactory::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IDWriteFactory::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
+pub fn IDWriteFactory::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
+pub fn IDWriteFactory::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
+pub fn IDWriteFactory::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
+pub fn IDWriteFactory::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
+pub fn IDWriteFactory::create_rendering_params(Self, UInt64) -> Int32
+pub fn IDWriteFactory::create_text_analyzer(Self, UInt64) -> Int32
+pub fn IDWriteFactory::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
+pub fn IDWriteFactory::create_typography(Self, UInt64) -> Int32
+pub fn IDWriteFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteFactory::from_raw(UInt64) -> Self?
+pub fn IDWriteFactory::get_gdi_interop(Self, UInt64) -> Int32
+pub fn IDWriteFactory::get_system_font_collection(Self, UInt64, Int32) -> Int32
+pub fn IDWriteFactory::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFactory::raw_ptr(Self) -> UInt64
+pub fn IDWriteFactory::register_font_collection_loader(Self, UInt64) -> Int32
+pub fn IDWriteFactory::register_font_file_loader(Self, UInt64) -> Int32
+pub fn IDWriteFactory::release(Self) -> UInt32
+pub fn IDWriteFactory::system_font_collection(Self, check_for_updates? : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::unregister_font_collection_loader(Self, UInt64) -> Int32
+pub fn IDWriteFactory::unregister_font_file_loader(Self, UInt64) -> Int32
+
+pub struct IDWriteFontCollection {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IDWriteFontCollection::add_ref(Self) -> UInt32
+pub fn IDWriteFontCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IDWriteFontCollection::find_family_name(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteFontCollection::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteFontCollection::from_raw(UInt64) -> Self?
+pub fn IDWriteFontCollection::get_font_family(Self, UInt32, UInt64) -> Int32
+pub fn IDWriteFontCollection::get_font_family_count(Self) -> UInt32
+pub fn IDWriteFontCollection::get_font_from_font_face(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontCollection::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontCollection::raw_ptr(Self) -> UInt64
+pub fn IDWriteFontCollection::release(Self) -> UInt32
+
+pub struct IDWriteTextFormat {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IDWriteTextFormat::add_ref(Self) -> UInt32
+pub fn IDWriteTextFormat::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IDWriteTextFormat::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteTextFormat::from_raw(UInt64) -> Self?
+pub fn IDWriteTextFormat::get_flow_direction(Self) -> Int32
+pub fn IDWriteTextFormat::get_font_collection(Self, UInt64) -> Int32
+pub fn IDWriteTextFormat::get_font_family_name(Self, UInt64, UInt32) -> Int32
+pub fn IDWriteTextFormat::get_font_family_name_length(Self) -> UInt32
+pub fn IDWriteTextFormat::get_font_size(Self) -> Float
+pub fn IDWriteTextFormat::get_font_stretch(Self) -> Int32
+pub fn IDWriteTextFormat::get_font_style(Self) -> Int32
+pub fn IDWriteTextFormat::get_font_weight(Self) -> Int32
+pub fn IDWriteTextFormat::get_incremental_tab_stop(Self) -> Float
+pub fn IDWriteTextFormat::get_line_spacing(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteTextFormat::get_locale_name(Self, UInt64, UInt32) -> Int32
+pub fn IDWriteTextFormat::get_locale_name_length(Self) -> UInt32
+pub fn IDWriteTextFormat::get_paragraph_alignment(Self) -> Int32
+pub fn IDWriteTextFormat::get_reading_direction(Self) -> Int32
+pub fn IDWriteTextFormat::get_text_alignment(Self) -> Int32
+pub fn IDWriteTextFormat::get_trimming(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteTextFormat::get_word_wrapping(Self) -> Int32
+pub fn IDWriteTextFormat::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteTextFormat::raw_ptr(Self) -> UInt64
+pub fn IDWriteTextFormat::release(Self) -> UInt32
+pub fn IDWriteTextFormat::set_flow_direction(Self, Int32) -> Int32
+pub fn IDWriteTextFormat::set_incremental_tab_stop(Self, Float) -> Int32
+pub fn IDWriteTextFormat::set_line_spacing(Self, Int32, Float, Float) -> Int32
+pub fn IDWriteTextFormat::set_paragraph_alignment(Self, Int32) -> Int32
+pub fn IDWriteTextFormat::set_reading_direction(Self, Int32) -> Int32
+pub fn IDWriteTextFormat::set_text_alignment(Self, Int32) -> Int32
+pub fn IDWriteTextFormat::set_trimming(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteTextFormat::set_word_wrapping(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits

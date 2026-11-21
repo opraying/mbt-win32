@@ -1,0 +1,7 @@
+#[win32]
+mod Windows {
+    mod Win32 {
+        #[library("RoMetadata.dll")]
+        extern fn MetaDataGetDispenser(#[in] rclsid: &IID, #[in] riid: &IID, #[out] ppv: *mut LPVOID) -> HRESULT;
+    }
+}

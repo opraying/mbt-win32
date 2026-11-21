@@ -1,0 +1,30 @@
+[unit]
+framework = "Heapapi"
+rdl = "metadata/win32/heapapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "heapapi.generated"
+
+[allowlist]
+GetProcessHeap = true
+GetProcessHeaps = true
+HeapCreate = true
+HeapDestroy = true
+HeapAlloc = true
+HeapReAlloc = true
+HeapFree = true
+HeapSize = true
+HeapCompact = true
+HeapLock = true
+HeapUnlock = true
+HeapValidate = true
+HeapWalk = true
+HeapSetInformation = true
+HeapQueryInformation = true
+HeapSummary = true
+
+[struct_sizes]
+HEAP_SUMMARY = 40
+PROCESS_HEAP_ENTRY = 40
+
+[link]
+msvc_libs = "kernel32.lib"

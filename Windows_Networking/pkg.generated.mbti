@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Windows_Networking"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const HOST_NAME_CLASS : String = "Windows.Networking.HostName"
+
+pub const HOST_NAME_SIG : String = "rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb})"
+
+pub const HOST_NAME_TYPE_BLUETOOTH : Int32 = 3
+
+pub const HOST_NAME_TYPE_DOMAIN_NAME : Int32 = 0
+
+pub const HOST_NAME_TYPE_IPV4 : Int32 = 1
+
+pub const HOST_NAME_TYPE_IPV6 : Int32 = 2
+
+pub const WINRT_NAMESPACE : String = "Windows.Networking"
+
+pub fn host_name_default_iid() -> @Win32Runtime.Guid
+
+pub fn host_name_factory() -> IHostNameFactory raise @Win32Runtime.Win32Failure
+
+pub fn host_name_statics() -> IHostNameStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IHostName {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IHostName::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHostName::canonical_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IHostName::display_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IHostName::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHostName::iid() -> @Win32Runtime.Guid
+pub fn IHostName::ip_information(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IHostName::is_equal(Self, Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IHostName::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IHostName::raw_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IHostName::release(Self) -> Unit
+pub fn IHostName::type_(Self) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub struct IHostNameFactory {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IHostNameFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHostNameFactory::create_host_name(Self, String) -> IHostName raise @Win32Runtime.Win32Failure
+pub fn IHostNameFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHostNameFactory::iid() -> @Win32Runtime.Guid
+pub fn IHostNameFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IHostNameFactory::release(Self) -> Unit
+
+pub struct IHostNameStatics {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IHostNameStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHostNameStatics::compare(Self, String, String) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IHostNameStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHostNameStatics::iid() -> @Win32Runtime.Guid
+pub fn IHostNameStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IHostNameStatics::release(Self) -> Unit
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Winnt"
+
+// Values
+pub const OFF_CONTEXT_Anonymous : Int32 = 8
+
+pub const OFF_CONTEXT_Bcr : Int32 = 792
+
+pub const OFF_CONTEXT_Bvr : Int32 = 824
+
+pub const OFF_CONTEXT_ContextFlags : Int32 = 0
+
+pub const OFF_CONTEXT_Cpsr : Int32 = 4
+
+pub const OFF_CONTEXT_Fpcr : Int32 = 784
+
+pub const OFF_CONTEXT_Fpsr : Int32 = 788
+
+pub const OFF_CONTEXT_Pc : Int32 = 264
+
+pub const OFF_CONTEXT_Sp : Int32 = 256
+
+pub const OFF_CONTEXT_V : Int32 = 272
+
+pub const OFF_CONTEXT_Wcr : Int32 = 888
+
+pub const OFF_CONTEXT_Wvr : Int32 = 896
+
+pub const OFF_EXCEPTION_RECORD_ExceptionAddress : Int32 = 16
+
+pub const OFF_EXCEPTION_RECORD_ExceptionCode : Int32 = 0
+
+pub const OFF_EXCEPTION_RECORD_ExceptionFlags : Int32 = 4
+
+pub const OFF_EXCEPTION_RECORD_ExceptionInformation : Int32 = 32
+
+pub const OFF_EXCEPTION_RECORD_ExceptionRecord : Int32 = 8
+
+pub const OFF_EXCEPTION_RECORD_NumberParameters : Int32 = 24
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int32 = 0
+
+pub const OFF_UNICODE_STRING_Buffer : Int32 = 8
+
+pub const OFF_UNICODE_STRING_Length : Int32 = 0
+
+pub const OFF_UNICODE_STRING_MaximumLength : Int32 = 2
+
+pub const OFF_UNWIND_HISTORY_TABLE_Count : Int32 = 0
+
+pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int32 = 24
+
+pub const OFF_UNWIND_HISTORY_TABLE_GlobalHint : Int32 = 5
+
+pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int32 = 16
+
+pub const OFF_UNWIND_HISTORY_TABLE_LocalHint : Int32 = 4
+
+pub const OFF_UNWIND_HISTORY_TABLE_LowAddress : Int32 = 8
+
+pub const OFF_UNWIND_HISTORY_TABLE_Once : Int32 = 7
+
+pub const OFF_UNWIND_HISTORY_TABLE_Search : Int32 = 6
+
+pub const SIZEOF_CONTEXT : Int32 = 912
+
+pub const SIZEOF_EXCEPTION_RECORD : Int32 = 152
+
+pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int32 = 8
+
+pub const SIZEOF_UNICODE_STRING : Int32 = 16
+
+pub const SIZEOF_UNWIND_HISTORY_TABLE : Int32 = 216
+
+pub const WIN32_PACKAGE : String = "Winnt"
+
+pub fn capture_stack_back_trace(UInt32, UInt32, Bytes, UInt64) -> UInt16
+
+pub fn crc32(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn crc64(UInt64, UInt64, UInt64) -> UInt64
+
+pub fn get_product_info(UInt32, UInt32, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

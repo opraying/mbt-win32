@@ -1,0 +1,35 @@
+[unit]
+framework = "Icm"
+rdl = "metadata/win32/icm.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "icm.generated"
+
+[allowlist]
+# MSCMS color-profile C API (mscms.dll). Prefer W; skip A and ICM32 CM* CMM path.
+# Skipped: CreateColorTransform*/CheckBitmapBits/Wcs* display-LUID heavy / LOGCOLORSPACE.
+AssociateColorProfileWithDeviceW = true
+CloseColorProfile = true
+DeleteColorTransform = true
+DisassociateColorProfileFromDeviceW = true
+GetColorDirectoryW = true
+GetColorProfileElementTag = true
+GetColorProfileHeader = true
+GetCountColorProfileElements = true
+GetStandardColorSpaceProfileW = true
+InstallColorProfileW = true
+IsColorProfileTagPresent = true
+IsColorProfileValid = true
+OpenColorProfileW = true
+SetStandardColorSpaceProfileW = true
+UninstallColorProfileW = true
+WcsAssociateColorProfileWithDevice = true
+WcsDisassociateColorProfileFromDevice = true
+WcsGetCalibrationManagementState = true
+WcsGetDefaultRenderingIntent = true
+WcsGetUsePerUserProfiles = true
+WcsSetCalibrationManagementState = true
+WcsSetDefaultRenderingIntent = true
+WcsSetUsePerUserProfiles = true
+
+[link]
+msvc_libs = "mscms.lib"

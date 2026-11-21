@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Shared"
+rdl = "metadata/win32/shared.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "shared.generated"
+
+[allowlist]
+# shared.rdl is shared Win32 typedefs + OLEAUT32/ole32 helpers; stub with no methods for this wave (deepen later).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"
+supported_targets = "native"

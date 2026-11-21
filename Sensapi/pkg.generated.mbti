@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Sensapi"
+
+// Values
+pub const OFF_QOCINFO_dwFlags : Int32 = 4
+
+pub const OFF_QOCINFO_dwInSpeed : Int32 = 8
+
+pub const OFF_QOCINFO_dwOutSpeed : Int32 = 12
+
+pub const OFF_QOCINFO_dwSize : Int32 = 0
+
+pub const SIZEOF_QOCINFO : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Sensapi"
+
+pub fn destination_reachable_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn network_alive(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

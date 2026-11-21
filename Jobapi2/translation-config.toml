@@ -1,0 +1,20 @@
+[unit]
+framework = "Jobapi2"
+rdl = "metadata/win32/jobapi2.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "jobapi2.generated"
+
+[allowlist]
+AssignProcessToJobObject = true
+CreateJobObjectW = true
+OpenJobObjectW = true
+TerminateJobObject = true
+FreeMemoryJobObject = true
+QueryInformationJobObject = true
+SetInformationJobObject = true
+
+[struct_sizes]
+SECURITY_ATTRIBUTES = 24
+
+[link]
+msvc_libs = "kernel32.lib"

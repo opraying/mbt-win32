@@ -1,0 +1,15 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Msxml6did"
+rdl = "metadata/win32/msxml6did.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "msxml6did.generated"
+
+[allowlist]
+# msxml6did.rdl is MSXML6 DISPID_* constants (0 extern DLL exports).
+# Sentinel keeps allowlist non-empty so IR cache is not shared across pkgs.
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

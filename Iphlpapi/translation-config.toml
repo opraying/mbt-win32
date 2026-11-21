@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Iphlpapi"
+rdl = "metadata/win32/iphlpapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "iphlpapi.generated"
+
+[allowlist]
+# Skipped for now: GetAdaptersAddresses / GetIfTable / GetIp*Table / GetTcp* /
+# GetUdp* / MIB_* row structs / Notify* callbacks — need typed layouts & buffers.
+GetNumberOfInterfaces = true
+GetFriendlyIfIndex = true
+DeleteIPAddress = true
+FlushIpNetTable = true
+SetIpTTL = true
+GetBestInterface = true
+AddIPAddress = true
+CreateProxyArpEntry = true
+DeleteProxyArpEntry = true
+GetRTTAndHopCount = true
+SendARP = true
+
+[link]
+msvc_libs = "iphlpapi.lib"

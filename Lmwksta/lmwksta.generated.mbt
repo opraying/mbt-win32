@@ -1,0 +1,1 @@
+../generated/Lmwksta/lmwksta.generated.mbt

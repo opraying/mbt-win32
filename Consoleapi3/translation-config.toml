@@ -1,0 +1,39 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Consoleapi3"
+rdl = "metadata/win32/consoleapi3.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "consoleapi3.generated"
+
+[allowlist]
+GetConsoleWindow = true
+GetConsoleDisplayMode = true
+GetNumberOfConsoleMouseButtons = true
+GetConsoleProcessList = true
+GetConsoleHistoryInfo = true
+SetConsoleHistoryInfo = true
+GetConsoleSelectionInfo = true
+GetCurrentConsoleFont = true
+GetCurrentConsoleFontEx = true
+SetCurrentConsoleFontEx = true
+GetConsoleAliasExesLengthW = true
+GetConsoleAliasesLengthW = true
+AddConsoleAliasW = true
+GetConsoleAliasW = true
+ExpungeConsoleCommandHistoryW = true
+SetConsoleNumberOfCommandsW = true
+SetConsoleDisplayMode = true
+GetConsoleFontSize = true
+# Skipped: A variants of alias/history.
+
+[struct_sizes]
+CONSOLE_HISTORY_INFO = 16
+CONSOLE_SELECTION_INFO = 16
+CONSOLE_FONT_INFO = 8
+CONSOLE_FONT_INFOEX = 84
+COORD = 4
+SMALL_RECT = 8
+
+[link]
+msvc_libs = "kernel32.lib"

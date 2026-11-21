@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Netioapi"
+
+// Values
+pub const OFF_NET_LUID_LH_Info : Int32 = 0
+
+pub const OFF_NET_LUID_LH_Value : Int32 = 0
+
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int32 = 8
+
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int32 = 4
+
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int32 = 0
+
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int32 = 9
+
+pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int32 = 10
+
+pub const SIZEOF_GUID : Int32 = 16
+
+pub const SIZEOF_MIB_IF_ROW2 : Int32 = 1352
+
+pub const SIZEOF_NET_LUID : Int32 = 8
+
+pub const SIZEOF_NET_LUID_LH : Int32 = 8
+
+pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Netioapi"
+
+pub fn try_cancel_mib_change_notify2(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_alias_to_luid(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_index_to_luid(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_luid_to_alias(Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_luid_to_index(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_luid_to_name_w(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_convert_interface_name_to_luid_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_convert_ipv4_mask_to_length(UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_convert_length_to_ipv4_mask(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_free_mib_table(UInt64) -> Unit
+
+pub fn try_get_current_thread_compartment_id() -> Result[Unit, UInt32]
+
+pub fn try_get_default_compartment_id() -> Result[Unit, UInt32]
+
+pub fn try_get_if_entry2(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_if_table2(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_get_network_connectivity_hint(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_if_indextoname(UInt32, UInt64) -> UInt64
+
+pub fn try_if_nametoindex(Bytes) -> UInt32
+
+pub fn try_set_current_thread_compartment_id(UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

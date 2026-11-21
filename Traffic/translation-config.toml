@@ -1,0 +1,25 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Traffic"
+rdl = "metadata/win32/traffic.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "traffic.generated"
+
+[allowlist]
+# Traffic Control client APIs. Skipped: Tc*A ANSI twins, TcQuery*/Set* flow/interface blobs, TCI_* callbacks.
+TcRegisterClient = true
+TcDeregisterClient = true
+TcEnumerateInterfaces = true
+TcOpenInterfaceW = true
+TcCloseInterface = true
+TcAddFlow = true
+TcDeleteFlow = true
+TcModifyFlow = true
+TcAddFilter = true
+TcDeleteFilter = true
+TcEnumerateFlows = true
+TcGetFlowNameW = true
+
+[link]
+msvc_libs = "traffic.lib"

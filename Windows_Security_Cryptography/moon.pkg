@@ -1,0 +1,10 @@
+// WinRT projection of Windows.Security.Cryptography: Sys = winrt.generated.mbt (generated from
+// Windows.winmd by Win32Tools). Activation goes through win32/Roapi.
+
+import {
+  "win32/Win32Runtime",
+  "win32/Roapi",
+  "win32/Combaseapi",
+}
+
+supported_targets = "native"

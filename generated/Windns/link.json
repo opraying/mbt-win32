@@ -1,0 +1,5 @@
+{
+  "package": "win32/Windns",
+  "dlls": ["dnsapi.dll"],
+  "msvc_libs": ["dnsapi.lib"]
+}

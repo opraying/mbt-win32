@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Shlwapi"
+
+import {
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Shlwapi"
+
+pub fn append_a(Bytes, Bytes) -> Bool
+
+pub fn append_w(Bytes, Bytes) -> Bool
+
+pub fn canonicalize_a(Bytes, Bytes) -> Bool
+
+pub fn canonicalize_w(Bytes, Bytes) -> Bool
+
+pub fn combine_a(Bytes, Bytes, Bytes) -> UInt64
+
+pub fn combine_w(Bytes, Bytes, Bytes) -> UInt64
+
+pub fn file_exists_a(Bytes) -> Bool
+
+pub fn file_exists_w(Bytes) -> Bool
+
+pub fn get_drive_number_a(Bytes) -> Int32
+
+pub fn get_drive_number_w(Bytes) -> Int32
+
+pub fn is_directory_a(Bytes) -> Bool
+
+pub fn is_directory_w(Bytes) -> Bool
+
+pub fn is_relative_a(Bytes) -> Bool
+
+pub fn is_relative_w(Bytes) -> Bool
+
+pub fn is_root_a(Bytes) -> Bool
+
+pub fn is_root_w(Bytes) -> Bool
+
+pub fn is_unca(Bytes) -> Bool
+
+pub fn is_uncw(Bytes) -> Bool
+
+pub fn is_urla(Bytes) -> Bool
+
+pub fn is_urlw(Bytes) -> Bool
+
+pub fn path_combine(String, String) -> String raise @Win32Runtime.Win32Failure
+
+pub fn path_exists(String) -> Bool
+
+pub fn remove_file_spec_a(Bytes) -> Bool
+
+pub fn remove_file_spec_w(Bytes) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

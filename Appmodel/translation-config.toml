@@ -1,0 +1,31 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Appmodel"
+rdl = "metadata/win32/appmodel.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "appmodel.generated"
+
+[allowlist]
+# Package identity / path query subset (kernel32 + appmodel runtime).
+GetCurrentPackageId = true
+GetCurrentPackageFullName = true
+GetCurrentPackageFamilyName = true
+GetCurrentPackagePath = true
+GetCurrentApplicationUserModelId = true
+GetPackagesByPackageFamily = true
+PackageIdFromFullName = true
+PackageFamilyNameFromFullName = true
+PackageFamilyNameFromId = true
+PackageFullNameFromId = true
+ParseApplicationUserModelId = true
+FormatApplicationUserModelId = true
+ClosePackageInfo = true
+OpenPackageInfoByFullName = true
+GetPackagePath = true
+GetPackagePathByFullName = true
+GetPackageInfo = true
+CheckIsMSIXPackage = true
+
+[link]
+msvc_libs = "kernel32.lib"

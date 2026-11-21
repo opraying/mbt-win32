@@ -1,0 +1,22 @@
+[unit]
+framework = "Dsparse"
+rdl = "metadata/win32/dsparse.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "dsparse.generated"
+
+[allowlist]
+# AD DN/SPN parse helpers. Prefer W; skip A.
+DsCrackSpn2W = true
+DsCrackSpn3W = true
+DsCrackSpn4W = true
+DsCrackSpnW = true
+DsCrackUnquotedMangledRdnW = true
+DsGetRdnW = true
+DsIsMangledDnW = true
+DsIsMangledRdnValueW = true
+DsMakeSpnW = true
+DsQuoteRdnValueW = true
+DsUnquoteRdnValueW = true
+
+[link]
+msvc_libs = "ntdsapi.lib"

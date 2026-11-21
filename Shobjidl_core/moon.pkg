@@ -1,0 +1,7 @@
+import {
+  "win32/Win32Runtime",
+  "win32/Combaseapi",
+  "win32/Objidl",
+}
+
+supported_targets = "native"

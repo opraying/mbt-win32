@@ -1,0 +1,20 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Accctrl"
+rdl = "metadata/win32/accctrl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "accctrl.generated"
+
+[allowlist]
+# accctrl.rdl is TRUSTEE / EXPLICIT_ACCESS / SE_OBJECT_TYPE types (+ AccFree,
+# which is a LocalFree import alias, not a real export). Win32Tools emits
+# methods only, and RDL does not yet rewrite import= aliases, so nothing here
+# is generator-bindable. Aclapi owns the real ACL APIs.
+#
+# Sentinel keeps allowlist non-empty so IR cache is not shared with other
+# empty-allowlist packages (keyed by winmd+allowlist hash).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

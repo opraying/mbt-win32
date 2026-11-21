@@ -1,0 +1,5 @@
+{
+  "package": "win32/Httpext",
+  "dlls": ["rpcproxy.dll"],
+  "msvc_libs": ["rpcproxy.lib"]
+}

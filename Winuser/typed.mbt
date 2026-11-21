@@ -1,0 +1,1831 @@
+///|
+/// Typed helpers over Winuser sys bindings.
+#cfg(platform="windows")
+pub fn message_a(
+  hwnd : UInt64,
+  text_z : Bytes,
+  caption_z : Bytes,
+  u_type : UInt32,
+) -> Int32 {
+  message_box_a(
+    hwnd,
+    @Win32Runtime.cstr_ptr(text_z),
+    @Win32Runtime.cstr_ptr(caption_z),
+    u_type,
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn message_a(
+  hwnd : UInt64,
+  text_z : Bytes,
+  caption_z : Bytes,
+  u_type : UInt32,
+) -> Int32 {
+  ignore(hwnd)
+  ignore(text_z)
+  ignore(caption_z)
+  ignore(u_type)
+  0
+}
+
+///|
+#cfg(platform="windows")
+pub fn beep(u_type : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(message_beep(u_type))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn beep(u_type : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+  ignore(u_type)
+  Ok(())
+}
+
+///|
+#cfg(platform="windows")
+pub fn desktop_window() -> UInt64 {
+  get_desktop_window()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn desktop_window() -> UInt64 {
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+pub fn foreground_window() -> UInt64 {
+  get_foreground_window()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn foreground_window() -> UInt64 {
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+pub fn set_foreground(hwnd : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(set_foreground_window(hwnd))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_foreground(hwnd : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+  ignore(hwnd)
+  Ok(())
+}
+
+///|
+#cfg(platform="windows")
+pub fn window_is(hwnd : UInt64) -> Bool {
+  @Win32Runtime.bool_from_win32(is_window(hwnd))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn window_is(hwnd : UInt64) -> Bool {
+  ignore(hwnd)
+  false
+}
+
+///|
+#cfg(platform="windows")
+pub fn show(hwnd : UInt64, cmd_show : Int32) -> Bool {
+  @Win32Runtime.bool_from_win32(show_window(hwnd, cmd_show))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn show(hwnd : UInt64, cmd_show : Int32) -> Bool {
+  ignore(hwnd)
+  ignore(cmd_show)
+  false
+}
+
+///|
+#cfg(platform="windows")
+pub fn system_metrics(index : Int32) -> Int32 {
+  get_system_metrics(index)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn system_metrics(index : Int32) -> Int32 {
+  ignore(index)
+  0
+}
+
+///|
+#cfg(platform="windows")
+pub fn set_cursor(
+  x : Int32,
+  y : Int32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(set_cursor_pos(x, y))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_cursor(
+  x : Int32,
+  y : Int32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  ignore(x)
+  ignore(y)
+  Ok(())
+}
+
+///|
+/// Private exact-ABI x64 externs for Kernel32/User32 APIs where 64-bit
+/// handles/pointers/SIZE_T are required on Windows x64.
+#cfg(platform="windows")
+const GMEM_MOVEABLE : UInt32 = 0x0002U
+
+///|
+#cfg(platform="windows")
+const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2_RAW : UInt64 = 0xFFFF_FFFF_FFFF_FFFCUL
+
+///|
+#cfg(platform="windows")
+extern "C" fn global_alloc_raw(u_flags : UInt32, dw_bytes : UInt64) -> UInt64 = "GlobalAlloc"
+
+///|
+#cfg(platform="windows")
+extern "C" fn global_lock_raw(h_mem : UInt64) -> UInt64 = "GlobalLock"
+
+///|
+#cfg(platform="windows")
+extern "C" fn global_unlock_raw(h_mem : UInt64) -> Int32 = "GlobalUnlock"
+
+///|
+#cfg(platform="windows")
+extern "C" fn global_free_raw(h_mem : UInt64) -> UInt64 = "GlobalFree"
+
+///|
+#cfg(platform="windows")
+extern "C" fn get_module_handle_w_raw(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleW"
+
+///|
+#cfg(platform="windows")
+fn fail_win32_code(err : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.set_last_error(err)
+  @Win32Runtime.check_win32_bool(0)
+}
+
+///|
+/// Set the system clipboard to UTF-16LE Unicode text (`CF_UNICODETEXT`).
+#cfg(platform="windows")
+pub fn clipboard_set_text(
+  text : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let wide = @Win32Runtime.to_wide_cstr(text)
+  let byte_len = wide.length().reinterpret_as_uint().to_uint64()
+  @Win32Runtime.check_win32_bool(open_clipboard(0UL))
+  if empty_clipboard() == 0 {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let hmem = global_alloc_raw(GMEM_MOVEABLE, byte_len)
+  if hmem == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let ptr = global_lock_raw(hmem)
+  if ptr == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = global_free_raw(hmem)
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  @Win32Runtime.ptr_write_bytes(ptr, wide)
+  let _ = global_unlock_raw(hmem)
+  let res = set_clipboard_data(CF_UNICODETEXT, hmem)
+  if res == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = global_free_raw(hmem)
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let _ = close_clipboard()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_set_text(
+  text : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(text)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+}
+
+///|
+/// Read UTF-16LE Unicode text (`CF_UNICODETEXT`) from the system clipboard.
+/// Returns `None` if no Unicode text is currently on the clipboard.
+#cfg(platform="windows")
+pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(open_clipboard(0UL))
+  let hmem = get_clipboard_data(CF_UNICODETEXT)
+  if hmem == 0UL {
+    let _ = close_clipboard()
+    return None
+  }
+  let ptr = global_lock_raw(hmem)
+  if ptr == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return None
+  }
+  let text = @Win32Runtime.ptr_read_wide_cstr(ptr)
+  let _ = global_unlock_raw(hmem)
+  let _ = close_clipboard()
+  Some(text)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  None
+}
+
+///|
+/// Opt the current process into Per-Monitor V2 DPI awareness.
+#cfg(platform="windows")
+pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool {
+  @Win32Runtime.bool_from_win32(
+    set_process_dpi_awareness_context(
+      DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2_RAW,
+    ),
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool {
+  false
+}
+
+///|
+/// Query the DPI for the given window handle.
+#cfg(platform="windows")
+pub fn dpi_for_window(hwnd : UInt64) -> UInt32 {
+  get_dpi_for_window(hwnd)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dpi_for_window(hwnd : UInt64) -> UInt32 {
+  ignore(hwnd)
+  96U
+}
+
+///|
+/// Query the bounding screen rectangle of a window.
+#cfg(platform="windows")
+pub fn window_rect(
+  hwnd : UInt64,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  let buf = Bytes::make(16, b'\x00')
+  @Win32Runtime.check_win32_bool(get_window_rect(hwnd, buf))
+  match @Win32Runtime.Rect::from_bytes(buf) {
+    Some(r) => r
+    None => @Win32Runtime.Rect::new(0, 0, 0, 0)
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn window_rect(
+  hwnd : UInt64,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  @Win32Runtime.Rect::new(0, 0, 0, 0)
+}
+
+///|
+/// Query the client area rectangle of a window.
+#cfg(platform="windows")
+pub fn client_rect(
+  hwnd : UInt64,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  let buf = Bytes::make(16, b'\x00')
+  @Win32Runtime.check_win32_bool(get_client_rect(hwnd, buf))
+  match @Win32Runtime.Rect::from_bytes(buf) {
+    Some(r) => r
+    None => @Win32Runtime.Rect::new(0, 0, 0, 0)
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn client_rect(
+  hwnd : UInt64,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  @Win32Runtime.Rect::new(0, 0, 0, 0)
+}
+
+///|
+/// Set a window's title text (UTF-16LE).
+#cfg(platform="windows")
+pub fn set_window_text(
+  hwnd : UInt64,
+  text : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.with_wide_cstr(text, fn(ptr) raise @Win32Runtime.Win32Failure {
+    @Win32Runtime.check_win32_bool(set_window_text_w(hwnd, ptr))
+  })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_window_text(
+  hwnd : UInt64,
+  text : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(text)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+}
+
+///|
+/// Read a window's title text (UTF-16LE).
+#cfg(platform="windows")
+pub fn get_window_text(hwnd : UInt64) -> String {
+  let len = get_window_text_length_w(hwnd)
+  if len <= 0 {
+    return ""
+  }
+  let buf = FixedArray::make((len + 1) * 2, b'\x00')
+  let ptr = @Win32Runtime.fixed_bytes_ptr(buf)
+  let copied = get_window_text_w(hwnd, ptr, len + 1)
+  if copied <= 0 {
+    return ""
+  }
+  let bytes = Bytes::from_array(buf)
+  @Win32Runtime.from_wide_slice(bytes, copied)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_window_text(hwnd : UInt64) -> String {
+  ignore(hwnd)
+  ""
+}
+
+///|
+/// Register a window class backed by `Win32Runtime.wndproc_addr()`, create a
+/// hidden top-level overlapped window (`WS_OVERLAPPEDWINDOW`, not visible),
+/// and register `handler` for its messages. Returns `(hwnd, class_atom)`.
+#cfg(platform="windows")
+pub fn create_message_window(
+  class_name : String,
+  title : String,
+  handler : @Win32Runtime.WndProc,
+) -> (UInt64, UInt16) raise @Win32Runtime.Win32Failure {
+  let h_instance = get_module_handle_w_raw(0UL)
+  let trampoline = @Win32Runtime.wndproc_addr()
+  let class_w = @Win32Runtime.to_wide_cstr(class_name)
+  let title_w = @Win32Runtime.to_wide_cstr(title)
+
+  let wc_arr = FixedArray::make(SIZEOF_WNDCLASSEXW, b'\x00')
+  @Win32Runtime.write_u32_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_cbSize,
+    SIZEOF_WNDCLASSEXW.reinterpret_as_uint(),
+  )
+  @Win32Runtime.write_u64_le(wc_arr, OFF_WNDCLASSEXW_lpfnWndProc, trampoline)
+  @Win32Runtime.write_u64_le(wc_arr, OFF_WNDCLASSEXW_hInstance, h_instance)
+  @Win32Runtime.write_u64_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_lpszClassName,
+    @Win32Runtime.bytes_ptr(class_w),
+  )
+  let wc = Bytes::from_array(wc_arr)
+
+  let atom = register_class_ex_w(wc)
+  @Win32Runtime.keep_alive(wc)
+  @Win32Runtime.keep_alive(class_w)
+  if atom.to_int() == 0 {
+    @Win32Runtime.check_win32_bool(0)
+    return (0UL, (0).to_uint16())
+  }
+
+  @Win32Runtime.set_default_wndproc(Some(handler))
+  let hwnd = create_window_ex_w(
+    0U,
+    @Win32Runtime.bytes_ptr(class_w),
+    @Win32Runtime.bytes_ptr(title_w),
+    WS_OVERLAPPEDWINDOW,
+    CW_USEDEFAULT,
+    CW_USEDEFAULT,
+    320,
+    240,
+    0UL,
+    0UL,
+    h_instance,
+    0UL,
+  )
+  @Win32Runtime.keep_alive(class_w)
+  @Win32Runtime.keep_alive(title_w)
+  @Win32Runtime.set_default_wndproc(None)
+
+  if hwnd == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = unregister_class_w(@Win32Runtime.bytes_ptr(class_w), h_instance)
+    @Win32Runtime.keep_alive(class_w)
+    fail_win32_code(err)
+    return (0UL, (0).to_uint16())
+  }
+
+  @Win32Runtime.register_wndproc(hwnd, handler)
+  (hwnd, atom)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_message_window(
+  class_name : String,
+  title : String,
+  handler : @Win32Runtime.WndProc,
+) -> (UInt64, UInt16) raise @Win32Runtime.Win32Failure {
+  ignore(class_name)
+  ignore(title)
+  ignore(handler)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  (0UL, (0).to_uint16())
+}
+
+///|
+/// Destroy a window created by `create_message_window`, unregister its WndProc
+/// callback, and unregister its window class.
+#cfg(platform="windows")
+pub fn destroy_message_window(hwnd : UInt64, class_name : String) -> Unit {
+  if hwnd != 0UL {
+    let _ = destroy_window(hwnd)
+    @Win32Runtime.unregister_wndproc(hwnd)
+  }
+  @Win32Runtime.set_default_wndproc(None)
+  let h_instance = get_module_handle_w_raw(0UL)
+  @Win32Runtime.with_wide_cstr(class_name, fn(ptr) {
+    let _ = unregister_class_w(ptr, h_instance)
+  })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn destroy_message_window(hwnd : UInt64, class_name : String) -> Unit {
+  ignore(hwnd)
+  ignore(class_name)
+}
+
+///|
+/// Enumerate all top-level windows (\`EnumWindows\`, includes hidden windows,
+/// excludes message-only windows). \`f\` returns \`true\` to continue, \`false\`
+/// to stop. Runs synchronously on the calling thread through the
+/// \`Win32Runtime\` \`WNDENUMPROC\` trampoline; a \`Win32Failure\` raised by \`f\`
+/// stops enumeration and is re-raised here. Returns \`true\` if the whole list
+/// was visited. The callback registration is always removed.
+#cfg(platform="windows")
+pub fn enum_windows(
+  f : @Win32Runtime.EnumProc,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.with_enum_proc(f, fn(addr, lp) {
+    enum_windows_sys(addr, lp.reinterpret_as_int64())
+  })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enum_windows(
+  f : @Win32Runtime.EnumProc,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(f)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  false
+}
+
+///|
+/// Enumerate all descendant windows of \`parent\` (\`EnumChildWindows\`).
+/// Same callback contract as \`enum_windows\`. \`EnumChildWindows\`' return
+/// value carries no error information, so only failures raised by \`f\`
+/// surface; returns \`true\` unless \`f\` stopped the enumeration.
+#cfg(platform="windows")
+pub fn enum_child_windows(
+  parent : UInt64,
+  f : @Win32Runtime.EnumProc,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.with_enum_proc(
+    f,
+    fn(addr, lp) {
+      enum_child_windows_sys(parent, addr, lp.reinterpret_as_int64())
+    },
+    check_result=false,
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enum_child_windows(
+  parent : UInt64,
+  f : @Win32Runtime.EnumProc,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(parent)
+  ignore(f)
+  @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
+  false
+}
+
+///|
+/// Collect the \`HWND\`s of all top-level windows (\`EnumWindows\`).
+pub fn top_level_windows() -> Array[UInt64] raise @Win32Runtime.Win32Failure {
+  let out : Array[UInt64] = []
+  let _ = enum_windows(fn(h) {
+    out.push(h)
+    true
+  })
+  out
+}
+
+///|
+/// Collect the \`HWND\`s of all descendant windows of \`parent\`.
+pub fn child_windows(
+  parent : UInt64,
+) -> Array[UInt64] raise @Win32Runtime.Win32Failure {
+  let out : Array[UInt64] = []
+  let _ = enum_child_windows(parent, fn(h) {
+    out.push(h)
+    true
+  })
+  out
+}
+
+///|
+// ---------------------------------------------------------------------------
+// Typed window toolkit: WindowClass / Window / message loop / timers.
+//
+// Platform-neutral logic sits on top of small private `tk_*` shims; on
+// non-Windows hosts the shims raise E_NOTIMPL (so `moon check` on macOS still
+// type-checks the toolkit itself).
+// ---------------------------------------------------------------------------
+
+///|
+const TK_WM_NCDESTROY : UInt32 = 0x0082U
+
+///|
+const TK_ERROR_INVALID_WINDOW_HANDLE : UInt32 = 1400U
+
+///|
+const TK_ERROR_CLASS_DOES_NOT_EXIST : UInt32 = 1411U
+
+///|
+#cfg(platform="windows")
+const TK_PM_REMOVE : UInt32 = 0x0001U
+
+///|
+#cfg(platform="windows")
+const TK_IDC_ARROW : UInt64 = 32512UL
+
+///|
+#cfg(platform="windows")
+const TK_COLOR_WINDOW_BRUSH : UInt64 = 6UL // COLOR_WINDOW + 1
+
+///|
+#cfg(not(platform="windows"))
+const TK_E_NOTIMPL : Int32 = -2147467263 // 0x80004001
+
+///|
+let live_window_count : Ref[Int32] = { val: 0, }
+
+///|
+let live_class_count : Ref[Int32] = { val: 0, }
+
+///|
+/// Number of `Window`s created by `Window::create` that are not yet destroyed
+/// (leak checks).
+pub fn live_windows() -> Int32 {
+  live_window_count.val
+}
+
+///|
+/// Number of `WindowClass`es registered by `WindowClass::register` and not yet
+/// unregistered (leak checks).
+pub fn live_window_classes() -> Int32 {
+  live_class_count.val
+}
+
+///|
+#cfg(platform="windows")
+fn tk_module_handle() -> UInt64 {
+  get_module_handle_w_raw(0UL)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_module_handle() -> UInt64 {
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_arrow_cursor() -> UInt64 {
+  load_cursor_w(0UL, TK_IDC_ARROW)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_arrow_cursor() -> UInt64 {
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_background_brush() -> UInt64 {
+  TK_COLOR_WINDOW_BRUSH
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_background_brush() -> UInt64 {
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_register_class(wc : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let atom = register_class_ex_w(wc)
+  if atom.to_int() == 0 {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+  atom
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_register_class(wc : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(wc)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_unregister_class(
+  name_w : Bytes,
+  h_instance : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(name_w)
+  @Win32Runtime.check_win32_bool(
+    unregister_class_w(@Win32Runtime.bytes_ptr(name_w), h_instance),
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_unregister_class(
+  name_w : Bytes,
+  h_instance : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(name_w)
+  ignore(h_instance)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_create_window(
+  ex_style : UInt32,
+  class_w : Bytes,
+  title_w : Bytes,
+  style : UInt32,
+  rect : (Int32, Int32, Int32, Int32),
+  parent : UInt64,
+  h_instance : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(class_w)
+  defer @Win32Runtime.keep_alive(title_w)
+  let (x, y, w, h) = rect
+  let hwnd = create_window_ex_w(
+    ex_style,
+    @Win32Runtime.bytes_ptr(class_w),
+    @Win32Runtime.bytes_ptr(title_w),
+    style,
+    x,
+    y,
+    w,
+    h,
+    parent,
+    0UL,
+    h_instance,
+    0UL,
+  )
+  if hwnd == 0UL {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+  hwnd
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_create_window(
+  ex_style : UInt32,
+  class_w : Bytes,
+  title_w : Bytes,
+  style : UInt32,
+  rect : (Int32, Int32, Int32, Int32),
+  parent : UInt64,
+  h_instance : UInt64,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(ex_style)
+  ignore(class_w)
+  ignore(title_w)
+  ignore(style)
+  ignore(rect)
+  ignore(parent)
+  ignore(h_instance)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_destroy_window(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(destroy_window(hwnd))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_destroy_window(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+/// `GetWindowTextW` with error detection (an empty title is not an error).
+#cfg(platform="windows")
+fn tk_get_title(hwnd : UInt64) -> String raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.set_last_error(0U)
+  let len = get_window_text_length_w(hwnd)
+  if len <= 0 {
+    let err = @Win32Runtime.get_last_error()
+    if err != 0U {
+      @Win32Runtime.raise_win32_error(err)
+    }
+    return ""
+  }
+  let buf = FixedArray::make((len + 1) * 2, b'\x00')
+  @Win32Runtime.set_last_error(0U)
+  let copied = get_window_text_w(
+    hwnd,
+    @Win32Runtime.fixed_bytes_ptr(buf),
+    len + 1,
+  )
+  if copied <= 0 {
+    let err = @Win32Runtime.get_last_error()
+    if err != 0U {
+      @Win32Runtime.raise_win32_error(err)
+    }
+    return ""
+  }
+  @Win32Runtime.from_wide_slice(Bytes::from_array(buf), copied)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_get_title(hwnd : UInt64) -> String raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_post_message(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(post_message_w(hwnd, msg, wparam, lparam))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_post_message(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : Int64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(msg)
+  ignore(wparam)
+  ignore(lparam)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_send_message(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : Int64,
+) -> Int64 {
+  send_message_w(hwnd, msg, wparam, lparam)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_send_message(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : Int64,
+) -> Int64 {
+  ignore(hwnd)
+  ignore(msg)
+  ignore(wparam)
+  ignore(lparam)
+  0L
+}
+
+///|
+#cfg(platform="windows")
+fn tk_set_timer(
+  hwnd : UInt64,
+  id : UInt64,
+  interval_ms : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  if set_timer(hwnd, id, interval_ms, 0UL) == 0UL {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_set_timer(
+  hwnd : UInt64,
+  id : UInt64,
+  interval_ms : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(id)
+  ignore(interval_ms)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_kill_timer(
+  hwnd : UInt64,
+  id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(kill_timer(hwnd, id))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_kill_timer(
+  hwnd : UInt64,
+  id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(id)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_peek_message(msg : Bytes) -> Bool {
+  peek_message_w(msg, 0UL, 0U, 0U, TK_PM_REMOVE) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_peek_message(msg : Bytes) -> Bool {
+  ignore(msg)
+  false
+}
+
+///|
+#cfg(platform="windows")
+fn tk_dispatch_message(msg : Bytes) -> Unit {
+  let _ = translate_message(msg)
+  let _ = dispatch_message_w(msg)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_dispatch_message(msg : Bytes) -> Unit {
+  ignore(msg)
+}
+
+///|
+/// `PostQuitMessage(exit_code)`: makes `run_message_loop` return `exit_code`
+/// (and `pump_messages` return `Some(exit_code)`) once the queue drains.
+#cfg(platform="windows")
+pub fn post_quit(exit_code : Int32) -> Unit {
+  post_quit_message(exit_code)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn post_quit(exit_code : Int32) -> Unit {
+  ignore(exit_code)
+}
+
+///|
+/// `GetMessageW(msg, NULL, 0, 0)` with the GIL released (generated `[nogil]`
+/// trampoline). Host: `0` (`WM_QUIT`) at once, like `get_message_nogil`.
+#cfg(platform="windows")
+fn tk_get_message(msg : Bytes) -> Int32 {
+  get_message_w(msg, 0UL, 0U, 0U)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_get_message(msg : Bytes) -> Int32 {
+  @Win32Runtime.get_message_nogil(msg, 0UL, 0U, 0U)
+}
+
+///|
+/// Run the calling thread's message loop (`GetMessageW` / `TranslateMessage` /
+/// `DispatchMessageW`) until `WM_QUIT`; returns the quit exit code. The wait
+/// releases the MoonBit GIL (`get_message_w` is `[nogil]`). Raises if
+/// `GetMessageW` fails.
+pub fn run_message_loop() -> Int32 raise @Win32Runtime.Win32Failure {
+  let msg = Bytes::make(SIZEOF_MSG, b'\x00')
+  let mut exit_code : Int32? = None
+  while exit_code is None {
+    let r = tk_get_message(msg)
+    if r == 0 {
+      exit_code = Some(@Win32Runtime.read_i64_le(msg, OFF_MSG_wParam).to_int())
+    } else if r < 0 {
+      @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+    } else {
+      tk_dispatch_message(msg)
+    }
+  }
+  exit_code.unwrap_or(0)
+}
+
+///|
+/// Non-blocking: dispatch every message currently queued for the calling
+/// thread (`PeekMessageW(PM_REMOVE)`). Returns `Some(exit_code)` if `WM_QUIT`
+/// was dequeued (remaining messages are left queued), else `None`.
+pub fn pump_messages() -> Int32? {
+  let msg = Bytes::make(SIZEOF_MSG, b'\x00')
+  while tk_peek_message(msg) {
+    if @Win32Runtime.read_i32_le(msg, OFF_MSG_message).reinterpret_as_uint() ==
+      WM_QUIT {
+      return Some(@Win32Runtime.read_i64_le(msg, OFF_MSG_wParam).to_int())
+    }
+    tk_dispatch_message(msg)
+  }
+  None
+}
+
+///|
+/// Modal `MessageBoxW` (blocks until the user answers). Returns the button
+/// id (`IDOK` = 1, ...). Raises on failure.
+#cfg(platform="windows")
+pub fn message_box(
+  text : String,
+  caption : String,
+  style~ : UInt32 = MB_OK,
+  owner~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  let text_w = @Win32Runtime.to_wide_cstr(text)
+  let caption_w = @Win32Runtime.to_wide_cstr(caption)
+  defer @Win32Runtime.keep_alive(text_w)
+  defer @Win32Runtime.keep_alive(caption_w)
+  let r = message_box_w(
+    owner,
+    @Win32Runtime.bytes_ptr(text_w),
+    @Win32Runtime.bytes_ptr(caption_w),
+    style,
+  )
+  if r == 0 {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+  r
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn message_box(
+  text : String,
+  caption : String,
+  style~ : UInt32 = MB_OK,
+  owner~ : UInt64 = 0UL,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  ignore(text)
+  ignore(caption)
+  ignore(style)
+  ignore(owner)
+  @Win32Runtime.raise_hresult(TK_E_NOTIMPL)
+}
+
+///|
+/// A registered window class whose `lpfnWndProc` is the Win32Runtime WNDPROC
+/// trampoline. `unregister` is idempotent; prefer `with_window_class` for
+/// scoped (RAII-style) registration.
+pub struct WindowClass {
+  priv name : String
+  priv name_w : Bytes
+  priv atom : UInt16
+  priv h_instance : UInt64
+  priv handler : @Win32Runtime.WndProc
+  priv mut registered : Bool
+}
+
+///|
+/// `RegisterClassExW` for `name` (arrow cursor, `COLOR_WINDOW` background,
+/// class `style` bits). `handler` is the default message handler for windows
+/// created from this class; return `@Win32Runtime.WNDPROC_DEFAULT` to fall
+/// back to `DefWindowProcW`.
+pub fn WindowClass::register(
+  name : String,
+  handler : @Win32Runtime.WndProc,
+  style~ : UInt32 = 0U,
+) -> WindowClass raise @Win32Runtime.Win32Failure {
+  let h_instance = tk_module_handle()
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  let wc_arr = FixedArray::make(SIZEOF_WNDCLASSEXW, b'\x00')
+  @Win32Runtime.write_u32_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_cbSize,
+    SIZEOF_WNDCLASSEXW.reinterpret_as_uint(),
+  )
+  @Win32Runtime.write_u32_le(wc_arr, OFF_WNDCLASSEXW_style, style)
+  @Win32Runtime.write_u64_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_lpfnWndProc,
+    @Win32Runtime.wndproc_addr(),
+  )
+  @Win32Runtime.write_u64_le(wc_arr, OFF_WNDCLASSEXW_hInstance, h_instance)
+  @Win32Runtime.write_u64_le(wc_arr, OFF_WNDCLASSEXW_hCursor, tk_arrow_cursor())
+  @Win32Runtime.write_u64_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_hbrBackground,
+    tk_background_brush(),
+  )
+  @Win32Runtime.write_u64_le(
+    wc_arr,
+    OFF_WNDCLASSEXW_lpszClassName,
+    @Win32Runtime.bytes_ptr(name_w),
+  )
+  let atom = tk_register_class(Bytes::from_array(wc_arr))
+  live_class_count.val += 1
+  { name, name_w, atom, h_instance, handler, registered: true, }
+}
+
+///|
+/// Class name as registered.
+pub fn WindowClass::name(self : WindowClass) -> String {
+  self.name
+}
+
+///|
+/// Class atom returned by `RegisterClassExW`.
+pub fn WindowClass::atom(self : WindowClass) -> UInt16 {
+  self.atom
+}
+
+///|
+pub fn WindowClass::is_registered(self : WindowClass) -> Bool {
+  self.registered
+}
+
+///|
+/// `UnregisterClassW`. Idempotent: a second call is a no-op. Raises (and
+/// stays registered) if it fails, e.g. `ERROR_CLASS_HAS_WINDOWS` while
+/// windows of the class are still alive.
+pub fn WindowClass::unregister(
+  self : WindowClass,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  if !self.registered {
+    return
+  }
+  tk_unregister_class(self.name_w, self.h_instance)
+  self.registered = false
+  live_class_count.val -= 1
+}
+
+///|
+/// Scoped registration: register `name`, run `f`, then always unregister
+/// (also when `f` raises; that error wins over an unregister failure).
+pub fn[T] with_window_class(
+  name : String,
+  handler : @Win32Runtime.WndProc,
+  f : (WindowClass) -> T raise @Win32Runtime.Win32Failure,
+) -> T raise @Win32Runtime.Win32Failure {
+  let cls = WindowClass::register(name, handler)
+  errdefer (cls.unregister() catch { _ => () })
+  let result = f(cls)
+  cls.unregister()
+  result
+}
+
+///|
+/// An owned top-level (or child) window. `close` (`DestroyWindow`) is
+/// idempotent; a window destroyed any other way (e.g. `DefWindowProcW` on
+/// `WM_CLOSE`) is also tracked, so `is_alive` / `live_windows` stay exact.
+pub struct Window {
+  priv class_name : String
+  priv mut hwnd : UInt64
+  priv mut alive : Bool
+  priv timers : Map[UInt64, () -> Unit]
+}
+
+///|
+/// `CreateWindowExW` from `cls`. Defaults: `WS_OVERLAPPEDWINDOW` (hidden —
+/// add `WS_VISIBLE` or call `show`), `CW_USEDEFAULT` position/size unless
+/// `rect` (left/top/width/height taken from the `Rect`) is given. `handler`
+/// overrides the class handler for this window. The handler also sees
+/// `WM_CREATE` and friends fired during creation.
+pub fn Window::create(
+  cls : WindowClass,
+  title : String,
+  style~ : UInt32 = WS_OVERLAPPEDWINDOW,
+  ex_style~ : UInt32 = 0U,
+  rect? : @Win32Runtime.Rect,
+  parent~ : UInt64 = 0UL,
+  handler? : @Win32Runtime.WndProc,
+) -> Window raise @Win32Runtime.Win32Failure {
+  if !cls.registered {
+    @Win32Runtime.raise_win32_error(TK_ERROR_CLASS_DOES_NOT_EXIST)
+  }
+  let user = match handler {
+    Some(h) => h
+    None => cls.handler
+  }
+  let win : Window = {
+    class_name: cls.name,
+    hwnd: 0UL,
+    alive: false,
+    timers: Map([]),
+  }
+  let proc : @Win32Runtime.WndProc = fn(h, msg, wp, lp) {
+    win.dispatch(user, h, msg, wp, lp)
+  }
+  let geometry = match rect {
+    Some(r) => (r.left, r.top, r.width(), r.height())
+    None => (CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT)
+  }
+  let title_w = @Win32Runtime.to_wide_cstr(title)
+  @Win32Runtime.set_default_wndproc(Some(proc))
+  let hwnd = {
+    defer @Win32Runtime.set_default_wndproc(None)
+    tk_create_window(
+      ex_style,
+      cls.name_w,
+      title_w,
+      style,
+      geometry,
+      parent,
+      cls.h_instance,
+    )
+  }
+  win.hwnd = hwnd
+  win.alive = true
+  @Win32Runtime.register_wndproc(hwnd, proc)
+  live_window_count.val += 1
+  win
+}
+
+///|
+fn Window::dispatch(
+  self : Window,
+  user : @Win32Runtime.WndProc,
+  h : UInt64,
+  msg : UInt32,
+  wp : UInt64,
+  lp : UInt64,
+) -> Int64 {
+  if self.hwnd == 0UL {
+    self.hwnd = h
+  }
+  if msg == WM_TIMER {
+    match self.timers.get(wp) {
+      Some(tick) => {
+        tick()
+        return 0L
+      }
+      None => ()
+    }
+  }
+  let r = user(h, msg, wp, lp)
+  if msg == TK_WM_NCDESTROY {
+    self.mark_destroyed()
+  }
+  r
+}
+
+///|
+fn Window::mark_destroyed(self : Window) -> Unit {
+  if self.hwnd != 0UL {
+    @Win32Runtime.unregister_wndproc(self.hwnd)
+  }
+  self.timers.clear()
+  if self.alive {
+    self.alive = false
+    live_window_count.val -= 1
+  }
+}
+
+///|
+fn Window::live_hwnd(self : Window) -> UInt64 raise @Win32Runtime.Win32Failure {
+  if !self.alive {
+    @Win32Runtime.raise_win32_error(TK_ERROR_INVALID_WINDOW_HANDLE)
+  }
+  self.hwnd
+}
+
+///|
+/// Raw `HWND` (still returned after destruction for diagnostics; check
+/// `is_alive`).
+pub fn Window::hwnd(self : Window) -> UInt64 {
+  self.hwnd
+}
+
+///|
+/// Name of the class the window was created from.
+pub fn Window::class_name(self : Window) -> String {
+  self.class_name
+}
+
+///|
+pub fn Window::is_alive(self : Window) -> Bool {
+  self.alive
+}
+
+///|
+/// `DestroyWindow` (sends `WM_DESTROY` / `WM_NCDESTROY` to the handler).
+/// Idempotent: no-op once the window is gone. Must run on the creating thread.
+pub fn Window::close(self : Window) -> Unit raise @Win32Runtime.Win32Failure {
+  if !self.alive {
+    return
+  }
+  tk_destroy_window(self.hwnd)
+  // WM_NCDESTROY normally already did this; keep the counters exact anyway.
+  self.mark_destroyed()
+}
+
+///|
+/// `SetWindowTextW` with a MoonBit `String` (full Unicode).
+pub fn Window::set_title(
+  self : Window,
+  title : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  set_window_text(self.live_hwnd(), title)
+}
+
+///|
+/// `GetWindowTextW` as a MoonBit `String`.
+pub fn Window::get_title(
+  self : Window,
+) -> String raise @Win32Runtime.Win32Failure {
+  tk_get_title(self.live_hwnd())
+}
+
+///|
+/// `ShowWindow(cmd)` (default `SW_SHOW`); returns whether the window was
+/// previously visible.
+pub fn Window::show(
+  self : Window,
+  cmd~ : Int32 = SW_SHOW,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  show(self.live_hwnd(), cmd)
+}
+
+///|
+/// `GetClientRect`.
+pub fn Window::client_rect(
+  self : Window,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  client_rect(self.live_hwnd())
+}
+
+///|
+/// `PostMessageW` (asynchronous; handled by the message loop).
+pub fn Window::post_message(
+  self : Window,
+  msg : UInt32,
+  wparam~ : UInt64 = 0UL,
+  lparam~ : Int64 = 0L,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  tk_post_message(self.live_hwnd(), msg, wparam, lparam)
+}
+
+///|
+/// `SendMessageW` (synchronous; returns the handler's `LRESULT`).
+pub fn Window::send_message(
+  self : Window,
+  msg : UInt32,
+  wparam~ : UInt64 = 0UL,
+  lparam~ : Int64 = 0L,
+) -> Int64 raise @Win32Runtime.Win32Failure {
+  tk_send_message(self.live_hwnd(), msg, wparam, lparam)
+}
+
+///|
+/// `SetTimer(hwnd, id, interval_ms)`: `WM_TIMER` (`wparam == id`) is posted
+/// every `interval_ms`. With `on_tick`, the tick runs that callback (and is
+/// not forwarded to the handler); otherwise the handler sees `WM_TIMER`.
+/// Re-arming an existing `id` replaces it. Timers die with the window.
+pub fn Window::set_timer(
+  self : Window,
+  id : UInt64,
+  interval_ms : UInt32,
+  on_tick? : () -> Unit,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  tk_set_timer(self.live_hwnd(), id, interval_ms)
+  match on_tick {
+    Some(f) => self.timers[id] = f
+    None => self.timers.remove(id)
+  }
+}
+
+///|
+/// `KillTimer(hwnd, id)`.
+pub fn Window::kill_timer(
+  self : Window,
+  id : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  self.timers.remove(id)
+  tk_kill_timer(self.live_hwnd(), id)
+}
+// ---------------------------------------------------------------------------
+// GDI helpers that live in user32 (FillRect / FrameRect / DrawTextW /
+// GetGuiResources). Platform-neutral logic over small private `gdi_*` shims;
+// on non-Windows hosts the shims fail with ERROR_NOT_SUPPORTED (50).
+
+///|
+/// `GetCurrentProcess()` pseudo-handle (`(HANDLE)-1`); never closed.
+const CURRENT_PROCESS_PSEUDO : UInt64 = 0xFFFFFFFFFFFFFFFFUL
+
+///|
+#cfg(platform="windows")
+fn gdi_fill_rect(hdc : UInt64, rc : Bytes, brush : UInt64) -> Int32 {
+  fill_rect(hdc, rc, brush)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn gdi_fill_rect(hdc : UInt64, rc : Bytes, brush : UInt64) -> Int32 {
+  ignore(hdc)
+  ignore(rc)
+  ignore(brush)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+#cfg(platform="windows")
+fn gdi_frame_rect(hdc : UInt64, rc : Bytes, brush : UInt64) -> Int32 {
+  frame_rect(hdc, rc, brush)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn gdi_frame_rect(hdc : UInt64, rc : Bytes, brush : UInt64) -> Int32 {
+  ignore(hdc)
+  ignore(rc)
+  ignore(brush)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+#cfg(platform="windows")
+fn gdi_draw_text(
+  hdc : UInt64,
+  text : UInt64,
+  len : Int32,
+  rc : Bytes,
+  format : UInt32,
+) -> Int32 {
+  draw_text_w(hdc, text, len, rc, format)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn gdi_draw_text(
+  hdc : UInt64,
+  text : UInt64,
+  len : Int32,
+  rc : Bytes,
+  format : UInt32,
+) -> Int32 {
+  ignore(hdc)
+  ignore(text)
+  ignore(len)
+  ignore(rc)
+  ignore(format)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+#cfg(platform="windows")
+fn gdi_gui_resources(process : UInt64, flags : UInt32) -> UInt32 {
+  get_gui_resources(process, flags)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn gdi_gui_resources(process : UInt64, flags : UInt32) -> UInt32 {
+  ignore(process)
+  ignore(flags)
+  @Win32Runtime.set_last_error(50U)
+  0U
+}
+
+///|
+/// Raise the current last error, or `ERROR_GEN_FAILURE` (31) when the API
+/// failed without setting one (many GDI / user32 drawing calls do not).
+fn[T] raise_gdi_last_error() -> T raise @Win32Runtime.Win32Failure {
+  let e = @Win32Runtime.get_last_error()
+  @Win32Runtime.raise_win32_error(if e == 0U { 31U } else { e })
+}
+
+///|
+/// `FillRect(hdc, rect, brush)`: fill `rect` (right/bottom exclusive) with
+/// the raw `HBRUSH` `brush`.
+pub fn fill_rect_with(
+  hdc : UInt64,
+  rect : @Win32Runtime.Rect,
+  brush : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let rc = rect.to_bytes()
+  @Win32Runtime.set_last_error(0U)
+  if gdi_fill_rect(hdc, rc, brush) == 0 {
+    raise_gdi_last_error()
+  }
+}
+
+///|
+/// `FrameRect(hdc, rect, brush)`: draw a 1-px border around `rect`.
+pub fn frame_rect_with(
+  hdc : UInt64,
+  rect : @Win32Runtime.Rect,
+  brush : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let rc = rect.to_bytes()
+  @Win32Runtime.set_last_error(0U)
+  if gdi_frame_rect(hdc, rc, brush) == 0 {
+    raise_gdi_last_error()
+  }
+}
+
+///|
+/// `DrawTextW(hdc, text, -, rect, format)` with a MoonBit `String`.
+/// Returns `(height, rect)`: the text height in logical units and the
+/// (possibly updated, e.g. with `DT_CALCRECT`) rectangle.
+pub fn draw_text_in(
+  hdc : UInt64,
+  text : String,
+  rect : @Win32Runtime.Rect,
+  format : UInt32,
+) -> (Int32, @Win32Runtime.Rect) raise @Win32Runtime.Win32Failure {
+  let rc = rect.to_bytes()
+  let len = text.length()
+  let height = @Win32Runtime.with_wide_cstr(text, fn(p) {
+    @Win32Runtime.set_last_error(0U)
+    gdi_draw_text(hdc, p, len, rc, format)
+  })
+  @Win32Runtime.keep_alive(rc)
+  if height == 0 && len > 0 {
+    raise_gdi_last_error()
+  }
+  let out = match @Win32Runtime.Rect::from_bytes(rc) {
+    Some(r) => r
+    None => rect
+  }
+  (height, out)
+}
+
+///|
+/// `GetGuiResources(GetCurrentProcess(), flags)` (`GR_GDIOBJECTS`,
+/// `GR_USEROBJECTS`, ...). Raises when the call fails.
+pub fn gui_resources(flags : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.set_last_error(0U)
+  let n = gdi_gui_resources(CURRENT_PROCESS_PSEUDO, flags)
+  if n == 0U && @Win32Runtime.get_last_error() != 0U {
+    raise_gdi_last_error()
+  }
+  n
+}
+
+///|
+/// Number of GDI objects currently owned by this process
+/// (`GetGuiResources(GetCurrentProcess(), GR_GDIOBJECTS)`), for leak checks.
+pub fn gdi_object_count() -> UInt32 raise @Win32Runtime.Win32Failure {
+  gui_resources(GR_GDIOBJECTS)
+}
+
+///|
+/// Number of USER objects currently owned by this process (`GR_USEROBJECTS`).
+pub fn user_object_count() -> UInt32 raise @Win32Runtime.Win32Failure {
+  gui_resources(GR_USEROBJECTS)
+}
+
+// ---------------------------------------------------------------------------
+// Painting / geometry helpers for `Window` (BeginPaint / EndPaint,
+// InvalidateRect, UpdateWindow, GetDC / ReleaseDC, SetWindowPos, DPI).
+
+///|
+const TK_SWP_NOZORDER : UInt32 = 0x0004U
+
+///|
+const TK_SWP_NOACTIVATE : UInt32 = 0x0010U
+
+///|
+#cfg(platform="windows")
+fn tk_begin_paint(hwnd : UInt64, ps : Bytes) -> UInt64 {
+  begin_paint(hwnd, ps)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_begin_paint(hwnd : UInt64, ps : Bytes) -> UInt64 {
+  ignore(hwnd)
+  ignore(ps)
+  @Win32Runtime.set_last_error(50U)
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_end_paint(hwnd : UInt64, ps : Bytes) -> Unit {
+  let _ = end_paint(hwnd, ps)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_end_paint(hwnd : UInt64, ps : Bytes) -> Unit {
+  ignore(hwnd)
+  ignore(ps)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_invalidate(hwnd : UInt64, erase : Bool) -> Int32 {
+  invalidate_rect(hwnd, 0UL, if erase { 1 } else { 0 })
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_invalidate(hwnd : UInt64, erase : Bool) -> Int32 {
+  ignore(hwnd)
+  ignore(erase)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+#cfg(platform="windows")
+fn tk_update_window(hwnd : UInt64) -> Int32 {
+  update_window(hwnd)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_update_window(hwnd : UInt64) -> Int32 {
+  ignore(hwnd)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+#cfg(platform="windows")
+fn tk_get_dc(hwnd : UInt64) -> UInt64 {
+  get_dc(hwnd)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_get_dc(hwnd : UInt64) -> UInt64 {
+  ignore(hwnd)
+  @Win32Runtime.set_last_error(50U)
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_release_dc(hwnd : UInt64, hdc : UInt64) -> Unit {
+  let _ = release_dc(hwnd, hdc)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_release_dc(hwnd : UInt64, hdc : UInt64) -> Unit {
+  ignore(hwnd)
+  ignore(hdc)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_set_window_pos(
+  hwnd : UInt64,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+  flags : UInt32,
+) -> Int32 {
+  set_window_pos(hwnd, 0UL, x, y, w, h, flags)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_set_window_pos(
+  hwnd : UInt64,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+  flags : UInt32,
+) -> Int32 {
+  ignore(hwnd)
+  ignore(x)
+  ignore(y)
+  ignore(w)
+  ignore(h)
+  ignore(flags)
+  @Win32Runtime.set_last_error(50U)
+  0
+}
+
+///|
+/// Handle `WM_PAINT`: `BeginPaint`, run `f(hdc, dirty_rect)`, then always
+/// `EndPaint` (also when `f` raises). Call it only from the window's
+/// `WM_PAINT` handler; return `0` from the handler afterwards. Raises if
+/// `BeginPaint` returns no DC.
+pub fn[T] Window::paint(
+  self : Window,
+  f : (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure,
+) -> T raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  let ps = Bytes::make(SIZEOF_PAINTSTRUCT, b'\x00')
+  @Win32Runtime.set_last_error(0U)
+  let hdc = tk_begin_paint(hwnd, ps)
+  if hdc == 0UL {
+    raise_gdi_last_error()
+  }
+  defer {
+    tk_end_paint(hwnd, ps)
+    @Win32Runtime.keep_alive(ps)
+  }
+  let dirty = @Win32Runtime.Rect::new(
+    @Win32Runtime.read_i32_le(ps, OFF_PAINTSTRUCT_rcPaint),
+    @Win32Runtime.read_i32_le(ps, OFF_PAINTSTRUCT_rcPaint + 4),
+    @Win32Runtime.read_i32_le(ps, OFF_PAINTSTRUCT_rcPaint + 8),
+    @Win32Runtime.read_i32_le(ps, OFF_PAINTSTRUCT_rcPaint + 12),
+  )
+  f(hdc, dirty)
+}
+
+///|
+/// `InvalidateRect(hwnd, NULL, erase)`: mark the whole client area dirty so
+/// a `WM_PAINT` follows (pass `erase=true` to also get `WM_ERASEBKGND`).
+pub fn Window::invalidate(
+  self : Window,
+  erase~ : Bool = false,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  @Win32Runtime.set_last_error(0U)
+  if tk_invalidate(hwnd, erase) == 0 {
+    raise_gdi_last_error()
+  }
+}
+
+///|
+/// `UpdateWindow`: synchronously send `WM_PAINT` if the update region is
+/// not empty (no-op otherwise, e.g. for a hidden window).
+pub fn Window::update(self : Window) -> Unit raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  @Win32Runtime.set_last_error(0U)
+  if tk_update_window(hwnd) == 0 {
+    raise_gdi_last_error()
+  }
+}
+
+///|
+/// Scoped client-area DC: `GetDC`, run `f(hdc)`, then always `ReleaseDC`.
+/// Use for drawing outside `WM_PAINT` (prefer `paint` inside it).
+pub fn[T] Window::with_dc(
+  self : Window,
+  f : (UInt64) -> T raise @Win32Runtime.Win32Failure,
+) -> T raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  @Win32Runtime.set_last_error(0U)
+  let hdc = tk_get_dc(hwnd)
+  if hdc == 0UL {
+    raise_gdi_last_error()
+  }
+  defer tk_release_dc(hwnd, hdc)
+  f(hdc)
+}
+
+///|
+/// `SetWindowPos(hwnd, -, left, top, width, height, NOZORDER|NOACTIVATE)`:
+/// move/resize the window to the screen rectangle `rect` (outer bounds).
+/// Sends `WM_SIZE` synchronously when the size changes.
+pub fn Window::set_bounds(
+  self : Window,
+  rect : @Win32Runtime.Rect,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  @Win32Runtime.set_last_error(0U)
+  if tk_set_window_pos(
+      hwnd,
+      rect.left,
+      rect.top,
+      rect.width(),
+      rect.height(),
+      TK_SWP_NOZORDER | TK_SWP_NOACTIVATE,
+    ) ==
+    0 {
+    raise_gdi_last_error()
+  }
+}
+
+///|
+/// Outer screen rectangle (`GetWindowRect`).
+pub fn Window::bounds(
+  self : Window,
+) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure {
+  window_rect(self.live_hwnd())
+}
+
+///|
+/// `GetDpiForWindow` (96 = 100 %). Raises on a destroyed window.
+pub fn Window::dpi(self : Window) -> UInt32 raise @Win32Runtime.Win32Failure {
+  dpi_for_window(self.live_hwnd())
+}
+
+///|
+/// Low / high 16-bit words of a message `LPARAM` (e.g. `WM_SIZE` client
+/// width / height), zero-extended.
+pub fn lparam_words(lp : UInt64) -> (Int32, Int32) {
+  ((lp & 0xFFFFUL).to_int(), ((lp >> 16) & 0xFFFFUL).to_int())
+}
+
+///|
+#cfg(platform="windows")
+const TK_UOI_FLAGS : Int32 = 1
+
+///|
+const TK_WSF_VISIBLE : UInt32 = 0x0001U
+
+///|
+#cfg(platform="windows")
+fn tk_window_station_flags() -> UInt32 raise @Win32Runtime.Win32Failure {
+  let winsta = get_process_window_station()
+  if winsta == 0UL {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+  // USEROBJECTFLAGS { BOOL fInherit; BOOL fReserved; DWORD dwFlags; }
+  let buf = Bytes::make(12, b'\x00')
+  let ok = get_user_object_information_w(
+    winsta,
+    TK_UOI_FLAGS,
+    @Win32Runtime.bytes_ptr(buf),
+    12U,
+    0UL,
+  )
+  @Win32Runtime.keep_alive(buf)
+  @Win32Runtime.check_win32_bool(ok)
+  @Win32Runtime.read_u32_le(buf, 8)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_window_station_flags() -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Whether the process's window station is interactive (`WSF_VISIBLE`:
+/// `GetProcessWindowStation` + `GetUserObjectInformationW(UOI_FLAGS)`).
+/// `false` e.g. for services and OpenSSH sessions: windows can be created
+/// and receive messages there, but drawing onto a window DC fails
+/// (`ERROR_INVALID_HANDLE`) and `WM_PAINT` is never generated.
+pub fn desktop_is_interactive() -> Bool raise @Win32Runtime.Win32Failure {
+  (tk_window_station_flags() & TK_WSF_VISIBLE) != 0U
+}

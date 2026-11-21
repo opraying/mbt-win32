@@ -1,0 +1,14 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+[unit]
+framework = "Windows_System_Profile"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.System.Profile"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "AnalyticsInfo",
+  "IAnalyticsVersionInfo",
+]

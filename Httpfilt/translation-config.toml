@@ -1,0 +1,13 @@
+[unit]
+framework = "Httpfilt"
+rdl = "metadata/win32/httpfilt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "httpfilt.generated"
+
+[allowlist]
+# ISAPI filter entry points (RpcProxy.dll).
+GetFilterVersion = true
+HttpFilterProc = true
+
+[link]
+msvc_libs = "RpcProxy.lib"

@@ -1,0 +1,33 @@
+[unit]
+framework = "Bluetoothapis"
+rdl = "metadata/win32/bluetoothapis.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "bluetoothapis.generated"
+
+[allowlist]
+BluetoothFindFirstRadio = true
+BluetoothFindNextRadio = true
+BluetoothFindRadioClose = true
+BluetoothIsConnectable = true
+BluetoothIsDiscoverable = true
+BluetoothEnableDiscovery = true
+BluetoothEnableIncomingConnections = true
+BluetoothIsVersionAvailable = true
+BluetoothRemoveDevice = true
+BluetoothFindDeviceClose = true
+BluetoothFindFirstDevice = true
+BluetoothFindNextDevice = true
+
+BluetoothGetDeviceInfo = true
+BluetoothGetRadioInfo = true
+BluetoothUpdateDeviceRecord = true
+BluetoothEnumerateInstalledServices = true
+BluetoothSetServiceState = true
+BluetoothUnregisterAuthentication = true
+BluetoothDisplayDeviceProperties = true
+BluetoothSelectDevicesFree = true
+BluetoothSetLocalServiceInfo = true
+BluetoothAuthenticateDeviceEx = true
+
+[link]
+msvc_libs = "bthprops.lib"

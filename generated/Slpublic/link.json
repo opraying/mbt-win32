@@ -1,0 +1,5 @@
+{
+  "package": "win32/Slpublic",
+  "dlls": ["api-ms-win-core-slapi-l1-1-0.dll", "slc.dll", "slcext.dll", "slwga.dll"],
+  "msvc_libs": ["slc.lib", "slcext.lib", "slwga.lib"]
+}

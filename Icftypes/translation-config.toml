@@ -1,0 +1,12 @@
+[unit]
+framework = "Icftypes"
+rdl = "metadata/win32/icftypes.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "icftypes.generated"
+
+[allowlist]
+# icftypes.rdl is Windows Firewall NET_FW_* enums only (0 extern fns).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

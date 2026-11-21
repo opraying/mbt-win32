@@ -1,0 +1,14 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Winioctl"
+rdl = "metadata/win32/winioctl.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winioctl.generated"
+
+[allowlist]
+# winioctl.rdl is IOCTL codes + storage/disk structs (0 DLL exports; DeviceIoControl lives in ioapiset).
+__no_methods__ = true
+
+[link]
+msvc_libs = "kernel32.lib"

@@ -1,0 +1,26 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wow64apiset"
+rdl = "metadata/win32/wow64apiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wow64apiset.generated"
+
+[allowlist]
+IsWow64Process = true
+IsWow64Process2 = true
+Wow64EnableWow64FsRedirection = true
+Wow64DisableWow64FsRedirection = true
+Wow64RevertWow64FsRedirection = true
+Wow64SuspendThread = true
+GetSystemWow64DirectoryA = true
+GetSystemWow64DirectoryW = true
+GetSystemWow64Directory2A = true
+GetSystemWow64Directory2W = true
+IsWow64GuestMachineSupported = true
+Wow64GetThreadContext = true
+Wow64SetThreadContext = true
+Wow64SetThreadDefaultGuestMachine = true
+
+[link]
+msvc_libs = "kernel32.lib"

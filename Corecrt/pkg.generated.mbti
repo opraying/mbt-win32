@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Corecrt"
+
+// Values
+pub const WIN32_PACKAGE : String = "Corecrt"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

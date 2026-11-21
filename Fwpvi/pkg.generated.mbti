@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Fwpvi"
+
+// Values
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Domain : Int32 = 16
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_DomainLength : Int32 = 24
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Flags : Int32 = 44
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Password : Int32 = 32
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_PasswordLength : Int32 = 40
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_User : Int32 = 0
+
+pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_UserLength : Int32 = 8
+
+pub const SIZEOF_SEC_WINNT_AUTH_IDENTITY_W : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Fwpvi"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

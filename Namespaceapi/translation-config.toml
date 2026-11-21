@@ -1,0 +1,27 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Namespaceapi"
+rdl = "metadata/win32/namespaceapi.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "namespaceapi.generated"
+
+[allowlist]
+CreateBoundaryDescriptorW = true
+DeleteBoundaryDescriptor = true
+ClosePrivateNamespace = true
+CreatePrivateNamespaceW = true
+OpenPrivateNamespaceW = true
+AddSIDToBoundaryDescriptor = true
+AddIntegrityLabelToBoundaryDescriptor = true
+CreateBoundaryDescriptorA = true
+CreatePrivateNamespaceA = true
+OpenPrivateNamespaceA = true
+IEGetUserPrivateNamespaceName = true
+# Remaining surface is COM / HCN.
+
+[struct_sizes]
+SECURITY_ATTRIBUTES = 24
+
+[link]
+msvc_libs = "kernel32.lib;urlmon.lib"

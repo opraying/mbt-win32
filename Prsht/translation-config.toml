@@ -1,0 +1,30 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Prsht"
+rdl = "metadata/win32/prsht.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "prsht.generated"
+
+[allowlist]
+# COMCTL32 property-sheet exports + shell PropSheetExt helpers.
+CreatePropertySheetPageA = true
+CreatePropertySheetPageW = true
+DestroyPropertySheetPage = true
+PropertySheetA = true
+PropertySheetW = true
+SHCreatePropSheetExtArray = true
+SHAddFromPropSheetExtArray = true
+SHDestroyPropSheetExtArray = true
+SHReplaceFromPropSheetExtArray = true
+SHOpenPropSheetW = true
+CommonPropertySheetUIW = true
+CommonPropertySheetUIA = true
+CreatePropertySheetPages = true
+CreateBrowserPropSheetExt = true
+DevicePropertySheets = true
+DocumentPropertySheets = true
+# Skipped: LPFN* callbacks / IExtendPropertySheet COM.
+
+[link]
+msvc_libs = "comctl32.lib;shell32.lib;compstui.lib"

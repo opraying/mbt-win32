@@ -1,0 +1,22 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Schannel"
+rdl = "metadata/win32/schannel.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "schannel.generated"
+
+[allowlist]
+# schannel.dll Ssl* surface. Skipped: ncrypt.dll Ssl* key-schedule helpers; SSL_*_FN callbacks.
+SslDeserializeCertificateStore = true
+SslGetExtensions = true
+SslGetServerIdentity = true
+SslCrackCertificate = true
+SslFreeCertificate = true
+SslEmptyCacheW = true
+SslEmptyCacheA = true
+SslGenerateRandomBits = true
+SslGetMaximumKeySize = true
+
+[link]
+msvc_libs = "schannel.lib"

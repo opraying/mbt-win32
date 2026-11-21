@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Dde"
+
+// Values
+pub const OFF_CONVCONTEXT_cb : Int32 = 0
+
+pub const OFF_CONVCONTEXT_dwLangID : Int32 = 16
+
+pub const OFF_CONVCONTEXT_dwSecurity : Int32 = 20
+
+pub const OFF_CONVCONTEXT_iCodePage : Int32 = 12
+
+pub const OFF_CONVCONTEXT_qos : Int32 = 24
+
+pub const OFF_CONVCONTEXT_wCountryID : Int32 = 8
+
+pub const OFF_CONVCONTEXT_wFlags : Int32 = 4
+
+pub const OFF_CONVINFO_ConvCtxt : Int32 = 88
+
+pub const OFF_CONVINFO_cb : Int32 = 0
+
+pub const OFF_CONVINFO_hConvList : Int32 = 80
+
+pub const OFF_CONVINFO_hConvPartner : Int32 = 16
+
+pub const OFF_CONVINFO_hUser : Int32 = 8
+
+pub const OFF_CONVINFO_hszItem : Int32 = 48
+
+pub const OFF_CONVINFO_hszServiceReq : Int32 = 32
+
+pub const OFF_CONVINFO_hszSvcPartner : Int32 = 24
+
+pub const OFF_CONVINFO_hszTopic : Int32 = 40
+
+pub const OFF_CONVINFO_hwnd : Int32 = 128
+
+pub const OFF_CONVINFO_hwndPartner : Int32 = 136
+
+pub const OFF_CONVINFO_wConvst : Int32 = 68
+
+pub const OFF_CONVINFO_wFmt : Int32 = 56
+
+pub const OFF_CONVINFO_wLastError : Int32 = 72
+
+pub const OFF_CONVINFO_wStatus : Int32 = 64
+
+pub const OFF_CONVINFO_wType : Int32 = 60
+
+pub const OFF_SECURITY_QUALITY_OF_SERVICE_ContextTrackingMode : Int32 = 8
+
+pub const OFF_SECURITY_QUALITY_OF_SERVICE_EffectiveOnly : Int32 = 9
+
+pub const OFF_SECURITY_QUALITY_OF_SERVICE_ImpersonationLevel : Int32 = 4
+
+pub const OFF_SECURITY_QUALITY_OF_SERVICE_Length : Int32 = 0
+
+pub const SIZEOF_CONVCONTEXT : Int32 = 36
+
+pub const SIZEOF_CONVINFO : Int32 = 144
+
+pub const SIZEOF_SECURITY_QUALITY_OF_SERVICE : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Dde"
+
+pub fn free_lparam(UInt32, Int64) -> Result[Unit, UInt32]
+
+pub fn impersonate_client_window(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn pack_lparam(UInt32, UInt64, UInt64) -> Int64
+
+pub fn reuse_lparam(Int64, UInt32, UInt32, UInt64, UInt64) -> Int64
+
+pub fn unpack_lparam(UInt32, Int64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

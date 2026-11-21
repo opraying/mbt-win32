@@ -1,0 +1,13 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Lmstats"
+rdl = "metadata/win32/lmstats.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "lmstats.generated"
+
+[allowlist]
+NetStatisticsGet = true
+
+[link]
+msvc_libs = "netapi32.lib"

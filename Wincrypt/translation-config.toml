@@ -1,0 +1,53 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Wincrypt"
+rdl = "metadata/win32/wincrypt.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "wincrypt.generated"
+
+[allowlist]
+CryptMemAlloc = true
+CryptMemFree = true
+CertCloseStore = true
+CertDuplicateStore = true
+CertFreeCertificateContext = true
+CertFreeCRLContext = true
+CertFreeCTLContext = true
+CertFreeCertificateChain = true
+CertAlgIdToOID = true
+CertOIDToAlgId = true
+PFXIsPFXBlob = true
+CertOpenStore = true
+CertOpenSystemStoreW = true
+CertEnumCertificatesInStore = true
+CertGetNameStringW = true
+CertGetCertificateContextProperty = true
+CertDuplicateCertificateContext = true
+
+[constants]
+CERT_SHA1_HASH_PROP_ID = true
+CERT_NAME_SIMPLE_DISPLAY_TYPE = true
+CERT_NAME_ATTR_TYPE = true
+CERT_NAME_ISSUER_FLAG = true
+CERT_STORE_READONLY_FLAG = true
+CERT_STORE_OPEN_EXISTING_FLAG = true
+CERT_SYSTEM_STORE_CURRENT_USER = true
+CERT_SYSTEM_STORE_LOCAL_MACHINE = true
+X509_ASN_ENCODING = true
+PKCS_7_ASN_ENCODING = true
+# Skipped: CryptAcquireContext/Destroy* (advapi32); encode/decode/sign (heavy structs).
+
+# PCCERT_CONTEXTs come from crypt32 (CertEnumCertificatesInStore, ...) and
+# must be passed back by their original address (crypt32 keeps the property
+# list in hidden memory next to the struct), never as a Bytes copy.
+[raw_ptr_types]
+CERT_CONTEXT = true
+
+# CERT_INFO (CERT_CONTEXT.pCertInfo), CRL_INFO, CTL_INFO: SIZEOF_/OFF_ for
+# structs reachable one pointer/field away from the signature structs.
+[struct_closure]
+depth = 1
+
+[link]
+msvc_libs = "crypt32.lib"

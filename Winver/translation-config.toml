@@ -1,0 +1,26 @@
+[unit]
+framework = "Winver"
+rdl = "metadata/win32/winver.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "winver.generated"
+
+[allowlist]
+GetFileVersionInfoSizeW = true
+GetFileVersionInfoW = true
+VerQueryValueW = true
+VerLanguageNameW = true
+GetFileVersionInfoSizeA = true
+GetFileVersionInfoA = true
+VerQueryValueA = true
+VerLanguageNameA = true
+GetFileVersionInfoSizeExW = true
+GetFileVersionInfoExW = true
+GetFileVersionInfoExA = true
+GetFileVersionInfoSizeExA = true
+VerFindFileA = true
+VerFindFileW = true
+VerInstallFileA = true
+VerInstallFileW = true
+
+[link]
+msvc_libs = "version.lib"

@@ -1,0 +1,24 @@
+# objc2-style per-package config. Win32Tools reads this.
+
+[unit]
+framework = "Realtimeapiset"
+rdl = "metadata/win32/realtimeapiset.rdl"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "realtimeapiset.generated"
+
+[allowlist]
+# Skipped: QueryIdleProcessorCycleTime* — in/out BufferLength + variable buffer ABI.
+QueryUnbiasedInterruptTime = true
+QueryProcessCycleTime = true
+QueryThreadCycleTime = true
+QueryInterruptTime = true
+QueryInterruptTimePrecise = true
+QueryUnbiasedInterruptTimePrecise = true
+QueryAuxiliaryCounterFrequency = true
+ConvertAuxiliaryCounterToPerformanceCounter = true
+ConvertPerformanceCounterToAuxiliaryCounter = true
+
+[link]
+# QueryInterruptTime* / Auxiliary* live in api-ms-win-core-realtime-*;
+# MSVC still resolves them via kernel32.lib import libs on modern SDKs.
+msvc_libs = "kernel32.lib"

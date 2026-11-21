@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "win32/Endpointvolume"
+
+import {
+  "win32/Mmdeviceapi",
+  "win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Endpointvolume"
+
+pub fn activate_endpoint_volume(@Mmdeviceapi.IMMDevice) -> IAudioEndpointVolume raise @Win32Runtime.Win32Failure
+
+pub fn endpoint_volume_info(@Mmdeviceapi.IMMDevice) -> EndpointVolumeInfo raise @Win32Runtime.Win32Failure
+
+pub fn iid_i_audio_endpoint_volume() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct EndpointVolumeInfo {
+  scalar : Float
+  db : Float
+  muted : Bool
+  channels : UInt32
+}
+
+pub struct IAudioEndpointVolume {
+  ptr : @Win32Runtime.ComPtr
+}
+pub fn IAudioEndpointVolume::add_ref(Self) -> UInt32
+pub fn IAudioEndpointVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IAudioEndpointVolume::channels(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IAudioEndpointVolume::from_raw(UInt64) -> Self?
+pub fn IAudioEndpointVolume::get_channel_count(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_channel_volume_level(Self, UInt32, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_channel_volume_level_scalar(Self, UInt32, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_master_volume_level(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_master_volume_level_scalar(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_mute(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_volume_range(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IAudioEndpointVolume::get_volume_step_info(Self, UInt64, UInt64) -> Int32
+pub fn IAudioEndpointVolume::is_muted(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::master_db(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::master_scalar(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::query_hardware_support(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IAudioEndpointVolume::range_db(Self) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::raw_ptr(Self) -> UInt64
+pub fn IAudioEndpointVolume::register_control_change_notify(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::release(Self) -> UInt32
+pub fn IAudioEndpointVolume::set_channel_volume_level(Self, UInt32, Float, UInt64) -> Int32
+pub fn IAudioEndpointVolume::set_channel_volume_level_scalar(Self, UInt32, Float, UInt64) -> Int32
+pub fn IAudioEndpointVolume::set_master_volume_level(Self, Float, UInt64) -> Int32
+pub fn IAudioEndpointVolume::set_master_volume_level_scalar(Self, Float, UInt64) -> Int32
+pub fn IAudioEndpointVolume::set_mute(Self, Int32, UInt64) -> Int32
+pub fn IAudioEndpointVolume::unregister_control_change_notify(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::volume_step_down(Self, UInt64) -> Int32
+pub fn IAudioEndpointVolume::volume_step_up(Self, UInt64) -> Int32
+
+// Type aliases
+
+// Traits
