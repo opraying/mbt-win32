@@ -40,6 +40,7 @@ Twin of the Apple bindings repo (`opraying/objc2`): same packaging habits, diffe
 | `scripts/win32-build.sh` | generate / build / run front end |
 | `scripts/new-app.sh` | scaffold a new `examples/<name>/` app importing `opraying/win32/...` |
 | `scripts/prebuild.mjs` | Extra `.lib` flags via Node.js on Windows |
+| `scripts/check-windows-cfg.sh` | Host type-check of `#cfg(platform="windows")` code (cfg-swapped scratch worktree); part of `scripts/ci.sh` |
 
 MoonBit never links DLLs by name from `moon.pkg` for the common case: MSVC already pulls `kernel32.lib`. Extra libs go through prebuild `link_configs` (objc2 `-framework` pattern).
 

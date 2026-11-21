@@ -5,6 +5,8 @@
 #   2. Win32Runtime unit tests (0 warnings; covers strings, mem, errors, OwnedHandle, ComPtr)
 #   3. Tree integrity check (symlinks + link.json manifests)
 #   4. Type-check tier-1 Win32 packages + examples
+#   5. Type-check the same set with #cfg(platform="windows") branches enabled
+#      (scripts/check-windows-cfg.sh; catches Windows-only Typed/example code)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -154,5 +156,8 @@ for ex in "${EXAMPLES[@]}"; do
   fi
 done
 echo "checked ${#EXAMPLES[@]} examples"
+
+echo "==> 5. moon check with Windows branches enabled (host type-check)"
+./scripts/check-windows-cfg.sh || fail=1
 
 exit "${fail}"

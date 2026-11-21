@@ -430,7 +430,7 @@ fn ivector_string_check() -> String raise @Win32Runtime.Win32Failure {
     last != ".b" ||
     size3 != 0U {
     abort(
-      "IVector<String> mismatch: size=\{size} at1=\{at1} idx=\{idx} got=\{got} items=\{items.join(",")} size2=\{size2} last=\{last} size3=\{size3}",
+      "IVector<String> mismatch: size=\{size} at1=\{at1} idx=\{idx.map(i => i.to_string()).unwrap_or("none")} got=\{got} items=\{items.join(",")} size2=\{size2} last=\{last} size3=\{size3}",
     )
   }
   "ivector_string=\{got}"
