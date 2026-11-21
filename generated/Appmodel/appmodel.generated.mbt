@@ -5,161 +5,205 @@
 ///|
 pub const WIN32_PACKAGE : String = "Appmodel"
 
-/// sizeof(PACKAGE_ID)
+///|
+/// `sizeof(PACKAGE_ID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/ns-appmodel-package_id>
 pub const SIZEOF_PACKAGE_ID : Int = 48
 
-/// offsetof(PACKAGE_ID, reserved)
+///|
+/// `offsetof(PACKAGE_ID, reserved)` (x64 bytes).
 pub const OFF_PACKAGE_ID_reserved : Int = 0
-/// offsetof(PACKAGE_ID, processorArchitecture)
+///|
+/// `offsetof(PACKAGE_ID, processorArchitecture)` (x64 bytes).
 pub const OFF_PACKAGE_ID_processorArchitecture : Int = 4
-/// offsetof(PACKAGE_ID, version)
+///|
+/// `offsetof(PACKAGE_ID, version)` (x64 bytes).
 pub const OFF_PACKAGE_ID_version : Int = 8
-/// offsetof(PACKAGE_ID, name)
+///|
+/// `offsetof(PACKAGE_ID, name)` (x64 bytes).
 pub const OFF_PACKAGE_ID_name : Int = 16
-/// offsetof(PACKAGE_ID, publisher)
+///|
+/// `offsetof(PACKAGE_ID, publisher)` (x64 bytes).
 pub const OFF_PACKAGE_ID_publisher : Int = 24
-/// offsetof(PACKAGE_ID, resourceId)
+///|
+/// `offsetof(PACKAGE_ID, resourceId)` (x64 bytes).
 pub const OFF_PACKAGE_ID_resourceId : Int = 32
-/// offsetof(PACKAGE_ID, publisherId)
+///|
+/// `offsetof(PACKAGE_ID, publisherId)` (x64 bytes).
 pub const OFF_PACKAGE_ID_publisherId : Int = 40
 
-// dll: KERNEL32.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// is_msix_package: ptr (buffer)
+///|
+/// Win32 API `CheckIsMSIXPackage` (`KERNEL32.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `is_msix_package`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(is_msix_package)
 pub extern "C" fn check_is_msix_package(package_full_name : UInt64, is_msix_package : Bytes) -> Int32 = "CheckIsMSIXPackage"
 
-// dll: KERNEL32.dll
-// package_info_reference: *_PACKAGE_INFO_REFERENCE (buffer)
+///|
+/// Win32 API `ClosePackageInfo` (`KERNEL32.dll`).
+/// - `package_info_reference`: `*_PACKAGE_INFO_REFERENCE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference)
 pub extern "C" fn close_package_info(package_info_reference : Bytes) -> UInt32 = "ClosePackageInfo"
 
-// dll: KERNEL32.dll
-// package_family_name: pointer typedef PWSTR (addr; 0=NULL)
-// package_relative_application_id: pointer typedef PWSTR (addr; 0=NULL)
-// application_user_model_id_length: ptr (buffer)
-// application_user_model_id: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FormatApplicationUserModelId` (`KERNEL32.dll`).
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `application_user_model_id_length`: ptr (buffer)
+/// - `application_user_model_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-formatapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(application_user_model_id_length)
 pub extern "C" fn format_application_user_model_id(package_family_name : UInt64, package_relative_application_id : UInt64, application_user_model_id_length : Bytes, application_user_model_id : UInt64) -> UInt32 = "FormatApplicationUserModelId"
 
-// dll: KERNEL32.dll
-// application_user_model_id_length: ptr (buffer)
-// application_user_model_id: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentApplicationUserModelId` (`KERNEL32.dll`).
+/// - `application_user_model_id_length`: ptr (buffer)
+/// - `application_user_model_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(application_user_model_id_length)
 pub extern "C" fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id : UInt64) -> UInt32 = "GetCurrentApplicationUserModelId"
 
-// dll: KERNEL32.dll
-// package_family_name_length: ptr (buffer)
-// package_family_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentPackageFamilyName` (`KERNEL32.dll`).
+/// - `package_family_name_length`: ptr (buffer)
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
 pub extern "C" fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "GetCurrentPackageFamilyName"
 
-// dll: KERNEL32.dll
-// package_full_name_length: ptr (buffer)
-// package_full_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentPackageFullName` (`KERNEL32.dll`).
+/// - `package_full_name_length`: ptr (buffer)
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
 #cfg(platform="windows")
 #borrow(package_full_name_length)
 pub extern "C" fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name : UInt64) -> UInt32 = "GetCurrentPackageFullName"
 
-// dll: KERNEL32.dll
-// buffer_length: ptr (buffer)
-// buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentPackageId` (`KERNEL32.dll`).
+/// - `buffer_length`: ptr (buffer)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
 #cfg(platform="windows")
 #borrow(buffer_length)
 pub extern "C" fn get_current_package_id(buffer_length : Bytes, buffer : UInt64) -> UInt32 = "GetCurrentPackageId"
 
-// dll: KERNEL32.dll
-// path_length: ptr (buffer)
-// path: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentPackagePath` (`KERNEL32.dll`).
+/// - `path_length`: ptr (buffer)
+/// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
 #cfg(platform="windows")
 #borrow(path_length)
 pub extern "C" fn get_current_package_path(path_length : Bytes, path : UInt64) -> UInt32 = "GetCurrentPackagePath"
 
-// dll: KERNEL32.dll
-// package_info_reference: *_PACKAGE_INFO_REFERENCE (buffer)
-// buffer_length: ptr (buffer)
-// buffer: ptr (addr; optional, 0=NULL)
-// count: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetPackageInfo` (`KERNEL32.dll`).
+/// - `package_info_reference`: `*_PACKAGE_INFO_REFERENCE` (buffer)
+/// - `buffer_length`: ptr (buffer)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `count`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference, buffer_length)
 pub extern "C" fn get_package_info(package_info_reference : Bytes, flags : UInt32, buffer_length : Bytes, buffer : UInt64, count : UInt64) -> UInt32 = "GetPackageInfo"
 
-// dll: KERNEL32.dll
-// package_id: *PACKAGE_ID (buffer)
-// path_length: ptr (buffer)
-// path: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetPackagePath` (`KERNEL32.dll`).
+/// - `package_id`: `*PACKAGE_ID` (buffer)
+/// - `path_length`: ptr (buffer)
+/// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepath>
 #cfg(platform="windows")
 #borrow(package_id, path_length)
 pub extern "C" fn get_package_path(package_id : Bytes, reserved : UInt32, path_length : Bytes, path : UInt64) -> UInt32 = "GetPackagePath"
 
-// dll: KERNEL32.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// path_length: ptr (buffer)
-// path: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetPackagePathByFullName` (`KERNEL32.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `path_length`: ptr (buffer)
+/// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
 #cfg(platform="windows")
 #borrow(path_length)
 pub extern "C" fn get_package_path_by_full_name(package_full_name : UInt64, path_length : Bytes, path : UInt64) -> UInt32 = "GetPackagePathByFullName"
 
-// dll: KERNEL32.dll
-// package_family_name: pointer typedef PWSTR (addr; 0=NULL)
-// count: ptr (buffer)
-// package_full_names: ptr (addr; optional, 0=NULL)
-// buffer_length: ptr (buffer)
-// buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetPackagesByPackageFamily` (`KERNEL32.dll`).
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `count`: ptr (buffer)
+/// - `package_full_names`: ptr (addr; optional, 0=NULL)
+/// - `buffer_length`: ptr (buffer)
+/// - `buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagesbypackagefamily>
 #cfg(platform="windows")
 #borrow(count, buffer_length)
 pub extern "C" fn get_packages_by_package_family(package_family_name : UInt64, count : Bytes, package_full_names : UInt64, buffer_length : Bytes, buffer : UInt64) -> UInt32 = "GetPackagesByPackageFamily"
 
-// dll: KERNEL32.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// package_info_reference: ptr (buffer)
+///|
+/// Win32 API `OpenPackageInfoByFullName` (`KERNEL32.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `package_info_reference`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-openpackageinfobyfullname>
 #cfg(platform="windows")
 #borrow(package_info_reference)
 pub extern "C" fn open_package_info_by_full_name(package_full_name : UInt64, reserved : UInt32, package_info_reference : Bytes) -> UInt32 = "OpenPackageInfoByFullName"
 
-// dll: KERNEL32.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// package_family_name_length: ptr (buffer)
-// package_family_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PackageFamilyNameFromFullName` (`KERNEL32.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `package_family_name_length`: ptr (buffer)
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
 pub extern "C" fn package_family_name_from_full_name(package_full_name : UInt64, package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "PackageFamilyNameFromFullName"
 
-// dll: KERNEL32.dll
-// package_id: *PACKAGE_ID (buffer)
-// package_family_name_length: ptr (buffer)
-// package_family_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PackageFamilyNameFromId` (`KERNEL32.dll`).
+/// - `package_id`: `*PACKAGE_ID` (buffer)
+/// - `package_family_name_length`: ptr (buffer)
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_family_name_length)
 pub extern "C" fn package_family_name_from_id(package_id : Bytes, package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "PackageFamilyNameFromId"
 
-// dll: KERNEL32.dll
-// package_id: *PACKAGE_ID (buffer)
-// package_full_name_length: ptr (buffer)
-// package_full_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PackageFullNameFromId` (`KERNEL32.dll`).
+/// - `package_id`: `*PACKAGE_ID` (buffer)
+/// - `package_full_name_length`: ptr (buffer)
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefullnamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_full_name_length)
 pub extern "C" fn package_full_name_from_id(package_id : Bytes, package_full_name_length : Bytes, package_full_name : UInt64) -> UInt32 = "PackageFullNameFromId"
 
-// dll: KERNEL32.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// buffer_length: ptr (buffer)
-// buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PackageIdFromFullName` (`KERNEL32.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buffer_length`: ptr (buffer)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packageidfromfullname>
 #cfg(platform="windows")
 #borrow(buffer_length)
 pub extern "C" fn package_id_from_full_name(package_full_name : UInt64, flags : UInt32, buffer_length : Bytes, buffer : UInt64) -> UInt32 = "PackageIdFromFullName"
 
-// dll: KERNEL32.dll
-// application_user_model_id: pointer typedef PWSTR (addr; 0=NULL)
-// package_family_name_length: ptr (buffer)
-// package_family_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// package_relative_application_id_length: ptr (buffer)
-// package_relative_application_id: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ParseApplicationUserModelId` (`KERNEL32.dll`).
+/// - `application_user_model_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `package_family_name_length`: ptr (buffer)
+/// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `package_relative_application_id_length`: ptr (buffer)
+/// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-parseapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(package_family_name_length, package_relative_application_id_length)
 pub extern "C" fn parse_application_user_model_id(application_user_model_id : UInt64, package_family_name_length : Bytes, package_family_name : UInt64, package_relative_application_id_length : Bytes, package_relative_application_id : UInt64) -> UInt32 = "ParseApplicationUserModelId"

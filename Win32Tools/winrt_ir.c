@@ -980,91 +980,138 @@ static void expand_class(Ctx *c, uint32_t td) {
     if (c->attrs[i].td == td && c->attrs[i].name[0]) work_push(c, find_full(c, c->attrs[i].name));
 }
 
-static char *winrt_json(const char *path, const char *ns, char *types_csv) {
-  FILE *f = fopen(path, "rb");
-  long n;
+typedef struct {
+  char *path;
   uint8_t *data;
   Ctx c;
-  RtBuf o = {0}, missing = {0}, refs = {0};
+  uint32_t nm;
+  int ready;
+} RtCache;
+
+static RtCache g_rt_cache;
+
+static void rt_cache_clear(void) {
+  uint32_t i;
+  if (!g_rt_cache.ready) return;
+  for (i = 0; i < g_rt_cache.c.nattrs; i++) free(g_rt_cache.c.attrs[i].name);
+  if (g_rt_cache.c.overload)
+    for (i = 0; i <= g_rt_cache.nm; i++) free(g_rt_cache.c.overload[i]);
+  free(g_rt_cache.c.attrs);
+  free(g_rt_cache.c.overload);
+  free(g_rt_cache.c.method_owner);
+  free(g_rt_cache.c.by_name);
+  free(g_rt_cache.c.guid);
+  free(g_rt_cache.c.has_guid);
+  free(g_rt_cache.c.in_work);
+  free(g_rt_cache.c.impl_default);
+  free(g_rt_cache.c.work);
+  free(g_rt_cache.data);
+  free(g_rt_cache.path);
+  memset(&g_rt_cache, 0, sizeof g_rt_cache);
+}
+
+static Ctx *rt_cache_get(const char *path) {
+  FILE *f;
+  long n;
+  uint8_t *data;
   uint32_t i, nm;
-  char *tok;
-  int first = 1, nmiss = 0, nrefs = 0;
+  if (g_rt_cache.ready && g_rt_cache.path && strcmp(g_rt_cache.path, path) == 0) {
+    memset(g_rt_cache.c.in_work, 0, g_rt_cache.c.ntd + 1);
+    g_rt_cache.c.nwork = 0;
+    return &g_rt_cache.c;
+  }
+  rt_cache_clear();
+  f = fopen(path, "rb");
   if (!f) return NULL;
   fseek(f, 0, SEEK_END); n = ftell(f); rewind(f);
   if (n <= 0) { fclose(f); return NULL; }
   data = (uint8_t *)malloc((size_t)n);
   if (!data || fread(data, 1, (size_t)n, f) != (size_t)n) { fclose(f); free(data); return NULL; }
   fclose(f);
-  memset(&c, 0, sizeof c);
-  if (md_open(data, (size_t)n, &c.m) != 0) { free(data); return NULL; }
-  c.ns = ns;
-  c.ntd = nrows(&c.m, RT_TypeDef);
-  nm = nrows(&c.m, RT_MethodDef);
-  c.by_name = (uint32_t *)malloc((c.ntd + 1) * sizeof(uint32_t));
-  c.guid = (uint8_t (*)[16])calloc(c.ntd + 1, 16);
-  c.has_guid = (uint8_t *)calloc(c.ntd + 1, 1);
-  c.in_work = (uint8_t *)calloc(c.ntd + 1, 1);
-  c.impl_default = (uint8_t *)calloc(nrows(&c.m, RT_InterfaceImpl) + 1, 1);
-  c.overload = (char **)calloc(nm + 1, sizeof(char *));
-  c.method_owner = (uint32_t *)calloc(nm + 1, sizeof(uint32_t));
-  if (c.by_name && c.guid && c.has_guid && c.in_work && c.impl_default && c.overload && c.method_owner) {
-    for (i = 0; i < c.ntd; i++) c.by_name[i] = i + 1;
-    g_sort_md = &c.m;
-    qsort(c.by_name, c.ntd, sizeof(uint32_t), cmp_td);
-    for (i = 1; i <= c.ntd; i++) {
-      uint32_t s, e, k;
-      td_range(&c.m, i, 1, &s, &e);
-      for (k = s; k < e && k <= nm; k++) c.method_owner[k] = i;
-    }
-    scan_attrs(&c);
-    for (tok = strtok(types_csv, ","); tok; tok = strtok(NULL, ",")) {
-      uint32_t td;
-      while (*tok == ' ') tok++;
-      if (!*tok) continue;
-      if (*tok == '=') { /* "=Full.Name": resolve a type reference only */
-        const char *rn = tok + 1;
-        RtBuf rj = {0}, rs = {0};
-        td = find_full(&c, rn);
-        if (!td) {
-          if (nmiss++) rb_putc(&missing, ',');
-          rb_putj(&missing, rn);
-          continue;
-        }
-        put_named_json(&c, td, td_ns(&c.m, td), td_name(&c.m, td), &rj, &rs, 0);
-        if (nrefs++) rb_putc(&refs, ',');
-        rb_puts(&refs, "{\"name\":"); rb_putj(&refs, rn);
-        rb_puts(&refs, ",\"t\":"); rb_puts(&refs, rb_str(&rj)); rb_putc(&refs, '}');
-        free(rj.data); free(rs.data);
-        continue;
-      }
-      td = strchr(tok, '.') ? find_full(&c, tok) : find_td(&c, ns, tok);
+  memset(&g_rt_cache, 0, sizeof g_rt_cache);
+  if (md_open(data, (size_t)n, &g_rt_cache.c.m) != 0) { free(data); return NULL; }
+  g_rt_cache.path = strdup(path);
+  g_rt_cache.data = data;
+  g_rt_cache.c.ntd = nrows(&g_rt_cache.c.m, RT_TypeDef);
+  nm = nrows(&g_rt_cache.c.m, RT_MethodDef);
+  g_rt_cache.nm = nm;
+  g_rt_cache.c.by_name = (uint32_t *)malloc((g_rt_cache.c.ntd + 1) * sizeof(uint32_t));
+  g_rt_cache.c.guid = (uint8_t (*)[16])calloc(g_rt_cache.c.ntd + 1, 16);
+  g_rt_cache.c.has_guid = (uint8_t *)calloc(g_rt_cache.c.ntd + 1, 1);
+  g_rt_cache.c.in_work = (uint8_t *)calloc(g_rt_cache.c.ntd + 1, 1);
+  g_rt_cache.c.impl_default = (uint8_t *)calloc(nrows(&g_rt_cache.c.m, RT_InterfaceImpl) + 1, 1);
+  g_rt_cache.c.overload = (char **)calloc(nm + 1, sizeof(char *));
+  g_rt_cache.c.method_owner = (uint32_t *)calloc(nm + 1, sizeof(uint32_t));
+  if (!g_rt_cache.path || !g_rt_cache.c.by_name || !g_rt_cache.c.guid || !g_rt_cache.c.has_guid ||
+      !g_rt_cache.c.in_work || !g_rt_cache.c.impl_default || !g_rt_cache.c.overload ||
+      !g_rt_cache.c.method_owner) {
+    g_rt_cache.ready = 1;
+    rt_cache_clear();
+    return NULL;
+  }
+  for (i = 0; i < g_rt_cache.c.ntd; i++) g_rt_cache.c.by_name[i] = i + 1;
+  g_sort_md = &g_rt_cache.c.m;
+  qsort(g_rt_cache.c.by_name, g_rt_cache.c.ntd, sizeof(uint32_t), cmp_td);
+  for (i = 1; i <= g_rt_cache.c.ntd; i++) {
+    uint32_t s, e, k;
+    td_range(&g_rt_cache.c.m, i, 1, &s, &e);
+    for (k = s; k < e && k <= nm; k++) g_rt_cache.c.method_owner[k] = i;
+  }
+  scan_attrs(&g_rt_cache.c);
+  g_rt_cache.ready = 1;
+  return &g_rt_cache.c;
+}
+
+static char *winrt_json(const char *path, const char *ns, char *types_csv) {
+  Ctx *cp = rt_cache_get(path);
+  RtBuf o = {0}, missing = {0}, refs = {0};
+  uint32_t i;
+  char *tok;
+  int first = 1, nmiss = 0, nrefs = 0;
+  if (!cp) return NULL;
+  cp->ns = ns;
+  for (tok = strtok(types_csv, ","); tok; tok = strtok(NULL, ",")) {
+    uint32_t td;
+    while (*tok == ' ') tok++;
+    if (!*tok) continue;
+    if (*tok == '=') { /* "=Full.Name": resolve a type reference only */
+      const char *rn = tok + 1;
+      RtBuf rj = {0}, rs = {0};
+      td = find_full(cp, rn);
       if (!td) {
         if (nmiss++) rb_putc(&missing, ',');
-        rb_putj(&missing, tok);
+        rb_putj(&missing, rn);
         continue;
       }
-      work_push(&c, td);
+      put_named_json(cp, td, td_ns(&cp->m, td), td_name(&cp->m, td), &rj, &rs, 0);
+      if (nrefs++) rb_putc(&refs, ',');
+      rb_puts(&refs, "{\"name\":"); rb_putj(&refs, rn);
+      rb_puts(&refs, ",\"t\":"); rb_puts(&refs, rb_str(&rj)); rb_putc(&refs, '}');
+      free(rj.data); free(rs.data);
+      continue;
     }
-    rb_puts(&o, "{\"types\":[");
-    for (i = 0; i < c.nwork; i++) { /* worklist grows while emitting */
-      uint32_t td = c.work[i];
-      if (td_kind(&c, td) == K_CLASS) expand_class(&c, td);
-      if (!first) rb_putc(&o, ',');
-      first = 0;
-      emit_type(&c, td, &o);
+    td = strchr(tok, '.') ? find_full(cp, tok) : find_td(cp, ns, tok);
+    if (!td) {
+      if (nmiss++) rb_putc(&missing, ',');
+      rb_putj(&missing, tok);
+      continue;
     }
-    rb_puts(&o, "],\"missing\":[");
-    rb_puts(&o, rb_str(&missing));
-    rb_puts(&o, "],\"refs\":[");
-    rb_puts(&o, rb_str(&refs));
-    rb_puts(&o, "]}");
+    work_push(cp, td);
   }
+  rb_puts(&o, "{\"types\":[");
+  for (i = 0; i < cp->nwork; i++) { /* worklist grows while emitting */
+    uint32_t td = cp->work[i];
+    if (td_kind(cp, td) == K_CLASS) expand_class(cp, td);
+    if (!first) rb_putc(&o, ',');
+    first = 0;
+    emit_type(cp, td, &o);
+  }
+  rb_puts(&o, "],\"missing\":[");
+  rb_puts(&o, rb_str(&missing));
+  rb_puts(&o, "],\"refs\":[");
+  rb_puts(&o, rb_str(&refs));
+  rb_puts(&o, "]}");
   free(missing.data); free(refs.data);
-  for (i = 0; i < c.nattrs; i++) free(c.attrs[i].name);
-  if (c.overload) for (i = 0; i <= nm; i++) free(c.overload[i]);
-  free(c.attrs); free(c.overload); free(c.method_owner); free(c.by_name); free(c.guid);
-  free(c.has_guid); free(c.in_work); free(c.impl_default); free(c.work);
-  free(data);
   return o.data;
 }
 

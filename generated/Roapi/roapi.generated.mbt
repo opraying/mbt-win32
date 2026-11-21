@@ -5,11 +5,15 @@
 ///|
 pub const WIN32_PACKAGE : String = "Roapi"
 
-// dll: api-ms-win-core-winrt-l1-1-0.dll
+///|
+/// Win32 API `RoInitialize` (`api-ms-win-core-winrt-l1-1-0.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roinitialize>
 #cfg(platform="windows")
 pub extern "C" fn ro_initialize(init_type : Int32) -> Int32 = "RoInitialize"
 
-// dll: api-ms-win-core-winrt-l1-1-0.dll
+///|
+/// Win32 API `RoUninitialize` (`api-ms-win-core-winrt-l1-1-0.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rouninitialize>
 #cfg(platform="windows")
 pub extern "C" fn ro_uninitialize() -> Unit = "RoUninitialize"
 

@@ -5,281 +5,436 @@
 ///|
 pub const WIN32_PACKAGE : String = "D2d1"
 
-/// sizeof(D2D1_BITMAP_BRUSH_PROPERTIES)
+///|
+/// `sizeof(D2D1_BITMAP_BRUSH_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_bitmap_brush_properties>
 pub const SIZEOF_D2D1_BITMAP_BRUSH_PROPERTIES : Int = 12
-/// sizeof(D2D1_BITMAP_PROPERTIES)
+///|
+/// `sizeof(D2D1_BITMAP_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_bitmap_properties>
 pub const SIZEOF_D2D1_BITMAP_PROPERTIES : Int = 16
-/// sizeof(D2D1_BRUSH_PROPERTIES)
+///|
+/// `sizeof(D2D1_BRUSH_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_brush_properties>
 pub const SIZEOF_D2D1_BRUSH_PROPERTIES : Int = 28
-/// sizeof(D2D1_COLOR_F)
+///|
+/// `sizeof(D2D1_COLOR_F)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/d2d1-color-f>
 pub const SIZEOF_D2D1_COLOR_F : Int = 16
-/// sizeof(D2D1_DRAWING_STATE_DESCRIPTION)
+///|
+/// `sizeof(D2D1_DRAWING_STATE_DESCRIPTION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_drawing_state_description>
 pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION : Int = 48
-/// sizeof(D2D1_ELLIPSE)
+///|
+/// `sizeof(D2D1_ELLIPSE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_ellipse>
 pub const SIZEOF_D2D1_ELLIPSE : Int = 16
-/// sizeof(D2D1_FACTORY_OPTIONS)
+///|
+/// `sizeof(D2D1_FACTORY_OPTIONS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_factory_options>
 pub const SIZEOF_D2D1_FACTORY_OPTIONS : Int = 4
-/// sizeof(D2D1_GRADIENT_STOP)
+///|
+/// `sizeof(D2D1_GRADIENT_STOP)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_gradient_stop>
 pub const SIZEOF_D2D1_GRADIENT_STOP : Int = 20
-/// sizeof(D2D1_HWND_RENDER_TARGET_PROPERTIES)
+///|
+/// `sizeof(D2D1_HWND_RENDER_TARGET_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_hwnd_render_target_properties>
 pub const SIZEOF_D2D1_HWND_RENDER_TARGET_PROPERTIES : Int = 24
-/// sizeof(D2D1_LAYER_PARAMETERS)
+///|
+/// `sizeof(D2D1_LAYER_PARAMETERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_layer_parameters>
 pub const SIZEOF_D2D1_LAYER_PARAMETERS : Int = 72
-/// sizeof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES)
+///|
+/// `sizeof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_linear_gradient_brush_properties>
 pub const SIZEOF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES : Int = 16
-/// sizeof(D2D1_PIXEL_FORMAT)
+///|
+/// `sizeof(D2D1_PIXEL_FORMAT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d1_pixel_format>
 pub const SIZEOF_D2D1_PIXEL_FORMAT : Int = 8
-/// sizeof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES)
+///|
+/// `sizeof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_radial_gradient_brush_properties>
 pub const SIZEOF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES : Int = 24
-/// sizeof(D2D1_RENDER_TARGET_PROPERTIES)
+///|
+/// `sizeof(D2D1_RENDER_TARGET_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_render_target_properties>
 pub const SIZEOF_D2D1_RENDER_TARGET_PROPERTIES : Int = 28
-/// sizeof(D2D1_ROUNDED_RECT)
+///|
+/// `sizeof(D2D1_ROUNDED_RECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_rounded_rect>
 pub const SIZEOF_D2D1_ROUNDED_RECT : Int = 24
-/// sizeof(D2D1_STROKE_STYLE_PROPERTIES)
+///|
+/// `sizeof(D2D1_STROKE_STYLE_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_stroke_style_properties>
 pub const SIZEOF_D2D1_STROKE_STYLE_PROPERTIES : Int = 28
-/// sizeof(D2D_MATRIX_3X2_F)
+///|
+/// `sizeof(D2D_MATRIX_3X2_F)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_3x2_f>
 pub const SIZEOF_D2D_MATRIX_3X2_F : Int = 24
-/// sizeof(D2D_POINT_2F)
+///|
+/// `sizeof(D2D_POINT_2F)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2f>
 pub const SIZEOF_D2D_POINT_2F : Int = 8
-/// sizeof(D2D_POINT_2U)
+///|
+/// `sizeof(D2D_POINT_2U)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2u>
 pub const SIZEOF_D2D_POINT_2U : Int = 8
-/// sizeof(D2D_RECT_F)
+///|
+/// `sizeof(D2D_RECT_F)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_f>
 pub const SIZEOF_D2D_RECT_F : Int = 16
-/// sizeof(D2D_RECT_U)
+///|
+/// `sizeof(D2D_RECT_U)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_u>
 pub const SIZEOF_D2D_RECT_U : Int = 16
-/// sizeof(D2D_SIZE_F)
+///|
+/// `sizeof(D2D_SIZE_F)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_f>
 pub const SIZEOF_D2D_SIZE_F : Int = 8
-/// sizeof(D2D_SIZE_U)
+///|
+/// `sizeof(D2D_SIZE_U)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_u>
 pub const SIZEOF_D2D_SIZE_U : Int = 8
-/// sizeof(DWRITE_GLYPH_RUN)
+///|
+/// `sizeof(DWRITE_GLYPH_RUN)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_glyph_run>
 pub const SIZEOF_DWRITE_GLYPH_RUN : Int = 48
 
-/// offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, extendModeX)
+///|
+/// `offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, extendModeX)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_extendModeX : Int = 0
-/// offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, extendModeY)
+///|
+/// `offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, extendModeY)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_extendModeY : Int = 4
-/// offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, interpolationMode)
+///|
+/// `offsetof(D2D1_BITMAP_BRUSH_PROPERTIES, interpolationMode)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_interpolationMode : Int = 8
-/// offsetof(D2D1_BITMAP_PROPERTIES, pixelFormat)
+///|
+/// `offsetof(D2D1_BITMAP_PROPERTIES, pixelFormat)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_PROPERTIES_pixelFormat : Int = 0
-/// offsetof(D2D1_BITMAP_PROPERTIES, dpiX)
+///|
+/// `offsetof(D2D1_BITMAP_PROPERTIES, dpiX)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_PROPERTIES_dpiX : Int = 8
-/// offsetof(D2D1_BITMAP_PROPERTIES, dpiY)
+///|
+/// `offsetof(D2D1_BITMAP_PROPERTIES, dpiY)` (x64 bytes).
 pub const OFF_D2D1_BITMAP_PROPERTIES_dpiY : Int = 12
-/// offsetof(D2D1_BRUSH_PROPERTIES, opacity)
+///|
+/// `offsetof(D2D1_BRUSH_PROPERTIES, opacity)` (x64 bytes).
 pub const OFF_D2D1_BRUSH_PROPERTIES_opacity : Int = 0
-/// offsetof(D2D1_BRUSH_PROPERTIES, transform)
+///|
+/// `offsetof(D2D1_BRUSH_PROPERTIES, transform)` (x64 bytes).
 pub const OFF_D2D1_BRUSH_PROPERTIES_transform : Int = 4
-/// offsetof(D2D1_COLOR_F, r)
+///|
+/// `offsetof(D2D1_COLOR_F, r)` (x64 bytes).
 pub const OFF_D2D1_COLOR_F_r : Int = 0
-/// offsetof(D2D1_COLOR_F, g)
+///|
+/// `offsetof(D2D1_COLOR_F, g)` (x64 bytes).
 pub const OFF_D2D1_COLOR_F_g : Int = 4
-/// offsetof(D2D1_COLOR_F, b)
+///|
+/// `offsetof(D2D1_COLOR_F, b)` (x64 bytes).
 pub const OFF_D2D1_COLOR_F_b : Int = 8
-/// offsetof(D2D1_COLOR_F, a)
+///|
+/// `offsetof(D2D1_COLOR_F, a)` (x64 bytes).
 pub const OFF_D2D1_COLOR_F_a : Int = 12
-/// offsetof(D2D1_DRAWING_STATE_DESCRIPTION, antialiasMode)
+///|
+/// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, antialiasMode)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_antialiasMode : Int = 0
-/// offsetof(D2D1_DRAWING_STATE_DESCRIPTION, textAntialiasMode)
+///|
+/// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, textAntialiasMode)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_textAntialiasMode : Int = 4
-/// offsetof(D2D1_DRAWING_STATE_DESCRIPTION, tag1)
+///|
+/// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, tag1)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_tag1 : Int = 8
-/// offsetof(D2D1_DRAWING_STATE_DESCRIPTION, tag2)
+///|
+/// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, tag2)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_tag2 : Int = 16
-/// offsetof(D2D1_DRAWING_STATE_DESCRIPTION, transform)
+///|
+/// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, transform)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_transform : Int = 24
-/// offsetof(D2D1_ELLIPSE, point)
+///|
+/// `offsetof(D2D1_ELLIPSE, point)` (x64 bytes).
 pub const OFF_D2D1_ELLIPSE_point : Int = 0
-/// offsetof(D2D1_ELLIPSE, radiusX)
+///|
+/// `offsetof(D2D1_ELLIPSE, radiusX)` (x64 bytes).
 pub const OFF_D2D1_ELLIPSE_radiusX : Int = 8
-/// offsetof(D2D1_ELLIPSE, radiusY)
+///|
+/// `offsetof(D2D1_ELLIPSE, radiusY)` (x64 bytes).
 pub const OFF_D2D1_ELLIPSE_radiusY : Int = 12
-/// offsetof(D2D1_FACTORY_OPTIONS, debugLevel)
+///|
+/// `offsetof(D2D1_FACTORY_OPTIONS, debugLevel)` (x64 bytes).
 pub const OFF_D2D1_FACTORY_OPTIONS_debugLevel : Int = 0
-/// offsetof(D2D1_GRADIENT_STOP, position)
+///|
+/// `offsetof(D2D1_GRADIENT_STOP, position)` (x64 bytes).
 pub const OFF_D2D1_GRADIENT_STOP_position : Int = 0
-/// offsetof(D2D1_GRADIENT_STOP, color)
+///|
+/// `offsetof(D2D1_GRADIENT_STOP, color)` (x64 bytes).
 pub const OFF_D2D1_GRADIENT_STOP_color : Int = 4
-/// offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, hwnd)
+///|
+/// `offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, hwnd)` (x64 bytes).
 pub const OFF_D2D1_HWND_RENDER_TARGET_PROPERTIES_hwnd : Int = 0
-/// offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, pixelSize)
+///|
+/// `offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, pixelSize)` (x64 bytes).
 pub const OFF_D2D1_HWND_RENDER_TARGET_PROPERTIES_pixelSize : Int = 8
-/// offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, presentOptions)
+///|
+/// `offsetof(D2D1_HWND_RENDER_TARGET_PROPERTIES, presentOptions)` (x64 bytes).
 pub const OFF_D2D1_HWND_RENDER_TARGET_PROPERTIES_presentOptions : Int = 16
-/// offsetof(D2D1_LAYER_PARAMETERS, contentBounds)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, contentBounds)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_contentBounds : Int = 0
-/// offsetof(D2D1_LAYER_PARAMETERS, geometricMask)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, geometricMask)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_geometricMask : Int = 16
-/// offsetof(D2D1_LAYER_PARAMETERS, maskAntialiasMode)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, maskAntialiasMode)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_maskAntialiasMode : Int = 24
-/// offsetof(D2D1_LAYER_PARAMETERS, maskTransform)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, maskTransform)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_maskTransform : Int = 28
-/// offsetof(D2D1_LAYER_PARAMETERS, opacity)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, opacity)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_opacity : Int = 52
-/// offsetof(D2D1_LAYER_PARAMETERS, opacityBrush)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, opacityBrush)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_opacityBrush : Int = 56
-/// offsetof(D2D1_LAYER_PARAMETERS, layerOptions)
+///|
+/// `offsetof(D2D1_LAYER_PARAMETERS, layerOptions)` (x64 bytes).
 pub const OFF_D2D1_LAYER_PARAMETERS_layerOptions : Int = 64
-/// offsetof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES, startPoint)
+///|
+/// `offsetof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES, startPoint)` (x64 bytes).
 pub const OFF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES_startPoint : Int = 0
-/// offsetof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES, endPoint)
+///|
+/// `offsetof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES, endPoint)` (x64 bytes).
 pub const OFF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES_endPoint : Int = 8
-/// offsetof(D2D1_PIXEL_FORMAT, format)
+///|
+/// `offsetof(D2D1_PIXEL_FORMAT, format)` (x64 bytes).
 pub const OFF_D2D1_PIXEL_FORMAT_format : Int = 0
-/// offsetof(D2D1_PIXEL_FORMAT, alphaMode)
+///|
+/// `offsetof(D2D1_PIXEL_FORMAT, alphaMode)` (x64 bytes).
 pub const OFF_D2D1_PIXEL_FORMAT_alphaMode : Int = 4
-/// offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, center)
+///|
+/// `offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, center)` (x64 bytes).
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_center : Int = 0
-/// offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, gradientOriginOffset)
+///|
+/// `offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, gradientOriginOffset)` (x64 bytes).
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_gradientOriginOffset : Int = 8
-/// offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, radiusX)
+///|
+/// `offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, radiusX)` (x64 bytes).
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_radiusX : Int = 16
-/// offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, radiusY)
+///|
+/// `offsetof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES, radiusY)` (x64 bytes).
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_radiusY : Int = 20
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, type)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, type)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_type : Int = 0
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, pixelFormat)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, pixelFormat)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_pixelFormat : Int = 4
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, dpiX)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, dpiX)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_dpiX : Int = 12
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, dpiY)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, dpiY)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_dpiY : Int = 16
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, usage)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, usage)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_usage : Int = 20
-/// offsetof(D2D1_RENDER_TARGET_PROPERTIES, minLevel)
+///|
+/// `offsetof(D2D1_RENDER_TARGET_PROPERTIES, minLevel)` (x64 bytes).
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_minLevel : Int = 24
-/// offsetof(D2D1_ROUNDED_RECT, rect)
+///|
+/// `offsetof(D2D1_ROUNDED_RECT, rect)` (x64 bytes).
 pub const OFF_D2D1_ROUNDED_RECT_rect : Int = 0
-/// offsetof(D2D1_ROUNDED_RECT, radiusX)
+///|
+/// `offsetof(D2D1_ROUNDED_RECT, radiusX)` (x64 bytes).
 pub const OFF_D2D1_ROUNDED_RECT_radiusX : Int = 16
-/// offsetof(D2D1_ROUNDED_RECT, radiusY)
+///|
+/// `offsetof(D2D1_ROUNDED_RECT, radiusY)` (x64 bytes).
 pub const OFF_D2D1_ROUNDED_RECT_radiusY : Int = 20
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, startCap)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, startCap)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_startCap : Int = 0
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, endCap)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, endCap)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_endCap : Int = 4
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashCap)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashCap)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_dashCap : Int = 8
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, lineJoin)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, lineJoin)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_lineJoin : Int = 12
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, miterLimit)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, miterLimit)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_miterLimit : Int = 16
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashStyle)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashStyle)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_dashStyle : Int = 20
-/// offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashOffset)
+///|
+/// `offsetof(D2D1_STROKE_STYLE_PROPERTIES, dashOffset)` (x64 bytes).
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_dashOffset : Int = 24
-/// offsetof(D2D_MATRIX_3X2_F, Anonymous)
+///|
+/// `offsetof(D2D_MATRIX_3X2_F, Anonymous)` (x64 bytes).
 pub const OFF_D2D_MATRIX_3X2_F_Anonymous : Int = 0
-/// offsetof(D2D_POINT_2F, x)
+///|
+/// `offsetof(D2D_POINT_2F, x)` (x64 bytes).
 pub const OFF_D2D_POINT_2F_x : Int = 0
-/// offsetof(D2D_POINT_2F, y)
+///|
+/// `offsetof(D2D_POINT_2F, y)` (x64 bytes).
 pub const OFF_D2D_POINT_2F_y : Int = 4
-/// offsetof(D2D_POINT_2U, x)
+///|
+/// `offsetof(D2D_POINT_2U, x)` (x64 bytes).
 pub const OFF_D2D_POINT_2U_x : Int = 0
-/// offsetof(D2D_POINT_2U, y)
+///|
+/// `offsetof(D2D_POINT_2U, y)` (x64 bytes).
 pub const OFF_D2D_POINT_2U_y : Int = 4
-/// offsetof(D2D_RECT_F, left)
+///|
+/// `offsetof(D2D_RECT_F, left)` (x64 bytes).
 pub const OFF_D2D_RECT_F_left : Int = 0
-/// offsetof(D2D_RECT_F, top)
+///|
+/// `offsetof(D2D_RECT_F, top)` (x64 bytes).
 pub const OFF_D2D_RECT_F_top : Int = 4
-/// offsetof(D2D_RECT_F, right)
+///|
+/// `offsetof(D2D_RECT_F, right)` (x64 bytes).
 pub const OFF_D2D_RECT_F_right : Int = 8
-/// offsetof(D2D_RECT_F, bottom)
+///|
+/// `offsetof(D2D_RECT_F, bottom)` (x64 bytes).
 pub const OFF_D2D_RECT_F_bottom : Int = 12
-/// offsetof(D2D_RECT_U, left)
+///|
+/// `offsetof(D2D_RECT_U, left)` (x64 bytes).
 pub const OFF_D2D_RECT_U_left : Int = 0
-/// offsetof(D2D_RECT_U, top)
+///|
+/// `offsetof(D2D_RECT_U, top)` (x64 bytes).
 pub const OFF_D2D_RECT_U_top : Int = 4
-/// offsetof(D2D_RECT_U, right)
+///|
+/// `offsetof(D2D_RECT_U, right)` (x64 bytes).
 pub const OFF_D2D_RECT_U_right : Int = 8
-/// offsetof(D2D_RECT_U, bottom)
+///|
+/// `offsetof(D2D_RECT_U, bottom)` (x64 bytes).
 pub const OFF_D2D_RECT_U_bottom : Int = 12
-/// offsetof(D2D_SIZE_F, width)
+///|
+/// `offsetof(D2D_SIZE_F, width)` (x64 bytes).
 pub const OFF_D2D_SIZE_F_width : Int = 0
-/// offsetof(D2D_SIZE_F, height)
+///|
+/// `offsetof(D2D_SIZE_F, height)` (x64 bytes).
 pub const OFF_D2D_SIZE_F_height : Int = 4
-/// offsetof(D2D_SIZE_U, width)
+///|
+/// `offsetof(D2D_SIZE_U, width)` (x64 bytes).
 pub const OFF_D2D_SIZE_U_width : Int = 0
-/// offsetof(D2D_SIZE_U, height)
+///|
+/// `offsetof(D2D_SIZE_U, height)` (x64 bytes).
 pub const OFF_D2D_SIZE_U_height : Int = 4
-/// offsetof(DWRITE_GLYPH_RUN, fontFace)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, fontFace)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_fontFace : Int = 0
-/// offsetof(DWRITE_GLYPH_RUN, fontEmSize)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, fontEmSize)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_fontEmSize : Int = 8
-/// offsetof(DWRITE_GLYPH_RUN, glyphCount)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphCount)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphCount : Int = 12
-/// offsetof(DWRITE_GLYPH_RUN, glyphIndices)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphIndices)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphIndices : Int = 16
-/// offsetof(DWRITE_GLYPH_RUN, glyphAdvances)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphAdvances)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphAdvances : Int = 24
-/// offsetof(DWRITE_GLYPH_RUN, glyphOffsets)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphOffsets)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphOffsets : Int = 32
-/// offsetof(DWRITE_GLYPH_RUN, isSideways)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, isSideways)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_isSideways : Int = 40
-/// offsetof(DWRITE_GLYPH_RUN, bidiLevel)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, bidiLevel)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_bidiLevel : Int = 44
 
 ///|
+/// Win32 constant `D2D1_ALPHA_MODE_IGNORE`.
 pub const D2D1_ALPHA_MODE_IGNORE : Int32 = 3
 ///|
+/// Win32 constant `D2D1_ALPHA_MODE_PREMULTIPLIED`.
 pub const D2D1_ALPHA_MODE_PREMULTIPLIED : Int32 = 1
 ///|
+/// Win32 constant `D2D1_ALPHA_MODE_STRAIGHT`.
 pub const D2D1_ALPHA_MODE_STRAIGHT : Int32 = 2
 ///|
+/// Win32 constant `D2D1_ALPHA_MODE_UNKNOWN`.
 pub const D2D1_ALPHA_MODE_UNKNOWN : Int32 = 0
 ///|
+/// Win32 constant `D2D1_FACTORY_TYPE_MULTI_THREADED`.
 pub const D2D1_FACTORY_TYPE_MULTI_THREADED : Int32 = 1
 ///|
+/// Win32 constant `D2D1_FACTORY_TYPE_SINGLE_THREADED`.
 pub const D2D1_FACTORY_TYPE_SINGLE_THREADED : Int32 = 0
 ///|
+/// Win32 constant `D2D1_FEATURE_LEVEL_10`.
 pub const D2D1_FEATURE_LEVEL_10 : Int32 = 40960
 ///|
+/// Win32 constant `D2D1_FEATURE_LEVEL_9`.
 pub const D2D1_FEATURE_LEVEL_9 : Int32 = 37120
 ///|
+/// Win32 constant `D2D1_FEATURE_LEVEL_DEFAULT`.
 pub const D2D1_FEATURE_LEVEL_DEFAULT : Int32 = 0
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_TYPE_DEFAULT`.
 pub const D2D1_RENDER_TARGET_TYPE_DEFAULT : Int32 = 0
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_TYPE_HARDWARE`.
 pub const D2D1_RENDER_TARGET_TYPE_HARDWARE : Int32 = 2
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_TYPE_SOFTWARE`.
 pub const D2D1_RENDER_TARGET_TYPE_SOFTWARE : Int32 = 1
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_USAGE_FORCE_BITMAP_REMOTING`.
 pub const D2D1_RENDER_TARGET_USAGE_FORCE_BITMAP_REMOTING : Int32 = 1
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE`.
 pub const D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE : Int32 = 2
 ///|
+/// Win32 constant `D2D1_RENDER_TARGET_USAGE_NONE`.
 pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
 
-// dll: d2d1.dll
-// riid: *Guid (buffer)
-// p_factory_options: *D2D1_FACTORY_OPTIONS (addr; optional, 0=NULL)
-// pp_i_factory: ptr (buffer)
+///|
+/// Win32 API `D2D1CreateFactory` (`d2d1.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `p_factory_options`: `*D2D1_FACTORY_OPTIONS` (addr; optional, 0=NULL)
+/// - `pp_i_factory`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1createfactory>
 #cfg(platform="windows")
 #borrow(riid, pp_i_factory)
 pub extern "C" fn d2d1_create_factory(factory_type : Int32, riid : Bytes, p_factory_options : UInt64, pp_i_factory : Bytes) -> Int32 = "D2D1CreateFactory"
 
-// dll: d2d1.dll
-// matrix: *D2D_MATRIX_3X2_F (buffer)
+///|
+/// Win32 API `D2D1InvertMatrix` (`d2d1.dll`).
+/// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1invertmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
 pub extern "C" fn d2d1_invert_matrix(matrix : Bytes) -> Int32 = "D2D1InvertMatrix"
 
-// dll: d2d1.dll
-// matrix: *D2D_MATRIX_3X2_F (buffer)
+///|
+/// Win32 API `D2D1IsMatrixInvertible` (`d2d1.dll`).
+/// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1ismatrixinvertible>
 #cfg(platform="windows")
 #borrow(matrix)
 pub extern "C" fn d2d1_is_matrix_invertible(matrix : Bytes) -> Int32 = "D2D1IsMatrixInvertible"
 
-// dll: d2d1.dll
-// center: D2D_POINT_2F by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// matrix: *D2D_MATRIX_3X2_F (buffer)
+///|
+/// Win32 API `D2D1MakeRotateMatrix` (`d2d1.dll`).
+/// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makerotatematrix>
 #cfg(platform="windows")
 #borrow(matrix)
 pub extern "C" fn d2d1_make_rotate_matrix(angle : Float, center : UInt64, matrix : Bytes) -> Unit = "D2D1MakeRotateMatrix"
 
-// dll: d2d1.dll
-// center: D2D_POINT_2F by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// matrix: *D2D_MATRIX_3X2_F (buffer)
+///|
+/// Win32 API `D2D1MakeSkewMatrix` (`d2d1.dll`).
+/// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makeskewmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
 pub extern "C" fn d2d1_make_skew_matrix(angle_x : Float, angle_y : Float, center : UInt64, matrix : Bytes) -> Unit = "D2D1MakeSkewMatrix"
@@ -304,6 +459,7 @@ pub fn iid_id2d1_bitmap() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Bitmap` (inherits `ID2D1Image`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1bitmap>
 pub struct ID2D1Bitmap {
   ptr : @Win32Runtime.ComPtr
 }
@@ -430,6 +586,7 @@ pub fn iid_id2d1_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Factory` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1factory>
 pub struct ID2D1Factory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -580,6 +737,7 @@ pub fn iid_id2d1_image() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Image` (inherits `ID2D1Resource`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1image>
 pub struct ID2D1Image {
   ptr : @Win32Runtime.ComPtr
 }
@@ -652,6 +810,7 @@ pub fn iid_id2d1_render_target() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1RenderTarget` (inherits `ID2D1Resource`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1rendertarget>
 pub struct ID2D1RenderTarget {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1059,6 +1218,7 @@ pub fn iid_id2d1_resource() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Resource` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1resource>
 pub struct ID2D1Resource {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1131,6 +1291,7 @@ pub fn iid_id2d1_solid_color_brush() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1SolidColorBrush` (inherits `ID2D1Brush`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1solidcolorbrush>
 pub struct ID2D1SolidColorBrush {
   ptr : @Win32Runtime.ComPtr
 }

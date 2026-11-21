@@ -5,9 +5,11 @@
 ///|
 pub const WIN32_PACKAGE : String = "Htmlhelp"
 
-// dll: hhctrl.ocx
-// hwnd_caller: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_file: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `HtmlHelpW` (`hhctrl.ocx`).
+/// - `hwnd_caller`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw>
 #cfg(platform="windows")
 pub extern "C" fn html_help_w(hwnd_caller : UInt64, psz_file : UInt64, u_command : UInt32, dw_data : UInt64) -> UInt64 = "HtmlHelpW"
 

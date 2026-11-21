@@ -5,58 +5,76 @@
 ///|
 pub const WIN32_PACKAGE : String = "Realtimeapiset"
 
-// dll: api-ms-win-core-realtime-l1-1-2.dll
-// lp_performance_counter_value: ptr (buffer)
-// lp_conversion_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertAuxiliaryCounterToPerformanceCounter` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// - `lp_performance_counter_value`: ptr (buffer)
+/// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_counter_value)
 pub extern "C" fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64, lp_performance_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertAuxiliaryCounterToPerformanceCounter"
 
-// dll: api-ms-win-core-realtime-l1-1-2.dll
-// lp_auxiliary_counter_value: ptr (buffer)
-// lp_conversion_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// - `lp_auxiliary_counter_value`: ptr (buffer)
+/// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_value)
 pub extern "C" fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64, lp_auxiliary_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertPerformanceCounterToAuxiliaryCounter"
 
-// dll: api-ms-win-core-realtime-l1-1-2.dll
-// lp_auxiliary_counter_frequency: ptr (buffer)
+///|
+/// Win32 API `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// - `lp_auxiliary_counter_frequency`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_frequency)
 pub extern "C" fn query_auxiliary_counter_frequency(lp_auxiliary_counter_frequency : Bytes) -> Int32 = "QueryAuxiliaryCounterFrequency"
 
-// dll: api-ms-win-core-realtime-l1-1-1.dll
-// lp_interrupt_time: ptr (buffer)
+///|
+/// Win32 API `QueryInterruptTime` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// - `lp_interrupt_time`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time)
 pub extern "C" fn query_interrupt_time(lp_interrupt_time : Bytes) -> Unit = "QueryInterruptTime"
 
-// dll: api-ms-win-core-realtime-l1-1-1.dll
-// lp_interrupt_time_precise: ptr (buffer)
+///|
+/// Win32 API `QueryInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// - `lp_interrupt_time_precise`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time_precise)
 pub extern "C" fn query_interrupt_time_precise(lp_interrupt_time_precise : Bytes) -> Unit = "QueryInterruptTimePrecise"
 
-// dll: KERNEL32.dll
-// cycle_time: ptr (buffer)
+///|
+/// Win32 API `QueryProcessCycleTime` (`KERNEL32.dll`).
+/// - `cycle_time`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
 pub extern "C" fn query_process_cycle_time(process_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryProcessCycleTime"
 
-// dll: KERNEL32.dll
-// cycle_time: ptr (buffer)
+///|
+/// Win32 API `QueryThreadCycleTime` (`KERNEL32.dll`).
+/// - `cycle_time`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
 pub extern "C" fn query_thread_cycle_time(thread_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryThreadCycleTime"
 
-// dll: KERNEL32.dll
-// unbiased_time: ptr (buffer)
+///|
+/// Win32 API `QueryUnbiasedInterruptTime` (`KERNEL32.dll`).
+/// - `unbiased_time`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
 #cfg(platform="windows")
 #borrow(unbiased_time)
 pub extern "C" fn query_unbiased_interrupt_time(unbiased_time : Bytes) -> Int32 = "QueryUnbiasedInterruptTime"
 
-// dll: api-ms-win-core-realtime-l1-1-1.dll
-// lp_unbiased_interrupt_time_precise: ptr (buffer)
+///|
+/// Win32 API `QueryUnbiasedInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// - `lp_unbiased_interrupt_time_precise`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_unbiased_interrupt_time_precise)
 pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_time_precise : Bytes) -> Unit = "QueryUnbiasedInterruptTimePrecise"

@@ -5,10 +5,12 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmstats"
 
-// dll: NETAPI32.dll
-// server_name: ptr (addr; 0=NULL)
-// service: ptr (addr; 0=NULL)
-// buffer: ptr (buffer)
+///|
+/// Win32 API `NetStatisticsGet` (`NETAPI32.dll`).
+/// - `server_name`: ptr (addr; 0=NULL)
+/// - `service`: ptr (addr; 0=NULL)
+/// - `buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmstats/nf-lmstats-netstatisticsget>
 #cfg(platform="windows")
 #borrow(buffer)
 pub extern "C" fn net_statistics_get(server_name : UInt64, service : UInt64, level : UInt32, options : UInt32, buffer : Bytes) -> UInt32 = "NetStatisticsGet"

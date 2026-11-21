@@ -5,93 +5,127 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winspool"
 
-/// sizeof(PRINTER_DEFAULTSA)
+///|
+/// `sizeof(PRINTER_DEFAULTSA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/printdocs/printer-defaults>
 pub const SIZEOF_PRINTER_DEFAULTSA : Int = 24
-/// sizeof(PRINTER_DEFAULTSW)
+///|
+/// `sizeof(PRINTER_DEFAULTSW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/printdocs/printer-defaults>
 pub const SIZEOF_PRINTER_DEFAULTSW : Int = 24
 
-/// offsetof(PRINTER_DEFAULTSA, pDatatype)
+///|
+/// `offsetof(PRINTER_DEFAULTSA, pDatatype)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSA_pDatatype : Int = 0
-/// offsetof(PRINTER_DEFAULTSA, pDevMode)
+///|
+/// `offsetof(PRINTER_DEFAULTSA, pDevMode)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSA_pDevMode : Int = 8
-/// offsetof(PRINTER_DEFAULTSA, DesiredAccess)
+///|
+/// `offsetof(PRINTER_DEFAULTSA, DesiredAccess)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSA_DesiredAccess : Int = 16
-/// offsetof(PRINTER_DEFAULTSW, pDatatype)
+///|
+/// `offsetof(PRINTER_DEFAULTSW, pDatatype)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSW_pDatatype : Int = 0
-/// offsetof(PRINTER_DEFAULTSW, pDevMode)
+///|
+/// `offsetof(PRINTER_DEFAULTSW, pDevMode)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSW_pDevMode : Int = 8
-/// offsetof(PRINTER_DEFAULTSW, DesiredAccess)
+///|
+/// `offsetof(PRINTER_DEFAULTSW, DesiredAccess)` (x64 bytes).
 pub const OFF_PRINTER_DEFAULTSW_DesiredAccess : Int = 16
 
-// dll: winspool.drv
+///|
+/// Win32 API `AbortPrinter` (`winspool.drv`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/abortprinter>
 #cfg(platform="windows")
 pub extern "C" fn abort_printer(h_printer : UInt64) -> Int32 = "AbortPrinter"
 
-// dll: winspool.drv
+///|
+/// Win32 API `ClosePrinter` (`winspool.drv`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/closeprinter>
 #cfg(platform="windows")
 pub extern "C" fn close_printer(h_printer : UInt64) -> Int32 = "ClosePrinter"
 
-// dll: winspool.drv
+///|
+/// Win32 API `EndDocPrinter` (`winspool.drv`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/enddocprinter>
 #cfg(platform="windows")
 pub extern "C" fn end_doc_printer(h_printer : UInt64) -> Int32 = "EndDocPrinter"
 
-// dll: winspool.drv
+///|
+/// Win32 API `EndPagePrinter` (`winspool.drv`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/endpageprinter>
 #cfg(platform="windows")
 pub extern "C" fn end_page_printer(h_printer : UInt64) -> Int32 = "EndPagePrinter"
 
-// dll: winspool.drv
-// name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_printer_enum: ptr (addr; optional, 0=NULL)
-// pcb_needed: ptr (buffer)
-// pc_returned: ptr (buffer)
+///|
+/// Win32 API `EnumPrintersW` (`winspool.drv`).
+/// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_printer_enum`: ptr (addr; optional, 0=NULL)
+/// - `pcb_needed`: ptr (buffer)
+/// - `pc_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/enumprinters>
 #cfg(platform="windows")
 #borrow(pcb_needed, pc_returned)
 pub extern "C" fn enum_printers_w(flags : UInt32, name : UInt64, level : UInt32, p_printer_enum : UInt64, cb_buf : UInt32, pcb_needed : Bytes, pc_returned : Bytes) -> Int32 = "EnumPrintersW"
 
-// dll: winspool.drv
-// psz_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
-// pcch_buffer: ptr (buffer)
+///|
+/// Win32 API `GetDefaultPrinterA` (`winspool.drv`).
+/// - `psz_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `pcch_buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
 #cfg(platform="windows")
 #borrow(pcch_buffer)
 pub extern "C" fn get_default_printer_a(psz_buffer : UInt64, pcch_buffer : Bytes) -> Int32 = "GetDefaultPrinterA"
 
-// dll: winspool.drv
-// psz_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_buffer: ptr (buffer)
+///|
+/// Win32 API `GetDefaultPrinterW` (`winspool.drv`).
+/// - `psz_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
 #cfg(platform="windows")
 #borrow(pcch_buffer)
 pub extern "C" fn get_default_printer_w(psz_buffer : UInt64, pcch_buffer : Bytes) -> Int32 = "GetDefaultPrinterW"
 
-// dll: winspool.drv
-// p_printer_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// ph_printer: ptr (buffer)
-// p_default: *PRINTER_DEFAULTSA (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenPrinterA` (`winspool.drv`).
+/// - `p_printer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `ph_printer`: ptr (buffer)
+/// - `p_default`: `*PRINTER_DEFAULTSA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/openprinter>
 #cfg(platform="windows")
 #borrow(ph_printer)
 pub extern "C" fn open_printer_a(p_printer_name : UInt64, ph_printer : Bytes, p_default : UInt64) -> Int32 = "OpenPrinterA"
 
-// dll: winspool.drv
-// p_printer_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_printer: ptr (buffer)
-// p_default: *PRINTER_DEFAULTSW (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenPrinterW` (`winspool.drv`).
+/// - `p_printer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_printer`: ptr (buffer)
+/// - `p_default`: `*PRINTER_DEFAULTSW` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/openprinter>
 #cfg(platform="windows")
 #borrow(ph_printer)
 pub extern "C" fn open_printer_w(p_printer_name : UInt64, ph_printer : Bytes, p_default : UInt64) -> Int32 = "OpenPrinterW"
 
-// dll: winspool.drv
-// p_buf: ptr (addr; 0=NULL)
-// p_no_bytes_read: ptr (buffer)
+///|
+/// Win32 API `ReadPrinter` (`winspool.drv`).
+/// - `p_buf`: ptr (addr; 0=NULL)
+/// - `p_no_bytes_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/readprinter>
 #cfg(platform="windows")
 #borrow(p_no_bytes_read)
 pub extern "C" fn read_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32, p_no_bytes_read : Bytes) -> Int32 = "ReadPrinter"
 
-// dll: winspool.drv
+///|
+/// Win32 API `StartPagePrinter` (`winspool.drv`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/startpageprinter>
 #cfg(platform="windows")
 pub extern "C" fn start_page_printer(h_printer : UInt64) -> Int32 = "StartPagePrinter"
 
-// dll: winspool.drv
-// p_buf: ptr (addr; 0=NULL)
-// pc_written: ptr (buffer)
+///|
+/// Win32 API `WritePrinter` (`winspool.drv`).
+/// - `p_buf`: ptr (addr; 0=NULL)
+/// - `pc_written`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/writeprinter>
 #cfg(platform="windows")
 #borrow(pc_written)
 pub extern "C" fn write_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32, pc_written : Bytes) -> Int32 = "WritePrinter"

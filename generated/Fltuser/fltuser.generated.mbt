@@ -5,220 +5,293 @@
 ///|
 pub const WIN32_PACKAGE : String = "Fltuser"
 
-/// sizeof(FILTER_MESSAGE_HEADER)
+///|
+/// `sizeof(FILTER_MESSAGE_HEADER)` (x64 bytes).
 pub const SIZEOF_FILTER_MESSAGE_HEADER : Int = 16
-/// sizeof(FILTER_REPLY_HEADER)
+///|
+/// `sizeof(FILTER_REPLY_HEADER)` (x64 bytes).
 pub const SIZEOF_FILTER_REPLY_HEADER : Int = 16
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(FILTER_MESSAGE_HEADER, ReplyLength)
+///|
+/// `offsetof(FILTER_MESSAGE_HEADER, ReplyLength)` (x64 bytes).
 pub const OFF_FILTER_MESSAGE_HEADER_ReplyLength : Int = 0
-/// offsetof(FILTER_MESSAGE_HEADER, MessageId)
+///|
+/// `offsetof(FILTER_MESSAGE_HEADER, MessageId)` (x64 bytes).
 pub const OFF_FILTER_MESSAGE_HEADER_MessageId : Int = 8
-/// offsetof(FILTER_REPLY_HEADER, Status)
+///|
+/// `offsetof(FILTER_REPLY_HEADER, Status)` (x64 bytes).
 pub const OFF_FILTER_REPLY_HEADER_Status : Int = 0
-/// offsetof(FILTER_REPLY_HEADER, MessageId)
+///|
+/// `offsetof(FILTER_REPLY_HEADER, MessageId)` (x64 bytes).
 pub const OFF_FILTER_REPLY_HEADER_MessageId : Int = 8
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_created_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FilterAttach` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_created_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterattach>
 #cfg(platform="windows")
 pub extern "C" fn filter_attach(lp_filter_name : UInt64, lp_volume_name : UInt64, lp_instance_name : UInt64, dw_created_instance_name_length : UInt32, lp_created_instance_name : UInt64) -> Int32 = "FilterAttach"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_altitude: pointer typedef PWSTR (addr; 0=NULL)
-// lp_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_created_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FilterAttachAtAltitude` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_altitude`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_created_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterattachataltitude>
 #cfg(platform="windows")
 pub extern "C" fn filter_attach_at_altitude(lp_filter_name : UInt64, lp_volume_name : UInt64, lp_altitude : UInt64, lp_instance_name : UInt64, dw_created_instance_name_length : UInt32, lp_created_instance_name : UInt64) -> Int32 = "FilterAttachAtAltitude"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_close(h_filter : UInt64) -> Int32 = "FilterClose"
 
-// dll: FLTLIB.dll
-// lp_port_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_context: ptr (addr; optional, 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// h_port: ptr (buffer)
+///|
+/// Win32 API `FilterConnectCommunicationPort` (`FLTLIB.dll`).
+/// - `lp_port_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_context`: ptr (addr; optional, 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `h_port`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterconnectcommunicationport>
 #cfg(platform="windows")
 #borrow(h_port)
 pub extern "C" fn filter_connect_communication_port(lp_port_name : UInt64, dw_options : UInt32, lp_context : UInt64, w_size_of_context : UInt16, lp_security_attributes : UInt64, h_port : Bytes) -> Int32 = "FilterConnectCommunicationPort"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// h_filter: ptr (buffer)
+///|
+/// Win32 API `FilterCreate` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `h_filter`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtercreate>
 #cfg(platform="windows")
 #borrow(h_filter)
 pub extern "C" fn filter_create(lp_filter_name : UInt64, h_filter : Bytes) -> Int32 = "FilterCreate"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FilterDetach` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterdetach>
 #cfg(platform="windows")
 pub extern "C" fn filter_detach(lp_filter_name : UInt64, lp_volume_name : UInt64, lp_instance_name : UInt64) -> Int32 = "FilterDetach"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterFindClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterfindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_find_close(h_filter_find : UInt64) -> Int32 = "FilterFindClose"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
-// lp_filter_find: ptr (buffer)
+///|
+/// Win32 API `FilterFindFirst` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - `lp_filter_find`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterfindfirst>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned, lp_filter_find)
 pub extern "C" fn filter_find_first(dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes, lp_filter_find : Bytes) -> Int32 = "FilterFindFirst"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterFindNext` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterfindnext>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_find_next(h_filter_find : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterFindNext"
 
-// dll: FLTLIB.dll
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_dos_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FilterGetDosName` (`FLTLIB.dll`).
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_dos_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetdosname>
 #cfg(platform="windows")
 pub extern "C" fn filter_get_dos_name(lp_volume_name : UInt64, lp_dos_name : UInt64, dw_dos_name_buffer_size : UInt32) -> Int32 = "FilterGetDosName"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterGetInformation` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetinformation>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_get_information(h_filter : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterGetInformation"
 
-// dll: FLTLIB.dll
-// lp_message_buffer: *FILTER_MESSAGE_HEADER (buffer)
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `FilterGetMessage` (`FLTLIB.dll`).
+/// - `lp_message_buffer`: `*FILTER_MESSAGE_HEADER` (buffer)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetmessage>
 #cfg(platform="windows")
 #borrow(lp_message_buffer)
 pub extern "C" fn filter_get_message(h_port : UInt64, lp_message_buffer : Bytes, dw_message_buffer_size : UInt32, lp_overlapped : UInt64) -> Int32 = "FilterGetMessage"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterInstanceClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstanceclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_instance_close(h_instance : UInt64) -> Int32 = "FilterInstanceClose"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// h_instance: ptr (buffer)
+///|
+/// Win32 API `FilterInstanceCreate` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `h_instance`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancecreate>
 #cfg(platform="windows")
 #borrow(h_instance)
 pub extern "C" fn filter_instance_create(lp_filter_name : UInt64, lp_volume_name : UInt64, lp_instance_name : UInt64, h_instance : Bytes) -> Int32 = "FilterInstanceCreate"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterInstanceFindClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_instance_find_close(h_filter_instance_find : UInt64) -> Int32 = "FilterInstanceFindClose"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
-// lp_filter_instance_find: ptr (buffer)
+///|
+/// Win32 API `FilterInstanceFindFirst` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - `lp_filter_instance_find`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancefindfirst>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned, lp_filter_instance_find)
 pub extern "C" fn filter_instance_find_first(lp_filter_name : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes, lp_filter_instance_find : Bytes) -> Int32 = "FilterInstanceFindFirst"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterInstanceFindNext` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancefindnext>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_instance_find_next(h_filter_instance_find : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterInstanceFindNext"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterInstanceGetInformation` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancegetinformation>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_instance_get_information(h_instance : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterInstanceGetInformation"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FilterLoad` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterload>
 #cfg(platform="windows")
 pub extern "C" fn filter_load(lp_filter_name : UInt64) -> Int32 = "FilterLoad"
 
-// dll: FLTLIB.dll
-// lp_reply_buffer: *FILTER_REPLY_HEADER (buffer)
+///|
+/// Win32 API `FilterReplyMessage` (`FLTLIB.dll`).
+/// - `lp_reply_buffer`: `*FILTER_REPLY_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterreplymessage>
 #cfg(platform="windows")
 #borrow(lp_reply_buffer)
 pub extern "C" fn filter_reply_message(h_port : UInt64, lp_reply_buffer : Bytes, dw_reply_buffer_size : UInt32) -> Int32 = "FilterReplyMessage"
 
-// dll: FLTLIB.dll
-// lp_in_buffer: ptr (addr; 0=NULL)
-// lp_out_buffer: ptr (addr; optional, 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterSendMessage` (`FLTLIB.dll`).
+/// - `lp_in_buffer`: ptr (addr; 0=NULL)
+/// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtersendmessage>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_send_message(h_port : UInt64, lp_in_buffer : UInt64, dw_in_buffer_size : UInt32, lp_out_buffer : UInt64, dw_out_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterSendMessage"
 
-// dll: FLTLIB.dll
-// lp_filter_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FilterUnload` (`FLTLIB.dll`).
+/// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterunload>
 #cfg(platform="windows")
 pub extern "C" fn filter_unload(lp_filter_name : UInt64) -> Int32 = "FilterUnload"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterVolumeFindClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_volume_find_close(h_volume_find : UInt64) -> Int32 = "FilterVolumeFindClose"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
-// lp_volume_find: ptr (buffer)
+///|
+/// Win32 API `FilterVolumeFindFirst` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - `lp_volume_find`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumefindfirst>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned, lp_volume_find)
 pub extern "C" fn filter_volume_find_first(dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes, lp_volume_find : Bytes) -> Int32 = "FilterVolumeFindFirst"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterVolumeFindNext` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumefindnext>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_volume_find_next(h_volume_find : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterVolumeFindNext"
 
-// dll: FLTLIB.dll
+///|
+/// Win32 API `FilterVolumeInstanceFindClose` (`FLTLIB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumeinstancefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_volume_instance_find_close(h_volume_instance_find : UInt64) -> Int32 = "FilterVolumeInstanceFindClose"
 
-// dll: FLTLIB.dll
-// lp_volume_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
-// lp_volume_instance_find: ptr (buffer)
+///|
+/// Win32 API `FilterVolumeInstanceFindFirst` (`FLTLIB.dll`).
+/// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - `lp_volume_instance_find`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumeinstancefindfirst>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned, lp_volume_instance_find)
 pub extern "C" fn filter_volume_instance_find_first(lp_volume_name : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes, lp_volume_instance_find : Bytes) -> Int32 = "FilterVolumeInstanceFindFirst"
 
-// dll: FLTLIB.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `FilterVolumeInstanceFindNext` (`FLTLIB.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumeinstancefindnext>
 #cfg(platform="windows")
 #borrow(lp_bytes_returned)
 pub extern "C" fn filter_volume_instance_find_next(h_volume_instance_find : UInt64, dw_information_class : Int32, lp_buffer : UInt64, dw_buffer_size : UInt32, lp_bytes_returned : Bytes) -> Int32 = "FilterVolumeInstanceFindNext"

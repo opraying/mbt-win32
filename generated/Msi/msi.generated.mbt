@@ -5,117 +5,157 @@
 ///|
 pub const WIN32_PACKAGE : String = "Msi"
 
-/// sizeof(MSIFILEHASHINFO)
+///|
+/// `sizeof(MSIFILEHASHINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/msi/ns-msi-msifilehashinfo>
 pub const SIZEOF_MSIFILEHASHINFO : Int = 20
 
-/// offsetof(MSIFILEHASHINFO, dwFileHashInfoSize)
+///|
+/// `offsetof(MSIFILEHASHINFO, dwFileHashInfoSize)` (x64 bytes).
 pub const OFF_MSIFILEHASHINFO_dwFileHashInfoSize : Int = 0
-/// offsetof(MSIFILEHASHINFO, dwData)
+///|
+/// `offsetof(MSIFILEHASHINFO, dwData)` (x64 bytes).
 pub const OFF_MSIFILEHASHINFO_dwData : Int = 4
 
-// dll: msi.dll
+///|
+/// Win32 API `MsiCloseAllHandles` (`msi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msicloseallhandles>
 #cfg(platform="windows")
 pub extern "C" fn msi_close_all_handles() -> UInt32 = "MsiCloseAllHandles"
 
-// dll: msi.dll
+///|
+/// Win32 API `MsiCloseHandle` (`msi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn msi_close_handle(h_any : UInt32) -> UInt32 = "MsiCloseHandle"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
-// sz_command_line: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiConfigureProductExW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiconfigureproductexw>
 #cfg(platform="windows")
 pub extern "C" fn msi_configure_product_ex_w(sz_product : UInt64, i_install_level : Int32, e_install_state : Int32, sz_command_line : UInt64) -> UInt32 = "MsiConfigureProductExW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiConfigureProductW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiconfigureproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_configure_product_w(sz_product : UInt64, i_install_level : Int32, e_install_state : Int32) -> UInt32 = "MsiConfigureProductW"
 
-// dll: msi.dll
-// sz_log_file: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiEnableLogW` (`msi.dll`).
+/// - `sz_log_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienablelogw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enable_log_w(dw_log_mode : UInt32, sz_log_file : UInt64, dw_log_attributes : UInt32) -> UInt32 = "MsiEnableLogW"
 
-// dll: msi.dll
-// lp_component_buf: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiEnumComponentsW` (`msi.dll`).
+/// - `lp_component_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumcomponentsw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_components_w(i_component_index : UInt32, lp_component_buf : UInt64) -> UInt32 = "MsiEnumComponentsW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
-// lp_feature_buf: pointer typedef PWSTR (addr; 0=NULL)
-// lp_parent_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiEnumFeaturesW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_feature_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_parent_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumfeaturesw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_features_w(sz_product : UInt64, i_feature_index : UInt32, lp_feature_buf : UInt64, lp_parent_buf : UInt64) -> UInt32 = "MsiEnumFeaturesW"
 
-// dll: msi.dll
-// lp_product_buf: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiEnumProductsW` (`msi.dll`).
+/// - `lp_product_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumproductsw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_products_w(i_product_index : UInt32, lp_product_buf : UInt64) -> UInt32 = "MsiEnumProductsW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
-// sz_component: pointer typedef PWSTR (addr; 0=NULL)
-// lp_path_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_buf: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiGetComponentPathW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_component`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_path_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_buf`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetcomponentpathw>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_component_path_w(sz_product : UInt64, sz_component : UInt64, lp_path_buf : UInt64, pcch_buf : UInt64) -> Int32 = "MsiGetComponentPathW"
 
-// dll: msi.dll
-// sz_file_path: pointer typedef PWSTR (addr; 0=NULL)
-// p_hash: *MSIFILEHASHINFO (buffer)
+///|
+/// Win32 API `MsiGetFileHashW` (`msi.dll`).
+/// - `sz_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_hash`: `*MSIFILEHASHINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetfilehashw>
 #cfg(platform="windows")
 #borrow(p_hash)
 pub extern "C" fn msi_get_file_hash_w(sz_file_path : UInt64, dw_options : UInt32, p_hash : Bytes) -> UInt32 = "MsiGetFileHashW"
 
-// dll: msi.dll
-// sz_file_path: pointer typedef PWSTR (addr; 0=NULL)
-// lp_version_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_version_buf: ptr (addr; optional, 0=NULL)
-// lp_lang_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_lang_buf: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiGetFileVersionW` (`msi.dll`).
+/// - `sz_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_version_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_version_buf`: ptr (addr; optional, 0=NULL)
+/// - `lp_lang_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_lang_buf`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetfileversionw>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_file_version_w(sz_file_path : UInt64, lp_version_buf : UInt64, pcch_version_buf : UInt64, lp_lang_buf : UInt64, pcch_lang_buf : UInt64) -> UInt32 = "MsiGetFileVersionW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
-// sz_attribute: pointer typedef PWSTR (addr; 0=NULL)
-// lp_value_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_value_buf: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiGetProductInfoW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_attribute`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_value_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_value_buf`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetproductinfow>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_product_info_w(sz_product : UInt64, sz_attribute : UInt64, lp_value_buf : UInt64, pcch_value_buf : UInt64) -> UInt32 = "MsiGetProductInfoW"
 
-// dll: msi.dll
-// sz_package_path: pointer typedef PWSTR (addr; 0=NULL)
-// sz_command_line: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiInstallProductW` (`msi.dll`).
+/// - `sz_package_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiinstallproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_install_product_w(sz_package_path : UInt64, sz_command_line : UInt64) -> UInt32 = "MsiInstallProductW"
 
-// dll: msi.dll
-// sz_component: pointer typedef PWSTR (addr; 0=NULL)
-// lp_path_buf: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_buf: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiLocateComponentW` (`msi.dll`).
+/// - `sz_component`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_path_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_buf`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msilocatecomponentw>
 #cfg(platform="windows")
 pub extern "C" fn msi_locate_component_w(sz_component : UInt64, lp_path_buf : UInt64, pcch_buf : UInt64) -> Int32 = "MsiLocateComponentW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiQueryProductStateW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiqueryproductstatew>
 #cfg(platform="windows")
 pub extern "C" fn msi_query_product_state_w(sz_product : UInt64) -> Int32 = "MsiQueryProductStateW"
 
-// dll: msi.dll
-// sz_product: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiReinstallProductW` (`msi.dll`).
+/// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msireinstallproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_reinstall_product_w(sz_product : UInt64, sz_reinstall_mode : UInt32) -> UInt32 = "MsiReinstallProductW"
 
-// dll: msi.dll
-// ph_wnd: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MsiSetInternalUI` (`msi.dll`).
+/// - `ph_wnd`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msisetinternalui>
 #cfg(platform="windows")
 pub extern "C" fn msi_set_internal_ui(dw_ui_level : Int32, ph_wnd : UInt64) -> Int32 = "MsiSetInternalUI"
 
-// dll: msi.dll
-// sz_package_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MsiVerifyPackageW` (`msi.dll`).
+/// - `sz_package_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiverifypackagew>
 #cfg(platform="windows")
 pub extern "C" fn msi_verify_package_w(sz_package_path : UInt64) -> UInt32 = "MsiVerifyPackageW"
 

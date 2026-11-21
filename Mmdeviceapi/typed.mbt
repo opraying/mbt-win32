@@ -30,10 +30,6 @@ pub const VT_LPWSTR : UInt16 = 31
 pub const VT_EMPTY : UInt16 = 0
 
 ///|
-/// Byte size of a `PROPERTYKEY` (`GUID fmtid` + `DWORD pid`).
-pub const SIZEOF_PROPERTYKEY : Int32 = 20
-
-///|
 /// Encode a `PROPERTYKEY` (`fmtid`, `pid`) as its 20-byte native layout.
 pub fn property_key(fmtid : @Win32Runtime.Guid, pid : UInt32) -> Bytes {
   let buf = FixedArray::make(SIZEOF_PROPERTYKEY, b'\x00')

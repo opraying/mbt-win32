@@ -5,198 +5,281 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winsvc"
 
-/// sizeof(QUERY_SERVICE_CONFIGW)
+///|
+/// `sizeof(QUERY_SERVICE_CONFIGW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-query_service_configw>
 pub const SIZEOF_QUERY_SERVICE_CONFIGW : Int = 64
-/// sizeof(SERVICE_STATUS)
+///|
+/// `sizeof(SERVICE_STATUS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-service_status>
 pub const SIZEOF_SERVICE_STATUS : Int = 28
-/// sizeof(SERVICE_TABLE_ENTRYW)
+///|
+/// `sizeof(SERVICE_TABLE_ENTRYW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-service_table_entryw>
 pub const SIZEOF_SERVICE_TABLE_ENTRYW : Int = 16
 
-/// offsetof(QUERY_SERVICE_CONFIGW, dwServiceType)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, dwServiceType)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_dwServiceType : Int = 0
-/// offsetof(QUERY_SERVICE_CONFIGW, dwStartType)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, dwStartType)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_dwStartType : Int = 4
-/// offsetof(QUERY_SERVICE_CONFIGW, dwErrorControl)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, dwErrorControl)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_dwErrorControl : Int = 8
-/// offsetof(QUERY_SERVICE_CONFIGW, lpBinaryPathName)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, lpBinaryPathName)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_lpBinaryPathName : Int = 16
-/// offsetof(QUERY_SERVICE_CONFIGW, lpLoadOrderGroup)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, lpLoadOrderGroup)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_lpLoadOrderGroup : Int = 24
-/// offsetof(QUERY_SERVICE_CONFIGW, dwTagId)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, dwTagId)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_dwTagId : Int = 32
-/// offsetof(QUERY_SERVICE_CONFIGW, lpDependencies)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, lpDependencies)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_lpDependencies : Int = 40
-/// offsetof(QUERY_SERVICE_CONFIGW, lpServiceStartName)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, lpServiceStartName)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_lpServiceStartName : Int = 48
-/// offsetof(QUERY_SERVICE_CONFIGW, lpDisplayName)
+///|
+/// `offsetof(QUERY_SERVICE_CONFIGW, lpDisplayName)` (x64 bytes).
 pub const OFF_QUERY_SERVICE_CONFIGW_lpDisplayName : Int = 56
-/// offsetof(SERVICE_STATUS, dwServiceType)
+///|
+/// `offsetof(SERVICE_STATUS, dwServiceType)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwServiceType : Int = 0
-/// offsetof(SERVICE_STATUS, dwCurrentState)
+///|
+/// `offsetof(SERVICE_STATUS, dwCurrentState)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwCurrentState : Int = 4
-/// offsetof(SERVICE_STATUS, dwControlsAccepted)
+///|
+/// `offsetof(SERVICE_STATUS, dwControlsAccepted)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwControlsAccepted : Int = 8
-/// offsetof(SERVICE_STATUS, dwWin32ExitCode)
+///|
+/// `offsetof(SERVICE_STATUS, dwWin32ExitCode)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwWin32ExitCode : Int = 12
-/// offsetof(SERVICE_STATUS, dwServiceSpecificExitCode)
+///|
+/// `offsetof(SERVICE_STATUS, dwServiceSpecificExitCode)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwServiceSpecificExitCode : Int = 16
-/// offsetof(SERVICE_STATUS, dwCheckPoint)
+///|
+/// `offsetof(SERVICE_STATUS, dwCheckPoint)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwCheckPoint : Int = 20
-/// offsetof(SERVICE_STATUS, dwWaitHint)
+///|
+/// `offsetof(SERVICE_STATUS, dwWaitHint)` (x64 bytes).
 pub const OFF_SERVICE_STATUS_dwWaitHint : Int = 24
-/// offsetof(SERVICE_TABLE_ENTRYW, lpServiceName)
+///|
+/// `offsetof(SERVICE_TABLE_ENTRYW, lpServiceName)` (x64 bytes).
 pub const OFF_SERVICE_TABLE_ENTRYW_lpServiceName : Int = 0
-/// offsetof(SERVICE_TABLE_ENTRYW, lpServiceProc)
+///|
+/// `offsetof(SERVICE_TABLE_ENTRYW, lpServiceProc)` (x64 bytes).
 pub const OFF_SERVICE_TABLE_ENTRYW_lpServiceProc : Int = 8
 
 ///|
+/// Win32 constant `SC_ENUM_PROCESS_INFO`.
 pub const SC_ENUM_PROCESS_INFO : Int32 = 0
 ///|
+/// Win32 constant `SC_MANAGER_CONNECT`.
 pub const SC_MANAGER_CONNECT : UInt32 = 1U
 ///|
+/// Win32 constant `SC_MANAGER_ENUMERATE_SERVICE`.
 pub const SC_MANAGER_ENUMERATE_SERVICE : UInt32 = 4U
 ///|
+/// Win32 constant `SC_STATUS_PROCESS_INFO`.
 pub const SC_STATUS_PROCESS_INFO : Int32 = 0
 ///|
+/// Win32 constant `SERVICE_ACTIVE`.
 pub const SERVICE_ACTIVE : UInt32 = 1U
 ///|
+/// Win32 constant `SERVICE_ADAPTER`.
 pub const SERVICE_ADAPTER : UInt32 = 4U
 ///|
+/// Win32 constant `SERVICE_AUTO_START`.
 pub const SERVICE_AUTO_START : UInt32 = 2U
 ///|
+/// Win32 constant `SERVICE_BOOT_START`.
 pub const SERVICE_BOOT_START : UInt32 = 0U
 ///|
+/// Win32 constant `SERVICE_CONTINUE_PENDING`.
 pub const SERVICE_CONTINUE_PENDING : UInt32 = 5U
 ///|
+/// Win32 constant `SERVICE_DEMAND_START`.
 pub const SERVICE_DEMAND_START : UInt32 = 3U
 ///|
+/// Win32 constant `SERVICE_DISABLED`.
 pub const SERVICE_DISABLED : UInt32 = 4U
 ///|
+/// Win32 constant `SERVICE_DRIVER`.
 pub const SERVICE_DRIVER : UInt32 = 11U
 ///|
+/// Win32 constant `SERVICE_FILE_SYSTEM_DRIVER`.
 pub const SERVICE_FILE_SYSTEM_DRIVER : UInt32 = 2U
 ///|
+/// Win32 constant `SERVICE_INACTIVE`.
 pub const SERVICE_INACTIVE : UInt32 = 2U
 ///|
+/// Win32 constant `SERVICE_KERNEL_DRIVER`.
 pub const SERVICE_KERNEL_DRIVER : UInt32 = 1U
 ///|
+/// Win32 constant `SERVICE_PAUSED`.
 pub const SERVICE_PAUSED : UInt32 = 7U
 ///|
+/// Win32 constant `SERVICE_PAUSE_PENDING`.
 pub const SERVICE_PAUSE_PENDING : UInt32 = 6U
 ///|
+/// Win32 constant `SERVICE_QUERY_CONFIG`.
 pub const SERVICE_QUERY_CONFIG : UInt32 = 1U
 ///|
+/// Win32 constant `SERVICE_QUERY_STATUS`.
 pub const SERVICE_QUERY_STATUS : UInt32 = 4U
 ///|
+/// Win32 constant `SERVICE_RECOGNIZER_DRIVER`.
 pub const SERVICE_RECOGNIZER_DRIVER : UInt32 = 8U
 ///|
+/// Win32 constant `SERVICE_RUNNING`.
 pub const SERVICE_RUNNING : UInt32 = 4U
 ///|
+/// Win32 constant `SERVICE_START_PENDING`.
 pub const SERVICE_START_PENDING : UInt32 = 2U
 ///|
+/// Win32 constant `SERVICE_STATE_ALL`.
 pub const SERVICE_STATE_ALL : UInt32 = 3U
 ///|
+/// Win32 constant `SERVICE_STOPPED`.
 pub const SERVICE_STOPPED : UInt32 = 1U
 ///|
+/// Win32 constant `SERVICE_STOP_PENDING`.
 pub const SERVICE_STOP_PENDING : UInt32 = 3U
 ///|
+/// Win32 constant `SERVICE_SYSTEM_START`.
 pub const SERVICE_SYSTEM_START : UInt32 = 1U
 ///|
+/// Win32 constant `SERVICE_USER_OWN_PROCESS`.
 pub const SERVICE_USER_OWN_PROCESS : UInt32 = 80U
 ///|
+/// Win32 constant `SERVICE_USER_SHARE_PROCESS`.
 pub const SERVICE_USER_SHARE_PROCESS : UInt32 = 96U
 ///|
+/// Win32 constant `SERVICE_WIN32`.
 pub const SERVICE_WIN32 : UInt32 = 48U
 ///|
+/// Win32 constant `SERVICE_WIN32_OWN_PROCESS`.
 pub const SERVICE_WIN32_OWN_PROCESS : UInt32 = 16U
 ///|
+/// Win32 constant `SERVICE_WIN32_SHARE_PROCESS`.
 pub const SERVICE_WIN32_SHARE_PROCESS : UInt32 = 32U
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `CloseServiceHandle` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-closeservicehandle>
 #cfg(platform="windows")
 pub extern "C" fn close_service_handle(h_sc_object : UInt64) -> Int32 = "CloseServiceHandle"
 
-// dll: ADVAPI32.dll
-// lp_service_status: *SERVICE_STATUS (buffer)
+///|
+/// Win32 API `ControlService` (`ADVAPI32.dll`).
+/// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-controlservice>
 #cfg(platform="windows")
 #borrow(lp_service_status)
 pub extern "C" fn control_service(h_service : UInt64, dw_control : UInt32, lp_service_status : Bytes) -> Int32 = "ControlService"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `DeleteService` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-deleteservice>
 #cfg(platform="windows")
 pub extern "C" fn delete_service(h_service : UInt64) -> Int32 = "DeleteService"
 
-// dll: ADVAPI32.dll
-// lp_services: ptr (addr; optional, 0=NULL)
-// pcb_bytes_needed: ptr (buffer)
-// lp_services_returned: ptr (buffer)
-// lp_resume_handle: ptr (addr; optional, 0=NULL)
-// psz_group_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `EnumServicesStatusExW` (`ADVAPI32.dll`).
+/// - `lp_services`: ptr (addr; optional, 0=NULL)
+/// - `pcb_bytes_needed`: ptr (buffer)
+/// - `lp_services_returned`: ptr (buffer)
+/// - `lp_resume_handle`: ptr (addr; optional, 0=NULL)
+/// - `psz_group_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-enumservicesstatusexw>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed, lp_services_returned)
 pub extern "C" fn enum_services_status_ex_w(h_sc_manager : UInt64, info_level : Int32, dw_service_type : UInt32, dw_service_state : UInt32, lp_services : UInt64, cb_buf_size : UInt32, pcb_bytes_needed : Bytes, lp_services_returned : Bytes, lp_resume_handle : UInt64, psz_group_name : UInt64) -> Int32 = "EnumServicesStatusExW"
 
-// dll: ADVAPI32.dll
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_display_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_buffer: ptr (buffer)
+///|
+/// Win32 API `GetServiceDisplayNameW` (`ADVAPI32.dll`).
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_display_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicedisplaynamew>
 #cfg(platform="windows")
 #borrow(lpcch_buffer)
 pub extern "C" fn get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : UInt64, lp_display_name : UInt64, lpcch_buffer : Bytes) -> Int32 = "GetServiceDisplayNameW"
 
-// dll: ADVAPI32.dll
-// lp_display_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_buffer: ptr (buffer)
+///|
+/// Win32 API `GetServiceKeyNameW` (`ADVAPI32.dll`).
+/// - `lp_display_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicekeynamew>
 #cfg(platform="windows")
 #borrow(lpcch_buffer)
 pub extern "C" fn get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : UInt64, lp_service_name : UInt64, lpcch_buffer : Bytes) -> Int32 = "GetServiceKeyNameW"
 
-// dll: ADVAPI32.dll
-// lp_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_database_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenSCManagerW` (`ADVAPI32.dll`).
+/// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_database_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openscmanagerw>
 #cfg(platform="windows")
 pub extern "C" fn open_sc_manager_w(lp_machine_name : UInt64, lp_database_name : UInt64, dw_desired_access : UInt32) -> UInt64 = "OpenSCManagerW"
 
-// dll: ADVAPI32.dll
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenServiceW` (`ADVAPI32.dll`).
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openservicew>
 #cfg(platform="windows")
 pub extern "C" fn open_service_w(h_sc_manager : UInt64, lp_service_name : UInt64, dw_desired_access : UInt32) -> UInt64 = "OpenServiceW"
 
-// dll: ADVAPI32.dll
-// lp_service_config: *QUERY_SERVICE_CONFIGW (addr; optional, 0=NULL)
-// pcb_bytes_needed: ptr (buffer)
+///|
+/// Win32 API `QueryServiceConfigW` (`ADVAPI32.dll`).
+/// - `lp_service_config`: `*QUERY_SERVICE_CONFIGW` (addr; optional, 0=NULL)
+/// - `pcb_bytes_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryserviceconfigw>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed)
 pub extern "C" fn query_service_config_w(h_service : UInt64, lp_service_config : UInt64, cb_buf_size : UInt32, pcb_bytes_needed : Bytes) -> Int32 = "QueryServiceConfigW"
 
-// dll: ADVAPI32.dll
-// lp_service_status: *SERVICE_STATUS (buffer)
+///|
+/// Win32 API `QueryServiceStatus` (`ADVAPI32.dll`).
+/// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatus>
 #cfg(platform="windows")
 #borrow(lp_service_status)
 pub extern "C" fn query_service_status(h_service : UInt64, lp_service_status : Bytes) -> Int32 = "QueryServiceStatus"
 
-// dll: ADVAPI32.dll
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// pcb_bytes_needed: ptr (buffer)
+///|
+/// Win32 API `QueryServiceStatusEx` (`ADVAPI32.dll`).
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `pcb_bytes_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatusex>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed)
 pub extern "C" fn query_service_status_ex(h_service : UInt64, info_level : Int32, lp_buffer : UInt64, cb_buf_size : UInt32, pcb_bytes_needed : Bytes) -> Int32 = "QueryServiceStatusEx"
 
-// dll: ADVAPI32.dll
-// lp_service_status: *SERVICE_STATUS (buffer)
+///|
+/// Win32 API `SetServiceStatus` (`ADVAPI32.dll`).
+/// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-setservicestatus>
 #cfg(platform="windows")
 #borrow(lp_service_status)
 pub extern "C" fn set_service_status(h_service_status : UInt64, lp_service_status : Bytes) -> Int32 = "SetServiceStatus"
 
-// dll: ADVAPI32.dll
-// lp_service_start_table: *SERVICE_TABLE_ENTRYW (buffer)
+///|
+/// Win32 API `StartServiceCtrlDispatcherW` (`ADVAPI32.dll`).
+/// - `lp_service_start_table`: `*SERVICE_TABLE_ENTRYW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicectrldispatcherw>
 #cfg(platform="windows")
 #borrow(lp_service_start_table)
 pub extern "C" fn start_service_ctrl_dispatcher_w(lp_service_start_table : Bytes) -> Int32 = "StartServiceCtrlDispatcherW"
 
-// dll: ADVAPI32.dll
-// lp_service_arg_vectors: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `StartServiceW` (`ADVAPI32.dll`).
+/// - `lp_service_arg_vectors`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicew>
 #cfg(platform="windows")
 pub extern "C" fn start_service_w(h_service : UInt64, dw_num_service_args : UInt32, lp_service_arg_vectors : UInt64) -> Int32 = "StartServiceW"
 

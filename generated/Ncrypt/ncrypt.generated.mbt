@@ -5,175 +5,236 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ncrypt"
 
-/// sizeof(BCryptBufferDesc)
+///|
+/// `sizeof(BCryptBufferDesc)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/ns-bcrypt-bcryptbufferdesc>
 pub const SIZEOF_BCryptBufferDesc : Int = 16
-/// sizeof(NCryptAlgorithmName)
+///|
+/// `sizeof(NCryptAlgorithmName)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptalgorithmname>
 pub const SIZEOF_NCryptAlgorithmName : Int = 24
-/// sizeof(NCryptKeyName)
+///|
+/// `sizeof(NCryptKeyName)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptkeyname>
 pub const SIZEOF_NCryptKeyName : Int = 24
-/// sizeof(NCryptProviderName)
+///|
+/// `sizeof(NCryptProviderName)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptprovidername>
 pub const SIZEOF_NCryptProviderName : Int = 16
 
-/// offsetof(BCryptBufferDesc, ulVersion)
+///|
+/// `offsetof(BCryptBufferDesc, ulVersion)` (x64 bytes).
 pub const OFF_BCryptBufferDesc_ulVersion : Int = 0
-/// offsetof(BCryptBufferDesc, cBuffers)
+///|
+/// `offsetof(BCryptBufferDesc, cBuffers)` (x64 bytes).
 pub const OFF_BCryptBufferDesc_cBuffers : Int = 4
-/// offsetof(BCryptBufferDesc, pBuffers)
+///|
+/// `offsetof(BCryptBufferDesc, pBuffers)` (x64 bytes).
 pub const OFF_BCryptBufferDesc_pBuffers : Int = 8
-/// offsetof(NCryptAlgorithmName, pszName)
+///|
+/// `offsetof(NCryptAlgorithmName, pszName)` (x64 bytes).
 pub const OFF_NCryptAlgorithmName_pszName : Int = 0
-/// offsetof(NCryptAlgorithmName, dwClass)
+///|
+/// `offsetof(NCryptAlgorithmName, dwClass)` (x64 bytes).
 pub const OFF_NCryptAlgorithmName_dwClass : Int = 8
-/// offsetof(NCryptAlgorithmName, dwAlgOperations)
+///|
+/// `offsetof(NCryptAlgorithmName, dwAlgOperations)` (x64 bytes).
 pub const OFF_NCryptAlgorithmName_dwAlgOperations : Int = 12
-/// offsetof(NCryptAlgorithmName, dwFlags)
+///|
+/// `offsetof(NCryptAlgorithmName, dwFlags)` (x64 bytes).
 pub const OFF_NCryptAlgorithmName_dwFlags : Int = 16
-/// offsetof(NCryptKeyName, pszName)
+///|
+/// `offsetof(NCryptKeyName, pszName)` (x64 bytes).
 pub const OFF_NCryptKeyName_pszName : Int = 0
-/// offsetof(NCryptKeyName, pszAlgid)
+///|
+/// `offsetof(NCryptKeyName, pszAlgid)` (x64 bytes).
 pub const OFF_NCryptKeyName_pszAlgid : Int = 8
-/// offsetof(NCryptKeyName, dwLegacyKeySpec)
+///|
+/// `offsetof(NCryptKeyName, dwLegacyKeySpec)` (x64 bytes).
 pub const OFF_NCryptKeyName_dwLegacyKeySpec : Int = 16
-/// offsetof(NCryptKeyName, dwFlags)
+///|
+/// `offsetof(NCryptKeyName, dwFlags)` (x64 bytes).
 pub const OFF_NCryptKeyName_dwFlags : Int = 20
-/// offsetof(NCryptProviderName, pszName)
+///|
+/// `offsetof(NCryptProviderName, pszName)` (x64 bytes).
 pub const OFF_NCryptProviderName_pszName : Int = 0
-/// offsetof(NCryptProviderName, pszComment)
+///|
+/// `offsetof(NCryptProviderName, pszComment)` (x64 bytes).
 pub const OFF_NCryptProviderName_pszComment : Int = 8
 
-// dll: ncrypt.dll
-// ph_key: ptr (buffer)
-// psz_alg_id: pointer typedef PWSTR (addr; 0=NULL)
-// psz_key_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `NCryptCreatePersistedKey` (`ncrypt.dll`).
+/// - `ph_key`: ptr (buffer)
+/// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_key_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptcreatepersistedkey>
 #cfg(platform="windows")
 #borrow(ph_key)
 pub extern "C" fn n_crypt_create_persisted_key(h_provider : UInt64, ph_key : Bytes, psz_alg_id : UInt64, psz_key_name : UInt64, dw_legacy_key_spec : UInt32, dw_flags : UInt32) -> Int32 = "NCryptCreatePersistedKey"
 
-// dll: ncrypt.dll
-// pb_input: ptr (addr; optional, 0=NULL)
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `NCryptDecrypt` (`ncrypt.dll`).
+/// - `pb_input`: ptr (addr; optional, 0=NULL)
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdecrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn n_crypt_decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptDecrypt"
 
-// dll: ncrypt.dll
+///|
+/// Win32 API `NCryptDeleteKey` (`ncrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdeletekey>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_delete_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptDeleteKey"
 
-// dll: ncrypt.dll
-// pb_input: ptr (addr; optional, 0=NULL)
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `NCryptEncrypt` (`ncrypt.dll`).
+/// - `pb_input`: ptr (addr; optional, 0=NULL)
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptencrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn n_crypt_encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEncrypt"
 
-// dll: ncrypt.dll
-// pdw_alg_count: ptr (buffer)
-// pp_alg_list: ptr (buffer)
+///|
+/// Win32 API `NCryptEnumAlgorithms` (`ncrypt.dll`).
+/// - `pdw_alg_count`: ptr (buffer)
+/// - `pp_alg_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumalgorithms>
 #cfg(platform="windows")
 #borrow(pdw_alg_count, pp_alg_list)
 pub extern "C" fn n_crypt_enum_algorithms(h_provider : UInt64, dw_alg_operations : UInt32, pdw_alg_count : Bytes, pp_alg_list : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumAlgorithms"
 
-// dll: ncrypt.dll
-// psz_scope: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pp_key_name: ptr (buffer)
-// pp_enum_state: ptr (buffer)
+///|
+/// Win32 API `NCryptEnumKeys` (`ncrypt.dll`).
+/// - `psz_scope`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pp_key_name`: ptr (buffer)
+/// - `pp_enum_state`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumkeys>
 #cfg(platform="windows")
 #borrow(pp_key_name, pp_enum_state)
 pub extern "C" fn n_crypt_enum_keys(h_provider : UInt64, psz_scope : UInt64, pp_key_name : Bytes, pp_enum_state : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumKeys"
 
-// dll: ncrypt.dll
-// pdw_provider_count: ptr (buffer)
-// pp_provider_list: ptr (buffer)
+///|
+/// Win32 API `NCryptEnumStorageProviders` (`ncrypt.dll`).
+/// - `pdw_provider_count`: ptr (buffer)
+/// - `pp_provider_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumstorageproviders>
 #cfg(platform="windows")
 #borrow(pdw_provider_count, pp_provider_list)
 pub extern "C" fn n_crypt_enum_storage_providers(pdw_provider_count : Bytes, pp_provider_list : Bytes, dw_flags : UInt32) -> Int32 = "NCryptEnumStorageProviders"
 
-// dll: ncrypt.dll
-// psz_blob_type: pointer typedef PWSTR (addr; 0=NULL)
-// p_parameter_list: *BCryptBufferDesc (addr; optional, 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `NCryptExportKey` (`ncrypt.dll`).
+/// - `psz_blob_type`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_parameter_list`: `*BCryptBufferDesc` (addr; optional, 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptexportkey>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn n_crypt_export_key(h_key : UInt64, h_export_key : UInt64, psz_blob_type : UInt64, p_parameter_list : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptExportKey"
 
-// dll: ncrypt.dll
+///|
+/// Win32 API `NCryptFinalizeKey` (`ncrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfinalizekey>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_finalize_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptFinalizeKey"
 
-// dll: ncrypt.dll
-// pv_input: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NCryptFreeBuffer` (`ncrypt.dll`).
+/// - `pv_input`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfreebuffer>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_free_buffer(pv_input : UInt64) -> Int32 = "NCryptFreeBuffer"
 
-// dll: ncrypt.dll
+///|
+/// Win32 API `NCryptFreeObject` (`ncrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfreeobject>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_free_object(h_object : UInt64) -> Int32 = "NCryptFreeObject"
 
-// dll: ncrypt.dll
-// psz_property: pointer typedef PWSTR (addr; 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `NCryptGetProperty` (`ncrypt.dll`).
+/// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptgetproperty>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn n_crypt_get_property(h_object : UInt64, psz_property : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptGetProperty"
 
-// dll: ncrypt.dll
-// psz_blob_type: pointer typedef PWSTR (addr; 0=NULL)
-// p_parameter_list: *BCryptBufferDesc (addr; optional, 0=NULL)
-// ph_key: ptr (buffer)
-// pb_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NCryptImportKey` (`ncrypt.dll`).
+/// - `psz_blob_type`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_parameter_list`: `*BCryptBufferDesc` (addr; optional, 0=NULL)
+/// - `ph_key`: ptr (buffer)
+/// - `pb_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptimportkey>
 #cfg(platform="windows")
 #borrow(ph_key)
 pub extern "C" fn n_crypt_import_key(h_provider : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, p_parameter_list : UInt64, ph_key : Bytes, pb_data : UInt64, cb_data : UInt32, dw_flags : UInt32) -> Int32 = "NCryptImportKey"
 
-// dll: ncrypt.dll
-// psz_alg_id: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NCryptIsAlgSupported` (`ncrypt.dll`).
+/// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptisalgsupported>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_is_alg_supported(h_provider : UInt64, psz_alg_id : UInt64, dw_flags : UInt32) -> Int32 = "NCryptIsAlgSupported"
 
-// dll: ncrypt.dll
+///|
+/// Win32 API `NCryptIsKeyHandle` (`ncrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptiskeyhandle>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_is_key_handle(h_key : UInt64) -> Int32 = "NCryptIsKeyHandle"
 
-// dll: ncrypt.dll
-// ph_key: ptr (buffer)
-// psz_key_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NCryptOpenKey` (`ncrypt.dll`).
+/// - `ph_key`: ptr (buffer)
+/// - `psz_key_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenkey>
 #cfg(platform="windows")
 #borrow(ph_key)
 pub extern "C" fn n_crypt_open_key(h_provider : UInt64, ph_key : Bytes, psz_key_name : UInt64, dw_legacy_key_spec : UInt32, dw_flags : UInt32) -> Int32 = "NCryptOpenKey"
 
-// dll: ncrypt.dll
-// ph_provider: ptr (buffer)
-// psz_provider_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `NCryptOpenStorageProvider` (`ncrypt.dll`).
+/// - `ph_provider`: ptr (buffer)
+/// - `psz_provider_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenstorageprovider>
 #cfg(platform="windows")
 #borrow(ph_provider)
 pub extern "C" fn n_crypt_open_storage_provider(ph_provider : Bytes, psz_provider_name : UInt64, dw_flags : UInt32) -> Int32 = "NCryptOpenStorageProvider"
 
-// dll: ncrypt.dll
-// psz_property: pointer typedef PWSTR (addr; 0=NULL)
-// pb_input: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NCryptSetProperty` (`ncrypt.dll`).
+/// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_input`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "NCryptSetProperty"
 
-// dll: ncrypt.dll
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_hash_value: ptr (addr; 0=NULL)
-// pb_signature: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `NCryptSignHash` (`ncrypt.dll`).
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_hash_value`: ptr (addr; 0=NULL)
+/// - `pb_signature`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsignhash>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn n_crypt_sign_hash(h_key : UInt64, p_padding_info : UInt64, pb_hash_value : UInt64, cb_hash_value : UInt32, pb_signature : UInt64, cb_signature : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "NCryptSignHash"
 
-// dll: ncrypt.dll
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_hash_value: ptr (addr; 0=NULL)
-// pb_signature: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NCryptVerifySignature` (`ncrypt.dll`).
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_hash_value`: ptr (addr; 0=NULL)
+/// - `pb_signature`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptverifysignature>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_verify_signature(h_key : UInt64, p_padding_info : UInt64, pb_hash_value : UInt64, cb_hash_value : UInt32, pb_signature : UInt64, cb_signature : UInt32, dw_flags : UInt32) -> Int32 = "NCryptVerifySignature"
 

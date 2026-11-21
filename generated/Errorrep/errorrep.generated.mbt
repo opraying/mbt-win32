@@ -5,32 +5,44 @@
 ///|
 pub const WIN32_PACKAGE : String = "Errorrep"
 
-/// sizeof(EXCEPTION_POINTERS)
+///|
+/// `sizeof(EXCEPTION_POINTERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_pointers>
 pub const SIZEOF_EXCEPTION_POINTERS : Int = 16
 
-/// offsetof(EXCEPTION_POINTERS, ExceptionRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ExceptionRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int = 0
-/// offsetof(EXCEPTION_POINTERS, ContextRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ContextRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 
-// dll: faultrep.dll
-// sz_application: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `AddERExcludedApplicationA` (`faultrep.dll`).
+/// - `sz_application`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationa>
 #cfg(platform="windows")
 pub extern "C" fn add_er_excluded_application_a(sz_application : UInt64) -> Int32 = "AddERExcludedApplicationA"
 
-// dll: faultrep.dll
-// wsz_application: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `AddERExcludedApplicationW` (`faultrep.dll`).
+/// - `wsz_application`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationw>
 #cfg(platform="windows")
 pub extern "C" fn add_er_excluded_application_w(wsz_application : UInt64) -> Int32 = "AddERExcludedApplicationW"
 
-// dll: faultrep.dll
-// pep: *EXCEPTION_POINTERS (buffer)
+///|
+/// Win32 API `ReportFault` (`faultrep.dll`).
+/// - `pep`: `*EXCEPTION_POINTERS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault>
 #cfg(platform="windows")
 #borrow(pep)
 pub extern "C" fn report_fault(pep : Bytes, dw_opt : UInt32) -> Int32 = "ReportFault"
 
-// dll: faultrep.dll
-// pwz_hung_application_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `WerReportHang` (`faultrep.dll`).
+/// - `pwz_hung_application_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang>
 #cfg(platform="windows")
 pub extern "C" fn wer_report_hang(hwnd_hung_app : UInt64, pwz_hung_application_name : UInt64) -> Int32 = "WerReportHang"
 

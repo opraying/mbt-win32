@@ -5,112 +5,158 @@
 ///|
 pub const WIN32_PACKAGE : String = "Clusapi"
 
-/// sizeof(CLUSTERVERSIONINFO)
+///|
+/// `sizeof(CLUSTERVERSIONINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/ns-clusapi-clusterversioninfo>
 pub const SIZEOF_CLUSTERVERSIONINFO : Int = 284
 
-/// offsetof(CLUSTERVERSIONINFO, dwVersionInfoSize)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, dwVersionInfoSize)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_dwVersionInfoSize : Int = 0
-/// offsetof(CLUSTERVERSIONINFO, MajorVersion)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, MajorVersion)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_MajorVersion : Int = 4
-/// offsetof(CLUSTERVERSIONINFO, MinorVersion)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, MinorVersion)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_MinorVersion : Int = 6
-/// offsetof(CLUSTERVERSIONINFO, BuildNumber)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, BuildNumber)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int = 8
-/// offsetof(CLUSTERVERSIONINFO, szVendorId)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, szVendorId)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_szVendorId : Int = 10
-/// offsetof(CLUSTERVERSIONINFO, szCSDVersion)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, szCSDVersion)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_szCSDVersion : Int = 138
-/// offsetof(CLUSTERVERSIONINFO, dwClusterHighestVersion)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, dwClusterHighestVersion)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_dwClusterHighestVersion : Int = 268
-/// offsetof(CLUSTERVERSIONINFO, dwClusterLowestVersion)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, dwClusterLowestVersion)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_dwClusterLowestVersion : Int = 272
-/// offsetof(CLUSTERVERSIONINFO, dwFlags)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, dwFlags)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_dwFlags : Int = 276
-/// offsetof(CLUSTERVERSIONINFO, dwReserved)
+///|
+/// `offsetof(CLUSTERVERSIONINFO, dwReserved)` (x64 bytes).
 pub const OFF_CLUSTERVERSIONINFO_dwReserved : Int = 280
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `CloseCluster` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closecluster>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster(h_cluster : UInt64) -> Int32 = "CloseCluster"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `CloseClusterGroup` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_group(h_group : UInt64) -> Int32 = "CloseClusterGroup"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `CloseClusterNode` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusternode>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_node(h_node : UInt64) -> Int32 = "CloseClusterNode"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `CloseClusterResource` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_resource(h_resource : UInt64) -> Int32 = "CloseClusterResource"
 
-// dll: CLUSAPI.dll
-// lpsz_node_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_node_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetClusterGroupState` (`CLUSAPI.dll`).
+/// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_node_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclustergroupstate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_group_state(h_group : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64) -> Int32 = "GetClusterGroupState"
 
-// dll: CLUSAPI.dll
-// lpsz_cluster_name: pointer typedef PWSTR (addr; 0=NULL)
-// lpcch_cluster_name: ptr (buffer)
-// lp_cluster_info: *CLUSTERVERSIONINFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetClusterInformation` (`CLUSAPI.dll`).
+/// - `lpsz_cluster_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpcch_cluster_name`: ptr (buffer)
+/// - `lp_cluster_info`: `*CLUSTERVERSIONINFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterinformation>
 #cfg(platform="windows")
 #borrow(lpcch_cluster_name)
 pub extern "C" fn get_cluster_information(h_cluster : UInt64, lpsz_cluster_name : UInt64, lpcch_cluster_name : Bytes, lp_cluster_info : UInt64) -> UInt32 = "GetClusterInformation"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `GetClusterNodeState` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusternodestate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_node_state(h_node : UInt64) -> Int32 = "GetClusterNodeState"
 
-// dll: CLUSAPI.dll
-// lpsz_node_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_node_name: ptr (addr; optional, 0=NULL)
-// lpsz_group_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_group_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetClusterResourceState` (`CLUSAPI.dll`).
+/// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_node_name`: ptr (addr; optional, 0=NULL)
+/// - `lpsz_group_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_group_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterresourcestate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_resource_state(h_resource : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64, lpsz_group_name : UInt64, lpcch_group_name : UInt64) -> Int32 = "GetClusterResourceState"
 
-// dll: CLUSAPI.dll
-// lpsz_node_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pdw_cluster_state: ptr (buffer)
+///|
+/// Win32 API `GetNodeClusterState` (`CLUSAPI.dll`).
+/// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pdw_cluster_state`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getnodeclusterstate>
 #cfg(platform="windows")
 #borrow(pdw_cluster_state)
 pub extern "C" fn get_node_cluster_state(lpsz_node_name : UInt64, pdw_cluster_state : Bytes) -> UInt32 = "GetNodeClusterState"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `OfflineClusterGroup` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-offlineclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn offline_cluster_group(h_group : UInt64) -> UInt32 = "OfflineClusterGroup"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `OfflineClusterResource` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-offlineclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn offline_cluster_resource(h_resource : UInt64) -> UInt32 = "OfflineClusterResource"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `OnlineClusterGroup` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-onlineclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn online_cluster_group(h_group : UInt64, h_destination_node : UInt64) -> UInt32 = "OnlineClusterGroup"
 
-// dll: CLUSAPI.dll
+///|
+/// Win32 API `OnlineClusterResource` (`CLUSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-onlineclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn online_cluster_resource(h_resource : UInt64) -> UInt32 = "OnlineClusterResource"
 
-// dll: CLUSAPI.dll
-// lpsz_cluster_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenCluster` (`CLUSAPI.dll`).
+/// - `lpsz_cluster_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-opencluster>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster(lpsz_cluster_name : UInt64) -> UInt64 = "OpenCluster"
 
-// dll: CLUSAPI.dll
-// lpsz_group_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenClusterGroup` (`CLUSAPI.dll`).
+/// - `lpsz_group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_group(h_cluster : UInt64, lpsz_group_name : UInt64) -> UInt64 = "OpenClusterGroup"
 
-// dll: CLUSAPI.dll
-// lpsz_node_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenClusterNode` (`CLUSAPI.dll`).
+/// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_node(h_cluster : UInt64, lpsz_node_name : UInt64) -> UInt64 = "OpenClusterNode"
 
-// dll: CLUSAPI.dll
-// lpsz_resource_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenClusterResource` (`CLUSAPI.dll`).
+/// - `lpsz_resource_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_resource(h_cluster : UInt64, lpsz_resource_name : UInt64) -> UInt64 = "OpenClusterResource"
 

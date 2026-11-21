@@ -234,17 +234,17 @@ fn ptr_note(arg : String, p : ParamIr, addr : Bool) -> String {
     Some(inner) =>
       if (inner.kind == "valuetype" || inner.kind == "class") &&
         !inner.name.is_empty() {
-        "// \{arg}: *\{inner.name} (\{tag})\n"
+        "/// - `\{arg}`: `*\{inner.name}` (\{tag})\n"
       } else if !tname.is_empty() {
-        "// \{arg}: pointer typedef \{tname} (\{tag})\n"
+        "/// - `\{arg}`: pointer typedef `\{tname}` (\{tag})\n"
       } else {
-        "// \{arg}: ptr (\{tag})\n"
+        "/// - `\{arg}`: ptr (\{tag})\n"
       }
     None =>
       if !tname.is_empty() {
-        "// \{arg}: pointer typedef \{tname} (\{tag})\n"
+        "/// - `\{arg}`: pointer typedef `\{tname}` (\{tag})\n"
       } else {
-        "// \{arg}: ptr (\{tag})\n"
+        "/// - `\{arg}`: ptr (\{tag})\n"
       }
   }
 }
@@ -253,11 +253,11 @@ fn ptr_note(arg : String, p : ParamIr, addr : Bool) -> String {
 fn byval_note(arg : String, ty0 : TypeIr) -> String {
   let ty = normalize_type(ty0)
   if ty.kind == "fnptr" {
-    "// \{arg}: callback \{ty.name} (code address)\n"
+    "/// - `\{arg}`: callback `\{ty.name}` (code address)\n"
   } else if ty.kind == "valuetype" && !ty.name.is_empty() {
     match map_byval_struct(ty.name) {
-      Some(_) => "// \{arg}: \{byval_struct_note(ty.name)}\n"
-      None => "// \{arg}: \{ty.name} by-value (size unknown: Int32 fallback, do not rely on it)\n"
+      Some(_) => "/// - `\{arg}`: \{byval_struct_note(ty.name)}\n"
+      None => "/// - `\{arg}`: `\{ty.name}` by-value (size unknown: Int32 fallback, do not rely on it)\n"
     }
   } else {
     ""
@@ -321,11 +321,11 @@ fn is_raw_ptr_param(
 fn raw_ptr_note(arg : String, nt : TypeIr) -> String {
   let sname = ptr_inner_struct_name(nt)
   let what = if sname.is_empty() {
-    if nt.name.is_empty() { "ptr" } else { "pointer typedef \{nt.name}" }
+    if nt.name.is_empty() { "ptr" } else { "pointer typedef `\{nt.name}`" }
   } else {
-    "*\{sname}"
+    "`*\{sname}`"
   }
-  "// \{arg}: \{what} (raw addr; [raw_ptr]: pass the original pointer, pin buffers)\n"
+  "/// - `\{arg}`: \{what} (raw addr; [raw_ptr]: pass the original pointer, pin buffers)\n"
 }
 
 ///|
@@ -398,7 +398,7 @@ fn method_sig(
   if is_mbt_keyword(fn_name) {
     fn_name = fn_name + "_"
   }
-  let mut notes = "// dll: \{m.dll}\n"
+  let mut notes = "///|\n/// Win32 API `\{m.name}` (`\{m.dll}`).\n"
   let mut borrow_args = ""
   let seen_params : Map[String, Bool] = Map([])
   // By-value struct return (MSVC x64): sizes 1/2/4/8 come back in RAX; any
@@ -411,13 +411,13 @@ fn method_sig(
         Some(t) => {
           ret = t
           notes = notes +
-            "// returns: \{sname} by-value (\{sz} bytes in RAX; @Win32Runtime.struct_from_bits(v, \{sz}))\n"
+            "/// - returns: `\{sname}` by-value (\{sz} bytes in RAX; `@Win32Runtime.struct_from_bits(v, \{sz})`)\n"
         }
         None => {
           ret = "UInt64"
           seen_params.set("ret_buf", true)
           notes = notes +
-            "// ret_buf: hidden return pointer for \{sname} by-value (pass a SIZEOF_\{sname} = \{sz} byte buffer; returns its address)\n"
+            "/// - `ret_buf`: hidden return pointer for `\{sname}` by-value (pass a `SIZEOF_\{sname}` = \{sz} byte buffer; returns its address)\n"
           borrow_args = "ret_buf"
           params.push(("ret_buf", "Bytes"))
         }
@@ -428,7 +428,7 @@ fn method_sig(
   if ret_nt.kind == "valuetype" && !ret_nt.name.is_empty() {
     match map_byval_struct(ret_nt.name) {
       Some(_) =>
-        notes = notes + "// returns: \{byval_struct_note(ret_nt.name)}\n"
+        notes = notes + "/// - returns: \{byval_struct_note(ret_nt.name)}\n"
       None => ()
     }
   }
@@ -463,13 +463,13 @@ fn method_sig(
             Some(t) => {
               ty = t
               notes = notes +
-                "// \{arg}: \{sname} by-value (\{sz} bytes in an integer register; @Win32Runtime.struct_arg(bytes, \{sz}))\n"
+                "/// - `\{arg}`: `\{sname}` by-value (\{sz} bytes in an integer register; `@Win32Runtime.struct_arg(bytes, \{sz})`)\n"
             }
             None => {
               ty = "Bytes"
               borrow = true
               notes = notes +
-                "// \{arg}: \{sname} by-value (\{sz} bytes, passed as a pointer to a caller copy: pass a SIZEOF_\{sname} buffer, the callee may modify it)\n"
+                "/// - `\{arg}`: `\{sname}` by-value (\{sz} bytes, passed as a pointer to a caller copy: pass a `SIZEOF_\{sname}` buffer, the callee may modify it)\n"
             }
           }
         None => notes = notes + byval_note(arg, p.ty)
@@ -503,6 +503,7 @@ fn emit_method(
   renames? : Map[String, String] = Map([]),
   nogil_group? : String = "",
   raw? : RawPtrConfig = RawPtrConfig::new(),
+  doc_url? : String = "",
 ) -> String {
   let sig = method_sig(m, sizes, renames, raw)
   let mut params_s = ""
@@ -513,11 +514,14 @@ fn emit_method(
     params_s = params_s + "\{p.0} : \{p.1}"
   }
   let mut notes = sig.notes
+  if !doc_url.is_empty() {
+    notes = notes + "/// - Docs: <\{doc_url}>\n"
+  }
   let symbol = if nogil_group.is_empty() {
     m.name
   } else {
     notes = notes +
-      "// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)\n"
+      "/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)\n"
     nogil_symbol(nogil_group, m.name)
   }
   let mut attrs = "#cfg(platform=\"windows\")\n"
@@ -660,11 +664,12 @@ fn emit_const_decl(c : ConstIr) -> String? {
   if cname.is_empty() || c.value.is_empty() {
     return None
   }
+  let doc = "///|\n/// Win32 constant `\{c.name}`.\n"
   match c.ty {
-    "i32" => Some("///|\npub const \{cname} : Int32 = \{c.value}\n")
-    "u32" => Some("///|\npub const \{cname} : UInt32 = \{c.value}U\n")
-    "i64" => Some("///|\npub const \{cname} : Int64 = \{c.value}L\n")
-    "u64" => Some("///|\npub const \{cname} : UInt64 = \{c.value}UL\n")
+    "i32" => Some("\{doc}pub const \{cname} : Int32 = \{c.value}\n")
+    "u32" => Some("\{doc}pub const \{cname} : UInt32 = \{c.value}U\n")
+    "i64" => Some("\{doc}pub const \{cname} : Int64 = \{c.value}L\n")
+    "u64" => Some("\{doc}pub const \{cname} : UInt64 = \{c.value}UL\n")
     _ => None
   }
 }
@@ -764,7 +769,11 @@ pub fn emit_mbt(
   for k in sorted_keys {
     match ir.struct_sizes.get(k) {
       Some(sz) => {
-        out = out + "/// sizeof(\{k})\n"
+        out = out + "///|\n/// `sizeof(\{k})` (x64 bytes).\n"
+        match ir.doc_urls.get(k) {
+          Some(url) => out = out + "/// Docs: <\{url}>\n"
+          None => ()
+        }
         out = out + "pub const SIZEOF_\{k} : Int = \{sz}\n"
       }
       None => ()
@@ -787,7 +796,7 @@ pub fn emit_mbt(
     }
   }
   for off in scoped_offsets {
-    out = out + "/// offsetof(\{off.struct_name}, \{off.field_name})\n"
+    out = out + "///|\n/// `offsetof(\{off.struct_name}, \{off.field_name})` (x64 bytes).\n"
     out = out +
       "pub const OFF_\{off.struct_name}_\{off.field_name} : Int = \{off.offset}\n"
   }
@@ -816,14 +825,22 @@ pub fn emit_mbt(
   // Stable order: sort by Win32 API name (independent of winmd/RDL encounter order).
   for m in sorted_methods(ir.methods) {
     let nogil_group = if nogil_set.contains(m.name) { group } else { "" }
+    let doc_url = match ir.doc_urls.get(m.name) {
+      Some(u) => u
+      None => ""
+    }
     out = out +
-      emit_method(m, sizes=ir.struct_sizes, renames~, nogil_group~, raw~) +
+      emit_method(m, sizes=ir.struct_sizes, renames~, nogil_group~, raw~, doc_url~) +
       "\n"
   }
   // Optional COM interface projections (only emitted when [interfaces] is configured).
   if ir.interfaces.length() > 0 {
     for iface in sorted_interfaces(ir.interfaces) {
-      out = out + emit_interface(iface, sizes=ir.struct_sizes) + "\n"
+      let doc_url = match ir.doc_urls.get(iface.name) {
+        Some(u) => u
+        None => ""
+      }
+      out = out + emit_interface(iface, sizes=ir.struct_sizes, doc_url~) + "\n"
     }
   }
   out
@@ -1212,6 +1229,7 @@ fn emit_com_method(
 fn emit_interface(
   iface : InterfaceIr,
   sizes? : Map[String, Int] = Map([]),
+  doc_url? : String = "",
 ) -> String {
   let mut out = ""
   let snake = to_snake(iface.name)
@@ -1250,6 +1268,9 @@ fn emit_interface(
   }
   out = out + "///|\n"
   out = out + "/// COM interface `\{iface.name}`\{inherits}.\n"
+  if !doc_url.is_empty() {
+    out = out + "/// Docs: <\{doc_url}>\n"
+  }
   out = out + "pub struct \{iface.name} {\n"
   out = out + "  ptr : @Win32Runtime.ComPtr\n"
   out = out + "}\n\n"

@@ -5,895 +5,1470 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ras"
 
-/// sizeof(RASAUTODIALENTRYA)
+///|
+/// `sizeof(RASAUTODIALENTRYA)` (x64 bytes).
 pub const SIZEOF_RASAUTODIALENTRYA : Int = 272
-/// sizeof(RASAUTODIALENTRYW)
+///|
+/// `sizeof(RASAUTODIALENTRYW)` (x64 bytes).
 pub const SIZEOF_RASAUTODIALENTRYW : Int = 528
-/// sizeof(RASCONNSTATUSA)
+///|
+/// `sizeof(RASCONNA)` (x64 bytes).
+pub const SIZEOF_RASCONNA : Int = 724
+///|
+/// `sizeof(RASCONNSTATUSA)` (x64 bytes).
 pub const SIZEOF_RASCONNSTATUSA : Int = 332
-/// sizeof(RASCONNSTATUSW)
+///|
+/// `sizeof(RASCONNSTATUSW)` (x64 bytes).
 pub const SIZEOF_RASCONNSTATUSW : Int = 608
-/// sizeof(RASCREDENTIALSA)
+///|
+/// `sizeof(RASCONNW)` (x64 bytes).
+pub const SIZEOF_RASCONNW : Int = 1388
+///|
+/// `sizeof(RASCREDENTIALSA)` (x64 bytes).
 pub const SIZEOF_RASCREDENTIALSA : Int = 540
-/// sizeof(RASCREDENTIALSW)
+///|
+/// `sizeof(RASCREDENTIALSW)` (x64 bytes).
 pub const SIZEOF_RASCREDENTIALSW : Int = 1068
-/// sizeof(RASCTRYINFO)
+///|
+/// `sizeof(RASCTRYINFO)` (x64 bytes).
 pub const SIZEOF_RASCTRYINFO : Int = 20
-/// sizeof(RASDEVINFOA)
+///|
+/// `sizeof(RASDEVINFOA)` (x64 bytes).
 pub const SIZEOF_RASDEVINFOA : Int = 152
-/// sizeof(RASDEVINFOW)
+///|
+/// `sizeof(RASDEVINFOW)` (x64 bytes).
 pub const SIZEOF_RASDEVINFOW : Int = 296
-/// sizeof(RASDIALEXTENSIONS)
+///|
+/// `sizeof(RASDIALEXTENSIONS)` (x64 bytes).
 pub const SIZEOF_RASDIALEXTENSIONS : Int = 60
-/// sizeof(RASDIALPARAMSA)
+///|
+/// `sizeof(RASDIALPARAMSA)` (x64 bytes).
 pub const SIZEOF_RASDIALPARAMSA : Int = 1076
-/// sizeof(RASDIALPARAMSW)
+///|
+/// `sizeof(RASDIALPARAMSW)` (x64 bytes).
 pub const SIZEOF_RASDIALPARAMSW : Int = 2120
-/// sizeof(RASEAPUSERIDENTITYA)
+///|
+/// `sizeof(RASEAPUSERIDENTITYA)` (x64 bytes).
 pub const SIZEOF_RASEAPUSERIDENTITYA : Int = 268
-/// sizeof(RASEAPUSERIDENTITYW)
+///|
+/// `sizeof(RASEAPUSERIDENTITYW)` (x64 bytes).
 pub const SIZEOF_RASEAPUSERIDENTITYW : Int = 524
-/// sizeof(RASENTRYNAMEA)
+///|
+/// `sizeof(RASENTRYA)` (x64 bytes).
+pub const SIZEOF_RASENTRYA : Int = 3480
+///|
+/// `sizeof(RASENTRYNAMEA)` (x64 bytes).
 pub const SIZEOF_RASENTRYNAMEA : Int = 532
-/// sizeof(RASENTRYNAMEW)
+///|
+/// `sizeof(RASENTRYNAMEW)` (x64 bytes).
 pub const SIZEOF_RASENTRYNAMEW : Int = 1048
-/// sizeof(RASSUBENTRYA)
+///|
+/// `sizeof(RASSUBENTRYA)` (x64 bytes).
 pub const SIZEOF_RASSUBENTRYA : Int = 288
-/// sizeof(RASSUBENTRYW)
+///|
+/// `sizeof(RASSUBENTRYW)` (x64 bytes).
 pub const SIZEOF_RASSUBENTRYW : Int = 564
-/// sizeof(RASUPDATECONN)
+///|
+/// `sizeof(RASUPDATECONN)` (x64 bytes).
 pub const SIZEOF_RASUPDATECONN : Int = 56
-/// sizeof(RAS_PROJECTION_INFO)
+///|
+/// `sizeof(RAS_PROJECTION_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ras/ns-ras-ras_projection_info>
 pub const SIZEOF_RAS_PROJECTION_INFO : Int = 108
-/// sizeof(RAS_STATS)
+///|
+/// `sizeof(RAS_STATS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ras/ns-ras-ras_stats>
 pub const SIZEOF_RAS_STATS : Int = 60
 
-/// offsetof(RASAUTODIALENTRYA, dwSize)
+///|
+/// `offsetof(RASAUTODIALENTRYA, dwSize)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYA_dwSize : Int = 0
-/// offsetof(RASAUTODIALENTRYA, dwFlags)
+///|
+/// `offsetof(RASAUTODIALENTRYA, dwFlags)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYA_dwFlags : Int = 4
-/// offsetof(RASAUTODIALENTRYA, dwDialingLocation)
+///|
+/// `offsetof(RASAUTODIALENTRYA, dwDialingLocation)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYA_dwDialingLocation : Int = 8
-/// offsetof(RASAUTODIALENTRYA, szEntry)
+///|
+/// `offsetof(RASAUTODIALENTRYA, szEntry)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYA_szEntry : Int = 12
-/// offsetof(RASAUTODIALENTRYW, dwSize)
+///|
+/// `offsetof(RASAUTODIALENTRYW, dwSize)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYW_dwSize : Int = 0
-/// offsetof(RASAUTODIALENTRYW, dwFlags)
+///|
+/// `offsetof(RASAUTODIALENTRYW, dwFlags)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYW_dwFlags : Int = 4
-/// offsetof(RASAUTODIALENTRYW, dwDialingLocation)
+///|
+/// `offsetof(RASAUTODIALENTRYW, dwDialingLocation)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYW_dwDialingLocation : Int = 8
-/// offsetof(RASAUTODIALENTRYW, szEntry)
+///|
+/// `offsetof(RASAUTODIALENTRYW, szEntry)` (x64 bytes).
 pub const OFF_RASAUTODIALENTRYW_szEntry : Int = 12
-/// offsetof(RASCONNSTATUSA, dwSize)
+///|
+/// `offsetof(RASCONNA, dwSize)` (x64 bytes).
+pub const OFF_RASCONNA_dwSize : Int = 0
+///|
+/// `offsetof(RASCONNA, hrasconn)` (x64 bytes).
+pub const OFF_RASCONNA_hrasconn : Int = 4
+///|
+/// `offsetof(RASCONNA, szEntryName)` (x64 bytes).
+pub const OFF_RASCONNA_szEntryName : Int = 12
+///|
+/// `offsetof(RASCONNA, szDeviceType)` (x64 bytes).
+pub const OFF_RASCONNA_szDeviceType : Int = 269
+///|
+/// `offsetof(RASCONNA, szDeviceName)` (x64 bytes).
+pub const OFF_RASCONNA_szDeviceName : Int = 286
+///|
+/// `offsetof(RASCONNA, szPhonebook)` (x64 bytes).
+pub const OFF_RASCONNA_szPhonebook : Int = 415
+///|
+/// `offsetof(RASCONNA, dwSubEntry)` (x64 bytes).
+pub const OFF_RASCONNA_dwSubEntry : Int = 676
+///|
+/// `offsetof(RASCONNA, guidEntry)` (x64 bytes).
+pub const OFF_RASCONNA_guidEntry : Int = 680
+///|
+/// `offsetof(RASCONNA, dwFlags)` (x64 bytes).
+pub const OFF_RASCONNA_dwFlags : Int = 696
+///|
+/// `offsetof(RASCONNA, luid)` (x64 bytes).
+pub const OFF_RASCONNA_luid : Int = 700
+///|
+/// `offsetof(RASCONNA, guidCorrelationId)` (x64 bytes).
+pub const OFF_RASCONNA_guidCorrelationId : Int = 708
+///|
+/// `offsetof(RASCONNSTATUSA, dwSize)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_dwSize : Int = 0
-/// offsetof(RASCONNSTATUSA, rasconnstate)
+///|
+/// `offsetof(RASCONNSTATUSA, rasconnstate)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_rasconnstate : Int = 4
-/// offsetof(RASCONNSTATUSA, dwError)
+///|
+/// `offsetof(RASCONNSTATUSA, dwError)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_dwError : Int = 8
-/// offsetof(RASCONNSTATUSA, szDeviceType)
+///|
+/// `offsetof(RASCONNSTATUSA, szDeviceType)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_szDeviceType : Int = 12
-/// offsetof(RASCONNSTATUSA, szDeviceName)
+///|
+/// `offsetof(RASCONNSTATUSA, szDeviceName)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_szDeviceName : Int = 29
-/// offsetof(RASCONNSTATUSA, szPhoneNumber)
+///|
+/// `offsetof(RASCONNSTATUSA, szPhoneNumber)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_szPhoneNumber : Int = 158
-/// offsetof(RASCONNSTATUSA, localEndPoint)
+///|
+/// `offsetof(RASCONNSTATUSA, localEndPoint)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_localEndPoint : Int = 288
-/// offsetof(RASCONNSTATUSA, remoteEndPoint)
+///|
+/// `offsetof(RASCONNSTATUSA, remoteEndPoint)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_remoteEndPoint : Int = 308
-/// offsetof(RASCONNSTATUSA, rasconnsubstate)
+///|
+/// `offsetof(RASCONNSTATUSA, rasconnsubstate)` (x64 bytes).
 pub const OFF_RASCONNSTATUSA_rasconnsubstate : Int = 328
-/// offsetof(RASCONNSTATUSW, dwSize)
+///|
+/// `offsetof(RASCONNSTATUSW, dwSize)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_dwSize : Int = 0
-/// offsetof(RASCONNSTATUSW, rasconnstate)
+///|
+/// `offsetof(RASCONNSTATUSW, rasconnstate)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_rasconnstate : Int = 4
-/// offsetof(RASCONNSTATUSW, dwError)
+///|
+/// `offsetof(RASCONNSTATUSW, dwError)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_dwError : Int = 8
-/// offsetof(RASCONNSTATUSW, szDeviceType)
+///|
+/// `offsetof(RASCONNSTATUSW, szDeviceType)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_szDeviceType : Int = 12
-/// offsetof(RASCONNSTATUSW, szDeviceName)
+///|
+/// `offsetof(RASCONNSTATUSW, szDeviceName)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_szDeviceName : Int = 46
-/// offsetof(RASCONNSTATUSW, szPhoneNumber)
+///|
+/// `offsetof(RASCONNSTATUSW, szPhoneNumber)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_szPhoneNumber : Int = 304
-/// offsetof(RASCONNSTATUSW, localEndPoint)
+///|
+/// `offsetof(RASCONNSTATUSW, localEndPoint)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_localEndPoint : Int = 564
-/// offsetof(RASCONNSTATUSW, remoteEndPoint)
+///|
+/// `offsetof(RASCONNSTATUSW, remoteEndPoint)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_remoteEndPoint : Int = 584
-/// offsetof(RASCONNSTATUSW, rasconnsubstate)
+///|
+/// `offsetof(RASCONNSTATUSW, rasconnsubstate)` (x64 bytes).
 pub const OFF_RASCONNSTATUSW_rasconnsubstate : Int = 604
-/// offsetof(RASCREDENTIALSA, dwSize)
+///|
+/// `offsetof(RASCONNW, dwSize)` (x64 bytes).
+pub const OFF_RASCONNW_dwSize : Int = 0
+///|
+/// `offsetof(RASCONNW, hrasconn)` (x64 bytes).
+pub const OFF_RASCONNW_hrasconn : Int = 4
+///|
+/// `offsetof(RASCONNW, szEntryName)` (x64 bytes).
+pub const OFF_RASCONNW_szEntryName : Int = 12
+///|
+/// `offsetof(RASCONNW, szDeviceType)` (x64 bytes).
+pub const OFF_RASCONNW_szDeviceType : Int = 526
+///|
+/// `offsetof(RASCONNW, szDeviceName)` (x64 bytes).
+pub const OFF_RASCONNW_szDeviceName : Int = 560
+///|
+/// `offsetof(RASCONNW, szPhonebook)` (x64 bytes).
+pub const OFF_RASCONNW_szPhonebook : Int = 818
+///|
+/// `offsetof(RASCONNW, dwSubEntry)` (x64 bytes).
+pub const OFF_RASCONNW_dwSubEntry : Int = 1340
+///|
+/// `offsetof(RASCONNW, guidEntry)` (x64 bytes).
+pub const OFF_RASCONNW_guidEntry : Int = 1344
+///|
+/// `offsetof(RASCONNW, dwFlags)` (x64 bytes).
+pub const OFF_RASCONNW_dwFlags : Int = 1360
+///|
+/// `offsetof(RASCONNW, luid)` (x64 bytes).
+pub const OFF_RASCONNW_luid : Int = 1364
+///|
+/// `offsetof(RASCONNW, guidCorrelationId)` (x64 bytes).
+pub const OFF_RASCONNW_guidCorrelationId : Int = 1372
+///|
+/// `offsetof(RASCREDENTIALSA, dwSize)` (x64 bytes).
 pub const OFF_RASCREDENTIALSA_dwSize : Int = 0
-/// offsetof(RASCREDENTIALSA, dwMask)
+///|
+/// `offsetof(RASCREDENTIALSA, dwMask)` (x64 bytes).
 pub const OFF_RASCREDENTIALSA_dwMask : Int = 4
-/// offsetof(RASCREDENTIALSA, szUserName)
+///|
+/// `offsetof(RASCREDENTIALSA, szUserName)` (x64 bytes).
 pub const OFF_RASCREDENTIALSA_szUserName : Int = 8
-/// offsetof(RASCREDENTIALSA, szPassword)
+///|
+/// `offsetof(RASCREDENTIALSA, szPassword)` (x64 bytes).
 pub const OFF_RASCREDENTIALSA_szPassword : Int = 265
-/// offsetof(RASCREDENTIALSA, szDomain)
+///|
+/// `offsetof(RASCREDENTIALSA, szDomain)` (x64 bytes).
 pub const OFF_RASCREDENTIALSA_szDomain : Int = 522
-/// offsetof(RASCREDENTIALSW, dwSize)
+///|
+/// `offsetof(RASCREDENTIALSW, dwSize)` (x64 bytes).
 pub const OFF_RASCREDENTIALSW_dwSize : Int = 0
-/// offsetof(RASCREDENTIALSW, dwMask)
+///|
+/// `offsetof(RASCREDENTIALSW, dwMask)` (x64 bytes).
 pub const OFF_RASCREDENTIALSW_dwMask : Int = 4
-/// offsetof(RASCREDENTIALSW, szUserName)
+///|
+/// `offsetof(RASCREDENTIALSW, szUserName)` (x64 bytes).
 pub const OFF_RASCREDENTIALSW_szUserName : Int = 8
-/// offsetof(RASCREDENTIALSW, szPassword)
+///|
+/// `offsetof(RASCREDENTIALSW, szPassword)` (x64 bytes).
 pub const OFF_RASCREDENTIALSW_szPassword : Int = 522
-/// offsetof(RASCREDENTIALSW, szDomain)
+///|
+/// `offsetof(RASCREDENTIALSW, szDomain)` (x64 bytes).
 pub const OFF_RASCREDENTIALSW_szDomain : Int = 1036
-/// offsetof(RASCTRYINFO, dwSize)
+///|
+/// `offsetof(RASCTRYINFO, dwSize)` (x64 bytes).
 pub const OFF_RASCTRYINFO_dwSize : Int = 0
-/// offsetof(RASCTRYINFO, dwCountryID)
+///|
+/// `offsetof(RASCTRYINFO, dwCountryID)` (x64 bytes).
 pub const OFF_RASCTRYINFO_dwCountryID : Int = 4
-/// offsetof(RASCTRYINFO, dwNextCountryID)
+///|
+/// `offsetof(RASCTRYINFO, dwNextCountryID)` (x64 bytes).
 pub const OFF_RASCTRYINFO_dwNextCountryID : Int = 8
-/// offsetof(RASCTRYINFO, dwCountryCode)
+///|
+/// `offsetof(RASCTRYINFO, dwCountryCode)` (x64 bytes).
 pub const OFF_RASCTRYINFO_dwCountryCode : Int = 12
-/// offsetof(RASCTRYINFO, dwCountryNameOffset)
+///|
+/// `offsetof(RASCTRYINFO, dwCountryNameOffset)` (x64 bytes).
 pub const OFF_RASCTRYINFO_dwCountryNameOffset : Int = 16
-/// offsetof(RASDEVINFOA, dwSize)
+///|
+/// `offsetof(RASDEVINFOA, dwSize)` (x64 bytes).
 pub const OFF_RASDEVINFOA_dwSize : Int = 0
-/// offsetof(RASDEVINFOA, szDeviceType)
+///|
+/// `offsetof(RASDEVINFOA, szDeviceType)` (x64 bytes).
 pub const OFF_RASDEVINFOA_szDeviceType : Int = 4
-/// offsetof(RASDEVINFOA, szDeviceName)
+///|
+/// `offsetof(RASDEVINFOA, szDeviceName)` (x64 bytes).
 pub const OFF_RASDEVINFOA_szDeviceName : Int = 21
-/// offsetof(RASDEVINFOW, dwSize)
+///|
+/// `offsetof(RASDEVINFOW, dwSize)` (x64 bytes).
 pub const OFF_RASDEVINFOW_dwSize : Int = 0
-/// offsetof(RASDEVINFOW, szDeviceType)
+///|
+/// `offsetof(RASDEVINFOW, szDeviceType)` (x64 bytes).
 pub const OFF_RASDEVINFOW_szDeviceType : Int = 4
-/// offsetof(RASDEVINFOW, szDeviceName)
+///|
+/// `offsetof(RASDEVINFOW, szDeviceName)` (x64 bytes).
 pub const OFF_RASDEVINFOW_szDeviceName : Int = 38
-/// offsetof(RASDIALEXTENSIONS, dwSize)
+///|
+/// `offsetof(RASDIALEXTENSIONS, dwSize)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_dwSize : Int = 0
-/// offsetof(RASDIALEXTENSIONS, dwfOptions)
+///|
+/// `offsetof(RASDIALEXTENSIONS, dwfOptions)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_dwfOptions : Int = 4
-/// offsetof(RASDIALEXTENSIONS, hwndParent)
+///|
+/// `offsetof(RASDIALEXTENSIONS, hwndParent)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_hwndParent : Int = 8
-/// offsetof(RASDIALEXTENSIONS, reserved)
+///|
+/// `offsetof(RASDIALEXTENSIONS, reserved)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_reserved : Int = 16
-/// offsetof(RASDIALEXTENSIONS, reserved1)
+///|
+/// `offsetof(RASDIALEXTENSIONS, reserved1)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_reserved1 : Int = 24
-/// offsetof(RASDIALEXTENSIONS, RasEapInfo)
+///|
+/// `offsetof(RASDIALEXTENSIONS, RasEapInfo)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_RasEapInfo : Int = 32
-/// offsetof(RASDIALEXTENSIONS, fSkipPppAuth)
+///|
+/// `offsetof(RASDIALEXTENSIONS, fSkipPppAuth)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_fSkipPppAuth : Int = 44
-/// offsetof(RASDIALEXTENSIONS, RasDevSpecificInfo)
+///|
+/// `offsetof(RASDIALEXTENSIONS, RasDevSpecificInfo)` (x64 bytes).
 pub const OFF_RASDIALEXTENSIONS_RasDevSpecificInfo : Int = 48
-/// offsetof(RASDIALPARAMSA, dwSize)
+///|
+/// `offsetof(RASDIALPARAMSA, dwSize)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_dwSize : Int = 0
-/// offsetof(RASDIALPARAMSA, szEntryName)
+///|
+/// `offsetof(RASDIALPARAMSA, szEntryName)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szEntryName : Int = 4
-/// offsetof(RASDIALPARAMSA, szPhoneNumber)
+///|
+/// `offsetof(RASDIALPARAMSA, szPhoneNumber)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szPhoneNumber : Int = 261
-/// offsetof(RASDIALPARAMSA, szCallbackNumber)
+///|
+/// `offsetof(RASDIALPARAMSA, szCallbackNumber)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szCallbackNumber : Int = 390
-/// offsetof(RASDIALPARAMSA, szUserName)
+///|
+/// `offsetof(RASDIALPARAMSA, szUserName)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szUserName : Int = 519
-/// offsetof(RASDIALPARAMSA, szPassword)
+///|
+/// `offsetof(RASDIALPARAMSA, szPassword)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szPassword : Int = 776
-/// offsetof(RASDIALPARAMSA, szDomain)
+///|
+/// `offsetof(RASDIALPARAMSA, szDomain)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szDomain : Int = 1033
-/// offsetof(RASDIALPARAMSA, dwSubEntry)
+///|
+/// `offsetof(RASDIALPARAMSA, dwSubEntry)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_dwSubEntry : Int = 1052
-/// offsetof(RASDIALPARAMSA, dwCallbackId)
+///|
+/// `offsetof(RASDIALPARAMSA, dwCallbackId)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_dwCallbackId : Int = 1056
-/// offsetof(RASDIALPARAMSA, dwIfIndex)
+///|
+/// `offsetof(RASDIALPARAMSA, dwIfIndex)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_dwIfIndex : Int = 1064
-/// offsetof(RASDIALPARAMSA, szEncPassword)
+///|
+/// `offsetof(RASDIALPARAMSA, szEncPassword)` (x64 bytes).
 pub const OFF_RASDIALPARAMSA_szEncPassword : Int = 1068
-/// offsetof(RASDIALPARAMSW, dwSize)
+///|
+/// `offsetof(RASDIALPARAMSW, dwSize)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_dwSize : Int = 0
-/// offsetof(RASDIALPARAMSW, szEntryName)
+///|
+/// `offsetof(RASDIALPARAMSW, szEntryName)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szEntryName : Int = 4
-/// offsetof(RASDIALPARAMSW, szPhoneNumber)
+///|
+/// `offsetof(RASDIALPARAMSW, szPhoneNumber)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szPhoneNumber : Int = 518
-/// offsetof(RASDIALPARAMSW, szCallbackNumber)
+///|
+/// `offsetof(RASDIALPARAMSW, szCallbackNumber)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szCallbackNumber : Int = 776
-/// offsetof(RASDIALPARAMSW, szUserName)
+///|
+/// `offsetof(RASDIALPARAMSW, szUserName)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szUserName : Int = 1034
-/// offsetof(RASDIALPARAMSW, szPassword)
+///|
+/// `offsetof(RASDIALPARAMSW, szPassword)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szPassword : Int = 1548
-/// offsetof(RASDIALPARAMSW, szDomain)
+///|
+/// `offsetof(RASDIALPARAMSW, szDomain)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szDomain : Int = 2062
-/// offsetof(RASDIALPARAMSW, dwSubEntry)
+///|
+/// `offsetof(RASDIALPARAMSW, dwSubEntry)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_dwSubEntry : Int = 2096
-/// offsetof(RASDIALPARAMSW, dwCallbackId)
+///|
+/// `offsetof(RASDIALPARAMSW, dwCallbackId)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_dwCallbackId : Int = 2100
-/// offsetof(RASDIALPARAMSW, dwIfIndex)
+///|
+/// `offsetof(RASDIALPARAMSW, dwIfIndex)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_dwIfIndex : Int = 2108
-/// offsetof(RASDIALPARAMSW, szEncPassword)
+///|
+/// `offsetof(RASDIALPARAMSW, szEncPassword)` (x64 bytes).
 pub const OFF_RASDIALPARAMSW_szEncPassword : Int = 2112
-/// offsetof(RASEAPUSERIDENTITYA, szUserName)
+///|
+/// `offsetof(RASEAPUSERIDENTITYA, szUserName)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYA_szUserName : Int = 0
-/// offsetof(RASEAPUSERIDENTITYA, dwSizeofEapInfo)
+///|
+/// `offsetof(RASEAPUSERIDENTITYA, dwSizeofEapInfo)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYA_dwSizeofEapInfo : Int = 260
-/// offsetof(RASEAPUSERIDENTITYA, pbEapInfo)
+///|
+/// `offsetof(RASEAPUSERIDENTITYA, pbEapInfo)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYA_pbEapInfo : Int = 264
-/// offsetof(RASEAPUSERIDENTITYW, szUserName)
+///|
+/// `offsetof(RASEAPUSERIDENTITYW, szUserName)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYW_szUserName : Int = 0
-/// offsetof(RASEAPUSERIDENTITYW, dwSizeofEapInfo)
+///|
+/// `offsetof(RASEAPUSERIDENTITYW, dwSizeofEapInfo)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYW_dwSizeofEapInfo : Int = 516
-/// offsetof(RASEAPUSERIDENTITYW, pbEapInfo)
+///|
+/// `offsetof(RASEAPUSERIDENTITYW, pbEapInfo)` (x64 bytes).
 pub const OFF_RASEAPUSERIDENTITYW_pbEapInfo : Int = 520
-/// offsetof(RASENTRYNAMEA, dwSize)
+///|
+/// `offsetof(RASENTRYA, dwSize)` (x64 bytes).
+pub const OFF_RASENTRYA_dwSize : Int = 0
+///|
+/// `offsetof(RASENTRYA, dwfOptions)` (x64 bytes).
+pub const OFF_RASENTRYA_dwfOptions : Int = 4
+///|
+/// `offsetof(RASENTRYA, dwCountryID)` (x64 bytes).
+pub const OFF_RASENTRYA_dwCountryID : Int = 8
+///|
+/// `offsetof(RASENTRYA, dwCountryCode)` (x64 bytes).
+pub const OFF_RASENTRYA_dwCountryCode : Int = 12
+///|
+/// `offsetof(RASENTRYA, szAreaCode)` (x64 bytes).
+pub const OFF_RASENTRYA_szAreaCode : Int = 16
+///|
+/// `offsetof(RASENTRYA, szLocalPhoneNumber)` (x64 bytes).
+pub const OFF_RASENTRYA_szLocalPhoneNumber : Int = 27
+///|
+/// `offsetof(RASENTRYA, dwAlternateOffset)` (x64 bytes).
+pub const OFF_RASENTRYA_dwAlternateOffset : Int = 156
+///|
+/// `offsetof(RASENTRYA, ipaddr)` (x64 bytes).
+pub const OFF_RASENTRYA_ipaddr : Int = 160
+///|
+/// `offsetof(RASENTRYA, ipaddrDns)` (x64 bytes).
+pub const OFF_RASENTRYA_ipaddrDns : Int = 164
+///|
+/// `offsetof(RASENTRYA, ipaddrDnsAlt)` (x64 bytes).
+pub const OFF_RASENTRYA_ipaddrDnsAlt : Int = 168
+///|
+/// `offsetof(RASENTRYA, ipaddrWins)` (x64 bytes).
+pub const OFF_RASENTRYA_ipaddrWins : Int = 172
+///|
+/// `offsetof(RASENTRYA, ipaddrWinsAlt)` (x64 bytes).
+pub const OFF_RASENTRYA_ipaddrWinsAlt : Int = 176
+///|
+/// `offsetof(RASENTRYA, dwFrameSize)` (x64 bytes).
+pub const OFF_RASENTRYA_dwFrameSize : Int = 180
+///|
+/// `offsetof(RASENTRYA, dwfNetProtocols)` (x64 bytes).
+pub const OFF_RASENTRYA_dwfNetProtocols : Int = 184
+///|
+/// `offsetof(RASENTRYA, dwFramingProtocol)` (x64 bytes).
+pub const OFF_RASENTRYA_dwFramingProtocol : Int = 188
+///|
+/// `offsetof(RASENTRYA, szScript)` (x64 bytes).
+pub const OFF_RASENTRYA_szScript : Int = 192
+///|
+/// `offsetof(RASENTRYA, szAutodialDll)` (x64 bytes).
+pub const OFF_RASENTRYA_szAutodialDll : Int = 452
+///|
+/// `offsetof(RASENTRYA, szAutodialFunc)` (x64 bytes).
+pub const OFF_RASENTRYA_szAutodialFunc : Int = 712
+///|
+/// `offsetof(RASENTRYA, szDeviceType)` (x64 bytes).
+pub const OFF_RASENTRYA_szDeviceType : Int = 972
+///|
+/// `offsetof(RASENTRYA, szDeviceName)` (x64 bytes).
+pub const OFF_RASENTRYA_szDeviceName : Int = 989
+///|
+/// `offsetof(RASENTRYA, szX25PadType)` (x64 bytes).
+pub const OFF_RASENTRYA_szX25PadType : Int = 1118
+///|
+/// `offsetof(RASENTRYA, szX25Address)` (x64 bytes).
+pub const OFF_RASENTRYA_szX25Address : Int = 1151
+///|
+/// `offsetof(RASENTRYA, szX25Facilities)` (x64 bytes).
+pub const OFF_RASENTRYA_szX25Facilities : Int = 1352
+///|
+/// `offsetof(RASENTRYA, szX25UserData)` (x64 bytes).
+pub const OFF_RASENTRYA_szX25UserData : Int = 1553
+///|
+/// `offsetof(RASENTRYA, dwChannels)` (x64 bytes).
+pub const OFF_RASENTRYA_dwChannels : Int = 1756
+///|
+/// `offsetof(RASENTRYA, dwReserved1)` (x64 bytes).
+pub const OFF_RASENTRYA_dwReserved1 : Int = 1760
+///|
+/// `offsetof(RASENTRYA, dwReserved2)` (x64 bytes).
+pub const OFF_RASENTRYA_dwReserved2 : Int = 1764
+///|
+/// `offsetof(RASENTRYA, dwSubEntries)` (x64 bytes).
+pub const OFF_RASENTRYA_dwSubEntries : Int = 1768
+///|
+/// `offsetof(RASENTRYA, dwDialMode)` (x64 bytes).
+pub const OFF_RASENTRYA_dwDialMode : Int = 1772
+///|
+/// `offsetof(RASENTRYA, dwDialExtraPercent)` (x64 bytes).
+pub const OFF_RASENTRYA_dwDialExtraPercent : Int = 1776
+///|
+/// `offsetof(RASENTRYA, dwDialExtraSampleSeconds)` (x64 bytes).
+pub const OFF_RASENTRYA_dwDialExtraSampleSeconds : Int = 1780
+///|
+/// `offsetof(RASENTRYA, dwHangUpExtraPercent)` (x64 bytes).
+pub const OFF_RASENTRYA_dwHangUpExtraPercent : Int = 1784
+///|
+/// `offsetof(RASENTRYA, dwHangUpExtraSampleSeconds)` (x64 bytes).
+pub const OFF_RASENTRYA_dwHangUpExtraSampleSeconds : Int = 1788
+///|
+/// `offsetof(RASENTRYA, dwIdleDisconnectSeconds)` (x64 bytes).
+pub const OFF_RASENTRYA_dwIdleDisconnectSeconds : Int = 1792
+///|
+/// `offsetof(RASENTRYA, dwType)` (x64 bytes).
+pub const OFF_RASENTRYA_dwType : Int = 1796
+///|
+/// `offsetof(RASENTRYA, dwEncryptionType)` (x64 bytes).
+pub const OFF_RASENTRYA_dwEncryptionType : Int = 1800
+///|
+/// `offsetof(RASENTRYA, dwCustomAuthKey)` (x64 bytes).
+pub const OFF_RASENTRYA_dwCustomAuthKey : Int = 1804
+///|
+/// `offsetof(RASENTRYA, guidId)` (x64 bytes).
+pub const OFF_RASENTRYA_guidId : Int = 1808
+///|
+/// `offsetof(RASENTRYA, szCustomDialDll)` (x64 bytes).
+pub const OFF_RASENTRYA_szCustomDialDll : Int = 1824
+///|
+/// `offsetof(RASENTRYA, dwVpnStrategy)` (x64 bytes).
+pub const OFF_RASENTRYA_dwVpnStrategy : Int = 2084
+///|
+/// `offsetof(RASENTRYA, dwfOptions2)` (x64 bytes).
+pub const OFF_RASENTRYA_dwfOptions2 : Int = 2088
+///|
+/// `offsetof(RASENTRYA, dwfOptions3)` (x64 bytes).
+pub const OFF_RASENTRYA_dwfOptions3 : Int = 2092
+///|
+/// `offsetof(RASENTRYA, szDnsSuffix)` (x64 bytes).
+pub const OFF_RASENTRYA_szDnsSuffix : Int = 2096
+///|
+/// `offsetof(RASENTRYA, dwTcpWindowSize)` (x64 bytes).
+pub const OFF_RASENTRYA_dwTcpWindowSize : Int = 2352
+///|
+/// `offsetof(RASENTRYA, szPrerequisitePbk)` (x64 bytes).
+pub const OFF_RASENTRYA_szPrerequisitePbk : Int = 2356
+///|
+/// `offsetof(RASENTRYA, szPrerequisiteEntry)` (x64 bytes).
+pub const OFF_RASENTRYA_szPrerequisiteEntry : Int = 2616
+///|
+/// `offsetof(RASENTRYA, dwRedialCount)` (x64 bytes).
+pub const OFF_RASENTRYA_dwRedialCount : Int = 2876
+///|
+/// `offsetof(RASENTRYA, dwRedialPause)` (x64 bytes).
+pub const OFF_RASENTRYA_dwRedialPause : Int = 2880
+///|
+/// `offsetof(RASENTRYA, ipv6addrDns)` (x64 bytes).
+pub const OFF_RASENTRYA_ipv6addrDns : Int = 2884
+///|
+/// `offsetof(RASENTRYA, ipv6addrDnsAlt)` (x64 bytes).
+pub const OFF_RASENTRYA_ipv6addrDnsAlt : Int = 2900
+///|
+/// `offsetof(RASENTRYA, dwIPv4InterfaceMetric)` (x64 bytes).
+pub const OFF_RASENTRYA_dwIPv4InterfaceMetric : Int = 2916
+///|
+/// `offsetof(RASENTRYA, dwIPv6InterfaceMetric)` (x64 bytes).
+pub const OFF_RASENTRYA_dwIPv6InterfaceMetric : Int = 2920
+///|
+/// `offsetof(RASENTRYA, ipv6addr)` (x64 bytes).
+pub const OFF_RASENTRYA_ipv6addr : Int = 2924
+///|
+/// `offsetof(RASENTRYA, dwIPv6PrefixLength)` (x64 bytes).
+pub const OFF_RASENTRYA_dwIPv6PrefixLength : Int = 2940
+///|
+/// `offsetof(RASENTRYA, dwNetworkOutageTime)` (x64 bytes).
+pub const OFF_RASENTRYA_dwNetworkOutageTime : Int = 2944
+///|
+/// `offsetof(RASENTRYA, szIDi)` (x64 bytes).
+pub const OFF_RASENTRYA_szIDi : Int = 2948
+///|
+/// `offsetof(RASENTRYA, szIDr)` (x64 bytes).
+pub const OFF_RASENTRYA_szIDr : Int = 3205
+///|
+/// `offsetof(RASENTRYA, fIsImsConfig)` (x64 bytes).
+pub const OFF_RASENTRYA_fIsImsConfig : Int = 3464
+///|
+/// `offsetof(RASENTRYA, IdiType)` (x64 bytes).
+pub const OFF_RASENTRYA_IdiType : Int = 3468
+///|
+/// `offsetof(RASENTRYA, IdrType)` (x64 bytes).
+pub const OFF_RASENTRYA_IdrType : Int = 3472
+///|
+/// `offsetof(RASENTRYA, fDisableIKEv2Fragmentation)` (x64 bytes).
+pub const OFF_RASENTRYA_fDisableIKEv2Fragmentation : Int = 3476
+///|
+/// `offsetof(RASENTRYNAMEA, dwSize)` (x64 bytes).
 pub const OFF_RASENTRYNAMEA_dwSize : Int = 0
-/// offsetof(RASENTRYNAMEA, szEntryName)
+///|
+/// `offsetof(RASENTRYNAMEA, szEntryName)` (x64 bytes).
 pub const OFF_RASENTRYNAMEA_szEntryName : Int = 4
-/// offsetof(RASENTRYNAMEA, dwFlags)
+///|
+/// `offsetof(RASENTRYNAMEA, dwFlags)` (x64 bytes).
 pub const OFF_RASENTRYNAMEA_dwFlags : Int = 264
-/// offsetof(RASENTRYNAMEA, szPhonebookPath)
+///|
+/// `offsetof(RASENTRYNAMEA, szPhonebookPath)` (x64 bytes).
 pub const OFF_RASENTRYNAMEA_szPhonebookPath : Int = 268
-/// offsetof(RASENTRYNAMEW, dwSize)
+///|
+/// `offsetof(RASENTRYNAMEW, dwSize)` (x64 bytes).
 pub const OFF_RASENTRYNAMEW_dwSize : Int = 0
-/// offsetof(RASENTRYNAMEW, szEntryName)
+///|
+/// `offsetof(RASENTRYNAMEW, szEntryName)` (x64 bytes).
 pub const OFF_RASENTRYNAMEW_szEntryName : Int = 4
-/// offsetof(RASENTRYNAMEW, dwFlags)
+///|
+/// `offsetof(RASENTRYNAMEW, dwFlags)` (x64 bytes).
 pub const OFF_RASENTRYNAMEW_dwFlags : Int = 520
-/// offsetof(RASENTRYNAMEW, szPhonebookPath)
+///|
+/// `offsetof(RASENTRYNAMEW, szPhonebookPath)` (x64 bytes).
 pub const OFF_RASENTRYNAMEW_szPhonebookPath : Int = 524
-/// offsetof(RASSUBENTRYA, dwSize)
+///|
+/// `offsetof(RASSUBENTRYA, dwSize)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_dwSize : Int = 0
-/// offsetof(RASSUBENTRYA, dwfFlags)
+///|
+/// `offsetof(RASSUBENTRYA, dwfFlags)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_dwfFlags : Int = 4
-/// offsetof(RASSUBENTRYA, szDeviceType)
+///|
+/// `offsetof(RASSUBENTRYA, szDeviceType)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_szDeviceType : Int = 8
-/// offsetof(RASSUBENTRYA, szDeviceName)
+///|
+/// `offsetof(RASSUBENTRYA, szDeviceName)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_szDeviceName : Int = 25
-/// offsetof(RASSUBENTRYA, szLocalPhoneNumber)
+///|
+/// `offsetof(RASSUBENTRYA, szLocalPhoneNumber)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_szLocalPhoneNumber : Int = 154
-/// offsetof(RASSUBENTRYA, dwAlternateOffset)
+///|
+/// `offsetof(RASSUBENTRYA, dwAlternateOffset)` (x64 bytes).
 pub const OFF_RASSUBENTRYA_dwAlternateOffset : Int = 284
-/// offsetof(RASSUBENTRYW, dwSize)
+///|
+/// `offsetof(RASSUBENTRYW, dwSize)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_dwSize : Int = 0
-/// offsetof(RASSUBENTRYW, dwfFlags)
+///|
+/// `offsetof(RASSUBENTRYW, dwfFlags)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_dwfFlags : Int = 4
-/// offsetof(RASSUBENTRYW, szDeviceType)
+///|
+/// `offsetof(RASSUBENTRYW, szDeviceType)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_szDeviceType : Int = 8
-/// offsetof(RASSUBENTRYW, szDeviceName)
+///|
+/// `offsetof(RASSUBENTRYW, szDeviceName)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_szDeviceName : Int = 42
-/// offsetof(RASSUBENTRYW, szLocalPhoneNumber)
+///|
+/// `offsetof(RASSUBENTRYW, szLocalPhoneNumber)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_szLocalPhoneNumber : Int = 300
-/// offsetof(RASSUBENTRYW, dwAlternateOffset)
+///|
+/// `offsetof(RASSUBENTRYW, dwAlternateOffset)` (x64 bytes).
 pub const OFF_RASSUBENTRYW_dwAlternateOffset : Int = 560
-/// offsetof(RASUPDATECONN, version)
+///|
+/// `offsetof(RASUPDATECONN, version)` (x64 bytes).
 pub const OFF_RASUPDATECONN_version : Int = 0
-/// offsetof(RASUPDATECONN, dwSize)
+///|
+/// `offsetof(RASUPDATECONN, dwSize)` (x64 bytes).
 pub const OFF_RASUPDATECONN_dwSize : Int = 4
-/// offsetof(RASUPDATECONN, dwFlags)
+///|
+/// `offsetof(RASUPDATECONN, dwFlags)` (x64 bytes).
 pub const OFF_RASUPDATECONN_dwFlags : Int = 8
-/// offsetof(RASUPDATECONN, dwIfIndex)
+///|
+/// `offsetof(RASUPDATECONN, dwIfIndex)` (x64 bytes).
 pub const OFF_RASUPDATECONN_dwIfIndex : Int = 12
-/// offsetof(RASUPDATECONN, localEndPoint)
+///|
+/// `offsetof(RASUPDATECONN, localEndPoint)` (x64 bytes).
 pub const OFF_RASUPDATECONN_localEndPoint : Int = 16
-/// offsetof(RASUPDATECONN, remoteEndPoint)
+///|
+/// `offsetof(RASUPDATECONN, remoteEndPoint)` (x64 bytes).
 pub const OFF_RASUPDATECONN_remoteEndPoint : Int = 36
-/// offsetof(RAS_PROJECTION_INFO, version)
+///|
+/// `offsetof(RAS_PROJECTION_INFO, version)` (x64 bytes).
 pub const OFF_RAS_PROJECTION_INFO_version : Int = 0
-/// offsetof(RAS_PROJECTION_INFO, type)
+///|
+/// `offsetof(RAS_PROJECTION_INFO, type)` (x64 bytes).
 pub const OFF_RAS_PROJECTION_INFO_type : Int = 4
-/// offsetof(RAS_PROJECTION_INFO, Anonymous)
+///|
+/// `offsetof(RAS_PROJECTION_INFO, Anonymous)` (x64 bytes).
 pub const OFF_RAS_PROJECTION_INFO_Anonymous : Int = 8
-/// offsetof(RAS_STATS, dwSize)
+///|
+/// `offsetof(RAS_STATS, dwSize)` (x64 bytes).
 pub const OFF_RAS_STATS_dwSize : Int = 0
-/// offsetof(RAS_STATS, dwBytesXmited)
+///|
+/// `offsetof(RAS_STATS, dwBytesXmited)` (x64 bytes).
 pub const OFF_RAS_STATS_dwBytesXmited : Int = 4
-/// offsetof(RAS_STATS, dwBytesRcved)
+///|
+/// `offsetof(RAS_STATS, dwBytesRcved)` (x64 bytes).
 pub const OFF_RAS_STATS_dwBytesRcved : Int = 8
-/// offsetof(RAS_STATS, dwFramesXmited)
+///|
+/// `offsetof(RAS_STATS, dwFramesXmited)` (x64 bytes).
 pub const OFF_RAS_STATS_dwFramesXmited : Int = 12
-/// offsetof(RAS_STATS, dwFramesRcved)
+///|
+/// `offsetof(RAS_STATS, dwFramesRcved)` (x64 bytes).
 pub const OFF_RAS_STATS_dwFramesRcved : Int = 16
-/// offsetof(RAS_STATS, dwCrcErr)
+///|
+/// `offsetof(RAS_STATS, dwCrcErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwCrcErr : Int = 20
-/// offsetof(RAS_STATS, dwTimeoutErr)
+///|
+/// `offsetof(RAS_STATS, dwTimeoutErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwTimeoutErr : Int = 24
-/// offsetof(RAS_STATS, dwAlignmentErr)
+///|
+/// `offsetof(RAS_STATS, dwAlignmentErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwAlignmentErr : Int = 28
-/// offsetof(RAS_STATS, dwHardwareOverrunErr)
+///|
+/// `offsetof(RAS_STATS, dwHardwareOverrunErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwHardwareOverrunErr : Int = 32
-/// offsetof(RAS_STATS, dwFramingErr)
+///|
+/// `offsetof(RAS_STATS, dwFramingErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwFramingErr : Int = 36
-/// offsetof(RAS_STATS, dwBufferOverrunErr)
+///|
+/// `offsetof(RAS_STATS, dwBufferOverrunErr)` (x64 bytes).
 pub const OFF_RAS_STATS_dwBufferOverrunErr : Int = 40
-/// offsetof(RAS_STATS, dwCompressionRatioIn)
+///|
+/// `offsetof(RAS_STATS, dwCompressionRatioIn)` (x64 bytes).
 pub const OFF_RAS_STATS_dwCompressionRatioIn : Int = 44
-/// offsetof(RAS_STATS, dwCompressionRatioOut)
+///|
+/// `offsetof(RAS_STATS, dwCompressionRatioOut)` (x64 bytes).
 pub const OFF_RAS_STATS_dwCompressionRatioOut : Int = 48
-/// offsetof(RAS_STATS, dwBps)
+///|
+/// `offsetof(RAS_STATS, dwBps)` (x64 bytes).
 pub const OFF_RAS_STATS_dwBps : Int = 52
-/// offsetof(RAS_STATS, dwConnectDuration)
+///|
+/// `offsetof(RAS_STATS, dwConnectDuration)` (x64 bytes).
 pub const OFF_RAS_STATS_dwConnectDuration : Int = 56
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasClearConnectionStatistics` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasclearconnectionstatistics>
 #cfg(platform="windows")
 pub extern "C" fn ras_clear_connection_statistics(h_ras_conn : UInt64) -> UInt32 = "RasClearConnectionStatistics"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasClearLinkStatistics` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasclearlinkstatistics>
 #cfg(platform="windows")
 pub extern "C" fn ras_clear_link_statistics(h_ras_conn : UInt64, dw_sub_entry : UInt32) -> UInt32 = "RasClearLinkStatistics"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasConnectionNotificationA` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasconnectionnotificationa>
 #cfg(platform="windows")
 pub extern "C" fn ras_connection_notification_a(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasConnectionNotificationA"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasConnectionNotificationW` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasconnectionnotificationw>
 #cfg(platform="windows")
 pub extern "C" fn ras_connection_notification_w(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasConnectionNotificationW"
 
-// dll: RASAPI32.dll
-// param1: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasCreatePhonebookEntryA` (`RASAPI32.dll`).
+/// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rascreatephonebookentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_create_phonebook_entry_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasCreatePhonebookEntryA"
 
-// dll: RASAPI32.dll
-// param1: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasCreatePhonebookEntryW` (`RASAPI32.dll`).
+/// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rascreatephonebookentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_create_phonebook_entry_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasCreatePhonebookEntryW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasDeleteEntryA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeleteentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_entry_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasDeleteEntryA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasDeleteEntryW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeleteentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_entry_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasDeleteEntryW"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasDeleteSubEntryA` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeletesubentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_sub_entry_a(psz_phonebook : UInt64, psz_entry : UInt64, dw_subentry_id : UInt32) -> UInt32 = "RasDeleteSubEntryA"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasDeleteSubEntryW` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeletesubentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_sub_entry_w(psz_phonebook : UInt64, psz_entry : UInt64, dw_sub_entry_id : UInt32) -> UInt32 = "RasDeleteSubEntryW"
 
-// dll: RASAPI32.dll
-// param0: *RASDIALEXTENSIONS (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; optional, 0=NULL)
-// param2: *RASDIALPARAMSA (buffer)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (buffer)
+///|
+/// Win32 API `RasDialA` (`RASAPI32.dll`).
+/// - `param0`: `*RASDIALEXTENSIONS` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASDIALPARAMSA` (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdiala>
 #cfg(platform="windows")
 #borrow(param2, param5)
 pub extern "C" fn ras_dial_a(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : UInt32, param4 : UInt64, param5 : Bytes) -> UInt32 = "RasDialA"
 
-// dll: RASAPI32.dll
-// param0: *RASDIALEXTENSIONS (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param2: *RASDIALPARAMSW (buffer)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (buffer)
+///|
+/// Win32 API `RasDialW` (`RASAPI32.dll`).
+/// - `param0`: `*RASDIALEXTENSIONS` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASDIALPARAMSW` (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdialw>
 #cfg(platform="windows")
 #borrow(param2, param5)
 pub extern "C" fn ras_dial_w(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : UInt32, param4 : UInt64, param5 : Bytes) -> UInt32 = "RasDialW"
 
-// dll: RASAPI32.dll
-// param1: pointer typedef PSTR (addr; optional, 0=NULL)
-// param2: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasEditPhonebookEntryA` (`RASAPI32.dll`).
+/// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param2`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-raseditphonebookentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_edit_phonebook_entry_a(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasEditPhonebookEntryA"
 
-// dll: RASAPI32.dll
-// param1: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasEditPhonebookEntryW` (`RASAPI32.dll`).
+/// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-raseditphonebookentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_edit_phonebook_entry_w(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasEditPhonebookEntryW"
 
-// dll: RASAPI32.dll
-// lpp_ras_autodial_addresses: ptr (addr; optional, 0=NULL)
-// lpdwcb_ras_autodial_addresses: ptr (buffer)
-// lpdwc_ras_autodial_addresses: ptr (buffer)
+///|
+/// Win32 API `RasEnumAutodialAddressesA` (`RASAPI32.dll`).
+/// - `lpp_ras_autodial_addresses`: ptr (addr; optional, 0=NULL)
+/// - `lpdwcb_ras_autodial_addresses`: ptr (buffer)
+/// - `lpdwc_ras_autodial_addresses`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumautodialaddressesa>
 #cfg(platform="windows")
 #borrow(lpdwcb_ras_autodial_addresses, lpdwc_ras_autodial_addresses)
 pub extern "C" fn ras_enum_autodial_addresses_a(lpp_ras_autodial_addresses : UInt64, lpdwcb_ras_autodial_addresses : Bytes, lpdwc_ras_autodial_addresses : Bytes) -> UInt32 = "RasEnumAutodialAddressesA"
 
-// dll: RASAPI32.dll
-// lpp_ras_autodial_addresses: ptr (addr; optional, 0=NULL)
-// lpdwcb_ras_autodial_addresses: ptr (buffer)
-// lpdwc_ras_autodial_addresses: ptr (buffer)
+///|
+/// Win32 API `RasEnumAutodialAddressesW` (`RASAPI32.dll`).
+/// - `lpp_ras_autodial_addresses`: ptr (addr; optional, 0=NULL)
+/// - `lpdwcb_ras_autodial_addresses`: ptr (buffer)
+/// - `lpdwc_ras_autodial_addresses`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumautodialaddressesw>
 #cfg(platform="windows")
 #borrow(lpdwcb_ras_autodial_addresses, lpdwc_ras_autodial_addresses)
 pub extern "C" fn ras_enum_autodial_addresses_w(lpp_ras_autodial_addresses : UInt64, lpdwcb_ras_autodial_addresses : Bytes, lpdwc_ras_autodial_addresses : Bytes) -> UInt32 = "RasEnumAutodialAddressesW"
 
-// dll: RASAPI32.dll
-// param0: *RASCONNA (addr; optional, 0=NULL)
-// param1: ptr (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasEnumConnectionsA` (`RASAPI32.dll`).
+/// - `param0`: `*RASCONNA` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumconnectionsa>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_enum_connections_a(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasEnumConnectionsA"
 
-// dll: RASAPI32.dll
-// param0: *RASCONNW (addr; optional, 0=NULL)
-// param1: ptr (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasEnumConnectionsW` (`RASAPI32.dll`).
+/// - `param0`: `*RASCONNW` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumconnectionsw>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_enum_connections_w(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasEnumConnectionsW"
 
-// dll: RASAPI32.dll
-// param0: *RASDEVINFOA (addr; optional, 0=NULL)
-// param1: ptr (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasEnumDevicesA` (`RASAPI32.dll`).
+/// - `param0`: `*RASDEVINFOA` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumdevicesa>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_enum_devices_a(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasEnumDevicesA"
 
-// dll: RASAPI32.dll
-// param0: *RASDEVINFOW (addr; optional, 0=NULL)
-// param1: ptr (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasEnumDevicesW` (`RASAPI32.dll`).
+/// - `param0`: `*RASDEVINFOW` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumdevicesw>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_enum_devices_w(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasEnumDevicesW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; optional, 0=NULL)
-// param2: *RASENTRYNAMEA (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (buffer)
+///|
+/// Win32 API `RasEnumEntriesA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASENTRYNAMEA` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumentriesa>
 #cfg(platform="windows")
 #borrow(param3, param4)
 pub extern "C" fn ras_enum_entries_a(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : Bytes) -> UInt32 = "RasEnumEntriesA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param2: *RASENTRYNAMEW (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (buffer)
+///|
+/// Win32 API `RasEnumEntriesW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASENTRYNAMEW` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumentriesw>
 #cfg(platform="windows")
 #borrow(param3, param4)
 pub extern "C" fn ras_enum_entries_w(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : Bytes) -> UInt32 = "RasEnumEntriesW"
 
-// dll: RASAPI32.dll
-// p_ras_eap_user_identity: *RASEAPUSERIDENTITYA (buffer)
+///|
+/// Win32 API `RasFreeEapUserIdentityA` (`RASAPI32.dll`).
+/// - `p_ras_eap_user_identity`: `*RASEAPUSERIDENTITYA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasfreeeapuseridentitya>
 #cfg(platform="windows")
 #borrow(p_ras_eap_user_identity)
 pub extern "C" fn ras_free_eap_user_identity_a(p_ras_eap_user_identity : Bytes) -> Unit = "RasFreeEapUserIdentityA"
 
-// dll: RASAPI32.dll
-// p_ras_eap_user_identity: *RASEAPUSERIDENTITYW (buffer)
+///|
+/// Win32 API `RasFreeEapUserIdentityW` (`RASAPI32.dll`).
+/// - `p_ras_eap_user_identity`: `*RASEAPUSERIDENTITYW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasfreeeapuseridentityw>
 #cfg(platform="windows")
 #borrow(p_ras_eap_user_identity)
 pub extern "C" fn ras_free_eap_user_identity_w(p_ras_eap_user_identity : Bytes) -> Unit = "RasFreeEapUserIdentityW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: ptr (addr; optional, 0=NULL)
-// param2: *RASAUTODIALENTRYA (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialAddressA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: ptr (addr; optional, 0=NULL)
+/// - `param2`: `*RASAUTODIALENTRYA` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialaddressa>
 #cfg(platform="windows")
 #borrow(param3, param4)
 pub extern "C" fn ras_get_autodial_address_a(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : Bytes) -> UInt32 = "RasGetAutodialAddressA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: ptr (addr; optional, 0=NULL)
-// param2: *RASAUTODIALENTRYW (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialAddressW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: ptr (addr; optional, 0=NULL)
+/// - `param2`: `*RASAUTODIALENTRYW` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialaddressw>
 #cfg(platform="windows")
 #borrow(param3, param4)
 pub extern "C" fn ras_get_autodial_address_w(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : Bytes) -> UInt32 = "RasGetAutodialAddressW"
 
-// dll: RASAPI32.dll
-// param1: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialEnableA` (`RASAPI32.dll`).
+/// - `param1`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialenablea>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_autodial_enable_a(param0 : UInt32, param1 : Bytes) -> UInt32 = "RasGetAutodialEnableA"
 
-// dll: RASAPI32.dll
-// param1: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialEnableW` (`RASAPI32.dll`).
+/// - `param1`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialenablew>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_autodial_enable_w(param0 : UInt32, param1 : Bytes) -> UInt32 = "RasGetAutodialEnableW"
 
-// dll: RASAPI32.dll
-// param1: ptr (addr; 0=NULL)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialParamA` (`RASAPI32.dll`).
+/// - `param1`: ptr (addr; 0=NULL)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialparama>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_autodial_param_a(param0 : UInt32, param1 : UInt64, param2 : Bytes) -> UInt32 = "RasGetAutodialParamA"
 
-// dll: RASAPI32.dll
-// param1: ptr (addr; 0=NULL)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetAutodialParamW` (`RASAPI32.dll`).
+/// - `param1`: ptr (addr; 0=NULL)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialparamw>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_autodial_param_w(param0 : UInt32, param1 : UInt64, param2 : Bytes) -> UInt32 = "RasGetAutodialParamW"
 
-// dll: RASAPI32.dll
-// param1: *RASCONNSTATUSA (buffer)
+///|
+/// Win32 API `RasGetConnectStatusA` (`RASAPI32.dll`).
+/// - `param1`: `*RASCONNSTATUSA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectstatusa>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_connect_status_a(param0 : UInt64, param1 : Bytes) -> UInt32 = "RasGetConnectStatusA"
 
-// dll: RASAPI32.dll
-// param1: *RASCONNSTATUSW (buffer)
+///|
+/// Win32 API `RasGetConnectStatusW` (`RASAPI32.dll`).
+/// - `param1`: `*RASCONNSTATUSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectstatusw>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_connect_status_w(param0 : UInt64, param1 : Bytes) -> UInt32 = "RasGetConnectStatusW"
 
-// dll: RASAPI32.dll
-// lp_statistics: *RAS_STATS (buffer)
+///|
+/// Win32 API `RasGetConnectionStatistics` (`RASAPI32.dll`).
+/// - `lp_statistics`: `*RAS_STATS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectionstatistics>
 #cfg(platform="windows")
 #borrow(lp_statistics)
 pub extern "C" fn ras_get_connection_statistics(h_ras_conn : UInt64, lp_statistics : Bytes) -> UInt32 = "RasGetConnectionStatistics"
 
-// dll: RASAPI32.dll
-// param0: *RASCTRYINFO (addr; optional, 0=NULL)
-// param1: ptr (buffer)
+///|
+/// Win32 API `RasGetCountryInfoA` (`RASAPI32.dll`).
+/// - `param0`: `*RASCTRYINFO` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcountryinfoa>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_country_info_a(param0 : UInt64, param1 : Bytes) -> UInt32 = "RasGetCountryInfoA"
 
-// dll: RASAPI32.dll
-// param0: *RASCTRYINFO (addr; optional, 0=NULL)
-// param1: ptr (buffer)
+///|
+/// Win32 API `RasGetCountryInfoW` (`RASAPI32.dll`).
+/// - `param0`: `*RASCTRYINFO` (addr; optional, 0=NULL)
+/// - `param1`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcountryinfow>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_get_country_info_w(param0 : UInt64, param1 : Bytes) -> UInt32 = "RasGetCountryInfoW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: *RASCREDENTIALSA (buffer)
+///|
+/// Win32 API `RasGetCredentialsA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: `*RASCREDENTIALSA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcredentialsa>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_credentials_a(param0 : UInt64, param1 : UInt64, param2 : Bytes) -> UInt32 = "RasGetCredentialsA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: *RASCREDENTIALSW (buffer)
+///|
+/// Win32 API `RasGetCredentialsW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: `*RASCREDENTIALSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcredentialsw>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_credentials_w(param0 : UInt64, param1 : UInt64, param2 : Bytes) -> UInt32 = "RasGetCredentialsW"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
-// pb_custom_auth_data: ptr (addr; optional, 0=NULL)
-// pdw_sizeof_custom_auth_data: ptr (buffer)
+///|
+/// Win32 API `RasGetCustomAuthDataA` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pb_custom_auth_data`: ptr (addr; optional, 0=NULL)
+/// - `pdw_sizeof_custom_auth_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcustomauthdataa>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_custom_auth_data)
 pub extern "C" fn ras_get_custom_auth_data_a(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, pdw_sizeof_custom_auth_data : Bytes) -> UInt32 = "RasGetCustomAuthDataA"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
-// pb_custom_auth_data: ptr (addr; optional, 0=NULL)
-// pdw_sizeof_custom_auth_data: ptr (buffer)
+///|
+/// Win32 API `RasGetCustomAuthDataW` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_custom_auth_data`: ptr (addr; optional, 0=NULL)
+/// - `pdw_sizeof_custom_auth_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcustomauthdataw>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_custom_auth_data)
 pub extern "C" fn ras_get_custom_auth_data_w(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, pdw_sizeof_custom_auth_data : Bytes) -> UInt32 = "RasGetCustomAuthDataW"
 
-// dll: RASAPI32.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
-// pb_eap_data: ptr (addr; optional, 0=NULL)
-// pdw_sizeof_eap_data: ptr (buffer)
+///|
+/// Win32 API `RasGetEapUserDataA` (`RASAPI32.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pb_eap_data`: ptr (addr; optional, 0=NULL)
+/// - `pdw_sizeof_eap_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuserdataa>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_eap_data)
 pub extern "C" fn ras_get_eap_user_data_a(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, pdw_sizeof_eap_data : Bytes) -> UInt32 = "RasGetEapUserDataA"
 
-// dll: RASAPI32.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
-// pb_eap_data: ptr (addr; optional, 0=NULL)
-// pdw_sizeof_eap_data: ptr (buffer)
+///|
+/// Win32 API `RasGetEapUserDataW` (`RASAPI32.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_eap_data`: ptr (addr; optional, 0=NULL)
+/// - `pdw_sizeof_eap_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuserdataw>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_eap_data)
 pub extern "C" fn ras_get_eap_user_data_w(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, pdw_sizeof_eap_data : Bytes) -> UInt32 = "RasGetEapUserDataW"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
-// pp_ras_eap_user_identity: ptr (buffer)
+///|
+/// Win32 API `RasGetEapUserIdentityA` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pp_ras_eap_user_identity`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuseridentitya>
 #cfg(platform="windows")
 #borrow(pp_ras_eap_user_identity)
 pub extern "C" fn ras_get_eap_user_identity_a(psz_phonebook : UInt64, psz_entry : UInt64, dw_flags : UInt32, hwnd : UInt64, pp_ras_eap_user_identity : Bytes) -> UInt32 = "RasGetEapUserIdentityA"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
-// pp_ras_eap_user_identity: ptr (buffer)
+///|
+/// Win32 API `RasGetEapUserIdentityW` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_ras_eap_user_identity`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuseridentityw>
 #cfg(platform="windows")
 #borrow(pp_ras_eap_user_identity)
 pub extern "C" fn ras_get_eap_user_identity_w(psz_phonebook : UInt64, psz_entry : UInt64, dw_flags : UInt32, hwnd : UInt64, pp_ras_eap_user_identity : Bytes) -> UInt32 = "RasGetEapUserIdentityW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: *RASDIALPARAMSA (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetEntryDialParamsA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: `*RASDIALPARAMSA` (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrydialparamsa>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_get_entry_dial_params_a(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasGetEntryDialParamsA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: *RASDIALPARAMSW (buffer)
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetEntryDialParamsW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: `*RASDIALPARAMSW` (buffer)
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrydialparamsw>
 #cfg(platform="windows")
 #borrow(param1, param2)
 pub extern "C" fn ras_get_entry_dial_params_w(param0 : UInt64, param1 : Bytes, param2 : Bytes) -> UInt32 = "RasGetEntryDialParamsW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: *RASENTRYA (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasGetEntryPropertiesA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: `*RASENTRYA` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_get_entry_properties_a(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : UInt64, param5 : UInt64) -> UInt32 = "RasGetEntryPropertiesA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: *RASENTRYW (addr; optional, 0=NULL)
-// param3: ptr (buffer)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasGetEntryPropertiesW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: `*RASENTRYW` (addr; optional, 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_get_entry_properties_w(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : Bytes, param4 : UInt64, param5 : UInt64) -> UInt32 = "RasGetEntryPropertiesW"
 
-// dll: RASAPI32.dll
-// lpsz_string: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasGetErrorStringA` (`RASAPI32.dll`).
+/// - `lpsz_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeterrorstringa>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_error_string_a(resource_id : UInt32, lpsz_string : UInt64, in_buf_size : UInt32) -> UInt32 = "RasGetErrorStringA"
 
-// dll: RASAPI32.dll
-// lpsz_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasGetErrorStringW` (`RASAPI32.dll`).
+/// - `lpsz_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeterrorstringw>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_error_string_w(resource_id : UInt32, lpsz_string : UInt64, in_buf_size : UInt32) -> UInt32 = "RasGetErrorStringW"
 
-// dll: RASAPI32.dll
-// lp_statistics: *RAS_STATS (buffer)
+///|
+/// Win32 API `RasGetLinkStatistics` (`RASAPI32.dll`).
+/// - `lp_statistics`: `*RAS_STATS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetlinkstatistics>
 #cfg(platform="windows")
 #borrow(lp_statistics)
 pub extern "C" fn ras_get_link_statistics(h_ras_conn : UInt64, dw_sub_entry : UInt32, lp_statistics : Bytes) -> UInt32 = "RasGetLinkStatistics"
 
-// dll: RASAPI32.dll
-// lpsz_p_cscf: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasGetPCscf` (`RASAPI32.dll`).
+/// - `lpsz_p_cscf`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn ras_get_p_cscf(lpsz_p_cscf : UInt64) -> UInt32 = "RasGetPCscf"
 
-// dll: RASAPI32.dll
-// param2: ptr (addr; 0=NULL)
-// param3: ptr (buffer)
+///|
+/// Win32 API `RasGetProjectionInfoA` (`RASAPI32.dll`).
+/// - `param2`: ptr (addr; 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfoa>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_get_projection_info_a(param0 : UInt64, param1 : Int32, param2 : UInt64, param3 : Bytes) -> UInt32 = "RasGetProjectionInfoA"
 
-// dll: RASAPI32.dll
-// p_ras_projection: *RAS_PROJECTION_INFO (addr; optional, 0=NULL)
-// lpdw_size: ptr (buffer)
+///|
+/// Win32 API `RasGetProjectionInfoEx` (`RASAPI32.dll`).
+/// - `p_ras_projection`: `*RAS_PROJECTION_INFO` (addr; optional, 0=NULL)
+/// - `lpdw_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfoex>
 #cfg(platform="windows")
 #borrow(lpdw_size)
 pub extern "C" fn ras_get_projection_info_ex(hrasconn : UInt64, p_ras_projection : UInt64, lpdw_size : Bytes) -> UInt32 = "RasGetProjectionInfoEx"
 
-// dll: RASAPI32.dll
-// param2: ptr (addr; 0=NULL)
-// param3: ptr (buffer)
+///|
+/// Win32 API `RasGetProjectionInfoW` (`RASAPI32.dll`).
+/// - `param2`: ptr (addr; 0=NULL)
+/// - `param3`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfow>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_get_projection_info_w(param0 : UInt64, param1 : Int32, param2 : UInt64, param3 : Bytes) -> UInt32 = "RasGetProjectionInfoW"
 
-// dll: RASAPI32.dll
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetSubEntryHandleA` (`RASAPI32.dll`).
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentryhandlea>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_sub_entry_handle_a(param0 : UInt64, param1 : UInt32, param2 : Bytes) -> UInt32 = "RasGetSubEntryHandleA"
 
-// dll: RASAPI32.dll
-// param2: ptr (buffer)
+///|
+/// Win32 API `RasGetSubEntryHandleW` (`RASAPI32.dll`).
+/// - `param2`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentryhandlew>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_get_sub_entry_handle_w(param0 : UInt64, param1 : UInt32, param2 : Bytes) -> UInt32 = "RasGetSubEntryHandleW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param3: *RASSUBENTRYA (addr; optional, 0=NULL)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (addr; optional, 0=NULL)
-// param6: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasGetSubEntryPropertiesA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param3`: `*RASSUBENTRYA` (addr; optional, 0=NULL)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - `param6`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentrypropertiesa>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_sub_entry_properties_a(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : UInt64, param4 : UInt64, param5 : UInt64, param6 : UInt64) -> UInt32 = "RasGetSubEntryPropertiesA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param3: *RASSUBENTRYW (addr; optional, 0=NULL)
-// param4: ptr (addr; optional, 0=NULL)
-// param5: ptr (addr; optional, 0=NULL)
-// param6: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasGetSubEntryPropertiesW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param3`: `*RASSUBENTRYW` (addr; optional, 0=NULL)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - `param6`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentrypropertiesw>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_sub_entry_properties_w(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : UInt64, param4 : UInt64, param5 : UInt64, param6 : UInt64) -> UInt32 = "RasGetSubEntryPropertiesW"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasHangUpA` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rashangupa>
 #cfg(platform="windows")
 pub extern "C" fn ras_hang_up_a(param0 : UInt64) -> UInt32 = "RasHangUpA"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasHangUpW` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rashangupw>
 #cfg(platform="windows")
 pub extern "C" fn ras_hang_up_w(param0 : UInt64) -> UInt32 = "RasHangUpW"
 
-// dll: RASAPI32.dll
-// param2: *RASDIALEXTENSIONS (buffer)
+///|
+/// Win32 API `RasInvokeEapUI` (`RASAPI32.dll`).
+/// - `param2`: `*RASDIALEXTENSIONS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasinvokeeapui>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_invoke_eap_ui(param0 : UInt64, param1 : UInt32, param2 : Bytes, param3 : UInt64) -> UInt32 = "RasInvokeEapUI"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasRenameEntryA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasrenameentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_rename_entry_a(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasRenameEntryA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasRenameEntryW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasrenameentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_rename_entry_w(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasRenameEntryW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param2: *RASAUTODIALENTRYA (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetAutodialAddressA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASAUTODIALENTRYA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialaddressa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_address_a(param0 : UInt64, param1 : UInt32, param2 : UInt64, param3 : UInt32, param4 : UInt32) -> UInt32 = "RasSetAutodialAddressA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param2: *RASAUTODIALENTRYW (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetAutodialAddressW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param2`: `*RASAUTODIALENTRYW` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialaddressw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_address_w(param0 : UInt64, param1 : UInt32, param2 : UInt64, param3 : UInt32, param4 : UInt32) -> UInt32 = "RasSetAutodialAddressW"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasSetAutodialEnableA` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialenablea>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_enable_a(param0 : UInt32, param1 : Int32) -> UInt32 = "RasSetAutodialEnableA"
 
-// dll: RASAPI32.dll
+///|
+/// Win32 API `RasSetAutodialEnableW` (`RASAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialenablew>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_enable_w(param0 : UInt32, param1 : Int32) -> UInt32 = "RasSetAutodialEnableW"
 
-// dll: RASAPI32.dll
-// param1: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetAutodialParamA` (`RASAPI32.dll`).
+/// - `param1`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialparama>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_param_a(param0 : UInt32, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasSetAutodialParamA"
 
-// dll: RASAPI32.dll
-// param1: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetAutodialParamW` (`RASAPI32.dll`).
+/// - `param1`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialparamw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_param_w(param0 : UInt32, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasSetAutodialParamW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: *RASCREDENTIALSA (buffer)
+///|
+/// Win32 API `RasSetCredentialsA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: `*RASCREDENTIALSA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcredentialsa>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_set_credentials_a(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : Int32) -> UInt32 = "RasSetCredentialsA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: *RASCREDENTIALSW (buffer)
+///|
+/// Win32 API `RasSetCredentialsW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: `*RASCREDENTIALSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcredentialsw>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_set_credentials_w(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : Int32) -> UInt32 = "RasSetCredentialsW"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
-// pb_custom_auth_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetCustomAuthDataA` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pb_custom_auth_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcustomauthdataa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_custom_auth_data_a(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, dw_sizeof_custom_auth_data : UInt32) -> UInt32 = "RasSetCustomAuthDataA"
 
-// dll: RASAPI32.dll
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
-// pb_custom_auth_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetCustomAuthDataW` (`RASAPI32.dll`).
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_custom_auth_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcustomauthdataw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_custom_auth_data_w(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, dw_sizeof_custom_auth_data : UInt32) -> UInt32 = "RasSetCustomAuthDataW"
 
-// dll: RASAPI32.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// psz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PSTR (addr; 0=NULL)
-// pb_eap_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetEapUserDataA` (`RASAPI32.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pb_eap_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasseteapuserdataa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_eap_user_data_a(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, dw_sizeof_eap_data : UInt32) -> UInt32 = "RasSetEapUserDataA"
 
-// dll: RASAPI32.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// psz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_entry: pointer typedef PWSTR (addr; 0=NULL)
-// pb_eap_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RasSetEapUserDataW` (`RASAPI32.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_eap_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasseteapuserdataw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_eap_user_data_w(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, dw_sizeof_eap_data : UInt32) -> UInt32 = "RasSetEapUserDataW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: *RASDIALPARAMSA (buffer)
+///|
+/// Win32 API `RasSetEntryDialParamsA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: `*RASDIALPARAMSA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrydialparamsa>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_set_entry_dial_params_a(param0 : UInt64, param1 : Bytes, param2 : Int32) -> UInt32 = "RasSetEntryDialParamsA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: *RASDIALPARAMSW (buffer)
+///|
+/// Win32 API `RasSetEntryDialParamsW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: `*RASDIALPARAMSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrydialparamsw>
 #cfg(platform="windows")
 #borrow(param1)
 pub extern "C" fn ras_set_entry_dial_params_w(param0 : UInt64, param1 : Bytes, param2 : Int32) -> UInt32 = "RasSetEntryDialParamsW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: *RASENTRYA (buffer)
-// param4: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetEntryPropertiesA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: `*RASENTRYA` (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_set_entry_properties_a(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : UInt32, param4 : UInt64, param5 : UInt32) -> UInt32 = "RasSetEntryPropertiesA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: *RASENTRYW (buffer)
-// param4: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetEntryPropertiesW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: `*RASENTRYW` (buffer)
+/// - `param4`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param2)
 pub extern "C" fn ras_set_entry_properties_w(param0 : UInt64, param1 : UInt64, param2 : Bytes, param3 : UInt32, param4 : UInt64, param5 : UInt32) -> UInt32 = "RasSetEntryPropertiesW"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param3: *RASSUBENTRYA (buffer)
-// param5: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetSubEntryPropertiesA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param3`: `*RASSUBENTRYA` (buffer)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetsubentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_set_sub_entry_properties_a(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : Bytes, param4 : UInt32, param5 : UInt64, param6 : UInt32) -> UInt32 = "RasSetSubEntryPropertiesA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param3: *RASSUBENTRYW (buffer)
-// param5: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RasSetSubEntryPropertiesW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param3`: `*RASSUBENTRYW` (buffer)
+/// - `param5`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetsubentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param3)
 pub extern "C" fn ras_set_sub_entry_properties_w(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : Bytes, param4 : UInt32, param5 : UInt64, param6 : UInt32) -> UInt32 = "RasSetSubEntryPropertiesW"
 
-// dll: RASAPI32.dll
-// lprasupdateconn: *RASUPDATECONN (buffer)
+///|
+/// Win32 API `RasUpdateConnection` (`RASAPI32.dll`).
+/// - `lprasupdateconn`: `*RASUPDATECONN` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasupdateconnection>
 #cfg(platform="windows")
 #borrow(lprasupdateconn)
 pub extern "C" fn ras_update_connection(hrasconn : UInt64, lprasupdateconn : Bytes) -> UInt32 = "RasUpdateConnection"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasValidateEntryNameA` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasvalidateentrynamea>
 #cfg(platform="windows")
 pub extern "C" fn ras_validate_entry_name_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasValidateEntryNameA"
 
-// dll: RASAPI32.dll
-// param0: pointer typedef PWSTR (addr; optional, 0=NULL)
-// param1: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RasValidateEntryNameW` (`RASAPI32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasvalidateentrynamew>
 #cfg(platform="windows")
 pub extern "C" fn ras_validate_entry_name_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasValidateEntryNameW"
 

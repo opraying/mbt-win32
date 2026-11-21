@@ -5,83 +5,105 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmserver"
 
-// dll: NETAPI32.dll
-// server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// emulated_domain_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// emulated_server_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetServerComputerNameAdd` (`NETAPI32.dll`).
+/// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `emulated_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `emulated_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservercomputernameadd>
 #cfg(platform="windows")
 pub extern "C" fn net_server_computer_name_add(server_name : UInt64, emulated_domain_name : UInt64, emulated_server_name : UInt64) -> UInt32 = "NetServerComputerNameAdd"
 
-// dll: NETAPI32.dll
-// server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// emulated_server_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetServerComputerNameDel` (`NETAPI32.dll`).
+/// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `emulated_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservercomputernamedel>
 #cfg(platform="windows")
 pub extern "C" fn net_server_computer_name_del(server_name : UInt64, emulated_server_name : UInt64) -> UInt32 = "NetServerComputerNameDel"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// resume_handle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetServerDiskEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserverdiskenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
 pub extern "C" fn net_server_disk_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetServerDiskEnum"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// domain: pointer typedef PWSTR (addr; optional, 0=NULL)
-// resume_handle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetServerEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `domain`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserverenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
 pub extern "C" fn net_server_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, servertype : UInt32, domain : UInt64, resume_handle : UInt64) -> UInt32 = "NetServerEnum"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
+///|
+/// Win32 API `NetServerGetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
 pub extern "C" fn net_server_get_info(servername : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetServerGetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetServerSetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netserversetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_server_set_info(servername : UInt64, level : UInt32, buf : UInt64, parm_error : UInt64) -> UInt32 = "NetServerSetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NetServerTransportAdd` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportadd>
 #cfg(platform="windows")
 pub extern "C" fn net_server_transport_add(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportAdd"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NetServerTransportAddEx` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportaddex>
 #cfg(platform="windows")
 pub extern "C" fn net_server_transport_add_ex(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportAddEx"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (addr; 0=NULL)
+///|
+/// Win32 API `NetServerTransportDel` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportdel>
 #cfg(platform="windows")
 pub extern "C" fn net_server_transport_del(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetServerTransportDel"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// resume_handle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetServerTransportEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-netservertransportenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
 pub extern "C" fn net_server_transport_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetServerTransportEnum"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `SetServiceBits` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmserver/nf-lmserver-setservicebits>
 #cfg(platform="windows")
 pub extern "C" fn set_service_bits(h_service_status : UInt64, dw_service_bits : UInt32, b_set_bits_on : Int32, b_update_immediately : Int32) -> Int32 = "SetServiceBits"
 

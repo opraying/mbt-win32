@@ -5,216 +5,305 @@
 ///|
 pub const WIN32_PACKAGE : String = "Cryptxml"
 
-/// sizeof(CRYPT_XML_ALGORITHM)
+///|
+/// `sizeof(CRYPT_XML_ALGORITHM)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_algorithm>
 pub const SIZEOF_CRYPT_XML_ALGORITHM : Int = 32
-/// sizeof(CRYPT_XML_BLOB)
+///|
+/// `sizeof(CRYPT_XML_BLOB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_blob>
 pub const SIZEOF_CRYPT_XML_BLOB : Int = 16
-/// sizeof(CRYPT_XML_DATA_PROVIDER)
+///|
+/// `sizeof(CRYPT_XML_DATA_PROVIDER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_data_provider>
 pub const SIZEOF_CRYPT_XML_DATA_PROVIDER : Int = 32
-/// sizeof(CRYPT_XML_DOC_CTXT)
+///|
+/// `sizeof(CRYPT_XML_DOC_CTXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_doc_ctxt>
 pub const SIZEOF_CRYPT_XML_DOC_CTXT : Int = 40
-/// sizeof(CRYPT_XML_KEY_VALUE)
+///|
+/// `sizeof(CRYPT_XML_KEY_VALUE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_key_value>
 pub const SIZEOF_CRYPT_XML_KEY_VALUE : Int = 120
-/// sizeof(CRYPT_XML_OBJECT)
+///|
+/// `sizeof(CRYPT_XML_OBJECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_object>
 pub const SIZEOF_CRYPT_XML_OBJECT : Int = 72
-/// sizeof(CRYPT_XML_PROPERTY)
+///|
+/// `sizeof(CRYPT_XML_PROPERTY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_property>
 pub const SIZEOF_CRYPT_XML_PROPERTY : Int = 24
-/// sizeof(CRYPT_XML_SIGNATURE)
+///|
+/// `sizeof(CRYPT_XML_SIGNATURE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_signature>
 pub const SIZEOF_CRYPT_XML_SIGNATURE : Int = 176
-/// sizeof(CRYPT_XML_STATUS)
+///|
+/// `sizeof(CRYPT_XML_STATUS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_status>
 pub const SIZEOF_CRYPT_XML_STATUS : Int = 12
-/// sizeof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG)
+///|
+/// `sizeof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_transform_chain_config>
 pub const SIZEOF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG : Int = 16
 
-/// offsetof(CRYPT_XML_ALGORITHM, cbSize)
+///|
+/// `offsetof(CRYPT_XML_ALGORITHM, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_ALGORITHM_cbSize : Int = 0
-/// offsetof(CRYPT_XML_ALGORITHM, wszAlgorithm)
+///|
+/// `offsetof(CRYPT_XML_ALGORITHM, wszAlgorithm)` (x64 bytes).
 pub const OFF_CRYPT_XML_ALGORITHM_wszAlgorithm : Int = 8
-/// offsetof(CRYPT_XML_ALGORITHM, Encoded)
+///|
+/// `offsetof(CRYPT_XML_ALGORITHM, Encoded)` (x64 bytes).
 pub const OFF_CRYPT_XML_ALGORITHM_Encoded : Int = 16
-/// offsetof(CRYPT_XML_BLOB, dwCharset)
+///|
+/// `offsetof(CRYPT_XML_BLOB, dwCharset)` (x64 bytes).
 pub const OFF_CRYPT_XML_BLOB_dwCharset : Int = 0
-/// offsetof(CRYPT_XML_BLOB, cbData)
+///|
+/// `offsetof(CRYPT_XML_BLOB, cbData)` (x64 bytes).
 pub const OFF_CRYPT_XML_BLOB_cbData : Int = 4
-/// offsetof(CRYPT_XML_BLOB, pbData)
+///|
+/// `offsetof(CRYPT_XML_BLOB, pbData)` (x64 bytes).
 pub const OFF_CRYPT_XML_BLOB_pbData : Int = 8
-/// offsetof(CRYPT_XML_DATA_PROVIDER, pvCallbackState)
+///|
+/// `offsetof(CRYPT_XML_DATA_PROVIDER, pvCallbackState)` (x64 bytes).
 pub const OFF_CRYPT_XML_DATA_PROVIDER_pvCallbackState : Int = 0
-/// offsetof(CRYPT_XML_DATA_PROVIDER, cbBufferSize)
+///|
+/// `offsetof(CRYPT_XML_DATA_PROVIDER, cbBufferSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_DATA_PROVIDER_cbBufferSize : Int = 8
-/// offsetof(CRYPT_XML_DATA_PROVIDER, pfnRead)
+///|
+/// `offsetof(CRYPT_XML_DATA_PROVIDER, pfnRead)` (x64 bytes).
 pub const OFF_CRYPT_XML_DATA_PROVIDER_pfnRead : Int = 16
-/// offsetof(CRYPT_XML_DATA_PROVIDER, pfnClose)
+///|
+/// `offsetof(CRYPT_XML_DATA_PROVIDER, pfnClose)` (x64 bytes).
 pub const OFF_CRYPT_XML_DATA_PROVIDER_pfnClose : Int = 24
-/// offsetof(CRYPT_XML_DOC_CTXT, cbSize)
+///|
+/// `offsetof(CRYPT_XML_DOC_CTXT, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_DOC_CTXT_cbSize : Int = 0
-/// offsetof(CRYPT_XML_DOC_CTXT, hDocCtxt)
+///|
+/// `offsetof(CRYPT_XML_DOC_CTXT, hDocCtxt)` (x64 bytes).
 pub const OFF_CRYPT_XML_DOC_CTXT_hDocCtxt : Int = 8
-/// offsetof(CRYPT_XML_DOC_CTXT, pTransformsConfig)
+///|
+/// `offsetof(CRYPT_XML_DOC_CTXT, pTransformsConfig)` (x64 bytes).
 pub const OFF_CRYPT_XML_DOC_CTXT_pTransformsConfig : Int = 16
-/// offsetof(CRYPT_XML_DOC_CTXT, cSignature)
+///|
+/// `offsetof(CRYPT_XML_DOC_CTXT, cSignature)` (x64 bytes).
 pub const OFF_CRYPT_XML_DOC_CTXT_cSignature : Int = 24
-/// offsetof(CRYPT_XML_DOC_CTXT, rgpSignature)
+///|
+/// `offsetof(CRYPT_XML_DOC_CTXT, rgpSignature)` (x64 bytes).
 pub const OFF_CRYPT_XML_DOC_CTXT_rgpSignature : Int = 32
-/// offsetof(CRYPT_XML_KEY_VALUE, dwType)
+///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, dwType)` (x64 bytes).
 pub const OFF_CRYPT_XML_KEY_VALUE_dwType : Int = 0
-/// offsetof(CRYPT_XML_KEY_VALUE, Anonymous)
+///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, Anonymous)` (x64 bytes).
 pub const OFF_CRYPT_XML_KEY_VALUE_Anonymous : Int = 8
-/// offsetof(CRYPT_XML_OBJECT, cbSize)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_cbSize : Int = 0
-/// offsetof(CRYPT_XML_OBJECT, hObject)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, hObject)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_hObject : Int = 8
-/// offsetof(CRYPT_XML_OBJECT, wszId)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, wszId)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_wszId : Int = 16
-/// offsetof(CRYPT_XML_OBJECT, wszMimeType)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, wszMimeType)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_wszMimeType : Int = 24
-/// offsetof(CRYPT_XML_OBJECT, wszEncoding)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, wszEncoding)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_wszEncoding : Int = 32
-/// offsetof(CRYPT_XML_OBJECT, Manifest)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, Manifest)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_Manifest : Int = 40
-/// offsetof(CRYPT_XML_OBJECT, Encoded)
+///|
+/// `offsetof(CRYPT_XML_OBJECT, Encoded)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_Encoded : Int = 56
-/// offsetof(CRYPT_XML_PROPERTY, dwPropId)
+///|
+/// `offsetof(CRYPT_XML_PROPERTY, dwPropId)` (x64 bytes).
 pub const OFF_CRYPT_XML_PROPERTY_dwPropId : Int = 0
-/// offsetof(CRYPT_XML_PROPERTY, pvValue)
+///|
+/// `offsetof(CRYPT_XML_PROPERTY, pvValue)` (x64 bytes).
 pub const OFF_CRYPT_XML_PROPERTY_pvValue : Int = 8
-/// offsetof(CRYPT_XML_PROPERTY, cbValue)
+///|
+/// `offsetof(CRYPT_XML_PROPERTY, cbValue)` (x64 bytes).
 pub const OFF_CRYPT_XML_PROPERTY_cbValue : Int = 16
-/// offsetof(CRYPT_XML_SIGNATURE, cbSize)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_cbSize : Int = 0
-/// offsetof(CRYPT_XML_SIGNATURE, hSignature)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, hSignature)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_hSignature : Int = 8
-/// offsetof(CRYPT_XML_SIGNATURE, wszId)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, wszId)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_wszId : Int = 16
-/// offsetof(CRYPT_XML_SIGNATURE, SignedInfo)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, SignedInfo)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_SignedInfo : Int = 24
-/// offsetof(CRYPT_XML_SIGNATURE, SignatureValue)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, SignatureValue)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_SignatureValue : Int = 136
-/// offsetof(CRYPT_XML_SIGNATURE, pKeyInfo)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, pKeyInfo)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_pKeyInfo : Int = 152
-/// offsetof(CRYPT_XML_SIGNATURE, cObject)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, cObject)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_cObject : Int = 160
-/// offsetof(CRYPT_XML_SIGNATURE, rgpObject)
+///|
+/// `offsetof(CRYPT_XML_SIGNATURE, rgpObject)` (x64 bytes).
 pub const OFF_CRYPT_XML_SIGNATURE_rgpObject : Int = 168
-/// offsetof(CRYPT_XML_STATUS, cbSize)
+///|
+/// `offsetof(CRYPT_XML_STATUS, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_STATUS_cbSize : Int = 0
-/// offsetof(CRYPT_XML_STATUS, dwErrorStatus)
+///|
+/// `offsetof(CRYPT_XML_STATUS, dwErrorStatus)` (x64 bytes).
 pub const OFF_CRYPT_XML_STATUS_dwErrorStatus : Int = 4
-/// offsetof(CRYPT_XML_STATUS, dwInfoStatus)
+///|
+/// `offsetof(CRYPT_XML_STATUS, dwInfoStatus)` (x64 bytes).
 pub const OFF_CRYPT_XML_STATUS_dwInfoStatus : Int = 8
-/// offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, cbSize)
+///|
+/// `offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_cbSize : Int = 0
-/// offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, cTransformInfo)
+///|
+/// `offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, cTransformInfo)` (x64 bytes).
 pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_cTransformInfo : Int = 4
-/// offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, rgpTransformInfo)
+///|
+/// `offsetof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG, rgpTransformInfo)` (x64 bytes).
 pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_rgpTransformInfo : Int = 8
 
-// dll: CRYPTXML.dll
-// h_signature_or_object: ptr (addr; 0=NULL)
-// rg_property: *CRYPT_XML_PROPERTY (addr; optional, 0=NULL)
-// p_encoded: *CRYPT_XML_BLOB (buffer)
-// pp_object: ptr (buffer)
+///|
+/// Win32 API `CryptXmlAddObject` (`CRYPTXML.dll`).
+/// - `h_signature_or_object`: ptr (addr; 0=NULL)
+/// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
+/// - `p_encoded`: `*CRYPT_XML_BLOB` (buffer)
+/// - `pp_object`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmladdobject>
 #cfg(platform="windows")
 #borrow(p_encoded, pp_object)
 pub extern "C" fn crypt_xml_add_object(h_signature_or_object : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, pp_object : Bytes) -> Int32 = "CryptXmlAddObject"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptXmlClose` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlclose>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_close(h_crypt_xml : UInt64) -> Int32 = "CryptXmlClose"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
-// wsz_id: pointer typedef PWSTR (addr; optional, 0=NULL)
-// wsz_uri: pointer typedef PWSTR (addr; optional, 0=NULL)
-// wsz_type: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_digest_method: *CRYPT_XML_ALGORITHM (buffer)
-// rg_transform: *CRYPT_XML_ALGORITHM (addr; optional, 0=NULL)
-// ph_reference: ptr (buffer)
+///|
+/// Win32 API `CryptXmlCreateReference` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - `wsz_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `wsz_uri`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `wsz_type`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_digest_method`: `*CRYPT_XML_ALGORITHM` (buffer)
+/// - `rg_transform`: `*CRYPT_XML_ALGORITHM` (addr; optional, 0=NULL)
+/// - `ph_reference`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlcreatereference>
 #cfg(platform="windows")
 #borrow(p_digest_method, ph_reference)
 pub extern "C" fn crypt_xml_create_reference(h_crypt_xml : UInt64, dw_flags : UInt32, wsz_id : UInt64, wsz_uri : UInt64, wsz_type : UInt64, p_digest_method : Bytes, c_transform : UInt32, rg_transform : UInt64, ph_reference : Bytes) -> Int32 = "CryptXmlCreateReference"
 
-// dll: CRYPTXML.dll
-// h_reference: ptr (addr; 0=NULL)
-// p_data_provider_in: *CRYPT_XML_DATA_PROVIDER (buffer)
+///|
+/// Win32 API `CryptXmlDigestReference` (`CRYPTXML.dll`).
+/// - `h_reference`: ptr (addr; 0=NULL)
+/// - `p_data_provider_in`: `*CRYPT_XML_DATA_PROVIDER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmldigestreference>
 #cfg(platform="windows")
 #borrow(p_data_provider_in)
 pub extern "C" fn crypt_xml_digest_reference(h_reference : UInt64, dw_flags : UInt32, p_data_provider_in : Bytes) -> Int32 = "CryptXmlDigestReference"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
-// rg_property: *CRYPT_XML_PROPERTY (addr; optional, 0=NULL)
-// pv_callback_state: ptr (addr; 0=NULL)
-// pfn_write: callback PFN_CRYPT_XML_WRITE_CALLBACK (code address)
+///|
+/// Win32 API `CryptXmlEncode` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
+/// - `pv_callback_state`: ptr (addr; 0=NULL)
+/// - `pfn_write`: callback `PFN_CRYPT_XML_WRITE_CALLBACK` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlencode>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_encode(h_crypt_xml : UInt64, dw_charset : Int32, rg_property : UInt64, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Int32 = "CryptXmlEncode"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
-// pp_struct: ptr (buffer)
+///|
+/// Win32 API `CryptXmlGetDocContext` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - `pp_struct`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetdoccontext>
 #cfg(platform="windows")
 #borrow(pp_struct)
 pub extern "C" fn crypt_xml_get_doc_context(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetDocContext"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
-// pp_struct: ptr (buffer)
+///|
+/// Win32 API `CryptXmlGetSignature` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - `pp_struct`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetsignature>
 #cfg(platform="windows")
 #borrow(pp_struct)
 pub extern "C" fn crypt_xml_get_signature(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetSignature"
 
-// dll: CRYPTXML.dll
-// h_crypt_xml: ptr (addr; 0=NULL)
-// p_status: *CRYPT_XML_STATUS (buffer)
+///|
+/// Win32 API `CryptXmlGetStatus` (`CRYPTXML.dll`).
+/// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - `p_status`: `*CRYPT_XML_STATUS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetstatus>
 #cfg(platform="windows")
 #borrow(p_status)
 pub extern "C" fn crypt_xml_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Int32 = "CryptXmlGetStatus"
 
-// dll: CRYPTXML.dll
-// p_key_value: *CRYPT_XML_KEY_VALUE (buffer)
-// ph_key: ptr (buffer)
+///|
+/// Win32 API `CryptXmlImportPublicKey` (`CRYPTXML.dll`).
+/// - `p_key_value`: `*CRYPT_XML_KEY_VALUE` (buffer)
+/// - `ph_key`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlimportpublickey>
 #cfg(platform="windows")
 #borrow(p_key_value, ph_key)
 pub extern "C" fn crypt_xml_import_public_key(dw_flags : UInt32, p_key_value : Bytes, ph_key : Bytes) -> Int32 = "CryptXmlImportPublicKey"
 
-// dll: CRYPTXML.dll
-// p_config: *CRYPT_XML_TRANSFORM_CHAIN_CONFIG (addr; optional, 0=NULL)
-// rg_property: *CRYPT_XML_PROPERTY (addr; optional, 0=NULL)
-// p_encoded: *CRYPT_XML_BLOB (buffer)
-// ph_crypt_xml: ptr (buffer)
+///|
+/// Win32 API `CryptXmlOpenToDecode` (`CRYPTXML.dll`).
+/// - `p_config`: `*CRYPT_XML_TRANSFORM_CHAIN_CONFIG` (addr; optional, 0=NULL)
+/// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
+/// - `p_encoded`: `*CRYPT_XML_BLOB` (buffer)
+/// - `ph_crypt_xml`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentodecode>
 #cfg(platform="windows")
 #borrow(p_encoded, ph_crypt_xml)
 pub extern "C" fn crypt_xml_open_to_decode(p_config : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, ph_crypt_xml : Bytes) -> Int32 = "CryptXmlOpenToDecode"
 
-// dll: CRYPTXML.dll
-// p_config: *CRYPT_XML_TRANSFORM_CHAIN_CONFIG (addr; optional, 0=NULL)
-// wsz_id: pointer typedef PWSTR (addr; optional, 0=NULL)
-// rg_property: *CRYPT_XML_PROPERTY (addr; optional, 0=NULL)
-// p_encoded: *CRYPT_XML_BLOB (addr; optional, 0=NULL)
-// ph_signature: ptr (buffer)
+///|
+/// Win32 API `CryptXmlOpenToEncode` (`CRYPTXML.dll`).
+/// - `p_config`: `*CRYPT_XML_TRANSFORM_CHAIN_CONFIG` (addr; optional, 0=NULL)
+/// - `wsz_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
+/// - `p_encoded`: `*CRYPT_XML_BLOB` (addr; optional, 0=NULL)
+/// - `ph_signature`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentoencode>
 #cfg(platform="windows")
 #borrow(ph_signature)
 pub extern "C" fn crypt_xml_open_to_encode(p_config : UInt64, dw_flags : UInt32, wsz_id : UInt64, rg_property : UInt64, c_property : UInt32, p_encoded : UInt64, ph_signature : Bytes) -> Int32 = "CryptXmlOpenToEncode"
 
-// dll: CRYPTXML.dll
-// h_signature: ptr (addr; 0=NULL)
-// pb_secret: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptXmlSetHMACSecret` (`CRYPTXML.dll`).
+/// - `h_signature`: ptr (addr; 0=NULL)
+/// - `pb_secret`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsethmacsecret>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_set_hmac_secret(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Int32 = "CryptXmlSetHMACSecret"
 
-// dll: CRYPTXML.dll
-// h_signature: ptr (addr; 0=NULL)
-// pv_key_info_spec: ptr (addr; optional, 0=NULL)
-// p_signature_method: *CRYPT_XML_ALGORITHM (buffer)
-// p_canonicalization: *CRYPT_XML_ALGORITHM (buffer)
+///|
+/// Win32 API `CryptXmlSign` (`CRYPTXML.dll`).
+/// - `h_signature`: ptr (addr; 0=NULL)
+/// - `pv_key_info_spec`: ptr (addr; optional, 0=NULL)
+/// - `p_signature_method`: `*CRYPT_XML_ALGORITHM` (buffer)
+/// - `p_canonicalization`: `*CRYPT_XML_ALGORITHM` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsign>
 #cfg(platform="windows")
 #borrow(p_signature_method, p_canonicalization)
 pub extern "C" fn crypt_xml_sign(h_signature : UInt64, h_key : UInt64, dw_key_spec : UInt32, dw_flags : UInt32, dw_key_info_spec : Int32, pv_key_info_spec : UInt64, p_signature_method : Bytes, p_canonicalization : Bytes) -> Int32 = "CryptXmlSign"
 
-// dll: CRYPTXML.dll
-// h_signature: ptr (addr; 0=NULL)
-// h_key: pointer typedef BCRYPT_KEY_HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptXmlVerifySignature` (`CRYPTXML.dll`).
+/// - `h_signature`: ptr (addr; 0=NULL)
+/// - `h_key`: pointer typedef `BCRYPT_KEY_HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlverifysignature>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_verify_signature(h_signature : UInt64, h_key : UInt64, dw_flags : UInt32) -> Int32 = "CryptXmlVerifySignature"
 

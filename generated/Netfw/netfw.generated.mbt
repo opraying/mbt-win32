@@ -5,103 +5,140 @@
 ///|
 pub const WIN32_PACKAGE : String = "Netfw"
 
-/// sizeof(INET_FIREWALL_APP_CONTAINER)
+///|
+/// `sizeof(INET_FIREWALL_APP_CONTAINER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netfw/ns-netfw-inet_firewall_app_container>
 pub const SIZEOF_INET_FIREWALL_APP_CONTAINER : Int = 88
-/// sizeof(SID_AND_ATTRIBUTES)
+///|
+/// `sizeof(SID_AND_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-sid_and_attributes>
 pub const SIZEOF_SID_AND_ATTRIBUTES : Int = 16
 
-/// offsetof(INET_FIREWALL_APP_CONTAINER, appContainerSid)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, appContainerSid)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_appContainerSid : Int = 0
-/// offsetof(INET_FIREWALL_APP_CONTAINER, userSid)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, userSid)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_userSid : Int = 8
-/// offsetof(INET_FIREWALL_APP_CONTAINER, appContainerName)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, appContainerName)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_appContainerName : Int = 16
-/// offsetof(INET_FIREWALL_APP_CONTAINER, displayName)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, displayName)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_displayName : Int = 24
-/// offsetof(INET_FIREWALL_APP_CONTAINER, description)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, description)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_description : Int = 32
-/// offsetof(INET_FIREWALL_APP_CONTAINER, capabilities)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, capabilities)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_capabilities : Int = 40
-/// offsetof(INET_FIREWALL_APP_CONTAINER, binaries)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, binaries)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_binaries : Int = 56
-/// offsetof(INET_FIREWALL_APP_CONTAINER, workingDirectory)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, workingDirectory)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_workingDirectory : Int = 72
-/// offsetof(INET_FIREWALL_APP_CONTAINER, packageFullName)
+///|
+/// `offsetof(INET_FIREWALL_APP_CONTAINER, packageFullName)` (x64 bytes).
 pub const OFF_INET_FIREWALL_APP_CONTAINER_packageFullName : Int = 80
-/// offsetof(SID_AND_ATTRIBUTES, Sid)
+///|
+/// `offsetof(SID_AND_ATTRIBUTES, Sid)` (x64 bytes).
 pub const OFF_SID_AND_ATTRIBUTES_Sid : Int = 0
-/// offsetof(SID_AND_ATTRIBUTES, Attributes)
+///|
+/// `offsetof(SID_AND_ATTRIBUTES, Attributes)` (x64 bytes).
 pub const OFF_SID_AND_ATTRIBUTES_Attributes : Int = 8
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// wsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// net_iso_error: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationDiagnoseConnectFailureAndGetInfo` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `wsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `net_iso_error`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationdiagnoseconnectfailureandgetinfo>
 #cfg(platform="windows")
 #borrow(net_iso_error)
 pub extern "C" fn network_isolation_diagnose_connect_failure_and_get_info(wsz_server_name : UInt64, net_iso_error : Bytes) -> UInt32 = "NetworkIsolationDiagnoseConnectFailureAndGetInfo"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// pdw_num_public_app_cs: ptr (buffer)
-// pp_public_app_cs: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationEnumAppContainers` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `pdw_num_public_app_cs`: ptr (buffer)
+/// - `pp_public_app_cs`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationenumappcontainers>
 #cfg(platform="windows")
 #borrow(pdw_num_public_app_cs, pp_public_app_cs)
 pub extern "C" fn network_isolation_enum_app_containers(flags : UInt32, pdw_num_public_app_cs : Bytes, pp_public_app_cs : Bytes) -> UInt32 = "NetworkIsolationEnumAppContainers"
 
-// dll: Firewallapi.dll
-// new_enum: *IEnumVARIANT (buffer)
+///|
+/// Win32 API `NetworkIsolationEnumerateAppContainerRules` (`Firewallapi.dll`).
+/// - `new_enum`: `*IEnumVARIANT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationenumerateappcontainerrules>
 #cfg(platform="windows")
 #borrow(new_enum)
 pub extern "C" fn network_isolation_enumerate_app_container_rules(new_enum : Bytes) -> Int32 = "NetworkIsolationEnumerateAppContainerRules"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// p_public_app_cs: *INET_FIREWALL_APP_CONTAINER (buffer)
+///|
+/// Win32 API `NetworkIsolationFreeAppContainers` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `p_public_app_cs`: `*INET_FIREWALL_APP_CONTAINER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationfreeappcontainers>
 #cfg(platform="windows")
 #borrow(p_public_app_cs)
 pub extern "C" fn network_isolation_free_app_containers(p_public_app_cs : Bytes) -> UInt32 = "NetworkIsolationFreeAppContainers"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// pdw_num_public_app_cs: ptr (buffer)
-// app_container_sids: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationGetAppContainerConfig` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `pdw_num_public_app_cs`: ptr (buffer)
+/// - `app_container_sids`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetappcontainerconfig>
 #cfg(platform="windows")
 #borrow(pdw_num_public_app_cs, app_container_sids)
 pub extern "C" fn network_isolation_get_app_container_config(pdw_num_public_app_cs : Bytes, app_container_sids : Bytes) -> UInt32 = "NetworkIsolationGetAppContainerConfig"
 
-// dll: Firewallapi.dll
-// wsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// context: ptr (addr; optional, 0=NULL)
-// callback: callback PNETISO_EDP_ID_CALLBACK_FN (code address)
-// h_operation: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationGetEnterpriseIdAsync` (`Firewallapi.dll`).
+/// - `wsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `context`: ptr (addr; optional, 0=NULL)
+/// - `callback`: callback `PNETISO_EDP_ID_CALLBACK_FN` (code address)
+/// - `h_operation`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetenterpriseidasync>
 #cfg(platform="windows")
 #borrow(h_operation)
 pub extern "C" fn network_isolation_get_enterprise_id_async(wsz_server_name : UInt64, dw_flags : UInt32, context : UInt64, callback : UInt64, h_operation : Bytes) -> UInt32 = "NetworkIsolationGetEnterpriseIdAsync"
 
-// dll: Firewallapi.dll
+///|
+/// Win32 API `NetworkIsolationGetEnterpriseIdClose` (`Firewallapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetenterpriseidclose>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_get_enterprise_id_close(h_operation : UInt64, b_wait_for_operation : Int32) -> UInt32 = "NetworkIsolationGetEnterpriseIdClose"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// callback: callback PAC_CHANGES_CALLBACK_FN (code address)
-// context: ptr (addr; optional, 0=NULL)
-// registration_object: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationRegisterForAppContainerChanges` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `callback`: callback `PAC_CHANGES_CALLBACK_FN` (code address)
+/// - `context`: ptr (addr; optional, 0=NULL)
+/// - `registration_object`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationregisterforappcontainerchanges>
 #cfg(platform="windows")
 #borrow(registration_object)
 pub extern "C" fn network_isolation_register_for_app_container_changes(flags : UInt32, callback : UInt64, context : UInt64, registration_object : Bytes) -> UInt32 = "NetworkIsolationRegisterForAppContainerChanges"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// app_container_sids: *SID_AND_ATTRIBUTES (addr; 0=NULL)
+///|
+/// Win32 API `NetworkIsolationSetAppContainerConfig` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `app_container_sids`: `*SID_AND_ATTRIBUTES` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationsetappcontainerconfig>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_set_app_container_config(dw_num_public_app_cs : UInt32, app_container_sids : UInt64) -> UInt32 = "NetworkIsolationSetAppContainerConfig"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
-// package_full_name: pointer typedef PWSTR (addr; 0=NULL)
-// package_folder: pointer typedef PWSTR (addr; 0=NULL)
-// display_name: pointer typedef PWSTR (addr; 0=NULL)
-// binaries: ptr (buffer)
+///|
+/// Win32 API `NetworkIsolationSetupAppContainerBinaries` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `package_folder`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `display_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `binaries`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationsetupappcontainerbinaries>
 #cfg(platform="windows")
 #borrow(binaries)
 pub extern "C" fn network_isolation_setup_app_container_binaries(application_container_sid : UInt64, package_full_name : UInt64, package_folder : UInt64, display_name : UInt64, b_binaries_fully_computed : Int32, binaries : Bytes, binaries_count : UInt32) -> Int32 = "NetworkIsolationSetupAppContainerBinaries"
 
-// dll: api-ms-win-net-isolation-l1-1-0.dll
+///|
+/// Win32 API `NetworkIsolationUnregisterForAppContainerChanges` (`api-ms-win-net-isolation-l1-1-0.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationunregisterforappcontainerchanges>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_unregister_for_app_container_changes(registration_object : UInt64) -> UInt32 = "NetworkIsolationUnregisterForAppContainerChanges"
 

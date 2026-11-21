@@ -5,76 +5,100 @@
 ///|
 pub const WIN32_PACKAGE : String = "Datetimeapi"
 
-/// sizeof(SYSTEMTIME)
+///|
+/// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
 
-/// offsetof(SYSTEMTIME, wYear)
+///|
+/// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wYear : Int = 0
-/// offsetof(SYSTEMTIME, wMonth)
+///|
+/// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMonth : Int = 2
-/// offsetof(SYSTEMTIME, wDayOfWeek)
+///|
+/// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
-/// offsetof(SYSTEMTIME, wDay)
+///|
+/// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wDay : Int = 6
-/// offsetof(SYSTEMTIME, wHour)
+///|
+/// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wHour : Int = 8
-/// offsetof(SYSTEMTIME, wMinute)
+///|
+/// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMinute : Int = 10
-/// offsetof(SYSTEMTIME, wSecond)
+///|
+/// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wSecond : Int = 12
-/// offsetof(SYSTEMTIME, wMilliseconds)
+///|
+/// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
 
-// dll: KERNEL32.dll
-// lp_date: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_date_str: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDateFormatA` (`KERNEL32.dll`).
+/// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_date_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformata>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_a(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatA"
 
-// dll: KERNEL32.dll
-// lp_locale_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_date: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_date_str: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_calendar: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDateFormatEx` (`KERNEL32.dll`).
+/// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_calendar`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_ex(lp_locale_name : UInt64, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32, lp_calendar : UInt64) -> Int32 = "GetDateFormatEx"
 
-// dll: KERNEL32.dll
-// lp_date: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_date_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDateFormatW` (`KERNEL32.dll`).
+/// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_w(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatW"
 
-// dll: KERNEL32.dll
-// lp_locale_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_duration: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_duration_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDurationFormatEx` (`KERNEL32.dll`).
+/// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_duration`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_duration_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getdurationformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_duration_format_ex(lp_locale_name : UInt64, dw_flags : UInt32, lp_duration : UInt64, ull_duration : UInt64, lp_format : UInt64, lp_duration_str : UInt64, cch_duration : Int32) -> Int32 = "GetDurationFormatEx"
 
-// dll: KERNEL32.dll
-// lp_time: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_time_str: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetTimeFormatA` (`KERNEL32.dll`).
+/// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_time_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformata>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_a(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatA"
 
-// dll: KERNEL32.dll
-// lp_locale_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_time: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_time_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetTimeFormatEx` (`KERNEL32.dll`).
+/// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_ex(lp_locale_name : UInt64, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatEx"
 
-// dll: KERNEL32.dll
-// lp_time: *SYSTEMTIME (addr; optional, 0=NULL)
-// lp_format: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_time_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetTimeFormatW` (`KERNEL32.dll`).
+/// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
+/// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_w(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatW"
 

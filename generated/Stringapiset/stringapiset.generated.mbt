@@ -5,95 +5,144 @@
 ///|
 pub const WIN32_PACKAGE : String = "Stringapiset"
 
-// dll: KERNEL32.dll
-// lp_string1: ptr (addr; 0=NULL)
-// lp_string2: ptr (addr; 0=NULL)
+///|
+/// `sizeof(NLSVERSIONINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/ns-winnls-nlsversioninfo~r1>
+pub const SIZEOF_NLSVERSIONINFO : Int = 32
+
+///|
+/// `offsetof(NLSVERSIONINFO, dwNLSVersionInfoSize)` (x64 bytes).
+pub const OFF_NLSVERSIONINFO_dwNLSVersionInfoSize : Int = 0
+///|
+/// `offsetof(NLSVERSIONINFO, dwNLSVersion)` (x64 bytes).
+pub const OFF_NLSVERSIONINFO_dwNLSVersion : Int = 4
+///|
+/// `offsetof(NLSVERSIONINFO, dwDefinedVersion)` (x64 bytes).
+pub const OFF_NLSVERSIONINFO_dwDefinedVersion : Int = 8
+///|
+/// `offsetof(NLSVERSIONINFO, dwEffectiveId)` (x64 bytes).
+pub const OFF_NLSVERSIONINFO_dwEffectiveId : Int = 12
+///|
+/// `offsetof(NLSVERSIONINFO, guidCustomVersion)` (x64 bytes).
+pub const OFF_NLSVERSIONINFO_guidCustomVersion : Int = 16
+
+///|
+/// Win32 API `CompareStringA` (`KERNEL32.dll`).
+/// - `lp_string1`: ptr (addr; 0=NULL)
+/// - `lp_string2`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-comparestringa>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_a(locale : UInt32, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32) -> Int32 = "CompareStringA"
 
-// dll: KERNEL32.dll
-// lp_locale_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_string1: pointer typedef PWSTR (addr; 0=NULL)
-// lp_string2: pointer typedef PWSTR (addr; 0=NULL)
-// lp_version_information: *NLSVERSIONINFO (addr; reserved, pass 0)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `CompareStringEx` (`KERNEL32.dll`).
+/// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_version_information`: `*NLSVERSIONINFO` (addr; reserved, pass 0)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringex>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_ex(lp_locale_name : UInt64, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, lp_version_information : UInt64, lp_reserved : UInt64, l_param : Int64) -> Int32 = "CompareStringEx"
 
-// dll: KERNEL32.dll
-// lp_string1: pointer typedef PWSTR (addr; 0=NULL)
-// lp_string2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CompareStringOrdinal` (`KERNEL32.dll`).
+/// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringordinal>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_ordinal(lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, b_ignore_case : Int32) -> Int32 = "CompareStringOrdinal"
 
-// dll: KERNEL32.dll
-// lp_string1: pointer typedef PWSTR (addr; 0=NULL)
-// lp_string2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CompareStringW` (`KERNEL32.dll`).
+/// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringw>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_w(locale : UInt32, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32) -> Int32 = "CompareStringW"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PSTR (addr; 0=NULL)
-// lp_dest_str: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FoldStringA` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_dest_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-foldstringa>
 #cfg(platform="windows")
 pub extern "C" fn fold_string_a(dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "FoldStringA"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_dest_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FoldStringW` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-foldstringw>
 #cfg(platform="windows")
 pub extern "C" fn fold_string_w(dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "FoldStringW"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PSTR (addr; 0=NULL)
-// lp_char_type: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetStringTypeA` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getstringtypea>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_a(locale : UInt32, dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeA"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PSTR (addr; 0=NULL)
-// lp_char_type: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetStringTypeExA` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_ex_a(locale : UInt32, dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeExA"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_char_type: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetStringTypeExW` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeExW"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_char_type: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetStringTypeW` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypew>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_w(dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeW"
 
-// dll: KERNEL32.dll
-// lp_locale_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_src_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_dest_str: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_version_information: *NLSVERSIONINFO (addr; optional, 0=NULL)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `LCMapStringEx` (`KERNEL32.dll`).
+/// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_version_information`: `*NLSVERSIONINFO` (addr; optional, 0=NULL)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringex>
 #cfg(platform="windows")
 pub extern "C" fn lc_map_string_ex(lp_locale_name : UInt64, dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32, lp_version_information : UInt64, lp_reserved : UInt64, sort_handle : Int64) -> Int32 = "LCMapStringEx"
 
-// dll: KERNEL32.dll
-// lp_src_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_dest_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `LCMapStringW` (`KERNEL32.dll`).
+/// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringw>
 #cfg(platform="windows")
 pub extern "C" fn lc_map_string_w(locale : UInt32, dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "LCMapStringW"
 
-// dll: KERNEL32.dll
-// lp_multi_byte_str: pointer typedef PSTR (addr; 0=NULL)
-// lp_wide_char_str: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MultiByteToWideChar` (`KERNEL32.dll`).
+/// - `lp_multi_byte_str`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_wide_char_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar>
 #cfg(platform="windows")
 pub extern "C" fn multi_byte_to_wide_char(code_page : UInt32, dw_flags : UInt32, lp_multi_byte_str : UInt64, cb_multi_byte : Int32, lp_wide_char_str : UInt64, cch_wide_char : Int32) -> Int32 = "MultiByteToWideChar"
 
-// dll: KERNEL32.dll
-// lp_wide_char_str: pointer typedef PWSTR (addr; 0=NULL)
-// lp_multi_byte_str: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_default_char: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_used_default_char: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WideCharToMultiByte` (`KERNEL32.dll`).
+/// - `lp_wide_char_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_multi_byte_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_default_char`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_used_default_char`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-widechartomultibyte>
 #cfg(platform="windows")
 pub extern "C" fn wide_char_to_multi_byte(code_page : UInt32, dw_flags : UInt32, lp_wide_char_str : UInt64, cch_wide_char : Int32, lp_multi_byte_str : UInt64, cb_multi_byte : Int32, lp_default_char : UInt64, lp_used_default_char : UInt64) -> Int32 = "WideCharToMultiByte"
 

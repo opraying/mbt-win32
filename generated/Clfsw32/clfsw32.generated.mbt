@@ -5,68 +5,97 @@
 ///|
 pub const WIN32_PACKAGE : String = "Clfsw32"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: clfsw32.dll
+///|
+/// Win32 API `CloseAndResetLogFile` (`clfsw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-closeandresetlogfile>
 #cfg(platform="windows")
 pub extern "C" fn close_and_reset_log_file(h_log : UInt64) -> Int32 = "CloseAndResetLogFile"
 
-// dll: clfsw32.dll
-// psz_log_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// psa_log_file: *SECURITY_ATTRIBUTES (addr; 0=NULL)
+///|
+/// Win32 API `CreateLogFile` (`clfsw32.dll`).
+/// - `psz_log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psa_log_file`: `*SECURITY_ATTRIBUTES` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
 #cfg(platform="windows")
 pub extern "C" fn create_log_file(psz_log_file_name : UInt64, f_desired_access : UInt32, dw_share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 = "CreateLogFile"
 
-// dll: clfsw32.dll
+///|
+/// Win32 API `DeleteLogByHandle` (`clfsw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogbyhandle>
 #cfg(platform="windows")
 pub extern "C" fn delete_log_by_handle(h_log : UInt64) -> Int32 = "DeleteLogByHandle"
 
-// dll: clfsw32.dll
-// psz_log_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// pv_reserved: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DeleteLogFile` (`clfsw32.dll`).
+/// - `psz_log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pv_reserved`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogfile>
 #cfg(platform="windows")
 pub extern "C" fn delete_log_file(psz_log_file_name : UInt64, pv_reserved : UInt64) -> Int32 = "DeleteLogFile"
 
-// dll: clfsw32.dll
-// pv_marshal: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DeleteLogMarshallingArea` (`clfsw32.dll`).
+/// - `pv_marshal`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogmarshallingarea>
 #cfg(platform="windows")
 pub extern "C" fn delete_log_marshalling_area(pv_marshal : UInt64) -> Int32 = "DeleteLogMarshallingArea"
 
-// dll: clfsw32.dll
-// pv_marshal: ptr (addr; 0=NULL)
-// p_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `FlushLogBuffers` (`clfsw32.dll`).
+/// - `pv_marshal`: ptr (addr; 0=NULL)
+/// - `p_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
 #cfg(platform="windows")
 pub extern "C" fn flush_log_buffers(pv_marshal : UInt64, p_overlapped : UInt64) -> Int32 = "FlushLogBuffers"
 
-// dll: clfsw32.dll
+///|
+/// Win32 API `SetLogArchiveMode` (`clfsw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
 #cfg(platform="windows")
 pub extern "C" fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Int32 = "SetLogArchiveMode"
 
-// dll: clfsw32.dll
-// pv_archive_context: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TerminateLogArchive` (`clfsw32.dll`).
+/// - `pv_archive_context`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatelogarchive>
 #cfg(platform="windows")
 pub extern "C" fn terminate_log_archive(pv_archive_context : UInt64) -> Int32 = "TerminateLogArchive"
 
-// dll: clfsw32.dll
-// pv_cursor_context: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TerminateReadLog` (`clfsw32.dll`).
+/// - `pv_cursor_context`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatereadlog>
 #cfg(platform="windows")
 pub extern "C" fn terminate_read_log(pv_cursor_context : UInt64) -> Int32 = "TerminateReadLog"
 

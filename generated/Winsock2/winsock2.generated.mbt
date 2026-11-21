@@ -5,196 +5,275 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winsock2"
 
-/// sizeof(FD_SET)
+///|
+/// `sizeof(FD_SET)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-fd_set>
 pub const SIZEOF_FD_SET : Int = 520
-/// sizeof(SOCKADDR)
+///|
+/// `sizeof(SOCKADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
-/// sizeof(TIMEVAL)
+///|
+/// `sizeof(TIMEVAL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-timeval>
 pub const SIZEOF_TIMEVAL : Int = 8
-/// sizeof(WSADATA)
+///|
+/// `sizeof(WSADATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-wsadata>
 pub const SIZEOF_WSADATA : Int = 408
 
-/// offsetof(FD_SET, fd_count)
+///|
+/// `offsetof(FD_SET, fd_count)` (x64 bytes).
 pub const OFF_FD_SET_fd_count : Int = 0
-/// offsetof(FD_SET, fd_array)
+///|
+/// `offsetof(FD_SET, fd_array)` (x64 bytes).
 pub const OFF_FD_SET_fd_array : Int = 8
-/// offsetof(SOCKADDR, sa_family)
+///|
+/// `offsetof(SOCKADDR, sa_family)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_family : Int = 0
-/// offsetof(SOCKADDR, sa_data)
+///|
+/// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_data : Int = 2
-/// offsetof(TIMEVAL, tv_sec)
+///|
+/// `offsetof(TIMEVAL, tv_sec)` (x64 bytes).
 pub const OFF_TIMEVAL_tv_sec : Int = 0
-/// offsetof(TIMEVAL, tv_usec)
+///|
+/// `offsetof(TIMEVAL, tv_usec)` (x64 bytes).
 pub const OFF_TIMEVAL_tv_usec : Int = 4
-/// offsetof(WSADATA, wVersion)
+///|
+/// `offsetof(WSADATA, wVersion)` (x64 bytes).
 pub const OFF_WSADATA_wVersion : Int = 0
-/// offsetof(WSADATA, wHighVersion)
+///|
+/// `offsetof(WSADATA, wHighVersion)` (x64 bytes).
 pub const OFF_WSADATA_wHighVersion : Int = 2
-/// offsetof(WSADATA, iMaxSockets)
+///|
+/// `offsetof(WSADATA, iMaxSockets)` (x64 bytes).
 pub const OFF_WSADATA_iMaxSockets : Int = 4
-/// offsetof(WSADATA, iMaxUdpDg)
+///|
+/// `offsetof(WSADATA, iMaxUdpDg)` (x64 bytes).
 pub const OFF_WSADATA_iMaxUdpDg : Int = 6
-/// offsetof(WSADATA, lpVendorInfo)
+///|
+/// `offsetof(WSADATA, lpVendorInfo)` (x64 bytes).
 pub const OFF_WSADATA_lpVendorInfo : Int = 8
-/// offsetof(WSADATA, szDescription)
+///|
+/// `offsetof(WSADATA, szDescription)` (x64 bytes).
 pub const OFF_WSADATA_szDescription : Int = 16
-/// offsetof(WSADATA, szSystemStatus)
+///|
+/// `offsetof(WSADATA, szSystemStatus)` (x64 bytes).
 pub const OFF_WSADATA_szSystemStatus : Int = 273
 
 ///|
+/// Win32 constant `AF_INET`.
 pub const AF_INET : UInt32 = 2U
 ///|
+/// Win32 constant `IPPROTO_TCP`.
 pub const IPPROTO_TCP : Int32 = 6
 ///|
+/// Win32 constant `SOCKET_ERROR`.
 pub const SOCKET_ERROR : Int32 = -1
 ///|
+/// Win32 constant `SOCK_STREAM`.
 pub const SOCK_STREAM : Int32 = 1
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `WSACleanup` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsacleanup>
 #cfg(platform="windows")
 pub extern "C" fn wsa_cleanup() -> Int32 = "WSACleanup"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `WSACloseEvent` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-wsacloseevent>
 #cfg(platform="windows")
 pub extern "C" fn wsa_close_event(h_event : UInt64) -> Int32 = "WSACloseEvent"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `WSACreateEvent` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-wsacreateevent>
 #cfg(platform="windows")
 pub extern "C" fn wsa_create_event() -> UInt64 = "WSACreateEvent"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `WSAGetLastError` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsagetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn wsa_get_last_error() -> Int32 = "WSAGetLastError"
 
-// dll: WS2_32.dll
-// lp_wsa_data: *WSADATA (buffer)
+///|
+/// Win32 API `WSAStartup` (`WS2_32.dll`).
+/// - `lp_wsa_data`: `*WSADATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsastartup>
 #cfg(platform="windows")
 #borrow(lp_wsa_data)
 pub extern "C" fn wsa_startup(w_version_requested : UInt16, lp_wsa_data : Bytes) -> Int32 = "WSAStartup"
 
-// dll: WS2_32.dll
-// addr: *SOCKADDR (addr; optional, 0=NULL)
-// addrlen: ptr (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `accept` (`WS2_32.dll`).
+/// - `addr`: `*SOCKADDR` (addr; optional, 0=NULL)
+/// - `addrlen`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-accept>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn accept(s : UInt64, addr : UInt64, addrlen : UInt64) -> UInt64 = "win32_nogil_Winsock2_accept"
 
-// dll: WS2_32.dll
-// name: *SOCKADDR (buffer)
+///|
+/// Win32 API `bind` (`WS2_32.dll`).
+/// - `name`: `*SOCKADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-bind>
 #cfg(platform="windows")
 #borrow(name)
 pub extern "C" fn bind(s : UInt64, name : Bytes, namelen : Int32) -> Int32 = "bind"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `closesocket` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-closesocket>
 #cfg(platform="windows")
 pub extern "C" fn closesocket(s : UInt64) -> Int32 = "closesocket"
 
-// dll: WS2_32.dll
-// name: *SOCKADDR (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `connect` (`WS2_32.dll`).
+/// - `name`: `*SOCKADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-connect>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(name)
 pub extern "C" fn connect(s : UInt64, name : Bytes, namelen : Int32) -> Int32 = "win32_nogil_Winsock2_connect"
 
-// dll: WS2_32.dll
-// name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `gethostname` (`WS2_32.dll`).
+/// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-gethostname>
 #cfg(platform="windows")
 pub extern "C" fn gethostname(name : UInt64, namelen : Int32) -> Int32 = "gethostname"
 
-// dll: WS2_32.dll
-// name: *SOCKADDR (buffer)
-// namelen: ptr (buffer)
+///|
+/// Win32 API `getpeername` (`WS2_32.dll`).
+/// - `name`: `*SOCKADDR` (buffer)
+/// - `namelen`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getpeername>
 #cfg(platform="windows")
 #borrow(name, namelen)
 pub extern "C" fn getpeername(s : UInt64, name : Bytes, namelen : Bytes) -> Int32 = "getpeername"
 
-// dll: WS2_32.dll
-// name: *SOCKADDR (buffer)
-// namelen: ptr (buffer)
+///|
+/// Win32 API `getsockname` (`WS2_32.dll`).
+/// - `name`: `*SOCKADDR` (buffer)
+/// - `namelen`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getsockname>
 #cfg(platform="windows")
 #borrow(name, namelen)
 pub extern "C" fn getsockname(s : UInt64, name : Bytes, namelen : Bytes) -> Int32 = "getsockname"
 
-// dll: WS2_32.dll
-// optval: pointer typedef PSTR (addr; 0=NULL)
-// optlen: ptr (buffer)
+///|
+/// Win32 API `getsockopt` (`WS2_32.dll`).
+/// - `optval`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `optlen`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getsockopt>
 #cfg(platform="windows")
 #borrow(optlen)
 pub extern "C" fn getsockopt(s : UInt64, level : Int32, optname : Int32, optval : UInt64, optlen : Bytes) -> Int32 = "getsockopt"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `htonl` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-htonl>
 #cfg(platform="windows")
 pub extern "C" fn htonl(hostlong : UInt32) -> UInt32 = "htonl"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `htons` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-htons>
 #cfg(platform="windows")
 pub extern "C" fn htons(hostshort : UInt16) -> UInt16 = "htons"
 
-// dll: WS2_32.dll
-// argp: ptr (buffer)
+///|
+/// Win32 API `ioctlsocket` (`WS2_32.dll`).
+/// - `argp`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ioctlsocket>
 #cfg(platform="windows")
 #borrow(argp)
 pub extern "C" fn ioctlsocket(s : UInt64, cmd : Int32, argp : Bytes) -> Int32 = "ioctlsocket"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `listen` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-listen>
 #cfg(platform="windows")
 pub extern "C" fn listen(s : UInt64, backlog : Int32) -> Int32 = "listen"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `ntohl` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ntohl>
 #cfg(platform="windows")
 pub extern "C" fn ntohl(netlong : UInt32) -> UInt32 = "ntohl"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `ntohs` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ntohs>
 #cfg(platform="windows")
 pub extern "C" fn ntohs(netshort : UInt16) -> UInt16 = "ntohs"
 
-// dll: WS2_32.dll
-// buf: pointer typedef PSTR (addr; 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `recv` (`WS2_32.dll`).
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-recv>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn recv(s : UInt64, buf : UInt64, len : Int32, flags : Int32) -> Int32 = "win32_nogil_Winsock2_recv"
 
-// dll: WS2_32.dll
-// buf: pointer typedef PSTR (addr; 0=NULL)
-// from: *SOCKADDR (addr; optional, 0=NULL)
-// fromlen: ptr (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `recvfrom` (`WS2_32.dll`).
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `from`: `*SOCKADDR` (addr; optional, 0=NULL)
+/// - `fromlen`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-recvfrom>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn recvfrom(s : UInt64, buf : UInt64, len : Int32, flags : Int32, from : UInt64, fromlen : UInt64) -> Int32 = "win32_nogil_Winsock2_recvfrom"
 
-// dll: WS2_32.dll
-// readfds: *FD_SET (addr; optional, 0=NULL)
-// writefds: *FD_SET (addr; optional, 0=NULL)
-// exceptfds: *FD_SET (addr; optional, 0=NULL)
-// timeout: *TIMEVAL (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `select` (`WS2_32.dll`).
+/// - `readfds`: `*FD_SET` (addr; optional, 0=NULL)
+/// - `writefds`: `*FD_SET` (addr; optional, 0=NULL)
+/// - `exceptfds`: `*FD_SET` (addr; optional, 0=NULL)
+/// - `timeout`: `*TIMEVAL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-select>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn select(nfds : Int32, readfds : UInt64, writefds : UInt64, exceptfds : UInt64, timeout : UInt64) -> Int32 = "win32_nogil_Winsock2_select"
 
-// dll: WS2_32.dll
-// buf: pointer typedef PSTR (addr; 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `send` (`WS2_32.dll`).
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-send>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn send(s : UInt64, buf : UInt64, len : Int32, flags : Int32) -> Int32 = "win32_nogil_Winsock2_send"
 
-// dll: WS2_32.dll
-// buf: pointer typedef PSTR (addr; 0=NULL)
-// to: *SOCKADDR (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `sendto` (`WS2_32.dll`).
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `to`: `*SOCKADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-sendto>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(to)
 pub extern "C" fn sendto(s : UInt64, buf : UInt64, len : Int32, flags : Int32, to : Bytes, tolen : Int32) -> Int32 = "win32_nogil_Winsock2_sendto"
 
-// dll: WS2_32.dll
-// optval: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `setsockopt` (`WS2_32.dll`).
+/// - `optval`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-setsockopt>
 #cfg(platform="windows")
 pub extern "C" fn setsockopt(s : UInt64, level : Int32, optname : Int32, optval : UInt64, optlen : Int32) -> Int32 = "setsockopt"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `shutdown` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-shutdown>
 #cfg(platform="windows")
 pub extern "C" fn shutdown(s : UInt64, how : Int32) -> Int32 = "shutdown"
 
-// dll: WS2_32.dll
+///|
+/// Win32 API `socket` (`WS2_32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-socket>
 #cfg(platform="windows")
 pub extern "C" fn socket(af : Int32, type_ : Int32, protocol : Int32) -> UInt64 = "socket"
 

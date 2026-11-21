@@ -5,32 +5,44 @@
 ///|
 pub const WIN32_PACKAGE : String = "Threadpoollegacyapiset"
 
-// dll: KERNEL32.dll
-// timer_queue: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `ChangeTimerQueueTimer` (`KERNEL32.dll`).
+/// - `timer_queue`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-changetimerqueuetimer>
 #cfg(platform="windows")
 pub extern "C" fn change_timer_queue_timer(timer_queue : UInt64, timer : UInt64, due_time : UInt32, period : UInt32) -> Int32 = "ChangeTimerQueueTimer"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CreateTimerQueue` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-createtimerqueue>
 #cfg(platform="windows")
 pub extern "C" fn create_timer_queue() -> UInt64 = "CreateTimerQueue"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DeleteTimerQueue` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueue>
 #cfg(platform="windows")
 pub extern "C" fn delete_timer_queue(timer_queue : UInt64) -> Int32 = "DeleteTimerQueue"
 
-// dll: KERNEL32.dll
-// completion_event: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `DeleteTimerQueueEx` (`KERNEL32.dll`).
+/// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueueex>
 #cfg(platform="windows")
 pub extern "C" fn delete_timer_queue_ex(timer_queue : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueEx"
 
-// dll: KERNEL32.dll
-// timer_queue: pointer typedef HANDLE (addr; optional, 0=NULL)
-// completion_event: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `DeleteTimerQueueTimer` (`KERNEL32.dll`).
+/// - `timer_queue`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueuetimer>
 #cfg(platform="windows")
 pub extern "C" fn delete_timer_queue_timer(timer_queue : UInt64, timer : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueTimer"
 
-// dll: KERNEL32.dll
-// completion_event: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `UnregisterWaitEx` (`KERNEL32.dll`).
+/// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/Sync/unregisterwaitex>
 #cfg(platform="windows")
 pub extern "C" fn unregister_wait_ex(wait_handle : UInt64, completion_event : UInt64) -> Int32 = "UnregisterWaitEx"
 

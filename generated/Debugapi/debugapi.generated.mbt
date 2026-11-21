@@ -5,75 +5,107 @@
 ///|
 pub const WIN32_PACKAGE : String = "Debugapi"
 
-/// sizeof(DEBUG_EVENT)
+///|
+/// `sizeof(DEBUG_EVENT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-debug_event>
 pub const SIZEOF_DEBUG_EVENT : Int = 176
 
-/// offsetof(DEBUG_EVENT, dwDebugEventCode)
+///|
+/// `offsetof(DEBUG_EVENT, dwDebugEventCode)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_dwDebugEventCode : Int = 0
-/// offsetof(DEBUG_EVENT, dwProcessId)
+///|
+/// `offsetof(DEBUG_EVENT, dwProcessId)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_dwProcessId : Int = 4
-/// offsetof(DEBUG_EVENT, dwThreadId)
+///|
+/// `offsetof(DEBUG_EVENT, dwThreadId)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_dwThreadId : Int = 8
-/// offsetof(DEBUG_EVENT, u)
+///|
+/// `offsetof(DEBUG_EVENT, u)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_u : Int = 16
 
-// dll: KERNEL32.dll
-// pb_debugger_present: ptr (buffer)
+///|
+/// Win32 API `CheckRemoteDebuggerPresent` (`KERNEL32.dll`).
+/// - `pb_debugger_present`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent>
 #cfg(platform="windows")
 #borrow(pb_debugger_present)
 pub extern "C" fn check_remote_debugger_present(h_process : UInt64, pb_debugger_present : Bytes) -> Int32 = "CheckRemoteDebuggerPresent"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ContinueDebugEvent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-continuedebugevent>
 #cfg(platform="windows")
 pub extern "C" fn continue_debug_event(dw_process_id : UInt32, dw_thread_id : UInt32, dw_continue_status : Int32) -> Int32 = "ContinueDebugEvent"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DebugActiveProcess` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocess>
 #cfg(platform="windows")
 pub extern "C" fn debug_active_process(dw_process_id : UInt32) -> Int32 = "DebugActiveProcess"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DebugActiveProcessStop` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocessstop>
 #cfg(platform="windows")
 pub extern "C" fn debug_active_process_stop(dw_process_id : UInt32) -> Int32 = "DebugActiveProcessStop"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DebugBreak` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugbreak>
 #cfg(platform="windows")
 pub extern "C" fn debug_break() -> Unit = "DebugBreak"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DebugBreakProcess` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugbreakprocess>
 #cfg(platform="windows")
 pub extern "C" fn debug_break_process(process : UInt64) -> Int32 = "DebugBreakProcess"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DebugSetProcessKillOnExit` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit>
 #cfg(platform="windows")
 pub extern "C" fn debug_set_process_kill_on_exit(kill_on_exit : Int32) -> Int32 = "DebugSetProcessKillOnExit"
 
-// dll: KERNEL32.dll
-// lp_base_address: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `FlushInstructionCache` (`KERNEL32.dll`).
+/// - `lp_base_address`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
 #cfg(platform="windows")
 pub extern "C" fn flush_instruction_cache(h_process : UInt64, lp_base_address : UInt64, dw_size : UInt64) -> Int32 = "FlushInstructionCache"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsDebuggerPresent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-isdebuggerpresent>
 #cfg(platform="windows")
 pub extern "C" fn is_debugger_present() -> Int32 = "IsDebuggerPresent"
 
-// dll: KERNEL32.dll
-// lp_output_string: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `OutputDebugStringA` (`KERNEL32.dll`).
+/// - `lp_output_string`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringa>
 #cfg(platform="windows")
 pub extern "C" fn output_debug_string_a(lp_output_string : UInt64) -> Unit = "OutputDebugStringA"
 
-// dll: KERNEL32.dll
-// lp_output_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `OutputDebugStringW` (`KERNEL32.dll`).
+/// - `lp_output_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringw>
 #cfg(platform="windows")
 pub extern "C" fn output_debug_string_w(lp_output_string : UInt64) -> Unit = "OutputDebugStringW"
 
-// dll: KERNEL32.dll
-// lp_debug_event: *DEBUG_EVENT (buffer)
+///|
+/// Win32 API `WaitForDebugEvent` (`KERNEL32.dll`).
+/// - `lp_debug_event`: `*DEBUG_EVENT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugevent>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
 pub extern "C" fn wait_for_debug_event(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEvent"
 
-// dll: KERNEL32.dll
-// lp_debug_event: *DEBUG_EVENT (buffer)
+///|
+/// Win32 API `WaitForDebugEventEx` (`KERNEL32.dll`).
+/// - `lp_debug_event`: `*DEBUG_EVENT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugeventex>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
 pub extern "C" fn wait_for_debug_event_ex(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEventEx"

@@ -5,276 +5,411 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wincrypt"
 
-/// sizeof(CERT_CHAIN_CONTEXT)
+///|
+/// `sizeof(CERT_CHAIN_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_chain_context>
 pub const SIZEOF_CERT_CHAIN_CONTEXT : Int = 72
-/// sizeof(CERT_CONTEXT)
+///|
+/// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
-/// sizeof(CERT_INFO)
+///|
+/// `sizeof(CERT_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_info>
 pub const SIZEOF_CERT_INFO : Int = 208
-/// sizeof(CERT_SIMPLE_CHAIN)
+///|
+/// `sizeof(CERT_SIMPLE_CHAIN)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_simple_chain>
 pub const SIZEOF_CERT_SIMPLE_CHAIN : Int = 40
-/// sizeof(CERT_TRUST_STATUS)
+///|
+/// `sizeof(CERT_TRUST_STATUS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_trust_status>
 pub const SIZEOF_CERT_TRUST_STATUS : Int = 8
-/// sizeof(CRL_CONTEXT)
+///|
+/// `sizeof(CRL_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-crl_context>
 pub const SIZEOF_CRL_CONTEXT : Int = 40
-/// sizeof(CRL_INFO)
+///|
+/// `sizeof(CRL_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-crl_info>
 pub const SIZEOF_CRL_INFO : Int = 96
-/// sizeof(CRYPT_INTEGER_BLOB)
+///|
+/// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
-/// sizeof(CTL_CONTEXT)
+///|
+/// `sizeof(CTL_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-ctl_context>
 pub const SIZEOF_CTL_CONTEXT : Int = 64
-/// sizeof(CTL_INFO)
+///|
+/// `sizeof(CTL_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-ctl_info>
 pub const SIZEOF_CTL_INFO : Int = 128
 
-/// offsetof(CERT_CHAIN_CONTEXT, cbSize)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, cbSize)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_cbSize : Int = 0
-/// offsetof(CERT_CHAIN_CONTEXT, TrustStatus)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, TrustStatus)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_TrustStatus : Int = 4
-/// offsetof(CERT_CHAIN_CONTEXT, cChain)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, cChain)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_cChain : Int = 12
-/// offsetof(CERT_CHAIN_CONTEXT, rgpChain)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, rgpChain)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_rgpChain : Int = 16
-/// offsetof(CERT_CHAIN_CONTEXT, cLowerQualityChainContext)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, cLowerQualityChainContext)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_cLowerQualityChainContext : Int = 24
-/// offsetof(CERT_CHAIN_CONTEXT, rgpLowerQualityChainContext)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, rgpLowerQualityChainContext)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_rgpLowerQualityChainContext : Int = 32
-/// offsetof(CERT_CHAIN_CONTEXT, fHasRevocationFreshnessTime)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, fHasRevocationFreshnessTime)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_fHasRevocationFreshnessTime : Int = 40
-/// offsetof(CERT_CHAIN_CONTEXT, dwRevocationFreshnessTime)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, dwRevocationFreshnessTime)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_dwRevocationFreshnessTime : Int = 44
-/// offsetof(CERT_CHAIN_CONTEXT, dwCreateFlags)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, dwCreateFlags)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_dwCreateFlags : Int = 48
-/// offsetof(CERT_CHAIN_CONTEXT, ChainId)
+///|
+/// `offsetof(CERT_CHAIN_CONTEXT, ChainId)` (x64 bytes).
 pub const OFF_CERT_CHAIN_CONTEXT_ChainId : Int = 52
-/// offsetof(CERT_CONTEXT, dwCertEncodingType)
+///|
+/// `offsetof(CERT_CONTEXT, dwCertEncodingType)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
-/// offsetof(CERT_CONTEXT, pbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, pbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pbCertEncoded : Int = 8
-/// offsetof(CERT_CONTEXT, cbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, cbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int = 16
-/// offsetof(CERT_CONTEXT, pCertInfo)
+///|
+/// `offsetof(CERT_CONTEXT, pCertInfo)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pCertInfo : Int = 24
-/// offsetof(CERT_CONTEXT, hCertStore)
+///|
+/// `offsetof(CERT_CONTEXT, hCertStore)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_hCertStore : Int = 32
-/// offsetof(CERT_INFO, dwVersion)
+///|
+/// `offsetof(CERT_INFO, dwVersion)` (x64 bytes).
 pub const OFF_CERT_INFO_dwVersion : Int = 0
-/// offsetof(CERT_INFO, SerialNumber)
+///|
+/// `offsetof(CERT_INFO, SerialNumber)` (x64 bytes).
 pub const OFF_CERT_INFO_SerialNumber : Int = 8
-/// offsetof(CERT_INFO, SignatureAlgorithm)
+///|
+/// `offsetof(CERT_INFO, SignatureAlgorithm)` (x64 bytes).
 pub const OFF_CERT_INFO_SignatureAlgorithm : Int = 24
-/// offsetof(CERT_INFO, Issuer)
+///|
+/// `offsetof(CERT_INFO, Issuer)` (x64 bytes).
 pub const OFF_CERT_INFO_Issuer : Int = 48
-/// offsetof(CERT_INFO, NotBefore)
+///|
+/// `offsetof(CERT_INFO, NotBefore)` (x64 bytes).
 pub const OFF_CERT_INFO_NotBefore : Int = 64
-/// offsetof(CERT_INFO, NotAfter)
+///|
+/// `offsetof(CERT_INFO, NotAfter)` (x64 bytes).
 pub const OFF_CERT_INFO_NotAfter : Int = 72
-/// offsetof(CERT_INFO, Subject)
+///|
+/// `offsetof(CERT_INFO, Subject)` (x64 bytes).
 pub const OFF_CERT_INFO_Subject : Int = 80
-/// offsetof(CERT_INFO, SubjectPublicKeyInfo)
+///|
+/// `offsetof(CERT_INFO, SubjectPublicKeyInfo)` (x64 bytes).
 pub const OFF_CERT_INFO_SubjectPublicKeyInfo : Int = 96
-/// offsetof(CERT_INFO, IssuerUniqueId)
+///|
+/// `offsetof(CERT_INFO, IssuerUniqueId)` (x64 bytes).
 pub const OFF_CERT_INFO_IssuerUniqueId : Int = 144
-/// offsetof(CERT_INFO, SubjectUniqueId)
+///|
+/// `offsetof(CERT_INFO, SubjectUniqueId)` (x64 bytes).
 pub const OFF_CERT_INFO_SubjectUniqueId : Int = 168
-/// offsetof(CERT_INFO, cExtension)
+///|
+/// `offsetof(CERT_INFO, cExtension)` (x64 bytes).
 pub const OFF_CERT_INFO_cExtension : Int = 192
-/// offsetof(CERT_INFO, rgExtension)
+///|
+/// `offsetof(CERT_INFO, rgExtension)` (x64 bytes).
 pub const OFF_CERT_INFO_rgExtension : Int = 200
-/// offsetof(CERT_SIMPLE_CHAIN, cbSize)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, cbSize)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_cbSize : Int = 0
-/// offsetof(CERT_SIMPLE_CHAIN, TrustStatus)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, TrustStatus)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_TrustStatus : Int = 4
-/// offsetof(CERT_SIMPLE_CHAIN, cElement)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, cElement)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_cElement : Int = 12
-/// offsetof(CERT_SIMPLE_CHAIN, rgpElement)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, rgpElement)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_rgpElement : Int = 16
-/// offsetof(CERT_SIMPLE_CHAIN, pTrustListInfo)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, pTrustListInfo)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_pTrustListInfo : Int = 24
-/// offsetof(CERT_SIMPLE_CHAIN, fHasRevocationFreshnessTime)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, fHasRevocationFreshnessTime)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_fHasRevocationFreshnessTime : Int = 32
-/// offsetof(CERT_SIMPLE_CHAIN, dwRevocationFreshnessTime)
+///|
+/// `offsetof(CERT_SIMPLE_CHAIN, dwRevocationFreshnessTime)` (x64 bytes).
 pub const OFF_CERT_SIMPLE_CHAIN_dwRevocationFreshnessTime : Int = 36
-/// offsetof(CERT_TRUST_STATUS, dwErrorStatus)
+///|
+/// `offsetof(CERT_TRUST_STATUS, dwErrorStatus)` (x64 bytes).
 pub const OFF_CERT_TRUST_STATUS_dwErrorStatus : Int = 0
-/// offsetof(CERT_TRUST_STATUS, dwInfoStatus)
+///|
+/// `offsetof(CERT_TRUST_STATUS, dwInfoStatus)` (x64 bytes).
 pub const OFF_CERT_TRUST_STATUS_dwInfoStatus : Int = 4
-/// offsetof(CRL_CONTEXT, dwCertEncodingType)
+///|
+/// `offsetof(CRL_CONTEXT, dwCertEncodingType)` (x64 bytes).
 pub const OFF_CRL_CONTEXT_dwCertEncodingType : Int = 0
-/// offsetof(CRL_CONTEXT, pbCrlEncoded)
+///|
+/// `offsetof(CRL_CONTEXT, pbCrlEncoded)` (x64 bytes).
 pub const OFF_CRL_CONTEXT_pbCrlEncoded : Int = 8
-/// offsetof(CRL_CONTEXT, cbCrlEncoded)
+///|
+/// `offsetof(CRL_CONTEXT, cbCrlEncoded)` (x64 bytes).
 pub const OFF_CRL_CONTEXT_cbCrlEncoded : Int = 16
-/// offsetof(CRL_CONTEXT, pCrlInfo)
+///|
+/// `offsetof(CRL_CONTEXT, pCrlInfo)` (x64 bytes).
 pub const OFF_CRL_CONTEXT_pCrlInfo : Int = 24
-/// offsetof(CRL_CONTEXT, hCertStore)
+///|
+/// `offsetof(CRL_CONTEXT, hCertStore)` (x64 bytes).
 pub const OFF_CRL_CONTEXT_hCertStore : Int = 32
-/// offsetof(CRL_INFO, dwVersion)
+///|
+/// `offsetof(CRL_INFO, dwVersion)` (x64 bytes).
 pub const OFF_CRL_INFO_dwVersion : Int = 0
-/// offsetof(CRL_INFO, SignatureAlgorithm)
+///|
+/// `offsetof(CRL_INFO, SignatureAlgorithm)` (x64 bytes).
 pub const OFF_CRL_INFO_SignatureAlgorithm : Int = 8
-/// offsetof(CRL_INFO, Issuer)
+///|
+/// `offsetof(CRL_INFO, Issuer)` (x64 bytes).
 pub const OFF_CRL_INFO_Issuer : Int = 32
-/// offsetof(CRL_INFO, ThisUpdate)
+///|
+/// `offsetof(CRL_INFO, ThisUpdate)` (x64 bytes).
 pub const OFF_CRL_INFO_ThisUpdate : Int = 48
-/// offsetof(CRL_INFO, NextUpdate)
+///|
+/// `offsetof(CRL_INFO, NextUpdate)` (x64 bytes).
 pub const OFF_CRL_INFO_NextUpdate : Int = 56
-/// offsetof(CRL_INFO, cCRLEntry)
+///|
+/// `offsetof(CRL_INFO, cCRLEntry)` (x64 bytes).
 pub const OFF_CRL_INFO_cCRLEntry : Int = 64
-/// offsetof(CRL_INFO, rgCRLEntry)
+///|
+/// `offsetof(CRL_INFO, rgCRLEntry)` (x64 bytes).
 pub const OFF_CRL_INFO_rgCRLEntry : Int = 72
-/// offsetof(CRL_INFO, cExtension)
+///|
+/// `offsetof(CRL_INFO, cExtension)` (x64 bytes).
 pub const OFF_CRL_INFO_cExtension : Int = 80
-/// offsetof(CRL_INFO, rgExtension)
+///|
+/// `offsetof(CRL_INFO, rgExtension)` (x64 bytes).
 pub const OFF_CRL_INFO_rgExtension : Int = 88
-/// offsetof(CRYPT_INTEGER_BLOB, cbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, cbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int = 0
-/// offsetof(CRYPT_INTEGER_BLOB, pbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, pbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int = 8
-/// offsetof(CTL_CONTEXT, dwMsgAndCertEncodingType)
+///|
+/// `offsetof(CTL_CONTEXT, dwMsgAndCertEncodingType)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_dwMsgAndCertEncodingType : Int = 0
-/// offsetof(CTL_CONTEXT, pbCtlEncoded)
+///|
+/// `offsetof(CTL_CONTEXT, pbCtlEncoded)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_pbCtlEncoded : Int = 8
-/// offsetof(CTL_CONTEXT, cbCtlEncoded)
+///|
+/// `offsetof(CTL_CONTEXT, cbCtlEncoded)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_cbCtlEncoded : Int = 16
-/// offsetof(CTL_CONTEXT, pCtlInfo)
+///|
+/// `offsetof(CTL_CONTEXT, pCtlInfo)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_pCtlInfo : Int = 24
-/// offsetof(CTL_CONTEXT, hCertStore)
+///|
+/// `offsetof(CTL_CONTEXT, hCertStore)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_hCertStore : Int = 32
-/// offsetof(CTL_CONTEXT, hCryptMsg)
+///|
+/// `offsetof(CTL_CONTEXT, hCryptMsg)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_hCryptMsg : Int = 40
-/// offsetof(CTL_CONTEXT, pbCtlContent)
+///|
+/// `offsetof(CTL_CONTEXT, pbCtlContent)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_pbCtlContent : Int = 48
-/// offsetof(CTL_CONTEXT, cbCtlContent)
+///|
+/// `offsetof(CTL_CONTEXT, cbCtlContent)` (x64 bytes).
 pub const OFF_CTL_CONTEXT_cbCtlContent : Int = 56
-/// offsetof(CTL_INFO, dwVersion)
+///|
+/// `offsetof(CTL_INFO, dwVersion)` (x64 bytes).
 pub const OFF_CTL_INFO_dwVersion : Int = 0
-/// offsetof(CTL_INFO, SubjectUsage)
+///|
+/// `offsetof(CTL_INFO, SubjectUsage)` (x64 bytes).
 pub const OFF_CTL_INFO_SubjectUsage : Int = 8
-/// offsetof(CTL_INFO, ListIdentifier)
+///|
+/// `offsetof(CTL_INFO, ListIdentifier)` (x64 bytes).
 pub const OFF_CTL_INFO_ListIdentifier : Int = 24
-/// offsetof(CTL_INFO, SequenceNumber)
+///|
+/// `offsetof(CTL_INFO, SequenceNumber)` (x64 bytes).
 pub const OFF_CTL_INFO_SequenceNumber : Int = 40
-/// offsetof(CTL_INFO, ThisUpdate)
+///|
+/// `offsetof(CTL_INFO, ThisUpdate)` (x64 bytes).
 pub const OFF_CTL_INFO_ThisUpdate : Int = 56
-/// offsetof(CTL_INFO, NextUpdate)
+///|
+/// `offsetof(CTL_INFO, NextUpdate)` (x64 bytes).
 pub const OFF_CTL_INFO_NextUpdate : Int = 64
-/// offsetof(CTL_INFO, SubjectAlgorithm)
+///|
+/// `offsetof(CTL_INFO, SubjectAlgorithm)` (x64 bytes).
 pub const OFF_CTL_INFO_SubjectAlgorithm : Int = 72
-/// offsetof(CTL_INFO, cCTLEntry)
+///|
+/// `offsetof(CTL_INFO, cCTLEntry)` (x64 bytes).
 pub const OFF_CTL_INFO_cCTLEntry : Int = 96
-/// offsetof(CTL_INFO, rgCTLEntry)
+///|
+/// `offsetof(CTL_INFO, rgCTLEntry)` (x64 bytes).
 pub const OFF_CTL_INFO_rgCTLEntry : Int = 104
-/// offsetof(CTL_INFO, cExtension)
+///|
+/// `offsetof(CTL_INFO, cExtension)` (x64 bytes).
 pub const OFF_CTL_INFO_cExtension : Int = 112
-/// offsetof(CTL_INFO, rgExtension)
+///|
+/// `offsetof(CTL_INFO, rgExtension)` (x64 bytes).
 pub const OFF_CTL_INFO_rgExtension : Int = 120
 
 ///|
+/// Win32 constant `CERT_NAME_ATTR_TYPE`.
 pub const CERT_NAME_ATTR_TYPE : UInt32 = 3U
 ///|
+/// Win32 constant `CERT_NAME_ISSUER_FLAG`.
 pub const CERT_NAME_ISSUER_FLAG : UInt32 = 1U
 ///|
+/// Win32 constant `CERT_NAME_SIMPLE_DISPLAY_TYPE`.
 pub const CERT_NAME_SIMPLE_DISPLAY_TYPE : UInt32 = 4U
 ///|
+/// Win32 constant `CERT_SHA1_HASH_PROP_ID`.
 pub const CERT_SHA1_HASH_PROP_ID : UInt32 = 3U
 ///|
+/// Win32 constant `CERT_STORE_OPEN_EXISTING_FLAG`.
 pub const CERT_STORE_OPEN_EXISTING_FLAG : UInt32 = 16384U
 ///|
+/// Win32 constant `CERT_STORE_READONLY_FLAG`.
 pub const CERT_STORE_READONLY_FLAG : UInt32 = 32768U
 ///|
+/// Win32 constant `CERT_SYSTEM_STORE_CURRENT_USER`.
 pub const CERT_SYSTEM_STORE_CURRENT_USER : UInt32 = 65536U
 ///|
+/// Win32 constant `CERT_SYSTEM_STORE_LOCAL_MACHINE`.
 pub const CERT_SYSTEM_STORE_LOCAL_MACHINE : UInt32 = 131072U
 ///|
+/// Win32 constant `PKCS_7_ASN_ENCODING`.
 pub const PKCS_7_ASN_ENCODING : UInt32 = 65536U
 ///|
+/// Win32 constant `X509_ASN_ENCODING`.
 pub const X509_ASN_ENCODING : UInt32 = 1U
 
-// dll: CRYPT32.dll
+///|
+/// Win32 API `CertAlgIdToOID` (`CRYPT32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certalgidtooid>
 #cfg(platform="windows")
 pub extern "C" fn cert_alg_id_to_oid(dw_alg_id : UInt32) -> UInt64 = "CertAlgIdToOID"
 
-// dll: CRYPT32.dll
-// h_cert_store: pointer typedef HCERTSTORE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertCloseStore` (`CRYPT32.dll`).
+/// - `h_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
 #cfg(platform="windows")
 pub extern "C" fn cert_close_store(h_cert_store : UInt64, dw_flags : UInt32) -> Int32 = "CertCloseStore"
 
-// dll: CRYPT32.dll
-// p_cert_context: *CERT_CONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertDuplicateCertificateContext` (`CRYPT32.dll`).
+/// - `p_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certduplicatecertificatecontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_duplicate_certificate_context(p_cert_context : UInt64) -> UInt64 = "CertDuplicateCertificateContext"
 
-// dll: CRYPT32.dll
+///|
+/// Win32 API `CertDuplicateStore` (`CRYPT32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certduplicatestore>
 #cfg(platform="windows")
 pub extern "C" fn cert_duplicate_store(h_cert_store : UInt64) -> UInt64 = "CertDuplicateStore"
 
-// dll: CRYPT32.dll
-// p_prev_cert_context: *CERT_CONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertEnumCertificatesInStore` (`CRYPT32.dll`).
+/// - `p_prev_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certenumcertificatesinstore>
 #cfg(platform="windows")
 pub extern "C" fn cert_enum_certificates_in_store(h_cert_store : UInt64, p_prev_cert_context : UInt64) -> UInt64 = "CertEnumCertificatesInStore"
 
-// dll: CRYPT32.dll
-// p_crl_context: *CRL_CONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertFreeCRLContext` (`CRYPT32.dll`).
+/// - `p_crl_context`: `*CRL_CONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecrlcontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_crl_context(p_crl_context : UInt64) -> Int32 = "CertFreeCRLContext"
 
-// dll: CRYPT32.dll
-// p_ctl_context: *CTL_CONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertFreeCTLContext` (`CRYPT32.dll`).
+/// - `p_ctl_context`: `*CTL_CONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreectlcontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_ctl_context(p_ctl_context : UInt64) -> Int32 = "CertFreeCTLContext"
 
-// dll: CRYPT32.dll
-// p_chain_context: *CERT_CHAIN_CONTEXT (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
+///|
+/// Win32 API `CertFreeCertificateChain` (`CRYPT32.dll`).
+/// - `p_chain_context`: `*CERT_CHAIN_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecertificatechain>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_certificate_chain(p_chain_context : UInt64) -> Unit = "CertFreeCertificateChain"
 
-// dll: CRYPT32.dll
-// p_cert_context: *CERT_CONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertFreeCertificateContext` (`CRYPT32.dll`).
+/// - `p_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecertificatecontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_certificate_context(p_cert_context : UInt64) -> Int32 = "CertFreeCertificateContext"
 
-// dll: CRYPT32.dll
-// p_cert_context: *CERT_CONTEXT (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
-// pv_data: ptr (addr; optional, 0=NULL)
-// pcb_data: ptr (buffer)
+///|
+/// Win32 API `CertGetCertificateContextProperty` (`CRYPT32.dll`).
+/// - `p_cert_context`: `*CERT_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
+/// - `pv_data`: ptr (addr; optional, 0=NULL)
+/// - `pcb_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certgetcertificatecontextproperty>
 #cfg(platform="windows")
 #borrow(pcb_data)
 pub extern "C" fn cert_get_certificate_context_property(p_cert_context : UInt64, dw_prop_id : UInt32, pv_data : UInt64, pcb_data : Bytes) -> Int32 = "CertGetCertificateContextProperty"
 
-// dll: CRYPT32.dll
-// p_cert_context: *CERT_CONTEXT (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
-// pv_type_para: ptr (addr; optional, 0=NULL)
-// psz_name_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertGetNameStringW` (`CRYPT32.dll`).
+/// - `p_cert_context`: `*CERT_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
+/// - `pv_type_para`: ptr (addr; optional, 0=NULL)
+/// - `psz_name_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certgetnamestringw>
 #cfg(platform="windows")
 pub extern "C" fn cert_get_name_string_w(p_cert_context : UInt64, dw_type : UInt32, dw_flags : UInt32, pv_type_para : UInt64, psz_name_string : UInt64, cch_name_string : UInt32) -> UInt32 = "CertGetNameStringW"
 
-// dll: CRYPT32.dll
-// psz_obj_id: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `CertOIDToAlgId` (`CRYPT32.dll`).
+/// - `psz_obj_id`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certoidtoalgid>
 #cfg(platform="windows")
 pub extern "C" fn cert_oid_to_alg_id(psz_obj_id : UInt64) -> UInt32 = "CertOIDToAlgId"
 
-// dll: CRYPT32.dll
-// lpsz_store_provider: pointer typedef PSTR (addr; 0=NULL)
-// pv_para: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CertOpenStore` (`CRYPT32.dll`).
+/// - `lpsz_store_provider`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pv_para`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certopenstore>
 #cfg(platform="windows")
 pub extern "C" fn cert_open_store(lpsz_store_provider : UInt64, dw_encoding_type : UInt32, h_crypt_prov : UInt64, dw_flags : UInt32, pv_para : UInt64) -> UInt64 = "CertOpenStore"
 
-// dll: CRYPT32.dll
-// sz_subsystem_protocol: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CertOpenSystemStoreW` (`CRYPT32.dll`).
+/// - `sz_subsystem_protocol`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certopensystemstorew>
 #cfg(platform="windows")
 pub extern "C" fn cert_open_system_store_w(h_prov : UInt64, sz_subsystem_protocol : UInt64) -> UInt64 = "CertOpenSystemStoreW"
 
-// dll: CRYPT32.dll
+///|
+/// Win32 API `CryptMemAlloc` (`CRYPT32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-cryptmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn crypt_mem_alloc(cb_size : UInt32) -> UInt64 = "CryptMemAlloc"
 
-// dll: CRYPT32.dll
-// pv: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptMemFree` (`CRYPT32.dll`).
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-cryptmemfree>
 #cfg(platform="windows")
 pub extern "C" fn crypt_mem_free(pv : UInt64) -> Unit = "CryptMemFree"
 
-// dll: CRYPT32.dll
-// p_pfx: *CRYPT_INTEGER_BLOB (buffer)
+///|
+/// Win32 API `PFXIsPFXBlob` (`CRYPT32.dll`).
+/// - `p_pfx`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-pfxispfxblob>
 #cfg(platform="windows")
 #borrow(p_pfx)
 pub extern "C" fn pfx_is_pfx_blob(p_pfx : Bytes) -> Int32 = "PFXIsPFXBlob"

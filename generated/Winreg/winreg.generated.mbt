@@ -5,152 +5,204 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winreg"
 
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
+/// Win32 constant `ERROR_FILE_NOT_FOUND`.
 pub const ERROR_FILE_NOT_FOUND : UInt32 = 2U
 ///|
+/// Win32 constant `KEY_ALL_ACCESS`.
 pub const KEY_ALL_ACCESS : UInt32 = 983103U
 ///|
+/// Win32 constant `KEY_READ`.
 pub const KEY_READ : UInt32 = 131097U
 ///|
+/// Win32 constant `KEY_WRITE`.
 pub const KEY_WRITE : UInt32 = 131078U
 ///|
+/// Win32 constant `REG_DWORD`.
 pub const REG_DWORD : UInt32 = 4U
 ///|
+/// Win32 constant `REG_OPTION_NON_VOLATILE`.
 pub const REG_OPTION_NON_VOLATILE : UInt32 = 0U
 ///|
+/// Win32 constant `REG_SZ`.
 pub const REG_SZ : UInt32 = 1U
 ///|
+/// Win32 constant `RRF_RT_REG_DWORD`.
 pub const RRF_RT_REG_DWORD : UInt32 = 16U
 ///|
+/// Win32 constant `RRF_RT_REG_SZ`.
 pub const RRF_RT_REG_SZ : UInt32 = 2U
 
-// dll: ADVAPI32.dll
-// lp_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `AbortSystemShutdownW` (`ADVAPI32.dll`).
+/// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-abortsystemshutdownw>
 #cfg(platform="windows")
 pub extern "C" fn abort_system_shutdown_w(lp_machine_name : UInt64) -> Int32 = "AbortSystemShutdownW"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `RegCloseKey` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey>
 #cfg(platform="windows")
 pub extern "C" fn reg_close_key(h_key : UInt64) -> UInt32 = "RegCloseKey"
 
-// dll: ADVAPI32.dll
-// lp_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// phk_result: ptr (buffer)
+///|
+/// Win32 API `RegConnectRegistryW` (`ADVAPI32.dll`).
+/// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `phk_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistryw>
 #cfg(platform="windows")
 #borrow(phk_result)
 pub extern "C" fn reg_connect_registry_w(lp_machine_name : UInt64, h_key : UInt64, phk_result : Bytes) -> UInt32 = "RegConnectRegistryW"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PWSTR (addr; 0=NULL)
-// lp_class: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// phk_result: ptr (buffer)
-// lpdw_disposition: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegCreateKeyExW` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `phk_result`: ptr (buffer)
+/// - `lpdw_disposition`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexw>
 #cfg(platform="windows")
 #borrow(phk_result)
 pub extern "C" fn reg_create_key_ex_w(h_key : UInt64, lp_sub_key : UInt64, reserved : UInt32, lp_class : UInt64, dw_options : UInt32, sam_desired : UInt32, lp_security_attributes : UInt64, phk_result : Bytes, lpdw_disposition : UInt64) -> UInt32 = "RegCreateKeyExW"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RegDeleteKeyA` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeya>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_key_a(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteKeyA"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RegDeleteKeyW` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyw>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_key_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteKeyW"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegDeleteTreeW` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreew>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_tree_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteTreeW"
 
-// dll: ADVAPI32.dll
-// lp_value_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegDeleteValueW` (`ADVAPI32.dll`).
+/// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluew>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_value_w(h_key : UInt64, lp_value_name : UInt64) -> UInt32 = "RegDeleteValueW"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `RegDisablePredefinedCacheEx` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcacheex>
 #cfg(platform="windows")
 pub extern "C" fn reg_disable_predefined_cache_ex() -> UInt32 = "RegDisablePredefinedCacheEx"
 
-// dll: ADVAPI32.dll
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_name: ptr (buffer)
-// lp_reserved: ptr (addr; reserved, pass 0)
-// lp_class: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_class: ptr (addr; optional, 0=NULL)
-// lpft_last_write_time: *FILETIME (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegEnumKeyExW` (`ADVAPI32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_name`: ptr (buffer)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - `lp_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_class`: ptr (addr; optional, 0=NULL)
+/// - `lpft_last_write_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexw>
 #cfg(platform="windows")
 #borrow(lpcch_name)
 pub extern "C" fn reg_enum_key_ex_w(h_key : UInt64, dw_index : UInt32, lp_name : UInt64, lpcch_name : Bytes, lp_reserved : UInt64, lp_class : UInt64, lpcch_class : UInt64, lpft_last_write_time : UInt64) -> UInt32 = "RegEnumKeyExW"
 
-// dll: ADVAPI32.dll
-// lp_value_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpcch_value_name: ptr (buffer)
-// lp_reserved: ptr (addr; reserved, pass 0)
-// lp_type: ptr (addr; optional, 0=NULL)
-// lp_data: ptr (addr; optional, 0=NULL)
-// lpcb_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegEnumValueW` (`ADVAPI32.dll`).
+/// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpcch_value_name`: ptr (buffer)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - `lp_type`: ptr (addr; optional, 0=NULL)
+/// - `lp_data`: ptr (addr; optional, 0=NULL)
+/// - `lpcb_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluew>
 #cfg(platform="windows")
 #borrow(lpcch_value_name)
 pub extern "C" fn reg_enum_value_w(h_key : UInt64, dw_index : UInt32, lp_value_name : UInt64, lpcch_value_name : Bytes, lp_reserved : UInt64, lp_type : UInt64, lp_data : UInt64, lpcb_data : UInt64) -> UInt32 = "RegEnumValueW"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `RegFlushKey` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey>
 #cfg(platform="windows")
 pub extern "C" fn reg_flush_key(h_key : UInt64) -> UInt32 = "RegFlushKey"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_value: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pdw_type: ptr (addr; optional, 0=NULL)
-// pv_data: ptr (addr; optional, 0=NULL)
-// pcb_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegGetValueW` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_value`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pdw_type`: ptr (addr; optional, 0=NULL)
+/// - `pv_data`: ptr (addr; optional, 0=NULL)
+/// - `pcb_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluew>
 #cfg(platform="windows")
 pub extern "C" fn reg_get_value_w(hkey : UInt64, lp_sub_key : UInt64, lp_value : UInt64, dw_flags : UInt32, pdw_type : UInt64, pv_data : UInt64, pcb_data : UInt64) -> UInt32 = "RegGetValueW"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PSTR (addr; optional, 0=NULL)
-// phk_result: ptr (buffer)
+///|
+/// Win32 API `RegOpenKeyExA` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `phk_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexa>
 #cfg(platform="windows")
 #borrow(phk_result)
 pub extern "C" fn reg_open_key_ex_a(h_key : UInt64, lp_sub_key : UInt64, ul_options : UInt32, sam_desired : UInt32, phk_result : Bytes) -> UInt32 = "RegOpenKeyExA"
 
-// dll: ADVAPI32.dll
-// lp_sub_key: pointer typedef PWSTR (addr; optional, 0=NULL)
-// phk_result: ptr (buffer)
+///|
+/// Win32 API `RegOpenKeyExW` (`ADVAPI32.dll`).
+/// - `lp_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `phk_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw>
 #cfg(platform="windows")
 #borrow(phk_result)
 pub extern "C" fn reg_open_key_ex_w(h_key : UInt64, lp_sub_key : UInt64, ul_options : UInt32, sam_desired : UInt32, phk_result : Bytes) -> UInt32 = "RegOpenKeyExW"
 
-// dll: ADVAPI32.dll
-// lp_value_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_reserved: ptr (addr; reserved, pass 0)
-// lp_type: ptr (addr; optional, 0=NULL)
-// lp_data: ptr (addr; optional, 0=NULL)
-// lpcb_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegQueryValueExW` (`ADVAPI32.dll`).
+/// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - `lp_type`: ptr (addr; optional, 0=NULL)
+/// - `lp_data`: ptr (addr; optional, 0=NULL)
+/// - `lpcb_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexw>
 #cfg(platform="windows")
 pub extern "C" fn reg_query_value_ex_w(h_key : UInt64, lp_value_name : UInt64, lp_reserved : UInt64, lp_type : UInt64, lp_data : UInt64, lpcb_data : UInt64) -> UInt32 = "RegQueryValueExW"
 
-// dll: ADVAPI32.dll
-// lp_value_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RegSetValueExW` (`ADVAPI32.dll`).
+/// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexw>
 #cfg(platform="windows")
 pub extern "C" fn reg_set_value_ex_w(h_key : UInt64, lp_value_name : UInt64, reserved : UInt32, dw_type : UInt32, lp_data : UInt64, cb_data : UInt32) -> UInt32 = "RegSetValueExW"
 

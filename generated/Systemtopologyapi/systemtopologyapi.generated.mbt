@@ -5,84 +5,116 @@
 ///|
 pub const WIN32_PACKAGE : String = "Systemtopologyapi"
 
-/// sizeof(GROUP_AFFINITY)
+///|
+/// `sizeof(GROUP_AFFINITY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity>
 pub const SIZEOF_GROUP_AFFINITY : Int = 16
-/// sizeof(PROCESSOR_NUMBER)
+///|
+/// `sizeof(PROCESSOR_NUMBER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_number>
 pub const SIZEOF_PROCESSOR_NUMBER : Int = 4
 
-/// offsetof(GROUP_AFFINITY, Mask)
+///|
+/// `offsetof(GROUP_AFFINITY, Mask)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Mask : Int = 0
-/// offsetof(GROUP_AFFINITY, Group)
+///|
+/// `offsetof(GROUP_AFFINITY, Group)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Group : Int = 8
-/// offsetof(GROUP_AFFINITY, Reserved)
+///|
+/// `offsetof(GROUP_AFFINITY, Reserved)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Reserved : Int = 10
-/// offsetof(PROCESSOR_NUMBER, Group)
+///|
+/// `offsetof(PROCESSOR_NUMBER, Group)` (x64 bytes).
 pub const OFF_PROCESSOR_NUMBER_Group : Int = 0
-/// offsetof(PROCESSOR_NUMBER, Number)
+///|
+/// `offsetof(PROCESSOR_NUMBER, Number)` (x64 bytes).
 pub const OFF_PROCESSOR_NUMBER_Number : Int = 2
-/// offsetof(PROCESSOR_NUMBER, Reserved)
+///|
+/// `offsetof(PROCESSOR_NUMBER, Reserved)` (x64 bytes).
 pub const OFF_PROCESSOR_NUMBER_Reserved : Int = 3
 
-// dll: KERNEL32.dll
-// available_bytes: ptr (buffer)
+///|
+/// Win32 API `GetNumaAvailableMemoryNode` (`KERNEL32.dll`).
+/// - `available_bytes`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynode>
 #cfg(platform="windows")
 #borrow(available_bytes)
 pub extern "C" fn get_numa_available_memory_node(node : Byte, available_bytes : Bytes) -> Int32 = "GetNumaAvailableMemoryNode"
 
-// dll: KERNEL32.dll
-// available_bytes: ptr (buffer)
+///|
+/// Win32 API `GetNumaAvailableMemoryNodeEx` (`KERNEL32.dll`).
+/// - `available_bytes`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynodeex>
 #cfg(platform="windows")
 #borrow(available_bytes)
 pub extern "C" fn get_numa_available_memory_node_ex(node : UInt16, available_bytes : Bytes) -> Int32 = "GetNumaAvailableMemoryNodeEx"
 
-// dll: KERNEL32.dll
-// highest_node_number: ptr (buffer)
+///|
+/// Win32 API `GetNumaHighestNodeNumber` (`KERNEL32.dll`).
+/// - `highest_node_number`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
 #cfg(platform="windows")
 #borrow(highest_node_number)
 pub extern "C" fn get_numa_highest_node_number(highest_node_number : Bytes) -> Int32 = "GetNumaHighestNodeNumber"
 
-// dll: KERNEL32.dll
-// node_number: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaNodeNumberFromHandle` (`KERNEL32.dll`).
+/// - `node_number`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodenumberfromhandle>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_node_number_from_handle(h_file : UInt64, node_number : UInt64) -> Int32 = "GetNumaNodeNumberFromHandle"
 
-// dll: KERNEL32.dll
-// processor_mask: ptr (buffer)
+///|
+/// Win32 API `GetNumaNodeProcessorMask` (`KERNEL32.dll`).
+/// - `processor_mask`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodeprocessormask>
 #cfg(platform="windows")
 #borrow(processor_mask)
 pub extern "C" fn get_numa_node_processor_mask(node : Byte, processor_mask : Bytes) -> Int32 = "GetNumaNodeProcessorMask"
 
-// dll: KERNEL32.dll
-// processor_masks: *GROUP_AFFINITY (addr; optional, 0=NULL)
-// required_mask_count: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaNodeProcessorMask2` (`KERNEL32.dll`).
+/// - `processor_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - `required_mask_count`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks : UInt64, processor_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetNumaNodeProcessorMask2"
 
-// dll: KERNEL32.dll
-// processor_mask: *GROUP_AFFINITY (buffer)
+///|
+/// Win32 API `GetNumaNodeProcessorMaskEx` (`KERNEL32.dll`).
+/// - `processor_mask`: `*GROUP_AFFINITY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormaskex>
 #cfg(platform="windows")
 #borrow(processor_mask)
 pub extern "C" fn get_numa_node_processor_mask_ex(node : UInt16, processor_mask : Bytes) -> Int32 = "GetNumaNodeProcessorMaskEx"
 
-// dll: KERNEL32.dll
-// node_number: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaProcessorNode` (`KERNEL32.dll`).
+/// - `node_number`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornode>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_processor_node(processor : Byte, node_number : UInt64) -> Int32 = "GetNumaProcessorNode"
 
-// dll: KERNEL32.dll
-// processor: *PROCESSOR_NUMBER (buffer)
-// node_number: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaProcessorNodeEx` (`KERNEL32.dll`).
+/// - `processor`: `*PROCESSOR_NUMBER` (buffer)
+/// - `node_number`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornodeex>
 #cfg(platform="windows")
 #borrow(processor)
 pub extern "C" fn get_numa_processor_node_ex(processor : Bytes, node_number : UInt64) -> Int32 = "GetNumaProcessorNodeEx"
 
-// dll: KERNEL32.dll
-// node_number: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaProximityNode` (`KERNEL32.dll`).
+/// - `node_number`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaproximitynode>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNode"
 
-// dll: KERNEL32.dll
-// node_number: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetNumaProximityNodeEx` (`KERNEL32.dll`).
+/// - `node_number`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_proximity_node_ex(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"
 

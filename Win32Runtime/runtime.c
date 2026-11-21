@@ -320,8 +320,23 @@ int32_t win32_test_gil_free_elsewhere(void) {
 }
 
 #ifndef _WIN32
+#include <time.h>
 #include <unistd.h>
 #endif
+
+MOONBIT_FFI_EXPORT
+int64_t win32_test_now_ns(void) {
+#ifdef _WIN32
+  LARGE_INTEGER freq, cnt;
+  QueryPerformanceFrequency(&freq);
+  QueryPerformanceCounter(&cnt);
+  return (int64_t)((cnt.QuadPart * 1000000000LL) / freq.QuadPart);
+#else
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (int64_t)ts.tv_sec * 1000000000LL + (int64_t)ts.tv_nsec;
+#endif
+}
 
 typedef struct {
   volatile int64_t entered;
@@ -1780,6 +1795,42 @@ int32_t win32_hstring_copy_utf16(
   uint32_t n = ((uint32_t)max_units < len) ? (uint32_t)max_units : len;
   memcpy(dst, buf, (size_t)n * sizeof(uint16_t));
   return (int32_t)n;
+}
+
+static GIL_TLS int32_t g_hstring_last_hr = 0;
+
+MOONBIT_FFI_EXPORT
+void *win32_hstring_from_string(moonbit_string_t s) {
+  int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
+  if (len <= 0) {
+    g_hstring_last_hr = 0;
+    return win32_hstring_from_raw(0);
+  }
+  void *raw = NULL;
+  int32_t hr = hstring_create_raw((const uint16_t *)s, (uint32_t)len, &raw);
+  g_hstring_last_hr = hr;
+  if (hr < 0) {
+    return win32_hstring_from_raw(0);
+  }
+  return win32_hstring_from_raw((uint64_t)(uintptr_t)raw);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_hstring_last_hr(void) {
+  return g_hstring_last_hr;
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_hstring_to_string(void *obj) {
+  if (obj == NULL) return moonbit_make_string_raw(0);
+  win32_hstring_t *hs = (win32_hstring_t *)obj;
+  if (hs->raw == NULL) return moonbit_make_string_raw(0);
+  uint32_t len = 0;
+  const uint16_t *buf = hstring_raw_buffer(hs->raw, &len);
+  if (buf == NULL || len == 0) return moonbit_make_string_raw(0);
+  moonbit_string_t out = moonbit_make_string_raw((int32_t)len);
+  memcpy(out, buf, (size_t)len * sizeof(uint16_t));
+  return out;
 }
 
 MOONBIT_FFI_EXPORT

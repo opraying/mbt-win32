@@ -5,62 +5,85 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wtsapi32"
 
-// dll: WTSAPI32.dll
-// pb_active_session_exists: ptr (buffer)
+///|
+/// Win32 API `WTSActiveSessionExists` (`WTSAPI32.dll`).
+/// - `pb_active_session_exists`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pb_active_session_exists)
 pub extern "C" fn wts_active_session_exists(pb_active_session_exists : Bytes) -> Int32 = "WTSActiveSessionExists"
 
-// dll: WTSAPI32.dll
+///|
+/// Win32 API `WTSCloseServer` (`WTSAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtscloseserver>
 #cfg(platform="windows")
 pub extern "C" fn wts_close_server(h_server : UInt64) -> Unit = "WTSCloseServer"
 
-// dll: WTSAPI32.dll
-// h_server: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `WTSDisconnectSession` (`WTSAPI32.dll`).
+/// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
 #cfg(platform="windows")
 pub extern "C" fn wts_disconnect_session(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSDisconnectSession"
 
-// dll: WTSAPI32.dll
+///|
+/// Win32 API `WTSEnableChildSessions` (`WTSAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenablechildsessions>
 #cfg(platform="windows")
 pub extern "C" fn wts_enable_child_sessions(b_enable : Int32) -> Int32 = "WTSEnableChildSessions"
 
-// dll: WTSAPI32.dll
-// p_memory: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WTSFreeMemory` (`WTSAPI32.dll`).
+/// - `p_memory`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wts_free_memory(p_memory : UInt64) -> Unit = "WTSFreeMemory"
 
-// dll: WTSAPI32.dll
-// p_session_id: ptr (buffer)
+///|
+/// Win32 API `WTSGetChildSessionId` (`WTSAPI32.dll`).
+/// - `p_session_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
 #cfg(platform="windows")
 #borrow(p_session_id)
 pub extern "C" fn wts_get_child_session_id(p_session_id : Bytes) -> Int32 = "WTSGetChildSessionId"
 
-// dll: WTSAPI32.dll
-// pb_enabled: ptr (buffer)
+///|
+/// Win32 API `WTSIsChildSessionsEnabled` (`WTSAPI32.dll`).
+/// - `pb_enabled`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled>
 #cfg(platform="windows")
 #borrow(pb_enabled)
 pub extern "C" fn wts_is_child_sessions_enabled(pb_enabled : Bytes) -> Int32 = "WTSIsChildSessionsEnabled"
 
-// dll: WTSAPI32.dll
-// h_server: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `WTSLogoffSession` (`WTSAPI32.dll`).
+/// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
 #cfg(platform="windows")
 pub extern "C" fn wts_logoff_session(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSLogoffSession"
 
-// dll: WTSAPI32.dll
-// p_server_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `WTSOpenServerA` (`WTSAPI32.dll`).
+/// - `p_server_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenservera>
 #cfg(platform="windows")
 pub extern "C" fn wts_open_server_a(p_server_name : UInt64) -> UInt64 = "WTSOpenServerA"
 
-// dll: WTSAPI32.dll
-// p_server_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `WTSOpenServerW` (`WTSAPI32.dll`).
+/// - `p_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverw>
 #cfg(platform="windows")
 pub extern "C" fn wts_open_server_w(p_server_name : UInt64) -> UInt64 = "WTSOpenServerW"
 
-// dll: WTSAPI32.dll
+///|
+/// Win32 API `WTSUnRegisterSessionNotification` (`WTSAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification>
 #cfg(platform="windows")
 pub extern "C" fn wts_un_register_session_notification(h_wnd : UInt64) -> Int32 = "WTSUnRegisterSessionNotification"
 
-// dll: WTSAPI32.dll
+///|
+/// Win32 API `WTSVirtualChannelClose` (`WTSAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
 #cfg(platform="windows")
 pub extern "C" fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Int32 = "WTSVirtualChannelClose"
 

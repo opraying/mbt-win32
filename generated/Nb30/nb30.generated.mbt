@@ -5,42 +5,61 @@
 ///|
 pub const WIN32_PACKAGE : String = "Nb30"
 
-/// sizeof(NCB)
+///|
+/// `sizeof(NCB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-ncb>
 pub const SIZEOF_NCB : Int = 96
 
-/// offsetof(NCB, ncb_command)
+///|
+/// `offsetof(NCB, ncb_command)` (x64 bytes).
 pub const OFF_NCB_ncb_command : Int = 0
-/// offsetof(NCB, ncb_retcode)
+///|
+/// `offsetof(NCB, ncb_retcode)` (x64 bytes).
 pub const OFF_NCB_ncb_retcode : Int = 1
-/// offsetof(NCB, ncb_lsn)
+///|
+/// `offsetof(NCB, ncb_lsn)` (x64 bytes).
 pub const OFF_NCB_ncb_lsn : Int = 2
-/// offsetof(NCB, ncb_num)
+///|
+/// `offsetof(NCB, ncb_num)` (x64 bytes).
 pub const OFF_NCB_ncb_num : Int = 3
-/// offsetof(NCB, ncb_buffer)
+///|
+/// `offsetof(NCB, ncb_buffer)` (x64 bytes).
 pub const OFF_NCB_ncb_buffer : Int = 8
-/// offsetof(NCB, ncb_length)
+///|
+/// `offsetof(NCB, ncb_length)` (x64 bytes).
 pub const OFF_NCB_ncb_length : Int = 16
-/// offsetof(NCB, ncb_callname)
+///|
+/// `offsetof(NCB, ncb_callname)` (x64 bytes).
 pub const OFF_NCB_ncb_callname : Int = 18
-/// offsetof(NCB, ncb_name)
+///|
+/// `offsetof(NCB, ncb_name)` (x64 bytes).
 pub const OFF_NCB_ncb_name : Int = 34
-/// offsetof(NCB, ncb_rto)
+///|
+/// `offsetof(NCB, ncb_rto)` (x64 bytes).
 pub const OFF_NCB_ncb_rto : Int = 50
-/// offsetof(NCB, ncb_sto)
+///|
+/// `offsetof(NCB, ncb_sto)` (x64 bytes).
 pub const OFF_NCB_ncb_sto : Int = 51
-/// offsetof(NCB, ncb_post)
+///|
+/// `offsetof(NCB, ncb_post)` (x64 bytes).
 pub const OFF_NCB_ncb_post : Int = 56
-/// offsetof(NCB, ncb_lana_num)
+///|
+/// `offsetof(NCB, ncb_lana_num)` (x64 bytes).
 pub const OFF_NCB_ncb_lana_num : Int = 64
-/// offsetof(NCB, ncb_cmd_cplt)
+///|
+/// `offsetof(NCB, ncb_cmd_cplt)` (x64 bytes).
 pub const OFF_NCB_ncb_cmd_cplt : Int = 65
-/// offsetof(NCB, ncb_reserve)
+///|
+/// `offsetof(NCB, ncb_reserve)` (x64 bytes).
 pub const OFF_NCB_ncb_reserve : Int = 66
-/// offsetof(NCB, ncb_event)
+///|
+/// `offsetof(NCB, ncb_event)` (x64 bytes).
 pub const OFF_NCB_ncb_event : Int = 88
 
-// dll: NETAPI32.dll
-// pncb: *NCB (buffer)
+///|
+/// Win32 API `Netbios` (`NETAPI32.dll`).
+/// - `pncb`: `*NCB` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nb30/nf-nb30-netbios>
 #cfg(platform="windows")
 #borrow(pncb)
 pub extern "C" fn netbios(pncb : Bytes) -> Byte = "Netbios"

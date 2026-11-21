@@ -5,47 +5,68 @@
 ///|
 pub const WIN32_PACKAGE : String = "Minidumpapiset"
 
-/// sizeof(MINIDUMP_CALLBACK_INFORMATION)
+///|
+/// `sizeof(MINIDUMP_CALLBACK_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_callback_information>
 pub const SIZEOF_MINIDUMP_CALLBACK_INFORMATION : Int = 16
-/// sizeof(MINIDUMP_DIRECTORY)
+///|
+/// `sizeof(MINIDUMP_DIRECTORY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_directory>
 pub const SIZEOF_MINIDUMP_DIRECTORY : Int = 12
-/// sizeof(MINIDUMP_EXCEPTION_INFORMATION)
+///|
+/// `sizeof(MINIDUMP_EXCEPTION_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_exception_information>
 pub const SIZEOF_MINIDUMP_EXCEPTION_INFORMATION : Int = 16
-/// sizeof(MINIDUMP_USER_STREAM_INFORMATION)
+///|
+/// `sizeof(MINIDUMP_USER_STREAM_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_user_stream_information>
 pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int = 12
 
-/// offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackRoutine)
+///|
+/// `offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackRoutine)` (x64 bytes).
 pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackRoutine : Int = 0
-/// offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackParam)
+///|
+/// `offsetof(MINIDUMP_CALLBACK_INFORMATION, CallbackParam)` (x64 bytes).
 pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int = 8
-/// offsetof(MINIDUMP_DIRECTORY, StreamType)
+///|
+/// `offsetof(MINIDUMP_DIRECTORY, StreamType)` (x64 bytes).
 pub const OFF_MINIDUMP_DIRECTORY_StreamType : Int = 0
-/// offsetof(MINIDUMP_DIRECTORY, Location)
+///|
+/// `offsetof(MINIDUMP_DIRECTORY, Location)` (x64 bytes).
 pub const OFF_MINIDUMP_DIRECTORY_Location : Int = 4
-/// offsetof(MINIDUMP_EXCEPTION_INFORMATION, ThreadId)
+///|
+/// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ThreadId)` (x64 bytes).
 pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ThreadId : Int = 0
-/// offsetof(MINIDUMP_EXCEPTION_INFORMATION, ExceptionPointers)
+///|
+/// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ExceptionPointers)` (x64 bytes).
 pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ExceptionPointers : Int = 4
-/// offsetof(MINIDUMP_EXCEPTION_INFORMATION, ClientPointers)
+///|
+/// `offsetof(MINIDUMP_EXCEPTION_INFORMATION, ClientPointers)` (x64 bytes).
 pub const OFF_MINIDUMP_EXCEPTION_INFORMATION_ClientPointers : Int = 12
-/// offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamCount)
+///|
+/// `offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamCount)` (x64 bytes).
 pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamCount : Int = 0
-/// offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamArray)
+///|
+/// `offsetof(MINIDUMP_USER_STREAM_INFORMATION, UserStreamArray)` (x64 bytes).
 pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int = 4
 
-// dll: dbghelp.dll
-// base_of_dump: ptr (addr; 0=NULL)
-// dir: ptr (buffer)
-// stream_pointer: ptr (buffer)
-// stream_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `MiniDumpReadDumpStream` (`dbghelp.dll`).
+/// - `base_of_dump`: ptr (addr; 0=NULL)
+/// - `dir`: ptr (buffer)
+/// - `stream_pointer`: ptr (buffer)
+/// - `stream_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
 #cfg(platform="windows")
 #borrow(dir, stream_pointer)
 pub extern "C" fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32, dir : Bytes, stream_pointer : Bytes, stream_size : UInt64) -> Int32 = "MiniDumpReadDumpStream"
 
-// dll: dbghelp.dll
-// exception_param: *MINIDUMP_EXCEPTION_INFORMATION (addr; optional, 0=NULL)
-// user_stream_param: *MINIDUMP_USER_STREAM_INFORMATION (addr; optional, 0=NULL)
-// callback_param: *MINIDUMP_CALLBACK_INFORMATION (addr; optional, 0=NULL)
+///|
+/// Win32 API `MiniDumpWriteDump` (`dbghelp.dll`).
+/// - `exception_param`: `*MINIDUMP_EXCEPTION_INFORMATION` (addr; optional, 0=NULL)
+/// - `user_stream_param`: `*MINIDUMP_USER_STREAM_INFORMATION` (addr; optional, 0=NULL)
+/// - `callback_param`: `*MINIDUMP_CALLBACK_INFORMATION` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
 #cfg(platform="windows")
 pub extern "C" fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param : UInt64, user_stream_param : UInt64, callback_param : UInt64) -> Int32 = "MiniDumpWriteDump"
 

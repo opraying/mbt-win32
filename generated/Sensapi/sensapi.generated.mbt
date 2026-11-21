@@ -5,27 +5,37 @@
 ///|
 pub const WIN32_PACKAGE : String = "Sensapi"
 
-/// sizeof(QOCINFO)
+///|
+/// `sizeof(QOCINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/ns-sensapi-qocinfo>
 pub const SIZEOF_QOCINFO : Int = 16
 
-/// offsetof(QOCINFO, dwSize)
+///|
+/// `offsetof(QOCINFO, dwSize)` (x64 bytes).
 pub const OFF_QOCINFO_dwSize : Int = 0
-/// offsetof(QOCINFO, dwFlags)
+///|
+/// `offsetof(QOCINFO, dwFlags)` (x64 bytes).
 pub const OFF_QOCINFO_dwFlags : Int = 4
-/// offsetof(QOCINFO, dwInSpeed)
+///|
+/// `offsetof(QOCINFO, dwInSpeed)` (x64 bytes).
 pub const OFF_QOCINFO_dwInSpeed : Int = 8
-/// offsetof(QOCINFO, dwOutSpeed)
+///|
+/// `offsetof(QOCINFO, dwOutSpeed)` (x64 bytes).
 pub const OFF_QOCINFO_dwOutSpeed : Int = 12
 
-// dll: SensApi.dll
-// lpsz_destination: pointer typedef PWSTR (addr; 0=NULL)
-// lp_qoc_info: *QOCINFO (buffer)
+///|
+/// Win32 API `IsDestinationReachableW` (`SensApi.dll`).
+/// - `lpsz_destination`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_qoc_info`: `*QOCINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isdestinationreachablew>
 #cfg(platform="windows")
 #borrow(lp_qoc_info)
 pub extern "C" fn is_destination_reachable_w(lpsz_destination : UInt64, lp_qoc_info : Bytes) -> Int32 = "IsDestinationReachableW"
 
-// dll: SensApi.dll
-// lpdw_flags: ptr (buffer)
+///|
+/// Win32 API `IsNetworkAlive` (`SensApi.dll`).
+/// - `lpdw_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isnetworkalive>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
 pub extern "C" fn is_network_alive(lpdw_flags : Bytes) -> Int32 = "IsNetworkAlive"

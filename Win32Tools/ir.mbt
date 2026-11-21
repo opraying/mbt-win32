@@ -205,6 +205,7 @@ pub struct UnitIr {
   constants : Array[ConstIr]
   struct_offsets : Array[FieldOffsetIr]
   interfaces : Array[InterfaceIr]
+  doc_urls : Map[String, String]
 }
 
 ///|

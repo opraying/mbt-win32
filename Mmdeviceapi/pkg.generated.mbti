@@ -34,6 +34,10 @@ pub const ERole_enum_count : Int32 = 3
 
 pub const E_NOTFOUND : Int32 = -2147023728
 
+pub const OFF_PROPERTYKEY_fmtid : Int32 = 0
+
+pub const OFF_PROPERTYKEY_pid : Int32 = 16
+
 pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
 
 pub const SIZEOF_PROPERTYKEY : Int32 = 20

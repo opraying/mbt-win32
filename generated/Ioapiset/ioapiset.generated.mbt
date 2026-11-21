@@ -5,87 +5,119 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ioapiset"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(OVERLAPPED_ENTRY)
+///|
+/// `sizeof(OVERLAPPED_ENTRY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped_entry>
 pub const SIZEOF_OVERLAPPED_ENTRY : Int = 32
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(OVERLAPPED_ENTRY, lpCompletionKey)
+///|
+/// `offsetof(OVERLAPPED_ENTRY, lpCompletionKey)` (x64 bytes).
 pub const OFF_OVERLAPPED_ENTRY_lpCompletionKey : Int = 0
-/// offsetof(OVERLAPPED_ENTRY, lpOverlapped)
+///|
+/// `offsetof(OVERLAPPED_ENTRY, lpOverlapped)` (x64 bytes).
 pub const OFF_OVERLAPPED_ENTRY_lpOverlapped : Int = 8
-/// offsetof(OVERLAPPED_ENTRY, Internal)
+///|
+/// `offsetof(OVERLAPPED_ENTRY, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_ENTRY_Internal : Int = 16
-/// offsetof(OVERLAPPED_ENTRY, dwNumberOfBytesTransferred)
+///|
+/// `offsetof(OVERLAPPED_ENTRY, dwNumberOfBytesTransferred)` (x64 bytes).
 pub const OFF_OVERLAPPED_ENTRY_dwNumberOfBytesTransferred : Int = 24
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CancelIo` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_io(h_file : UInt64) -> Int32 = "CancelIo"
 
-// dll: KERNEL32.dll
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CancelIoEx` (`KERNEL32.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelioex>
 #cfg(platform="windows")
 pub extern "C" fn cancel_io_ex(h_file : UInt64, lp_overlapped : UInt64) -> Int32 = "CancelIoEx"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CancelSynchronousIo` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelsynchronousio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_synchronous_io(h_thread : UInt64) -> Int32 = "CancelSynchronousIo"
 
-// dll: KERNEL32.dll
-// existing_completion_port: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateIoCompletionPort` (`KERNEL32.dll`).
+/// - `existing_completion_port`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-createiocompletionport>
 #cfg(platform="windows")
 pub extern "C" fn create_io_completion_port(file_handle : UInt64, existing_completion_port : UInt64, completion_key : UInt64, number_of_concurrent_threads : UInt32) -> UInt64 = "CreateIoCompletionPort"
 
-// dll: KERNEL32.dll
-// lp_in_buffer: ptr (addr; optional, 0=NULL)
-// lp_out_buffer: ptr (addr; optional, 0=NULL)
-// lp_bytes_returned: ptr (addr; optional, 0=NULL)
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `DeviceIoControl` (`KERNEL32.dll`).
+/// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_returned`: ptr (addr; optional, 0=NULL)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-deviceiocontrol>
 #cfg(platform="windows")
 pub extern "C" fn device_io_control(h_device : UInt64, dw_io_control_code : UInt32, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_returned : UInt64, lp_overlapped : UInt64) -> Int32 = "DeviceIoControl"
 
-// dll: KERNEL32.dll
-// lp_overlapped: *OVERLAPPED (addr; 0=NULL)
-// lp_number_of_bytes_transferred: ptr (buffer)
+///|
+/// Win32 API `GetOverlappedResult` (`KERNEL32.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - `lp_number_of_bytes_transferred`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresult>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_transferred)
 pub extern "C" fn get_overlapped_result(h_file : UInt64, lp_overlapped : UInt64, lp_number_of_bytes_transferred : Bytes, b_wait : Int32) -> Int32 = "GetOverlappedResult"
 
-// dll: KERNEL32.dll
-// lp_overlapped: *OVERLAPPED (addr; 0=NULL)
-// lp_number_of_bytes_transferred: ptr (buffer)
+///|
+/// Win32 API `GetOverlappedResultEx` (`KERNEL32.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - `lp_number_of_bytes_transferred`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresultex>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_transferred)
 pub extern "C" fn get_overlapped_result_ex(h_file : UInt64, lp_overlapped : UInt64, lp_number_of_bytes_transferred : Bytes, dw_milliseconds : UInt32, b_alertable : Int32) -> Int32 = "GetOverlappedResultEx"
 
-// dll: KERNEL32.dll
-// lp_number_of_bytes_transferred: ptr (buffer)
-// lp_completion_key: ptr (buffer)
-// lp_overlapped: ptr (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `GetQueuedCompletionStatus` (`KERNEL32.dll`).
+/// - `lp_number_of_bytes_transferred`: ptr (buffer)
+/// - `lp_completion_key`: ptr (buffer)
+/// - `lp_overlapped`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatus>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_transferred, lp_completion_key, lp_overlapped)
 pub extern "C" fn get_queued_completion_status(completion_port : UInt64, lp_number_of_bytes_transferred : Bytes, lp_completion_key : Bytes, lp_overlapped : Bytes, dw_milliseconds : UInt32) -> Int32 = "win32_nogil_Ioapiset_GetQueuedCompletionStatus"
 
-// dll: KERNEL32.dll
-// lp_completion_port_entries: *OVERLAPPED_ENTRY (buffer)
-// ul_num_entries_removed: ptr (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `GetQueuedCompletionStatusEx` (`KERNEL32.dll`).
+/// - `lp_completion_port_entries`: `*OVERLAPPED_ENTRY` (buffer)
+/// - `ul_num_entries_removed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatusex>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_completion_port_entries, ul_num_entries_removed)
 pub extern "C" fn get_queued_completion_status_ex(completion_port : UInt64, lp_completion_port_entries : Bytes, ul_count : UInt32, ul_num_entries_removed : Bytes, dw_milliseconds : UInt32, f_alertable : Int32) -> Int32 = "win32_nogil_Ioapiset_GetQueuedCompletionStatusEx"
 
-// dll: KERNEL32.dll
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `PostQueuedCompletionStatus` (`KERNEL32.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus>
 #cfg(platform="windows")
 pub extern "C" fn post_queued_completion_status(completion_port : UInt64, dw_number_of_bytes_transferred : UInt32, dw_completion_key : UInt64, lp_overlapped : UInt64) -> Int32 = "PostQueuedCompletionStatus"
 

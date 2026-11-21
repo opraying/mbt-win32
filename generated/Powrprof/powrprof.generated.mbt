@@ -5,44 +5,62 @@
 ///|
 pub const WIN32_PACKAGE : String = "Powrprof"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `CanUserWritePwrScheme` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-canuserwritepwrscheme>
 #cfg(platform="windows")
 pub extern "C" fn can_user_write_pwr_scheme() -> Byte = "CanUserWritePwrScheme"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `DeletePwrScheme` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
 #cfg(platform="windows")
 pub extern "C" fn delete_pwr_scheme(ui_id : UInt32) -> Byte = "DeletePwrScheme"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `DevicePowerClose` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerclose>
 #cfg(platform="windows")
 pub extern "C" fn device_power_close() -> Byte = "DevicePowerClose"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `DevicePowerOpen` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepoweropen>
 #cfg(platform="windows")
 pub extern "C" fn device_power_open(debug_mask : UInt32) -> Byte = "DevicePowerOpen"
 
-// dll: POWRPROF.dll
-// pui_id: ptr (buffer)
+///|
+/// Win32 API `GetActivePwrScheme` (`POWRPROF.dll`).
+/// - `pui_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme>
 #cfg(platform="windows")
 #borrow(pui_id)
 pub extern "C" fn get_active_pwr_scheme(pui_id : Bytes) -> Byte = "GetActivePwrScheme"
 
-// dll: POWRPROF.dll
-// pui_max: ptr (buffer)
-// pui_min: ptr (buffer)
+///|
+/// Win32 API `GetPwrDiskSpindownRange` (`POWRPROF.dll`).
+/// - `pui_max`: ptr (buffer)
+/// - `pui_min`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
 #cfg(platform="windows")
 #borrow(pui_max, pui_min)
 pub extern "C" fn get_pwr_disk_spindown_range(pui_max : Bytes, pui_min : Bytes) -> Byte = "GetPwrDiskSpindownRange"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `IsPwrHibernateAllowed` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrhibernateallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_hibernate_allowed() -> Byte = "IsPwrHibernateAllowed"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `IsPwrShutdownAllowed` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrshutdownallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_shutdown_allowed() -> Byte = "IsPwrShutdownAllowed"
 
-// dll: POWRPROF.dll
+///|
+/// Win32 API `IsPwrSuspendAllowed` (`POWRPROF.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrsuspendallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_suspend_allowed() -> Byte = "IsPwrSuspendAllowed"
 

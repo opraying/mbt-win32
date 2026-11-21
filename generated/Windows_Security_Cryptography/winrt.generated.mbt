@@ -62,12 +62,15 @@ fn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes
 // `Windows.Security.Cryptography.BinaryStringEncoding` (i4)
 
 ///|
+/// `Windows.Security.Cryptography.BinaryStringEncoding::Utf8` = `0`.
 pub const BINARY_STRING_ENCODING_UTF8 : Int = 0
 
 ///|
+/// `Windows.Security.Cryptography.BinaryStringEncoding::Utf16LE` = `1`.
 pub const BINARY_STRING_ENCODING_UTF16_LE : Int = 1
 
 ///|
+/// `Windows.Security.Cryptography.BinaryStringEncoding::Utf16BE` = `2`.
 pub const BINARY_STRING_ENCODING_UTF16_BE : Int = 2
 
 // ---------------------------------------------------------------------------
@@ -76,6 +79,7 @@ pub const BINARY_STRING_ENCODING_UTF16_BE : Int = 2
 
 ///|
 /// `Windows.Storage.Streams.IBuffer` {905a0fe0-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer>
 pub struct IBuffer {
   ptr : @Win32Runtime.ComPtr
 }
@@ -142,6 +146,7 @@ pub fn IBuffer::set_length(self : IBuffer, value : UInt) -> Unit raise @Win32Run
 
 ///|
 /// `Windows.Security.Cryptography.ICryptographicBufferStatics` {320b7e22-3cb0-4cdf-8663-1d28910065eb}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics>
 pub struct ICryptographicBufferStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -296,6 +301,7 @@ pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptograph
 
 ///|
 /// Runtime class name of `Windows.Security.Cryptography.CryptographicBuffer`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.cryptographicbuffer>
 pub const CRYPTOGRAPHIC_BUFFER_CLASS : String = "Windows.Security.Cryptography.CryptographicBuffer"
 
 ///|

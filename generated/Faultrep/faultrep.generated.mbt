@@ -5,16 +5,22 @@
 ///|
 pub const WIN32_PACKAGE : String = "Faultrep"
 
-/// sizeof(EXCEPTION_POINTERS)
+///|
+/// `sizeof(EXCEPTION_POINTERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_pointers>
 pub const SIZEOF_EXCEPTION_POINTERS : Int = 16
 
-/// offsetof(EXCEPTION_POINTERS, ExceptionRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ExceptionRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int = 0
-/// offsetof(EXCEPTION_POINTERS, ContextRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ContextRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 
-// dll: faultrep.dll
-// pep: *EXCEPTION_POINTERS (buffer)
+///|
+/// Win32 API `ReportFault` (`faultrep.dll`).
+/// - `pep`: `*EXCEPTION_POINTERS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault>
 #cfg(platform="windows")
 #borrow(pep)
 pub extern "C" fn report_fault(pep : Bytes, dw_opt : UInt32) -> Int32 = "ReportFault"

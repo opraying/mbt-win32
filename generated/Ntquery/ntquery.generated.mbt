@@ -5,29 +5,36 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ntquery"
 
-// dll: query.dll
-// pp_i_unk: ptr (buffer)
+///|
+/// Win32 API `BindIFilterFromStorage` (`query.dll`).
+/// - `pp_i_unk`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstorage>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
 pub extern "C" fn bind_i_filter_from_storage(p_stg : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "BindIFilterFromStorage"
 
-// dll: query.dll
-// pp_i_unk: ptr (buffer)
+///|
+/// Win32 API `BindIFilterFromStream` (`query.dll`).
+/// - `pp_i_unk`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstream>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
 pub extern "C" fn bind_i_filter_from_stream(p_stm : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "BindIFilterFromStream"
 
-// dll: query.dll
-// pwcs_path: pointer typedef PWSTR (addr; 0=NULL)
-// pp_i_unk: ptr (buffer)
+///|
+/// Win32 API `LoadIFilter` (`query.dll`).
+/// - `pwcs_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_i_unk`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-loadifilter>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
 pub extern "C" fn load_i_filter(pwcs_path : UInt64, p_unk_outer : UInt64, pp_i_unk : Bytes) -> Int32 = "LoadIFilter"
 
-// dll: query.dll
-// pwcs_path: pointer typedef PWSTR (addr; 0=NULL)
-// riid: *Guid (buffer)
-// pp_i_unk: ptr (buffer)
+///|
+/// Win32 API `LoadIFilterEx` (`query.dll`).
+/// - `pwcs_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `riid`: `*Guid` (buffer)
+/// - `pp_i_unk`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, pp_i_unk)
 pub extern "C" fn load_i_filter_ex(pwcs_path : UInt64, dw_flags : UInt32, riid : Bytes, pp_i_unk : Bytes) -> Int32 = "LoadIFilterEx"

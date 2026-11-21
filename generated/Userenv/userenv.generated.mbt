@@ -5,61 +5,84 @@
 ///|
 pub const WIN32_PACKAGE : String = "Userenv"
 
-// dll: USERENV.dll
-// lp_environment: ptr (buffer)
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateEnvironmentBlock` (`USERENV.dll`).
+/// - `lp_environment`: ptr (buffer)
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
 #borrow(lp_environment)
 pub extern "C" fn create_environment_block(lp_environment : Bytes, h_token : UInt64, b_inherit : Int32) -> Int32 = "CreateEnvironmentBlock"
 
-// dll: USERENV.dll
-// lp_sid_string: pointer typedef PWSTR (addr; 0=NULL)
-// lp_profile_path: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_computer_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DeleteProfileW` (`USERENV.dll`).
+/// - `lp_sid_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_profile_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-deleteprofilew>
 #cfg(platform="windows")
 pub extern "C" fn delete_profile_w(lp_sid_string : UInt64, lp_profile_path : UInt64, lp_computer_name : UInt64) -> Int32 = "DeleteProfileW"
 
-// dll: USERENV.dll
-// lp_environment: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DestroyEnvironmentBlock` (`USERENV.dll`).
+/// - `lp_environment`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-destroyenvironmentblock>
 #cfg(platform="windows")
 pub extern "C" fn destroy_environment_block(lp_environment : UInt64) -> Int32 = "DestroyEnvironmentBlock"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `EnterCriticalPolicySection` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn enter_critical_policy_section(b_machine : Int32) -> UInt64 = "EnterCriticalPolicySection"
 
-// dll: USERENV.dll
-// lpwsz_mgmt_product: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GenerateGPNotification` (`USERENV.dll`).
+/// - `lpwsz_mgmt_product`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn generate_gp_notification(b_machine : Int32, lpwsz_mgmt_product : UInt64, dw_mgmt_product_options : UInt32) -> UInt32 = "GenerateGPNotification"
 
-// dll: USERENV.dll
-// dw_flags: ptr (buffer)
+///|
+/// Win32 API `GetProfileType` (`USERENV.dll`).
+/// - `dw_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getprofiletype>
 #cfg(platform="windows")
 #borrow(dw_flags)
 pub extern "C" fn get_profile_type(dw_flags : Bytes) -> Int32 = "GetProfileType"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `LeaveCriticalPolicySection` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn leave_critical_policy_section(h_section : UInt64) -> Int32 = "LeaveCriticalPolicySection"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `RefreshPolicy` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicy>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy(b_machine : Int32) -> Int32 = "RefreshPolicy"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `RefreshPolicyEx` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicyex>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy_ex(b_machine : Int32, dw_options : UInt32) -> Int32 = "RefreshPolicyEx"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `RegisterGPNotification` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn register_gp_notification(h_event : UInt64, b_machine : Int32) -> Int32 = "RegisterGPNotification"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `UnloadUserProfile` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
 #cfg(platform="windows")
 pub extern "C" fn unload_user_profile(h_token : UInt64, h_profile : UInt64) -> Int32 = "UnloadUserProfile"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `UnregisterGPNotification` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn unregister_gp_notification(h_event : UInt64) -> Int32 = "UnregisterGPNotification"
 

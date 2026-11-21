@@ -5,141 +5,234 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wincodec"
 
-/// sizeof(WICRect)
+///|
+/// `sizeof(STATSTG)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-statstg>
+pub const SIZEOF_STATSTG : Int = 80
+///|
+/// `sizeof(WICRect)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/ns-wincodec-wicrect>
 pub const SIZEOF_WICRect : Int = 16
 
-/// offsetof(WICRect, X)
+///|
+/// `offsetof(STATSTG, pwcsName)` (x64 bytes).
+pub const OFF_STATSTG_pwcsName : Int = 0
+///|
+/// `offsetof(STATSTG, type)` (x64 bytes).
+pub const OFF_STATSTG_type : Int = 8
+///|
+/// `offsetof(STATSTG, cbSize)` (x64 bytes).
+pub const OFF_STATSTG_cbSize : Int = 16
+///|
+/// `offsetof(STATSTG, mtime)` (x64 bytes).
+pub const OFF_STATSTG_mtime : Int = 24
+///|
+/// `offsetof(STATSTG, ctime)` (x64 bytes).
+pub const OFF_STATSTG_ctime : Int = 32
+///|
+/// `offsetof(STATSTG, atime)` (x64 bytes).
+pub const OFF_STATSTG_atime : Int = 40
+///|
+/// `offsetof(STATSTG, grfMode)` (x64 bytes).
+pub const OFF_STATSTG_grfMode : Int = 48
+///|
+/// `offsetof(STATSTG, grfLocksSupported)` (x64 bytes).
+pub const OFF_STATSTG_grfLocksSupported : Int = 52
+///|
+/// `offsetof(STATSTG, clsid)` (x64 bytes).
+pub const OFF_STATSTG_clsid : Int = 56
+///|
+/// `offsetof(STATSTG, grfStateBits)` (x64 bytes).
+pub const OFF_STATSTG_grfStateBits : Int = 72
+///|
+/// `offsetof(STATSTG, reserved)` (x64 bytes).
+pub const OFF_STATSTG_reserved : Int = 76
+///|
+/// `offsetof(WICRect, X)` (x64 bytes).
 pub const OFF_WICRect_X : Int = 0
-/// offsetof(WICRect, Y)
+///|
+/// `offsetof(WICRect, Y)` (x64 bytes).
 pub const OFF_WICRect_Y : Int = 4
-/// offsetof(WICRect, Width)
+///|
+/// `offsetof(WICRect, Width)` (x64 bytes).
 pub const OFF_WICRect_Width : Int = 8
-/// offsetof(WICRect, Height)
+///|
+/// `offsetof(WICRect, Height)` (x64 bytes).
 pub const OFF_WICRect_Height : Int = 12
 
 ///|
+/// Win32 constant `WICBitmapCacheOnDemand`.
 pub const WICBitmapCacheOnDemand : Int32 = 1
 ///|
+/// Win32 constant `WICBitmapCacheOnLoad`.
 pub const WICBitmapCacheOnLoad : Int32 = 2
 ///|
+/// Win32 constant `WICBitmapDitherTypeDualSpiral4x4`.
 pub const WICBitmapDitherTypeDualSpiral4x4 : Int32 = 6
 ///|
+/// Win32 constant `WICBitmapDitherTypeDualSpiral8x8`.
 pub const WICBitmapDitherTypeDualSpiral8x8 : Int32 = 7
 ///|
+/// Win32 constant `WICBitmapDitherTypeErrorDiffusion`.
 pub const WICBitmapDitherTypeErrorDiffusion : Int32 = 8
 ///|
+/// Win32 constant `WICBitmapDitherTypeNone`.
 pub const WICBitmapDitherTypeNone : Int32 = 0
 ///|
+/// Win32 constant `WICBitmapDitherTypeOrdered16x16`.
 pub const WICBitmapDitherTypeOrdered16x16 : Int32 = 3
 ///|
+/// Win32 constant `WICBitmapDitherTypeOrdered4x4`.
 pub const WICBitmapDitherTypeOrdered4x4 : Int32 = 1
 ///|
+/// Win32 constant `WICBitmapDitherTypeOrdered8x8`.
 pub const WICBitmapDitherTypeOrdered8x8 : Int32 = 2
 ///|
+/// Win32 constant `WICBitmapDitherTypeSolid`.
 pub const WICBitmapDitherTypeSolid : Int32 = 0
 ///|
+/// Win32 constant `WICBitmapDitherTypeSpiral4x4`.
 pub const WICBitmapDitherTypeSpiral4x4 : Int32 = 4
 ///|
+/// Win32 constant `WICBitmapDitherTypeSpiral8x8`.
 pub const WICBitmapDitherTypeSpiral8x8 : Int32 = 5
 ///|
+/// Win32 constant `WICBitmapEncoderCacheInMemory`.
 pub const WICBitmapEncoderCacheInMemory : Int32 = 0
 ///|
+/// Win32 constant `WICBitmapEncoderCacheTempFile`.
 pub const WICBitmapEncoderCacheTempFile : Int32 = 1
 ///|
+/// Win32 constant `WICBitmapEncoderNoCache`.
 pub const WICBitmapEncoderNoCache : Int32 = 2
 ///|
+/// Win32 constant `WICBitmapLockRead`.
 pub const WICBitmapLockRead : Int32 = 1
 ///|
+/// Win32 constant `WICBitmapLockWrite`.
 pub const WICBitmapLockWrite : Int32 = 2
 ///|
+/// Win32 constant `WICBitmapNoCache`.
 pub const WICBitmapNoCache : Int32 = 0
 ///|
+/// Win32 constant `WICBitmapPaletteTypeCustom`.
 pub const WICBitmapPaletteTypeCustom : Int32 = 0
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedBW`.
 pub const WICBitmapPaletteTypeFixedBW : Int32 = 2
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedGray16`.
 pub const WICBitmapPaletteTypeFixedGray16 : Int32 = 11
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedGray256`.
 pub const WICBitmapPaletteTypeFixedGray256 : Int32 = 12
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedGray4`.
 pub const WICBitmapPaletteTypeFixedGray4 : Int32 = 10
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone125`.
 pub const WICBitmapPaletteTypeFixedHalftone125 : Int32 = 6
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone216`.
 pub const WICBitmapPaletteTypeFixedHalftone216 : Int32 = 7
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone252`.
 pub const WICBitmapPaletteTypeFixedHalftone252 : Int32 = 8
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone256`.
 pub const WICBitmapPaletteTypeFixedHalftone256 : Int32 = 9
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone27`.
 pub const WICBitmapPaletteTypeFixedHalftone27 : Int32 = 4
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone64`.
 pub const WICBitmapPaletteTypeFixedHalftone64 : Int32 = 5
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedHalftone8`.
 pub const WICBitmapPaletteTypeFixedHalftone8 : Int32 = 3
 ///|
+/// Win32 constant `WICBitmapPaletteTypeFixedWebPalette`.
 pub const WICBitmapPaletteTypeFixedWebPalette : Int32 = 7
 ///|
+/// Win32 constant `WICBitmapPaletteTypeMedianCut`.
 pub const WICBitmapPaletteTypeMedianCut : Int32 = 1
 ///|
+/// Win32 constant `WICDecodeMetadataCacheOnDemand`.
 pub const WICDecodeMetadataCacheOnDemand : Int32 = 0
 ///|
+/// Win32 constant `WICDecodeMetadataCacheOnLoad`.
 pub const WICDecodeMetadataCacheOnLoad : Int32 = 1
 
-// dll: WindowsCodecs.dll
-// dst_format: *Guid (buffer)
-// pp_i_dst: *IWICBitmapSource (buffer)
+///|
+/// Win32 API `WICConvertBitmapSource` (`WindowsCodecs.dll`).
+/// - `dst_format`: `*Guid` (buffer)
+/// - `pp_i_dst`: `*IWICBitmapSource` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicconvertbitmapsource>
 #cfg(platform="windows")
 #borrow(dst_format, pp_i_dst)
 pub extern "C" fn wic_convert_bitmap_source(dst_format : Bytes, p_i_src : UInt64, pp_i_dst : Bytes) -> Int32 = "WICConvertBitmapSource"
 
-// dll: WindowsCodecs.dll
-// pixel_format: *Guid (buffer)
-// pp_i_bitmap: *IWICBitmap (buffer)
+///|
+/// Win32 API `WICCreateBitmapFromSection` (`WindowsCodecs.dll`).
+/// - `pixel_format`: `*Guid` (buffer)
+/// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsection>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
 pub extern "C" fn wic_create_bitmap_from_section(width : UInt32, height : UInt32, pixel_format : Bytes, h_section : UInt64, stride : UInt32, offset : UInt32, pp_i_bitmap : Bytes) -> Int32 = "WICCreateBitmapFromSection"
 
-// dll: WindowsCodecs.dll
-// pixel_format: *Guid (buffer)
-// pp_i_bitmap: *IWICBitmap (buffer)
+///|
+/// Win32 API `WICCreateBitmapFromSectionEx` (`WindowsCodecs.dll`).
+/// - `pixel_format`: `*Guid` (buffer)
+/// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsectionex>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
 pub extern "C" fn wic_create_bitmap_from_section_ex(width : UInt32, height : UInt32, pixel_format : Bytes, h_section : UInt64, stride : UInt32, offset : UInt32, desired_access_level : Int32, pp_i_bitmap : Bytes) -> Int32 = "WICCreateBitmapFromSectionEx"
 
-// dll: WindowsCodecs.dll
-// guid_container_format: *Guid (buffer)
-// pcb_size: ptr (buffer)
+///|
+/// Win32 API `WICGetMetadataContentSize` (`WindowsCodecs.dll`).
+/// - `guid_container_format`: `*Guid` (buffer)
+/// - `pcb_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicgetmetadatacontentsize>
 #cfg(platform="windows")
 #borrow(guid_container_format, pcb_size)
 pub extern "C" fn wic_get_metadata_content_size(guid_container_format : Bytes, p_i_writer : UInt64, pcb_size : Bytes) -> Int32 = "WICGetMetadataContentSize"
 
-// dll: WindowsCodecs.dll
-// guid: *Guid (buffer)
-// wz_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_actual: ptr (buffer)
+///|
+/// Win32 API `WICMapGuidToShortName` (`WindowsCodecs.dll`).
+/// - `guid`: `*Guid` (buffer)
+/// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_actual`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapguidtoshortname>
 #cfg(platform="windows")
 #borrow(guid, pcch_actual)
 pub extern "C" fn wic_map_guid_to_short_name(guid : Bytes, cch_name : UInt32, wz_name : UInt64, pcch_actual : Bytes) -> Int32 = "WICMapGuidToShortName"
 
-// dll: WindowsCodecs.dll
-// guid_metadata_format: *Guid (buffer)
-// pwz_schema: pointer typedef PWSTR (addr; 0=NULL)
-// wz_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_actual: ptr (buffer)
+///|
+/// Win32 API `WICMapSchemaToName` (`WindowsCodecs.dll`).
+/// - `guid_metadata_format`: `*Guid` (buffer)
+/// - `pwz_schema`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_actual`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapschematoname>
 #cfg(platform="windows")
 #borrow(guid_metadata_format, pcch_actual)
 pub extern "C" fn wic_map_schema_to_name(guid_metadata_format : Bytes, pwz_schema : UInt64, cch_name : UInt32, wz_name : UInt64, pcch_actual : Bytes) -> Int32 = "WICMapSchemaToName"
 
-// dll: WindowsCodecs.dll
-// wz_name: pointer typedef PWSTR (addr; 0=NULL)
-// pguid: *Guid (buffer)
+///|
+/// Win32 API `WICMapShortNameToGuid` (`WindowsCodecs.dll`).
+/// - `wz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pguid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapshortnametoguid>
 #cfg(platform="windows")
 #borrow(pguid)
 pub extern "C" fn wic_map_short_name_to_guid(wz_name : UInt64, pguid : Bytes) -> Int32 = "WICMapShortNameToGuid"
 
-// dll: WindowsCodecs.dll
-// guid_container_format: *Guid (buffer)
+///|
+/// Win32 API `WICSerializeMetadataContent` (`WindowsCodecs.dll`).
+/// - `guid_container_format`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicserializemetadatacontent>
 #cfg(platform="windows")
 #borrow(guid_container_format)
 pub extern "C" fn wic_serialize_metadata_content(guid_container_format : Bytes, p_i_writer : UInt64, dw_persist_options : UInt32, p_i_stream : UInt64) -> Int32 = "WICSerializeMetadataContent"
@@ -164,6 +257,7 @@ pub fn iid_iwic_bitmap() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmap` (inherits `IWICBitmapSource`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmap>
 pub struct IWICBitmap {
   ptr : @Win32Runtime.ComPtr
 }
@@ -278,6 +372,7 @@ pub fn iid_iwic_bitmap_encoder() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapEncoder` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapencoder>
 pub struct IWICBitmapEncoder {
   ptr : @Win32Runtime.ComPtr
 }
@@ -404,6 +499,7 @@ pub fn iid_iwic_bitmap_frame_encode() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapFrameEncode` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapframeencode>
 pub struct IWICBitmapFrameEncode {
   ptr : @Win32Runtime.ComPtr
 }
@@ -536,6 +632,7 @@ pub fn iid_iwic_bitmap_lock() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapLock` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmaplock>
 pub struct IWICBitmapLock {
   ptr : @Win32Runtime.ComPtr
 }
@@ -626,6 +723,7 @@ pub fn iid_iwic_bitmap_source() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapSource` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapsource>
 pub struct IWICBitmapSource {
   ptr : @Win32Runtime.ComPtr
 }
@@ -722,6 +820,7 @@ pub fn iid_iwic_imaging_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICImagingFactory` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicimagingfactory>
 pub struct IWICImagingFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -938,6 +1037,7 @@ pub fn iid_iwic_stream() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICStream` (inherits `IStream`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicstream>
 pub struct IWICStream {
   ptr : @Win32Runtime.ComPtr
 }

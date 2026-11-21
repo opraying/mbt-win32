@@ -5,32 +5,36 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dbgeng"
 
-// dll: dbgeng.dll
-// remote_options: pointer typedef PSTR (addr; 0=NULL)
-// interface_id: *Guid (buffer)
-// interface: ptr (buffer)
+///|
+/// Win32 API `DebugConnect` (`dbgeng.dll`).
+/// - `remote_options`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `interface_id`: `*Guid` (buffer)
+/// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
 pub extern "C" fn debug_connect(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnect"
 
-// dll: dbgeng.dll
-// remote_options: pointer typedef PWSTR (addr; 0=NULL)
-// interface_id: *Guid (buffer)
-// interface: ptr (buffer)
+///|
+/// Win32 API `DebugConnectWide` (`dbgeng.dll`).
+/// - `remote_options`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `interface_id`: `*Guid` (buffer)
+/// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
 pub extern "C" fn debug_connect_wide(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnectWide"
 
-// dll: dbgeng.dll
-// interface_id: *Guid (buffer)
-// interface: ptr (buffer)
+///|
+/// Win32 API `DebugCreate` (`dbgeng.dll`).
+/// - `interface_id`: `*Guid` (buffer)
+/// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
 pub extern "C" fn debug_create(interface_id : Bytes, interface : Bytes) -> Int32 = "DebugCreate"
 
-// dll: dbgeng.dll
-// interface_id: *Guid (buffer)
-// interface: ptr (buffer)
+///|
+/// Win32 API `DebugCreateEx` (`dbgeng.dll`).
+/// - `interface_id`: `*Guid` (buffer)
+/// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
 pub extern "C" fn debug_create_ex(interface_id : Bytes, dbg_eng_options : UInt32, interface : Bytes) -> Int32 = "DebugCreateEx"

@@ -41,6 +41,7 @@ fn nogil_test_ir() -> UnitIr {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
 }
 

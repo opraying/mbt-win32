@@ -5,62 +5,93 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dwrite"
 
-/// sizeof(DWRITE_GLYPH_RUN)
+///|
+/// `sizeof(DWRITE_GLYPH_RUN)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_glyph_run>
 pub const SIZEOF_DWRITE_GLYPH_RUN : Int = 48
-/// sizeof(DWRITE_MATRIX)
+///|
+/// `sizeof(DWRITE_MATRIX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_matrix>
 pub const SIZEOF_DWRITE_MATRIX : Int = 24
-/// sizeof(DWRITE_TRIMMING)
+///|
+/// `sizeof(DWRITE_TRIMMING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_trimming>
 pub const SIZEOF_DWRITE_TRIMMING : Int = 12
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 
-/// offsetof(DWRITE_GLYPH_RUN, fontFace)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, fontFace)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_fontFace : Int = 0
-/// offsetof(DWRITE_GLYPH_RUN, fontEmSize)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, fontEmSize)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_fontEmSize : Int = 8
-/// offsetof(DWRITE_GLYPH_RUN, glyphCount)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphCount)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphCount : Int = 12
-/// offsetof(DWRITE_GLYPH_RUN, glyphIndices)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphIndices)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphIndices : Int = 16
-/// offsetof(DWRITE_GLYPH_RUN, glyphAdvances)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphAdvances)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphAdvances : Int = 24
-/// offsetof(DWRITE_GLYPH_RUN, glyphOffsets)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, glyphOffsets)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_glyphOffsets : Int = 32
-/// offsetof(DWRITE_GLYPH_RUN, isSideways)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, isSideways)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_isSideways : Int = 40
-/// offsetof(DWRITE_GLYPH_RUN, bidiLevel)
+///|
+/// `offsetof(DWRITE_GLYPH_RUN, bidiLevel)` (x64 bytes).
 pub const OFF_DWRITE_GLYPH_RUN_bidiLevel : Int = 44
-/// offsetof(DWRITE_MATRIX, m11)
+///|
+/// `offsetof(DWRITE_MATRIX, m11)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_m11 : Int = 0
-/// offsetof(DWRITE_MATRIX, m12)
+///|
+/// `offsetof(DWRITE_MATRIX, m12)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_m12 : Int = 4
-/// offsetof(DWRITE_MATRIX, m21)
+///|
+/// `offsetof(DWRITE_MATRIX, m21)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_m21 : Int = 8
-/// offsetof(DWRITE_MATRIX, m22)
+///|
+/// `offsetof(DWRITE_MATRIX, m22)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_m22 : Int = 12
-/// offsetof(DWRITE_MATRIX, dx)
+///|
+/// `offsetof(DWRITE_MATRIX, dx)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_dx : Int = 16
-/// offsetof(DWRITE_MATRIX, dy)
+///|
+/// `offsetof(DWRITE_MATRIX, dy)` (x64 bytes).
 pub const OFF_DWRITE_MATRIX_dy : Int = 20
-/// offsetof(DWRITE_TRIMMING, granularity)
+///|
+/// `offsetof(DWRITE_TRIMMING, granularity)` (x64 bytes).
 pub const OFF_DWRITE_TRIMMING_granularity : Int = 0
-/// offsetof(DWRITE_TRIMMING, delimiter)
+///|
+/// `offsetof(DWRITE_TRIMMING, delimiter)` (x64 bytes).
 pub const OFF_DWRITE_TRIMMING_delimiter : Int = 4
-/// offsetof(DWRITE_TRIMMING, delimiterCount)
+///|
+/// `offsetof(DWRITE_TRIMMING, delimiterCount)` (x64 bytes).
 pub const OFF_DWRITE_TRIMMING_delimiterCount : Int = 8
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
 
 ///|
+/// Win32 constant `DWRITE_FACTORY_TYPE_ISOLATED`.
 pub const DWRITE_FACTORY_TYPE_ISOLATED : Int32 = 1
 ///|
+/// Win32 constant `DWRITE_FACTORY_TYPE_SHARED`.
 pub const DWRITE_FACTORY_TYPE_SHARED : Int32 = 0
 
-// dll: DWrite.dll
-// iid: *Guid (buffer)
-// factory: ptr (buffer)
+///|
+/// Win32 API `DWriteCreateFactory` (`DWrite.dll`).
+/// - `iid`: `*Guid` (buffer)
+/// - `factory`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-dwritecreatefactory>
 #cfg(platform="windows")
 #borrow(iid, factory)
 pub extern "C" fn d_write_create_factory(factory_type : Int32, iid : Bytes, factory : Bytes) -> Int32 = "DWriteCreateFactory"
@@ -85,6 +116,7 @@ pub fn iid_id_write_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteFactory` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefactory>
 pub struct IDWriteFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -277,6 +309,7 @@ pub fn iid_id_write_font_collection() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteFontCollection` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefontcollection>
 pub struct IDWriteFontCollection {
   ptr : @Win32Runtime.ComPtr
 }
@@ -367,6 +400,7 @@ pub fn iid_id_write_text_format() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteTextFormat` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritetextformat>
 pub struct IDWriteTextFormat {
   ptr : @Win32Runtime.ComPtr
 }

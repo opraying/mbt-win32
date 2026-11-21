@@ -5,106 +5,263 @@
 ///|
 pub const WIN32_PACKAGE : String = "Fwpvi"
 
-/// sizeof(SEC_WINNT_AUTH_IDENTITY_W)
+///|
+/// `sizeof(FWPM_FILTER0)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter0>
+pub const SIZEOF_FWPM_FILTER0 : Int = 200
+///|
+/// `sizeof(FWPM_PROVIDER0)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider0>
+pub const SIZEOF_FWPM_PROVIDER0 : Int = 64
+///|
+/// `sizeof(FWPM_SESSION0)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_session0>
+pub const SIZEOF_FWPM_SESSION0 : Int = 72
+///|
+/// `sizeof(FWPM_SUBLAYER0)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer0>
+pub const SIZEOF_FWPM_SUBLAYER0 : Int = 72
+///|
+/// `sizeof(SEC_WINNT_AUTH_IDENTITY_W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/rpcdce/ns-rpcdce-sec_winnt_auth_identity_w>
 pub const SIZEOF_SEC_WINNT_AUTH_IDENTITY_W : Int = 48
 
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, User)
+///|
+/// `offsetof(FWPM_FILTER0, filterKey)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_filterKey : Int = 0
+///|
+/// `offsetof(FWPM_FILTER0, displayData)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_displayData : Int = 16
+///|
+/// `offsetof(FWPM_FILTER0, flags)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_flags : Int = 32
+///|
+/// `offsetof(FWPM_FILTER0, providerKey)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_providerKey : Int = 40
+///|
+/// `offsetof(FWPM_FILTER0, providerData)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_providerData : Int = 48
+///|
+/// `offsetof(FWPM_FILTER0, layerKey)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_layerKey : Int = 64
+///|
+/// `offsetof(FWPM_FILTER0, subLayerKey)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_subLayerKey : Int = 80
+///|
+/// `offsetof(FWPM_FILTER0, weight)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_weight : Int = 96
+///|
+/// `offsetof(FWPM_FILTER0, numFilterConditions)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_numFilterConditions : Int = 112
+///|
+/// `offsetof(FWPM_FILTER0, filterCondition)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_filterCondition : Int = 120
+///|
+/// `offsetof(FWPM_FILTER0, action)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_action : Int = 128
+///|
+/// `offsetof(FWPM_FILTER0, Anonymous)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_Anonymous : Int = 152
+///|
+/// `offsetof(FWPM_FILTER0, reserved)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_reserved : Int = 168
+///|
+/// `offsetof(FWPM_FILTER0, filterId)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_filterId : Int = 176
+///|
+/// `offsetof(FWPM_FILTER0, effectiveWeight)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_effectiveWeight : Int = 184
+///|
+/// `offsetof(FWPM_PROVIDER0, providerKey)` (x64 bytes).
+pub const OFF_FWPM_PROVIDER0_providerKey : Int = 0
+///|
+/// `offsetof(FWPM_PROVIDER0, displayData)` (x64 bytes).
+pub const OFF_FWPM_PROVIDER0_displayData : Int = 16
+///|
+/// `offsetof(FWPM_PROVIDER0, flags)` (x64 bytes).
+pub const OFF_FWPM_PROVIDER0_flags : Int = 32
+///|
+/// `offsetof(FWPM_PROVIDER0, providerData)` (x64 bytes).
+pub const OFF_FWPM_PROVIDER0_providerData : Int = 40
+///|
+/// `offsetof(FWPM_PROVIDER0, serviceName)` (x64 bytes).
+pub const OFF_FWPM_PROVIDER0_serviceName : Int = 56
+///|
+/// `offsetof(FWPM_SESSION0, sessionKey)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_sessionKey : Int = 0
+///|
+/// `offsetof(FWPM_SESSION0, displayData)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_displayData : Int = 16
+///|
+/// `offsetof(FWPM_SESSION0, flags)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_flags : Int = 32
+///|
+/// `offsetof(FWPM_SESSION0, txnWaitTimeoutInMSec)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_txnWaitTimeoutInMSec : Int = 36
+///|
+/// `offsetof(FWPM_SESSION0, processId)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_processId : Int = 40
+///|
+/// `offsetof(FWPM_SESSION0, sid)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_sid : Int = 48
+///|
+/// `offsetof(FWPM_SESSION0, username)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_username : Int = 56
+///|
+/// `offsetof(FWPM_SESSION0, kernelMode)` (x64 bytes).
+pub const OFF_FWPM_SESSION0_kernelMode : Int = 64
+///|
+/// `offsetof(FWPM_SUBLAYER0, subLayerKey)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_subLayerKey : Int = 0
+///|
+/// `offsetof(FWPM_SUBLAYER0, displayData)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_displayData : Int = 16
+///|
+/// `offsetof(FWPM_SUBLAYER0, flags)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_flags : Int = 32
+///|
+/// `offsetof(FWPM_SUBLAYER0, providerKey)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_providerKey : Int = 40
+///|
+/// `offsetof(FWPM_SUBLAYER0, providerData)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_providerData : Int = 48
+///|
+/// `offsetof(FWPM_SUBLAYER0, weight)` (x64 bytes).
+pub const OFF_FWPM_SUBLAYER0_weight : Int = 64
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, User)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_User : Int = 0
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, UserLength)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, UserLength)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_UserLength : Int = 8
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, Domain)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, Domain)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Domain : Int = 16
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, DomainLength)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, DomainLength)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_DomainLength : Int = 24
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, Password)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, Password)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Password : Int = 32
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, PasswordLength)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, PasswordLength)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_PasswordLength : Int = 40
-/// offsetof(SEC_WINNT_AUTH_IDENTITY_W, Flags)
+///|
+/// `offsetof(SEC_WINNT_AUTH_IDENTITY_W, Flags)` (x64 bytes).
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Flags : Int = 44
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmCalloutDeleteById0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebyid0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_callout_delete_by_id0(engine_handle : UInt64, id : UInt32) -> UInt32 = "FwpmCalloutDeleteById0"
 
-// dll: fwpuclnt.dll
-// key: *Guid (buffer)
+///|
+/// Win32 API `FwpmCalloutDeleteByKey0` (`fwpuclnt.dll`).
+/// - `key`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
 pub extern "C" fn fwpm_callout_delete_by_key0(engine_handle : UInt64, key : Bytes) -> UInt32 = "FwpmCalloutDeleteByKey0"
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmEngineClose0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineclose0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_engine_close0(engine_handle : UInt64) -> UInt32 = "FwpmEngineClose0"
 
-// dll: fwpuclnt.dll
-// server_name: pointer typedef PWSTR (addr; reserved, pass 0)
-// auth_identity: *SEC_WINNT_AUTH_IDENTITY_W (addr; optional, 0=NULL)
-// session: *FWPM_SESSION0 (addr; optional, 0=NULL)
-// engine_handle: ptr (buffer)
+///|
+/// Win32 API `FwpmEngineOpen0` (`fwpuclnt.dll`).
+/// - `server_name`: pointer typedef `PWSTR` (addr; reserved, pass 0)
+/// - `auth_identity`: `*SEC_WINNT_AUTH_IDENTITY_W` (addr; optional, 0=NULL)
+/// - `session`: `*FWPM_SESSION0` (addr; optional, 0=NULL)
+/// - `engine_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineopen0>
 #cfg(platform="windows")
 #borrow(engine_handle)
 pub extern "C" fn fwpm_engine_open0(server_name : UInt64, authn_service : UInt32, auth_identity : UInt64, session : UInt64, engine_handle : Bytes) -> UInt32 = "FwpmEngineOpen0"
 
-// dll: fwpuclnt.dll
-// filter: *FWPM_FILTER0 (buffer)
-// sd: pointer typedef PSECURITY_DESCRIPTOR (addr; optional, 0=NULL)
-// id: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `FwpmFilterAdd0` (`fwpuclnt.dll`).
+/// - `filter`: `*FWPM_FILTER0` (buffer)
+/// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - `id`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilteradd0>
 #cfg(platform="windows")
 #borrow(filter)
 pub extern "C" fn fwpm_filter_add0(engine_handle : UInt64, filter : Bytes, sd : UInt64, id : UInt64) -> UInt32 = "FwpmFilterAdd0"
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmFilterDeleteById0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebyid0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_filter_delete_by_id0(engine_handle : UInt64, id : UInt64) -> UInt32 = "FwpmFilterDeleteById0"
 
-// dll: fwpuclnt.dll
-// key: *Guid (buffer)
+///|
+/// Win32 API `FwpmFilterDeleteByKey0` (`fwpuclnt.dll`).
+/// - `key`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
 pub extern "C" fn fwpm_filter_delete_by_key0(engine_handle : UInt64, key : Bytes) -> UInt32 = "FwpmFilterDeleteByKey0"
 
-// dll: fwpuclnt.dll
-// p: ptr (buffer)
+///|
+/// Win32 API `FwpmFreeMemory0` (`fwpuclnt.dll`).
+/// - `p`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfreememory0>
 #cfg(platform="windows")
 #borrow(p)
 pub extern "C" fn fwpm_free_memory0(p : Bytes) -> Unit = "FwpmFreeMemory0"
 
-// dll: fwpuclnt.dll
-// provider: *FWPM_PROVIDER0 (buffer)
-// sd: pointer typedef PSECURITY_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FwpmProviderAdd0` (`fwpuclnt.dll`).
+/// - `provider`: `*FWPM_PROVIDER0` (buffer)
+/// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovideradd0>
 #cfg(platform="windows")
 #borrow(provider)
 pub extern "C" fn fwpm_provider_add0(engine_handle : UInt64, provider : Bytes, sd : UInt64) -> UInt32 = "FwpmProviderAdd0"
 
-// dll: fwpuclnt.dll
-// key: *Guid (buffer)
+///|
+/// Win32 API `FwpmProviderDeleteByKey0` (`fwpuclnt.dll`).
+/// - `key`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
 pub extern "C" fn fwpm_provider_delete_by_key0(engine_handle : UInt64, key : Bytes) -> UInt32 = "FwpmProviderDeleteByKey0"
 
-// dll: fwpuclnt.dll
-// sub_layer: *FWPM_SUBLAYER0 (buffer)
-// sd: pointer typedef PSECURITY_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FwpmSubLayerAdd0` (`fwpuclnt.dll`).
+/// - `sub_layer`: `*FWPM_SUBLAYER0` (buffer)
+/// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayeradd0>
 #cfg(platform="windows")
 #borrow(sub_layer)
 pub extern "C" fn fwpm_sub_layer_add0(engine_handle : UInt64, sub_layer : Bytes, sd : UInt64) -> UInt32 = "FwpmSubLayerAdd0"
 
-// dll: fwpuclnt.dll
-// key: *Guid (buffer)
+///|
+/// Win32 API `FwpmSubLayerDeleteByKey0` (`fwpuclnt.dll`).
+/// - `key`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
 pub extern "C" fn fwpm_sub_layer_delete_by_key0(engine_handle : UInt64, key : Bytes) -> UInt32 = "FwpmSubLayerDeleteByKey0"
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmTransactionAbort0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionabort0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_abort0(engine_handle : UInt64) -> UInt32 = "FwpmTransactionAbort0"
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmTransactionBegin0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionbegin0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_begin0(engine_handle : UInt64, flags : UInt32) -> UInt32 = "FwpmTransactionBegin0"
 
-// dll: fwpuclnt.dll
+///|
+/// Win32 API `FwpmTransactionCommit0` (`fwpuclnt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactioncommit0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_commit0(engine_handle : UInt64) -> UInt32 = "FwpmTransactionCommit0"
 

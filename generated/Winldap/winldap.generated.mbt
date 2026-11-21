@@ -5,131 +5,188 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winldap"
 
-/// sizeof(LDAP)
+///|
+/// `sizeof(LDAP)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winldap/ns-winldap-ldap>
 pub const SIZEOF_LDAP : Int = 192
-/// sizeof(LDAPMessage)
+///|
+/// `sizeof(LDAPMessage)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winldap/ns-winldap-ldapmessage>
 pub const SIZEOF_LDAPMessage : Int = 72
 
-/// offsetof(LDAP, ld_sb)
+///|
+/// `offsetof(LDAP, ld_sb)` (x64 bytes).
 pub const OFF_LDAP_ld_sb : Int = 0
-/// offsetof(LDAP, ld_host)
+///|
+/// `offsetof(LDAP, ld_host)` (x64 bytes).
 pub const OFF_LDAP_ld_host : Int = 88
-/// offsetof(LDAP, ld_version)
+///|
+/// `offsetof(LDAP, ld_version)` (x64 bytes).
 pub const OFF_LDAP_ld_version : Int = 96
-/// offsetof(LDAP, ld_lberoptions)
+///|
+/// `offsetof(LDAP, ld_lberoptions)` (x64 bytes).
 pub const OFF_LDAP_ld_lberoptions : Int = 100
-/// offsetof(LDAP, ld_deref)
+///|
+/// `offsetof(LDAP, ld_deref)` (x64 bytes).
 pub const OFF_LDAP_ld_deref : Int = 104
-/// offsetof(LDAP, ld_timelimit)
+///|
+/// `offsetof(LDAP, ld_timelimit)` (x64 bytes).
 pub const OFF_LDAP_ld_timelimit : Int = 108
-/// offsetof(LDAP, ld_sizelimit)
+///|
+/// `offsetof(LDAP, ld_sizelimit)` (x64 bytes).
 pub const OFF_LDAP_ld_sizelimit : Int = 112
-/// offsetof(LDAP, ld_errno)
+///|
+/// `offsetof(LDAP, ld_errno)` (x64 bytes).
 pub const OFF_LDAP_ld_errno : Int = 116
-/// offsetof(LDAP, ld_matched)
+///|
+/// `offsetof(LDAP, ld_matched)` (x64 bytes).
 pub const OFF_LDAP_ld_matched : Int = 120
-/// offsetof(LDAP, ld_error)
+///|
+/// `offsetof(LDAP, ld_error)` (x64 bytes).
 pub const OFF_LDAP_ld_error : Int = 128
-/// offsetof(LDAP, ld_msgid)
+///|
+/// `offsetof(LDAP, ld_msgid)` (x64 bytes).
 pub const OFF_LDAP_ld_msgid : Int = 136
-/// offsetof(LDAP, Reserved3)
+///|
+/// `offsetof(LDAP, Reserved3)` (x64 bytes).
 pub const OFF_LDAP_Reserved3 : Int = 140
-/// offsetof(LDAP, ld_cldaptries)
+///|
+/// `offsetof(LDAP, ld_cldaptries)` (x64 bytes).
 pub const OFF_LDAP_ld_cldaptries : Int = 168
-/// offsetof(LDAP, ld_cldaptimeout)
+///|
+/// `offsetof(LDAP, ld_cldaptimeout)` (x64 bytes).
 pub const OFF_LDAP_ld_cldaptimeout : Int = 172
-/// offsetof(LDAP, ld_refhoplimit)
+///|
+/// `offsetof(LDAP, ld_refhoplimit)` (x64 bytes).
 pub const OFF_LDAP_ld_refhoplimit : Int = 176
-/// offsetof(LDAP, ld_options)
+///|
+/// `offsetof(LDAP, ld_options)` (x64 bytes).
 pub const OFF_LDAP_ld_options : Int = 180
-/// offsetof(LDAP, ld_anonymousmaxvalrange)
+///|
+/// `offsetof(LDAP, ld_anonymousmaxvalrange)` (x64 bytes).
 pub const OFF_LDAP_ld_anonymousmaxvalrange : Int = 184
-/// offsetof(LDAPMessage, lm_msgid)
+///|
+/// `offsetof(LDAPMessage, lm_msgid)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_msgid : Int = 0
-/// offsetof(LDAPMessage, lm_msgtype)
+///|
+/// `offsetof(LDAPMessage, lm_msgtype)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_msgtype : Int = 4
-/// offsetof(LDAPMessage, lm_ber)
+///|
+/// `offsetof(LDAPMessage, lm_ber)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_ber : Int = 8
-/// offsetof(LDAPMessage, lm_chain)
+///|
+/// `offsetof(LDAPMessage, lm_chain)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_chain : Int = 16
-/// offsetof(LDAPMessage, lm_next)
+///|
+/// `offsetof(LDAPMessage, lm_next)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_next : Int = 24
-/// offsetof(LDAPMessage, lm_time)
+///|
+/// `offsetof(LDAPMessage, lm_time)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_time : Int = 32
-/// offsetof(LDAPMessage, Connection)
+///|
+/// `offsetof(LDAPMessage, Connection)` (x64 bytes).
 pub const OFF_LDAPMessage_Connection : Int = 40
-/// offsetof(LDAPMessage, Request)
+///|
+/// `offsetof(LDAPMessage, Request)` (x64 bytes).
 pub const OFF_LDAPMessage_Request : Int = 48
-/// offsetof(LDAPMessage, lm_returncode)
+///|
+/// `offsetof(LDAPMessage, lm_returncode)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_returncode : Int = 56
-/// offsetof(LDAPMessage, lm_referral)
+///|
+/// `offsetof(LDAPMessage, lm_referral)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_referral : Int = 60
-/// offsetof(LDAPMessage, lm_chased)
+///|
+/// `offsetof(LDAPMessage, lm_chased)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_chased : Int = 62
-/// offsetof(LDAPMessage, lm_eom)
+///|
+/// `offsetof(LDAPMessage, lm_eom)` (x64 bytes).
 pub const OFF_LDAPMessage_lm_eom : Int = 63
-/// offsetof(LDAPMessage, ConnectionReferenced)
+///|
+/// `offsetof(LDAPMessage, ConnectionReferenced)` (x64 bytes).
 pub const OFF_LDAPMessage_ConnectionReferenced : Int = 64
 
-// dll: WLDAP32.dll
+///|
+/// Win32 API `LdapGetLastError` (`WLDAP32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldapgetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn ldap_get_last_error() -> UInt32 = "LdapGetLastError"
 
-// dll: WLDAP32.dll
+///|
+/// Win32 API `LdapMapErrorToWin32` (`WLDAP32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldapmaperrortowin32>
 #cfg(platform="windows")
 pub extern "C" fn ldap_map_error_to_win32(ldap_error : UInt32) -> UInt32 = "LdapMapErrorToWin32"
 
-// dll: WLDAP32.dll
-// ld: *LDAP (buffer)
+///|
+/// Win32 API `ldap_abandon` (`WLDAP32.dll`).
+/// - `ld`: `*LDAP` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_abandon>
 #cfg(platform="windows")
 #borrow(ld)
 pub extern "C" fn ldap_abandon(ld : Bytes, msgid : UInt32) -> UInt32 = "ldap_abandon"
 
-// dll: WLDAP32.dll
+///|
+/// Win32 API `ldap_cleanup` (`WLDAP32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_cleanup>
 #cfg(platform="windows")
 pub extern "C" fn ldap_cleanup(h_instance : UInt64) -> UInt32 = "ldap_cleanup"
 
-// dll: WLDAP32.dll
-// ld: *LDAP (buffer)
-// res: *LDAPMessage (buffer)
+///|
+/// Win32 API `ldap_count_entries` (`WLDAP32.dll`).
+/// - `ld`: `*LDAP` (buffer)
+/// - `res`: `*LDAPMessage` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_count_entries>
 #cfg(platform="windows")
 #borrow(ld, res)
 pub extern "C" fn ldap_count_entries(ld : Bytes, res : Bytes) -> UInt32 = "ldap_count_entries"
 
-// dll: WLDAP32.dll
-// ld: *LDAP (buffer)
-// res: *LDAPMessage (buffer)
+///|
+/// Win32 API `ldap_count_references` (`WLDAP32.dll`).
+/// - `ld`: `*LDAP` (buffer)
+/// - `res`: `*LDAPMessage` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_count_references>
 #cfg(platform="windows")
 #borrow(ld, res)
 pub extern "C" fn ldap_count_references(ld : Bytes, res : Bytes) -> UInt32 = "ldap_count_references"
 
-// dll: WLDAP32.dll
+///|
+/// Win32 API `ldap_err2stringW` (`WLDAP32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_err2stringw>
 #cfg(platform="windows")
 pub extern "C" fn ldap_err2string_w(err : UInt32) -> UInt64 = "ldap_err2stringW"
 
-// dll: WLDAP32.dll
-// block: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `ldap_memfree` (`WLDAP32.dll`).
+/// - `block`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_memfree>
 #cfg(platform="windows")
 pub extern "C" fn ldap_memfree(block : UInt64) -> Unit = "ldap_memfree"
 
-// dll: WLDAP32.dll
-// res: *LDAPMessage (buffer)
+///|
+/// Win32 API `ldap_msgfree` (`WLDAP32.dll`).
+/// - `res`: `*LDAPMessage` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_msgfree>
 #cfg(platform="windows")
 #borrow(res)
 pub extern "C" fn ldap_msgfree(res : Bytes) -> UInt32 = "ldap_msgfree"
 
-// dll: WLDAP32.dll
+///|
+/// Win32 API `ldap_set_dbg_flags` (`WLDAP32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn ldap_set_dbg_flags(new_flags : UInt32) -> UInt32 = "ldap_set_dbg_flags"
 
-// dll: WLDAP32.dll
-// ld: *LDAP (buffer)
+///|
+/// Win32 API `ldap_unbind` (`WLDAP32.dll`).
+/// - `ld`: `*LDAP` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_unbind>
 #cfg(platform="windows")
 #borrow(ld)
 pub extern "C" fn ldap_unbind(ld : Bytes) -> UInt32 = "ldap_unbind"
 
-// dll: WLDAP32.dll
-// ld: *LDAP (buffer)
+///|
+/// Win32 API `ldap_unbind_s` (`WLDAP32.dll`).
+/// - `ld`: `*LDAP` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_unbind_s>
 #cfg(platform="windows")
 #borrow(ld)
 pub extern "C" fn ldap_unbind_s(ld : Bytes) -> UInt32 = "ldap_unbind_s"

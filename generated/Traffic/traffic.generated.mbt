@@ -5,131 +5,188 @@
 ///|
 pub const WIN32_PACKAGE : String = "Traffic"
 
-/// sizeof(ENUMERATION_BUFFER)
+///|
+/// `sizeof(ENUMERATION_BUFFER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-enumeration_buffer>
 pub const SIZEOF_ENUMERATION_BUFFER : Int = 568
-/// sizeof(TCI_CLIENT_FUNC_LIST)
+///|
+/// `sizeof(TCI_CLIENT_FUNC_LIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tci_client_func_list>
 pub const SIZEOF_TCI_CLIENT_FUNC_LIST : Int = 32
-/// sizeof(TC_GEN_FILTER)
+///|
+/// `sizeof(TC_GEN_FILTER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_gen_filter>
 pub const SIZEOF_TC_GEN_FILTER : Int = 24
-/// sizeof(TC_GEN_FLOW)
+///|
+/// `sizeof(TC_GEN_FLOW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_gen_flow>
 pub const SIZEOF_TC_GEN_FLOW : Int = 76
-/// sizeof(TC_IFC_DESCRIPTOR)
+///|
+/// `sizeof(TC_IFC_DESCRIPTOR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_ifc_descriptor>
 pub const SIZEOF_TC_IFC_DESCRIPTOR : Int = 40
 
-/// offsetof(ENUMERATION_BUFFER, Length)
+///|
+/// `offsetof(ENUMERATION_BUFFER, Length)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_Length : Int = 0
-/// offsetof(ENUMERATION_BUFFER, OwnerProcessId)
+///|
+/// `offsetof(ENUMERATION_BUFFER, OwnerProcessId)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_OwnerProcessId : Int = 4
-/// offsetof(ENUMERATION_BUFFER, FlowNameLength)
+///|
+/// `offsetof(ENUMERATION_BUFFER, FlowNameLength)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_FlowNameLength : Int = 8
-/// offsetof(ENUMERATION_BUFFER, FlowName)
+///|
+/// `offsetof(ENUMERATION_BUFFER, FlowName)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_FlowName : Int = 10
-/// offsetof(ENUMERATION_BUFFER, pFlow)
+///|
+/// `offsetof(ENUMERATION_BUFFER, pFlow)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_pFlow : Int = 528
-/// offsetof(ENUMERATION_BUFFER, NumberOfFilters)
+///|
+/// `offsetof(ENUMERATION_BUFFER, NumberOfFilters)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_NumberOfFilters : Int = 536
-/// offsetof(ENUMERATION_BUFFER, GenericFilter)
+///|
+/// `offsetof(ENUMERATION_BUFFER, GenericFilter)` (x64 bytes).
 pub const OFF_ENUMERATION_BUFFER_GenericFilter : Int = 544
-/// offsetof(TCI_CLIENT_FUNC_LIST, ClNotifyHandler)
+///|
+/// `offsetof(TCI_CLIENT_FUNC_LIST, ClNotifyHandler)` (x64 bytes).
 pub const OFF_TCI_CLIENT_FUNC_LIST_ClNotifyHandler : Int = 0
-/// offsetof(TCI_CLIENT_FUNC_LIST, ClAddFlowCompleteHandler)
+///|
+/// `offsetof(TCI_CLIENT_FUNC_LIST, ClAddFlowCompleteHandler)` (x64 bytes).
 pub const OFF_TCI_CLIENT_FUNC_LIST_ClAddFlowCompleteHandler : Int = 8
-/// offsetof(TCI_CLIENT_FUNC_LIST, ClModifyFlowCompleteHandler)
+///|
+/// `offsetof(TCI_CLIENT_FUNC_LIST, ClModifyFlowCompleteHandler)` (x64 bytes).
 pub const OFF_TCI_CLIENT_FUNC_LIST_ClModifyFlowCompleteHandler : Int = 16
-/// offsetof(TCI_CLIENT_FUNC_LIST, ClDeleteFlowCompleteHandler)
+///|
+/// `offsetof(TCI_CLIENT_FUNC_LIST, ClDeleteFlowCompleteHandler)` (x64 bytes).
 pub const OFF_TCI_CLIENT_FUNC_LIST_ClDeleteFlowCompleteHandler : Int = 24
-/// offsetof(TC_GEN_FILTER, AddressType)
+///|
+/// `offsetof(TC_GEN_FILTER, AddressType)` (x64 bytes).
 pub const OFF_TC_GEN_FILTER_AddressType : Int = 0
-/// offsetof(TC_GEN_FILTER, PatternSize)
+///|
+/// `offsetof(TC_GEN_FILTER, PatternSize)` (x64 bytes).
 pub const OFF_TC_GEN_FILTER_PatternSize : Int = 4
-/// offsetof(TC_GEN_FILTER, Pattern)
+///|
+/// `offsetof(TC_GEN_FILTER, Pattern)` (x64 bytes).
 pub const OFF_TC_GEN_FILTER_Pattern : Int = 8
-/// offsetof(TC_GEN_FILTER, Mask)
+///|
+/// `offsetof(TC_GEN_FILTER, Mask)` (x64 bytes).
 pub const OFF_TC_GEN_FILTER_Mask : Int = 16
-/// offsetof(TC_GEN_FLOW, SendingFlowspec)
+///|
+/// `offsetof(TC_GEN_FLOW, SendingFlowspec)` (x64 bytes).
 pub const OFF_TC_GEN_FLOW_SendingFlowspec : Int = 0
-/// offsetof(TC_GEN_FLOW, ReceivingFlowspec)
+///|
+/// `offsetof(TC_GEN_FLOW, ReceivingFlowspec)` (x64 bytes).
 pub const OFF_TC_GEN_FLOW_ReceivingFlowspec : Int = 32
-/// offsetof(TC_GEN_FLOW, TcObjectsLength)
+///|
+/// `offsetof(TC_GEN_FLOW, TcObjectsLength)` (x64 bytes).
 pub const OFF_TC_GEN_FLOW_TcObjectsLength : Int = 64
-/// offsetof(TC_GEN_FLOW, TcObjects)
+///|
+/// `offsetof(TC_GEN_FLOW, TcObjects)` (x64 bytes).
 pub const OFF_TC_GEN_FLOW_TcObjects : Int = 68
-/// offsetof(TC_IFC_DESCRIPTOR, Length)
+///|
+/// `offsetof(TC_IFC_DESCRIPTOR, Length)` (x64 bytes).
 pub const OFF_TC_IFC_DESCRIPTOR_Length : Int = 0
-/// offsetof(TC_IFC_DESCRIPTOR, pInterfaceName)
+///|
+/// `offsetof(TC_IFC_DESCRIPTOR, pInterfaceName)` (x64 bytes).
 pub const OFF_TC_IFC_DESCRIPTOR_pInterfaceName : Int = 8
-/// offsetof(TC_IFC_DESCRIPTOR, pInterfaceID)
+///|
+/// `offsetof(TC_IFC_DESCRIPTOR, pInterfaceID)` (x64 bytes).
 pub const OFF_TC_IFC_DESCRIPTOR_pInterfaceID : Int = 16
-/// offsetof(TC_IFC_DESCRIPTOR, AddressListDesc)
+///|
+/// `offsetof(TC_IFC_DESCRIPTOR, AddressListDesc)` (x64 bytes).
 pub const OFF_TC_IFC_DESCRIPTOR_AddressListDesc : Int = 24
 
-// dll: TRAFFIC.dll
-// p_generic_filter: *TC_GEN_FILTER (buffer)
-// p_filter_handle: ptr (buffer)
+///|
+/// Win32 API `TcAddFilter` (`TRAFFIC.dll`).
+/// - `p_generic_filter`: `*TC_GEN_FILTER` (buffer)
+/// - `p_filter_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddfilter>
 #cfg(platform="windows")
 #borrow(p_generic_filter, p_filter_handle)
 pub extern "C" fn tc_add_filter(flow_handle : UInt64, p_generic_filter : Bytes, p_filter_handle : Bytes) -> UInt32 = "TcAddFilter"
 
-// dll: TRAFFIC.dll
-// p_generic_flow: *TC_GEN_FLOW (buffer)
-// p_flow_handle: ptr (buffer)
+///|
+/// Win32 API `TcAddFlow` (`TRAFFIC.dll`).
+/// - `p_generic_flow`: `*TC_GEN_FLOW` (buffer)
+/// - `p_flow_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddflow>
 #cfg(platform="windows")
 #borrow(p_generic_flow, p_flow_handle)
 pub extern "C" fn tc_add_flow(ifc_handle : UInt64, cl_flow_ctx : UInt64, flags : UInt32, p_generic_flow : Bytes, p_flow_handle : Bytes) -> UInt32 = "TcAddFlow"
 
-// dll: TRAFFIC.dll
+///|
+/// Win32 API `TcCloseInterface` (`TRAFFIC.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tccloseinterface>
 #cfg(platform="windows")
 pub extern "C" fn tc_close_interface(ifc_handle : UInt64) -> UInt32 = "TcCloseInterface"
 
-// dll: TRAFFIC.dll
+///|
+/// Win32 API `TcDeleteFilter` (`TRAFFIC.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeletefilter>
 #cfg(platform="windows")
 pub extern "C" fn tc_delete_filter(filter_handle : UInt64) -> UInt32 = "TcDeleteFilter"
 
-// dll: TRAFFIC.dll
+///|
+/// Win32 API `TcDeleteFlow` (`TRAFFIC.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeleteflow>
 #cfg(platform="windows")
 pub extern "C" fn tc_delete_flow(flow_handle : UInt64) -> UInt32 = "TcDeleteFlow"
 
-// dll: TRAFFIC.dll
+///|
+/// Win32 API `TcDeregisterClient` (`TRAFFIC.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcderegisterclient>
 #cfg(platform="windows")
 pub extern "C" fn tc_deregister_client(client_handle : UInt64) -> UInt32 = "TcDeregisterClient"
 
-// dll: TRAFFIC.dll
-// p_enum_handle: ptr (buffer)
-// p_flow_count: ptr (buffer)
-// p_buf_size: ptr (buffer)
-// buffer: *ENUMERATION_BUFFER (buffer)
+///|
+/// Win32 API `TcEnumerateFlows` (`TRAFFIC.dll`).
+/// - `p_enum_handle`: ptr (buffer)
+/// - `p_flow_count`: ptr (buffer)
+/// - `p_buf_size`: ptr (buffer)
+/// - `buffer`: `*ENUMERATION_BUFFER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateflows>
 #cfg(platform="windows")
 #borrow(p_enum_handle, p_flow_count, p_buf_size, buffer)
 pub extern "C" fn tc_enumerate_flows(ifc_handle : UInt64, p_enum_handle : Bytes, p_flow_count : Bytes, p_buf_size : Bytes, buffer : Bytes) -> UInt32 = "TcEnumerateFlows"
 
-// dll: TRAFFIC.dll
-// p_buffer_size: ptr (buffer)
-// interface_buffer: *TC_IFC_DESCRIPTOR (buffer)
+///|
+/// Win32 API `TcEnumerateInterfaces` (`TRAFFIC.dll`).
+/// - `p_buffer_size`: ptr (buffer)
+/// - `interface_buffer`: `*TC_IFC_DESCRIPTOR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateinterfaces>
 #cfg(platform="windows")
 #borrow(p_buffer_size, interface_buffer)
 pub extern "C" fn tc_enumerate_interfaces(client_handle : UInt64, p_buffer_size : Bytes, interface_buffer : Bytes) -> UInt32 = "TcEnumerateInterfaces"
 
-// dll: TRAFFIC.dll
-// p_flow_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `TcGetFlowNameW` (`TRAFFIC.dll`).
+/// - `p_flow_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcgetflownamew>
 #cfg(platform="windows")
 pub extern "C" fn tc_get_flow_name_w(flow_handle : UInt64, str_size : UInt32, p_flow_name : UInt64) -> UInt32 = "TcGetFlowNameW"
 
-// dll: TRAFFIC.dll
-// p_generic_flow: *TC_GEN_FLOW (buffer)
+///|
+/// Win32 API `TcModifyFlow` (`TRAFFIC.dll`).
+/// - `p_generic_flow`: `*TC_GEN_FLOW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcmodifyflow>
 #cfg(platform="windows")
 #borrow(p_generic_flow)
 pub extern "C" fn tc_modify_flow(flow_handle : UInt64, p_generic_flow : Bytes) -> UInt32 = "TcModifyFlow"
 
-// dll: TRAFFIC.dll
-// p_interface_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_ifc_handle: ptr (buffer)
+///|
+/// Win32 API `TcOpenInterfaceW` (`TRAFFIC.dll`).
+/// - `p_interface_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_ifc_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcopeninterfacew>
 #cfg(platform="windows")
 #borrow(p_ifc_handle)
 pub extern "C" fn tc_open_interface_w(p_interface_name : UInt64, client_handle : UInt64, cl_ifc_ctx : UInt64, p_ifc_handle : Bytes) -> UInt32 = "TcOpenInterfaceW"
 
-// dll: TRAFFIC.dll
-// client_handler_list: *TCI_CLIENT_FUNC_LIST (buffer)
-// p_client_handle: ptr (buffer)
+///|
+/// Win32 API `TcRegisterClient` (`TRAFFIC.dll`).
+/// - `client_handler_list`: `*TCI_CLIENT_FUNC_LIST` (buffer)
+/// - `p_client_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcregisterclient>
 #cfg(platform="windows")
 #borrow(client_handler_list, p_client_handle)
 pub extern "C" fn tc_register_client(tci_version : UInt32, cl_reg_ctx : UInt64, client_handler_list : Bytes, p_client_handle : Bytes) -> UInt32 = "TcRegisterClient"

@@ -5,270 +5,359 @@
 ///|
 pub const WIN32_PACKAGE : String = "Aclapi"
 
-/// sizeof(ACL)
+///|
+/// `sizeof(ACL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
 pub const SIZEOF_ACL : Int = 8
-/// sizeof(EXPLICIT_ACCESS_A)
+///|
+/// `sizeof(EXPLICIT_ACCESS_A)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-explicit_access_a>
 pub const SIZEOF_EXPLICIT_ACCESS_A : Int = 48
-/// sizeof(EXPLICIT_ACCESS_W)
+///|
+/// `sizeof(EXPLICIT_ACCESS_W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-explicit_access_w>
 pub const SIZEOF_EXPLICIT_ACCESS_W : Int = 48
-/// sizeof(FN_OBJECT_MGR_FUNCTS)
+///|
+/// `sizeof(FN_OBJECT_MGR_FUNCTS)` (x64 bytes).
 pub const SIZEOF_FN_OBJECT_MGR_FUNCTS : Int = 4
-/// sizeof(GENERIC_MAPPING)
+///|
+/// `sizeof(GENERIC_MAPPING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping>
 pub const SIZEOF_GENERIC_MAPPING : Int = 16
-/// sizeof(INHERITED_FROMW)
+///|
+/// `sizeof(INHERITED_FROMW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-inherited_fromw>
 pub const SIZEOF_INHERITED_FROMW : Int = 16
-/// sizeof(TRUSTEE_A)
+///|
+/// `sizeof(TRUSTEE_A)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-trustee_a>
 pub const SIZEOF_TRUSTEE_A : Int = 32
-/// sizeof(TRUSTEE_W)
+///|
+/// `sizeof(TRUSTEE_W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-trustee_w>
 pub const SIZEOF_TRUSTEE_W : Int = 32
 
-/// offsetof(ACL, AclRevision)
+///|
+/// `offsetof(ACL, AclRevision)` (x64 bytes).
 pub const OFF_ACL_AclRevision : Int = 0
-/// offsetof(ACL, Sbz1)
+///|
+/// `offsetof(ACL, Sbz1)` (x64 bytes).
 pub const OFF_ACL_Sbz1 : Int = 1
-/// offsetof(ACL, AclSize)
+///|
+/// `offsetof(ACL, AclSize)` (x64 bytes).
 pub const OFF_ACL_AclSize : Int = 2
-/// offsetof(ACL, AceCount)
+///|
+/// `offsetof(ACL, AceCount)` (x64 bytes).
 pub const OFF_ACL_AceCount : Int = 4
-/// offsetof(ACL, Sbz2)
+///|
+/// `offsetof(ACL, Sbz2)` (x64 bytes).
 pub const OFF_ACL_Sbz2 : Int = 6
-/// offsetof(EXPLICIT_ACCESS_A, grfAccessPermissions)
+///|
+/// `offsetof(EXPLICIT_ACCESS_A, grfAccessPermissions)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_A_grfAccessPermissions : Int = 0
-/// offsetof(EXPLICIT_ACCESS_A, grfAccessMode)
+///|
+/// `offsetof(EXPLICIT_ACCESS_A, grfAccessMode)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_A_grfAccessMode : Int = 4
-/// offsetof(EXPLICIT_ACCESS_A, grfInheritance)
+///|
+/// `offsetof(EXPLICIT_ACCESS_A, grfInheritance)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_A_grfInheritance : Int = 8
-/// offsetof(EXPLICIT_ACCESS_A, Trustee)
+///|
+/// `offsetof(EXPLICIT_ACCESS_A, Trustee)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_A_Trustee : Int = 16
-/// offsetof(EXPLICIT_ACCESS_W, grfAccessPermissions)
+///|
+/// `offsetof(EXPLICIT_ACCESS_W, grfAccessPermissions)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_W_grfAccessPermissions : Int = 0
-/// offsetof(EXPLICIT_ACCESS_W, grfAccessMode)
+///|
+/// `offsetof(EXPLICIT_ACCESS_W, grfAccessMode)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_W_grfAccessMode : Int = 4
-/// offsetof(EXPLICIT_ACCESS_W, grfInheritance)
+///|
+/// `offsetof(EXPLICIT_ACCESS_W, grfInheritance)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_W_grfInheritance : Int = 8
-/// offsetof(EXPLICIT_ACCESS_W, Trustee)
+///|
+/// `offsetof(EXPLICIT_ACCESS_W, Trustee)` (x64 bytes).
 pub const OFF_EXPLICIT_ACCESS_W_Trustee : Int = 16
-/// offsetof(FN_OBJECT_MGR_FUNCTS, Placeholder)
+///|
+/// `offsetof(FN_OBJECT_MGR_FUNCTS, Placeholder)` (x64 bytes).
 pub const OFF_FN_OBJECT_MGR_FUNCTS_Placeholder : Int = 0
-/// offsetof(GENERIC_MAPPING, GenericRead)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericRead)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericRead : Int = 0
-/// offsetof(GENERIC_MAPPING, GenericWrite)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericWrite)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericWrite : Int = 4
-/// offsetof(GENERIC_MAPPING, GenericExecute)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericExecute)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericExecute : Int = 8
-/// offsetof(GENERIC_MAPPING, GenericAll)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericAll)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericAll : Int = 12
-/// offsetof(INHERITED_FROMW, GenerationGap)
+///|
+/// `offsetof(INHERITED_FROMW, GenerationGap)` (x64 bytes).
 pub const OFF_INHERITED_FROMW_GenerationGap : Int = 0
-/// offsetof(INHERITED_FROMW, AncestorName)
+///|
+/// `offsetof(INHERITED_FROMW, AncestorName)` (x64 bytes).
 pub const OFF_INHERITED_FROMW_AncestorName : Int = 8
-/// offsetof(TRUSTEE_A, pMultipleTrustee)
+///|
+/// `offsetof(TRUSTEE_A, pMultipleTrustee)` (x64 bytes).
 pub const OFF_TRUSTEE_A_pMultipleTrustee : Int = 0
-/// offsetof(TRUSTEE_A, MultipleTrusteeOperation)
+///|
+/// `offsetof(TRUSTEE_A, MultipleTrusteeOperation)` (x64 bytes).
 pub const OFF_TRUSTEE_A_MultipleTrusteeOperation : Int = 8
-/// offsetof(TRUSTEE_A, TrusteeForm)
+///|
+/// `offsetof(TRUSTEE_A, TrusteeForm)` (x64 bytes).
 pub const OFF_TRUSTEE_A_TrusteeForm : Int = 12
-/// offsetof(TRUSTEE_A, TrusteeType)
+///|
+/// `offsetof(TRUSTEE_A, TrusteeType)` (x64 bytes).
 pub const OFF_TRUSTEE_A_TrusteeType : Int = 16
-/// offsetof(TRUSTEE_A, ptstrName)
+///|
+/// `offsetof(TRUSTEE_A, ptstrName)` (x64 bytes).
 pub const OFF_TRUSTEE_A_ptstrName : Int = 24
-/// offsetof(TRUSTEE_W, pMultipleTrustee)
+///|
+/// `offsetof(TRUSTEE_W, pMultipleTrustee)` (x64 bytes).
 pub const OFF_TRUSTEE_W_pMultipleTrustee : Int = 0
-/// offsetof(TRUSTEE_W, MultipleTrusteeOperation)
+///|
+/// `offsetof(TRUSTEE_W, MultipleTrusteeOperation)` (x64 bytes).
 pub const OFF_TRUSTEE_W_MultipleTrusteeOperation : Int = 8
-/// offsetof(TRUSTEE_W, TrusteeForm)
+///|
+/// `offsetof(TRUSTEE_W, TrusteeForm)` (x64 bytes).
 pub const OFF_TRUSTEE_W_TrusteeForm : Int = 12
-/// offsetof(TRUSTEE_W, TrusteeType)
+///|
+/// `offsetof(TRUSTEE_W, TrusteeType)` (x64 bytes).
 pub const OFF_TRUSTEE_W_TrusteeType : Int = 16
-/// offsetof(TRUSTEE_W, ptstrName)
+///|
+/// `offsetof(TRUSTEE_W, ptstrName)` (x64 bytes).
 pub const OFF_TRUSTEE_W_ptstrName : Int = 24
 
-// dll: ADVAPI32.dll
-// p_explicit_access: *EXPLICIT_ACCESS_A (buffer)
-// p_trustee_name: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildExplicitAccessWithNameA` (`ADVAPI32.dll`).
+/// - `p_explicit_access`: `*EXPLICIT_ACCESS_A` (buffer)
+/// - `p_trustee_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamea>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
 pub extern "C" fn build_explicit_access_with_name_a(p_explicit_access : Bytes, p_trustee_name : UInt64, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32) -> Unit = "BuildExplicitAccessWithNameA"
 
-// dll: ADVAPI32.dll
-// p_explicit_access: *EXPLICIT_ACCESS_W (buffer)
-// p_trustee_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildExplicitAccessWithNameW` (`ADVAPI32.dll`).
+/// - `p_explicit_access`: `*EXPLICIT_ACCESS_W` (buffer)
+/// - `p_trustee_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamew>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
 pub extern "C" fn build_explicit_access_with_name_w(p_explicit_access : Bytes, p_trustee_name : UInt64, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32) -> Unit = "BuildExplicitAccessWithNameW"
 
-// dll: ADVAPI32.dll
-// p_owner: *TRUSTEE_W (addr; optional, 0=NULL)
-// p_group: *TRUSTEE_W (addr; optional, 0=NULL)
-// p_list_of_access_entries: *EXPLICIT_ACCESS_W (addr; optional, 0=NULL)
-// p_list_of_audit_entries: *EXPLICIT_ACCESS_W (addr; optional, 0=NULL)
-// p_old_sd: pointer typedef PSECURITY_DESCRIPTOR (addr; optional, 0=NULL)
-// p_size_new_sd: ptr (buffer)
-// p_new_sd: ptr (buffer)
+///|
+/// Win32 API `BuildSecurityDescriptorW` (`ADVAPI32.dll`).
+/// - `p_owner`: `*TRUSTEE_W` (addr; optional, 0=NULL)
+/// - `p_group`: `*TRUSTEE_W` (addr; optional, 0=NULL)
+/// - `p_list_of_access_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
+/// - `p_list_of_audit_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
+/// - `p_old_sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - `p_size_new_sd`: ptr (buffer)
+/// - `p_new_sd`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(p_size_new_sd, p_new_sd)
 pub extern "C" fn build_security_descriptor_w(p_owner : UInt64, p_group : UInt64, c_count_of_access_entries : UInt32, p_list_of_access_entries : UInt64, c_count_of_audit_entries : UInt32, p_list_of_audit_entries : UInt64, p_old_sd : UInt64, p_size_new_sd : Bytes, p_new_sd : Bytes) -> UInt32 = "BuildSecurityDescriptorW"
 
-// dll: ADVAPI32.dll
-// p_trustee: *TRUSTEE_A (buffer)
-// p_name: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildTrusteeWithNameA` (`ADVAPI32.dll`).
+/// - `p_trustee`: `*TRUSTEE_A` (buffer)
+/// - `p_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamea>
 #cfg(platform="windows")
 #borrow(p_trustee)
 pub extern "C" fn build_trustee_with_name_a(p_trustee : Bytes, p_name : UInt64) -> Unit = "BuildTrusteeWithNameA"
 
-// dll: ADVAPI32.dll
-// p_trustee: *TRUSTEE_W (buffer)
-// p_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildTrusteeWithNameW` (`ADVAPI32.dll`).
+/// - `p_trustee`: `*TRUSTEE_W` (buffer)
+/// - `p_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamew>
 #cfg(platform="windows")
 #borrow(p_trustee)
 pub extern "C" fn build_trustee_with_name_w(p_trustee : Bytes, p_name : UInt64) -> Unit = "BuildTrusteeWithNameW"
 
-// dll: ADVAPI32.dll
-// p_trustee: *TRUSTEE_A (buffer)
-// p_sid: pointer typedef PSID (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildTrusteeWithSidA` (`ADVAPI32.dll`).
+/// - `p_trustee`: `*TRUSTEE_A` (buffer)
+/// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsida>
 #cfg(platform="windows")
 #borrow(p_trustee)
 pub extern "C" fn build_trustee_with_sid_a(p_trustee : Bytes, p_sid : UInt64) -> Unit = "BuildTrusteeWithSidA"
 
-// dll: ADVAPI32.dll
-// p_trustee: *TRUSTEE_W (buffer)
-// p_sid: pointer typedef PSID (addr; optional, 0=NULL)
+///|
+/// Win32 API `BuildTrusteeWithSidW` (`ADVAPI32.dll`).
+/// - `p_trustee`: `*TRUSTEE_W` (buffer)
+/// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsidw>
 #cfg(platform="windows")
 #borrow(p_trustee)
 pub extern "C" fn build_trustee_with_sid_w(p_trustee : Bytes, p_sid : UInt64) -> Unit = "BuildTrusteeWithSidW"
 
-// dll: ADVAPI32.dll
-// p_inherit_array: *INHERITED_FROMW (buffer)
-// pfn_array: *FN_OBJECT_MGR_FUNCTS (addr; optional, 0=NULL)
+///|
+/// Win32 API `FreeInheritedFromArray` (`ADVAPI32.dll`).
+/// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
+/// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-freeinheritedfromarray>
 #cfg(platform="windows")
 #borrow(p_inherit_array)
 pub extern "C" fn free_inherited_from_array(p_inherit_array : Bytes, ace_cnt : UInt16, pfn_array : UInt64) -> UInt32 = "FreeInheritedFromArray"
 
-// dll: ADVAPI32.dll
-// pacl: *ACL (buffer)
-// p_trustee: *TRUSTEE_W (buffer)
-// p_successful_audited_rights: ptr (buffer)
-// p_failed_audit_rights: ptr (buffer)
+///|
+/// Win32 API `GetAuditedPermissionsFromAclW` (`ADVAPI32.dll`).
+/// - `pacl`: `*ACL` (buffer)
+/// - `p_trustee`: `*TRUSTEE_W` (buffer)
+/// - `p_successful_audited_rights`: ptr (buffer)
+/// - `p_failed_audit_rights`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getauditedpermissionsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_successful_audited_rights, p_failed_audit_rights)
 pub extern "C" fn get_audited_permissions_from_acl_w(pacl : Bytes, p_trustee : Bytes, p_successful_audited_rights : Bytes, p_failed_audit_rights : Bytes) -> UInt32 = "GetAuditedPermissionsFromAclW"
 
-// dll: ADVAPI32.dll
-// pacl: *ACL (buffer)
-// p_trustee: *TRUSTEE_W (buffer)
-// p_access_rights: ptr (buffer)
+///|
+/// Win32 API `GetEffectiveRightsFromAclW` (`ADVAPI32.dll`).
+/// - `pacl`: `*ACL` (buffer)
+/// - `p_trustee`: `*TRUSTEE_W` (buffer)
+/// - `p_access_rights`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-geteffectiverightsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_access_rights)
 pub extern "C" fn get_effective_rights_from_acl_w(pacl : Bytes, p_trustee : Bytes, p_access_rights : Bytes) -> UInt32 = "GetEffectiveRightsFromAclW"
 
-// dll: ADVAPI32.dll
-// pacl: *ACL (buffer)
-// pc_count_of_explicit_entries: ptr (buffer)
-// p_list_of_explicit_entries: ptr (buffer)
+///|
+/// Win32 API `GetExplicitEntriesFromAclA` (`ADVAPI32.dll`).
+/// - `pacl`: `*ACL` (buffer)
+/// - `pc_count_of_explicit_entries`: ptr (buffer)
+/// - `p_list_of_explicit_entries`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromacla>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
 pub extern "C" fn get_explicit_entries_from_acl_a(pacl : Bytes, pc_count_of_explicit_entries : Bytes, p_list_of_explicit_entries : Bytes) -> UInt32 = "GetExplicitEntriesFromAclA"
 
-// dll: ADVAPI32.dll
-// pacl: *ACL (buffer)
-// pc_count_of_explicit_entries: ptr (buffer)
-// p_list_of_explicit_entries: ptr (buffer)
+///|
+/// Win32 API `GetExplicitEntriesFromAclW` (`ADVAPI32.dll`).
+/// - `pacl`: `*ACL` (buffer)
+/// - `pc_count_of_explicit_entries`: ptr (buffer)
+/// - `p_list_of_explicit_entries`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
 pub extern "C" fn get_explicit_entries_from_acl_w(pacl : Bytes, pc_count_of_explicit_entries : Bytes, p_list_of_explicit_entries : Bytes) -> UInt32 = "GetExplicitEntriesFromAclW"
 
-// dll: ADVAPI32.dll
-// p_object_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_object_class_guids: ptr (addr; optional, 0=NULL)
-// p_acl: *ACL (buffer)
-// pfn_array: *FN_OBJECT_MGR_FUNCTS (addr; optional, 0=NULL)
-// p_generic_mapping: *GENERIC_MAPPING (buffer)
-// p_inherit_array: *INHERITED_FROMW (buffer)
+///|
+/// Win32 API `GetInheritanceSourceW` (`ADVAPI32.dll`).
+/// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_object_class_guids`: ptr (addr; optional, 0=NULL)
+/// - `p_acl`: `*ACL` (buffer)
+/// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
+/// - `p_generic_mapping`: `*GENERIC_MAPPING` (buffer)
+/// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getinheritancesourcew>
 #cfg(platform="windows")
 #borrow(p_acl, p_generic_mapping, p_inherit_array)
 pub extern "C" fn get_inheritance_source_w(p_object_name : UInt64, object_type : Int32, security_info : UInt32, container : Int32, p_object_class_guids : UInt64, guid_count : UInt32, p_acl : Bytes, pfn_array : UInt64, p_generic_mapping : Bytes, p_inherit_array : Bytes) -> UInt32 = "GetInheritanceSourceW"
 
-// dll: ADVAPI32.dll
-// p_object_name: pointer typedef PSTR (addr; 0=NULL)
-// ppsid_owner: ptr (addr; optional, 0=NULL)
-// ppsid_group: ptr (addr; optional, 0=NULL)
-// pp_dacl: ptr (addr; optional, 0=NULL)
-// pp_sacl: ptr (addr; optional, 0=NULL)
-// pp_security_descriptor: ptr (buffer)
+///|
+/// Win32 API `GetNamedSecurityInfoA` (`ADVAPI32.dll`).
+/// - `p_object_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
+/// - `ppsid_group`: ptr (addr; optional, 0=NULL)
+/// - `pp_dacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_sacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_security_descriptor`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfoa>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
 pub extern "C" fn get_named_security_info_a(p_object_name : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : Bytes) -> UInt32 = "GetNamedSecurityInfoA"
 
-// dll: ADVAPI32.dll
-// p_object_name: pointer typedef PWSTR (addr; 0=NULL)
-// ppsid_owner: ptr (addr; optional, 0=NULL)
-// ppsid_group: ptr (addr; optional, 0=NULL)
-// pp_dacl: ptr (addr; optional, 0=NULL)
-// pp_sacl: ptr (addr; optional, 0=NULL)
-// pp_security_descriptor: ptr (buffer)
+///|
+/// Win32 API `GetNamedSecurityInfoW` (`ADVAPI32.dll`).
+/// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
+/// - `ppsid_group`: ptr (addr; optional, 0=NULL)
+/// - `pp_dacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_sacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_security_descriptor`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfow>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
 pub extern "C" fn get_named_security_info_w(p_object_name : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : Bytes) -> UInt32 = "GetNamedSecurityInfoW"
 
-// dll: ADVAPI32.dll
-// ppsid_owner: ptr (addr; optional, 0=NULL)
-// ppsid_group: ptr (addr; optional, 0=NULL)
-// pp_dacl: ptr (addr; optional, 0=NULL)
-// pp_sacl: ptr (addr; optional, 0=NULL)
-// pp_security_descriptor: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSecurityInfo` (`ADVAPI32.dll`).
+/// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
+/// - `ppsid_group`: ptr (addr; optional, 0=NULL)
+/// - `pp_dacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_sacl`: ptr (addr; optional, 0=NULL)
+/// - `pp_security_descriptor`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn get_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : UInt64) -> UInt32 = "GetSecurityInfo"
 
-// dll: ADVAPI32.dll
-// pp_owner: ptr (addr; optional, 0=NULL)
-// pp_group: ptr (addr; optional, 0=NULL)
-// pc_count_of_access_entries: ptr (addr; optional, 0=NULL)
-// pp_list_of_access_entries: ptr (buffer)
-// pc_count_of_audit_entries: ptr (addr; optional, 0=NULL)
-// pp_list_of_audit_entries: ptr (buffer)
+///|
+/// Win32 API `LookupSecurityDescriptorPartsW` (`ADVAPI32.dll`).
+/// - `pp_owner`: ptr (addr; optional, 0=NULL)
+/// - `pp_group`: ptr (addr; optional, 0=NULL)
+/// - `pc_count_of_access_entries`: ptr (addr; optional, 0=NULL)
+/// - `pp_list_of_access_entries`: ptr (buffer)
+/// - `pc_count_of_audit_entries`: ptr (addr; optional, 0=NULL)
+/// - `pp_list_of_audit_entries`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-lookupsecuritydescriptorpartsw>
 #cfg(platform="windows")
 #borrow(pp_list_of_access_entries, pp_list_of_audit_entries)
 pub extern "C" fn lookup_security_descriptor_parts_w(pp_owner : UInt64, pp_group : UInt64, pc_count_of_access_entries : UInt64, pp_list_of_access_entries : Bytes, pc_count_of_audit_entries : UInt64, pp_list_of_audit_entries : Bytes, p_sd : UInt64) -> UInt32 = "LookupSecurityDescriptorPartsW"
 
-// dll: ADVAPI32.dll
-// p_list_of_explicit_entries: *EXPLICIT_ACCESS_A (addr; optional, 0=NULL)
-// old_acl: *ACL (addr; optional, 0=NULL)
-// new_acl: ptr (buffer)
+///|
+/// Win32 API `SetEntriesInAclA` (`ADVAPI32.dll`).
+/// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_A` (addr; optional, 0=NULL)
+/// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
+/// - `new_acl`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinacla>
 #cfg(platform="windows")
 #borrow(new_acl)
 pub extern "C" fn set_entries_in_acl_a(c_count_of_explicit_entries : UInt32, p_list_of_explicit_entries : UInt64, old_acl : UInt64, new_acl : Bytes) -> UInt32 = "SetEntriesInAclA"
 
-// dll: ADVAPI32.dll
-// p_list_of_explicit_entries: *EXPLICIT_ACCESS_W (addr; optional, 0=NULL)
-// old_acl: *ACL (addr; optional, 0=NULL)
-// new_acl: ptr (buffer)
+///|
+/// Win32 API `SetEntriesInAclW` (`ADVAPI32.dll`).
+/// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
+/// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
+/// - `new_acl`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinaclw>
 #cfg(platform="windows")
 #borrow(new_acl)
 pub extern "C" fn set_entries_in_acl_w(c_count_of_explicit_entries : UInt32, p_list_of_explicit_entries : UInt64, old_acl : UInt64, new_acl : Bytes) -> UInt32 = "SetEntriesInAclW"
 
-// dll: ADVAPI32.dll
-// p_object_name: pointer typedef PSTR (addr; 0=NULL)
-// psid_owner: pointer typedef PSID (addr; optional, 0=NULL)
-// psid_group: pointer typedef PSID (addr; optional, 0=NULL)
-// p_dacl: *ACL (addr; optional, 0=NULL)
-// p_sacl: *ACL (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetNamedSecurityInfoA` (`ADVAPI32.dll`).
+/// - `p_object_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
+/// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfoa>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_a(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoA"
 
-// dll: ADVAPI32.dll
-// p_object_name: pointer typedef PWSTR (addr; 0=NULL)
-// psid_owner: pointer typedef PSID (addr; optional, 0=NULL)
-// psid_group: pointer typedef PSID (addr; optional, 0=NULL)
-// p_dacl: *ACL (addr; optional, 0=NULL)
-// p_sacl: *ACL (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetNamedSecurityInfoW` (`ADVAPI32.dll`).
+/// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
+/// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_w(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoW"
 
-// dll: ADVAPI32.dll
-// psid_owner: pointer typedef PSID (addr; optional, 0=NULL)
-// psid_group: pointer typedef PSID (addr; optional, 0=NULL)
-// p_dacl: *ACL (addr; optional, 0=NULL)
-// p_sacl: *ACL (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetSecurityInfo` (`ADVAPI32.dll`).
+/// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
+/// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetSecurityInfo"
 

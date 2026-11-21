@@ -5,111 +5,165 @@
 ///|
 pub const WIN32_PACKAGE : String = "Shobjidl_core"
 
-/// sizeof(COMDLG_FILTERSPEC)
+///|
+/// `sizeof(COMDLG_FILTERSPEC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-comdlg_filterspec>
 pub const SIZEOF_COMDLG_FILTERSPEC : Int = 16
-/// sizeof(ITEMIDLIST)
+///|
+/// `sizeof(ITEMIDLIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
 pub const SIZEOF_ITEMIDLIST : Int = 3
-/// sizeof(WIN32_FIND_DATAW)
+///|
+/// `sizeof(WIN32_FIND_DATAW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw>
 pub const SIZEOF_WIN32_FIND_DATAW : Int = 592
 
-/// offsetof(COMDLG_FILTERSPEC, pszName)
+///|
+/// `offsetof(COMDLG_FILTERSPEC, pszName)` (x64 bytes).
 pub const OFF_COMDLG_FILTERSPEC_pszName : Int = 0
-/// offsetof(COMDLG_FILTERSPEC, pszSpec)
+///|
+/// `offsetof(COMDLG_FILTERSPEC, pszSpec)` (x64 bytes).
 pub const OFF_COMDLG_FILTERSPEC_pszSpec : Int = 8
-/// offsetof(ITEMIDLIST, mkid)
+///|
+/// `offsetof(ITEMIDLIST, mkid)` (x64 bytes).
 pub const OFF_ITEMIDLIST_mkid : Int = 0
-/// offsetof(WIN32_FIND_DATAW, dwFileAttributes)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwFileAttributes)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwFileAttributes : Int = 0
-/// offsetof(WIN32_FIND_DATAW, ftCreationTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftCreationTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftCreationTime : Int = 4
-/// offsetof(WIN32_FIND_DATAW, ftLastAccessTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftLastAccessTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftLastAccessTime : Int = 12
-/// offsetof(WIN32_FIND_DATAW, ftLastWriteTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftLastWriteTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftLastWriteTime : Int = 20
-/// offsetof(WIN32_FIND_DATAW, nFileSizeHigh)
+///|
+/// `offsetof(WIN32_FIND_DATAW, nFileSizeHigh)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_nFileSizeHigh : Int = 28
-/// offsetof(WIN32_FIND_DATAW, nFileSizeLow)
+///|
+/// `offsetof(WIN32_FIND_DATAW, nFileSizeLow)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_nFileSizeLow : Int = 32
-/// offsetof(WIN32_FIND_DATAW, dwReserved0)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwReserved0)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwReserved0 : Int = 36
-/// offsetof(WIN32_FIND_DATAW, dwReserved1)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwReserved1)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwReserved1 : Int = 40
-/// offsetof(WIN32_FIND_DATAW, cFileName)
+///|
+/// `offsetof(WIN32_FIND_DATAW, cFileName)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_cFileName : Int = 44
-/// offsetof(WIN32_FIND_DATAW, cAlternateFileName)
+///|
+/// `offsetof(WIN32_FIND_DATAW, cAlternateFileName)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int = 564
 
 ///|
+/// Win32 constant `FOS_ALLNONSTORAGEITEMS`.
 pub const FOS_ALLNONSTORAGEITEMS : UInt32 = 128U
 ///|
+/// Win32 constant `FOS_ALLOWMULTISELECT`.
 pub const FOS_ALLOWMULTISELECT : UInt32 = 512U
 ///|
+/// Win32 constant `FOS_CREATEPROMPT`.
 pub const FOS_CREATEPROMPT : UInt32 = 8192U
 ///|
+/// Win32 constant `FOS_DEFAULTNOMINIMODE`.
 pub const FOS_DEFAULTNOMINIMODE : UInt32 = 536870912U
 ///|
+/// Win32 constant `FOS_DONTADDTORECENT`.
 pub const FOS_DONTADDTORECENT : UInt32 = 33554432U
 ///|
+/// Win32 constant `FOS_FILEMUSTEXIST`.
 pub const FOS_FILEMUSTEXIST : UInt32 = 4096U
 ///|
+/// Win32 constant `FOS_FORCEFILESYSTEM`.
 pub const FOS_FORCEFILESYSTEM : UInt32 = 64U
 ///|
+/// Win32 constant `FOS_FORCEPREVIEWPANEON`.
 pub const FOS_FORCEPREVIEWPANEON : UInt32 = 1073741824U
 ///|
+/// Win32 constant `FOS_FORCESHOWHIDDEN`.
 pub const FOS_FORCESHOWHIDDEN : UInt32 = 268435456U
 ///|
+/// Win32 constant `FOS_HIDEMRUPLACES`.
 pub const FOS_HIDEMRUPLACES : UInt32 = 131072U
 ///|
+/// Win32 constant `FOS_HIDEPINNEDPLACES`.
 pub const FOS_HIDEPINNEDPLACES : UInt32 = 262144U
 ///|
+/// Win32 constant `FOS_NOCHANGEDIR`.
 pub const FOS_NOCHANGEDIR : UInt32 = 8U
 ///|
+/// Win32 constant `FOS_NODEREFERENCELINKS`.
 pub const FOS_NODEREFERENCELINKS : UInt32 = 1048576U
 ///|
+/// Win32 constant `FOS_NOREADONLYRETURN`.
 pub const FOS_NOREADONLYRETURN : UInt32 = 32768U
 ///|
+/// Win32 constant `FOS_NOTESTFILECREATE`.
 pub const FOS_NOTESTFILECREATE : UInt32 = 65536U
 ///|
+/// Win32 constant `FOS_NOVALIDATE`.
 pub const FOS_NOVALIDATE : UInt32 = 256U
 ///|
+/// Win32 constant `FOS_OKBUTTONNEEDSINTERACTION`.
 pub const FOS_OKBUTTONNEEDSINTERACTION : UInt32 = 2097152U
 ///|
+/// Win32 constant `FOS_OVERWRITEPROMPT`.
 pub const FOS_OVERWRITEPROMPT : UInt32 = 2U
 ///|
+/// Win32 constant `FOS_PATHMUSTEXIST`.
 pub const FOS_PATHMUSTEXIST : UInt32 = 2048U
 ///|
+/// Win32 constant `FOS_PICKFOLDERS`.
 pub const FOS_PICKFOLDERS : UInt32 = 32U
 ///|
+/// Win32 constant `FOS_SHAREAWARE`.
 pub const FOS_SHAREAWARE : UInt32 = 16384U
 ///|
+/// Win32 constant `FOS_STRICTFILETYPES`.
 pub const FOS_STRICTFILETYPES : UInt32 = 4U
 ///|
+/// Win32 constant `FOS_SUPPORTSTREAMABLEITEMS`.
 pub const FOS_SUPPORTSTREAMABLEITEMS : UInt32 = 2147483648U
 ///|
+/// Win32 constant `SIGDN_DESKTOPABSOLUTEEDITING`.
 pub const SIGDN_DESKTOPABSOLUTEEDITING : Int32 = -2147172352
 ///|
+/// Win32 constant `SIGDN_DESKTOPABSOLUTEPARSING`.
 pub const SIGDN_DESKTOPABSOLUTEPARSING : Int32 = -2147319808
 ///|
+/// Win32 constant `SIGDN_FILESYSPATH`.
 pub const SIGDN_FILESYSPATH : Int32 = -2147123200
 ///|
+/// Win32 constant `SIGDN_NORMALDISPLAY`.
 pub const SIGDN_NORMALDISPLAY : Int32 = 0
 ///|
+/// Win32 constant `SIGDN_PARENTRELATIVE`.
 pub const SIGDN_PARENTRELATIVE : Int32 = -2146959359
 ///|
+/// Win32 constant `SIGDN_PARENTRELATIVEEDITING`.
 pub const SIGDN_PARENTRELATIVEEDITING : Int32 = -2147282943
 ///|
+/// Win32 constant `SIGDN_PARENTRELATIVEFORADDRESSBAR`.
 pub const SIGDN_PARENTRELATIVEFORADDRESSBAR : Int32 = -2146975743
 ///|
+/// Win32 constant `SIGDN_PARENTRELATIVEFORUI`.
 pub const SIGDN_PARENTRELATIVEFORUI : Int32 = -2146877439
 ///|
+/// Win32 constant `SIGDN_PARENTRELATIVEPARSING`.
 pub const SIGDN_PARENTRELATIVEPARSING : Int32 = -2147385343
 ///|
+/// Win32 constant `SIGDN_URL`.
 pub const SIGDN_URL : Int32 = -2147057664
 
-// dll: SHELL32.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
-// riid: *Guid (buffer)
-// ppv: ptr (buffer)
+///|
+/// Win32 API `SHCreateItemFromParsingName` (`SHELL32.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `riid`: `*Guid` (buffer)
+/// - `ppv`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateitemfromparsingname>
 #cfg(platform="windows")
 #borrow(riid, ppv)
 pub extern "C" fn sh_create_item_from_parsing_name(psz_path : UInt64, pbc : UInt64, riid : Bytes, ppv : Bytes) -> Int32 = "SHCreateItemFromParsingName"
@@ -134,6 +188,7 @@ pub fn iid_i_file_dialog() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IFileDialog` (inherits `IModalWindow`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog>
 pub struct IFileDialog {
   ptr : @Win32Runtime.ComPtr
 }
@@ -344,6 +399,7 @@ pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IFileOpenDialog` (inherits `IFileDialog`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileopendialog>
 pub struct IFileOpenDialog {
   ptr : @Win32Runtime.ComPtr
 }
@@ -566,6 +622,7 @@ pub fn iid_i_modal_window() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IModalWindow` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-imodalwindow>
 pub struct IModalWindow {
   ptr : @Win32Runtime.ComPtr
 }
@@ -638,6 +695,7 @@ pub fn iid_i_shell_item() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IShellItem` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitem>
 pub struct IShellItem {
   ptr : @Win32Runtime.ComPtr
 }
@@ -734,6 +792,7 @@ pub fn iid_i_shell_link_w() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IShellLinkW` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishelllinkw>
 pub struct IShellLinkW {
   ptr : @Win32Runtime.ComPtr
 }

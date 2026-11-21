@@ -5,91 +5,122 @@
 ///|
 pub const WIN32_PACKAGE : String = "Icmpapi"
 
-/// sizeof(IP_OPTION_INFORMATION)
+///|
+/// `sizeof(IP_OPTION_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ipexport/ns-ipexport-ip_option_information>
 pub const SIZEOF_IP_OPTION_INFORMATION : Int = 16
-/// sizeof(SOCKADDR_IN6)
+///|
+/// `sizeof(SOCKADDR_IN6)` (x64 bytes).
 pub const SIZEOF_SOCKADDR_IN6 : Int = 28
 
-/// offsetof(IP_OPTION_INFORMATION, Ttl)
+///|
+/// `offsetof(IP_OPTION_INFORMATION, Ttl)` (x64 bytes).
 pub const OFF_IP_OPTION_INFORMATION_Ttl : Int = 0
-/// offsetof(IP_OPTION_INFORMATION, Tos)
+///|
+/// `offsetof(IP_OPTION_INFORMATION, Tos)` (x64 bytes).
 pub const OFF_IP_OPTION_INFORMATION_Tos : Int = 1
-/// offsetof(IP_OPTION_INFORMATION, Flags)
+///|
+/// `offsetof(IP_OPTION_INFORMATION, Flags)` (x64 bytes).
 pub const OFF_IP_OPTION_INFORMATION_Flags : Int = 2
-/// offsetof(IP_OPTION_INFORMATION, OptionsSize)
+///|
+/// `offsetof(IP_OPTION_INFORMATION, OptionsSize)` (x64 bytes).
 pub const OFF_IP_OPTION_INFORMATION_OptionsSize : Int = 3
-/// offsetof(IP_OPTION_INFORMATION, OptionsData)
+///|
+/// `offsetof(IP_OPTION_INFORMATION, OptionsData)` (x64 bytes).
 pub const OFF_IP_OPTION_INFORMATION_OptionsData : Int = 8
-/// offsetof(SOCKADDR_IN6, sin6_family)
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_family)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_sin6_family : Int = 0
-/// offsetof(SOCKADDR_IN6, sin6_port)
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_port)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_sin6_port : Int = 2
-/// offsetof(SOCKADDR_IN6, sin6_flowinfo)
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_flowinfo)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_sin6_flowinfo : Int = 4
-/// offsetof(SOCKADDR_IN6, sin6_addr)
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_addr)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_sin6_addr : Int = 8
-/// offsetof(SOCKADDR_IN6, Anonymous)
+///|
+/// `offsetof(SOCKADDR_IN6, Anonymous)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_Anonymous : Int = 24
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `Icmp6CreateFile` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6createfile>
 #cfg(platform="windows")
 pub extern "C" fn icmp6_create_file() -> UInt64 = "Icmp6CreateFile"
 
-// dll: IPHLPAPI.dll
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `Icmp6ParseReplies` (`IPHLPAPI.dll`).
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6parsereplies>
 #cfg(platform="windows")
 pub extern "C" fn icmp6_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "Icmp6ParseReplies"
 
-// dll: IPHLPAPI.dll
-// event: pointer typedef HANDLE (addr; optional, 0=NULL)
-// apc_routine: callback PIO_APC_ROUTINE (code address)
-// apc_context: ptr (addr; optional, 0=NULL)
-// source_address: *SOCKADDR_IN6 (buffer)
-// destination_address: *SOCKADDR_IN6 (buffer)
-// request_data: ptr (addr; 0=NULL)
-// request_options: *IP_OPTION_INFORMATION (addr; optional, 0=NULL)
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `Icmp6SendEcho2` (`IPHLPAPI.dll`).
+/// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
+/// - `apc_context`: ptr (addr; optional, 0=NULL)
+/// - `source_address`: `*SOCKADDR_IN6` (buffer)
+/// - `destination_address`: `*SOCKADDR_IN6` (buffer)
+/// - `request_data`: ptr (addr; 0=NULL)
+/// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6sendecho2>
 #cfg(platform="windows")
 #borrow(source_address, destination_address)
 pub extern "C" fn icmp6_send_echo2(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : Bytes, destination_address : Bytes, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "Icmp6SendEcho2"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `IcmpCloseHandle` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn icmp_close_handle(icmp_handle : UInt64) -> Int32 = "IcmpCloseHandle"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `IcmpCreateFile` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpcreatefile>
 #cfg(platform="windows")
 pub extern "C" fn icmp_create_file() -> UInt64 = "IcmpCreateFile"
 
-// dll: IPHLPAPI.dll
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `IcmpParseReplies` (`IPHLPAPI.dll`).
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpparsereplies>
 #cfg(platform="windows")
 pub extern "C" fn icmp_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "IcmpParseReplies"
 
-// dll: IPHLPAPI.dll
-// request_data: ptr (addr; 0=NULL)
-// request_options: *IP_OPTION_INFORMATION (addr; optional, 0=NULL)
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `IcmpSendEcho` (`IPHLPAPI.dll`).
+/// - `request_data`: ptr (addr; 0=NULL)
+/// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo(icmp_handle : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho"
 
-// dll: IPHLPAPI.dll
-// event: pointer typedef HANDLE (addr; optional, 0=NULL)
-// apc_routine: callback PIO_APC_ROUTINE (code address)
-// apc_context: ptr (addr; optional, 0=NULL)
-// request_data: ptr (addr; 0=NULL)
-// request_options: *IP_OPTION_INFORMATION (addr; optional, 0=NULL)
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `IcmpSendEcho2` (`IPHLPAPI.dll`).
+/// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
+/// - `apc_context`: ptr (addr; optional, 0=NULL)
+/// - `request_data`: ptr (addr; 0=NULL)
+/// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo2(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2"
 
-// dll: IPHLPAPI.dll
-// event: pointer typedef HANDLE (addr; optional, 0=NULL)
-// apc_routine: callback PIO_APC_ROUTINE (code address)
-// apc_context: ptr (addr; optional, 0=NULL)
-// request_data: ptr (addr; 0=NULL)
-// request_options: *IP_OPTION_INFORMATION (addr; optional, 0=NULL)
-// reply_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `IcmpSendEcho2Ex` (`IPHLPAPI.dll`).
+/// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
+/// - `apc_context`: ptr (addr; optional, 0=NULL)
+/// - `request_data`: ptr (addr; 0=NULL)
+/// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
+/// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2ex>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo2_ex(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : UInt32, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2Ex"
 

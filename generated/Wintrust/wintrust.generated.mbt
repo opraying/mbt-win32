@@ -5,307 +5,466 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wintrust"
 
-/// sizeof(CERT_INFO)
+///|
+/// `sizeof(CERT_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_info>
 pub const SIZEOF_CERT_INFO : Int = 208
-/// sizeof(CRYPT_PROVIDER_CERT)
+///|
+/// `sizeof(CRYPT_PROVIDER_CERT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_cert>
 pub const SIZEOF_CRYPT_PROVIDER_CERT : Int = 88
-/// sizeof(CRYPT_PROVIDER_DATA)
+///|
+/// `sizeof(CRYPT_PROVIDER_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_data>
 pub const SIZEOF_CRYPT_PROVIDER_DATA : Int = 240
-/// sizeof(CRYPT_PROVIDER_REGDEFUSAGE)
+///|
+/// `sizeof(CRYPT_PROVIDER_DEFUSAGE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_defusage>
+pub const SIZEOF_CRYPT_PROVIDER_DEFUSAGE : Int = 40
+///|
+/// `sizeof(CRYPT_PROVIDER_REGDEFUSAGE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_regdefusage>
 pub const SIZEOF_CRYPT_PROVIDER_REGDEFUSAGE : Int = 40
-/// sizeof(CRYPT_PROVIDER_SGNR)
+///|
+/// `sizeof(CRYPT_PROVIDER_SGNR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_sgnr>
 pub const SIZEOF_CRYPT_PROVIDER_SGNR : Int = 64
-/// sizeof(CRYPT_REGISTER_ACTIONID)
+///|
+/// `sizeof(CRYPT_REGISTER_ACTIONID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_register_actionid>
 pub const SIZEOF_CRYPT_REGISTER_ACTIONID : Int = 200
-/// sizeof(WINTRUST_DATA)
+///|
+/// `sizeof(WINTRUST_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_data>
 pub const SIZEOF_WINTRUST_DATA : Int = 88
 
-/// offsetof(CERT_INFO, dwVersion)
+///|
+/// `offsetof(CERT_INFO, dwVersion)` (x64 bytes).
 pub const OFF_CERT_INFO_dwVersion : Int = 0
-/// offsetof(CERT_INFO, SerialNumber)
+///|
+/// `offsetof(CERT_INFO, SerialNumber)` (x64 bytes).
 pub const OFF_CERT_INFO_SerialNumber : Int = 8
-/// offsetof(CERT_INFO, SignatureAlgorithm)
+///|
+/// `offsetof(CERT_INFO, SignatureAlgorithm)` (x64 bytes).
 pub const OFF_CERT_INFO_SignatureAlgorithm : Int = 24
-/// offsetof(CERT_INFO, Issuer)
+///|
+/// `offsetof(CERT_INFO, Issuer)` (x64 bytes).
 pub const OFF_CERT_INFO_Issuer : Int = 48
-/// offsetof(CERT_INFO, NotBefore)
+///|
+/// `offsetof(CERT_INFO, NotBefore)` (x64 bytes).
 pub const OFF_CERT_INFO_NotBefore : Int = 64
-/// offsetof(CERT_INFO, NotAfter)
+///|
+/// `offsetof(CERT_INFO, NotAfter)` (x64 bytes).
 pub const OFF_CERT_INFO_NotAfter : Int = 72
-/// offsetof(CERT_INFO, Subject)
+///|
+/// `offsetof(CERT_INFO, Subject)` (x64 bytes).
 pub const OFF_CERT_INFO_Subject : Int = 80
-/// offsetof(CERT_INFO, SubjectPublicKeyInfo)
+///|
+/// `offsetof(CERT_INFO, SubjectPublicKeyInfo)` (x64 bytes).
 pub const OFF_CERT_INFO_SubjectPublicKeyInfo : Int = 96
-/// offsetof(CERT_INFO, IssuerUniqueId)
+///|
+/// `offsetof(CERT_INFO, IssuerUniqueId)` (x64 bytes).
 pub const OFF_CERT_INFO_IssuerUniqueId : Int = 144
-/// offsetof(CERT_INFO, SubjectUniqueId)
+///|
+/// `offsetof(CERT_INFO, SubjectUniqueId)` (x64 bytes).
 pub const OFF_CERT_INFO_SubjectUniqueId : Int = 168
-/// offsetof(CERT_INFO, cExtension)
+///|
+/// `offsetof(CERT_INFO, cExtension)` (x64 bytes).
 pub const OFF_CERT_INFO_cExtension : Int = 192
-/// offsetof(CERT_INFO, rgExtension)
+///|
+/// `offsetof(CERT_INFO, rgExtension)` (x64 bytes).
 pub const OFF_CERT_INFO_rgExtension : Int = 200
-/// offsetof(CRYPT_PROVIDER_CERT, cbStruct)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, cbStruct)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_cbStruct : Int = 0
-/// offsetof(CRYPT_PROVIDER_CERT, pCert)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, pCert)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_pCert : Int = 8
-/// offsetof(CRYPT_PROVIDER_CERT, fCommercial)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fCommercial)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fCommercial : Int = 16
-/// offsetof(CRYPT_PROVIDER_CERT, fTrustedRoot)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fTrustedRoot)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fTrustedRoot : Int = 20
-/// offsetof(CRYPT_PROVIDER_CERT, fSelfSigned)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fSelfSigned)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fSelfSigned : Int = 24
-/// offsetof(CRYPT_PROVIDER_CERT, fTestCert)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fTestCert)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fTestCert : Int = 28
-/// offsetof(CRYPT_PROVIDER_CERT, dwRevokedReason)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, dwRevokedReason)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_dwRevokedReason : Int = 32
-/// offsetof(CRYPT_PROVIDER_CERT, dwConfidence)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, dwConfidence)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_dwConfidence : Int = 36
-/// offsetof(CRYPT_PROVIDER_CERT, dwError)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, dwError)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_dwError : Int = 40
-/// offsetof(CRYPT_PROVIDER_CERT, pTrustListContext)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, pTrustListContext)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_pTrustListContext : Int = 48
-/// offsetof(CRYPT_PROVIDER_CERT, fTrustListSignerCert)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fTrustListSignerCert)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fTrustListSignerCert : Int = 56
-/// offsetof(CRYPT_PROVIDER_CERT, pCtlContext)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, pCtlContext)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_pCtlContext : Int = 64
-/// offsetof(CRYPT_PROVIDER_CERT, dwCtlError)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, dwCtlError)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_dwCtlError : Int = 72
-/// offsetof(CRYPT_PROVIDER_CERT, fIsCyclic)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, fIsCyclic)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_fIsCyclic : Int = 76
-/// offsetof(CRYPT_PROVIDER_CERT, pChainElement)
+///|
+/// `offsetof(CRYPT_PROVIDER_CERT, pChainElement)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_CERT_pChainElement : Int = 80
-/// offsetof(CRYPT_PROVIDER_DATA, cbStruct)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, cbStruct)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_cbStruct : Int = 0
-/// offsetof(CRYPT_PROVIDER_DATA, pWintrustData)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pWintrustData)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pWintrustData : Int = 8
-/// offsetof(CRYPT_PROVIDER_DATA, fOpenedFile)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, fOpenedFile)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_fOpenedFile : Int = 16
-/// offsetof(CRYPT_PROVIDER_DATA, hWndParent)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, hWndParent)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_hWndParent : Int = 24
-/// offsetof(CRYPT_PROVIDER_DATA, pgActionID)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pgActionID)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pgActionID : Int = 32
-/// offsetof(CRYPT_PROVIDER_DATA, hProv)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, hProv)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_hProv : Int = 40
-/// offsetof(CRYPT_PROVIDER_DATA, dwError)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwError)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwError : Int = 48
-/// offsetof(CRYPT_PROVIDER_DATA, dwRegSecuritySettings)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwRegSecuritySettings)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwRegSecuritySettings : Int = 52
-/// offsetof(CRYPT_PROVIDER_DATA, dwRegPolicySettings)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwRegPolicySettings)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwRegPolicySettings : Int = 56
-/// offsetof(CRYPT_PROVIDER_DATA, psPfns)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, psPfns)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_psPfns : Int = 64
-/// offsetof(CRYPT_PROVIDER_DATA, cdwTrustStepErrors)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, cdwTrustStepErrors)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_cdwTrustStepErrors : Int = 72
-/// offsetof(CRYPT_PROVIDER_DATA, padwTrustStepErrors)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, padwTrustStepErrors)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_padwTrustStepErrors : Int = 80
-/// offsetof(CRYPT_PROVIDER_DATA, chStores)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, chStores)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_chStores : Int = 88
-/// offsetof(CRYPT_PROVIDER_DATA, pahStores)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pahStores)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pahStores : Int = 96
-/// offsetof(CRYPT_PROVIDER_DATA, dwEncoding)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwEncoding)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwEncoding : Int = 104
-/// offsetof(CRYPT_PROVIDER_DATA, hMsg)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, hMsg)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_hMsg : Int = 112
-/// offsetof(CRYPT_PROVIDER_DATA, csSigners)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, csSigners)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_csSigners : Int = 120
-/// offsetof(CRYPT_PROVIDER_DATA, pasSigners)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pasSigners)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pasSigners : Int = 128
-/// offsetof(CRYPT_PROVIDER_DATA, csProvPrivData)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, csProvPrivData)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_csProvPrivData : Int = 136
-/// offsetof(CRYPT_PROVIDER_DATA, pasProvPrivData)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pasProvPrivData)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pasProvPrivData : Int = 144
-/// offsetof(CRYPT_PROVIDER_DATA, dwSubjectChoice)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwSubjectChoice)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwSubjectChoice : Int = 152
-/// offsetof(CRYPT_PROVIDER_DATA, Anonymous)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, Anonymous)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_Anonymous : Int = 160
-/// offsetof(CRYPT_PROVIDER_DATA, pszUsageOID)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pszUsageOID)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pszUsageOID : Int = 168
-/// offsetof(CRYPT_PROVIDER_DATA, fRecallWithState)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, fRecallWithState)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_fRecallWithState : Int = 176
-/// offsetof(CRYPT_PROVIDER_DATA, sftSystemTime)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, sftSystemTime)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_sftSystemTime : Int = 180
-/// offsetof(CRYPT_PROVIDER_DATA, pszCTLSignerUsageOID)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pszCTLSignerUsageOID)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pszCTLSignerUsageOID : Int = 192
-/// offsetof(CRYPT_PROVIDER_DATA, dwProvFlags)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwProvFlags)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwProvFlags : Int = 200
-/// offsetof(CRYPT_PROVIDER_DATA, dwFinalError)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwFinalError)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwFinalError : Int = 204
-/// offsetof(CRYPT_PROVIDER_DATA, pRequestUsage)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pRequestUsage)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pRequestUsage : Int = 208
-/// offsetof(CRYPT_PROVIDER_DATA, dwTrustPubSettings)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwTrustPubSettings)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwTrustPubSettings : Int = 216
-/// offsetof(CRYPT_PROVIDER_DATA, dwUIStateFlags)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, dwUIStateFlags)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_dwUIStateFlags : Int = 220
-/// offsetof(CRYPT_PROVIDER_DATA, pSigState)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pSigState)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pSigState : Int = 224
-/// offsetof(CRYPT_PROVIDER_DATA, pSigSettings)
+///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pSigSettings)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pSigSettings : Int = 232
-/// offsetof(CRYPT_PROVIDER_REGDEFUSAGE, cbStruct)
+///|
+/// `offsetof(CRYPT_PROVIDER_DEFUSAGE, cbStruct)` (x64 bytes).
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_cbStruct : Int = 0
+///|
+/// `offsetof(CRYPT_PROVIDER_DEFUSAGE, gActionID)` (x64 bytes).
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_gActionID : Int = 4
+///|
+/// `offsetof(CRYPT_PROVIDER_DEFUSAGE, pDefPolicyCallbackData)` (x64 bytes).
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefPolicyCallbackData : Int = 24
+///|
+/// `offsetof(CRYPT_PROVIDER_DEFUSAGE, pDefSIPClientData)` (x64 bytes).
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefSIPClientData : Int = 32
+///|
+/// `offsetof(CRYPT_PROVIDER_REGDEFUSAGE, cbStruct)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_cbStruct : Int = 0
-/// offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pgActionID)
+///|
+/// `offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pgActionID)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pgActionID : Int = 8
-/// offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszDllName)
+///|
+/// `offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszDllName)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszDllName : Int = 16
-/// offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszLoadCallbackDataFunctionName)
+///|
+/// `offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszLoadCallbackDataFunctionName)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszLoadCallbackDataFunctionName : Int = 24
-/// offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszFreeCallbackDataFunctionName)
+///|
+/// `offsetof(CRYPT_PROVIDER_REGDEFUSAGE, pwszFreeCallbackDataFunctionName)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszFreeCallbackDataFunctionName : Int = 32
-/// offsetof(CRYPT_PROVIDER_SGNR, cbStruct)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, cbStruct)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_cbStruct : Int = 0
-/// offsetof(CRYPT_PROVIDER_SGNR, sftVerifyAsOf)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, sftVerifyAsOf)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_sftVerifyAsOf : Int = 4
-/// offsetof(CRYPT_PROVIDER_SGNR, csCertChain)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, csCertChain)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_csCertChain : Int = 12
-/// offsetof(CRYPT_PROVIDER_SGNR, pasCertChain)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, pasCertChain)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_pasCertChain : Int = 16
-/// offsetof(CRYPT_PROVIDER_SGNR, dwSignerType)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, dwSignerType)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_dwSignerType : Int = 24
-/// offsetof(CRYPT_PROVIDER_SGNR, psSigner)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, psSigner)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_psSigner : Int = 32
-/// offsetof(CRYPT_PROVIDER_SGNR, dwError)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, dwError)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_dwError : Int = 40
-/// offsetof(CRYPT_PROVIDER_SGNR, csCounterSigners)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, csCounterSigners)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_csCounterSigners : Int = 44
-/// offsetof(CRYPT_PROVIDER_SGNR, pasCounterSigners)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, pasCounterSigners)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_pasCounterSigners : Int = 48
-/// offsetof(CRYPT_PROVIDER_SGNR, pChainContext)
+///|
+/// `offsetof(CRYPT_PROVIDER_SGNR, pChainContext)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_SGNR_pChainContext : Int = 56
-/// offsetof(CRYPT_REGISTER_ACTIONID, cbStruct)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, cbStruct)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_cbStruct : Int = 0
-/// offsetof(CRYPT_REGISTER_ACTIONID, sInitProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sInitProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sInitProvider : Int = 8
-/// offsetof(CRYPT_REGISTER_ACTIONID, sObjectProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sObjectProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sObjectProvider : Int = 32
-/// offsetof(CRYPT_REGISTER_ACTIONID, sSignatureProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sSignatureProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sSignatureProvider : Int = 56
-/// offsetof(CRYPT_REGISTER_ACTIONID, sCertificateProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sCertificateProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sCertificateProvider : Int = 80
-/// offsetof(CRYPT_REGISTER_ACTIONID, sCertificatePolicyProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sCertificatePolicyProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sCertificatePolicyProvider : Int = 104
-/// offsetof(CRYPT_REGISTER_ACTIONID, sFinalPolicyProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sFinalPolicyProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sFinalPolicyProvider : Int = 128
-/// offsetof(CRYPT_REGISTER_ACTIONID, sTestPolicyProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sTestPolicyProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sTestPolicyProvider : Int = 152
-/// offsetof(CRYPT_REGISTER_ACTIONID, sCleanupProvider)
+///|
+/// `offsetof(CRYPT_REGISTER_ACTIONID, sCleanupProvider)` (x64 bytes).
 pub const OFF_CRYPT_REGISTER_ACTIONID_sCleanupProvider : Int = 176
-/// offsetof(WINTRUST_DATA, cbStruct)
+///|
+/// `offsetof(WINTRUST_DATA, cbStruct)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_cbStruct : Int = 0
-/// offsetof(WINTRUST_DATA, pPolicyCallbackData)
+///|
+/// `offsetof(WINTRUST_DATA, pPolicyCallbackData)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_pPolicyCallbackData : Int = 8
-/// offsetof(WINTRUST_DATA, pSIPClientData)
+///|
+/// `offsetof(WINTRUST_DATA, pSIPClientData)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_pSIPClientData : Int = 16
-/// offsetof(WINTRUST_DATA, dwUIChoice)
+///|
+/// `offsetof(WINTRUST_DATA, dwUIChoice)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwUIChoice : Int = 24
-/// offsetof(WINTRUST_DATA, fdwRevocationChecks)
+///|
+/// `offsetof(WINTRUST_DATA, fdwRevocationChecks)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_fdwRevocationChecks : Int = 28
-/// offsetof(WINTRUST_DATA, dwUnionChoice)
+///|
+/// `offsetof(WINTRUST_DATA, dwUnionChoice)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwUnionChoice : Int = 32
-/// offsetof(WINTRUST_DATA, Anonymous)
+///|
+/// `offsetof(WINTRUST_DATA, Anonymous)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_Anonymous : Int = 40
-/// offsetof(WINTRUST_DATA, dwStateAction)
+///|
+/// `offsetof(WINTRUST_DATA, dwStateAction)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwStateAction : Int = 48
-/// offsetof(WINTRUST_DATA, hWVTStateData)
+///|
+/// `offsetof(WINTRUST_DATA, hWVTStateData)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_hWVTStateData : Int = 56
-/// offsetof(WINTRUST_DATA, pwszURLReference)
+///|
+/// `offsetof(WINTRUST_DATA, pwszURLReference)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_pwszURLReference : Int = 64
-/// offsetof(WINTRUST_DATA, dwProvFlags)
+///|
+/// `offsetof(WINTRUST_DATA, dwProvFlags)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwProvFlags : Int = 72
-/// offsetof(WINTRUST_DATA, dwUIContext)
+///|
+/// `offsetof(WINTRUST_DATA, dwUIContext)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwUIContext : Int = 76
-/// offsetof(WINTRUST_DATA, pSignatureSettings)
+///|
+/// `offsetof(WINTRUST_DATA, pSignatureSettings)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_pSignatureSettings : Int = 80
 
-// dll: WINTRUST.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenPersonalTrustDBDialog` (`WINTRUST.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialog>
 #cfg(platform="windows")
 pub extern "C" fn open_personal_trust_db_dialog(hwnd_parent : UInt64) -> Int32 = "OpenPersonalTrustDBDialog"
 
-// dll: WINTRUST.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenPersonalTrustDBDialogEx` (`WINTRUST.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialogex>
 #cfg(platform="windows")
 pub extern "C" fn open_personal_trust_db_dialog_ex(hwnd_parent : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "OpenPersonalTrustDBDialogEx"
 
-// dll: WINTRUST.dll
-// p_prov_data: *CRYPT_PROVIDER_DATA (buffer)
+///|
+/// Win32 API `WTHelperCertCheckValidSignature` (`WINTRUST.dll`).
+/// - `p_prov_data`: `*CRYPT_PROVIDER_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature>
 #cfg(platform="windows")
 #borrow(p_prov_data)
 pub extern "C" fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Int32 = "WTHelperCertCheckValidSignature"
 
-// dll: WINTRUST.dll
-// p_cert: *CERT_INFO (buffer)
+///|
+/// Win32 API `WTHelperCertIsSelfSigned` (`WINTRUST.dll`).
+/// - `p_cert`: `*CERT_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertisselfsigned>
 #cfg(platform="windows")
 #borrow(p_cert)
 pub extern "C" fn wt_helper_cert_is_self_signed(dw_encoding : UInt32, p_cert : Bytes) -> Int32 = "WTHelperCertIsSelfSigned"
 
-// dll: WINTRUST.dll
-// p_sgnr: *CRYPT_PROVIDER_SGNR (buffer)
+///|
+/// Win32 API `WTHelperGetProvCertFromChain` (`WINTRUST.dll`).
+/// - `p_sgnr`: `*CRYPT_PROVIDER_SGNR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovcertfromchain>
 #cfg(platform="windows")
 #borrow(p_sgnr)
 pub extern "C" fn wt_helper_get_prov_cert_from_chain(p_sgnr : Bytes, idx_cert : UInt32) -> UInt64 = "WTHelperGetProvCertFromChain"
 
-// dll: WINTRUST.dll
-// p_prov_data: *CRYPT_PROVIDER_DATA (buffer)
+///|
+/// Win32 API `WTHelperGetProvSignerFromChain` (`WINTRUST.dll`).
+/// - `p_prov_data`: `*CRYPT_PROVIDER_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovsignerfromchain>
 #cfg(platform="windows")
 #borrow(p_prov_data)
 pub extern "C" fn wt_helper_get_prov_signer_from_chain(p_prov_data : Bytes, idx_signer : UInt32, f_counter_signer : Int32, idx_counter_signer : UInt32) -> UInt64 = "WTHelperGetProvSignerFromChain"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `WTHelperProvDataFromStateData` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelperprovdatafromstatedata>
 #cfg(platform="windows")
 pub extern "C" fn wt_helper_prov_data_from_state_data(h_state_data : UInt64) -> UInt64 = "WTHelperProvDataFromStateData"
 
-// dll: WINTRUST.dll
-// pg_action_id: *Guid (buffer)
-// p_wvt_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WinVerifyTrust` (`WINTRUST.dll`).
+/// - `pg_action_id`: `*Guid` (buffer)
+/// - `p_wvt_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrust>
 #cfg(platform="windows")
 #borrow(pg_action_id)
 pub extern "C" fn win_verify_trust(hwnd : UInt64, pg_action_id : Bytes, p_wvt_data : UInt64) -> Int32 = "WinVerifyTrust"
 
-// dll: WINTRUST.dll
-// pg_action_id: *Guid (buffer)
-// p_win_trust_data: *WINTRUST_DATA (buffer)
+///|
+/// Win32 API `WinVerifyTrustEx` (`WINTRUST.dll`).
+/// - `pg_action_id`: `*Guid` (buffer)
+/// - `p_win_trust_data`: `*WINTRUST_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrustex>
 #cfg(platform="windows")
 #borrow(pg_action_id, p_win_trust_data)
 pub extern "C" fn win_verify_trust_ex(hwnd : UInt64, pg_action_id : Bytes, p_win_trust_data : Bytes) -> Int32 = "WinVerifyTrustEx"
 
-// dll: WINTRUST.dll
-// pg_action_id: *Guid (buffer)
-// ps_prov_info: *CRYPT_REGISTER_ACTIONID (buffer)
+///|
+/// Win32 API `WintrustAddActionID` (`WINTRUST.dll`).
+/// - `pg_action_id`: `*Guid` (buffer)
+/// - `ps_prov_info`: `*CRYPT_REGISTER_ACTIONID` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid>
 #cfg(platform="windows")
 #borrow(pg_action_id, ps_prov_info)
 pub extern "C" fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags : UInt32, ps_prov_info : Bytes) -> Int32 = "WintrustAddActionID"
 
-// dll: WINTRUST.dll
-// psz_usage_oid: pointer typedef PSTR (addr; 0=NULL)
-// ps_def_usage: *CRYPT_PROVIDER_REGDEFUSAGE (buffer)
+///|
+/// Win32 API `WintrustAddDefaultForUsage` (`WINTRUST.dll`).
+/// - `psz_usage_oid`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `ps_def_usage`: `*CRYPT_PROVIDER_REGDEFUSAGE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustadddefaultforusage>
 #cfg(platform="windows")
 #borrow(ps_def_usage)
 pub extern "C" fn wintrust_add_default_for_usage(psz_usage_oid : UInt64, ps_def_usage : Bytes) -> Int32 = "WintrustAddDefaultForUsage"
 
-// dll: WINTRUST.dll
-// psz_usage_oid: pointer typedef PSTR (addr; 0=NULL)
-// ps_usage: *CRYPT_PROVIDER_DEFUSAGE (buffer)
+///|
+/// Win32 API `WintrustGetDefaultForUsage` (`WINTRUST.dll`).
+/// - `psz_usage_oid`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `ps_usage`: `*CRYPT_PROVIDER_DEFUSAGE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetdefaultforusage>
 #cfg(platform="windows")
 #borrow(ps_usage)
 pub extern "C" fn wintrust_get_default_for_usage(dw_action : UInt32, psz_usage_oid : UInt64, ps_usage : Bytes) -> Int32 = "WintrustGetDefaultForUsage"
 
-// dll: WINTRUST.dll
-// pdw_policy_flags: ptr (buffer)
+///|
+/// Win32 API `WintrustGetRegPolicyFlags` (`WINTRUST.dll`).
+/// - `pdw_policy_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetregpolicyflags>
 #cfg(platform="windows")
 #borrow(pdw_policy_flags)
 pub extern "C" fn wintrust_get_reg_policy_flags(pdw_policy_flags : Bytes) -> Unit = "WintrustGetRegPolicyFlags"
 
-// dll: WINTRUST.dll
-// pg_action_id: *Guid (buffer)
+///|
+/// Win32 API `WintrustRemoveActionID` (`WINTRUST.dll`).
+/// - `pg_action_id`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustremoveactionid>
 #cfg(platform="windows")
 #borrow(pg_action_id)
 pub extern "C" fn wintrust_remove_action_id(pg_action_id : Bytes) -> Int32 = "WintrustRemoveActionID"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `WintrustSetDefaultIncludePEPageHashes` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetdefaultincludepepagehashes>
 #cfg(platform="windows")
 pub extern "C" fn wintrust_set_default_include_pe_page_hashes(f_include_pe_page_hashes : Int32) -> Unit = "WintrustSetDefaultIncludePEPageHashes"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `WintrustSetRegPolicyFlags` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetregpolicyflags>
 #cfg(platform="windows")
 pub extern "C" fn wintrust_set_reg_policy_flags(dw_policy_flags : UInt32) -> Int32 = "WintrustSetRegPolicyFlags"
 

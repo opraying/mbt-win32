@@ -5,484 +5,717 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wingdi"
 
-/// sizeof(BITMAPINFO)
+///|
+/// `sizeof(BITMAPINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-bitmapinfo>
 pub const SIZEOF_BITMAPINFO : Int = 44
-/// sizeof(DEVMODEW)
+///|
+/// `sizeof(DEVMODEW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-devmodew>
 pub const SIZEOF_DEVMODEW : Int = 220
-/// sizeof(LOGFONTW)
+///|
+/// `sizeof(LOGFONTW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
 pub const SIZEOF_LOGFONTW : Int = 92
-/// sizeof(POINT)
+///|
+/// `sizeof(POINT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
-/// sizeof(SIZE)
+///|
+/// `sizeof(SIZE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-size>
 pub const SIZEOF_SIZE : Int = 8
 
-/// offsetof(BITMAPINFO, bmiHeader)
+///|
+/// `offsetof(BITMAPINFO, bmiHeader)` (x64 bytes).
 pub const OFF_BITMAPINFO_bmiHeader : Int = 0
-/// offsetof(BITMAPINFO, bmiColors)
+///|
+/// `offsetof(BITMAPINFO, bmiColors)` (x64 bytes).
 pub const OFF_BITMAPINFO_bmiColors : Int = 40
-/// offsetof(DEVMODEW, dmDeviceName)
+///|
+/// `offsetof(DEVMODEW, dmDeviceName)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDeviceName : Int = 0
-/// offsetof(DEVMODEW, dmSpecVersion)
+///|
+/// `offsetof(DEVMODEW, dmSpecVersion)` (x64 bytes).
 pub const OFF_DEVMODEW_dmSpecVersion : Int = 64
-/// offsetof(DEVMODEW, dmDriverVersion)
+///|
+/// `offsetof(DEVMODEW, dmDriverVersion)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDriverVersion : Int = 66
-/// offsetof(DEVMODEW, dmSize)
+///|
+/// `offsetof(DEVMODEW, dmSize)` (x64 bytes).
 pub const OFF_DEVMODEW_dmSize : Int = 68
-/// offsetof(DEVMODEW, dmDriverExtra)
+///|
+/// `offsetof(DEVMODEW, dmDriverExtra)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDriverExtra : Int = 70
-/// offsetof(DEVMODEW, dmFields)
+///|
+/// `offsetof(DEVMODEW, dmFields)` (x64 bytes).
 pub const OFF_DEVMODEW_dmFields : Int = 72
-/// offsetof(DEVMODEW, Anonymous1)
+///|
+/// `offsetof(DEVMODEW, Anonymous1)` (x64 bytes).
 pub const OFF_DEVMODEW_Anonymous1 : Int = 76
-/// offsetof(DEVMODEW, dmColor)
+///|
+/// `offsetof(DEVMODEW, dmColor)` (x64 bytes).
 pub const OFF_DEVMODEW_dmColor : Int = 92
-/// offsetof(DEVMODEW, dmDuplex)
+///|
+/// `offsetof(DEVMODEW, dmDuplex)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDuplex : Int = 94
-/// offsetof(DEVMODEW, dmYResolution)
+///|
+/// `offsetof(DEVMODEW, dmYResolution)` (x64 bytes).
 pub const OFF_DEVMODEW_dmYResolution : Int = 96
-/// offsetof(DEVMODEW, dmTTOption)
+///|
+/// `offsetof(DEVMODEW, dmTTOption)` (x64 bytes).
 pub const OFF_DEVMODEW_dmTTOption : Int = 98
-/// offsetof(DEVMODEW, dmCollate)
+///|
+/// `offsetof(DEVMODEW, dmCollate)` (x64 bytes).
 pub const OFF_DEVMODEW_dmCollate : Int = 100
-/// offsetof(DEVMODEW, dmFormName)
+///|
+/// `offsetof(DEVMODEW, dmFormName)` (x64 bytes).
 pub const OFF_DEVMODEW_dmFormName : Int = 102
-/// offsetof(DEVMODEW, dmLogPixels)
+///|
+/// `offsetof(DEVMODEW, dmLogPixels)` (x64 bytes).
 pub const OFF_DEVMODEW_dmLogPixels : Int = 166
-/// offsetof(DEVMODEW, dmBitsPerPel)
+///|
+/// `offsetof(DEVMODEW, dmBitsPerPel)` (x64 bytes).
 pub const OFF_DEVMODEW_dmBitsPerPel : Int = 168
-/// offsetof(DEVMODEW, dmPelsWidth)
+///|
+/// `offsetof(DEVMODEW, dmPelsWidth)` (x64 bytes).
 pub const OFF_DEVMODEW_dmPelsWidth : Int = 172
-/// offsetof(DEVMODEW, dmPelsHeight)
+///|
+/// `offsetof(DEVMODEW, dmPelsHeight)` (x64 bytes).
 pub const OFF_DEVMODEW_dmPelsHeight : Int = 176
-/// offsetof(DEVMODEW, Anonymous2)
+///|
+/// `offsetof(DEVMODEW, Anonymous2)` (x64 bytes).
 pub const OFF_DEVMODEW_Anonymous2 : Int = 180
-/// offsetof(DEVMODEW, dmDisplayFrequency)
+///|
+/// `offsetof(DEVMODEW, dmDisplayFrequency)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDisplayFrequency : Int = 184
-/// offsetof(DEVMODEW, dmICMMethod)
+///|
+/// `offsetof(DEVMODEW, dmICMMethod)` (x64 bytes).
 pub const OFF_DEVMODEW_dmICMMethod : Int = 188
-/// offsetof(DEVMODEW, dmICMIntent)
+///|
+/// `offsetof(DEVMODEW, dmICMIntent)` (x64 bytes).
 pub const OFF_DEVMODEW_dmICMIntent : Int = 192
-/// offsetof(DEVMODEW, dmMediaType)
+///|
+/// `offsetof(DEVMODEW, dmMediaType)` (x64 bytes).
 pub const OFF_DEVMODEW_dmMediaType : Int = 196
-/// offsetof(DEVMODEW, dmDitherType)
+///|
+/// `offsetof(DEVMODEW, dmDitherType)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDitherType : Int = 200
-/// offsetof(DEVMODEW, dmReserved1)
+///|
+/// `offsetof(DEVMODEW, dmReserved1)` (x64 bytes).
 pub const OFF_DEVMODEW_dmReserved1 : Int = 204
-/// offsetof(DEVMODEW, dmReserved2)
+///|
+/// `offsetof(DEVMODEW, dmReserved2)` (x64 bytes).
 pub const OFF_DEVMODEW_dmReserved2 : Int = 208
-/// offsetof(DEVMODEW, dmPanningWidth)
+///|
+/// `offsetof(DEVMODEW, dmPanningWidth)` (x64 bytes).
 pub const OFF_DEVMODEW_dmPanningWidth : Int = 212
-/// offsetof(DEVMODEW, dmPanningHeight)
+///|
+/// `offsetof(DEVMODEW, dmPanningHeight)` (x64 bytes).
 pub const OFF_DEVMODEW_dmPanningHeight : Int = 216
-/// offsetof(LOGFONTW, lfHeight)
+///|
+/// `offsetof(LOGFONTW, lfHeight)` (x64 bytes).
 pub const OFF_LOGFONTW_lfHeight : Int = 0
-/// offsetof(LOGFONTW, lfWidth)
+///|
+/// `offsetof(LOGFONTW, lfWidth)` (x64 bytes).
 pub const OFF_LOGFONTW_lfWidth : Int = 4
-/// offsetof(LOGFONTW, lfEscapement)
+///|
+/// `offsetof(LOGFONTW, lfEscapement)` (x64 bytes).
 pub const OFF_LOGFONTW_lfEscapement : Int = 8
-/// offsetof(LOGFONTW, lfOrientation)
+///|
+/// `offsetof(LOGFONTW, lfOrientation)` (x64 bytes).
 pub const OFF_LOGFONTW_lfOrientation : Int = 12
-/// offsetof(LOGFONTW, lfWeight)
+///|
+/// `offsetof(LOGFONTW, lfWeight)` (x64 bytes).
 pub const OFF_LOGFONTW_lfWeight : Int = 16
-/// offsetof(LOGFONTW, lfItalic)
+///|
+/// `offsetof(LOGFONTW, lfItalic)` (x64 bytes).
 pub const OFF_LOGFONTW_lfItalic : Int = 20
-/// offsetof(LOGFONTW, lfUnderline)
+///|
+/// `offsetof(LOGFONTW, lfUnderline)` (x64 bytes).
 pub const OFF_LOGFONTW_lfUnderline : Int = 21
-/// offsetof(LOGFONTW, lfStrikeOut)
+///|
+/// `offsetof(LOGFONTW, lfStrikeOut)` (x64 bytes).
 pub const OFF_LOGFONTW_lfStrikeOut : Int = 22
-/// offsetof(LOGFONTW, lfCharSet)
+///|
+/// `offsetof(LOGFONTW, lfCharSet)` (x64 bytes).
 pub const OFF_LOGFONTW_lfCharSet : Int = 23
-/// offsetof(LOGFONTW, lfOutPrecision)
+///|
+/// `offsetof(LOGFONTW, lfOutPrecision)` (x64 bytes).
 pub const OFF_LOGFONTW_lfOutPrecision : Int = 24
-/// offsetof(LOGFONTW, lfClipPrecision)
+///|
+/// `offsetof(LOGFONTW, lfClipPrecision)` (x64 bytes).
 pub const OFF_LOGFONTW_lfClipPrecision : Int = 25
-/// offsetof(LOGFONTW, lfQuality)
+///|
+/// `offsetof(LOGFONTW, lfQuality)` (x64 bytes).
 pub const OFF_LOGFONTW_lfQuality : Int = 26
-/// offsetof(LOGFONTW, lfPitchAndFamily)
+///|
+/// `offsetof(LOGFONTW, lfPitchAndFamily)` (x64 bytes).
 pub const OFF_LOGFONTW_lfPitchAndFamily : Int = 27
-/// offsetof(LOGFONTW, lfFaceName)
+///|
+/// `offsetof(LOGFONTW, lfFaceName)` (x64 bytes).
 pub const OFF_LOGFONTW_lfFaceName : Int = 28
-/// offsetof(POINT, x)
+///|
+/// `offsetof(POINT, x)` (x64 bytes).
 pub const OFF_POINT_x : Int = 0
-/// offsetof(POINT, y)
+///|
+/// `offsetof(POINT, y)` (x64 bytes).
 pub const OFF_POINT_y : Int = 4
-/// offsetof(SIZE, cx)
+///|
+/// `offsetof(SIZE, cx)` (x64 bytes).
 pub const OFF_SIZE_cx : Int = 0
-/// offsetof(SIZE, cy)
+///|
+/// `offsetof(SIZE, cy)` (x64 bytes).
 pub const OFF_SIZE_cy : Int = 4
 
 ///|
+/// Win32 constant `ANSI_CHARSET`.
 pub const ANSI_CHARSET : UInt32 = 0U
 ///|
+/// Win32 constant `ANSI_FIXED_FONT`.
 pub const ANSI_FIXED_FONT : Int32 = 11
 ///|
+/// Win32 constant `ANSI_VAR_FONT`.
 pub const ANSI_VAR_FONT : Int32 = 12
 ///|
+/// Win32 constant `ANTIALIASED_QUALITY`.
 pub const ANTIALIASED_QUALITY : UInt32 = 4U
 ///|
+/// Win32 constant `ARABIC_CHARSET`.
 pub const ARABIC_CHARSET : UInt32 = 178U
 ///|
+/// Win32 constant `BALTIC_CHARSET`.
 pub const BALTIC_CHARSET : UInt32 = 186U
 ///|
+/// Win32 constant `BI_BITFIELDS`.
 pub const BI_BITFIELDS : UInt32 = 3U
 ///|
+/// Win32 constant `BI_JPEG`.
 pub const BI_JPEG : UInt32 = 4U
 ///|
+/// Win32 constant `BI_PNG`.
 pub const BI_PNG : UInt32 = 5U
 ///|
+/// Win32 constant `BI_RGB`.
 pub const BI_RGB : UInt32 = 0U
 ///|
+/// Win32 constant `BI_RLE4`.
 pub const BI_RLE4 : UInt32 = 2U
 ///|
+/// Win32 constant `BI_RLE8`.
 pub const BI_RLE8 : UInt32 = 1U
 ///|
+/// Win32 constant `BLACKNESS`.
 pub const BLACKNESS : UInt32 = 66U
 ///|
+/// Win32 constant `BLACK_BRUSH`.
 pub const BLACK_BRUSH : Int32 = 4
 ///|
+/// Win32 constant `BLACK_PEN`.
 pub const BLACK_PEN : Int32 = 7
 ///|
+/// Win32 constant `CAPTUREBLT`.
 pub const CAPTUREBLT : UInt32 = 1073741824U
 ///|
+/// Win32 constant `CHINESEBIG5_CHARSET`.
 pub const CHINESEBIG5_CHARSET : UInt32 = 136U
 ///|
+/// Win32 constant `CLEARTYPE_QUALITY`.
 pub const CLEARTYPE_QUALITY : UInt32 = 5U
 ///|
+/// Win32 constant `CLIP_CHARACTER_PRECIS`.
 pub const CLIP_CHARACTER_PRECIS : UInt32 = 1U
 ///|
+/// Win32 constant `CLIP_DEFAULT_PRECIS`.
 pub const CLIP_DEFAULT_PRECIS : UInt32 = 0U
 ///|
+/// Win32 constant `CLIP_DFA_DISABLE`.
 pub const CLIP_DFA_DISABLE : UInt32 = 64U
 ///|
+/// Win32 constant `CLIP_DFA_OVERRIDE`.
 pub const CLIP_DFA_OVERRIDE : UInt32 = 64U
 ///|
+/// Win32 constant `CLIP_EMBEDDED`.
 pub const CLIP_EMBEDDED : UInt32 = 128U
 ///|
+/// Win32 constant `CLIP_LH_ANGLES`.
 pub const CLIP_LH_ANGLES : UInt32 = 16U
 ///|
+/// Win32 constant `CLIP_MASK`.
 pub const CLIP_MASK : UInt32 = 15U
 ///|
+/// Win32 constant `CLIP_STROKE_PRECIS`.
 pub const CLIP_STROKE_PRECIS : UInt32 = 2U
 ///|
+/// Win32 constant `CLIP_TT_ALWAYS`.
 pub const CLIP_TT_ALWAYS : UInt32 = 32U
 ///|
+/// Win32 constant `DC_BRUSH`.
 pub const DC_BRUSH : Int32 = 18
 ///|
+/// Win32 constant `DC_PEN`.
 pub const DC_PEN : Int32 = 19
 ///|
+/// Win32 constant `DEFAULT_CHARSET`.
 pub const DEFAULT_CHARSET : UInt32 = 1U
 ///|
+/// Win32 constant `DEFAULT_GUI_FONT`.
 pub const DEFAULT_GUI_FONT : Int32 = 17
 ///|
+/// Win32 constant `DEFAULT_PALETTE`.
 pub const DEFAULT_PALETTE : Int32 = 15
 ///|
+/// Win32 constant `DEFAULT_QUALITY`.
 pub const DEFAULT_QUALITY : UInt32 = 0U
 ///|
+/// Win32 constant `DEVICE_DEFAULT_FONT`.
 pub const DEVICE_DEFAULT_FONT : Int32 = 14
 ///|
+/// Win32 constant `DIB_PAL_COLORS`.
 pub const DIB_PAL_COLORS : UInt32 = 1U
 ///|
+/// Win32 constant `DIB_RGB_COLORS`.
 pub const DIB_RGB_COLORS : UInt32 = 0U
 ///|
+/// Win32 constant `DKGRAY_BRUSH`.
 pub const DKGRAY_BRUSH : Int32 = 3
 ///|
+/// Win32 constant `DRAFT_QUALITY`.
 pub const DRAFT_QUALITY : UInt32 = 1U
 ///|
+/// Win32 constant `DSTINVERT`.
 pub const DSTINVERT : UInt32 = 5570569U
 ///|
+/// Win32 constant `EASTEUROPE_CHARSET`.
 pub const EASTEUROPE_CHARSET : UInt32 = 238U
 ///|
+/// Win32 constant `GB2312_CHARSET`.
 pub const GB2312_CHARSET : UInt32 = 134U
 ///|
+/// Win32 constant `GRAY_BRUSH`.
 pub const GRAY_BRUSH : Int32 = 2
 ///|
+/// Win32 constant `GREEK_CHARSET`.
 pub const GREEK_CHARSET : UInt32 = 161U
 ///|
+/// Win32 constant `HANGEUL_CHARSET`.
 pub const HANGEUL_CHARSET : UInt32 = 129U
 ///|
+/// Win32 constant `HANGUL_CHARSET`.
 pub const HANGUL_CHARSET : UInt32 = 129U
 ///|
+/// Win32 constant `HEBREW_CHARSET`.
 pub const HEBREW_CHARSET : UInt32 = 177U
 ///|
+/// Win32 constant `HOLLOW_BRUSH`.
 pub const HOLLOW_BRUSH : Int32 = 5
 ///|
+/// Win32 constant `JOHAB_CHARSET`.
 pub const JOHAB_CHARSET : UInt32 = 130U
 ///|
+/// Win32 constant `LTGRAY_BRUSH`.
 pub const LTGRAY_BRUSH : Int32 = 1
 ///|
+/// Win32 constant `MAC_CHARSET`.
 pub const MAC_CHARSET : UInt32 = 77U
 ///|
+/// Win32 constant `MERGECOPY`.
 pub const MERGECOPY : UInt32 = 12583114U
 ///|
+/// Win32 constant `MERGEPAINT`.
 pub const MERGEPAINT : UInt32 = 12255782U
 ///|
+/// Win32 constant `NOMIRRORBITMAP`.
 pub const NOMIRRORBITMAP : UInt32 = 2147483648U
 ///|
+/// Win32 constant `NONANTIALIASED_QUALITY`.
 pub const NONANTIALIASED_QUALITY : UInt32 = 3U
 ///|
+/// Win32 constant `NOTSRCCOPY`.
 pub const NOTSRCCOPY : UInt32 = 3342344U
 ///|
+/// Win32 constant `NOTSRCERASE`.
 pub const NOTSRCERASE : UInt32 = 1114278U
 ///|
+/// Win32 constant `NULL_BRUSH`.
 pub const NULL_BRUSH : Int32 = 5
 ///|
+/// Win32 constant `NULL_PEN`.
 pub const NULL_PEN : Int32 = 8
 ///|
+/// Win32 constant `OEM_CHARSET`.
 pub const OEM_CHARSET : UInt32 = 255U
 ///|
+/// Win32 constant `OEM_FIXED_FONT`.
 pub const OEM_FIXED_FONT : Int32 = 10
 ///|
+/// Win32 constant `OPAQUE`.
 pub const OPAQUE : UInt32 = 2U
 ///|
+/// Win32 constant `OUT_CHARACTER_PRECIS`.
 pub const OUT_CHARACTER_PRECIS : UInt32 = 2U
 ///|
+/// Win32 constant `OUT_DEFAULT_PRECIS`.
 pub const OUT_DEFAULT_PRECIS : UInt32 = 0U
 ///|
+/// Win32 constant `OUT_DEVICE_PRECIS`.
 pub const OUT_DEVICE_PRECIS : UInt32 = 5U
 ///|
+/// Win32 constant `OUT_OUTLINE_PRECIS`.
 pub const OUT_OUTLINE_PRECIS : UInt32 = 8U
 ///|
+/// Win32 constant `OUT_PS_ONLY_PRECIS`.
 pub const OUT_PS_ONLY_PRECIS : UInt32 = 10U
 ///|
+/// Win32 constant `OUT_RASTER_PRECIS`.
 pub const OUT_RASTER_PRECIS : UInt32 = 6U
 ///|
+/// Win32 constant `OUT_SCREEN_OUTLINE_PRECIS`.
 pub const OUT_SCREEN_OUTLINE_PRECIS : UInt32 = 9U
 ///|
+/// Win32 constant `OUT_STRING_PRECIS`.
 pub const OUT_STRING_PRECIS : UInt32 = 1U
 ///|
+/// Win32 constant `OUT_STROKE_PRECIS`.
 pub const OUT_STROKE_PRECIS : UInt32 = 3U
 ///|
+/// Win32 constant `OUT_TT_ONLY_PRECIS`.
 pub const OUT_TT_ONLY_PRECIS : UInt32 = 7U
 ///|
+/// Win32 constant `OUT_TT_PRECIS`.
 pub const OUT_TT_PRECIS : UInt32 = 4U
 ///|
+/// Win32 constant `PATCOPY`.
 pub const PATCOPY : UInt32 = 15728673U
 ///|
+/// Win32 constant `PATINVERT`.
 pub const PATINVERT : UInt32 = 5898313U
 ///|
+/// Win32 constant `PATPAINT`.
 pub const PATPAINT : UInt32 = 16452105U
 ///|
+/// Win32 constant `PROOF_QUALITY`.
 pub const PROOF_QUALITY : UInt32 = 2U
 ///|
+/// Win32 constant `PS_ALTERNATE`.
 pub const PS_ALTERNATE : Int32 = 8
 ///|
+/// Win32 constant `PS_COSMETIC`.
 pub const PS_COSMETIC : Int32 = 0
 ///|
+/// Win32 constant `PS_DASH`.
 pub const PS_DASH : Int32 = 1
 ///|
+/// Win32 constant `PS_DASHDOT`.
 pub const PS_DASHDOT : Int32 = 3
 ///|
+/// Win32 constant `PS_DASHDOTDOT`.
 pub const PS_DASHDOTDOT : Int32 = 4
 ///|
+/// Win32 constant `PS_DOT`.
 pub const PS_DOT : Int32 = 2
 ///|
+/// Win32 constant `PS_ENDCAP_FLAT`.
 pub const PS_ENDCAP_FLAT : Int32 = 512
 ///|
+/// Win32 constant `PS_ENDCAP_MASK`.
 pub const PS_ENDCAP_MASK : Int32 = 3840
 ///|
+/// Win32 constant `PS_ENDCAP_ROUND`.
 pub const PS_ENDCAP_ROUND : Int32 = 0
 ///|
+/// Win32 constant `PS_ENDCAP_SQUARE`.
 pub const PS_ENDCAP_SQUARE : Int32 = 256
 ///|
+/// Win32 constant `PS_GEOMETRIC`.
 pub const PS_GEOMETRIC : Int32 = 65536
 ///|
+/// Win32 constant `PS_INSIDEFRAME`.
 pub const PS_INSIDEFRAME : Int32 = 6
 ///|
+/// Win32 constant `PS_JOIN_BEVEL`.
 pub const PS_JOIN_BEVEL : Int32 = 4096
 ///|
+/// Win32 constant `PS_JOIN_MASK`.
 pub const PS_JOIN_MASK : Int32 = 61440
 ///|
+/// Win32 constant `PS_JOIN_MITER`.
 pub const PS_JOIN_MITER : Int32 = 8192
 ///|
+/// Win32 constant `PS_JOIN_ROUND`.
 pub const PS_JOIN_ROUND : Int32 = 0
 ///|
+/// Win32 constant `PS_NULL`.
 pub const PS_NULL : Int32 = 5
 ///|
+/// Win32 constant `PS_SOLID`.
 pub const PS_SOLID : Int32 = 0
 ///|
+/// Win32 constant `PS_STYLE_MASK`.
 pub const PS_STYLE_MASK : Int32 = 15
 ///|
+/// Win32 constant `PS_TYPE_MASK`.
 pub const PS_TYPE_MASK : Int32 = 983040
 ///|
+/// Win32 constant `PS_USERSTYLE`.
 pub const PS_USERSTYLE : Int32 = 7
 ///|
+/// Win32 constant `RUSSIAN_CHARSET`.
 pub const RUSSIAN_CHARSET : UInt32 = 204U
 ///|
+/// Win32 constant `SHIFTJIS_CHARSET`.
 pub const SHIFTJIS_CHARSET : UInt32 = 128U
 ///|
+/// Win32 constant `SRCAND`.
 pub const SRCAND : UInt32 = 8913094U
 ///|
+/// Win32 constant `SRCCOPY`.
 pub const SRCCOPY : UInt32 = 13369376U
 ///|
+/// Win32 constant `SRCERASE`.
 pub const SRCERASE : UInt32 = 4457256U
 ///|
+/// Win32 constant `SRCINVERT`.
 pub const SRCINVERT : UInt32 = 6684742U
 ///|
+/// Win32 constant `SRCPAINT`.
 pub const SRCPAINT : UInt32 = 15597702U
 ///|
+/// Win32 constant `SYMBOL_CHARSET`.
 pub const SYMBOL_CHARSET : UInt32 = 2U
 ///|
+/// Win32 constant `SYSTEM_FIXED_FONT`.
 pub const SYSTEM_FIXED_FONT : Int32 = 16
 ///|
+/// Win32 constant `SYSTEM_FONT`.
 pub const SYSTEM_FONT : Int32 = 13
 ///|
+/// Win32 constant `THAI_CHARSET`.
 pub const THAI_CHARSET : UInt32 = 222U
 ///|
+/// Win32 constant `TRANSPARENT`.
 pub const TRANSPARENT : UInt32 = 1U
 ///|
+/// Win32 constant `TURKISH_CHARSET`.
 pub const TURKISH_CHARSET : UInt32 = 162U
 ///|
+/// Win32 constant `VIETNAMESE_CHARSET`.
 pub const VIETNAMESE_CHARSET : UInt32 = 163U
 ///|
+/// Win32 constant `WHITENESS`.
 pub const WHITENESS : UInt32 = 16711778U
 ///|
+/// Win32 constant `WHITE_BRUSH`.
 pub const WHITE_BRUSH : Int32 = 0
 ///|
+/// Win32 constant `WHITE_PEN`.
 pub const WHITE_PEN : Int32 = 6
 
-// dll: GDI32.dll
-// hdc_src: pointer typedef HDC (addr; optional, 0=NULL)
+///|
+/// Win32 API `BitBlt` (`GDI32.dll`).
+/// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-bitblt>
 #cfg(platform="windows")
 pub extern "C" fn bit_blt(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src : UInt64, x1 : Int32, y1 : Int32, rop : UInt32) -> Int32 = "BitBlt"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `CreateCompatibleBitmap` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createcompatiblebitmap>
 #cfg(platform="windows")
 pub extern "C" fn create_compatible_bitmap(hdc : UInt64, cx : Int32, cy : Int32) -> UInt64 = "CreateCompatibleBitmap"
 
-// dll: GDI32.dll
-// hdc: pointer typedef HDC (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateCompatibleDC` (`GDI32.dll`).
+/// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createcompatibledc>
 #cfg(platform="windows")
 pub extern "C" fn create_compatible_dc(hdc : UInt64) -> UInt64 = "CreateCompatibleDC"
 
-// dll: GDI32.dll
-// pwsz_driver: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pwsz_device: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_port: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pdm: *DEVMODEW (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateDCW` (`GDI32.dll`).
+/// - `pwsz_driver`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pwsz_device`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_port`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pdm`: `*DEVMODEW` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createdcw>
 #cfg(platform="windows")
 pub extern "C" fn create_dcw(pwsz_driver : UInt64, pwsz_device : UInt64, psz_port : UInt64, pdm : UInt64) -> UInt64 = "CreateDCW"
 
-// dll: GDI32.dll
-// hdc: pointer typedef HDC (addr; optional, 0=NULL)
-// pbmi: *BITMAPINFO (buffer)
-// ppv_bits: ptr (buffer)
-// h_section: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateDIBSection` (`GDI32.dll`).
+/// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - `pbmi`: `*BITMAPINFO` (buffer)
+/// - `ppv_bits`: ptr (buffer)
+/// - `h_section`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createdibsection>
 #cfg(platform="windows")
 #borrow(pbmi, ppv_bits)
 pub extern "C" fn create_dib_section(hdc : UInt64, pbmi : Bytes, usage : UInt32, ppv_bits : Bytes, h_section : UInt64, offset : UInt32) -> UInt64 = "CreateDIBSection"
 
-// dll: GDI32.dll
-// lplf: *LOGFONTW (buffer)
+///|
+/// Win32 API `CreateFontIndirectW` (`GDI32.dll`).
+/// - `lplf`: `*LOGFONTW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createfontindirectw>
 #cfg(platform="windows")
 #borrow(lplf)
 pub extern "C" fn create_font_indirect_w(lplf : Bytes) -> UInt64 = "CreateFontIndirectW"
 
-// dll: GDI32.dll
-// psz_face_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateFontW` (`GDI32.dll`).
+/// - `psz_face_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createfontw>
 #cfg(platform="windows")
 pub extern "C" fn create_font_w(c_height : Int32, c_width : Int32, c_escapement : Int32, c_orientation : Int32, c_weight : Int32, b_italic : UInt32, b_underline : UInt32, b_strike_out : UInt32, i_char_set : UInt32, i_out_precision : UInt32, i_clip_precision : UInt32, i_quality : UInt32, i_pitch_and_family : UInt32, psz_face_name : UInt64) -> UInt64 = "CreateFontW"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `CreatePen` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createpen>
 #cfg(platform="windows")
 pub extern "C" fn create_pen(i_style : Int32, c_width : Int32, color : UInt32) -> UInt64 = "CreatePen"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `CreateSolidBrush` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createsolidbrush>
 #cfg(platform="windows")
 pub extern "C" fn create_solid_brush(color : UInt32) -> UInt64 = "CreateSolidBrush"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `DeleteDC` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-deletedc>
 #cfg(platform="windows")
 pub extern "C" fn delete_dc(hdc : UInt64) -> Int32 = "DeleteDC"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `DeleteObject` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-deleteobject>
 #cfg(platform="windows")
 pub extern "C" fn delete_object(ho : UInt64) -> Int32 = "DeleteObject"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `Ellipse` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1helper/nf-d2d1helper-ellipse>
 #cfg(platform="windows")
 pub extern "C" fn ellipse(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Ellipse"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `GdiFlush` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-gdiflush>
 #cfg(platform="windows")
 pub extern "C" fn gdi_flush() -> Int32 = "GdiFlush"
 
-// dll: GDI32.dll
-// hdc: pointer typedef HDC (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDeviceCaps` (`GDI32.dll`).
+/// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getdevicecaps>
 #cfg(platform="windows")
 pub extern "C" fn get_device_caps(hdc : UInt64, index : Int32) -> Int32 = "GetDeviceCaps"
 
-// dll: GDI32.dll
-// pv: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetObjectW` (`GDI32.dll`).
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getobjectw>
 #cfg(platform="windows")
 pub extern "C" fn get_object_w(h : UInt64, c : Int32, pv : UInt64) -> Int32 = "GetObjectW"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `GetPixel` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getpixel>
 #cfg(platform="windows")
 pub extern "C" fn get_pixel(hdc : UInt64, x : Int32, y : Int32) -> UInt32 = "GetPixel"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `GetStockObject` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getstockobject>
 #cfg(platform="windows")
 pub extern "C" fn get_stock_object(i : Int32) -> UInt64 = "GetStockObject"
 
-// dll: GDI32.dll
-// lp_string: pointer typedef PWSTR (addr; 0=NULL)
-// psizl: *SIZE (buffer)
+///|
+/// Win32 API `GetTextExtentPoint32W` (`GDI32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psizl`: `*SIZE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-gettextextentpoint32w>
 #cfg(platform="windows")
 #borrow(psizl)
 pub extern "C" fn get_text_extent_point32w(hdc : UInt64, lp_string : UInt64, c : Int32, psizl : Bytes) -> Int32 = "GetTextExtentPoint32W"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `LineTo` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-lineto>
 #cfg(platform="windows")
 pub extern "C" fn line_to(hdc : UInt64, x : Int32, y : Int32) -> Int32 = "LineTo"
 
-// dll: GDI32.dll
-// lppt: *POINT (addr; optional, 0=NULL)
+///|
+/// Win32 API `MoveToEx` (`GDI32.dll`).
+/// - `lppt`: `*POINT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-movetoex>
 #cfg(platform="windows")
 pub extern "C" fn move_to_ex(hdc : UInt64, x : Int32, y : Int32, lppt : UInt64) -> Int32 = "MoveToEx"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `PatBlt` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-patblt>
 #cfg(platform="windows")
 pub extern "C" fn pat_blt(hdc : UInt64, x : Int32, y : Int32, w : Int32, h : Int32, rop : UInt32) -> Int32 = "PatBlt"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `Rectangle` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-rectangle>
 #cfg(platform="windows")
 pub extern "C" fn rectangle(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Rectangle"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `RestoreDC` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-restoredc>
 #cfg(platform="windows")
 pub extern "C" fn restore_dc(hdc : UInt64, n_saved_dc : Int32) -> Int32 = "RestoreDC"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SaveDC` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-savedc>
 #cfg(platform="windows")
 pub extern "C" fn save_dc(hdc : UInt64) -> Int32 = "SaveDC"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SelectObject` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-selectobject>
 #cfg(platform="windows")
 pub extern "C" fn select_object(hdc : UInt64, h : UInt64) -> UInt64 = "SelectObject"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SetBkColor` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setbkcolor>
 #cfg(platform="windows")
 pub extern "C" fn set_bk_color(hdc : UInt64, color : UInt32) -> UInt32 = "SetBkColor"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SetBkMode` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setbkmode>
 #cfg(platform="windows")
 pub extern "C" fn set_bk_mode(hdc : UInt64, mode : Int32) -> Int32 = "SetBkMode"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SetPixel` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setpixel>
 #cfg(platform="windows")
 pub extern "C" fn set_pixel(hdc : UInt64, x : Int32, y : Int32, color : UInt32) -> UInt32 = "SetPixel"
 
-// dll: GDI32.dll
+///|
+/// Win32 API `SetTextColor` (`GDI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-settextcolor>
 #cfg(platform="windows")
 pub extern "C" fn set_text_color(hdc : UInt64, color : UInt32) -> UInt32 = "SetTextColor"
 
-// dll: GDI32.dll
-// hdc_src: pointer typedef HDC (addr; optional, 0=NULL)
+///|
+/// Win32 API `StretchBlt` (`GDI32.dll`).
+/// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-stretchblt>
 #cfg(platform="windows")
 pub extern "C" fn stretch_blt(hdc_dest : UInt64, x_dest : Int32, y_dest : Int32, w_dest : Int32, h_dest : Int32, hdc_src : UInt64, x_src : Int32, y_src : Int32, w_src : Int32, h_src : Int32, rop : UInt32) -> Int32 = "StretchBlt"
 
-// dll: GDI32.dll
-// lp_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `TextOutW` (`GDI32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-textoutw>
 #cfg(platform="windows")
 pub extern "C" fn text_out_w(hdc : UInt64, x : Int32, y : Int32, lp_string : UInt64, c : Int32) -> Int32 = "TextOutW"
 

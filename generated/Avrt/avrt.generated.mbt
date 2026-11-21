@@ -5,95 +5,123 @@
 ///|
 pub const WIN32_PACKAGE : String = "Avrt"
 
-// dll: AVRT.dll
-// system_responsiveness_value: ptr (buffer)
+///|
+/// Win32 API `AvQuerySystemResponsiveness` (`AVRT.dll`).
+/// - `system_responsiveness_value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avquerysystemresponsiveness>
 #cfg(platform="windows")
 #borrow(system_responsiveness_value)
 pub extern "C" fn av_query_system_responsiveness(avrt_handle : UInt64, system_responsiveness_value : Bytes) -> Int32 = "AvQuerySystemResponsiveness"
 
-// dll: AVRT.dll
+///|
+/// Win32 API `AvRevertMmThreadCharacteristics` (`AVRT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrevertmmthreadcharacteristics>
 #cfg(platform="windows")
 pub extern "C" fn av_revert_mm_thread_characteristics(avrt_handle : UInt64) -> Int32 = "AvRevertMmThreadCharacteristics"
 
-// dll: AVRT.dll
-// context: ptr (buffer)
-// period: ptr (buffer)
-// thread_ordering_guid: *Guid (buffer)
-// timeout: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `AvRtCreateThreadOrderingGroup` (`AVRT.dll`).
+/// - `context`: ptr (buffer)
+/// - `period`: ptr (buffer)
+/// - `thread_ordering_guid`: `*Guid` (buffer)
+/// - `timeout`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
 pub extern "C" fn av_rt_create_thread_ordering_group(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroup"
 
-// dll: AVRT.dll
-// context: ptr (buffer)
-// period: ptr (buffer)
-// thread_ordering_guid: *Guid (buffer)
-// timeout: ptr (addr; optional, 0=NULL)
-// task_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `AvRtCreateThreadOrderingGroupExA` (`AVRT.dll`).
+/// - `context`: ptr (buffer)
+/// - `period`: ptr (buffer)
+/// - `thread_ordering_guid`: `*Guid` (buffer)
+/// - `timeout`: ptr (addr; optional, 0=NULL)
+/// - `task_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexa>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
 pub extern "C" fn av_rt_create_thread_ordering_group_ex_a(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64, task_name : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroupExA"
 
-// dll: AVRT.dll
-// context: ptr (buffer)
-// period: ptr (buffer)
-// thread_ordering_guid: *Guid (buffer)
-// timeout: ptr (addr; optional, 0=NULL)
-// task_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `AvRtCreateThreadOrderingGroupExW` (`AVRT.dll`).
+/// - `context`: ptr (buffer)
+/// - `period`: ptr (buffer)
+/// - `thread_ordering_guid`: `*Guid` (buffer)
+/// - `timeout`: ptr (addr; optional, 0=NULL)
+/// - `task_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexw>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
 pub extern "C" fn av_rt_create_thread_ordering_group_ex_w(context : Bytes, period : Bytes, thread_ordering_guid : Bytes, timeout : UInt64, task_name : UInt64) -> Int32 = "AvRtCreateThreadOrderingGroupExW"
 
-// dll: AVRT.dll
+///|
+/// Win32 API `AvRtDeleteThreadOrderingGroup` (`AVRT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtdeletethreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_delete_thread_ordering_group(context : UInt64) -> Int32 = "AvRtDeleteThreadOrderingGroup"
 
-// dll: AVRT.dll
-// context: ptr (buffer)
-// thread_ordering_guid: *Guid (buffer)
+///|
+/// Win32 API `AvRtJoinThreadOrderingGroup` (`AVRT.dll`).
+/// - `context`: ptr (buffer)
+/// - `thread_ordering_guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtjointhreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, thread_ordering_guid)
 pub extern "C" fn av_rt_join_thread_ordering_group(context : Bytes, thread_ordering_guid : Bytes, before : Int32) -> Int32 = "AvRtJoinThreadOrderingGroup"
 
-// dll: AVRT.dll
+///|
+/// Win32 API `AvRtLeaveThreadOrderingGroup` (`AVRT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtleavethreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_leave_thread_ordering_group(context : UInt64) -> Int32 = "AvRtLeaveThreadOrderingGroup"
 
-// dll: AVRT.dll
+///|
+/// Win32 API `AvRtWaitOnThreadOrderingGroup` (`AVRT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtwaitonthreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_wait_on_thread_ordering_group(context : UInt64) -> Int32 = "AvRtWaitOnThreadOrderingGroup"
 
-// dll: AVRT.dll
-// first_task: pointer typedef PSTR (addr; 0=NULL)
-// second_task: pointer typedef PSTR (addr; 0=NULL)
-// task_index: ptr (buffer)
+///|
+/// Win32 API `AvSetMmMaxThreadCharacteristicsA` (`AVRT.dll`).
+/// - `first_task`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `second_task`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `task_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
 pub extern "C" fn av_set_mm_max_thread_characteristics_a(first_task : UInt64, second_task : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmMaxThreadCharacteristicsA"
 
-// dll: AVRT.dll
-// first_task: pointer typedef PWSTR (addr; 0=NULL)
-// second_task: pointer typedef PWSTR (addr; 0=NULL)
-// task_index: ptr (buffer)
+///|
+/// Win32 API `AvSetMmMaxThreadCharacteristicsW` (`AVRT.dll`).
+/// - `first_task`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `second_task`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `task_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
 pub extern "C" fn av_set_mm_max_thread_characteristics_w(first_task : UInt64, second_task : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmMaxThreadCharacteristicsW"
 
-// dll: AVRT.dll
-// task_name: pointer typedef PSTR (addr; 0=NULL)
-// task_index: ptr (buffer)
+///|
+/// Win32 API `AvSetMmThreadCharacteristicsA` (`AVRT.dll`).
+/// - `task_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `task_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
 pub extern "C" fn av_set_mm_thread_characteristics_a(task_name : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmThreadCharacteristicsA"
 
-// dll: AVRT.dll
-// task_name: pointer typedef PWSTR (addr; 0=NULL)
-// task_index: ptr (buffer)
+///|
+/// Win32 API `AvSetMmThreadCharacteristicsW` (`AVRT.dll`).
+/// - `task_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `task_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
 pub extern "C" fn av_set_mm_thread_characteristics_w(task_name : UInt64, task_index : Bytes) -> UInt64 = "AvSetMmThreadCharacteristicsW"
 
-// dll: AVRT.dll
+///|
+/// Win32 API `AvSetMmThreadPriority` (`AVRT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn av_set_mm_thread_priority(avrt_handle : UInt64, priority : Int32) -> Int32 = "AvSetMmThreadPriority"
 

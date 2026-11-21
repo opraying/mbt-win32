@@ -6,6 +6,28 @@ import {
 }
 
 // Values
+pub const OFF_STATSTG_atime : Int32 = 40
+
+pub const OFF_STATSTG_cbSize : Int32 = 16
+
+pub const OFF_STATSTG_clsid : Int32 = 56
+
+pub const OFF_STATSTG_ctime : Int32 = 32
+
+pub const OFF_STATSTG_grfLocksSupported : Int32 = 52
+
+pub const OFF_STATSTG_grfMode : Int32 = 48
+
+pub const OFF_STATSTG_grfStateBits : Int32 = 72
+
+pub const OFF_STATSTG_mtime : Int32 = 24
+
+pub const OFF_STATSTG_pwcsName : Int32 = 0
+
+pub const OFF_STATSTG_reserved : Int32 = 76
+
+pub const OFF_STATSTG_type : Int32 = 8
+
 pub const OFF_WICRect_Height : Int32 = 12
 
 pub const OFF_WICRect_Width : Int32 = 8
@@ -13,6 +35,8 @@ pub const OFF_WICRect_Width : Int32 = 8
 pub const OFF_WICRect_X : Int32 = 0
 
 pub const OFF_WICRect_Y : Int32 = 4
+
+pub const SIZEOF_STATSTG : Int32 = 80
 
 pub const SIZEOF_WICRect : Int32 = 16
 

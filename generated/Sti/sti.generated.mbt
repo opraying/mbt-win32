@@ -5,8 +5,9 @@
 ///|
 pub const WIN32_PACKAGE : String = "Sti"
 
-// dll: STI.dll
-// pp_sti: *IStillImageW (buffer)
+///|
+/// Win32 API `StiCreateInstanceW` (`STI.dll`).
+/// - `pp_sti`: `*IStillImageW` (buffer)
 #cfg(platform="windows")
 #borrow(pp_sti)
 pub extern "C" fn sti_create_instance_w(hinst : UInt64, dw_ver : UInt32, pp_sti : Bytes, punk_outer : UInt64) -> Int32 = "StiCreateInstanceW"

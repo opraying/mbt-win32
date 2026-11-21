@@ -5,151 +5,213 @@
 ///|
 pub const WIN32_PACKAGE : String = "Consoleapi3"
 
-/// sizeof(CONSOLE_FONT_INFO)
+///|
+/// `sizeof(CONSOLE_FONT_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/console-font-info-str>
 pub const SIZEOF_CONSOLE_FONT_INFO : Int = 8
-/// sizeof(CONSOLE_FONT_INFOEX)
+///|
+/// `sizeof(CONSOLE_FONT_INFOEX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/console-font-infoex>
 pub const SIZEOF_CONSOLE_FONT_INFOEX : Int = 84
-/// sizeof(CONSOLE_HISTORY_INFO)
+///|
+/// `sizeof(CONSOLE_HISTORY_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/console-history-info>
 pub const SIZEOF_CONSOLE_HISTORY_INFO : Int = 16
-/// sizeof(CONSOLE_SELECTION_INFO)
+///|
+/// `sizeof(CONSOLE_SELECTION_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/console-selection-info-str>
 pub const SIZEOF_CONSOLE_SELECTION_INFO : Int = 16
-/// sizeof(COORD)
+///|
+/// `sizeof(COORD)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/coord-str>
 pub const SIZEOF_COORD : Int = 4
-/// sizeof(SMALL_RECT)
+///|
+/// `sizeof(SMALL_RECT)` (x64 bytes).
 pub const SIZEOF_SMALL_RECT : Int = 8
 
-/// offsetof(CONSOLE_FONT_INFO, nFont)
+///|
+/// `offsetof(CONSOLE_FONT_INFO, nFont)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFO_nFont : Int = 0
-/// offsetof(CONSOLE_FONT_INFO, dwFontSize)
+///|
+/// `offsetof(CONSOLE_FONT_INFO, dwFontSize)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFO_dwFontSize : Int = 4
-/// offsetof(CONSOLE_FONT_INFOEX, cbSize)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, cbSize)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_cbSize : Int = 0
-/// offsetof(CONSOLE_FONT_INFOEX, nFont)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, nFont)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_nFont : Int = 4
-/// offsetof(CONSOLE_FONT_INFOEX, dwFontSize)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, dwFontSize)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_dwFontSize : Int = 8
-/// offsetof(CONSOLE_FONT_INFOEX, FontFamily)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, FontFamily)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_FontFamily : Int = 12
-/// offsetof(CONSOLE_FONT_INFOEX, FontWeight)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, FontWeight)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_FontWeight : Int = 16
-/// offsetof(CONSOLE_FONT_INFOEX, FaceName)
+///|
+/// `offsetof(CONSOLE_FONT_INFOEX, FaceName)` (x64 bytes).
 pub const OFF_CONSOLE_FONT_INFOEX_FaceName : Int = 20
-/// offsetof(CONSOLE_HISTORY_INFO, cbSize)
+///|
+/// `offsetof(CONSOLE_HISTORY_INFO, cbSize)` (x64 bytes).
 pub const OFF_CONSOLE_HISTORY_INFO_cbSize : Int = 0
-/// offsetof(CONSOLE_HISTORY_INFO, HistoryBufferSize)
+///|
+/// `offsetof(CONSOLE_HISTORY_INFO, HistoryBufferSize)` (x64 bytes).
 pub const OFF_CONSOLE_HISTORY_INFO_HistoryBufferSize : Int = 4
-/// offsetof(CONSOLE_HISTORY_INFO, NumberOfHistoryBuffers)
+///|
+/// `offsetof(CONSOLE_HISTORY_INFO, NumberOfHistoryBuffers)` (x64 bytes).
 pub const OFF_CONSOLE_HISTORY_INFO_NumberOfHistoryBuffers : Int = 8
-/// offsetof(CONSOLE_HISTORY_INFO, dwFlags)
+///|
+/// `offsetof(CONSOLE_HISTORY_INFO, dwFlags)` (x64 bytes).
 pub const OFF_CONSOLE_HISTORY_INFO_dwFlags : Int = 12
-/// offsetof(CONSOLE_SELECTION_INFO, dwFlags)
+///|
+/// `offsetof(CONSOLE_SELECTION_INFO, dwFlags)` (x64 bytes).
 pub const OFF_CONSOLE_SELECTION_INFO_dwFlags : Int = 0
-/// offsetof(CONSOLE_SELECTION_INFO, dwSelectionAnchor)
+///|
+/// `offsetof(CONSOLE_SELECTION_INFO, dwSelectionAnchor)` (x64 bytes).
 pub const OFF_CONSOLE_SELECTION_INFO_dwSelectionAnchor : Int = 4
-/// offsetof(CONSOLE_SELECTION_INFO, srSelection)
+///|
+/// `offsetof(CONSOLE_SELECTION_INFO, srSelection)` (x64 bytes).
 pub const OFF_CONSOLE_SELECTION_INFO_srSelection : Int = 8
-/// offsetof(COORD, X)
+///|
+/// `offsetof(COORD, X)` (x64 bytes).
 pub const OFF_COORD_X : Int = 0
-/// offsetof(COORD, Y)
+///|
+/// `offsetof(COORD, Y)` (x64 bytes).
 pub const OFF_COORD_Y : Int = 2
 
-// dll: KERNEL32.dll
-// source: pointer typedef PWSTR (addr; 0=NULL)
-// target: pointer typedef PWSTR (addr; 0=NULL)
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `AddConsoleAliasW` (`KERNEL32.dll`).
+/// - `source`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `target`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/addconsolealias>
 #cfg(platform="windows")
 pub extern "C" fn add_console_alias_w(source : UInt64, target : UInt64, exe_name : UInt64) -> Int32 = "AddConsoleAliasW"
 
-// dll: KERNEL32.dll
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ExpungeConsoleCommandHistoryW` (`KERNEL32.dll`).
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn expunge_console_command_history_w(exe_name : UInt64) -> Unit = "ExpungeConsoleCommandHistoryW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetConsoleAliasExesLengthW` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolealiasexeslength>
 #cfg(platform="windows")
 pub extern "C" fn get_console_alias_exes_length_w() -> UInt32 = "GetConsoleAliasExesLengthW"
 
-// dll: KERNEL32.dll
-// source: pointer typedef PWSTR (addr; 0=NULL)
-// target_buffer: pointer typedef PWSTR (addr; 0=NULL)
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleAliasW` (`KERNEL32.dll`).
+/// - `source`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `target_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolealias>
 #cfg(platform="windows")
 pub extern "C" fn get_console_alias_w(source : UInt64, target_buffer : UInt64, target_buffer_length : UInt32, exe_name : UInt64) -> UInt32 = "GetConsoleAliasW"
 
-// dll: KERNEL32.dll
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleAliasesLengthW` (`KERNEL32.dll`).
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolealiaseslength>
 #cfg(platform="windows")
 pub extern "C" fn get_console_aliases_length_w(exe_name : UInt64) -> UInt32 = "GetConsoleAliasesLengthW"
 
-// dll: KERNEL32.dll
-// lp_mode_flags: ptr (buffer)
+///|
+/// Win32 API `GetConsoleDisplayMode` (`KERNEL32.dll`).
+/// - `lp_mode_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoledisplaymode>
 #cfg(platform="windows")
 #borrow(lp_mode_flags)
 pub extern "C" fn get_console_display_mode(lp_mode_flags : Bytes) -> Int32 = "GetConsoleDisplayMode"
 
-// dll: KERNEL32.dll
-// returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+///|
+/// Win32 API `GetConsoleFontSize` (`KERNEL32.dll`).
+/// - returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolefontsize>
 #cfg(platform="windows")
 pub extern "C" fn get_console_font_size(h_console_output : UInt64, n_font : UInt32) -> Int32 = "GetConsoleFontSize"
 
-// dll: KERNEL32.dll
-// lp_console_history_info: *CONSOLE_HISTORY_INFO (buffer)
+///|
+/// Win32 API `GetConsoleHistoryInfo` (`KERNEL32.dll`).
+/// - `lp_console_history_info`: `*CONSOLE_HISTORY_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolehistoryinfo>
 #cfg(platform="windows")
 #borrow(lp_console_history_info)
 pub extern "C" fn get_console_history_info(lp_console_history_info : Bytes) -> Int32 = "GetConsoleHistoryInfo"
 
-// dll: KERNEL32.dll
-// lpdw_process_list: ptr (buffer)
+///|
+/// Win32 API `GetConsoleProcessList` (`KERNEL32.dll`).
+/// - `lpdw_process_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoleprocesslist>
 #cfg(platform="windows")
 #borrow(lpdw_process_list)
 pub extern "C" fn get_console_process_list(lpdw_process_list : Bytes, dw_process_count : UInt32) -> UInt32 = "GetConsoleProcessList"
 
-// dll: KERNEL32.dll
-// lp_console_selection_info: *CONSOLE_SELECTION_INFO (buffer)
+///|
+/// Win32 API `GetConsoleSelectionInfo` (`KERNEL32.dll`).
+/// - `lp_console_selection_info`: `*CONSOLE_SELECTION_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoleselectioninfo>
 #cfg(platform="windows")
 #borrow(lp_console_selection_info)
 pub extern "C" fn get_console_selection_info(lp_console_selection_info : Bytes) -> Int32 = "GetConsoleSelectionInfo"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetConsoleWindow` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolewindow>
 #cfg(platform="windows")
 pub extern "C" fn get_console_window() -> UInt64 = "GetConsoleWindow"
 
-// dll: KERNEL32.dll
-// lp_console_current_font: *CONSOLE_FONT_INFO (buffer)
+///|
+/// Win32 API `GetCurrentConsoleFont` (`KERNEL32.dll`).
+/// - `lp_console_current_font`: `*CONSOLE_FONT_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
 #cfg(platform="windows")
 #borrow(lp_console_current_font)
 pub extern "C" fn get_current_console_font(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font : Bytes) -> Int32 = "GetCurrentConsoleFont"
 
-// dll: KERNEL32.dll
-// lp_console_current_font_ex: *CONSOLE_FONT_INFOEX (buffer)
+///|
+/// Win32 API `GetCurrentConsoleFontEx` (`KERNEL32.dll`).
+/// - `lp_console_current_font_ex`: `*CONSOLE_FONT_INFOEX` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
 #cfg(platform="windows")
 #borrow(lp_console_current_font_ex)
 pub extern "C" fn get_current_console_font_ex(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "GetCurrentConsoleFontEx"
 
-// dll: KERNEL32.dll
-// lp_number_of_mouse_buttons: ptr (buffer)
+///|
+/// Win32 API `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`).
+/// - `lp_number_of_mouse_buttons`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons>
 #cfg(platform="windows")
 #borrow(lp_number_of_mouse_buttons)
 pub extern "C" fn get_number_of_console_mouse_buttons(lp_number_of_mouse_buttons : Bytes) -> Int32 = "GetNumberOfConsoleMouseButtons"
 
-// dll: KERNEL32.dll
-// lp_new_screen_buffer_dimensions: *COORD (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetConsoleDisplayMode` (`KERNEL32.dll`).
+/// - `lp_new_screen_buffer_dimensions`: `*COORD` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
 #cfg(platform="windows")
 pub extern "C" fn set_console_display_mode(h_console_output : UInt64, dw_flags : UInt32, lp_new_screen_buffer_dimensions : UInt64) -> Int32 = "SetConsoleDisplayMode"
 
-// dll: KERNEL32.dll
-// lp_console_history_info: *CONSOLE_HISTORY_INFO (buffer)
+///|
+/// Win32 API `SetConsoleHistoryInfo` (`KERNEL32.dll`).
+/// - `lp_console_history_info`: `*CONSOLE_HISTORY_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolehistoryinfo>
 #cfg(platform="windows")
 #borrow(lp_console_history_info)
 pub extern "C" fn set_console_history_info(lp_console_history_info : Bytes) -> Int32 = "SetConsoleHistoryInfo"
 
-// dll: KERNEL32.dll
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetConsoleNumberOfCommandsW` (`KERNEL32.dll`).
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn set_console_number_of_commands_w(number : UInt32, exe_name : UInt64) -> Int32 = "SetConsoleNumberOfCommandsW"
 
-// dll: KERNEL32.dll
-// lp_console_current_font_ex: *CONSOLE_FONT_INFOEX (buffer)
+///|
+/// Win32 API `SetCurrentConsoleFontEx` (`KERNEL32.dll`).
+/// - `lp_console_current_font_ex`: `*CONSOLE_FONT_INFOEX` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>
 #cfg(platform="windows")
 #borrow(lp_console_current_font_ex)
 pub extern "C" fn set_current_console_font_ex(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "SetCurrentConsoleFontEx"

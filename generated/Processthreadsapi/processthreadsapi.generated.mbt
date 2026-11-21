@@ -5,191 +5,278 @@
 ///|
 pub const WIN32_PACKAGE : String = "Processthreadsapi"
 
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
-/// sizeof(PROCESS_INFORMATION)
+///|
+/// `sizeof(PROCESS_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-process_information>
 pub const SIZEOF_PROCESS_INFORMATION : Int = 24
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
-/// sizeof(STARTUPINFOW)
+///|
+/// `sizeof(STARTUPINFOW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow>
 pub const SIZEOF_STARTUPINFOW : Int = 104
 
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
-/// offsetof(PROCESS_INFORMATION, hProcess)
+///|
+/// `offsetof(PROCESS_INFORMATION, hProcess)` (x64 bytes).
 pub const OFF_PROCESS_INFORMATION_hProcess : Int = 0
-/// offsetof(PROCESS_INFORMATION, hThread)
+///|
+/// `offsetof(PROCESS_INFORMATION, hThread)` (x64 bytes).
 pub const OFF_PROCESS_INFORMATION_hThread : Int = 8
-/// offsetof(PROCESS_INFORMATION, dwProcessId)
+///|
+/// `offsetof(PROCESS_INFORMATION, dwProcessId)` (x64 bytes).
 pub const OFF_PROCESS_INFORMATION_dwProcessId : Int = 16
-/// offsetof(PROCESS_INFORMATION, dwThreadId)
+///|
+/// `offsetof(PROCESS_INFORMATION, dwThreadId)` (x64 bytes).
 pub const OFF_PROCESS_INFORMATION_dwThreadId : Int = 20
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
-/// offsetof(STARTUPINFOW, cb)
+///|
+/// `offsetof(STARTUPINFOW, cb)` (x64 bytes).
 pub const OFF_STARTUPINFOW_cb : Int = 0
-/// offsetof(STARTUPINFOW, lpReserved)
+///|
+/// `offsetof(STARTUPINFOW, lpReserved)` (x64 bytes).
 pub const OFF_STARTUPINFOW_lpReserved : Int = 8
-/// offsetof(STARTUPINFOW, lpDesktop)
+///|
+/// `offsetof(STARTUPINFOW, lpDesktop)` (x64 bytes).
 pub const OFF_STARTUPINFOW_lpDesktop : Int = 16
-/// offsetof(STARTUPINFOW, lpTitle)
+///|
+/// `offsetof(STARTUPINFOW, lpTitle)` (x64 bytes).
 pub const OFF_STARTUPINFOW_lpTitle : Int = 24
-/// offsetof(STARTUPINFOW, dwX)
+///|
+/// `offsetof(STARTUPINFOW, dwX)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwX : Int = 32
-/// offsetof(STARTUPINFOW, dwY)
+///|
+/// `offsetof(STARTUPINFOW, dwY)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwY : Int = 36
-/// offsetof(STARTUPINFOW, dwXSize)
+///|
+/// `offsetof(STARTUPINFOW, dwXSize)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwXSize : Int = 40
-/// offsetof(STARTUPINFOW, dwYSize)
+///|
+/// `offsetof(STARTUPINFOW, dwYSize)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwYSize : Int = 44
-/// offsetof(STARTUPINFOW, dwXCountChars)
+///|
+/// `offsetof(STARTUPINFOW, dwXCountChars)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwXCountChars : Int = 48
-/// offsetof(STARTUPINFOW, dwYCountChars)
+///|
+/// `offsetof(STARTUPINFOW, dwYCountChars)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwYCountChars : Int = 52
-/// offsetof(STARTUPINFOW, dwFillAttribute)
+///|
+/// `offsetof(STARTUPINFOW, dwFillAttribute)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwFillAttribute : Int = 56
-/// offsetof(STARTUPINFOW, dwFlags)
+///|
+/// `offsetof(STARTUPINFOW, dwFlags)` (x64 bytes).
 pub const OFF_STARTUPINFOW_dwFlags : Int = 60
-/// offsetof(STARTUPINFOW, wShowWindow)
+///|
+/// `offsetof(STARTUPINFOW, wShowWindow)` (x64 bytes).
 pub const OFF_STARTUPINFOW_wShowWindow : Int = 64
-/// offsetof(STARTUPINFOW, cbReserved2)
+///|
+/// `offsetof(STARTUPINFOW, cbReserved2)` (x64 bytes).
 pub const OFF_STARTUPINFOW_cbReserved2 : Int = 66
-/// offsetof(STARTUPINFOW, lpReserved2)
+///|
+/// `offsetof(STARTUPINFOW, lpReserved2)` (x64 bytes).
 pub const OFF_STARTUPINFOW_lpReserved2 : Int = 72
-/// offsetof(STARTUPINFOW, hStdInput)
+///|
+/// `offsetof(STARTUPINFOW, hStdInput)` (x64 bytes).
 pub const OFF_STARTUPINFOW_hStdInput : Int = 80
-/// offsetof(STARTUPINFOW, hStdOutput)
+///|
+/// `offsetof(STARTUPINFOW, hStdOutput)` (x64 bytes).
 pub const OFF_STARTUPINFOW_hStdOutput : Int = 88
-/// offsetof(STARTUPINFOW, hStdError)
+///|
+/// `offsetof(STARTUPINFOW, hStdError)` (x64 bytes).
 pub const OFF_STARTUPINFOW_hStdError : Int = 96
 
 ///|
+/// Win32 constant `CREATE_NO_WINDOW`.
 pub const CREATE_NO_WINDOW : UInt32 = 134217728U
 ///|
+/// Win32 constant `STARTF_USESTDHANDLES`.
 pub const STARTF_USESTDHANDLES : UInt32 = 256U
 
-// dll: KERNEL32.dll
-// lp_application_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_command_line: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_process_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_thread_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_environment: ptr (addr; optional, 0=NULL)
-// lp_current_directory: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_startup_info: *STARTUPINFOW (buffer)
-// lp_process_information: *PROCESS_INFORMATION (buffer)
+///|
+/// Win32 API `CreateProcessW` (`KERNEL32.dll`).
+/// - `lp_application_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_process_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_thread_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_environment`: ptr (addr; optional, 0=NULL)
+/// - `lp_current_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_startup_info`: `*STARTUPINFOW` (buffer)
+/// - `lp_process_information`: `*PROCESS_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw>
 #cfg(platform="windows")
 #borrow(lp_startup_info, lp_process_information)
 pub extern "C" fn create_process_w(lp_application_name : UInt64, lp_command_line : UInt64, lp_process_attributes : UInt64, lp_thread_attributes : UInt64, b_inherit_handles : Int32, dw_creation_flags : UInt32, lp_environment : UInt64, lp_current_directory : UInt64, lp_startup_info : Bytes, lp_process_information : Bytes) -> Int32 = "CreateProcessW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCurrentProcess` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocess>
 #cfg(platform="windows")
 pub extern "C" fn get_current_process() -> UInt64 = "GetCurrentProcess"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCurrentProcessId` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocessid>
 #cfg(platform="windows")
 pub extern "C" fn get_current_process_id() -> UInt32 = "GetCurrentProcessId"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCurrentThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthread>
 #cfg(platform="windows")
 pub extern "C" fn get_current_thread() -> UInt64 = "GetCurrentThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCurrentThreadId` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthreadid>
 #cfg(platform="windows")
 pub extern "C" fn get_current_thread_id() -> UInt32 = "GetCurrentThreadId"
 
-// dll: KERNEL32.dll
-// lp_exit_code: ptr (buffer)
+///|
+/// Win32 API `GetExitCodeProcess` (`KERNEL32.dll`).
+/// - `lp_exit_code`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
 pub extern "C" fn get_exit_code_process(h_process : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeProcess"
 
-// dll: KERNEL32.dll
-// lp_exit_code: ptr (buffer)
+///|
+/// Win32 API `GetExitCodeThread` (`KERNEL32.dll`).
+/// - `lp_exit_code`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodethread>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
 pub extern "C" fn get_exit_code_thread(h_thread : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetPriorityClass` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getpriorityclass>
 #cfg(platform="windows")
 pub extern "C" fn get_priority_class(h_process : UInt64) -> UInt32 = "GetPriorityClass"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetProcessId` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessid>
 #cfg(platform="windows")
 pub extern "C" fn get_process_id(process : UInt64) -> UInt32 = "GetProcessId"
 
-// dll: KERNEL32.dll
-// lp_idle_time: *FILETIME (addr; optional, 0=NULL)
-// lp_kernel_time: *FILETIME (addr; optional, 0=NULL)
-// lp_user_time: *FILETIME (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemTimes` (`KERNEL32.dll`).
+/// - `lp_idle_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - `lp_kernel_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - `lp_user_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemtimes>
 #cfg(platform="windows")
 pub extern "C" fn get_system_times(lp_idle_time : UInt64, lp_kernel_time : UInt64, lp_user_time : UInt64) -> Int32 = "GetSystemTimes"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetThreadPriority` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_priority(h_thread : UInt64) -> Int32 = "GetThreadPriority"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `OpenProcess` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess>
 #cfg(platform="windows")
 pub extern "C" fn open_process(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_process_id : UInt32) -> UInt64 = "OpenProcess"
 
-// dll: ADVAPI32.dll
-// token_handle: ptr (buffer)
+///|
+/// Win32 API `OpenProcessToken` (`ADVAPI32.dll`).
+/// - `token_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocesstoken>
 #cfg(platform="windows")
 #borrow(token_handle)
 pub extern "C" fn open_process_token(process_handle : UInt64, desired_access : UInt32, token_handle : Bytes) -> Int32 = "OpenProcessToken"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `OpenThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openthread>
 #cfg(platform="windows")
 pub extern "C" fn open_thread(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_thread_id : UInt32) -> UInt64 = "OpenThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ResumeThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-resumethread>
 #cfg(platform="windows")
 pub extern "C" fn resume_thread(h_thread : UInt64) -> UInt32 = "ResumeThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetPriorityClass` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setpriorityclass>
 #cfg(platform="windows")
 pub extern "C" fn set_priority_class(h_process : UInt64, dw_priority_class : UInt32) -> Int32 = "SetPriorityClass"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetThreadPriority` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_priority(h_thread : UInt64, n_priority : Int32) -> Int32 = "SetThreadPriority"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SuspendThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-suspendthread>
 #cfg(platform="windows")
 pub extern "C" fn suspend_thread(h_thread : UInt64) -> UInt32 = "SuspendThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SwitchToThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-switchtothread>
 #cfg(platform="windows")
 pub extern "C" fn switch_to_thread() -> Int32 = "SwitchToThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TerminateProcess` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
 #cfg(platform="windows")
 pub extern "C" fn terminate_process(h_process : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateProcess"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TerminateThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminatethread>
 #cfg(platform="windows")
 pub extern "C" fn terminate_thread(h_thread : UInt64, dw_exit_code : UInt32) -> Int32 = "TerminateThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TlsAlloc` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsalloc>
 #cfg(platform="windows")
 pub extern "C" fn tls_alloc() -> UInt32 = "TlsAlloc"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TlsFree` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsfree>
 #cfg(platform="windows")
 pub extern "C" fn tls_free(dw_tls_index : UInt32) -> Int32 = "TlsFree"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TlsGetValue` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsgetvalue>
 #cfg(platform="windows")
 pub extern "C" fn tls_get_value(dw_tls_index : UInt32) -> UInt64 = "TlsGetValue"
 
-// dll: KERNEL32.dll
-// lp_tls_value: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `TlsSetValue` (`KERNEL32.dll`).
+/// - `lp_tls_value`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
 #cfg(platform="windows")
 pub extern "C" fn tls_set_value(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
 

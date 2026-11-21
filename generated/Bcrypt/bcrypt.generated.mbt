@@ -6,141 +6,184 @@
 pub const WIN32_PACKAGE : String = "Bcrypt"
 
 ///|
+/// Win32 constant `BCRYPT_ALG_HANDLE_HMAC_FLAG`.
 pub const BCRYPT_ALG_HANDLE_HMAC_FLAG : UInt32 = 8U
 ///|
+/// Win32 constant `BCRYPT_BLOCK_PADDING`.
 pub const BCRYPT_BLOCK_PADDING : UInt32 = 1U
 ///|
+/// Win32 constant `BCRYPT_USE_SYSTEM_PREFERRED_RNG`.
 pub const BCRYPT_USE_SYSTEM_PREFERRED_RNG : UInt32 = 2U
 
-// dll: bcrypt.dll
+///|
+/// Win32 API `BCryptCloseAlgorithmProvider` (`bcrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptclosealgorithmprovider>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_close_algorithm_provider(h_algorithm : UInt64, dw_flags : UInt32) -> Int32 = "BCryptCloseAlgorithmProvider"
 
-// dll: bcrypt.dll
-// ph_hash: ptr (buffer)
-// pb_hash_object: ptr (addr; optional, 0=NULL)
-// pb_secret: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `BCryptCreateHash` (`bcrypt.dll`).
+/// - `ph_hash`: ptr (buffer)
+/// - `pb_hash_object`: ptr (addr; optional, 0=NULL)
+/// - `pb_secret`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptcreatehash>
 #cfg(platform="windows")
 #borrow(ph_hash)
 pub extern "C" fn b_crypt_create_hash(h_algorithm : UInt64, ph_hash : Bytes, pb_hash_object : UInt64, cb_hash_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, dw_flags : UInt32) -> Int32 = "BCryptCreateHash"
 
-// dll: bcrypt.dll
-// pb_input: ptr (addr; optional, 0=NULL)
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_iv: ptr (addr; optional, 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `BCryptDecrypt` (`bcrypt.dll`).
+/// - `pb_input`: ptr (addr; optional, 0=NULL)
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_iv`: ptr (addr; optional, 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn b_crypt_decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "BCryptDecrypt"
 
-// dll: bcrypt.dll
+///|
+/// Win32 API `BCryptDestroyHash` (`bcrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroyhash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_hash(h_hash : UInt64) -> Int32 = "BCryptDestroyHash"
 
-// dll: bcrypt.dll
+///|
+/// Win32 API `BCryptDestroyKey` (`bcrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroykey>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_key(h_key : UInt64) -> Int32 = "BCryptDestroyKey"
 
-// dll: bcrypt.dll
+///|
+/// Win32 API `BCryptDestroySecret` (`bcrypt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroysecret>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_secret(h_secret : UInt64) -> Int32 = "BCryptDestroySecret"
 
-// dll: bcrypt.dll
-// ph_new_hash: ptr (buffer)
-// pb_hash_object: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `BCryptDuplicateHash` (`bcrypt.dll`).
+/// - `ph_new_hash`: ptr (buffer)
+/// - `pb_hash_object`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatehash>
 #cfg(platform="windows")
 #borrow(ph_new_hash)
 pub extern "C" fn b_crypt_duplicate_hash(h_hash : UInt64, ph_new_hash : Bytes, pb_hash_object : UInt64, cb_hash_object : UInt32, dw_flags : UInt32) -> Int32 = "BCryptDuplicateHash"
 
-// dll: bcrypt.dll
-// ph_new_key: ptr (buffer)
-// pb_key_object: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `BCryptDuplicateKey` (`bcrypt.dll`).
+/// - `ph_new_key`: ptr (buffer)
+/// - `pb_key_object`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatekey>
 #cfg(platform="windows")
 #borrow(ph_new_key)
 pub extern "C" fn b_crypt_duplicate_key(h_key : UInt64, ph_new_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, dw_flags : UInt32) -> Int32 = "BCryptDuplicateKey"
 
-// dll: bcrypt.dll
-// pb_input: ptr (addr; optional, 0=NULL)
-// p_padding_info: ptr (addr; optional, 0=NULL)
-// pb_iv: ptr (addr; optional, 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `BCryptEncrypt` (`bcrypt.dll`).
+/// - `pb_input`: ptr (addr; optional, 0=NULL)
+/// - `p_padding_info`: ptr (addr; optional, 0=NULL)
+/// - `pb_iv`: ptr (addr; optional, 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn b_crypt_encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "BCryptEncrypt"
 
-// dll: bcrypt.dll
-// pb_output: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptFinishHash` (`bcrypt.dll`).
+/// - `pb_output`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptfinishhash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_finish_hash(h_hash : UInt64, pb_output : UInt64, cb_output : UInt32, dw_flags : UInt32) -> Int32 = "BCryptFinishHash"
 
-// dll: bcrypt.dll
-// pv_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptFreeBuffer` (`bcrypt.dll`).
+/// - `pv_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptfreebuffer>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_free_buffer(pv_buffer : UInt64) -> Unit = "BCryptFreeBuffer"
 
-// dll: bcrypt.dll
-// h_algorithm: pointer typedef BCRYPT_ALG_HANDLE (addr; optional, 0=NULL)
-// pb_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptGenRandom` (`bcrypt.dll`).
+/// - `h_algorithm`: pointer typedef `BCRYPT_ALG_HANDLE` (addr; optional, 0=NULL)
+/// - `pb_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_gen_random(h_algorithm : UInt64, pb_buffer : UInt64, cb_buffer : UInt32, dw_flags : UInt32) -> Int32 = "BCryptGenRandom"
 
-// dll: bcrypt.dll
-// ph_key: ptr (buffer)
-// pb_key_object: ptr (addr; optional, 0=NULL)
-// pb_secret: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptGenerateSymmetricKey` (`bcrypt.dll`).
+/// - `ph_key`: ptr (buffer)
+/// - `pb_key_object`: ptr (addr; optional, 0=NULL)
+/// - `pb_secret`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratesymmetrickey>
 #cfg(platform="windows")
 #borrow(ph_key)
 pub extern "C" fn b_crypt_generate_symmetric_key(h_algorithm : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, dw_flags : UInt32) -> Int32 = "BCryptGenerateSymmetricKey"
 
-// dll: bcrypt.dll
-// psz_property: pointer typedef PWSTR (addr; 0=NULL)
-// pb_output: ptr (addr; optional, 0=NULL)
-// pcb_result: ptr (buffer)
+///|
+/// Win32 API `BCryptGetProperty` (`bcrypt.dll`).
+/// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_output`: ptr (addr; optional, 0=NULL)
+/// - `pcb_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgetproperty>
 #cfg(platform="windows")
 #borrow(pcb_result)
 pub extern "C" fn b_crypt_get_property(h_object : UInt64, psz_property : UInt64, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "BCryptGetProperty"
 
-// dll: bcrypt.dll
-// pb_secret: ptr (addr; optional, 0=NULL)
-// pb_input: ptr (addr; 0=NULL)
-// pb_output: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptHash` (`bcrypt.dll`).
+/// - `pb_secret`: ptr (addr; optional, 0=NULL)
+/// - `pb_input`: ptr (addr; 0=NULL)
+/// - `pb_output`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcrypthash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_hash(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : UInt64, cb_output : UInt32) -> Int32 = "BCryptHash"
 
-// dll: bcrypt.dll
-// pb_input: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptHashData` (`bcrypt.dll`).
+/// - `pb_input`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcrypthashdata>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_hash_data(h_hash : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptHashData"
 
-// dll: bcrypt.dll
-// h_import_key: pointer typedef BCRYPT_KEY_HANDLE (addr; optional, 0=NULL)
-// psz_blob_type: pointer typedef PWSTR (addr; 0=NULL)
-// ph_key: ptr (buffer)
-// pb_key_object: ptr (addr; optional, 0=NULL)
-// pb_input: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptImportKey` (`bcrypt.dll`).
+/// - `h_import_key`: pointer typedef `BCRYPT_KEY_HANDLE` (addr; optional, 0=NULL)
+/// - `psz_blob_type`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ph_key`: ptr (buffer)
+/// - `pb_key_object`: ptr (addr; optional, 0=NULL)
+/// - `pb_input`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptimportkey>
 #cfg(platform="windows")
 #borrow(ph_key)
 pub extern "C" fn b_crypt_import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptImportKey"
 
-// dll: bcrypt.dll
-// ph_algorithm: ptr (buffer)
-// psz_alg_id: pointer typedef PWSTR (addr; 0=NULL)
-// psz_implementation: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BCryptOpenAlgorithmProvider` (`bcrypt.dll`).
+/// - `ph_algorithm`: ptr (buffer)
+/// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_implementation`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptopenalgorithmprovider>
 #cfg(platform="windows")
 #borrow(ph_algorithm)
 pub extern "C" fn b_crypt_open_algorithm_provider(ph_algorithm : Bytes, psz_alg_id : UInt64, psz_implementation : UInt64, dw_flags : UInt32) -> Int32 = "BCryptOpenAlgorithmProvider"
 
-// dll: bcrypt.dll
-// ph_agreed_secret: ptr (buffer)
+///|
+/// Win32 API `BCryptSecretAgreement` (`bcrypt.dll`).
+/// - `ph_agreed_secret`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptsecretagreement>
 #cfg(platform="windows")
 #borrow(ph_agreed_secret)
 pub extern "C" fn b_crypt_secret_agreement(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secret : Bytes, dw_flags : UInt32) -> Int32 = "BCryptSecretAgreement"
 
-// dll: bcrypt.dll
-// psz_property: pointer typedef PWSTR (addr; 0=NULL)
-// pb_input: ptr (addr; 0=NULL)
+///|
+/// Win32 API `BCryptSetProperty` (`bcrypt.dll`).
+/// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_input`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptSetProperty"
 

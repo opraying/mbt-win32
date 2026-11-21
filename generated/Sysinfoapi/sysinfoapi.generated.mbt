@@ -5,188 +5,270 @@
 ///|
 pub const WIN32_PACKAGE : String = "Sysinfoapi"
 
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
-/// sizeof(MEMORYSTATUSEX)
+///|
+/// `sizeof(MEMORYSTATUSEX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-memorystatusex>
 pub const SIZEOF_MEMORYSTATUSEX : Int = 64
-/// sizeof(OSVERSIONINFOEXW)
+///|
+/// `sizeof(OSVERSIONINFOEXW)` (x64 bytes).
 pub const SIZEOF_OSVERSIONINFOEXW : Int = 284
-/// sizeof(OSVERSIONINFOW)
+///|
+/// `sizeof(OSVERSIONINFOW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfow>
 pub const SIZEOF_OSVERSIONINFOW : Int = 276
-/// sizeof(SYSTEMTIME)
+///|
+/// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
-/// sizeof(SYSTEM_INFO)
+///|
+/// `sizeof(SYSTEM_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-system_info>
 pub const SIZEOF_SYSTEM_INFO : Int = 48
 
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
-/// offsetof(MEMORYSTATUSEX, dwLength)
+///|
+/// `offsetof(MEMORYSTATUSEX, dwLength)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_dwLength : Int = 0
-/// offsetof(MEMORYSTATUSEX, dwMemoryLoad)
+///|
+/// `offsetof(MEMORYSTATUSEX, dwMemoryLoad)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_dwMemoryLoad : Int = 4
-/// offsetof(MEMORYSTATUSEX, ullTotalPhys)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullTotalPhys)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullTotalPhys : Int = 8
-/// offsetof(MEMORYSTATUSEX, ullAvailPhys)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullAvailPhys)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullAvailPhys : Int = 16
-/// offsetof(MEMORYSTATUSEX, ullTotalPageFile)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullTotalPageFile)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullTotalPageFile : Int = 24
-/// offsetof(MEMORYSTATUSEX, ullAvailPageFile)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullAvailPageFile)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullAvailPageFile : Int = 32
-/// offsetof(MEMORYSTATUSEX, ullTotalVirtual)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullTotalVirtual)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullTotalVirtual : Int = 40
-/// offsetof(MEMORYSTATUSEX, ullAvailVirtual)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullAvailVirtual)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullAvailVirtual : Int = 48
-/// offsetof(MEMORYSTATUSEX, ullAvailExtendedVirtual)
+///|
+/// `offsetof(MEMORYSTATUSEX, ullAvailExtendedVirtual)` (x64 bytes).
 pub const OFF_MEMORYSTATUSEX_ullAvailExtendedVirtual : Int = 56
-/// offsetof(OSVERSIONINFOW, dwOSVersionInfoSize)
+///|
+/// `offsetof(OSVERSIONINFOW, dwOSVersionInfoSize)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_dwOSVersionInfoSize : Int = 0
-/// offsetof(OSVERSIONINFOW, dwMajorVersion)
+///|
+/// `offsetof(OSVERSIONINFOW, dwMajorVersion)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_dwMajorVersion : Int = 4
-/// offsetof(OSVERSIONINFOW, dwMinorVersion)
+///|
+/// `offsetof(OSVERSIONINFOW, dwMinorVersion)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_dwMinorVersion : Int = 8
-/// offsetof(OSVERSIONINFOW, dwBuildNumber)
+///|
+/// `offsetof(OSVERSIONINFOW, dwBuildNumber)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_dwBuildNumber : Int = 12
-/// offsetof(OSVERSIONINFOW, dwPlatformId)
+///|
+/// `offsetof(OSVERSIONINFOW, dwPlatformId)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_dwPlatformId : Int = 16
-/// offsetof(OSVERSIONINFOW, szCSDVersion)
+///|
+/// `offsetof(OSVERSIONINFOW, szCSDVersion)` (x64 bytes).
 pub const OFF_OSVERSIONINFOW_szCSDVersion : Int = 20
-/// offsetof(SYSTEMTIME, wYear)
+///|
+/// `offsetof(SYSTEMTIME, wYear)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wYear : Int = 0
-/// offsetof(SYSTEMTIME, wMonth)
+///|
+/// `offsetof(SYSTEMTIME, wMonth)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMonth : Int = 2
-/// offsetof(SYSTEMTIME, wDayOfWeek)
+///|
+/// `offsetof(SYSTEMTIME, wDayOfWeek)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wDayOfWeek : Int = 4
-/// offsetof(SYSTEMTIME, wDay)
+///|
+/// `offsetof(SYSTEMTIME, wDay)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wDay : Int = 6
-/// offsetof(SYSTEMTIME, wHour)
+///|
+/// `offsetof(SYSTEMTIME, wHour)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wHour : Int = 8
-/// offsetof(SYSTEMTIME, wMinute)
+///|
+/// `offsetof(SYSTEMTIME, wMinute)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMinute : Int = 10
-/// offsetof(SYSTEMTIME, wSecond)
+///|
+/// `offsetof(SYSTEMTIME, wSecond)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wSecond : Int = 12
-/// offsetof(SYSTEMTIME, wMilliseconds)
+///|
+/// `offsetof(SYSTEMTIME, wMilliseconds)` (x64 bytes).
 pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
-/// offsetof(SYSTEM_INFO, Anonymous)
+///|
+/// `offsetof(SYSTEM_INFO, Anonymous)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_Anonymous : Int = 0
-/// offsetof(SYSTEM_INFO, dwPageSize)
+///|
+/// `offsetof(SYSTEM_INFO, dwPageSize)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwPageSize : Int = 4
-/// offsetof(SYSTEM_INFO, lpMinimumApplicationAddress)
+///|
+/// `offsetof(SYSTEM_INFO, lpMinimumApplicationAddress)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_lpMinimumApplicationAddress : Int = 8
-/// offsetof(SYSTEM_INFO, lpMaximumApplicationAddress)
+///|
+/// `offsetof(SYSTEM_INFO, lpMaximumApplicationAddress)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_lpMaximumApplicationAddress : Int = 16
-/// offsetof(SYSTEM_INFO, dwActiveProcessorMask)
+///|
+/// `offsetof(SYSTEM_INFO, dwActiveProcessorMask)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwActiveProcessorMask : Int = 24
-/// offsetof(SYSTEM_INFO, dwNumberOfProcessors)
+///|
+/// `offsetof(SYSTEM_INFO, dwNumberOfProcessors)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int = 32
-/// offsetof(SYSTEM_INFO, dwProcessorType)
+///|
+/// `offsetof(SYSTEM_INFO, dwProcessorType)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwProcessorType : Int = 36
-/// offsetof(SYSTEM_INFO, dwAllocationGranularity)
+///|
+/// `offsetof(SYSTEM_INFO, dwAllocationGranularity)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwAllocationGranularity : Int = 40
-/// offsetof(SYSTEM_INFO, wProcessorLevel)
+///|
+/// `offsetof(SYSTEM_INFO, wProcessorLevel)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_wProcessorLevel : Int = 44
-/// offsetof(SYSTEM_INFO, wProcessorRevision)
+///|
+/// `offsetof(SYSTEM_INFO, wProcessorRevision)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_wProcessorRevision : Int = 46
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// n_size: ptr (buffer)
+///|
+/// Win32 API `GetComputerNameExW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `n_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
 pub extern "C" fn get_computer_name_ex_w(name_type : Int32, lp_buffer : UInt64, n_size : Bytes) -> Int32 = "GetComputerNameExW"
 
-// dll: KERNEL32.dll
-// lp_system_time: *SYSTEMTIME (buffer)
+///|
+/// Win32 API `GetLocalTime` (`KERNEL32.dll`).
+/// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlocaltime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
 pub extern "C" fn get_local_time(lp_system_time : Bytes) -> Unit = "GetLocalTime"
 
-// dll: KERNEL32.dll
-// lp_system_info: *SYSTEM_INFO (buffer)
+///|
+/// Win32 API `GetNativeSystemInfo` (`KERNEL32.dll`).
+/// - `lp_system_info`: `*SYSTEM_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getnativesysteminfo>
 #cfg(platform="windows")
 #borrow(lp_system_info)
 pub extern "C" fn get_native_system_info(lp_system_info : Bytes) -> Unit = "GetNativeSystemInfo"
 
-// dll: KERNEL32.dll
-// total_memory_in_kilobytes: ptr (buffer)
+///|
+/// Win32 API `GetPhysicallyInstalledSystemMemory` (`KERNEL32.dll`).
+/// - `total_memory_in_kilobytes`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getphysicallyinstalledsystemmemory>
 #cfg(platform="windows")
 #borrow(total_memory_in_kilobytes)
 pub extern "C" fn get_physically_installed_system_memory(total_memory_in_kilobytes : Bytes) -> Int32 = "GetPhysicallyInstalledSystemMemory"
 
-// dll: KERNEL32.dll
-// pdw_returned_product_type: ptr (buffer)
+///|
+/// Win32 API `GetProductInfo` (`KERNEL32.dll`).
+/// - `pdw_returned_product_type`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo>
 #cfg(platform="windows")
 #borrow(pdw_returned_product_type)
 pub extern "C" fn get_product_info(dw_os_major_version : UInt32, dw_os_minor_version : UInt32, dw_sp_major_version : UInt32, dw_sp_minor_version : UInt32, pdw_returned_product_type : Bytes) -> Int32 = "GetProductInfo"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemDirectoryW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemDirectoryW"
 
-// dll: KERNEL32.dll
-// lp_system_info: *SYSTEM_INFO (buffer)
+///|
+/// Win32 API `GetSystemInfo` (`KERNEL32.dll`).
+/// - `lp_system_info`: `*SYSTEM_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsysteminfo>
 #cfg(platform="windows")
 #borrow(lp_system_info)
 pub extern "C" fn get_system_info(lp_system_info : Bytes) -> Unit = "GetSystemInfo"
 
-// dll: KERNEL32.dll
-// lp_system_time: *SYSTEMTIME (buffer)
+///|
+/// Win32 API `GetSystemTime` (`KERNEL32.dll`).
+/// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
 pub extern "C" fn get_system_time(lp_system_time : Bytes) -> Unit = "GetSystemTime"
 
-// dll: KERNEL32.dll
-// lp_system_time_as_file_time: *FILETIME (buffer)
+///|
+/// Win32 API `GetSystemTimeAsFileTime` (`KERNEL32.dll`).
+/// - `lp_system_time_as_file_time`: `*FILETIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
 pub extern "C" fn get_system_time_as_file_time(lp_system_time_as_file_time : Bytes) -> Unit = "GetSystemTimeAsFileTime"
 
-// dll: KERNEL32.dll
-// lp_system_time_as_file_time: *FILETIME (buffer)
+///|
+/// Win32 API `GetSystemTimePreciseAsFileTime` (`KERNEL32.dll`).
+/// - `lp_system_time_as_file_time`: `*FILETIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimepreciseasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
 pub extern "C" fn get_system_time_precise_as_file_time(lp_system_time_as_file_time : Bytes) -> Unit = "GetSystemTimePreciseAsFileTime"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemWindowsDirectoryW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWindowsDirectoryW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetTickCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count() -> UInt32 = "GetTickCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetTickCount64` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count64() -> UInt64 = "GetTickCount64"
 
-// dll: KERNEL32.dll
-// lp_version_information: *OSVERSIONINFOW (buffer)
+///|
+/// Win32 API `GetVersionExW` (`KERNEL32.dll`).
+/// - `lp_version_information`: `*OSVERSIONINFOW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getversionexw>
 #cfg(platform="windows")
 #borrow(lp_version_information)
 pub extern "C" fn get_version_ex_w(lp_version_information : Bytes) -> Int32 = "GetVersionExW"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetWindowsDirectoryW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetWindowsDirectoryW"
 
-// dll: KERNEL32.dll
-// lp_buffer: *MEMORYSTATUSEX (buffer)
+///|
+/// Win32 API `GlobalMemoryStatusEx` (`KERNEL32.dll`).
+/// - `lp_buffer`: `*MEMORYSTATUSEX` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-globalmemorystatusex>
 #cfg(platform="windows")
 #borrow(lp_buffer)
 pub extern "C" fn global_memory_status_ex(lp_buffer : Bytes) -> Int32 = "GlobalMemoryStatusEx"
 
-// dll: KERNEL32.dll
-// lp_system_time: *SYSTEMTIME (buffer)
+///|
+/// Win32 API `SetLocalTime` (`KERNEL32.dll`).
+/// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
 pub extern "C" fn set_local_time(lp_system_time : Bytes) -> Int32 = "SetLocalTime"
 
-// dll: KERNEL32.dll
-// lp_system_time: *SYSTEMTIME (buffer)
+///|
+/// Win32 API `SetSystemTime` (`KERNEL32.dll`).
+/// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
 pub extern "C" fn set_system_time(lp_system_time : Bytes) -> Int32 = "SetSystemTime"

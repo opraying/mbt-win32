@@ -5,25 +5,29 @@
 ///|
 pub const WIN32_PACKAGE : String = "Playsoundapi"
 
-// dll: WINMM.dll
-// psz_sound: pointer typedef PSTR (addr; optional, 0=NULL)
-// hmod: pointer typedef HMODULE (addr; optional, 0=NULL)
+///|
+/// Win32 API `PlaySoundA` (`WINMM.dll`).
+/// - `psz_sound`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `hmod`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn play_sound_a(psz_sound : UInt64, hmod : UInt64, fdw_sound : UInt32) -> Int32 = "PlaySoundA"
 
-// dll: WINMM.dll
-// psz_sound: pointer typedef PWSTR (addr; optional, 0=NULL)
-// hmod: pointer typedef HMODULE (addr; optional, 0=NULL)
+///|
+/// Win32 API `PlaySoundW` (`WINMM.dll`).
+/// - `psz_sound`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `hmod`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn play_sound_w(psz_sound : UInt64, hmod : UInt64, fdw_sound : UInt32) -> Int32 = "PlaySoundW"
 
-// dll: WINMM.dll
-// psz_sound: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `sndPlaySoundA` (`WINMM.dll`).
+/// - `psz_sound`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn snd_play_sound_a(psz_sound : UInt64, fu_sound : UInt32) -> Int32 = "sndPlaySoundA"
 
-// dll: WINMM.dll
-// psz_sound: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `sndPlaySoundW` (`WINMM.dll`).
+/// - `psz_sound`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn snd_play_sound_w(psz_sound : UInt64, fu_sound : UInt32) -> Int32 = "sndPlaySoundW"
 

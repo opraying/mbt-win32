@@ -169,6 +169,7 @@ test "emit has no P*-prefix pointer heuristic and maps optional / callback / LPA
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let mbt = emit_mbt(ir, "SigTest")
   let line = extern_line(mbt, "Legacy")
@@ -177,8 +178,8 @@ test "emit has no P*-prefix pointer heuristic and maps optional / callback / LPA
     "pub extern \"C\" fn legacy(dw_flags : Int32, lp_overlapped : UInt64, lp_info : Bytes, lpfn : UInt64, w_param : UInt64, l_param : Int64, h_wnd : UInt64, x : Float, y : Double, s : Int16) -> Int64 = \"Legacy\"",
   )
   assert_true(mbt.contains("#borrow(lp_info)\n"))
-  assert_true(mbt.contains("// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)"))
-  assert_true(mbt.contains("// lpfn: callback WNDENUMPROC (code address)"))
+  assert_true(mbt.contains("/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)"))
+  assert_true(mbt.contains("/// - `lpfn`: callback `WNDENUMPROC` (code address)"))
 }
 
 ///|
@@ -228,6 +229,7 @@ test "COM emit routes r4/r8 and 64-bit returns through callf trampolines" {
         ],
       },
     ],
+    doc_urls: Map([]),
   }
   let mbt = emit_mbt(ir, "SigTest")
   assert_true(
@@ -280,6 +282,7 @@ test "WIR5 roundtrip keeps param flags and typedef names on primitive kinds" {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let back = match UnitIr::from_hir_bytes(ir.to_hir_bytes()) {
     Err(e) => abort(e)

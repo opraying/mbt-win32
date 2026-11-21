@@ -5,46 +5,60 @@
 ///|
 pub const WIN32_PACKAGE : String = "T2embapi"
 
-// dll: t2embed.dll
-// puc_char_codes: ptr (addr; 0=NULL)
-// pus_short_codes: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TTCharToUnicode` (`t2embed.dll`).
+/// - `puc_char_codes`: ptr (addr; 0=NULL)
+/// - `pus_short_codes`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttchartounicode>
 #cfg(platform="windows")
 pub extern "C" fn tt_char_to_unicode(h_dc : UInt64, puc_char_codes : UInt64, ul_char_code_size : UInt32, pus_short_codes : UInt64, ul_short_code_size : UInt32, ul_flags : UInt32) -> Int32 = "TTCharToUnicode"
 
-// dll: t2embed.dll
-// pul_status: ptr (buffer)
+///|
+/// Win32 API `TTDeleteEmbeddedFont` (`t2embed.dll`).
+/// - `pul_status`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttdeleteembeddedfont>
 #cfg(platform="windows")
 #borrow(pul_status)
 pub extern "C" fn tt_delete_embedded_font(h_font_reference : UInt64, ul_flags : UInt32, pul_status : Bytes) -> Int32 = "TTDeleteEmbeddedFont"
 
-// dll: t2embed.dll
-// lpsz_facename: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `TTEnableEmbeddingForFacename` (`t2embed.dll`).
+/// - `lpsz_facename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttenableembeddingforfacename>
 #cfg(platform="windows")
 pub extern "C" fn tt_enable_embedding_for_facename(lpsz_facename : UInt64, b_enable : Int32) -> Int32 = "TTEnableEmbeddingForFacename"
 
-// dll: t2embed.dll
-// pul_embed_type: ptr (buffer)
+///|
+/// Win32 API `TTGetEmbeddingType` (`t2embed.dll`).
+/// - `pul_embed_type`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttgetembeddingtype>
 #cfg(platform="windows")
 #borrow(pul_embed_type)
 pub extern "C" fn tt_get_embedding_type(h_dc : UInt64, pul_embed_type : Bytes) -> Int32 = "TTGetEmbeddingType"
 
-// dll: t2embed.dll
-// ph_font_reference: ptr (buffer)
-// wz_win_family_name: pointer typedef PWSTR (addr; 0=NULL)
-// sz_mac_family_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `TTGetNewFontName` (`t2embed.dll`).
+/// - `ph_font_reference`: ptr (buffer)
+/// - `wz_win_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_mac_family_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttgetnewfontname>
 #cfg(platform="windows")
 #borrow(ph_font_reference)
 pub extern "C" fn tt_get_new_font_name(ph_font_reference : Bytes, wz_win_family_name : UInt64, cch_max_win_name : Int32, sz_mac_family_name : UInt64, cch_max_mac_name : Int32) -> Int32 = "TTGetNewFontName"
 
-// dll: t2embed.dll
-// pb_enabled: ptr (buffer)
+///|
+/// Win32 API `TTIsEmbeddingEnabled` (`t2embed.dll`).
+/// - `pb_enabled`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttisembeddingenabled>
 #cfg(platform="windows")
 #borrow(pb_enabled)
 pub extern "C" fn tt_is_embedding_enabled(h_dc : UInt64, pb_enabled : Bytes) -> Int32 = "TTIsEmbeddingEnabled"
 
-// dll: t2embed.dll
-// lpsz_facename: pointer typedef PSTR (addr; 0=NULL)
-// pb_enabled: ptr (buffer)
+///|
+/// Win32 API `TTIsEmbeddingEnabledForFacename` (`t2embed.dll`).
+/// - `lpsz_facename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pb_enabled`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttisembeddingenabledforfacename>
 #cfg(platform="windows")
 #borrow(pb_enabled)
 pub extern "C" fn tt_is_embedding_enabled_for_facename(lpsz_facename : UInt64, pb_enabled : Bytes) -> Int32 = "TTIsEmbeddingEnabledForFacename"

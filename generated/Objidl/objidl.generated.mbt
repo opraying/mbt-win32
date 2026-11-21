@@ -25,6 +25,7 @@ pub fn iid_i_persist_file() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IPersistFile` (inherits `IPersist`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersistfile>
 pub struct IPersistFile {
   ptr : @Win32Runtime.ComPtr
 }

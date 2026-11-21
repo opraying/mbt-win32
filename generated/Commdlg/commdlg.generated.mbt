@@ -5,558 +5,828 @@
 ///|
 pub const WIN32_PACKAGE : String = "Commdlg"
 
-/// sizeof(CHOOSECOLORA)
+///|
+/// `sizeof(CHOOSECOLORA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolora>
 pub const SIZEOF_CHOOSECOLORA : Int = 72
-/// sizeof(CHOOSECOLORW)
+///|
+/// `sizeof(CHOOSECOLORW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolorw>
 pub const SIZEOF_CHOOSECOLORW : Int = 72
-/// sizeof(CHOOSEFONTA)
+///|
+/// `sizeof(CHOOSEFONTA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefonta>
 pub const SIZEOF_CHOOSEFONTA : Int = 104
-/// sizeof(CHOOSEFONTW)
+///|
+/// `sizeof(CHOOSEFONTW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefontw>
 pub const SIZEOF_CHOOSEFONTW : Int = 104
-/// sizeof(FINDREPLACEA)
+///|
+/// `sizeof(FINDREPLACEA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacea>
 pub const SIZEOF_FINDREPLACEA : Int = 80
-/// sizeof(FINDREPLACEW)
+///|
+/// `sizeof(FINDREPLACEW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacew>
 pub const SIZEOF_FINDREPLACEW : Int = 80
-/// sizeof(OPENFILENAMEA)
+///|
+/// `sizeof(OPENFILENAMEA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamea>
 pub const SIZEOF_OPENFILENAMEA : Int = 152
-/// sizeof(OPENFILENAMEW)
+///|
+/// `sizeof(OPENFILENAMEW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamew>
 pub const SIZEOF_OPENFILENAMEW : Int = 152
-/// sizeof(PAGESETUPDLGA)
+///|
+/// `sizeof(PAGESETUPDLGA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlga>
 pub const SIZEOF_PAGESETUPDLGA : Int = 128
-/// sizeof(PAGESETUPDLGW)
+///|
+/// `sizeof(PAGESETUPDLGW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlgw>
 pub const SIZEOF_PAGESETUPDLGW : Int = 128
-/// sizeof(PRINTDLGA)
+///|
+/// `sizeof(PRINTDLGA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlga>
 pub const SIZEOF_PRINTDLGA : Int = 120
-/// sizeof(PRINTDLGEXW)
+///|
+/// `sizeof(PRINTDLGEXW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgexw>
 pub const SIZEOF_PRINTDLGEXW : Int = 136
-/// sizeof(PRINTDLGW)
+///|
+/// `sizeof(PRINTDLGW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgw>
 pub const SIZEOF_PRINTDLGW : Int = 120
 
-/// offsetof(CHOOSECOLORA, lStructSize)
+///|
+/// `offsetof(CHOOSECOLORA, lStructSize)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_lStructSize : Int = 0
-/// offsetof(CHOOSECOLORA, hwndOwner)
+///|
+/// `offsetof(CHOOSECOLORA, hwndOwner)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_hwndOwner : Int = 8
-/// offsetof(CHOOSECOLORA, hInstance)
+///|
+/// `offsetof(CHOOSECOLORA, hInstance)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_hInstance : Int = 16
-/// offsetof(CHOOSECOLORA, rgbResult)
+///|
+/// `offsetof(CHOOSECOLORA, rgbResult)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_rgbResult : Int = 24
-/// offsetof(CHOOSECOLORA, lpCustColors)
+///|
+/// `offsetof(CHOOSECOLORA, lpCustColors)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_lpCustColors : Int = 32
-/// offsetof(CHOOSECOLORA, Flags)
+///|
+/// `offsetof(CHOOSECOLORA, Flags)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_Flags : Int = 40
-/// offsetof(CHOOSECOLORA, lCustData)
+///|
+/// `offsetof(CHOOSECOLORA, lCustData)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_lCustData : Int = 48
-/// offsetof(CHOOSECOLORA, lpfnHook)
+///|
+/// `offsetof(CHOOSECOLORA, lpfnHook)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_lpfnHook : Int = 56
-/// offsetof(CHOOSECOLORA, lpTemplateName)
+///|
+/// `offsetof(CHOOSECOLORA, lpTemplateName)` (x64 bytes).
 pub const OFF_CHOOSECOLORA_lpTemplateName : Int = 64
-/// offsetof(CHOOSECOLORW, lStructSize)
+///|
+/// `offsetof(CHOOSECOLORW, lStructSize)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_lStructSize : Int = 0
-/// offsetof(CHOOSECOLORW, hwndOwner)
+///|
+/// `offsetof(CHOOSECOLORW, hwndOwner)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_hwndOwner : Int = 8
-/// offsetof(CHOOSECOLORW, hInstance)
+///|
+/// `offsetof(CHOOSECOLORW, hInstance)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_hInstance : Int = 16
-/// offsetof(CHOOSECOLORW, rgbResult)
+///|
+/// `offsetof(CHOOSECOLORW, rgbResult)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_rgbResult : Int = 24
-/// offsetof(CHOOSECOLORW, lpCustColors)
+///|
+/// `offsetof(CHOOSECOLORW, lpCustColors)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_lpCustColors : Int = 32
-/// offsetof(CHOOSECOLORW, Flags)
+///|
+/// `offsetof(CHOOSECOLORW, Flags)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_Flags : Int = 40
-/// offsetof(CHOOSECOLORW, lCustData)
+///|
+/// `offsetof(CHOOSECOLORW, lCustData)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_lCustData : Int = 48
-/// offsetof(CHOOSECOLORW, lpfnHook)
+///|
+/// `offsetof(CHOOSECOLORW, lpfnHook)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_lpfnHook : Int = 56
-/// offsetof(CHOOSECOLORW, lpTemplateName)
+///|
+/// `offsetof(CHOOSECOLORW, lpTemplateName)` (x64 bytes).
 pub const OFF_CHOOSECOLORW_lpTemplateName : Int = 64
-/// offsetof(CHOOSEFONTA, lStructSize)
+///|
+/// `offsetof(CHOOSEFONTA, lStructSize)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lStructSize : Int = 0
-/// offsetof(CHOOSEFONTA, hwndOwner)
+///|
+/// `offsetof(CHOOSEFONTA, hwndOwner)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_hwndOwner : Int = 8
-/// offsetof(CHOOSEFONTA, hDC)
+///|
+/// `offsetof(CHOOSEFONTA, hDC)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_hDC : Int = 16
-/// offsetof(CHOOSEFONTA, lpLogFont)
+///|
+/// `offsetof(CHOOSEFONTA, lpLogFont)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lpLogFont : Int = 24
-/// offsetof(CHOOSEFONTA, iPointSize)
+///|
+/// `offsetof(CHOOSEFONTA, iPointSize)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_iPointSize : Int = 32
-/// offsetof(CHOOSEFONTA, Flags)
+///|
+/// `offsetof(CHOOSEFONTA, Flags)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_Flags : Int = 36
-/// offsetof(CHOOSEFONTA, rgbColors)
+///|
+/// `offsetof(CHOOSEFONTA, rgbColors)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_rgbColors : Int = 40
-/// offsetof(CHOOSEFONTA, lCustData)
+///|
+/// `offsetof(CHOOSEFONTA, lCustData)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lCustData : Int = 48
-/// offsetof(CHOOSEFONTA, lpfnHook)
+///|
+/// `offsetof(CHOOSEFONTA, lpfnHook)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lpfnHook : Int = 56
-/// offsetof(CHOOSEFONTA, lpTemplateName)
+///|
+/// `offsetof(CHOOSEFONTA, lpTemplateName)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lpTemplateName : Int = 64
-/// offsetof(CHOOSEFONTA, hInstance)
+///|
+/// `offsetof(CHOOSEFONTA, hInstance)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_hInstance : Int = 72
-/// offsetof(CHOOSEFONTA, lpszStyle)
+///|
+/// `offsetof(CHOOSEFONTA, lpszStyle)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_lpszStyle : Int = 80
-/// offsetof(CHOOSEFONTA, nFontType)
+///|
+/// `offsetof(CHOOSEFONTA, nFontType)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_nFontType : Int = 88
-/// offsetof(CHOOSEFONTA, ___MISSING_ALIGNMENT__)
+///|
+/// `offsetof(CHOOSEFONTA, ___MISSING_ALIGNMENT__)` (x64 bytes).
 pub const OFF_CHOOSEFONTA____MISSING_ALIGNMENT__ : Int = 90
-/// offsetof(CHOOSEFONTA, nSizeMin)
+///|
+/// `offsetof(CHOOSEFONTA, nSizeMin)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_nSizeMin : Int = 92
-/// offsetof(CHOOSEFONTA, nSizeMax)
+///|
+/// `offsetof(CHOOSEFONTA, nSizeMax)` (x64 bytes).
 pub const OFF_CHOOSEFONTA_nSizeMax : Int = 96
-/// offsetof(CHOOSEFONTW, lStructSize)
+///|
+/// `offsetof(CHOOSEFONTW, lStructSize)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lStructSize : Int = 0
-/// offsetof(CHOOSEFONTW, hwndOwner)
+///|
+/// `offsetof(CHOOSEFONTW, hwndOwner)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_hwndOwner : Int = 8
-/// offsetof(CHOOSEFONTW, hDC)
+///|
+/// `offsetof(CHOOSEFONTW, hDC)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_hDC : Int = 16
-/// offsetof(CHOOSEFONTW, lpLogFont)
+///|
+/// `offsetof(CHOOSEFONTW, lpLogFont)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lpLogFont : Int = 24
-/// offsetof(CHOOSEFONTW, iPointSize)
+///|
+/// `offsetof(CHOOSEFONTW, iPointSize)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_iPointSize : Int = 32
-/// offsetof(CHOOSEFONTW, Flags)
+///|
+/// `offsetof(CHOOSEFONTW, Flags)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_Flags : Int = 36
-/// offsetof(CHOOSEFONTW, rgbColors)
+///|
+/// `offsetof(CHOOSEFONTW, rgbColors)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_rgbColors : Int = 40
-/// offsetof(CHOOSEFONTW, lCustData)
+///|
+/// `offsetof(CHOOSEFONTW, lCustData)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lCustData : Int = 48
-/// offsetof(CHOOSEFONTW, lpfnHook)
+///|
+/// `offsetof(CHOOSEFONTW, lpfnHook)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lpfnHook : Int = 56
-/// offsetof(CHOOSEFONTW, lpTemplateName)
+///|
+/// `offsetof(CHOOSEFONTW, lpTemplateName)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lpTemplateName : Int = 64
-/// offsetof(CHOOSEFONTW, hInstance)
+///|
+/// `offsetof(CHOOSEFONTW, hInstance)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_hInstance : Int = 72
-/// offsetof(CHOOSEFONTW, lpszStyle)
+///|
+/// `offsetof(CHOOSEFONTW, lpszStyle)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_lpszStyle : Int = 80
-/// offsetof(CHOOSEFONTW, nFontType)
+///|
+/// `offsetof(CHOOSEFONTW, nFontType)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_nFontType : Int = 88
-/// offsetof(CHOOSEFONTW, ___MISSING_ALIGNMENT__)
+///|
+/// `offsetof(CHOOSEFONTW, ___MISSING_ALIGNMENT__)` (x64 bytes).
 pub const OFF_CHOOSEFONTW____MISSING_ALIGNMENT__ : Int = 90
-/// offsetof(CHOOSEFONTW, nSizeMin)
+///|
+/// `offsetof(CHOOSEFONTW, nSizeMin)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_nSizeMin : Int = 92
-/// offsetof(CHOOSEFONTW, nSizeMax)
+///|
+/// `offsetof(CHOOSEFONTW, nSizeMax)` (x64 bytes).
 pub const OFF_CHOOSEFONTW_nSizeMax : Int = 96
-/// offsetof(FINDREPLACEA, lStructSize)
+///|
+/// `offsetof(FINDREPLACEA, lStructSize)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lStructSize : Int = 0
-/// offsetof(FINDREPLACEA, hwndOwner)
+///|
+/// `offsetof(FINDREPLACEA, hwndOwner)` (x64 bytes).
 pub const OFF_FINDREPLACEA_hwndOwner : Int = 8
-/// offsetof(FINDREPLACEA, hInstance)
+///|
+/// `offsetof(FINDREPLACEA, hInstance)` (x64 bytes).
 pub const OFF_FINDREPLACEA_hInstance : Int = 16
-/// offsetof(FINDREPLACEA, Flags)
+///|
+/// `offsetof(FINDREPLACEA, Flags)` (x64 bytes).
 pub const OFF_FINDREPLACEA_Flags : Int = 24
-/// offsetof(FINDREPLACEA, lpstrFindWhat)
+///|
+/// `offsetof(FINDREPLACEA, lpstrFindWhat)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lpstrFindWhat : Int = 32
-/// offsetof(FINDREPLACEA, lpstrReplaceWith)
+///|
+/// `offsetof(FINDREPLACEA, lpstrReplaceWith)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lpstrReplaceWith : Int = 40
-/// offsetof(FINDREPLACEA, wFindWhatLen)
+///|
+/// `offsetof(FINDREPLACEA, wFindWhatLen)` (x64 bytes).
 pub const OFF_FINDREPLACEA_wFindWhatLen : Int = 48
-/// offsetof(FINDREPLACEA, wReplaceWithLen)
+///|
+/// `offsetof(FINDREPLACEA, wReplaceWithLen)` (x64 bytes).
 pub const OFF_FINDREPLACEA_wReplaceWithLen : Int = 50
-/// offsetof(FINDREPLACEA, lCustData)
+///|
+/// `offsetof(FINDREPLACEA, lCustData)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lCustData : Int = 56
-/// offsetof(FINDREPLACEA, lpfnHook)
+///|
+/// `offsetof(FINDREPLACEA, lpfnHook)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lpfnHook : Int = 64
-/// offsetof(FINDREPLACEA, lpTemplateName)
+///|
+/// `offsetof(FINDREPLACEA, lpTemplateName)` (x64 bytes).
 pub const OFF_FINDREPLACEA_lpTemplateName : Int = 72
-/// offsetof(FINDREPLACEW, lStructSize)
+///|
+/// `offsetof(FINDREPLACEW, lStructSize)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lStructSize : Int = 0
-/// offsetof(FINDREPLACEW, hwndOwner)
+///|
+/// `offsetof(FINDREPLACEW, hwndOwner)` (x64 bytes).
 pub const OFF_FINDREPLACEW_hwndOwner : Int = 8
-/// offsetof(FINDREPLACEW, hInstance)
+///|
+/// `offsetof(FINDREPLACEW, hInstance)` (x64 bytes).
 pub const OFF_FINDREPLACEW_hInstance : Int = 16
-/// offsetof(FINDREPLACEW, Flags)
+///|
+/// `offsetof(FINDREPLACEW, Flags)` (x64 bytes).
 pub const OFF_FINDREPLACEW_Flags : Int = 24
-/// offsetof(FINDREPLACEW, lpstrFindWhat)
+///|
+/// `offsetof(FINDREPLACEW, lpstrFindWhat)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lpstrFindWhat : Int = 32
-/// offsetof(FINDREPLACEW, lpstrReplaceWith)
+///|
+/// `offsetof(FINDREPLACEW, lpstrReplaceWith)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lpstrReplaceWith : Int = 40
-/// offsetof(FINDREPLACEW, wFindWhatLen)
+///|
+/// `offsetof(FINDREPLACEW, wFindWhatLen)` (x64 bytes).
 pub const OFF_FINDREPLACEW_wFindWhatLen : Int = 48
-/// offsetof(FINDREPLACEW, wReplaceWithLen)
+///|
+/// `offsetof(FINDREPLACEW, wReplaceWithLen)` (x64 bytes).
 pub const OFF_FINDREPLACEW_wReplaceWithLen : Int = 50
-/// offsetof(FINDREPLACEW, lCustData)
+///|
+/// `offsetof(FINDREPLACEW, lCustData)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lCustData : Int = 56
-/// offsetof(FINDREPLACEW, lpfnHook)
+///|
+/// `offsetof(FINDREPLACEW, lpfnHook)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lpfnHook : Int = 64
-/// offsetof(FINDREPLACEW, lpTemplateName)
+///|
+/// `offsetof(FINDREPLACEW, lpTemplateName)` (x64 bytes).
 pub const OFF_FINDREPLACEW_lpTemplateName : Int = 72
-/// offsetof(OPENFILENAMEA, lStructSize)
+///|
+/// `offsetof(OPENFILENAMEA, lStructSize)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lStructSize : Int = 0
-/// offsetof(OPENFILENAMEA, hwndOwner)
+///|
+/// `offsetof(OPENFILENAMEA, hwndOwner)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_hwndOwner : Int = 8
-/// offsetof(OPENFILENAMEA, hInstance)
+///|
+/// `offsetof(OPENFILENAMEA, hInstance)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_hInstance : Int = 16
-/// offsetof(OPENFILENAMEA, lpstrFilter)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrFilter : Int = 24
-/// offsetof(OPENFILENAMEA, lpstrCustomFilter)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrCustomFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrCustomFilter : Int = 32
-/// offsetof(OPENFILENAMEA, nMaxCustFilter)
+///|
+/// `offsetof(OPENFILENAMEA, nMaxCustFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nMaxCustFilter : Int = 40
-/// offsetof(OPENFILENAMEA, nFilterIndex)
+///|
+/// `offsetof(OPENFILENAMEA, nFilterIndex)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nFilterIndex : Int = 44
-/// offsetof(OPENFILENAMEA, lpstrFile)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrFile)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrFile : Int = 48
-/// offsetof(OPENFILENAMEA, nMaxFile)
+///|
+/// `offsetof(OPENFILENAMEA, nMaxFile)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nMaxFile : Int = 56
-/// offsetof(OPENFILENAMEA, lpstrFileTitle)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrFileTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrFileTitle : Int = 64
-/// offsetof(OPENFILENAMEA, nMaxFileTitle)
+///|
+/// `offsetof(OPENFILENAMEA, nMaxFileTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nMaxFileTitle : Int = 72
-/// offsetof(OPENFILENAMEA, lpstrInitialDir)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrInitialDir)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrInitialDir : Int = 80
-/// offsetof(OPENFILENAMEA, lpstrTitle)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrTitle : Int = 88
-/// offsetof(OPENFILENAMEA, Flags)
+///|
+/// `offsetof(OPENFILENAMEA, Flags)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_Flags : Int = 96
-/// offsetof(OPENFILENAMEA, nFileOffset)
+///|
+/// `offsetof(OPENFILENAMEA, nFileOffset)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nFileOffset : Int = 100
-/// offsetof(OPENFILENAMEA, nFileExtension)
+///|
+/// `offsetof(OPENFILENAMEA, nFileExtension)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_nFileExtension : Int = 102
-/// offsetof(OPENFILENAMEA, lpstrDefExt)
+///|
+/// `offsetof(OPENFILENAMEA, lpstrDefExt)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpstrDefExt : Int = 104
-/// offsetof(OPENFILENAMEA, lCustData)
+///|
+/// `offsetof(OPENFILENAMEA, lCustData)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lCustData : Int = 112
-/// offsetof(OPENFILENAMEA, lpfnHook)
+///|
+/// `offsetof(OPENFILENAMEA, lpfnHook)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpfnHook : Int = 120
-/// offsetof(OPENFILENAMEA, lpTemplateName)
+///|
+/// `offsetof(OPENFILENAMEA, lpTemplateName)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_lpTemplateName : Int = 128
-/// offsetof(OPENFILENAMEA, pvReserved)
+///|
+/// `offsetof(OPENFILENAMEA, pvReserved)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_pvReserved : Int = 136
-/// offsetof(OPENFILENAMEA, dwReserved)
+///|
+/// `offsetof(OPENFILENAMEA, dwReserved)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_dwReserved : Int = 144
-/// offsetof(OPENFILENAMEA, FlagsEx)
+///|
+/// `offsetof(OPENFILENAMEA, FlagsEx)` (x64 bytes).
 pub const OFF_OPENFILENAMEA_FlagsEx : Int = 148
-/// offsetof(OPENFILENAMEW, lStructSize)
+///|
+/// `offsetof(OPENFILENAMEW, lStructSize)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lStructSize : Int = 0
-/// offsetof(OPENFILENAMEW, hwndOwner)
+///|
+/// `offsetof(OPENFILENAMEW, hwndOwner)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_hwndOwner : Int = 8
-/// offsetof(OPENFILENAMEW, hInstance)
+///|
+/// `offsetof(OPENFILENAMEW, hInstance)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_hInstance : Int = 16
-/// offsetof(OPENFILENAMEW, lpstrFilter)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrFilter : Int = 24
-/// offsetof(OPENFILENAMEW, lpstrCustomFilter)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrCustomFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrCustomFilter : Int = 32
-/// offsetof(OPENFILENAMEW, nMaxCustFilter)
+///|
+/// `offsetof(OPENFILENAMEW, nMaxCustFilter)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nMaxCustFilter : Int = 40
-/// offsetof(OPENFILENAMEW, nFilterIndex)
+///|
+/// `offsetof(OPENFILENAMEW, nFilterIndex)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nFilterIndex : Int = 44
-/// offsetof(OPENFILENAMEW, lpstrFile)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrFile)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrFile : Int = 48
-/// offsetof(OPENFILENAMEW, nMaxFile)
+///|
+/// `offsetof(OPENFILENAMEW, nMaxFile)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nMaxFile : Int = 56
-/// offsetof(OPENFILENAMEW, lpstrFileTitle)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrFileTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrFileTitle : Int = 64
-/// offsetof(OPENFILENAMEW, nMaxFileTitle)
+///|
+/// `offsetof(OPENFILENAMEW, nMaxFileTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nMaxFileTitle : Int = 72
-/// offsetof(OPENFILENAMEW, lpstrInitialDir)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrInitialDir)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrInitialDir : Int = 80
-/// offsetof(OPENFILENAMEW, lpstrTitle)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrTitle)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrTitle : Int = 88
-/// offsetof(OPENFILENAMEW, Flags)
+///|
+/// `offsetof(OPENFILENAMEW, Flags)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_Flags : Int = 96
-/// offsetof(OPENFILENAMEW, nFileOffset)
+///|
+/// `offsetof(OPENFILENAMEW, nFileOffset)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nFileOffset : Int = 100
-/// offsetof(OPENFILENAMEW, nFileExtension)
+///|
+/// `offsetof(OPENFILENAMEW, nFileExtension)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_nFileExtension : Int = 102
-/// offsetof(OPENFILENAMEW, lpstrDefExt)
+///|
+/// `offsetof(OPENFILENAMEW, lpstrDefExt)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpstrDefExt : Int = 104
-/// offsetof(OPENFILENAMEW, lCustData)
+///|
+/// `offsetof(OPENFILENAMEW, lCustData)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lCustData : Int = 112
-/// offsetof(OPENFILENAMEW, lpfnHook)
+///|
+/// `offsetof(OPENFILENAMEW, lpfnHook)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpfnHook : Int = 120
-/// offsetof(OPENFILENAMEW, lpTemplateName)
+///|
+/// `offsetof(OPENFILENAMEW, lpTemplateName)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_lpTemplateName : Int = 128
-/// offsetof(OPENFILENAMEW, pvReserved)
+///|
+/// `offsetof(OPENFILENAMEW, pvReserved)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_pvReserved : Int = 136
-/// offsetof(OPENFILENAMEW, dwReserved)
+///|
+/// `offsetof(OPENFILENAMEW, dwReserved)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_dwReserved : Int = 144
-/// offsetof(OPENFILENAMEW, FlagsEx)
+///|
+/// `offsetof(OPENFILENAMEW, FlagsEx)` (x64 bytes).
 pub const OFF_OPENFILENAMEW_FlagsEx : Int = 148
-/// offsetof(PAGESETUPDLGA, lStructSize)
+///|
+/// `offsetof(PAGESETUPDLGA, lStructSize)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_lStructSize : Int = 0
-/// offsetof(PAGESETUPDLGA, hwndOwner)
+///|
+/// `offsetof(PAGESETUPDLGA, hwndOwner)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_hwndOwner : Int = 8
-/// offsetof(PAGESETUPDLGA, hDevMode)
+///|
+/// `offsetof(PAGESETUPDLGA, hDevMode)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_hDevMode : Int = 16
-/// offsetof(PAGESETUPDLGA, hDevNames)
+///|
+/// `offsetof(PAGESETUPDLGA, hDevNames)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_hDevNames : Int = 24
-/// offsetof(PAGESETUPDLGA, Flags)
+///|
+/// `offsetof(PAGESETUPDLGA, Flags)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_Flags : Int = 32
-/// offsetof(PAGESETUPDLGA, ptPaperSize)
+///|
+/// `offsetof(PAGESETUPDLGA, ptPaperSize)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_ptPaperSize : Int = 36
-/// offsetof(PAGESETUPDLGA, rtMinMargin)
+///|
+/// `offsetof(PAGESETUPDLGA, rtMinMargin)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_rtMinMargin : Int = 44
-/// offsetof(PAGESETUPDLGA, rtMargin)
+///|
+/// `offsetof(PAGESETUPDLGA, rtMargin)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_rtMargin : Int = 60
-/// offsetof(PAGESETUPDLGA, hInstance)
+///|
+/// `offsetof(PAGESETUPDLGA, hInstance)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_hInstance : Int = 80
-/// offsetof(PAGESETUPDLGA, lCustData)
+///|
+/// `offsetof(PAGESETUPDLGA, lCustData)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_lCustData : Int = 88
-/// offsetof(PAGESETUPDLGA, lpfnPageSetupHook)
+///|
+/// `offsetof(PAGESETUPDLGA, lpfnPageSetupHook)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_lpfnPageSetupHook : Int = 96
-/// offsetof(PAGESETUPDLGA, lpfnPagePaintHook)
+///|
+/// `offsetof(PAGESETUPDLGA, lpfnPagePaintHook)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_lpfnPagePaintHook : Int = 104
-/// offsetof(PAGESETUPDLGA, lpPageSetupTemplateName)
+///|
+/// `offsetof(PAGESETUPDLGA, lpPageSetupTemplateName)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_lpPageSetupTemplateName : Int = 112
-/// offsetof(PAGESETUPDLGA, hPageSetupTemplate)
+///|
+/// `offsetof(PAGESETUPDLGA, hPageSetupTemplate)` (x64 bytes).
 pub const OFF_PAGESETUPDLGA_hPageSetupTemplate : Int = 120
-/// offsetof(PAGESETUPDLGW, lStructSize)
+///|
+/// `offsetof(PAGESETUPDLGW, lStructSize)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_lStructSize : Int = 0
-/// offsetof(PAGESETUPDLGW, hwndOwner)
+///|
+/// `offsetof(PAGESETUPDLGW, hwndOwner)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_hwndOwner : Int = 8
-/// offsetof(PAGESETUPDLGW, hDevMode)
+///|
+/// `offsetof(PAGESETUPDLGW, hDevMode)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_hDevMode : Int = 16
-/// offsetof(PAGESETUPDLGW, hDevNames)
+///|
+/// `offsetof(PAGESETUPDLGW, hDevNames)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_hDevNames : Int = 24
-/// offsetof(PAGESETUPDLGW, Flags)
+///|
+/// `offsetof(PAGESETUPDLGW, Flags)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_Flags : Int = 32
-/// offsetof(PAGESETUPDLGW, ptPaperSize)
+///|
+/// `offsetof(PAGESETUPDLGW, ptPaperSize)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_ptPaperSize : Int = 36
-/// offsetof(PAGESETUPDLGW, rtMinMargin)
+///|
+/// `offsetof(PAGESETUPDLGW, rtMinMargin)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_rtMinMargin : Int = 44
-/// offsetof(PAGESETUPDLGW, rtMargin)
+///|
+/// `offsetof(PAGESETUPDLGW, rtMargin)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_rtMargin : Int = 60
-/// offsetof(PAGESETUPDLGW, hInstance)
+///|
+/// `offsetof(PAGESETUPDLGW, hInstance)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_hInstance : Int = 80
-/// offsetof(PAGESETUPDLGW, lCustData)
+///|
+/// `offsetof(PAGESETUPDLGW, lCustData)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_lCustData : Int = 88
-/// offsetof(PAGESETUPDLGW, lpfnPageSetupHook)
+///|
+/// `offsetof(PAGESETUPDLGW, lpfnPageSetupHook)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_lpfnPageSetupHook : Int = 96
-/// offsetof(PAGESETUPDLGW, lpfnPagePaintHook)
+///|
+/// `offsetof(PAGESETUPDLGW, lpfnPagePaintHook)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_lpfnPagePaintHook : Int = 104
-/// offsetof(PAGESETUPDLGW, lpPageSetupTemplateName)
+///|
+/// `offsetof(PAGESETUPDLGW, lpPageSetupTemplateName)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_lpPageSetupTemplateName : Int = 112
-/// offsetof(PAGESETUPDLGW, hPageSetupTemplate)
+///|
+/// `offsetof(PAGESETUPDLGW, hPageSetupTemplate)` (x64 bytes).
 pub const OFF_PAGESETUPDLGW_hPageSetupTemplate : Int = 120
-/// offsetof(PRINTDLGA, lStructSize)
+///|
+/// `offsetof(PRINTDLGA, lStructSize)` (x64 bytes).
 pub const OFF_PRINTDLGA_lStructSize : Int = 0
-/// offsetof(PRINTDLGA, hwndOwner)
+///|
+/// `offsetof(PRINTDLGA, hwndOwner)` (x64 bytes).
 pub const OFF_PRINTDLGA_hwndOwner : Int = 8
-/// offsetof(PRINTDLGA, hDevMode)
+///|
+/// `offsetof(PRINTDLGA, hDevMode)` (x64 bytes).
 pub const OFF_PRINTDLGA_hDevMode : Int = 16
-/// offsetof(PRINTDLGA, hDevNames)
+///|
+/// `offsetof(PRINTDLGA, hDevNames)` (x64 bytes).
 pub const OFF_PRINTDLGA_hDevNames : Int = 24
-/// offsetof(PRINTDLGA, hDC)
+///|
+/// `offsetof(PRINTDLGA, hDC)` (x64 bytes).
 pub const OFF_PRINTDLGA_hDC : Int = 32
-/// offsetof(PRINTDLGA, Flags)
+///|
+/// `offsetof(PRINTDLGA, Flags)` (x64 bytes).
 pub const OFF_PRINTDLGA_Flags : Int = 40
-/// offsetof(PRINTDLGA, nFromPage)
+///|
+/// `offsetof(PRINTDLGA, nFromPage)` (x64 bytes).
 pub const OFF_PRINTDLGA_nFromPage : Int = 44
-/// offsetof(PRINTDLGA, nToPage)
+///|
+/// `offsetof(PRINTDLGA, nToPage)` (x64 bytes).
 pub const OFF_PRINTDLGA_nToPage : Int = 46
-/// offsetof(PRINTDLGA, nMinPage)
+///|
+/// `offsetof(PRINTDLGA, nMinPage)` (x64 bytes).
 pub const OFF_PRINTDLGA_nMinPage : Int = 48
-/// offsetof(PRINTDLGA, nMaxPage)
+///|
+/// `offsetof(PRINTDLGA, nMaxPage)` (x64 bytes).
 pub const OFF_PRINTDLGA_nMaxPage : Int = 50
-/// offsetof(PRINTDLGA, nCopies)
+///|
+/// `offsetof(PRINTDLGA, nCopies)` (x64 bytes).
 pub const OFF_PRINTDLGA_nCopies : Int = 52
-/// offsetof(PRINTDLGA, hInstance)
+///|
+/// `offsetof(PRINTDLGA, hInstance)` (x64 bytes).
 pub const OFF_PRINTDLGA_hInstance : Int = 56
-/// offsetof(PRINTDLGA, lCustData)
+///|
+/// `offsetof(PRINTDLGA, lCustData)` (x64 bytes).
 pub const OFF_PRINTDLGA_lCustData : Int = 64
-/// offsetof(PRINTDLGA, lpfnPrintHook)
+///|
+/// `offsetof(PRINTDLGA, lpfnPrintHook)` (x64 bytes).
 pub const OFF_PRINTDLGA_lpfnPrintHook : Int = 72
-/// offsetof(PRINTDLGA, lpfnSetupHook)
+///|
+/// `offsetof(PRINTDLGA, lpfnSetupHook)` (x64 bytes).
 pub const OFF_PRINTDLGA_lpfnSetupHook : Int = 80
-/// offsetof(PRINTDLGA, lpPrintTemplateName)
+///|
+/// `offsetof(PRINTDLGA, lpPrintTemplateName)` (x64 bytes).
 pub const OFF_PRINTDLGA_lpPrintTemplateName : Int = 88
-/// offsetof(PRINTDLGA, lpSetupTemplateName)
+///|
+/// `offsetof(PRINTDLGA, lpSetupTemplateName)` (x64 bytes).
 pub const OFF_PRINTDLGA_lpSetupTemplateName : Int = 96
-/// offsetof(PRINTDLGA, hPrintTemplate)
+///|
+/// `offsetof(PRINTDLGA, hPrintTemplate)` (x64 bytes).
 pub const OFF_PRINTDLGA_hPrintTemplate : Int = 104
-/// offsetof(PRINTDLGA, hSetupTemplate)
+///|
+/// `offsetof(PRINTDLGA, hSetupTemplate)` (x64 bytes).
 pub const OFF_PRINTDLGA_hSetupTemplate : Int = 112
-/// offsetof(PRINTDLGEXW, lStructSize)
+///|
+/// `offsetof(PRINTDLGEXW, lStructSize)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_lStructSize : Int = 0
-/// offsetof(PRINTDLGEXW, hwndOwner)
+///|
+/// `offsetof(PRINTDLGEXW, hwndOwner)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_hwndOwner : Int = 8
-/// offsetof(PRINTDLGEXW, hDevMode)
+///|
+/// `offsetof(PRINTDLGEXW, hDevMode)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_hDevMode : Int = 16
-/// offsetof(PRINTDLGEXW, hDevNames)
+///|
+/// `offsetof(PRINTDLGEXW, hDevNames)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_hDevNames : Int = 24
-/// offsetof(PRINTDLGEXW, hDC)
+///|
+/// `offsetof(PRINTDLGEXW, hDC)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_hDC : Int = 32
-/// offsetof(PRINTDLGEXW, Flags)
+///|
+/// `offsetof(PRINTDLGEXW, Flags)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_Flags : Int = 40
-/// offsetof(PRINTDLGEXW, Flags2)
+///|
+/// `offsetof(PRINTDLGEXW, Flags2)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_Flags2 : Int = 44
-/// offsetof(PRINTDLGEXW, ExclusionFlags)
+///|
+/// `offsetof(PRINTDLGEXW, ExclusionFlags)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_ExclusionFlags : Int = 48
-/// offsetof(PRINTDLGEXW, nPageRanges)
+///|
+/// `offsetof(PRINTDLGEXW, nPageRanges)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nPageRanges : Int = 52
-/// offsetof(PRINTDLGEXW, nMaxPageRanges)
+///|
+/// `offsetof(PRINTDLGEXW, nMaxPageRanges)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nMaxPageRanges : Int = 56
-/// offsetof(PRINTDLGEXW, lpPageRanges)
+///|
+/// `offsetof(PRINTDLGEXW, lpPageRanges)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_lpPageRanges : Int = 64
-/// offsetof(PRINTDLGEXW, nMinPage)
+///|
+/// `offsetof(PRINTDLGEXW, nMinPage)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nMinPage : Int = 72
-/// offsetof(PRINTDLGEXW, nMaxPage)
+///|
+/// `offsetof(PRINTDLGEXW, nMaxPage)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nMaxPage : Int = 76
-/// offsetof(PRINTDLGEXW, nCopies)
+///|
+/// `offsetof(PRINTDLGEXW, nCopies)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nCopies : Int = 80
-/// offsetof(PRINTDLGEXW, hInstance)
+///|
+/// `offsetof(PRINTDLGEXW, hInstance)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_hInstance : Int = 88
-/// offsetof(PRINTDLGEXW, lpPrintTemplateName)
+///|
+/// `offsetof(PRINTDLGEXW, lpPrintTemplateName)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_lpPrintTemplateName : Int = 96
-/// offsetof(PRINTDLGEXW, lpCallback)
+///|
+/// `offsetof(PRINTDLGEXW, lpCallback)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_lpCallback : Int = 104
-/// offsetof(PRINTDLGEXW, nPropertyPages)
+///|
+/// `offsetof(PRINTDLGEXW, nPropertyPages)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nPropertyPages : Int = 112
-/// offsetof(PRINTDLGEXW, lphPropertyPages)
+///|
+/// `offsetof(PRINTDLGEXW, lphPropertyPages)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_lphPropertyPages : Int = 120
-/// offsetof(PRINTDLGEXW, nStartPage)
+///|
+/// `offsetof(PRINTDLGEXW, nStartPage)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_nStartPage : Int = 128
-/// offsetof(PRINTDLGEXW, dwResultAction)
+///|
+/// `offsetof(PRINTDLGEXW, dwResultAction)` (x64 bytes).
 pub const OFF_PRINTDLGEXW_dwResultAction : Int = 132
-/// offsetof(PRINTDLGW, lStructSize)
+///|
+/// `offsetof(PRINTDLGW, lStructSize)` (x64 bytes).
 pub const OFF_PRINTDLGW_lStructSize : Int = 0
-/// offsetof(PRINTDLGW, hwndOwner)
+///|
+/// `offsetof(PRINTDLGW, hwndOwner)` (x64 bytes).
 pub const OFF_PRINTDLGW_hwndOwner : Int = 8
-/// offsetof(PRINTDLGW, hDevMode)
+///|
+/// `offsetof(PRINTDLGW, hDevMode)` (x64 bytes).
 pub const OFF_PRINTDLGW_hDevMode : Int = 16
-/// offsetof(PRINTDLGW, hDevNames)
+///|
+/// `offsetof(PRINTDLGW, hDevNames)` (x64 bytes).
 pub const OFF_PRINTDLGW_hDevNames : Int = 24
-/// offsetof(PRINTDLGW, hDC)
+///|
+/// `offsetof(PRINTDLGW, hDC)` (x64 bytes).
 pub const OFF_PRINTDLGW_hDC : Int = 32
-/// offsetof(PRINTDLGW, Flags)
+///|
+/// `offsetof(PRINTDLGW, Flags)` (x64 bytes).
 pub const OFF_PRINTDLGW_Flags : Int = 40
-/// offsetof(PRINTDLGW, nFromPage)
+///|
+/// `offsetof(PRINTDLGW, nFromPage)` (x64 bytes).
 pub const OFF_PRINTDLGW_nFromPage : Int = 44
-/// offsetof(PRINTDLGW, nToPage)
+///|
+/// `offsetof(PRINTDLGW, nToPage)` (x64 bytes).
 pub const OFF_PRINTDLGW_nToPage : Int = 46
-/// offsetof(PRINTDLGW, nMinPage)
+///|
+/// `offsetof(PRINTDLGW, nMinPage)` (x64 bytes).
 pub const OFF_PRINTDLGW_nMinPage : Int = 48
-/// offsetof(PRINTDLGW, nMaxPage)
+///|
+/// `offsetof(PRINTDLGW, nMaxPage)` (x64 bytes).
 pub const OFF_PRINTDLGW_nMaxPage : Int = 50
-/// offsetof(PRINTDLGW, nCopies)
+///|
+/// `offsetof(PRINTDLGW, nCopies)` (x64 bytes).
 pub const OFF_PRINTDLGW_nCopies : Int = 52
-/// offsetof(PRINTDLGW, hInstance)
+///|
+/// `offsetof(PRINTDLGW, hInstance)` (x64 bytes).
 pub const OFF_PRINTDLGW_hInstance : Int = 56
-/// offsetof(PRINTDLGW, lCustData)
+///|
+/// `offsetof(PRINTDLGW, lCustData)` (x64 bytes).
 pub const OFF_PRINTDLGW_lCustData : Int = 64
-/// offsetof(PRINTDLGW, lpfnPrintHook)
+///|
+/// `offsetof(PRINTDLGW, lpfnPrintHook)` (x64 bytes).
 pub const OFF_PRINTDLGW_lpfnPrintHook : Int = 72
-/// offsetof(PRINTDLGW, lpfnSetupHook)
+///|
+/// `offsetof(PRINTDLGW, lpfnSetupHook)` (x64 bytes).
 pub const OFF_PRINTDLGW_lpfnSetupHook : Int = 80
-/// offsetof(PRINTDLGW, lpPrintTemplateName)
+///|
+/// `offsetof(PRINTDLGW, lpPrintTemplateName)` (x64 bytes).
 pub const OFF_PRINTDLGW_lpPrintTemplateName : Int = 88
-/// offsetof(PRINTDLGW, lpSetupTemplateName)
+///|
+/// `offsetof(PRINTDLGW, lpSetupTemplateName)` (x64 bytes).
 pub const OFF_PRINTDLGW_lpSetupTemplateName : Int = 96
-/// offsetof(PRINTDLGW, hPrintTemplate)
+///|
+/// `offsetof(PRINTDLGW, hPrintTemplate)` (x64 bytes).
 pub const OFF_PRINTDLGW_hPrintTemplate : Int = 104
-/// offsetof(PRINTDLGW, hSetupTemplate)
+///|
+/// `offsetof(PRINTDLGW, hSetupTemplate)` (x64 bytes).
 pub const OFF_PRINTDLGW_hSetupTemplate : Int = 112
 
-// dll: COMDLG32.dll
-// param0: *CHOOSECOLORA (buffer)
+///|
+/// Win32 API `ChooseColorA` (`COMDLG32.dll`).
+/// - `param0`: `*CHOOSECOLORA` (buffer)
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn choose_color_a(param0 : Bytes) -> Int32 = "ChooseColorA"
 
-// dll: COMDLG32.dll
-// param0: *CHOOSECOLORW (buffer)
+///|
+/// Win32 API `ChooseColorW` (`COMDLG32.dll`).
+/// - `param0`: `*CHOOSECOLORW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosecolorw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn choose_color_w(param0 : Bytes) -> Int32 = "ChooseColorW"
 
-// dll: COMDLG32.dll
-// param0: *CHOOSEFONTA (buffer)
+///|
+/// Win32 API `ChooseFontA` (`COMDLG32.dll`).
+/// - `param0`: `*CHOOSEFONTA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefonta>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn choose_font_a(param0 : Bytes) -> Int32 = "ChooseFontA"
 
-// dll: COMDLG32.dll
-// param0: *CHOOSEFONTW (buffer)
+///|
+/// Win32 API `ChooseFontW` (`COMDLG32.dll`).
+/// - `param0`: `*CHOOSEFONTW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefontw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn choose_font_w(param0 : Bytes) -> Int32 = "ChooseFontW"
 
-// dll: COMDLG32.dll
+///|
+/// Win32 API `CommDlgExtendedError` (`COMDLG32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-commdlgextendederror>
 #cfg(platform="windows")
 pub extern "C" fn comm_dlg_extended_error() -> UInt32 = "CommDlgExtendedError"
 
-// dll: COMDLG32.dll
-// param0: *FINDREPLACEA (buffer)
+///|
+/// Win32 API `FindTextA` (`COMDLG32.dll`).
+/// - `param0`: `*FINDREPLACEA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtexta>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn find_text_a(param0 : Bytes) -> UInt64 = "FindTextA"
 
-// dll: COMDLG32.dll
-// param0: *FINDREPLACEW (buffer)
+///|
+/// Win32 API `FindTextW` (`COMDLG32.dll`).
+/// - `param0`: `*FINDREPLACEW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtextw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn find_text_w(param0 : Bytes) -> UInt64 = "FindTextW"
 
-// dll: COMDLG32.dll
-// param0: pointer typedef PSTR (addr; 0=NULL)
-// buf: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFileTitleA` (`COMDLG32.dll`).
+/// - `param0`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlea>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_a(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleA"
 
-// dll: COMDLG32.dll
-// param0: pointer typedef PWSTR (addr; 0=NULL)
-// buf: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFileTitleW` (`COMDLG32.dll`).
+/// - `param0`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_w(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleW"
 
-// dll: COMDLG32.dll
-// param0: *OPENFILENAMEA (buffer)
+///|
+/// Win32 API `GetOpenFileNameA` (`COMDLG32.dll`).
+/// - `param0`: `*OPENFILENAMEA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamea>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn get_open_file_name_a(param0 : Bytes) -> Int32 = "GetOpenFileNameA"
 
-// dll: COMDLG32.dll
-// param0: *OPENFILENAMEW (buffer)
+///|
+/// Win32 API `GetOpenFileNameW` (`COMDLG32.dll`).
+/// - `param0`: `*OPENFILENAMEW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamew>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn get_open_file_name_w(param0 : Bytes) -> Int32 = "GetOpenFileNameW"
 
-// dll: COMDLG32.dll
-// param0: *OPENFILENAMEA (buffer)
+///|
+/// Win32 API `GetSaveFileNameA` (`COMDLG32.dll`).
+/// - `param0`: `*OPENFILENAMEA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamea>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn get_save_file_name_a(param0 : Bytes) -> Int32 = "GetSaveFileNameA"
 
-// dll: COMDLG32.dll
-// param0: *OPENFILENAMEW (buffer)
+///|
+/// Win32 API `GetSaveFileNameW` (`COMDLG32.dll`).
+/// - `param0`: `*OPENFILENAMEW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamew>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn get_save_file_name_w(param0 : Bytes) -> Int32 = "GetSaveFileNameW"
 
-// dll: COMDLG32.dll
-// param0: *PAGESETUPDLGA (buffer)
+///|
+/// Win32 API `PageSetupDlgA` (`COMDLG32.dll`).
+/// - `param0`: `*PAGESETUPDLGA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlga>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn page_setup_dlg_a(param0 : Bytes) -> Int32 = "PageSetupDlgA"
 
-// dll: COMDLG32.dll
-// param0: *PAGESETUPDLGW (buffer)
+///|
+/// Win32 API `PageSetupDlgW` (`COMDLG32.dll`).
+/// - `param0`: `*PAGESETUPDLGW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlgw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn page_setup_dlg_w(param0 : Bytes) -> Int32 = "PageSetupDlgW"
 
-// dll: COMDLG32.dll
-// p_pd: *PRINTDLGA (buffer)
+///|
+/// Win32 API `PrintDlgA` (`COMDLG32.dll`).
+/// - `p_pd`: `*PRINTDLGA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlga>
 #cfg(platform="windows")
 #borrow(p_pd)
 pub extern "C" fn print_dlg_a(p_pd : Bytes) -> Int32 = "PrintDlgA"
 
-// dll: COMDLG32.dll
-// p_pd: *PRINTDLGEXW (buffer)
+///|
+/// Win32 API `PrintDlgExW` (`COMDLG32.dll`).
+/// - `p_pd`: `*PRINTDLGEXW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexw>
 #cfg(platform="windows")
 #borrow(p_pd)
 pub extern "C" fn print_dlg_ex_w(p_pd : Bytes) -> Int32 = "PrintDlgExW"
 
-// dll: COMDLG32.dll
-// p_pd: *PRINTDLGW (buffer)
+///|
+/// Win32 API `PrintDlgW` (`COMDLG32.dll`).
+/// - `p_pd`: `*PRINTDLGW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgw>
 #cfg(platform="windows")
 #borrow(p_pd)
 pub extern "C" fn print_dlg_w(p_pd : Bytes) -> Int32 = "PrintDlgW"
 
-// dll: COMDLG32.dll
-// param0: *FINDREPLACEA (buffer)
+///|
+/// Win32 API `ReplaceTextA` (`COMDLG32.dll`).
+/// - `param0`: `*FINDREPLACEA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetexta>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn replace_text_a(param0 : Bytes) -> UInt64 = "ReplaceTextA"
 
-// dll: COMDLG32.dll
-// param0: *FINDREPLACEW (buffer)
+///|
+/// Win32 API `ReplaceTextW` (`COMDLG32.dll`).
+/// - `param0`: `*FINDREPLACEW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetextw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn replace_text_w(param0 : Bytes) -> UInt64 = "ReplaceTextW"

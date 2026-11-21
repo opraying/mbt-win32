@@ -107,140 +107,185 @@ fn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes
 // `Windows.Foundation.AsyncStatus` (i4)
 
 ///|
+/// `Windows.Foundation.AsyncStatus::Canceled` = `2`.
 pub const ASYNC_STATUS_CANCELED : Int = 2
 
 ///|
+/// `Windows.Foundation.AsyncStatus::Completed` = `1`.
 pub const ASYNC_STATUS_COMPLETED : Int = 1
 
 ///|
+/// `Windows.Foundation.AsyncStatus::Error` = `3`.
 pub const ASYNC_STATUS_ERROR : Int = 3
 
 ///|
+/// `Windows.Foundation.AsyncStatus::Started` = `0`.
 pub const ASYNC_STATUS_STARTED : Int = 0
 
 // `Windows.Foundation.PropertyType` (i4)
 
 ///|
+/// `Windows.Foundation.PropertyType::Empty` = `0`.
 pub const PROPERTY_TYPE_EMPTY : Int = 0
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt8` = `1`.
 pub const PROPERTY_TYPE_U_INT8 : Int = 1
 
 ///|
+/// `Windows.Foundation.PropertyType::Int16` = `2`.
 pub const PROPERTY_TYPE_INT16 : Int = 2
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt16` = `3`.
 pub const PROPERTY_TYPE_U_INT16 : Int = 3
 
 ///|
+/// `Windows.Foundation.PropertyType::Int32` = `4`.
 pub const PROPERTY_TYPE_INT32 : Int = 4
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt32` = `5`.
 pub const PROPERTY_TYPE_U_INT32 : Int = 5
 
 ///|
+/// `Windows.Foundation.PropertyType::Int64` = `6`.
 pub const PROPERTY_TYPE_INT64 : Int = 6
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt64` = `7`.
 pub const PROPERTY_TYPE_U_INT64 : Int = 7
 
 ///|
+/// `Windows.Foundation.PropertyType::Single` = `8`.
 pub const PROPERTY_TYPE_SINGLE : Int = 8
 
 ///|
+/// `Windows.Foundation.PropertyType::Double` = `9`.
 pub const PROPERTY_TYPE_DOUBLE : Int = 9
 
 ///|
+/// `Windows.Foundation.PropertyType::Char16` = `10`.
 pub const PROPERTY_TYPE_CHAR16 : Int = 10
 
 ///|
+/// `Windows.Foundation.PropertyType::Boolean` = `11`.
 pub const PROPERTY_TYPE_BOOLEAN : Int = 11
 
 ///|
+/// `Windows.Foundation.PropertyType::String` = `12`.
 pub const PROPERTY_TYPE_STRING : Int = 12
 
 ///|
+/// `Windows.Foundation.PropertyType::Inspectable` = `13`.
 pub const PROPERTY_TYPE_INSPECTABLE : Int = 13
 
 ///|
+/// `Windows.Foundation.PropertyType::DateTime` = `14`.
 pub const PROPERTY_TYPE_DATE_TIME : Int = 14
 
 ///|
+/// `Windows.Foundation.PropertyType::TimeSpan` = `15`.
 pub const PROPERTY_TYPE_TIME_SPAN : Int = 15
 
 ///|
+/// `Windows.Foundation.PropertyType::Guid` = `16`.
 pub const PROPERTY_TYPE_GUID : Int = 16
 
 ///|
+/// `Windows.Foundation.PropertyType::Point` = `17`.
 pub const PROPERTY_TYPE_POINT : Int = 17
 
 ///|
+/// `Windows.Foundation.PropertyType::Size` = `18`.
 pub const PROPERTY_TYPE_SIZE : Int = 18
 
 ///|
+/// `Windows.Foundation.PropertyType::Rect` = `19`.
 pub const PROPERTY_TYPE_RECT : Int = 19
 
 ///|
+/// `Windows.Foundation.PropertyType::OtherType` = `20`.
 pub const PROPERTY_TYPE_OTHER_TYPE : Int = 20
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt8Array` = `1025`.
 pub const PROPERTY_TYPE_U_INT8_ARRAY : Int = 1025
 
 ///|
+/// `Windows.Foundation.PropertyType::Int16Array` = `1026`.
 pub const PROPERTY_TYPE_INT16_ARRAY : Int = 1026
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt16Array` = `1027`.
 pub const PROPERTY_TYPE_U_INT16_ARRAY : Int = 1027
 
 ///|
+/// `Windows.Foundation.PropertyType::Int32Array` = `1028`.
 pub const PROPERTY_TYPE_INT32_ARRAY : Int = 1028
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt32Array` = `1029`.
 pub const PROPERTY_TYPE_U_INT32_ARRAY : Int = 1029
 
 ///|
+/// `Windows.Foundation.PropertyType::Int64Array` = `1030`.
 pub const PROPERTY_TYPE_INT64_ARRAY : Int = 1030
 
 ///|
+/// `Windows.Foundation.PropertyType::UInt64Array` = `1031`.
 pub const PROPERTY_TYPE_U_INT64_ARRAY : Int = 1031
 
 ///|
+/// `Windows.Foundation.PropertyType::SingleArray` = `1032`.
 pub const PROPERTY_TYPE_SINGLE_ARRAY : Int = 1032
 
 ///|
+/// `Windows.Foundation.PropertyType::DoubleArray` = `1033`.
 pub const PROPERTY_TYPE_DOUBLE_ARRAY : Int = 1033
 
 ///|
+/// `Windows.Foundation.PropertyType::Char16Array` = `1034`.
 pub const PROPERTY_TYPE_CHAR16_ARRAY : Int = 1034
 
 ///|
+/// `Windows.Foundation.PropertyType::BooleanArray` = `1035`.
 pub const PROPERTY_TYPE_BOOLEAN_ARRAY : Int = 1035
 
 ///|
+/// `Windows.Foundation.PropertyType::StringArray` = `1036`.
 pub const PROPERTY_TYPE_STRING_ARRAY : Int = 1036
 
 ///|
+/// `Windows.Foundation.PropertyType::InspectableArray` = `1037`.
 pub const PROPERTY_TYPE_INSPECTABLE_ARRAY : Int = 1037
 
 ///|
+/// `Windows.Foundation.PropertyType::DateTimeArray` = `1038`.
 pub const PROPERTY_TYPE_DATE_TIME_ARRAY : Int = 1038
 
 ///|
+/// `Windows.Foundation.PropertyType::TimeSpanArray` = `1039`.
 pub const PROPERTY_TYPE_TIME_SPAN_ARRAY : Int = 1039
 
 ///|
+/// `Windows.Foundation.PropertyType::GuidArray` = `1040`.
 pub const PROPERTY_TYPE_GUID_ARRAY : Int = 1040
 
 ///|
+/// `Windows.Foundation.PropertyType::PointArray` = `1041`.
 pub const PROPERTY_TYPE_POINT_ARRAY : Int = 1041
 
 ///|
+/// `Windows.Foundation.PropertyType::SizeArray` = `1042`.
 pub const PROPERTY_TYPE_SIZE_ARRAY : Int = 1042
 
 ///|
+/// `Windows.Foundation.PropertyType::RectArray` = `1043`.
 pub const PROPERTY_TYPE_RECT_ARRAY : Int = 1043
 
 ///|
+/// `Windows.Foundation.PropertyType::OtherTypeArray` = `1044`.
 pub const PROPERTY_TYPE_OTHER_TYPE_ARRAY : Int = 1044
 
 // ---------------------------------------------------------------------------
@@ -249,6 +294,7 @@ pub const PROPERTY_TYPE_OTHER_TYPE_ARRAY : Int = 1044
 
 ///|
 /// `Windows.Foundation.IClosable` {30d5a829-7fa4-4026-83bb-d75bae4ea99e}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iclosable>
 pub struct IClosable {
   ptr : @Win32Runtime.ComPtr
 }
@@ -297,6 +343,7 @@ pub fn IClosable::close(self : IClosable) -> Unit raise @Win32Runtime.Win32Failu
 
 ///|
 /// `Windows.Foundation.IAsyncInfo` {00000036-0000-0000-c000-000000000046}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo>
 pub struct IAsyncInfo {
   ptr : @Win32Runtime.ComPtr
 }
@@ -379,6 +426,7 @@ pub fn IAsyncInfo::close(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 /// `Windows.Foundation.IStringable` {96369f54-8eb6-48f0-abce-c1b211e627c3}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.istringable>
 pub struct IStringable {
   ptr : @Win32Runtime.ComPtr
 }
@@ -429,6 +477,7 @@ pub fn IStringable::to_string(self : IStringable) -> String raise @Win32Runtime.
 
 ///|
 /// `Windows.Foundation.IAsyncAction` {5a648006-843a-4da9-865b-9d26e5dfad7b}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction>
 pub struct IAsyncAction {
   ptr : @Win32Runtime.ComPtr
 }
@@ -494,6 +543,7 @@ pub fn IAsyncAction::get_results(self : IAsyncAction) -> Unit raise @Win32Runtim
 
 ///|
 /// `Windows.Foundation.IPropertyValue` {4bd682dd-7554-40e9-9a9b-82654ede7e62}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue>
 pub struct IPropertyValue {
   ptr : @Win32Runtime.ComPtr
 }
@@ -905,6 +955,7 @@ pub fn IPropertyValue::get_rect_array(self : IPropertyValue) -> Array[Rect] rais
 
 ///|
 /// `Windows.Foundation.IUriRuntimeClass` {9e365e57-48b2-4160-956f-c7385120bbfc}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass>
 pub struct IUriRuntimeClass {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1102,6 +1153,7 @@ pub fn IUriRuntimeClass::combine_uri(self : IUriRuntimeClass, relative_uri : Str
 
 ///|
 /// `Windows.Foundation.IUriEscapeStatics` {c1d432ba-c824-4452-a7fd-512bc3bbe9a1}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriescapestatics>
 pub struct IUriEscapeStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1165,6 +1217,7 @@ pub fn IUriEscapeStatics::escape_component(self : IUriEscapeStatics, to_escape :
 
 ///|
 /// `Windows.Foundation.IPropertyValueStatics` {629bdbc8-d932-4ff4-96b9-8d96c5c1e858}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics>
 pub struct IPropertyValueStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1684,6 +1737,7 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
 
 ///|
 /// `Windows.Foundation.IUriRuntimeClassFactory` {44a9796f-723e-4fdf-a218-033e75b0c084}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclassfactory>
 pub struct IUriRuntimeClassFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1749,6 +1803,7 @@ pub fn IUriRuntimeClassFactory::create_with_relative_uri(self : IUriRuntimeClass
 
 ///|
 /// Runtime class name of `Windows.Foundation.Uri`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.uri>
 pub const URI_CLASS : String = "Windows.Foundation.Uri"
 
 ///|
@@ -1780,6 +1835,7 @@ pub fn uri_escape_statics() -> IUriEscapeStatics raise @Win32Runtime.Win32Failur
 
 ///|
 /// Runtime class name of `Windows.Foundation.PropertyValue`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.propertyvalue>
 pub const PROPERTY_VALUE_CLASS : String = "Windows.Foundation.PropertyValue"
 
 ///|
@@ -1799,6 +1855,7 @@ pub fn property_value_statics() -> IPropertyValueStatics raise @Win32Runtime.Win
 
 ///|
 /// `Windows.Foundation.Rect` (WinRT struct; 16 bytes, align 4).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.rect>
 #derive(Eq)
 pub(all) struct Rect {
   x : Float
@@ -1825,6 +1882,7 @@ fn winrt_write_rect(buf : FixedArray[Byte], off : Int, v : Rect) -> Unit {
 
 ///|
 /// `Windows.Foundation.Size` (WinRT struct; 8 bytes, align 4).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.size>
 #derive(Eq)
 pub(all) struct Size {
   width : Float
@@ -1847,6 +1905,7 @@ fn winrt_write_size(buf : FixedArray[Byte], off : Int, v : Size) -> Unit {
 
 ///|
 /// `Windows.Foundation.Point` (WinRT struct; 8 bytes, align 4).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.point>
 #derive(Eq)
 pub(all) struct Point {
   x : Float

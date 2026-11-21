@@ -5,914 +5,1336 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winuser"
 
-/// sizeof(MSG)
+///|
+/// `sizeof(MSG)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-msg>
 pub const SIZEOF_MSG : Int = 48
-/// sizeof(PAINTSTRUCT)
+///|
+/// `sizeof(PAINTSTRUCT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-paintstruct>
 pub const SIZEOF_PAINTSTRUCT : Int = 72
-/// sizeof(POINT)
+///|
+/// `sizeof(POINT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
-/// sizeof(RECT)
+///|
+/// `sizeof(RECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
-/// sizeof(WNDCLASSEXW)
+///|
+/// `sizeof(WNDCLASSEXW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-wndclassexw>
 pub const SIZEOF_WNDCLASSEXW : Int = 80
 
-/// offsetof(MSG, hwnd)
+///|
+/// `offsetof(MSG, hwnd)` (x64 bytes).
 pub const OFF_MSG_hwnd : Int = 0
-/// offsetof(MSG, message)
+///|
+/// `offsetof(MSG, message)` (x64 bytes).
 pub const OFF_MSG_message : Int = 8
-/// offsetof(MSG, wParam)
+///|
+/// `offsetof(MSG, wParam)` (x64 bytes).
 pub const OFF_MSG_wParam : Int = 16
-/// offsetof(MSG, lParam)
+///|
+/// `offsetof(MSG, lParam)` (x64 bytes).
 pub const OFF_MSG_lParam : Int = 24
-/// offsetof(MSG, time)
+///|
+/// `offsetof(MSG, time)` (x64 bytes).
 pub const OFF_MSG_time : Int = 32
-/// offsetof(MSG, pt)
+///|
+/// `offsetof(MSG, pt)` (x64 bytes).
 pub const OFF_MSG_pt : Int = 36
-/// offsetof(PAINTSTRUCT, hdc)
+///|
+/// `offsetof(PAINTSTRUCT, hdc)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_hdc : Int = 0
-/// offsetof(PAINTSTRUCT, fErase)
+///|
+/// `offsetof(PAINTSTRUCT, fErase)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_fErase : Int = 8
-/// offsetof(PAINTSTRUCT, rcPaint)
+///|
+/// `offsetof(PAINTSTRUCT, rcPaint)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_rcPaint : Int = 12
-/// offsetof(PAINTSTRUCT, fRestore)
+///|
+/// `offsetof(PAINTSTRUCT, fRestore)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_fRestore : Int = 28
-/// offsetof(PAINTSTRUCT, fIncUpdate)
+///|
+/// `offsetof(PAINTSTRUCT, fIncUpdate)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_fIncUpdate : Int = 32
-/// offsetof(PAINTSTRUCT, rgbReserved)
+///|
+/// `offsetof(PAINTSTRUCT, rgbReserved)` (x64 bytes).
 pub const OFF_PAINTSTRUCT_rgbReserved : Int = 36
-/// offsetof(POINT, x)
+///|
+/// `offsetof(POINT, x)` (x64 bytes).
 pub const OFF_POINT_x : Int = 0
-/// offsetof(POINT, y)
+///|
+/// `offsetof(POINT, y)` (x64 bytes).
 pub const OFF_POINT_y : Int = 4
-/// offsetof(RECT, left)
+///|
+/// `offsetof(RECT, left)` (x64 bytes).
 pub const OFF_RECT_left : Int = 0
-/// offsetof(RECT, top)
+///|
+/// `offsetof(RECT, top)` (x64 bytes).
 pub const OFF_RECT_top : Int = 4
-/// offsetof(RECT, right)
+///|
+/// `offsetof(RECT, right)` (x64 bytes).
 pub const OFF_RECT_right : Int = 8
-/// offsetof(RECT, bottom)
+///|
+/// `offsetof(RECT, bottom)` (x64 bytes).
 pub const OFF_RECT_bottom : Int = 12
-/// offsetof(WNDCLASSEXW, cbSize)
+///|
+/// `offsetof(WNDCLASSEXW, cbSize)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_cbSize : Int = 0
-/// offsetof(WNDCLASSEXW, style)
+///|
+/// `offsetof(WNDCLASSEXW, style)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_style : Int = 4
-/// offsetof(WNDCLASSEXW, lpfnWndProc)
+///|
+/// `offsetof(WNDCLASSEXW, lpfnWndProc)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_lpfnWndProc : Int = 8
-/// offsetof(WNDCLASSEXW, cbClsExtra)
+///|
+/// `offsetof(WNDCLASSEXW, cbClsExtra)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_cbClsExtra : Int = 16
-/// offsetof(WNDCLASSEXW, cbWndExtra)
+///|
+/// `offsetof(WNDCLASSEXW, cbWndExtra)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_cbWndExtra : Int = 20
-/// offsetof(WNDCLASSEXW, hInstance)
+///|
+/// `offsetof(WNDCLASSEXW, hInstance)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hInstance : Int = 24
-/// offsetof(WNDCLASSEXW, hIcon)
+///|
+/// `offsetof(WNDCLASSEXW, hIcon)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hIcon : Int = 32
-/// offsetof(WNDCLASSEXW, hCursor)
+///|
+/// `offsetof(WNDCLASSEXW, hCursor)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hCursor : Int = 40
-/// offsetof(WNDCLASSEXW, hbrBackground)
+///|
+/// `offsetof(WNDCLASSEXW, hbrBackground)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hbrBackground : Int = 48
-/// offsetof(WNDCLASSEXW, lpszMenuName)
+///|
+/// `offsetof(WNDCLASSEXW, lpszMenuName)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_lpszMenuName : Int = 56
-/// offsetof(WNDCLASSEXW, lpszClassName)
+///|
+/// `offsetof(WNDCLASSEXW, lpszClassName)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_lpszClassName : Int = 64
-/// offsetof(WNDCLASSEXW, hIconSm)
+///|
+/// `offsetof(WNDCLASSEXW, hIconSm)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hIconSm : Int = 72
 
 ///|
+/// Win32 constant `CF_UNICODETEXT`.
 pub const CF_UNICODETEXT : UInt32 = 13U
 ///|
+/// Win32 constant `CW_USEDEFAULT`.
 pub const CW_USEDEFAULT : Int32 = -2147483648
 ///|
+/// Win32 constant `DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE`.
 pub const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE : Int32 = -3
 ///|
+/// Win32 constant `DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2`.
 pub const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 : Int32 = -4
 ///|
+/// Win32 constant `DPI_AWARENESS_CONTEXT_SYSTEM_AWARE`.
 pub const DPI_AWARENESS_CONTEXT_SYSTEM_AWARE : Int32 = -2
 ///|
+/// Win32 constant `DPI_AWARENESS_CONTEXT_UNAWARE`.
 pub const DPI_AWARENESS_CONTEXT_UNAWARE : Int32 = -1
 ///|
+/// Win32 constant `DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED`.
 pub const DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED : Int32 = -5
 ///|
+/// Win32 constant `DT_BOTTOM`.
 pub const DT_BOTTOM : UInt32 = 8U
 ///|
+/// Win32 constant `DT_CALCRECT`.
 pub const DT_CALCRECT : UInt32 = 1024U
 ///|
+/// Win32 constant `DT_CENTER`.
 pub const DT_CENTER : UInt32 = 1U
 ///|
+/// Win32 constant `DT_EDITCONTROL`.
 pub const DT_EDITCONTROL : UInt32 = 8192U
 ///|
+/// Win32 constant `DT_END_ELLIPSIS`.
 pub const DT_END_ELLIPSIS : UInt32 = 32768U
 ///|
+/// Win32 constant `DT_EXPANDTABS`.
 pub const DT_EXPANDTABS : UInt32 = 64U
 ///|
+/// Win32 constant `DT_EXTERNALLEADING`.
 pub const DT_EXTERNALLEADING : UInt32 = 512U
 ///|
+/// Win32 constant `DT_HIDEPREFIX`.
 pub const DT_HIDEPREFIX : UInt32 = 1048576U
 ///|
+/// Win32 constant `DT_INTERNAL`.
 pub const DT_INTERNAL : UInt32 = 4096U
 ///|
+/// Win32 constant `DT_LEFT`.
 pub const DT_LEFT : UInt32 = 0U
 ///|
+/// Win32 constant `DT_MODIFYSTRING`.
 pub const DT_MODIFYSTRING : UInt32 = 65536U
 ///|
+/// Win32 constant `DT_NOCLIP`.
 pub const DT_NOCLIP : UInt32 = 256U
 ///|
+/// Win32 constant `DT_NOFULLWIDTHCHARBREAK`.
 pub const DT_NOFULLWIDTHCHARBREAK : UInt32 = 524288U
 ///|
+/// Win32 constant `DT_NOPREFIX`.
 pub const DT_NOPREFIX : UInt32 = 2048U
 ///|
+/// Win32 constant `DT_PATH_ELLIPSIS`.
 pub const DT_PATH_ELLIPSIS : UInt32 = 16384U
 ///|
+/// Win32 constant `DT_PREFIXONLY`.
 pub const DT_PREFIXONLY : UInt32 = 2097152U
 ///|
+/// Win32 constant `DT_RIGHT`.
 pub const DT_RIGHT : UInt32 = 2U
 ///|
+/// Win32 constant `DT_RTLREADING`.
 pub const DT_RTLREADING : UInt32 = 131072U
 ///|
+/// Win32 constant `DT_SINGLELINE`.
 pub const DT_SINGLELINE : UInt32 = 32U
 ///|
+/// Win32 constant `DT_TABSTOP`.
 pub const DT_TABSTOP : UInt32 = 128U
 ///|
+/// Win32 constant `DT_TOP`.
 pub const DT_TOP : UInt32 = 0U
 ///|
+/// Win32 constant `DT_VCENTER`.
 pub const DT_VCENTER : UInt32 = 4U
 ///|
+/// Win32 constant `DT_WORDBREAK`.
 pub const DT_WORDBREAK : UInt32 = 16U
 ///|
+/// Win32 constant `DT_WORD_ELLIPSIS`.
 pub const DT_WORD_ELLIPSIS : UInt32 = 262144U
 ///|
+/// Win32 constant `GR_GDIOBJECTS`.
 pub const GR_GDIOBJECTS : UInt32 = 0U
 ///|
+/// Win32 constant `GR_GDIOBJECTS_PEAK`.
 pub const GR_GDIOBJECTS_PEAK : UInt32 = 2U
 ///|
+/// Win32 constant `GR_GLOBAL`.
 pub const GR_GLOBAL : UInt32 = 4294967294U
 ///|
+/// Win32 constant `GR_USEROBJECTS`.
 pub const GR_USEROBJECTS : UInt32 = 1U
 ///|
+/// Win32 constant `GR_USEROBJECTS_PEAK`.
 pub const GR_USEROBJECTS_PEAK : UInt32 = 4U
 ///|
+/// Win32 constant `MB_ABORTRETRYIGNORE`.
 pub const MB_ABORTRETRYIGNORE : UInt32 = 2U
 ///|
+/// Win32 constant `MB_APPLMODAL`.
 pub const MB_APPLMODAL : UInt32 = 0U
 ///|
+/// Win32 constant `MB_CANCELTRYCONTINUE`.
 pub const MB_CANCELTRYCONTINUE : UInt32 = 6U
 ///|
+/// Win32 constant `MB_DEFAULT_DESKTOP_ONLY`.
 pub const MB_DEFAULT_DESKTOP_ONLY : UInt32 = 131072U
 ///|
+/// Win32 constant `MB_DEFBUTTON1`.
 pub const MB_DEFBUTTON1 : UInt32 = 0U
 ///|
+/// Win32 constant `MB_DEFBUTTON2`.
 pub const MB_DEFBUTTON2 : UInt32 = 256U
 ///|
+/// Win32 constant `MB_DEFBUTTON3`.
 pub const MB_DEFBUTTON3 : UInt32 = 512U
 ///|
+/// Win32 constant `MB_DEFBUTTON4`.
 pub const MB_DEFBUTTON4 : UInt32 = 768U
 ///|
+/// Win32 constant `MB_DEFMASK`.
 pub const MB_DEFMASK : UInt32 = 3840U
 ///|
+/// Win32 constant `MB_HELP`.
 pub const MB_HELP : UInt32 = 16384U
 ///|
+/// Win32 constant `MB_ICONASTERISK`.
 pub const MB_ICONASTERISK : UInt32 = 64U
 ///|
+/// Win32 constant `MB_ICONERROR`.
 pub const MB_ICONERROR : UInt32 = 16U
 ///|
+/// Win32 constant `MB_ICONEXCLAMATION`.
 pub const MB_ICONEXCLAMATION : UInt32 = 48U
 ///|
+/// Win32 constant `MB_ICONHAND`.
 pub const MB_ICONHAND : UInt32 = 16U
 ///|
+/// Win32 constant `MB_ICONINFORMATION`.
 pub const MB_ICONINFORMATION : UInt32 = 64U
 ///|
+/// Win32 constant `MB_ICONMASK`.
 pub const MB_ICONMASK : UInt32 = 240U
 ///|
+/// Win32 constant `MB_ICONQUESTION`.
 pub const MB_ICONQUESTION : UInt32 = 32U
 ///|
+/// Win32 constant `MB_ICONSTOP`.
 pub const MB_ICONSTOP : UInt32 = 16U
 ///|
+/// Win32 constant `MB_ICONWARNING`.
 pub const MB_ICONWARNING : UInt32 = 48U
 ///|
+/// Win32 constant `MB_MISCMASK`.
 pub const MB_MISCMASK : UInt32 = 49152U
 ///|
+/// Win32 constant `MB_MODEMASK`.
 pub const MB_MODEMASK : UInt32 = 12288U
 ///|
+/// Win32 constant `MB_NOFOCUS`.
 pub const MB_NOFOCUS : UInt32 = 32768U
 ///|
+/// Win32 constant `MB_OK`.
 pub const MB_OK : UInt32 = 0U
 ///|
+/// Win32 constant `MB_OKCANCEL`.
 pub const MB_OKCANCEL : UInt32 = 1U
 ///|
+/// Win32 constant `MB_RETRYCANCEL`.
 pub const MB_RETRYCANCEL : UInt32 = 5U
 ///|
+/// Win32 constant `MB_RIGHT`.
 pub const MB_RIGHT : UInt32 = 524288U
 ///|
+/// Win32 constant `MB_RTLREADING`.
 pub const MB_RTLREADING : UInt32 = 1048576U
 ///|
+/// Win32 constant `MB_SERVICE_NOTIFICATION`.
 pub const MB_SERVICE_NOTIFICATION : UInt32 = 2097152U
 ///|
+/// Win32 constant `MB_SERVICE_NOTIFICATION_NT3X`.
 pub const MB_SERVICE_NOTIFICATION_NT3X : UInt32 = 262144U
 ///|
+/// Win32 constant `MB_SETFOREGROUND`.
 pub const MB_SETFOREGROUND : UInt32 = 65536U
 ///|
+/// Win32 constant `MB_SYSTEMMODAL`.
 pub const MB_SYSTEMMODAL : UInt32 = 4096U
 ///|
+/// Win32 constant `MB_TASKMODAL`.
 pub const MB_TASKMODAL : UInt32 = 8192U
 ///|
+/// Win32 constant `MB_TOPMOST`.
 pub const MB_TOPMOST : UInt32 = 262144U
 ///|
+/// Win32 constant `MB_TYPEMASK`.
 pub const MB_TYPEMASK : UInt32 = 15U
 ///|
+/// Win32 constant `MB_USERICON`.
 pub const MB_USERICON : UInt32 = 128U
 ///|
+/// Win32 constant `MB_YESNO`.
 pub const MB_YESNO : UInt32 = 4U
 ///|
+/// Win32 constant `MB_YESNOCANCEL`.
 pub const MB_YESNOCANCEL : UInt32 = 3U
 ///|
+/// Win32 constant `SM_ARRANGE`.
 pub const SM_ARRANGE : Int32 = 56
 ///|
+/// Win32 constant `SM_CLEANBOOT`.
 pub const SM_CLEANBOOT : Int32 = 67
 ///|
+/// Win32 constant `SM_CMONITORS`.
 pub const SM_CMONITORS : Int32 = 80
 ///|
+/// Win32 constant `SM_CMOUSEBUTTONS`.
 pub const SM_CMOUSEBUTTONS : Int32 = 43
 ///|
+/// Win32 constant `SM_CONVERTIBLESLATEMODE`.
 pub const SM_CONVERTIBLESLATEMODE : Int32 = 8195
 ///|
+/// Win32 constant `SM_CXBORDER`.
 pub const SM_CXBORDER : Int32 = 5
 ///|
+/// Win32 constant `SM_CXCURSOR`.
 pub const SM_CXCURSOR : Int32 = 13
 ///|
+/// Win32 constant `SM_CXDLGFRAME`.
 pub const SM_CXDLGFRAME : Int32 = 7
 ///|
+/// Win32 constant `SM_CXDOUBLECLK`.
 pub const SM_CXDOUBLECLK : Int32 = 36
 ///|
+/// Win32 constant `SM_CXDRAG`.
 pub const SM_CXDRAG : Int32 = 68
 ///|
+/// Win32 constant `SM_CXEDGE`.
 pub const SM_CXEDGE : Int32 = 45
 ///|
+/// Win32 constant `SM_CXFIXEDFRAME`.
 pub const SM_CXFIXEDFRAME : Int32 = 7
 ///|
+/// Win32 constant `SM_CXFOCUSBORDER`.
 pub const SM_CXFOCUSBORDER : Int32 = 83
 ///|
+/// Win32 constant `SM_CXFRAME`.
 pub const SM_CXFRAME : Int32 = 32
 ///|
+/// Win32 constant `SM_CXFULLSCREEN`.
 pub const SM_CXFULLSCREEN : Int32 = 16
 ///|
+/// Win32 constant `SM_CXHSCROLL`.
 pub const SM_CXHSCROLL : Int32 = 21
 ///|
+/// Win32 constant `SM_CXHTHUMB`.
 pub const SM_CXHTHUMB : Int32 = 10
 ///|
+/// Win32 constant `SM_CXICON`.
 pub const SM_CXICON : Int32 = 11
 ///|
+/// Win32 constant `SM_CXICONSPACING`.
 pub const SM_CXICONSPACING : Int32 = 38
 ///|
+/// Win32 constant `SM_CXMAXIMIZED`.
 pub const SM_CXMAXIMIZED : Int32 = 61
 ///|
+/// Win32 constant `SM_CXMAXTRACK`.
 pub const SM_CXMAXTRACK : Int32 = 59
 ///|
+/// Win32 constant `SM_CXMENUCHECK`.
 pub const SM_CXMENUCHECK : Int32 = 71
 ///|
+/// Win32 constant `SM_CXMENUSIZE`.
 pub const SM_CXMENUSIZE : Int32 = 54
 ///|
+/// Win32 constant `SM_CXMIN`.
 pub const SM_CXMIN : Int32 = 28
 ///|
+/// Win32 constant `SM_CXMINIMIZED`.
 pub const SM_CXMINIMIZED : Int32 = 57
 ///|
+/// Win32 constant `SM_CXMINSPACING`.
 pub const SM_CXMINSPACING : Int32 = 47
 ///|
+/// Win32 constant `SM_CXMINTRACK`.
 pub const SM_CXMINTRACK : Int32 = 34
 ///|
+/// Win32 constant `SM_CXPADDEDBORDER`.
 pub const SM_CXPADDEDBORDER : Int32 = 92
 ///|
+/// Win32 constant `SM_CXSCREEN`.
 pub const SM_CXSCREEN : Int32 = 0
 ///|
+/// Win32 constant `SM_CXSIZE`.
 pub const SM_CXSIZE : Int32 = 30
 ///|
+/// Win32 constant `SM_CXSIZEFRAME`.
 pub const SM_CXSIZEFRAME : Int32 = 32
 ///|
+/// Win32 constant `SM_CXSMICON`.
 pub const SM_CXSMICON : Int32 = 49
 ///|
+/// Win32 constant `SM_CXSMSIZE`.
 pub const SM_CXSMSIZE : Int32 = 52
 ///|
+/// Win32 constant `SM_CXVIRTUALSCREEN`.
 pub const SM_CXVIRTUALSCREEN : Int32 = 78
 ///|
+/// Win32 constant `SM_CXVSCROLL`.
 pub const SM_CXVSCROLL : Int32 = 2
 ///|
+/// Win32 constant `SM_CYBORDER`.
 pub const SM_CYBORDER : Int32 = 6
 ///|
+/// Win32 constant `SM_CYCAPTION`.
 pub const SM_CYCAPTION : Int32 = 4
 ///|
+/// Win32 constant `SM_CYCURSOR`.
 pub const SM_CYCURSOR : Int32 = 14
 ///|
+/// Win32 constant `SM_CYDLGFRAME`.
 pub const SM_CYDLGFRAME : Int32 = 8
 ///|
+/// Win32 constant `SM_CYDOUBLECLK`.
 pub const SM_CYDOUBLECLK : Int32 = 37
 ///|
+/// Win32 constant `SM_CYDRAG`.
 pub const SM_CYDRAG : Int32 = 69
 ///|
+/// Win32 constant `SM_CYEDGE`.
 pub const SM_CYEDGE : Int32 = 46
 ///|
+/// Win32 constant `SM_CYFIXEDFRAME`.
 pub const SM_CYFIXEDFRAME : Int32 = 8
 ///|
+/// Win32 constant `SM_CYFOCUSBORDER`.
 pub const SM_CYFOCUSBORDER : Int32 = 84
 ///|
+/// Win32 constant `SM_CYFRAME`.
 pub const SM_CYFRAME : Int32 = 33
 ///|
+/// Win32 constant `SM_CYFULLSCREEN`.
 pub const SM_CYFULLSCREEN : Int32 = 17
 ///|
+/// Win32 constant `SM_CYHSCROLL`.
 pub const SM_CYHSCROLL : Int32 = 3
 ///|
+/// Win32 constant `SM_CYICON`.
 pub const SM_CYICON : Int32 = 12
 ///|
+/// Win32 constant `SM_CYICONSPACING`.
 pub const SM_CYICONSPACING : Int32 = 39
 ///|
+/// Win32 constant `SM_CYKANJIWINDOW`.
 pub const SM_CYKANJIWINDOW : Int32 = 18
 ///|
+/// Win32 constant `SM_CYMAXIMIZED`.
 pub const SM_CYMAXIMIZED : Int32 = 62
 ///|
+/// Win32 constant `SM_CYMAXTRACK`.
 pub const SM_CYMAXTRACK : Int32 = 60
 ///|
+/// Win32 constant `SM_CYMENU`.
 pub const SM_CYMENU : Int32 = 15
 ///|
+/// Win32 constant `SM_CYMENUCHECK`.
 pub const SM_CYMENUCHECK : Int32 = 72
 ///|
+/// Win32 constant `SM_CYMENUSIZE`.
 pub const SM_CYMENUSIZE : Int32 = 55
 ///|
+/// Win32 constant `SM_CYMIN`.
 pub const SM_CYMIN : Int32 = 29
 ///|
+/// Win32 constant `SM_CYMINIMIZED`.
 pub const SM_CYMINIMIZED : Int32 = 58
 ///|
+/// Win32 constant `SM_CYMINSPACING`.
 pub const SM_CYMINSPACING : Int32 = 48
 ///|
+/// Win32 constant `SM_CYMINTRACK`.
 pub const SM_CYMINTRACK : Int32 = 35
 ///|
+/// Win32 constant `SM_CYSCREEN`.
 pub const SM_CYSCREEN : Int32 = 1
 ///|
+/// Win32 constant `SM_CYSIZE`.
 pub const SM_CYSIZE : Int32 = 31
 ///|
+/// Win32 constant `SM_CYSIZEFRAME`.
 pub const SM_CYSIZEFRAME : Int32 = 33
 ///|
+/// Win32 constant `SM_CYSMCAPTION`.
 pub const SM_CYSMCAPTION : Int32 = 51
 ///|
+/// Win32 constant `SM_CYSMICON`.
 pub const SM_CYSMICON : Int32 = 50
 ///|
+/// Win32 constant `SM_CYSMSIZE`.
 pub const SM_CYSMSIZE : Int32 = 53
 ///|
+/// Win32 constant `SM_CYVIRTUALSCREEN`.
 pub const SM_CYVIRTUALSCREEN : Int32 = 79
 ///|
+/// Win32 constant `SM_CYVSCROLL`.
 pub const SM_CYVSCROLL : Int32 = 20
 ///|
+/// Win32 constant `SM_CYVTHUMB`.
 pub const SM_CYVTHUMB : Int32 = 9
 ///|
+/// Win32 constant `SM_DBCSENABLED`.
 pub const SM_DBCSENABLED : Int32 = 42
 ///|
+/// Win32 constant `SM_DEBUG`.
 pub const SM_DEBUG : Int32 = 22
 ///|
+/// Win32 constant `SM_DIGITIZER`.
 pub const SM_DIGITIZER : Int32 = 94
 ///|
+/// Win32 constant `SM_IMMENABLED`.
 pub const SM_IMMENABLED : Int32 = 82
 ///|
+/// Win32 constant `SM_MAXIMUMTOUCHES`.
 pub const SM_MAXIMUMTOUCHES : Int32 = 95
 ///|
+/// Win32 constant `SM_MEDIACENTER`.
 pub const SM_MEDIACENTER : Int32 = 87
 ///|
+/// Win32 constant `SM_MENUDROPALIGNMENT`.
 pub const SM_MENUDROPALIGNMENT : Int32 = 40
 ///|
+/// Win32 constant `SM_MIDEASTENABLED`.
 pub const SM_MIDEASTENABLED : Int32 = 74
 ///|
+/// Win32 constant `SM_MOUSEHORIZONTALWHEELPRESENT`.
 pub const SM_MOUSEHORIZONTALWHEELPRESENT : Int32 = 91
 ///|
+/// Win32 constant `SM_MOUSEPRESENT`.
 pub const SM_MOUSEPRESENT : Int32 = 19
 ///|
+/// Win32 constant `SM_MOUSEWHEELPRESENT`.
 pub const SM_MOUSEWHEELPRESENT : Int32 = 75
 ///|
+/// Win32 constant `SM_NETWORK`.
 pub const SM_NETWORK : Int32 = 63
 ///|
+/// Win32 constant `SM_PENWINDOWS`.
 pub const SM_PENWINDOWS : Int32 = 41
 ///|
+/// Win32 constant `SM_REMOTECONTROL`.
 pub const SM_REMOTECONTROL : Int32 = 8193
 ///|
+/// Win32 constant `SM_REMOTESESSION`.
 pub const SM_REMOTESESSION : Int32 = 4096
 ///|
+/// Win32 constant `SM_SAMEDISPLAYFORMAT`.
 pub const SM_SAMEDISPLAYFORMAT : Int32 = 81
 ///|
+/// Win32 constant `SM_SECURE`.
 pub const SM_SECURE : Int32 = 44
 ///|
+/// Win32 constant `SM_SERVERR2`.
 pub const SM_SERVERR2 : Int32 = 89
 ///|
+/// Win32 constant `SM_SHOWSOUNDS`.
 pub const SM_SHOWSOUNDS : Int32 = 70
 ///|
+/// Win32 constant `SM_SHUTTINGDOWN`.
 pub const SM_SHUTTINGDOWN : Int32 = 8192
 ///|
+/// Win32 constant `SM_SLOWMACHINE`.
 pub const SM_SLOWMACHINE : Int32 = 73
 ///|
+/// Win32 constant `SM_STARTER`.
 pub const SM_STARTER : Int32 = 88
 ///|
+/// Win32 constant `SM_SWAPBUTTON`.
 pub const SM_SWAPBUTTON : Int32 = 23
 ///|
+/// Win32 constant `SM_SYSTEMDOCKED`.
 pub const SM_SYSTEMDOCKED : Int32 = 8196
 ///|
+/// Win32 constant `SM_TABLETPC`.
 pub const SM_TABLETPC : Int32 = 86
 ///|
+/// Win32 constant `SM_XVIRTUALSCREEN`.
 pub const SM_XVIRTUALSCREEN : Int32 = 76
 ///|
+/// Win32 constant `SM_YVIRTUALSCREEN`.
 pub const SM_YVIRTUALSCREEN : Int32 = 77
 ///|
+/// Win32 constant `SW_FORCEMINIMIZE`.
 pub const SW_FORCEMINIMIZE : Int32 = 11
 ///|
+/// Win32 constant `SW_HIDE`.
 pub const SW_HIDE : Int32 = 0
 ///|
+/// Win32 constant `SW_MAX`.
 pub const SW_MAX : Int32 = 11
 ///|
+/// Win32 constant `SW_MAXIMIZE`.
 pub const SW_MAXIMIZE : Int32 = 3
 ///|
+/// Win32 constant `SW_MINIMIZE`.
 pub const SW_MINIMIZE : Int32 = 6
 ///|
+/// Win32 constant `SW_NORMAL`.
 pub const SW_NORMAL : Int32 = 1
 ///|
+/// Win32 constant `SW_RESTORE`.
 pub const SW_RESTORE : Int32 = 9
 ///|
+/// Win32 constant `SW_SHOW`.
 pub const SW_SHOW : Int32 = 5
 ///|
+/// Win32 constant `SW_SHOWDEFAULT`.
 pub const SW_SHOWDEFAULT : Int32 = 10
 ///|
+/// Win32 constant `SW_SHOWMAXIMIZED`.
 pub const SW_SHOWMAXIMIZED : Int32 = 3
 ///|
+/// Win32 constant `SW_SHOWMINIMIZED`.
 pub const SW_SHOWMINIMIZED : Int32 = 2
 ///|
+/// Win32 constant `SW_SHOWMINNOACTIVE`.
 pub const SW_SHOWMINNOACTIVE : Int32 = 7
 ///|
+/// Win32 constant `SW_SHOWNA`.
 pub const SW_SHOWNA : Int32 = 8
 ///|
+/// Win32 constant `SW_SHOWNOACTIVATE`.
 pub const SW_SHOWNOACTIVATE : Int32 = 4
 ///|
+/// Win32 constant `SW_SHOWNORMAL`.
 pub const SW_SHOWNORMAL : Int32 = 1
 ///|
+/// Win32 constant `WM_ACTIVATE`.
 pub const WM_ACTIVATE : UInt32 = 6U
 ///|
+/// Win32 constant `WM_APP`.
 pub const WM_APP : UInt32 = 32768U
 ///|
+/// Win32 constant `WM_CHAR`.
 pub const WM_CHAR : UInt32 = 258U
 ///|
+/// Win32 constant `WM_CLOSE`.
 pub const WM_CLOSE : UInt32 = 16U
 ///|
+/// Win32 constant `WM_COMMAND`.
 pub const WM_COMMAND : UInt32 = 273U
 ///|
+/// Win32 constant `WM_CREATE`.
 pub const WM_CREATE : UInt32 = 1U
 ///|
+/// Win32 constant `WM_DESTROY`.
 pub const WM_DESTROY : UInt32 = 2U
 ///|
+/// Win32 constant `WM_DPICHANGED`.
 pub const WM_DPICHANGED : UInt32 = 736U
 ///|
+/// Win32 constant `WM_ENABLE`.
 pub const WM_ENABLE : UInt32 = 10U
 ///|
+/// Win32 constant `WM_ERASEBKGND`.
 pub const WM_ERASEBKGND : UInt32 = 20U
 ///|
+/// Win32 constant `WM_GETMINMAXINFO`.
 pub const WM_GETMINMAXINFO : UInt32 = 36U
 ///|
+/// Win32 constant `WM_GETTEXT`.
 pub const WM_GETTEXT : UInt32 = 13U
 ///|
+/// Win32 constant `WM_HSCROLL`.
 pub const WM_HSCROLL : UInt32 = 276U
 ///|
+/// Win32 constant `WM_KEYDOWN`.
 pub const WM_KEYDOWN : UInt32 = 256U
 ///|
+/// Win32 constant `WM_KEYUP`.
 pub const WM_KEYUP : UInt32 = 257U
 ///|
+/// Win32 constant `WM_KILLFOCUS`.
 pub const WM_KILLFOCUS : UInt32 = 8U
 ///|
+/// Win32 constant `WM_LBUTTONDOWN`.
 pub const WM_LBUTTONDOWN : UInt32 = 513U
 ///|
+/// Win32 constant `WM_LBUTTONUP`.
 pub const WM_LBUTTONUP : UInt32 = 514U
 ///|
+/// Win32 constant `WM_MBUTTONDOWN`.
 pub const WM_MBUTTONDOWN : UInt32 = 519U
 ///|
+/// Win32 constant `WM_MBUTTONUP`.
 pub const WM_MBUTTONUP : UInt32 = 520U
 ///|
+/// Win32 constant `WM_MOUSEMOVE`.
 pub const WM_MOUSEMOVE : UInt32 = 512U
 ///|
+/// Win32 constant `WM_MOUSEWHEEL`.
 pub const WM_MOUSEWHEEL : UInt32 = 522U
 ///|
+/// Win32 constant `WM_MOVE`.
 pub const WM_MOVE : UInt32 = 3U
 ///|
+/// Win32 constant `WM_NULL`.
 pub const WM_NULL : UInt32 = 0U
 ///|
+/// Win32 constant `WM_PAINT`.
 pub const WM_PAINT : UInt32 = 15U
 ///|
+/// Win32 constant `WM_QUIT`.
 pub const WM_QUIT : UInt32 = 18U
 ///|
+/// Win32 constant `WM_RBUTTONDOWN`.
 pub const WM_RBUTTONDOWN : UInt32 = 516U
 ///|
+/// Win32 constant `WM_RBUTTONUP`.
 pub const WM_RBUTTONUP : UInt32 = 517U
 ///|
+/// Win32 constant `WM_SETCURSOR`.
 pub const WM_SETCURSOR : UInt32 = 32U
 ///|
+/// Win32 constant `WM_SETFOCUS`.
 pub const WM_SETFOCUS : UInt32 = 7U
 ///|
+/// Win32 constant `WM_SETTEXT`.
 pub const WM_SETTEXT : UInt32 = 12U
 ///|
+/// Win32 constant `WM_SHOWWINDOW`.
 pub const WM_SHOWWINDOW : UInt32 = 24U
 ///|
+/// Win32 constant `WM_SIZE`.
 pub const WM_SIZE : UInt32 = 5U
 ///|
+/// Win32 constant `WM_SYSCOMMAND`.
 pub const WM_SYSCOMMAND : UInt32 = 274U
 ///|
+/// Win32 constant `WM_SYSKEYDOWN`.
 pub const WM_SYSKEYDOWN : UInt32 = 260U
 ///|
+/// Win32 constant `WM_SYSKEYUP`.
 pub const WM_SYSKEYUP : UInt32 = 261U
 ///|
+/// Win32 constant `WM_TIMER`.
 pub const WM_TIMER : UInt32 = 275U
 ///|
+/// Win32 constant `WM_USER`.
 pub const WM_USER : UInt32 = 1024U
 ///|
+/// Win32 constant `WM_VSCROLL`.
 pub const WM_VSCROLL : UInt32 = 277U
 ///|
+/// Win32 constant `WS_ACTIVECAPTION`.
 pub const WS_ACTIVECAPTION : UInt32 = 1U
 ///|
+/// Win32 constant `WS_BORDER`.
 pub const WS_BORDER : UInt32 = 8388608U
 ///|
+/// Win32 constant `WS_CAPTION`.
 pub const WS_CAPTION : UInt32 = 12582912U
 ///|
+/// Win32 constant `WS_CHILD`.
 pub const WS_CHILD : UInt32 = 1073741824U
 ///|
+/// Win32 constant `WS_CHILDWINDOW`.
 pub const WS_CHILDWINDOW : UInt32 = 1073741824U
 ///|
+/// Win32 constant `WS_CLIPCHILDREN`.
 pub const WS_CLIPCHILDREN : UInt32 = 33554432U
 ///|
+/// Win32 constant `WS_CLIPSIBLINGS`.
 pub const WS_CLIPSIBLINGS : UInt32 = 67108864U
 ///|
+/// Win32 constant `WS_DISABLED`.
 pub const WS_DISABLED : UInt32 = 134217728U
 ///|
+/// Win32 constant `WS_DLGFRAME`.
 pub const WS_DLGFRAME : UInt32 = 4194304U
 ///|
+/// Win32 constant `WS_GROUP`.
 pub const WS_GROUP : UInt32 = 131072U
 ///|
+/// Win32 constant `WS_HSCROLL`.
 pub const WS_HSCROLL : UInt32 = 1048576U
 ///|
+/// Win32 constant `WS_ICONIC`.
 pub const WS_ICONIC : UInt32 = 536870912U
 ///|
+/// Win32 constant `WS_MAXIMIZE`.
 pub const WS_MAXIMIZE : UInt32 = 16777216U
 ///|
+/// Win32 constant `WS_MAXIMIZEBOX`.
 pub const WS_MAXIMIZEBOX : UInt32 = 65536U
 ///|
+/// Win32 constant `WS_MINIMIZE`.
 pub const WS_MINIMIZE : UInt32 = 536870912U
 ///|
+/// Win32 constant `WS_MINIMIZEBOX`.
 pub const WS_MINIMIZEBOX : UInt32 = 131072U
 ///|
+/// Win32 constant `WS_OVERLAPPED`.
 pub const WS_OVERLAPPED : UInt32 = 0U
 ///|
+/// Win32 constant `WS_OVERLAPPEDWINDOW`.
 pub const WS_OVERLAPPEDWINDOW : UInt32 = 13565952U
 ///|
+/// Win32 constant `WS_POPUP`.
 pub const WS_POPUP : UInt32 = 2147483648U
 ///|
+/// Win32 constant `WS_POPUPWINDOW`.
 pub const WS_POPUPWINDOW : UInt32 = 2156396544U
 ///|
+/// Win32 constant `WS_SIZEBOX`.
 pub const WS_SIZEBOX : UInt32 = 262144U
 ///|
+/// Win32 constant `WS_SYSMENU`.
 pub const WS_SYSMENU : UInt32 = 524288U
 ///|
+/// Win32 constant `WS_TABSTOP`.
 pub const WS_TABSTOP : UInt32 = 65536U
 ///|
+/// Win32 constant `WS_THICKFRAME`.
 pub const WS_THICKFRAME : UInt32 = 262144U
 ///|
+/// Win32 constant `WS_TILED`.
 pub const WS_TILED : UInt32 = 0U
 ///|
+/// Win32 constant `WS_TILEDWINDOW`.
 pub const WS_TILEDWINDOW : UInt32 = 13565952U
 ///|
+/// Win32 constant `WS_VISIBLE`.
 pub const WS_VISIBLE : UInt32 = 268435456U
 ///|
+/// Win32 constant `WS_VSCROLL`.
 pub const WS_VSCROLL : UInt32 = 2097152U
 
-// dll: USER32.dll
-// lp_new_item: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `AppendMenuW` (`USER32.dll`).
+/// - `lp_new_item`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-appendmenuw>
 #cfg(platform="windows")
 pub extern "C" fn append_menu_w(h_menu : UInt64, u_flags : UInt32, u_id_new_item : UInt64, lp_new_item : UInt64) -> Int32 = "AppendMenuW"
 
-// dll: USER32.dll
-// lp_paint: *PAINTSTRUCT (buffer)
+///|
+/// Win32 API `BeginPaint` (`USER32.dll`).
+/// - `lp_paint`: `*PAINTSTRUCT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-beginpaint>
 #cfg(platform="windows")
 #borrow(lp_paint)
 pub extern "C" fn begin_paint(h_wnd : UInt64, lp_paint : Bytes) -> UInt64 = "BeginPaint"
 
-// dll: USER32.dll
+///|
+/// Win32 API `CloseClipboard` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closeclipboard>
 #cfg(platform="windows")
 pub extern "C" fn close_clipboard() -> Int32 = "CloseClipboard"
 
-// dll: USER32.dll
+///|
+/// Win32 API `CreatePopupMenu` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createpopupmenu>
 #cfg(platform="windows")
 pub extern "C" fn create_popup_menu() -> UInt64 = "CreatePopupMenu"
 
-// dll: USER32.dll
-// lp_class_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_window_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// h_wnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// h_menu: pointer typedef HMENU (addr; optional, 0=NULL)
-// h_instance: pointer typedef HINSTANCE (addr; optional, 0=NULL)
-// lp_param: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateWindowExW` (`USER32.dll`).
+/// - `lp_class_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_window_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `h_wnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `h_menu`: pointer typedef `HMENU` (addr; optional, 0=NULL)
+/// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - `lp_param`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createwindowexw>
 #cfg(platform="windows")
 pub extern "C" fn create_window_ex_w(dw_ex_style : UInt32, lp_class_name : UInt64, lp_window_name : UInt64, dw_style : UInt32, x : Int32, y : Int32, n_width : Int32, n_height : Int32, h_wnd_parent : UInt64, h_menu : UInt64, h_instance : UInt64, lp_param : UInt64) -> UInt64 = "CreateWindowExW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DefWindowProcW` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-defwindowprocw>
 #cfg(platform="windows")
 pub extern "C" fn def_window_proc_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "DefWindowProcW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DestroyMenu` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-destroymenu>
 #cfg(platform="windows")
 pub extern "C" fn destroy_menu(h_menu : UInt64) -> Int32 = "DestroyMenu"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DestroyWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-destroywindow>
 #cfg(platform="windows")
 pub extern "C" fn destroy_window(h_wnd : UInt64) -> Int32 = "DestroyWindow"
 
-// dll: USER32.dll
-// lp_msg: *MSG (buffer)
+///|
+/// Win32 API `DispatchMessageW` (`USER32.dll`).
+/// - `lp_msg`: `*MSG` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-dispatchmessagew>
 #cfg(platform="windows")
 #borrow(lp_msg)
 pub extern "C" fn dispatch_message_w(lp_msg : Bytes) -> Int64 = "DispatchMessageW"
 
-// dll: USER32.dll
-// lpch_text: pointer typedef PWSTR (addr; 0=NULL)
-// lprc: *RECT (buffer)
+///|
+/// Win32 API `DrawTextW` (`USER32.dll`).
+/// - `lpch_text`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lprc`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-drawtextw>
 #cfg(platform="windows")
 #borrow(lprc)
 pub extern "C" fn draw_text_w(hdc : UInt64, lpch_text : UInt64, cch_text : Int32, lprc : Bytes, format : UInt32) -> Int32 = "DrawTextW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `EmptyClipboard` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-emptyclipboard>
 #cfg(platform="windows")
 pub extern "C" fn empty_clipboard() -> Int32 = "EmptyClipboard"
 
-// dll: USER32.dll
-// lp_paint: *PAINTSTRUCT (buffer)
+///|
+/// Win32 API `EndPaint` (`USER32.dll`).
+/// - `lp_paint`: `*PAINTSTRUCT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-endpaint>
 #cfg(platform="windows")
 #borrow(lp_paint)
 pub extern "C" fn end_paint(h_wnd : UInt64, lp_paint : Bytes) -> Int32 = "EndPaint"
 
-// dll: USER32.dll
-// h_wnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_enum_func: callback WNDENUMPROC (code address)
+///|
+/// Win32 API `EnumChildWindows` (`USER32.dll`).
+/// - `h_wnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_enum_func`: callback `WNDENUMPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumchildwindows>
 #cfg(platform="windows")
 pub extern "C" fn enum_child_windows_sys(h_wnd_parent : UInt64, lp_enum_func : UInt64, l_param : Int64) -> Int32 = "EnumChildWindows"
 
-// dll: USER32.dll
-// lp_enum_func: callback WNDENUMPROC (code address)
+///|
+/// Win32 API `EnumWindows` (`USER32.dll`).
+/// - `lp_enum_func`: callback `WNDENUMPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumwindows>
 #cfg(platform="windows")
 pub extern "C" fn enum_windows_sys(lp_enum_func : UInt64, l_param : Int64) -> Int32 = "EnumWindows"
 
-// dll: USER32.dll
-// lprc: *RECT (buffer)
+///|
+/// Win32 API `FillRect` (`USER32.dll`).
+/// - `lprc`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-fillrect>
 #cfg(platform="windows")
 #borrow(lprc)
 pub extern "C" fn fill_rect(h_dc : UInt64, lprc : Bytes, hbr : UInt64) -> Int32 = "FillRect"
 
-// dll: USER32.dll
-// lprc: *RECT (buffer)
+///|
+/// Win32 API `FrameRect` (`USER32.dll`).
+/// - `lprc`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-framerect>
 #cfg(platform="windows")
 #borrow(lprc)
 pub extern "C" fn frame_rect(h_dc : UInt64, lprc : Bytes, hbr : UInt64) -> Int32 = "FrameRect"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetAsyncKeyState` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getasynckeystate>
 #cfg(platform="windows")
 pub extern "C" fn get_async_key_state(v_key : Int32) -> Int16 = "GetAsyncKeyState"
 
-// dll: USER32.dll
-// lp_rect: *RECT (buffer)
+///|
+/// Win32 API `GetClientRect` (`USER32.dll`).
+/// - `lp_rect`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclientrect>
 #cfg(platform="windows")
 #borrow(lp_rect)
 pub extern "C" fn get_client_rect(h_wnd : UInt64, lp_rect : Bytes) -> Int32 = "GetClientRect"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetClipboardData` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboarddata>
 #cfg(platform="windows")
 pub extern "C" fn get_clipboard_data(u_format : UInt32) -> UInt64 = "GetClipboardData"
 
-// dll: USER32.dll
-// lp_point: *POINT (buffer)
+///|
+/// Win32 API `GetCursorPos` (`USER32.dll`).
+/// - `lp_point`: `*POINT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcursorpos>
 #cfg(platform="windows")
 #borrow(lp_point)
 pub extern "C" fn get_cursor_pos(lp_point : Bytes) -> Int32 = "GetCursorPos"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDC` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdc>
 #cfg(platform="windows")
 pub extern "C" fn get_dc(h_wnd : UInt64) -> UInt64 = "GetDC"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetDesktopWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdesktopwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_desktop_window() -> UInt64 = "GetDesktopWindow"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetDpiForWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_dpi_for_window(hwnd : UInt64) -> UInt32 = "GetDpiForWindow"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetForegroundWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_foreground_window() -> UInt64 = "GetForegroundWindow"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetGuiResources` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getguiresources>
 #cfg(platform="windows")
 pub extern "C" fn get_gui_resources(h_process : UInt64, ui_flags : UInt32) -> UInt32 = "GetGuiResources"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetMessagePos` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmessagepos>
 #cfg(platform="windows")
 pub extern "C" fn get_message_pos() -> UInt32 = "GetMessagePos"
 
-// dll: USER32.dll
-// lp_msg: *MSG (buffer)
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `GetMessageW` (`USER32.dll`).
+/// - `lp_msg`: `*MSG` (buffer)
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmessagew>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_msg)
 pub extern "C" fn get_message_w(lp_msg : Bytes, h_wnd : UInt64, w_msg_filter_min : UInt32, w_msg_filter_max : UInt32) -> Int32 = "win32_nogil_Winuser_GetMessageW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetProcessWindowStation` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getprocesswindowstation>
 #cfg(platform="windows")
 pub extern "C" fn get_process_window_station() -> UInt64 = "GetProcessWindowStation"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetSystemMetrics` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetrics>
 #cfg(platform="windows")
 pub extern "C" fn get_system_metrics(n_index : Int32) -> Int32 = "GetSystemMetrics"
 
-// dll: USER32.dll
-// pv_info: ptr (addr; optional, 0=NULL)
-// lpn_length_needed: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetUserObjectInformationW` (`USER32.dll`).
+/// - `pv_info`: ptr (addr; optional, 0=NULL)
+/// - `lpn_length_needed`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getuserobjectinformationw>
 #cfg(platform="windows")
 pub extern "C" fn get_user_object_information_w(h_obj : UInt64, n_index : Int32, pv_info : UInt64, n_length : UInt32, lpn_length_needed : UInt64) -> Int32 = "GetUserObjectInformationW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetWindowLongPtrW` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowlongptrw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_long_ptr_w(h_wnd : UInt64, n_index : Int32) -> Int64 = "GetWindowLongPtrW"
 
-// dll: USER32.dll
-// lp_rect: *RECT (buffer)
+///|
+/// Win32 API `GetWindowRect` (`USER32.dll`).
+/// - `lp_rect`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowrect>
 #cfg(platform="windows")
 #borrow(lp_rect)
 pub extern "C" fn get_window_rect(h_wnd : UInt64, lp_rect : Bytes) -> Int32 = "GetWindowRect"
 
-// dll: USER32.dll
+///|
+/// Win32 API `GetWindowTextLengthW` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowtextlengthw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_text_length_w(h_wnd : UInt64) -> Int32 = "GetWindowTextLengthW"
 
-// dll: USER32.dll
-// lp_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetWindowTextW` (`USER32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowtextw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_text_w(h_wnd : UInt64, lp_string : UInt64, n_max_count : Int32) -> Int32 = "GetWindowTextW"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_rect: *RECT (addr; optional, 0=NULL)
+///|
+/// Win32 API `InvalidateRect` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_rect`: `*RECT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-invalidaterect>
 #cfg(platform="windows")
 pub extern "C" fn invalidate_rect(h_wnd : UInt64, lp_rect : UInt64, b_erase : Int32) -> Int32 = "InvalidateRect"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsWindow` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-iswindow>
 #cfg(platform="windows")
 pub extern "C" fn is_window(h_wnd : UInt64) -> Int32 = "IsWindow"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `KillTimer` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-killtimer>
 #cfg(platform="windows")
 pub extern "C" fn kill_timer(h_wnd : UInt64, u_id_event : UInt64) -> Int32 = "KillTimer"
 
-// dll: USER32.dll
-// h_instance: pointer typedef HINSTANCE (addr; optional, 0=NULL)
-// lp_cursor_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadCursorW` (`USER32.dll`).
+/// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - `lp_cursor_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadcursorw>
 #cfg(platform="windows")
 pub extern "C" fn load_cursor_w(h_instance : UInt64, lp_cursor_name : UInt64) -> UInt64 = "LoadCursorW"
 
-// dll: USER32.dll
-// h_instance: pointer typedef HINSTANCE (addr; optional, 0=NULL)
-// lp_icon_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadIconW` (`USER32.dll`).
+/// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - `lp_icon_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadiconw>
 #cfg(platform="windows")
 pub extern "C" fn load_icon_w(h_instance : UInt64, lp_icon_name : UInt64) -> UInt64 = "LoadIconW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `MessageBeep` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messagebeep>
 #cfg(platform="windows")
 pub extern "C" fn message_beep(u_type : UInt32) -> Int32 = "MessageBeep"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_text: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_caption: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MessageBoxA` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_text`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_caption`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messageboxa>
 #cfg(platform="windows")
 pub extern "C" fn message_box_a(h_wnd : UInt64, lp_text : UInt64, lp_caption : UInt64, u_type : UInt32) -> Int32 = "MessageBoxA"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_text: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_caption: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `MessageBoxW` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_text`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_caption`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messageboxw>
 #cfg(platform="windows")
 pub extern "C" fn message_box_w(h_wnd : UInt64, lp_text : UInt64, lp_caption : UInt64, u_type : UInt32) -> Int32 = "MessageBoxW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `MoveWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-movewindow>
 #cfg(platform="windows")
 pub extern "C" fn move_window(h_wnd : UInt64, x : Int32, y : Int32, n_width : Int32, n_height : Int32, b_repaint : Int32) -> Int32 = "MoveWindow"
 
-// dll: USER32.dll
-// p_handles: ptr (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `MsgWaitForMultipleObjects` (`USER32.dll`).
+/// - `p_handles`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-msgwaitformultipleobjects>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn msg_wait_for_multiple_objects(n_count : UInt32, p_handles : UInt64, f_wait_all : Int32, dw_milliseconds : UInt32, dw_wake_mask : UInt32) -> UInt32 = "win32_nogil_Winuser_MsgWaitForMultipleObjects"
 
-// dll: USER32.dll
-// p_handles: ptr (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `MsgWaitForMultipleObjectsEx` (`USER32.dll`).
+/// - `p_handles`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-msgwaitformultipleobjectsex>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn msg_wait_for_multiple_objects_ex(n_count : UInt32, p_handles : UInt64, dw_milliseconds : UInt32, dw_wake_mask : UInt32, dw_flags : UInt32) -> UInt32 = "win32_nogil_Winuser_MsgWaitForMultipleObjectsEx"
 
-// dll: USER32.dll
-// h_wnd_new_owner: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `OpenClipboard` (`USER32.dll`).
+/// - `h_wnd_new_owner`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openclipboard>
 #cfg(platform="windows")
 pub extern "C" fn open_clipboard(h_wnd_new_owner : UInt64) -> Int32 = "OpenClipboard"
 
-// dll: USER32.dll
-// lp_msg: *MSG (buffer)
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `PeekMessageW` (`USER32.dll`).
+/// - `lp_msg`: `*MSG` (buffer)
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-peekmessagew>
 #cfg(platform="windows")
 #borrow(lp_msg)
 pub extern "C" fn peek_message_w(lp_msg : Bytes, h_wnd : UInt64, w_msg_filter_min : UInt32, w_msg_filter_max : UInt32, w_remove_msg : UInt32) -> Int32 = "PeekMessageW"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `PostMessageW` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-postmessagew>
 #cfg(platform="windows")
 pub extern "C" fn post_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int32 = "PostMessageW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `PostQuitMessage` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-postquitmessage>
 #cfg(platform="windows")
 pub extern "C" fn post_quit_message(n_exit_code : Int32) -> Unit = "PostQuitMessage"
 
-// dll: USER32.dll
-// param0: *WNDCLASSEXW (buffer)
+///|
+/// Win32 API `RegisterClassExW` (`USER32.dll`).
+/// - `param0`: `*WNDCLASSEXW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerclassexw>
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn register_class_ex_w(param0 : Bytes) -> UInt16 = "RegisterClassExW"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `ReleaseDC` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-releasedc>
 #cfg(platform="windows")
 pub extern "C" fn release_dc(h_wnd : UInt64, h_dc : UInt64) -> Int32 = "ReleaseDC"
 
-// dll: USER32.dll
+///|
+/// Win32 API `SendMessageW` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendmessagew>
 #cfg(platform="windows")
 pub extern "C" fn send_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "SendMessageW"
 
-// dll: USER32.dll
-// h_mem: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetClipboardData` (`USER32.dll`).
+/// - `h_mem`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setclipboarddata>
 #cfg(platform="windows")
 pub extern "C" fn set_clipboard_data(u_format : UInt32, h_mem : UInt64) -> UInt64 = "SetClipboardData"
 
-// dll: USER32.dll
+///|
+/// Win32 API `SetCursorPos` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcursorpos>
 #cfg(platform="windows")
 pub extern "C" fn set_cursor_pos(x : Int32, y : Int32) -> Int32 = "SetCursorPos"
 
-// dll: USER32.dll
+///|
+/// Win32 API `SetForegroundWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn set_foreground_window(h_wnd : UInt64) -> Int32 = "SetForegroundWindow"
 
-// dll: USER32.dll
+///|
+/// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocessdpiawarenesscontext>
 #cfg(platform="windows")
 pub extern "C" fn set_process_dpi_awareness_context(value : UInt64) -> Int32 = "SetProcessDpiAwarenessContext"
 
-// dll: USER32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_timer_func: callback TIMERPROC (code address)
+///|
+/// Win32 API `SetTimer` (`USER32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_timer_func`: callback `TIMERPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-settimer>
 #cfg(platform="windows")
 pub extern "C" fn set_timer(h_wnd : UInt64, n_id_event : UInt64, u_elapse : UInt32, lp_timer_func : UInt64) -> UInt64 = "SetTimer"
 
-// dll: USER32.dll
+///|
+/// Win32 API `SetWindowLongPtrW` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowlongptrw>
 #cfg(platform="windows")
 pub extern "C" fn set_window_long_ptr_w(h_wnd : UInt64, n_index : Int32, dw_new_long : Int64) -> Int64 = "SetWindowLongPtrW"
 
-// dll: USER32.dll
-// h_wnd_insert_after: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetWindowPos` (`USER32.dll`).
+/// - `h_wnd_insert_after`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowpos>
 #cfg(platform="windows")
 pub extern "C" fn set_window_pos(h_wnd : UInt64, h_wnd_insert_after : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, u_flags : UInt32) -> Int32 = "SetWindowPos"
 
-// dll: USER32.dll
-// lp_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetWindowTextW` (`USER32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowtextw>
 #cfg(platform="windows")
 pub extern "C" fn set_window_text_w(h_wnd : UInt64, lp_string : UInt64) -> Int32 = "SetWindowTextW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `ShowWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-showwindow>
 #cfg(platform="windows")
 pub extern "C" fn show_window(h_wnd : UInt64, n_cmd_show : Int32) -> Int32 = "ShowWindow"
 
-// dll: USER32.dll
-// prc_rect: *RECT (addr; optional, 0=NULL)
+///|
+/// Win32 API `TrackPopupMenu` (`USER32.dll`).
+/// - `prc_rect`: `*RECT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackpopupmenu>
 #cfg(platform="windows")
 pub extern "C" fn track_popup_menu(h_menu : UInt64, u_flags : UInt32, x : Int32, y : Int32, n_reserved : Int32, h_wnd : UInt64, prc_rect : UInt64) -> Int32 = "TrackPopupMenu"
 
-// dll: USER32.dll
-// lp_msg: *MSG (buffer)
+///|
+/// Win32 API `TranslateMessage` (`USER32.dll`).
+/// - `lp_msg`: `*MSG` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-translatemessage>
 #cfg(platform="windows")
 #borrow(lp_msg)
 pub extern "C" fn translate_message(lp_msg : Bytes) -> Int32 = "TranslateMessage"
 
-// dll: USER32.dll
-// lp_class_name: pointer typedef PWSTR (addr; 0=NULL)
-// h_instance: pointer typedef HINSTANCE (addr; optional, 0=NULL)
+///|
+/// Win32 API `UnregisterClassW` (`USER32.dll`).
+/// - `lp_class_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterclassw>
 #cfg(platform="windows")
 pub extern "C" fn unregister_class_w(lp_class_name : UInt64, h_instance : UInt64) -> Int32 = "UnregisterClassW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `UpdateWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-updatewindow>
 #cfg(platform="windows")
 pub extern "C" fn update_window(h_wnd : UInt64) -> Int32 = "UpdateWindow"
 
-// dll: USER32.dll
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WaitMessage` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-waitmessage>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn wait_message() -> Int32 = "win32_nogil_Winuser_WaitMessage"
 

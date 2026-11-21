@@ -5,51 +5,74 @@
 ///|
 pub const WIN32_PACKAGE : String = "Audioclient"
 
-/// sizeof(WAVEFORMATEX)
+///|
+/// `sizeof(WAVEFORMATEX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformatex>
 pub const SIZEOF_WAVEFORMATEX : Int = 18
 
-/// offsetof(WAVEFORMATEX, wFormatTag)
+///|
+/// `offsetof(WAVEFORMATEX, wFormatTag)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_wFormatTag : Int = 0
-/// offsetof(WAVEFORMATEX, nChannels)
+///|
+/// `offsetof(WAVEFORMATEX, nChannels)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nChannels : Int = 2
-/// offsetof(WAVEFORMATEX, nSamplesPerSec)
+///|
+/// `offsetof(WAVEFORMATEX, nSamplesPerSec)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int = 4
-/// offsetof(WAVEFORMATEX, nAvgBytesPerSec)
+///|
+/// `offsetof(WAVEFORMATEX, nAvgBytesPerSec)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int = 8
-/// offsetof(WAVEFORMATEX, nBlockAlign)
+///|
+/// `offsetof(WAVEFORMATEX, nBlockAlign)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nBlockAlign : Int = 12
-/// offsetof(WAVEFORMATEX, wBitsPerSample)
+///|
+/// `offsetof(WAVEFORMATEX, wBitsPerSample)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_wBitsPerSample : Int = 14
-/// offsetof(WAVEFORMATEX, cbSize)
+///|
+/// `offsetof(WAVEFORMATEX, cbSize)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_cbSize : Int = 16
 
 ///|
+/// Win32 constant `AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY`.
 pub const AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY : Int32 = 1
 ///|
+/// Win32 constant `AUDCLNT_BUFFERFLAGS_SILENT`.
 pub const AUDCLNT_BUFFERFLAGS_SILENT : Int32 = 2
 ///|
+/// Win32 constant `AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR`.
 pub const AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR : Int32 = 4
 ///|
+/// Win32 constant `AUDCLNT_SHAREMODE_EXCLUSIVE`.
 pub const AUDCLNT_SHAREMODE_EXCLUSIVE : Int32 = 1
 ///|
+/// Win32 constant `AUDCLNT_SHAREMODE_SHARED`.
 pub const AUDCLNT_SHAREMODE_SHARED : Int32 = 0
 ///|
+/// Win32 constant `AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM`.
 pub const AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM : UInt32 = 2147483648U
 ///|
+/// Win32 constant `AUDCLNT_STREAMFLAGS_EVENTCALLBACK`.
 pub const AUDCLNT_STREAMFLAGS_EVENTCALLBACK : UInt32 = 262144U
 ///|
+/// Win32 constant `AUDCLNT_STREAMFLAGS_LOOPBACK`.
 pub const AUDCLNT_STREAMFLAGS_LOOPBACK : UInt32 = 131072U
 ///|
+/// Win32 constant `AUDCLNT_STREAMFLAGS_NOPERSIST`.
 pub const AUDCLNT_STREAMFLAGS_NOPERSIST : UInt32 = 524288U
 ///|
+/// Win32 constant `AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY`.
 pub const AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY : UInt32 = 134217728U
 ///|
+/// Win32 constant `AUDCLNT_S_BUFFER_EMPTY`.
 pub const AUDCLNT_S_BUFFER_EMPTY : Int32 = 143196161
 ///|
+/// Win32 constant `WAVE_FORMAT_EXTENSIBLE`.
 pub const WAVE_FORMAT_EXTENSIBLE : UInt32 = 65534U
 ///|
+/// Win32 constant `WAVE_FORMAT_IEEE_FLOAT`.
 pub const WAVE_FORMAT_IEEE_FLOAT : UInt32 = 3U
 ///|
+/// Win32 constant `WAVE_FORMAT_PCM`.
 pub const WAVE_FORMAT_PCM : UInt32 = 1U
 
 ///|
@@ -72,6 +95,7 @@ pub fn iid_i_audio_capture_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioCaptureClient` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiocaptureclient>
 pub struct IAudioCaptureClient {
   ptr : @Win32Runtime.ComPtr
 }
@@ -156,6 +180,7 @@ pub fn iid_i_audio_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioClient` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient>
 pub struct IAudioClient {
   ptr : @Win32Runtime.ComPtr
 }
@@ -294,6 +319,7 @@ pub fn iid_i_audio_clock() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioClock` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclock>
 pub struct IAudioClock {
   ptr : @Win32Runtime.ComPtr
 }
@@ -378,6 +404,7 @@ pub fn iid_i_audio_render_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioRenderClient` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiorenderclient>
 pub struct IAudioRenderClient {
   ptr : @Win32Runtime.ComPtr
 }
@@ -456,6 +483,7 @@ pub fn iid_i_simple_audio_volume() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ISimpleAudioVolume` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-isimpleaudiovolume>
 pub struct ISimpleAudioVolume {
   ptr : @Win32Runtime.ComPtr
 }

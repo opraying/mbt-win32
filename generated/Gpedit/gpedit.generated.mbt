@@ -5,243 +5,343 @@
 ///|
 pub const WIN32_PACKAGE : String = "Gpedit"
 
-/// sizeof(GENERIC_MAPPING)
+///|
+/// `sizeof(GENERIC_MAPPING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping>
 pub const SIZEOF_GENERIC_MAPPING : Int = 16
-/// sizeof(GPOBROWSEINFO)
+///|
+/// `sizeof(GPOBROWSEINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/ns-gpedit-gpobrowseinfo>
 pub const SIZEOF_GPOBROWSEINFO : Int = 72
-/// sizeof(GROUP_POLICY_OBJECTA)
+///|
+/// `sizeof(GROUP_POLICY_OBJECTA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objecta>
 pub const SIZEOF_GROUP_POLICY_OBJECTA : Int = 136
-/// sizeof(GROUP_POLICY_OBJECTW)
+///|
+/// `sizeof(GROUP_POLICY_OBJECTW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objectw>
 pub const SIZEOF_GROUP_POLICY_OBJECTW : Int = 184
-/// sizeof(OBJECT_TYPE_LIST)
+///|
+/// `sizeof(OBJECT_TYPE_LIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-object_type_list>
 pub const SIZEOF_OBJECT_TYPE_LIST : Int = 16
-/// sizeof(POLICYSETTINGSTATUSINFO)
+///|
+/// `sizeof(POLICYSETTINGSTATUSINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-policysettingstatusinfo>
 pub const SIZEOF_POLICYSETTINGSTATUSINFO : Int = 56
-/// sizeof(PRIVILEGE_SET)
+///|
+/// `sizeof(PRIVILEGE_SET)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-privilege_set>
 pub const SIZEOF_PRIVILEGE_SET : Int = 20
 
-/// offsetof(GENERIC_MAPPING, GenericRead)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericRead)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericRead : Int = 0
-/// offsetof(GENERIC_MAPPING, GenericWrite)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericWrite)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericWrite : Int = 4
-/// offsetof(GENERIC_MAPPING, GenericExecute)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericExecute)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericExecute : Int = 8
-/// offsetof(GENERIC_MAPPING, GenericAll)
+///|
+/// `offsetof(GENERIC_MAPPING, GenericAll)` (x64 bytes).
 pub const OFF_GENERIC_MAPPING_GenericAll : Int = 12
-/// offsetof(GPOBROWSEINFO, dwSize)
+///|
+/// `offsetof(GPOBROWSEINFO, dwSize)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_dwSize : Int = 0
-/// offsetof(GPOBROWSEINFO, dwFlags)
+///|
+/// `offsetof(GPOBROWSEINFO, dwFlags)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_dwFlags : Int = 4
-/// offsetof(GPOBROWSEINFO, hwndOwner)
+///|
+/// `offsetof(GPOBROWSEINFO, hwndOwner)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_hwndOwner : Int = 8
-/// offsetof(GPOBROWSEINFO, lpTitle)
+///|
+/// `offsetof(GPOBROWSEINFO, lpTitle)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_lpTitle : Int = 16
-/// offsetof(GPOBROWSEINFO, lpInitialOU)
+///|
+/// `offsetof(GPOBROWSEINFO, lpInitialOU)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_lpInitialOU : Int = 24
-/// offsetof(GPOBROWSEINFO, lpDSPath)
+///|
+/// `offsetof(GPOBROWSEINFO, lpDSPath)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_lpDSPath : Int = 32
-/// offsetof(GPOBROWSEINFO, dwDSPathSize)
+///|
+/// `offsetof(GPOBROWSEINFO, dwDSPathSize)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_dwDSPathSize : Int = 40
-/// offsetof(GPOBROWSEINFO, lpName)
+///|
+/// `offsetof(GPOBROWSEINFO, lpName)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_lpName : Int = 48
-/// offsetof(GPOBROWSEINFO, dwNameSize)
+///|
+/// `offsetof(GPOBROWSEINFO, dwNameSize)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_dwNameSize : Int = 56
-/// offsetof(GPOBROWSEINFO, gpoType)
+///|
+/// `offsetof(GPOBROWSEINFO, gpoType)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_gpoType : Int = 60
-/// offsetof(GPOBROWSEINFO, gpoHint)
+///|
+/// `offsetof(GPOBROWSEINFO, gpoHint)` (x64 bytes).
 pub const OFF_GPOBROWSEINFO_gpoHint : Int = 64
-/// offsetof(GROUP_POLICY_OBJECTA, dwOptions)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, dwOptions)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_dwOptions : Int = 0
-/// offsetof(GROUP_POLICY_OBJECTA, dwVersion)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, dwVersion)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_dwVersion : Int = 4
-/// offsetof(GROUP_POLICY_OBJECTA, lpDSPath)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lpDSPath)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lpDSPath : Int = 8
-/// offsetof(GROUP_POLICY_OBJECTA, lpFileSysPath)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lpFileSysPath)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lpFileSysPath : Int = 16
-/// offsetof(GROUP_POLICY_OBJECTA, lpDisplayName)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lpDisplayName)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lpDisplayName : Int = 24
-/// offsetof(GROUP_POLICY_OBJECTA, szGPOName)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, szGPOName)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_szGPOName : Int = 32
-/// offsetof(GROUP_POLICY_OBJECTA, GPOLink)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, GPOLink)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_GPOLink : Int = 84
-/// offsetof(GROUP_POLICY_OBJECTA, lParam)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lParam)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lParam : Int = 88
-/// offsetof(GROUP_POLICY_OBJECTA, pNext)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, pNext)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_pNext : Int = 96
-/// offsetof(GROUP_POLICY_OBJECTA, pPrev)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, pPrev)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_pPrev : Int = 104
-/// offsetof(GROUP_POLICY_OBJECTA, lpExtensions)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lpExtensions)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lpExtensions : Int = 112
-/// offsetof(GROUP_POLICY_OBJECTA, lParam2)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lParam2)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lParam2 : Int = 120
-/// offsetof(GROUP_POLICY_OBJECTA, lpLink)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTA, lpLink)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTA_lpLink : Int = 128
-/// offsetof(GROUP_POLICY_OBJECTW, dwOptions)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, dwOptions)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_dwOptions : Int = 0
-/// offsetof(GROUP_POLICY_OBJECTW, dwVersion)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, dwVersion)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_dwVersion : Int = 4
-/// offsetof(GROUP_POLICY_OBJECTW, lpDSPath)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lpDSPath)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lpDSPath : Int = 8
-/// offsetof(GROUP_POLICY_OBJECTW, lpFileSysPath)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lpFileSysPath)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lpFileSysPath : Int = 16
-/// offsetof(GROUP_POLICY_OBJECTW, lpDisplayName)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lpDisplayName)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lpDisplayName : Int = 24
-/// offsetof(GROUP_POLICY_OBJECTW, szGPOName)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, szGPOName)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_szGPOName : Int = 32
-/// offsetof(GROUP_POLICY_OBJECTW, GPOLink)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, GPOLink)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_GPOLink : Int = 132
-/// offsetof(GROUP_POLICY_OBJECTW, lParam)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lParam)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lParam : Int = 136
-/// offsetof(GROUP_POLICY_OBJECTW, pNext)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, pNext)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_pNext : Int = 144
-/// offsetof(GROUP_POLICY_OBJECTW, pPrev)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, pPrev)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_pPrev : Int = 152
-/// offsetof(GROUP_POLICY_OBJECTW, lpExtensions)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lpExtensions)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lpExtensions : Int = 160
-/// offsetof(GROUP_POLICY_OBJECTW, lParam2)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lParam2)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lParam2 : Int = 168
-/// offsetof(GROUP_POLICY_OBJECTW, lpLink)
+///|
+/// `offsetof(GROUP_POLICY_OBJECTW, lpLink)` (x64 bytes).
 pub const OFF_GROUP_POLICY_OBJECTW_lpLink : Int = 176
-/// offsetof(OBJECT_TYPE_LIST, Level)
+///|
+/// `offsetof(OBJECT_TYPE_LIST, Level)` (x64 bytes).
 pub const OFF_OBJECT_TYPE_LIST_Level : Int = 0
-/// offsetof(OBJECT_TYPE_LIST, Sbz)
+///|
+/// `offsetof(OBJECT_TYPE_LIST, Sbz)` (x64 bytes).
 pub const OFF_OBJECT_TYPE_LIST_Sbz : Int = 2
-/// offsetof(OBJECT_TYPE_LIST, ObjectType)
+///|
+/// `offsetof(OBJECT_TYPE_LIST, ObjectType)` (x64 bytes).
 pub const OFF_OBJECT_TYPE_LIST_ObjectType : Int = 8
-/// offsetof(POLICYSETTINGSTATUSINFO, szKey)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, szKey)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_szKey : Int = 0
-/// offsetof(POLICYSETTINGSTATUSINFO, szEventSource)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, szEventSource)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_szEventSource : Int = 8
-/// offsetof(POLICYSETTINGSTATUSINFO, szEventLogName)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, szEventLogName)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_szEventLogName : Int = 16
-/// offsetof(POLICYSETTINGSTATUSINFO, dwEventID)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, dwEventID)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_dwEventID : Int = 24
-/// offsetof(POLICYSETTINGSTATUSINFO, dwErrorCode)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, dwErrorCode)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_dwErrorCode : Int = 28
-/// offsetof(POLICYSETTINGSTATUSINFO, status)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, status)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_status : Int = 32
-/// offsetof(POLICYSETTINGSTATUSINFO, timeLogged)
+///|
+/// `offsetof(POLICYSETTINGSTATUSINFO, timeLogged)` (x64 bytes).
 pub const OFF_POLICYSETTINGSTATUSINFO_timeLogged : Int = 36
-/// offsetof(PRIVILEGE_SET, PrivilegeCount)
+///|
+/// `offsetof(PRIVILEGE_SET, PrivilegeCount)` (x64 bytes).
 pub const OFF_PRIVILEGE_SET_PrivilegeCount : Int = 0
-/// offsetof(PRIVILEGE_SET, Control)
+///|
+/// `offsetof(PRIVILEGE_SET, Control)` (x64 bytes).
 pub const OFF_PRIVILEGE_SET_Control : Int = 4
-/// offsetof(PRIVILEGE_SET, Privilege)
+///|
+/// `offsetof(PRIVILEGE_SET, Privilege)` (x64 bytes).
 pub const OFF_PRIVILEGE_SET_Privilege : Int = 8
 
-// dll: GPEDIT.dll
-// lp_browse_info: *GPOBROWSEINFO (buffer)
+///|
+/// Win32 API `BrowseForGPO` (`GPEDIT.dll`).
+/// - `lp_browse_info`: `*GPOBROWSEINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-browseforgpo>
 #cfg(platform="windows")
 #borrow(lp_browse_info)
 pub extern "C" fn browse_for_gpo(lp_browse_info : Bytes) -> Int32 = "BrowseForGPO"
 
-// dll: GPEDIT.dll
-// lp_gpo: pointer typedef PWSTR (addr; 0=NULL)
-// lp_container: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreateGPOLink` (`GPEDIT.dll`).
+/// - `lp_gpo`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
 pub extern "C" fn create_gpo_link(lp_gpo : UInt64, lp_container : UInt64, f_high_priority : Int32) -> Int32 = "CreateGPOLink"
 
-// dll: GPEDIT.dll
-// lp_container: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DeleteAllGPOLinks` (`GPEDIT.dll`).
+/// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
 #cfg(platform="windows")
 pub extern "C" fn delete_all_gpo_links(lp_container : UInt64) -> Int32 = "DeleteAllGPOLinks"
 
-// dll: GPEDIT.dll
-// lp_gpo: pointer typedef PWSTR (addr; 0=NULL)
-// lp_container: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DeleteGPOLink` (`GPEDIT.dll`).
+/// - `lp_gpo`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
 #cfg(platform="windows")
 pub extern "C" fn delete_gpo_link(lp_gpo : UInt64, lp_container : UInt64) -> Int32 = "DeleteGPOLink"
 
-// dll: GPEDIT.dll
-// lp_name_space: pointer typedef PWSTR (addr; 0=NULL)
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ExportRSoPData` (`GPEDIT.dll`).
+/// - `lp_name_space`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
 #cfg(platform="windows")
 pub extern "C" fn export_r_so_p_data(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ExportRSoPData"
 
-// dll: USERENV.dll
-// p_gpo_list: *GROUP_POLICY_OBJECTA (buffer)
+///|
+/// Win32 API `FreeGPOListA` (`USERENV.dll`).
+/// - `p_gpo_list`: `*GROUP_POLICY_OBJECTA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolista>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
 pub extern "C" fn free_gpo_list_a(p_gpo_list : Bytes) -> Int32 = "FreeGPOListA"
 
-// dll: USERENV.dll
-// p_gpo_list: *GROUP_POLICY_OBJECTW (buffer)
+///|
+/// Win32 API `FreeGPOListW` (`USERENV.dll`).
+/// - `p_gpo_list`: `*GROUP_POLICY_OBJECTW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolistw>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
 pub extern "C" fn free_gpo_list_w(p_gpo_list : Bytes) -> Int32 = "FreeGPOListW"
 
-// dll: USERENV.dll
-// p_machine_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// p_sid_user: pointer typedef PSID (addr; optional, 0=NULL)
-// p_guid_extension: *Guid (buffer)
-// pp_gpo_list: ptr (buffer)
+///|
+/// Win32 API `GetAppliedGPOListA` (`USERENV.dll`).
+/// - `p_machine_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `p_sid_user`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_guid_extension`: `*Guid` (buffer)
+/// - `pp_gpo_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolista>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
 pub extern "C" fn get_applied_gpo_list_a(dw_flags : UInt32, p_machine_name : UInt64, p_sid_user : UInt64, p_guid_extension : Bytes, pp_gpo_list : Bytes) -> UInt32 = "GetAppliedGPOListA"
 
-// dll: USERENV.dll
-// p_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_sid_user: pointer typedef PSID (addr; optional, 0=NULL)
-// p_guid_extension: *Guid (buffer)
-// pp_gpo_list: ptr (buffer)
+///|
+/// Win32 API `GetAppliedGPOListW` (`USERENV.dll`).
+/// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_sid_user`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_guid_extension`: `*Guid` (buffer)
+/// - `pp_gpo_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolistw>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
 pub extern "C" fn get_applied_gpo_list_w(dw_flags : UInt32, p_machine_name : UInt64, p_sid_user : UInt64, p_guid_extension : Bytes, pp_gpo_list : Bytes) -> UInt32 = "GetAppliedGPOListW"
 
-// dll: USERENV.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// lp_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_host_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_computer_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// p_gpo_list: ptr (buffer)
+///|
+/// Win32 API `GetGPOListA` (`USERENV.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_host_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_computer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `p_gpo_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolista>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
 pub extern "C" fn get_gpo_list_a(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : Bytes) -> Int32 = "GetGPOListA"
 
-// dll: USERENV.dll
-// h_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_host_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_computer_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_gpo_list: ptr (buffer)
+///|
+/// Win32 API `GetGPOListW` (`USERENV.dll`).
+/// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_host_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_gpo_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
 pub extern "C" fn get_gpo_list_w(h_token : UInt64, lp_name : UInt64, lp_host_name : UInt64, lp_computer_name : UInt64, dw_flags : UInt32, p_gpo_list : Bytes) -> Int32 = "GetGPOListW"
 
-// dll: GPEDIT.dll
-// lp_name_space: pointer typedef PWSTR (addr; 0=NULL)
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ImportRSoPData` (`GPEDIT.dll`).
+/// - `lp_name_space`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
 #cfg(platform="windows")
 pub extern "C" fn import_r_so_p_data(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ImportRSoPData"
 
-// dll: USERENV.dll
-// p_principal_self_sid: pointer typedef PSID (addr; optional, 0=NULL)
-// p_rsop_token: ptr (addr; 0=NULL)
-// p_object_type_list: *OBJECT_TYPE_LIST (addr; optional, 0=NULL)
-// p_generic_mapping: *GENERIC_MAPPING (buffer)
-// p_privilege_set: *PRIVILEGE_SET (addr; optional, 0=NULL)
-// pdw_privilege_set_length: ptr (addr; optional, 0=NULL)
-// pdw_granted_access_mask: ptr (buffer)
-// pb_access_status: ptr (buffer)
+///|
+/// Win32 API `RsopAccessCheckByType` (`USERENV.dll`).
+/// - `p_principal_self_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_rsop_token`: ptr (addr; 0=NULL)
+/// - `p_object_type_list`: `*OBJECT_TYPE_LIST` (addr; optional, 0=NULL)
+/// - `p_generic_mapping`: `*GENERIC_MAPPING` (buffer)
+/// - `p_privilege_set`: `*PRIVILEGE_SET` (addr; optional, 0=NULL)
+/// - `pdw_privilege_set_length`: ptr (addr; optional, 0=NULL)
+/// - `pdw_granted_access_mask`: ptr (buffer)
+/// - `pb_access_status`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
 #borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
 pub extern "C" fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopAccessCheckByType"
 
-// dll: USERENV.dll
-// psz_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_rsop_token: ptr (addr; 0=NULL)
-// pdw_granted_access_mask: ptr (buffer)
-// pb_access_status: ptr (buffer)
+///|
+/// Win32 API `RsopFileAccessCheck` (`USERENV.dll`).
+/// - `psz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_rsop_token`: ptr (addr; 0=NULL)
+/// - `pdw_granted_access_mask`: ptr (buffer)
+/// - `pb_access_status`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
 #borrow(pdw_granted_access_mask, pb_access_status)
 pub extern "C" fn rsop_file_access_check(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopFileAccessCheck"
 
-// dll: USERENV.dll
+///|
+/// Win32 API `RsopResetPolicySettingStatus` (`USERENV.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
 pub extern "C" fn rsop_reset_policy_setting_status(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64) -> Int32 = "RsopResetPolicySettingStatus"
 
-// dll: USERENV.dll
-// p_status: *POLICYSETTINGSTATUSINFO (buffer)
+///|
+/// Win32 API `RsopSetPolicySettingStatus` (`USERENV.dll`).
+/// - `p_status`: `*POLICYSETTINGSTATUSINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
 #borrow(p_status)
 pub extern "C" fn rsop_set_policy_setting_status(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64, n_info : UInt32, p_status : Bytes) -> Int32 = "RsopSetPolicySettingStatus"

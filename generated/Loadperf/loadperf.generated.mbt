@@ -5,73 +5,91 @@
 ///|
 pub const WIN32_PACKAGE : String = "Loadperf"
 
-// dll: loadperf.dll
-// sz_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// sz_comment_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `BackupPerfRegistryToFileW` (`loadperf.dll`).
+/// - `sz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_comment_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn backup_perf_registry_to_file_w(sz_file_name : UInt64, sz_comment_string : UInt64) -> UInt32 = "BackupPerfRegistryToFileW"
 
-// dll: loadperf.dll
-// sz_computer_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_ini_file: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `InstallPerfDllA` (`loadperf.dll`).
+/// - `sz_computer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_ini_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdlla>
 #cfg(platform="windows")
 pub extern "C" fn install_perf_dll_a(sz_computer_name : UInt64, lp_ini_file : UInt64, dw_flags : UInt64) -> UInt32 = "InstallPerfDllA"
 
-// dll: loadperf.dll
-// sz_computer_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_ini_file: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `InstallPerfDllW` (`loadperf.dll`).
+/// - `sz_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_ini_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
 #cfg(platform="windows")
 pub extern "C" fn install_perf_dll_w(sz_computer_name : UInt64, lp_ini_file : UInt64, dw_flags : UInt64) -> UInt32 = "InstallPerfDllW"
 
-// dll: loadperf.dll
-// lp_command_line: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadPerfCounterTextStringsA` (`loadperf.dll`).
+/// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsa>
 #cfg(platform="windows")
 pub extern "C" fn load_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsA"
 
-// dll: loadperf.dll
-// lp_command_line: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadPerfCounterTextStringsW` (`loadperf.dll`).
+/// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw>
 #cfg(platform="windows")
 pub extern "C" fn load_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsW"
 
-// dll: loadperf.dll
-// sz_file_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// sz_lang_id: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RestorePerfRegistryFromFileW` (`loadperf.dll`).
+/// - `sz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `sz_lang_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn restore_perf_registry_from_file_w(sz_file_name : UInt64, sz_lang_id : UInt64) -> UInt32 = "RestorePerfRegistryFromFileW"
 
-// dll: loadperf.dll
-// sz_reserved: pointer typedef PSTR (addr; optional, 0=NULL)
-// sz_service_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetServiceAsTrustedA` (`loadperf.dll`).
+/// - `sz_reserved`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `sz_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn set_service_as_trusted_a(sz_reserved : UInt64, sz_service_name : UInt64) -> UInt32 = "SetServiceAsTrustedA"
 
-// dll: loadperf.dll
-// sz_reserved: pointer typedef PWSTR (addr; optional, 0=NULL)
-// sz_service_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetServiceAsTrustedW` (`loadperf.dll`).
+/// - `sz_reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `sz_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn set_service_as_trusted_w(sz_reserved : UInt64, sz_service_name : UInt64) -> UInt32 = "SetServiceAsTrustedW"
 
-// dll: loadperf.dll
-// lp_command_line: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `UnloadPerfCounterTextStringsA` (`loadperf.dll`).
+/// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsa>
 #cfg(platform="windows")
 pub extern "C" fn unload_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsA"
 
-// dll: loadperf.dll
-// lp_command_line: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `UnloadPerfCounterTextStringsW` (`loadperf.dll`).
+/// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw>
 #cfg(platform="windows")
 pub extern "C" fn unload_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsW"
 
-// dll: loadperf.dll
-// sz_new_ctr_file_path: pointer typedef PSTR (addr; 0=NULL)
-// sz_new_hlp_file_path: pointer typedef PSTR (addr; optional, 0=NULL)
-// sz_language_id: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `UpdatePerfNameFilesA` (`loadperf.dll`).
+/// - `sz_new_ctr_file_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `sz_new_hlp_file_path`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `sz_language_id`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn update_perf_name_files_a(sz_new_ctr_file_path : UInt64, sz_new_hlp_file_path : UInt64, sz_language_id : UInt64, dw_modes : UInt64) -> UInt32 = "UpdatePerfNameFilesA"
 
-// dll: loadperf.dll
-// sz_new_ctr_file_path: pointer typedef PWSTR (addr; 0=NULL)
-// sz_new_hlp_file_path: pointer typedef PWSTR (addr; optional, 0=NULL)
-// sz_language_id: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `UpdatePerfNameFilesW` (`loadperf.dll`).
+/// - `sz_new_ctr_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_new_hlp_file_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `sz_language_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn update_perf_name_files_w(sz_new_ctr_file_path : UInt64, sz_new_hlp_file_path : UInt64, sz_language_id : UInt64, dw_modes : UInt64) -> UInt32 = "UpdatePerfNameFilesW"
 

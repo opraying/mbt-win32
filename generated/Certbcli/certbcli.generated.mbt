@@ -5,127 +5,164 @@
 ///|
 pub const WIN32_PACKAGE : String = "Certbcli"
 
-/// sizeof(CSEDB_RSTMAPW)
+///|
+/// `sizeof(CSEDB_RSTMAPW)` (x64 bytes).
 pub const SIZEOF_CSEDB_RSTMAPW : Int = 16
 
-/// offsetof(CSEDB_RSTMAPW, pwszDatabaseName)
+///|
+/// `offsetof(CSEDB_RSTMAPW, pwszDatabaseName)` (x64 bytes).
 pub const OFF_CSEDB_RSTMAPW_pwszDatabaseName : Int = 0
-/// offsetof(CSEDB_RSTMAPW, pwszNewDatabaseName)
+///|
+/// `offsetof(CSEDB_RSTMAPW, pwszNewDatabaseName)` (x64 bytes).
 pub const OFF_CSEDB_RSTMAPW_pwszNewDatabaseName : Int = 8
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvBackupClose` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupclose>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_close(hbc : UInt64) -> Int32 = "CertSrvBackupClose"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvBackupEnd` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupend>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_end(hbc : UInt64) -> Int32 = "CertSrvBackupEnd"
 
-// dll: certadm.dll
-// pv: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvBackupFree` (`certadm.dll`).
+/// - `pv`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupfree>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_free(pv : UInt64) -> Unit = "CertSrvBackupFree"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// ppwszz_backup_log_files: ptr (buffer)
-// pcb_size: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupGetBackupLogsW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `ppwszz_backup_log_files`: ptr (buffer)
+/// - `pcb_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetbackuplogsw>
 #cfg(platform="windows")
 #borrow(ppwszz_backup_log_files, pcb_size)
 pub extern "C" fn cert_srv_backup_get_backup_logs_w(hbc : UInt64, ppwszz_backup_log_files : Bytes, pcb_size : Bytes) -> Int32 = "CertSrvBackupGetBackupLogsW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// ppwszz_attachment_information: ptr (buffer)
-// pcb_size: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupGetDatabaseNamesW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `ppwszz_attachment_information`: ptr (buffer)
+/// - `pcb_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetdatabasenamesw>
 #cfg(platform="windows")
 #borrow(ppwszz_attachment_information, pcb_size)
 pub extern "C" fn cert_srv_backup_get_database_names_w(hbc : UInt64, ppwszz_attachment_information : Bytes, pcb_size : Bytes) -> Int32 = "CertSrvBackupGetDatabaseNamesW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// ppwszz_file_list: ptr (buffer)
-// pcb_size: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupGetDynamicFileListW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `ppwszz_file_list`: ptr (buffer)
+/// - `pcb_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetdynamicfilelistw>
 #cfg(platform="windows")
 #borrow(ppwszz_file_list, pcb_size)
 pub extern "C" fn cert_srv_backup_get_dynamic_file_list_w(hbc : UInt64, ppwszz_file_list : Bytes, pcb_size : Bytes) -> Int32 = "CertSrvBackupGetDynamicFileListW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// pwsz_attachment_name: pointer typedef PWSTR (addr; 0=NULL)
-// pli_file_size: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupOpenFileW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `pwsz_attachment_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pli_file_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupopenfilew>
 #cfg(platform="windows")
 #borrow(pli_file_size)
 pub extern "C" fn cert_srv_backup_open_file_w(hbc : UInt64, pwsz_attachment_name : UInt64, cb_read_hint_size : UInt32, pli_file_size : Bytes) -> Int32 = "CertSrvBackupOpenFileW"
 
-// dll: certadm.dll
-// pwsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// phbc: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupPrepareW` (`certadm.dll`).
+/// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `phbc`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackuppreparew>
 #cfg(platform="windows")
 #borrow(phbc)
 pub extern "C" fn cert_srv_backup_prepare_w(pwsz_server_name : UInt64, grbit_jet : UInt32, dw_backup_flags : UInt32, phbc : Bytes) -> Int32 = "CertSrvBackupPrepareW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// pv_buffer: ptr (addr; 0=NULL)
-// pcb_read: ptr (buffer)
+///|
+/// Win32 API `CertSrvBackupRead` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `pv_buffer`: ptr (addr; 0=NULL)
+/// - `pcb_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupread>
 #cfg(platform="windows")
 #borrow(pcb_read)
 pub extern "C" fn cert_srv_backup_read(hbc : UInt64, pv_buffer : UInt64, cb_buffer : UInt32, pcb_read : Bytes) -> Int32 = "CertSrvBackupRead"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvBackupTruncateLogs` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackuptruncatelogs>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_truncate_logs(hbc : UInt64) -> Int32 = "CertSrvBackupTruncateLogs"
 
-// dll: certadm.dll
-// pwsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// pf_server_online: ptr (buffer)
+///|
+/// Win32 API `CertSrvIsServerOnlineW` (`certadm.dll`).
+/// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pf_server_online`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvisserveronlinew>
 #cfg(platform="windows")
 #borrow(pf_server_online)
 pub extern "C" fn cert_srv_is_server_online_w(pwsz_server_name : UInt64, pf_server_online : Bytes) -> Int32 = "CertSrvIsServerOnlineW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvRestoreEnd` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreend>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_restore_end(hbc : UInt64) -> Int32 = "CertSrvRestoreEnd"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// ppwszz_database_location_list: ptr (buffer)
-// pcb_size: ptr (buffer)
+///|
+/// Win32 API `CertSrvRestoreGetDatabaseLocationsW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `ppwszz_database_location_list`: ptr (buffer)
+/// - `pcb_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoregetdatabaselocationsw>
 #cfg(platform="windows")
 #borrow(ppwszz_database_location_list, pcb_size)
 pub extern "C" fn cert_srv_restore_get_database_locations_w(hbc : UInt64, ppwszz_database_location_list : Bytes, pcb_size : Bytes) -> Int32 = "CertSrvRestoreGetDatabaseLocationsW"
 
-// dll: certadm.dll
-// pwsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// phbc: ptr (buffer)
+///|
+/// Win32 API `CertSrvRestorePrepareW` (`certadm.dll`).
+/// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `phbc`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestorepreparew>
 #cfg(platform="windows")
 #borrow(phbc)
 pub extern "C" fn cert_srv_restore_prepare_w(pwsz_server_name : UInt64, dw_restore_flags : UInt32, phbc : Bytes) -> Int32 = "CertSrvRestorePrepareW"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvRestoreRegisterComplete` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreregistercomplete>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_restore_register_complete(hbc : UInt64, hr_restore_state : Int32) -> Int32 = "CertSrvRestoreRegisterComplete"
 
-// dll: certadm.dll
-// hbc: ptr (addr; 0=NULL)
-// pwsz_check_point_file_path: pointer typedef PWSTR (addr; 0=NULL)
-// pwsz_log_path: pointer typedef PWSTR (addr; 0=NULL)
-// rgrstmap: *CSEDB_RSTMAPW (buffer)
-// pwsz_backup_log_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CertSrvRestoreRegisterW` (`certadm.dll`).
+/// - `hbc`: ptr (addr; 0=NULL)
+/// - `pwsz_check_point_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pwsz_log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `rgrstmap`: `*CSEDB_RSTMAPW` (buffer)
+/// - `pwsz_backup_log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreregisterw>
 #cfg(platform="windows")
 #borrow(rgrstmap)
 pub extern "C" fn cert_srv_restore_register_w(hbc : UInt64, pwsz_check_point_file_path : UInt64, pwsz_log_path : UInt64, rgrstmap : Bytes, crstmap : Int32, pwsz_backup_log_path : UInt64, gen_low : UInt32, gen_high : UInt32) -> Int32 = "CertSrvRestoreRegisterW"
 
-// dll: certadm.dll
-// pwsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// pcb_out: ptr (buffer)
-// ppb_out: ptr (buffer)
+///|
+/// Win32 API `CertSrvServerControlW` (`certadm.dll`).
+/// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pcb_out`: ptr (buffer)
+/// - `ppb_out`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvservercontrolw>
 #cfg(platform="windows")
 #borrow(pcb_out, ppb_out)
 pub extern "C" fn cert_srv_server_control_w(pwsz_server_name : UInt64, dw_control_flags : UInt32, pcb_out : Bytes, ppb_out : Bytes) -> Int32 = "CertSrvServerControlW"

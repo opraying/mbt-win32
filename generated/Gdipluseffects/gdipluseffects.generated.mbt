@@ -5,37 +5,42 @@
 ///|
 pub const WIN32_PACKAGE : String = "Gdipluseffects"
 
-// dll: gdiplus.dll
-// guid: Guid by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_Guid buffer, the callee may modify it)
-// effect: ptr (buffer)
+///|
+/// Win32 API `GdipCreateEffect` (`gdiplus.dll`).
+/// - `guid`: `Guid` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_Guid` buffer, the callee may modify it)
+/// - `effect`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(guid, effect)
 pub extern "C" fn gdip_create_effect(guid : Bytes, effect : Bytes) -> Int32 = "GdipCreateEffect"
 
-// dll: gdiplus.dll
-// effect: ptr (buffer)
+///|
+/// Win32 API `GdipDeleteEffect` (`gdiplus.dll`).
+/// - `effect`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(effect)
 pub extern "C" fn gdip_delete_effect(effect : Bytes) -> Int32 = "GdipDeleteEffect"
 
-// dll: gdiplus.dll
-// effect: ptr (buffer)
-// size: ptr (buffer)
+///|
+/// Win32 API `GdipGetEffectParameterSize` (`gdiplus.dll`).
+/// - `effect`: ptr (buffer)
+/// - `size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(effect, size)
 pub extern "C" fn gdip_get_effect_parameter_size(effect : Bytes, size : Bytes) -> Int32 = "GdipGetEffectParameterSize"
 
-// dll: gdiplus.dll
-// effect: ptr (buffer)
-// size: ptr (buffer)
-// params: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GdipGetEffectParameters` (`gdiplus.dll`).
+/// - `effect`: ptr (buffer)
+/// - `size`: ptr (buffer)
+/// - `params`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(effect, size)
 pub extern "C" fn gdip_get_effect_parameters(effect : Bytes, size : Bytes, params : UInt64) -> Int32 = "GdipGetEffectParameters"
 
-// dll: gdiplus.dll
-// effect: ptr (buffer)
-// params: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GdipSetEffectParameters` (`gdiplus.dll`).
+/// - `effect`: ptr (buffer)
+/// - `params`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(effect)
 pub extern "C" fn gdip_set_effect_parameters(effect : Bytes, params : UInt64, size : UInt32) -> Int32 = "GdipSetEffectParameters"

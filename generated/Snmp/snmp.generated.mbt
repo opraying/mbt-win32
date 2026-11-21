@@ -5,174 +5,239 @@
 ///|
 pub const WIN32_PACKAGE : String = "Snmp"
 
-/// sizeof(AsnAny)
+///|
+/// `sizeof(AsnAny)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnany>
 pub const SIZEOF_AsnAny : Int = 20
-/// sizeof(AsnObjectIdentifier)
+///|
+/// `sizeof(AsnObjectIdentifier)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnobjectidentifier>
 pub const SIZEOF_AsnObjectIdentifier : Int = 12
-/// sizeof(AsnOctetString)
+///|
+/// `sizeof(AsnOctetString)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnoctetstring>
 pub const SIZEOF_AsnOctetString : Int = 16
-/// sizeof(SnmpVarBind)
+///|
+/// `sizeof(SnmpVarBind)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbind>
 pub const SIZEOF_SnmpVarBind : Int = 32
-/// sizeof(SnmpVarBindList)
+///|
+/// `sizeof(SnmpVarBindList)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbindlist>
 pub const SIZEOF_SnmpVarBindList : Int = 12
 
-/// offsetof(AsnAny, asnType)
+///|
+/// `offsetof(AsnAny, asnType)` (x64 bytes).
 pub const OFF_AsnAny_asnType : Int = 0
-/// offsetof(AsnAny, asnValue)
+///|
+/// `offsetof(AsnAny, asnValue)` (x64 bytes).
 pub const OFF_AsnAny_asnValue : Int = 4
-/// offsetof(AsnObjectIdentifier, idLength)
+///|
+/// `offsetof(AsnObjectIdentifier, idLength)` (x64 bytes).
 pub const OFF_AsnObjectIdentifier_idLength : Int = 0
-/// offsetof(AsnObjectIdentifier, ids)
+///|
+/// `offsetof(AsnObjectIdentifier, ids)` (x64 bytes).
 pub const OFF_AsnObjectIdentifier_ids : Int = 4
-/// offsetof(AsnOctetString, stream)
+///|
+/// `offsetof(AsnOctetString, stream)` (x64 bytes).
 pub const OFF_AsnOctetString_stream : Int = 0
-/// offsetof(AsnOctetString, length)
+///|
+/// `offsetof(AsnOctetString, length)` (x64 bytes).
 pub const OFF_AsnOctetString_length : Int = 8
-/// offsetof(AsnOctetString, dynamic)
+///|
+/// `offsetof(AsnOctetString, dynamic)` (x64 bytes).
 pub const OFF_AsnOctetString_dynamic : Int = 12
-/// offsetof(SnmpVarBind, name)
+///|
+/// `offsetof(SnmpVarBind, name)` (x64 bytes).
 pub const OFF_SnmpVarBind_name : Int = 0
-/// offsetof(SnmpVarBind, value)
+///|
+/// `offsetof(SnmpVarBind, value)` (x64 bytes).
 pub const OFF_SnmpVarBind_value : Int = 12
-/// offsetof(SnmpVarBindList, list)
+///|
+/// `offsetof(SnmpVarBindList, list)` (x64 bytes).
 pub const OFF_SnmpVarBindList_list : Int = 0
-/// offsetof(SnmpVarBindList, len)
+///|
+/// `offsetof(SnmpVarBindList, len)` (x64 bytes).
 pub const OFF_SnmpVarBindList_len : Int = 8
 
-// dll: snmpapi.dll
-// p_any_dst: *AsnAny (buffer)
-// p_any_src: *AsnAny (buffer)
+///|
+/// Win32 API `SnmpUtilAsnAnyCpy` (`snmpapi.dll`).
+/// - `p_any_dst`: `*AsnAny` (buffer)
+/// - `p_any_src`: `*AsnAny` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanycpy>
 #cfg(platform="windows")
 #borrow(p_any_dst, p_any_src)
 pub extern "C" fn snmp_util_asn_any_cpy(p_any_dst : Bytes, p_any_src : Bytes) -> Int32 = "SnmpUtilAsnAnyCpy"
 
-// dll: snmpapi.dll
-// p_any: *AsnAny (buffer)
+///|
+/// Win32 API `SnmpUtilAsnAnyFree` (`snmpapi.dll`).
+/// - `p_any`: `*AsnAny` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanyfree>
 #cfg(platform="windows")
 #borrow(p_any)
 pub extern "C" fn snmp_util_asn_any_free(p_any : Bytes) -> Unit = "SnmpUtilAsnAnyFree"
 
-// dll: snmpapi.dll
-// ids: ptr (buffer)
+///|
+/// Win32 API `SnmpUtilIdsToA` (`snmpapi.dll`).
+/// - `ids`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilidstoa>
 #cfg(platform="windows")
 #borrow(ids)
 pub extern "C" fn snmp_util_ids_to_a(ids : Bytes, id_length : UInt32) -> UInt64 = "SnmpUtilIdsToA"
 
-// dll: snmpapi.dll
+///|
+/// Win32 API `SnmpUtilMemAlloc` (`snmpapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_alloc(n_bytes : UInt32) -> UInt64 = "SnmpUtilMemAlloc"
 
-// dll: snmpapi.dll
-// p_mem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SnmpUtilMemFree` (`snmpapi.dll`).
+/// - `p_mem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemfree>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_free(p_mem : UInt64) -> Unit = "SnmpUtilMemFree"
 
-// dll: snmpapi.dll
-// p_mem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SnmpUtilMemReAlloc` (`snmpapi.dll`).
+/// - `p_mem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemrealloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_re_alloc(p_mem : UInt64, n_bytes : UInt32) -> UInt64 = "SnmpUtilMemReAlloc"
 
-// dll: snmpapi.dll
-// p_octets1: *AsnOctetString (buffer)
-// p_octets2: *AsnOctetString (buffer)
+///|
+/// Win32 API `SnmpUtilOctetsCmp` (`snmpapi.dll`).
+/// - `p_octets1`: `*AsnOctetString` (buffer)
+/// - `p_octets2`: `*AsnOctetString` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscmp>
 #cfg(platform="windows")
 #borrow(p_octets1, p_octets2)
 pub extern "C" fn snmp_util_octets_cmp(p_octets1 : Bytes, p_octets2 : Bytes) -> Int32 = "SnmpUtilOctetsCmp"
 
-// dll: snmpapi.dll
-// p_octets_dst: *AsnOctetString (buffer)
-// p_octets_src: *AsnOctetString (buffer)
+///|
+/// Win32 API `SnmpUtilOctetsCpy` (`snmpapi.dll`).
+/// - `p_octets_dst`: `*AsnOctetString` (buffer)
+/// - `p_octets_src`: `*AsnOctetString` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscpy>
 #cfg(platform="windows")
 #borrow(p_octets_dst, p_octets_src)
 pub extern "C" fn snmp_util_octets_cpy(p_octets_dst : Bytes, p_octets_src : Bytes) -> Int32 = "SnmpUtilOctetsCpy"
 
-// dll: snmpapi.dll
-// p_octets: *AsnOctetString (buffer)
+///|
+/// Win32 API `SnmpUtilOctetsFree` (`snmpapi.dll`).
+/// - `p_octets`: `*AsnOctetString` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsfree>
 #cfg(platform="windows")
 #borrow(p_octets)
 pub extern "C" fn snmp_util_octets_free(p_octets : Bytes) -> Unit = "SnmpUtilOctetsFree"
 
-// dll: snmpapi.dll
-// p_octets1: *AsnOctetString (buffer)
-// p_octets2: *AsnOctetString (buffer)
+///|
+/// Win32 API `SnmpUtilOctetsNCmp` (`snmpapi.dll`).
+/// - `p_octets1`: `*AsnOctetString` (buffer)
+/// - `p_octets2`: `*AsnOctetString` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsncmp>
 #cfg(platform="windows")
 #borrow(p_octets1, p_octets2)
 pub extern "C" fn snmp_util_octets_n_cmp(p_octets1 : Bytes, p_octets2 : Bytes, n_chars : UInt32) -> Int32 = "SnmpUtilOctetsNCmp"
 
-// dll: snmpapi.dll
-// p_oid_dst: *AsnObjectIdentifier (buffer)
-// p_oid_src: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidAppend` (`snmpapi.dll`).
+/// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidappend>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
 pub extern "C" fn snmp_util_oid_append(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int32 = "SnmpUtilOidAppend"
 
-// dll: snmpapi.dll
-// p_oid1: *AsnObjectIdentifier (buffer)
-// p_oid2: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidCmp` (`snmpapi.dll`).
+/// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
 pub extern "C" fn snmp_util_oid_cmp(p_oid1 : Bytes, p_oid2 : Bytes) -> Int32 = "SnmpUtilOidCmp"
 
-// dll: snmpapi.dll
-// p_oid_dst: *AsnObjectIdentifier (buffer)
-// p_oid_src: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidCpy` (`snmpapi.dll`).
+/// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
 pub extern "C" fn snmp_util_oid_cpy(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int32 = "SnmpUtilOidCpy"
 
-// dll: snmpapi.dll
-// p_oid: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidFree` (`snmpapi.dll`).
+/// - `p_oid`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidfree>
 #cfg(platform="windows")
 #borrow(p_oid)
 pub extern "C" fn snmp_util_oid_free(p_oid : Bytes) -> Unit = "SnmpUtilOidFree"
 
-// dll: snmpapi.dll
-// p_oid1: *AsnObjectIdentifier (buffer)
-// p_oid2: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidNCmp` (`snmpapi.dll`).
+/// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidncmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
 pub extern "C" fn snmp_util_oid_n_cmp(p_oid1 : Bytes, p_oid2 : Bytes, n_sub_ids : UInt32) -> Int32 = "SnmpUtilOidNCmp"
 
-// dll: snmpapi.dll
-// oid: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidToA` (`snmpapi.dll`).
+/// - `oid`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidtoa>
 #cfg(platform="windows")
 #borrow(oid)
 pub extern "C" fn snmp_util_oid_to_a(oid : Bytes) -> UInt64 = "SnmpUtilOidToA"
 
-// dll: snmpapi.dll
-// p_any: *AsnAny (buffer)
+///|
+/// Win32 API `SnmpUtilPrintAsnAny` (`snmpapi.dll`).
+/// - `p_any`: `*AsnAny` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintasnany>
 #cfg(platform="windows")
 #borrow(p_any)
 pub extern "C" fn snmp_util_print_asn_any(p_any : Bytes) -> Unit = "SnmpUtilPrintAsnAny"
 
-// dll: snmpapi.dll
-// oid: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilPrintOid` (`snmpapi.dll`).
+/// - `oid`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintoid>
 #cfg(platform="windows")
 #borrow(oid)
 pub extern "C" fn snmp_util_print_oid(oid : Bytes) -> Unit = "SnmpUtilPrintOid"
 
-// dll: snmpapi.dll
-// p_vb_dst: *SnmpVarBind (buffer)
-// p_vb_src: *SnmpVarBind (buffer)
+///|
+/// Win32 API `SnmpUtilVarBindCpy` (`snmpapi.dll`).
+/// - `p_vb_dst`: `*SnmpVarBind` (buffer)
+/// - `p_vb_src`: `*SnmpVarBind` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindcpy>
 #cfg(platform="windows")
 #borrow(p_vb_dst, p_vb_src)
 pub extern "C" fn snmp_util_var_bind_cpy(p_vb_dst : Bytes, p_vb_src : Bytes) -> Int32 = "SnmpUtilVarBindCpy"
 
-// dll: snmpapi.dll
-// p_vb: *SnmpVarBind (buffer)
+///|
+/// Win32 API `SnmpUtilVarBindFree` (`snmpapi.dll`).
+/// - `p_vb`: `*SnmpVarBind` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindfree>
 #cfg(platform="windows")
 #borrow(p_vb)
 pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBindFree"
 
-// dll: snmpapi.dll
-// p_vbl_dst: *SnmpVarBindList (buffer)
-// p_vbl_src: *SnmpVarBindList (buffer)
+///|
+/// Win32 API `SnmpUtilVarBindListCpy` (`snmpapi.dll`).
+/// - `p_vbl_dst`: `*SnmpVarBindList` (buffer)
+/// - `p_vbl_src`: `*SnmpVarBindList` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistcpy>
 #cfg(platform="windows")
 #borrow(p_vbl_dst, p_vbl_src)
 pub extern "C" fn snmp_util_var_bind_list_cpy(p_vbl_dst : Bytes, p_vbl_src : Bytes) -> Int32 = "SnmpUtilVarBindListCpy"
 
-// dll: snmpapi.dll
-// p_vbl: *SnmpVarBindList (buffer)
+///|
+/// Win32 API `SnmpUtilVarBindListFree` (`snmpapi.dll`).
+/// - `p_vbl`: `*SnmpVarBindList` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistfree>
 #cfg(platform="windows")
 #borrow(p_vbl)
 pub extern "C" fn snmp_util_var_bind_list_free(p_vbl : Bytes) -> Unit = "SnmpUtilVarBindListFree"

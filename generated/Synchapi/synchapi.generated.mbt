@@ -5,143 +5,197 @@
 ///|
 pub const WIN32_PACKAGE : String = "Synchapi"
 
-/// sizeof(CRITICAL_SECTION)
+///|
+/// `sizeof(CRITICAL_SECTION)` (x64 bytes).
 pub const SIZEOF_CRITICAL_SECTION : Int = 40
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(CRITICAL_SECTION, DebugInfo)
+///|
+/// `offsetof(CRITICAL_SECTION, DebugInfo)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_DebugInfo : Int = 0
-/// offsetof(CRITICAL_SECTION, LockCount)
+///|
+/// `offsetof(CRITICAL_SECTION, LockCount)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_LockCount : Int = 8
-/// offsetof(CRITICAL_SECTION, RecursionCount)
+///|
+/// `offsetof(CRITICAL_SECTION, RecursionCount)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_RecursionCount : Int = 12
-/// offsetof(CRITICAL_SECTION, OwningThread)
+///|
+/// `offsetof(CRITICAL_SECTION, OwningThread)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_OwningThread : Int = 16
-/// offsetof(CRITICAL_SECTION, LockSemaphore)
+///|
+/// `offsetof(CRITICAL_SECTION, LockSemaphore)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_LockSemaphore : Int = 24
-/// offsetof(CRITICAL_SECTION, SpinCount)
+///|
+/// `offsetof(CRITICAL_SECTION, SpinCount)` (x64 bytes).
 pub const OFF_CRITICAL_SECTION_SpinCount : Int = 32
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: KERNEL32.dll
-// lp_event_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateEventA` (`KERNEL32.dll`).
+/// - `lp_event_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventa>
 #cfg(platform="windows")
 pub extern "C" fn create_event_a(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventA"
 
-// dll: KERNEL32.dll
-// lp_event_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateEventW` (`KERNEL32.dll`).
+/// - `lp_event_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
 #cfg(platform="windows")
 pub extern "C" fn create_event_w(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventW"
 
-// dll: KERNEL32.dll
-// lp_mutex_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateMutexA` (`KERNEL32.dll`).
+/// - `lp_mutex_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexa>
 #cfg(platform="windows")
 pub extern "C" fn create_mutex_a(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexA"
 
-// dll: KERNEL32.dll
-// lp_mutex_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateMutexW` (`KERNEL32.dll`).
+/// - `lp_mutex_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
 #cfg(platform="windows")
 pub extern "C" fn create_mutex_w(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexW"
 
-// dll: KERNEL32.dll
-// lp_semaphore_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateSemaphoreW` (`KERNEL32.dll`).
+/// - `lp_semaphore_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createsemaphorew>
 #cfg(platform="windows")
 pub extern "C" fn create_semaphore_w(lp_semaphore_attributes : UInt64, l_initial_count : Int32, l_maximum_count : Int32, lp_name : UInt64) -> UInt64 = "CreateSemaphoreW"
 
-// dll: KERNEL32.dll
-// lp_critical_section: *CRITICAL_SECTION (buffer)
+///|
+/// Win32 API `DeleteCriticalSection` (`KERNEL32.dll`).
+/// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-deletecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
 pub extern "C" fn delete_critical_section(lp_critical_section : Bytes) -> Unit = "DeleteCriticalSection"
 
-// dll: KERNEL32.dll
-// lp_critical_section: *CRITICAL_SECTION (buffer)
+///|
+/// Win32 API `EnterCriticalSection` (`KERNEL32.dll`).
+/// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-entercriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
 pub extern "C" fn enter_critical_section(lp_critical_section : Bytes) -> Unit = "EnterCriticalSection"
 
-// dll: KERNEL32.dll
-// lp_critical_section: *CRITICAL_SECTION (buffer)
+///|
+/// Win32 API `InitializeCriticalSection` (`KERNEL32.dll`).
+/// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-initializecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
 pub extern "C" fn initialize_critical_section(lp_critical_section : Bytes) -> Unit = "InitializeCriticalSection"
 
-// dll: KERNEL32.dll
-// lp_critical_section: *CRITICAL_SECTION (buffer)
+///|
+/// Win32 API `LeaveCriticalSection` (`KERNEL32.dll`).
+/// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-leavecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
 pub extern "C" fn leave_critical_section(lp_critical_section : Bytes) -> Unit = "LeaveCriticalSection"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenEventW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-openeventw>
 #cfg(platform="windows")
 pub extern "C" fn open_event_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenEventW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ReleaseMutex` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
 #cfg(platform="windows")
 pub extern "C" fn release_mutex(h_mutex : UInt64) -> Int32 = "ReleaseMutex"
 
-// dll: KERNEL32.dll
-// lp_previous_count: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ReleaseSemaphore` (`KERNEL32.dll`).
+/// - `lp_previous_count`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasesemaphore>
 #cfg(platform="windows")
 pub extern "C" fn release_semaphore(h_semaphore : UInt64, l_release_count : Int32, lp_previous_count : UInt64) -> Int32 = "ReleaseSemaphore"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ResetEvent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
 #cfg(platform="windows")
 pub extern "C" fn reset_event(h_event : UInt64) -> Int32 = "ResetEvent"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetEvent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
 #cfg(platform="windows")
 pub extern "C" fn set_event(h_event : UInt64) -> Int32 = "SetEvent"
 
-// dll: KERNEL32.dll
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `Sleep` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-sleep>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn sleep(dw_milliseconds : UInt32) -> Unit = "win32_nogil_Synchapi_Sleep"
 
-// dll: KERNEL32.dll
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `SleepEx` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-sleepex>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn sleep_ex(dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_SleepEx"
 
-// dll: KERNEL32.dll
-// lp_critical_section: *CRITICAL_SECTION (buffer)
+///|
+/// Win32 API `TryEnterCriticalSection` (`KERNEL32.dll`).
+/// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-tryentercriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
 pub extern "C" fn try_enter_critical_section(lp_critical_section : Bytes) -> Int32 = "TryEnterCriticalSection"
 
-// dll: KERNEL32.dll
-// lp_handles: ptr (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WaitForMultipleObjects` (`KERNEL32.dll`).
+/// - `lp_handles`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitformultipleobjects>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_handles)
 pub extern "C" fn wait_for_multiple_objects(n_count : UInt32, lp_handles : Bytes, b_wait_all : Int32, dw_milliseconds : UInt32) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjects"
 
-// dll: KERNEL32.dll
-// lp_handles: ptr (buffer)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WaitForMultipleObjectsEx` (`KERNEL32.dll`).
+/// - `lp_handles`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitformultipleobjectsex>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(lp_handles)
 pub extern "C" fn wait_for_multiple_objects_ex(n_count : UInt32, lp_handles : Bytes, b_wait_all : Int32, dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_WaitForMultipleObjectsEx"
 
-// dll: KERNEL32.dll
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WaitForSingleObject` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UInt32) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObject"
 
-// dll: KERNEL32.dll
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WaitForSingleObjectEx` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobjectex>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObjectEx"
 

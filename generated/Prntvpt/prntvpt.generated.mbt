@@ -5,127 +5,178 @@
 ///|
 pub const WIN32_PACKAGE : String = "Prntvpt"
 
-/// sizeof(DEVMODEA)
+///|
+/// `sizeof(DEVMODEA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-devmodea>
 pub const SIZEOF_DEVMODEA : Int = 156
 
-/// offsetof(DEVMODEA, dmDeviceName)
+///|
+/// `offsetof(DEVMODEA, dmDeviceName)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDeviceName : Int = 0
-/// offsetof(DEVMODEA, dmSpecVersion)
+///|
+/// `offsetof(DEVMODEA, dmSpecVersion)` (x64 bytes).
 pub const OFF_DEVMODEA_dmSpecVersion : Int = 32
-/// offsetof(DEVMODEA, dmDriverVersion)
+///|
+/// `offsetof(DEVMODEA, dmDriverVersion)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDriverVersion : Int = 34
-/// offsetof(DEVMODEA, dmSize)
+///|
+/// `offsetof(DEVMODEA, dmSize)` (x64 bytes).
 pub const OFF_DEVMODEA_dmSize : Int = 36
-/// offsetof(DEVMODEA, dmDriverExtra)
+///|
+/// `offsetof(DEVMODEA, dmDriverExtra)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDriverExtra : Int = 38
-/// offsetof(DEVMODEA, dmFields)
+///|
+/// `offsetof(DEVMODEA, dmFields)` (x64 bytes).
 pub const OFF_DEVMODEA_dmFields : Int = 40
-/// offsetof(DEVMODEA, Anonymous1)
+///|
+/// `offsetof(DEVMODEA, Anonymous1)` (x64 bytes).
 pub const OFF_DEVMODEA_Anonymous1 : Int = 44
-/// offsetof(DEVMODEA, dmColor)
+///|
+/// `offsetof(DEVMODEA, dmColor)` (x64 bytes).
 pub const OFF_DEVMODEA_dmColor : Int = 60
-/// offsetof(DEVMODEA, dmDuplex)
+///|
+/// `offsetof(DEVMODEA, dmDuplex)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDuplex : Int = 62
-/// offsetof(DEVMODEA, dmYResolution)
+///|
+/// `offsetof(DEVMODEA, dmYResolution)` (x64 bytes).
 pub const OFF_DEVMODEA_dmYResolution : Int = 64
-/// offsetof(DEVMODEA, dmTTOption)
+///|
+/// `offsetof(DEVMODEA, dmTTOption)` (x64 bytes).
 pub const OFF_DEVMODEA_dmTTOption : Int = 66
-/// offsetof(DEVMODEA, dmCollate)
+///|
+/// `offsetof(DEVMODEA, dmCollate)` (x64 bytes).
 pub const OFF_DEVMODEA_dmCollate : Int = 68
-/// offsetof(DEVMODEA, dmFormName)
+///|
+/// `offsetof(DEVMODEA, dmFormName)` (x64 bytes).
 pub const OFF_DEVMODEA_dmFormName : Int = 70
-/// offsetof(DEVMODEA, dmLogPixels)
+///|
+/// `offsetof(DEVMODEA, dmLogPixels)` (x64 bytes).
 pub const OFF_DEVMODEA_dmLogPixels : Int = 102
-/// offsetof(DEVMODEA, dmBitsPerPel)
+///|
+/// `offsetof(DEVMODEA, dmBitsPerPel)` (x64 bytes).
 pub const OFF_DEVMODEA_dmBitsPerPel : Int = 104
-/// offsetof(DEVMODEA, dmPelsWidth)
+///|
+/// `offsetof(DEVMODEA, dmPelsWidth)` (x64 bytes).
 pub const OFF_DEVMODEA_dmPelsWidth : Int = 108
-/// offsetof(DEVMODEA, dmPelsHeight)
+///|
+/// `offsetof(DEVMODEA, dmPelsHeight)` (x64 bytes).
 pub const OFF_DEVMODEA_dmPelsHeight : Int = 112
-/// offsetof(DEVMODEA, Anonymous2)
+///|
+/// `offsetof(DEVMODEA, Anonymous2)` (x64 bytes).
 pub const OFF_DEVMODEA_Anonymous2 : Int = 116
-/// offsetof(DEVMODEA, dmDisplayFrequency)
+///|
+/// `offsetof(DEVMODEA, dmDisplayFrequency)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDisplayFrequency : Int = 120
-/// offsetof(DEVMODEA, dmICMMethod)
+///|
+/// `offsetof(DEVMODEA, dmICMMethod)` (x64 bytes).
 pub const OFF_DEVMODEA_dmICMMethod : Int = 124
-/// offsetof(DEVMODEA, dmICMIntent)
+///|
+/// `offsetof(DEVMODEA, dmICMIntent)` (x64 bytes).
 pub const OFF_DEVMODEA_dmICMIntent : Int = 128
-/// offsetof(DEVMODEA, dmMediaType)
+///|
+/// `offsetof(DEVMODEA, dmMediaType)` (x64 bytes).
 pub const OFF_DEVMODEA_dmMediaType : Int = 132
-/// offsetof(DEVMODEA, dmDitherType)
+///|
+/// `offsetof(DEVMODEA, dmDitherType)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDitherType : Int = 136
-/// offsetof(DEVMODEA, dmReserved1)
+///|
+/// `offsetof(DEVMODEA, dmReserved1)` (x64 bytes).
 pub const OFF_DEVMODEA_dmReserved1 : Int = 140
-/// offsetof(DEVMODEA, dmReserved2)
+///|
+/// `offsetof(DEVMODEA, dmReserved2)` (x64 bytes).
 pub const OFF_DEVMODEA_dmReserved2 : Int = 144
-/// offsetof(DEVMODEA, dmPanningWidth)
+///|
+/// `offsetof(DEVMODEA, dmPanningWidth)` (x64 bytes).
 pub const OFF_DEVMODEA_dmPanningWidth : Int = 148
-/// offsetof(DEVMODEA, dmPanningHeight)
+///|
+/// `offsetof(DEVMODEA, dmPanningHeight)` (x64 bytes).
 pub const OFF_DEVMODEA_dmPanningHeight : Int = 152
 
-// dll: prntvpt.dll
+///|
+/// Win32 API `PTCloseProvider` (`prntvpt.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptcloseprovider>
 #cfg(platform="windows")
 pub extern "C" fn pt_close_provider(h_provider : UInt64) -> Int32 = "PTCloseProvider"
 
-// dll: prntvpt.dll
-// p_devmode: *DEVMODEA (buffer)
+///|
+/// Win32 API `PTConvertDevModeToPrintTicket` (`prntvpt.dll`).
+/// - `p_devmode`: `*DEVMODEA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertdevmodetoprintticket>
 #cfg(platform="windows")
 #borrow(p_devmode)
 pub extern "C" fn pt_convert_dev_mode_to_print_ticket(h_provider : UInt64, cb_devmode : UInt32, p_devmode : Bytes, scope : Int32, p_print_ticket : UInt64) -> Int32 = "PTConvertDevModeToPrintTicket"
 
-// dll: prntvpt.dll
-// pcb_devmode: ptr (buffer)
-// pp_devmode: ptr (buffer)
-// pbstr_error_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PTConvertPrintTicketToDevMode` (`prntvpt.dll`).
+/// - `pcb_devmode`: ptr (buffer)
+/// - `pp_devmode`: ptr (buffer)
+/// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertprinttickettodevmode>
 #cfg(platform="windows")
 #borrow(pcb_devmode, pp_devmode)
 pub extern "C" fn pt_convert_print_ticket_to_dev_mode(h_provider : UInt64, p_print_ticket : UInt64, base_devmode_type : Int32, scope : Int32, pcb_devmode : Bytes, pp_devmode : Bytes, pbstr_error_message : UInt64) -> Int32 = "PTConvertPrintTicketToDevMode"
 
-// dll: prntvpt.dll
-// pbstr_error_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PTGetPrintCapabilities` (`prntvpt.dll`).
+/// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintcapabilities>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_capabilities(h_provider : UInt64, p_print_ticket : UInt64, p_capabilities : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintCapabilities"
 
-// dll: prntvpt.dll
-// pbstr_error_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PTGetPrintDeviceCapabilities` (`prntvpt.dll`).
+/// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdevicecapabilities>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_device_capabilities(h_provider : UInt64, p_print_ticket : UInt64, p_device_capabilities : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintDeviceCapabilities"
 
-// dll: prntvpt.dll
-// psz_locale_name: pointer typedef PWSTR (addr; 0=NULL)
-// pbstr_error_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PTGetPrintDeviceResources` (`prntvpt.dll`).
+/// - `psz_locale_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdeviceresources>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_device_resources(h_provider : UInt64, psz_locale_name : UInt64, p_print_ticket : UInt64, p_device_resources : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintDeviceResources"
 
-// dll: prntvpt.dll
-// pbstr_error_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PTMergeAndValidatePrintTicket` (`prntvpt.dll`).
+/// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptmergeandvalidateprintticket>
 #cfg(platform="windows")
 pub extern "C" fn pt_merge_and_validate_print_ticket(h_provider : UInt64, p_base_ticket : UInt64, p_delta_ticket : UInt64, scope : Int32, p_result_ticket : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTMergeAndValidatePrintTicket"
 
-// dll: prntvpt.dll
-// psz_printer_name: pointer typedef PWSTR (addr; 0=NULL)
-// ph_provider: ptr (buffer)
+///|
+/// Win32 API `PTOpenProvider` (`prntvpt.dll`).
+/// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ph_provider`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenprovider>
 #cfg(platform="windows")
 #borrow(ph_provider)
 pub extern "C" fn pt_open_provider(psz_printer_name : UInt64, dw_version : UInt32, ph_provider : Bytes) -> Int32 = "PTOpenProvider"
 
-// dll: prntvpt.dll
-// psz_printer_name: pointer typedef PWSTR (addr; 0=NULL)
-// ph_provider: ptr (buffer)
-// p_used_version: ptr (buffer)
+///|
+/// Win32 API `PTOpenProviderEx` (`prntvpt.dll`).
+/// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ph_provider`: ptr (buffer)
+/// - `p_used_version`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenproviderex>
 #cfg(platform="windows")
 #borrow(ph_provider, p_used_version)
 pub extern "C" fn pt_open_provider_ex(psz_printer_name : UInt64, dw_max_version : UInt32, dw_pref_version : UInt32, ph_provider : Bytes, p_used_version : Bytes) -> Int32 = "PTOpenProviderEx"
 
-// dll: prntvpt.dll
-// psz_printer_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_max_version: ptr (buffer)
+///|
+/// Win32 API `PTQuerySchemaVersionSupport` (`prntvpt.dll`).
+/// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_max_version`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptqueryschemaversionsupport>
 #cfg(platform="windows")
 #borrow(p_max_version)
 pub extern "C" fn pt_query_schema_version_support(psz_printer_name : UInt64, p_max_version : Bytes) -> Int32 = "PTQuerySchemaVersionSupport"
 
-// dll: prntvpt.dll
-// p_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `PTReleaseMemory` (`prntvpt.dll`).
+/// - `p_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptreleasememory>
 #cfg(platform="windows")
 pub extern "C" fn pt_release_memory(p_buffer : UInt64) -> Int32 = "PTReleaseMemory"
 

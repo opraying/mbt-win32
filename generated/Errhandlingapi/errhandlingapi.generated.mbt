@@ -5,81 +5,115 @@
 ///|
 pub const WIN32_PACKAGE : String = "Errhandlingapi"
 
-/// sizeof(EXCEPTION_POINTERS)
+///|
+/// `sizeof(EXCEPTION_POINTERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_pointers>
 pub const SIZEOF_EXCEPTION_POINTERS : Int = 16
 
-/// offsetof(EXCEPTION_POINTERS, ExceptionRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ExceptionRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ExceptionRecord : Int = 0
-/// offsetof(EXCEPTION_POINTERS, ContextRecord)
+///|
+/// `offsetof(EXCEPTION_POINTERS, ContextRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 
-// dll: KERNEL32.dll
-// handler: callback PVECTORED_EXCEPTION_HANDLER (code address)
+///|
+/// Win32 API `AddVectoredContinueHandler` (`KERNEL32.dll`).
+/// - `handler`: callback `PVECTORED_EXCEPTION_HANDLER` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredcontinuehandler>
 #cfg(platform="windows")
 pub extern "C" fn add_vectored_continue_handler(first : UInt32, handler : UInt64) -> UInt64 = "AddVectoredContinueHandler"
 
-// dll: KERNEL32.dll
-// handler: callback PVECTORED_EXCEPTION_HANDLER (code address)
+///|
+/// Win32 API `AddVectoredExceptionHandler` (`KERNEL32.dll`).
+/// - `handler`: callback `PVECTORED_EXCEPTION_HANDLER` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler>
 #cfg(platform="windows")
 pub extern "C" fn add_vectored_exception_handler(first : UInt32, handler : UInt64) -> UInt64 = "AddVectoredExceptionHandler"
 
-// dll: KERNEL32.dll
-// lp_message_text: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `FatalAppExitA` (`KERNEL32.dll`).
+/// - `lp_message_text`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-fatalappexita>
 #cfg(platform="windows")
 pub extern "C" fn fatal_app_exit_a(u_action : UInt32, lp_message_text : UInt64) -> Unit = "FatalAppExitA"
 
-// dll: KERNEL32.dll
-// lp_message_text: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FatalAppExitW` (`KERNEL32.dll`).
+/// - `lp_message_text`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-fatalappexitw>
 #cfg(platform="windows")
 pub extern "C" fn fatal_app_exit_w(u_action : UInt32, lp_message_text : UInt64) -> Unit = "FatalAppExitW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetErrorMode` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-geterrormode>
 #cfg(platform="windows")
 pub extern "C" fn get_error_mode() -> UInt32 = "GetErrorMode"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetLastError` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror>
 #cfg(platform="windows")
 pub extern "C" fn get_last_error() -> UInt32 = "GetLastError"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetThreadErrorMode` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-getthreaderrormode>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_error_mode() -> UInt32 = "GetThreadErrorMode"
 
-// dll: KERNEL32.dll
-// lp_arguments: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RaiseException` (`KERNEL32.dll`).
+/// - `lp_arguments`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-raiseexception>
 #cfg(platform="windows")
 pub extern "C" fn raise_exception(dw_exception_code : UInt32, dw_exception_flags : UInt32, n_number_of_arguments : UInt32, lp_arguments : UInt64) -> Unit = "RaiseException"
 
-// dll: KERNEL32.dll
-// handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RemoveVectoredContinueHandler` (`KERNEL32.dll`).
+/// - `handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-removevectoredcontinuehandler>
 #cfg(platform="windows")
 pub extern "C" fn remove_vectored_continue_handler(handle : UInt64) -> UInt32 = "RemoveVectoredContinueHandler"
 
-// dll: KERNEL32.dll
-// handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RemoveVectoredExceptionHandler` (`KERNEL32.dll`).
+/// - `handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-removevectoredexceptionhandler>
 #cfg(platform="windows")
 pub extern "C" fn remove_vectored_exception_handler(handle : UInt64) -> UInt32 = "RemoveVectoredExceptionHandler"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetErrorMode` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode>
 #cfg(platform="windows")
 pub extern "C" fn set_error_mode(u_mode : UInt32) -> UInt32 = "SetErrorMode"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetLastError` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-setlasterror>
 #cfg(platform="windows")
 pub extern "C" fn set_last_error(dw_err_code : UInt32) -> Unit = "SetLastError"
 
-// dll: KERNEL32.dll
-// lp_old_mode: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadErrorMode` (`KERNEL32.dll`).
+/// - `lp_old_mode`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-setthreaderrormode>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_error_mode(dw_new_mode : UInt32, lp_old_mode : UInt64) -> Int32 = "SetThreadErrorMode"
 
-// dll: KERNEL32.dll
-// lp_top_level_exception_filter: callback LPTOP_LEVEL_EXCEPTION_FILTER (code address)
+///|
+/// Win32 API `SetUnhandledExceptionFilter` (`KERNEL32.dll`).
+/// - `lp_top_level_exception_filter`: callback `LPTOP_LEVEL_EXCEPTION_FILTER` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-setunhandledexceptionfilter>
 #cfg(platform="windows")
 pub extern "C" fn set_unhandled_exception_filter(lp_top_level_exception_filter : UInt64) -> UInt64 = "SetUnhandledExceptionFilter"
 
-// dll: KERNEL32.dll
-// exception_info: *EXCEPTION_POINTERS (buffer)
+///|
+/// Win32 API `UnhandledExceptionFilter` (`KERNEL32.dll`).
+/// - `exception_info`: `*EXCEPTION_POINTERS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errhandlingapi/nf-errhandlingapi-unhandledexceptionfilter>
 #cfg(platform="windows")
 #borrow(exception_info)
 pub extern "C" fn unhandled_exception_filter(exception_info : Bytes) -> Int32 = "UnhandledExceptionFilter"

@@ -5,63 +5,79 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmwksta"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaGetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstagetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_get_info(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetWkstaGetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// buffer: ptr (addr; 0=NULL)
-// parm_err: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaSetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstasetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_set_info(servername : UInt64, level : UInt32, buffer : UInt64, parm_err : UInt64) -> UInt32 = "NetWkstaSetInfo"
 
-// dll: NETAPI32.dll
-// servername: ptr (addr; optional, 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaTransportAdd` (`NETAPI32.dll`).
+/// - `servername`: ptr (addr; optional, 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstatransportadd>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_transport_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetWkstaTransportAdd"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// transportname: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaTransportDel` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `transportname`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstatransportdel>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_transport_del(servername : UInt64, transportname : UInt64, ucond : UInt32) -> UInt32 = "NetWkstaTransportDel"
 
-// dll: NETAPI32.dll
-// servername: ptr (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// resume_handle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaTransportEnum` (`NETAPI32.dll`).
+/// - `servername`: ptr (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstatransportenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
 pub extern "C" fn net_wksta_transport_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resume_handle : UInt64) -> UInt32 = "NetWkstaTransportEnum"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (addr; optional, 0=NULL)
-// entriesread: ptr (addr; optional, 0=NULL)
-// totalentries: ptr (buffer)
-// resumehandle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaUserEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (addr; optional, 0=NULL)
+/// - `entriesread`: ptr (addr; optional, 0=NULL)
+/// - `totalentries`: ptr (buffer)
+/// - `resumehandle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstauserenum>
 #cfg(platform="windows")
 #borrow(totalentries)
 pub extern "C" fn net_wksta_user_enum(servername : UInt64, level : UInt32, bufptr : UInt64, prefmaxlen : UInt32, entriesread : UInt64, totalentries : Bytes, resumehandle : UInt64) -> UInt32 = "NetWkstaUserEnum"
 
-// dll: NETAPI32.dll
-// reserved: pointer typedef PWSTR (addr; optional, 0=NULL)
-// bufptr: ptr (buffer)
+///|
+/// Win32 API `NetWkstaUserGetInfo` (`NETAPI32.dll`).
+/// - `reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstausergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
 pub extern "C" fn net_wksta_user_get_info(reserved : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetWkstaUserGetInfo"
 
-// dll: NETAPI32.dll
-// reserved: pointer typedef PWSTR (addr; optional, 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetWkstaUserSetInfo` (`NETAPI32.dll`).
+/// - `reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstausersetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_user_set_info(reserved : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetWkstaUserSetInfo"
 

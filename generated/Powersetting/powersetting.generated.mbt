@@ -5,147 +5,179 @@
 ///|
 pub const WIN32_PACKAGE : String = "Powersetting"
 
-// dll: POWRPROF.dll
-// user_root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// active_policy_guid: ptr (buffer)
+///|
+/// Win32 API `PowerGetActiveScheme` (`POWRPROF.dll`).
+/// - `user_root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `active_policy_guid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powergetactivescheme>
 #cfg(platform="windows")
 #borrow(active_policy_guid)
 pub extern "C" fn power_get_active_scheme(user_root_power_key : UInt64, active_policy_guid : Bytes) -> UInt32 = "PowerGetActiveScheme"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_personality_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (buffer)
-// ac_default_index: ptr (buffer)
+///|
+/// Win32 API `PowerReadACDefaultIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_personality_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (buffer)
+/// - `ac_default_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, ac_default_index)
 pub extern "C" fn power_read_ac_default_index(root_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, ac_default_index : Bytes) -> UInt32 = "PowerReadACDefaultIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// type_: ptr (addr; optional, 0=NULL)
-// buffer: ptr (addr; optional, 0=NULL)
-// buffer_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerReadACValue` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `type_`: ptr (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `buffer_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreadacvalue>
 #cfg(platform="windows")
 pub extern "C" fn power_read_ac_value(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, type_ : UInt64, buffer : UInt64, buffer_size : UInt64) -> UInt32 = "PowerReadACValue"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// ac_value_index: ptr (buffer)
+///|
+/// Win32 API `PowerReadACValueIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `ac_value_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacvalueindex>
 #cfg(platform="windows")
 #borrow(ac_value_index)
 pub extern "C" fn power_read_ac_value_index(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, ac_value_index : Bytes) -> UInt32 = "PowerReadACValueIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_personality_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (buffer)
-// dc_default_index: ptr (buffer)
+///|
+/// Win32 API `PowerReadDCDefaultIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_personality_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (buffer)
+/// - `dc_default_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, dc_default_index)
 pub extern "C" fn power_read_dc_default_index(root_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, dc_default_index : Bytes) -> UInt32 = "PowerReadDCDefaultIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// type_: ptr (addr; optional, 0=NULL)
-// buffer: ptr (addr; optional, 0=NULL)
-// buffer_size: ptr (buffer)
+///|
+/// Win32 API `PowerReadDCValue` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `type_`: ptr (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreaddcvalue>
 #cfg(platform="windows")
 #borrow(buffer_size)
 pub extern "C" fn power_read_dc_value(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, type_ : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadDCValue"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// dc_value_index: ptr (buffer)
+///|
+/// Win32 API `PowerReadDCValueIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `dc_value_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcvalueindex>
 #cfg(platform="windows")
 #borrow(dc_value_index)
 pub extern "C" fn power_read_dc_value_index(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, dc_value_index : Bytes) -> UInt32 = "PowerReadDCValueIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// buffer: ptr (addr; optional, 0=NULL)
-// buffer_size: ptr (buffer)
+///|
+/// Win32 API `PowerReadDescription` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddescription>
 #cfg(platform="windows")
 #borrow(buffer_size)
 pub extern "C" fn power_read_description(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadDescription"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
-// buffer: ptr (addr; optional, 0=NULL)
-// buffer_size: ptr (buffer)
+///|
+/// Win32 API `PowerReadFriendlyName` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadfriendlyname>
 #cfg(platform="windows")
 #borrow(buffer_size)
 pub extern "C" fn power_read_friendly_name(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "PowerReadFriendlyName"
 
-// dll: POWRPROF.dll
-// sub_group_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerReadSettingAttributes` (`POWRPROF.dll`).
+/// - `sub_group_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadsettingattributes>
 #cfg(platform="windows")
 pub extern "C" fn power_read_setting_attributes(sub_group_guid : UInt64, power_setting_guid : UInt64) -> UInt32 = "PowerReadSettingAttributes"
 
-// dll: POWRPROF.dll
-// user_root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerSetActiveScheme` (`POWRPROF.dll`).
+/// - `user_root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersetactivescheme>
 #cfg(platform="windows")
 pub extern "C" fn power_set_active_scheme(user_root_power_key : UInt64, scheme_guid : UInt64) -> UInt32 = "PowerSetActiveScheme"
 
-// dll: POWRPROF.dll
-// power_guid: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerSettingAccessCheck` (`POWRPROF.dll`).
+/// - `power_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheck>
 #cfg(platform="windows")
 pub extern "C" fn power_setting_access_check(access_flags : Int32, power_guid : UInt64) -> UInt32 = "PowerSettingAccessCheck"
 
-// dll: POWRPROF.dll
-// root_system_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_personality_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (buffer)
+///|
+/// Win32 API `PowerWriteACDefaultIndex` (`POWRPROF.dll`).
+/// - `root_system_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_personality_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwriteacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
 pub extern "C" fn power_write_ac_default_index(root_system_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, default_ac_index : UInt32) -> UInt32 = "PowerWriteACDefaultIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerWriteACValueIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwriteacvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)
 pub extern "C" fn power_write_ac_value_index(root_power_key : UInt64, scheme_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, ac_value_index : UInt32) -> UInt32 = "PowerWriteACValueIndex"
 
-// dll: POWRPROF.dll
-// root_system_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_personality_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (buffer)
+///|
+/// Win32 API `PowerWriteDCDefaultIndex` (`POWRPROF.dll`).
+/// - `root_system_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_personality_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritedcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
 pub extern "C" fn power_write_dc_default_index(root_system_power_key : UInt64, scheme_personality_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : Bytes, default_dc_index : UInt32) -> UInt32 = "PowerWriteDCDefaultIndex"
 
-// dll: POWRPROF.dll
-// root_power_key: pointer typedef HKEY (addr; optional, 0=NULL)
-// scheme_guid: *Guid (buffer)
-// sub_group_of_power_settings_guid: *Guid (addr; optional, 0=NULL)
-// power_setting_guid: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `PowerWriteDCValueIndex` (`POWRPROF.dll`).
+/// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
+/// - `scheme_guid`: `*Guid` (buffer)
+/// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwritedcvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)
 pub extern "C" fn power_write_dc_value_index(root_power_key : UInt64, scheme_guid : Bytes, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, dc_value_index : UInt32) -> UInt32 = "PowerWriteDCValueIndex"

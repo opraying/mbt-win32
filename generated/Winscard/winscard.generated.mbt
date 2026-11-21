@@ -5,55 +5,77 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winscard"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardAudit` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardaudit>
 #cfg(platform="windows")
 pub extern "C" fn s_card_audit(h_context : UInt64, dw_event : UInt32) -> Int32 = "SCardAudit"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardBeginTransaction` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardbegintransaction>
 #cfg(platform="windows")
 pub extern "C" fn s_card_begin_transaction(h_card : UInt64) -> Int32 = "SCardBeginTransaction"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardCancel` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardcancel>
 #cfg(platform="windows")
 pub extern "C" fn s_card_cancel(h_context : UInt64) -> Int32 = "SCardCancel"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardDisconnect` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scarddisconnect>
 #cfg(platform="windows")
 pub extern "C" fn s_card_disconnect(h_card : UInt64, dw_disposition : UInt32) -> Int32 = "SCardDisconnect"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardEndTransaction` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardendtransaction>
 #cfg(platform="windows")
 pub extern "C" fn s_card_end_transaction(h_card : UInt64, dw_disposition : UInt32) -> Int32 = "SCardEndTransaction"
 
-// dll: WinSCard.dll
-// pv_reserved1: ptr (addr; reserved, pass 0)
-// pv_reserved2: ptr (addr; reserved, pass 0)
-// ph_context: ptr (buffer)
+///|
+/// Win32 API `SCardEstablishContext` (`WinSCard.dll`).
+/// - `pv_reserved1`: ptr (addr; reserved, pass 0)
+/// - `pv_reserved2`: ptr (addr; reserved, pass 0)
+/// - `ph_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardestablishcontext>
 #cfg(platform="windows")
 #borrow(ph_context)
 pub extern "C" fn s_card_establish_context(dw_scope : UInt32, pv_reserved1 : UInt64, pv_reserved2 : UInt64, ph_context : Bytes) -> Int32 = "SCardEstablishContext"
 
-// dll: WinSCard.dll
-// pv_mem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SCardFreeMemory` (`WinSCard.dll`).
+/// - `pv_mem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardfreememory>
 #cfg(platform="windows")
 pub extern "C" fn s_card_free_memory(h_context : UInt64, pv_mem : UInt64) -> Int32 = "SCardFreeMemory"
 
-// dll: WinSCard.dll
-// pc_transmit_count: ptr (buffer)
+///|
+/// Win32 API `SCardGetTransmitCount` (`WinSCard.dll`).
+/// - `pc_transmit_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardgettransmitcount>
 #cfg(platform="windows")
 #borrow(pc_transmit_count)
 pub extern "C" fn s_card_get_transmit_count(h_card : UInt64, pc_transmit_count : Bytes) -> Int32 = "SCardGetTransmitCount"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardIsValidContext` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardisvalidcontext>
 #cfg(platform="windows")
 pub extern "C" fn s_card_is_valid_context(h_context : UInt64) -> Int32 = "SCardIsValidContext"
 
-// dll: WinSCard.dll
-// pdw_active_protocol: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SCardReconnect` (`WinSCard.dll`).
+/// - `pdw_active_protocol`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardreconnect>
 #cfg(platform="windows")
 pub extern "C" fn s_card_reconnect(h_card : UInt64, dw_share_mode : UInt32, dw_preferred_protocols : UInt32, dw_initialization : UInt32, pdw_active_protocol : UInt64) -> Int32 = "SCardReconnect"
 
-// dll: WinSCard.dll
+///|
+/// Win32 API `SCardReleaseContext` (`WinSCard.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn s_card_release_context(h_context : UInt64) -> Int32 = "SCardReleaseContext"
 

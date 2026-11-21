@@ -5,130 +5,185 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wow64apiset"
 
-/// sizeof(WOW64_CONTEXT)
+///|
+/// `sizeof(WOW64_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-wow64_context>
 pub const SIZEOF_WOW64_CONTEXT : Int = 716
 
-/// offsetof(WOW64_CONTEXT, ContextFlags)
+///|
+/// `offsetof(WOW64_CONTEXT, ContextFlags)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_ContextFlags : Int = 0
-/// offsetof(WOW64_CONTEXT, Dr0)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr0)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr0 : Int = 4
-/// offsetof(WOW64_CONTEXT, Dr1)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr1)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr1 : Int = 8
-/// offsetof(WOW64_CONTEXT, Dr2)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr2)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr2 : Int = 12
-/// offsetof(WOW64_CONTEXT, Dr3)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr3)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr3 : Int = 16
-/// offsetof(WOW64_CONTEXT, Dr6)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr6)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr6 : Int = 20
-/// offsetof(WOW64_CONTEXT, Dr7)
+///|
+/// `offsetof(WOW64_CONTEXT, Dr7)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Dr7 : Int = 24
-/// offsetof(WOW64_CONTEXT, FloatSave)
+///|
+/// `offsetof(WOW64_CONTEXT, FloatSave)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_FloatSave : Int = 28
-/// offsetof(WOW64_CONTEXT, SegGs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegGs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegGs : Int = 140
-/// offsetof(WOW64_CONTEXT, SegFs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegFs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegFs : Int = 144
-/// offsetof(WOW64_CONTEXT, SegEs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegEs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegEs : Int = 148
-/// offsetof(WOW64_CONTEXT, SegDs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegDs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegDs : Int = 152
-/// offsetof(WOW64_CONTEXT, Edi)
+///|
+/// `offsetof(WOW64_CONTEXT, Edi)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Edi : Int = 156
-/// offsetof(WOW64_CONTEXT, Esi)
+///|
+/// `offsetof(WOW64_CONTEXT, Esi)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Esi : Int = 160
-/// offsetof(WOW64_CONTEXT, Ebx)
+///|
+/// `offsetof(WOW64_CONTEXT, Ebx)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Ebx : Int = 164
-/// offsetof(WOW64_CONTEXT, Edx)
+///|
+/// `offsetof(WOW64_CONTEXT, Edx)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Edx : Int = 168
-/// offsetof(WOW64_CONTEXT, Ecx)
+///|
+/// `offsetof(WOW64_CONTEXT, Ecx)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Ecx : Int = 172
-/// offsetof(WOW64_CONTEXT, Eax)
+///|
+/// `offsetof(WOW64_CONTEXT, Eax)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Eax : Int = 176
-/// offsetof(WOW64_CONTEXT, Ebp)
+///|
+/// `offsetof(WOW64_CONTEXT, Ebp)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Ebp : Int = 180
-/// offsetof(WOW64_CONTEXT, Eip)
+///|
+/// `offsetof(WOW64_CONTEXT, Eip)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Eip : Int = 184
-/// offsetof(WOW64_CONTEXT, SegCs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegCs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegCs : Int = 188
-/// offsetof(WOW64_CONTEXT, EFlags)
+///|
+/// `offsetof(WOW64_CONTEXT, EFlags)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_EFlags : Int = 192
-/// offsetof(WOW64_CONTEXT, Esp)
+///|
+/// `offsetof(WOW64_CONTEXT, Esp)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_Esp : Int = 196
-/// offsetof(WOW64_CONTEXT, SegSs)
+///|
+/// `offsetof(WOW64_CONTEXT, SegSs)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_SegSs : Int = 200
-/// offsetof(WOW64_CONTEXT, ExtendedRegisters)
+///|
+/// `offsetof(WOW64_CONTEXT, ExtendedRegisters)` (x64 bytes).
 pub const OFF_WOW64_CONTEXT_ExtendedRegisters : Int = 204
 
-// dll: api-ms-win-core-wow64-l1-1-1.dll
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemWow64Directory2A` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2a>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory2a(lp_buffer : UInt64, u_size : UInt32, image_file_machine_type : UInt16) -> UInt32 = "GetSystemWow64Directory2A"
 
-// dll: api-ms-win-core-wow64-l1-1-1.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemWow64Directory2W` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2w>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory2w(lp_buffer : UInt64, u_size : UInt32, image_file_machine_type : UInt16) -> UInt32 = "GetSystemWow64Directory2W"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemWow64DirectoryA` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directorya>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory_a(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWow64DirectoryA"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemWow64DirectoryW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWow64DirectoryW"
 
-// dll: KERNEL32.dll
-// machine_is_supported: ptr (buffer)
+///|
+/// Win32 API `IsWow64GuestMachineSupported` (`KERNEL32.dll`).
+/// - `machine_is_supported`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64guestmachinesupported>
 #cfg(platform="windows")
 #borrow(machine_is_supported)
 pub extern "C" fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16, machine_is_supported : Bytes) -> Int32 = "IsWow64GuestMachineSupported"
 
-// dll: KERNEL32.dll
-// wow64process: ptr (buffer)
+///|
+/// Win32 API `IsWow64Process` (`KERNEL32.dll`).
+/// - `wow64process`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process>
 #cfg(platform="windows")
 #borrow(wow64process)
 pub extern "C" fn is_wow64_process(h_process : UInt64, wow64process : Bytes) -> Int32 = "IsWow64Process"
 
-// dll: KERNEL32.dll
-// p_process_machine: ptr (addr; 0=NULL)
-// p_native_machine: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsWow64Process2` (`KERNEL32.dll`).
+/// - `p_process_machine`: ptr (addr; 0=NULL)
+/// - `p_native_machine`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2>
 #cfg(platform="windows")
 pub extern "C" fn is_wow64_process2(h_process : UInt64, p_process_machine : UInt64, p_native_machine : UInt64) -> Int32 = "IsWow64Process2"
 
-// dll: KERNEL32.dll
-// old_value: ptr (buffer)
+///|
+/// Win32 API `Wow64DisableWow64FsRedirection` (`KERNEL32.dll`).
+/// - `old_value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64disablewow64fsredirection>
 #cfg(platform="windows")
 #borrow(old_value)
 pub extern "C" fn wow64_disable_wow64_fs_redirection(old_value : Bytes) -> Int32 = "Wow64DisableWow64FsRedirection"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `Wow64EnableWow64FsRedirection` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64enablewow64fsredirection>
 #cfg(platform="windows")
 pub extern "C" fn wow64_enable_wow64_fs_redirection(wow64fs_enable_redirection : Byte) -> Byte = "Wow64EnableWow64FsRedirection"
 
-// dll: KERNEL32.dll
-// lp_context: *WOW64_CONTEXT (buffer)
+///|
+/// Win32 API `Wow64GetThreadContext` (`KERNEL32.dll`).
+/// - `lp_context`: `*WOW64_CONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64getthreadcontext>
 #cfg(platform="windows")
 #borrow(lp_context)
 pub extern "C" fn wow64_get_thread_context(h_thread : UInt64, lp_context : Bytes) -> Int32 = "Wow64GetThreadContext"
 
-// dll: KERNEL32.dll
-// ol_value: ptr (addr; 0=NULL)
+///|
+/// Win32 API `Wow64RevertWow64FsRedirection` (`KERNEL32.dll`).
+/// - `ol_value`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64revertwow64fsredirection>
 #cfg(platform="windows")
 pub extern "C" fn wow64_revert_wow64_fs_redirection(ol_value : UInt64) -> Int32 = "Wow64RevertWow64FsRedirection"
 
-// dll: KERNEL32.dll
-// lp_context: *WOW64_CONTEXT (buffer)
+///|
+/// Win32 API `Wow64SetThreadContext` (`KERNEL32.dll`).
+/// - `lp_context`: `*WOW64_CONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64setthreadcontext>
 #cfg(platform="windows")
 #borrow(lp_context)
 pub extern "C" fn wow64_set_thread_context(h_thread : UInt64, lp_context : Bytes) -> Int32 = "Wow64SetThreadContext"
 
-// dll: api-ms-win-core-wow64-l1-1-1.dll
+///|
+/// Win32 API `Wow64SetThreadDefaultGuestMachine` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64setthreaddefaultguestmachine>
 #cfg(platform="windows")
 pub extern "C" fn wow64_set_thread_default_guest_machine(machine : UInt16) -> UInt16 = "Wow64SetThreadDefaultGuestMachine"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `Wow64SuspendThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64suspendthread>
 #cfg(platform="windows")
 pub extern "C" fn wow64_suspend_thread(h_thread : UInt64) -> UInt32 = "Wow64SuspendThread"
 

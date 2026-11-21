@@ -14,14 +14,6 @@
 pub type HString
 
 ///|
-#borrow(utf16_bytes, out8)
-extern "C" fn win32_hstring_create_from_utf16_ffi(
-  utf16_bytes : Bytes,
-  code_units : Int,
-  out8 : FixedArray[Byte],
-) -> Int32 = "win32_hstring_create_from_utf16"
-
-///|
 extern "C" fn win32_hstring_from_raw_ffi(raw : UInt64) -> HString = "win32_hstring_from_raw"
 
 ///|
@@ -37,29 +29,29 @@ extern "C" fn win32_hstring_raw_ptr_ffi(h : HString) -> UInt64 = "win32_hstring_
 extern "C" fn win32_hstring_get_utf16_len_ffi(h : HString) -> Int = "win32_hstring_get_utf16_len"
 
 ///|
-#borrow(h, dst)
-extern "C" fn win32_hstring_copy_utf16_ffi(
-  h : HString,
-  dst : FixedArray[Byte],
-  max_units : Int,
-) -> Int = "win32_hstring_copy_utf16"
-
-///|
 extern "C" fn win32_live_hstrings_ffi() -> Int = "win32_live_hstrings"
 
 ///|
-/// Create an owned WinRT `HString` from a MoonBit `String` (UTF-16).
+#borrow(s)
+extern "C" fn win32_hstring_from_string_ffi(s : String) -> HString = "win32_hstring_from_string"
+
+///|
+extern "C" fn win32_hstring_last_hr_ffi() -> Int32 = "win32_hstring_last_hr"
+
+///|
+#borrow(h)
+extern "C" fn win32_hstring_to_string_ffi(h : HString) -> String = "win32_hstring_to_string"
+
+///|
+/// Create an owned WinRT `HString` directly from a MoonBit `String` (UTF-16LE,
+/// zero intermediate allocations).
 pub fn HString::from_string(s : String) -> HString raise Win32Failure {
-  let code_units = s.length()
-  if code_units == 0 {
+  if s.length() == 0 {
     return win32_hstring_from_raw_ffi(0UL)
   }
-  let utf16 = to_wide_cstr(s)
-  let out8 = FixedArray::make(8, b'\x00')
-  let hr = win32_hstring_create_from_utf16_ffi(utf16, code_units, out8)
-  check_hresult(hr)
-  let raw = read_u64_le(Bytes::from_array(out8), 0)
-  win32_hstring_from_raw_ffi(raw)
+  let h = win32_hstring_from_string_ffi(s)
+  check_hresult(win32_hstring_last_hr_ffi())
+  h
 }
 
 ///|
@@ -71,18 +63,10 @@ pub fn HString::from_raw(raw : UInt64) -> HString {
 }
 
 ///|
-/// Decode the `HString` contents into a MoonBit `String`.
+/// Decode the `HString` contents directly into a MoonBit `String` (single
+/// `moonbit_make_string_raw` + `memcpy`).
 pub fn HString::to_string(self : HString) -> String {
-  let len = win32_hstring_get_utf16_len_ffi(self)
-  if len <= 0 {
-    return ""
-  }
-  let buf = FixedArray::make(len * 2, b'\x00')
-  let copied = win32_hstring_copy_utf16_ffi(self, buf, len)
-  if copied <= 0 {
-    return ""
-  }
-  from_wide_slice(Bytes::from_array(buf), copied)
+  win32_hstring_to_string_ffi(self)
 }
 
 ///|

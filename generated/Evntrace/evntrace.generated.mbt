@@ -5,159 +5,314 @@
 ///|
 pub const WIN32_PACKAGE : String = "Evntrace"
 
-/// sizeof(EVENT_FILTER_DESCRIPTOR)
+///|
+/// `sizeof(ENABLE_TRACE_PARAMETERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-enable_trace_parameters>
+pub const SIZEOF_ENABLE_TRACE_PARAMETERS : Int = 48
+///|
+/// `sizeof(EVENT_FILTER_DESCRIPTOR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor>
 pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int = 16
-/// sizeof(EVENT_INSTANCE_INFO)
+///|
+/// `sizeof(EVENT_INSTANCE_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_instance_info>
 pub const SIZEOF_EVENT_INSTANCE_INFO : Int = 16
+///|
+/// `sizeof(EVENT_TRACE_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_properties>
+pub const SIZEOF_EVENT_TRACE_PROPERTIES : Int = 120
+///|
+/// `sizeof(TRACE_GUID_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_guid_properties>
+pub const SIZEOF_TRACE_GUID_PROPERTIES : Int = 36
 
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Ptr)
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, Version)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_Version : Int = 0
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, EnableProperty)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_EnableProperty : Int = 4
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, ControlFlags)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_ControlFlags : Int = 8
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, SourceId)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_SourceId : Int = 12
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, EnableFilterDesc)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_EnableFilterDesc : Int = 32
+///|
+/// `offsetof(ENABLE_TRACE_PARAMETERS, FilterDescCount)` (x64 bytes).
+pub const OFF_ENABLE_TRACE_PARAMETERS_FilterDescCount : Int = 40
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Ptr)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int = 0
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Size)
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Size)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int = 8
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Type)
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Type)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int = 12
-/// offsetof(EVENT_INSTANCE_INFO, RegHandle)
+///|
+/// `offsetof(EVENT_INSTANCE_INFO, RegHandle)` (x64 bytes).
 pub const OFF_EVENT_INSTANCE_INFO_RegHandle : Int = 0
-/// offsetof(EVENT_INSTANCE_INFO, InstanceId)
+///|
+/// `offsetof(EVENT_INSTANCE_INFO, InstanceId)` (x64 bytes).
 pub const OFF_EVENT_INSTANCE_INFO_InstanceId : Int = 8
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, Wnode)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_Wnode : Int = 0
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, BufferSize)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_BufferSize : Int = 48
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, MinimumBuffers)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_MinimumBuffers : Int = 52
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, MaximumBuffers)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_MaximumBuffers : Int = 56
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, MaximumFileSize)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_MaximumFileSize : Int = 60
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, LogFileMode)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_LogFileMode : Int = 64
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, FlushTimer)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_FlushTimer : Int = 68
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, EnableFlags)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_EnableFlags : Int = 72
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, Anonymous)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_Anonymous : Int = 76
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, NumberOfBuffers)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_NumberOfBuffers : Int = 80
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, FreeBuffers)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_FreeBuffers : Int = 84
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, EventsLost)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_EventsLost : Int = 88
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, BuffersWritten)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_BuffersWritten : Int = 92
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, LogBuffersLost)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_LogBuffersLost : Int = 96
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, RealTimeBuffersLost)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_RealTimeBuffersLost : Int = 100
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, LoggerThreadId)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_LoggerThreadId : Int = 104
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, LogFileNameOffset)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_LogFileNameOffset : Int = 112
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, LoggerNameOffset)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_LoggerNameOffset : Int = 116
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, Guid)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_Guid : Int = 0
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, GuidType)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_GuidType : Int = 16
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, LoggerId)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_LoggerId : Int = 20
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, EnableLevel)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_EnableLevel : Int = 24
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, EnableFlags)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_EnableFlags : Int = 28
+///|
+/// `offsetof(TRACE_GUID_PROPERTIES, IsEnable)` (x64 bytes).
+pub const OFF_TRACE_GUID_PROPERTIES_IsEnable : Int = 32
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `CloseTrace` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-closetrace>
 #cfg(platform="windows")
 pub extern "C" fn close_trace(trace_handle : UInt64) -> UInt32 = "CloseTrace"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `ControlTraceA` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracea>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn control_trace_a(trace_id : UInt64, instance_name : UInt64, properties : Bytes, control_code : UInt32) -> UInt32 = "ControlTraceA"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `ControlTraceW` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracew>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn control_trace_w(trace_id : UInt64, instance_name : UInt64, properties : Bytes, control_code : UInt32) -> UInt32 = "ControlTraceW"
 
-// dll: ADVAPI32.dll
-// inst_info: *EVENT_INSTANCE_INFO (buffer)
+///|
+/// Win32 API `CreateTraceInstanceId` (`ADVAPI32.dll`).
+/// - `inst_info`: `*EVENT_INSTANCE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid>
 #cfg(platform="windows")
 #borrow(inst_info)
 pub extern "C" fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> UInt32 = "CreateTraceInstanceId"
 
-// dll: ADVAPI32.dll
-// control_guid: *Guid (buffer)
+///|
+/// Win32 API `EnableTrace` (`ADVAPI32.dll`).
+/// - `control_guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletrace>
 #cfg(platform="windows")
 #borrow(control_guid)
 pub extern "C" fn enable_trace(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : Bytes, trace_id : UInt64) -> UInt32 = "EnableTrace"
 
-// dll: ADVAPI32.dll
-// provider_id: *Guid (buffer)
-// source_id: *Guid (addr; optional, 0=NULL)
-// enable_filter_desc: *EVENT_FILTER_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `EnableTraceEx` (`ADVAPI32.dll`).
+/// - `provider_id`: `*Guid` (buffer)
+/// - `source_id`: `*Guid` (addr; optional, 0=NULL)
+/// - `enable_filter_desc`: `*EVENT_FILTER_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex>
 #cfg(platform="windows")
 #borrow(provider_id)
 pub extern "C" fn enable_trace_ex(provider_id : Bytes, source_id : UInt64, trace_id : UInt64, is_enabled : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc : UInt64) -> UInt32 = "EnableTraceEx"
 
-// dll: ADVAPI32.dll
-// provider_id: *Guid (buffer)
-// enable_parameters: *ENABLE_TRACE_PARAMETERS (addr; optional, 0=NULL)
+///|
+/// Win32 API `EnableTraceEx2` (`ADVAPI32.dll`).
+/// - `provider_id`: `*Guid` (buffer)
+/// - `enable_parameters`: `*ENABLE_TRACE_PARAMETERS` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex2>
 #cfg(platform="windows")
 #borrow(provider_id)
 pub extern "C" fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters : UInt64) -> UInt32 = "EnableTraceEx2"
 
-// dll: ADVAPI32.dll
-// guid_properties_array: ptr (buffer)
-// guid_count: ptr (buffer)
+///|
+/// Win32 API `EnumerateTraceGuids` (`ADVAPI32.dll`).
+/// - `guid_properties_array`: ptr (buffer)
+/// - `guid_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids>
 #cfg(platform="windows")
 #borrow(guid_properties_array, guid_count)
 pub extern "C" fn enumerate_trace_guids(guid_properties_array : Bytes, property_array_count : UInt32, guid_count : Bytes) -> UInt32 = "EnumerateTraceGuids"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `FlushTraceA` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracea>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn flush_trace_a(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "FlushTraceA"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `FlushTraceW` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracew>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn flush_trace_w(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "FlushTraceW"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetTraceEnableFlags` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenableflags>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_enable_flags(trace_handle : UInt64) -> UInt32 = "GetTraceEnableFlags"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetTraceEnableLevel` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenablelevel>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_enable_level(trace_handle : UInt64) -> Byte = "GetTraceEnableLevel"
 
-// dll: ADVAPI32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetTraceLoggerHandle` (`ADVAPI32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceloggerhandle>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_logger_handle(buffer : UInt64) -> UInt64 = "GetTraceLoggerHandle"
 
-// dll: ADVAPI32.dll
-// property_array: ptr (buffer)
-// logger_count: ptr (buffer)
+///|
+/// Win32 API `QueryAllTracesW` (`ADVAPI32.dll`).
+/// - `property_array`: ptr (buffer)
+/// - `logger_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesw>
 #cfg(platform="windows")
 #borrow(property_array, logger_count)
 pub extern "C" fn query_all_traces_w(property_array : Bytes, property_array_count : UInt32, logger_count : Bytes) -> UInt32 = "QueryAllTracesW"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `QueryTraceA` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracea>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn query_trace_a(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "QueryTraceA"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `QueryTraceW` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracew>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn query_trace_w(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "QueryTraceW"
 
-// dll: ADVAPI32.dll
-// p_guid: *Guid (buffer)
+///|
+/// Win32 API `RemoveTraceCallback` (`ADVAPI32.dll`).
+/// - `p_guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-removetracecallback>
 #cfg(platform="windows")
 #borrow(p_guid)
 pub extern "C" fn remove_trace_callback(p_guid : Bytes) -> UInt32 = "RemoveTraceCallback"
 
-// dll: ADVAPI32.dll
-// trace_id: ptr (buffer)
-// instance_name: pointer typedef PSTR (addr; 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `StartTraceA` (`ADVAPI32.dll`).
+/// - `trace_id`: ptr (buffer)
+/// - `instance_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracea>
 #cfg(platform="windows")
 #borrow(trace_id, properties)
 pub extern "C" fn start_trace_a(trace_id : Bytes, instance_name : UInt64, properties : Bytes) -> UInt32 = "StartTraceA"
 
-// dll: ADVAPI32.dll
-// trace_id: ptr (buffer)
-// instance_name: pointer typedef PWSTR (addr; 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `StartTraceW` (`ADVAPI32.dll`).
+/// - `trace_id`: ptr (buffer)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracew>
 #cfg(platform="windows")
 #borrow(trace_id, properties)
 pub extern "C" fn start_trace_w(trace_id : Bytes, instance_name : UInt64, properties : Bytes) -> UInt32 = "StartTraceW"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `StopTraceA` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracea>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn stop_trace_a(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "StopTraceA"
 
-// dll: ADVAPI32.dll
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// properties: *EVENT_TRACE_PROPERTIES (buffer)
+///|
+/// Win32 API `StopTraceW` (`ADVAPI32.dll`).
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracew>
 #cfg(platform="windows")
 #borrow(properties)
 pub extern "C" fn stop_trace_w(trace_id : UInt64, instance_name : UInt64, properties : Bytes) -> UInt32 = "StopTraceW"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `UnregisterTraceGuids` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-unregistertraceguids>
 #cfg(platform="windows")
 pub extern "C" fn unregister_trace_guids(registration_handle : UInt64) -> UInt32 = "UnregisterTraceGuids"
 

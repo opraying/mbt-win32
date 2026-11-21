@@ -5,131 +5,213 @@
 ///|
 pub const WIN32_PACKAGE : String = "Cfapi"
 
-/// sizeof(CF_CALLBACK_REGISTRATION)
+///|
+/// `sizeof(CF_CALLBACK_REGISTRATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_callback_registration>
 pub const SIZEOF_CF_CALLBACK_REGISTRATION : Int = 16
-/// sizeof(CF_PLATFORM_INFO)
+///|
+/// `sizeof(CF_PLATFORM_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_platform_info>
 pub const SIZEOF_CF_PLATFORM_INFO : Int = 12
-/// sizeof(CF_SYNC_POLICIES)
+///|
+/// `sizeof(CF_SYNC_POLICIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_policies>
 pub const SIZEOF_CF_SYNC_POLICIES : Int = 24
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(CF_SYNC_REGISTRATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_registration>
+pub const SIZEOF_CF_SYNC_REGISTRATION : Int = 72
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 
-/// offsetof(CF_CALLBACK_REGISTRATION, Type)
+///|
+/// `offsetof(CF_CALLBACK_REGISTRATION, Type)` (x64 bytes).
 pub const OFF_CF_CALLBACK_REGISTRATION_Type : Int = 0
-/// offsetof(CF_CALLBACK_REGISTRATION, Callback)
+///|
+/// `offsetof(CF_CALLBACK_REGISTRATION, Callback)` (x64 bytes).
 pub const OFF_CF_CALLBACK_REGISTRATION_Callback : Int = 8
-/// offsetof(CF_PLATFORM_INFO, BuildNumber)
+///|
+/// `offsetof(CF_PLATFORM_INFO, BuildNumber)` (x64 bytes).
 pub const OFF_CF_PLATFORM_INFO_BuildNumber : Int = 0
-/// offsetof(CF_PLATFORM_INFO, RevisionNumber)
+///|
+/// `offsetof(CF_PLATFORM_INFO, RevisionNumber)` (x64 bytes).
 pub const OFF_CF_PLATFORM_INFO_RevisionNumber : Int = 4
-/// offsetof(CF_PLATFORM_INFO, IntegrationNumber)
+///|
+/// `offsetof(CF_PLATFORM_INFO, IntegrationNumber)` (x64 bytes).
 pub const OFF_CF_PLATFORM_INFO_IntegrationNumber : Int = 8
-/// offsetof(CF_SYNC_POLICIES, StructSize)
+///|
+/// `offsetof(CF_SYNC_POLICIES, StructSize)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_StructSize : Int = 0
-/// offsetof(CF_SYNC_POLICIES, Hydration)
+///|
+/// `offsetof(CF_SYNC_POLICIES, Hydration)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_Hydration : Int = 4
-/// offsetof(CF_SYNC_POLICIES, Population)
+///|
+/// `offsetof(CF_SYNC_POLICIES, Population)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_Population : Int = 8
-/// offsetof(CF_SYNC_POLICIES, InSync)
+///|
+/// `offsetof(CF_SYNC_POLICIES, InSync)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_InSync : Int = 12
-/// offsetof(CF_SYNC_POLICIES, HardLink)
+///|
+/// `offsetof(CF_SYNC_POLICIES, HardLink)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_HardLink : Int = 16
-/// offsetof(CF_SYNC_POLICIES, PlaceholderManagement)
+///|
+/// `offsetof(CF_SYNC_POLICIES, PlaceholderManagement)` (x64 bytes).
 pub const OFF_CF_SYNC_POLICIES_PlaceholderManagement : Int = 20
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, StructSize)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_StructSize : Int = 0
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, ProviderName)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_ProviderName : Int = 8
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, ProviderVersion)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_ProviderVersion : Int = 16
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, SyncRootIdentity)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_SyncRootIdentity : Int = 24
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, SyncRootIdentityLength)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_SyncRootIdentityLength : Int = 32
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, FileIdentity)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_FileIdentity : Int = 40
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, FileIdentityLength)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_FileIdentityLength : Int = 48
+///|
+/// `offsetof(CF_SYNC_REGISTRATION, ProviderId)` (x64 bytes).
+pub const OFF_CF_SYNC_REGISTRATION_ProviderId : Int = 52
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 
-// dll: cldapi.dll
+///|
+/// Win32 API `CfCloseHandle` (`cldapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn cf_close_handle(file_handle : UInt64) -> Unit = "CfCloseHandle"
 
-// dll: cldapi.dll
-// sync_root_path: pointer typedef PWSTR (addr; 0=NULL)
-// callback_table: *CF_CALLBACK_REGISTRATION (buffer)
-// callback_context: ptr (addr; optional, 0=NULL)
-// connection_key: ptr (buffer)
+///|
+/// Win32 API `CfConnectSyncRoot` (`cldapi.dll`).
+/// - `sync_root_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `callback_table`: `*CF_CALLBACK_REGISTRATION` (buffer)
+/// - `callback_context`: ptr (addr; optional, 0=NULL)
+/// - `connection_key`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconnectsyncroot>
 #cfg(platform="windows")
 #borrow(callback_table, connection_key)
 pub extern "C" fn cf_connect_sync_root(sync_root_path : UInt64, callback_table : Bytes, callback_context : UInt64, connect_flags : Int32, connection_key : Bytes) -> Int32 = "CfConnectSyncRoot"
 
-// dll: cldapi.dll
-// file_identity: ptr (addr; optional, 0=NULL)
-// convert_usn: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfConvertToPlaceholder` (`cldapi.dll`).
+/// - `file_identity`: ptr (addr; optional, 0=NULL)
+/// - `convert_usn`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconverttoplaceholder>
 #cfg(platform="windows")
 pub extern "C" fn cf_convert_to_placeholder(file_handle : UInt64, file_identity : UInt64, file_identity_length : UInt32, convert_flags : Int32, convert_usn : UInt64, overlapped : UInt64) -> Int32 = "CfConvertToPlaceholder"
 
-// dll: cldapi.dll
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfDehydratePlaceholder` (`cldapi.dll`).
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn cf_dehydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, dehydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfDehydratePlaceholder"
 
-// dll: cldapi.dll
+///|
+/// Win32 API `CfDisconnectSyncRoot` (`cldapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfdisconnectsyncroot>
 #cfg(platform="windows")
 pub extern "C" fn cf_disconnect_sync_root(connection_key : Int64) -> Int32 = "CfDisconnectSyncRoot"
 
-// dll: cldapi.dll
-// info_buffer: ptr (addr; 0=NULL)
-// returned_length: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfGetPlaceholderInfo` (`cldapi.dll`).
+/// - `info_buffer`: ptr (addr; 0=NULL)
+/// - `returned_length`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderinfo>
 #cfg(platform="windows")
 pub extern "C" fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : UInt64, info_buffer_length : UInt32, returned_length : UInt64) -> Int32 = "CfGetPlaceholderInfo"
 
-// dll: cldapi.dll
-// platform_version: *CF_PLATFORM_INFO (buffer)
+///|
+/// Win32 API `CfGetPlatformInfo` (`cldapi.dll`).
+/// - `platform_version`: `*CF_PLATFORM_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplatforminfo>
 #cfg(platform="windows")
 #borrow(platform_version)
 pub extern "C" fn cf_get_platform_info(platform_version : Bytes) -> Int32 = "CfGetPlatformInfo"
 
-// dll: cldapi.dll
+///|
+/// Win32 API `CfGetWin32HandleFromProtectedHandle` (`cldapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetwin32handlefromprotectedhandle>
 #cfg(platform="windows")
 pub extern "C" fn cf_get_win32_handle_from_protected_handle(protected_handle : UInt64) -> UInt64 = "CfGetWin32HandleFromProtectedHandle"
 
-// dll: cldapi.dll
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfHydratePlaceholder` (`cldapi.dll`).
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfhydrateplaceholder>
 #cfg(platform="windows")
 pub extern "C" fn cf_hydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, hydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfHydratePlaceholder"
 
-// dll: cldapi.dll
-// file_path: pointer typedef PWSTR (addr; 0=NULL)
-// protected_handle: ptr (buffer)
+///|
+/// Win32 API `CfOpenFileWithOplock` (`cldapi.dll`).
+/// - `file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `protected_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfopenfilewithoplock>
 #cfg(platform="windows")
 #borrow(protected_handle)
 pub extern "C" fn cf_open_file_with_oplock(file_path : UInt64, flags : Int32, protected_handle : Bytes) -> Int32 = "CfOpenFileWithOplock"
 
-// dll: cldapi.dll
+///|
+/// Win32 API `CfReferenceProtectedHandle` (`cldapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreferenceprotectedhandle>
 #cfg(platform="windows")
 pub extern "C" fn cf_reference_protected_handle(protected_handle : UInt64) -> Byte = "CfReferenceProtectedHandle"
 
-// dll: cldapi.dll
-// sync_root_path: pointer typedef PWSTR (addr; 0=NULL)
-// registration: *CF_SYNC_REGISTRATION (buffer)
-// policies: *CF_SYNC_POLICIES (buffer)
+///|
+/// Win32 API `CfRegisterSyncRoot` (`cldapi.dll`).
+/// - `sync_root_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `registration`: `*CF_SYNC_REGISTRATION` (buffer)
+/// - `policies`: `*CF_SYNC_POLICIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfregistersyncroot>
 #cfg(platform="windows")
 #borrow(registration, policies)
 pub extern "C" fn cf_register_sync_root(sync_root_path : UInt64, registration : Bytes, policies : Bytes, register_flags : Int32) -> Int32 = "CfRegisterSyncRoot"
 
-// dll: cldapi.dll
+///|
+/// Win32 API `CfReleaseProtectedHandle` (`cldapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreleaseprotectedhandle>
 #cfg(platform="windows")
 pub extern "C" fn cf_release_protected_handle(protected_handle : UInt64) -> Unit = "CfReleaseProtectedHandle"
 
-// dll: cldapi.dll
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfRevertPlaceholder` (`cldapi.dll`).
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfrevertplaceholder>
 #cfg(platform="windows")
 pub extern "C" fn cf_revert_placeholder(file_handle : UInt64, revert_flags : Int32, overlapped : UInt64) -> Int32 = "CfRevertPlaceholder"
 
-// dll: cldapi.dll
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `CfSetPinState` (`cldapi.dll`).
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetpinstate>
 #cfg(platform="windows")
 pub extern "C" fn cf_set_pin_state(file_handle : UInt64, pin_state : Int32, pin_flags : Int32, overlapped : UInt64) -> Int32 = "CfSetPinState"
 
-// dll: cldapi.dll
-// sync_root_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CfUnregisterSyncRoot` (`cldapi.dll`).
+/// - `sync_root_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfunregistersyncroot>
 #cfg(platform="windows")
 pub extern "C" fn cf_unregister_sync_root(sync_root_path : UInt64) -> Int32 = "CfUnregisterSyncRoot"
 

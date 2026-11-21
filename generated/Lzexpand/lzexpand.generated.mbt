@@ -5,78 +5,107 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lzexpand"
 
-/// sizeof(OFSTRUCT)
+///|
+/// `sizeof(OFSTRUCT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-ofstruct>
 pub const SIZEOF_OFSTRUCT : Int = 136
 
-/// offsetof(OFSTRUCT, cBytes)
+///|
+/// `offsetof(OFSTRUCT, cBytes)` (x64 bytes).
 pub const OFF_OFSTRUCT_cBytes : Int = 0
-/// offsetof(OFSTRUCT, fFixedDisk)
+///|
+/// `offsetof(OFSTRUCT, fFixedDisk)` (x64 bytes).
 pub const OFF_OFSTRUCT_fFixedDisk : Int = 1
-/// offsetof(OFSTRUCT, nErrCode)
+///|
+/// `offsetof(OFSTRUCT, nErrCode)` (x64 bytes).
 pub const OFF_OFSTRUCT_nErrCode : Int = 2
-/// offsetof(OFSTRUCT, Reserved1)
+///|
+/// `offsetof(OFSTRUCT, Reserved1)` (x64 bytes).
 pub const OFF_OFSTRUCT_Reserved1 : Int = 4
-/// offsetof(OFSTRUCT, Reserved2)
+///|
+/// `offsetof(OFSTRUCT, Reserved2)` (x64 bytes).
 pub const OFF_OFSTRUCT_Reserved2 : Int = 6
-/// offsetof(OFSTRUCT, szPathName)
+///|
+/// `offsetof(OFSTRUCT, szPathName)` (x64 bytes).
 pub const OFF_OFSTRUCT_szPathName : Int = 8
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CopyLZFile` (`KERNEL32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn copy_lz_file(hf_source : Int32, hf_dest : Int32) -> Int32 = "CopyLZFile"
 
-// dll: KERNEL32.dll
-// lpsz_source: pointer typedef PSTR (addr; 0=NULL)
-// lpsz_buffer: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetExpandedNameA` (`KERNEL32.dll`).
+/// - `lpsz_source`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lpsz_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-getexpandednamea>
 #cfg(platform="windows")
 pub extern "C" fn get_expanded_name_a(lpsz_source : UInt64, lpsz_buffer : UInt64) -> Int32 = "GetExpandedNameA"
 
-// dll: KERNEL32.dll
-// lpsz_source: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_buffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetExpandedNameW` (`KERNEL32.dll`).
+/// - `lpsz_source`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-getexpandednamew>
 #cfg(platform="windows")
 pub extern "C" fn get_expanded_name_w(lpsz_source : UInt64, lpsz_buffer : UInt64) -> Int32 = "GetExpandedNameW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZClose` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzclose>
 #cfg(platform="windows")
 pub extern "C" fn lz_close(h_file : Int32) -> Unit = "LZClose"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZCopy` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzcopy>
 #cfg(platform="windows")
 pub extern "C" fn lz_copy(hf_source : Int32, hf_dest : Int32) -> Int32 = "LZCopy"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZDone` (`KERNEL32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn lz_done() -> Unit = "LZDone"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZInit` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzinit>
 #cfg(platform="windows")
 pub extern "C" fn lz_init(hf_source : Int32) -> Int32 = "LZInit"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_re_open_buf: *OFSTRUCT (buffer)
+///|
+/// Win32 API `LZOpenFileA` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_re_open_buf`: `*OFSTRUCT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzopenfilea>
 #cfg(platform="windows")
 #borrow(lp_re_open_buf)
 pub extern "C" fn lz_open_file_a(lp_file_name : UInt64, lp_re_open_buf : Bytes, w_style : UInt16) -> Int32 = "LZOpenFileA"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_re_open_buf: *OFSTRUCT (buffer)
+///|
+/// Win32 API `LZOpenFileW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_re_open_buf`: `*OFSTRUCT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzopenfilew>
 #cfg(platform="windows")
 #borrow(lp_re_open_buf)
 pub extern "C" fn lz_open_file_w(lp_file_name : UInt64, lp_re_open_buf : Bytes, w_style : UInt16) -> Int32 = "LZOpenFileW"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `LZRead` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzread>
 #cfg(platform="windows")
 pub extern "C" fn lz_read(h_file : Int32, lp_buffer : UInt64, cb_read : Int32) -> Int32 = "LZRead"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZSeek` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzseek>
 #cfg(platform="windows")
 pub extern "C" fn lz_seek(h_file : Int32, l_offset : Int32, i_origin : Int32) -> Int32 = "LZSeek"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `LZStart` (`KERNEL32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn lz_start() -> Int32 = "LZStart"
 

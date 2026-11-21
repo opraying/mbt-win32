@@ -46,6 +46,14 @@ test "HString ASCII, CJK, emoji surrogate pairs, and empty roundtrip" {
 }
 
 ///|
+#borrow(utf16_bytes, out8)
+extern "C" fn win32_hstring_create_from_utf16_ffi(
+  utf16_bytes : Bytes,
+  code_units : Int,
+  out8 : FixedArray[Byte],
+) -> Int32 = "win32_hstring_create_from_utf16"
+
+///|
 test "HString::from_raw adoption and delete" {
   let base = live_hstrings()
 
@@ -73,5 +81,36 @@ test "HString::from_raw adoption and delete" {
 
   adopted.delete()
   assert_eq(live_hstrings(), base)
+  assert_eq(live_hstrings(), 0)
+}
+
+///|
+extern "C" fn test_now_ns_ffi() -> Int64 = "win32_test_now_ns"
+
+///|
+test "HString roundtrip micro-benchmark" {
+  let sample = "Windows.Foundation.Collections.PropertySet/🚀"
+  let iters = 100000
+  // Warmup
+  for _ in 0..<1000 {
+    let h = HString::from_string(sample)
+    let s = h.to_string()
+    h.delete()
+    if s.length() != sample.length() {
+      abort("mismatch")
+    }
+  }
+  let t0 = test_now_ns_ffi()
+  let mut acc = 0
+  for _ in 0..<iters {
+    let h = HString::from_string(sample)
+    let s = h.to_string()
+    h.delete()
+    acc = acc + s.length()
+  }
+  let elapsed_ns = test_now_ns_ffi() - t0
+  let ns_per_op = elapsed_ns / iters.to_int64()
+  println("HString roundtrip (\{iters} iters): \{ns_per_op} ns/op (acc=\{acc})")
+  assert_eq(acc, iters * sample.length())
   assert_eq(live_hstrings(), 0)
 }

@@ -5,199 +5,253 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wininet"
 
-// dll: WININET.dll
-// h_request: ptr (addr; 0=NULL)
-// lpsz_headers: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `HttpAddRequestHeadersW` (`WININET.dll`).
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - `lpsz_headers`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpaddrequestheadersw>
 #cfg(platform="windows")
 pub extern "C" fn http_add_request_headers_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_modifiers : UInt32) -> Int32 = "HttpAddRequestHeadersW"
 
-// dll: WININET.dll
-// h_connect: ptr (addr; 0=NULL)
-// lpsz_verb: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_object_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_version: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_referrer: pointer typedef PSTR (addr; optional, 0=NULL)
-// lplpsz_accept_types: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpOpenRequestA` (`WININET.dll`).
+/// - `h_connect`: ptr (addr; 0=NULL)
+/// - `lpsz_verb`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_object_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_version`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_referrer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequesta>
 #cfg(platform="windows")
 pub extern "C" fn http_open_request_a(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestA"
 
-// dll: WININET.dll
-// h_connect: ptr (addr; 0=NULL)
-// lpsz_verb: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_object_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_version: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_referrer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lplpsz_accept_types: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpOpenRequestW` (`WININET.dll`).
+/// - `h_connect`: ptr (addr; 0=NULL)
+/// - `lpsz_verb`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_object_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_version`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_referrer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequestw>
 #cfg(platform="windows")
 pub extern "C" fn http_open_request_w(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestW"
 
-// dll: WININET.dll
-// h_request: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
-// lpdw_index: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpQueryInfoA` (`WININET.dll`).
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - `lpdw_index`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn http_query_info_a(h_request : UInt64, dw_info_level : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes, lpdw_index : UInt64) -> Int32 = "HttpQueryInfoA"
 
-// dll: WININET.dll
-// h_request: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
-// lpdw_index: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpQueryInfoW` (`WININET.dll`).
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - `lpdw_index`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfow>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn http_query_info_w(h_request : UInt64, dw_info_level : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes, lpdw_index : UInt64) -> Int32 = "HttpQueryInfoW"
 
-// dll: WININET.dll
-// h_request: ptr (addr; 0=NULL)
-// lpsz_headers: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_optional: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpSendRequestA` (`WININET.dll`).
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - `lpsz_headers`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_optional`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequesta>
 #cfg(platform="windows")
 pub extern "C" fn http_send_request_a(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestA"
 
-// dll: WININET.dll
-// h_request: ptr (addr; 0=NULL)
-// lpsz_headers: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_optional: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpSendRequestW` (`WININET.dll`).
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_optional`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequestw>
 #cfg(platform="windows")
 pub extern "C" fn http_send_request_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestW"
 
-// dll: WININET.dll
-// lpsz_url: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `InternetCheckConnectionA` (`WININET.dll`).
+/// - `lpsz_url`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectiona>
 #cfg(platform="windows")
 pub extern "C" fn internet_check_connection_a(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionA"
 
-// dll: WININET.dll
-// lpsz_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `InternetCheckConnectionW` (`WININET.dll`).
+/// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
 #cfg(platform="windows")
 pub extern "C" fn internet_check_connection_w(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionW"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; 0=NULL)
+///|
+/// Win32 API `InternetCloseHandle` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn internet_close_handle(h_internet : UInt64) -> Int32 = "InternetCloseHandle"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; 0=NULL)
-// lpsz_server_name: pointer typedef PSTR (addr; 0=NULL)
-// lpsz_user_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_password: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetConnectA` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; 0=NULL)
+/// - `lpsz_server_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lpsz_user_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_password`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnecta>
 #cfg(platform="windows")
 pub extern "C" fn internet_connect_a(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectA"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; 0=NULL)
-// lpsz_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_user_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_password: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetConnectW` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; 0=NULL)
+/// - `lpsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_user_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
 #cfg(platform="windows")
 pub extern "C" fn internet_connect_w(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectW"
 
-// dll: WININET.dll
-// lpdw_flags: ptr (buffer)
+///|
+/// Win32 API `InternetGetConnectedState` (`WININET.dll`).
+/// - `lpdw_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetconnectedstate>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
 pub extern "C" fn internet_get_connected_state(lpdw_flags : Bytes, dw_reserved : UInt32) -> Int32 = "InternetGetConnectedState"
 
-// dll: WININET.dll
-// lpsz_url: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_cookie_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_cookie_data: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpdw_size: ptr (buffer)
+///|
+/// Win32 API `InternetGetCookieW` (`WININET.dll`).
+/// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_cookie_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_cookie_data`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpdw_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetcookiew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
 pub extern "C" fn internet_get_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UInt64, lpsz_cookie_data : UInt64, lpdw_size : Bytes) -> Int32 = "InternetGetCookieW"
 
-// dll: WININET.dll
-// lpdw_error: ptr (buffer)
-// lpsz_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
+///|
+/// Win32 API `InternetGetLastResponseInfoA` (`WININET.dll`).
+/// - `lpdw_error`: ptr (buffer)
+/// - `lpsz_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetlastresponseinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_error, lpdw_buffer_length)
 pub extern "C" fn internet_get_last_response_info_a(lpdw_error : Bytes, lpsz_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetGetLastResponseInfoA"
 
-// dll: WININET.dll
-// lpsz_agent: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_proxy: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_proxy_bypass: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetOpenA` (`WININET.dll`).
+/// - `lpsz_agent`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_proxy`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_proxy_bypass`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopena>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_a(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenA"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; 0=NULL)
-// lpsz_url: pointer typedef PSTR (addr; 0=NULL)
-// lpsz_headers: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetOpenUrlA` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; 0=NULL)
+/// - `lpsz_url`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lpsz_headers`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurla>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_url_a(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlA"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; 0=NULL)
-// lpsz_url: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_headers: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetOpenUrlW` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; 0=NULL)
+/// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_url_w(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlW"
 
-// dll: WININET.dll
-// lpsz_agent: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_proxy: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_proxy_bypass: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetOpenW` (`WININET.dll`).
+/// - `lpsz_agent`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_proxy`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_proxy_bypass`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_w(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenW"
 
-// dll: WININET.dll
-// h_file: ptr (addr; 0=NULL)
-// lpdw_number_of_bytes_available: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetQueryDataAvailable` (`WININET.dll`).
+/// - `h_file`: ptr (addr; 0=NULL)
+/// - `lpdw_number_of_bytes_available`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetquerydataavailable>
 #cfg(platform="windows")
 pub extern "C" fn internet_query_data_available(h_file : UInt64, lpdw_number_of_bytes_available : UInt64, dw_flags : UInt32, dw_context : UInt64) -> Int32 = "InternetQueryDataAvailable"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; optional, 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
+///|
+/// Win32 API `InternetQueryOptionA` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptiona>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn internet_query_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetQueryOptionA"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; optional, 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
+///|
+/// Win32 API `InternetQueryOptionW` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn internet_query_option_w(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "InternetQueryOptionW"
 
-// dll: WININET.dll
-// h_file: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lpdw_number_of_bytes_read: ptr (buffer)
+///|
+/// Win32 API `InternetReadFile` (`WININET.dll`).
+/// - `h_file`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_number_of_bytes_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
 pub extern "C" fn internet_read_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Int32 = "InternetReadFile"
 
-// dll: WININET.dll
-// lpsz_url: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_cookie_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_cookie_data: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `InternetSetCookieW` (`WININET.dll`).
+/// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_cookie_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_cookie_data`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetcookiew>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UInt64, lpsz_cookie_data : UInt64) -> Int32 = "InternetSetCookieW"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; optional, 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetSetOptionA` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptiona>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionA"
 
-// dll: WININET.dll
-// h_internet: ptr (addr; optional, 0=NULL)
-// lp_buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `InternetSetOptionW` (`WININET.dll`).
+/// - `h_internet`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_option_w(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionW"
 
-// dll: WININET.dll
-// h_file: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lpdw_number_of_bytes_written: ptr (buffer)
+///|
+/// Win32 API `InternetWriteFile` (`WININET.dll`).
+/// - `h_file`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_number_of_bytes_written`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetwritefile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_written)
 pub extern "C" fn internet_write_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_write : UInt32, lpdw_number_of_bytes_written : Bytes) -> Int32 = "InternetWriteFile"

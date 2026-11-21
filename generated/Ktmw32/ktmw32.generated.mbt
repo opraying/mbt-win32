@@ -5,119 +5,164 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ktmw32"
 
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `CommitComplete` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn commit_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "CommitComplete"
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `CommitEnlistment` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn commit_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "CommitEnlistment"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `CommitTransaction` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransaction>
 #cfg(platform="windows")
 pub extern "C" fn commit_transaction(transaction_handle : UInt64) -> Int32 = "CommitTransaction"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `CommitTransactionAsync` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransactionasync>
 #cfg(platform="windows")
 pub extern "C" fn commit_transaction_async(transaction_handle : UInt64) -> Int32 = "CommitTransactionAsync"
 
-// dll: ktmw32.dll
-// lp_transaction_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// uow: *Guid (addr; optional, 0=NULL)
-// description: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateTransaction` (`ktmw32.dll`).
+/// - `lp_transaction_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `uow`: `*Guid` (addr; optional, 0=NULL)
+/// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
 #cfg(platform="windows")
 pub extern "C" fn create_transaction(lp_transaction_attributes : UInt64, uow : UInt64, create_options : UInt32, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> UInt64 = "CreateTransaction"
 
-// dll: ktmw32.dll
-// lp_transaction_attributes: *SECURITY_ATTRIBUTES (addr; 0=NULL)
-// log_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreateTransactionManager` (`ktmw32.dll`).
+/// - `lp_transaction_attributes`: `*SECURITY_ATTRIBUTES` (addr; 0=NULL)
+/// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn create_transaction_manager(lp_transaction_attributes : UInt64, log_file_name : UInt64, create_options : UInt32, commit_strength : UInt32) -> UInt64 = "CreateTransactionManager"
 
-// dll: ktmw32.dll
-// transaction_id: *Guid (buffer)
+///|
+/// Win32 API `GetTransactionId` (`ktmw32.dll`).
+/// - `transaction_id`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionid>
 #cfg(platform="windows")
 #borrow(transaction_id)
 pub extern "C" fn get_transaction_id(transaction_handle : UInt64, transaction_id : Bytes) -> Int32 = "GetTransactionId"
 
-// dll: ktmw32.dll
-// transaction_manager_id: *Guid (buffer)
+///|
+/// Win32 API `GetTransactionManagerId` (`ktmw32.dll`).
+/// - `transaction_manager_id`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionmanagerid>
 #cfg(platform="windows")
 #borrow(transaction_manager_id)
 pub extern "C" fn get_transaction_manager_id(transaction_manager_handle : UInt64, transaction_manager_id : Bytes) -> Int32 = "GetTransactionManagerId"
 
-// dll: ktmw32.dll
-// transaction_id: *Guid (buffer)
+///|
+/// Win32 API `OpenTransaction` (`ktmw32.dll`).
+/// - `transaction_id`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransaction>
 #cfg(platform="windows")
 #borrow(transaction_id)
 pub extern "C" fn open_transaction(dw_desired_access : UInt32, transaction_id : Bytes) -> UInt64 = "OpenTransaction"
 
-// dll: ktmw32.dll
-// log_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenTransactionManager` (`ktmw32.dll`).
+/// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn open_transaction_manager(log_file_name : UInt64, desired_access : UInt32, open_options : UInt32) -> UInt64 = "OpenTransactionManager"
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `PrepareComplete` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-preparecomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn prepare_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "PrepareComplete"
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `PrepareEnlistment` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-prepareenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn prepare_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "PrepareEnlistment"
 
-// dll: ktmw32.dll
-// enlistment_key: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RecoverEnlistment` (`ktmw32.dll`).
+/// - `enlistment_key`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverenlistment>
 #cfg(platform="windows")
 pub extern "C" fn recover_enlistment(enlistment_handle : UInt64, enlistment_key : UInt64) -> Int32 = "RecoverEnlistment"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `RecoverResourceManager` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverresourcemanager>
 #cfg(platform="windows")
 pub extern "C" fn recover_resource_manager(resource_manager_handle : UInt64) -> Int32 = "RecoverResourceManager"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `RecoverTransactionManager` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recovertransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn recover_transaction_manager(transaction_manager_handle : UInt64) -> Int32 = "RecoverTransactionManager"
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `RollbackComplete` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn rollback_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "RollbackComplete"
 
-// dll: ktmw32.dll
-// tm_virtual_clock: ptr (buffer)
+///|
+/// Win32 API `RollbackEnlistment` (`ktmw32.dll`).
+/// - `tm_virtual_clock`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
 pub extern "C" fn rollback_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> Int32 = "RollbackEnlistment"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `RollbackTransaction` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransaction>
 #cfg(platform="windows")
 pub extern "C" fn rollback_transaction(transaction_handle : UInt64) -> Int32 = "RollbackTransaction"
 
-// dll: ktmw32.dll
+///|
+/// Win32 API `RollbackTransactionAsync` (`ktmw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransactionasync>
 #cfg(platform="windows")
 pub extern "C" fn rollback_transaction_async(transaction_handle : UInt64) -> Int32 = "RollbackTransactionAsync"
 
-// dll: ktmw32.dll
-// description: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetTransactionInformation` (`ktmw32.dll`).
+/// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>
 #cfg(platform="windows")
 pub extern "C" fn set_transaction_information(transaction_handle : UInt64, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> Int32 = "SetTransactionInformation"
 

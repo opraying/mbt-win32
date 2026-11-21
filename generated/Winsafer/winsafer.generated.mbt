@@ -5,79 +5,110 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winsafer"
 
-/// sizeof(SAFER_CODE_PROPERTIES_V2)
+///|
+/// `sizeof(SAFER_CODE_PROPERTIES_V2)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_code_properties_v2>
 pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int = 176
 
-/// offsetof(SAFER_CODE_PROPERTIES_V2, cbSize)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, cbSize)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_cbSize : Int = 0
-/// offsetof(SAFER_CODE_PROPERTIES_V2, dwCheckFlags)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, dwCheckFlags)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_dwCheckFlags : Int = 4
-/// offsetof(SAFER_CODE_PROPERTIES_V2, ImagePath)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, ImagePath)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_ImagePath : Int = 8
-/// offsetof(SAFER_CODE_PROPERTIES_V2, hImageFileHandle)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, hImageFileHandle)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_hImageFileHandle : Int = 16
-/// offsetof(SAFER_CODE_PROPERTIES_V2, UrlZoneId)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, UrlZoneId)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_UrlZoneId : Int = 24
-/// offsetof(SAFER_CODE_PROPERTIES_V2, ImageHash)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, ImageHash)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 28
-/// offsetof(SAFER_CODE_PROPERTIES_V2, dwImageHashSize)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, dwImageHashSize)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_dwImageHashSize : Int = 92
-/// offsetof(SAFER_CODE_PROPERTIES_V2, ImageSize)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, ImageSize)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_ImageSize : Int = 96
-/// offsetof(SAFER_CODE_PROPERTIES_V2, HashAlgorithm)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, HashAlgorithm)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int = 104
-/// offsetof(SAFER_CODE_PROPERTIES_V2, pByteBlock)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, pByteBlock)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_pByteBlock : Int = 112
-/// offsetof(SAFER_CODE_PROPERTIES_V2, hWndParent)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, hWndParent)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_hWndParent : Int = 120
-/// offsetof(SAFER_CODE_PROPERTIES_V2, dwWVTUIChoice)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, dwWVTUIChoice)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_dwWVTUIChoice : Int = 128
-/// offsetof(SAFER_CODE_PROPERTIES_V2, PackageMoniker)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageMoniker)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageMoniker : Int = 136
-/// offsetof(SAFER_CODE_PROPERTIES_V2, PackagePublisher)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, PackagePublisher)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackagePublisher : Int = 144
-/// offsetof(SAFER_CODE_PROPERTIES_V2, PackageName)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageName)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageName : Int = 152
-/// offsetof(SAFER_CODE_PROPERTIES_V2, PackageVersion)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageVersion)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageVersion : Int = 160
-/// offsetof(SAFER_CODE_PROPERTIES_V2, PackageIsFramework)
+///|
+/// `offsetof(SAFER_CODE_PROPERTIES_V2, PackageIsFramework)` (x64 bytes).
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int = 168
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
 #cfg(platform="windows")
 pub extern "C" fn safer_close_level(h_level_handle : UInt64) -> Int32 = "SaferCloseLevel"
 
-// dll: ADVAPI32.dll
-// in_access_token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// out_access_token: ptr (buffer)
-// lp_reserved: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SaferComputeTokenFromLevel` (`ADVAPI32.dll`).
+/// - `in_access_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `out_access_token`: ptr (buffer)
+/// - `lp_reserved`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
 #borrow(out_access_token)
 pub extern "C" fn safer_compute_token_from_level(level_handle : UInt64, in_access_token : UInt64, out_access_token : Bytes, dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
 
-// dll: ADVAPI32.dll
-// p_level_handle: ptr (buffer)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `SaferCreateLevel` (`ADVAPI32.dll`).
+/// - `p_level_handle`: ptr (buffer)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
 pub extern "C" fn safer_create_level(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
 
-// dll: ADVAPI32.dll
-// p_code_properties: *SAFER_CODE_PROPERTIES_V2 (addr; optional, 0=NULL)
-// p_level_handle: ptr (buffer)
-// lp_reserved: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SaferIdentifyLevel` (`ADVAPI32.dll`).
+/// - `p_code_properties`: `*SAFER_CODE_PROPERTIES_V2` (addr; optional, 0=NULL)
+/// - `p_level_handle`: ptr (buffer)
+/// - `lp_reserved`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
 pub extern "C" fn safer_identify_level(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
 
-// dll: ADVAPI32.dll
-// sz_target_path: pointer typedef PWSTR (addr; 0=NULL)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `SaferRecordEventLogEntry` (`ADVAPI32.dll`).
+/// - `sz_target_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
 pub extern "C" fn safer_record_event_log_entry(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
 
-// dll: ADVAPI32.dll
-// sz_full_pathname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SaferiIsExecutableFileType` (`ADVAPI32.dll`).
+/// - `sz_full_pathname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype>
 #cfg(platform="windows")
 pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_from_shell_execute : Byte) -> Int32 = "SaferiIsExecutableFileType"
 

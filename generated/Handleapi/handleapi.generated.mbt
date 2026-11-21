@@ -6,25 +6,34 @@
 pub const WIN32_PACKAGE : String = "Handleapi"
 
 ///|
+/// Win32 constant `HANDLE_FLAG_INHERIT`.
 pub const HANDLE_FLAG_INHERIT : UInt32 = 1U
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseHandle` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
 pub extern "C" fn close_handle(h_object : UInt64) -> Int32 = "CloseHandle"
 
-// dll: KERNEL32.dll
-// lp_target_handle: ptr (buffer)
+///|
+/// Win32 API `DuplicateHandle` (`KERNEL32.dll`).
+/// - `lp_target_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-duplicatehandle>
 #cfg(platform="windows")
 #borrow(lp_target_handle)
 pub extern "C" fn duplicate_handle(h_source_process_handle : UInt64, h_source_handle : UInt64, h_target_process_handle : UInt64, lp_target_handle : Bytes, dw_desired_access : UInt32, b_inherit_handle : Int32, dw_options : UInt32) -> Int32 = "DuplicateHandle"
 
-// dll: KERNEL32.dll
-// lpdw_flags: ptr (buffer)
+///|
+/// Win32 API `GetHandleInformation` (`KERNEL32.dll`).
+/// - `lpdw_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-gethandleinformation>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
 pub extern "C" fn get_handle_information(h_object : UInt64, lpdw_flags : Bytes) -> Int32 = "GetHandleInformation"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetHandleInformation` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-sethandleinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw_flags : UInt32) -> Int32 = "SetHandleInformation"
 

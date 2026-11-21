@@ -5,217 +5,295 @@
 ///|
 pub const WIN32_PACKAGE : String = "Compressapi"
 
-/// sizeof(CCAB)
+///|
+/// `sizeof(CCAB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fci/ns-fci-ccab>
 pub const SIZEOF_CCAB : Int = 804
-/// sizeof(COMPRESS_ALLOCATION_ROUTINES)
+///|
+/// `sizeof(COMPRESS_ALLOCATION_ROUTINES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/ns-compressapi-compress_allocation_routines>
 pub const SIZEOF_COMPRESS_ALLOCATION_ROUTINES : Int = 24
-/// sizeof(ERF)
+///|
+/// `sizeof(ERF)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fdi_fci_types/ns-fdi_fci_types-erf>
 pub const SIZEOF_ERF : Int = 12
-/// sizeof(FDICABINETINFO)
+///|
+/// `sizeof(FDICABINETINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fdi/ns-fdi-fdicabinetinfo>
 pub const SIZEOF_FDICABINETINFO : Int = 24
 
-/// offsetof(CCAB, cb)
+///|
+/// `offsetof(CCAB, cb)` (x64 bytes).
 pub const OFF_CCAB_cb : Int = 0
-/// offsetof(CCAB, cbFolderThresh)
+///|
+/// `offsetof(CCAB, cbFolderThresh)` (x64 bytes).
 pub const OFF_CCAB_cbFolderThresh : Int = 4
-/// offsetof(CCAB, cbReserveCFHeader)
+///|
+/// `offsetof(CCAB, cbReserveCFHeader)` (x64 bytes).
 pub const OFF_CCAB_cbReserveCFHeader : Int = 8
-/// offsetof(CCAB, cbReserveCFFolder)
+///|
+/// `offsetof(CCAB, cbReserveCFFolder)` (x64 bytes).
 pub const OFF_CCAB_cbReserveCFFolder : Int = 12
-/// offsetof(CCAB, cbReserveCFData)
+///|
+/// `offsetof(CCAB, cbReserveCFData)` (x64 bytes).
 pub const OFF_CCAB_cbReserveCFData : Int = 16
-/// offsetof(CCAB, iCab)
+///|
+/// `offsetof(CCAB, iCab)` (x64 bytes).
 pub const OFF_CCAB_iCab : Int = 20
-/// offsetof(CCAB, iDisk)
+///|
+/// `offsetof(CCAB, iDisk)` (x64 bytes).
 pub const OFF_CCAB_iDisk : Int = 24
-/// offsetof(CCAB, fFailOnIncompressible)
+///|
+/// `offsetof(CCAB, fFailOnIncompressible)` (x64 bytes).
 pub const OFF_CCAB_fFailOnIncompressible : Int = 28
-/// offsetof(CCAB, setID)
+///|
+/// `offsetof(CCAB, setID)` (x64 bytes).
 pub const OFF_CCAB_setID : Int = 32
-/// offsetof(CCAB, szDisk)
+///|
+/// `offsetof(CCAB, szDisk)` (x64 bytes).
 pub const OFF_CCAB_szDisk : Int = 34
-/// offsetof(CCAB, szCab)
+///|
+/// `offsetof(CCAB, szCab)` (x64 bytes).
 pub const OFF_CCAB_szCab : Int = 290
-/// offsetof(CCAB, szCabPath)
+///|
+/// `offsetof(CCAB, szCabPath)` (x64 bytes).
 pub const OFF_CCAB_szCabPath : Int = 546
-/// offsetof(COMPRESS_ALLOCATION_ROUTINES, Allocate)
+///|
+/// `offsetof(COMPRESS_ALLOCATION_ROUTINES, Allocate)` (x64 bytes).
 pub const OFF_COMPRESS_ALLOCATION_ROUTINES_Allocate : Int = 0
-/// offsetof(COMPRESS_ALLOCATION_ROUTINES, Free)
+///|
+/// `offsetof(COMPRESS_ALLOCATION_ROUTINES, Free)` (x64 bytes).
 pub const OFF_COMPRESS_ALLOCATION_ROUTINES_Free : Int = 8
-/// offsetof(COMPRESS_ALLOCATION_ROUTINES, UserContext)
+///|
+/// `offsetof(COMPRESS_ALLOCATION_ROUTINES, UserContext)` (x64 bytes).
 pub const OFF_COMPRESS_ALLOCATION_ROUTINES_UserContext : Int = 16
-/// offsetof(ERF, erfOper)
+///|
+/// `offsetof(ERF, erfOper)` (x64 bytes).
 pub const OFF_ERF_erfOper : Int = 0
-/// offsetof(ERF, erfType)
+///|
+/// `offsetof(ERF, erfType)` (x64 bytes).
 pub const OFF_ERF_erfType : Int = 4
-/// offsetof(ERF, fError)
+///|
+/// `offsetof(ERF, fError)` (x64 bytes).
 pub const OFF_ERF_fError : Int = 8
-/// offsetof(FDICABINETINFO, cbCabinet)
+///|
+/// `offsetof(FDICABINETINFO, cbCabinet)` (x64 bytes).
 pub const OFF_FDICABINETINFO_cbCabinet : Int = 0
-/// offsetof(FDICABINETINFO, cFolders)
+///|
+/// `offsetof(FDICABINETINFO, cFolders)` (x64 bytes).
 pub const OFF_FDICABINETINFO_cFolders : Int = 4
-/// offsetof(FDICABINETINFO, cFiles)
+///|
+/// `offsetof(FDICABINETINFO, cFiles)` (x64 bytes).
 pub const OFF_FDICABINETINFO_cFiles : Int = 6
-/// offsetof(FDICABINETINFO, setID)
+///|
+/// `offsetof(FDICABINETINFO, setID)` (x64 bytes).
 pub const OFF_FDICABINETINFO_setID : Int = 8
-/// offsetof(FDICABINETINFO, iCabinet)
+///|
+/// `offsetof(FDICABINETINFO, iCabinet)` (x64 bytes).
 pub const OFF_FDICABINETINFO_iCabinet : Int = 10
-/// offsetof(FDICABINETINFO, fReserve)
+///|
+/// `offsetof(FDICABINETINFO, fReserve)` (x64 bytes).
 pub const OFF_FDICABINETINFO_fReserve : Int = 12
-/// offsetof(FDICABINETINFO, hasprev)
+///|
+/// `offsetof(FDICABINETINFO, hasprev)` (x64 bytes).
 pub const OFF_FDICABINETINFO_hasprev : Int = 16
-/// offsetof(FDICABINETINFO, hasnext)
+///|
+/// `offsetof(FDICABINETINFO, hasnext)` (x64 bytes).
 pub const OFF_FDICABINETINFO_hasnext : Int = 20
 
-// dll: Cabinet.dll
+///|
+/// Win32 API `CloseCompressor` (`Cabinet.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closecompressor>
 #cfg(platform="windows")
 pub extern "C" fn close_compressor(compressor_handle : UInt64) -> Int32 = "CloseCompressor"
 
-// dll: Cabinet.dll
+///|
+/// Win32 API `CloseDecompressor` (`Cabinet.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closedecompressor>
 #cfg(platform="windows")
 pub extern "C" fn close_decompressor(decompressor_handle : UInt64) -> Int32 = "CloseDecompressor"
 
-// dll: Cabinet.dll
-// uncompressed_data: ptr (addr; optional, 0=NULL)
-// compressed_buffer: ptr (addr; optional, 0=NULL)
-// compressed_data_size: ptr (buffer)
+///|
+/// Win32 API `Compress` (`Cabinet.dll`).
+/// - `uncompressed_data`: ptr (addr; optional, 0=NULL)
+/// - `compressed_buffer`: ptr (addr; optional, 0=NULL)
+/// - `compressed_data_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress>
 #cfg(platform="windows")
 #borrow(compressed_data_size)
 pub extern "C" fn compress(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : Bytes) -> Int32 = "Compress"
 
-// dll: Cabinet.dll
-// allocation_routines: *COMPRESS_ALLOCATION_ROUTINES (addr; optional, 0=NULL)
-// compressor_handle: ptr (buffer)
+///|
+/// Win32 API `CreateCompressor` (`Cabinet.dll`).
+/// - `allocation_routines`: `*COMPRESS_ALLOCATION_ROUTINES` (addr; optional, 0=NULL)
+/// - `compressor_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor>
 #cfg(platform="windows")
 #borrow(compressor_handle)
 pub extern "C" fn create_compressor(algorithm : UInt32, allocation_routines : UInt64, compressor_handle : Bytes) -> Int32 = "CreateCompressor"
 
-// dll: Cabinet.dll
-// allocation_routines: *COMPRESS_ALLOCATION_ROUTINES (addr; optional, 0=NULL)
-// decompressor_handle: ptr (buffer)
+///|
+/// Win32 API `CreateDecompressor` (`Cabinet.dll`).
+/// - `allocation_routines`: `*COMPRESS_ALLOCATION_ROUTINES` (addr; optional, 0=NULL)
+/// - `decompressor_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor>
 #cfg(platform="windows")
 #borrow(decompressor_handle)
 pub extern "C" fn create_decompressor(algorithm : UInt32, allocation_routines : UInt64, decompressor_handle : Bytes) -> Int32 = "CreateDecompressor"
 
-// dll: Cabinet.dll
-// compressed_data: ptr (addr; optional, 0=NULL)
-// uncompressed_buffer: ptr (addr; optional, 0=NULL)
-// uncompressed_data_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `Decompress` (`Cabinet.dll`).
+/// - `compressed_data`: ptr (addr; optional, 0=NULL)
+/// - `uncompressed_buffer`: ptr (addr; optional, 0=NULL)
+/// - `uncompressed_data_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress>
 #cfg(platform="windows")
 pub extern "C" fn decompress(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Int32 = "Decompress"
 
-// dll: Cabinet.dll
-// hfci: ptr (addr; 0=NULL)
-// psz_source_file: pointer typedef PSTR (addr; 0=NULL)
-// psz_file_name: pointer typedef PSTR (addr; 0=NULL)
-// pfnfcignc: callback PFNFCIGETNEXTCABINET (code address)
-// pfnfcis: callback PFNFCISTATUS (code address)
-// pfnfcigoi: callback PFNFCIGETOPENINFO (code address)
+///|
+/// Win32 API `FCIAddFile` (`Cabinet.dll`).
+/// - `hfci`: ptr (addr; 0=NULL)
+/// - `psz_source_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psz_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pfnfcignc`: callback `PFNFCIGETNEXTCABINET` (code address)
+/// - `pfnfcis`: callback `PFNFCISTATUS` (code address)
+/// - `pfnfcigoi`: callback `PFNFCIGETOPENINFO` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciaddfile>
 #cfg(platform="windows")
 pub extern "C" fn fci_add_file(hfci : UInt64, psz_source_file : UInt64, psz_file_name : UInt64, f_execute : Int32, pfnfcignc : UInt64, pfnfcis : UInt64, pfnfcigoi : UInt64, type_compress : UInt16) -> Int32 = "FCIAddFile"
 
-// dll: Cabinet.dll
-// perf: *ERF (buffer)
-// pfnfcifp: callback PFNFCIFILEPLACED (code address)
-// pfna: callback PFNFCIALLOC (code address)
-// pfnf: callback PFNFCIFREE (code address)
-// pfnopen: callback PFNFCIOPEN (code address)
-// pfnread: callback PFNFCIREAD (code address)
-// pfnwrite: callback PFNFCIWRITE (code address)
-// pfnclose: callback PFNFCICLOSE (code address)
-// pfnseek: callback PFNFCISEEK (code address)
-// pfndelete: callback PFNFCIDELETE (code address)
-// pfnfcigtf: callback PFNFCIGETTEMPFILE (code address)
-// pccab: *CCAB (buffer)
-// pv: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `FCICreate` (`Cabinet.dll`).
+/// - `perf`: `*ERF` (buffer)
+/// - `pfnfcifp`: callback `PFNFCIFILEPLACED` (code address)
+/// - `pfna`: callback `PFNFCIALLOC` (code address)
+/// - `pfnf`: callback `PFNFCIFREE` (code address)
+/// - `pfnopen`: callback `PFNFCIOPEN` (code address)
+/// - `pfnread`: callback `PFNFCIREAD` (code address)
+/// - `pfnwrite`: callback `PFNFCIWRITE` (code address)
+/// - `pfnclose`: callback `PFNFCICLOSE` (code address)
+/// - `pfnseek`: callback `PFNFCISEEK` (code address)
+/// - `pfndelete`: callback `PFNFCIDELETE` (code address)
+/// - `pfnfcigtf`: callback `PFNFCIGETTEMPFILE` (code address)
+/// - `pccab`: `*CCAB` (buffer)
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fcicreate>
 #cfg(platform="windows")
 #borrow(perf, pccab)
 pub extern "C" fn fci_create(perf : Bytes, pfnfcifp : UInt64, pfna : UInt64, pfnf : UInt64, pfnopen : UInt64, pfnread : UInt64, pfnwrite : UInt64, pfnclose : UInt64, pfnseek : UInt64, pfndelete : UInt64, pfnfcigtf : UInt64, pccab : Bytes, pv : UInt64) -> UInt64 = "FCICreate"
 
-// dll: Cabinet.dll
-// hfci: ptr (addr; 0=NULL)
+///|
+/// Win32 API `FCIDestroy` (`Cabinet.dll`).
+/// - `hfci`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fcidestroy>
 #cfg(platform="windows")
 pub extern "C" fn fci_destroy(hfci : UInt64) -> Int32 = "FCIDestroy"
 
-// dll: Cabinet.dll
-// hfci: ptr (addr; 0=NULL)
-// pfnfcignc: callback PFNFCIGETNEXTCABINET (code address)
-// pfnfcis: callback PFNFCISTATUS (code address)
+///|
+/// Win32 API `FCIFlushCabinet` (`Cabinet.dll`).
+/// - `hfci`: ptr (addr; 0=NULL)
+/// - `pfnfcignc`: callback `PFNFCIGETNEXTCABINET` (code address)
+/// - `pfnfcis`: callback `PFNFCISTATUS` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciflushcabinet>
 #cfg(platform="windows")
 pub extern "C" fn fci_flush_cabinet(hfci : UInt64, f_get_next_cab : Int32, pfnfcignc : UInt64, pfnfcis : UInt64) -> Int32 = "FCIFlushCabinet"
 
-// dll: Cabinet.dll
-// hfci: ptr (addr; 0=NULL)
-// pfnfcignc: callback PFNFCIGETNEXTCABINET (code address)
-// pfnfcis: callback PFNFCISTATUS (code address)
+///|
+/// Win32 API `FCIFlushFolder` (`Cabinet.dll`).
+/// - `hfci`: ptr (addr; 0=NULL)
+/// - `pfnfcignc`: callback `PFNFCIGETNEXTCABINET` (code address)
+/// - `pfnfcis`: callback `PFNFCISTATUS` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciflushfolder>
 #cfg(platform="windows")
 pub extern "C" fn fci_flush_folder(hfci : UInt64, pfnfcignc : UInt64, pfnfcis : UInt64) -> Int32 = "FCIFlushFolder"
 
-// dll: Cabinet.dll
-// hfdi: ptr (addr; 0=NULL)
-// psz_cabinet: pointer typedef PSTR (addr; 0=NULL)
-// psz_cab_path: pointer typedef PSTR (addr; 0=NULL)
-// pfnfdin: callback PFNFDINOTIFY (code address)
-// pfnfdid: callback PFNFDIDECRYPT (code address)
-// pv_user: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `FDICopy` (`Cabinet.dll`).
+/// - `hfdi`: ptr (addr; 0=NULL)
+/// - `psz_cabinet`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psz_cab_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `pfnfdin`: callback `PFNFDINOTIFY` (code address)
+/// - `pfnfdid`: callback `PFNFDIDECRYPT` (code address)
+/// - `pv_user`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicopy>
 #cfg(platform="windows")
 pub extern "C" fn fdi_copy(hfdi : UInt64, psz_cabinet : UInt64, psz_cab_path : UInt64, flags : Int32, pfnfdin : UInt64, pfnfdid : UInt64, pv_user : UInt64) -> Int32 = "FDICopy"
 
-// dll: Cabinet.dll
-// pfnalloc: callback PFNALLOC (code address)
-// pfnfree: callback PFNFREE (code address)
-// pfnopen: callback PFNOPEN (code address)
-// pfnread: callback PFNREAD (code address)
-// pfnwrite: callback PFNWRITE (code address)
-// pfnclose: callback PFNCLOSE (code address)
-// pfnseek: callback PFNSEEK (code address)
-// perf: *ERF (buffer)
+///|
+/// Win32 API `FDICreate` (`Cabinet.dll`).
+/// - `pfnalloc`: callback `PFNALLOC` (code address)
+/// - `pfnfree`: callback `PFNFREE` (code address)
+/// - `pfnopen`: callback `PFNOPEN` (code address)
+/// - `pfnread`: callback `PFNREAD` (code address)
+/// - `pfnwrite`: callback `PFNWRITE` (code address)
+/// - `pfnclose`: callback `PFNCLOSE` (code address)
+/// - `pfnseek`: callback `PFNSEEK` (code address)
+/// - `perf`: `*ERF` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicreate>
 #cfg(platform="windows")
 #borrow(perf)
 pub extern "C" fn fdi_create(pfnalloc : UInt64, pfnfree : UInt64, pfnopen : UInt64, pfnread : UInt64, pfnwrite : UInt64, pfnclose : UInt64, pfnseek : UInt64, cpu_type : Int32, perf : Bytes) -> UInt64 = "FDICreate"
 
-// dll: Cabinet.dll
-// hfdi: ptr (addr; 0=NULL)
+///|
+/// Win32 API `FDIDestroy` (`Cabinet.dll`).
+/// - `hfdi`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdidestroy>
 #cfg(platform="windows")
 pub extern "C" fn fdi_destroy(hfdi : UInt64) -> Int32 = "FDIDestroy"
 
-// dll: Cabinet.dll
-// hfdi: ptr (addr; 0=NULL)
-// pfdici: *FDICABINETINFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `FDIIsCabinet` (`Cabinet.dll`).
+/// - `hfdi`: ptr (addr; 0=NULL)
+/// - `pfdici`: `*FDICABINETINFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdiiscabinet>
 #cfg(platform="windows")
 pub extern "C" fn fdi_is_cabinet(hfdi : UInt64, hf : Int64, pfdici : UInt64) -> Int32 = "FDIIsCabinet"
 
-// dll: Cabinet.dll
-// hfdi: ptr (addr; 0=NULL)
-// psz_cabinet_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `FDITruncateCabinet` (`Cabinet.dll`).
+/// - `hfdi`: ptr (addr; 0=NULL)
+/// - `psz_cabinet_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fditruncatecabinet>
 #cfg(platform="windows")
 pub extern "C" fn fdi_truncate_cabinet(hfdi : UInt64, psz_cabinet_name : UInt64, i_folder_to_delete : UInt16) -> Int32 = "FDITruncateCabinet"
 
-// dll: Cabinet.dll
-// compress_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `QueryCompressorInformation` (`Cabinet.dll`).
+/// - `compress_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryCompressorInformation"
 
-// dll: Cabinet.dll
-// compress_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `QueryDecompressorInformation` (`Cabinet.dll`).
+/// - `compress_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryDecompressorInformation"
 
-// dll: Cabinet.dll
+///|
+/// Win32 API `ResetCompressor` (`Cabinet.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetcompressor>
 #cfg(platform="windows")
 pub extern "C" fn reset_compressor(compressor_handle : UInt64) -> Int32 = "ResetCompressor"
 
-// dll: Cabinet.dll
+///|
+/// Win32 API `ResetDecompressor` (`Cabinet.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetdecompressor>
 #cfg(platform="windows")
 pub extern "C" fn reset_decompressor(decompressor_handle : UInt64) -> Int32 = "ResetDecompressor"
 
-// dll: Cabinet.dll
-// compress_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetCompressorInformation` (`Cabinet.dll`).
+/// - `compress_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setcompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetCompressorInformation"
 
-// dll: Cabinet.dll
-// compress_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetDecompressorInformation` (`Cabinet.dll`).
+/// - `compress_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setdecompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetDecompressorInformation"
 

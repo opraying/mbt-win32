@@ -191,5 +191,6 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
 }

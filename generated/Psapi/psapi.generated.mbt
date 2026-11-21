@@ -5,148 +5,207 @@
 ///|
 pub const WIN32_PACKAGE : String = "Psapi"
 
-/// sizeof(MODULEINFO)
+///|
+/// `sizeof(MODULEINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-moduleinfo>
 pub const SIZEOF_MODULEINFO : Int = 24
-/// sizeof(PERFORMANCE_INFORMATION)
+///|
+/// `sizeof(PERFORMANCE_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-performance_information>
 pub const SIZEOF_PERFORMANCE_INFORMATION : Int = 104
-/// sizeof(PROCESS_MEMORY_COUNTERS)
+///|
+/// `sizeof(PROCESS_MEMORY_COUNTERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-process_memory_counters>
 pub const SIZEOF_PROCESS_MEMORY_COUNTERS : Int = 72
 
-/// offsetof(MODULEINFO, lpBaseOfDll)
+///|
+/// `offsetof(MODULEINFO, lpBaseOfDll)` (x64 bytes).
 pub const OFF_MODULEINFO_lpBaseOfDll : Int = 0
-/// offsetof(MODULEINFO, SizeOfImage)
+///|
+/// `offsetof(MODULEINFO, SizeOfImage)` (x64 bytes).
 pub const OFF_MODULEINFO_SizeOfImage : Int = 8
-/// offsetof(MODULEINFO, EntryPoint)
+///|
+/// `offsetof(MODULEINFO, EntryPoint)` (x64 bytes).
 pub const OFF_MODULEINFO_EntryPoint : Int = 16
-/// offsetof(PERFORMANCE_INFORMATION, cb)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, cb)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_cb : Int = 0
-/// offsetof(PERFORMANCE_INFORMATION, CommitTotal)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, CommitTotal)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_CommitTotal : Int = 8
-/// offsetof(PERFORMANCE_INFORMATION, CommitLimit)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, CommitLimit)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_CommitLimit : Int = 16
-/// offsetof(PERFORMANCE_INFORMATION, CommitPeak)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, CommitPeak)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_CommitPeak : Int = 24
-/// offsetof(PERFORMANCE_INFORMATION, PhysicalTotal)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, PhysicalTotal)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_PhysicalTotal : Int = 32
-/// offsetof(PERFORMANCE_INFORMATION, PhysicalAvailable)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, PhysicalAvailable)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_PhysicalAvailable : Int = 40
-/// offsetof(PERFORMANCE_INFORMATION, SystemCache)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, SystemCache)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_SystemCache : Int = 48
-/// offsetof(PERFORMANCE_INFORMATION, KernelTotal)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, KernelTotal)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_KernelTotal : Int = 56
-/// offsetof(PERFORMANCE_INFORMATION, KernelPaged)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, KernelPaged)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_KernelPaged : Int = 64
-/// offsetof(PERFORMANCE_INFORMATION, KernelNonpaged)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, KernelNonpaged)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_KernelNonpaged : Int = 72
-/// offsetof(PERFORMANCE_INFORMATION, PageSize)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, PageSize)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_PageSize : Int = 80
-/// offsetof(PERFORMANCE_INFORMATION, HandleCount)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, HandleCount)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_HandleCount : Int = 88
-/// offsetof(PERFORMANCE_INFORMATION, ProcessCount)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, ProcessCount)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_ProcessCount : Int = 92
-/// offsetof(PERFORMANCE_INFORMATION, ThreadCount)
+///|
+/// `offsetof(PERFORMANCE_INFORMATION, ThreadCount)` (x64 bytes).
 pub const OFF_PERFORMANCE_INFORMATION_ThreadCount : Int = 96
-/// offsetof(PROCESS_MEMORY_COUNTERS, cb)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, cb)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_cb : Int = 0
-/// offsetof(PROCESS_MEMORY_COUNTERS, PageFaultCount)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, PageFaultCount)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_PageFaultCount : Int = 4
-/// offsetof(PROCESS_MEMORY_COUNTERS, PeakWorkingSetSize)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, PeakWorkingSetSize)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_PeakWorkingSetSize : Int = 8
-/// offsetof(PROCESS_MEMORY_COUNTERS, WorkingSetSize)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, WorkingSetSize)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_WorkingSetSize : Int = 16
-/// offsetof(PROCESS_MEMORY_COUNTERS, QuotaPeakPagedPoolUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, QuotaPeakPagedPoolUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_QuotaPeakPagedPoolUsage : Int = 24
-/// offsetof(PROCESS_MEMORY_COUNTERS, QuotaPagedPoolUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, QuotaPagedPoolUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_QuotaPagedPoolUsage : Int = 32
-/// offsetof(PROCESS_MEMORY_COUNTERS, QuotaPeakNonPagedPoolUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, QuotaPeakNonPagedPoolUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_QuotaPeakNonPagedPoolUsage : Int = 40
-/// offsetof(PROCESS_MEMORY_COUNTERS, QuotaNonPagedPoolUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, QuotaNonPagedPoolUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_QuotaNonPagedPoolUsage : Int = 48
-/// offsetof(PROCESS_MEMORY_COUNTERS, PagefileUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, PagefileUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_PagefileUsage : Int = 56
-/// offsetof(PROCESS_MEMORY_COUNTERS, PeakPagefileUsage)
+///|
+/// `offsetof(PROCESS_MEMORY_COUNTERS, PeakPagefileUsage)` (x64 bytes).
 pub const OFF_PROCESS_MEMORY_COUNTERS_PeakPagefileUsage : Int = 64
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `K32EmptyWorkingSet` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-emptyworkingset>
 #cfg(platform="windows")
 pub extern "C" fn k32_empty_working_set(h_process : UInt64) -> Int32 = "K32EmptyWorkingSet"
 
-// dll: KERNEL32.dll
-// lph_module: ptr (buffer)
-// lpcb_needed: ptr (buffer)
+///|
+/// Win32 API `K32EnumProcessModules` (`KERNEL32.dll`).
+/// - `lph_module`: ptr (buffer)
+/// - `lpcb_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
 #cfg(platform="windows")
 #borrow(lph_module, lpcb_needed)
 pub extern "C" fn k32_enum_process_modules(h_process : UInt64, lph_module : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcessModules"
 
-// dll: KERNEL32.dll
-// lph_module: ptr (buffer)
-// lpcb_needed: ptr (buffer)
+///|
+/// Win32 API `K32EnumProcessModulesEx` (`KERNEL32.dll`).
+/// - `lph_module`: ptr (buffer)
+/// - `lpcb_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodulesex>
 #cfg(platform="windows")
 #borrow(lph_module, lpcb_needed)
 pub extern "C" fn k32_enum_process_modules_ex(h_process : UInt64, lph_module : Bytes, cb : UInt32, lpcb_needed : Bytes, dw_filter_flag : UInt32) -> Int32 = "K32EnumProcessModulesEx"
 
-// dll: KERNEL32.dll
-// lpid_process: ptr (buffer)
-// lpcb_needed: ptr (buffer)
+///|
+/// Win32 API `K32EnumProcesses` (`KERNEL32.dll`).
+/// - `lpid_process`: ptr (buffer)
+/// - `lpcb_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
 #cfg(platform="windows")
 #borrow(lpid_process, lpcb_needed)
 pub extern "C" fn k32_enum_processes(lpid_process : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcesses"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_base_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetModuleBaseNameA` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_base_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulebasenamew>
 #cfg(platform="windows")
 pub extern "C" fn k32_get_module_base_name_a(h_process : UInt64, h_module : UInt64, lp_base_name : UInt64, n_size : UInt32) -> UInt32 = "K32GetModuleBaseNameA"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_base_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetModuleBaseNameW` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_base_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulebasenamew>
 #cfg(platform="windows")
 pub extern "C" fn k32_get_module_base_name_w(h_process : UInt64, h_module : UInt64, lp_base_name : UInt64, n_size : UInt32) -> UInt32 = "K32GetModuleBaseNameW"
 
-// dll: KERNEL32.dll
-// h_process: pointer typedef HANDLE (addr; optional, 0=NULL)
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_filename: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetModuleFileNameExA` (`KERNEL32.dll`).
+/// - `h_process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_filename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulefilenameexw>
 #cfg(platform="windows")
 pub extern "C" fn k32_get_module_file_name_ex_a(h_process : UInt64, h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "K32GetModuleFileNameExA"
 
-// dll: KERNEL32.dll
-// h_process: pointer typedef HANDLE (addr; optional, 0=NULL)
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_filename: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetModuleFileNameExW` (`KERNEL32.dll`).
+/// - `h_process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulefilenameexw>
 #cfg(platform="windows")
 pub extern "C" fn k32_get_module_file_name_ex_w(h_process : UInt64, h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "K32GetModuleFileNameExW"
 
-// dll: KERNEL32.dll
-// lpmodinfo: *MODULEINFO (buffer)
+///|
+/// Win32 API `K32GetModuleInformation` (`KERNEL32.dll`).
+/// - `lpmodinfo`: `*MODULEINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmoduleinformation>
 #cfg(platform="windows")
 #borrow(lpmodinfo)
 pub extern "C" fn k32_get_module_information(h_process : UInt64, h_module : UInt64, lpmodinfo : Bytes, cb : UInt32) -> Int32 = "K32GetModuleInformation"
 
-// dll: KERNEL32.dll
-// p_performance_information: *PERFORMANCE_INFORMATION (buffer)
+///|
+/// Win32 API `K32GetPerformanceInfo` (`KERNEL32.dll`).
+/// - `p_performance_information`: `*PERFORMANCE_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getperformanceinfo>
 #cfg(platform="windows")
 #borrow(p_performance_information)
 pub extern "C" fn k32_get_performance_info(p_performance_information : Bytes, cb : UInt32) -> Int32 = "K32GetPerformanceInfo"
 
-// dll: KERNEL32.dll
-// lp_image_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetProcessImageFileNameA` (`KERNEL32.dll`).
+/// - `lp_image_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn k32_get_process_image_file_name_a(h_process : UInt64, lp_image_file_name : UInt64, n_size : UInt32) -> UInt32 = "K32GetProcessImageFileNameA"
 
-// dll: KERNEL32.dll
-// lp_image_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `K32GetProcessImageFileNameW` (`KERNEL32.dll`).
+/// - `lp_image_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn k32_get_process_image_file_name_w(h_process : UInt64, lp_image_file_name : UInt64, n_size : UInt32) -> UInt32 = "K32GetProcessImageFileNameW"
 
-// dll: KERNEL32.dll
-// ppsmem_counters: *PROCESS_MEMORY_COUNTERS (buffer)
+///|
+/// Win32 API `K32GetProcessMemoryInfo` (`KERNEL32.dll`).
+/// - `ppsmem_counters`: `*PROCESS_MEMORY_COUNTERS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo>
 #cfg(platform="windows")
 #borrow(ppsmem_counters)
 pub extern "C" fn k32_get_process_memory_info(process : UInt64, ppsmem_counters : Bytes, cb : UInt32) -> Int32 = "K32GetProcessMemoryInfo"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `K32InitializeProcessForWsWatch` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-initializeprocessforwswatch>
 #cfg(platform="windows")
 pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int32 = "K32InitializeProcessForWsWatch"
 

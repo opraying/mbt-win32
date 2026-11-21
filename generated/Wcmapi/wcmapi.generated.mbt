@@ -5,93 +5,132 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wcmapi"
 
-/// sizeof(NL_NETWORK_CONNECTIVITY_HINT)
+///|
+/// `sizeof(NL_NETWORK_CONNECTIVITY_HINT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nldef/ns-nldef-nl_network_connectivity_hint>
 pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int = 12
+///|
+/// `sizeof(WCM_PROFILE_INFO_LIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/ns-wcmapi-wcm_profile_info_list>
+pub const SIZEOF_WCM_PROFILE_INFO_LIST : Int = 536
 
-/// offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityLevel)
+///|
+/// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityLevel)` (x64 bytes).
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityLevel : Int = 0
-/// offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityCost)
+///|
+/// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ConnectivityCost)` (x64 bytes).
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int = 4
-/// offsetof(NL_NETWORK_CONNECTIVITY_HINT, ApproachingDataLimit)
+///|
+/// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, ApproachingDataLimit)` (x64 bytes).
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int = 8
-/// offsetof(NL_NETWORK_CONNECTIVITY_HINT, OverDataLimit)
+///|
+/// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, OverDataLimit)` (x64 bytes).
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int = 9
-/// offsetof(NL_NETWORK_CONNECTIVITY_HINT, Roaming)
+///|
+/// `offsetof(NL_NETWORK_CONNECTIVITY_HINT, Roaming)` (x64 bytes).
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
+///|
+/// `offsetof(WCM_PROFILE_INFO_LIST, dwNumberOfItems)` (x64 bytes).
+pub const OFF_WCM_PROFILE_INFO_LIST_dwNumberOfItems : Int = 0
+///|
+/// `offsetof(WCM_PROFILE_INFO_LIST, ProfileInfo)` (x64 bytes).
+pub const OFF_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 4
 
-// dll: IPHLPAPI.dll
-// connectivity_hint: *NL_NETWORK_CONNECTIVITY_HINT (buffer)
+///|
+/// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
+/// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
 #borrow(connectivity_hint)
 pub extern "C" fn get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 = "GetNetworkConnectivityHint"
 
-// dll: IPHLPAPI.dll
-// connectivity_hint: *NL_NETWORK_CONNECTIVITY_HINT (buffer)
+///|
+/// Win32 API `GetNetworkConnectivityHintForInterface` (`IPHLPAPI.dll`).
+/// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhintforinterface>
 #cfg(platform="windows")
 #borrow(connectivity_hint)
 pub extern "C" fn get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> UInt32 = "GetNetworkConnectivityHintForInterface"
 
-// dll: IPHLPAPI.dll
-// callback: callback PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK (code address)
-// caller_context: ptr (addr; optional, 0=NULL)
-// notification_handle: ptr (buffer)
+///|
+/// Win32 API `NotifyNetworkConnectivityHintChange` (`IPHLPAPI.dll`).
+/// - `callback`: callback `PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK` (code address)
+/// - `caller_context`: ptr (addr; optional, 0=NULL)
+/// - `notification_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-notifynetworkconnectivityhintchange>
 #cfg(platform="windows")
 #borrow(notification_handle)
 pub extern "C" fn notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> UInt32 = "NotifyNetworkConnectivityHintChange"
 
-// dll: OnDemandConnRouteHelper.dll
-// destination_host_name: pointer typedef PWSTR (addr; 0=NULL)
-// interface_index: ptr (buffer)
+///|
+/// Win32 API `OnDemandGetRoutingHint` (`OnDemandConnRouteHelper.dll`).
+/// - `destination_host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `interface_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandgetroutinghint>
 #cfg(platform="windows")
 #borrow(interface_index)
 pub extern "C" fn on_demand_get_routing_hint(destination_host_name : UInt64, interface_index : Bytes) -> Int32 = "OnDemandGetRoutingHint"
 
-// dll: OnDemandConnRouteHelper.dll
-// callback: callback ONDEMAND_NOTIFICATION_CALLBACK (code address)
-// callback_context: ptr (addr; optional, 0=NULL)
-// registration_handle: ptr (buffer)
+///|
+/// Win32 API `OnDemandRegisterNotification` (`OnDemandConnRouteHelper.dll`).
+/// - `callback`: callback `ONDEMAND_NOTIFICATION_CALLBACK` (code address)
+/// - `callback_context`: ptr (addr; optional, 0=NULL)
+/// - `registration_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandregisternotification>
 #cfg(platform="windows")
 #borrow(registration_handle)
 pub extern "C" fn on_demand_register_notification(callback : UInt64, callback_context : UInt64, registration_handle : Bytes) -> Int32 = "OnDemandRegisterNotification"
 
-// dll: OnDemandConnRouteHelper.dll
+///|
+/// Win32 API `OnDemandUnRegisterNotification` (`OnDemandConnRouteHelper.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandunregisternotification>
 #cfg(platform="windows")
 pub extern "C" fn on_demand_un_register_notification(registration_handle : UInt64) -> Int32 = "OnDemandUnRegisterNotification"
 
-// dll: wcmapi.dll
-// p_memory: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WcmFreeMemory` (`wcmapi.dll`).
+/// - `p_memory`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wcm_free_memory(p_memory : UInt64) -> Unit = "WcmFreeMemory"
 
-// dll: wcmapi.dll
-// p_reserved: ptr (addr; reserved, pass 0)
-// pp_profile_list: ptr (buffer)
+///|
+/// Win32 API `WcmGetProfileList` (`wcmapi.dll`).
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - `pp_profile_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmgetprofilelist>
 #cfg(platform="windows")
 #borrow(pp_profile_list)
 pub extern "C" fn wcm_get_profile_list(p_reserved : UInt64, pp_profile_list : Bytes) -> UInt32 = "WcmGetProfileList"
 
-// dll: wcmapi.dll
-// p_interface: *Guid (addr; optional, 0=NULL)
-// str_profile_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_reserved: ptr (addr; reserved, pass 0)
-// pdw_data_size: ptr (buffer)
-// pp_data: ptr (buffer)
+///|
+/// Win32 API `WcmQueryProperty` (`wcmapi.dll`).
+/// - `p_interface`: `*Guid` (addr; optional, 0=NULL)
+/// - `str_profile_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - `pdw_data_size`: ptr (buffer)
+/// - `pp_data`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmqueryproperty>
 #cfg(platform="windows")
 #borrow(pdw_data_size, pp_data)
 pub extern "C" fn wcm_query_property(p_interface : UInt64, str_profile_name : UInt64, property : Int32, p_reserved : UInt64, pdw_data_size : Bytes, pp_data : Bytes) -> UInt32 = "WcmQueryProperty"
 
-// dll: wcmapi.dll
-// p_profile_list: *WCM_PROFILE_INFO_LIST (buffer)
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WcmSetProfileList` (`wcmapi.dll`).
+/// - `p_profile_list`: `*WCM_PROFILE_INFO_LIST` (buffer)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetprofilelist>
 #cfg(platform="windows")
 #borrow(p_profile_list)
 pub extern "C" fn wcm_set_profile_list(p_profile_list : Bytes, dw_position : UInt32, f_ignore_unknown_profiles : Int32, p_reserved : UInt64) -> UInt32 = "WcmSetProfileList"
 
-// dll: wcmapi.dll
-// p_interface: *Guid (addr; optional, 0=NULL)
-// str_profile_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_reserved: ptr (addr; reserved, pass 0)
-// pb_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WcmSetProperty` (`wcmapi.dll`).
+/// - `p_interface`: `*Guid` (addr; optional, 0=NULL)
+/// - `str_profile_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - `pb_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn wcm_set_property(p_interface : UInt64, str_profile_name : UInt64, property : Int32, p_reserved : UInt64, dw_data_size : UInt32, pb_data : UInt64) -> UInt32 = "WcmSetProperty"
 

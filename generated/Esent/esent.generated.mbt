@@ -5,182 +5,254 @@
 ///|
 pub const WIN32_PACKAGE : String = "Esent"
 
-/// sizeof(JET_COLUMNDEF)
+///|
+/// `sizeof(JET_COLUMNDEF)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jet-columndef-constructor>
 pub const SIZEOF_JET_COLUMNDEF : Int = 28
-/// sizeof(JET_RETINFO)
+///|
+/// `sizeof(JET_RETINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jet-retinfo-structure>
 pub const SIZEOF_JET_RETINFO : Int = 16
-/// sizeof(JET_SETINFO)
+///|
+/// `sizeof(JET_SETINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jet-setinfo-class>
 pub const SIZEOF_JET_SETINFO : Int = 12
 
-/// offsetof(JET_COLUMNDEF, cbStruct)
+///|
+/// `offsetof(JET_COLUMNDEF, cbStruct)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_cbStruct : Int = 0
-/// offsetof(JET_COLUMNDEF, columnid)
+///|
+/// `offsetof(JET_COLUMNDEF, columnid)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_columnid : Int = 4
-/// offsetof(JET_COLUMNDEF, coltyp)
+///|
+/// `offsetof(JET_COLUMNDEF, coltyp)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_coltyp : Int = 8
-/// offsetof(JET_COLUMNDEF, wCountry)
+///|
+/// `offsetof(JET_COLUMNDEF, wCountry)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_wCountry : Int = 12
-/// offsetof(JET_COLUMNDEF, langid)
+///|
+/// `offsetof(JET_COLUMNDEF, langid)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_langid : Int = 14
-/// offsetof(JET_COLUMNDEF, cp)
+///|
+/// `offsetof(JET_COLUMNDEF, cp)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_cp : Int = 16
-/// offsetof(JET_COLUMNDEF, wCollate)
+///|
+/// `offsetof(JET_COLUMNDEF, wCollate)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_wCollate : Int = 18
-/// offsetof(JET_COLUMNDEF, cbMax)
+///|
+/// `offsetof(JET_COLUMNDEF, cbMax)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_cbMax : Int = 20
-/// offsetof(JET_COLUMNDEF, grbit)
+///|
+/// `offsetof(JET_COLUMNDEF, grbit)` (x64 bytes).
 pub const OFF_JET_COLUMNDEF_grbit : Int = 24
-/// offsetof(JET_RETINFO, cbStruct)
+///|
+/// `offsetof(JET_RETINFO, cbStruct)` (x64 bytes).
 pub const OFF_JET_RETINFO_cbStruct : Int = 0
-/// offsetof(JET_RETINFO, ibLongValue)
+///|
+/// `offsetof(JET_RETINFO, ibLongValue)` (x64 bytes).
 pub const OFF_JET_RETINFO_ibLongValue : Int = 4
-/// offsetof(JET_RETINFO, itagSequence)
+///|
+/// `offsetof(JET_RETINFO, itagSequence)` (x64 bytes).
 pub const OFF_JET_RETINFO_itagSequence : Int = 8
-/// offsetof(JET_RETINFO, columnidNextTagged)
+///|
+/// `offsetof(JET_RETINFO, columnidNextTagged)` (x64 bytes).
 pub const OFF_JET_RETINFO_columnidNextTagged : Int = 12
-/// offsetof(JET_SETINFO, cbStruct)
+///|
+/// `offsetof(JET_SETINFO, cbStruct)` (x64 bytes).
 pub const OFF_JET_SETINFO_cbStruct : Int = 0
-/// offsetof(JET_SETINFO, ibLongValue)
+///|
+/// `offsetof(JET_SETINFO, ibLongValue)` (x64 bytes).
 pub const OFF_JET_SETINFO_ibLongValue : Int = 4
-/// offsetof(JET_SETINFO, itagSequence)
+///|
+/// `offsetof(JET_SETINFO, itagSequence)` (x64 bytes).
 pub const OFF_JET_SETINFO_itagSequence : Int = 8
 
-// dll: ESENT.dll
-// sz_column_name: ptr (addr; 0=NULL)
-// pcolumndef: *JET_COLUMNDEF (buffer)
-// pv_default: ptr (addr; optional, 0=NULL)
-// pcolumnid: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetAddColumnW` (`ESENT.dll`).
+/// - `sz_column_name`: ptr (addr; 0=NULL)
+/// - `pcolumndef`: `*JET_COLUMNDEF` (buffer)
+/// - `pv_default`: ptr (addr; optional, 0=NULL)
+/// - `pcolumnid`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetaddcolumn-function>
 #cfg(platform="windows")
 #borrow(pcolumndef)
 pub extern "C" fn jet_add_column_w(sesid : UInt64, tableid : UInt64, sz_column_name : UInt64, pcolumndef : Bytes, pv_default : UInt64, cb_default : UInt32, pcolumnid : UInt64) -> Int32 = "JetAddColumnW"
 
-// dll: ESENT.dll
-// sz_filename: ptr (addr; 0=NULL)
+///|
+/// Win32 API `JetAttachDatabase2W` (`ESENT.dll`).
+/// - `sz_filename`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetattachdatabase2-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_attach_database2w(sesid : UInt64, sz_filename : UInt64, cpg_database_size_max : UInt32, grbit : UInt32) -> Int32 = "JetAttachDatabase2W"
 
-// dll: ESENT.dll
-// psesid: ptr (buffer)
-// sz_user_name: ptr (addr; optional, 0=NULL)
-// sz_password: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetBeginSessionW` (`ESENT.dll`).
+/// - `psesid`: ptr (buffer)
+/// - `sz_user_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_password`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetbeginsession-function>
 #cfg(platform="windows")
 #borrow(psesid)
 pub extern "C" fn jet_begin_session_w(instance : UInt64, psesid : Bytes, sz_user_name : UInt64, sz_password : UInt64) -> Int32 = "JetBeginSessionW"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetBeginTransaction` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetbegintransaction-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_begin_transaction(sesid : UInt64) -> Int32 = "JetBeginTransaction"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetCloseDatabase` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetclosedatabase-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_close_database(sesid : UInt64, dbid : UInt32, grbit : UInt32) -> Int32 = "JetCloseDatabase"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetCloseTable` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetclosetable-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_close_table(sesid : UInt64, tableid : UInt64) -> Int32 = "JetCloseTable"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetCommitTransaction` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetcommittransaction-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_commit_transaction(sesid : UInt64, grbit : UInt32) -> Int32 = "JetCommitTransaction"
 
-// dll: ESENT.dll
-// sz_filename: ptr (addr; 0=NULL)
-// pdbid: ptr (buffer)
+///|
+/// Win32 API `JetCreateDatabase2W` (`ESENT.dll`).
+/// - `sz_filename`: ptr (addr; 0=NULL)
+/// - `pdbid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetcreatedatabase2-function>
 #cfg(platform="windows")
 #borrow(pdbid)
 pub extern "C" fn jet_create_database2w(sesid : UInt64, sz_filename : UInt64, cpg_database_size_max : UInt32, pdbid : Bytes, grbit : UInt32) -> Int32 = "JetCreateDatabase2W"
 
-// dll: ESENT.dll
-// pinstance: ptr (buffer)
-// sz_instance_name: ptr (addr; optional, 0=NULL)
-// sz_display_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetCreateInstance2W` (`ESENT.dll`).
+/// - `pinstance`: ptr (buffer)
+/// - `sz_instance_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_display_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetcreateinstance2-function>
 #cfg(platform="windows")
 #borrow(pinstance)
 pub extern "C" fn jet_create_instance2w(pinstance : Bytes, sz_instance_name : UInt64, sz_display_name : UInt64, grbit : UInt32) -> Int32 = "JetCreateInstance2W"
 
-// dll: ESENT.dll
-// sz_table_name: ptr (addr; 0=NULL)
-// ptableid: ptr (buffer)
+///|
+/// Win32 API `JetCreateTableW` (`ESENT.dll`).
+/// - `sz_table_name`: ptr (addr; 0=NULL)
+/// - `ptableid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetcreatetable-function>
 #cfg(platform="windows")
 #borrow(ptableid)
 pub extern "C" fn jet_create_table_w(sesid : UInt64, dbid : UInt32, sz_table_name : UInt64, l_pages : UInt32, l_density : UInt32, ptableid : Bytes) -> Int32 = "JetCreateTableW"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetDelete` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetdelete-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_delete(sesid : UInt64, tableid : UInt64) -> Int32 = "JetDelete"
 
-// dll: ESENT.dll
-// sz_filename: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetDetachDatabase2W` (`ESENT.dll`).
+/// - `sz_filename`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetdetachdatabase2-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_detach_database2w(sesid : UInt64, sz_filename : UInt64, grbit : UInt32) -> Int32 = "JetDetachDatabase2W"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetEndSession` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetendsession-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_end_session(sesid : UInt64, grbit : UInt32) -> Int32 = "JetEndSession"
 
-// dll: ESENT.dll
-// sz_column_name: ptr (addr; optional, 0=NULL)
-// pv_result: ptr (addr; 0=NULL)
+///|
+/// Win32 API `JetGetTableColumnInfoW` (`ESENT.dll`).
+/// - `sz_column_name`: ptr (addr; optional, 0=NULL)
+/// - `pv_result`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetgettablecolumninfo-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_get_table_column_info_w(sesid : UInt64, tableid : UInt64, sz_column_name : UInt64, pv_result : UInt64, cb_max : UInt32, info_level : UInt32) -> Int32 = "JetGetTableColumnInfoW"
 
-// dll: ESENT.dll
-// pinstance: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetInit` (`ESENT.dll`).
+/// - `pinstance`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetinit-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_init(pinstance : UInt64) -> Int32 = "JetInit"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetMove` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetmove-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_move(sesid : UInt64, tableid : UInt64, c_row : Int32, grbit : UInt32) -> Int32 = "JetMove"
 
-// dll: ESENT.dll
-// sz_filename: ptr (addr; 0=NULL)
-// sz_connect: ptr (addr; optional, 0=NULL)
-// pdbid: ptr (buffer)
+///|
+/// Win32 API `JetOpenDatabaseW` (`ESENT.dll`).
+/// - `sz_filename`: ptr (addr; 0=NULL)
+/// - `sz_connect`: ptr (addr; optional, 0=NULL)
+/// - `pdbid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetopendatabase-function>
 #cfg(platform="windows")
 #borrow(pdbid)
 pub extern "C" fn jet_open_database_w(sesid : UInt64, sz_filename : UInt64, sz_connect : UInt64, pdbid : Bytes, grbit : UInt32) -> Int32 = "JetOpenDatabaseW"
 
-// dll: ESENT.dll
-// sz_table_name: ptr (addr; 0=NULL)
-// pv_parameters: ptr (addr; optional, 0=NULL)
-// ptableid: ptr (buffer)
+///|
+/// Win32 API `JetOpenTableW` (`ESENT.dll`).
+/// - `sz_table_name`: ptr (addr; 0=NULL)
+/// - `pv_parameters`: ptr (addr; optional, 0=NULL)
+/// - `ptableid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetopentable-function>
 #cfg(platform="windows")
 #borrow(ptableid)
 pub extern "C" fn jet_open_table_w(sesid : UInt64, dbid : UInt32, sz_table_name : UInt64, pv_parameters : UInt64, cb_parameters : UInt32, grbit : UInt32, ptableid : Bytes) -> Int32 = "JetOpenTableW"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetPrepareUpdate` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetprepareupdate-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_prepare_update(sesid : UInt64, tableid : UInt64, prep : UInt32) -> Int32 = "JetPrepareUpdate"
 
-// dll: ESENT.dll
-// pv_data: ptr (addr; optional, 0=NULL)
-// pcb_actual: ptr (addr; optional, 0=NULL)
-// pretinfo: *JET_RETINFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetRetrieveColumn` (`ESENT.dll`).
+/// - `pv_data`: ptr (addr; optional, 0=NULL)
+/// - `pcb_actual`: ptr (addr; optional, 0=NULL)
+/// - `pretinfo`: `*JET_RETINFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetretrievecolumn-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_retrieve_column(sesid : UInt64, tableid : UInt64, columnid : UInt32, pv_data : UInt64, cb_data : UInt32, pcb_actual : UInt64, grbit : UInt32, pretinfo : UInt64) -> Int32 = "JetRetrieveColumn"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetRollback` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetrollback-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_rollback(sesid : UInt64, grbit : UInt32) -> Int32 = "JetRollback"
 
-// dll: ESENT.dll
-// pv_data: ptr (addr; optional, 0=NULL)
-// psetinfo: *JET_SETINFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetSetColumn` (`ESENT.dll`).
+/// - `pv_data`: ptr (addr; optional, 0=NULL)
+/// - `psetinfo`: `*JET_SETINFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetsetcolumn-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_set_column(sesid : UInt64, tableid : UInt64, columnid : UInt32, pv_data : UInt64, cb_data : UInt32, grbit : UInt32, psetinfo : UInt64) -> Int32 = "JetSetColumn"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetTerm` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetterm-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_term(instance : UInt64) -> Int32 = "JetTerm"
 
-// dll: ESENT.dll
+///|
+/// Win32 API `JetTerm2` (`ESENT.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetterm2-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_term2(instance : UInt64, grbit : UInt32) -> Int32 = "JetTerm2"
 
-// dll: ESENT.dll
-// pv_bookmark: ptr (addr; optional, 0=NULL)
-// pcb_actual: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `JetUpdate` (`ESENT.dll`).
+/// - `pv_bookmark`: ptr (addr; optional, 0=NULL)
+/// - `pcb_actual`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/extensible-storage-engine/jetupdate-function>
 #cfg(platform="windows")
 pub extern "C" fn jet_update(sesid : UInt64, tableid : UInt64, pv_bookmark : UInt64, cb_bookmark : UInt32, pcb_actual : UInt64) -> Int32 = "JetUpdate"
 

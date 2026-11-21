@@ -5,73 +5,99 @@
 ///|
 pub const WIN32_PACKAGE : String = "Namespaceapi"
 
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: KERNEL32.dll
-// boundary_descriptor: ptr (buffer)
+///|
+/// Win32 API `AddIntegrityLabelToBoundaryDescriptor` (`KERNEL32.dll`).
+/// - `boundary_descriptor`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
 pub extern "C" fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Int32 = "AddIntegrityLabelToBoundaryDescriptor"
 
-// dll: KERNEL32.dll
-// boundary_descriptor: ptr (buffer)
+///|
+/// Win32 API `AddSIDToBoundaryDescriptor` (`KERNEL32.dll`).
+/// - `boundary_descriptor`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
 pub extern "C" fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Int32 = "AddSIDToBoundaryDescriptor"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ClosePrivateNamespace` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
 pub extern "C" fn close_private_namespace(handle : UInt64, flags : UInt32) -> Byte = "ClosePrivateNamespace"
 
-// dll: KERNEL32.dll
-// name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreateBoundaryDescriptorA` (`KERNEL32.dll`).
+/// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createboundarydescriptora>
 #cfg(platform="windows")
 pub extern "C" fn create_boundary_descriptor_a(name : UInt64, flags : UInt32) -> UInt64 = "CreateBoundaryDescriptorA"
 
-// dll: KERNEL32.dll
-// name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreateBoundaryDescriptorW` (`KERNEL32.dll`).
+/// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createboundarydescriptorw>
 #cfg(platform="windows")
 pub extern "C" fn create_boundary_descriptor_w(name : UInt64, flags : UInt32) -> UInt64 = "CreateBoundaryDescriptorW"
 
-// dll: KERNEL32.dll
-// lp_private_namespace_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_boundary_descriptor: ptr (addr; 0=NULL)
-// lp_alias_prefix: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreatePrivateNamespaceA` (`KERNEL32.dll`).
+/// - `lp_private_namespace_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
+/// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createprivatenamespacea>
 #cfg(platform="windows")
 pub extern "C" fn create_private_namespace_a(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "CreatePrivateNamespaceA"
 
-// dll: KERNEL32.dll
-// lp_private_namespace_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_boundary_descriptor: ptr (addr; 0=NULL)
-// lp_alias_prefix: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CreatePrivateNamespaceW` (`KERNEL32.dll`).
+/// - `lp_private_namespace_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
+/// - `lp_alias_prefix`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createprivatenamespacew>
 #cfg(platform="windows")
 pub extern "C" fn create_private_namespace_w(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "CreatePrivateNamespaceW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DeleteBoundaryDescriptor` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-deleteboundarydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn delete_boundary_descriptor(boundary_descriptor : UInt64) -> Unit = "DeleteBoundaryDescriptor"
 
-// dll: urlmon.dll
+///|
+/// Win32 API `IEGetUserPrivateNamespaceName` (`urlmon.dll`).
 #cfg(platform="windows")
 pub extern "C" fn ie_get_user_private_namespace_name() -> UInt64 = "IEGetUserPrivateNamespaceName"
 
-// dll: KERNEL32.dll
-// lp_boundary_descriptor: ptr (addr; 0=NULL)
-// lp_alias_prefix: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenPrivateNamespaceA` (`KERNEL32.dll`).
+/// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
+/// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openprivatenamespacea>
 #cfg(platform="windows")
 pub extern "C" fn open_private_namespace_a(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceA"
 
-// dll: KERNEL32.dll
-// lp_boundary_descriptor: ptr (addr; 0=NULL)
-// lp_alias_prefix: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenPrivateNamespaceW` (`KERNEL32.dll`).
+/// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
+/// - `lp_alias_prefix`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-openprivatenamespacew>
 #cfg(platform="windows")
 pub extern "C" fn open_private_namespace_w(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceW"
 

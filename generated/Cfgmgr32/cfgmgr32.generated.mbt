@@ -5,124 +5,167 @@
 ///|
 pub const WIN32_PACKAGE : String = "Cfgmgr32"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CMP_WaitNoPendingInstallEvents` (`CFGMGR32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn cmp__wait_no_pending_install_events(dw_timeout : UInt32) -> UInt32 = "CMP_WaitNoPendingInstallEvents"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CM_Disable_DevNode` (`CFGMGR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode>
 #cfg(platform="windows")
 pub extern "C" fn cm__disable__dev_node(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Disable_DevNode"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CM_Disable_DevNode_Ex` (`CFGMGR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode_ex>
 #cfg(platform="windows")
 pub extern "C" fn cm__disable__dev_node__ex(dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Disable_DevNode_Ex"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CM_Enable_DevNode` (`CFGMGR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode>
 #cfg(platform="windows")
 pub extern "C" fn cm__enable__dev_node(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Enable_DevNode"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CM_Enable_DevNode_Ex` (`CFGMGR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode_ex>
 #cfg(platform="windows")
 pub extern "C" fn cm__enable__dev_node__ex(dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Enable_DevNode_Ex"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Child` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__child(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Child"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Child_Ex` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__child__ex(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Child_Ex"
 
-// dll: CFGMGR32.dll
-// pul_depth: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Depth` (`CFGMGR32.dll`).
+/// - `pul_depth`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth>
 #cfg(platform="windows")
 #borrow(pul_depth)
 pub extern "C" fn cm__get__depth(pul_depth : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Depth"
 
-// dll: CFGMGR32.dll
-// pul_depth: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Depth_Ex` (`CFGMGR32.dll`).
+/// - `pul_depth`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth_ex>
 #cfg(platform="windows")
 #borrow(pul_depth)
 pub extern "C" fn cm__get__depth__ex(pul_depth : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Depth_Ex"
 
-// dll: CFGMGR32.dll
-// pul_status: ptr (buffer)
-// pul_problem_number: ptr (buffer)
+///|
+/// Win32 API `CM_Get_DevNode_Status` (`CFGMGR32.dll`).
+/// - `pul_status`: ptr (buffer)
+/// - `pul_problem_number`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_status>
 #cfg(platform="windows")
 #borrow(pul_status, pul_problem_number)
 pub extern "C" fn cm__get__dev_node__status(pul_status : Bytes, pul_problem_number : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_DevNode_Status"
 
-// dll: CFGMGR32.dll
-// buffer: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `CM_Get_Device_IDA` (`CFGMGR32.dll`).
+/// - `buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_ida>
 #cfg(platform="windows")
 pub extern "C" fn cm__get__device_ida(dn_dev_inst : UInt32, buffer : UInt64, buffer_len : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_IDA"
 
-// dll: CFGMGR32.dll
-// buffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CM_Get_Device_IDW` (`CFGMGR32.dll`).
+/// - `buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw>
 #cfg(platform="windows")
 pub extern "C" fn cm__get__device_idw(dn_dev_inst : UInt32, buffer : UInt64, buffer_len : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_IDW"
 
-// dll: CFGMGR32.dll
-// pul_len: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Device_ID_Size` (`CFGMGR32.dll`).
+/// - `pul_len`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_size>
 #cfg(platform="windows")
 #borrow(pul_len)
 pub extern "C" fn cm__get__device_id__size(pul_len : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_ID_Size"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Parent` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__parent(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Parent"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Parent_Ex` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__parent__ex(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Parent_Ex"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Sibling` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__sibling(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Sibling"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
+///|
+/// Win32 API `CM_Get_Sibling_Ex` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__get__sibling__ex(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, ul_flags : UInt32, h_machine : Int64) -> UInt32 = "CM_Get_Sibling_Ex"
 
-// dll: CFGMGR32.dll
-// pb_present: ptr (buffer)
+///|
+/// Win32 API `CM_Is_Dock_Station_Present` (`CFGMGR32.dll`).
+/// - `pb_present`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present>
 #cfg(platform="windows")
 #borrow(pb_present)
 pub extern "C" fn cm__is__dock__station__present(pb_present : Bytes) -> UInt32 = "CM_Is_Dock_Station_Present"
 
-// dll: CFGMGR32.dll
-// pb_present: ptr (buffer)
+///|
+/// Win32 API `CM_Is_Dock_Station_Present_Ex` (`CFGMGR32.dll`).
+/// - `pb_present`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present_ex>
 #cfg(platform="windows")
 #borrow(pb_present)
 pub extern "C" fn cm__is__dock__station__present__ex(pb_present : Bytes, h_machine : Int64) -> UInt32 = "CM_Is_Dock_Station_Present_Ex"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
-// p_device_id: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CM_Locate_DevNodeA` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - `p_device_id`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodea>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__locate__dev_node_a(pdn_dev_inst : Bytes, p_device_id : UInt64, ul_flags : UInt32) -> UInt32 = "CM_Locate_DevNodeA"
 
-// dll: CFGMGR32.dll
-// pdn_dev_inst: ptr (buffer)
-// p_device_id: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CM_Locate_DevNodeW` (`CFGMGR32.dll`).
+/// - `pdn_dev_inst`: ptr (buffer)
+/// - `p_device_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodew>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
 pub extern "C" fn cm__locate__dev_node_w(pdn_dev_inst : Bytes, p_device_id : UInt64, ul_flags : UInt32) -> UInt32 = "CM_Locate_DevNodeW"
 
-// dll: CFGMGR32.dll
+///|
+/// Win32 API `CM_MapCrToWin32Err` (`CFGMGR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_mapcrtowin32err>
 #cfg(platform="windows")
 pub extern "C" fn cm__map_cr_to_win32_err(cm_return_code : UInt32, default_err : UInt32) -> UInt32 = "CM_MapCrToWin32Err"
 

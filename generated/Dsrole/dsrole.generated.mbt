@@ -5,14 +5,18 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dsrole"
 
-// dll: NETAPI32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DsRoleFreeMemory` (`NETAPI32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsrole/nf-dsrole-dsrolefreememory>
 #cfg(platform="windows")
 pub extern "C" fn ds_role_free_memory(buffer : UInt64) -> Unit = "DsRoleFreeMemory"
 
-// dll: NETAPI32.dll
-// lp_server: pointer typedef PWSTR (addr; 0=NULL)
-// buffer: ptr (buffer)
+///|
+/// Win32 API `DsRoleGetPrimaryDomainInformation` (`NETAPI32.dll`).
+/// - `lp_server`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsrole/nf-dsrole-dsrolegetprimarydomaininformation>
 #cfg(platform="windows")
 #borrow(buffer)
 pub extern "C" fn ds_role_get_primary_domain_information(lp_server : UInt64, info_level : Int32, buffer : Bytes) -> UInt32 = "DsRoleGetPrimaryDomainInformation"

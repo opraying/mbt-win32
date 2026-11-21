@@ -5,108 +5,153 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ntdsapi"
 
-/// sizeof(DS_NAME_RESULTW)
+///|
+/// `sizeof(DS_NAME_RESULTW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/ns-ntdsapi-ds_name_resultw>
 pub const SIZEOF_DS_NAME_RESULTW : Int = 16
+///|
+/// `sizeof(DS_SCHEMA_GUID_MAPW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/ns-ntdsapi-ds_schema_guid_mapw>
+pub const SIZEOF_DS_SCHEMA_GUID_MAPW : Int = 32
 
-/// offsetof(DS_NAME_RESULTW, cItems)
+///|
+/// `offsetof(DS_NAME_RESULTW, cItems)` (x64 bytes).
 pub const OFF_DS_NAME_RESULTW_cItems : Int = 0
-/// offsetof(DS_NAME_RESULTW, rItems)
+///|
+/// `offsetof(DS_NAME_RESULTW, rItems)` (x64 bytes).
 pub const OFF_DS_NAME_RESULTW_rItems : Int = 8
+///|
+/// `offsetof(DS_SCHEMA_GUID_MAPW, guid)` (x64 bytes).
+pub const OFF_DS_SCHEMA_GUID_MAPW_guid : Int = 0
+///|
+/// `offsetof(DS_SCHEMA_GUID_MAPW, guidType)` (x64 bytes).
+pub const OFF_DS_SCHEMA_GUID_MAPW_guidType : Int = 16
+///|
+/// `offsetof(DS_SCHEMA_GUID_MAPW, pName)` (x64 bytes).
+pub const OFF_DS_SCHEMA_GUID_MAPW_pName : Int = 24
 
-// dll: NTDSAPI.dll
-// domain_controller_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// dns_domain_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_ds: ptr (buffer)
+///|
+/// Win32 API `DsBindW` (`NTDSAPI.dll`).
+/// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_ds`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindw>
 #cfg(platform="windows")
 #borrow(ph_ds)
 pub extern "C" fn ds_bind_w(domain_controller_name : UInt64, dns_domain_name : UInt64, ph_ds : Bytes) -> UInt32 = "DsBindW"
 
-// dll: NTDSAPI.dll
-// domain_controller_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// dns_domain_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// auth_identity: ptr (addr; optional, 0=NULL)
-// service_principal_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_ds: ptr (buffer)
+///|
+/// Win32 API `DsBindWithSpnExW` (`NTDSAPI.dll`).
+/// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `auth_identity`: ptr (addr; optional, 0=NULL)
+/// - `service_principal_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_ds`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindwithspnexw>
 #cfg(platform="windows")
 #borrow(ph_ds)
 pub extern "C" fn ds_bind_with_spn_ex_w(domain_controller_name : UInt64, dns_domain_name : UInt64, auth_identity : UInt64, service_principal_name : UInt64, bind_flags : UInt32, ph_ds : Bytes) -> UInt32 = "DsBindWithSpnExW"
 
-// dll: NTDSAPI.dll
-// domain_controller_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// dns_domain_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// auth_identity: ptr (addr; optional, 0=NULL)
-// service_principal_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_ds: ptr (buffer)
+///|
+/// Win32 API `DsBindWithSpnW` (`NTDSAPI.dll`).
+/// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `auth_identity`: ptr (addr; optional, 0=NULL)
+/// - `service_principal_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_ds`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindwithspnw>
 #cfg(platform="windows")
 #borrow(ph_ds)
 pub extern "C" fn ds_bind_with_spn_w(domain_controller_name : UInt64, dns_domain_name : UInt64, auth_identity : UInt64, service_principal_name : UInt64, ph_ds : Bytes) -> UInt32 = "DsBindWithSpnW"
 
-// dll: NTDSAPI.dll
+///|
+/// Win32 API `DsBindingSetTimeout` (`NTDSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindingsettimeout>
 #cfg(platform="windows")
 pub extern "C" fn ds_binding_set_timeout(h_ds : UInt64, c_timeout_secs : UInt32) -> UInt32 = "DsBindingSetTimeout"
 
-// dll: NTDSAPI.dll
-// h_ds: pointer typedef HANDLE (addr; optional, 0=NULL)
-// rp_names: ptr (buffer)
-// pp_result: ptr (buffer)
+///|
+/// Win32 API `DsCrackNamesW` (`NTDSAPI.dll`).
+/// - `h_ds`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `rp_names`: ptr (buffer)
+/// - `pp_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dscracknamesw>
 #cfg(platform="windows")
 #borrow(rp_names, pp_result)
 pub extern "C" fn ds_crack_names_w(h_ds : UInt64, flags : Int32, format_offered : Int32, format_desired : Int32, c_names : UInt32, rp_names : Bytes, pp_result : Bytes) -> UInt32 = "DsCrackNamesW"
 
-// dll: NTDSAPI.dll
-// p_info: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DsFreeDomainControllerInfoW` (`NTDSAPI.dll`).
+/// - `p_info`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreedomaincontrollerinfow>
 #cfg(platform="windows")
 pub extern "C" fn ds_free_domain_controller_info_w(info_level : UInt32, c_info : UInt32, p_info : UInt64) -> Unit = "DsFreeDomainControllerInfoW"
 
-// dll: NTDSAPI.dll
-// p_result: *DS_NAME_RESULTW (buffer)
+///|
+/// Win32 API `DsFreeNameResultW` (`NTDSAPI.dll`).
+/// - `p_result`: `*DS_NAME_RESULTW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreenameresultw>
 #cfg(platform="windows")
 #borrow(p_result)
 pub extern "C" fn ds_free_name_result_w(p_result : Bytes) -> Unit = "DsFreeNameResultW"
 
-// dll: NTDSAPI.dll
-// p_guid_map: *DS_SCHEMA_GUID_MAPW (buffer)
+///|
+/// Win32 API `DsFreeSchemaGuidMapW` (`NTDSAPI.dll`).
+/// - `p_guid_map`: `*DS_SCHEMA_GUID_MAPW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreeschemaguidmapw>
 #cfg(platform="windows")
 #borrow(p_guid_map)
 pub extern "C" fn ds_free_schema_guid_map_w(p_guid_map : Bytes) -> Unit = "DsFreeSchemaGuidMapW"
 
-// dll: NTDSAPI.dll
-// domain_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_out: ptr (buffer)
-// pp_info: ptr (buffer)
+///|
+/// Win32 API `DsGetDomainControllerInfoW` (`NTDSAPI.dll`).
+/// - `domain_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_out`: ptr (buffer)
+/// - `pp_info`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsgetdomaincontrollerinfow>
 #cfg(platform="windows")
 #borrow(pc_out, pp_info)
 pub extern "C" fn ds_get_domain_controller_info_w(h_ds : UInt64, domain_name : UInt64, info_level : UInt32, pc_out : Bytes, pp_info : Bytes) -> UInt32 = "DsGetDomainControllerInfoW"
 
-// dll: NTDSAPI.dll
-// site: pointer typedef PWSTR (addr; 0=NULL)
-// pp_domains: ptr (buffer)
+///|
+/// Win32 API `DsListDomainsInSiteW` (`NTDSAPI.dll`).
+/// - `site`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_domains`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistdomainsinsitew>
 #cfg(platform="windows")
 #borrow(pp_domains)
 pub extern "C" fn ds_list_domains_in_site_w(h_ds : UInt64, site : UInt64, pp_domains : Bytes) -> UInt32 = "DsListDomainsInSiteW"
 
-// dll: NTDSAPI.dll
-// site: pointer typedef PWSTR (addr; 0=NULL)
-// pp_servers: ptr (buffer)
+///|
+/// Win32 API `DsListServersInSiteW` (`NTDSAPI.dll`).
+/// - `site`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_servers`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistserversinsitew>
 #cfg(platform="windows")
 #borrow(pp_servers)
 pub extern "C" fn ds_list_servers_in_site_w(h_ds : UInt64, site : UInt64, pp_servers : Bytes) -> UInt32 = "DsListServersInSiteW"
 
-// dll: NTDSAPI.dll
-// pp_sites: ptr (buffer)
+///|
+/// Win32 API `DsListSitesW` (`NTDSAPI.dll`).
+/// - `pp_sites`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistsitesw>
 #cfg(platform="windows")
 #borrow(pp_sites)
 pub extern "C" fn ds_list_sites_w(h_ds : UInt64, pp_sites : Bytes) -> UInt32 = "DsListSitesW"
 
-// dll: NTDSAPI.dll
-// r_guids: *Guid (buffer)
-// pp_guid_map: ptr (buffer)
+///|
+/// Win32 API `DsMapSchemaGuidsW` (`NTDSAPI.dll`).
+/// - `r_guids`: `*Guid` (buffer)
+/// - `pp_guid_map`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsmapschemaguidsw>
 #cfg(platform="windows")
 #borrow(r_guids, pp_guid_map)
 pub extern "C" fn ds_map_schema_guids_w(h_ds : UInt64, c_guids : UInt32, r_guids : Bytes, pp_guid_map : Bytes) -> UInt32 = "DsMapSchemaGuidsW"
 
-// dll: NTDSAPI.dll
-// ph_ds: ptr (buffer)
+///|
+/// Win32 API `DsUnBindW` (`NTDSAPI.dll`).
+/// - `ph_ds`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsunbindw>
 #cfg(platform="windows")
 #borrow(ph_ds)
 pub extern "C" fn ds_un_bind_w(ph_ds : Bytes) -> UInt32 = "DsUnBindW"

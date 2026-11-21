@@ -5,104 +5,150 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dpa_dsa"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_Clone` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_clone>
 #cfg(platform="windows")
 pub extern "C" fn dpa__clone(hdpa : UInt64, hdpa_new : UInt64) -> UInt64 = "DPA_Clone"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_Create` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_create>
 #cfg(platform="windows")
 pub extern "C" fn dpa__create(c_item_grow : Int32) -> UInt64 = "DPA_Create"
 
-// dll: COMCTL32.dll
-// hheap: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `DPA_CreateEx` (`COMCTL32.dll`).
+/// - `hheap`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_createex>
 #cfg(platform="windows")
 pub extern "C" fn dpa__create_ex(cp_grow : Int32, hheap : UInt64) -> UInt64 = "DPA_CreateEx"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_DeleteAllPtrs` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_deleteallptrs>
 #cfg(platform="windows")
 pub extern "C" fn dpa__delete_all_ptrs(hdpa : UInt64) -> Int32 = "DPA_DeleteAllPtrs"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_DeletePtr` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_deleteptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa__delete_ptr(hdpa : UInt64, i : Int32) -> UInt64 = "DPA_DeletePtr"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_Destroy` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_destroy>
 #cfg(platform="windows")
 pub extern "C" fn dpa__destroy(hdpa : UInt64) -> Int32 = "DPA_Destroy"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_GetPtr` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa__get_ptr(hdpa : UInt64, i : Int64) -> UInt64 = "DPA_GetPtr"
 
-// dll: COMCTL32.dll
-// p: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DPA_GetPtrIndex` (`COMCTL32.dll`).
+/// - `p`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getptrindex>
 #cfg(platform="windows")
 pub extern "C" fn dpa__get_ptr_index(hdpa : UInt64, p : UInt64) -> Int32 = "DPA_GetPtrIndex"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_GetSize` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getsize>
 #cfg(platform="windows")
 pub extern "C" fn dpa__get_size(hdpa : UInt64) -> UInt64 = "DPA_GetSize"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DPA_Grow` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_grow>
 #cfg(platform="windows")
 pub extern "C" fn dpa__grow(pdpa : UInt64, cp : Int32) -> Int32 = "DPA_Grow"
 
-// dll: COMCTL32.dll
-// p: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DPA_InsertPtr` (`COMCTL32.dll`).
+/// - `p`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_insertptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa__insert_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 = "DPA_InsertPtr"
 
-// dll: COMCTL32.dll
-// p: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DPA_SetPtr` (`COMCTL32.dll`).
+/// - `p`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_setptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa__set_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 = "DPA_SetPtr"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_Clone` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_clone>
 #cfg(platform="windows")
 pub extern "C" fn dsa__clone(hdsa : UInt64) -> UInt64 = "DSA_Clone"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_Create` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_create>
 #cfg(platform="windows")
 pub extern "C" fn dsa__create(cb_item : Int32, c_item_grow : Int32) -> UInt64 = "DSA_Create"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_DeleteAllItems` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_deleteallitems>
 #cfg(platform="windows")
 pub extern "C" fn dsa__delete_all_items(hdsa : UInt64) -> Int32 = "DSA_DeleteAllItems"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_DeleteItem` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_deleteitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa__delete_item(hdsa : UInt64, i : Int32) -> Int32 = "DSA_DeleteItem"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_Destroy` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_destroy>
 #cfg(platform="windows")
 pub extern "C" fn dsa__destroy(hdsa : UInt64) -> Int32 = "DSA_Destroy"
 
-// dll: COMCTL32.dll
-// pitem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DSA_GetItem` (`COMCTL32.dll`).
+/// - `pitem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa__get_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_GetItem"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_GetItemPtr` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getitemptr>
 #cfg(platform="windows")
 pub extern "C" fn dsa__get_item_ptr(hdsa : UInt64, i : Int32) -> UInt64 = "DSA_GetItemPtr"
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DSA_GetSize` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getsize>
 #cfg(platform="windows")
 pub extern "C" fn dsa__get_size(hdsa : UInt64) -> UInt64 = "DSA_GetSize"
 
-// dll: COMCTL32.dll
-// pitem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DSA_InsertItem` (`COMCTL32.dll`).
+/// - `pitem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_insertitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa__insert_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_InsertItem"
 
-// dll: COMCTL32.dll
-// pitem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DSA_SetItem` (`COMCTL32.dll`).
+/// - `pitem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_setitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa__set_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_SetItem"
 
-// dll: COMCTL32.dll
-// ppsz: ptr (buffer)
-// psz: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `Str_SetPtrW` (`COMCTL32.dll`).
+/// - `ppsz`: ptr (buffer)
+/// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-str_setptrw>
 #cfg(platform="windows")
 #borrow(ppsz)
 pub extern "C" fn str__set_ptr_w(ppsz : Bytes, psz : UInt64) -> Int32 = "Str_SetPtrW"

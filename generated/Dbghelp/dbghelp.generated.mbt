@@ -5,126 +5,179 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dbghelp"
 
-/// sizeof(API_VERSION)
+///|
+/// `sizeof(API_VERSION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/ns-dbghelp-api_version>
 pub const SIZEOF_API_VERSION : Int = 8
-/// sizeof(IMAGE_NT_HEADERS64)
+///|
+/// `sizeof(IMAGE_NT_HEADERS64)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-image_nt_headers64>
 pub const SIZEOF_IMAGE_NT_HEADERS64 : Int = 264
 
-/// offsetof(API_VERSION, MajorVersion)
+///|
+/// `offsetof(API_VERSION, MajorVersion)` (x64 bytes).
 pub const OFF_API_VERSION_MajorVersion : Int = 0
-/// offsetof(API_VERSION, MinorVersion)
+///|
+/// `offsetof(API_VERSION, MinorVersion)` (x64 bytes).
 pub const OFF_API_VERSION_MinorVersion : Int = 2
-/// offsetof(API_VERSION, Revision)
+///|
+/// `offsetof(API_VERSION, Revision)` (x64 bytes).
 pub const OFF_API_VERSION_Revision : Int = 4
-/// offsetof(API_VERSION, Reserved)
+///|
+/// `offsetof(API_VERSION, Reserved)` (x64 bytes).
 pub const OFF_API_VERSION_Reserved : Int = 6
-/// offsetof(IMAGE_NT_HEADERS64, Signature)
+///|
+/// `offsetof(IMAGE_NT_HEADERS64, Signature)` (x64 bytes).
 pub const OFF_IMAGE_NT_HEADERS64_Signature : Int = 0
-/// offsetof(IMAGE_NT_HEADERS64, FileHeader)
+///|
+/// `offsetof(IMAGE_NT_HEADERS64, FileHeader)` (x64 bytes).
 pub const OFF_IMAGE_NT_HEADERS64_FileHeader : Int = 4
-/// offsetof(IMAGE_NT_HEADERS64, OptionalHeader)
+///|
+/// `offsetof(IMAGE_NT_HEADERS64, OptionalHeader)` (x64 bytes).
 pub const OFF_IMAGE_NT_HEADERS64_OptionalHeader : Int = 24
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `GetSymLoadError` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-getsymloaderror>
 #cfg(platform="windows")
 pub extern "C" fn get_sym_load_error() -> UInt32 = "GetSymLoadError"
 
-// dll: dbghelp.dll
-// base: ptr (addr; 0=NULL)
-// size: ptr (buffer)
+///|
+/// Win32 API `ImageDirectoryEntryToData` (`dbghelp.dll`).
+/// - `base`: ptr (addr; 0=NULL)
+/// - `size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagedirectoryentrytodata>
 #cfg(platform="windows")
 #borrow(size)
 pub extern "C" fn image_directory_entry_to_data(base : UInt64, mapped_as_image : Byte, directory_entry : UInt16, size : Bytes) -> UInt64 = "ImageDirectoryEntryToData"
 
-// dll: dbghelp.dll
-// base: ptr (addr; 0=NULL)
+///|
+/// Win32 API `ImageNtHeader` (`dbghelp.dll`).
+/// - `base`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagentheader>
 #cfg(platform="windows")
 pub extern "C" fn image_nt_header(base : UInt64) -> UInt64 = "ImageNtHeader"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `ImagehlpApiVersion` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagehlpapiversion>
 #cfg(platform="windows")
 pub extern "C" fn imagehlp_api_version() -> UInt64 = "ImagehlpApiVersion"
 
-// dll: dbghelp.dll
-// dir_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `MakeSureDirectoryPathExists` (`dbghelp.dll`).
+/// - `dir_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-makesuredirectorypathexists>
 #cfg(platform="windows")
 pub extern "C" fn make_sure_directory_path_exists(dir_path : UInt64) -> Int32 = "MakeSureDirectoryPathExists"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymCleanup` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symcleanup>
 #cfg(platform="windows")
 pub extern "C" fn sym_cleanup(h_process : UInt64) -> Int32 = "SymCleanup"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymGetModuleBase64` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetmodulebase64>
 #cfg(platform="windows")
 pub extern "C" fn sym_get_module_base64(h_process : UInt64, qw_addr : UInt64) -> UInt64 = "SymGetModuleBase64"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymGetOptions` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetoptions>
 #cfg(platform="windows")
 pub extern "C" fn sym_get_options() -> UInt32 = "SymGetOptions"
 
-// dll: dbghelp.dll
-// search_path_a: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SymGetSearchPathW` (`dbghelp.dll`).
+/// - `search_path_a`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw>
 #cfg(platform="windows")
 pub extern "C" fn sym_get_search_path_w(h_process : UInt64, search_path_a : UInt64, search_path_length : UInt32) -> Int32 = "SymGetSearchPathW"
 
-// dll: dbghelp.dll
-// user_search_path: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SymInitialize` (`dbghelp.dll`).
+/// - `user_search_path`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitialize>
 #cfg(platform="windows")
 pub extern "C" fn sym_initialize(h_process : UInt64, user_search_path : UInt64, f_invade_process : Int32) -> Int32 = "SymInitialize"
 
-// dll: dbghelp.dll
-// user_search_path: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SymInitializeW` (`dbghelp.dll`).
+/// - `user_search_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitializew>
 #cfg(platform="windows")
 pub extern "C" fn sym_initialize_w(h_process : UInt64, user_search_path : UInt64, f_invade_process : Int32) -> Int32 = "SymInitializeW"
 
-// dll: dbghelp.dll
-// file_name: pointer typedef PWSTR (addr; 0=NULL)
-// match_: pointer typedef PWSTR (addr; 0=NULL)
-// file_name_stop: ptr (addr; optional, 0=NULL)
-// match_stop: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SymMatchFileNameW` (`dbghelp.dll`).
+/// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `match_`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `file_name_stop`: ptr (addr; optional, 0=NULL)
+/// - `match_stop`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symmatchfilenamew>
 #cfg(platform="windows")
 pub extern "C" fn sym_match_file_name_w(file_name : UInt64, match_ : UInt64, file_name_stop : UInt64, match_stop : UInt64) -> Int32 = "SymMatchFileNameW"
 
-// dll: dbghelp.dll
-// string: pointer typedef PWSTR (addr; 0=NULL)
-// expression: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SymMatchStringW` (`dbghelp.dll`).
+/// - `string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `expression`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symmatchstringw>
 #cfg(platform="windows")
 pub extern "C" fn sym_match_string_w(string : UInt64, expression : UInt64, f_case : Int32) -> Int32 = "SymMatchStringW"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymRefreshModuleList` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symrefreshmodulelist>
 #cfg(platform="windows")
 pub extern "C" fn sym_refresh_module_list(h_process : UInt64) -> Int32 = "SymRefreshModuleList"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymSetOptions` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetoptions>
 #cfg(platform="windows")
 pub extern "C" fn sym_set_options(sym_options : UInt32) -> UInt32 = "SymSetOptions"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymSetParentWindow` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetparentwindow>
 #cfg(platform="windows")
 pub extern "C" fn sym_set_parent_window(hwnd : UInt64) -> Int32 = "SymSetParentWindow"
 
-// dll: dbghelp.dll
-// search_path_a: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SymSetSearchPathW` (`dbghelp.dll`).
+/// - `search_path_a`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpathw>
 #cfg(platform="windows")
 pub extern "C" fn sym_set_search_path_w(h_process : UInt64, search_path_a : UInt64) -> Int32 = "SymSetSearchPathW"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymUnloadModule` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule>
 #cfg(platform="windows")
 pub extern "C" fn sym_unload_module(h_process : UInt64, base_of_dll : UInt32) -> Int32 = "SymUnloadModule"
 
-// dll: dbghelp.dll
+///|
+/// Win32 API `SymUnloadModule64` (`dbghelp.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule64>
 #cfg(platform="windows")
 pub extern "C" fn sym_unload_module64(h_process : UInt64, base_of_dll : UInt64) -> Int32 = "SymUnloadModule64"
 
-// dll: dbghelp.dll
-// name: pointer typedef PSTR (addr; 0=NULL)
-// output_string: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `UnDecorateSymbolName` (`dbghelp.dll`).
+/// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `output_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolname>
 #cfg(platform="windows")
 pub extern "C" fn un_decorate_symbol_name(name : UInt64, output_string : UInt64, max_string_length : UInt32, flags : UInt32) -> UInt32 = "UnDecorateSymbolName"
 
-// dll: dbghelp.dll
-// name: pointer typedef PWSTR (addr; 0=NULL)
-// output_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `UnDecorateSymbolNameW` (`dbghelp.dll`).
+/// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `output_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew>
 #cfg(platform="windows")
 pub extern "C" fn un_decorate_symbol_name_w(name : UInt64, output_string : UInt64, max_string_length : UInt32, flags : UInt32) -> UInt32 = "UnDecorateSymbolNameW"
 

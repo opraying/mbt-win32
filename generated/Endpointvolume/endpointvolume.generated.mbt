@@ -25,6 +25,7 @@ pub fn iid_i_audio_endpoint_volume() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioEndpointVolume` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/endpointvolume/nn-endpointvolume-iaudioendpointvolume>
 pub struct IAudioEndpointVolume {
   ptr : @Win32Runtime.ComPtr
 }

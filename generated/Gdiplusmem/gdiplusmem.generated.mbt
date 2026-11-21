@@ -5,12 +5,14 @@
 ///|
 pub const WIN32_PACKAGE : String = "Gdiplusmem"
 
-// dll: gdiplus.dll
+///|
+/// Win32 API `GdipAlloc` (`gdiplus.dll`).
 #cfg(platform="windows")
 pub extern "C" fn gdip_alloc(size : UInt64) -> UInt64 = "GdipAlloc"
 
-// dll: gdiplus.dll
-// ptr: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GdipFree` (`gdiplus.dll`).
+/// - `ptr`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn gdip_free(ptr : UInt64) -> Unit = "GdipFree"
 

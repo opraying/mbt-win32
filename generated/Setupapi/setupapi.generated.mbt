@@ -5,137 +5,203 @@
 ///|
 pub const WIN32_PACKAGE : String = "Setupapi"
 
-/// sizeof(INFCONTEXT)
+///|
+/// `sizeof(INFCONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-infcontext>
 pub const SIZEOF_INFCONTEXT : Int = 24
+///|
+/// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
+pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
 
-/// offsetof(INFCONTEXT, Inf)
+///|
+/// `offsetof(INFCONTEXT, Inf)` (x64 bytes).
 pub const OFF_INFCONTEXT_Inf : Int = 0
-/// offsetof(INFCONTEXT, CurrentInf)
+///|
+/// `offsetof(INFCONTEXT, CurrentInf)` (x64 bytes).
 pub const OFF_INFCONTEXT_CurrentInf : Int = 8
-/// offsetof(INFCONTEXT, Section)
+///|
+/// `offsetof(INFCONTEXT, Section)` (x64 bytes).
 pub const OFF_INFCONTEXT_Section : Int = 16
-/// offsetof(INFCONTEXT, Line)
+///|
+/// `offsetof(INFCONTEXT, Line)` (x64 bytes).
 pub const OFF_INFCONTEXT_Line : Int = 20
+///|
+/// `offsetof(SP_DEVINFO_DATA, cbSize)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int = 0
+///|
+/// `offsetof(SP_DEVINFO_DATA, ClassGuid)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int = 4
+///|
+/// `offsetof(SP_DEVINFO_DATA, DevInst)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int = 20
+///|
+/// `offsetof(SP_DEVINFO_DATA, Reserved)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int = 24
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupCancelTemporarySourceList` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcanceltemporarysourcelist>
 #cfg(platform="windows")
 pub extern "C" fn setup_cancel_temporary_source_list() -> Int32 = "SetupCancelTemporarySourceList"
 
-// dll: SETUPAPI.dll
-// queue_handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetupCloseFileQueue` (`SETUPAPI.dll`).
+/// - `queue_handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupclosefilequeue>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_file_queue(queue_handle : UInt64) -> Int32 = "SetupCloseFileQueue"
 
-// dll: SETUPAPI.dll
-// inf_handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetupCloseInfFile` (`SETUPAPI.dll`).
+/// - `inf_handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcloseinffile>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_inf_file(inf_handle : UInt64) -> Unit = "SetupCloseInfFile"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupCloseLog` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcloselog>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_log() -> Unit = "SetupCloseLog"
 
-// dll: SETUPAPI.dll
-// source_inf_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// oem_source_media_location: pointer typedef PWSTR (addr; optional, 0=NULL)
-// destination_inf_file_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// required_size: ptr (addr; optional, 0=NULL)
-// destination_inf_file_name_component: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetupCopyOEMInfW` (`SETUPAPI.dll`).
+/// - `source_inf_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `oem_source_media_location`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `destination_inf_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `required_size`: ptr (addr; optional, 0=NULL)
+/// - `destination_inf_file_name_component`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
 pub extern "C" fn setup_copy_oem_inf_w(source_inf_file_name : UInt64, oem_source_media_location : UInt64, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name : UInt64, destination_inf_file_name_size : UInt32, required_size : UInt64, destination_inf_file_name_component : UInt64) -> Int32 = "SetupCopyOEMInfW"
 
-// dll: SETUPAPI.dll
-// disk_space: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetupDestroyDiskSpaceList` (`SETUPAPI.dll`).
+/// - `disk_space`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdestroydiskspacelist>
 #cfg(platform="windows")
 pub extern "C" fn setup_destroy_disk_space_list(disk_space : UInt64) -> Int32 = "SetupDestroyDiskSpaceList"
 
-// dll: SETUPAPI.dll
-// class_guid: *Guid (addr; optional, 0=NULL)
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetupDiCreateDeviceInfoList` (`SETUPAPI.dll`).
+/// - `class_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdicreatedeviceinfolist>
 #cfg(platform="windows")
 pub extern "C" fn setup_di_create_device_info_list(class_guid : UInt64, hwnd_parent : UInt64) -> UInt64 = "SetupDiCreateDeviceInfoList"
 
-// dll: SETUPAPI.dll
-// device_info_data: *SP_DEVINFO_DATA (buffer)
+///|
+/// Win32 API `SetupDiDeleteDeviceInfo` (`SETUPAPI.dll`).
+/// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdideletedeviceinfo>
 #cfg(platform="windows")
 #borrow(device_info_data)
 pub extern "C" fn setup_di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes) -> Int32 = "SetupDiDeleteDeviceInfo"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupDiDestroyDeviceInfoList` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist>
 #cfg(platform="windows")
 pub extern "C" fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Int32 = "SetupDiDestroyDeviceInfoList"
 
-// dll: SETUPAPI.dll
-// inf_handle: ptr (addr; 0=NULL)
-// section: pointer typedef PWSTR (addr; 0=NULL)
-// key: pointer typedef PWSTR (addr; optional, 0=NULL)
-// context: *INFCONTEXT (buffer)
+///|
+/// Win32 API `SetupFindFirstLineW` (`SETUPAPI.dll`).
+/// - `inf_handle`: ptr (addr; 0=NULL)
+/// - `section`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `context`: `*INFCONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
 #cfg(platform="windows")
 #borrow(context)
 pub extern "C" fn setup_find_first_line_w(inf_handle : UInt64, section : UInt64, key : UInt64, context : Bytes) -> Int32 = "SetupFindFirstLineW"
 
-// dll: SETUPAPI.dll
-// context_in: *INFCONTEXT (buffer)
-// context_out: *INFCONTEXT (buffer)
+///|
+/// Win32 API `SetupFindNextLine` (`SETUPAPI.dll`).
+/// - `context_in`: `*INFCONTEXT` (buffer)
+/// - `context_out`: `*INFCONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindnextline>
 #cfg(platform="windows")
 #borrow(context_in, context_out)
 pub extern "C" fn setup_find_next_line(context_in : Bytes, context_out : Bytes) -> Int32 = "SetupFindNextLine"
 
-// dll: SETUPAPI.dll
-// context: *INFCONTEXT (buffer)
+///|
+/// Win32 API `SetupGetFieldCount` (`SETUPAPI.dll`).
+/// - `context`: `*INFCONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetfieldcount>
 #cfg(platform="windows")
 #borrow(context)
 pub extern "C" fn setup_get_field_count(context : Bytes) -> UInt32 = "SetupGetFieldCount"
 
-// dll: SETUPAPI.dll
-// inf_handle: ptr (addr; 0=NULL)
-// section: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetupGetLineCountW` (`SETUPAPI.dll`).
+/// - `inf_handle`: ptr (addr; 0=NULL)
+/// - `section`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetlinecountw>
 #cfg(platform="windows")
 pub extern "C" fn setup_get_line_count_w(inf_handle : UInt64, section : UInt64) -> Int32 = "SetupGetLineCountW"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupGetThreadLogToken` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetthreadlogtoken>
 #cfg(platform="windows")
 pub extern "C" fn setup_get_thread_log_token() -> UInt64 = "SetupGetThreadLogToken"
 
-// dll: SETUPAPI.dll
-// message_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetupLogErrorW` (`SETUPAPI.dll`).
+/// - `message_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setuplogerrorw>
 #cfg(platform="windows")
 pub extern "C" fn setup_log_error_w(message_string : UInt64, severity : UInt32) -> Int32 = "SetupLogErrorW"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupOpenFileQueue` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopenfilequeue>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_file_queue() -> UInt64 = "SetupOpenFileQueue"
 
-// dll: SETUPAPI.dll
-// file_name: pointer typedef PSTR (addr; 0=NULL)
-// inf_class: pointer typedef PSTR (addr; optional, 0=NULL)
-// error_line: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetupOpenInfFileA` (`SETUPAPI.dll`).
+/// - `file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `inf_class`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `error_line`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilea>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_inf_file_a(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileA"
 
-// dll: SETUPAPI.dll
-// file_name: pointer typedef PWSTR (addr; 0=NULL)
-// inf_class: pointer typedef PWSTR (addr; optional, 0=NULL)
-// error_line: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetupOpenInfFileW` (`SETUPAPI.dll`).
+/// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `inf_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `error_line`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilew>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_inf_file_w(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileW"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupOpenLog` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopenlog>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_log(erase : Int32) -> Int32 = "SetupOpenLog"
 
-// dll: SETUPAPI.dll
+///|
+/// Win32 API `SetupSetThreadLogToken` (`SETUPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupsetthreadlogtoken>
 #cfg(platform="windows")
 pub extern "C" fn setup_set_thread_log_token(log_token : UInt64) -> Unit = "SetupSetThreadLogToken"
 
-// dll: SETUPAPI.dll
-// file_log_handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetupTerminateFileLog` (`SETUPAPI.dll`).
+/// - `file_log_handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupterminatefilelog>
 #cfg(platform="windows")
 pub extern "C" fn setup_terminate_file_log(file_log_handle : UInt64) -> Int32 = "SetupTerminateFileLog"
 
-// dll: SETUPAPI.dll
-// inf_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `SetupUninstallOEMInfW` (`SETUPAPI.dll`).
+/// - `inf_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupuninstalloeminfw>
 #cfg(platform="windows")
 pub extern "C" fn setup_uninstall_oem_inf_w(inf_file_name : UInt64, flags : UInt32, reserved : UInt64) -> Int32 = "SetupUninstallOEMInfW"
 

@@ -5,112 +5,131 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dsparse"
 
-// dll: DSPARSE.dll
-// psz_spn: pointer typedef PWSTR (addr; 0=NULL)
-// pc_service_class: ptr (addr; optional, 0=NULL)
-// service_class: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pc_service_name: ptr (addr; optional, 0=NULL)
-// service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pc_instance_name: ptr (addr; optional, 0=NULL)
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_instance_port: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DsCrackSpn2W` (`DSPARSE.dll`).
+/// - `psz_spn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_service_class`: ptr (addr; optional, 0=NULL)
+/// - `service_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pc_service_name`: ptr (addr; optional, 0=NULL)
+/// - `service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pc_instance_name`: ptr (addr; optional, 0=NULL)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_instance_port`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn ds_crack_spn2w(psz_spn : UInt64, c_spn : UInt32, pc_service_class : UInt64, service_class : UInt64, pc_service_name : UInt64, service_name : UInt64, pc_instance_name : UInt64, instance_name : UInt64, p_instance_port : UInt64) -> UInt32 = "DsCrackSpn2W"
 
-// dll: DSPARSE.dll
-// psz_spn: pointer typedef PWSTR (addr; 0=NULL)
-// pc_host_name: ptr (buffer)
-// host_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_instance_name: ptr (buffer)
-// instance_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_port_number: ptr (addr; 0=NULL)
-// pc_domain_name: ptr (buffer)
-// domain_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_realm_name: ptr (buffer)
-// realm_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsCrackSpn3W` (`DSPARSE.dll`).
+/// - `psz_spn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_host_name`: ptr (buffer)
+/// - `host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_instance_name`: ptr (buffer)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_port_number`: ptr (addr; 0=NULL)
+/// - `pc_domain_name`: ptr (buffer)
+/// - `domain_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_realm_name`: ptr (buffer)
+/// - `realm_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(pc_host_name, pc_instance_name, pc_domain_name, pc_realm_name)
 pub extern "C" fn ds_crack_spn3w(psz_spn : UInt64, c_spn : UInt32, pc_host_name : Bytes, host_name : UInt64, pc_instance_name : Bytes, instance_name : UInt64, p_port_number : UInt64, pc_domain_name : Bytes, domain_name : UInt64, pc_realm_name : Bytes, realm_name : UInt64) -> UInt32 = "DsCrackSpn3W"
 
-// dll: DSPARSE.dll
-// psz_spn: pointer typedef PWSTR (addr; 0=NULL)
-// pc_host_name: ptr (buffer)
-// host_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_instance_name: ptr (buffer)
-// instance_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_port_name: ptr (buffer)
-// port_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_domain_name: ptr (buffer)
-// domain_name: pointer typedef PWSTR (addr; 0=NULL)
-// pc_realm_name: ptr (buffer)
-// realm_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsCrackSpn4W` (`DSPARSE.dll`).
+/// - `psz_spn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_host_name`: ptr (buffer)
+/// - `host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_instance_name`: ptr (buffer)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_port_name`: ptr (buffer)
+/// - `port_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_domain_name`: ptr (buffer)
+/// - `domain_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_realm_name`: ptr (buffer)
+/// - `realm_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(pc_host_name, pc_instance_name, pc_port_name, pc_domain_name, pc_realm_name)
 pub extern "C" fn ds_crack_spn4w(psz_spn : UInt64, c_spn : UInt32, pc_host_name : Bytes, host_name : UInt64, pc_instance_name : Bytes, instance_name : UInt64, pc_port_name : Bytes, port_name : UInt64, pc_domain_name : Bytes, domain_name : UInt64, pc_realm_name : Bytes, realm_name : UInt64) -> UInt32 = "DsCrackSpn4W"
 
-// dll: DSPARSE.dll
-// psz_spn: pointer typedef PWSTR (addr; 0=NULL)
-// pc_service_class: ptr (addr; optional, 0=NULL)
-// service_class: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pc_service_name: ptr (addr; optional, 0=NULL)
-// service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pc_instance_name: ptr (addr; optional, 0=NULL)
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_instance_port: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DsCrackSpnW` (`DSPARSE.dll`).
+/// - `psz_spn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_service_class`: ptr (addr; optional, 0=NULL)
+/// - `service_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pc_service_name`: ptr (addr; optional, 0=NULL)
+/// - `service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pc_instance_name`: ptr (addr; optional, 0=NULL)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_instance_port`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackspnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_crack_spn_w(psz_spn : UInt64, pc_service_class : UInt64, service_class : UInt64, pc_service_name : UInt64, service_name : UInt64, pc_instance_name : UInt64, instance_name : UInt64, p_instance_port : UInt64) -> UInt32 = "DsCrackSpnW"
 
-// dll: DSPARSE.dll
-// psz_rdn: pointer typedef PWSTR (addr; 0=NULL)
-// p_guid: *Guid (addr; optional, 0=NULL)
-// pe_ds_mangle_for: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DsCrackUnquotedMangledRdnW` (`DSPARSE.dll`).
+/// - `psz_rdn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_guid`: `*Guid` (addr; optional, 0=NULL)
+/// - `pe_ds_mangle_for`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackunquotedmangledrdnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(psz_rdn : UInt64, cch_rdn : UInt32, p_guid : UInt64, pe_ds_mangle_for : UInt64) -> Int32 = "DsCrackUnquotedMangledRdnW"
 
-// dll: DSPARSE.dll
-// pp_dn: ptr (buffer)
-// pc_dn: ptr (buffer)
-// pp_key: ptr (buffer)
-// pc_key: ptr (buffer)
-// pp_val: ptr (buffer)
-// pc_val: ptr (buffer)
+///|
+/// Win32 API `DsGetRdnW` (`DSPARSE.dll`).
+/// - `pp_dn`: ptr (buffer)
+/// - `pc_dn`: ptr (buffer)
+/// - `pp_key`: ptr (buffer)
+/// - `pc_key`: ptr (buffer)
+/// - `pp_val`: ptr (buffer)
+/// - `pc_val`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsgetrdnw>
 #cfg(platform="windows")
 #borrow(pp_dn, pc_dn, pp_key, pc_key, pp_val, pc_val)
 pub extern "C" fn ds_get_rdn_w(pp_dn : Bytes, pc_dn : Bytes, pp_key : Bytes, pc_key : Bytes, pp_val : Bytes, pc_val : Bytes) -> UInt32 = "DsGetRdnW"
 
-// dll: DSPARSE.dll
-// psz_dn: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsIsMangledDnW` (`DSPARSE.dll`).
+/// - `psz_dn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangleddnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_is_mangled_dn_w(psz_dn : UInt64, e_ds_mangle_for : Int32) -> Int32 = "DsIsMangledDnW"
 
-// dll: DSPARSE.dll
-// psz_rdn: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsIsMangledRdnValueW` (`DSPARSE.dll`).
+/// - `psz_rdn`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangledrdnvaluew>
 #cfg(platform="windows")
 pub extern "C" fn ds_is_mangled_rdn_value_w(psz_rdn : UInt64, c_rdn : UInt32, e_ds_mangle_for_desired : Int32) -> Int32 = "DsIsMangledRdnValueW"
 
-// dll: DSPARSE.dll
-// service_class: pointer typedef PWSTR (addr; 0=NULL)
-// service_name: pointer typedef PWSTR (addr; 0=NULL)
-// instance_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// referrer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pc_spn_length: ptr (buffer)
-// psz_spn: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DsMakeSpnW` (`DSPARSE.dll`).
+/// - `service_class`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `referrer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pc_spn_length`: ptr (buffer)
+/// - `psz_spn`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsmakespnw>
 #cfg(platform="windows")
 #borrow(pc_spn_length)
 pub extern "C" fn ds_make_spn_w(service_class : UInt64, service_name : UInt64, instance_name : UInt64, instance_port : UInt16, referrer : UInt64, pc_spn_length : Bytes, psz_spn : UInt64) -> UInt32 = "DsMakeSpnW"
 
-// dll: DSPARSE.dll
-// ps_unquoted_rdn_value: pointer typedef PWSTR (addr; 0=NULL)
-// pc_quoted_rdn_value_length: ptr (buffer)
-// ps_quoted_rdn_value: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsQuoteRdnValueW` (`DSPARSE.dll`).
+/// - `ps_unquoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_quoted_rdn_value_length`: ptr (buffer)
+/// - `ps_quoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_quoted_rdn_value_length)
 pub extern "C" fn ds_quote_rdn_value_w(c_unquoted_rdn_value_length : UInt32, ps_unquoted_rdn_value : UInt64, pc_quoted_rdn_value_length : Bytes, ps_quoted_rdn_value : UInt64) -> UInt32 = "DsQuoteRdnValueW"
 
-// dll: DSPARSE.dll
-// ps_quoted_rdn_value: pointer typedef PWSTR (addr; 0=NULL)
-// pc_unquoted_rdn_value_length: ptr (buffer)
-// ps_unquoted_rdn_value: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DsUnquoteRdnValueW` (`DSPARSE.dll`).
+/// - `ps_quoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pc_unquoted_rdn_value_length`: ptr (buffer)
+/// - `ps_unquoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsunquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_unquoted_rdn_value_length)
 pub extern "C" fn ds_unquote_rdn_value_w(c_quoted_rdn_value_length : UInt32, ps_quoted_rdn_value : UInt64, pc_unquoted_rdn_value_length : Bytes, ps_unquoted_rdn_value : UInt64) -> UInt32 = "DsUnquoteRdnValueW"

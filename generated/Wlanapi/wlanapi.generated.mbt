@@ -5,71 +5,95 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wlanapi"
 
-// dll: wlanapi.dll
+///|
+/// Win32 API `WFDCancelOpenSession` (`wlanapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdcancelopensession>
 #cfg(platform="windows")
 pub extern "C" fn wfd_cancel_open_session(h_session_handle : UInt64) -> UInt32 = "WFDCancelOpenSession"
 
-// dll: wlanapi.dll
+///|
+/// Win32 API `WFDCloseHandle` (`wlanapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn wfd_close_handle(h_client_handle : UInt64) -> UInt32 = "WFDCloseHandle"
 
-// dll: wlanapi.dll
+///|
+/// Win32 API `WFDCloseSession` (`wlanapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdclosesession>
 #cfg(platform="windows")
 pub extern "C" fn wfd_close_session(h_session_handle : UInt64) -> UInt32 = "WFDCloseSession"
 
-// dll: wlanapi.dll
-// pdw_negotiated_version: ptr (buffer)
-// ph_client_handle: ptr (buffer)
+///|
+/// Win32 API `WFDOpenHandle` (`wlanapi.dll`).
+/// - `pdw_negotiated_version`: ptr (buffer)
+/// - `ph_client_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
 pub extern "C" fn wfd_open_handle(dw_client_version : UInt32, pdw_negotiated_version : Bytes, ph_client_handle : Bytes) -> UInt32 = "WFDOpenHandle"
 
-// dll: wlanapi.dll
+///|
+/// Win32 API `WlanAllocateMemory` (`wlanapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanallocatememory>
 #cfg(platform="windows")
 pub extern "C" fn wlan_allocate_memory(dw_memory_size : UInt32) -> UInt64 = "WlanAllocateMemory"
 
-// dll: wlanapi.dll
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WlanCloseHandle` (`wlanapi.dll`).
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn wlan_close_handle(h_client_handle : UInt64, p_reserved : UInt64) -> UInt32 = "WlanCloseHandle"
 
-// dll: wlanapi.dll
-// p_interface_guid: *Guid (buffer)
-// str_profile_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WlanDeleteProfile` (`wlanapi.dll`).
+/// - `p_interface_guid`: `*Guid` (buffer)
+/// - `str_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandeleteprofile>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
 pub extern "C" fn wlan_delete_profile(h_client_handle : UInt64, p_interface_guid : Bytes, str_profile_name : UInt64, p_reserved : UInt64) -> UInt32 = "WlanDeleteProfile"
 
-// dll: wlanapi.dll
-// p_interface_guid: *Guid (buffer)
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WlanDisconnect` (`wlanapi.dll`).
+/// - `p_interface_guid`: `*Guid` (buffer)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandisconnect>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
 pub extern "C" fn wlan_disconnect(h_client_handle : UInt64, p_interface_guid : Bytes, p_reserved : UInt64) -> UInt32 = "WlanDisconnect"
 
-// dll: wlanapi.dll
-// p_memory: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WlanFreeMemory` (`wlanapi.dll`).
+/// - `p_memory`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wlan_free_memory(p_memory : UInt64) -> Unit = "WlanFreeMemory"
 
-// dll: wlanapi.dll
-// p_fail_reason: ptr (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WlanHostedNetworkForceStop` (`wlanapi.dll`).
+/// - `p_fail_reason`: ptr (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanhostednetworkforcestop>
 #cfg(platform="windows")
 pub extern "C" fn wlan_hosted_network_force_stop(h_client_handle : UInt64, p_fail_reason : UInt64, pv_reserved : UInt64) -> UInt32 = "WlanHostedNetworkForceStop"
 
-// dll: wlanapi.dll
-// p_reserved: ptr (addr; reserved, pass 0)
-// pdw_negotiated_version: ptr (buffer)
-// ph_client_handle: ptr (buffer)
+///|
+/// Win32 API `WlanOpenHandle` (`wlanapi.dll`).
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - `pdw_negotiated_version`: ptr (buffer)
+/// - `ph_client_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
 pub extern "C" fn wlan_open_handle(dw_client_version : UInt32, p_reserved : UInt64, pdw_negotiated_version : Bytes, ph_client_handle : Bytes) -> UInt32 = "WlanOpenHandle"
 
-// dll: wlanapi.dll
-// p_string_buffer: pointer typedef PWSTR (addr; 0=NULL)
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WlanReasonCodeToString` (`wlanapi.dll`).
+/// - `p_string_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanreasoncodetostring>
 #cfg(platform="windows")
 pub extern "C" fn wlan_reason_code_to_string(dw_reason_code : UInt32, dw_buffer_size : UInt32, p_string_buffer : UInt64, p_reserved : UInt64) -> UInt32 = "WlanReasonCodeToString"
 

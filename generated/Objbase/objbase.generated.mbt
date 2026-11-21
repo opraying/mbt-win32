@@ -5,312 +5,430 @@
 ///|
 pub const WIN32_PACKAGE : String = "Objbase"
 
-/// sizeof(BIND_OPTS)
+///|
+/// `sizeof(BIND_OPTS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-bind_opts>
 pub const SIZEOF_BIND_OPTS : Int = 16
-/// sizeof(COSERVERINFO)
+///|
+/// `sizeof(COSERVERINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-coserverinfo>
 pub const SIZEOF_COSERVERINFO : Int = 32
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
-/// sizeof(MULTI_QI)
+///|
+/// `sizeof(MULTI_QI)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-multi_qi>
 pub const SIZEOF_MULTI_QI : Int = 24
-/// sizeof(QUERYCONTEXT)
+///|
+/// `sizeof(QUERYCONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-querycontext>
 pub const SIZEOF_QUERYCONTEXT : Int = 32
+///|
+/// `sizeof(uCLSSPEC)` (x64 bytes).
+pub const SIZEOF_uCLSSPEC : Int = 40
 
-/// offsetof(BIND_OPTS, cbStruct)
+///|
+/// `offsetof(BIND_OPTS, cbStruct)` (x64 bytes).
 pub const OFF_BIND_OPTS_cbStruct : Int = 0
-/// offsetof(BIND_OPTS, grfFlags)
+///|
+/// `offsetof(BIND_OPTS, grfFlags)` (x64 bytes).
 pub const OFF_BIND_OPTS_grfFlags : Int = 4
-/// offsetof(BIND_OPTS, grfMode)
+///|
+/// `offsetof(BIND_OPTS, grfMode)` (x64 bytes).
 pub const OFF_BIND_OPTS_grfMode : Int = 8
-/// offsetof(BIND_OPTS, dwTickCountDeadline)
+///|
+/// `offsetof(BIND_OPTS, dwTickCountDeadline)` (x64 bytes).
 pub const OFF_BIND_OPTS_dwTickCountDeadline : Int = 12
-/// offsetof(COSERVERINFO, dwReserved1)
+///|
+/// `offsetof(COSERVERINFO, dwReserved1)` (x64 bytes).
 pub const OFF_COSERVERINFO_dwReserved1 : Int = 0
-/// offsetof(COSERVERINFO, pwszName)
+///|
+/// `offsetof(COSERVERINFO, pwszName)` (x64 bytes).
 pub const OFF_COSERVERINFO_pwszName : Int = 8
-/// offsetof(COSERVERINFO, pAuthInfo)
+///|
+/// `offsetof(COSERVERINFO, pAuthInfo)` (x64 bytes).
 pub const OFF_COSERVERINFO_pAuthInfo : Int = 16
-/// offsetof(COSERVERINFO, dwReserved2)
+///|
+/// `offsetof(COSERVERINFO, dwReserved2)` (x64 bytes).
 pub const OFF_COSERVERINFO_dwReserved2 : Int = 24
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
-/// offsetof(MULTI_QI, pIID)
+///|
+/// `offsetof(MULTI_QI, pIID)` (x64 bytes).
 pub const OFF_MULTI_QI_pIID : Int = 0
-/// offsetof(MULTI_QI, pItf)
+///|
+/// `offsetof(MULTI_QI, pItf)` (x64 bytes).
 pub const OFF_MULTI_QI_pItf : Int = 8
-/// offsetof(MULTI_QI, hr)
+///|
+/// `offsetof(MULTI_QI, hr)` (x64 bytes).
 pub const OFF_MULTI_QI_hr : Int = 16
-/// offsetof(QUERYCONTEXT, dwContext)
+///|
+/// `offsetof(QUERYCONTEXT, dwContext)` (x64 bytes).
 pub const OFF_QUERYCONTEXT_dwContext : Int = 0
-/// offsetof(QUERYCONTEXT, Platform)
+///|
+/// `offsetof(QUERYCONTEXT, Platform)` (x64 bytes).
 pub const OFF_QUERYCONTEXT_Platform : Int = 4
-/// offsetof(QUERYCONTEXT, Locale)
+///|
+/// `offsetof(QUERYCONTEXT, Locale)` (x64 bytes).
 pub const OFF_QUERYCONTEXT_Locale : Int = 20
-/// offsetof(QUERYCONTEXT, dwVersionHi)
+///|
+/// `offsetof(QUERYCONTEXT, dwVersionHi)` (x64 bytes).
 pub const OFF_QUERYCONTEXT_dwVersionHi : Int = 24
-/// offsetof(QUERYCONTEXT, dwVersionLo)
+///|
+/// `offsetof(QUERYCONTEXT, dwVersionLo)` (x64 bytes).
 pub const OFF_QUERYCONTEXT_dwVersionLo : Int = 28
+///|
+/// `offsetof(uCLSSPEC, tyspec)` (x64 bytes).
+pub const OFF_uCLSSPEC_tyspec : Int = 0
+///|
+/// `offsetof(uCLSSPEC, tagged_union)` (x64 bytes).
+pub const OFF_uCLSSPEC_tagged_union : Int = 8
 
-// dll: OLE32.dll
-// iid_result: *Guid (buffer)
-// ppv_result: ptr (buffer)
+///|
+/// Win32 API `BindMoniker` (`OLE32.dll`).
+/// - `iid_result`: `*Guid` (buffer)
+/// - `ppv_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-bindmoniker>
 #cfg(platform="windows")
 #borrow(iid_result, ppv_result)
 pub extern "C" fn bind_moniker(pmk : UInt64, grf_opt : UInt32, iid_result : Bytes, ppv_result : Bytes) -> Int32 = "BindMoniker"
 
-// dll: OLE32.dll
-// lpv_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `CoAllowSetForegroundWindow` (`OLE32.dll`).
+/// - `lpv_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coallowsetforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn co_allow_set_foreground_window(p_unk : UInt64, lpv_reserved : UInt64) -> Int32 = "CoAllowSetForegroundWindow"
 
-// dll: ole32.dll
+///|
+/// Win32 API `CoBuildVersion` (`ole32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn co_build_version() -> UInt32 = "CoBuildVersion"
 
-// dll: OLE32.dll
-// lp_file_time: *FILETIME (buffer)
+///|
+/// Win32 API `CoDosDateTimeToFileTime` (`OLE32.dll`).
+/// - `lp_file_time`: `*FILETIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-codosdatetimetofiletime>
 #cfg(platform="windows")
 #borrow(lp_file_time)
 pub extern "C" fn co_dos_date_time_to_file_time(n_dos_date : UInt16, n_dos_time : UInt16, lp_file_time : Bytes) -> Int32 = "CoDosDateTimeToFileTime"
 
-// dll: OLE32.dll
-// lp_file_time: *FILETIME (buffer)
-// lp_dos_date: ptr (addr; 0=NULL)
-// lp_dos_time: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CoFileTimeToDosDateTime` (`OLE32.dll`).
+/// - `lp_file_time`: `*FILETIME` (buffer)
+/// - `lp_dos_date`: ptr (addr; 0=NULL)
+/// - `lp_dos_time`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofiletimetodosdatetime>
 #cfg(platform="windows")
 #borrow(lp_file_time)
 pub extern "C" fn co_file_time_to_dos_date_time(lp_file_time : Bytes, lp_dos_date : UInt64, lp_dos_time : UInt64) -> Int32 = "CoFileTimeToDosDateTime"
 
-// dll: OLE32.dll
+///|
+/// Win32 API `CoFreeAllLibraries` (`OLE32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreealllibraries>
 #cfg(platform="windows")
 pub extern "C" fn co_free_all_libraries() -> Unit = "CoFreeAllLibraries"
 
-// dll: OLE32.dll
+///|
+/// Win32 API `CoFreeLibrary` (`OLE32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreelibrary>
 #cfg(platform="windows")
 pub extern "C" fn co_free_library(h_inst : UInt64) -> Unit = "CoFreeLibrary"
 
-// dll: OLE32.dll
-// p_server_info: *COSERVERINFO (addr; optional, 0=NULL)
-// p_clsid: *Guid (addr; optional, 0=NULL)
-// pwsz_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_results: *MULTI_QI (buffer)
+///|
+/// Win32 API `CoGetInstanceFromFile` (`OLE32.dll`).
+/// - `p_server_info`: `*COSERVERINFO` (addr; optional, 0=NULL)
+/// - `p_clsid`: `*Guid` (addr; optional, 0=NULL)
+/// - `pwsz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_results`: `*MULTI_QI` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromfile>
 #cfg(platform="windows")
 #borrow(p_results)
 pub extern "C" fn co_get_instance_from_file(p_server_info : UInt64, p_clsid : UInt64, punk_outer : UInt64, dw_cls_ctx : UInt32, grf_mode : UInt32, pwsz_name : UInt64, dw_count : UInt32, p_results : Bytes) -> Int32 = "CoGetInstanceFromFile"
 
-// dll: OLE32.dll
-// p_server_info: *COSERVERINFO (addr; optional, 0=NULL)
-// p_clsid: *Guid (addr; optional, 0=NULL)
-// p_results: *MULTI_QI (buffer)
+///|
+/// Win32 API `CoGetInstanceFromIStorage` (`OLE32.dll`).
+/// - `p_server_info`: `*COSERVERINFO` (addr; optional, 0=NULL)
+/// - `p_clsid`: `*Guid` (addr; optional, 0=NULL)
+/// - `p_results`: `*MULTI_QI` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromistorage>
 #cfg(platform="windows")
 #borrow(p_results)
 pub extern "C" fn co_get_instance_from_i_storage(p_server_info : UInt64, p_clsid : UInt64, punk_outer : UInt64, dw_cls_ctx : UInt32, pstg : UInt64, dw_count : UInt32, p_results : Bytes) -> Int32 = "CoGetInstanceFromIStorage"
 
-// dll: OLE32.dll
-// psz_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_bind_options: *BIND_OPTS (addr; optional, 0=NULL)
-// riid: *Guid (buffer)
-// ppv: ptr (buffer)
+///|
+/// Win32 API `CoGetObject` (`OLE32.dll`).
+/// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_bind_options`: `*BIND_OPTS` (addr; optional, 0=NULL)
+/// - `riid`: `*Guid` (buffer)
+/// - `ppv`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetobject>
 #cfg(platform="windows")
 #borrow(riid, ppv)
 pub extern "C" fn co_get_object(psz_name : UInt64, p_bind_options : UInt64, riid : Bytes, ppv : Bytes) -> Int32 = "CoGetObject"
 
-// dll: OLE32.dll
-// pp_sd: ptr (buffer)
+///|
+/// Win32 API `CoGetSystemSecurityPermissions` (`OLE32.dll`).
+/// - `pp_sd`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetsystemsecuritypermissions>
 #cfg(platform="windows")
 #borrow(pp_sd)
 pub extern "C" fn co_get_system_security_permissions(com_sd_type : Int32, pp_sd : Bytes) -> Int32 = "CoGetSystemSecurityPermissions"
 
-// dll: OLE32.dll
-// pv_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `CoInitialize` (`OLE32.dll`).
+/// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coinitialize>
 #cfg(platform="windows")
 pub extern "C" fn co_initialize(pv_reserved : UInt64) -> Int32 = "CoInitialize"
 
-// dll: ole32.dll
-// p_class_spec: *uCLSSPEC (buffer)
-// p_query: *QUERYCONTEXT (buffer)
-// psz_code_base: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CoInstall` (`ole32.dll`).
+/// - `p_class_spec`: `*uCLSSPEC` (buffer)
+/// - `p_query`: `*QUERYCONTEXT` (buffer)
+/// - `psz_code_base`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coinstall>
 #cfg(platform="windows")
 #borrow(p_class_spec, p_query)
 pub extern "C" fn co_install(pbc : UInt64, dw_flags : UInt32, p_class_spec : Bytes, p_query : Bytes, psz_code_base : UInt64) -> Int32 = "CoInstall"
 
-// dll: ole32.dll
-// rclsid: *Guid (buffer)
+///|
+/// Win32 API `CoIsOle1Class` (`ole32.dll`).
+/// - `rclsid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coisole1class>
 #cfg(platform="windows")
 #borrow(rclsid)
 pub extern "C" fn co_is_ole1_class(rclsid : Bytes) -> Int32 = "CoIsOle1Class"
 
-// dll: OLE32.dll
-// lpsz_lib_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CoLoadLibrary` (`OLE32.dll`).
+/// - `lpsz_lib_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coloadlibrary>
 #cfg(platform="windows")
 pub extern "C" fn co_load_library(lpsz_lib_name : UInt64, b_auto_free : Int32) -> UInt64 = "CoLoadLibrary"
 
-// dll: ole32.dll
-// extension_uuid: *Guid (buffer)
+///|
+/// Win32 API `CoRegisterChannelHook` (`ole32.dll`).
+/// - `extension_uuid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregisterchannelhook>
 #cfg(platform="windows")
 #borrow(extension_uuid)
 pub extern "C" fn co_register_channel_hook(extension_uuid : Bytes, p_channel_hook : UInt64) -> Int32 = "CoRegisterChannelHook"
 
-// dll: OLE32.dll
-// puli_cookie: ptr (buffer)
+///|
+/// Win32 API `CoRegisterInitializeSpy` (`OLE32.dll`).
+/// - `puli_cookie`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregisterinitializespy>
 #cfg(platform="windows")
 #borrow(puli_cookie)
 pub extern "C" fn co_register_initialize_spy(p_spy : UInt64, puli_cookie : Bytes) -> Int32 = "CoRegisterInitializeSpy"
 
-// dll: OLE32.dll
+///|
+/// Win32 API `CoRegisterMallocSpy` (`OLE32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermallocspy>
 #cfg(platform="windows")
 pub extern "C" fn co_register_malloc_spy(p_malloc_spy : UInt64) -> Int32 = "CoRegisterMallocSpy"
 
-// dll: OLE32.dll
-// lplp_message_filter: *IMessageFilter (addr; optional, 0=NULL)
+///|
+/// Win32 API `CoRegisterMessageFilter` (`OLE32.dll`).
+/// - `lplp_message_filter`: `*IMessageFilter` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermessagefilter>
 #cfg(platform="windows")
 pub extern "C" fn co_register_message_filter(lp_message_filter : UInt64, lplp_message_filter : UInt64) -> Int32 = "CoRegisterMessageFilter"
 
-// dll: OLE32.dll
+///|
+/// Win32 API `CoRevokeInitializeSpy` (`OLE32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokeinitializespy>
 #cfg(platform="windows")
 pub extern "C" fn co_revoke_initialize_spy(uli_cookie : UInt64) -> Int32 = "CoRevokeInitializeSpy"
 
-// dll: OLE32.dll
+///|
+/// Win32 API `CoRevokeMallocSpy` (`OLE32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokemallocspy>
 #cfg(platform="windows")
 pub extern "C" fn co_revoke_malloc_spy() -> Int32 = "CoRevokeMallocSpy"
 
-// dll: OLE32.dll
-// clsid_old: *Guid (buffer)
-// clsid_new: *Guid (buffer)
+///|
+/// Win32 API `CoTreatAsClass` (`OLE32.dll`).
+/// - `clsid_old`: `*Guid` (buffer)
+/// - `clsid_new`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cotreatasclass>
 #cfg(platform="windows")
 #borrow(clsid_old, clsid_new)
 pub extern "C" fn co_treat_as_class(clsid_old : Bytes, clsid_new : Bytes) -> Int32 = "CoTreatAsClass"
 
-// dll: OLE32.dll
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreateAntiMoniker` (`OLE32.dll`).
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createantimoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
 pub extern "C" fn create_anti_moniker(ppmk : Bytes) -> Int32 = "CreateAntiMoniker"
 
-// dll: OLE32.dll
-// ppbc: *IBindCtx (buffer)
+///|
+/// Win32 API `CreateBindCtx` (`OLE32.dll`).
+/// - `ppbc`: `*IBindCtx` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createbindctx>
 #cfg(platform="windows")
 #borrow(ppbc)
 pub extern "C" fn create_bind_ctx(reserved : UInt32, ppbc : Bytes) -> Int32 = "CreateBindCtx"
 
-// dll: OLE32.dll
-// rclsid: *Guid (buffer)
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreateClassMoniker` (`OLE32.dll`).
+/// - `rclsid`: `*Guid` (buffer)
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createclassmoniker>
 #cfg(platform="windows")
 #borrow(rclsid, ppmk)
 pub extern "C" fn create_class_moniker(rclsid : Bytes, ppmk : Bytes) -> Int32 = "CreateClassMoniker"
 
-// dll: OLE32.dll
-// rclsid: *Guid (buffer)
-// iid: *Guid (buffer)
-// ppv: ptr (buffer)
+///|
+/// Win32 API `CreateDataCache` (`OLE32.dll`).
+/// - `rclsid`: `*Guid` (buffer)
+/// - `iid`: `*Guid` (buffer)
+/// - `ppv`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createdatacache>
 #cfg(platform="windows")
 #borrow(rclsid, iid, ppv)
 pub extern "C" fn create_data_cache(p_unk_outer : UInt64, rclsid : Bytes, iid : Bytes, ppv : Bytes) -> Int32 = "CreateDataCache"
 
-// dll: OLE32.dll
-// lpsz_path_name: pointer typedef PWSTR (addr; 0=NULL)
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreateFileMoniker` (`OLE32.dll`).
+/// - `lpsz_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createfilemoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
 pub extern "C" fn create_file_moniker(lpsz_path_name : UInt64, ppmk : Bytes) -> Int32 = "CreateFileMoniker"
 
-// dll: OLE32.dll
-// ppmk_composite: *IMoniker (buffer)
+///|
+/// Win32 API `CreateGenericComposite` (`OLE32.dll`).
+/// - `ppmk_composite`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-creategenericcomposite>
 #cfg(platform="windows")
 #borrow(ppmk_composite)
 pub extern "C" fn create_generic_composite(pmk_first : UInt64, pmk_rest : UInt64, ppmk_composite : Bytes) -> Int32 = "CreateGenericComposite"
 
-// dll: OLE32.dll
-// lpsz_delim: pointer typedef PWSTR (addr; 0=NULL)
-// lpsz_item: pointer typedef PWSTR (addr; 0=NULL)
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreateItemMoniker` (`OLE32.dll`).
+/// - `lpsz_delim`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpsz_item`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createitemmoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
 pub extern "C" fn create_item_moniker(lpsz_delim : UInt64, lpsz_item : UInt64, ppmk : Bytes) -> Int32 = "CreateItemMoniker"
 
-// dll: OLE32.dll
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreateObjrefMoniker` (`OLE32.dll`).
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createobjrefmoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
 pub extern "C" fn create_objref_moniker(punk : UInt64, ppmk : Bytes) -> Int32 = "CreateObjrefMoniker"
 
-// dll: OLE32.dll
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `CreatePointerMoniker` (`OLE32.dll`).
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createpointermoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
 pub extern "C" fn create_pointer_moniker(punk : UInt64, ppmk : Bytes) -> Int32 = "CreatePointerMoniker"
 
-// dll: ole32.dll
-// psz_title: pointer typedef PWSTR (addr; 0=NULL)
-// pp_ibsc: *IBindStatusCallback (buffer)
+///|
+/// Win32 API `CreateStdProgressIndicator` (`ole32.dll`).
+/// - `psz_title`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_ibsc`: `*IBindStatusCallback` (buffer)
 #cfg(platform="windows")
 #borrow(pp_ibsc)
 pub extern "C" fn create_std_progress_indicator(hwnd_parent : UInt64, psz_title : UInt64, p_ibsc_caller : UInt64, pp_ibsc : Bytes) -> Int32 = "CreateStdProgressIndicator"
 
-// dll: ole32.dll
-// pv_reserved: ptr (addr; optional, 0=NULL)
-// pul_reserved: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DcomChannelSetHResult` (`ole32.dll`).
+/// - `pv_reserved`: ptr (addr; optional, 0=NULL)
+/// - `pul_reserved`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn dcom_channel_set_h_result(pv_reserved : UInt64, pul_reserved : UInt64, apps_hr : Int32) -> Int32 = "DcomChannelSetHResult"
 
-// dll: OLE32.dll
-// sz_filename: pointer typedef PWSTR (addr; 0=NULL)
-// pclsid: *Guid (buffer)
+///|
+/// Win32 API `GetClassFile` (`OLE32.dll`).
+/// - `sz_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pclsid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getclassfile>
 #cfg(platform="windows")
 #borrow(pclsid)
 pub extern "C" fn get_class_file(sz_filename : UInt64, pclsid : Bytes) -> Int32 = "GetClassFile"
 
-// dll: OLE32.dll
-// pprot: *IRunningObjectTable (buffer)
+///|
+/// Win32 API `GetRunningObjectTable` (`OLE32.dll`).
+/// - `pprot`: `*IRunningObjectTable` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getrunningobjecttable>
 #cfg(platform="windows")
 #borrow(pprot)
 pub extern "C" fn get_running_object_table(reserved : UInt32, pprot : Bytes) -> Int32 = "GetRunningObjectTable"
 
-// dll: OLE32.dll
-// sz_user_name: pointer typedef PWSTR (addr; 0=NULL)
-// pch_eaten: ptr (buffer)
-// ppmk: *IMoniker (buffer)
+///|
+/// Win32 API `MkParseDisplayName` (`OLE32.dll`).
+/// - `sz_user_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pch_eaten`: ptr (buffer)
+/// - `ppmk`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-mkparsedisplayname>
 #cfg(platform="windows")
 #borrow(pch_eaten, ppmk)
 pub extern "C" fn mk_parse_display_name(pbc : UInt64, sz_user_name : UInt64, pch_eaten : Bytes, ppmk : Bytes) -> Int32 = "MkParseDisplayName"
 
-// dll: ole32.dll
-// ppmk_common: *IMoniker (buffer)
+///|
+/// Win32 API `MonikerCommonPrefixWith` (`ole32.dll`).
+/// - `ppmk_common`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikercommonprefixwith>
 #cfg(platform="windows")
 #borrow(ppmk_common)
 pub extern "C" fn moniker_common_prefix_with(pmk_this : UInt64, pmk_other : UInt64, ppmk_common : Bytes) -> Int32 = "MonikerCommonPrefixWith"
 
-// dll: ole32.dll
-// ppmk_rel_path: *IMoniker (buffer)
+///|
+/// Win32 API `MonikerRelativePathTo` (`ole32.dll`).
+/// - `ppmk_rel_path`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikerrelativepathto>
 #cfg(platform="windows")
 #borrow(ppmk_rel_path)
 pub extern "C" fn moniker_relative_path_to(pmk_src : UInt64, pmk_dest : UInt64, ppmk_rel_path : Bytes, dw_reserved : Int32) -> Int32 = "MonikerRelativePathTo"
 
-// dll: ole32.dll
-// pwcs_name: pointer typedef PWSTR (addr; 0=NULL)
-// ppflb: *IFillLockBytes (buffer)
+///|
+/// Win32 API `StgGetIFillLockBytesOnFile` (`ole32.dll`).
+/// - `pwcs_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ppflb`: `*IFillLockBytes` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonfile>
 #cfg(platform="windows")
 #borrow(ppflb)
 pub extern "C" fn stg_get_i_fill_lock_bytes_on_file(pwcs_name : UInt64, ppflb : Bytes) -> Int32 = "StgGetIFillLockBytesOnFile"
 
-// dll: ole32.dll
-// ppflb: *IFillLockBytes (buffer)
+///|
+/// Win32 API `StgGetIFillLockBytesOnILockBytes` (`ole32.dll`).
+/// - `ppflb`: `*IFillLockBytes` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonilockbytes>
 #cfg(platform="windows")
 #borrow(ppflb)
 pub extern "C" fn stg_get_i_fill_lock_bytes_on_i_lock_bytes(pilb : UInt64, ppflb : Bytes) -> Int32 = "StgGetIFillLockBytesOnILockBytes"
 
-// dll: ole32.dll
-// ppstg_open: *IStorage (buffer)
+///|
+/// Win32 API `StgOpenAsyncDocfileOnIFillLockBytes` (`ole32.dll`).
+/// - `ppstg_open`: `*IStorage` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stgopenasyncdocfileonifilllockbytes>
 #cfg(platform="windows")
 #borrow(ppstg_open)
 pub extern "C" fn stg_open_async_docfile_on_i_fill_lock_bytes(pflb : UInt64, grf_mode : UInt32, async_flags : UInt32, ppstg_open : Bytes) -> Int32 = "StgOpenAsyncDocfileOnIFillLockBytes"
 
-// dll: dflayout.dll
-// pwcs_df_name: pointer typedef PWSTR (addr; 0=NULL)
-// ppstg_open: *IStorage (buffer)
+///|
+/// Win32 API `StgOpenLayoutDocfile` (`dflayout.dll`).
+/// - `pwcs_df_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ppstg_open`: `*IStorage` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stgopenlayoutdocfile>
 #cfg(platform="windows")
 #borrow(ppstg_open)
 pub extern "C" fn stg_open_layout_docfile(pwcs_df_name : UInt64, grf_mode : UInt32, reserved : UInt32, ppstg_open : Bytes) -> Int32 = "StgOpenLayoutDocfile"

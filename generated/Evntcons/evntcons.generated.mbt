@@ -5,22 +5,28 @@
 ///|
 pub const WIN32_PACKAGE : String = "Evntcons"
 
-// dll: ADVAPI32.dll
-// guid: *Guid (buffer)
+///|
+/// Win32 API `EventAccessControl` (`ADVAPI32.dll`).
+/// - `guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccesscontrol>
 #cfg(platform="windows")
 #borrow(guid)
 pub extern "C" fn event_access_control(guid : Bytes, operation : UInt32, sid : UInt64, rights : UInt32, allow_or_deny : Byte) -> UInt32 = "EventAccessControl"
 
-// dll: ADVAPI32.dll
-// guid: *Guid (buffer)
-// buffer: pointer typedef PSECURITY_DESCRIPTOR (addr; optional, 0=NULL)
-// buffer_size: ptr (buffer)
+///|
+/// Win32 API `EventAccessQuery` (`ADVAPI32.dll`).
+/// - `guid`: `*Guid` (buffer)
+/// - `buffer`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - `buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessquery>
 #cfg(platform="windows")
 #borrow(guid, buffer_size)
 pub extern "C" fn event_access_query(guid : Bytes, buffer : UInt64, buffer_size : Bytes) -> UInt32 = "EventAccessQuery"
 
-// dll: ADVAPI32.dll
-// guid: *Guid (buffer)
+///|
+/// Win32 API `EventAccessRemove` (`ADVAPI32.dll`).
+/// - `guid`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessremove>
 #cfg(platform="windows")
 #borrow(guid)
 pub extern "C" fn event_access_remove(guid : Bytes) -> UInt32 = "EventAccessRemove"

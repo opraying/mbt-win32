@@ -48,21 +48,27 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Data.Json.JsonValueType` (i4)
 
 ///|
+/// `Windows.Data.Json.JsonValueType::Null` = `0`.
 pub const JSON_VALUE_TYPE_NULL : Int = 0
 
 ///|
+/// `Windows.Data.Json.JsonValueType::Boolean` = `1`.
 pub const JSON_VALUE_TYPE_BOOLEAN : Int = 1
 
 ///|
+/// `Windows.Data.Json.JsonValueType::Number` = `2`.
 pub const JSON_VALUE_TYPE_NUMBER : Int = 2
 
 ///|
+/// `Windows.Data.Json.JsonValueType::String` = `3`.
 pub const JSON_VALUE_TYPE_STRING : Int = 3
 
 ///|
+/// `Windows.Data.Json.JsonValueType::Array` = `4`.
 pub const JSON_VALUE_TYPE_ARRAY : Int = 4
 
 ///|
+/// `Windows.Data.Json.JsonValueType::Object` = `5`.
 pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 
 // ---------------------------------------------------------------------------
@@ -71,6 +77,7 @@ pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 
 ///|
 /// `Windows.Data.Json.IJsonArray` {08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray>
 pub struct IJsonArray {
   ptr : @Win32Runtime.ComPtr
 }
@@ -157,6 +164,7 @@ pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise
 
 ///|
 /// `Windows.Data.Json.IJsonValue` {a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue>
 pub struct IJsonValue {
   ptr : @Win32Runtime.ComPtr
 }
@@ -261,6 +269,7 @@ pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runt
 
 ///|
 /// `Windows.Data.Json.IJsonObject` {064e24dd-29c2-4f83-9ac1-9ee11578beb3}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject>
 pub struct IJsonObject {
   ptr : @Win32Runtime.ComPtr
 }
@@ -378,6 +387,7 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
 
 ///|
 /// `Windows.Data.Json.IJsonArrayStatics` {db1434a9-e164-499f-93e2-8a8f49bb90ba}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics>
 pub struct IJsonArrayStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -442,6 +452,7 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
 
 ///|
 /// `Windows.Data.Json.IJsonValueStatics` {5f6b544a-2f53-48e1-91a3-f78b50a6345c}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics>
 pub struct IJsonValueStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -535,6 +546,7 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
 
 ///|
 /// `Windows.Data.Json.IJsonObjectStatics` {2289f159-54de-45d8-abcc-22603fa066a0}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics>
 pub struct IJsonObjectStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -599,6 +611,7 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
 
 ///|
 /// `Windows.Data.Json.IJsonValueStatics2` {1d9ecbe4-3fe8-4335-8392-93d8e36865f0}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2>
 pub struct IJsonValueStatics2 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -652,6 +665,7 @@ pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJson
 
 ///|
 /// `Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_IJsonValue {
   ptr : @Win32Runtime.ComPtr
 }
@@ -811,6 +825,7 @@ pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : Array[
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonArray`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonarray>
 pub const JSON_ARRAY_CLASS : String = "Windows.Data.Json.JsonArray"
 
 ///|
@@ -844,6 +859,7 @@ pub fn json_array_statics() -> IJsonArrayStatics raise @Win32Runtime.Win32Failur
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonValue`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvalue>
 pub const JSON_VALUE_CLASS : String = "Windows.Data.Json.JsonValue"
 
 ///|
@@ -875,6 +891,7 @@ pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Fail
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonObject`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonobject>
 pub const JSON_OBJECT_CLASS : String = "Windows.Data.Json.JsonObject"
 
 ///|

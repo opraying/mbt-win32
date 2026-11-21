@@ -5,50 +5,64 @@
 ///|
 pub const WIN32_PACKAGE : String = "Amsi"
 
-// dll: Amsi.dll
+///|
+/// Win32 API `AmsiCloseSession` (`Amsi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiclosesession>
 #cfg(platform="windows")
 pub extern "C" fn amsi_close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit = "AmsiCloseSession"
 
-// dll: Amsi.dll
-// app_name: pointer typedef PWSTR (addr; 0=NULL)
-// amsi_context: ptr (buffer)
+///|
+/// Win32 API `AmsiInitialize` (`Amsi.dll`).
+/// - `app_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `amsi_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiinitialize>
 #cfg(platform="windows")
 #borrow(amsi_context)
 pub extern "C" fn amsi_initialize(app_name : UInt64, amsi_context : Bytes) -> Int32 = "AmsiInitialize"
 
-// dll: Amsi.dll
-// buffer: ptr (addr; 0=NULL)
-// content_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// result: ptr (buffer)
+///|
+/// Win32 API `AmsiNotifyOperation` (`Amsi.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `content_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsinotifyoperation>
 #cfg(platform="windows")
 #borrow(result)
 pub extern "C" fn amsi_notify_operation(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, result : Bytes) -> Int32 = "AmsiNotifyOperation"
 
-// dll: Amsi.dll
-// amsi_session: ptr (buffer)
+///|
+/// Win32 API `AmsiOpenSession` (`Amsi.dll`).
+/// - `amsi_session`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiopensession>
 #cfg(platform="windows")
 #borrow(amsi_session)
 pub extern "C" fn amsi_open_session(amsi_context : UInt64, amsi_session : Bytes) -> Int32 = "AmsiOpenSession"
 
-// dll: Amsi.dll
-// buffer: ptr (addr; 0=NULL)
-// content_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// amsi_session: pointer typedef HAMSISESSION (addr; optional, 0=NULL)
-// result: ptr (buffer)
+///|
+/// Win32 API `AmsiScanBuffer` (`Amsi.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `content_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `amsi_session`: pointer typedef `HAMSISESSION` (addr; optional, 0=NULL)
+/// - `result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanbuffer>
 #cfg(platform="windows")
 #borrow(result)
 pub extern "C" fn amsi_scan_buffer(amsi_context : UInt64, buffer : UInt64, length : UInt32, content_name : UInt64, amsi_session : UInt64, result : Bytes) -> Int32 = "AmsiScanBuffer"
 
-// dll: Amsi.dll
-// string: pointer typedef PWSTR (addr; 0=NULL)
-// content_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// amsi_session: pointer typedef HAMSISESSION (addr; optional, 0=NULL)
-// result: ptr (buffer)
+///|
+/// Win32 API `AmsiScanString` (`Amsi.dll`).
+/// - `string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `content_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `amsi_session`: pointer typedef `HAMSISESSION` (addr; optional, 0=NULL)
+/// - `result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanstring>
 #cfg(platform="windows")
 #borrow(result)
 pub extern "C" fn amsi_scan_string(amsi_context : UInt64, string : UInt64, content_name : UInt64, amsi_session : UInt64, result : Bytes) -> Int32 = "AmsiScanString"
 
-// dll: Amsi.dll
+///|
+/// Win32 API `AmsiUninitialize` (`Amsi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn amsi_uninitialize(amsi_context : UInt64) -> Unit = "AmsiUninitialize"
 

@@ -5,246 +5,349 @@
 ///|
 pub const WIN32_PACKAGE : String = "Bluetoothapis"
 
-/// sizeof(BLUETOOTH_ADDRESS)
+///|
+/// `sizeof(BLUETOOTH_ADDRESS)` (x64 bytes).
 pub const SIZEOF_BLUETOOTH_ADDRESS : Int = 8
-/// sizeof(BLUETOOTH_DEVICE_INFO)
+///|
+/// `sizeof(BLUETOOTH_DEVICE_INFO)` (x64 bytes).
 pub const SIZEOF_BLUETOOTH_DEVICE_INFO : Int = 560
-/// sizeof(BLUETOOTH_DEVICE_SEARCH_PARAMS)
+///|
+/// `sizeof(BLUETOOTH_DEVICE_SEARCH_PARAMS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_search_params>
 pub const SIZEOF_BLUETOOTH_DEVICE_SEARCH_PARAMS : Int = 40
-/// sizeof(BLUETOOTH_FIND_RADIO_PARAMS)
+///|
+/// `sizeof(BLUETOOTH_FIND_RADIO_PARAMS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_find_radio_params>
 pub const SIZEOF_BLUETOOTH_FIND_RADIO_PARAMS : Int = 4
-/// sizeof(BLUETOOTH_LOCAL_SERVICE_INFO)
+///|
+/// `sizeof(BLUETOOTH_LOCAL_SERVICE_INFO)` (x64 bytes).
 pub const SIZEOF_BLUETOOTH_LOCAL_SERVICE_INFO : Int = 1040
-/// sizeof(BLUETOOTH_OOB_DATA_INFO)
+///|
+/// `sizeof(BLUETOOTH_OOB_DATA_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_oob_data_info>
 pub const SIZEOF_BLUETOOTH_OOB_DATA_INFO : Int = 32
-/// sizeof(BLUETOOTH_RADIO_INFO)
+///|
+/// `sizeof(BLUETOOTH_RADIO_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_radio_info>
 pub const SIZEOF_BLUETOOTH_RADIO_INFO : Int = 520
-/// sizeof(BLUETOOTH_SELECT_DEVICE_PARAMS)
+///|
+/// `sizeof(BLUETOOTH_SELECT_DEVICE_PARAMS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_select_device_params>
 pub const SIZEOF_BLUETOOTH_SELECT_DEVICE_PARAMS : Int = 88
 
-/// offsetof(BLUETOOTH_ADDRESS, Anonymous)
+///|
+/// `offsetof(BLUETOOTH_ADDRESS, Anonymous)` (x64 bytes).
 pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int = 0
-/// offsetof(BLUETOOTH_DEVICE_INFO, dwSize)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_dwSize : Int = 0
-/// offsetof(BLUETOOTH_DEVICE_INFO, Address)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, Address)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_Address : Int = 8
-/// offsetof(BLUETOOTH_DEVICE_INFO, ulClassofDevice)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, ulClassofDevice)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_ulClassofDevice : Int = 16
-/// offsetof(BLUETOOTH_DEVICE_INFO, fConnected)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, fConnected)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_fConnected : Int = 20
-/// offsetof(BLUETOOTH_DEVICE_INFO, fRemembered)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, fRemembered)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_fRemembered : Int = 24
-/// offsetof(BLUETOOTH_DEVICE_INFO, fAuthenticated)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, fAuthenticated)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_fAuthenticated : Int = 28
-/// offsetof(BLUETOOTH_DEVICE_INFO, stLastSeen)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, stLastSeen)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_stLastSeen : Int = 32
-/// offsetof(BLUETOOTH_DEVICE_INFO, stLastUsed)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, stLastUsed)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_stLastUsed : Int = 48
-/// offsetof(BLUETOOTH_DEVICE_INFO, szName)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_INFO, szName)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_szName : Int = 64
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, dwSize)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_dwSize : Int = 0
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnAuthenticated)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnAuthenticated)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnAuthenticated : Int = 4
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnRemembered)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnRemembered)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnRemembered : Int = 8
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnUnknown)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnUnknown)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnUnknown : Int = 12
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnConnected)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fReturnConnected)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnConnected : Int = 16
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fIssueInquiry)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, fIssueInquiry)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fIssueInquiry : Int = 20
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, cTimeoutMultiplier)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, cTimeoutMultiplier)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_cTimeoutMultiplier : Int = 24
-/// offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, hRadio)
+///|
+/// `offsetof(BLUETOOTH_DEVICE_SEARCH_PARAMS, hRadio)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_hRadio : Int = 32
-/// offsetof(BLUETOOTH_FIND_RADIO_PARAMS, dwSize)
+///|
+/// `offsetof(BLUETOOTH_FIND_RADIO_PARAMS, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_FIND_RADIO_PARAMS_dwSize : Int = 0
-/// offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, Enabled)
+///|
+/// `offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, Enabled)` (x64 bytes).
 pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_Enabled : Int = 0
-/// offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, btAddr)
+///|
+/// `offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, btAddr)` (x64 bytes).
 pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_btAddr : Int = 8
-/// offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, szName)
+///|
+/// `offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, szName)` (x64 bytes).
 pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int = 16
-/// offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, szDeviceString)
+///|
+/// `offsetof(BLUETOOTH_LOCAL_SERVICE_INFO, szDeviceString)` (x64 bytes).
 pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int = 528
-/// offsetof(BLUETOOTH_OOB_DATA_INFO, C)
+///|
+/// `offsetof(BLUETOOTH_OOB_DATA_INFO, C)` (x64 bytes).
 pub const OFF_BLUETOOTH_OOB_DATA_INFO_C : Int = 0
-/// offsetof(BLUETOOTH_OOB_DATA_INFO, R)
+///|
+/// `offsetof(BLUETOOTH_OOB_DATA_INFO, R)` (x64 bytes).
 pub const OFF_BLUETOOTH_OOB_DATA_INFO_R : Int = 16
-/// offsetof(BLUETOOTH_RADIO_INFO, dwSize)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_dwSize : Int = 0
-/// offsetof(BLUETOOTH_RADIO_INFO, address)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, address)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_address : Int = 8
-/// offsetof(BLUETOOTH_RADIO_INFO, szName)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, szName)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_szName : Int = 16
-/// offsetof(BLUETOOTH_RADIO_INFO, ulClassofDevice)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, ulClassofDevice)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_ulClassofDevice : Int = 512
-/// offsetof(BLUETOOTH_RADIO_INFO, lmpSubversion)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, lmpSubversion)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_lmpSubversion : Int = 516
-/// offsetof(BLUETOOTH_RADIO_INFO, manufacturer)
+///|
+/// `offsetof(BLUETOOTH_RADIO_INFO, manufacturer)` (x64 bytes).
 pub const OFF_BLUETOOTH_RADIO_INFO_manufacturer : Int = 518
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, dwSize)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_dwSize : Int = 0
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, cNumOfClasses)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, cNumOfClasses)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_cNumOfClasses : Int = 4
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, prgClassOfDevices)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, prgClassOfDevices)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_prgClassOfDevices : Int = 8
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pszInfo)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pszInfo)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pszInfo : Int = 16
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, hwndParent)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, hwndParent)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_hwndParent : Int = 24
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fForceAuthentication)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fForceAuthentication)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fForceAuthentication : Int = 32
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowAuthenticated)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowAuthenticated)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowAuthenticated : Int = 36
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowRemembered)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowRemembered)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowRemembered : Int = 40
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowUnknown)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fShowUnknown)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowUnknown : Int = 44
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fAddNewDeviceWizard)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fAddNewDeviceWizard)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fAddNewDeviceWizard : Int = 48
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fSkipServicesPage)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, fSkipServicesPage)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fSkipServicesPage : Int = 52
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pfnDeviceCallback)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pfnDeviceCallback)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pfnDeviceCallback : Int = 56
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pvParam)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pvParam)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pvParam : Int = 64
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, cNumDevices)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, cNumDevices)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_cNumDevices : Int = 72
-/// offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pDevices)
+///|
+/// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pDevices)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pDevices : Int = 80
 
-// dll: bthprops.cpl
-// hwnd_parent_in: pointer typedef HWND (addr; optional, 0=NULL)
-// h_radio_in: pointer typedef HANDLE (addr; optional, 0=NULL)
-// pbtdi_inout: *BLUETOOTH_DEVICE_INFO (buffer)
-// pbt_oob_data: *BLUETOOTH_OOB_DATA_INFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothAuthenticateDeviceEx` (`bthprops.cpl`).
+/// - `hwnd_parent_in`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `h_radio_in`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `pbtdi_inout`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - `pbt_oob_data`: `*BLUETOOTH_OOB_DATA_INFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothauthenticatedeviceex>
 #cfg(platform="windows")
 #borrow(pbtdi_inout)
 pub extern "C" fn bluetooth_authenticate_device_ex(hwnd_parent_in : UInt64, h_radio_in : UInt64, pbtdi_inout : Bytes, pbt_oob_data : UInt64, authentication_requirement : Int32) -> UInt32 = "BluetoothAuthenticateDeviceEx"
 
-// dll: bthprops.cpl
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothDisplayDeviceProperties` (`bthprops.cpl`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothdisplaydeviceproperties>
 #cfg(platform="windows")
 #borrow(pbtdi)
 pub extern "C" fn bluetooth_display_device_properties(hwnd_parent : UInt64, pbtdi : Bytes) -> Int32 = "BluetoothDisplayDeviceProperties"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothEnableDiscovery` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenablediscovery>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_enable_discovery(h_radio : UInt64, f_enabled : Int32) -> Int32 = "BluetoothEnableDiscovery"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothEnableIncomingConnections` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenableincomingconnections>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_enable_incoming_connections(h_radio : UInt64, f_enabled : Int32) -> Int32 = "BluetoothEnableIncomingConnections"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
-// pc_service_inout: ptr (buffer)
-// p_guid_services: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothEnumerateInstalledServices` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - `pc_service_inout`: ptr (buffer)
+/// - `p_guid_services`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenumerateinstalledservices>
 #cfg(platform="windows")
 #borrow(pbtdi, pc_service_inout)
 pub extern "C" fn bluetooth_enumerate_installed_services(h_radio : UInt64, pbtdi : Bytes, pc_service_inout : Bytes, p_guid_services : UInt64) -> UInt32 = "BluetoothEnumerateInstalledServices"
 
-// dll: BluetoothApis.dll
+///|
+/// Win32 API `BluetoothFindDeviceClose` (`BluetoothApis.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfinddeviceclose>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_find_device_close(h_find : UInt64) -> Int32 = "BluetoothFindDeviceClose"
 
-// dll: BluetoothApis.dll
-// pbtsp: *BLUETOOTH_DEVICE_SEARCH_PARAMS (buffer)
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothFindFirstDevice` (`BluetoothApis.dll`).
+/// - `pbtsp`: `*BLUETOOTH_DEVICE_SEARCH_PARAMS` (buffer)
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstdevice>
 #cfg(platform="windows")
 #borrow(pbtsp, pbtdi)
 pub extern "C" fn bluetooth_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> UInt64 = "BluetoothFindFirstDevice"
 
-// dll: BluetoothApis.dll
-// pbtfrp: *BLUETOOTH_FIND_RADIO_PARAMS (buffer)
-// ph_radio: ptr (buffer)
+///|
+/// Win32 API `BluetoothFindFirstRadio` (`BluetoothApis.dll`).
+/// - `pbtfrp`: `*BLUETOOTH_FIND_RADIO_PARAMS` (buffer)
+/// - `ph_radio`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstradio>
 #cfg(platform="windows")
 #borrow(pbtfrp, ph_radio)
 pub extern "C" fn bluetooth_find_first_radio(pbtfrp : Bytes, ph_radio : Bytes) -> UInt64 = "BluetoothFindFirstRadio"
 
-// dll: BluetoothApis.dll
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothFindNextDevice` (`BluetoothApis.dll`).
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextdevice>
 #cfg(platform="windows")
 #borrow(pbtdi)
 pub extern "C" fn bluetooth_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Int32 = "BluetoothFindNextDevice"
 
-// dll: BluetoothApis.dll
-// ph_radio: ptr (buffer)
+///|
+/// Win32 API `BluetoothFindNextRadio` (`BluetoothApis.dll`).
+/// - `ph_radio`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextradio>
 #cfg(platform="windows")
 #borrow(ph_radio)
 pub extern "C" fn bluetooth_find_next_radio(h_find : UInt64, ph_radio : Bytes) -> Int32 = "BluetoothFindNextRadio"
 
-// dll: BluetoothApis.dll
+///|
+/// Win32 API `BluetoothFindRadioClose` (`BluetoothApis.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindradioclose>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_find_radio_close(h_find : UInt64) -> Int32 = "BluetoothFindRadioClose"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothGetDeviceInfo` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetdeviceinfo>
 #cfg(platform="windows")
 #borrow(pbtdi)
 pub extern "C" fn bluetooth_get_device_info(h_radio : UInt64, pbtdi : Bytes) -> UInt32 = "BluetoothGetDeviceInfo"
 
-// dll: BluetoothApis.dll
-// p_radio_info: *BLUETOOTH_RADIO_INFO (buffer)
+///|
+/// Win32 API `BluetoothGetRadioInfo` (`BluetoothApis.dll`).
+/// - `p_radio_info`: `*BLUETOOTH_RADIO_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetradioinfo>
 #cfg(platform="windows")
 #borrow(p_radio_info)
 pub extern "C" fn bluetooth_get_radio_info(h_radio : UInt64, p_radio_info : Bytes) -> UInt32 = "BluetoothGetRadioInfo"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothIsConnectable` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisconnectable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_connectable(h_radio : UInt64) -> Int32 = "BluetoothIsConnectable"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `BluetoothIsDiscoverable` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisdiscoverable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_discoverable(h_radio : UInt64) -> Int32 = "BluetoothIsDiscoverable"
 
-// dll: BluetoothApis.dll
+///|
+/// Win32 API `BluetoothIsVersionAvailable` (`BluetoothApis.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisversionavailable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_version_available(major_version : Byte, minor_version : Byte) -> Int32 = "BluetoothIsVersionAvailable"
 
-// dll: BluetoothApis.dll
-// p_address: *BLUETOOTH_ADDRESS (buffer)
+///|
+/// Win32 API `BluetoothRemoveDevice` (`BluetoothApis.dll`).
+/// - `p_address`: `*BLUETOOTH_ADDRESS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothremovedevice>
 #cfg(platform="windows")
 #borrow(p_address)
 pub extern "C" fn bluetooth_remove_device(p_address : Bytes) -> UInt32 = "BluetoothRemoveDevice"
 
-// dll: bthprops.cpl
-// pbtsdp: *BLUETOOTH_SELECT_DEVICE_PARAMS (buffer)
+///|
+/// Win32 API `BluetoothSelectDevicesFree` (`bthprops.cpl`).
+/// - `pbtsdp`: `*BLUETOOTH_SELECT_DEVICE_PARAMS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothselectdevicesfree>
 #cfg(platform="windows")
 #borrow(pbtsdp)
 pub extern "C" fn bluetooth_select_devices_free(pbtsdp : Bytes) -> Int32 = "BluetoothSelectDevicesFree"
 
-// dll: BluetoothApis.dll
-// h_radio_in: pointer typedef HANDLE (addr; optional, 0=NULL)
-// p_class_guid: *Guid (buffer)
-// p_service_info_in: *BLUETOOTH_LOCAL_SERVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothSetLocalServiceInfo` (`BluetoothApis.dll`).
+/// - `h_radio_in`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `p_class_guid`: `*Guid` (buffer)
+/// - `p_service_info_in`: `*BLUETOOTH_LOCAL_SERVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetlocalserviceinfo>
 #cfg(platform="windows")
 #borrow(p_class_guid, p_service_info_in)
 pub extern "C" fn bluetooth_set_local_service_info(h_radio_in : UInt64, p_class_guid : Bytes, ul_instance : UInt32, p_service_info_in : Bytes) -> UInt32 = "BluetoothSetLocalServiceInfo"
 
-// dll: BluetoothApis.dll
-// h_radio: pointer typedef HANDLE (addr; optional, 0=NULL)
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
-// p_guid_service: *Guid (buffer)
+///|
+/// Win32 API `BluetoothSetServiceState` (`BluetoothApis.dll`).
+/// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - `p_guid_service`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetservicestate>
 #cfg(platform="windows")
 #borrow(pbtdi, p_guid_service)
 pub extern "C" fn bluetooth_set_service_state(h_radio : UInt64, pbtdi : Bytes, p_guid_service : Bytes, dw_service_flags : UInt32) -> UInt32 = "BluetoothSetServiceState"
 
-// dll: BluetoothApis.dll
+///|
+/// Win32 API `BluetoothUnregisterAuthentication` (`BluetoothApis.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothunregisterauthentication>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_unregister_authentication(h_reg_handle : Int64) -> Int32 = "BluetoothUnregisterAuthentication"
 
-// dll: BluetoothApis.dll
-// pbtdi: *BLUETOOTH_DEVICE_INFO (buffer)
+///|
+/// Win32 API `BluetoothUpdateDeviceRecord` (`BluetoothApis.dll`).
+/// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothupdatedevicerecord>
 #cfg(platform="windows")
 #borrow(pbtdi)
 pub extern "C" fn bluetooth_update_device_record(pbtdi : Bytes) -> UInt32 = "BluetoothUpdateDeviceRecord"

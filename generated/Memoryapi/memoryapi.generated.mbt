@@ -5,155 +5,214 @@
 ///|
 pub const WIN32_PACKAGE : String = "Memoryapi"
 
-/// sizeof(MEMORY_BASIC_INFORMATION)
+///|
+/// `sizeof(MEMORY_BASIC_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-memory_basic_information>
 pub const SIZEOF_MEMORY_BASIC_INFORMATION : Int = 48
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(MEMORY_BASIC_INFORMATION, BaseAddress)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, BaseAddress)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_BaseAddress : Int = 0
-/// offsetof(MEMORY_BASIC_INFORMATION, AllocationBase)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, AllocationBase)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_AllocationBase : Int = 8
-/// offsetof(MEMORY_BASIC_INFORMATION, AllocationProtect)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, AllocationProtect)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_AllocationProtect : Int = 16
-/// offsetof(MEMORY_BASIC_INFORMATION, PartitionId)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, PartitionId)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_PartitionId : Int = 20
-/// offsetof(MEMORY_BASIC_INFORMATION, RegionSize)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, RegionSize)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_RegionSize : Int = 24
-/// offsetof(MEMORY_BASIC_INFORMATION, State)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, State)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_State : Int = 32
-/// offsetof(MEMORY_BASIC_INFORMATION, Protect)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, Protect)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_Protect : Int = 36
-/// offsetof(MEMORY_BASIC_INFORMATION, Type)
+///|
+/// `offsetof(MEMORY_BASIC_INFORMATION, Type)` (x64 bytes).
 pub const OFF_MEMORY_BASIC_INFORMATION_Type : Int = 40
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: KERNEL32.dll
-// lp_file_mapping_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateFileMappingW` (`KERNEL32.dll`).
+/// - `lp_file_mapping_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingw>
 #cfg(platform="windows")
 pub extern "C" fn create_file_mapping_w(h_file : UInt64, lp_file_mapping_attributes : UInt64, fl_protect : UInt32, dw_maximum_size_high : UInt32, dw_maximum_size_low : UInt32, lp_name : UInt64) -> UInt64 = "CreateFileMappingW"
 
-// dll: KERNEL32.dll
-// lp_base_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `FlushViewOfFile` (`KERNEL32.dll`).
+/// - `lp_base_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-flushviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn flush_view_of_file(lp_base_address : UInt64, dw_number_of_bytes_to_flush : UInt64) -> Int32 = "FlushViewOfFile"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetLargePageMinimum` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getlargepageminimum>
 #cfg(platform="windows")
 pub extern "C" fn get_large_page_minimum() -> UInt64 = "GetLargePageMinimum"
 
-// dll: KERNEL32.dll
-// capabilities: ptr (buffer)
+///|
+/// Win32 API `GetMemoryErrorHandlingCapabilities` (`KERNEL32.dll`).
+/// - `capabilities`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getmemoryerrorhandlingcapabilities>
 #cfg(platform="windows")
 #borrow(capabilities)
 pub extern "C" fn get_memory_error_handling_capabilities(capabilities : Bytes) -> Int32 = "GetMemoryErrorHandlingCapabilities"
 
-// dll: KERNEL32.dll
-// lp_minimum_working_set_size: ptr (buffer)
-// lp_maximum_working_set_size: ptr (buffer)
+///|
+/// Win32 API `GetProcessWorkingSetSize` (`KERNEL32.dll`).
+/// - `lp_minimum_working_set_size`: ptr (buffer)
+/// - `lp_maximum_working_set_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsize>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size)
 pub extern "C" fn get_process_working_set_size(h_process : UInt64, lp_minimum_working_set_size : Bytes, lp_maximum_working_set_size : Bytes) -> Int32 = "GetProcessWorkingSetSize"
 
-// dll: KERNEL32.dll
-// lp_minimum_working_set_size: ptr (buffer)
-// lp_maximum_working_set_size: ptr (buffer)
-// flags: ptr (buffer)
+///|
+/// Win32 API `GetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
+/// - `lp_minimum_working_set_size`: ptr (buffer)
+/// - `lp_maximum_working_set_size`: ptr (buffer)
+/// - `flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsizeex>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size, flags)
 pub extern "C" fn get_process_working_set_size_ex(h_process : UInt64, lp_minimum_working_set_size : Bytes, lp_maximum_working_set_size : Bytes, flags : Bytes) -> Int32 = "GetProcessWorkingSetSizeEx"
 
-// dll: KERNEL32.dll
-// lp_minimum_file_cache_size: ptr (buffer)
-// lp_maximum_file_cache_size: ptr (buffer)
-// lp_flags: ptr (buffer)
+///|
+/// Win32 API `GetSystemFileCacheSize` (`KERNEL32.dll`).
+/// - `lp_minimum_file_cache_size`: ptr (buffer)
+/// - `lp_maximum_file_cache_size`: ptr (buffer)
+/// - `lp_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getsystemfilecachesize>
 #cfg(platform="windows")
 #borrow(lp_minimum_file_cache_size, lp_maximum_file_cache_size, lp_flags)
 pub extern "C" fn get_system_file_cache_size(lp_minimum_file_cache_size : Bytes, lp_maximum_file_cache_size : Bytes, lp_flags : Bytes) -> Int32 = "GetSystemFileCacheSize"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `MapViewOfFile` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file(h_file_mapping_object : UInt64, dw_desired_access : UInt32, dw_file_offset_high : UInt32, dw_file_offset_low : UInt32, dw_number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFile"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenFileMappingW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingw>
 #cfg(platform="windows")
 pub extern "C" fn open_file_mapping_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenFileMappingW"
 
-// dll: KERNEL32.dll
-// lp_base_address: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_number_of_bytes_read: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ReadProcessMemory` (`KERNEL32.dll`).
+/// - `lp_base_address`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_number_of_bytes_read`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory>
 #cfg(platform="windows")
 pub extern "C" fn read_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_read : UInt64) -> Int32 = "ReadProcessMemory"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetProcessWorkingSetSize` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
 pub extern "C" fn set_process_working_set_size(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64) -> Int32 = "SetProcessWorkingSetSize"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsizeex>
 #cfg(platform="windows")
 pub extern "C" fn set_process_working_set_size_ex(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64, flags : UInt32) -> Int32 = "SetProcessWorkingSetSizeEx"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetSystemFileCacheSize` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setsystemfilecachesize>
 #cfg(platform="windows")
 pub extern "C" fn set_system_file_cache_size(minimum_file_cache_size : UInt64, maximum_file_cache_size : UInt64, flags : UInt32) -> Int32 = "SetSystemFileCacheSize"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `UnmapViewOfFile` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unmapviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn unmap_view_of_file(lp_base_address : UInt64) -> Int32 = "UnmapViewOfFile"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `VirtualAlloc` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc(lp_address : UInt64, dw_size : UInt64, fl_allocation_type : UInt32, fl_protect : UInt32) -> UInt64 = "VirtualAlloc"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `VirtualFree` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
 #cfg(platform="windows")
 pub extern "C" fn virtual_free(lp_address : UInt64, dw_size : UInt64, dw_free_type : UInt32) -> Int32 = "VirtualFree"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `VirtualLock` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
 #cfg(platform="windows")
 pub extern "C" fn virtual_lock(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualLock"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
-// lpfl_old_protect: ptr (buffer)
+///|
+/// Win32 API `VirtualProtect` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - `lpfl_old_protect`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect>
 #cfg(platform="windows")
 #borrow(lpfl_old_protect)
 pub extern "C" fn virtual_protect(lp_address : UInt64, dw_size : UInt64, fl_new_protect : UInt32, lpfl_old_protect : Bytes) -> Int32 = "VirtualProtect"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; optional, 0=NULL)
-// lp_buffer: *MEMORY_BASIC_INFORMATION (buffer)
+///|
+/// Win32 API `VirtualQuery` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: `*MEMORY_BASIC_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualquery>
 #cfg(platform="windows")
 #borrow(lp_buffer)
 pub extern "C" fn virtual_query(lp_address : UInt64, lp_buffer : Bytes, dw_length : UInt64) -> UInt64 = "VirtualQuery"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; optional, 0=NULL)
-// lp_buffer: *MEMORY_BASIC_INFORMATION (buffer)
+///|
+/// Win32 API `VirtualQueryEx` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; optional, 0=NULL)
+/// - `lp_buffer`: `*MEMORY_BASIC_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex>
 #cfg(platform="windows")
 #borrow(lp_buffer)
 pub extern "C" fn virtual_query_ex(h_process : UInt64, lp_address : UInt64, lp_buffer : Bytes, dw_length : UInt64) -> UInt64 = "VirtualQueryEx"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `VirtualUnlock` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualunlock>
 #cfg(platform="windows")
 pub extern "C" fn virtual_unlock(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualUnlock"
 
-// dll: KERNEL32.dll
-// lp_base_address: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_number_of_bytes_written: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WriteProcessMemory` (`KERNEL32.dll`).
+/// - `lp_base_address`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_number_of_bytes_written`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory>
 #cfg(platform="windows")
 pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_written : UInt64) -> Int32 = "WriteProcessMemory"
 

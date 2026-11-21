@@ -48,15 +48,19 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Foundation.Collections.CollectionChange` (i4)
 
 ///|
+/// `Windows.Foundation.Collections.CollectionChange::Reset` = `0`.
 pub const COLLECTION_CHANGE_RESET : Int = 0
 
 ///|
+/// `Windows.Foundation.Collections.CollectionChange::ItemInserted` = `1`.
 pub const COLLECTION_CHANGE_ITEM_INSERTED : Int = 1
 
 ///|
+/// `Windows.Foundation.Collections.CollectionChange::ItemRemoved` = `2`.
 pub const COLLECTION_CHANGE_ITEM_REMOVED : Int = 2
 
 ///|
+/// `Windows.Foundation.Collections.CollectionChange::ItemChanged` = `3`.
 pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 
 // generic Windows.Foundation.Collections.IMap`2 {3c2925fe-8519-45c1-aa79-197b6718c1c1}: unconfigured instances are returned as ComPtr;
@@ -80,6 +84,7 @@ pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 
 ///|
 /// `Windows.Foundation.Collections.IPropertySet` {8a43ed9f-f4e6-4421-acf9-1dab2986820c}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ipropertyset>
 pub struct IPropertySet {
   ptr : @Win32Runtime.ComPtr
 }
@@ -133,6 +138,7 @@ pub fn IPropertySet::release(self : IPropertySet) -> Unit {
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<String>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -190,6 +196,7 @@ pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<String>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -272,6 +279,7 @@ pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]
 
 ///|
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -438,6 +446,7 @@ pub fn IVector_String::replace_all(self : IVector_String, items : Array[String])
 
 ///|
 /// `Windows.Foundation.Collections.IVectorView`1<String>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -523,6 +532,7 @@ pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UIn
 
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, String>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -640,6 +650,7 @@ pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32
 
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, String>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -729,6 +740,7 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, String>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -788,6 +800,7 @@ pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) ->
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -845,6 +858,7 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -934,6 +948,7 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
 
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, Object>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1050,6 +1065,7 @@ pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32
 
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, Object>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1139,6 +1155,7 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Foundation.Collections.IObservableMap`2<String, Object>` (`pinterface({65df2bf5-bf39-41b5-aebc-5a9d865e472b};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap`2>
 pub struct IObservableMap_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1197,6 +1214,7 @@ pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_St
 
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, Object>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1256,6 +1274,7 @@ pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) ->
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1313,6 +1332,7 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_Object {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1402,6 +1422,7 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
 
 ///|
 /// `Windows.Foundation.Collections.IMapChangedEventArgs`1<String>` (`pinterface({9939f4df-050a-4c0f-aa60-77075f9c4777};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs`1>
 pub struct IMapChangedEventArgs_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1461,6 +1482,7 @@ pub fn IMapChangedEventArgs_String::key(self : IMapChangedEventArgs_String) -> S
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.ValueSet`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.valueset>
 pub const VALUE_SET_CLASS : String = "Windows.Foundation.Collections.ValueSet"
 
 ///|
@@ -1488,6 +1510,7 @@ pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.StringMap`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.stringmap>
 pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
 
 ///|
@@ -1507,6 +1530,7 @@ pub fn string_map_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.PropertySet`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.propertyset>
 pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
 
 ///|

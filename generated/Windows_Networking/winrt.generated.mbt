@@ -48,15 +48,19 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Networking.HostNameType` (i4)
 
 ///|
+/// `Windows.Networking.HostNameType::DomainName` = `0`.
 pub const HOST_NAME_TYPE_DOMAIN_NAME : Int = 0
 
 ///|
+/// `Windows.Networking.HostNameType::Ipv4` = `1`.
 pub const HOST_NAME_TYPE_IPV4 : Int = 1
 
 ///|
+/// `Windows.Networking.HostNameType::Ipv6` = `2`.
 pub const HOST_NAME_TYPE_IPV6 : Int = 2
 
 ///|
+/// `Windows.Networking.HostNameType::Bluetooth` = `3`.
 pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 
 // ---------------------------------------------------------------------------
@@ -65,6 +69,7 @@ pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 
 ///|
 /// `Windows.Networking.IHostName` {bf8ecaad-ed96-49a7-9084-d416cae88dcb}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname>
 pub struct IHostName {
   ptr : @Win32Runtime.ComPtr
 }
@@ -161,6 +166,7 @@ pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool rais
 
 ///|
 /// `Windows.Networking.IHostNameFactory` {458c23ed-712f-4576-adf1-c20b2c643558}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory>
 pub struct IHostNameFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -213,6 +219,7 @@ pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : S
 
 ///|
 /// `Windows.Networking.IHostNameStatics` {f68cd4bf-a388-4e8b-91ea-54dd6dd901c0}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics>
 pub struct IHostNameStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -267,6 +274,7 @@ pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value
 
 ///|
 /// Runtime class name of `Windows.Networking.HostName`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostname>
 pub const HOST_NAME_CLASS : String = "Windows.Networking.HostName"
 
 ///|

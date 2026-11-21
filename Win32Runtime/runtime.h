@@ -186,6 +186,9 @@ MOONBIT_FFI_EXPORT void win32_gil_adopt(void);
  */
 MOONBIT_FFI_EXPORT int32_t win32_hstring_create_from_utf16(
     moonbit_bytes_t utf16_bytes, int32_t code_units, moonbit_bytes_t out8);
+MOONBIT_FFI_EXPORT void *win32_hstring_from_string(moonbit_string_t s);
+MOONBIT_FFI_EXPORT int32_t win32_hstring_last_hr(void);
+MOONBIT_FFI_EXPORT moonbit_string_t win32_hstring_to_string(void *obj);
 MOONBIT_FFI_EXPORT void *win32_hstring_from_raw(uint64_t raw_hstr);
 MOONBIT_FFI_EXPORT void win32_hstring_delete(void *obj);
 MOONBIT_FFI_EXPORT uint64_t win32_hstring_raw_ptr(void *obj);

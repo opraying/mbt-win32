@@ -5,159 +5,227 @@
 ///|
 pub const WIN32_PACKAGE : String = "Http"
 
-/// sizeof(HTTPAPI_VERSION)
+///|
+/// `sizeof(HTTPAPI_VERSION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-httpapi_version>
 pub const SIZEOF_HTTPAPI_VERSION : Int = 4
-/// sizeof(HTTP_CACHE_POLICY)
+///|
+/// `sizeof(HTTP_CACHE_POLICY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_cache_policy>
 pub const SIZEOF_HTTP_CACHE_POLICY : Int = 8
-/// sizeof(HTTP_DATA_CHUNK)
+///|
+/// `sizeof(HTTP_DATA_CHUNK)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_data_chunk>
 pub const SIZEOF_HTTP_DATA_CHUNK : Int = 32
-/// sizeof(HTTP_LOG_DATA)
+///|
+/// `sizeof(HTTP_LOG_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_log_data>
 pub const SIZEOF_HTTP_LOG_DATA : Int = 4
-/// sizeof(HTTP_REQUEST_V2)
+///|
+/// `sizeof(HTTP_REQUEST_V2)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_v2>
 pub const SIZEOF_HTTP_REQUEST_V2 : Int = 864
-/// sizeof(HTTP_RESPONSE_V2)
+///|
+/// `sizeof(HTTP_RESPONSE_V2)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_v2>
 pub const SIZEOF_HTTP_RESPONSE_V2 : Int = 568
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(HTTPAPI_VERSION, HttpApiMajorVersion)
+///|
+/// `offsetof(HTTPAPI_VERSION, HttpApiMajorVersion)` (x64 bytes).
 pub const OFF_HTTPAPI_VERSION_HttpApiMajorVersion : Int = 0
-/// offsetof(HTTPAPI_VERSION, HttpApiMinorVersion)
+///|
+/// `offsetof(HTTPAPI_VERSION, HttpApiMinorVersion)` (x64 bytes).
 pub const OFF_HTTPAPI_VERSION_HttpApiMinorVersion : Int = 2
-/// offsetof(HTTP_CACHE_POLICY, Policy)
+///|
+/// `offsetof(HTTP_CACHE_POLICY, Policy)` (x64 bytes).
 pub const OFF_HTTP_CACHE_POLICY_Policy : Int = 0
-/// offsetof(HTTP_CACHE_POLICY, SecondsToLive)
+///|
+/// `offsetof(HTTP_CACHE_POLICY, SecondsToLive)` (x64 bytes).
 pub const OFF_HTTP_CACHE_POLICY_SecondsToLive : Int = 4
-/// offsetof(HTTP_DATA_CHUNK, DataChunkType)
+///|
+/// `offsetof(HTTP_DATA_CHUNK, DataChunkType)` (x64 bytes).
 pub const OFF_HTTP_DATA_CHUNK_DataChunkType : Int = 0
-/// offsetof(HTTP_DATA_CHUNK, Anonymous)
+///|
+/// `offsetof(HTTP_DATA_CHUNK, Anonymous)` (x64 bytes).
 pub const OFF_HTTP_DATA_CHUNK_Anonymous : Int = 8
-/// offsetof(HTTP_LOG_DATA, Type)
+///|
+/// `offsetof(HTTP_LOG_DATA, Type)` (x64 bytes).
 pub const OFF_HTTP_LOG_DATA_Type : Int = 0
-/// offsetof(HTTP_REQUEST_V2, Base)
+///|
+/// `offsetof(HTTP_REQUEST_V2, Base)` (x64 bytes).
 pub const OFF_HTTP_REQUEST_V2_Base : Int = 0
-/// offsetof(HTTP_REQUEST_V2, RequestInfoCount)
+///|
+/// `offsetof(HTTP_REQUEST_V2, RequestInfoCount)` (x64 bytes).
 pub const OFF_HTTP_REQUEST_V2_RequestInfoCount : Int = 848
-/// offsetof(HTTP_REQUEST_V2, pRequestInfo)
+///|
+/// `offsetof(HTTP_REQUEST_V2, pRequestInfo)` (x64 bytes).
 pub const OFF_HTTP_REQUEST_V2_pRequestInfo : Int = 856
-/// offsetof(HTTP_RESPONSE_V2, Base)
+///|
+/// `offsetof(HTTP_RESPONSE_V2, Base)` (x64 bytes).
 pub const OFF_HTTP_RESPONSE_V2_Base : Int = 0
-/// offsetof(HTTP_RESPONSE_V2, ResponseInfoCount)
+///|
+/// `offsetof(HTTP_RESPONSE_V2, ResponseInfoCount)` (x64 bytes).
 pub const OFF_HTTP_RESPONSE_V2_ResponseInfoCount : Int = 552
-/// offsetof(HTTP_RESPONSE_V2, pResponseInfo)
+///|
+/// `offsetof(HTTP_RESPONSE_V2, pResponseInfo)` (x64 bytes).
 pub const OFF_HTTP_RESPONSE_V2_pResponseInfo : Int = 560
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: HTTPAPI.dll
-// p_fully_qualified_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `HttpAddUrlToUrlGroup` (`HTTPAPI.dll`).
+/// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddurltourlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_add_url_to_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, url_context : UInt64, reserved : UInt32) -> UInt32 = "HttpAddUrlToUrlGroup"
 
-// dll: HTTPAPI.dll
+///|
+/// Win32 API `HttpCloseRequestQueue` (`HTTPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloserequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_close_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpCloseRequestQueue"
 
-// dll: HTTPAPI.dll
+///|
+/// Win32 API `HttpCloseServerSession` (`HTTPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseserversession>
 #cfg(platform="windows")
 pub extern "C" fn http_close_server_session(server_session_id : UInt64) -> UInt32 = "HttpCloseServerSession"
 
-// dll: HTTPAPI.dll
+///|
+/// Win32 API `HttpCloseUrlGroup` (`HTTPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_close_url_group(url_group_id : UInt64) -> UInt32 = "HttpCloseUrlGroup"
 
-// dll: HTTPAPI.dll
-// version: HTTPAPI_VERSION by-value (4 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 4))
-// name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// request_queue_handle: ptr (buffer)
+///|
+/// Win32 API `HttpCreateRequestQueue` (`HTTPAPI.dll`).
+/// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
+/// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `request_queue_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreaterequestqueue>
 #cfg(platform="windows")
 #borrow(request_queue_handle)
 pub extern "C" fn http_create_request_queue(version : UInt32, name : UInt64, security_attributes : UInt64, flags : UInt32, request_queue_handle : Bytes) -> UInt32 = "HttpCreateRequestQueue"
 
-// dll: HTTPAPI.dll
-// version: HTTPAPI_VERSION by-value (4 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 4))
-// server_session_id: ptr (buffer)
+///|
+/// Win32 API `HttpCreateServerSession` (`HTTPAPI.dll`).
+/// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
+/// - `server_session_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateserversession>
 #cfg(platform="windows")
 #borrow(server_session_id)
 pub extern "C" fn http_create_server_session(version : UInt32, server_session_id : Bytes, reserved : UInt32) -> UInt32 = "HttpCreateServerSession"
 
-// dll: HTTPAPI.dll
-// p_url_group_id: ptr (buffer)
+///|
+/// Win32 API `HttpCreateUrlGroup` (`HTTPAPI.dll`).
+/// - `p_url_group_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateurlgroup>
 #cfg(platform="windows")
 #borrow(p_url_group_id)
 pub extern "C" fn http_create_url_group(server_session_id : UInt64, p_url_group_id : Bytes, reserved : UInt32) -> UInt32 = "HttpCreateUrlGroup"
 
-// dll: HTTPAPI.dll
-// version: HTTPAPI_VERSION by-value (4 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 4))
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `HttpInitialize` (`HTTPAPI.dll`).
+/// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpinitialize>
 #cfg(platform="windows")
 pub extern "C" fn http_initialize(version : UInt32, flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpInitialize"
 
-// dll: HTTPAPI.dll
+///|
+/// Win32 API `HttpIsFeatureSupported` (`HTTPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpisfeaturesupported>
 #cfg(platform="windows")
 pub extern "C" fn http_is_feature_supported(feature_id : Int32) -> Int32 = "HttpIsFeatureSupported"
 
-// dll: HTTPAPI.dll
-// request_buffer: *HTTP_REQUEST_V2 (buffer)
-// bytes_returned: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpReceiveHttpRequest` (`HTTPAPI.dll`).
+/// - `request_buffer`: `*HTTP_REQUEST_V2` (buffer)
+/// - `bytes_returned`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceivehttprequest>
 #cfg(platform="windows")
 #borrow(request_buffer)
 pub extern "C" fn http_receive_http_request(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, request_buffer : Bytes, request_buffer_length : UInt32, bytes_returned : UInt64, overlapped : UInt64) -> UInt32 = "HttpReceiveHttpRequest"
 
-// dll: HTTPAPI.dll
-// entity_buffer: ptr (addr; 0=NULL)
-// bytes_returned: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpReceiveRequestEntityBody` (`HTTPAPI.dll`).
+/// - `entity_buffer`: ptr (addr; 0=NULL)
+/// - `bytes_returned`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceiverequestentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_receive_request_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_buffer : UInt64, entity_buffer_length : UInt32, bytes_returned : UInt64, overlapped : UInt64) -> UInt32 = "HttpReceiveRequestEntityBody"
 
-// dll: HTTPAPI.dll
-// p_fully_qualified_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `HttpRemoveUrlFromUrlGroup` (`HTTPAPI.dll`).
+/// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpremoveurlfromurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_remove_url_from_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, flags : UInt32) -> UInt32 = "HttpRemoveUrlFromUrlGroup"
 
-// dll: HTTPAPI.dll
-// http_response: *HTTP_RESPONSE_V2 (buffer)
-// cache_policy: *HTTP_CACHE_POLICY (addr; optional, 0=NULL)
-// bytes_sent: ptr (addr; optional, 0=NULL)
-// reserved1: ptr (addr; reserved, pass 0)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// log_data: *HTTP_LOG_DATA (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpSendHttpResponse` (`HTTPAPI.dll`).
+/// - `http_response`: `*HTTP_RESPONSE_V2` (buffer)
+/// - `cache_policy`: `*HTTP_CACHE_POLICY` (addr; optional, 0=NULL)
+/// - `bytes_sent`: ptr (addr; optional, 0=NULL)
+/// - `reserved1`: ptr (addr; reserved, pass 0)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendhttpresponse>
 #cfg(platform="windows")
 #borrow(http_response)
 pub extern "C" fn http_send_http_response(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, http_response : Bytes, cache_policy : UInt64, bytes_sent : UInt64, reserved1 : UInt64, reserved2 : UInt32, overlapped : UInt64, log_data : UInt64) -> UInt32 = "HttpSendHttpResponse"
 
-// dll: HTTPAPI.dll
-// entity_chunks: *HTTP_DATA_CHUNK (addr; optional, 0=NULL)
-// bytes_sent: ptr (addr; optional, 0=NULL)
-// reserved1: ptr (addr; reserved, pass 0)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// log_data: *HTTP_LOG_DATA (addr; optional, 0=NULL)
+///|
+/// Win32 API `HttpSendResponseEntityBody` (`HTTPAPI.dll`).
+/// - `entity_chunks`: `*HTTP_DATA_CHUNK` (addr; optional, 0=NULL)
+/// - `bytes_sent`: ptr (addr; optional, 0=NULL)
+/// - `reserved1`: ptr (addr; reserved, pass 0)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendresponseentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_send_response_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_chunk_count : UInt16, entity_chunks : UInt64, bytes_sent : UInt64, reserved1 : UInt64, reserved2 : UInt32, overlapped : UInt64, log_data : UInt64) -> UInt32 = "HttpSendResponseEntityBody"
 
-// dll: HTTPAPI.dll
+///|
+/// Win32 API `HttpShutdownRequestQueue` (`HTTPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpshutdownrequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_shutdown_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpShutdownRequestQueue"
 
-// dll: HTTPAPI.dll
-// p_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `HttpTerminate` (`HTTPAPI.dll`).
+/// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpterminate>
 #cfg(platform="windows")
 pub extern "C" fn http_terminate(flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpTerminate"
 

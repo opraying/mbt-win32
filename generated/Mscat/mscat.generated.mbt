@@ -5,111 +5,189 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mscat"
 
-/// sizeof(CATALOG_INFO)
+///|
+/// `sizeof(CATALOG_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mscat/ns-mscat-catalog_info>
 pub const SIZEOF_CATALOG_INFO : Int = 524
-/// sizeof(CERT_STRONG_SIGN_PARA)
+///|
+/// `sizeof(CERT_STRONG_SIGN_PARA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_strong_sign_para>
 pub const SIZEOF_CERT_STRONG_SIGN_PARA : Int = 16
+///|
+/// `sizeof(CRYPTCATMEMBER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mscat/ns-mscat-cryptcatmember>
+pub const SIZEOF_CRYPTCATMEMBER : Int = 104
 
-/// offsetof(CATALOG_INFO, cbStruct)
+///|
+/// `offsetof(CATALOG_INFO, cbStruct)` (x64 bytes).
 pub const OFF_CATALOG_INFO_cbStruct : Int = 0
-/// offsetof(CATALOG_INFO, wszCatalogFile)
+///|
+/// `offsetof(CATALOG_INFO, wszCatalogFile)` (x64 bytes).
 pub const OFF_CATALOG_INFO_wszCatalogFile : Int = 4
-/// offsetof(CERT_STRONG_SIGN_PARA, cbSize)
+///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, cbSize)` (x64 bytes).
 pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int = 0
-/// offsetof(CERT_STRONG_SIGN_PARA, dwInfoChoice)
+///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, dwInfoChoice)` (x64 bytes).
 pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int = 4
-/// offsetof(CERT_STRONG_SIGN_PARA, Anonymous)
+///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, Anonymous)` (x64 bytes).
 pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int = 8
+///|
+/// `offsetof(CRYPTCATMEMBER, cbStruct)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_cbStruct : Int = 0
+///|
+/// `offsetof(CRYPTCATMEMBER, pwszReferenceTag)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_pwszReferenceTag : Int = 8
+///|
+/// `offsetof(CRYPTCATMEMBER, pwszFileName)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_pwszFileName : Int = 16
+///|
+/// `offsetof(CRYPTCATMEMBER, gSubjectType)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_gSubjectType : Int = 24
+///|
+/// `offsetof(CRYPTCATMEMBER, fdwMemberFlags)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_fdwMemberFlags : Int = 40
+///|
+/// `offsetof(CRYPTCATMEMBER, pIndirectData)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_pIndirectData : Int = 48
+///|
+/// `offsetof(CRYPTCATMEMBER, dwCertVersion)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_dwCertVersion : Int = 56
+///|
+/// `offsetof(CRYPTCATMEMBER, dwReserved)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_dwReserved : Int = 60
+///|
+/// `offsetof(CRYPTCATMEMBER, hReserved)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_hReserved : Int = 64
+///|
+/// `offsetof(CRYPTCATMEMBER, sEncodedIndirectData)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_sEncodedIndirectData : Int = 72
+///|
+/// `offsetof(CRYPTCATMEMBER, sEncodedMemberInfo)` (x64 bytes).
+pub const OFF_CRYPTCATMEMBER_sEncodedMemberInfo : Int = 88
 
-// dll: WINTRUST.dll
-// ph_cat_admin: ptr (buffer)
-// pg_subsystem: *Guid (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminAcquireContext` (`WINTRUST.dll`).
+/// - `ph_cat_admin`: ptr (buffer)
+/// - `pg_subsystem`: `*Guid` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
 pub extern "C" fn crypt_cat_admin_acquire_context(ph_cat_admin : Bytes, pg_subsystem : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminAcquireContext"
 
-// dll: WINTRUST.dll
-// ph_cat_admin: ptr (buffer)
-// pg_subsystem: *Guid (addr; optional, 0=NULL)
-// pwsz_hash_algorithm: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_strong_hash_policy: *CERT_STRONG_SIGN_PARA (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminAcquireContext2` (`WINTRUST.dll`).
+/// - `ph_cat_admin`: ptr (buffer)
+/// - `pg_subsystem`: `*Guid` (addr; optional, 0=NULL)
+/// - `pwsz_hash_algorithm`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_strong_hash_policy`: `*CERT_STRONG_SIGN_PARA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext2>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
 pub extern "C" fn crypt_cat_admin_acquire_context2(ph_cat_admin : Bytes, pg_subsystem : UInt64, pwsz_hash_algorithm : UInt64, p_strong_hash_policy : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminAcquireContext2"
 
-// dll: WINTRUST.dll
-// pwsz_catalog_file: pointer typedef PWSTR (addr; 0=NULL)
-// pwsz_select_base_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminAddCatalog` (`WINTRUST.dll`).
+/// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pwsz_select_base_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminaddcatalog>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_add_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, pwsz_select_base_name : UInt64, dw_flags : UInt32) -> Int64 = "CryptCATAdminAddCatalog"
 
-// dll: WINTRUST.dll
-// pcb_hash: ptr (buffer)
-// pb_hash: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminCalcHashFromFileHandle` (`WINTRUST.dll`).
+/// - `pcb_hash`: ptr (buffer)
+/// - `pb_hash`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle>
 #cfg(platform="windows")
 #borrow(pcb_hash)
 pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle(h_file : UInt64, pcb_hash : Bytes, pb_hash : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminCalcHashFromFileHandle"
 
-// dll: WINTRUST.dll
-// pcb_hash: ptr (buffer)
-// pb_hash: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminCalcHashFromFileHandle2` (`WINTRUST.dll`).
+/// - `pcb_hash`: ptr (buffer)
+/// - `pb_hash`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle2>
 #cfg(platform="windows")
 #borrow(pcb_hash)
 pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle2(h_cat_admin : Int64, h_file : UInt64, pcb_hash : Bytes, pb_hash : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminCalcHashFromFileHandle2"
 
-// dll: WINTRUST.dll
-// pb_hash: ptr (addr; 0=NULL)
-// ph_prev_cat_info: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptCATAdminEnumCatalogFromHash` (`WINTRUST.dll`).
+/// - `pb_hash`: ptr (addr; 0=NULL)
+/// - `ph_prev_cat_info`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminenumcatalogfromhash>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_enum_catalog_from_hash(h_cat_admin : Int64, pb_hash : UInt64, cb_hash : UInt32, dw_flags : UInt32, ph_prev_cat_info : UInt64) -> Int64 = "CryptCATAdminEnumCatalogFromHash"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `CryptCATAdminReleaseCatalogContext` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecatalogcontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_release_catalog_context(h_cat_admin : Int64, h_cat_info : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseCatalogContext"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `CryptCATAdminReleaseContext` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_release_context(h_cat_admin : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseContext"
 
-// dll: WINTRUST.dll
-// pwsz_catalog_file: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CryptCATAdminRemoveCatalog` (`WINTRUST.dll`).
+/// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminremovecatalog>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_remove_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminRemoveCatalog"
 
-// dll: WINTRUST.dll
-// pwsz_catalog_file: pointer typedef PWSTR (addr; 0=NULL)
-// ps_cat_info: *CATALOG_INFO (buffer)
+///|
+/// Win32 API `CryptCATAdminResolveCatalogPath` (`WINTRUST.dll`).
+/// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ps_cat_info`: `*CATALOG_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminresolvecatalogpath>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
 pub extern "C" fn crypt_cat_admin_resolve_catalog_path(h_cat_admin : Int64, pwsz_catalog_file : UInt64, ps_cat_info : Bytes, dw_flags : UInt32) -> Int32 = "CryptCATAdminResolveCatalogPath"
 
-// dll: WINTRUST.dll
-// ps_cat_info: *CATALOG_INFO (buffer)
+///|
+/// Win32 API `CryptCATCatalogInfoFromContext` (`WINTRUST.dll`).
+/// - `ps_cat_info`: `*CATALOG_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatcataloginfofromcontext>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
 pub extern "C" fn crypt_cat_catalog_info_from_context(h_cat_info : Int64, ps_cat_info : Bytes, dw_flags : UInt32) -> Int32 = "CryptCATCatalogInfoFromContext"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `CryptCATClose` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatclose>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_close(h_catalog : UInt64) -> Int32 = "CryptCATClose"
 
-// dll: WINTRUST.dll
-// p_prev_member: *CRYPTCATMEMBER (buffer)
+///|
+/// Win32 API `CryptCATEnumerateMember` (`WINTRUST.dll`).
+/// - `p_prev_member`: `*CRYPTCATMEMBER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatenumeratemember>
 #cfg(platform="windows")
 #borrow(p_prev_member)
 pub extern "C" fn crypt_cat_enumerate_member(h_catalog : UInt64, p_prev_member : Bytes) -> UInt64 = "CryptCATEnumerateMember"
 
-// dll: WINTRUST.dll
-// pwsz_reference_tag: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CryptCATGetMemberInfo` (`WINTRUST.dll`).
+/// - `pwsz_reference_tag`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatgetmemberinfo>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_get_member_info(h_catalog : UInt64, pwsz_reference_tag : UInt64) -> UInt64 = "CryptCATGetMemberInfo"
 
-// dll: WINTRUST.dll
-// pwsz_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CryptCATOpen` (`WINTRUST.dll`).
+/// - `pwsz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatopen>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_open(pwsz_file_name : UInt64, fdw_open_flags : UInt32, h_prov : UInt64, dw_public_version : UInt32, dw_encoding_type : UInt32) -> UInt64 = "CryptCATOpen"
 
-// dll: WINTRUST.dll
+///|
+/// Win32 API `CryptCATPersistStore` (`WINTRUST.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatpersiststore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_persist_store(h_catalog : UInt64) -> Int32 = "CryptCATPersistStore"
 

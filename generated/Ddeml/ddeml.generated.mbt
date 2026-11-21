@@ -5,65 +5,95 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ddeml"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeAbandonTransaction` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeabandontransaction>
 #cfg(platform="windows")
 pub extern "C" fn dde_abandon_transaction(id_inst : UInt32, h_conv : UInt64, id_transaction : UInt32) -> Int32 = "DdeAbandonTransaction"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeCmpStringHandles` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecmpstringhandles>
 #cfg(platform="windows")
 pub extern "C" fn dde_cmp_string_handles(hsz1 : UInt64, hsz2 : UInt64) -> Int32 = "DdeCmpStringHandles"
 
-// dll: USER32.dll
-// psz: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DdeCreateStringHandleW` (`USER32.dll`).
+/// - `psz`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatestringhandlew>
 #cfg(platform="windows")
 pub extern "C" fn dde_create_string_handle_w(id_inst : UInt32, psz : UInt64, i_code_page : Int32) -> UInt64 = "DdeCreateStringHandleW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeDisconnect` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_disconnect(h_conv : UInt64) -> Int32 = "DdeDisconnect"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeDisconnectList` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnectlist>
 #cfg(platform="windows")
 pub extern "C" fn dde_disconnect_list(h_conv_list : UInt64) -> Int32 = "DdeDisconnectList"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeEnableCallback` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeenablecallback>
 #cfg(platform="windows")
 pub extern "C" fn dde_enable_callback(id_inst : UInt32, h_conv : UInt64, w_cmd : UInt32) -> Int32 = "DdeEnableCallback"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeFreeDataHandle` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreedatahandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_free_data_handle(h_data : UInt64) -> Int32 = "DdeFreeDataHandle"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeFreeStringHandle` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreestringhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_free_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeFreeStringHandle"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeGetLastError` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn dde_get_last_error(id_inst : UInt32) -> UInt32 = "DdeGetLastError"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeImpersonateClient` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
 #cfg(platform="windows")
 pub extern "C" fn dde_impersonate_client(h_conv : UInt64) -> Int32 = "DdeImpersonateClient"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeKeepStringHandle` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddekeepstringhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_keep_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeKeepStringHandle"
 
-// dll: USER32.dll
-// psz: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeQueryStringW` (`USER32.dll`).
+/// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerystringw>
 #cfg(platform="windows")
 pub extern "C" fn dde_query_string_w(id_inst : UInt32, hsz : UInt64, psz : UInt64, cch_max : UInt32, i_code_page : Int32) -> UInt32 = "DdeQueryStringW"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeReconnect` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddereconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_reconnect(h_conv : UInt64) -> UInt64 = "DdeReconnect"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeUnaccessData` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeunaccessdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_unaccess_data(h_data : UInt64) -> Int32 = "DdeUnaccessData"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeUninitialize` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn dde_uninitialize(id_inst : UInt32) -> Int32 = "DdeUninitialize"
 

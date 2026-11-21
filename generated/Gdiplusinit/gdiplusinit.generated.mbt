@@ -5,32 +5,42 @@
 ///|
 pub const WIN32_PACKAGE : String = "Gdiplusinit"
 
-/// sizeof(GdiplusStartupInput)
+///|
+/// `sizeof(GdiplusStartupInput)` (x64 bytes).
 pub const SIZEOF_GdiplusStartupInput : Int = 24
-/// sizeof(GdiplusStartupOutput)
+///|
+/// `sizeof(GdiplusStartupOutput)` (x64 bytes).
 pub const SIZEOF_GdiplusStartupOutput : Int = 16
 
-/// offsetof(GdiplusStartupInput, GdiplusVersion)
+///|
+/// `offsetof(GdiplusStartupInput, GdiplusVersion)` (x64 bytes).
 pub const OFF_GdiplusStartupInput_GdiplusVersion : Int = 0
-/// offsetof(GdiplusStartupInput, DebugEventCallback)
+///|
+/// `offsetof(GdiplusStartupInput, DebugEventCallback)` (x64 bytes).
 pub const OFF_GdiplusStartupInput_DebugEventCallback : Int = 8
-/// offsetof(GdiplusStartupInput, SuppressBackgroundThread)
+///|
+/// `offsetof(GdiplusStartupInput, SuppressBackgroundThread)` (x64 bytes).
 pub const OFF_GdiplusStartupInput_SuppressBackgroundThread : Int = 16
-/// offsetof(GdiplusStartupInput, SuppressExternalCodecs)
+///|
+/// `offsetof(GdiplusStartupInput, SuppressExternalCodecs)` (x64 bytes).
 pub const OFF_GdiplusStartupInput_SuppressExternalCodecs : Int = 20
-/// offsetof(GdiplusStartupOutput, NotificationHook)
+///|
+/// `offsetof(GdiplusStartupOutput, NotificationHook)` (x64 bytes).
 pub const OFF_GdiplusStartupOutput_NotificationHook : Int = 0
-/// offsetof(GdiplusStartupOutput, NotificationUnhook)
+///|
+/// `offsetof(GdiplusStartupOutput, NotificationUnhook)` (x64 bytes).
 pub const OFF_GdiplusStartupOutput_NotificationUnhook : Int = 8
 
-// dll: gdiplus.dll
+///|
+/// Win32 API `GdiplusShutdown` (`gdiplus.dll`).
 #cfg(platform="windows")
 pub extern "C" fn gdiplus_shutdown(token : UInt64) -> Unit = "GdiplusShutdown"
 
-// dll: gdiplus.dll
-// token: ptr (buffer)
-// input: *GdiplusStartupInput (buffer)
-// output: *GdiplusStartupOutput (buffer)
+///|
+/// Win32 API `GdiplusStartup` (`gdiplus.dll`).
+/// - `token`: ptr (buffer)
+/// - `input`: `*GdiplusStartupInput` (buffer)
+/// - `output`: `*GdiplusStartupOutput` (buffer)
 #cfg(platform="windows")
 #borrow(token, input, output)
 pub extern "C" fn gdiplus_startup(token : Bytes, input : Bytes, output : Bytes) -> Int32 = "GdiplusStartup"

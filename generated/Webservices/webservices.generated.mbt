@@ -5,147 +5,201 @@
 ///|
 pub const WIN32_PACKAGE : String = "Webservices"
 
-/// sizeof(WS_ERROR_PROPERTY)
+///|
+/// `sizeof(WS_ERROR_PROPERTY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_error_property>
 pub const SIZEOF_WS_ERROR_PROPERTY : Int = 24
-/// sizeof(WS_HEAP_PROPERTY)
+///|
+/// `sizeof(WS_HEAP_PROPERTY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_heap_property>
 pub const SIZEOF_WS_HEAP_PROPERTY : Int = 24
-/// sizeof(WS_XML_READER_PROPERTY)
+///|
+/// `sizeof(WS_XML_READER_PROPERTY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_xml_reader_property>
 pub const SIZEOF_WS_XML_READER_PROPERTY : Int = 24
-/// sizeof(WS_XML_WRITER_PROPERTY)
+///|
+/// `sizeof(WS_XML_WRITER_PROPERTY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/webservices/ns-webservices-ws_xml_writer_property>
 pub const SIZEOF_WS_XML_WRITER_PROPERTY : Int = 24
 
-/// offsetof(WS_ERROR_PROPERTY, id)
+///|
+/// `offsetof(WS_ERROR_PROPERTY, id)` (x64 bytes).
 pub const OFF_WS_ERROR_PROPERTY_id : Int = 0
-/// offsetof(WS_ERROR_PROPERTY, value)
+///|
+/// `offsetof(WS_ERROR_PROPERTY, value)` (x64 bytes).
 pub const OFF_WS_ERROR_PROPERTY_value : Int = 8
-/// offsetof(WS_ERROR_PROPERTY, valueSize)
+///|
+/// `offsetof(WS_ERROR_PROPERTY, valueSize)` (x64 bytes).
 pub const OFF_WS_ERROR_PROPERTY_valueSize : Int = 16
-/// offsetof(WS_HEAP_PROPERTY, id)
+///|
+/// `offsetof(WS_HEAP_PROPERTY, id)` (x64 bytes).
 pub const OFF_WS_HEAP_PROPERTY_id : Int = 0
-/// offsetof(WS_HEAP_PROPERTY, value)
+///|
+/// `offsetof(WS_HEAP_PROPERTY, value)` (x64 bytes).
 pub const OFF_WS_HEAP_PROPERTY_value : Int = 8
-/// offsetof(WS_HEAP_PROPERTY, valueSize)
+///|
+/// `offsetof(WS_HEAP_PROPERTY, valueSize)` (x64 bytes).
 pub const OFF_WS_HEAP_PROPERTY_valueSize : Int = 16
-/// offsetof(WS_XML_READER_PROPERTY, id)
+///|
+/// `offsetof(WS_XML_READER_PROPERTY, id)` (x64 bytes).
 pub const OFF_WS_XML_READER_PROPERTY_id : Int = 0
-/// offsetof(WS_XML_READER_PROPERTY, value)
+///|
+/// `offsetof(WS_XML_READER_PROPERTY, value)` (x64 bytes).
 pub const OFF_WS_XML_READER_PROPERTY_value : Int = 8
-/// offsetof(WS_XML_READER_PROPERTY, valueSize)
+///|
+/// `offsetof(WS_XML_READER_PROPERTY, valueSize)` (x64 bytes).
 pub const OFF_WS_XML_READER_PROPERTY_valueSize : Int = 16
-/// offsetof(WS_XML_WRITER_PROPERTY, id)
+///|
+/// `offsetof(WS_XML_WRITER_PROPERTY, id)` (x64 bytes).
 pub const OFF_WS_XML_WRITER_PROPERTY_id : Int = 0
-/// offsetof(WS_XML_WRITER_PROPERTY, value)
+///|
+/// `offsetof(WS_XML_WRITER_PROPERTY, value)` (x64 bytes).
 pub const OFF_WS_XML_WRITER_PROPERTY_value : Int = 8
-/// offsetof(WS_XML_WRITER_PROPERTY, valueSize)
+///|
+/// `offsetof(WS_XML_WRITER_PROPERTY, valueSize)` (x64 bytes).
 pub const OFF_WS_XML_WRITER_PROPERTY_valueSize : Int = 16
 
-// dll: webservices.dll
-// source: ptr (buffer)
-// destination: ptr (buffer)
+///|
+/// Win32 API `WsCopyError` (`webservices.dll`).
+/// - `source`: ptr (buffer)
+/// - `destination`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscopyerror>
 #cfg(platform="windows")
 #borrow(source, destination)
 pub extern "C" fn ws_copy_error(source : Bytes, destination : Bytes) -> Int32 = "WsCopyError"
 
-// dll: webservices.dll
-// properties: *WS_ERROR_PROPERTY (addr; optional, 0=NULL)
-// error: ptr (buffer)
+///|
+/// Win32 API `WsCreateError` (`webservices.dll`).
+/// - `properties`: `*WS_ERROR_PROPERTY` (addr; optional, 0=NULL)
+/// - `error`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateerror>
 #cfg(platform="windows")
 #borrow(error)
 pub extern "C" fn ws_create_error(properties : UInt64, property_count : UInt32, error : Bytes) -> Int32 = "WsCreateError"
 
-// dll: webservices.dll
-// properties: *WS_HEAP_PROPERTY (addr; optional, 0=NULL)
-// heap: ptr (buffer)
-// error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WsCreateHeap` (`webservices.dll`).
+/// - `properties`: `*WS_HEAP_PROPERTY` (addr; optional, 0=NULL)
+/// - `heap`: ptr (buffer)
+/// - `error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateheap>
 #cfg(platform="windows")
 #borrow(heap)
 pub extern "C" fn ws_create_heap(max_size : UInt64, trim_size : UInt64, properties : UInt64, property_count : UInt32, heap : Bytes, error : UInt64) -> Int32 = "WsCreateHeap"
 
-// dll: webservices.dll
-// properties: *WS_XML_READER_PROPERTY (addr; optional, 0=NULL)
-// reader: ptr (buffer)
-// error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WsCreateReader` (`webservices.dll`).
+/// - `properties`: `*WS_XML_READER_PROPERTY` (addr; optional, 0=NULL)
+/// - `reader`: ptr (buffer)
+/// - `error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatereader>
 #cfg(platform="windows")
 #borrow(reader)
 pub extern "C" fn ws_create_reader(properties : UInt64, property_count : UInt32, reader : Bytes, error : UInt64) -> Int32 = "WsCreateReader"
 
-// dll: webservices.dll
-// properties: *WS_XML_WRITER_PROPERTY (addr; optional, 0=NULL)
-// writer: ptr (buffer)
-// error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WsCreateWriter` (`webservices.dll`).
+/// - `properties`: `*WS_XML_WRITER_PROPERTY` (addr; optional, 0=NULL)
+/// - `writer`: ptr (buffer)
+/// - `error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatewriter>
 #cfg(platform="windows")
 #borrow(writer)
 pub extern "C" fn ws_create_writer(properties : UInt64, property_count : UInt32, writer : Bytes, error : UInt64) -> Int32 = "WsCreateWriter"
 
-// dll: webservices.dll
-// channel: ptr (buffer)
+///|
+/// Win32 API `WsFreeChannel` (`webservices.dll`).
+/// - `channel`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreechannel>
 #cfg(platform="windows")
 #borrow(channel)
 pub extern "C" fn ws_free_channel(channel : Bytes) -> Unit = "WsFreeChannel"
 
-// dll: webservices.dll
-// error: ptr (buffer)
+///|
+/// Win32 API `WsFreeError` (`webservices.dll`).
+/// - `error`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeerror>
 #cfg(platform="windows")
 #borrow(error)
 pub extern "C" fn ws_free_error(error : Bytes) -> Unit = "WsFreeError"
 
-// dll: webservices.dll
-// heap: ptr (buffer)
+///|
+/// Win32 API `WsFreeHeap` (`webservices.dll`).
+/// - `heap`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeheap>
 #cfg(platform="windows")
 #borrow(heap)
 pub extern "C" fn ws_free_heap(heap : Bytes) -> Unit = "WsFreeHeap"
 
-// dll: webservices.dll
-// listener: ptr (buffer)
+///|
+/// Win32 API `WsFreeListener` (`webservices.dll`).
+/// - `listener`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreelistener>
 #cfg(platform="windows")
 #borrow(listener)
 pub extern "C" fn ws_free_listener(listener : Bytes) -> Unit = "WsFreeListener"
 
-// dll: webservices.dll
-// message: ptr (buffer)
+///|
+/// Win32 API `WsFreeMessage` (`webservices.dll`).
+/// - `message`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreemessage>
 #cfg(platform="windows")
 #borrow(message)
 pub extern "C" fn ws_free_message(message : Bytes) -> Unit = "WsFreeMessage"
 
-// dll: webservices.dll
-// metadata: ptr (buffer)
+///|
+/// Win32 API `WsFreeMetadata` (`webservices.dll`).
+/// - `metadata`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreemetadata>
 #cfg(platform="windows")
 #borrow(metadata)
 pub extern "C" fn ws_free_metadata(metadata : Bytes) -> Unit = "WsFreeMetadata"
 
-// dll: webservices.dll
-// reader: ptr (buffer)
+///|
+/// Win32 API `WsFreeReader` (`webservices.dll`).
+/// - `reader`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreereader>
 #cfg(platform="windows")
 #borrow(reader)
 pub extern "C" fn ws_free_reader(reader : Bytes) -> Unit = "WsFreeReader"
 
-// dll: webservices.dll
-// service_host: ptr (buffer)
+///|
+/// Win32 API `WsFreeServiceHost` (`webservices.dll`).
+/// - `service_host`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeservicehost>
 #cfg(platform="windows")
 #borrow(service_host)
 pub extern "C" fn ws_free_service_host(service_host : Bytes) -> Unit = "WsFreeServiceHost"
 
-// dll: webservices.dll
-// service_proxy: ptr (buffer)
+///|
+/// Win32 API `WsFreeServiceProxy` (`webservices.dll`).
+/// - `service_proxy`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeserviceproxy>
 #cfg(platform="windows")
 #borrow(service_proxy)
 pub extern "C" fn ws_free_service_proxy(service_proxy : Bytes) -> Unit = "WsFreeServiceProxy"
 
-// dll: webservices.dll
-// writer: ptr (buffer)
+///|
+/// Win32 API `WsFreeWriter` (`webservices.dll`).
+/// - `writer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreewriter>
 #cfg(platform="windows")
 #borrow(writer)
 pub extern "C" fn ws_free_writer(writer : Bytes) -> Unit = "WsFreeWriter"
 
-// dll: webservices.dll
-// error: ptr (buffer)
+///|
+/// Win32 API `WsResetError` (`webservices.dll`).
+/// - `error`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsreseterror>
 #cfg(platform="windows")
 #borrow(error)
 pub extern "C" fn ws_reset_error(error : Bytes) -> Int32 = "WsResetError"
 
-// dll: webservices.dll
-// heap: ptr (buffer)
-// error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `WsResetHeap` (`webservices.dll`).
+/// - `heap`: ptr (buffer)
+/// - `error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsresetheap>
 #cfg(platform="windows")
 #borrow(heap)
 pub extern "C" fn ws_reset_heap(heap : Bytes, error : UInt64) -> Int32 = "WsResetHeap"

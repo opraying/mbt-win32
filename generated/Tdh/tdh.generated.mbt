@@ -5,62 +5,98 @@
 ///|
 pub const WIN32_PACKAGE : String = "Tdh"
 
-/// sizeof(EVENT_FILTER_DESCRIPTOR)
+///|
+/// `sizeof(EVENT_FILTER_DESCRIPTOR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor>
 pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int = 16
+///|
+/// `sizeof(PROVIDER_ENUMERATION_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_enumeration_info>
+pub const SIZEOF_PROVIDER_ENUMERATION_INFO : Int = 32
 
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Ptr)
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Ptr)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int = 0
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Size)
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Size)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int = 8
-/// offsetof(EVENT_FILTER_DESCRIPTOR, Type)
+///|
+/// `offsetof(EVENT_FILTER_DESCRIPTOR, Type)` (x64 bytes).
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int = 12
+///|
+/// `offsetof(PROVIDER_ENUMERATION_INFO, NumberOfProviders)` (x64 bytes).
+pub const OFF_PROVIDER_ENUMERATION_INFO_NumberOfProviders : Int = 0
+///|
+/// `offsetof(PROVIDER_ENUMERATION_INFO, Reserved)` (x64 bytes).
+pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int = 4
+///|
+/// `offsetof(PROVIDER_ENUMERATION_INFO, TraceProviderInfoArray)` (x64 bytes).
+pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 8
 
-// dll: tdh.dll
-// event_filter_descriptor: *EVENT_FILTER_DESCRIPTOR (buffer)
+///|
+/// Win32 API `TdhCleanupPayloadEventFilterDescriptor` (`tdh.dll`).
+/// - `event_filter_descriptor`: `*EVENT_FILTER_DESCRIPTOR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhcleanuppayloadeventfilterdescriptor>
 #cfg(platform="windows")
 #borrow(event_filter_descriptor)
 pub extern "C" fn tdh_cleanup_payload_event_filter_descriptor(event_filter_descriptor : Bytes) -> UInt32 = "TdhCleanupPayloadEventFilterDescriptor"
 
-// dll: tdh.dll
+///|
+/// Win32 API `TdhCloseDecodingHandle` (`tdh.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhclosedecodinghandle>
 #cfg(platform="windows")
 pub extern "C" fn tdh_close_decoding_handle(handle : UInt64) -> UInt32 = "TdhCloseDecodingHandle"
 
-// dll: tdh.dll
-// payload_filter: ptr (buffer)
+///|
+/// Win32 API `TdhDeletePayloadFilter` (`tdh.dll`).
+/// - `payload_filter`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhdeletepayloadfilter>
 #cfg(platform="windows")
 #borrow(payload_filter)
 pub extern "C" fn tdh_delete_payload_filter(payload_filter : Bytes) -> UInt32 = "TdhDeletePayloadFilter"
 
-// dll: TDH.dll
-// p_buffer: *PROVIDER_ENUMERATION_INFO (addr; optional, 0=NULL)
-// p_buffer_size: ptr (buffer)
+///|
+/// Win32 API `TdhEnumerateProviders` (`TDH.dll`).
+/// - `p_buffer`: `*PROVIDER_ENUMERATION_INFO` (addr; optional, 0=NULL)
+/// - `p_buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviders>
 #cfg(platform="windows")
 #borrow(p_buffer_size)
 pub extern "C" fn tdh_enumerate_providers(p_buffer : UInt64, p_buffer_size : Bytes) -> UInt32 = "TdhEnumerateProviders"
 
-// dll: TDH.dll
-// manifest: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `TdhLoadManifest` (`TDH.dll`).
+/// - `manifest`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifest>
 #cfg(platform="windows")
 pub extern "C" fn tdh_load_manifest(manifest : UInt64) -> UInt32 = "TdhLoadManifest"
 
-// dll: TDH.dll
-// p_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TdhLoadManifestFromMemory` (`TDH.dll`).
+/// - `p_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifestfrommemory>
 #cfg(platform="windows")
 pub extern "C" fn tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "TdhLoadManifestFromMemory"
 
-// dll: tdh.dll
-// handle: ptr (buffer)
+///|
+/// Win32 API `TdhOpenDecodingHandle` (`tdh.dll`).
+/// - `handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhopendecodinghandle>
 #cfg(platform="windows")
 #borrow(handle)
 pub extern "C" fn tdh_open_decoding_handle(handle : Bytes) -> UInt32 = "TdhOpenDecodingHandle"
 
-// dll: TDH.dll
-// manifest: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `TdhUnloadManifest` (`TDH.dll`).
+/// - `manifest`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifest>
 #cfg(platform="windows")
 pub extern "C" fn tdh_unload_manifest(manifest : UInt64) -> UInt32 = "TdhUnloadManifest"
 
-// dll: TDH.dll
-// p_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TdhUnloadManifestFromMemory` (`TDH.dll`).
+/// - `p_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifestfrommemory>
 #cfg(platform="windows")
 pub extern "C" fn tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "TdhUnloadManifestFromMemory"
 

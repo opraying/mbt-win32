@@ -5,60 +5,82 @@
 ///|
 pub const WIN32_PACKAGE : String = "Iphlpapi"
 
-// dll: IPHLPAPI.dll
-// nte_context: ptr (buffer)
-// nte_instance: ptr (buffer)
+///|
+/// Win32 API `AddIPAddress` (`IPHLPAPI.dll`).
+/// - `nte_context`: ptr (buffer)
+/// - `nte_instance`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-addipaddress>
 #cfg(platform="windows")
 #borrow(nte_context, nte_instance)
 pub extern "C" fn add_ip_address(address : UInt32, ip_mask : UInt32, if_index : UInt32, nte_context : Bytes, nte_instance : Bytes) -> UInt32 = "AddIPAddress"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `CreateProxyArpEntry` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-createproxyarpentry>
 #cfg(platform="windows")
 pub extern "C" fn create_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "CreateProxyArpEntry"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `DeleteIPAddress` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-deleteipaddress>
 #cfg(platform="windows")
 pub extern "C" fn delete_ip_address(nte_context : UInt32) -> UInt32 = "DeleteIPAddress"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `DeleteProxyArpEntry` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-deleteproxyarpentry>
 #cfg(platform="windows")
 pub extern "C" fn delete_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "DeleteProxyArpEntry"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `FlushIpNetTable` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-flushipnettable>
 #cfg(platform="windows")
 pub extern "C" fn flush_ip_net_table(dw_if_index : UInt32) -> UInt32 = "FlushIpNetTable"
 
-// dll: IPHLPAPI.dll
-// pdw_best_if_index: ptr (buffer)
+///|
+/// Win32 API `GetBestInterface` (`IPHLPAPI.dll`).
+/// - `pdw_best_if_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getbestinterface>
 #cfg(platform="windows")
 #borrow(pdw_best_if_index)
 pub extern "C" fn get_best_interface(dw_dest_addr : UInt32, pdw_best_if_index : Bytes) -> UInt32 = "GetBestInterface"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `GetFriendlyIfIndex` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getfriendlyifindex>
 #cfg(platform="windows")
 pub extern "C" fn get_friendly_if_index(if_index : UInt32) -> UInt32 = "GetFriendlyIfIndex"
 
-// dll: IPHLPAPI.dll
-// pdw_num_if: ptr (buffer)
+///|
+/// Win32 API `GetNumberOfInterfaces` (`IPHLPAPI.dll`).
+/// - `pdw_num_if`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getnumberofinterfaces>
 #cfg(platform="windows")
 #borrow(pdw_num_if)
 pub extern "C" fn get_number_of_interfaces(pdw_num_if : Bytes) -> UInt32 = "GetNumberOfInterfaces"
 
-// dll: IPHLPAPI.dll
-// hop_count: ptr (buffer)
-// rtt: ptr (buffer)
+///|
+/// Win32 API `GetRTTAndHopCount` (`IPHLPAPI.dll`).
+/// - `hop_count`: ptr (buffer)
+/// - `rtt`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
 #borrow(hop_count, rtt)
 pub extern "C" fn get_rtt_and_hop_count(dest_ip_address : UInt32, hop_count : Bytes, max_hops : UInt32, rtt : Bytes) -> Int32 = "GetRTTAndHopCount"
 
-// dll: IPHLPAPI.dll
-// p_mac_addr: ptr (addr; 0=NULL)
-// phy_addr_len: ptr (buffer)
+///|
+/// Win32 API `SendARP` (`IPHLPAPI.dll`).
+/// - `p_mac_addr`: ptr (addr; 0=NULL)
+/// - `phy_addr_len`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-sendarp>
 #cfg(platform="windows")
 #borrow(phy_addr_len)
 pub extern "C" fn send_arp(dest_ip : UInt32, src_ip : UInt32, p_mac_addr : UInt64, phy_addr_len : Bytes) -> UInt32 = "SendARP"
 
-// dll: IPHLPAPI.dll
+///|
+/// Win32 API `SetIpTTL` (`IPHLPAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-setipttl>
 #cfg(platform="windows")
 pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
 

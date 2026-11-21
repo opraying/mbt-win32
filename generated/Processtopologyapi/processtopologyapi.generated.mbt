@@ -5,98 +5,134 @@
 ///|
 pub const WIN32_PACKAGE : String = "Processtopologyapi"
 
-/// sizeof(GROUP_AFFINITY)
+///|
+/// `sizeof(GROUP_AFFINITY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity>
 pub const SIZEOF_GROUP_AFFINITY : Int = 16
-/// sizeof(SYSTEM_CPU_SET_INFORMATION)
+///|
+/// `sizeof(SYSTEM_CPU_SET_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_cpu_set_information>
 pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int = 32
 
-/// offsetof(GROUP_AFFINITY, Mask)
+///|
+/// `offsetof(GROUP_AFFINITY, Mask)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Mask : Int = 0
-/// offsetof(GROUP_AFFINITY, Group)
+///|
+/// `offsetof(GROUP_AFFINITY, Group)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Group : Int = 8
-/// offsetof(GROUP_AFFINITY, Reserved)
+///|
+/// `offsetof(GROUP_AFFINITY, Reserved)` (x64 bytes).
 pub const OFF_GROUP_AFFINITY_Reserved : Int = 10
-/// offsetof(SYSTEM_CPU_SET_INFORMATION, Size)
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Size)` (x64 bytes).
 pub const OFF_SYSTEM_CPU_SET_INFORMATION_Size : Int = 0
-/// offsetof(SYSTEM_CPU_SET_INFORMATION, Type)
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Type)` (x64 bytes).
 pub const OFF_SYSTEM_CPU_SET_INFORMATION_Type : Int = 4
-/// offsetof(SYSTEM_CPU_SET_INFORMATION, Anonymous)
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Anonymous)` (x64 bytes).
 pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int = 8
 
-// dll: KERNEL32.dll
-// cpu_set_masks: *GROUP_AFFINITY (addr; optional, 0=NULL)
-// required_mask_count: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
+/// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - `required_mask_count`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
 pub extern "C" fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetProcessDefaultCpuSetMasks"
 
-// dll: KERNEL32.dll
-// cpu_set_ids: ptr (addr; optional, 0=NULL)
-// required_id_count: ptr (buffer)
+///|
+/// Win32 API `GetProcessDefaultCpuSets` (`KERNEL32.dll`).
+/// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
+/// - `required_id_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusets>
 #cfg(platform="windows")
 #borrow(required_id_count)
 pub extern "C" fn get_process_default_cpu_sets(process : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32, required_id_count : Bytes) -> Int32 = "GetProcessDefaultCpuSets"
 
-// dll: KERNEL32.dll
-// group_count: ptr (addr; 0=NULL)
-// group_array: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetProcessGroupAffinity` (`KERNEL32.dll`).
+/// - `group_count`: ptr (addr; 0=NULL)
+/// - `group_array`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getprocessgroupaffinity>
 #cfg(platform="windows")
 pub extern "C" fn get_process_group_affinity(h_process : UInt64, group_count : UInt64, group_array : UInt64) -> Int32 = "GetProcessGroupAffinity"
 
-// dll: KERNEL32.dll
-// information: *SYSTEM_CPU_SET_INFORMATION (addr; optional, 0=NULL)
-// returned_length: ptr (buffer)
-// process: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetSystemCpuSetInformation` (`KERNEL32.dll`).
+/// - `information`: `*SYSTEM_CPU_SET_INFORMATION` (addr; optional, 0=NULL)
+/// - `returned_length`: ptr (buffer)
+/// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/ProcThread/getsystemcpusetinformation>
 #cfg(platform="windows")
 #borrow(returned_length)
 pub extern "C" fn get_system_cpu_set_information(information : UInt64, buffer_length : UInt32, returned_length : Bytes, process : UInt64, flags : UInt32) -> Int32 = "GetSystemCpuSetInformation"
 
-// dll: KERNEL32.dll
-// group_affinity: *GROUP_AFFINITY (buffer)
+///|
+/// Win32 API `GetThreadGroupAffinity` (`KERNEL32.dll`).
+/// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
 pub extern "C" fn get_thread_group_affinity(h_thread : UInt64, group_affinity : Bytes) -> Int32 = "GetThreadGroupAffinity"
 
-// dll: KERNEL32.dll
-// cpu_set_masks: *GROUP_AFFINITY (addr; optional, 0=NULL)
-// required_mask_count: ptr (addr; 0=NULL)
+///|
+/// Win32 API `GetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
+/// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - `required_mask_count`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetThreadSelectedCpuSetMasks"
 
-// dll: KERNEL32.dll
-// cpu_set_ids: ptr (addr; optional, 0=NULL)
-// required_id_count: ptr (buffer)
+///|
+/// Win32 API `GetThreadSelectedCpuSets` (`KERNEL32.dll`).
+/// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
+/// - `required_id_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusets>
 #cfg(platform="windows")
 #borrow(required_id_count)
 pub extern "C" fn get_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32, required_id_count : Bytes) -> Int32 = "GetThreadSelectedCpuSets"
 
-// dll: api-ms-win-gaming-expandedresources-l1-1-0.dll
+///|
+/// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
 #cfg(platform="windows")
 pub extern "C" fn release_exclusive_cpu_sets() -> Int32 = "ReleaseExclusiveCpuSets"
 
-// dll: KERNEL32.dll
-// cpu_set_masks: *GROUP_AFFINITY (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
+/// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusetmasks>
 #cfg(platform="windows")
 pub extern "C" fn set_process_default_cpu_set_masks(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16) -> Int32 = "SetProcessDefaultCpuSetMasks"
 
-// dll: KERNEL32.dll
-// cpu_set_ids: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetProcessDefaultCpuSets` (`KERNEL32.dll`).
+/// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusets>
 #cfg(platform="windows")
 pub extern "C" fn set_process_default_cpu_sets(process : UInt64, cpu_set_ids : UInt64, cpu_set_id_count : UInt32) -> Int32 = "SetProcessDefaultCpuSets"
 
-// dll: KERNEL32.dll
-// group_affinity: *GROUP_AFFINITY (buffer)
-// previous_group_affinity: *GROUP_AFFINITY (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadGroupAffinity` (`KERNEL32.dll`).
+/// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
+/// - `previous_group_affinity`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-setthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
 pub extern "C" fn set_thread_group_affinity(h_thread : UInt64, group_affinity : Bytes, previous_group_affinity : UInt64) -> Int32 = "SetThreadGroupAffinity"
 
-// dll: KERNEL32.dll
-// cpu_set_masks: *GROUP_AFFINITY (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
+/// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusetmasks>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16) -> Int32 = "SetThreadSelectedCpuSetMasks"
 
-// dll: KERNEL32.dll
-// cpu_set_ids: ptr (buffer)
+///|
+/// Win32 API `SetThreadSelectedCpuSets` (`KERNEL32.dll`).
+/// - `cpu_set_ids`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusets>
 #cfg(platform="windows")
 #borrow(cpu_set_ids)
 pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : Bytes, cpu_set_id_count : UInt32) -> Int32 = "SetThreadSelectedCpuSets"

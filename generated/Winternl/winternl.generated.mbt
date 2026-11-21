@@ -5,90 +5,122 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winternl"
 
-/// sizeof(STRING)
+///|
+/// `sizeof(STRING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-string>
 pub const SIZEOF_STRING : Int = 16
-/// sizeof(UNICODE_STRING)
+///|
+/// `sizeof(UNICODE_STRING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
 pub const SIZEOF_UNICODE_STRING : Int = 16
 
-/// offsetof(STRING, Length)
+///|
+/// `offsetof(STRING, Length)` (x64 bytes).
 pub const OFF_STRING_Length : Int = 0
-/// offsetof(STRING, MaximumLength)
+///|
+/// `offsetof(STRING, MaximumLength)` (x64 bytes).
 pub const OFF_STRING_MaximumLength : Int = 2
-/// offsetof(STRING, Buffer)
+///|
+/// `offsetof(STRING, Buffer)` (x64 bytes).
 pub const OFF_STRING_Buffer : Int = 8
-/// offsetof(UNICODE_STRING, Length)
+///|
+/// `offsetof(UNICODE_STRING, Length)` (x64 bytes).
 pub const OFF_UNICODE_STRING_Length : Int = 0
-/// offsetof(UNICODE_STRING, MaximumLength)
+///|
+/// `offsetof(UNICODE_STRING, MaximumLength)` (x64 bytes).
 pub const OFF_UNICODE_STRING_MaximumLength : Int = 2
-/// offsetof(UNICODE_STRING, Buffer)
+///|
+/// `offsetof(UNICODE_STRING, Buffer)` (x64 bytes).
 pub const OFF_UNICODE_STRING_Buffer : Int = 8
 
-// dll: ntdll.dll
-// string: ptr (addr; 0=NULL)
-// value: ptr (buffer)
+///|
+/// Win32 API `RtlCharToInteger` (`ntdll.dll`).
+/// - `string`: ptr (addr; 0=NULL)
+/// - `value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlchartointeger>
 #cfg(platform="windows")
 #borrow(value)
 pub extern "C" fn rtl_char_to_integer(string : UInt64, base : UInt32, value : Bytes) -> Int32 = "RtlCharToInteger"
 
-// dll: ntdll.dll
-// unicode_string: *UNICODE_STRING (buffer)
+///|
+/// Win32 API `RtlConvertSidToUnicodeString` (`ntdll.dll`).
+/// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlconvertsidtounicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
 pub extern "C" fn rtl_convert_sid_to_unicode_string(unicode_string : Bytes, sid : UInt64, allocate_destination_string : Byte) -> Int32 = "RtlConvertSidToUnicodeString"
 
-// dll: ntdll.dll
-// ansi_string: *STRING (buffer)
+///|
+/// Win32 API `RtlFreeAnsiString` (`ntdll.dll`).
+/// - `ansi_string`: `*STRING` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeansistring>
 #cfg(platform="windows")
 #borrow(ansi_string)
 pub extern "C" fn rtl_free_ansi_string(ansi_string : Bytes) -> Unit = "RtlFreeAnsiString"
 
-// dll: ntdll.dll
-// oem_string: *STRING (buffer)
+///|
+/// Win32 API `RtlFreeOemString` (`ntdll.dll`).
+/// - `oem_string`: `*STRING` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeoemstring>
 #cfg(platform="windows")
 #borrow(oem_string)
 pub extern "C" fn rtl_free_oem_string(oem_string : Bytes) -> Unit = "RtlFreeOemString"
 
-// dll: ntdll.dll
-// unicode_string: *UNICODE_STRING (buffer)
+///|
+/// Win32 API `RtlFreeUnicodeString` (`ntdll.dll`).
+/// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
 pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "RtlFreeUnicodeString"
 
-// dll: ntdll.dll
-// name: *UNICODE_STRING (buffer)
-// oem_name: *STRING (buffer)
-// name_contains_spaces: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlIsNameLegalDOS8Dot3` (`ntdll.dll`).
+/// - `name`: `*UNICODE_STRING` (buffer)
+/// - `oem_name`: `*STRING` (buffer)
+/// - `name_contains_spaces`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlisnamelegaldos8dot3>
 #cfg(platform="windows")
 #borrow(name, oem_name)
 pub extern "C" fn rtl_is_name_legal_dos8_dot3(name : Bytes, oem_name : Bytes, name_contains_spaces : UInt64) -> Byte = "RtlIsNameLegalDOS8Dot3"
 
-// dll: ntdll.dll
-// local_time: ptr (buffer)
-// system_time: ptr (buffer)
+///|
+/// Win32 API `RtlLocalTimeToSystemTime` (`ntdll.dll`).
+/// - `local_time`: ptr (buffer)
+/// - `system_time`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtllocaltimetosystemtime>
 #cfg(platform="windows")
 #borrow(local_time, system_time)
 pub extern "C" fn rtl_local_time_to_system_time(local_time : Bytes, system_time : Bytes) -> Int32 = "RtlLocalTimeToSystemTime"
 
-// dll: ntdll.dll
+///|
+/// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlntstatustodoserror>
 #cfg(platform="windows")
 pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtStatusToDosError"
 
-// dll: ntdll.dll
-// time: ptr (buffer)
-// elapsed_seconds: ptr (buffer)
+///|
+/// Win32 API `RtlTimeToSecondsSince1970` (`ntdll.dll`).
+/// - `time`: ptr (buffer)
+/// - `elapsed_seconds`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtltimetosecondssince1970>
 #cfg(platform="windows")
 #borrow(time, elapsed_seconds)
 pub extern "C" fn rtl_time_to_seconds_since1970(time : Bytes, elapsed_seconds : Bytes) -> Byte = "RtlTimeToSecondsSince1970"
 
-// dll: ntdll.dll
-// bytes_in_multi_byte_string: ptr (buffer)
-// unicode_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlUnicodeToMultiByteSize` (`ntdll.dll`).
+/// - `bytes_in_multi_byte_string`: ptr (buffer)
+/// - `unicode_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodetomultibytesize>
 #cfg(platform="windows")
 #borrow(bytes_in_multi_byte_string)
 pub extern "C" fn rtl_unicode_to_multi_byte_size(bytes_in_multi_byte_string : Bytes, unicode_string : UInt64, bytes_in_unicode_string : UInt32) -> Int32 = "RtlUnicodeToMultiByteSize"
 
-// dll: ntdll.dll
-// seed: ptr (buffer)
+///|
+/// Win32 API `RtlUniform` (`ntdll.dll`).
+/// - `seed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtluniform>
 #cfg(platform="windows")
 #borrow(seed)
 pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"

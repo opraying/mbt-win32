@@ -81,7 +81,7 @@ test "ir_cache_path changes when interfaces change and uses wir6" {
     "Sysinfoapi",
     ifaces=["IUnknown", "IDXGIFactory"],
   )
-  assert_true(p0.contains("/vwir6/"))
+  assert_true(p0.contains("/vwir7/"))
   assert_true(p0 != p1)
   assert_true(p1 != p2)
   assert_true(p0 != p2)
@@ -136,6 +136,7 @@ test "wir5 roundtrip preserves COM interfaces, GUIDs, and vtable slots" {
         ],
       },
     ],
+    doc_urls: Map([]),
   }
   let bytes = ir.to_hir_bytes()
   let back = match UnitIr::from_hir_bytes(bytes) {
@@ -168,6 +169,7 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let no_iface_mbt = emit_mbt(no_iface_ir, "Sysinfoapi")
   assert_true(!no_iface_mbt.contains("@Win32Runtime"))
@@ -209,6 +211,7 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
         ],
       },
     ],
+    doc_urls: Map([]),
   }
   let mbt = emit_mbt(edge_ir, "Edge")
   assert_true(
@@ -417,6 +420,7 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
         ],
       },
     ],
+    doc_urls: Map([]),
   }
   let mbt = emit_mbt(ir, "Overload")
   // Regular method duplicate param + keyword escaping

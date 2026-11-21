@@ -5,72 +5,100 @@
 ///|
 pub const WIN32_PACKAGE : String = "Timeapi"
 
-/// sizeof(LARGE_INTEGER)
+///|
+/// `sizeof(LARGE_INTEGER)` (x64 bytes).
 pub const SIZEOF_LARGE_INTEGER : Int = 8
-/// sizeof(MMTIME)
+///|
+/// `sizeof(MMTIME)` (x64 bytes).
 pub const SIZEOF_MMTIME : Int = 12
-/// sizeof(TIMECAPS)
+///|
+/// `sizeof(TIMECAPS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/ns-timeapi-timecaps>
 pub const SIZEOF_TIMECAPS : Int = 8
 
-/// offsetof(MMTIME, wType)
+///|
+/// `offsetof(MMTIME, wType)` (x64 bytes).
 pub const OFF_MMTIME_wType : Int = 0
-/// offsetof(MMTIME, u)
+///|
+/// `offsetof(MMTIME, u)` (x64 bytes).
 pub const OFF_MMTIME_u : Int = 4
-/// offsetof(TIMECAPS, wPeriodMin)
+///|
+/// `offsetof(TIMECAPS, wPeriodMin)` (x64 bytes).
 pub const OFF_TIMECAPS_wPeriodMin : Int = 0
-/// offsetof(TIMECAPS, wPeriodMax)
+///|
+/// `offsetof(TIMECAPS, wPeriodMax)` (x64 bytes).
 pub const OFF_TIMECAPS_wPeriodMax : Int = 4
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetTickCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count() -> UInt32 = "GetTickCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetTickCount64` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count64() -> UInt64 = "GetTickCount64"
 
-// dll: KERNEL32.dll
-// lp_performance_count: ptr (buffer)
+///|
+/// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
+/// - `lp_performance_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
 pub extern "C" fn query_performance_counter(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
 
-// dll: KERNEL32.dll
-// lp_frequency: ptr (buffer)
+///|
+/// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
+/// - `lp_frequency`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
 pub extern "C" fn query_performance_frequency(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"
 
-// dll: WINMM.dll
+///|
+/// Win32 API `timeBeginPeriod` (`WINMM.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timebeginperiod>
 #cfg(platform="windows")
 pub extern "C" fn time_begin_period(u_period : UInt32) -> UInt32 = "timeBeginPeriod"
 
-// dll: WINMM.dll
+///|
+/// Win32 API `timeEndPeriod` (`WINMM.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timeendperiod>
 #cfg(platform="windows")
 pub extern "C" fn time_end_period(u_period : UInt32) -> UInt32 = "timeEndPeriod"
 
-// dll: WINMM.dll
-// ptc: *TIMECAPS (buffer)
+///|
+/// Win32 API `timeGetDevCaps` (`WINMM.dll`).
+/// - `ptc`: `*TIMECAPS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetdevcaps>
 #cfg(platform="windows")
 #borrow(ptc)
 pub extern "C" fn time_get_dev_caps(ptc : Bytes, cbtc : UInt32) -> UInt32 = "timeGetDevCaps"
 
-// dll: WINMM.dll
-// pmmt: *MMTIME (buffer)
+///|
+/// Win32 API `timeGetSystemTime` (`WINMM.dll`).
+/// - `pmmt`: `*MMTIME` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetsystemtime>
 #cfg(platform="windows")
 #borrow(pmmt)
 pub extern "C" fn time_get_system_time(pmmt : Bytes, cbmmt : UInt32) -> UInt32 = "timeGetSystemTime"
 
-// dll: WINMM.dll
+///|
+/// Win32 API `timeGetTime` (`WINMM.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegettime>
 #cfg(platform="windows")
 pub extern "C" fn time_get_time() -> UInt32 = "timeGetTime"
 
-// dll: WINMM.dll
+///|
+/// Win32 API `timeKillEvent` (`WINMM.dll`).
 #cfg(platform="windows")
 pub extern "C" fn time_kill_event(u_timer_id : UInt32) -> UInt32 = "timeKillEvent"
 
-// dll: WINMM.dll
-// fptc: callback LPTIMECALLBACK (code address)
+///|
+/// Win32 API `timeSetEvent` (`WINMM.dll`).
+/// - `fptc`: callback `LPTIMECALLBACK` (code address)
 #cfg(platform="windows")
 pub extern "C" fn time_set_event(u_delay : UInt32, u_resolution : UInt32, fptc : UInt64, dw_user : UInt64, fu_event : UInt32) -> UInt32 = "timeSetEvent"
 

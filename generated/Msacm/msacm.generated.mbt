@@ -5,250 +5,362 @@
 ///|
 pub const WIN32_PACKAGE : String = "Msacm"
 
-/// sizeof(ACMDRIVERDETAILSW)
+///|
+/// `sizeof(ACMDRIVERDETAILSW)` (x64 bytes).
 pub const SIZEOF_ACMDRIVERDETAILSW : Int = 1804
-/// sizeof(ACMFILTERDETAILSW)
+///|
+/// `sizeof(ACMFILTERDETAILSW)` (x64 bytes).
 pub const SIZEOF_ACMFILTERDETAILSW : Int = 284
-/// sizeof(ACMFILTERTAGDETAILSW)
+///|
+/// `sizeof(ACMFILTERTAGDETAILSW)` (x64 bytes).
 pub const SIZEOF_ACMFILTERTAGDETAILSW : Int = 120
-/// sizeof(ACMFORMATTAGDETAILSW)
+///|
+/// `sizeof(ACMFORMATTAGDETAILSW)` (x64 bytes).
 pub const SIZEOF_ACMFORMATTAGDETAILSW : Int = 120
-/// sizeof(ACMSTREAMHEADER)
+///|
+/// `sizeof(ACMSTREAMHEADER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/msacm/ns-msacm-acmstreamheader>
 pub const SIZEOF_ACMSTREAMHEADER : Int = 124
-/// sizeof(WAVEFORMATEX)
+///|
+/// `sizeof(WAVEFORMATEX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformatex>
 pub const SIZEOF_WAVEFORMATEX : Int = 18
-/// sizeof(tACMFORMATDETAILSW)
+///|
+/// `sizeof(tACMFORMATDETAILSW)` (x64 bytes).
 pub const SIZEOF_tACMFORMATDETAILSW : Int = 284
 
-/// offsetof(ACMDRIVERDETAILSW, cbStruct)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, cbStruct)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_cbStruct : Int = 0
-/// offsetof(ACMDRIVERDETAILSW, fccType)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, fccType)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_fccType : Int = 4
-/// offsetof(ACMDRIVERDETAILSW, fccComp)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, fccComp)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_fccComp : Int = 8
-/// offsetof(ACMDRIVERDETAILSW, wMid)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, wMid)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_wMid : Int = 12
-/// offsetof(ACMDRIVERDETAILSW, wPid)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, wPid)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_wPid : Int = 14
-/// offsetof(ACMDRIVERDETAILSW, vdwACM)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, vdwACM)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_vdwACM : Int = 16
-/// offsetof(ACMDRIVERDETAILSW, vdwDriver)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, vdwDriver)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_vdwDriver : Int = 20
-/// offsetof(ACMDRIVERDETAILSW, fdwSupport)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, fdwSupport)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_fdwSupport : Int = 24
-/// offsetof(ACMDRIVERDETAILSW, cFormatTags)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, cFormatTags)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_cFormatTags : Int = 28
-/// offsetof(ACMDRIVERDETAILSW, cFilterTags)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, cFilterTags)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_cFilterTags : Int = 32
-/// offsetof(ACMDRIVERDETAILSW, hicon)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, hicon)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_hicon : Int = 36
-/// offsetof(ACMDRIVERDETAILSW, szShortName)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, szShortName)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_szShortName : Int = 44
-/// offsetof(ACMDRIVERDETAILSW, szLongName)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, szLongName)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_szLongName : Int = 108
-/// offsetof(ACMDRIVERDETAILSW, szCopyright)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, szCopyright)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_szCopyright : Int = 364
-/// offsetof(ACMDRIVERDETAILSW, szLicensing)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, szLicensing)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_szLicensing : Int = 524
-/// offsetof(ACMDRIVERDETAILSW, szFeatures)
+///|
+/// `offsetof(ACMDRIVERDETAILSW, szFeatures)` (x64 bytes).
 pub const OFF_ACMDRIVERDETAILSW_szFeatures : Int = 780
-/// offsetof(ACMFILTERDETAILSW, cbStruct)
+///|
+/// `offsetof(ACMFILTERDETAILSW, cbStruct)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_cbStruct : Int = 0
-/// offsetof(ACMFILTERDETAILSW, dwFilterIndex)
+///|
+/// `offsetof(ACMFILTERDETAILSW, dwFilterIndex)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_dwFilterIndex : Int = 4
-/// offsetof(ACMFILTERDETAILSW, dwFilterTag)
+///|
+/// `offsetof(ACMFILTERDETAILSW, dwFilterTag)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_dwFilterTag : Int = 8
-/// offsetof(ACMFILTERDETAILSW, fdwSupport)
+///|
+/// `offsetof(ACMFILTERDETAILSW, fdwSupport)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_fdwSupport : Int = 12
-/// offsetof(ACMFILTERDETAILSW, pwfltr)
+///|
+/// `offsetof(ACMFILTERDETAILSW, pwfltr)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_pwfltr : Int = 16
-/// offsetof(ACMFILTERDETAILSW, cbwfltr)
+///|
+/// `offsetof(ACMFILTERDETAILSW, cbwfltr)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_cbwfltr : Int = 24
-/// offsetof(ACMFILTERDETAILSW, szFilter)
+///|
+/// `offsetof(ACMFILTERDETAILSW, szFilter)` (x64 bytes).
 pub const OFF_ACMFILTERDETAILSW_szFilter : Int = 28
-/// offsetof(ACMFILTERTAGDETAILSW, cbStruct)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, cbStruct)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_cbStruct : Int = 0
-/// offsetof(ACMFILTERTAGDETAILSW, dwFilterTagIndex)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, dwFilterTagIndex)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_dwFilterTagIndex : Int = 4
-/// offsetof(ACMFILTERTAGDETAILSW, dwFilterTag)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, dwFilterTag)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_dwFilterTag : Int = 8
-/// offsetof(ACMFILTERTAGDETAILSW, cbFilterSize)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, cbFilterSize)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_cbFilterSize : Int = 12
-/// offsetof(ACMFILTERTAGDETAILSW, fdwSupport)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, fdwSupport)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_fdwSupport : Int = 16
-/// offsetof(ACMFILTERTAGDETAILSW, cStandardFilters)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, cStandardFilters)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_cStandardFilters : Int = 20
-/// offsetof(ACMFILTERTAGDETAILSW, szFilterTag)
+///|
+/// `offsetof(ACMFILTERTAGDETAILSW, szFilterTag)` (x64 bytes).
 pub const OFF_ACMFILTERTAGDETAILSW_szFilterTag : Int = 24
-/// offsetof(ACMFORMATTAGDETAILSW, cbStruct)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, cbStruct)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_cbStruct : Int = 0
-/// offsetof(ACMFORMATTAGDETAILSW, dwFormatTagIndex)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, dwFormatTagIndex)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_dwFormatTagIndex : Int = 4
-/// offsetof(ACMFORMATTAGDETAILSW, dwFormatTag)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, dwFormatTag)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_dwFormatTag : Int = 8
-/// offsetof(ACMFORMATTAGDETAILSW, cbFormatSize)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, cbFormatSize)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_cbFormatSize : Int = 12
-/// offsetof(ACMFORMATTAGDETAILSW, fdwSupport)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, fdwSupport)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_fdwSupport : Int = 16
-/// offsetof(ACMFORMATTAGDETAILSW, cStandardFormats)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, cStandardFormats)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_cStandardFormats : Int = 20
-/// offsetof(ACMFORMATTAGDETAILSW, szFormatTag)
+///|
+/// `offsetof(ACMFORMATTAGDETAILSW, szFormatTag)` (x64 bytes).
 pub const OFF_ACMFORMATTAGDETAILSW_szFormatTag : Int = 24
-/// offsetof(ACMSTREAMHEADER, cbStruct)
+///|
+/// `offsetof(ACMSTREAMHEADER, cbStruct)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_cbStruct : Int = 0
-/// offsetof(ACMSTREAMHEADER, fdwStatus)
+///|
+/// `offsetof(ACMSTREAMHEADER, fdwStatus)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_fdwStatus : Int = 4
-/// offsetof(ACMSTREAMHEADER, dwUser)
+///|
+/// `offsetof(ACMSTREAMHEADER, dwUser)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_dwUser : Int = 8
-/// offsetof(ACMSTREAMHEADER, pbSrc)
+///|
+/// `offsetof(ACMSTREAMHEADER, pbSrc)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_pbSrc : Int = 16
-/// offsetof(ACMSTREAMHEADER, cbSrcLength)
+///|
+/// `offsetof(ACMSTREAMHEADER, cbSrcLength)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_cbSrcLength : Int = 24
-/// offsetof(ACMSTREAMHEADER, cbSrcLengthUsed)
+///|
+/// `offsetof(ACMSTREAMHEADER, cbSrcLengthUsed)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_cbSrcLengthUsed : Int = 28
-/// offsetof(ACMSTREAMHEADER, dwSrcUser)
+///|
+/// `offsetof(ACMSTREAMHEADER, dwSrcUser)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_dwSrcUser : Int = 32
-/// offsetof(ACMSTREAMHEADER, pbDst)
+///|
+/// `offsetof(ACMSTREAMHEADER, pbDst)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_pbDst : Int = 40
-/// offsetof(ACMSTREAMHEADER, cbDstLength)
+///|
+/// `offsetof(ACMSTREAMHEADER, cbDstLength)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_cbDstLength : Int = 48
-/// offsetof(ACMSTREAMHEADER, cbDstLengthUsed)
+///|
+/// `offsetof(ACMSTREAMHEADER, cbDstLengthUsed)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_cbDstLengthUsed : Int = 52
-/// offsetof(ACMSTREAMHEADER, dwDstUser)
+///|
+/// `offsetof(ACMSTREAMHEADER, dwDstUser)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_dwDstUser : Int = 56
-/// offsetof(ACMSTREAMHEADER, dwReservedDriver)
+///|
+/// `offsetof(ACMSTREAMHEADER, dwReservedDriver)` (x64 bytes).
 pub const OFF_ACMSTREAMHEADER_dwReservedDriver : Int = 64
-/// offsetof(WAVEFORMATEX, wFormatTag)
+///|
+/// `offsetof(WAVEFORMATEX, wFormatTag)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_wFormatTag : Int = 0
-/// offsetof(WAVEFORMATEX, nChannels)
+///|
+/// `offsetof(WAVEFORMATEX, nChannels)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nChannels : Int = 2
-/// offsetof(WAVEFORMATEX, nSamplesPerSec)
+///|
+/// `offsetof(WAVEFORMATEX, nSamplesPerSec)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int = 4
-/// offsetof(WAVEFORMATEX, nAvgBytesPerSec)
+///|
+/// `offsetof(WAVEFORMATEX, nAvgBytesPerSec)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int = 8
-/// offsetof(WAVEFORMATEX, nBlockAlign)
+///|
+/// `offsetof(WAVEFORMATEX, nBlockAlign)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_nBlockAlign : Int = 12
-/// offsetof(WAVEFORMATEX, wBitsPerSample)
+///|
+/// `offsetof(WAVEFORMATEX, wBitsPerSample)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_wBitsPerSample : Int = 14
-/// offsetof(WAVEFORMATEX, cbSize)
+///|
+/// `offsetof(WAVEFORMATEX, cbSize)` (x64 bytes).
 pub const OFF_WAVEFORMATEX_cbSize : Int = 16
-/// offsetof(tACMFORMATDETAILSW, cbStruct)
+///|
+/// `offsetof(tACMFORMATDETAILSW, cbStruct)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_cbStruct : Int = 0
-/// offsetof(tACMFORMATDETAILSW, dwFormatIndex)
+///|
+/// `offsetof(tACMFORMATDETAILSW, dwFormatIndex)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_dwFormatIndex : Int = 4
-/// offsetof(tACMFORMATDETAILSW, dwFormatTag)
+///|
+/// `offsetof(tACMFORMATDETAILSW, dwFormatTag)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_dwFormatTag : Int = 8
-/// offsetof(tACMFORMATDETAILSW, fdwSupport)
+///|
+/// `offsetof(tACMFORMATDETAILSW, fdwSupport)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_fdwSupport : Int = 12
-/// offsetof(tACMFORMATDETAILSW, pwfx)
+///|
+/// `offsetof(tACMFORMATDETAILSW, pwfx)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_pwfx : Int = 16
-/// offsetof(tACMFORMATDETAILSW, cbwfx)
+///|
+/// `offsetof(tACMFORMATDETAILSW, cbwfx)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_cbwfx : Int = 24
-/// offsetof(tACMFORMATDETAILSW, szFormat)
+///|
+/// `offsetof(tACMFORMATDETAILSW, szFormat)` (x64 bytes).
 pub const OFF_tACMFORMATDETAILSW_szFormat : Int = 28
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmDriverClose` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverclose>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_close(had : UInt64, fdw_close : UInt32) -> UInt32 = "acmDriverClose"
 
-// dll: MSACM32.dll
-// padd: *ACMDRIVERDETAILSW (buffer)
+///|
+/// Win32 API `acmDriverDetailsW` (`MSACM32.dll`).
+/// - `padd`: `*ACMDRIVERDETAILSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverdetailsw>
 #cfg(platform="windows")
 #borrow(padd)
 pub extern "C" fn acm_driver_details_w(hadid : UInt64, padd : Bytes, fdw_details : UInt32) -> UInt32 = "acmDriverDetailsW"
 
-// dll: MSACM32.dll
-// phadid: ptr (buffer)
+///|
+/// Win32 API `acmDriverID` (`MSACM32.dll`).
+/// - `phadid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverid>
 #cfg(platform="windows")
 #borrow(phadid)
 pub extern "C" fn acm_driver_id(hao : UInt64, phadid : Bytes, fdw_driver_id : UInt32) -> UInt32 = "acmDriverID"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmDriverMessage` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdrivermessage>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_message(had : UInt64, u_msg : UInt32, l_param1 : Int64, l_param2 : Int64) -> Int64 = "acmDriverMessage"
 
-// dll: MSACM32.dll
-// phad: ptr (buffer)
+///|
+/// Win32 API `acmDriverOpen` (`MSACM32.dll`).
+/// - `phad`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriveropen>
 #cfg(platform="windows")
 #borrow(phad)
 pub extern "C" fn acm_driver_open(phad : Bytes, hadid : UInt64, fdw_open : UInt32) -> UInt32 = "acmDriverOpen"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmDriverPriority` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverpriority>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_priority(hadid : UInt64, dw_priority : UInt32, fdw_priority : UInt32) -> UInt32 = "acmDriverPriority"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmDriverRemove` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverremove>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_remove(hadid : UInt64, fdw_remove : UInt32) -> UInt32 = "acmDriverRemove"
 
-// dll: MSACM32.dll
-// pafd: *ACMFILTERDETAILSW (buffer)
+///|
+/// Win32 API `acmFilterDetailsW` (`MSACM32.dll`).
+/// - `pafd`: `*ACMFILTERDETAILSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterdetailsw>
 #cfg(platform="windows")
 #borrow(pafd)
 pub extern "C" fn acm_filter_details_w(had : UInt64, pafd : Bytes, fdw_details : UInt32) -> UInt32 = "acmFilterDetailsW"
 
-// dll: MSACM32.dll
-// paftd: *ACMFILTERTAGDETAILSW (buffer)
+///|
+/// Win32 API `acmFilterTagDetailsW` (`MSACM32.dll`).
+/// - `paftd`: `*ACMFILTERTAGDETAILSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagdetailsw>
 #cfg(platform="windows")
 #borrow(paftd)
 pub extern "C" fn acm_filter_tag_details_w(had : UInt64, paftd : Bytes, fdw_details : UInt32) -> UInt32 = "acmFilterTagDetailsW"
 
-// dll: MSACM32.dll
-// pafd: *tACMFORMATDETAILSW (buffer)
+///|
+/// Win32 API `acmFormatDetailsW` (`MSACM32.dll`).
+/// - `pafd`: `*tACMFORMATDETAILSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatdetailsw>
 #cfg(platform="windows")
 #borrow(pafd)
 pub extern "C" fn acm_format_details_w(had : UInt64, pafd : Bytes, fdw_details : UInt32) -> UInt32 = "acmFormatDetailsW"
 
-// dll: MSACM32.dll
-// pwfx_src: *WAVEFORMATEX (buffer)
-// pwfx_dst: *WAVEFORMATEX (buffer)
+///|
+/// Win32 API `acmFormatSuggest` (`MSACM32.dll`).
+/// - `pwfx_src`: `*WAVEFORMATEX` (buffer)
+/// - `pwfx_dst`: `*WAVEFORMATEX` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatsuggest>
 #cfg(platform="windows")
 #borrow(pwfx_src, pwfx_dst)
 pub extern "C" fn acm_format_suggest(had : UInt64, pwfx_src : Bytes, pwfx_dst : Bytes, cbwfx_dst : UInt32, fdw_suggest : UInt32) -> UInt32 = "acmFormatSuggest"
 
-// dll: MSACM32.dll
-// paftd: *ACMFORMATTAGDETAILSW (buffer)
+///|
+/// Win32 API `acmFormatTagDetailsW` (`MSACM32.dll`).
+/// - `paftd`: `*ACMFORMATTAGDETAILSW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagdetailsw>
 #cfg(platform="windows")
 #borrow(paftd)
 pub extern "C" fn acm_format_tag_details_w(had : UInt64, paftd : Bytes, fdw_details : UInt32) -> UInt32 = "acmFormatTagDetailsW"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmGetVersion` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmgetversion>
 #cfg(platform="windows")
 pub extern "C" fn acm_get_version() -> UInt32 = "acmGetVersion"
 
-// dll: MSACM32.dll
-// p_metric: ptr (addr; 0=NULL)
+///|
+/// Win32 API `acmMetrics` (`MSACM32.dll`).
+/// - `p_metric`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmmetrics>
 #cfg(platform="windows")
 pub extern "C" fn acm_metrics(hao : UInt64, u_metric : UInt32, p_metric : UInt64) -> UInt32 = "acmMetrics"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmStreamClose` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamclose>
 #cfg(platform="windows")
 pub extern "C" fn acm_stream_close(has : UInt64, fdw_close : UInt32) -> UInt32 = "acmStreamClose"
 
-// dll: MSACM32.dll
-// pash: *ACMSTREAMHEADER (buffer)
+///|
+/// Win32 API `acmStreamConvert` (`MSACM32.dll`).
+/// - `pash`: `*ACMSTREAMHEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamconvert>
 #cfg(platform="windows")
 #borrow(pash)
 pub extern "C" fn acm_stream_convert(has : UInt64, pash : Bytes, fdw_convert : UInt32) -> UInt32 = "acmStreamConvert"
 
-// dll: MSACM32.dll
-// pash: *ACMSTREAMHEADER (buffer)
+///|
+/// Win32 API `acmStreamPrepareHeader` (`MSACM32.dll`).
+/// - `pash`: `*ACMSTREAMHEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamprepareheader>
 #cfg(platform="windows")
 #borrow(pash)
 pub extern "C" fn acm_stream_prepare_header(has : UInt64, pash : Bytes, fdw_prepare : UInt32) -> UInt32 = "acmStreamPrepareHeader"
 
-// dll: MSACM32.dll
+///|
+/// Win32 API `acmStreamReset` (`MSACM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamreset>
 #cfg(platform="windows")
 pub extern "C" fn acm_stream_reset(has : UInt64, fdw_reset : UInt32) -> UInt32 = "acmStreamReset"
 
-// dll: MSACM32.dll
-// pdw_output_bytes: ptr (buffer)
+///|
+/// Win32 API `acmStreamSize` (`MSACM32.dll`).
+/// - `pdw_output_bytes`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamsize>
 #cfg(platform="windows")
 #borrow(pdw_output_bytes)
 pub extern "C" fn acm_stream_size(has : UInt64, cb_input : UInt32, pdw_output_bytes : Bytes, fdw_size : UInt32) -> UInt32 = "acmStreamSize"
 
-// dll: MSACM32.dll
-// pash: *ACMSTREAMHEADER (buffer)
+///|
+/// Win32 API `acmStreamUnprepareHeader` (`MSACM32.dll`).
+/// - `pash`: `*ACMSTREAMHEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamunprepareheader>
 #cfg(platform="windows")
 #borrow(pash)
 pub extern "C" fn acm_stream_unprepare_header(has : UInt64, pash : Bytes, fdw_unprepare : UInt32) -> UInt32 = "acmStreamUnprepareHeader"

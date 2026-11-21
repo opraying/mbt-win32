@@ -5,49 +5,68 @@
 ///|
 pub const WIN32_PACKAGE : String = "Jobapi2"
 
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `AssignProcessToJobObject` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject>
 #cfg(platform="windows")
 pub extern "C" fn assign_process_to_job_object(h_job : UInt64, h_process : UInt64) -> Int32 = "AssignProcessToJobObject"
 
-// dll: KERNEL32.dll
-// lp_job_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateJobObjectW` (`KERNEL32.dll`).
+/// - `lp_job_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw>
 #cfg(platform="windows")
 pub extern "C" fn create_job_object_w(lp_job_attributes : UInt64, lp_name : UInt64) -> UInt64 = "CreateJobObjectW"
 
-// dll: KERNEL32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `FreeMemoryJobObject` (`KERNEL32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-freememoryjobobject>
 #cfg(platform="windows")
 pub extern "C" fn free_memory_job_object(buffer : UInt64) -> Unit = "FreeMemoryJobObject"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenJobObjectW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-openjobobjectw>
 #cfg(platform="windows")
 pub extern "C" fn open_job_object_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenJobObjectW"
 
-// dll: KERNEL32.dll
-// h_job: pointer typedef HANDLE (addr; optional, 0=NULL)
-// lp_job_object_information: ptr (addr; 0=NULL)
-// lp_return_length: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `QueryInformationJobObject` (`KERNEL32.dll`).
+/// - `h_job`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `lp_job_object_information`: ptr (addr; 0=NULL)
+/// - `lp_return_length`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject>
 #cfg(platform="windows")
 pub extern "C" fn query_information_job_object(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32, lp_return_length : UInt64) -> Int32 = "QueryInformationJobObject"
 
-// dll: KERNEL32.dll
-// lp_job_object_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SetInformationJobObject` (`KERNEL32.dll`).
+/// - `lp_job_object_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject>
 #cfg(platform="windows")
 pub extern "C" fn set_information_job_object(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Int32 = "SetInformationJobObject"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `TerminateJobObject` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject>
 #cfg(platform="windows")
 pub extern "C" fn terminate_job_object(h_job : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateJobObject"
 

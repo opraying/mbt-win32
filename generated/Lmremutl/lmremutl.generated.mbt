@@ -5,16 +5,20 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmremutl"
 
-// dll: NETAPI32.dll
-// unc_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// options_supported: ptr (buffer)
+///|
+/// Win32 API `NetRemoteComputerSupports` (`NETAPI32.dll`).
+/// - `unc_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `options_supported`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotecomputersupports>
 #cfg(platform="windows")
 #borrow(options_supported)
 pub extern "C" fn net_remote_computer_supports(unc_server_name : UInt64, options_wanted : UInt32, options_supported : Bytes) -> UInt32 = "NetRemoteComputerSupports"
 
-// dll: NETAPI32.dll
-// unc_server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// buffer_ptr: ptr (buffer)
+///|
+/// Win32 API `NetRemoteTOD` (`NETAPI32.dll`).
+/// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `buffer_ptr`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotetod>
 #cfg(platform="windows")
 #borrow(buffer_ptr)
 pub extern "C" fn net_remote_tod(unc_server_name : UInt64, buffer_ptr : Bytes) -> UInt32 = "NetRemoteTOD"

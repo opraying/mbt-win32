@@ -50,6 +50,38 @@ pub const NIM_SETFOCUS : UInt32 = 3
 
 pub const NIM_SETVERSION : UInt32 = 4
 
+pub const OFF_NOTIFYICONDATAW_Anonymous : Int32 = 816
+
+pub const OFF_NOTIFYICONDATAW_cbSize : Int32 = 0
+
+pub const OFF_NOTIFYICONDATAW_dwInfoFlags : Int32 = 948
+
+pub const OFF_NOTIFYICONDATAW_dwState : Int32 = 296
+
+pub const OFF_NOTIFYICONDATAW_dwStateMask : Int32 = 300
+
+pub const OFF_NOTIFYICONDATAW_guidItem : Int32 = 952
+
+pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int32 = 968
+
+pub const OFF_NOTIFYICONDATAW_hIcon : Int32 = 32
+
+pub const OFF_NOTIFYICONDATAW_hWnd : Int32 = 8
+
+pub const OFF_NOTIFYICONDATAW_szInfo : Int32 = 304
+
+pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int32 = 820
+
+pub const OFF_NOTIFYICONDATAW_szTip : Int32 = 40
+
+pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int32 = 24
+
+pub const OFF_NOTIFYICONDATAW_uFlags : Int32 = 20
+
+pub const OFF_NOTIFYICONDATAW_uID : Int32 = 16
+
+pub const SIZEOF_NOTIFYICONDATAW : Int32 = 976
+
 pub const WIN32_PACKAGE : String = "Shellapi"
 
 pub fn command_line_args() -> Array[String] raise @Win32Runtime.Win32Failure

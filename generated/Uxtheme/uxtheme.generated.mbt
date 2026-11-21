@@ -5,118 +5,168 @@
 ///|
 pub const WIN32_PACKAGE : String = "Uxtheme"
 
-/// sizeof(RECT)
+///|
+/// `sizeof(RECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
 
-/// offsetof(RECT, left)
+///|
+/// `offsetof(RECT, left)` (x64 bytes).
 pub const OFF_RECT_left : Int = 0
-/// offsetof(RECT, top)
+///|
+/// `offsetof(RECT, top)` (x64 bytes).
 pub const OFF_RECT_top : Int = 4
-/// offsetof(RECT, right)
+///|
+/// `offsetof(RECT, right)` (x64 bytes).
 pub const OFF_RECT_right : Int = 8
-/// offsetof(RECT, bottom)
+///|
+/// `offsetof(RECT, bottom)` (x64 bytes).
 pub const OFF_RECT_bottom : Int = 12
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `BufferedPaintInit` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-bufferedpaintinit>
 #cfg(platform="windows")
 pub extern "C" fn buffered_paint_init() -> Int32 = "BufferedPaintInit"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `BufferedPaintUnInit` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-bufferedpaintuninit>
 #cfg(platform="windows")
 pub extern "C" fn buffered_paint_un_init() -> Int32 = "BufferedPaintUnInit"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `CloseThemeData` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-closethemedata>
 #cfg(platform="windows")
 pub extern "C" fn close_theme_data(h_theme : UInt64) -> Int32 = "CloseThemeData"
 
-// dll: UXTHEME.dll
-// prc: *RECT (addr; optional, 0=NULL)
+///|
+/// Win32 API `DrawThemeParentBackground` (`UXTHEME.dll`).
+/// - `prc`: `*RECT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-drawthemeparentbackground>
 #cfg(platform="windows")
 pub extern "C" fn draw_theme_parent_background(hwnd : UInt64, hdc : UInt64, prc : UInt64) -> Int32 = "DrawThemeParentBackground"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `EnableTheming` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-enabletheming>
 #cfg(platform="windows")
 pub extern "C" fn enable_theming(f_enable : Int32) -> Int32 = "EnableTheming"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `GetThemeAppProperties` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeappproperties>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_app_properties() -> UInt32 = "GetThemeAppProperties"
 
-// dll: UxTheme.dll
-// pf_val: ptr (buffer)
+///|
+/// Win32 API `GetThemeBool` (`UxTheme.dll`).
+/// - `pf_val`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemebool>
 #cfg(platform="windows")
 #borrow(pf_val)
 pub extern "C" fn get_theme_bool(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : Bytes) -> Int32 = "GetThemeBool"
 
-// dll: UXTHEME.dll
-// p_color: ptr (buffer)
+///|
+/// Win32 API `GetThemeColor` (`UXTHEME.dll`).
+/// - `p_color`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemecolor>
 #cfg(platform="windows")
 #borrow(p_color)
 pub extern "C" fn get_theme_color(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : Bytes) -> Int32 = "GetThemeColor"
 
-// dll: UXTHEME.dll
-// pi_val: ptr (buffer)
+///|
+/// Win32 API `GetThemeInt` (`UXTHEME.dll`).
+/// - `pi_val`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeint>
 #cfg(platform="windows")
 #borrow(pi_val)
 pub extern "C" fn get_theme_int(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : Bytes) -> Int32 = "GetThemeInt"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `GetThemeSysBool` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesysbool>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_sys_bool(h_theme : UInt64, i_bool_id : Int32) -> Int32 = "GetThemeSysBool"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `GetThemeSysColor` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesyscolor>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_sys_color(h_theme : UInt64, i_color_id : Int32) -> UInt32 = "GetThemeSysColor"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `GetWindowTheme` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getwindowtheme>
 #cfg(platform="windows")
 pub extern "C" fn get_window_theme(hwnd : UInt64) -> UInt64 = "GetWindowTheme"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `IsAppThemed` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isappthemed>
 #cfg(platform="windows")
 pub extern "C" fn is_app_themed() -> Int32 = "IsAppThemed"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `IsThemeActive` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemeactive>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_active() -> Int32 = "IsThemeActive"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `IsThemeBackgroundPartiallyTransparent` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemebackgroundpartiallytransparent>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_background_partially_transparent(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemeBackgroundPartiallyTransparent"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `IsThemeDialogTextureEnabled` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemedialogtextureenabled>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_dialog_texture_enabled(hwnd : UInt64) -> Int32 = "IsThemeDialogTextureEnabled"
 
-// dll: UXTHEME.dll
+///|
+/// Win32 API `IsThemePartDefined` (`UXTHEME.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemepartdefined>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_part_defined(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemePartDefined"
 
-// dll: UXTHEME.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_class_list: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenThemeData` (`UXTHEME.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedata>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data(hwnd : UInt64, psz_class_list : UInt64) -> UInt64 = "OpenThemeData"
 
-// dll: UXTHEME.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_class_list: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenThemeDataEx` (`UXTHEME.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedataex>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data_ex(hwnd : UInt64, psz_class_list : UInt64, dw_flags : UInt32) -> UInt64 = "OpenThemeDataEx"
 
-// dll: UxTheme.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_class_list: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `OpenThemeDataForDpi` (`UxTheme.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data_for_dpi(hwnd : UInt64, psz_class_list : UInt64, dpi : UInt32) -> UInt64 = "OpenThemeDataForDpi"
 
-// dll: UxTheme.dll
+///|
+/// Win32 API `SetThemeAppProperties` (`UxTheme.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setthemeappproperties>
 #cfg(platform="windows")
 pub extern "C" fn set_theme_app_properties(dw_flags : UInt32) -> Unit = "SetThemeAppProperties"
 
-// dll: UXTHEME.dll
-// psz_sub_app_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_sub_id_list: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetWindowTheme` (`UXTHEME.dll`).
+/// - `psz_sub_app_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_sub_id_list`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setwindowtheme>
 #cfg(platform="windows")
 pub extern "C" fn set_window_theme(hwnd : UInt64, psz_sub_app_name : UInt64, psz_sub_id_list : UInt64) -> Int32 = "SetWindowTheme"
 

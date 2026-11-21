@@ -432,6 +432,17 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           }
         _ => ()
       }
+      let doc_urls : Map[String, String] = Map([])
+      match obj.get("doc_urls") {
+        Some(Object(m)) =>
+          for k, v in m {
+            match v {
+              String(url) => if !url.is_empty() { doc_urls.set(k, url) }
+              _ => ()
+            }
+          }
+        _ => ()
+      }
       Ok(
         {
           schema: "mbtwin-ir5",
@@ -441,6 +452,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           constants: constants,
           struct_offsets: struct_offsets,
           interfaces: interfaces,
+          doc_urls: doc_urls,
         },
       )
     }

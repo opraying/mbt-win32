@@ -111,6 +111,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let mut got = false
   if win32_file_exists(winmd_path) != 0 &&

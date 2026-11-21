@@ -5,196 +5,283 @@
 ///|
 pub const WIN32_PACKAGE : String = "Cryptuiapi"
 
-/// sizeof(CERT_CONTEXT)
+///|
+/// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
-/// sizeof(CERT_SELECTUI_INPUT)
+///|
+/// `sizeof(CERT_SELECTUI_INPUT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cert_selectui_input>
 pub const SIZEOF_CERT_SELECTUI_INPUT : Int = 24
-/// sizeof(CRYPTUI_CERT_MGR_STRUCT)
+///|
+/// `sizeof(CRYPTUI_CERT_MGR_STRUCT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_cert_mgr_struct>
 pub const SIZEOF_CRYPTUI_CERT_MGR_STRUCT : Int = 40
-/// sizeof(CRYPTUI_VIEWCERTIFICATE_STRUCTW)
+///|
+/// `sizeof(CRYPTUI_VIEWCERTIFICATE_STRUCTW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_viewcertificate_structw>
 pub const SIZEOF_CRYPTUI_VIEWCERTIFICATE_STRUCTW : Int = 120
-/// sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT)
+///|
+/// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_context>
 pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT : Int = 16
-/// sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO)
+///|
+/// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_info>
 pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO : Int = 56
-/// sizeof(CRYPTUI_WIZ_EXPORT_INFO)
+///|
+/// `sizeof(CRYPTUI_WIZ_EXPORT_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_export_info>
 pub const SIZEOF_CRYPTUI_WIZ_EXPORT_INFO : Int = 48
-/// sizeof(CRYPTUI_WIZ_IMPORT_SRC_INFO)
+///|
+/// `sizeof(CRYPTUI_WIZ_IMPORT_SRC_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_import_src_info>
 pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int = 32
 
-/// offsetof(CERT_CONTEXT, dwCertEncodingType)
+///|
+/// `offsetof(CERT_CONTEXT, dwCertEncodingType)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
-/// offsetof(CERT_CONTEXT, pbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, pbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pbCertEncoded : Int = 8
-/// offsetof(CERT_CONTEXT, cbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, cbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int = 16
-/// offsetof(CERT_CONTEXT, pCertInfo)
+///|
+/// `offsetof(CERT_CONTEXT, pCertInfo)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pCertInfo : Int = 24
-/// offsetof(CERT_CONTEXT, hCertStore)
+///|
+/// `offsetof(CERT_CONTEXT, hCertStore)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_hCertStore : Int = 32
-/// offsetof(CERT_SELECTUI_INPUT, hStore)
+///|
+/// `offsetof(CERT_SELECTUI_INPUT, hStore)` (x64 bytes).
 pub const OFF_CERT_SELECTUI_INPUT_hStore : Int = 0
-/// offsetof(CERT_SELECTUI_INPUT, prgpChain)
+///|
+/// `offsetof(CERT_SELECTUI_INPUT, prgpChain)` (x64 bytes).
 pub const OFF_CERT_SELECTUI_INPUT_prgpChain : Int = 8
-/// offsetof(CERT_SELECTUI_INPUT, cChain)
+///|
+/// `offsetof(CERT_SELECTUI_INPUT, cChain)` (x64 bytes).
 pub const OFF_CERT_SELECTUI_INPUT_cChain : Int = 16
-/// offsetof(CRYPTUI_CERT_MGR_STRUCT, dwSize)
+///|
+/// `offsetof(CRYPTUI_CERT_MGR_STRUCT, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwSize : Int = 0
-/// offsetof(CRYPTUI_CERT_MGR_STRUCT, hwndParent)
+///|
+/// `offsetof(CRYPTUI_CERT_MGR_STRUCT, hwndParent)` (x64 bytes).
 pub const OFF_CRYPTUI_CERT_MGR_STRUCT_hwndParent : Int = 8
-/// offsetof(CRYPTUI_CERT_MGR_STRUCT, dwFlags)
+///|
+/// `offsetof(CRYPTUI_CERT_MGR_STRUCT, dwFlags)` (x64 bytes).
 pub const OFF_CRYPTUI_CERT_MGR_STRUCT_dwFlags : Int = 16
-/// offsetof(CRYPTUI_CERT_MGR_STRUCT, pwszTitle)
+///|
+/// `offsetof(CRYPTUI_CERT_MGR_STRUCT, pwszTitle)` (x64 bytes).
 pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pwszTitle : Int = 24
-/// offsetof(CRYPTUI_CERT_MGR_STRUCT, pszInitUsageOID)
+///|
+/// `offsetof(CRYPTUI_CERT_MGR_STRUCT, pszInitUsageOID)` (x64 bytes).
 pub const OFF_CRYPTUI_CERT_MGR_STRUCT_pszInitUsageOID : Int = 32
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwSize)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwSize : Int = 0
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, hwndParent)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, hwndParent)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hwndParent : Int = 8
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwFlags)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, dwFlags)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_dwFlags : Int = 16
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, szTitle)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, szTitle)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_szTitle : Int = 24
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, pCertContext)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, pCertContext)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCertContext : Int = 32
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgszPurposes)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgszPurposes)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgszPurposes : Int = 40
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPurposes)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPurposes)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPurposes : Int = 48
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, Anonymous)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_Anonymous : Int = 56
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fpCryptProviderDataTrustedUsage)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fpCryptProviderDataTrustedUsage)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int = 64
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxSigner)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxSigner)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxSigner : Int = 68
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCert)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCert)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCert : Int = 72
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fCounterSigner)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fCounterSigner)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fCounterSigner : Int = 76
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCounterSigner)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, idxCounterSigner)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCounterSigner : Int = 80
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cStores)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cStores)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cStores : Int = 84
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rghStores)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rghStores)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rghStores : Int = 88
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPropSheetPages)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, cPropSheetPages)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPropSheetPages : Int = 96
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgPropSheetPages)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, rgPropSheetPages)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgPropSheetPages : Int = 104
-/// offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, nStartPage)
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, nStartPage)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_nStartPage : Int = 112
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, dwSize)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_dwSize : Int = 0
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, cbBlob)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, cbBlob)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_cbBlob : Int = 4
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, pbBlob)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT, pbBlob)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT_pbBlob : Int = 8
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSize)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSize : Int = 0
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSubjectChoice)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSubjectChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int = 4
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous1)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous1)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous1 : Int = 8
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSigningCertChoice)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSigningCertChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSigningCertChoice : Int = 16
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous2)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous2)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous2 : Int = 24
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszTimestampURL)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszTimestampURL)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int = 32
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwAdditionalCertChoice)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwAdditionalCertChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwAdditionalCertChoice : Int = 40
-/// offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSignExtInfo)
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSignExtInfo)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignExtInfo : Int = 48
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSize)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSize : Int = 0
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, pwszExportFileName)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pwszExportFileName)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pwszExportFileName : Int = 8
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSubjectChoice)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, dwSubjectChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int = 16
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, Anonymous)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_Anonymous : Int = 24
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, cStores)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, cStores)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int = 32
-/// offsetof(CRYPTUI_WIZ_EXPORT_INFO, rghStores)
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, rghStores)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_rghStores : Int = 40
-/// offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSize)
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSize)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSize : Int = 0
-/// offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSubjectChoice)
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwSubjectChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int = 4
-/// offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, Anonymous)
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_Anonymous : Int = 8
-/// offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwFlags)
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwFlags)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int = 16
-/// offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pwszPassword)
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pwszPassword)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int = 24
 
-// dll: CRYPTUI.dll
-// pcsi: *CERT_SELECTUI_INPUT (buffer)
-// pp_out_buffer: ptr (buffer)
-// pul_out_buffer_size: ptr (buffer)
+///|
+/// Win32 API `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`).
+/// - `pcsi`: `*CERT_SELECTUI_INPUT` (buffer)
+/// - `pp_out_buffer`: ptr (buffer)
+/// - `pul_out_buffer_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
 #borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
 pub extern "C" fn cert_selection_get_serialized_blob(pcsi : Bytes, pp_out_buffer : Bytes, pul_out_buffer_size : Bytes) -> Int32 = "CertSelectionGetSerializedBlob"
 
-// dll: CRYPTUI.dll
-// p_crypt_ui_cert_mgr: *CRYPTUI_CERT_MGR_STRUCT (buffer)
+///|
+/// Win32 API `CryptUIDlgCertMgr` (`CRYPTUI.dll`).
+/// - `p_crypt_ui_cert_mgr`: `*CRYPTUI_CERT_MGR_STRUCT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgcertmgr>
 #cfg(platform="windows")
 #borrow(p_crypt_ui_cert_mgr)
 pub extern "C" fn crypt_ui_dlg_cert_mgr(p_crypt_ui_cert_mgr : Bytes) -> Int32 = "CryptUIDlgCertMgr"
 
-// dll: CRYPTUI.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// pwsz_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pwsz_display_string: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptUIDlgSelectCertificateFromStore` (`CRYPTUI.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pwsz_display_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_select_certificate_from_store(h_cert_store : UInt64, hwnd : UInt64, pwsz_title : UInt64, pwsz_display_string : UInt64, dw_dont_use_column : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt64 = "CryptUIDlgSelectCertificateFromStore"
 
-// dll: CRYPTUI.dll
-// p_cert_view_info: *CRYPTUI_VIEWCERTIFICATE_STRUCTW (buffer)
-// pf_properties_changed: ptr (buffer)
+///|
+/// Win32 API `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`).
+/// - `p_cert_view_info`: `*CRYPTUI_VIEWCERTIFICATE_STRUCTW` (buffer)
+/// - `pf_properties_changed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
 #borrow(p_cert_view_info, pf_properties_changed)
 pub extern "C" fn crypt_ui_dlg_view_certificate_w(p_cert_view_info : Bytes, pf_properties_changed : Bytes) -> Int32 = "CryptUIDlgViewCertificateW"
 
-// dll: CRYPTUI.dll
-// pv_context: ptr (addr; 0=NULL)
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// pwsz_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptUIDlgViewContext` (`CRYPTUI.dll`).
+/// - `pv_context`: ptr (addr; 0=NULL)
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_view_context(dw_context_type : UInt32, pv_context : UInt64, hwnd : UInt64, pwsz_title : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "CryptUIDlgViewContext"
 
-// dll: CRYPTUI.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// pwsz_wizard_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_digital_sign_info: *CRYPTUI_WIZ_DIGITAL_SIGN_INFO (buffer)
-// pp_sign_context: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptUIWizDigitalSign` (`CRYPTUI.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_digital_sign_info`: `*CRYPTUI_WIZ_DIGITAL_SIGN_INFO` (buffer)
+/// - `pp_sign_context`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
 #borrow(p_digital_sign_info)
 pub extern "C" fn crypt_ui_wiz_digital_sign(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_digital_sign_info : Bytes, pp_sign_context : UInt64) -> Int32 = "CryptUIWizDigitalSign"
 
-// dll: CRYPTUI.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// pwsz_wizard_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_export_info: *CRYPTUI_WIZ_EXPORT_INFO (buffer)
-// pvoid: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptUIWizExport` (`CRYPTUI.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_export_info`: `*CRYPTUI_WIZ_EXPORT_INFO` (buffer)
+/// - `pvoid`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
 #borrow(p_export_info)
 pub extern "C" fn crypt_ui_wiz_export(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_export_info : Bytes, pvoid : UInt64) -> Int32 = "CryptUIWizExport"
 
-// dll: CRYPTUI.dll
-// p_sign_context: *CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT (buffer)
+///|
+/// Win32 API `CryptUIWizFreeDigitalSignContext` (`CRYPTUI.dll`).
+/// - `p_sign_context`: `*CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizfreedigitalsigncontext>
 #cfg(platform="windows")
 #borrow(p_sign_context)
 pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes) -> Int32 = "CryptUIWizFreeDigitalSignContext"
 
-// dll: CRYPTUI.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// pwsz_wizard_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_import_src: *CRYPTUI_WIZ_IMPORT_SRC_INFO (addr; optional, 0=NULL)
-// h_dest_cert_store: pointer typedef HCERTSTORE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CryptUIWizImport` (`CRYPTUI.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_import_src`: `*CRYPTUI_WIZ_IMPORT_SRC_INFO` (addr; optional, 0=NULL)
+/// - `h_dest_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_wiz_import(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_import_src : UInt64, h_dest_cert_store : UInt64) -> Int32 = "CryptUIWizImport"
 

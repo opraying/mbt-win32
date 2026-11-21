@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "4"
+pub const WINRT_EMIT_SCHEMA : String = "5"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1509,6 +1509,7 @@ fn RtEmitter::emit_wrapper(
   self.line("")
   self.line("///|")
   self.line("/// \{doc}: an owned interface pointer.")
+  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("pub struct \{wrapper} {")
   self.line("  ptr : @Win32Runtime.ComPtr")
   self.line("}")
@@ -1632,6 +1633,7 @@ fn RtEmitter::emit_enum(self : RtEmitter, td : RtTypeDef) -> Unit {
     let lit = if td.u == "u4" { "\{value}U" } else { value.to_string() }
     self.line("")
     self.line("///|")
+    self.line("/// `\{td.full_name()}::\{name}` = `\{lit}`.")
     self.line("pub const \{prefix}_\{winrt_screaming(name)} : \{ty} = \{lit}")
   }
 }
@@ -1643,6 +1645,7 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
   self.line(
     "/// `\{s.full}` (WinRT struct; \{s.size} bytes, align \{s.align}).",
   )
+  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{s.full.to_lower()}>")
   self.line("#derive(Eq)")
   self.line("pub(all) struct \{s.mbt} {")
   for f in s.fields {
@@ -1689,6 +1692,7 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
   self.line("")
   self.line("///|")
   self.line("/// Runtime class name of `\{td.full_name()}`.")
+  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("pub const \{cls_const} : String = \"\{td.full_name()}\"")
   if !td.sig.is_empty() && !td.sig.contains("?") {
     self.line("")

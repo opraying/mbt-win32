@@ -5,92 +5,126 @@
 ///|
 pub const WIN32_PACKAGE : String = "Evntprov"
 
-/// sizeof(EVENT_DATA_DESCRIPTOR)
+///|
+/// `sizeof(EVENT_DATA_DESCRIPTOR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_data_descriptor>
 pub const SIZEOF_EVENT_DATA_DESCRIPTOR : Int = 16
-/// sizeof(EVENT_DESCRIPTOR)
+///|
+/// `sizeof(EVENT_DESCRIPTOR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_descriptor>
 pub const SIZEOF_EVENT_DESCRIPTOR : Int = 16
 
-/// offsetof(EVENT_DATA_DESCRIPTOR, Ptr)
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Ptr)` (x64 bytes).
 pub const OFF_EVENT_DATA_DESCRIPTOR_Ptr : Int = 0
-/// offsetof(EVENT_DATA_DESCRIPTOR, Size)
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Size)` (x64 bytes).
 pub const OFF_EVENT_DATA_DESCRIPTOR_Size : Int = 8
-/// offsetof(EVENT_DATA_DESCRIPTOR, Anonymous)
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Anonymous)` (x64 bytes).
 pub const OFF_EVENT_DATA_DESCRIPTOR_Anonymous : Int = 12
-/// offsetof(EVENT_DESCRIPTOR, Id)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Id)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Id : Int = 0
-/// offsetof(EVENT_DESCRIPTOR, Version)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Version)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Version : Int = 2
-/// offsetof(EVENT_DESCRIPTOR, Channel)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Channel)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Channel : Int = 3
-/// offsetof(EVENT_DESCRIPTOR, Level)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Level)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Level : Int = 4
-/// offsetof(EVENT_DESCRIPTOR, Opcode)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Opcode)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Opcode : Int = 5
-/// offsetof(EVENT_DESCRIPTOR, Task)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Task)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Task : Int = 6
-/// offsetof(EVENT_DESCRIPTOR, Keyword)
+///|
+/// `offsetof(EVENT_DESCRIPTOR, Keyword)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Keyword : Int = 8
 
-// dll: ADVAPI32.dll
-// activity_id: *Guid (buffer)
+///|
+/// Win32 API `EventActivityIdControl` (`ADVAPI32.dll`).
+/// - `activity_id`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventactivityidcontrol>
 #cfg(platform="windows")
 #borrow(activity_id)
 pub extern "C" fn event_activity_id_control(control_code : UInt32, activity_id : Bytes) -> UInt32 = "EventActivityIdControl"
 
-// dll: ADVAPI32.dll
-// event_descriptor: *EVENT_DESCRIPTOR (buffer)
+///|
+/// Win32 API `EventEnabled` (`ADVAPI32.dll`).
+/// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventenabled>
 #cfg(platform="windows")
 #borrow(event_descriptor)
 pub extern "C" fn event_enabled(reg_handle : Int64, event_descriptor : Bytes) -> Byte = "EventEnabled"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `EventProviderEnabled` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventproviderenabled>
 #cfg(platform="windows")
 pub extern "C" fn event_provider_enabled(reg_handle : Int64, level : Byte, keyword : UInt64) -> Byte = "EventProviderEnabled"
 
-// dll: ADVAPI32.dll
-// provider_id: *Guid (buffer)
-// enable_callback: callback PENABLECALLBACK (code address)
-// callback_context: ptr (addr; optional, 0=NULL)
-// reg_handle: ptr (buffer)
+///|
+/// Win32 API `EventRegister` (`ADVAPI32.dll`).
+/// - `provider_id`: `*Guid` (buffer)
+/// - `enable_callback`: callback `PENABLECALLBACK` (code address)
+/// - `callback_context`: ptr (addr; optional, 0=NULL)
+/// - `reg_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventregister>
 #cfg(platform="windows")
 #borrow(provider_id, reg_handle)
 pub extern "C" fn event_register(provider_id : Bytes, enable_callback : UInt64, callback_context : UInt64, reg_handle : Bytes) -> UInt32 = "EventRegister"
 
-// dll: ADVAPI32.dll
-// event_information: ptr (addr; 0=NULL)
+///|
+/// Win32 API `EventSetInformation` (`ADVAPI32.dll`).
+/// - `event_information`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventsetinformation>
 #cfg(platform="windows")
 pub extern "C" fn event_set_information(reg_handle : Int64, information_class : Int32, event_information : UInt64, information_length : UInt32) -> UInt32 = "EventSetInformation"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `EventUnregister` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventunregister>
 #cfg(platform="windows")
 pub extern "C" fn event_unregister(reg_handle : Int64) -> UInt32 = "EventUnregister"
 
-// dll: ADVAPI32.dll
-// event_descriptor: *EVENT_DESCRIPTOR (buffer)
-// user_data: *EVENT_DATA_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `EventWrite` (`ADVAPI32.dll`).
+/// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
+/// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwrite>
 #cfg(platform="windows")
 #borrow(event_descriptor)
 pub extern "C" fn event_write(reg_handle : Int64, event_descriptor : Bytes, user_data_count : UInt32, user_data : UInt64) -> UInt32 = "EventWrite"
 
-// dll: ADVAPI32.dll
-// event_descriptor: *EVENT_DESCRIPTOR (buffer)
-// activity_id: *Guid (addr; optional, 0=NULL)
-// related_activity_id: *Guid (addr; optional, 0=NULL)
-// user_data: *EVENT_DATA_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `EventWriteEx` (`ADVAPI32.dll`).
+/// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
+/// - `activity_id`: `*Guid` (addr; optional, 0=NULL)
+/// - `related_activity_id`: `*Guid` (addr; optional, 0=NULL)
+/// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwriteex>
 #cfg(platform="windows")
 #borrow(event_descriptor)
 pub extern "C" fn event_write_ex(reg_handle : Int64, event_descriptor : Bytes, filter : UInt64, flags : UInt32, activity_id : UInt64, related_activity_id : UInt64, user_data_count : UInt32, user_data : UInt64) -> UInt32 = "EventWriteEx"
 
-// dll: ADVAPI32.dll
-// string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `EventWriteString` (`ADVAPI32.dll`).
+/// - `string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritestring>
 #cfg(platform="windows")
 pub extern "C" fn event_write_string(reg_handle : Int64, level : Byte, keyword : UInt64, string : UInt64) -> UInt32 = "EventWriteString"
 
-// dll: ADVAPI32.dll
-// event_descriptor: *EVENT_DESCRIPTOR (buffer)
-// activity_id: *Guid (addr; optional, 0=NULL)
-// related_activity_id: *Guid (addr; optional, 0=NULL)
-// user_data: *EVENT_DATA_DESCRIPTOR (addr; optional, 0=NULL)
+///|
+/// Win32 API `EventWriteTransfer` (`ADVAPI32.dll`).
+/// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
+/// - `activity_id`: `*Guid` (addr; optional, 0=NULL)
+/// - `related_activity_id`: `*Guid` (addr; optional, 0=NULL)
+/// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritetransfer>
 #cfg(platform="windows")
 #borrow(event_descriptor)
 pub extern "C" fn event_write_transfer(reg_handle : Int64, event_descriptor : Bytes, activity_id : UInt64, related_activity_id : UInt64, user_data_count : UInt32, user_data : UInt64) -> UInt32 = "EventWriteTransfer"

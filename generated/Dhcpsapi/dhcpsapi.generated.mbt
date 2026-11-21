@@ -5,281 +5,397 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dhcpsapi"
 
-/// sizeof(DHCPDS_SERVER)
+///|
+/// `sizeof(DHCPDS_SERVER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcpds_server>
 pub const SIZEOF_DHCPDS_SERVER : Int = 48
-/// sizeof(DHCPDS_SERVERS)
+///|
+/// `sizeof(DHCPDS_SERVERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcpds_servers>
 pub const SIZEOF_DHCPDS_SERVERS : Int = 16
-/// sizeof(DHCP_CLIENT_INFO)
+///|
+/// `sizeof(DHCP_CLIENT_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_client_info>
 pub const SIZEOF_DHCP_CLIENT_INFO : Int = 72
-/// sizeof(DHCP_CLIENT_INFO_ARRAY)
+///|
+/// `sizeof(DHCP_CLIENT_INFO_ARRAY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_client_info_array>
 pub const SIZEOF_DHCP_CLIENT_INFO_ARRAY : Int = 16
-/// sizeof(DHCP_IPV6_ADDRESS)
+///|
+/// `sizeof(DHCP_IPV6_ADDRESS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_ipv6_address>
 pub const SIZEOF_DHCP_IPV6_ADDRESS : Int = 16
-/// sizeof(DHCP_IP_ARRAY)
+///|
+/// `sizeof(DHCP_IP_ARRAY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_ip_array>
 pub const SIZEOF_DHCP_IP_ARRAY : Int = 16
-/// sizeof(DHCP_OPTION_DATA)
+///|
+/// `sizeof(DHCP_OPTION_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_option_data>
 pub const SIZEOF_DHCP_OPTION_DATA : Int = 16
-/// sizeof(DHCP_OPTION_SCOPE_INFO)
+///|
+/// `sizeof(DHCP_OPTION_SCOPE_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_option_scope_info>
 pub const SIZEOF_DHCP_OPTION_SCOPE_INFO : Int = 16
-/// sizeof(DHCP_OPTION_VALUE)
+///|
+/// `sizeof(DHCP_OPTION_VALUE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_option_value>
 pub const SIZEOF_DHCP_OPTION_VALUE : Int = 24
-/// sizeof(DHCP_SEARCH_INFO)
+///|
+/// `sizeof(DHCP_SEARCH_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_search_info>
 pub const SIZEOF_DHCP_SEARCH_INFO : Int = 24
-/// sizeof(DHCP_SERVER_SPECIFIC_STRINGS)
+///|
+/// `sizeof(DHCP_SERVER_SPECIFIC_STRINGS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_server_specific_strings>
 pub const SIZEOF_DHCP_SERVER_SPECIFIC_STRINGS : Int = 16
-/// sizeof(DHCP_SUBNET_INFO)
+///|
+/// `sizeof(DHCP_SUBNET_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_subnet_info>
 pub const SIZEOF_DHCP_SUBNET_INFO : Int = 56
-/// sizeof(DHCP_SUBNET_INFO_V6)
+///|
+/// `sizeof(DHCP_SUBNET_INFO_V6)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/ns-dhcpsapi-dhcp_subnet_info_v6>
 pub const SIZEOF_DHCP_SUBNET_INFO_V6 : Int = 48
 
-/// offsetof(DHCPDS_SERVER, Version)
+///|
+/// `offsetof(DHCPDS_SERVER, Version)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_Version : Int = 0
-/// offsetof(DHCPDS_SERVER, ServerName)
+///|
+/// `offsetof(DHCPDS_SERVER, ServerName)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_ServerName : Int = 8
-/// offsetof(DHCPDS_SERVER, ServerAddress)
+///|
+/// `offsetof(DHCPDS_SERVER, ServerAddress)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_ServerAddress : Int = 16
-/// offsetof(DHCPDS_SERVER, Flags)
+///|
+/// `offsetof(DHCPDS_SERVER, Flags)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_Flags : Int = 20
-/// offsetof(DHCPDS_SERVER, State)
+///|
+/// `offsetof(DHCPDS_SERVER, State)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_State : Int = 24
-/// offsetof(DHCPDS_SERVER, DsLocation)
+///|
+/// `offsetof(DHCPDS_SERVER, DsLocation)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_DsLocation : Int = 32
-/// offsetof(DHCPDS_SERVER, DsLocType)
+///|
+/// `offsetof(DHCPDS_SERVER, DsLocType)` (x64 bytes).
 pub const OFF_DHCPDS_SERVER_DsLocType : Int = 40
-/// offsetof(DHCPDS_SERVERS, Flags)
+///|
+/// `offsetof(DHCPDS_SERVERS, Flags)` (x64 bytes).
 pub const OFF_DHCPDS_SERVERS_Flags : Int = 0
-/// offsetof(DHCPDS_SERVERS, NumElements)
+///|
+/// `offsetof(DHCPDS_SERVERS, NumElements)` (x64 bytes).
 pub const OFF_DHCPDS_SERVERS_NumElements : Int = 4
-/// offsetof(DHCPDS_SERVERS, Servers)
+///|
+/// `offsetof(DHCPDS_SERVERS, Servers)` (x64 bytes).
 pub const OFF_DHCPDS_SERVERS_Servers : Int = 8
-/// offsetof(DHCP_CLIENT_INFO, ClientIpAddress)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, ClientIpAddress)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ClientIpAddress : Int = 0
-/// offsetof(DHCP_CLIENT_INFO, SubnetMask)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, SubnetMask)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_SubnetMask : Int = 4
-/// offsetof(DHCP_CLIENT_INFO, ClientHardwareAddress)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, ClientHardwareAddress)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ClientHardwareAddress : Int = 8
-/// offsetof(DHCP_CLIENT_INFO, ClientName)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, ClientName)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ClientName : Int = 24
-/// offsetof(DHCP_CLIENT_INFO, ClientComment)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, ClientComment)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ClientComment : Int = 32
-/// offsetof(DHCP_CLIENT_INFO, ClientLeaseExpires)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, ClientLeaseExpires)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ClientLeaseExpires : Int = 40
-/// offsetof(DHCP_CLIENT_INFO, OwnerHost)
+///|
+/// `offsetof(DHCP_CLIENT_INFO, OwnerHost)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_OwnerHost : Int = 48
-/// offsetof(DHCP_CLIENT_INFO_ARRAY, NumElements)
+///|
+/// `offsetof(DHCP_CLIENT_INFO_ARRAY, NumElements)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ARRAY_NumElements : Int = 0
-/// offsetof(DHCP_CLIENT_INFO_ARRAY, Clients)
+///|
+/// `offsetof(DHCP_CLIENT_INFO_ARRAY, Clients)` (x64 bytes).
 pub const OFF_DHCP_CLIENT_INFO_ARRAY_Clients : Int = 8
-/// offsetof(DHCP_IPV6_ADDRESS, HighOrderBits)
+///|
+/// `offsetof(DHCP_IPV6_ADDRESS, HighOrderBits)` (x64 bytes).
 pub const OFF_DHCP_IPV6_ADDRESS_HighOrderBits : Int = 0
-/// offsetof(DHCP_IPV6_ADDRESS, LowOrderBits)
+///|
+/// `offsetof(DHCP_IPV6_ADDRESS, LowOrderBits)` (x64 bytes).
 pub const OFF_DHCP_IPV6_ADDRESS_LowOrderBits : Int = 8
-/// offsetof(DHCP_IP_ARRAY, NumElements)
+///|
+/// `offsetof(DHCP_IP_ARRAY, NumElements)` (x64 bytes).
 pub const OFF_DHCP_IP_ARRAY_NumElements : Int = 0
-/// offsetof(DHCP_IP_ARRAY, Elements)
+///|
+/// `offsetof(DHCP_IP_ARRAY, Elements)` (x64 bytes).
 pub const OFF_DHCP_IP_ARRAY_Elements : Int = 8
-/// offsetof(DHCP_OPTION_DATA, NumElements)
+///|
+/// `offsetof(DHCP_OPTION_DATA, NumElements)` (x64 bytes).
 pub const OFF_DHCP_OPTION_DATA_NumElements : Int = 0
-/// offsetof(DHCP_OPTION_DATA, Elements)
+///|
+/// `offsetof(DHCP_OPTION_DATA, Elements)` (x64 bytes).
 pub const OFF_DHCP_OPTION_DATA_Elements : Int = 8
-/// offsetof(DHCP_OPTION_SCOPE_INFO, ScopeType)
+///|
+/// `offsetof(DHCP_OPTION_SCOPE_INFO, ScopeType)` (x64 bytes).
 pub const OFF_DHCP_OPTION_SCOPE_INFO_ScopeType : Int = 0
-/// offsetof(DHCP_OPTION_SCOPE_INFO, ScopeInfo)
+///|
+/// `offsetof(DHCP_OPTION_SCOPE_INFO, ScopeInfo)` (x64 bytes).
 pub const OFF_DHCP_OPTION_SCOPE_INFO_ScopeInfo : Int = 8
-/// offsetof(DHCP_OPTION_VALUE, OptionID)
+///|
+/// `offsetof(DHCP_OPTION_VALUE, OptionID)` (x64 bytes).
 pub const OFF_DHCP_OPTION_VALUE_OptionID : Int = 0
-/// offsetof(DHCP_OPTION_VALUE, Value)
+///|
+/// `offsetof(DHCP_OPTION_VALUE, Value)` (x64 bytes).
 pub const OFF_DHCP_OPTION_VALUE_Value : Int = 8
-/// offsetof(DHCP_SEARCH_INFO, SearchType)
+///|
+/// `offsetof(DHCP_SEARCH_INFO, SearchType)` (x64 bytes).
 pub const OFF_DHCP_SEARCH_INFO_SearchType : Int = 0
-/// offsetof(DHCP_SEARCH_INFO, SearchInfo)
+///|
+/// `offsetof(DHCP_SEARCH_INFO, SearchInfo)` (x64 bytes).
 pub const OFF_DHCP_SEARCH_INFO_SearchInfo : Int = 8
-/// offsetof(DHCP_SERVER_SPECIFIC_STRINGS, DefaultVendorClassName)
+///|
+/// `offsetof(DHCP_SERVER_SPECIFIC_STRINGS, DefaultVendorClassName)` (x64 bytes).
 pub const OFF_DHCP_SERVER_SPECIFIC_STRINGS_DefaultVendorClassName : Int = 0
-/// offsetof(DHCP_SERVER_SPECIFIC_STRINGS, DefaultUserClassName)
+///|
+/// `offsetof(DHCP_SERVER_SPECIFIC_STRINGS, DefaultUserClassName)` (x64 bytes).
 pub const OFF_DHCP_SERVER_SPECIFIC_STRINGS_DefaultUserClassName : Int = 8
-/// offsetof(DHCP_SUBNET_INFO, SubnetAddress)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, SubnetAddress)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_SubnetAddress : Int = 0
-/// offsetof(DHCP_SUBNET_INFO, SubnetMask)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, SubnetMask)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_SubnetMask : Int = 4
-/// offsetof(DHCP_SUBNET_INFO, SubnetName)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, SubnetName)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_SubnetName : Int = 8
-/// offsetof(DHCP_SUBNET_INFO, SubnetComment)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, SubnetComment)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_SubnetComment : Int = 16
-/// offsetof(DHCP_SUBNET_INFO, PrimaryHost)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, PrimaryHost)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_PrimaryHost : Int = 24
-/// offsetof(DHCP_SUBNET_INFO, SubnetState)
+///|
+/// `offsetof(DHCP_SUBNET_INFO, SubnetState)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_SubnetState : Int = 48
-/// offsetof(DHCP_SUBNET_INFO_V6, SubnetAddress)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, SubnetAddress)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_SubnetAddress : Int = 0
-/// offsetof(DHCP_SUBNET_INFO_V6, Prefix)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, Prefix)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_Prefix : Int = 16
-/// offsetof(DHCP_SUBNET_INFO_V6, Preference)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, Preference)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_Preference : Int = 20
-/// offsetof(DHCP_SUBNET_INFO_V6, SubnetName)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, SubnetName)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_SubnetName : Int = 24
-/// offsetof(DHCP_SUBNET_INFO_V6, SubnetComment)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, SubnetComment)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_SubnetComment : Int = 32
-/// offsetof(DHCP_SUBNET_INFO_V6, State)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, State)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_State : Int = 40
-/// offsetof(DHCP_SUBNET_INFO_V6, ScopeId)
+///|
+/// `offsetof(DHCP_SUBNET_INFO_V6, ScopeId)` (x64 bytes).
 pub const OFF_DHCP_SUBNET_INFO_V6_ScopeId : Int = 44
 
-// dll: DHCPSAPI.dll
-// id_info: ptr (addr; 0=NULL)
-// new_server: *DHCPDS_SERVER (buffer)
-// callback_fn: ptr (addr; 0=NULL)
-// callback_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpAddServer` (`DHCPSAPI.dll`).
+/// - `id_info`: ptr (addr; 0=NULL)
+/// - `new_server`: `*DHCPDS_SERVER` (buffer)
+/// - `callback_fn`: ptr (addr; 0=NULL)
+/// - `callback_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpaddserver>
 #cfg(platform="windows")
 #borrow(new_server)
 pub extern "C" fn dhcp_add_server(flags : UInt32, id_info : UInt64, new_server : Bytes, callback_fn : UInt64, callback_data : UInt64) -> UInt32 = "DhcpAddServer"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// client_info: *DHCP_CLIENT_INFO (buffer)
+///|
+/// Win32 API `DhcpCreateClientInfo` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `client_info`: `*DHCP_CLIENT_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreateclientinfo>
 #cfg(platform="windows")
 #borrow(client_info)
 pub extern "C" fn dhcp_create_client_info(server_ip_address : UInt64, client_info : Bytes) -> UInt32 = "DhcpCreateClientInfo"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// subnet_info: *DHCP_SUBNET_INFO (buffer)
+///|
+/// Win32 API `DhcpCreateSubnet` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `subnet_info`: `*DHCP_SUBNET_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreatesubnet>
 #cfg(platform="windows")
 #borrow(subnet_info)
 pub extern "C" fn dhcp_create_subnet(server_ip_address : UInt64, subnet_address : UInt32, subnet_info : Bytes) -> UInt32 = "DhcpCreateSubnet"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// subnet_address: DHCP_IPV6_ADDRESS by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCP_IPV6_ADDRESS buffer, the callee may modify it)
-// subnet_info: *DHCP_SUBNET_INFO_V6 (buffer)
+///|
+/// Win32 API `DhcpCreateSubnetV6` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `subnet_address`: `DHCP_IPV6_ADDRESS` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCP_IPV6_ADDRESS` buffer, the callee may modify it)
+/// - `subnet_info`: `*DHCP_SUBNET_INFO_V6` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreatesubnetv6>
 #cfg(platform="windows")
 #borrow(subnet_address, subnet_info)
 pub extern "C" fn dhcp_create_subnet_v6(server_ip_address : UInt64, subnet_address : Bytes, subnet_info : Bytes) -> UInt32 = "DhcpCreateSubnetV6"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// client_info: *DHCP_SEARCH_INFO (buffer)
+///|
+/// Win32 API `DhcpDeleteClientInfo` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `client_info`: `*DHCP_SEARCH_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeleteclientinfo>
 #cfg(platform="windows")
 #borrow(client_info)
 pub extern "C" fn dhcp_delete_client_info(server_ip_address : UInt64, client_info : Bytes) -> UInt32 = "DhcpDeleteClientInfo"
 
-// dll: DHCPSAPI.dll
-// id_info: ptr (addr; 0=NULL)
-// new_server: *DHCPDS_SERVER (buffer)
-// callback_fn: ptr (addr; 0=NULL)
-// callback_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpDeleteServer` (`DHCPSAPI.dll`).
+/// - `id_info`: ptr (addr; 0=NULL)
+/// - `new_server`: `*DHCPDS_SERVER` (buffer)
+/// - `callback_fn`: ptr (addr; 0=NULL)
+/// - `callback_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeleteserver>
 #cfg(platform="windows")
 #borrow(new_server)
 pub extern "C" fn dhcp_delete_server(flags : UInt32, id_info : UInt64, new_server : Bytes, callback_fn : UInt64, callback_data : UInt64) -> UInt32 = "DhcpDeleteServer"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DhcpDeleteSubnet` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeletesubnet>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_delete_subnet(server_ip_address : UInt64, subnet_address : UInt32, force_flag : Int32) -> UInt32 = "DhcpDeleteSubnet"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// subnet_address: DHCP_IPV6_ADDRESS by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCP_IPV6_ADDRESS buffer, the callee may modify it)
+///|
+/// Win32 API `DhcpDeleteSubnetV6` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `subnet_address`: `DHCP_IPV6_ADDRESS` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCP_IPV6_ADDRESS` buffer, the callee may modify it)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeletesubnetv6>
 #cfg(platform="windows")
 #borrow(subnet_address)
 pub extern "C" fn dhcp_delete_subnet_v6(server_ip_address : UInt64, subnet_address : Bytes, force_flag : Int32) -> UInt32 = "DhcpDeleteSubnetV6"
 
-// dll: DHCPSAPI.dll
+///|
+/// Win32 API `DhcpDsCleanup` (`DHCPSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdscleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_ds_cleanup() -> Unit = "DhcpDsCleanup"
 
-// dll: DHCPSAPI.dll
+///|
+/// Win32 API `DhcpDsInit` (`DHCPSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdsinit>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_ds_init() -> UInt32 = "DhcpDsInit"
 
-// dll: DHCPSAPI.dll
-// id_info: ptr (addr; 0=NULL)
-// servers: ptr (buffer)
-// callback_fn: ptr (addr; 0=NULL)
-// callback_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpEnumServers` (`DHCPSAPI.dll`).
+/// - `id_info`: ptr (addr; 0=NULL)
+/// - `servers`: ptr (buffer)
+/// - `callback_fn`: ptr (addr; 0=NULL)
+/// - `callback_data`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumservers>
 #cfg(platform="windows")
 #borrow(servers)
 pub extern "C" fn dhcp_enum_servers(flags : UInt32, id_info : UInt64, servers : Bytes, callback_fn : UInt64, callback_data : UInt64) -> UInt32 = "DhcpEnumServers"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// resume_handle: ptr (buffer)
-// client_info: ptr (buffer)
-// clients_read: ptr (buffer)
-// clients_total: ptr (buffer)
+///|
+/// Win32 API `DhcpEnumSubnetClients` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `resume_handle`: ptr (buffer)
+/// - `client_info`: ptr (buffer)
+/// - `clients_read`: ptr (buffer)
+/// - `clients_total`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumsubnetclients>
 #cfg(platform="windows")
 #borrow(resume_handle, client_info, clients_read, clients_total)
 pub extern "C" fn dhcp_enum_subnet_clients(server_ip_address : UInt64, subnet_address : UInt32, resume_handle : Bytes, preferred_maximum : UInt32, client_info : Bytes, clients_read : Bytes, clients_total : Bytes) -> UInt32 = "DhcpEnumSubnetClients"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// resume_handle: ptr (buffer)
-// enum_info: ptr (buffer)
-// elements_read: ptr (buffer)
-// elements_total: ptr (buffer)
+///|
+/// Win32 API `DhcpEnumSubnets` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `resume_handle`: ptr (buffer)
+/// - `enum_info`: ptr (buffer)
+/// - `elements_read`: ptr (buffer)
+/// - `elements_total`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumsubnets>
 #cfg(platform="windows")
 #borrow(resume_handle, enum_info, elements_read, elements_total)
 pub extern "C" fn dhcp_enum_subnets(server_ip_address : UInt64, resume_handle : Bytes, preferred_maximum : UInt32, enum_info : Bytes, elements_read : Bytes, elements_total : Bytes) -> UInt32 = "DhcpEnumSubnets"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// search_info: *DHCP_SEARCH_INFO (buffer)
-// client_info: ptr (buffer)
+///|
+/// Win32 API `DhcpGetClientInfo` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `search_info`: `*DHCP_SEARCH_INFO` (buffer)
+/// - `client_info`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetclientinfo>
 #cfg(platform="windows")
 #borrow(search_info, client_info)
 pub extern "C" fn dhcp_get_client_info(server_ip_address : UInt64, search_info : Bytes, client_info : Bytes) -> UInt32 = "DhcpGetClientInfo"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// scope_info: *DHCP_OPTION_SCOPE_INFO (buffer)
-// option_value: ptr (buffer)
+///|
+/// Win32 API `DhcpGetOptionValue` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `scope_info`: `*DHCP_OPTION_SCOPE_INFO` (buffer)
+/// - `option_value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetoptionvalue>
 #cfg(platform="windows")
 #borrow(scope_info, option_value)
 pub extern "C" fn dhcp_get_option_value(server_ip_address : UInt64, option_id : UInt32, scope_info : Bytes, option_value : Bytes) -> UInt32 = "DhcpGetOptionValue"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// server_specific_strings: ptr (buffer)
+///|
+/// Win32 API `DhcpGetServerSpecificStrings` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `server_specific_strings`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetserverspecificstrings>
 #cfg(platform="windows")
 #borrow(server_specific_strings)
 pub extern "C" fn dhcp_get_server_specific_strings(server_ip_address : UInt64, server_specific_strings : Bytes) -> UInt32 = "DhcpGetServerSpecificStrings"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// subnet_info: ptr (buffer)
+///|
+/// Win32 API `DhcpGetSubnetInfo` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `subnet_info`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetsubnetinfo>
 #cfg(platform="windows")
 #borrow(subnet_info)
 pub extern "C" fn dhcp_get_subnet_info(server_ip_address : UInt64, subnet_address : UInt32, subnet_info : Bytes) -> UInt32 = "DhcpGetSubnetInfo"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// major_version: ptr (buffer)
-// minor_version: ptr (buffer)
+///|
+/// Win32 API `DhcpGetVersion` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `major_version`: ptr (buffer)
+/// - `minor_version`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetversion>
 #cfg(platform="windows")
 #borrow(major_version, minor_version)
 pub extern "C" fn dhcp_get_version(server_ip_address : UInt64, major_version : Bytes, minor_version : Bytes) -> UInt32 = "DhcpGetVersion"
 
-// dll: DHCPSAPI.dll
-// buffer_pointer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpRpcFreeMemory` (`DHCPSAPI.dll`).
+/// - `buffer_pointer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcprpcfreememory>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_rpc_free_memory(buffer_pointer : UInt64) -> Unit = "DhcpRpcFreeMemory"
 
-// dll: DHCPSAPI.dll
-// server_ip_addr: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DhcpServerRedoAuthorization` (`DHCPSAPI.dll`).
+/// - `server_ip_addr`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpserverredoauthorization>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_server_redo_authorization(server_ip_addr : UInt64, dw_reserved : UInt32) -> UInt32 = "DhcpServerRedoAuthorization"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// scope_info: *DHCP_OPTION_SCOPE_INFO (buffer)
-// option_value: *DHCP_OPTION_DATA (buffer)
+///|
+/// Win32 API `DhcpSetOptionValue` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `scope_info`: `*DHCP_OPTION_SCOPE_INFO` (buffer)
+/// - `option_value`: `*DHCP_OPTION_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpsetoptionvalue>
 #cfg(platform="windows")
 #borrow(scope_info, option_value)
 pub extern "C" fn dhcp_set_option_value(server_ip_address : UInt64, option_id : UInt32, scope_info : Bytes, option_value : Bytes) -> UInt32 = "DhcpSetOptionValue"
 
-// dll: DHCPSAPI.dll
-// server_ip_address: pointer typedef PWSTR (addr; optional, 0=NULL)
-// subnet_info: *DHCP_SUBNET_INFO (buffer)
+///|
+/// Win32 API `DhcpSetSubnetInfo` (`DHCPSAPI.dll`).
+/// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `subnet_info`: `*DHCP_SUBNET_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpsetsubnetinfo>
 #cfg(platform="windows")
 #borrow(subnet_info)
 pub extern "C" fn dhcp_set_subnet_info(server_ip_address : UInt64, subnet_address : UInt32, subnet_info : Bytes) -> UInt32 = "DhcpSetSubnetInfo"

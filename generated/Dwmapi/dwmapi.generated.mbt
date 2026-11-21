@@ -5,220 +5,319 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dwmapi"
 
-/// sizeof(DWM_BLURBEHIND)
+///|
+/// `sizeof(DWM_BLURBEHIND)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_blurbehind>
 pub const SIZEOF_DWM_BLURBEHIND : Int = 20
-/// sizeof(DWM_THUMBNAIL_PROPERTIES)
+///|
+/// `sizeof(DWM_THUMBNAIL_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_thumbnail_properties>
 pub const SIZEOF_DWM_THUMBNAIL_PROPERTIES : Int = 45
-/// sizeof(MARGINS)
+///|
+/// `sizeof(MARGINS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/ns-uxtheme-margins>
 pub const SIZEOF_MARGINS : Int = 16
-/// sizeof(POINT)
+///|
+/// `sizeof(POINT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
-/// sizeof(SIZE)
+///|
+/// `sizeof(SIZE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-size>
 pub const SIZEOF_SIZE : Int = 8
 
-/// offsetof(DWM_BLURBEHIND, dwFlags)
+///|
+/// `offsetof(DWM_BLURBEHIND, dwFlags)` (x64 bytes).
 pub const OFF_DWM_BLURBEHIND_dwFlags : Int = 0
-/// offsetof(DWM_BLURBEHIND, fEnable)
+///|
+/// `offsetof(DWM_BLURBEHIND, fEnable)` (x64 bytes).
 pub const OFF_DWM_BLURBEHIND_fEnable : Int = 4
-/// offsetof(DWM_BLURBEHIND, hRgnBlur)
+///|
+/// `offsetof(DWM_BLURBEHIND, hRgnBlur)` (x64 bytes).
 pub const OFF_DWM_BLURBEHIND_hRgnBlur : Int = 8
-/// offsetof(DWM_BLURBEHIND, fTransitionOnMaximized)
+///|
+/// `offsetof(DWM_BLURBEHIND, fTransitionOnMaximized)` (x64 bytes).
 pub const OFF_DWM_BLURBEHIND_fTransitionOnMaximized : Int = 16
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, dwFlags)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, dwFlags)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_dwFlags : Int = 0
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, rcDestination)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, rcDestination)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcDestination : Int = 4
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, rcSource)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, rcSource)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcSource : Int = 20
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, opacity)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, opacity)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_opacity : Int = 36
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, fVisible)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, fVisible)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_fVisible : Int = 37
-/// offsetof(DWM_THUMBNAIL_PROPERTIES, fSourceClientAreaOnly)
+///|
+/// `offsetof(DWM_THUMBNAIL_PROPERTIES, fSourceClientAreaOnly)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_fSourceClientAreaOnly : Int = 41
-/// offsetof(MARGINS, cxLeftWidth)
+///|
+/// `offsetof(MARGINS, cxLeftWidth)` (x64 bytes).
 pub const OFF_MARGINS_cxLeftWidth : Int = 0
-/// offsetof(MARGINS, cxRightWidth)
+///|
+/// `offsetof(MARGINS, cxRightWidth)` (x64 bytes).
 pub const OFF_MARGINS_cxRightWidth : Int = 4
-/// offsetof(MARGINS, cyTopHeight)
+///|
+/// `offsetof(MARGINS, cyTopHeight)` (x64 bytes).
 pub const OFF_MARGINS_cyTopHeight : Int = 8
-/// offsetof(MARGINS, cyBottomHeight)
+///|
+/// `offsetof(MARGINS, cyBottomHeight)` (x64 bytes).
 pub const OFF_MARGINS_cyBottomHeight : Int = 12
-/// offsetof(POINT, x)
+///|
+/// `offsetof(POINT, x)` (x64 bytes).
 pub const OFF_POINT_x : Int = 0
-/// offsetof(POINT, y)
+///|
+/// `offsetof(POINT, y)` (x64 bytes).
 pub const OFF_POINT_y : Int = 4
-/// offsetof(SIZE, cx)
+///|
+/// `offsetof(SIZE, cx)` (x64 bytes).
 pub const OFF_SIZE_cx : Int = 0
-/// offsetof(SIZE, cy)
+///|
+/// `offsetof(SIZE, cy)` (x64 bytes).
 pub const OFF_SIZE_cy : Int = 4
 
 ///|
+/// Win32 constant `DWMWA_ALLOW_NCPAINT`.
 pub const DWMWA_ALLOW_NCPAINT : Int32 = 4
 ///|
+/// Win32 constant `DWMWA_BORDER_COLOR`.
 pub const DWMWA_BORDER_COLOR : Int32 = 34
 ///|
+/// Win32 constant `DWMWA_BORDER_MARGINS`.
 pub const DWMWA_BORDER_MARGINS : Int32 = 40
 ///|
+/// Win32 constant `DWMWA_CAPTION_BUTTON_BOUNDS`.
 pub const DWMWA_CAPTION_BUTTON_BOUNDS : Int32 = 5
 ///|
+/// Win32 constant `DWMWA_CAPTION_COLOR`.
 pub const DWMWA_CAPTION_COLOR : Int32 = 35
 ///|
+/// Win32 constant `DWMWA_CLOAK`.
 pub const DWMWA_CLOAK : Int32 = 13
 ///|
+/// Win32 constant `DWMWA_CLOAKED`.
 pub const DWMWA_CLOAKED : Int32 = 14
 ///|
+/// Win32 constant `DWMWA_DISALLOW_PEEK`.
 pub const DWMWA_DISALLOW_PEEK : Int32 = 11
 ///|
+/// Win32 constant `DWMWA_EXCLUDED_FROM_PEEK`.
 pub const DWMWA_EXCLUDED_FROM_PEEK : Int32 = 12
 ///|
+/// Win32 constant `DWMWA_EXTENDED_FRAME_BOUNDS`.
 pub const DWMWA_EXTENDED_FRAME_BOUNDS : Int32 = 9
 ///|
+/// Win32 constant `DWMWA_FLIP3D_POLICY`.
 pub const DWMWA_FLIP3D_POLICY : Int32 = 8
 ///|
+/// Win32 constant `DWMWA_FORCE_ICONIC_REPRESENTATION`.
 pub const DWMWA_FORCE_ICONIC_REPRESENTATION : Int32 = 7
 ///|
+/// Win32 constant `DWMWA_FREEZE_REPRESENTATION`.
 pub const DWMWA_FREEZE_REPRESENTATION : Int32 = 15
 ///|
+/// Win32 constant `DWMWA_HAS_ICONIC_BITMAP`.
 pub const DWMWA_HAS_ICONIC_BITMAP : Int32 = 10
 ///|
+/// Win32 constant `DWMWA_LAST`.
 pub const DWMWA_LAST : Int32 = 41
 ///|
+/// Win32 constant `DWMWA_NCRENDERING_ENABLED`.
 pub const DWMWA_NCRENDERING_ENABLED : Int32 = 1
 ///|
+/// Win32 constant `DWMWA_NCRENDERING_POLICY`.
 pub const DWMWA_NCRENDERING_POLICY : Int32 = 2
 ///|
+/// Win32 constant `DWMWA_NONCLIENT_RTL_LAYOUT`.
 pub const DWMWA_NONCLIENT_RTL_LAYOUT : Int32 = 6
 ///|
+/// Win32 constant `DWMWA_PASSIVE_UPDATE_MODE`.
 pub const DWMWA_PASSIVE_UPDATE_MODE : Int32 = 16
 ///|
+/// Win32 constant `DWMWA_REDIRECTIONBITMAP_ALPHA`.
 pub const DWMWA_REDIRECTIONBITMAP_ALPHA : Int32 = 39
 ///|
+/// Win32 constant `DWMWA_SYSTEMBACKDROP_TYPE`.
 pub const DWMWA_SYSTEMBACKDROP_TYPE : Int32 = 38
 ///|
+/// Win32 constant `DWMWA_TEXT_COLOR`.
 pub const DWMWA_TEXT_COLOR : Int32 = 36
 ///|
+/// Win32 constant `DWMWA_TRANSITIONS_FORCEDISABLED`.
 pub const DWMWA_TRANSITIONS_FORCEDISABLED : Int32 = 3
 ///|
+/// Win32 constant `DWMWA_USE_HOSTBACKDROPBRUSH`.
 pub const DWMWA_USE_HOSTBACKDROPBRUSH : Int32 = 17
 ///|
+/// Win32 constant `DWMWA_USE_IMMERSIVE_DARK_MODE`.
 pub const DWMWA_USE_IMMERSIVE_DARK_MODE : Int32 = 20
 ///|
+/// Win32 constant `DWMWA_VISIBLE_FRAME_BORDER_THICKNESS`.
 pub const DWMWA_VISIBLE_FRAME_BORDER_THICKNESS : Int32 = 37
 ///|
+/// Win32 constant `DWMWA_WINDOW_CORNER_PREFERENCE`.
 pub const DWMWA_WINDOW_CORNER_PREFERENCE : Int32 = 33
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmAttachMilContent` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmattachmilcontent>
 #cfg(platform="windows")
 pub extern "C" fn dwm_attach_mil_content(hwnd : UInt64) -> Int32 = "DwmAttachMilContent"
 
-// dll: dwmapi.dll
-// pl_result: ptr (buffer)
+///|
+/// Win32 API `DwmDefWindowProc` (`dwmapi.dll`).
+/// - `pl_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdefwindowproc>
 #cfg(platform="windows")
 #borrow(pl_result)
 pub extern "C" fn dwm_def_window_proc(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64, pl_result : Bytes) -> Int32 = "DwmDefWindowProc"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmDetachMilContent` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdetachmilcontent>
 #cfg(platform="windows")
 pub extern "C" fn dwm_detach_mil_content(hwnd : UInt64) -> Int32 = "DwmDetachMilContent"
 
-// dll: dwmapi.dll
-// p_blur_behind: *DWM_BLURBEHIND (buffer)
+///|
+/// Win32 API `DwmEnableBlurBehindWindow` (`dwmapi.dll`).
+/// - `p_blur_behind`: `*DWM_BLURBEHIND` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenableblurbehindwindow>
 #cfg(platform="windows")
 #borrow(p_blur_behind)
 pub extern "C" fn dwm_enable_blur_behind_window(h_wnd : UInt64, p_blur_behind : Bytes) -> Int32 = "DwmEnableBlurBehindWindow"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmEnableComposition` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablecomposition>
 #cfg(platform="windows")
 pub extern "C" fn dwm_enable_composition(u_composition_action : UInt32) -> Int32 = "DwmEnableComposition"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmEnableMMCSS` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablemmcss>
 #cfg(platform="windows")
 pub extern "C" fn dwm_enable_mmcss(f_enable_mmcss : Int32) -> Int32 = "DwmEnableMMCSS"
 
-// dll: dwmapi.dll
-// p_mar_inset: *MARGINS (buffer)
+///|
+/// Win32 API `DwmExtendFrameIntoClientArea` (`dwmapi.dll`).
+/// - `p_mar_inset`: `*MARGINS` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmextendframeintoclientarea>
 #cfg(platform="windows")
 #borrow(p_mar_inset)
 pub extern "C" fn dwm_extend_frame_into_client_area(h_wnd : UInt64, p_mar_inset : Bytes) -> Int32 = "DwmExtendFrameIntoClientArea"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmFlush` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmflush>
 #cfg(platform="windows")
 pub extern "C" fn dwm_flush() -> Int32 = "DwmFlush"
 
-// dll: dwmapi.dll
-// pcr_colorization: ptr (buffer)
-// pf_opaque_blend: ptr (buffer)
+///|
+/// Win32 API `DwmGetColorizationColor` (`dwmapi.dll`).
+/// - `pcr_colorization`: ptr (buffer)
+/// - `pf_opaque_blend`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcolorizationcolor>
 #cfg(platform="windows")
 #borrow(pcr_colorization, pf_opaque_blend)
 pub extern "C" fn dwm_get_colorization_color(pcr_colorization : Bytes, pf_opaque_blend : Bytes) -> Int32 = "DwmGetColorizationColor"
 
-// dll: dwmapi.dll
-// pf_is_remoting: ptr (buffer)
-// pf_is_connected: ptr (buffer)
-// p_dw_generation: ptr (buffer)
+///|
+/// Win32 API `DwmGetTransportAttributes` (`dwmapi.dll`).
+/// - `pf_is_remoting`: ptr (buffer)
+/// - `pf_is_connected`: ptr (buffer)
+/// - `p_dw_generation`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgettransportattributes>
 #cfg(platform="windows")
 #borrow(pf_is_remoting, pf_is_connected, p_dw_generation)
 pub extern "C" fn dwm_get_transport_attributes(pf_is_remoting : Bytes, pf_is_connected : Bytes, p_dw_generation : Bytes) -> Int32 = "DwmGetTransportAttributes"
 
-// dll: dwmapi.dll
-// app_window: pointer typedef HWND (addr; optional, 0=NULL)
-// value: ptr (buffer)
+///|
+/// Win32 API `DwmGetUnmetTabRequirements` (`dwmapi.dll`).
+/// - `app_window`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetunmettabrequirements>
 #cfg(platform="windows")
 #borrow(value)
 pub extern "C" fn dwm_get_unmet_tab_requirements(app_window : UInt64, value : Bytes) -> Int32 = "DwmGetUnmetTabRequirements"
 
-// dll: dwmapi.dll
-// pv_attribute: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DwmGetWindowAttribute` (`dwmapi.dll`).
+/// - `pv_attribute`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetwindowattribute>
 #cfg(platform="windows")
 pub extern "C" fn dwm_get_window_attribute(hwnd : UInt64, dw_attribute : UInt32, pv_attribute : UInt64, cb_attribute : UInt32) -> Int32 = "DwmGetWindowAttribute"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmInvalidateIconicBitmaps` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwminvalidateiconicbitmaps>
 #cfg(platform="windows")
 pub extern "C" fn dwm_invalidate_iconic_bitmaps(hwnd : UInt64) -> Int32 = "DwmInvalidateIconicBitmaps"
 
-// dll: dwmapi.dll
-// pf_enabled: ptr (buffer)
+///|
+/// Win32 API `DwmIsCompositionEnabled` (`dwmapi.dll`).
+/// - `pf_enabled`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmiscompositionenabled>
 #cfg(platform="windows")
 #borrow(pf_enabled)
 pub extern "C" fn dwm_is_composition_enabled(pf_enabled : Bytes) -> Int32 = "DwmIsCompositionEnabled"
 
-// dll: dwmapi.dll
-// p_size: *SIZE (buffer)
+///|
+/// Win32 API `DwmQueryThumbnailSourceSize` (`dwmapi.dll`).
+/// - `p_size`: `*SIZE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmquerythumbnailsourcesize>
 #cfg(platform="windows")
 #borrow(p_size)
 pub extern "C" fn dwm_query_thumbnail_source_size(h_thumbnail : Int64, p_size : Bytes) -> Int32 = "DwmQueryThumbnailSourceSize"
 
-// dll: dwmapi.dll
-// ph_thumbnail_id: ptr (buffer)
+///|
+/// Win32 API `DwmRegisterThumbnail` (`dwmapi.dll`).
+/// - `ph_thumbnail_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmregisterthumbnail>
 #cfg(platform="windows")
 #borrow(ph_thumbnail_id)
 pub extern "C" fn dwm_register_thumbnail(hwnd_destination : UInt64, hwnd_source : UInt64, ph_thumbnail_id : Bytes) -> Int32 = "DwmRegisterThumbnail"
 
-// dll: dwmapi.dll
-// ppt_client: *POINT (addr; optional, 0=NULL)
+///|
+/// Win32 API `DwmSetIconicLivePreviewBitmap` (`dwmapi.dll`).
+/// - `ppt_client`: `*POINT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticoniclivepreviewbitmap>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_iconic_live_preview_bitmap(hwnd : UInt64, hbmp : UInt64, ppt_client : UInt64, dw_sit_flags : UInt32) -> Int32 = "DwmSetIconicLivePreviewBitmap"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmSetIconicThumbnail` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticonicthumbnail>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_iconic_thumbnail(hwnd : UInt64, hbmp : UInt64, dw_sit_flags : UInt32) -> Int32 = "DwmSetIconicThumbnail"
 
-// dll: dwmapi.dll
-// pv_attribute: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DwmSetWindowAttribute` (`dwmapi.dll`).
+/// - `pv_attribute`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetwindowattribute>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_window_attribute(hwnd : UInt64, dw_attribute : UInt32, pv_attribute : UInt64, cb_attribute : UInt32) -> Int32 = "DwmSetWindowAttribute"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmTransitionOwnedWindow` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtransitionownedwindow>
 #cfg(platform="windows")
 pub extern "C" fn dwm_transition_owned_window(hwnd : UInt64, target : Int32) -> Int32 = "DwmTransitionOwnedWindow"
 
-// dll: dwmapi.dll
+///|
+/// Win32 API `DwmUnregisterThumbnail` (`dwmapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmunregisterthumbnail>
 #cfg(platform="windows")
 pub extern "C" fn dwm_unregister_thumbnail(h_thumbnail_id : Int64) -> Int32 = "DwmUnregisterThumbnail"
 
-// dll: dwmapi.dll
-// ptn_properties: *DWM_THUMBNAIL_PROPERTIES (buffer)
+///|
+/// Win32 API `DwmUpdateThumbnailProperties` (`dwmapi.dll`).
+/// - `ptn_properties`: `*DWM_THUMBNAIL_PROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmupdatethumbnailproperties>
 #cfg(platform="windows")
 #borrow(ptn_properties)
 pub extern "C" fn dwm_update_thumbnail_properties(h_thumbnail_id : Int64, ptn_properties : Bytes) -> Int32 = "DwmUpdateThumbnailProperties"

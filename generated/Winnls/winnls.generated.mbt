@@ -5,51 +5,75 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winnls"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetACP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getacp>
 #cfg(platform="windows")
 pub extern "C" fn get_acp() -> UInt32 = "GetACP"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetOEMCP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getoemcp>
 #cfg(platform="windows")
 pub extern "C" fn get_oemcp() -> UInt32 = "GetOEMCP"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetSystemDefaultLCID` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultlcid>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_lcid() -> UInt32 = "GetSystemDefaultLCID"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetSystemDefaultLangID` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultlangid>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_lang_id() -> UInt16 = "GetSystemDefaultLangID"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetSystemDefaultUILanguage` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultuilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_ui_language() -> UInt16 = "GetSystemDefaultUILanguage"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetThreadLocale` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getthreadlocale>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_locale() -> UInt32 = "GetThreadLocale"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetThreadUILanguage` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getthreaduilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_ui_language() -> UInt16 = "GetThreadUILanguage"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetUserDefaultLCID` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultlcid>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_lcid() -> UInt32 = "GetUserDefaultLCID"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetUserDefaultLangID` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultlangid>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_lang_id() -> UInt16 = "GetUserDefaultLangID"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetUserDefaultUILanguage` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultuilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_ui_language() -> UInt16 = "GetUserDefaultUILanguage"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsDBCSLeadByte` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-isdbcsleadbyte>
 #cfg(platform="windows")
 pub extern "C" fn is_dbcs_lead_byte(test_char : Byte) -> Int32 = "IsDBCSLeadByte"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsValidCodePage` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-isvalidcodepage>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_code_page(code_page : UInt32) -> Int32 = "IsValidCodePage"
 

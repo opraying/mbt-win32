@@ -5,96 +5,140 @@
 ///|
 pub const WIN32_PACKAGE : String = "Imm"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmAssociateContext` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_associate_context(param0 : UInt64, param1 : UInt64) -> UInt64 = "ImmAssociateContext"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmAssociateContextEx` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontextex>
 #cfg(platform="windows")
 pub extern "C" fn imm_associate_context_ex(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> Int32 = "ImmAssociateContextEx"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmCreateContext` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immcreatecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_create_context() -> UInt64 = "ImmCreateContext"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmDestroyContext` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdestroycontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_destroy_context(param0 : UInt64) -> Int32 = "ImmDestroyContext"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmDisableIME` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisableime>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_ime(param0 : UInt32) -> Int32 = "ImmDisableIME"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmDisableLegacyIME` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisablelegacyime>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_legacy_ime() -> Int32 = "ImmDisableLegacyIME"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmDisableTextFrameService` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisabletextframeservice>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_text_frame_service(id_thread : UInt32) -> Int32 = "ImmDisableTextFrameService"
 
-// dll: IMM32.dll
-// lp_buf: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ImmGetCompositionStringW` (`IMM32.dll`).
+/// - `lp_buf`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetcompositionstringw>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_composition_string_w(param0 : UInt64, param1 : UInt32, lp_buf : UInt64, dw_buf_len : UInt32) -> Int32 = "ImmGetCompositionStringW"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmGetContext` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetcontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_context(param0 : UInt64) -> UInt64 = "ImmGetContext"
 
-// dll: IMM32.dll
-// lpfdw_conversion: ptr (addr; optional, 0=NULL)
-// lpfdw_sentence: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ImmGetConversionStatus` (`IMM32.dll`).
+/// - `lpfdw_conversion`: ptr (addr; optional, 0=NULL)
+/// - `lpfdw_sentence`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_conversion_status(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Int32 = "ImmGetConversionStatus"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmGetDefaultIMEWnd` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetdefaultimewnd>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_default_ime_wnd(param0 : UInt64) -> UInt64 = "ImmGetDefaultIMEWnd"
 
-// dll: IMM32.dll
-// lpsz_description: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ImmGetDescriptionW` (`IMM32.dll`).
+/// - `lpsz_description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetdescriptionw>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_description_w(param0 : UInt64, lpsz_description : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetDescriptionW"
 
-// dll: IMM32.dll
-// lpsz_file_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ImmGetIMEFileNameW` (`IMM32.dll`).
+/// - `lpsz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetimefilenamew>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_ime_file_name_w(param0 : UInt64, lpsz_file_name : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetIMEFileNameW"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmGetOpenStatus` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetopenstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_open_status(param0 : UInt64) -> Int32 = "ImmGetOpenStatus"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmGetProperty` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetproperty>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_property(param0 : UInt64, param1 : UInt32) -> UInt32 = "ImmGetProperty"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmGetVirtualKey` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetvirtualkey>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_virtual_key(param0 : UInt64) -> UInt32 = "ImmGetVirtualKey"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmIsIME` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immisime>
 #cfg(platform="windows")
 pub extern "C" fn imm_is_ime(param0 : UInt64) -> Int32 = "ImmIsIME"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmNotifyIME` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immnotifyime>
 #cfg(platform="windows")
 pub extern "C" fn imm_notify_ime(param0 : UInt64, dw_action : UInt32, dw_index : UInt32, dw_value : UInt32) -> Int32 = "ImmNotifyIME"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmReleaseContext` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_release_context(param0 : UInt64, param1 : UInt64) -> Int32 = "ImmReleaseContext"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmSetConversionStatus` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetconversionstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_set_conversion_status(param0 : UInt64, param1 : UInt32, param2 : UInt32) -> Int32 = "ImmSetConversionStatus"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmSetOpenStatus` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetopenstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_set_open_status(param0 : UInt64, param1 : Int32) -> Int32 = "ImmSetOpenStatus"
 
-// dll: IMM32.dll
+///|
+/// Win32 API `ImmSimulateHotKey` (`IMM32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsimulatehotkey>
 #cfg(platform="windows")
 pub extern "C" fn imm_simulate_hot_key(param0 : UInt64, param1 : UInt32) -> Int32 = "ImmSimulateHotKey"
 

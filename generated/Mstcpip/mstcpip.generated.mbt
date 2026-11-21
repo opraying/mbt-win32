@@ -5,138 +5,176 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mstcpip"
 
-/// sizeof(IN6_ADDR)
+///|
+/// `sizeof(IN6_ADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/in6addr/ns-in6addr-in6_addr>
 pub const SIZEOF_IN6_ADDR : Int = 16
-/// sizeof(IN_ADDR)
+///|
+/// `sizeof(IN_ADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/inaddr/ns-inaddr-in_addr>
 pub const SIZEOF_IN_ADDR : Int = 4
 
-/// offsetof(IN6_ADDR, u)
+///|
+/// `offsetof(IN6_ADDR, u)` (x64 bytes).
 pub const OFF_IN6_ADDR_u : Int = 0
-/// offsetof(IN_ADDR, S_un)
+///|
+/// `offsetof(IN_ADDR, S_un)` (x64 bytes).
 pub const OFF_IN_ADDR_S_un : Int = 0
 
-// dll: ntdll.dll
-// addr: *IN_ADDR (buffer)
-// s: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv4AddressToStringA` (`ntdll.dll`).
+/// - `addr`: `*IN_ADDR` (buffer)
+/// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
 pub extern "C" fn rtl_ipv4_address_to_string_a(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv4AddressToStringA"
 
-// dll: ntdll.dll
-// address: *IN_ADDR (buffer)
-// address_string: pointer typedef PSTR (addr; 0=NULL)
-// address_string_length: ptr (buffer)
+///|
+/// Win32 API `RtlIpv4AddressToStringExA` (`ntdll.dll`).
+/// - `address`: `*IN_ADDR` (buffer)
+/// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `address_string_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexa>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
 pub extern "C" fn rtl_ipv4_address_to_string_ex_a(address : Bytes, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv4AddressToStringExA"
 
-// dll: ntdll.dll
-// address: *IN_ADDR (buffer)
-// address_string: pointer typedef PWSTR (addr; 0=NULL)
-// address_string_length: ptr (buffer)
+///|
+/// Win32 API `RtlIpv4AddressToStringExW` (`ntdll.dll`).
+/// - `address`: `*IN_ADDR` (buffer)
+/// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `address_string_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
 pub extern "C" fn rtl_ipv4_address_to_string_ex_w(address : Bytes, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv4AddressToStringExW"
 
-// dll: ntdll.dll
-// addr: *IN_ADDR (buffer)
-// s: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv4AddressToStringW` (`ntdll.dll`).
+/// - `addr`: `*IN_ADDR` (buffer)
+/// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
 pub extern "C" fn rtl_ipv4_address_to_string_w(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv4AddressToStringW"
 
-// dll: ntdll.dll
-// s: pointer typedef PSTR (addr; 0=NULL)
-// terminator: ptr (buffer)
-// addr: *IN_ADDR (buffer)
+///|
+/// Win32 API `RtlIpv4StringToAddressA` (`ntdll.dll`).
+/// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `terminator`: ptr (buffer)
+/// - `addr`: `*IN_ADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
 pub extern "C" fn rtl_ipv4_string_to_address_a(s : UInt64, strict : Byte, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv4StringToAddressA"
 
-// dll: ntdll.dll
-// address_string: pointer typedef PSTR (addr; 0=NULL)
-// address: *IN_ADDR (buffer)
-// port: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv4StringToAddressExA` (`ntdll.dll`).
+/// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `address`: `*IN_ADDR` (buffer)
+/// - `port`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexa>
 #cfg(platform="windows")
 #borrow(address)
 pub extern "C" fn rtl_ipv4_string_to_address_ex_a(address_string : UInt64, strict : Byte, address : Bytes, port : UInt64) -> Int32 = "RtlIpv4StringToAddressExA"
 
-// dll: ntdll.dll
-// address_string: pointer typedef PWSTR (addr; 0=NULL)
-// address: *IN_ADDR (buffer)
-// port: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv4StringToAddressExW` (`ntdll.dll`).
+/// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `address`: `*IN_ADDR` (buffer)
+/// - `port`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address)
 pub extern "C" fn rtl_ipv4_string_to_address_ex_w(address_string : UInt64, strict : Byte, address : Bytes, port : UInt64) -> Int32 = "RtlIpv4StringToAddressExW"
 
-// dll: ntdll.dll
-// s: pointer typedef PWSTR (addr; 0=NULL)
-// terminator: ptr (buffer)
-// addr: *IN_ADDR (buffer)
+///|
+/// Win32 API `RtlIpv4StringToAddressW` (`ntdll.dll`).
+/// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `terminator`: ptr (buffer)
+/// - `addr`: `*IN_ADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
 pub extern "C" fn rtl_ipv4_string_to_address_w(s : UInt64, strict : Byte, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv4StringToAddressW"
 
-// dll: ntdll.dll
-// addr: *IN6_ADDR (buffer)
-// s: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv6AddressToStringA` (`ntdll.dll`).
+/// - `addr`: `*IN6_ADDR` (buffer)
+/// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
 pub extern "C" fn rtl_ipv6_address_to_string_a(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv6AddressToStringA"
 
-// dll: ntdll.dll
-// address: *IN6_ADDR (buffer)
-// address_string: pointer typedef PSTR (addr; 0=NULL)
-// address_string_length: ptr (buffer)
+///|
+/// Win32 API `RtlIpv6AddressToStringExA` (`ntdll.dll`).
+/// - `address`: `*IN6_ADDR` (buffer)
+/// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `address_string_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexa>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
 pub extern "C" fn rtl_ipv6_address_to_string_ex_a(address : Bytes, scope_id : UInt32, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv6AddressToStringExA"
 
-// dll: ntdll.dll
-// address: *IN6_ADDR (buffer)
-// address_string: pointer typedef PWSTR (addr; 0=NULL)
-// address_string_length: ptr (buffer)
+///|
+/// Win32 API `RtlIpv6AddressToStringExW` (`ntdll.dll`).
+/// - `address`: `*IN6_ADDR` (buffer)
+/// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `address_string_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
 pub extern "C" fn rtl_ipv6_address_to_string_ex_w(address : Bytes, scope_id : UInt32, port : UInt16, address_string : UInt64, address_string_length : Bytes) -> Int32 = "RtlIpv6AddressToStringExW"
 
-// dll: ntdll.dll
-// addr: *IN6_ADDR (buffer)
-// s: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv6AddressToStringW` (`ntdll.dll`).
+/// - `addr`: `*IN6_ADDR` (buffer)
+/// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
 pub extern "C" fn rtl_ipv6_address_to_string_w(addr : Bytes, s : UInt64) -> UInt64 = "RtlIpv6AddressToStringW"
 
-// dll: ntdll.dll
-// s: pointer typedef PSTR (addr; 0=NULL)
-// terminator: ptr (buffer)
-// addr: *IN6_ADDR (buffer)
+///|
+/// Win32 API `RtlIpv6StringToAddressA` (`ntdll.dll`).
+/// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `terminator`: ptr (buffer)
+/// - `addr`: `*IN6_ADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
 pub extern "C" fn rtl_ipv6_string_to_address_a(s : UInt64, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv6StringToAddressA"
 
-// dll: ntdll.dll
-// address_string: pointer typedef PSTR (addr; 0=NULL)
-// address: *IN6_ADDR (buffer)
-// scope_id: ptr (buffer)
-// port: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv6StringToAddressExA` (`ntdll.dll`).
+/// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `address`: `*IN6_ADDR` (buffer)
+/// - `scope_id`: ptr (buffer)
+/// - `port`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexa>
 #cfg(platform="windows")
 #borrow(address, scope_id)
 pub extern "C" fn rtl_ipv6_string_to_address_ex_a(address_string : UInt64, address : Bytes, scope_id : Bytes, port : UInt64) -> Int32 = "RtlIpv6StringToAddressExA"
 
-// dll: ntdll.dll
-// address_string: pointer typedef PWSTR (addr; 0=NULL)
-// address: *IN6_ADDR (buffer)
-// scope_id: ptr (buffer)
-// port: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlIpv6StringToAddressExW` (`ntdll.dll`).
+/// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `address`: `*IN6_ADDR` (buffer)
+/// - `scope_id`: ptr (buffer)
+/// - `port`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address, scope_id)
 pub extern "C" fn rtl_ipv6_string_to_address_ex_w(address_string : UInt64, address : Bytes, scope_id : Bytes, port : UInt64) -> Int32 = "RtlIpv6StringToAddressExW"
 
-// dll: ntdll.dll
-// s: pointer typedef PWSTR (addr; 0=NULL)
-// terminator: ptr (buffer)
-// addr: *IN6_ADDR (buffer)
+///|
+/// Win32 API `RtlIpv6StringToAddressW` (`ntdll.dll`).
+/// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `terminator`: ptr (buffer)
+/// - `addr`: `*IN6_ADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
 pub extern "C" fn rtl_ipv6_string_to_address_w(s : UInt64, terminator : Bytes, addr : Bytes) -> Int32 = "RtlIpv6StringToAddressW"

@@ -5,149 +5,210 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winusb"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(USB_INTERFACE_DESCRIPTOR)
+///|
+/// `sizeof(USB_INTERFACE_DESCRIPTOR)` (x64 bytes).
 pub const SIZEOF_USB_INTERFACE_DESCRIPTOR : Int = 9
-/// sizeof(WINUSB_PIPE_INFORMATION)
+///|
+/// `sizeof(WINUSB_PIPE_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winusbio/ns-winusbio-winusb_pipe_information>
 pub const SIZEOF_WINUSB_PIPE_INFORMATION : Int = 12
-/// sizeof(WINUSB_SETUP_PACKET)
+///|
+/// `sizeof(WINUSB_SETUP_PACKET)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/ns-winusb-winusb_setup_packet>
 pub const SIZEOF_WINUSB_SETUP_PACKET : Int = 8
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bLength)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bLength)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bLength : Int = 0
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bDescriptorType)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bDescriptorType)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bDescriptorType : Int = 1
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceNumber)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceNumber)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bInterfaceNumber : Int = 2
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bAlternateSetting)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bAlternateSetting)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bAlternateSetting : Int = 3
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bNumEndpoints)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bNumEndpoints)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bNumEndpoints : Int = 4
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceClass)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceClass)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bInterfaceClass : Int = 5
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceSubClass)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceSubClass)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bInterfaceSubClass : Int = 6
-/// offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceProtocol)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, bInterfaceProtocol)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_bInterfaceProtocol : Int = 7
-/// offsetof(USB_INTERFACE_DESCRIPTOR, iInterface)
+///|
+/// `offsetof(USB_INTERFACE_DESCRIPTOR, iInterface)` (x64 bytes).
 pub const OFF_USB_INTERFACE_DESCRIPTOR_iInterface : Int = 8
-/// offsetof(WINUSB_PIPE_INFORMATION, PipeType)
+///|
+/// `offsetof(WINUSB_PIPE_INFORMATION, PipeType)` (x64 bytes).
 pub const OFF_WINUSB_PIPE_INFORMATION_PipeType : Int = 0
-/// offsetof(WINUSB_PIPE_INFORMATION, PipeId)
+///|
+/// `offsetof(WINUSB_PIPE_INFORMATION, PipeId)` (x64 bytes).
 pub const OFF_WINUSB_PIPE_INFORMATION_PipeId : Int = 4
-/// offsetof(WINUSB_PIPE_INFORMATION, MaximumPacketSize)
+///|
+/// `offsetof(WINUSB_PIPE_INFORMATION, MaximumPacketSize)` (x64 bytes).
 pub const OFF_WINUSB_PIPE_INFORMATION_MaximumPacketSize : Int = 6
-/// offsetof(WINUSB_PIPE_INFORMATION, Interval)
+///|
+/// `offsetof(WINUSB_PIPE_INFORMATION, Interval)` (x64 bytes).
 pub const OFF_WINUSB_PIPE_INFORMATION_Interval : Int = 8
-/// offsetof(WINUSB_SETUP_PACKET, RequestType)
+///|
+/// `offsetof(WINUSB_SETUP_PACKET, RequestType)` (x64 bytes).
 pub const OFF_WINUSB_SETUP_PACKET_RequestType : Int = 0
-/// offsetof(WINUSB_SETUP_PACKET, Request)
+///|
+/// `offsetof(WINUSB_SETUP_PACKET, Request)` (x64 bytes).
 pub const OFF_WINUSB_SETUP_PACKET_Request : Int = 1
-/// offsetof(WINUSB_SETUP_PACKET, Value)
+///|
+/// `offsetof(WINUSB_SETUP_PACKET, Value)` (x64 bytes).
 pub const OFF_WINUSB_SETUP_PACKET_Value : Int = 2
-/// offsetof(WINUSB_SETUP_PACKET, Index)
+///|
+/// `offsetof(WINUSB_SETUP_PACKET, Index)` (x64 bytes).
 pub const OFF_WINUSB_SETUP_PACKET_Index : Int = 4
-/// offsetof(WINUSB_SETUP_PACKET, Length)
+///|
+/// `offsetof(WINUSB_SETUP_PACKET, Length)` (x64 bytes).
 pub const OFF_WINUSB_SETUP_PACKET_Length : Int = 6
 
-// dll: WINUSB.dll
+///|
+/// Win32 API `WinUsb_AbortPipe` (`WINUSB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_abortpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_AbortPipe"
 
-// dll: WINUSB.dll
-// setup_packet: WINUSB_SETUP_PACKET by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// buffer: ptr (addr; optional, 0=NULL)
-// length_transferred: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `WinUsb_ControlTransfer` (`WINUSB.dll`).
+/// - `setup_packet`: `WINUSB_SETUP_PACKET` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `length_transferred`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_controltransfer>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__control_transfer(interface_handle : UInt64, setup_packet : UInt64, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ControlTransfer"
 
-// dll: WINUSB.dll
+///|
+/// Win32 API `WinUsb_FlushPipe` (`WINUSB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_flushpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_FlushPipe"
 
-// dll: WINUSB.dll
+///|
+/// Win32 API `WinUsb_Free` (`WINUSB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_free>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__free(interface_handle : UInt64) -> Int32 = "WinUsb_Free"
 
-// dll: WINUSB.dll
-// associated_interface_handle: ptr (buffer)
+///|
+/// Win32 API `WinUsb_GetAssociatedInterface` (`WINUSB.dll`).
+/// - `associated_interface_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getassociatedinterface>
 #cfg(platform="windows")
 #borrow(associated_interface_handle)
 pub extern "C" fn win_usb__get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte, associated_interface_handle : Bytes) -> Int32 = "WinUsb_GetAssociatedInterface"
 
-// dll: WINUSB.dll
-// buffer: ptr (addr; optional, 0=NULL)
-// length_transferred: ptr (buffer)
+///|
+/// Win32 API `WinUsb_GetDescriptor` (`WINUSB.dll`).
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `length_transferred`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getdescriptor>
 #cfg(platform="windows")
 #borrow(length_transferred)
 pub extern "C" fn win_usb__get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer : UInt64, buffer_length : UInt32, length_transferred : Bytes) -> Int32 = "WinUsb_GetDescriptor"
 
-// dll: WINUSB.dll
-// value_length: ptr (buffer)
-// value: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WinUsb_GetPipePolicy` (`WINUSB.dll`).
+/// - `value_length`: ptr (buffer)
+/// - `value`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getpipepolicy>
 #cfg(platform="windows")
 #borrow(value_length)
 pub extern "C" fn win_usb__get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : UInt64) -> Int32 = "WinUsb_GetPipePolicy"
 
-// dll: WINUSB.dll
-// interface_handle: ptr (buffer)
+///|
+/// Win32 API `WinUsb_Initialize` (`WINUSB.dll`).
+/// - `interface_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_initialize>
 #cfg(platform="windows")
 #borrow(interface_handle)
 pub extern "C" fn win_usb__initialize(device_handle : UInt64, interface_handle : Bytes) -> Int32 = "WinUsb_Initialize"
 
-// dll: WINUSB.dll
-// buffer_length: ptr (buffer)
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WinUsb_QueryDeviceInformation` (`WINUSB.dll`).
+/// - `buffer_length`: ptr (buffer)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querydeviceinformation>
 #cfg(platform="windows")
 #borrow(buffer_length)
 pub extern "C" fn win_usb__query_device_information(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : UInt64) -> Int32 = "WinUsb_QueryDeviceInformation"
 
-// dll: WINUSB.dll
-// usb_alt_interface_descriptor: *USB_INTERFACE_DESCRIPTOR (buffer)
+///|
+/// Win32 API `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`).
+/// - `usb_alt_interface_descriptor`: `*USB_INTERFACE_DESCRIPTOR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings>
 #cfg(platform="windows")
 #borrow(usb_alt_interface_descriptor)
 pub extern "C" fn win_usb__query_interface_settings(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Int32 = "WinUsb_QueryInterfaceSettings"
 
-// dll: WINUSB.dll
-// pipe_information: *WINUSB_PIPE_INFORMATION (buffer)
+///|
+/// Win32 API `WinUsb_QueryPipe` (`WINUSB.dll`).
+/// - `pipe_information`: `*WINUSB_PIPE_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querypipe>
 #cfg(platform="windows")
 #borrow(pipe_information)
 pub extern "C" fn win_usb__query_pipe(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Int32 = "WinUsb_QueryPipe"
 
-// dll: WINUSB.dll
-// buffer: ptr (addr; optional, 0=NULL)
-// length_transferred: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `WinUsb_ReadPipe` (`WINUSB.dll`).
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `length_transferred`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_readpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ReadPipe"
 
-// dll: WINUSB.dll
+///|
+/// Win32 API `WinUsb_ResetPipe` (`WINUSB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_resetpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_ResetPipe"
 
-// dll: WINUSB.dll
+///|
+/// Win32 API `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setcurrentalternatesetting>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__set_current_alternate_setting(interface_handle : UInt64, setting_number : Byte) -> Int32 = "WinUsb_SetCurrentAlternateSetting"
 
-// dll: WINUSB.dll
-// value: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WinUsb_SetPipePolicy` (`WINUSB.dll`).
+/// - `value`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setpipepolicy>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Int32 = "WinUsb_SetPipePolicy"
 
-// dll: WINUSB.dll
-// buffer: ptr (addr; 0=NULL)
-// length_transferred: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `WinUsb_WritePipe` (`WINUSB.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `length_transferred`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_writepipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__write_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_WritePipe"
 

@@ -5,189 +5,266 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mssip"
 
-/// sizeof(SIP_ADD_NEWPROVIDER)
+///|
+/// `sizeof(SIP_ADD_NEWPROVIDER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_add_newprovider>
 pub const SIZEOF_SIP_ADD_NEWPROVIDER : Int = 96
-/// sizeof(SIP_CAP_SET_V3)
+///|
+/// `sizeof(SIP_CAP_SET_V3)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_cap_set_v3>
 pub const SIZEOF_SIP_CAP_SET_V3 : Int = 16
-/// sizeof(SIP_DISPATCH_INFO)
+///|
+/// `sizeof(SIP_DISPATCH_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_dispatch_info>
 pub const SIZEOF_SIP_DISPATCH_INFO : Int = 56
-/// sizeof(SIP_INDIRECT_DATA)
+///|
+/// `sizeof(SIP_INDIRECT_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_indirect_data>
 pub const SIZEOF_SIP_INDIRECT_DATA : Int = 64
-/// sizeof(SIP_SUBJECTINFO)
+///|
+/// `sizeof(SIP_SUBJECTINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_subjectinfo>
 pub const SIZEOF_SIP_SUBJECTINFO : Int = 128
 
-/// offsetof(SIP_ADD_NEWPROVIDER, cbStruct)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, cbStruct)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int = 0
-/// offsetof(SIP_ADD_NEWPROVIDER, pgSubject)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pgSubject)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pgSubject : Int = 8
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszDLLFileName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszDLLFileName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszDLLFileName : Int = 16
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszMagicNumber)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszMagicNumber)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszMagicNumber : Int = 24
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionName : Int = 32
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszGetFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszGetFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetFuncName : Int = 40
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszPutFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszPutFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszPutFuncName : Int = 48
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszCreateFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszCreateFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszCreateFuncName : Int = 56
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszVerifyFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszVerifyFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszVerifyFuncName : Int = 64
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszRemoveFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszRemoveFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszRemoveFuncName : Int = 72
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionNameFmt2)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszIsFunctionNameFmt2)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszIsFunctionNameFmt2 : Int = 80
-/// offsetof(SIP_ADD_NEWPROVIDER, pwszGetCapFuncName)
+///|
+/// `offsetof(SIP_ADD_NEWPROVIDER, pwszGetCapFuncName)` (x64 bytes).
 pub const OFF_SIP_ADD_NEWPROVIDER_pwszGetCapFuncName : Int = 88
-/// offsetof(SIP_CAP_SET_V3, cbSize)
+///|
+/// `offsetof(SIP_CAP_SET_V3, cbSize)` (x64 bytes).
 pub const OFF_SIP_CAP_SET_V3_cbSize : Int = 0
-/// offsetof(SIP_CAP_SET_V3, dwVersion)
+///|
+/// `offsetof(SIP_CAP_SET_V3, dwVersion)` (x64 bytes).
 pub const OFF_SIP_CAP_SET_V3_dwVersion : Int = 4
-/// offsetof(SIP_CAP_SET_V3, isMultiSign)
+///|
+/// `offsetof(SIP_CAP_SET_V3, isMultiSign)` (x64 bytes).
 pub const OFF_SIP_CAP_SET_V3_isMultiSign : Int = 8
-/// offsetof(SIP_CAP_SET_V3, Anonymous)
+///|
+/// `offsetof(SIP_CAP_SET_V3, Anonymous)` (x64 bytes).
 pub const OFF_SIP_CAP_SET_V3_Anonymous : Int = 12
-/// offsetof(SIP_DISPATCH_INFO, cbSize)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, cbSize)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_cbSize : Int = 0
-/// offsetof(SIP_DISPATCH_INFO, hSIP)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, hSIP)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_hSIP : Int = 8
-/// offsetof(SIP_DISPATCH_INFO, pfGet)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, pfGet)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_pfGet : Int = 16
-/// offsetof(SIP_DISPATCH_INFO, pfPut)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, pfPut)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_pfPut : Int = 24
-/// offsetof(SIP_DISPATCH_INFO, pfCreate)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, pfCreate)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_pfCreate : Int = 32
-/// offsetof(SIP_DISPATCH_INFO, pfVerify)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, pfVerify)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_pfVerify : Int = 40
-/// offsetof(SIP_DISPATCH_INFO, pfRemove)
+///|
+/// `offsetof(SIP_DISPATCH_INFO, pfRemove)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_pfRemove : Int = 48
-/// offsetof(SIP_INDIRECT_DATA, Data)
+///|
+/// `offsetof(SIP_INDIRECT_DATA, Data)` (x64 bytes).
 pub const OFF_SIP_INDIRECT_DATA_Data : Int = 0
-/// offsetof(SIP_INDIRECT_DATA, DigestAlgorithm)
+///|
+/// `offsetof(SIP_INDIRECT_DATA, DigestAlgorithm)` (x64 bytes).
 pub const OFF_SIP_INDIRECT_DATA_DigestAlgorithm : Int = 24
-/// offsetof(SIP_INDIRECT_DATA, Digest)
+///|
+/// `offsetof(SIP_INDIRECT_DATA, Digest)` (x64 bytes).
 pub const OFF_SIP_INDIRECT_DATA_Digest : Int = 48
-/// offsetof(SIP_SUBJECTINFO, cbSize)
+///|
+/// `offsetof(SIP_SUBJECTINFO, cbSize)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_cbSize : Int = 0
-/// offsetof(SIP_SUBJECTINFO, pgSubjectType)
+///|
+/// `offsetof(SIP_SUBJECTINFO, pgSubjectType)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_pgSubjectType : Int = 8
-/// offsetof(SIP_SUBJECTINFO, hFile)
+///|
+/// `offsetof(SIP_SUBJECTINFO, hFile)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_hFile : Int = 16
-/// offsetof(SIP_SUBJECTINFO, pwsFileName)
+///|
+/// `offsetof(SIP_SUBJECTINFO, pwsFileName)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_pwsFileName : Int = 24
-/// offsetof(SIP_SUBJECTINFO, pwsDisplayName)
+///|
+/// `offsetof(SIP_SUBJECTINFO, pwsDisplayName)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_pwsDisplayName : Int = 32
-/// offsetof(SIP_SUBJECTINFO, dwReserved1)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwReserved1)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwReserved1 : Int = 40
-/// offsetof(SIP_SUBJECTINFO, dwIntVersion)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwIntVersion)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwIntVersion : Int = 44
-/// offsetof(SIP_SUBJECTINFO, hProv)
+///|
+/// `offsetof(SIP_SUBJECTINFO, hProv)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_hProv : Int = 48
-/// offsetof(SIP_SUBJECTINFO, DigestAlgorithm)
+///|
+/// `offsetof(SIP_SUBJECTINFO, DigestAlgorithm)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_DigestAlgorithm : Int = 56
-/// offsetof(SIP_SUBJECTINFO, dwFlags)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwFlags)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwFlags : Int = 80
-/// offsetof(SIP_SUBJECTINFO, dwEncodingType)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwEncodingType)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwEncodingType : Int = 84
-/// offsetof(SIP_SUBJECTINFO, dwReserved2)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwReserved2)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwReserved2 : Int = 88
-/// offsetof(SIP_SUBJECTINFO, fdwCAPISettings)
+///|
+/// `offsetof(SIP_SUBJECTINFO, fdwCAPISettings)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_fdwCAPISettings : Int = 92
-/// offsetof(SIP_SUBJECTINFO, fdwSecuritySettings)
+///|
+/// `offsetof(SIP_SUBJECTINFO, fdwSecuritySettings)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_fdwSecuritySettings : Int = 96
-/// offsetof(SIP_SUBJECTINFO, dwIndex)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwIndex)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwIndex : Int = 100
-/// offsetof(SIP_SUBJECTINFO, dwUnionChoice)
+///|
+/// `offsetof(SIP_SUBJECTINFO, dwUnionChoice)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_dwUnionChoice : Int = 104
-/// offsetof(SIP_SUBJECTINFO, Anonymous)
+///|
+/// `offsetof(SIP_SUBJECTINFO, Anonymous)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_Anonymous : Int = 112
-/// offsetof(SIP_SUBJECTINFO, pClientData)
+///|
+/// `offsetof(SIP_SUBJECTINFO, pClientData)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120
 
-// dll: CRYPT32.dll
-// ps_new_prov: *SIP_ADD_NEWPROVIDER (buffer)
+///|
+/// Win32 API `CryptSIPAddProvider` (`CRYPT32.dll`).
+/// - `ps_new_prov`: `*SIP_ADD_NEWPROVIDER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
 #cfg(platform="windows")
 #borrow(ps_new_prov)
 pub extern "C" fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Int32 = "CryptSIPAddProvider"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
-// pcb_indirect_data: ptr (buffer)
-// p_indirect_data: *SIP_INDIRECT_DATA (buffer)
+///|
+/// Win32 API `CryptSIPCreateIndirectData` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `pcb_indirect_data`: ptr (buffer)
+/// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_indirect_data, p_indirect_data)
 pub extern "C" fn crypt_sip_create_indirect_data(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPCreateIndirectData"
 
-// dll: WINTRUST.dll
-// p_subj_info: *SIP_SUBJECTINFO (buffer)
-// p_caps: *SIP_CAP_SET_V3 (buffer)
+///|
+/// Win32 API `CryptSIPGetCaps` (`WINTRUST.dll`).
+/// - `p_subj_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `p_caps`: `*SIP_CAP_SET_V3` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetcaps>
 #cfg(platform="windows")
 #borrow(p_subj_info, p_caps)
 pub extern "C" fn crypt_sip_get_caps(p_subj_info : Bytes, p_caps : Bytes) -> Int32 = "CryptSIPGetCaps"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
-// p_sig: ptr (addr; optional, 0=NULL)
-// pb_digest: ptr (addr; optional, 0=NULL)
-// pcb_digest: ptr (buffer)
+///|
+/// Win32 API `CryptSIPGetSealedDigest` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `p_sig`: ptr (addr; optional, 0=NULL)
+/// - `pb_digest`: ptr (addr; optional, 0=NULL)
+/// - `pcb_digest`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_digest)
 pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UInt64, dw_sig : UInt32, pb_digest : UInt64, pcb_digest : Bytes) -> Int32 = "CryptSIPGetSealedDigest"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
-// pdw_encoding_type: ptr (buffer)
-// pcb_signed_data_msg: ptr (buffer)
-// pb_signed_data_msg: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptSIPGetSignedDataMsg` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `pdw_encoding_type`: ptr (buffer)
+/// - `pcb_signed_data_msg`: ptr (buffer)
+/// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_encoding_type, pcb_signed_data_msg)
 pub extern "C" fn crypt_sip_get_signed_data_msg(p_subject_info : Bytes, pdw_encoding_type : Bytes, dw_index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPGetSignedDataMsg"
 
-// dll: CRYPT32.dll
-// pg_subject: *Guid (buffer)
-// p_sip_dispatch: *SIP_DISPATCH_INFO (buffer)
+///|
+/// Win32 API `CryptSIPLoad` (`CRYPT32.dll`).
+/// - `pg_subject`: `*Guid` (buffer)
+/// - `p_sip_dispatch`: `*SIP_DISPATCH_INFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
 #borrow(pg_subject, p_sip_dispatch)
 pub extern "C" fn crypt_sip_load(pg_subject : Bytes, dw_flags : UInt32, p_sip_dispatch : Bytes) -> Int32 = "CryptSIPLoad"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
-// pdw_index: ptr (buffer)
-// pb_signed_data_msg: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `pdw_index`: ptr (buffer)
+/// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_index)
 pub extern "C" fn crypt_sip_put_signed_data_msg(p_subject_info : Bytes, dw_encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPPutSignedDataMsg"
 
-// dll: CRYPT32.dll
-// pg_prov: *Guid (buffer)
+///|
+/// Win32 API `CryptSIPRemoveProvider` (`CRYPT32.dll`).
+/// - `pg_prov`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
 #cfg(platform="windows")
 #borrow(pg_prov)
 pub extern "C" fn crypt_sip_remove_provider(pg_prov : Bytes) -> Int32 = "CryptSIPRemoveProvider"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
+///|
+/// Win32 API `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info)
 pub extern "C" fn crypt_sip_remove_signed_data_msg(p_subject_info : Bytes, dw_index : UInt32) -> Int32 = "CryptSIPRemoveSignedDataMsg"
 
-// dll: CRYPT32.dll
-// file_name: pointer typedef PWSTR (addr; 0=NULL)
-// pg_subject: *Guid (buffer)
+///|
+/// Win32 API `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`).
+/// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pg_subject`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
 #borrow(pg_subject)
 pub extern "C" fn crypt_sip_retrieve_subject_guid(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuid"
 
-// dll: CRYPT32.dll
-// file_name: pointer typedef PWSTR (addr; 0=NULL)
-// pg_subject: *Guid (buffer)
+///|
+/// Win32 API `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`).
+/// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pg_subject`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
 #borrow(pg_subject)
 pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuidForCatalogFile"
 
-// dll: WINTRUST.dll
-// p_subject_info: *SIP_SUBJECTINFO (buffer)
-// p_indirect_data: *SIP_INDIRECT_DATA (buffer)
+///|
+/// Win32 API `CryptSIPVerifyIndirectData` (`WINTRUST.dll`).
+/// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, p_indirect_data)
 pub extern "C" fn crypt_sip_verify_indirect_data(p_subject_info : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPVerifyIndirectData"

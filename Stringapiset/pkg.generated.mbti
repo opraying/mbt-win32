@@ -2,6 +2,18 @@
 package "opraying/win32/Stringapiset"
 
 // Values
+pub const OFF_NLSVERSIONINFO_dwDefinedVersion : Int32 = 8
+
+pub const OFF_NLSVERSIONINFO_dwEffectiveId : Int32 = 12
+
+pub const OFF_NLSVERSIONINFO_dwNLSVersion : Int32 = 4
+
+pub const OFF_NLSVERSIONINFO_dwNLSVersionInfoSize : Int32 = 0
+
+pub const OFF_NLSVERSIONINFO_guidCustomVersion : Int32 = 16
+
+pub const SIZEOF_NLSVERSIONINFO : Int32 = 32
+
 pub const WIN32_PACKAGE : String = "Stringapiset"
 
 pub fn try_compare_string_ordinal(Bytes, Int32, Bytes, Int32, Int32) -> Result[Int32, UInt32]

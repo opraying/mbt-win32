@@ -5,135 +5,180 @@
 ///|
 pub const WIN32_PACKAGE : String = "Namedpipeapi"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: KERNEL32.dll
-// lp_named_pipe_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_in_buffer: ptr (addr; optional, 0=NULL)
-// lp_out_buffer: ptr (addr; optional, 0=NULL)
-// lp_bytes_read: ptr (buffer)
+///|
+/// Win32 API `CallNamedPipeW` (`KERNEL32.dll`).
+/// - `lp_named_pipe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-callnamedpipew>
 #cfg(platform="windows")
 #borrow(lp_bytes_read)
 pub extern "C" fn call_named_pipe_w(lp_named_pipe_name : UInt64, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_read : Bytes, n_time_out : UInt32) -> Int32 = "CallNamedPipeW"
 
-// dll: KERNEL32.dll
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `ConnectNamedPipe` (`KERNEL32.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-connectnamedpipe>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn connect_named_pipe(h_named_pipe : UInt64, lp_overlapped : UInt64) -> Int32 = "win32_nogil_Namedpipeapi_ConnectNamedPipe"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateNamedPipeW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
 #cfg(platform="windows")
 pub extern "C" fn create_named_pipe_w(lp_name : UInt64, dw_open_mode : UInt32, dw_pipe_mode : UInt32, n_max_instances : UInt32, n_out_buffer_size : UInt32, n_in_buffer_size : UInt32, n_default_time_out : UInt32, lp_security_attributes : UInt64) -> UInt64 = "CreateNamedPipeW"
 
-// dll: KERNEL32.dll
-// h_read_pipe: ptr (buffer)
-// h_write_pipe: ptr (buffer)
-// lp_pipe_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreatePipe` (`KERNEL32.dll`).
+/// - `h_read_pipe`: ptr (buffer)
+/// - `h_write_pipe`: ptr (buffer)
+/// - `lp_pipe_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
 #borrow(h_read_pipe, h_write_pipe)
 pub extern "C" fn create_pipe(h_read_pipe : Bytes, h_write_pipe : Bytes, lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DisconnectNamedPipe` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
 #cfg(platform="windows")
 pub extern "C" fn disconnect_named_pipe(h_named_pipe : UInt64) -> Int32 = "DisconnectNamedPipe"
 
-// dll: KERNEL32.dll
-// client_computer_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetNamedPipeClientComputerNameW` (`KERNEL32.dll`).
+/// - `client_computer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeclientcomputernamew>
 #cfg(platform="windows")
 pub extern "C" fn get_named_pipe_client_computer_name_w(pipe : UInt64, client_computer_name : UInt64, client_computer_name_length : UInt32) -> Int32 = "GetNamedPipeClientComputerNameW"
 
-// dll: KERNEL32.dll
-// client_process_id: ptr (buffer)
+///|
+/// Win32 API `GetNamedPipeClientProcessId` (`KERNEL32.dll`).
+/// - `client_process_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientprocessid>
 #cfg(platform="windows")
 #borrow(client_process_id)
 pub extern "C" fn get_named_pipe_client_process_id(pipe : UInt64, client_process_id : Bytes) -> Int32 = "GetNamedPipeClientProcessId"
 
-// dll: KERNEL32.dll
-// client_session_id: ptr (buffer)
+///|
+/// Win32 API `GetNamedPipeClientSessionId` (`KERNEL32.dll`).
+/// - `client_session_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid>
 #cfg(platform="windows")
 #borrow(client_session_id)
 pub extern "C" fn get_named_pipe_client_session_id(pipe : UInt64, client_session_id : Bytes) -> Int32 = "GetNamedPipeClientSessionId"
 
-// dll: KERNEL32.dll
-// lp_state: ptr (addr; optional, 0=NULL)
-// lp_cur_instances: ptr (addr; optional, 0=NULL)
-// lp_max_collection_count: ptr (addr; optional, 0=NULL)
-// lp_collect_data_timeout: ptr (addr; optional, 0=NULL)
-// lp_user_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetNamedPipeHandleStateW` (`KERNEL32.dll`).
+/// - `lp_state`: ptr (addr; optional, 0=NULL)
+/// - `lp_cur_instances`: ptr (addr; optional, 0=NULL)
+/// - `lp_max_collection_count`: ptr (addr; optional, 0=NULL)
+/// - `lp_collect_data_timeout`: ptr (addr; optional, 0=NULL)
+/// - `lp_user_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipehandlestatew>
 #cfg(platform="windows")
 pub extern "C" fn get_named_pipe_handle_state_w(h_named_pipe : UInt64, lp_state : UInt64, lp_cur_instances : UInt64, lp_max_collection_count : UInt64, lp_collect_data_timeout : UInt64, lp_user_name : UInt64, n_max_user_name_size : UInt32) -> Int32 = "GetNamedPipeHandleStateW"
 
-// dll: KERNEL32.dll
-// lp_flags: ptr (addr; optional, 0=NULL)
-// lp_out_buffer_size: ptr (addr; optional, 0=NULL)
-// lp_in_buffer_size: ptr (addr; optional, 0=NULL)
-// lp_max_instances: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetNamedPipeInfo` (`KERNEL32.dll`).
+/// - `lp_flags`: ptr (addr; optional, 0=NULL)
+/// - `lp_out_buffer_size`: ptr (addr; optional, 0=NULL)
+/// - `lp_in_buffer_size`: ptr (addr; optional, 0=NULL)
+/// - `lp_max_instances`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo>
 #cfg(platform="windows")
 pub extern "C" fn get_named_pipe_info(h_named_pipe : UInt64, lp_flags : UInt64, lp_out_buffer_size : UInt64, lp_in_buffer_size : UInt64, lp_max_instances : UInt64) -> Int32 = "GetNamedPipeInfo"
 
-// dll: KERNEL32.dll
-// server_process_id: ptr (buffer)
+///|
+/// Win32 API `GetNamedPipeServerProcessId` (`KERNEL32.dll`).
+/// - `server_process_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid>
 #cfg(platform="windows")
 #borrow(server_process_id)
 pub extern "C" fn get_named_pipe_server_process_id(pipe : UInt64, server_process_id : Bytes) -> Int32 = "GetNamedPipeServerProcessId"
 
-// dll: KERNEL32.dll
-// server_session_id: ptr (buffer)
+///|
+/// Win32 API `GetNamedPipeServerSessionId` (`KERNEL32.dll`).
+/// - `server_session_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserversessionid>
 #cfg(platform="windows")
 #borrow(server_session_id)
 pub extern "C" fn get_named_pipe_server_session_id(pipe : UInt64, server_session_id : Bytes) -> Int32 = "GetNamedPipeServerSessionId"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `ImpersonateNamedPipeClient` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_named_pipe_client(h_named_pipe : UInt64) -> Int32 = "ImpersonateNamedPipeClient"
 
-// dll: KERNEL32.dll
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lp_bytes_read: ptr (addr; optional, 0=NULL)
-// lp_total_bytes_avail: ptr (addr; optional, 0=NULL)
-// lp_bytes_left_this_message: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PeekNamedPipe` (`KERNEL32.dll`).
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_read`: ptr (addr; optional, 0=NULL)
+/// - `lp_total_bytes_avail`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_left_this_message`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe>
 #cfg(platform="windows")
 pub extern "C" fn peek_named_pipe(h_named_pipe : UInt64, lp_buffer : UInt64, n_buffer_size : UInt32, lp_bytes_read : UInt64, lp_total_bytes_avail : UInt64, lp_bytes_left_this_message : UInt64) -> Int32 = "PeekNamedPipe"
 
-// dll: KERNEL32.dll
-// lp_mode: ptr (addr; optional, 0=NULL)
-// lp_max_collection_count: ptr (addr; optional, 0=NULL)
-// lp_collect_data_timeout: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetNamedPipeHandleState` (`KERNEL32.dll`).
+/// - `lp_mode`: ptr (addr; optional, 0=NULL)
+/// - `lp_max_collection_count`: ptr (addr; optional, 0=NULL)
+/// - `lp_collect_data_timeout`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate>
 #cfg(platform="windows")
 pub extern "C" fn set_named_pipe_handle_state(h_named_pipe : UInt64, lp_mode : UInt64, lp_max_collection_count : UInt64, lp_collect_data_timeout : UInt64) -> Int32 = "SetNamedPipeHandleState"
 
-// dll: KERNEL32.dll
-// lp_in_buffer: ptr (addr; optional, 0=NULL)
-// lp_out_buffer: ptr (addr; optional, 0=NULL)
-// lp_bytes_read: ptr (buffer)
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `TransactNamedPipe` (`KERNEL32.dll`).
+/// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_bytes_read`: ptr (buffer)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-transactnamedpipe>
 #cfg(platform="windows")
 #borrow(lp_bytes_read)
 pub extern "C" fn transact_named_pipe(h_named_pipe : UInt64, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_read : Bytes, lp_overlapped : UInt64) -> Int32 = "TransactNamedPipe"
 
-// dll: KERNEL32.dll
-// lp_named_pipe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `WaitNamedPipeW` (`KERNEL32.dll`).
+/// - `lp_named_pipe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
 #cfg(platform="windows")
 pub extern "C" fn wait_named_pipe_w(lp_named_pipe_name : UInt64, n_time_out : UInt32) -> Int32 = "WaitNamedPipeW"
 

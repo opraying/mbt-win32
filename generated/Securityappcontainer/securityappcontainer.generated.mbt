@@ -5,11 +5,13 @@
 ///|
 pub const WIN32_PACKAGE : String = "Securityappcontainer"
 
-// dll: KERNEL32.dll
-// token: pointer typedef HANDLE (addr; optional, 0=NULL)
-// app_container_sid: pointer typedef PSID (addr; optional, 0=NULL)
-// object_path: pointer typedef PWSTR (addr; optional, 0=NULL)
-// return_length: ptr (buffer)
+///|
+/// Win32 API `GetAppContainerNamedObjectPath` (`KERNEL32.dll`).
+/// - `token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `app_container_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `object_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `return_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securityappcontainer/nf-securityappcontainer-getappcontainernamedobjectpath>
 #cfg(platform="windows")
 #borrow(return_length)
 pub extern "C" fn get_app_container_named_object_path(token : UInt64, app_container_sid : UInt64, object_path_length : UInt32, object_path : UInt64, return_length : Bytes) -> Int32 = "GetAppContainerNamedObjectPath"

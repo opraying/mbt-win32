@@ -5,114 +5,129 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmrepl"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (buffer)
+///|
+/// Win32 API `NetReplExportDirAdd` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(parm_err)
 pub extern "C" fn net_repl_export_dir_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : Bytes) -> UInt32 = "NetReplExportDirAdd"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplExportDirDel` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_export_dir_del(servername : UInt64, dirname : UInt64) -> UInt32 = "NetReplExportDirDel"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// resumehandle: ptr (buffer)
+///|
+/// Win32 API `NetReplExportDirEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `resumehandle`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries, resumehandle)
 pub extern "C" fn net_repl_export_dir_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resumehandle : Bytes) -> UInt32 = "NetReplExportDirEnum"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (buffer)
+///|
+/// Win32 API `NetReplExportDirGetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bufptr)
 pub extern "C" fn net_repl_export_dir_get_info(servername : UInt64, dirname : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetReplExportDirGetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplExportDirLock` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_export_dir_lock(servername : UInt64, dirname : UInt64) -> UInt32 = "NetReplExportDirLock"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (buffer)
+///|
+/// Win32 API `NetReplExportDirSetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(parm_err)
 pub extern "C" fn net_repl_export_dir_set_info(servername : UInt64, dirname : UInt64, level : UInt32, buf : UInt64, parm_err : Bytes) -> UInt32 = "NetReplExportDirSetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplExportDirUnlock` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_export_dir_unlock(servername : UInt64, dirname : UInt64, unlockforce : UInt32) -> UInt32 = "NetReplExportDirUnlock"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (buffer)
+///|
+/// Win32 API `NetReplGetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bufptr)
 pub extern "C" fn net_repl_get_info(servername : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetReplGetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (buffer)
+///|
+/// Win32 API `NetReplImportDirAdd` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(parm_err)
 pub extern "C" fn net_repl_import_dir_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : Bytes) -> UInt32 = "NetReplImportDirAdd"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplImportDirDel` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_import_dir_del(servername : UInt64, dirname : UInt64) -> UInt32 = "NetReplImportDirDel"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (buffer)
-// entriesread: ptr (buffer)
-// totalentries: ptr (buffer)
-// resumehandle: ptr (buffer)
+///|
+/// Win32 API `NetReplImportDirEnum` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (buffer)
+/// - `entriesread`: ptr (buffer)
+/// - `totalentries`: ptr (buffer)
+/// - `resumehandle`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries, resumehandle)
 pub extern "C" fn net_repl_import_dir_enum(servername : UInt64, level : UInt32, bufptr : Bytes, prefmaxlen : UInt32, entriesread : Bytes, totalentries : Bytes, resumehandle : Bytes) -> UInt32 = "NetReplImportDirEnum"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (buffer)
+///|
+/// Win32 API `NetReplImportDirGetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(bufptr)
 pub extern "C" fn net_repl_import_dir_get_info(servername : UInt64, dirname : UInt64, level : UInt32, bufptr : Bytes) -> UInt32 = "NetReplImportDirGetInfo"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplImportDirLock` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_import_dir_lock(servername : UInt64, dirname : UInt64) -> UInt32 = "NetReplImportDirLock"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// dirname: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetReplImportDirUnlock` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dirname`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn net_repl_import_dir_unlock(servername : UInt64, dirname : UInt64, unlockforce : UInt32) -> UInt32 = "NetReplImportDirUnlock"
 
-// dll: NETAPI32.dll
-// servername: pointer typedef PWSTR (addr; 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (buffer)
+///|
+/// Win32 API `NetReplSetInfo` (`NETAPI32.dll`).
+/// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(parm_err)
 pub extern "C" fn net_repl_set_info(servername : UInt64, level : UInt32, buf : UInt64, parm_err : Bytes) -> UInt32 = "NetReplSetInfo"

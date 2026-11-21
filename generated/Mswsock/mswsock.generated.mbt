@@ -5,219 +5,295 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mswsock"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SERVICE_ASYNC_INFO)
+///|
+/// `sizeof(SERVICE_ASYNC_INFO)` (x64 bytes).
 pub const SIZEOF_SERVICE_ASYNC_INFO : Int = 24
-/// sizeof(SERVICE_INFOA)
+///|
+/// `sizeof(SERVICE_INFOA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/ns-nspapi-service_infoa>
 pub const SIZEOF_SERVICE_INFOA : Int = 80
-/// sizeof(SERVICE_INFOW)
+///|
+/// `sizeof(SERVICE_INFOW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/ns-nspapi-service_infow>
 pub const SIZEOF_SERVICE_INFOW : Int = 80
-/// sizeof(SOCKADDR)
+///|
+/// `sizeof(SOCKADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
-/// sizeof(TRANSMIT_FILE_BUFFERS)
+///|
+/// `sizeof(TRANSMIT_FILE_BUFFERS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/ns-mswsock-transmit_file_buffers>
 pub const SIZEOF_TRANSMIT_FILE_BUFFERS : Int = 32
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SERVICE_ASYNC_INFO, lpServiceCallbackProc)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, lpServiceCallbackProc)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_lpServiceCallbackProc : Int = 0
-/// offsetof(SERVICE_ASYNC_INFO, lParam)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, lParam)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_lParam : Int = 8
-/// offsetof(SERVICE_ASYNC_INFO, hAsyncTaskHandle)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, hAsyncTaskHandle)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_hAsyncTaskHandle : Int = 16
-/// offsetof(SERVICE_INFOA, lpServiceType)
+///|
+/// `offsetof(SERVICE_INFOA, lpServiceType)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpServiceType : Int = 0
-/// offsetof(SERVICE_INFOA, lpServiceName)
+///|
+/// `offsetof(SERVICE_INFOA, lpServiceName)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpServiceName : Int = 8
-/// offsetof(SERVICE_INFOA, lpComment)
+///|
+/// `offsetof(SERVICE_INFOA, lpComment)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpComment : Int = 16
-/// offsetof(SERVICE_INFOA, lpLocale)
+///|
+/// `offsetof(SERVICE_INFOA, lpLocale)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpLocale : Int = 24
-/// offsetof(SERVICE_INFOA, dwDisplayHint)
+///|
+/// `offsetof(SERVICE_INFOA, dwDisplayHint)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_dwDisplayHint : Int = 32
-/// offsetof(SERVICE_INFOA, dwVersion)
+///|
+/// `offsetof(SERVICE_INFOA, dwVersion)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_dwVersion : Int = 36
-/// offsetof(SERVICE_INFOA, dwTime)
+///|
+/// `offsetof(SERVICE_INFOA, dwTime)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_dwTime : Int = 40
-/// offsetof(SERVICE_INFOA, lpMachineName)
+///|
+/// `offsetof(SERVICE_INFOA, lpMachineName)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpMachineName : Int = 48
-/// offsetof(SERVICE_INFOA, lpServiceAddress)
+///|
+/// `offsetof(SERVICE_INFOA, lpServiceAddress)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_lpServiceAddress : Int = 56
-/// offsetof(SERVICE_INFOA, ServiceSpecificInfo)
+///|
+/// `offsetof(SERVICE_INFOA, ServiceSpecificInfo)` (x64 bytes).
 pub const OFF_SERVICE_INFOA_ServiceSpecificInfo : Int = 64
-/// offsetof(SERVICE_INFOW, lpServiceType)
+///|
+/// `offsetof(SERVICE_INFOW, lpServiceType)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpServiceType : Int = 0
-/// offsetof(SERVICE_INFOW, lpServiceName)
+///|
+/// `offsetof(SERVICE_INFOW, lpServiceName)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpServiceName : Int = 8
-/// offsetof(SERVICE_INFOW, lpComment)
+///|
+/// `offsetof(SERVICE_INFOW, lpComment)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpComment : Int = 16
-/// offsetof(SERVICE_INFOW, lpLocale)
+///|
+/// `offsetof(SERVICE_INFOW, lpLocale)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpLocale : Int = 24
-/// offsetof(SERVICE_INFOW, dwDisplayHint)
+///|
+/// `offsetof(SERVICE_INFOW, dwDisplayHint)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_dwDisplayHint : Int = 32
-/// offsetof(SERVICE_INFOW, dwVersion)
+///|
+/// `offsetof(SERVICE_INFOW, dwVersion)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_dwVersion : Int = 36
-/// offsetof(SERVICE_INFOW, dwTime)
+///|
+/// `offsetof(SERVICE_INFOW, dwTime)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_dwTime : Int = 40
-/// offsetof(SERVICE_INFOW, lpMachineName)
+///|
+/// `offsetof(SERVICE_INFOW, lpMachineName)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpMachineName : Int = 48
-/// offsetof(SERVICE_INFOW, lpServiceAddress)
+///|
+/// `offsetof(SERVICE_INFOW, lpServiceAddress)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_lpServiceAddress : Int = 56
-/// offsetof(SERVICE_INFOW, ServiceSpecificInfo)
+///|
+/// `offsetof(SERVICE_INFOW, ServiceSpecificInfo)` (x64 bytes).
 pub const OFF_SERVICE_INFOW_ServiceSpecificInfo : Int = 64
-/// offsetof(SOCKADDR, sa_family)
+///|
+/// `offsetof(SOCKADDR, sa_family)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_family : Int = 0
-/// offsetof(SOCKADDR, sa_data)
+///|
+/// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_data : Int = 2
-/// offsetof(TRANSMIT_FILE_BUFFERS, Head)
+///|
+/// `offsetof(TRANSMIT_FILE_BUFFERS, Head)` (x64 bytes).
 pub const OFF_TRANSMIT_FILE_BUFFERS_Head : Int = 0
-/// offsetof(TRANSMIT_FILE_BUFFERS, HeadLength)
+///|
+/// `offsetof(TRANSMIT_FILE_BUFFERS, HeadLength)` (x64 bytes).
 pub const OFF_TRANSMIT_FILE_BUFFERS_HeadLength : Int = 8
-/// offsetof(TRANSMIT_FILE_BUFFERS, Tail)
+///|
+/// `offsetof(TRANSMIT_FILE_BUFFERS, Tail)` (x64 bytes).
 pub const OFF_TRANSMIT_FILE_BUFFERS_Tail : Int = 16
-/// offsetof(TRANSMIT_FILE_BUFFERS, TailLength)
+///|
+/// `offsetof(TRANSMIT_FILE_BUFFERS, TailLength)` (x64 bytes).
 pub const OFF_TRANSMIT_FILE_BUFFERS_TailLength : Int = 24
 
-// dll: MSWSOCK.dll
-// lp_output_buffer: ptr (addr; 0=NULL)
-// lpdw_bytes_received: ptr (buffer)
-// lp_overlapped: *OVERLAPPED (addr; 0=NULL)
+///|
+/// Win32 API `AcceptEx` (`MSWSOCK.dll`).
+/// - `lp_output_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_bytes_received`: ptr (buffer)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
 #cfg(platform="windows")
 #borrow(lpdw_bytes_received)
 pub extern "C" fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, lp_output_buffer : UInt64, dw_receive_data_length : UInt32, dw_local_address_length : UInt32, dw_remote_address_length : UInt32, lpdw_bytes_received : Bytes, lp_overlapped : UInt64) -> Int32 = "AcceptEx"
 
-// dll: MSWSOCK.dll
-// lpi_protocols: ptr (addr; optional, 0=NULL)
-// lp_protocol_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
+///|
+/// Win32 API `EnumProtocolsA` (`MSWSOCK.dll`).
+/// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
+/// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn enum_protocols_a(lpi_protocols : UInt64, lp_protocol_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "EnumProtocolsA"
 
-// dll: MSWSOCK.dll
-// lpi_protocols: ptr (addr; optional, 0=NULL)
-// lp_protocol_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
+///|
+/// Win32 API `EnumProtocolsW` (`MSWSOCK.dll`).
+/// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
+/// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
 pub extern "C" fn enum_protocols_w(lpi_protocols : UInt64, lp_protocol_buffer : UInt64, lpdw_buffer_length : Bytes) -> Int32 = "EnumProtocolsW"
 
-// dll: MSWSOCK.dll
-// lp_output_buffer: ptr (addr; 0=NULL)
-// local_sockaddr: ptr (buffer)
-// local_sockaddr_length: ptr (buffer)
-// remote_sockaddr: ptr (buffer)
-// remote_sockaddr_length: ptr (buffer)
+///|
+/// Win32 API `GetAcceptExSockaddrs` (`MSWSOCK.dll`).
+/// - `lp_output_buffer`: ptr (addr; 0=NULL)
+/// - `local_sockaddr`: ptr (buffer)
+/// - `local_sockaddr_length`: ptr (buffer)
+/// - `remote_sockaddr`: ptr (buffer)
+/// - `remote_sockaddr_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-getacceptexsockaddrs>
 #cfg(platform="windows")
 #borrow(local_sockaddr, local_sockaddr_length, remote_sockaddr, remote_sockaddr_length)
 pub extern "C" fn get_accept_ex_sockaddrs(lp_output_buffer : UInt64, dw_receive_data_length : UInt32, dw_local_address_length : UInt32, dw_remote_address_length : UInt32, local_sockaddr : Bytes, local_sockaddr_length : Bytes, remote_sockaddr : Bytes, remote_sockaddr_length : Bytes) -> Unit = "GetAcceptExSockaddrs"
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpi_protocols: ptr (addr; optional, 0=NULL)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
-// lp_csaddr_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
-// lp_alias_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpdw_alias_buffer_length: ptr (buffer)
+///|
+/// Win32 API `GetAddressByNameA` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - `lp_csaddr_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - `lp_alias_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpdw_alias_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
 pub extern "C" fn get_address_by_name_a(dw_name_space : UInt32, lp_service_type : Bytes, lp_service_name : UInt64, lpi_protocols : UInt64, dw_resolution : UInt32, lp_service_async_info : UInt64, lp_csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, lp_alias_buffer : UInt64, lpdw_alias_buffer_length : Bytes) -> Int32 = "GetAddressByNameA"
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpi_protocols: ptr (addr; optional, 0=NULL)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
-// lp_csaddr_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
-// lp_alias_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpdw_alias_buffer_length: ptr (buffer)
+///|
+/// Win32 API `GetAddressByNameW` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - `lp_csaddr_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - `lp_alias_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpdw_alias_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
 pub extern "C" fn get_address_by_name_w(dw_name_space : UInt32, lp_service_type : Bytes, lp_service_name : UInt64, lpi_protocols : UInt64, dw_resolution : UInt32, lp_service_async_info : UInt64, lp_csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, lp_alias_buffer : UInt64, lpdw_alias_buffer_length : Bytes) -> Int32 = "GetAddressByNameW"
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetNameByTypeA` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_name_by_type_a(lp_service_type : Bytes, lp_service_name : UInt64, dw_name_length : UInt32) -> Int32 = "GetNameByTypeA"
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetNameByTypeW` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_name_by_type_w(lp_service_type : Bytes, lp_service_name : UInt64, dw_name_length : UInt32) -> Int32 = "GetNameByTypeW"
 
-// dll: MSWSOCK.dll
-// lp_guid: *Guid (buffer)
-// lp_service_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_size: ptr (buffer)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetServiceA` (`MSWSOCK.dll`).
+/// - `lp_guid`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_size`: ptr (buffer)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicea>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
 pub extern "C" fn get_service_a(dw_name_space : UInt32, lp_guid : Bytes, lp_service_name : UInt64, dw_properties : UInt32, lp_buffer : UInt64, lpdw_buffer_size : Bytes, lp_service_async_info : UInt64) -> Int32 = "GetServiceA"
 
-// dll: MSWSOCK.dll
-// lp_guid: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_size: ptr (buffer)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetServiceW` (`MSWSOCK.dll`).
+/// - `lp_guid`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_size`: ptr (buffer)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
 pub extern "C" fn get_service_w(dw_name_space : UInt32, lp_guid : Bytes, lp_service_name : UInt64, dw_properties : UInt32, lp_buffer : UInt64, lpdw_buffer_size : Bytes, lp_service_async_info : UInt64) -> Int32 = "GetServiceW"
 
-// dll: MSWSOCK.dll
-// lp_service_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_service_type: *Guid (buffer)
+///|
+/// Win32 API `GetTypeByNameA` (`MSWSOCK.dll`).
+/// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_type_by_name_a(lp_service_name : UInt64, lp_service_type : Bytes) -> Int32 = "GetTypeByNameA"
 
-// dll: MSWSOCK.dll
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_service_type: *Guid (buffer)
+///|
+/// Win32 API `GetTypeByNameW` (`MSWSOCK.dll`).
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_type_by_name_w(lp_service_name : UInt64, lp_service_type : Bytes) -> Int32 = "GetTypeByNameW"
 
-// dll: MSWSOCK.dll
-// lp_service_info: *SERVICE_INFOA (buffer)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
-// lpdw_status_flags: ptr (buffer)
+///|
+/// Win32 API `SetServiceA` (`MSWSOCK.dll`).
+/// - `lp_service_info`: `*SERVICE_INFOA` (buffer)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - `lpdw_status_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicea>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
 pub extern "C" fn set_service_a(dw_name_space : UInt32, dw_operation : UInt32, dw_flags : UInt32, lp_service_info : Bytes, lp_service_async_info : UInt64, lpdw_status_flags : Bytes) -> Int32 = "SetServiceA"
 
-// dll: MSWSOCK.dll
-// lp_service_info: *SERVICE_INFOW (buffer)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
-// lpdw_status_flags: ptr (buffer)
+///|
+/// Win32 API `SetServiceW` (`MSWSOCK.dll`).
+/// - `lp_service_info`: `*SERVICE_INFOW` (buffer)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - `lpdw_status_flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicew>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
 pub extern "C" fn set_service_w(dw_name_space : UInt32, dw_operation : UInt32, dw_flags : UInt32, lp_service_info : Bytes, lp_service_async_info : UInt64, lpdw_status_flags : Bytes) -> Int32 = "SetServiceW"
 
-// dll: MSWSOCK.dll
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// lp_transmit_buffers: *TRANSMIT_FILE_BUFFERS (addr; optional, 0=NULL)
+///|
+/// Win32 API `TransmitFile` (`MSWSOCK.dll`).
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - `lp_transmit_buffers`: `*TRANSMIT_FILE_BUFFERS` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-transmitfile>
 #cfg(platform="windows")
 pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_bytes_to_write : UInt32, n_number_of_bytes_per_send : UInt32, lp_overlapped : UInt64, lp_transmit_buffers : UInt64, dw_reserved : UInt32) -> Int32 = "TransmitFile"
 
-// dll: MSWSOCK.dll
-// buf: pointer typedef PSTR (addr; 0=NULL)
-// flags: ptr (buffer)
+///|
+/// Win32 API `WSARecvEx` (`MSWSOCK.dll`).
+/// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `flags`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-wsarecvex>
 #cfg(platform="windows")
 #borrow(flags)
 pub extern "C" fn wsa_recv_ex(s : UInt64, buf : UInt64, len : Int32, flags : Bytes) -> Int32 = "WSARecvEx"

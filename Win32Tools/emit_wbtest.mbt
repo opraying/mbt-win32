@@ -11,6 +11,7 @@ test "emit_link_json auto-infers msvc_libs from dlls and merges explicit libs" {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let json = emit_link_json(ir, "opraying/win32/Namedpipeapi", ["kernel32.lib"])
   assert_true(json.contains("\"advapi32.lib\""))
@@ -32,6 +33,7 @@ test "emit_link_json maps special non-dll extensions and skips api-set dlls" {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let json = emit_link_json(ir, "opraying/win32/Winspool", [])
   assert_true(json.contains("\"winspool.lib\""))
@@ -60,6 +62,7 @@ test "emit_mbt scopes SIZEOF_* to referenced structs and explicit overrides" {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
   let explicit : Map[String, Int] = Map([("EXPLICIT_ONLY", 24)])
   let mbt = emit_mbt(ir, "Sysinfoapi", explicit_sizes=explicit)

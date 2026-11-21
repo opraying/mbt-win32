@@ -5,82 +5,113 @@
 ///|
 pub const WIN32_PACKAGE : String = "Magnification"
 
-/// sizeof(MAGCOLOREFFECT)
+///|
+/// `sizeof(MAGCOLOREFFECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/magnification/ns-magnification-magcoloreffect>
 pub const SIZEOF_MAGCOLOREFFECT : Int = 100
-/// sizeof(RECT)
+///|
+/// `sizeof(RECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
 
-/// offsetof(MAGCOLOREFFECT, transform)
+///|
+/// `offsetof(MAGCOLOREFFECT, transform)` (x64 bytes).
 pub const OFF_MAGCOLOREFFECT_transform : Int = 0
-/// offsetof(RECT, left)
+///|
+/// `offsetof(RECT, left)` (x64 bytes).
 pub const OFF_RECT_left : Int = 0
-/// offsetof(RECT, top)
+///|
+/// `offsetof(RECT, top)` (x64 bytes).
 pub const OFF_RECT_top : Int = 4
-/// offsetof(RECT, right)
+///|
+/// `offsetof(RECT, right)` (x64 bytes).
 pub const OFF_RECT_right : Int = 8
-/// offsetof(RECT, bottom)
+///|
+/// `offsetof(RECT, bottom)` (x64 bytes).
 pub const OFF_RECT_bottom : Int = 12
 
-// dll: MAGNIFICATION.dll
-// p_effect: *MAGCOLOREFFECT (buffer)
+///|
+/// Win32 API `MagGetColorEffect` (`MAGNIFICATION.dll`).
+/// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetcoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
 pub extern "C" fn mag_get_color_effect(hwnd : UInt64, p_effect : Bytes) -> Int32 = "MagGetColorEffect"
 
-// dll: MAGNIFICATION.dll
-// p_effect: *MAGCOLOREFFECT (buffer)
+///|
+/// Win32 API `MagGetFullscreenColorEffect` (`MAGNIFICATION.dll`).
+/// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreencoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
 pub extern "C" fn mag_get_fullscreen_color_effect(p_effect : Bytes) -> Int32 = "MagGetFullscreenColorEffect"
 
-// dll: MAGNIFICATION.dll
-// p_mag_level: ptr (buffer)
-// px_offset: ptr (buffer)
-// py_offset: ptr (buffer)
+///|
+/// Win32 API `MagGetFullscreenTransform` (`MAGNIFICATION.dll`).
+/// - `p_mag_level`: ptr (buffer)
+/// - `px_offset`: ptr (buffer)
+/// - `py_offset`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreentransform>
 #cfg(platform="windows")
 #borrow(p_mag_level, px_offset, py_offset)
 pub extern "C" fn mag_get_fullscreen_transform(p_mag_level : Bytes, px_offset : Bytes, py_offset : Bytes) -> Int32 = "MagGetFullscreenTransform"
 
-// dll: MAGNIFICATION.dll
-// pf_enabled: ptr (buffer)
-// p_rect_source: *RECT (buffer)
-// p_rect_dest: *RECT (buffer)
+///|
+/// Win32 API `MagGetInputTransform` (`MAGNIFICATION.dll`).
+/// - `pf_enabled`: ptr (buffer)
+/// - `p_rect_source`: `*RECT` (buffer)
+/// - `p_rect_dest`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetinputtransform>
 #cfg(platform="windows")
 #borrow(pf_enabled, p_rect_source, p_rect_dest)
 pub extern "C" fn mag_get_input_transform(pf_enabled : Bytes, p_rect_source : Bytes, p_rect_dest : Bytes) -> Int32 = "MagGetInputTransform"
 
-// dll: MAGNIFICATION.dll
+///|
+/// Win32 API `MagInitialize` (`MAGNIFICATION.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maginitialize>
 #cfg(platform="windows")
 pub extern "C" fn mag_initialize() -> Int32 = "MagInitialize"
 
-// dll: MAGNIFICATION.dll
-// p_effect: *MAGCOLOREFFECT (buffer)
+///|
+/// Win32 API `MagSetColorEffect` (`MAGNIFICATION.dll`).
+/// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetcoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
 pub extern "C" fn mag_set_color_effect(hwnd : UInt64, p_effect : Bytes) -> Int32 = "MagSetColorEffect"
 
-// dll: MAGNIFICATION.dll
-// p_effect: *MAGCOLOREFFECT (buffer)
+///|
+/// Win32 API `MagSetFullscreenColorEffect` (`MAGNIFICATION.dll`).
+/// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreencoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
 pub extern "C" fn mag_set_fullscreen_color_effect(p_effect : Bytes) -> Int32 = "MagSetFullscreenColorEffect"
 
-// dll: MAGNIFICATION.dll
+///|
+/// Win32 API `MagSetFullscreenTransform` (`MAGNIFICATION.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreentransform>
 #cfg(platform="windows")
 pub extern "C" fn mag_set_fullscreen_transform(mag_level : Float, x_offset : Int32, y_offset : Int32) -> Int32 = "MagSetFullscreenTransform"
 
-// dll: MAGNIFICATION.dll
-// p_rect_source: *RECT (buffer)
-// p_rect_dest: *RECT (buffer)
+///|
+/// Win32 API `MagSetInputTransform` (`MAGNIFICATION.dll`).
+/// - `p_rect_source`: `*RECT` (buffer)
+/// - `p_rect_dest`: `*RECT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetinputtransform>
 #cfg(platform="windows")
 #borrow(p_rect_source, p_rect_dest)
 pub extern "C" fn mag_set_input_transform(f_enabled : Int32, p_rect_source : Bytes, p_rect_dest : Bytes) -> Int32 = "MagSetInputTransform"
 
-// dll: MAGNIFICATION.dll
+///|
+/// Win32 API `MagShowSystemCursor` (`MAGNIFICATION.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magshowsystemcursor>
 #cfg(platform="windows")
 pub extern "C" fn mag_show_system_cursor(f_show_cursor : Int32) -> Int32 = "MagShowSystemCursor"
 
-// dll: MAGNIFICATION.dll
+///|
+/// Win32 API `MagUninitialize` (`MAGNIFICATION.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maguninitialize>
 #cfg(platform="windows")
 pub extern "C" fn mag_uninitialize() -> Int32 = "MagUninitialize"
 

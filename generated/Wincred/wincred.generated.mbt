@@ -5,129 +5,174 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wincred"
 
-/// sizeof(CREDENTIALW)
+///|
+/// `sizeof(CREDENTIALW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/ns-wincred-credentialw>
 pub const SIZEOF_CREDENTIALW : Int = 80
 
-/// offsetof(CREDENTIALW, Flags)
+///|
+/// `offsetof(CREDENTIALW, Flags)` (x64 bytes).
 pub const OFF_CREDENTIALW_Flags : Int = 0
-/// offsetof(CREDENTIALW, Type)
+///|
+/// `offsetof(CREDENTIALW, Type)` (x64 bytes).
 pub const OFF_CREDENTIALW_Type : Int = 4
-/// offsetof(CREDENTIALW, TargetName)
+///|
+/// `offsetof(CREDENTIALW, TargetName)` (x64 bytes).
 pub const OFF_CREDENTIALW_TargetName : Int = 8
-/// offsetof(CREDENTIALW, Comment)
+///|
+/// `offsetof(CREDENTIALW, Comment)` (x64 bytes).
 pub const OFF_CREDENTIALW_Comment : Int = 16
-/// offsetof(CREDENTIALW, LastWritten)
+///|
+/// `offsetof(CREDENTIALW, LastWritten)` (x64 bytes).
 pub const OFF_CREDENTIALW_LastWritten : Int = 24
-/// offsetof(CREDENTIALW, CredentialBlobSize)
+///|
+/// `offsetof(CREDENTIALW, CredentialBlobSize)` (x64 bytes).
 pub const OFF_CREDENTIALW_CredentialBlobSize : Int = 32
-/// offsetof(CREDENTIALW, CredentialBlob)
+///|
+/// `offsetof(CREDENTIALW, CredentialBlob)` (x64 bytes).
 pub const OFF_CREDENTIALW_CredentialBlob : Int = 40
-/// offsetof(CREDENTIALW, Persist)
+///|
+/// `offsetof(CREDENTIALW, Persist)` (x64 bytes).
 pub const OFF_CREDENTIALW_Persist : Int = 48
-/// offsetof(CREDENTIALW, AttributeCount)
+///|
+/// `offsetof(CREDENTIALW, AttributeCount)` (x64 bytes).
 pub const OFF_CREDENTIALW_AttributeCount : Int = 52
-/// offsetof(CREDENTIALW, Attributes)
+///|
+/// `offsetof(CREDENTIALW, Attributes)` (x64 bytes).
 pub const OFF_CREDENTIALW_Attributes : Int = 56
-/// offsetof(CREDENTIALW, TargetAlias)
+///|
+/// `offsetof(CREDENTIALW, TargetAlias)` (x64 bytes).
 pub const OFF_CREDENTIALW_TargetAlias : Int = 64
-/// offsetof(CREDENTIALW, UserName)
+///|
+/// `offsetof(CREDENTIALW, UserName)` (x64 bytes).
 pub const OFF_CREDENTIALW_UserName : Int = 72
 
 ///|
+/// Win32 constant `CRED_MAX_CREDENTIAL_BLOB_SIZE`.
 pub const CRED_MAX_CREDENTIAL_BLOB_SIZE : UInt32 = 2560U
 ///|
+/// Win32 constant `CRED_PERSIST_ENTERPRISE`.
 pub const CRED_PERSIST_ENTERPRISE : UInt32 = 3U
 ///|
+/// Win32 constant `CRED_PERSIST_LOCAL_MACHINE`.
 pub const CRED_PERSIST_LOCAL_MACHINE : UInt32 = 2U
 ///|
+/// Win32 constant `CRED_PERSIST_SESSION`.
 pub const CRED_PERSIST_SESSION : UInt32 = 1U
 ///|
+/// Win32 constant `CRED_TYPE_GENERIC`.
 pub const CRED_TYPE_GENERIC : UInt32 = 1U
 
-// dll: ADVAPI32.dll
-// target_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CredDeleteW` (`ADVAPI32.dll`).
+/// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
 #cfg(platform="windows")
 pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UInt32) -> Int32 = "CredDeleteW"
 
-// dll: ADVAPI32.dll
-// filter: pointer typedef PWSTR (addr; optional, 0=NULL)
-// count: ptr (buffer)
-// credential: ptr (buffer)
+///|
+/// Win32 API `CredEnumerateW` (`ADVAPI32.dll`).
+/// - `filter`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `count`: ptr (buffer)
+/// - `credential`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credenumeratew>
 #cfg(platform="windows")
 #borrow(count, credential)
 pub extern "C" fn cred_enumerate_w(filter : UInt64, flags : UInt32, count : Bytes, credential : Bytes) -> Int32 = "CredEnumerateW"
 
-// dll: ADVAPI32.dll
-// target_name: pointer typedef PWSTR (addr; 0=NULL)
-// credential: ptr (buffer)
+///|
+/// Win32 API `CredFindBestCredentialW` (`ADVAPI32.dll`).
+/// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `credential`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfindbestcredentialw>
 #cfg(platform="windows")
 #borrow(credential)
 pub extern "C" fn cred_find_best_credential_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Int32 = "CredFindBestCredentialW"
 
-// dll: ADVAPI32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CredFree` (`ADVAPI32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfree>
 #cfg(platform="windows")
 pub extern "C" fn cred_free(buffer : UInt64) -> Unit = "CredFree"
 
-// dll: ADVAPI32.dll
-// maximum_persist: ptr (buffer)
+///|
+/// Win32 API `CredGetSessionTypes` (`ADVAPI32.dll`).
+/// - `maximum_persist`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
 #borrow(maximum_persist)
 pub extern "C" fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Int32 = "CredGetSessionTypes"
 
-// dll: ADVAPI32.dll
-// marshaled_credential: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CredIsMarshaledCredentialW` (`ADVAPI32.dll`).
+/// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credismarshaledcredentialw>
 #cfg(platform="windows")
 pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) -> Int32 = "CredIsMarshaledCredentialW"
 
-// dll: ADVAPI32.dll
-// psz_protected_credentials: pointer typedef PWSTR (addr; 0=NULL)
-// p_protection_type: ptr (buffer)
+///|
+/// Win32 API `CredIsProtectedW` (`ADVAPI32.dll`).
+/// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_protection_type`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credisprotectedw>
 #cfg(platform="windows")
 #borrow(p_protection_type)
 pub extern "C" fn cred_is_protected_w(psz_protected_credentials : UInt64, p_protection_type : Bytes) -> Int32 = "CredIsProtectedW"
 
-// dll: ADVAPI32.dll
-// credential: ptr (addr; 0=NULL)
-// marshaled_credential: ptr (buffer)
+///|
+/// Win32 API `CredMarshalCredentialW` (`ADVAPI32.dll`).
+/// - `credential`: ptr (addr; 0=NULL)
+/// - `marshaled_credential`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(marshaled_credential)
 pub extern "C" fn cred_marshal_credential_w(cred_type : Int32, credential : UInt64, marshaled_credential : Bytes) -> Int32 = "CredMarshalCredentialW"
 
-// dll: ADVAPI32.dll
-// psz_credentials: pointer typedef PWSTR (addr; 0=NULL)
-// psz_protected_credentials: pointer typedef PWSTR (addr; 0=NULL)
-// pcch_max_chars: ptr (buffer)
-// protection_type: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CredProtectW` (`ADVAPI32.dll`).
+/// - `psz_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pcch_max_chars`: ptr (buffer)
+/// - `protection_type`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
 pub extern "C" fn cred_protect_w(f_as_self : Int32, psz_credentials : UInt64, cch_credentials : UInt32, psz_protected_credentials : UInt64, pcch_max_chars : Bytes, protection_type : UInt64) -> Int32 = "CredProtectW"
 
-// dll: ADVAPI32.dll
-// target_name: pointer typedef PWSTR (addr; 0=NULL)
-// credential: ptr (buffer)
+///|
+/// Win32 API `CredReadW` (`ADVAPI32.dll`).
+/// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `credential`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credreadw>
 #cfg(platform="windows")
 #borrow(credential)
 pub extern "C" fn cred_read_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Int32 = "CredReadW"
 
-// dll: ADVAPI32.dll
-// marshaled_credential: pointer typedef PWSTR (addr; 0=NULL)
-// cred_type: ptr (buffer)
-// credential: ptr (buffer)
+///|
+/// Win32 API `CredUnmarshalCredentialW` (`ADVAPI32.dll`).
+/// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `cred_type`: ptr (buffer)
+/// - `credential`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(cred_type, credential)
 pub extern "C" fn cred_unmarshal_credential_w(marshaled_credential : UInt64, cred_type : Bytes, credential : Bytes) -> Int32 = "CredUnmarshalCredentialW"
 
-// dll: ADVAPI32.dll
-// psz_protected_credentials: pointer typedef PWSTR (addr; 0=NULL)
-// psz_credentials: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcch_max_chars: ptr (buffer)
+///|
+/// Win32 API `CredUnprotectW` (`ADVAPI32.dll`).
+/// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_credentials`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcch_max_chars`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
 pub extern "C" fn cred_unprotect_w(f_as_self : Int32, psz_protected_credentials : UInt64, cch_protected_credentials : UInt32, psz_credentials : UInt64, pcch_max_chars : Bytes) -> Int32 = "CredUnprotectW"
 
-// dll: ADVAPI32.dll
-// credential: *CREDENTIALW (buffer)
+///|
+/// Win32 API `CredWriteW` (`ADVAPI32.dll`).
+/// - `credential`: `*CREDENTIALW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credwritew>
 #cfg(platform="windows")
 #borrow(credential)
 pub extern "C" fn cred_write_w(credential : Bytes, flags : UInt32) -> Int32 = "CredWriteW"

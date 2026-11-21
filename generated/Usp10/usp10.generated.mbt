@@ -5,135 +5,192 @@
 ///|
 pub const WIN32_PACKAGE : String = "Usp10"
 
-/// sizeof(SCRIPT_ANALYSIS)
+///|
+/// `sizeof(SCRIPT_ANALYSIS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_analysis>
 pub const SIZEOF_SCRIPT_ANALYSIS : Int = 4
-/// sizeof(SCRIPT_CONTROL)
+///|
+/// `sizeof(SCRIPT_CONTROL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_control>
 pub const SIZEOF_SCRIPT_CONTROL : Int = 4
-/// sizeof(SCRIPT_DIGITSUBSTITUTE)
+///|
+/// `sizeof(SCRIPT_DIGITSUBSTITUTE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_digitsubstitute>
 pub const SIZEOF_SCRIPT_DIGITSUBSTITUTE : Int = 12
-/// sizeof(SCRIPT_FONTPROPERTIES)
+///|
+/// `sizeof(SCRIPT_FONTPROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_fontproperties>
 pub const SIZEOF_SCRIPT_FONTPROPERTIES : Int = 16
-/// sizeof(SCRIPT_LOGATTR)
+///|
+/// `sizeof(SCRIPT_LOGATTR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_logattr>
 pub const SIZEOF_SCRIPT_LOGATTR : Int = 1
-/// sizeof(SCRIPT_PROPERTIES)
+///|
+/// `sizeof(SCRIPT_PROPERTIES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_properties>
 pub const SIZEOF_SCRIPT_PROPERTIES : Int = 8
-/// sizeof(SCRIPT_STATE)
+///|
+/// `sizeof(SCRIPT_STATE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_state>
 pub const SIZEOF_SCRIPT_STATE : Int = 2
-/// sizeof(SCRIPT_VISATTR)
+///|
+/// `sizeof(SCRIPT_VISATTR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/usp10/ns-usp10-script_visattr>
 pub const SIZEOF_SCRIPT_VISATTR : Int = 2
 
-/// offsetof(SCRIPT_ANALYSIS, _bitfield)
+///|
+/// `offsetof(SCRIPT_ANALYSIS, _bitfield)` (x64 bytes).
 pub const OFF_SCRIPT_ANALYSIS__bitfield : Int = 0
-/// offsetof(SCRIPT_ANALYSIS, s)
+///|
+/// `offsetof(SCRIPT_ANALYSIS, s)` (x64 bytes).
 pub const OFF_SCRIPT_ANALYSIS_s : Int = 2
-/// offsetof(SCRIPT_CONTROL, _bitfield)
+///|
+/// `offsetof(SCRIPT_CONTROL, _bitfield)` (x64 bytes).
 pub const OFF_SCRIPT_CONTROL__bitfield : Int = 0
-/// offsetof(SCRIPT_DIGITSUBSTITUTE, _bitfield1)
+///|
+/// `offsetof(SCRIPT_DIGITSUBSTITUTE, _bitfield1)` (x64 bytes).
 pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield1 : Int = 0
-/// offsetof(SCRIPT_DIGITSUBSTITUTE, _bitfield2)
+///|
+/// `offsetof(SCRIPT_DIGITSUBSTITUTE, _bitfield2)` (x64 bytes).
 pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield2 : Int = 4
-/// offsetof(SCRIPT_DIGITSUBSTITUTE, dwReserved)
+///|
+/// `offsetof(SCRIPT_DIGITSUBSTITUTE, dwReserved)` (x64 bytes).
 pub const OFF_SCRIPT_DIGITSUBSTITUTE_dwReserved : Int = 8
-/// offsetof(SCRIPT_FONTPROPERTIES, cBytes)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, cBytes)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_cBytes : Int = 0
-/// offsetof(SCRIPT_FONTPROPERTIES, wgBlank)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, wgBlank)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_wgBlank : Int = 4
-/// offsetof(SCRIPT_FONTPROPERTIES, wgDefault)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, wgDefault)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_wgDefault : Int = 6
-/// offsetof(SCRIPT_FONTPROPERTIES, wgInvalid)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, wgInvalid)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_wgInvalid : Int = 8
-/// offsetof(SCRIPT_FONTPROPERTIES, wgKashida)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, wgKashida)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_wgKashida : Int = 10
-/// offsetof(SCRIPT_FONTPROPERTIES, iKashidaWidth)
+///|
+/// `offsetof(SCRIPT_FONTPROPERTIES, iKashidaWidth)` (x64 bytes).
 pub const OFF_SCRIPT_FONTPROPERTIES_iKashidaWidth : Int = 12
-/// offsetof(SCRIPT_LOGATTR, _bitfield)
+///|
+/// `offsetof(SCRIPT_LOGATTR, _bitfield)` (x64 bytes).
 pub const OFF_SCRIPT_LOGATTR__bitfield : Int = 0
-/// offsetof(SCRIPT_PROPERTIES, _bitfield1)
+///|
+/// `offsetof(SCRIPT_PROPERTIES, _bitfield1)` (x64 bytes).
 pub const OFF_SCRIPT_PROPERTIES__bitfield1 : Int = 0
-/// offsetof(SCRIPT_PROPERTIES, _bitfield2)
+///|
+/// `offsetof(SCRIPT_PROPERTIES, _bitfield2)` (x64 bytes).
 pub const OFF_SCRIPT_PROPERTIES__bitfield2 : Int = 4
-/// offsetof(SCRIPT_STATE, _bitfield)
+///|
+/// `offsetof(SCRIPT_STATE, _bitfield)` (x64 bytes).
 pub const OFF_SCRIPT_STATE__bitfield : Int = 0
-/// offsetof(SCRIPT_VISATTR, _bitfield)
+///|
+/// `offsetof(SCRIPT_VISATTR, _bitfield)` (x64 bytes).
 pub const OFF_SCRIPT_VISATTR__bitfield : Int = 0
 
-// dll: USP10.dll
-// psds: *SCRIPT_DIGITSUBSTITUTE (buffer)
-// psc: *SCRIPT_CONTROL (buffer)
-// pss: *SCRIPT_STATE (buffer)
+///|
+/// Win32 API `ScriptApplyDigitSubstitution` (`USP10.dll`).
+/// - `psds`: `*SCRIPT_DIGITSUBSTITUTE` (buffer)
+/// - `psc`: `*SCRIPT_CONTROL` (buffer)
+/// - `pss`: `*SCRIPT_STATE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptapplydigitsubstitution>
 #cfg(platform="windows")
 #borrow(psds, psc, pss)
 pub extern "C" fn script_apply_digit_substitution(psds : Bytes, psc : Bytes, pss : Bytes) -> Int32 = "ScriptApplyDigitSubstitution"
 
-// dll: USP10.dll
-// pwc_chars: pointer typedef PWSTR (addr; 0=NULL)
-// psa: *SCRIPT_ANALYSIS (buffer)
-// psla: *SCRIPT_LOGATTR (buffer)
+///|
+/// Win32 API `ScriptBreak` (`USP10.dll`).
+/// - `pwc_chars`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psa`: `*SCRIPT_ANALYSIS` (buffer)
+/// - `psla`: `*SCRIPT_LOGATTR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptbreak>
 #cfg(platform="windows")
 #borrow(psa, psla)
 pub extern "C" fn script_break(pwc_chars : UInt64, c_chars : Int32, psa : Bytes, psla : Bytes) -> Int32 = "ScriptBreak"
 
-// dll: USP10.dll
-// psc: ptr (buffer)
-// tm_height: ptr (buffer)
+///|
+/// Win32 API `ScriptCacheGetHeight` (`USP10.dll`).
+/// - `psc`: ptr (buffer)
+/// - `tm_height`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptcachegetheight>
 #cfg(platform="windows")
 #borrow(psc, tm_height)
 pub extern "C" fn script_cache_get_height(hdc : UInt64, psc : Bytes, tm_height : Bytes) -> Int32 = "ScriptCacheGetHeight"
 
-// dll: USP10.dll
-// psc: ptr (buffer)
+///|
+/// Win32 API `ScriptFreeCache` (`USP10.dll`).
+/// - `psc`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptfreecache>
 #cfg(platform="windows")
 #borrow(psc)
 pub extern "C" fn script_free_cache(psc : Bytes) -> Int32 = "ScriptFreeCache"
 
-// dll: USP10.dll
-// psc: ptr (buffer)
-// sfp: *SCRIPT_FONTPROPERTIES (buffer)
+///|
+/// Win32 API `ScriptGetFontProperties` (`USP10.dll`).
+/// - `psc`: ptr (buffer)
+/// - `sfp`: `*SCRIPT_FONTPROPERTIES` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptgetfontproperties>
 #cfg(platform="windows")
 #borrow(psc, sfp)
 pub extern "C" fn script_get_font_properties(hdc : UInt64, psc : Bytes, sfp : Bytes) -> Int32 = "ScriptGetFontProperties"
 
-// dll: USP10.dll
-// pp_sp: ptr (buffer)
-// pi_num_scripts: ptr (buffer)
+///|
+/// Win32 API `ScriptGetProperties` (`USP10.dll`).
+/// - `pp_sp`: ptr (buffer)
+/// - `pi_num_scripts`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptgetproperties>
 #cfg(platform="windows")
 #borrow(pp_sp, pi_num_scripts)
 pub extern "C" fn script_get_properties(pp_sp : Bytes, pi_num_scripts : Bytes) -> Int32 = "ScriptGetProperties"
 
-// dll: USP10.dll
-// pwc_in_chars: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ScriptIsComplex` (`USP10.dll`).
+/// - `pwc_in_chars`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptiscomplex>
 #cfg(platform="windows")
 pub extern "C" fn script_is_complex(pwc_in_chars : UInt64, c_in_chars : Int32, dw_flags : UInt32) -> Int32 = "ScriptIsComplex"
 
-// dll: USP10.dll
-// psva: *SCRIPT_VISATTR (buffer)
-// pi_advance: ptr (buffer)
-// pi_justify: ptr (buffer)
+///|
+/// Win32 API `ScriptJustify` (`USP10.dll`).
+/// - `psva`: `*SCRIPT_VISATTR` (buffer)
+/// - `pi_advance`: ptr (buffer)
+/// - `pi_justify`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptjustify>
 #cfg(platform="windows")
 #borrow(psva, pi_advance, pi_justify)
 pub extern "C" fn script_justify(psva : Bytes, pi_advance : Bytes, c_glyphs : Int32, i_dx : Int32, i_min_kashida : Int32, pi_justify : Bytes) -> Int32 = "ScriptJustify"
 
-// dll: USP10.dll
-// pb_level: ptr (addr; 0=NULL)
-// pi_visual_to_logical: ptr (addr; optional, 0=NULL)
-// pi_logical_to_visual: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ScriptLayout` (`USP10.dll`).
+/// - `pb_level`: ptr (addr; 0=NULL)
+/// - `pi_visual_to_logical`: ptr (addr; optional, 0=NULL)
+/// - `pi_logical_to_visual`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptlayout>
 #cfg(platform="windows")
 pub extern "C" fn script_layout(c_runs : Int32, pb_level : UInt64, pi_visual_to_logical : UInt64, pi_logical_to_visual : UInt64) -> Int32 = "ScriptLayout"
 
-// dll: USP10.dll
-// psds: *SCRIPT_DIGITSUBSTITUTE (buffer)
+///|
+/// Win32 API `ScriptRecordDigitSubstitution` (`USP10.dll`).
+/// - `psds`: `*SCRIPT_DIGITSUBSTITUTE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptrecorddigitsubstitution>
 #cfg(platform="windows")
 #borrow(psds)
 pub extern "C" fn script_record_digit_substitution(locale : UInt32, psds : Bytes) -> Int32 = "ScriptRecordDigitSubstitution"
 
-// dll: USP10.dll
-// pssa: ptr (buffer)
+///|
+/// Win32 API `ScriptStringFree` (`USP10.dll`).
+/// - `pssa`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptstringfree>
 #cfg(platform="windows")
 #borrow(pssa)
 pub extern "C" fn script_string_free(pssa : Bytes) -> Int32 = "ScriptStringFree"
 
-// dll: USP10.dll
-// ssa: ptr (addr; 0=NULL)
+///|
+/// Win32 API `ScriptStringValidate` (`USP10.dll`).
+/// - `ssa`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptstringvalidate>
 #cfg(platform="windows")
 pub extern "C" fn script_string_validate(ssa : UInt64) -> Int32 = "ScriptStringValidate"
 

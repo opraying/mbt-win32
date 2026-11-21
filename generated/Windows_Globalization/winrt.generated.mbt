@@ -48,24 +48,31 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Globalization.DayOfWeek` (i4)
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Sunday` = `0`.
 pub const DAY_OF_WEEK_SUNDAY : Int = 0
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Monday` = `1`.
 pub const DAY_OF_WEEK_MONDAY : Int = 1
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Tuesday` = `2`.
 pub const DAY_OF_WEEK_TUESDAY : Int = 2
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Wednesday` = `3`.
 pub const DAY_OF_WEEK_WEDNESDAY : Int = 3
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Thursday` = `4`.
 pub const DAY_OF_WEEK_THURSDAY : Int = 4
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Friday` = `5`.
 pub const DAY_OF_WEEK_FRIDAY : Int = 5
 
 ///|
+/// `Windows.Globalization.DayOfWeek::Saturday` = `6`.
 pub const DAY_OF_WEEK_SATURDAY : Int = 6
 
 // ---------------------------------------------------------------------------
@@ -74,6 +81,7 @@ pub const DAY_OF_WEEK_SATURDAY : Int = 6
 
 ///|
 /// `Windows.Globalization.ICalendar` {ca30221d-86d9-40fb-a26b-d44eb7cf08ea}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar>
 pub struct ICalendar {
   ptr : @Win32Runtime.ComPtr
 }
@@ -958,6 +966,7 @@ pub fn ICalendar::is_daylight_saving_time(self : ICalendar) -> Bool raise @Win32
 
 ///|
 /// `Windows.Globalization.ILanguage` {ea79a752-f7c2-4265-b1bd-c4dec4e4f080}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage>
 pub struct ILanguage {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1035,6 +1044,7 @@ pub fn ILanguage::script(self : ILanguage) -> String raise @Win32Runtime.Win32Fa
 
 ///|
 /// `Windows.Globalization.ICalendarFactory` {83f58412-e56b-4c75-a66e-0f63d57758a6}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory>
 pub struct ICalendarFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1100,6 +1110,7 @@ pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @W
 
 ///|
 /// `Windows.Globalization.ILanguageFactory` {9b0252ac-0c27-44f8-b792-9793fb66c63e}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagefactory>
 pub struct ILanguageFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1152,6 +1163,7 @@ pub fn ILanguageFactory::create_language(self : ILanguageFactory, language_tag :
 
 ///|
 /// `Windows.Globalization.ILanguageStatics` {b23cd557-0865-46d4-89b8-d59be8990f0d}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics>
 pub struct ILanguageStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1213,6 +1225,7 @@ pub fn ILanguageStatics::current_input_method_language_tag(self : ILanguageStati
 
 ///|
 /// `Windows.Globalization.ICalendarFactory2` {b44b378c-ca7e-4590-9e72-ea2bec1a5115}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory2>
 pub struct ICalendarFactory2 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1270,6 +1283,7 @@ pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory
 
 ///|
 /// `Windows.Globalization.ILanguageStatics2` {30199f6e-914b-4b2a-9d6e-e3b0e27dbe4f}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics2>
 pub struct ILanguageStatics2 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1322,6 +1336,7 @@ pub fn ILanguageStatics2::try_set_input_method_language_tag(self : ILanguageStat
 
 ///|
 /// `Windows.Globalization.ILanguageStatics3` {d15ecb5a-71de-5752-9542-fac5b4f27261}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics3>
 pub struct ILanguageStatics3 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1380,6 +1395,7 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_re
 
 ///|
 /// `Windows.Globalization.IApplicationLanguagesStatics` {75b40847-0a4c-4a92-9565-fd63c95f7aed}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics>
 pub struct IApplicationLanguagesStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1471,6 +1487,7 @@ pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Ru
 
 ///|
 /// `Windows.Globalization.IApplicationLanguagesStatics2` {1df0de4f-072b-4d7b-8f06-cb2db40f2bb5}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics2>
 pub struct IApplicationLanguagesStatics2 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1529,6 +1546,7 @@ pub fn IApplicationLanguagesStatics2::get_languages_for_user_result_iid() -> @Wi
 
 ///|
 /// Runtime class name of `Windows.Globalization.Calendar`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.calendar>
 pub const CALENDAR_CLASS : String = "Windows.Globalization.Calendar"
 
 ///|
@@ -1568,6 +1586,7 @@ pub fn calendar_factory2() -> ICalendarFactory2 raise @Win32Runtime.Win32Failure
 
 ///|
 /// Runtime class name of `Windows.Globalization.Language`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.language>
 pub const LANGUAGE_CLASS : String = "Windows.Globalization.Language"
 
 ///|
@@ -1611,6 +1630,7 @@ pub fn language_statics() -> ILanguageStatics raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Globalization.ApplicationLanguages`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.applicationlanguages>
 pub const APPLICATION_LANGUAGES_CLASS : String = "Windows.Globalization.ApplicationLanguages"
 
 ///|

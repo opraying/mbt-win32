@@ -12,6 +12,7 @@ fn abi_unit(
     constants: [],
     struct_offsets: [],
     interfaces,
+    doc_urls: Map([]),
   }
 }
 
@@ -265,7 +266,7 @@ test "flat by-value structs: register ints for 1/2/4/8, hidden pointers otherwis
   )
   assert_true(
     mbt.contains(
-      "// center: D2D_POINT_2F by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))",
+      "/// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)",
     ),
   )
   assert_true(

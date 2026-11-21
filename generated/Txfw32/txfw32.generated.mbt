@@ -5,83 +5,104 @@
 ///|
 pub const WIN32_PACKAGE : String = "Txfw32"
 
-/// sizeof(CLS_LSN)
+///|
+/// `sizeof(CLS_LSN)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfs/ns-clfs-cls_lsn>
 pub const SIZEOF_CLS_LSN : Int = 8
-/// sizeof(TXF_ID)
+///|
+/// `sizeof(TXF_ID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/ns-txfw32-txf_id>
 pub const SIZEOF_TXF_ID : Int = 16
 
-/// offsetof(CLS_LSN, Internal)
+///|
+/// `offsetof(CLS_LSN, Internal)` (x64 bytes).
 pub const OFF_CLS_LSN_Internal : Int = 0
-/// offsetof(TXF_ID, Anonymous)
+///|
+/// `offsetof(TXF_ID, Anonymous)` (x64 bytes).
 pub const OFF_TXF_ID_Anonymous : Int = 0
 
-// dll: txfw32.dll
-// mini_version: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TxfGetThreadMiniVersionForCreate` (`txfw32.dll`).
+/// - `mini_version`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txfgetthreadminiversionforcreate>
 #cfg(platform="windows")
 pub extern "C" fn txf_get_thread_mini_version_for_create(mini_version : UInt64) -> Unit = "TxfGetThreadMiniVersionForCreate"
 
-// dll: txfw32.dll
-// log_path: pointer typedef PWSTR (addr; 0=NULL)
-// beginning_lsn: CLS_LSN by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// ending_lsn: CLS_LSN by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// txf_file_id: *TXF_ID (buffer)
-// txf_log_context: ptr (buffer)
+///|
+/// Win32 API `TxfLogCreateFileReadContext` (`txfw32.dll`).
+/// - `log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `beginning_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `ending_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `txf_file_id`: `*TXF_ID` (buffer)
+/// - `txf_log_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogcreatefilereadcontext>
 #cfg(platform="windows")
 #borrow(txf_file_id, txf_log_context)
 pub extern "C" fn txf_log_create_file_read_context(log_path : UInt64, beginning_lsn : UInt64, ending_lsn : UInt64, txf_file_id : Bytes, txf_log_context : Bytes) -> Int32 = "TxfLogCreateFileReadContext"
 
-// dll: txfw32.dll
-// log_path: pointer typedef PWSTR (addr; 0=NULL)
-// beginning_lsn: CLS_LSN by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// ending_lsn: CLS_LSN by-value (8 bytes in an integer register; @Win32Runtime.struct_arg(bytes, 8))
-// beginning_virtual_clock: ptr (buffer)
-// ending_virtual_clock: ptr (buffer)
-// txf_log_context: ptr (buffer)
+///|
+/// Win32 API `TxfLogCreateRangeReadContext` (`txfw32.dll`).
+/// - `log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `beginning_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `ending_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
+/// - `beginning_virtual_clock`: ptr (buffer)
+/// - `ending_virtual_clock`: ptr (buffer)
+/// - `txf_log_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogcreaterangereadcontext>
 #cfg(platform="windows")
 #borrow(beginning_virtual_clock, ending_virtual_clock, txf_log_context)
 pub extern "C" fn txf_log_create_range_read_context(log_path : UInt64, beginning_lsn : UInt64, ending_lsn : UInt64, beginning_virtual_clock : Bytes, ending_virtual_clock : Bytes, record_type_mask : UInt32, txf_log_context : Bytes) -> Int32 = "TxfLogCreateRangeReadContext"
 
-// dll: txfw32.dll
-// txf_log_context: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TxfLogDestroyReadContext` (`txfw32.dll`).
+/// - `txf_log_context`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogdestroyreadcontext>
 #cfg(platform="windows")
 pub extern "C" fn txf_log_destroy_read_context(txf_log_context : UInt64) -> Int32 = "TxfLogDestroyReadContext"
 
-// dll: txfw32.dll
-// txf_log_context: ptr (addr; 0=NULL)
-// buffer: ptr (addr; 0=NULL)
-// bytes_used: ptr (buffer)
-// record_count: ptr (buffer)
+///|
+/// Win32 API `TxfLogReadRecords` (`txfw32.dll`).
+/// - `txf_log_context`: ptr (addr; 0=NULL)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `bytes_used`: ptr (buffer)
+/// - `record_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogreadrecords>
 #cfg(platform="windows")
 #borrow(bytes_used, record_count)
 pub extern "C" fn txf_log_read_records(txf_log_context : UInt64, buffer_length : UInt32, buffer : UInt64, bytes_used : Bytes, record_count : Bytes) -> Int32 = "TxfLogReadRecords"
 
-// dll: txfw32.dll
-// record_buffer: ptr (addr; 0=NULL)
-// name_buffer: pointer typedef PWSTR (addr; 0=NULL)
-// name_buffer_length_in_bytes: ptr (buffer)
-// txf_id: *TXF_ID (addr; optional, 0=NULL)
+///|
+/// Win32 API `TxfLogRecordGetFileName` (`txfw32.dll`).
+/// - `record_buffer`: ptr (addr; 0=NULL)
+/// - `name_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `name_buffer_length_in_bytes`: ptr (buffer)
+/// - `txf_id`: `*TXF_ID` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(name_buffer_length_in_bytes)
 pub extern "C" fn txf_log_record_get_file_name(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, name_buffer : UInt64, name_buffer_length_in_bytes : Bytes, txf_id : UInt64) -> Int32 = "TxfLogRecordGetFileName"
 
-// dll: txfw32.dll
-// record_buffer: ptr (addr; 0=NULL)
-// generic_type: ptr (buffer)
-// virtual_clock: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `TxfLogRecordGetGenericType` (`txfw32.dll`).
+/// - `record_buffer`: ptr (addr; 0=NULL)
+/// - `generic_type`: ptr (buffer)
+/// - `virtual_clock`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(generic_type)
 pub extern "C" fn txf_log_record_get_generic_type(record_buffer : UInt64, record_buffer_length_in_bytes : UInt32, generic_type : Bytes, virtual_clock : UInt64) -> Int32 = "TxfLogRecordGetGenericType"
 
-// dll: txfw32.dll
-// txf_file_id: *TXF_ID (buffer)
-// last_lsn: *CLS_LSN (buffer)
-// transaction_state: ptr (buffer)
-// locking_transaction: *Guid (buffer)
+///|
+/// Win32 API `TxfReadMetadataInfo` (`txfw32.dll`).
+/// - `txf_file_id`: `*TXF_ID` (buffer)
+/// - `last_lsn`: `*CLS_LSN` (buffer)
+/// - `transaction_state`: ptr (buffer)
+/// - `locking_transaction`: `*Guid` (buffer)
 #cfg(platform="windows")
 #borrow(txf_file_id, last_lsn, transaction_state, locking_transaction)
 pub extern "C" fn txf_read_metadata_info(file_handle : UInt64, txf_file_id : Bytes, last_lsn : Bytes, transaction_state : Bytes, locking_transaction : Bytes) -> Int32 = "TxfReadMetadataInfo"
 
-// dll: txfw32.dll
+///|
+/// Win32 API `TxfSetThreadMiniVersionForCreate` (`txfw32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txfsetthreadminiversionforcreate>
 #cfg(platform="windows")
 pub extern "C" fn txf_set_thread_mini_version_for_create(mini_version : UInt16) -> Unit = "TxfSetThreadMiniVersionForCreate"
 

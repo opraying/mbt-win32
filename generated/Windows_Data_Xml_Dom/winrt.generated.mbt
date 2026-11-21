@@ -48,42 +48,55 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Data.Xml.Dom.NodeType` (i4)
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::Invalid` = `0`.
 pub const NODE_TYPE_INVALID : Int = 0
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::ElementNode` = `1`.
 pub const NODE_TYPE_ELEMENT_NODE : Int = 1
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::AttributeNode` = `2`.
 pub const NODE_TYPE_ATTRIBUTE_NODE : Int = 2
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::TextNode` = `3`.
 pub const NODE_TYPE_TEXT_NODE : Int = 3
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::DataSectionNode` = `4`.
 pub const NODE_TYPE_DATA_SECTION_NODE : Int = 4
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::EntityReferenceNode` = `5`.
 pub const NODE_TYPE_ENTITY_REFERENCE_NODE : Int = 5
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::EntityNode` = `6`.
 pub const NODE_TYPE_ENTITY_NODE : Int = 6
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::ProcessingInstructionNode` = `7`.
 pub const NODE_TYPE_PROCESSING_INSTRUCTION_NODE : Int = 7
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::CommentNode` = `8`.
 pub const NODE_TYPE_COMMENT_NODE : Int = 8
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::DocumentNode` = `9`.
 pub const NODE_TYPE_DOCUMENT_NODE : Int = 9
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::DocumentTypeNode` = `10`.
 pub const NODE_TYPE_DOCUMENT_TYPE_NODE : Int = 10
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::DocumentFragmentNode` = `11`.
 pub const NODE_TYPE_DOCUMENT_FRAGMENT_NODE : Int = 11
 
 ///|
+/// `Windows.Data.Xml.Dom.NodeType::NotationNode` = `12`.
 pub const NODE_TYPE_NOTATION_NODE : Int = 12
 
 // ---------------------------------------------------------------------------
@@ -92,6 +105,7 @@ pub const NODE_TYPE_NOTATION_NODE : Int = 12
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNode` {1c741d59-2122-47d5-a856-83f3d4214875}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnode>
 pub struct IXmlNode {
   ptr : @Win32Runtime.ComPtr
 }
@@ -342,6 +356,7 @@ pub fn IXmlNode::set_prefix(self : IXmlNode, value : @Win32Runtime.ComPtr) -> Un
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlText` {f931a4cb-308d-4760-a1d5-43b67450ac7e}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmltext>
 pub struct IXmlText {
   ptr : @Win32Runtime.ComPtr
 }
@@ -392,6 +407,7 @@ pub fn IXmlText::split_text(self : IXmlText, offset : UInt) -> IXmlText raise @W
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlElement` {2dfb8a1f-6b10-4ef8-9f83-efcce8faec37}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlelement>
 pub struct IXmlElement {
   ptr : @Win32Runtime.ComPtr
 }
@@ -571,6 +587,7 @@ pub fn IXmlElement::get_attribute_node_ns(self : IXmlElement, namespace_uri : @W
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocument` {f7f3a506-1e87-42d6-bcfb-b8c809fa5494}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocument>
 pub struct IXmlDocument {
   ptr : @Win32Runtime.ComPtr
 }
@@ -792,6 +809,7 @@ pub fn IXmlDocument::import_node(self : IXmlDocument, node : IXmlNode, deep : Bo
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeList` {8c60ad77-83a4-4ec1-9c54-7ba429e13da6}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodelist>
 pub struct IXmlNodeList {
   ptr : @Win32Runtime.ComPtr
 }
@@ -851,6 +869,7 @@ pub fn IXmlNodeList::item(self : IXmlNodeList, index : UInt) -> IXmlNode raise @
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlAttribute` {ac144aa4-b4f1-4db6-b206-8a22c308db0a}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlattribute>
 pub struct IXmlAttribute {
   ptr : @Win32Runtime.ComPtr
 }
@@ -928,6 +947,7 @@ pub fn IXmlAttribute::set_value(self : IXmlAttribute, value : String) -> Unit ra
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocumentIO` {6cd0e74e-ee65-4489-9ebf-ca43e87ba637}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentio>
 pub struct IXmlDocumentIO {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1005,6 +1025,7 @@ pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runti
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNamedNodeMap` {b3a69eb0-aab0-4b82-a6fa-b1453f7c021b}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnamednodemap>
 pub struct IXmlNamedNodeMap {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1130,6 +1151,7 @@ pub fn IXmlNamedNodeMap::set_named_item_ns(self : IXmlNamedNodeMap, node : IXmlN
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeSelector` {63dbba8b-d0db-4fe1-b745-f9433afdc25b}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeselector>
 pub struct IXmlNodeSelector {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1217,6 +1239,7 @@ pub fn IXmlNodeSelector::select_nodes_ns(self : IXmlNodeSelector, xpath : String
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeSerializer` {5cc5b382-e6dd-4991-abef-06d8d2e7bd0c}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeserializer>
 pub struct IXmlNodeSerializer {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1285,6 +1308,7 @@ pub fn IXmlNodeSerializer::set_inner_text(self : IXmlNodeSerializer, value : Str
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocumentStatics` {5543d254-d757-4b79-9539-232b18f50bf1}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics>
 pub struct IXmlDocumentStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1424,6 +1448,7 @@ pub fn IXmlDocumentStatics::load_from_file_with_settings_async_completed_handler
 
 ///|
 /// Runtime class name of `Windows.Data.Xml.Dom.XmlDocument`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.xmldocument>
 pub const XML_DOCUMENT_CLASS : String = "Windows.Data.Xml.Dom.XmlDocument"
 
 ///|

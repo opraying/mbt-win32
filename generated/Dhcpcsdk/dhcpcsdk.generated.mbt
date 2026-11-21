@@ -5,158 +5,215 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dhcpcsdk"
 
-/// sizeof(DHCPCAPI_CLASSID)
+///|
+/// `sizeof(DHCPCAPI_CLASSID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/ns-dhcpcsdk-dhcpcapi_classid>
 pub const SIZEOF_DHCPCAPI_CLASSID : Int = 24
-/// sizeof(DHCPCAPI_PARAMS_ARRAY)
+///|
+/// `sizeof(DHCPCAPI_PARAMS_ARRAY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/ns-dhcpcsdk-dhcpcapi_params_array>
 pub const SIZEOF_DHCPCAPI_PARAMS_ARRAY : Int = 16
-/// sizeof(DHCPV6CAPI_CLASSID)
+///|
+/// `sizeof(DHCPV6CAPI_CLASSID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/ns-dhcpv6csdk-dhcpv6capi_classid>
 pub const SIZEOF_DHCPV6CAPI_CLASSID : Int = 24
-/// sizeof(DHCPV6CAPI_PARAMS_ARRAY)
+///|
+/// `sizeof(DHCPV6CAPI_PARAMS_ARRAY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/ns-dhcpv6csdk-dhcpv6capi_params_array>
 pub const SIZEOF_DHCPV6CAPI_PARAMS_ARRAY : Int = 16
-/// sizeof(DHCPV6PrefixLeaseInformation)
+///|
+/// `sizeof(DHCPV6PrefixLeaseInformation)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/ns-dhcpv6csdk-dhcpv6prefixleaseinformation>
 pub const SIZEOF_DHCPV6PrefixLeaseInformation : Int = 80
 
-/// offsetof(DHCPCAPI_CLASSID, Flags)
+///|
+/// `offsetof(DHCPCAPI_CLASSID, Flags)` (x64 bytes).
 pub const OFF_DHCPCAPI_CLASSID_Flags : Int = 0
-/// offsetof(DHCPCAPI_CLASSID, Data)
+///|
+/// `offsetof(DHCPCAPI_CLASSID, Data)` (x64 bytes).
 pub const OFF_DHCPCAPI_CLASSID_Data : Int = 8
-/// offsetof(DHCPCAPI_CLASSID, nBytesData)
+///|
+/// `offsetof(DHCPCAPI_CLASSID, nBytesData)` (x64 bytes).
 pub const OFF_DHCPCAPI_CLASSID_nBytesData : Int = 16
-/// offsetof(DHCPCAPI_PARAMS_ARRAY, nParams)
+///|
+/// `offsetof(DHCPCAPI_PARAMS_ARRAY, nParams)` (x64 bytes).
 pub const OFF_DHCPCAPI_PARAMS_ARRAY_nParams : Int = 0
-/// offsetof(DHCPCAPI_PARAMS_ARRAY, Params)
+///|
+/// `offsetof(DHCPCAPI_PARAMS_ARRAY, Params)` (x64 bytes).
 pub const OFF_DHCPCAPI_PARAMS_ARRAY_Params : Int = 8
-/// offsetof(DHCPV6CAPI_CLASSID, Flags)
+///|
+/// `offsetof(DHCPV6CAPI_CLASSID, Flags)` (x64 bytes).
 pub const OFF_DHCPV6CAPI_CLASSID_Flags : Int = 0
-/// offsetof(DHCPV6CAPI_CLASSID, Data)
+///|
+/// `offsetof(DHCPV6CAPI_CLASSID, Data)` (x64 bytes).
 pub const OFF_DHCPV6CAPI_CLASSID_Data : Int = 8
-/// offsetof(DHCPV6CAPI_CLASSID, nBytesData)
+///|
+/// `offsetof(DHCPV6CAPI_CLASSID, nBytesData)` (x64 bytes).
 pub const OFF_DHCPV6CAPI_CLASSID_nBytesData : Int = 16
-/// offsetof(DHCPV6CAPI_PARAMS_ARRAY, nParams)
+///|
+/// `offsetof(DHCPV6CAPI_PARAMS_ARRAY, nParams)` (x64 bytes).
 pub const OFF_DHCPV6CAPI_PARAMS_ARRAY_nParams : Int = 0
-/// offsetof(DHCPV6CAPI_PARAMS_ARRAY, Params)
+///|
+/// `offsetof(DHCPV6CAPI_PARAMS_ARRAY, Params)` (x64 bytes).
 pub const OFF_DHCPV6CAPI_PARAMS_ARRAY_Params : Int = 8
-/// offsetof(DHCPV6PrefixLeaseInformation, nPrefixes)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, nPrefixes)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_nPrefixes : Int = 0
-/// offsetof(DHCPV6PrefixLeaseInformation, prefixArray)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, prefixArray)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_prefixArray : Int = 8
-/// offsetof(DHCPV6PrefixLeaseInformation, iaid)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, iaid)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_iaid : Int = 16
-/// offsetof(DHCPV6PrefixLeaseInformation, T1)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, T1)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_T1 : Int = 24
-/// offsetof(DHCPV6PrefixLeaseInformation, T2)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, T2)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_T2 : Int = 32
-/// offsetof(DHCPV6PrefixLeaseInformation, MaxLeaseExpirationTime)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, MaxLeaseExpirationTime)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_MaxLeaseExpirationTime : Int = 40
-/// offsetof(DHCPV6PrefixLeaseInformation, LastRenewalTime)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, LastRenewalTime)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_LastRenewalTime : Int = 48
-/// offsetof(DHCPV6PrefixLeaseInformation, status)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, status)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_status : Int = 56
-/// offsetof(DHCPV6PrefixLeaseInformation, ServerId)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, ServerId)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_ServerId : Int = 64
-/// offsetof(DHCPV6PrefixLeaseInformation, ServerIdLen)
+///|
+/// `offsetof(DHCPV6PrefixLeaseInformation, ServerIdLen)` (x64 bytes).
 pub const OFF_DHCPV6PrefixLeaseInformation_ServerIdLen : Int = 72
 
-// dll: dhcpcsvc.dll
+///|
+/// Win32 API `DhcpCApiCleanup` (`dhcpcsvc.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpcapicleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_c_api_cleanup() -> Unit = "DhcpCApiCleanup"
 
-// dll: dhcpcsvc.dll
-// version: ptr (buffer)
+///|
+/// Win32 API `DhcpCApiInitialize` (`dhcpcsvc.dll`).
+/// - `version`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpcapiinitialize>
 #cfg(platform="windows")
 #borrow(version)
 pub extern "C" fn dhcp_c_api_initialize(version : Bytes) -> UInt32 = "DhcpCApiInitialize"
 
-// dll: dhcpcsvc.dll
-// reserved: ptr (addr; 0=NULL)
-// event: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpDeRegisterParamChange` (`dhcpcsvc.dll`).
+/// - `reserved`: ptr (addr; 0=NULL)
+/// - `event`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpderegisterparamchange>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_de_register_param_change(flags : UInt32, reserved : UInt64, event : UInt64) -> UInt32 = "DhcpDeRegisterParamChange"
 
-// dll: dhcpcsvc.dll
-// s_adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// dw_subnet_mask: ptr (buffer)
+///|
+/// Win32 API `DhcpGetOriginalSubnetMask` (`dhcpcsvc.dll`).
+/// - `s_adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dw_subnet_mask`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(dw_subnet_mask)
 pub extern "C" fn dhcp_get_original_subnet_mask(s_adapter_name : UInt64, dw_subnet_mask : Bytes) -> UInt32 = "DhcpGetOriginalSubnetMask"
 
-// dll: dhcpcsvc.dll
-// reserved: ptr (addr; reserved, pass 0)
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// class_id: *DHCPCAPI_CLASSID (buffer)
-// params: DHCPCAPI_PARAMS_ARRAY by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCPCAPI_PARAMS_ARRAY buffer, the callee may modify it)
-// handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DhcpRegisterParamChange` (`dhcpcsvc.dll`).
+/// - `reserved`: ptr (addr; reserved, pass 0)
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `class_id`: `*DHCPCAPI_CLASSID` (buffer)
+/// - `params`: `DHCPCAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPCAPI_PARAMS_ARRAY` buffer, the callee may modify it)
+/// - `handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpregisterparamchange>
 #cfg(platform="windows")
 #borrow(class_id, params)
 pub extern "C" fn dhcp_register_param_change(flags : UInt32, reserved : UInt64, adapter_name : UInt64, class_id : Bytes, params : Bytes, handle : UInt64) -> UInt32 = "DhcpRegisterParamChange"
 
-// dll: dhcpcsvc.dll
+///|
+/// Win32 API `DhcpRemoveDNSRegistrations` (`dhcpcsvc.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpremovednsregistrations>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_remove_dns_registrations() -> UInt32 = "DhcpRemoveDNSRegistrations"
 
-// dll: dhcpcsvc.dll
-// reserved: ptr (addr; 0=NULL)
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// class_id: *DHCPCAPI_CLASSID (buffer)
-// send_params: DHCPCAPI_PARAMS_ARRAY by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCPCAPI_PARAMS_ARRAY buffer, the callee may modify it)
-// recd_params: DHCPCAPI_PARAMS_ARRAY by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCPCAPI_PARAMS_ARRAY buffer, the callee may modify it)
-// buffer: ptr (addr; 0=NULL)
-// p_size: ptr (buffer)
-// request_id_str: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DhcpRequestParams` (`dhcpcsvc.dll`).
+/// - `reserved`: ptr (addr; 0=NULL)
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `class_id`: `*DHCPCAPI_CLASSID` (buffer)
+/// - `send_params`: `DHCPCAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPCAPI_PARAMS_ARRAY` buffer, the callee may modify it)
+/// - `recd_params`: `DHCPCAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPCAPI_PARAMS_ARRAY` buffer, the callee may modify it)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `p_size`: ptr (buffer)
+/// - `request_id_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcprequestparams>
 #cfg(platform="windows")
 #borrow(class_id, send_params, recd_params, p_size)
 pub extern "C" fn dhcp_request_params(flags : UInt32, reserved : UInt64, adapter_name : UInt64, class_id : Bytes, send_params : Bytes, recd_params : Bytes, buffer : UInt64, p_size : Bytes, request_id_str : UInt64) -> UInt32 = "DhcpRequestParams"
 
-// dll: dhcpcsvc.dll
-// reserved: ptr (addr; reserved, pass 0)
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// request_id_str: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DhcpUndoRequestParams` (`dhcpcsvc.dll`).
+/// - `reserved`: ptr (addr; reserved, pass 0)
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `request_id_str`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpundorequestparams>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_undo_request_params(flags : UInt32, reserved : UInt64, adapter_name : UInt64, request_id_str : UInt64) -> UInt32 = "DhcpUndoRequestParams"
 
-// dll: dhcpcsvc6.dll
+///|
+/// Win32 API `Dhcpv6CApiCleanup` (`dhcpcsvc6.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6capicleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcpv6c_api_cleanup() -> Unit = "Dhcpv6CApiCleanup"
 
-// dll: dhcpcsvc6.dll
-// version: ptr (buffer)
+///|
+/// Win32 API `Dhcpv6CApiInitialize` (`dhcpcsvc6.dll`).
+/// - `version`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6capiinitialize>
 #cfg(platform="windows")
 #borrow(version)
 pub extern "C" fn dhcpv6c_api_initialize(version : Bytes) -> Unit = "Dhcpv6CApiInitialize"
 
-// dll: dhcpcsvc6.dll
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// class_id: *DHCPV6CAPI_CLASSID (buffer)
-// lease_info: *DHCPV6PrefixLeaseInformation (buffer)
+///|
+/// Win32 API `Dhcpv6ReleasePrefix` (`dhcpcsvc6.dll`).
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `class_id`: `*DHCPV6CAPI_CLASSID` (buffer)
+/// - `lease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6releaseprefix>
 #cfg(platform="windows")
 #borrow(class_id, lease_info)
 pub extern "C" fn dhcpv6_release_prefix(adapter_name : UInt64, class_id : Bytes, lease_info : Bytes) -> UInt32 = "Dhcpv6ReleasePrefix"
 
-// dll: dhcpcsvc6.dll
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// pclass_id: *DHCPV6CAPI_CLASSID (buffer)
-// prefixlease_info: *DHCPV6PrefixLeaseInformation (buffer)
-// pdw_time_to_wait: ptr (buffer)
+///|
+/// Win32 API `Dhcpv6RenewPrefix` (`dhcpcsvc6.dll`).
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pclass_id`: `*DHCPV6CAPI_CLASSID` (buffer)
+/// - `prefixlease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
+/// - `pdw_time_to_wait`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6renewprefix>
 #cfg(platform="windows")
 #borrow(pclass_id, prefixlease_info, pdw_time_to_wait)
 pub extern "C" fn dhcpv6_renew_prefix(adapter_name : UInt64, pclass_id : Bytes, prefixlease_info : Bytes, pdw_time_to_wait : Bytes, b_validate_prefix : UInt32) -> UInt32 = "Dhcpv6RenewPrefix"
 
-// dll: dhcpcsvc6.dll
-// reserved: ptr (addr; 0=NULL)
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// class_id: *DHCPV6CAPI_CLASSID (buffer)
-// recd_params: DHCPV6CAPI_PARAMS_ARRAY by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_DHCPV6CAPI_PARAMS_ARRAY buffer, the callee may modify it)
-// buffer: ptr (addr; 0=NULL)
-// p_size: ptr (buffer)
+///|
+/// Win32 API `Dhcpv6RequestParams` (`dhcpcsvc6.dll`).
+/// - `reserved`: ptr (addr; 0=NULL)
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `class_id`: `*DHCPV6CAPI_CLASSID` (buffer)
+/// - `recd_params`: `DHCPV6CAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPV6CAPI_PARAMS_ARRAY` buffer, the callee may modify it)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `p_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6requestparams>
 #cfg(platform="windows")
 #borrow(class_id, recd_params, p_size)
 pub extern "C" fn dhcpv6_request_params(force_new_inform : Int32, reserved : UInt64, adapter_name : UInt64, class_id : Bytes, recd_params : Bytes, buffer : UInt64, p_size : Bytes) -> UInt32 = "Dhcpv6RequestParams"
 
-// dll: dhcpcsvc6.dll
-// adapter_name: pointer typedef PWSTR (addr; 0=NULL)
-// pclass_id: *DHCPV6CAPI_CLASSID (buffer)
-// prefixlease_info: *DHCPV6PrefixLeaseInformation (buffer)
-// pdw_time_to_wait: ptr (buffer)
+///|
+/// Win32 API `Dhcpv6RequestPrefix` (`dhcpcsvc6.dll`).
+/// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pclass_id`: `*DHCPV6CAPI_CLASSID` (buffer)
+/// - `prefixlease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
+/// - `pdw_time_to_wait`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6requestprefix>
 #cfg(platform="windows")
 #borrow(pclass_id, prefixlease_info, pdw_time_to_wait)
 pub extern "C" fn dhcpv6_request_prefix(adapter_name : UInt64, pclass_id : Bytes, prefixlease_info : Bytes, pdw_time_to_wait : Bytes) -> UInt32 = "Dhcpv6RequestPrefix"

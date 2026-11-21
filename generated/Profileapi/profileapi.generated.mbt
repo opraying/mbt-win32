@@ -5,17 +5,22 @@
 ///|
 pub const WIN32_PACKAGE : String = "Profileapi"
 
-/// sizeof(LARGE_INTEGER)
+///|
+/// `sizeof(LARGE_INTEGER)` (x64 bytes).
 pub const SIZEOF_LARGE_INTEGER : Int = 8
 
-// dll: KERNEL32.dll
-// lp_performance_count: ptr (buffer)
+///|
+/// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
+/// - `lp_performance_count`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
 pub extern "C" fn query_performance_counter(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
 
-// dll: KERNEL32.dll
-// lp_frequency: ptr (buffer)
+///|
+/// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
+/// - `lp_frequency`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
 pub extern "C" fn query_performance_frequency(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"

@@ -5,36 +5,45 @@
 ///|
 pub const WIN32_PACKAGE : String = "Wscapi"
 
-// dll: WSCAPI.dll
-// ppsz_uri: ptr (buffer)
+///|
+/// Win32 API `WscGetAntiMalwareUri` (`WSCAPI.dll`).
+/// - `ppsz_uri`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppsz_uri)
 pub extern "C" fn wsc_get_anti_malware_uri(ppsz_uri : Bytes) -> Int32 = "WscGetAntiMalwareUri"
 
-// dll: WSCAPI.dll
-// p_health: ptr (buffer)
+///|
+/// Win32 API `WscGetSecurityProviderHealth` (`WSCAPI.dll`).
+/// - `p_health`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscgetsecurityproviderhealth>
 #cfg(platform="windows")
 #borrow(p_health)
 pub extern "C" fn wsc_get_security_provider_health(providers : UInt32, p_health : Bytes) -> Int32 = "WscGetSecurityProviderHealth"
 
-// dll: WSCAPI.dll
+///|
+/// Win32 API `WscQueryAntiMalwareUri` (`WSCAPI.dll`).
 #cfg(platform="windows")
 pub extern "C" fn wsc_query_anti_malware_uri() -> Int32 = "WscQueryAntiMalwareUri"
 
-// dll: WSCAPI.dll
-// reserved: ptr (addr; 0=NULL)
-// ph_callback_registration: ptr (buffer)
-// lp_callback_address: callback LPTHREAD_START_ROUTINE (code address)
-// p_context: ptr (addr; 0=NULL)
+///|
+/// Win32 API `WscRegisterForChanges` (`WSCAPI.dll`).
+/// - `reserved`: ptr (addr; 0=NULL)
+/// - `ph_callback_registration`: ptr (buffer)
+/// - `lp_callback_address`: callback `LPTHREAD_START_ROUTINE` (code address)
+/// - `p_context`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscregisterforchanges>
 #cfg(platform="windows")
 #borrow(ph_callback_registration)
 pub extern "C" fn wsc_register_for_changes(reserved : UInt64, ph_callback_registration : Bytes, lp_callback_address : UInt64, p_context : UInt64) -> Int32 = "WscRegisterForChanges"
 
-// dll: WSCAPI.dll
+///|
+/// Win32 API `WscRegisterForUserNotifications` (`WSCAPI.dll`).
 #cfg(platform="windows")
 pub extern "C" fn wsc_register_for_user_notifications() -> Int32 = "WscRegisterForUserNotifications"
 
-// dll: WSCAPI.dll
+///|
+/// Win32 API `WscUnRegisterChanges` (`WSCAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscunregisterchanges>
 #cfg(platform="windows")
 pub extern "C" fn wsc_un_register_changes(h_registration_handle : UInt64) -> Int32 = "WscUnRegisterChanges"
 

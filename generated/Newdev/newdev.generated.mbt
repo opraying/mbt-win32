@@ -5,77 +5,117 @@
 ///|
 pub const WIN32_PACKAGE : String = "Newdev"
 
-/// sizeof(SP_DRVINFO_DATA_V2_W)
+///|
+/// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
+pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
+///|
+/// `sizeof(SP_DRVINFO_DATA_V2_W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_drvinfo_data_v2_w>
 pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int = 1568
 
-/// offsetof(SP_DRVINFO_DATA_V2_W, cbSize)
+///|
+/// `offsetof(SP_DEVINFO_DATA, cbSize)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int = 0
+///|
+/// `offsetof(SP_DEVINFO_DATA, ClassGuid)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int = 4
+///|
+/// `offsetof(SP_DEVINFO_DATA, DevInst)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int = 20
+///|
+/// `offsetof(SP_DEVINFO_DATA, Reserved)` (x64 bytes).
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int = 24
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, cbSize)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int = 0
-/// offsetof(SP_DRVINFO_DATA_V2_W, DriverType)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, DriverType)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_DriverType : Int = 4
-/// offsetof(SP_DRVINFO_DATA_V2_W, Reserved)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, Reserved)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int = 8
-/// offsetof(SP_DRVINFO_DATA_V2_W, Description)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, Description)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int = 16
-/// offsetof(SP_DRVINFO_DATA_V2_W, MfgName)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, MfgName)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_MfgName : Int = 528
-/// offsetof(SP_DRVINFO_DATA_V2_W, ProviderName)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, ProviderName)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 1040
-/// offsetof(SP_DRVINFO_DATA_V2_W, DriverDate)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, DriverDate)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int = 1552
-/// offsetof(SP_DRVINFO_DATA_V2_W, DriverVersion)
+///|
+/// `offsetof(SP_DRVINFO_DATA_V2_W, DriverVersion)` (x64 bytes).
 pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int = 1560
 
-// dll: newdev.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// device_info_data: *SP_DEVINFO_DATA (buffer)
-// driver_info_data: *SP_DRVINFO_DATA_V2_W (addr; optional, 0=NULL)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiInstallDevice` (`newdev.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - `driver_info_data`: `*SP_DRVINFO_DATA_V2_W` (addr; optional, 0=NULL)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
 pub extern "C" fn di_install_device(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, driver_info_data : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDevice"
 
-// dll: newdev.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// inf_path: pointer typedef PWSTR (addr; 0=NULL)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiInstallDriverW` (`newdev.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDriverW"
 
-// dll: newdev.dll
-// device_info_data: *SP_DEVINFO_DATA (buffer)
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiRollbackDriver` (`newdev.dll`).
+/// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dirollbackdriver>
 #cfg(platform="windows")
 #borrow(device_info_data)
 pub extern "C" fn di_rollback_driver(device_info_set : UInt64, device_info_data : Bytes, hwnd_parent : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiRollbackDriver"
 
-// dll: newdev.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// device_info_data: *SP_DEVINFO_DATA (buffer)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiShowUpdateDevice` (`newdev.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dishowupdatedevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
 pub extern "C" fn di_show_update_device(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiShowUpdateDevice"
 
-// dll: newdev.dll
-// device_info_data: *SP_DEVINFO_DATA (buffer)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiUninstallDevice` (`newdev.dll`).
+/// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
 pub extern "C" fn di_uninstall_device(hwnd_parent : UInt64, device_info_set : UInt64, device_info_data : Bytes, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDevice"
 
-// dll: newdev.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// inf_path: pointer typedef PWSTR (addr; 0=NULL)
-// need_reboot: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DiUninstallDriverW` (`newdev.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDriverW"
 
-// dll: newdev.dll
-// hwnd_parent: pointer typedef HWND (addr; optional, 0=NULL)
-// hardware_id: pointer typedef PWSTR (addr; 0=NULL)
-// full_inf_path: pointer typedef PWSTR (addr; 0=NULL)
-// b_reboot_required: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `UpdateDriverForPlugAndPlayDevicesW` (`newdev.dll`).
+/// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `hardware_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `full_inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `b_reboot_required`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-updatedriverforplugandplaydevicesw>
 #cfg(platform="windows")
 pub extern "C" fn update_driver_for_plug_and_play_devices_w(hwnd_parent : UInt64, hardware_id : UInt64, full_inf_path : UInt64, install_flags : UInt32, b_reboot_required : UInt64) -> Int32 = "UpdateDriverForPlugAndPlayDevicesW"
 

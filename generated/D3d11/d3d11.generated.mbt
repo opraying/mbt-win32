@@ -5,381 +5,586 @@
 ///|
 pub const WIN32_PACKAGE : String = "D3d11"
 
-/// sizeof(D3D11_BLEND_DESC)
+///|
+/// `sizeof(D3D11_BLEND_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_blend_desc>
 pub const SIZEOF_D3D11_BLEND_DESC : Int = 264
-/// sizeof(D3D11_BOX)
+///|
+/// `sizeof(D3D11_BOX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_box>
 pub const SIZEOF_D3D11_BOX : Int = 24
-/// sizeof(D3D11_BUFFER_DESC)
+///|
+/// `sizeof(D3D11_BUFFER_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_buffer_desc>
 pub const SIZEOF_D3D11_BUFFER_DESC : Int = 24
-/// sizeof(D3D11_COUNTER_DESC)
+///|
+/// `sizeof(D3D11_COUNTER_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_counter_desc>
 pub const SIZEOF_D3D11_COUNTER_DESC : Int = 8
-/// sizeof(D3D11_COUNTER_INFO)
+///|
+/// `sizeof(D3D11_COUNTER_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_counter_info>
 pub const SIZEOF_D3D11_COUNTER_INFO : Int = 12
-/// sizeof(D3D11_DEPTH_STENCIL_DESC)
+///|
+/// `sizeof(D3D11_DEPTH_STENCIL_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_depth_stencil_desc>
 pub const SIZEOF_D3D11_DEPTH_STENCIL_DESC : Int = 52
-/// sizeof(D3D11_DEPTH_STENCIL_VIEW_DESC)
+///|
+/// `sizeof(D3D11_DEPTH_STENCIL_VIEW_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_depth_stencil_view_desc>
 pub const SIZEOF_D3D11_DEPTH_STENCIL_VIEW_DESC : Int = 24
-/// sizeof(D3D11_INPUT_ELEMENT_DESC)
+///|
+/// `sizeof(D3D11_INPUT_ELEMENT_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_input_element_desc>
 pub const SIZEOF_D3D11_INPUT_ELEMENT_DESC : Int = 32
-/// sizeof(D3D11_MAPPED_SUBRESOURCE)
+///|
+/// `sizeof(D3D11_MAPPED_SUBRESOURCE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_mapped_subresource>
 pub const SIZEOF_D3D11_MAPPED_SUBRESOURCE : Int = 16
-/// sizeof(D3D11_QUERY_DESC)
+///|
+/// `sizeof(D3D11_QUERY_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_query_desc>
 pub const SIZEOF_D3D11_QUERY_DESC : Int = 8
-/// sizeof(D3D11_RASTERIZER_DESC)
+///|
+/// `sizeof(D3D11_RASTERIZER_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_rasterizer_desc>
 pub const SIZEOF_D3D11_RASTERIZER_DESC : Int = 40
-/// sizeof(D3D11_RENDER_TARGET_VIEW_DESC)
+///|
+/// `sizeof(D3D11_RENDER_TARGET_VIEW_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_render_target_view_desc>
 pub const SIZEOF_D3D11_RENDER_TARGET_VIEW_DESC : Int = 20
-/// sizeof(D3D11_SAMPLER_DESC)
+///|
+/// `sizeof(D3D11_SAMPLER_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_sampler_desc>
 pub const SIZEOF_D3D11_SAMPLER_DESC : Int = 52
-/// sizeof(D3D11_SHADER_RESOURCE_VIEW_DESC)
+///|
+/// `sizeof(D3D11_SHADER_RESOURCE_VIEW_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_shader_resource_view_desc>
 pub const SIZEOF_D3D11_SHADER_RESOURCE_VIEW_DESC : Int = 24
-/// sizeof(D3D11_SO_DECLARATION_ENTRY)
+///|
+/// `sizeof(D3D11_SO_DECLARATION_ENTRY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_so_declaration_entry>
 pub const SIZEOF_D3D11_SO_DECLARATION_ENTRY : Int = 24
-/// sizeof(D3D11_SUBRESOURCE_DATA)
+///|
+/// `sizeof(D3D11_SUBRESOURCE_DATA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_subresource_data>
 pub const SIZEOF_D3D11_SUBRESOURCE_DATA : Int = 16
-/// sizeof(D3D11_TEXTURE1D_DESC)
+///|
+/// `sizeof(D3D11_TEXTURE1D_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture1d_desc>
 pub const SIZEOF_D3D11_TEXTURE1D_DESC : Int = 32
-/// sizeof(D3D11_TEXTURE2D_DESC)
+///|
+/// `sizeof(D3D11_TEXTURE2D_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture2d_desc>
 pub const SIZEOF_D3D11_TEXTURE2D_DESC : Int = 44
-/// sizeof(D3D11_TEXTURE3D_DESC)
+///|
+/// `sizeof(D3D11_TEXTURE3D_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture3d_desc>
 pub const SIZEOF_D3D11_TEXTURE3D_DESC : Int = 36
-/// sizeof(D3D11_UNORDERED_ACCESS_VIEW_DESC)
+///|
+/// `sizeof(D3D11_UNORDERED_ACCESS_VIEW_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_unordered_access_view_desc>
 pub const SIZEOF_D3D11_UNORDERED_ACCESS_VIEW_DESC : Int = 20
-/// sizeof(D3D11_VIEWPORT)
+///|
+/// `sizeof(D3D11_VIEWPORT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_viewport>
 pub const SIZEOF_D3D11_VIEWPORT : Int = 24
-/// sizeof(DXGI_SWAP_CHAIN_DESC)
+///|
+/// `sizeof(DXGI_SWAP_CHAIN_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc>
 pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int = 72
-/// sizeof(RECT)
+///|
+/// `sizeof(RECT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
 
-/// offsetof(D3D11_BLEND_DESC, AlphaToCoverageEnable)
+///|
+/// `offsetof(D3D11_BLEND_DESC, AlphaToCoverageEnable)` (x64 bytes).
 pub const OFF_D3D11_BLEND_DESC_AlphaToCoverageEnable : Int = 0
-/// offsetof(D3D11_BLEND_DESC, IndependentBlendEnable)
+///|
+/// `offsetof(D3D11_BLEND_DESC, IndependentBlendEnable)` (x64 bytes).
 pub const OFF_D3D11_BLEND_DESC_IndependentBlendEnable : Int = 4
-/// offsetof(D3D11_BLEND_DESC, RenderTarget)
+///|
+/// `offsetof(D3D11_BLEND_DESC, RenderTarget)` (x64 bytes).
 pub const OFF_D3D11_BLEND_DESC_RenderTarget : Int = 8
-/// offsetof(D3D11_BOX, left)
+///|
+/// `offsetof(D3D11_BOX, left)` (x64 bytes).
 pub const OFF_D3D11_BOX_left : Int = 0
-/// offsetof(D3D11_BOX, top)
+///|
+/// `offsetof(D3D11_BOX, top)` (x64 bytes).
 pub const OFF_D3D11_BOX_top : Int = 4
-/// offsetof(D3D11_BOX, front)
+///|
+/// `offsetof(D3D11_BOX, front)` (x64 bytes).
 pub const OFF_D3D11_BOX_front : Int = 8
-/// offsetof(D3D11_BOX, right)
+///|
+/// `offsetof(D3D11_BOX, right)` (x64 bytes).
 pub const OFF_D3D11_BOX_right : Int = 12
-/// offsetof(D3D11_BOX, bottom)
+///|
+/// `offsetof(D3D11_BOX, bottom)` (x64 bytes).
 pub const OFF_D3D11_BOX_bottom : Int = 16
-/// offsetof(D3D11_BOX, back)
+///|
+/// `offsetof(D3D11_BOX, back)` (x64 bytes).
 pub const OFF_D3D11_BOX_back : Int = 20
-/// offsetof(D3D11_BUFFER_DESC, ByteWidth)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, ByteWidth)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_ByteWidth : Int = 0
-/// offsetof(D3D11_BUFFER_DESC, Usage)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, Usage)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_Usage : Int = 4
-/// offsetof(D3D11_BUFFER_DESC, BindFlags)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, BindFlags)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_BindFlags : Int = 8
-/// offsetof(D3D11_BUFFER_DESC, CPUAccessFlags)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, CPUAccessFlags)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_CPUAccessFlags : Int = 12
-/// offsetof(D3D11_BUFFER_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_MiscFlags : Int = 16
-/// offsetof(D3D11_BUFFER_DESC, StructureByteStride)
+///|
+/// `offsetof(D3D11_BUFFER_DESC, StructureByteStride)` (x64 bytes).
 pub const OFF_D3D11_BUFFER_DESC_StructureByteStride : Int = 20
-/// offsetof(D3D11_COUNTER_DESC, Counter)
+///|
+/// `offsetof(D3D11_COUNTER_DESC, Counter)` (x64 bytes).
 pub const OFF_D3D11_COUNTER_DESC_Counter : Int = 0
-/// offsetof(D3D11_COUNTER_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_COUNTER_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_COUNTER_DESC_MiscFlags : Int = 4
-/// offsetof(D3D11_COUNTER_INFO, LastDeviceDependentCounter)
+///|
+/// `offsetof(D3D11_COUNTER_INFO, LastDeviceDependentCounter)` (x64 bytes).
 pub const OFF_D3D11_COUNTER_INFO_LastDeviceDependentCounter : Int = 0
-/// offsetof(D3D11_COUNTER_INFO, NumSimultaneousCounters)
+///|
+/// `offsetof(D3D11_COUNTER_INFO, NumSimultaneousCounters)` (x64 bytes).
 pub const OFF_D3D11_COUNTER_INFO_NumSimultaneousCounters : Int = 4
-/// offsetof(D3D11_COUNTER_INFO, NumDetectableParallelUnits)
+///|
+/// `offsetof(D3D11_COUNTER_INFO, NumDetectableParallelUnits)` (x64 bytes).
 pub const OFF_D3D11_COUNTER_INFO_NumDetectableParallelUnits : Int = 8
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, DepthEnable)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, DepthEnable)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_DepthEnable : Int = 0
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, DepthWriteMask)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, DepthWriteMask)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_DepthWriteMask : Int = 4
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, DepthFunc)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, DepthFunc)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_DepthFunc : Int = 8
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, StencilEnable)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, StencilEnable)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_StencilEnable : Int = 12
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, StencilReadMask)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, StencilReadMask)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_StencilReadMask : Int = 16
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, StencilWriteMask)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, StencilWriteMask)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_StencilWriteMask : Int = 17
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, FrontFace)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, FrontFace)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_FrontFace : Int = 20
-/// offsetof(D3D11_DEPTH_STENCIL_DESC, BackFace)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_DESC, BackFace)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_DESC_BackFace : Int = 36
-/// offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Format)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Format : Int = 0
-/// offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, ViewDimension)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, ViewDimension)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_ViewDimension : Int = 4
-/// offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Flags)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Flags)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Flags : Int = 8
-/// offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Anonymous)
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Anonymous : Int = 12
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, SemanticName)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, SemanticName)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_SemanticName : Int = 0
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, SemanticIndex)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, SemanticIndex)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_SemanticIndex : Int = 8
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, Format)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_Format : Int = 12
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, InputSlot)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, InputSlot)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_InputSlot : Int = 16
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, AlignedByteOffset)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, AlignedByteOffset)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_AlignedByteOffset : Int = 20
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, InputSlotClass)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, InputSlotClass)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_InputSlotClass : Int = 24
-/// offsetof(D3D11_INPUT_ELEMENT_DESC, InstanceDataStepRate)
+///|
+/// `offsetof(D3D11_INPUT_ELEMENT_DESC, InstanceDataStepRate)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_InstanceDataStepRate : Int = 28
-/// offsetof(D3D11_MAPPED_SUBRESOURCE, pData)
+///|
+/// `offsetof(D3D11_MAPPED_SUBRESOURCE, pData)` (x64 bytes).
 pub const OFF_D3D11_MAPPED_SUBRESOURCE_pData : Int = 0
-/// offsetof(D3D11_MAPPED_SUBRESOURCE, RowPitch)
+///|
+/// `offsetof(D3D11_MAPPED_SUBRESOURCE, RowPitch)` (x64 bytes).
 pub const OFF_D3D11_MAPPED_SUBRESOURCE_RowPitch : Int = 8
-/// offsetof(D3D11_MAPPED_SUBRESOURCE, DepthPitch)
+///|
+/// `offsetof(D3D11_MAPPED_SUBRESOURCE, DepthPitch)` (x64 bytes).
 pub const OFF_D3D11_MAPPED_SUBRESOURCE_DepthPitch : Int = 12
-/// offsetof(D3D11_QUERY_DESC, Query)
+///|
+/// `offsetof(D3D11_QUERY_DESC, Query)` (x64 bytes).
 pub const OFF_D3D11_QUERY_DESC_Query : Int = 0
-/// offsetof(D3D11_QUERY_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_QUERY_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_QUERY_DESC_MiscFlags : Int = 4
-/// offsetof(D3D11_RASTERIZER_DESC, FillMode)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, FillMode)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_FillMode : Int = 0
-/// offsetof(D3D11_RASTERIZER_DESC, CullMode)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, CullMode)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_CullMode : Int = 4
-/// offsetof(D3D11_RASTERIZER_DESC, FrontCounterClockwise)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, FrontCounterClockwise)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_FrontCounterClockwise : Int = 8
-/// offsetof(D3D11_RASTERIZER_DESC, DepthBias)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, DepthBias)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_DepthBias : Int = 12
-/// offsetof(D3D11_RASTERIZER_DESC, DepthBiasClamp)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, DepthBiasClamp)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_DepthBiasClamp : Int = 16
-/// offsetof(D3D11_RASTERIZER_DESC, SlopeScaledDepthBias)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, SlopeScaledDepthBias)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_SlopeScaledDepthBias : Int = 20
-/// offsetof(D3D11_RASTERIZER_DESC, DepthClipEnable)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, DepthClipEnable)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_DepthClipEnable : Int = 24
-/// offsetof(D3D11_RASTERIZER_DESC, ScissorEnable)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, ScissorEnable)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_ScissorEnable : Int = 28
-/// offsetof(D3D11_RASTERIZER_DESC, MultisampleEnable)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, MultisampleEnable)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_MultisampleEnable : Int = 32
-/// offsetof(D3D11_RASTERIZER_DESC, AntialiasedLineEnable)
+///|
+/// `offsetof(D3D11_RASTERIZER_DESC, AntialiasedLineEnable)` (x64 bytes).
 pub const OFF_D3D11_RASTERIZER_DESC_AntialiasedLineEnable : Int = 36
-/// offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Format)
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Format : Int = 0
-/// offsetof(D3D11_RENDER_TARGET_VIEW_DESC, ViewDimension)
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, ViewDimension)` (x64 bytes).
 pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_ViewDimension : Int = 4
-/// offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Anonymous)
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Anonymous : Int = 8
-/// offsetof(D3D11_SAMPLER_DESC, Filter)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, Filter)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_Filter : Int = 0
-/// offsetof(D3D11_SAMPLER_DESC, AddressU)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, AddressU)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_AddressU : Int = 4
-/// offsetof(D3D11_SAMPLER_DESC, AddressV)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, AddressV)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_AddressV : Int = 8
-/// offsetof(D3D11_SAMPLER_DESC, AddressW)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, AddressW)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_AddressW : Int = 12
-/// offsetof(D3D11_SAMPLER_DESC, MipLODBias)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, MipLODBias)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_MipLODBias : Int = 16
-/// offsetof(D3D11_SAMPLER_DESC, MaxAnisotropy)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, MaxAnisotropy)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_MaxAnisotropy : Int = 20
-/// offsetof(D3D11_SAMPLER_DESC, ComparisonFunc)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, ComparisonFunc)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_ComparisonFunc : Int = 24
-/// offsetof(D3D11_SAMPLER_DESC, BorderColor)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, BorderColor)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_BorderColor : Int = 28
-/// offsetof(D3D11_SAMPLER_DESC, MinLOD)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, MinLOD)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_MinLOD : Int = 44
-/// offsetof(D3D11_SAMPLER_DESC, MaxLOD)
+///|
+/// `offsetof(D3D11_SAMPLER_DESC, MaxLOD)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_MaxLOD : Int = 48
-/// offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Format)
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Format : Int = 0
-/// offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, ViewDimension)
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, ViewDimension)` (x64 bytes).
 pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_ViewDimension : Int = 4
-/// offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Anonymous)
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Anonymous : Int = 8
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, Stream)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, Stream)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_Stream : Int = 0
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, SemanticName)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, SemanticName)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_SemanticName : Int = 8
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, SemanticIndex)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, SemanticIndex)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_SemanticIndex : Int = 16
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, StartComponent)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, StartComponent)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_StartComponent : Int = 20
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, ComponentCount)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, ComponentCount)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_ComponentCount : Int = 21
-/// offsetof(D3D11_SO_DECLARATION_ENTRY, OutputSlot)
+///|
+/// `offsetof(D3D11_SO_DECLARATION_ENTRY, OutputSlot)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_OutputSlot : Int = 22
-/// offsetof(D3D11_SUBRESOURCE_DATA, pSysMem)
+///|
+/// `offsetof(D3D11_SUBRESOURCE_DATA, pSysMem)` (x64 bytes).
 pub const OFF_D3D11_SUBRESOURCE_DATA_pSysMem : Int = 0
-/// offsetof(D3D11_SUBRESOURCE_DATA, SysMemPitch)
+///|
+/// `offsetof(D3D11_SUBRESOURCE_DATA, SysMemPitch)` (x64 bytes).
 pub const OFF_D3D11_SUBRESOURCE_DATA_SysMemPitch : Int = 8
-/// offsetof(D3D11_SUBRESOURCE_DATA, SysMemSlicePitch)
+///|
+/// `offsetof(D3D11_SUBRESOURCE_DATA, SysMemSlicePitch)` (x64 bytes).
 pub const OFF_D3D11_SUBRESOURCE_DATA_SysMemSlicePitch : Int = 12
-/// offsetof(D3D11_TEXTURE1D_DESC, Width)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, Width)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_Width : Int = 0
-/// offsetof(D3D11_TEXTURE1D_DESC, MipLevels)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, MipLevels)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_MipLevels : Int = 4
-/// offsetof(D3D11_TEXTURE1D_DESC, ArraySize)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, ArraySize)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_ArraySize : Int = 8
-/// offsetof(D3D11_TEXTURE1D_DESC, Format)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_Format : Int = 12
-/// offsetof(D3D11_TEXTURE1D_DESC, Usage)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, Usage)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_Usage : Int = 16
-/// offsetof(D3D11_TEXTURE1D_DESC, BindFlags)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, BindFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_BindFlags : Int = 20
-/// offsetof(D3D11_TEXTURE1D_DESC, CPUAccessFlags)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, CPUAccessFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_CPUAccessFlags : Int = 24
-/// offsetof(D3D11_TEXTURE1D_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_TEXTURE1D_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE1D_DESC_MiscFlags : Int = 28
-/// offsetof(D3D11_TEXTURE2D_DESC, Width)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, Width)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_Width : Int = 0
-/// offsetof(D3D11_TEXTURE2D_DESC, Height)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, Height)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_Height : Int = 4
-/// offsetof(D3D11_TEXTURE2D_DESC, MipLevels)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, MipLevels)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_MipLevels : Int = 8
-/// offsetof(D3D11_TEXTURE2D_DESC, ArraySize)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, ArraySize)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_ArraySize : Int = 12
-/// offsetof(D3D11_TEXTURE2D_DESC, Format)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_Format : Int = 16
-/// offsetof(D3D11_TEXTURE2D_DESC, SampleDesc)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, SampleDesc)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_SampleDesc : Int = 20
-/// offsetof(D3D11_TEXTURE2D_DESC, Usage)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, Usage)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_Usage : Int = 28
-/// offsetof(D3D11_TEXTURE2D_DESC, BindFlags)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, BindFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_BindFlags : Int = 32
-/// offsetof(D3D11_TEXTURE2D_DESC, CPUAccessFlags)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, CPUAccessFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_CPUAccessFlags : Int = 36
-/// offsetof(D3D11_TEXTURE2D_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_TEXTURE2D_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE2D_DESC_MiscFlags : Int = 40
-/// offsetof(D3D11_TEXTURE3D_DESC, Width)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, Width)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_Width : Int = 0
-/// offsetof(D3D11_TEXTURE3D_DESC, Height)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, Height)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_Height : Int = 4
-/// offsetof(D3D11_TEXTURE3D_DESC, Depth)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, Depth)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_Depth : Int = 8
-/// offsetof(D3D11_TEXTURE3D_DESC, MipLevels)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, MipLevels)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_MipLevels : Int = 12
-/// offsetof(D3D11_TEXTURE3D_DESC, Format)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_Format : Int = 16
-/// offsetof(D3D11_TEXTURE3D_DESC, Usage)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, Usage)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_Usage : Int = 20
-/// offsetof(D3D11_TEXTURE3D_DESC, BindFlags)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, BindFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_BindFlags : Int = 24
-/// offsetof(D3D11_TEXTURE3D_DESC, CPUAccessFlags)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, CPUAccessFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_CPUAccessFlags : Int = 28
-/// offsetof(D3D11_TEXTURE3D_DESC, MiscFlags)
+///|
+/// `offsetof(D3D11_TEXTURE3D_DESC, MiscFlags)` (x64 bytes).
 pub const OFF_D3D11_TEXTURE3D_DESC_MiscFlags : Int = 32
-/// offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Format)
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Format)` (x64 bytes).
 pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Format : Int = 0
-/// offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, ViewDimension)
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, ViewDimension)` (x64 bytes).
 pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_ViewDimension : Int = 4
-/// offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Anonymous)
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Anonymous : Int = 8
-/// offsetof(D3D11_VIEWPORT, TopLeftX)
+///|
+/// `offsetof(D3D11_VIEWPORT, TopLeftX)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_TopLeftX : Int = 0
-/// offsetof(D3D11_VIEWPORT, TopLeftY)
+///|
+/// `offsetof(D3D11_VIEWPORT, TopLeftY)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_TopLeftY : Int = 4
-/// offsetof(D3D11_VIEWPORT, Width)
+///|
+/// `offsetof(D3D11_VIEWPORT, Width)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_Width : Int = 8
-/// offsetof(D3D11_VIEWPORT, Height)
+///|
+/// `offsetof(D3D11_VIEWPORT, Height)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_Height : Int = 12
-/// offsetof(D3D11_VIEWPORT, MinDepth)
+///|
+/// `offsetof(D3D11_VIEWPORT, MinDepth)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_MinDepth : Int = 16
-/// offsetof(D3D11_VIEWPORT, MaxDepth)
+///|
+/// `offsetof(D3D11_VIEWPORT, MaxDepth)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_MaxDepth : Int = 20
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferDesc)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferDesc)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferDesc : Int = 0
-/// offsetof(DXGI_SWAP_CHAIN_DESC, SampleDesc)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, SampleDesc)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_SampleDesc : Int = 28
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferUsage)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferUsage)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferUsage : Int = 36
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferCount)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferCount)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferCount : Int = 40
-/// offsetof(DXGI_SWAP_CHAIN_DESC, OutputWindow)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, OutputWindow)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_OutputWindow : Int = 48
-/// offsetof(DXGI_SWAP_CHAIN_DESC, Windowed)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, Windowed)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_Windowed : Int = 56
-/// offsetof(DXGI_SWAP_CHAIN_DESC, SwapEffect)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, SwapEffect)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_SwapEffect : Int = 60
-/// offsetof(DXGI_SWAP_CHAIN_DESC, Flags)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, Flags)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_Flags : Int = 64
-/// offsetof(RECT, left)
+///|
+/// `offsetof(RECT, left)` (x64 bytes).
 pub const OFF_RECT_left : Int = 0
-/// offsetof(RECT, top)
+///|
+/// `offsetof(RECT, top)` (x64 bytes).
 pub const OFF_RECT_top : Int = 4
-/// offsetof(RECT, right)
+///|
+/// `offsetof(RECT, right)` (x64 bytes).
 pub const OFF_RECT_right : Int = 8
-/// offsetof(RECT, bottom)
+///|
+/// `offsetof(RECT, bottom)` (x64 bytes).
 pub const OFF_RECT_bottom : Int = 12
 
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_BGRA_SUPPORT`.
 pub const D3D11_CREATE_DEVICE_BGRA_SUPPORT : UInt32 = 32U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_DEBUG`.
 pub const D3D11_CREATE_DEVICE_DEBUG : UInt32 = 2U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_DEBUGGABLE`.
 pub const D3D11_CREATE_DEVICE_DEBUGGABLE : UInt32 = 64U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_DISABLE_GPU_TIMEOUT`.
 pub const D3D11_CREATE_DEVICE_DISABLE_GPU_TIMEOUT : UInt32 = 256U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_PREVENT_ALTERING_LAYER_SETTINGS_FROM_REGISTRY`.
 pub const D3D11_CREATE_DEVICE_PREVENT_ALTERING_LAYER_SETTINGS_FROM_REGISTRY : UInt32 = 128U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_PREVENT_INTERNAL_THREADING_OPTIMIZATIONS`.
 pub const D3D11_CREATE_DEVICE_PREVENT_INTERNAL_THREADING_OPTIMIZATIONS : UInt32 = 8U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_SINGLETHREADED`.
 pub const D3D11_CREATE_DEVICE_SINGLETHREADED : UInt32 = 1U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_SWITCH_TO_REF`.
 pub const D3D11_CREATE_DEVICE_SWITCH_TO_REF : UInt32 = 4U
 ///|
+/// Win32 constant `D3D11_CREATE_DEVICE_VIDEO_SUPPORT`.
 pub const D3D11_CREATE_DEVICE_VIDEO_SUPPORT : UInt32 = 2048U
 ///|
+/// Win32 constant `D3D11_SDK_VERSION`.
 pub const D3D11_SDK_VERSION : UInt32 = 7U
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_HARDWARE`.
 pub const D3D_DRIVER_TYPE_HARDWARE : Int32 = 1
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_NULL`.
 pub const D3D_DRIVER_TYPE_NULL : Int32 = 3
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_REFERENCE`.
 pub const D3D_DRIVER_TYPE_REFERENCE : Int32 = 2
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_SOFTWARE`.
 pub const D3D_DRIVER_TYPE_SOFTWARE : Int32 = 4
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_UNKNOWN`.
 pub const D3D_DRIVER_TYPE_UNKNOWN : Int32 = 0
 ///|
+/// Win32 constant `D3D_DRIVER_TYPE_WARP`.
 pub const D3D_DRIVER_TYPE_WARP : Int32 = 5
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_10_0`.
 pub const D3D_FEATURE_LEVEL_10_0 : Int32 = 40960
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_10_1`.
 pub const D3D_FEATURE_LEVEL_10_1 : Int32 = 41216
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_11_0`.
 pub const D3D_FEATURE_LEVEL_11_0 : Int32 = 45056
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_11_1`.
 pub const D3D_FEATURE_LEVEL_11_1 : Int32 = 45312
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_12_0`.
 pub const D3D_FEATURE_LEVEL_12_0 : Int32 = 49152
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_12_1`.
 pub const D3D_FEATURE_LEVEL_12_1 : Int32 = 49408
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_12_2`.
 pub const D3D_FEATURE_LEVEL_12_2 : Int32 = 49664
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_1_0_CORE`.
 pub const D3D_FEATURE_LEVEL_1_0_CORE : Int32 = 4096
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_1_0_GENERIC`.
 pub const D3D_FEATURE_LEVEL_1_0_GENERIC : Int32 = 256
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_9_1`.
 pub const D3D_FEATURE_LEVEL_9_1 : Int32 = 37120
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_9_2`.
 pub const D3D_FEATURE_LEVEL_9_2 : Int32 = 37376
 ///|
+/// Win32 constant `D3D_FEATURE_LEVEL_9_3`.
 pub const D3D_FEATURE_LEVEL_9_3 : Int32 = 37632
 
-// dll: d3d11.dll
-// software: pointer typedef HMODULE (addr; optional, 0=NULL)
-// p_feature_levels: ptr (addr; optional, 0=NULL)
-// pp_device: *ID3D11Device (addr; optional, 0=NULL)
-// p_feature_level: ptr (addr; optional, 0=NULL)
-// pp_immediate_context: *ID3D11DeviceContext (addr; optional, 0=NULL)
+///|
+/// Win32 API `D3D11CreateDevice` (`d3d11.dll`).
+/// - `software`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `p_feature_levels`: ptr (addr; optional, 0=NULL)
+/// - `pp_device`: `*ID3D11Device` (addr; optional, 0=NULL)
+/// - `p_feature_level`: ptr (addr; optional, 0=NULL)
+/// - `pp_immediate_context`: `*ID3D11DeviceContext` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-d3d11createdevice>
 #cfg(platform="windows")
 pub extern "C" fn d3d11_create_device(p_adapter : UInt64, driver_type : Int32, software : UInt64, flags : UInt32, p_feature_levels : UInt64, feature_levels : UInt32, sdk_version : UInt32, pp_device : UInt64, p_feature_level : UInt64, pp_immediate_context : UInt64) -> Int32 = "D3D11CreateDevice"
 
-// dll: d3d11.dll
-// p_feature_levels: ptr (addr; optional, 0=NULL)
-// p_swap_chain_desc: *DXGI_SWAP_CHAIN_DESC (addr; optional, 0=NULL)
-// pp_swap_chain: *IDXGISwapChain (addr; optional, 0=NULL)
-// pp_device: *ID3D11Device (addr; optional, 0=NULL)
-// p_feature_level: ptr (addr; optional, 0=NULL)
-// pp_immediate_context: *ID3D11DeviceContext (addr; optional, 0=NULL)
+///|
+/// Win32 API `D3D11CreateDeviceAndSwapChain` (`d3d11.dll`).
+/// - `p_feature_levels`: ptr (addr; optional, 0=NULL)
+/// - `p_swap_chain_desc`: `*DXGI_SWAP_CHAIN_DESC` (addr; optional, 0=NULL)
+/// - `pp_swap_chain`: `*IDXGISwapChain` (addr; optional, 0=NULL)
+/// - `pp_device`: `*ID3D11Device` (addr; optional, 0=NULL)
+/// - `p_feature_level`: ptr (addr; optional, 0=NULL)
+/// - `pp_immediate_context`: `*ID3D11DeviceContext` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-d3d11createdeviceandswapchain>
 #cfg(platform="windows")
 pub extern "C" fn d3d11_create_device_and_swap_chain(p_adapter : UInt64, driver_type : Int32, software : UInt64, flags : UInt32, p_feature_levels : UInt64, feature_levels : UInt32, sdk_version : UInt32, p_swap_chain_desc : UInt64, pp_swap_chain : UInt64, pp_device : UInt64, p_feature_level : UInt64, pp_immediate_context : UInt64) -> Int32 = "D3D11CreateDeviceAndSwapChain"
 
@@ -403,6 +608,7 @@ pub fn iid_id3d11_device() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID3D11Device` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11device>
 pub struct ID3D11Device {
   ptr : @Win32Runtime.ComPtr
 }
@@ -709,6 +915,7 @@ pub fn iid_id3d11_device_context() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID3D11DeviceContext` (inherits `ID3D11DeviceChild`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11devicecontext>
 pub struct ID3D11DeviceContext {
   ptr : @Win32Runtime.ComPtr
 }

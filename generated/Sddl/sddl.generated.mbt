@@ -5,58 +5,74 @@
 ///|
 pub const WIN32_PACKAGE : String = "Sddl"
 
-// dll: ADVAPI32.dll
-// string_security_descriptor: ptr (buffer)
-// string_security_descriptor_len: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertSecurityDescriptorToStringSecurityDescriptorA` (`ADVAPI32.dll`).
+/// - `string_security_descriptor`: ptr (buffer)
+/// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptora>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
 pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32, string_security_descriptor : Bytes, string_security_descriptor_len : UInt64) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorA"
 
-// dll: ADVAPI32.dll
-// string_security_descriptor: ptr (buffer)
-// string_security_descriptor_len: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertSecurityDescriptorToStringSecurityDescriptorW` (`ADVAPI32.dll`).
+/// - `string_security_descriptor`: ptr (buffer)
+/// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
 pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(security_descriptor : UInt64, requested_string_sd_revision : UInt32, security_information : UInt32, string_security_descriptor : Bytes, string_security_descriptor_len : UInt64) -> Int32 = "ConvertSecurityDescriptorToStringSecurityDescriptorW"
 
-// dll: ADVAPI32.dll
-// string_sid: ptr (buffer)
+///|
+/// Win32 API `ConvertSidToStringSidA` (`ADVAPI32.dll`).
+/// - `string_sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsida>
 #cfg(platform="windows")
 #borrow(string_sid)
 pub extern "C" fn convert_sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) -> Int32 = "ConvertSidToStringSidA"
 
-// dll: ADVAPI32.dll
-// string_sid: ptr (buffer)
+///|
+/// Win32 API `ConvertSidToStringSidW` (`ADVAPI32.dll`).
+/// - `string_sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsidw>
 #cfg(platform="windows")
 #borrow(string_sid)
 pub extern "C" fn convert_sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) -> Int32 = "ConvertSidToStringSidW"
 
-// dll: ADVAPI32.dll
-// string_security_descriptor: pointer typedef PSTR (addr; 0=NULL)
-// security_descriptor: ptr (buffer)
-// security_descriptor_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorA` (`ADVAPI32.dll`).
+/// - `string_security_descriptor`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `security_descriptor`: ptr (buffer)
+/// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptora>
 #cfg(platform="windows")
 #borrow(security_descriptor)
 pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(string_security_descriptor : UInt64, string_sd_revision : UInt32, security_descriptor : Bytes, security_descriptor_size : UInt64) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorA"
 
-// dll: ADVAPI32.dll
-// string_security_descriptor: pointer typedef PWSTR (addr; 0=NULL)
-// security_descriptor: ptr (buffer)
-// security_descriptor_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorW` (`ADVAPI32.dll`).
+/// - `string_security_descriptor`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `security_descriptor`: ptr (buffer)
+/// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(security_descriptor)
 pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(string_security_descriptor : UInt64, string_sd_revision : UInt32, security_descriptor : Bytes, security_descriptor_size : UInt64) -> Int32 = "ConvertStringSecurityDescriptorToSecurityDescriptorW"
 
-// dll: ADVAPI32.dll
-// string_sid: pointer typedef PSTR (addr; 0=NULL)
-// sid: ptr (buffer)
+///|
+/// Win32 API `ConvertStringSidToSidA` (`ADVAPI32.dll`).
+/// - `string_sid`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosida>
 #cfg(platform="windows")
 #borrow(sid)
 pub extern "C" fn convert_string_sid_to_sid_a(string_sid : UInt64, sid : Bytes) -> Int32 = "ConvertStringSidToSidA"
 
-// dll: ADVAPI32.dll
-// string_sid: pointer typedef PWSTR (addr; 0=NULL)
-// sid: ptr (buffer)
+///|
+/// Win32 API `ConvertStringSidToSidW` (`ADVAPI32.dll`).
+/// - `string_sid`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosidw>
 #cfg(platform="windows")
 #borrow(sid)
 pub extern "C" fn convert_string_sid_to_sid_w(string_sid : UInt64, sid : Bytes) -> Int32 = "ConvertStringSidToSidW"

@@ -5,162 +5,230 @@
 ///|
 pub const WIN32_PACKAGE : String = "Securitybaseapi"
 
-/// sizeof(ACL)
+///|
+/// `sizeof(ACL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
 pub const SIZEOF_ACL : Int = 8
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
-/// sizeof(TOKEN_PRIVILEGES)
+///|
+/// `sizeof(TOKEN_PRIVILEGES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_privileges>
 pub const SIZEOF_TOKEN_PRIVILEGES : Int = 16
 
-/// offsetof(ACL, AclRevision)
+///|
+/// `offsetof(ACL, AclRevision)` (x64 bytes).
 pub const OFF_ACL_AclRevision : Int = 0
-/// offsetof(ACL, Sbz1)
+///|
+/// `offsetof(ACL, Sbz1)` (x64 bytes).
 pub const OFF_ACL_Sbz1 : Int = 1
-/// offsetof(ACL, AclSize)
+///|
+/// `offsetof(ACL, AclSize)` (x64 bytes).
 pub const OFF_ACL_AclSize : Int = 2
-/// offsetof(ACL, AceCount)
+///|
+/// `offsetof(ACL, AceCount)` (x64 bytes).
 pub const OFF_ACL_AceCount : Int = 4
-/// offsetof(ACL, Sbz2)
+///|
+/// `offsetof(ACL, Sbz2)` (x64 bytes).
 pub const OFF_ACL_Sbz2 : Int = 6
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
-/// offsetof(TOKEN_PRIVILEGES, PrivilegeCount)
+///|
+/// `offsetof(TOKEN_PRIVILEGES, PrivilegeCount)` (x64 bytes).
 pub const OFF_TOKEN_PRIVILEGES_PrivilegeCount : Int = 0
-/// offsetof(TOKEN_PRIVILEGES, Privileges)
+///|
+/// `offsetof(TOKEN_PRIVILEGES, Privileges)` (x64 bytes).
 pub const OFF_TOKEN_PRIVILEGES_Privileges : Int = 4
 
-// dll: ADVAPI32.dll
-// p_acl: *ACL (buffer)
+///|
+/// Win32 API `AddAccessAllowedAce` (`ADVAPI32.dll`).
+/// - `p_acl`: `*ACL` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessallowedace>
 #cfg(platform="windows")
 #borrow(p_acl)
 pub extern "C" fn add_access_allowed_ace(p_acl : Bytes, dw_ace_revision : UInt32, access_mask : UInt32, p_sid : UInt64) -> Int32 = "AddAccessAllowedAce"
 
-// dll: ADVAPI32.dll
-// new_state: *TOKEN_PRIVILEGES (addr; optional, 0=NULL)
-// previous_state: *TOKEN_PRIVILEGES (addr; optional, 0=NULL)
-// return_length: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `AdjustTokenPrivileges` (`ADVAPI32.dll`).
+/// - `new_state`: `*TOKEN_PRIVILEGES` (addr; optional, 0=NULL)
+/// - `previous_state`: `*TOKEN_PRIVILEGES` (addr; optional, 0=NULL)
+/// - `return_length`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges>
 #cfg(platform="windows")
 pub extern "C" fn adjust_token_privileges(token_handle : UInt64, disable_all_privileges : Int32, new_state : UInt64, buffer_length : UInt32, previous_state : UInt64, return_length : UInt64) -> Int32 = "AdjustTokenPrivileges"
 
-// dll: ADVAPI32.dll
-// p_identifier_authority: ptr (buffer)
-// p_sid: ptr (buffer)
+///|
+/// Win32 API `AllocateAndInitializeSid` (`ADVAPI32.dll`).
+/// - `p_identifier_authority`: ptr (buffer)
+/// - `p_sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-allocateandinitializesid>
 #cfg(platform="windows")
 #borrow(p_identifier_authority, p_sid)
 pub extern "C" fn allocate_and_initialize_sid(p_identifier_authority : Bytes, n_sub_authority_count : Byte, n_sub_authority0 : UInt32, n_sub_authority1 : UInt32, n_sub_authority2 : UInt32, n_sub_authority3 : UInt32, n_sub_authority4 : UInt32, n_sub_authority5 : UInt32, n_sub_authority6 : UInt32, n_sub_authority7 : UInt32, p_sid : Bytes) -> Int32 = "AllocateAndInitializeSid"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `AreAllAccessesGranted` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areallaccessesgranted>
 #cfg(platform="windows")
 pub extern "C" fn are_all_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Int32 = "AreAllAccessesGranted"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `AreAnyAccessesGranted` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areanyaccessesgranted>
 #cfg(platform="windows")
 pub extern "C" fn are_any_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Int32 = "AreAnyAccessesGranted"
 
-// dll: ADVAPI32.dll
-// token_handle: pointer typedef HANDLE (addr; optional, 0=NULL)
-// is_member: ptr (buffer)
+///|
+/// Win32 API `CheckTokenMembership` (`ADVAPI32.dll`).
+/// - `token_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `is_member`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokenmembership>
 #cfg(platform="windows")
 #borrow(is_member)
 pub extern "C" fn check_token_membership(token_handle : UInt64, sid_to_check : UInt64, is_member : Bytes) -> Int32 = "CheckTokenMembership"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `CopySid` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-copysid>
 #cfg(platform="windows")
 pub extern "C" fn copy_sid(n_destination_sid_length : UInt32, p_destination_sid : UInt64, p_source_sid : UInt64) -> Int32 = "CopySid"
 
-// dll: ADVAPI32.dll
-// domain_sid: pointer typedef PSID (addr; optional, 0=NULL)
-// p_sid: pointer typedef PSID (addr; optional, 0=NULL)
-// cb_sid: ptr (buffer)
+///|
+/// Win32 API `CreateWellKnownSid` (`ADVAPI32.dll`).
+/// - `domain_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - `cb_sid`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createwellknownsid>
 #cfg(platform="windows")
 #borrow(cb_sid)
 pub extern "C" fn create_well_known_sid(well_known_sid_type : Int32, domain_sid : UInt64, p_sid : UInt64, cb_sid : Bytes) -> Int32 = "CreateWellKnownSid"
 
-// dll: ADVAPI32.dll
-// duplicate_token_handle: ptr (buffer)
+///|
+/// Win32 API `DuplicateToken` (`ADVAPI32.dll`).
+/// - `duplicate_token_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetoken>
 #cfg(platform="windows")
 #borrow(duplicate_token_handle)
 pub extern "C" fn duplicate_token(existing_token_handle : UInt64, impersonation_level : Int32, duplicate_token_handle : Bytes) -> Int32 = "DuplicateToken"
 
-// dll: ADVAPI32.dll
-// lp_token_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// ph_new_token: ptr (buffer)
+///|
+/// Win32 API `DuplicateTokenEx` (`ADVAPI32.dll`).
+/// - `lp_token_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `ph_new_token`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetokenex>
 #cfg(platform="windows")
 #borrow(ph_new_token)
 pub extern "C" fn duplicate_token_ex(h_existing_token : UInt64, dw_desired_access : UInt32, lp_token_attributes : UInt64, impersonation_level : Int32, token_type : Int32, ph_new_token : Bytes) -> Int32 = "DuplicateTokenEx"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `EqualSid` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-equalsid>
 #cfg(platform="windows")
 pub extern "C" fn equal_sid(p_sid1 : UInt64, p_sid2 : UInt64) -> Int32 = "EqualSid"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `FreeSid` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-freesid>
 #cfg(platform="windows")
 pub extern "C" fn free_sid(p_sid : UInt64) -> UInt64 = "FreeSid"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetLengthSid` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getlengthsid>
 #cfg(platform="windows")
 pub extern "C" fn get_length_sid(p_sid : UInt64) -> UInt32 = "GetLengthSid"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetSecurityDescriptorLength` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorlength>
 #cfg(platform="windows")
 pub extern "C" fn get_security_descriptor_length(p_security_descriptor : UInt64) -> UInt32 = "GetSecurityDescriptorLength"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetSidLengthRequired` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidlengthrequired>
 #cfg(platform="windows")
 pub extern "C" fn get_sid_length_required(n_sub_authority_count : Byte) -> UInt32 = "GetSidLengthRequired"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `GetSidSubAuthorityCount` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidsubauthoritycount>
 #cfg(platform="windows")
 pub extern "C" fn get_sid_sub_authority_count(p_sid : UInt64) -> UInt64 = "GetSidSubAuthorityCount"
 
-// dll: ADVAPI32.dll
-// token_information: ptr (addr; optional, 0=NULL)
-// return_length: ptr (buffer)
+///|
+/// Win32 API `GetTokenInformation` (`ADVAPI32.dll`).
+/// - `token_information`: ptr (addr; optional, 0=NULL)
+/// - `return_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation>
 #cfg(platform="windows")
 #borrow(return_length)
 pub extern "C" fn get_token_information(token_handle : UInt64, token_information_class : Int32, token_information : UInt64, token_information_length : UInt32, return_length : Bytes) -> Int32 = "GetTokenInformation"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `ImpersonateLoggedOnUser` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_logged_on_user(h_token : UInt64) -> Int32 = "ImpersonateLoggedOnUser"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `ImpersonateSelf` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_self(impersonation_level : Int32) -> Int32 = "ImpersonateSelf"
 
-// dll: ADVAPI32.dll
-// p_acl: *ACL (buffer)
+///|
+/// Win32 API `InitializeAcl` (`ADVAPI32.dll`).
+/// - `p_acl`: `*ACL` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializeacl>
 #cfg(platform="windows")
 #borrow(p_acl)
 pub extern "C" fn initialize_acl(p_acl : Bytes, n_acl_length : UInt32, dw_acl_revision : UInt32) -> Int32 = "InitializeAcl"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `InitializeSecurityDescriptor` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializesecuritydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn initialize_security_descriptor(p_security_descriptor : UInt64, dw_revision : UInt32) -> Int32 = "InitializeSecurityDescriptor"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `IsTokenRestricted` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-istokenrestricted>
 #cfg(platform="windows")
 pub extern "C" fn is_token_restricted(token_handle : UInt64) -> Int32 = "IsTokenRestricted"
 
-// dll: ADVAPI32.dll
-// p_acl: *ACL (buffer)
+///|
+/// Win32 API `IsValidAcl` (`ADVAPI32.dll`).
+/// - `p_acl`: `*ACL` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidacl>
 #cfg(platform="windows")
 #borrow(p_acl)
 pub extern "C" fn is_valid_acl(p_acl : Bytes) -> Int32 = "IsValidAcl"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `IsValidSecurityDescriptor` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsecuritydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_security_descriptor(p_security_descriptor : UInt64) -> Int32 = "IsValidSecurityDescriptor"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `IsValidSid` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsid>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_sid(p_sid : UInt64) -> Int32 = "IsValidSid"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `RevertToSelf` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself>
 #cfg(platform="windows")
 pub extern "C" fn revert_to_self() -> Int32 = "RevertToSelf"
 

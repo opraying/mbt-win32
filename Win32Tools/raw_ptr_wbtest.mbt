@@ -31,6 +31,7 @@ fn raw_ptr_test_ir() -> UnitIr {
     constants: [],
     struct_offsets: [],
     interfaces: [],
+    doc_urls: Map([]),
   }
 }
 
@@ -81,7 +82,7 @@ test "[raw_ptr_types] turns every *T param into a raw UInt64 address" {
     ),
   )
   assert_true(
-    out.contains("// p_cert_context: *CERT_CONTEXT (raw addr; [raw_ptr]"),
+    out.contains("/// - `p_cert_context`: `*CERT_CONTEXT` (raw addr; [raw_ptr]"),
   )
   // Only pcbData is still borrowed.
   assert_true(

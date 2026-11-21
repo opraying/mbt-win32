@@ -2,9 +2,9 @@
 package "opraying/win32/Win32Tools"
 
 // Values
-pub const EMIT_SCHEMA : String = "13"
+pub const EMIT_SCHEMA : String = "14"
 
-pub const IR_CACHE_SCHEMA : String = "wir6"
+pub const IR_CACHE_SCHEMA : String = "wir7"
 
 pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
 
@@ -12,7 +12,7 @@ pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
-pub const WINRT_EMIT_SCHEMA : String = "4"
+pub const WINRT_EMIT_SCHEMA : String = "5"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 
@@ -324,6 +324,7 @@ pub struct UnitIr {
   constants : Array[ConstIr]
   struct_offsets : Array[FieldOffsetIr]
   interfaces : Array[InterfaceIr]
+  doc_urls : Map[String, String]
 }
 pub fn UnitIr::from_hir_bytes(Bytes) -> Result[Self, String]
 pub fn UnitIr::from_json_text(String, Map[String, Int32]) -> Result[Self, String]

@@ -5,58 +5,81 @@
 ///|
 pub const WIN32_PACKAGE : String = "Httpext"
 
-/// sizeof(EXTENSION_CONTROL_BLOCK)
+///|
+/// `sizeof(EXTENSION_CONTROL_BLOCK)` (x64 bytes).
 pub const SIZEOF_EXTENSION_CONTROL_BLOCK : Int = 192
-/// sizeof(HSE_VERSION_INFO)
+///|
+/// `sizeof(HSE_VERSION_INFO)` (x64 bytes).
 pub const SIZEOF_HSE_VERSION_INFO : Int = 260
 
-/// offsetof(EXTENSION_CONTROL_BLOCK, cbSize)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, cbSize)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_cbSize : Int = 0
-/// offsetof(EXTENSION_CONTROL_BLOCK, dwVersion)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, dwVersion)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_dwVersion : Int = 4
-/// offsetof(EXTENSION_CONTROL_BLOCK, ConnID)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, ConnID)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_ConnID : Int = 8
-/// offsetof(EXTENSION_CONTROL_BLOCK, dwHttpStatusCode)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, dwHttpStatusCode)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_dwHttpStatusCode : Int = 16
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszLogData)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszLogData)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszLogData : Int = 20
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszMethod)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszMethod)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszMethod : Int = 104
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszQueryString)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszQueryString)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszQueryString : Int = 112
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszPathInfo)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszPathInfo)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszPathInfo : Int = 120
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszPathTranslated)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszPathTranslated)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszPathTranslated : Int = 128
-/// offsetof(EXTENSION_CONTROL_BLOCK, cbTotalBytes)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, cbTotalBytes)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_cbTotalBytes : Int = 136
-/// offsetof(EXTENSION_CONTROL_BLOCK, cbAvailable)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, cbAvailable)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_cbAvailable : Int = 140
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpbData)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpbData)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpbData : Int = 144
-/// offsetof(EXTENSION_CONTROL_BLOCK, lpszContentType)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, lpszContentType)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_lpszContentType : Int = 152
-/// offsetof(EXTENSION_CONTROL_BLOCK, GetServerVariable)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, GetServerVariable)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_GetServerVariable : Int = 160
-/// offsetof(EXTENSION_CONTROL_BLOCK, WriteClient)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, WriteClient)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_WriteClient : Int = 168
-/// offsetof(EXTENSION_CONTROL_BLOCK, ReadClient)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, ReadClient)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_ReadClient : Int = 176
-/// offsetof(EXTENSION_CONTROL_BLOCK, ServerSupportFunction)
+///|
+/// `offsetof(EXTENSION_CONTROL_BLOCK, ServerSupportFunction)` (x64 bytes).
 pub const OFF_EXTENSION_CONTROL_BLOCK_ServerSupportFunction : Int = 184
-/// offsetof(HSE_VERSION_INFO, dwExtensionVersion)
+///|
+/// `offsetof(HSE_VERSION_INFO, dwExtensionVersion)` (x64 bytes).
 pub const OFF_HSE_VERSION_INFO_dwExtensionVersion : Int = 0
-/// offsetof(HSE_VERSION_INFO, lpszExtensionDesc)
+///|
+/// `offsetof(HSE_VERSION_INFO, lpszExtensionDesc)` (x64 bytes).
 pub const OFF_HSE_VERSION_INFO_lpszExtensionDesc : Int = 4
 
-// dll: RpcProxy.dll
-// p_ver: *HSE_VERSION_INFO (buffer)
+///|
+/// Win32 API `GetExtensionVersion` (`RpcProxy.dll`).
+/// - `p_ver`: `*HSE_VERSION_INFO` (buffer)
 #cfg(platform="windows")
 #borrow(p_ver)
 pub extern "C" fn get_extension_version(p_ver : Bytes) -> Int32 = "GetExtensionVersion"
 
-// dll: RpcProxy.dll
-// p_ecb: *EXTENSION_CONTROL_BLOCK (buffer)
+///|
+/// Win32 API `HttpExtensionProc` (`RpcProxy.dll`).
+/// - `p_ecb`: `*EXTENSION_CONTROL_BLOCK` (buffer)
 #cfg(platform="windows")
 #borrow(p_ecb)
 pub extern "C" fn http_extension_proc(p_ecb : Bytes) -> UInt32 = "HttpExtensionProc"

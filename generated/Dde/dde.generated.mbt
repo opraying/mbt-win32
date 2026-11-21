@@ -5,159 +5,228 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dde"
 
-/// sizeof(CONVCONTEXT)
+///|
+/// `sizeof(CONVCONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-convcontext>
 pub const SIZEOF_CONVCONTEXT : Int = 36
-/// sizeof(CONVINFO)
+///|
+/// `sizeof(CONVINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-convinfo>
 pub const SIZEOF_CONVINFO : Int = 144
-/// sizeof(SECURITY_QUALITY_OF_SERVICE)
+///|
+/// `sizeof(SECURITY_QUALITY_OF_SERVICE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-security_quality_of_service>
 pub const SIZEOF_SECURITY_QUALITY_OF_SERVICE : Int = 12
 
-/// offsetof(CONVCONTEXT, cb)
+///|
+/// `offsetof(CONVCONTEXT, cb)` (x64 bytes).
 pub const OFF_CONVCONTEXT_cb : Int = 0
-/// offsetof(CONVCONTEXT, wFlags)
+///|
+/// `offsetof(CONVCONTEXT, wFlags)` (x64 bytes).
 pub const OFF_CONVCONTEXT_wFlags : Int = 4
-/// offsetof(CONVCONTEXT, wCountryID)
+///|
+/// `offsetof(CONVCONTEXT, wCountryID)` (x64 bytes).
 pub const OFF_CONVCONTEXT_wCountryID : Int = 8
-/// offsetof(CONVCONTEXT, iCodePage)
+///|
+/// `offsetof(CONVCONTEXT, iCodePage)` (x64 bytes).
 pub const OFF_CONVCONTEXT_iCodePage : Int = 12
-/// offsetof(CONVCONTEXT, dwLangID)
+///|
+/// `offsetof(CONVCONTEXT, dwLangID)` (x64 bytes).
 pub const OFF_CONVCONTEXT_dwLangID : Int = 16
-/// offsetof(CONVCONTEXT, dwSecurity)
+///|
+/// `offsetof(CONVCONTEXT, dwSecurity)` (x64 bytes).
 pub const OFF_CONVCONTEXT_dwSecurity : Int = 20
-/// offsetof(CONVCONTEXT, qos)
+///|
+/// `offsetof(CONVCONTEXT, qos)` (x64 bytes).
 pub const OFF_CONVCONTEXT_qos : Int = 24
-/// offsetof(CONVINFO, cb)
+///|
+/// `offsetof(CONVINFO, cb)` (x64 bytes).
 pub const OFF_CONVINFO_cb : Int = 0
-/// offsetof(CONVINFO, hUser)
+///|
+/// `offsetof(CONVINFO, hUser)` (x64 bytes).
 pub const OFF_CONVINFO_hUser : Int = 8
-/// offsetof(CONVINFO, hConvPartner)
+///|
+/// `offsetof(CONVINFO, hConvPartner)` (x64 bytes).
 pub const OFF_CONVINFO_hConvPartner : Int = 16
-/// offsetof(CONVINFO, hszSvcPartner)
+///|
+/// `offsetof(CONVINFO, hszSvcPartner)` (x64 bytes).
 pub const OFF_CONVINFO_hszSvcPartner : Int = 24
-/// offsetof(CONVINFO, hszServiceReq)
+///|
+/// `offsetof(CONVINFO, hszServiceReq)` (x64 bytes).
 pub const OFF_CONVINFO_hszServiceReq : Int = 32
-/// offsetof(CONVINFO, hszTopic)
+///|
+/// `offsetof(CONVINFO, hszTopic)` (x64 bytes).
 pub const OFF_CONVINFO_hszTopic : Int = 40
-/// offsetof(CONVINFO, hszItem)
+///|
+/// `offsetof(CONVINFO, hszItem)` (x64 bytes).
 pub const OFF_CONVINFO_hszItem : Int = 48
-/// offsetof(CONVINFO, wFmt)
+///|
+/// `offsetof(CONVINFO, wFmt)` (x64 bytes).
 pub const OFF_CONVINFO_wFmt : Int = 56
-/// offsetof(CONVINFO, wType)
+///|
+/// `offsetof(CONVINFO, wType)` (x64 bytes).
 pub const OFF_CONVINFO_wType : Int = 60
-/// offsetof(CONVINFO, wStatus)
+///|
+/// `offsetof(CONVINFO, wStatus)` (x64 bytes).
 pub const OFF_CONVINFO_wStatus : Int = 64
-/// offsetof(CONVINFO, wConvst)
+///|
+/// `offsetof(CONVINFO, wConvst)` (x64 bytes).
 pub const OFF_CONVINFO_wConvst : Int = 68
-/// offsetof(CONVINFO, wLastError)
+///|
+/// `offsetof(CONVINFO, wLastError)` (x64 bytes).
 pub const OFF_CONVINFO_wLastError : Int = 72
-/// offsetof(CONVINFO, hConvList)
+///|
+/// `offsetof(CONVINFO, hConvList)` (x64 bytes).
 pub const OFF_CONVINFO_hConvList : Int = 80
-/// offsetof(CONVINFO, ConvCtxt)
+///|
+/// `offsetof(CONVINFO, ConvCtxt)` (x64 bytes).
 pub const OFF_CONVINFO_ConvCtxt : Int = 88
-/// offsetof(CONVINFO, hwnd)
+///|
+/// `offsetof(CONVINFO, hwnd)` (x64 bytes).
 pub const OFF_CONVINFO_hwnd : Int = 128
-/// offsetof(CONVINFO, hwndPartner)
+///|
+/// `offsetof(CONVINFO, hwndPartner)` (x64 bytes).
 pub const OFF_CONVINFO_hwndPartner : Int = 136
-/// offsetof(SECURITY_QUALITY_OF_SERVICE, Length)
+///|
+/// `offsetof(SECURITY_QUALITY_OF_SERVICE, Length)` (x64 bytes).
 pub const OFF_SECURITY_QUALITY_OF_SERVICE_Length : Int = 0
-/// offsetof(SECURITY_QUALITY_OF_SERVICE, ImpersonationLevel)
+///|
+/// `offsetof(SECURITY_QUALITY_OF_SERVICE, ImpersonationLevel)` (x64 bytes).
 pub const OFF_SECURITY_QUALITY_OF_SERVICE_ImpersonationLevel : Int = 4
-/// offsetof(SECURITY_QUALITY_OF_SERVICE, ContextTrackingMode)
+///|
+/// `offsetof(SECURITY_QUALITY_OF_SERVICE, ContextTrackingMode)` (x64 bytes).
 pub const OFF_SECURITY_QUALITY_OF_SERVICE_ContextTrackingMode : Int = 8
-/// offsetof(SECURITY_QUALITY_OF_SERVICE, EffectiveOnly)
+///|
+/// `offsetof(SECURITY_QUALITY_OF_SERVICE, EffectiveOnly)` (x64 bytes).
 pub const OFF_SECURITY_QUALITY_OF_SERVICE_EffectiveOnly : Int = 9
 
-// dll: USER32.dll
-// pcb_data_size: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeAccessData` (`USER32.dll`).
+/// - `pcb_data_size`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeaccessdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_access_data(h_data : UInt64, pcb_data_size : UInt64) -> UInt64 = "DdeAccessData"
 
-// dll: USER32.dll
-// p_src: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DdeAddData` (`USER32.dll`).
+/// - `p_src`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeadddata>
 #cfg(platform="windows")
 pub extern "C" fn dde_add_data(h_data : UInt64, p_src : UInt64, cb : UInt32, cb_off : UInt32) -> UInt64 = "DdeAddData"
 
-// dll: USER32.dll
-// p_data: ptr (addr; optional, 0=NULL)
-// hsz_item: pointer typedef HSZ (addr; optional, 0=NULL)
-// pdw_result: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeClientTransaction` (`USER32.dll`).
+/// - `p_data`: ptr (addr; optional, 0=NULL)
+/// - `hsz_item`: pointer typedef `HSZ` (addr; optional, 0=NULL)
+/// - `pdw_result`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeclienttransaction>
 #cfg(platform="windows")
 pub extern "C" fn dde_client_transaction(p_data : UInt64, cb_data : UInt32, h_conv : UInt64, hsz_item : UInt64, w_fmt : UInt32, w_type : UInt32, dw_timeout : UInt32, pdw_result : UInt64) -> UInt64 = "DdeClientTransaction"
 
-// dll: USER32.dll
-// p_cc: *CONVCONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeConnect` (`USER32.dll`).
+/// - `p_cc`: `*CONVCONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_connect(id_inst : UInt32, hsz_service : UInt64, hsz_topic : UInt64, p_cc : UInt64) -> UInt64 = "DdeConnect"
 
-// dll: USER32.dll
-// p_cc: *CONVCONTEXT (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeConnectList` (`USER32.dll`).
+/// - `p_cc`: `*CONVCONTEXT` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnectlist>
 #cfg(platform="windows")
 pub extern "C" fn dde_connect_list(id_inst : UInt32, hsz_service : UInt64, hsz_topic : UInt64, h_conv_list : UInt64, p_cc : UInt64) -> UInt64 = "DdeConnectList"
 
-// dll: USER32.dll
-// p_src: ptr (addr; optional, 0=NULL)
-// hsz_item: pointer typedef HSZ (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeCreateDataHandle` (`USER32.dll`).
+/// - `p_src`: ptr (addr; optional, 0=NULL)
+/// - `hsz_item`: pointer typedef `HSZ` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatedatahandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_create_data_handle(id_inst : UInt32, p_src : UInt64, cb : UInt32, cb_off : UInt32, hsz_item : UInt64, w_fmt : UInt32, af_cmd : UInt32) -> UInt64 = "DdeCreateDataHandle"
 
-// dll: USER32.dll
-// p_dst: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeGetData` (`USER32.dll`).
+/// - `p_dst`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_get_data(h_data : UInt64, p_dst : UInt64, cb_max : UInt32, cb_off : UInt32) -> UInt32 = "DdeGetData"
 
-// dll: USER32.dll
-// pid_inst: ptr (buffer)
-// pfn_callback: callback PFNCALLBACK (code address)
+///|
+/// Win32 API `DdeInitializeW` (`USER32.dll`).
+/// - `pid_inst`: ptr (buffer)
+/// - `pfn_callback`: callback `PFNCALLBACK` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeinitializew>
 #cfg(platform="windows")
 #borrow(pid_inst)
 pub extern "C" fn dde_initialize_w(pid_inst : Bytes, pfn_callback : UInt64, af_cmd : UInt32, ul_res : UInt32) -> UInt32 = "DdeInitializeW"
 
-// dll: USER32.dll
-// hsz1: pointer typedef HSZ (addr; optional, 0=NULL)
-// hsz2: pointer typedef HSZ (addr; optional, 0=NULL)
+///|
+/// Win32 API `DdeNameService` (`USER32.dll`).
+/// - `hsz1`: pointer typedef `HSZ` (addr; optional, 0=NULL)
+/// - `hsz2`: pointer typedef `HSZ` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddenameservice>
 #cfg(platform="windows")
 pub extern "C" fn dde_name_service(id_inst : UInt32, hsz1 : UInt64, hsz2 : UInt64, af_cmd : UInt32) -> UInt64 = "DdeNameService"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdePostAdvise` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddepostadvise>
 #cfg(platform="windows")
 pub extern "C" fn dde_post_advise(id_inst : UInt32, hsz_topic : UInt64, hsz_item : UInt64) -> Int32 = "DdePostAdvise"
 
-// dll: USER32.dll
-// p_conv_info: *CONVINFO (buffer)
+///|
+/// Win32 API `DdeQueryConvInfo` (`USER32.dll`).
+/// - `p_conv_info`: `*CONVINFO` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequeryconvinfo>
 #cfg(platform="windows")
 #borrow(p_conv_info)
 pub extern "C" fn dde_query_conv_info(h_conv : UInt64, id_transaction : UInt32, p_conv_info : Bytes) -> UInt32 = "DdeQueryConvInfo"
 
-// dll: USER32.dll
-// pqos_new: *SECURITY_QUALITY_OF_SERVICE (buffer)
-// pqos_prev: *SECURITY_QUALITY_OF_SERVICE (buffer)
+///|
+/// Win32 API `DdeSetQualityOfService` (`USER32.dll`).
+/// - `pqos_new`: `*SECURITY_QUALITY_OF_SERVICE` (buffer)
+/// - `pqos_prev`: `*SECURITY_QUALITY_OF_SERVICE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-ddesetqualityofservice>
 #cfg(platform="windows")
 #borrow(pqos_new, pqos_prev)
 pub extern "C" fn dde_set_quality_of_service(hwnd_client : UInt64, pqos_new : Bytes, pqos_prev : Bytes) -> Int32 = "DdeSetQualityOfService"
 
-// dll: USER32.dll
+///|
+/// Win32 API `DdeSetUserHandle` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddesetuserhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_set_user_handle(h_conv : UInt64, id : UInt32, h_user : UInt64) -> Int32 = "DdeSetUserHandle"
 
-// dll: USER32.dll
+///|
+/// Win32 API `FreeDDElParam` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-freeddelparam>
 #cfg(platform="windows")
 pub extern "C" fn free_dd_el_param(msg : UInt32, l_param : Int64) -> Int32 = "FreeDDElParam"
 
-// dll: USER32.dll
+///|
+/// Win32 API `ImpersonateDdeClientWindow` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Int32 = "ImpersonateDdeClientWindow"
 
-// dll: USER32.dll
+///|
+/// Win32 API `PackDDElParam` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-packddelparam>
 #cfg(platform="windows")
 pub extern "C" fn pack_dd_el_param(msg : UInt32, ui_lo : UInt64, ui_hi : UInt64) -> Int64 = "PackDDElParam"
 
-// dll: USER32.dll
+///|
+/// Win32 API `ReuseDDElParam` (`USER32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-reuseddelparam>
 #cfg(platform="windows")
 pub extern "C" fn reuse_dd_el_param(l_param : Int64, msg_in : UInt32, msg_out : UInt32, ui_lo : UInt64, ui_hi : UInt64) -> Int64 = "ReuseDDElParam"
 
-// dll: USER32.dll
-// pui_lo: ptr (buffer)
-// pui_hi: ptr (buffer)
+///|
+/// Win32 API `UnpackDDElParam` (`USER32.dll`).
+/// - `pui_lo`: ptr (buffer)
+/// - `pui_hi`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam>
 #cfg(platform="windows")
 #borrow(pui_lo, pui_hi)
 pub extern "C" fn unpack_dd_el_param(msg : UInt32, l_param : Int64, pui_lo : Bytes, pui_hi : Bytes) -> Int32 = "UnpackDDElParam"

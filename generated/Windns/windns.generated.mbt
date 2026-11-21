@@ -5,175 +5,239 @@
 ///|
 pub const WIN32_PACKAGE : String = "Windns"
 
-/// sizeof(DNS_CONNECTION_NAME_LIST)
+///|
+/// `sizeof(DNS_CONNECTION_NAME_LIST)` (x64 bytes).
 pub const SIZEOF_DNS_CONNECTION_NAME_LIST : Int = 16
-/// sizeof(DNS_CUSTOM_SERVER)
+///|
+/// `sizeof(DNS_CUSTOM_SERVER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_custom_server>
 pub const SIZEOF_DNS_CUSTOM_SERVER : Int = 56
-/// sizeof(DNS_MESSAGE_BUFFER)
+///|
+/// `sizeof(DNS_MESSAGE_BUFFER)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_message_buffer>
 pub const SIZEOF_DNS_MESSAGE_BUFFER : Int = 13
-/// sizeof(DNS_QUERY_CANCEL)
+///|
+/// `sizeof(DNS_QUERY_CANCEL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_cancel>
 pub const SIZEOF_DNS_QUERY_CANCEL : Int = 32
-/// sizeof(DNS_RECORDA)
+///|
+/// `sizeof(DNS_RECORDA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_recorda>
 pub const SIZEOF_DNS_RECORDA : Int = 88
 
-/// offsetof(DNS_CONNECTION_NAME_LIST, cNames)
+///|
+/// `offsetof(DNS_CONNECTION_NAME_LIST, cNames)` (x64 bytes).
 pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int = 0
-/// offsetof(DNS_CONNECTION_NAME_LIST, pNames)
+///|
+/// `offsetof(DNS_CONNECTION_NAME_LIST, pNames)` (x64 bytes).
 pub const OFF_DNS_CONNECTION_NAME_LIST_pNames : Int = 8
-/// offsetof(DNS_CUSTOM_SERVER, dwServerType)
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, dwServerType)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_dwServerType : Int = 0
-/// offsetof(DNS_CUSTOM_SERVER, ullFlags)
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, ullFlags)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int = 8
-/// offsetof(DNS_CUSTOM_SERVER, Anonymous1)
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, Anonymous1)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int = 16
-/// offsetof(DNS_CUSTOM_SERVER, Anonymous2)
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, Anonymous2)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int = 24
-/// offsetof(DNS_MESSAGE_BUFFER, MessageHead)
+///|
+/// `offsetof(DNS_MESSAGE_BUFFER, MessageHead)` (x64 bytes).
 pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int = 0
-/// offsetof(DNS_MESSAGE_BUFFER, MessageBody)
+///|
+/// `offsetof(DNS_MESSAGE_BUFFER, MessageBody)` (x64 bytes).
 pub const OFF_DNS_MESSAGE_BUFFER_MessageBody : Int = 12
-/// offsetof(DNS_QUERY_CANCEL, Reserved)
+///|
+/// `offsetof(DNS_QUERY_CANCEL, Reserved)` (x64 bytes).
 pub const OFF_DNS_QUERY_CANCEL_Reserved : Int = 0
-/// offsetof(DNS_RECORDA, pNext)
+///|
+/// `offsetof(DNS_RECORDA, pNext)` (x64 bytes).
 pub const OFF_DNS_RECORDA_pNext : Int = 0
-/// offsetof(DNS_RECORDA, pName)
+///|
+/// `offsetof(DNS_RECORDA, pName)` (x64 bytes).
 pub const OFF_DNS_RECORDA_pName : Int = 8
-/// offsetof(DNS_RECORDA, wType)
+///|
+/// `offsetof(DNS_RECORDA, wType)` (x64 bytes).
 pub const OFF_DNS_RECORDA_wType : Int = 16
-/// offsetof(DNS_RECORDA, wDataLength)
+///|
+/// `offsetof(DNS_RECORDA, wDataLength)` (x64 bytes).
 pub const OFF_DNS_RECORDA_wDataLength : Int = 18
-/// offsetof(DNS_RECORDA, Flags)
+///|
+/// `offsetof(DNS_RECORDA, Flags)` (x64 bytes).
 pub const OFF_DNS_RECORDA_Flags : Int = 20
-/// offsetof(DNS_RECORDA, dwTtl)
+///|
+/// `offsetof(DNS_RECORDA, dwTtl)` (x64 bytes).
 pub const OFF_DNS_RECORDA_dwTtl : Int = 24
-/// offsetof(DNS_RECORDA, dwReserved)
+///|
+/// `offsetof(DNS_RECORDA, dwReserved)` (x64 bytes).
 pub const OFF_DNS_RECORDA_dwReserved : Int = 28
-/// offsetof(DNS_RECORDA, Data)
+///|
+/// `offsetof(DNS_RECORDA, Data)` (x64 bytes).
 pub const OFF_DNS_RECORDA_Data : Int = 32
 
-// dll: DNSAPI.dll
-// credentials: ptr (addr; optional, 0=NULL)
-// p_context: ptr (buffer)
+///|
+/// Win32 API `DnsAcquireContextHandle_A` (`DNSAPI.dll`).
+/// - `credentials`: ptr (addr; optional, 0=NULL)
+/// - `p_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a>
 #cfg(platform="windows")
 #borrow(p_context)
 pub extern "C" fn dns_acquire_context_handle_a(credential_flags : UInt32, credentials : UInt64, p_context : Bytes) -> Int32 = "DnsAcquireContextHandle_A"
 
-// dll: DNSAPI.dll
-// credentials: ptr (addr; optional, 0=NULL)
-// p_context: ptr (buffer)
+///|
+/// Win32 API `DnsAcquireContextHandle_W` (`DNSAPI.dll`).
+/// - `credentials`: ptr (addr; optional, 0=NULL)
+/// - `p_context`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w>
 #cfg(platform="windows")
 #borrow(p_context)
 pub extern "C" fn dns_acquire_context_handle_w(credential_flags : UInt32, credentials : UInt64, p_context : Bytes) -> Int32 = "DnsAcquireContextHandle_W"
 
-// dll: DNSAPI.dll
-// p_cancel_handle: *DNS_QUERY_CANCEL (buffer)
+///|
+/// Win32 API `DnsCancelQuery` (`DNSAPI.dll`).
+/// - `p_cancel_handle`: `*DNS_QUERY_CANCEL` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnscancelquery>
 #cfg(platform="windows")
 #borrow(p_cancel_handle)
 pub extern "C" fn dns_cancel_query(p_cancel_handle : Bytes) -> Int32 = "DnsCancelQuery"
 
-// dll: DNSAPI.dll
-// p_name_list: *DNS_CONNECTION_NAME_LIST (buffer)
+///|
+/// Win32 API `DnsConnectionFreeNameList` (`DNSAPI.dll`).
+/// - `p_name_list`: `*DNS_CONNECTION_NAME_LIST` (buffer)
 #cfg(platform="windows")
 #borrow(p_name_list)
 pub extern "C" fn dns_connection_free_name_list(p_name_list : Bytes) -> Unit = "DnsConnectionFreeNameList"
 
-// dll: DNSAPI.dll
-// p_dns_buffer: *DNS_MESSAGE_BUFFER (buffer)
-// pp_record: ptr (buffer)
+///|
+/// Win32 API `DnsExtractRecordsFromMessage_W` (`DNSAPI.dll`).
+/// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
+/// - `pp_record`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pp_record)
 pub extern "C" fn dns_extract_records_from_message_w(p_dns_buffer : Bytes, w_message_length : UInt16, pp_record : Bytes) -> Int32 = "DnsExtractRecordsFromMessage_W"
 
-// dll: DNSAPI.dll
-// p_data: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DnsFree` (`DNSAPI.dll`).
+/// - `p_data`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfree>
 #cfg(platform="windows")
 pub extern "C" fn dns_free(p_data : UInt64, free_type : Int32) -> Unit = "DnsFree"
 
-// dll: DNSAPI.dll
-// pc_servers: ptr (buffer)
-// pp_servers: ptr (buffer)
+///|
+/// Win32 API `DnsFreeCustomServers` (`DNSAPI.dll`).
+/// - `pc_servers`: ptr (buffer)
+/// - `pp_servers`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreecustomservers>
 #cfg(platform="windows")
 #borrow(pc_servers, pp_servers)
 pub extern "C" fn dns_free_custom_servers(pc_servers : Bytes, pp_servers : Bytes) -> Unit = "DnsFreeCustomServers"
 
-// dll: DNSAPI.dll
-// proxy_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DnsFreeProxyName` (`DNSAPI.dll`).
+/// - `proxy_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreeproxyname>
 #cfg(platform="windows")
 pub extern "C" fn dns_free_proxy_name(proxy_name : UInt64) -> Unit = "DnsFreeProxyName"
 
-// dll: DNSAPI.dll
-// p_record: *DNS_RECORDA (buffer)
-// pf_flat: ptr (buffer)
+///|
+/// Win32 API `DnsIsFlatRecord` (`DNSAPI.dll`).
+/// - `p_record`: `*DNS_RECORDA` (buffer)
+/// - `pf_flat`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(p_record, pf_flat)
 pub extern "C" fn dns_is_flat_record(p_record : Bytes, ull_flags : UInt64, pf_flat : Bytes) -> Int32 = "DnsIsFlatRecord"
 
-// dll: DNSAPI.dll
-// p_name1: pointer typedef PSTR (addr; 0=NULL)
-// p_name2: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsNameCompare_A` (`DNSAPI.dll`).
+/// - `p_name1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `p_name2`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_a>
 #cfg(platform="windows")
 pub extern "C" fn dns_name_compare_a(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_A"
 
-// dll: DNSAPI.dll
-// p_name1: pointer typedef PWSTR (addr; 0=NULL)
-// p_name2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsNameCompare_W` (`DNSAPI.dll`).
+/// - `p_name1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_name2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_w>
 #cfg(platform="windows")
 pub extern "C" fn dns_name_compare_w(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_W"
 
-// dll: DNSAPI.dll
-// pws_adapter_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_reserved: ptr (addr; optional, 0=NULL)
-// p_buffer: ptr (addr; optional, 0=NULL)
-// p_buf_len: ptr (buffer)
+///|
+/// Win32 API `DnsQueryConfig` (`DNSAPI.dll`).
+/// - `pws_adapter_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_reserved`: ptr (addr; optional, 0=NULL)
+/// - `p_buffer`: ptr (addr; optional, 0=NULL)
+/// - `p_buf_len`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
 #borrow(p_buf_len)
 pub extern "C" fn dns_query_config(config : Int32, flag : UInt32, pws_adapter_name : UInt64, p_reserved : UInt64, p_buffer : UInt64, p_buf_len : Bytes) -> Int32 = "DnsQueryConfig"
 
-// dll: DNSAPI.dll
-// p_record1: *DNS_RECORDA (buffer)
-// p_record2: *DNS_RECORDA (buffer)
+///|
+/// Win32 API `DnsRecordCompare` (`DNSAPI.dll`).
+/// - `p_record1`: `*DNS_RECORDA` (buffer)
+/// - `p_record2`: `*DNS_RECORDA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcompare>
 #cfg(platform="windows")
 #borrow(p_record1, p_record2)
 pub extern "C" fn dns_record_compare(p_record1 : Bytes, p_record2 : Bytes) -> Int32 = "DnsRecordCompare"
 
-// dll: DNSAPI.dll
-// p_record: *DNS_RECORDA (buffer)
+///|
+/// Win32 API `DnsRecordCopyEx` (`DNSAPI.dll`).
+/// - `p_record`: `*DNS_RECORDA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcopyex>
 #cfg(platform="windows")
 #borrow(p_record)
 pub extern "C" fn dns_record_copy_ex(p_record : Bytes, char_set_in : Int32, char_set_out : Int32) -> UInt64 = "DnsRecordCopyEx"
 
-// dll: DNSAPI.dll
-// p_record_list: *DNS_RECORDA (buffer)
+///|
+/// Win32 API `DnsRecordSetDetach` (`DNSAPI.dll`).
+/// - `p_record_list`: `*DNS_RECORDA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordsetdetach>
 #cfg(platform="windows")
 #borrow(p_record_list)
 pub extern "C" fn dns_record_set_detach(p_record_list : Bytes) -> UInt64 = "DnsRecordSetDetach"
 
-// dll: DNSAPI.dll
+///|
+/// Win32 API `DnsReleaseContextHandle` (`DNSAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreleasecontexthandle>
 #cfg(platform="windows")
 pub extern "C" fn dns_release_context_handle(h_context : UInt64) -> Unit = "DnsReleaseContextHandle"
 
-// dll: DNSAPI.dll
-// psz_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsValidateName_A` (`DNSAPI.dll`).
+/// - `psz_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_a>
 #cfg(platform="windows")
 pub extern "C" fn dns_validate_name_a(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_A"
 
-// dll: DNSAPI.dll
-// psz_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsValidateName_W` (`DNSAPI.dll`).
+/// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
 #cfg(platform="windows")
 pub extern "C" fn dns_validate_name_w(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_W"
 
-// dll: DNSAPI.dll
-// p_dns_buffer: *DNS_MESSAGE_BUFFER (buffer)
-// pdw_buffer_size: ptr (buffer)
-// psz_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`).
+/// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
+/// - `pdw_buffer_size`: ptr (buffer)
+/// - `psz_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
 pub extern "C" fn dns_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_UTF8"
 
-// dll: DNSAPI.dll
-// p_dns_buffer: *DNS_MESSAGE_BUFFER (buffer)
-// pdw_buffer_size: ptr (buffer)
-// psz_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`).
+/// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
+/// - `pdw_buffer_size`: ptr (buffer)
+/// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
 pub extern "C" fn dns_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_W"

@@ -5,49 +5,61 @@
 ///|
 pub const WIN32_PACKAGE : String = "Nspapi"
 
-/// sizeof(SERVICE_ASYNC_INFO)
+///|
+/// `sizeof(SERVICE_ASYNC_INFO)` (x64 bytes).
 pub const SIZEOF_SERVICE_ASYNC_INFO : Int = 24
 
-/// offsetof(SERVICE_ASYNC_INFO, lpServiceCallbackProc)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, lpServiceCallbackProc)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_lpServiceCallbackProc : Int = 0
-/// offsetof(SERVICE_ASYNC_INFO, lParam)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, lParam)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_lParam : Int = 8
-/// offsetof(SERVICE_ASYNC_INFO, hAsyncTaskHandle)
+///|
+/// `offsetof(SERVICE_ASYNC_INFO, hAsyncTaskHandle)` (x64 bytes).
 pub const OFF_SERVICE_ASYNC_INFO_hAsyncTaskHandle : Int = 16
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpi_protocols: ptr (addr; optional, 0=NULL)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
-// lp_csaddr_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_length: ptr (buffer)
-// lp_alias_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpdw_alias_buffer_length: ptr (buffer)
+///|
+/// Win32 API `GetAddressByNameW` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - `lp_csaddr_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_length`: ptr (buffer)
+/// - `lp_alias_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpdw_alias_buffer_length`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
 pub extern "C" fn get_address_by_name_w(dw_name_space : UInt32, lp_service_type : Bytes, lp_service_name : UInt64, lpi_protocols : UInt64, dw_resolution : UInt32, lp_service_async_info : UInt64, lp_csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, lp_alias_buffer : UInt64, lpdw_alias_buffer_length : Bytes) -> Int32 = "GetAddressByNameW"
 
-// dll: MSWSOCK.dll
-// lp_service_type: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetNameByTypeW` (`MSWSOCK.dll`).
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_name_by_type_w(lp_service_type : Bytes, lp_service_name : UInt64, dw_name_length : UInt32) -> Int32 = "GetNameByTypeW"
 
-// dll: MSWSOCK.dll
-// lp_guid: *Guid (buffer)
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lpdw_buffer_size: ptr (buffer)
-// lp_service_async_info: *SERVICE_ASYNC_INFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetServiceW` (`MSWSOCK.dll`).
+/// - `lp_guid`: `*Guid` (buffer)
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lpdw_buffer_size`: ptr (buffer)
+/// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
 pub extern "C" fn get_service_w(dw_name_space : UInt32, lp_guid : Bytes, lp_service_name : UInt64, dw_properties : UInt32, lp_buffer : UInt64, lpdw_buffer_size : Bytes, lp_service_async_info : UInt64) -> Int32 = "GetServiceW"
 
-// dll: MSWSOCK.dll
-// lp_service_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_service_type: *Guid (buffer)
+///|
+/// Win32 API `GetTypeByNameW` (`MSWSOCK.dll`).
+/// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_service_type`: `*Guid` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
 pub extern "C" fn get_type_by_name_w(lp_service_name : UInt64, lp_service_type : Bytes) -> Int32 = "GetTypeByNameW"

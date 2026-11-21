@@ -188,6 +188,15 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
   for iface in self.interfaces {
     w.put_interface(iface)
   }
+  let mut n_docs = 0
+  for _, _ in self.doc_urls {
+    n_docs = n_docs + 1
+  }
+  w.put_u32(n_docs)
+  for k, url in self.doc_urls {
+    w.put_str(k)
+    w.put_str(url)
+  }
   Bytes::from_array(w.bytes[:])
 }
 
@@ -512,6 +521,26 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
     }
     i = i + 1
   }
+  let doc_urls : Map[String, String] = Map([])
+  if r.i < data.length() {
+    let nd = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < nd {
+      let k = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let url = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      doc_urls.set(k, url)
+      i = i + 1
+    }
+  }
   Ok(
     {
       schema: schema,
@@ -521,6 +550,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       constants: constants,
       struct_offsets: offsets,
       interfaces: interfaces,
+      doc_urls: doc_urls,
     },
   )
 }

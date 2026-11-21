@@ -5,234 +5,340 @@
 ///|
 pub const WIN32_PACKAGE : String = "Tlhelp32"
 
-/// sizeof(HEAPENTRY32)
+///|
+/// `sizeof(HEAPENTRY32)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heapentry32>
 pub const SIZEOF_HEAPENTRY32 : Int = 56
-/// sizeof(HEAPLIST32)
+///|
+/// `sizeof(HEAPLIST32)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heaplist32>
 pub const SIZEOF_HEAPLIST32 : Int = 32
-/// sizeof(MODULEENTRY32)
+///|
+/// `sizeof(MODULEENTRY32)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32>
 pub const SIZEOF_MODULEENTRY32 : Int = 568
-/// sizeof(MODULEENTRY32W)
+///|
+/// `sizeof(MODULEENTRY32W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32w>
 pub const SIZEOF_MODULEENTRY32W : Int = 1080
-/// sizeof(PROCESSENTRY32)
+///|
+/// `sizeof(PROCESSENTRY32)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32>
 pub const SIZEOF_PROCESSENTRY32 : Int = 304
-/// sizeof(PROCESSENTRY32W)
+///|
+/// `sizeof(PROCESSENTRY32W)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w>
 pub const SIZEOF_PROCESSENTRY32W : Int = 568
-/// sizeof(THREADENTRY32)
+///|
+/// `sizeof(THREADENTRY32)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-threadentry32>
 pub const SIZEOF_THREADENTRY32 : Int = 28
 
-/// offsetof(HEAPENTRY32, dwSize)
+///|
+/// `offsetof(HEAPENTRY32, dwSize)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwSize : Int = 0
-/// offsetof(HEAPENTRY32, hHandle)
+///|
+/// `offsetof(HEAPENTRY32, hHandle)` (x64 bytes).
 pub const OFF_HEAPENTRY32_hHandle : Int = 8
-/// offsetof(HEAPENTRY32, dwAddress)
+///|
+/// `offsetof(HEAPENTRY32, dwAddress)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwAddress : Int = 16
-/// offsetof(HEAPENTRY32, dwBlockSize)
+///|
+/// `offsetof(HEAPENTRY32, dwBlockSize)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwBlockSize : Int = 24
-/// offsetof(HEAPENTRY32, dwFlags)
+///|
+/// `offsetof(HEAPENTRY32, dwFlags)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwFlags : Int = 32
-/// offsetof(HEAPENTRY32, dwLockCount)
+///|
+/// `offsetof(HEAPENTRY32, dwLockCount)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwLockCount : Int = 36
-/// offsetof(HEAPENTRY32, dwResvd)
+///|
+/// `offsetof(HEAPENTRY32, dwResvd)` (x64 bytes).
 pub const OFF_HEAPENTRY32_dwResvd : Int = 40
-/// offsetof(HEAPENTRY32, th32ProcessID)
+///|
+/// `offsetof(HEAPENTRY32, th32ProcessID)` (x64 bytes).
 pub const OFF_HEAPENTRY32_th32ProcessID : Int = 44
-/// offsetof(HEAPENTRY32, th32HeapID)
+///|
+/// `offsetof(HEAPENTRY32, th32HeapID)` (x64 bytes).
 pub const OFF_HEAPENTRY32_th32HeapID : Int = 48
-/// offsetof(HEAPLIST32, dwSize)
+///|
+/// `offsetof(HEAPLIST32, dwSize)` (x64 bytes).
 pub const OFF_HEAPLIST32_dwSize : Int = 0
-/// offsetof(HEAPLIST32, th32ProcessID)
+///|
+/// `offsetof(HEAPLIST32, th32ProcessID)` (x64 bytes).
 pub const OFF_HEAPLIST32_th32ProcessID : Int = 8
-/// offsetof(HEAPLIST32, th32HeapID)
+///|
+/// `offsetof(HEAPLIST32, th32HeapID)` (x64 bytes).
 pub const OFF_HEAPLIST32_th32HeapID : Int = 16
-/// offsetof(HEAPLIST32, dwFlags)
+///|
+/// `offsetof(HEAPLIST32, dwFlags)` (x64 bytes).
 pub const OFF_HEAPLIST32_dwFlags : Int = 24
-/// offsetof(MODULEENTRY32, dwSize)
+///|
+/// `offsetof(MODULEENTRY32, dwSize)` (x64 bytes).
 pub const OFF_MODULEENTRY32_dwSize : Int = 0
-/// offsetof(MODULEENTRY32, th32ModuleID)
+///|
+/// `offsetof(MODULEENTRY32, th32ModuleID)` (x64 bytes).
 pub const OFF_MODULEENTRY32_th32ModuleID : Int = 4
-/// offsetof(MODULEENTRY32, th32ProcessID)
+///|
+/// `offsetof(MODULEENTRY32, th32ProcessID)` (x64 bytes).
 pub const OFF_MODULEENTRY32_th32ProcessID : Int = 8
-/// offsetof(MODULEENTRY32, GlblcntUsage)
+///|
+/// `offsetof(MODULEENTRY32, GlblcntUsage)` (x64 bytes).
 pub const OFF_MODULEENTRY32_GlblcntUsage : Int = 12
-/// offsetof(MODULEENTRY32, ProccntUsage)
+///|
+/// `offsetof(MODULEENTRY32, ProccntUsage)` (x64 bytes).
 pub const OFF_MODULEENTRY32_ProccntUsage : Int = 16
-/// offsetof(MODULEENTRY32, modBaseAddr)
+///|
+/// `offsetof(MODULEENTRY32, modBaseAddr)` (x64 bytes).
 pub const OFF_MODULEENTRY32_modBaseAddr : Int = 24
-/// offsetof(MODULEENTRY32, modBaseSize)
+///|
+/// `offsetof(MODULEENTRY32, modBaseSize)` (x64 bytes).
 pub const OFF_MODULEENTRY32_modBaseSize : Int = 32
-/// offsetof(MODULEENTRY32, hModule)
+///|
+/// `offsetof(MODULEENTRY32, hModule)` (x64 bytes).
 pub const OFF_MODULEENTRY32_hModule : Int = 40
-/// offsetof(MODULEENTRY32, szModule)
+///|
+/// `offsetof(MODULEENTRY32, szModule)` (x64 bytes).
 pub const OFF_MODULEENTRY32_szModule : Int = 48
-/// offsetof(MODULEENTRY32, szExePath)
+///|
+/// `offsetof(MODULEENTRY32, szExePath)` (x64 bytes).
 pub const OFF_MODULEENTRY32_szExePath : Int = 304
-/// offsetof(MODULEENTRY32W, dwSize)
+///|
+/// `offsetof(MODULEENTRY32W, dwSize)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_dwSize : Int = 0
-/// offsetof(MODULEENTRY32W, th32ModuleID)
+///|
+/// `offsetof(MODULEENTRY32W, th32ModuleID)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_th32ModuleID : Int = 4
-/// offsetof(MODULEENTRY32W, th32ProcessID)
+///|
+/// `offsetof(MODULEENTRY32W, th32ProcessID)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_th32ProcessID : Int = 8
-/// offsetof(MODULEENTRY32W, GlblcntUsage)
+///|
+/// `offsetof(MODULEENTRY32W, GlblcntUsage)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_GlblcntUsage : Int = 12
-/// offsetof(MODULEENTRY32W, ProccntUsage)
+///|
+/// `offsetof(MODULEENTRY32W, ProccntUsage)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_ProccntUsage : Int = 16
-/// offsetof(MODULEENTRY32W, modBaseAddr)
+///|
+/// `offsetof(MODULEENTRY32W, modBaseAddr)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_modBaseAddr : Int = 24
-/// offsetof(MODULEENTRY32W, modBaseSize)
+///|
+/// `offsetof(MODULEENTRY32W, modBaseSize)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_modBaseSize : Int = 32
-/// offsetof(MODULEENTRY32W, hModule)
+///|
+/// `offsetof(MODULEENTRY32W, hModule)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_hModule : Int = 40
-/// offsetof(MODULEENTRY32W, szModule)
+///|
+/// `offsetof(MODULEENTRY32W, szModule)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_szModule : Int = 48
-/// offsetof(MODULEENTRY32W, szExePath)
+///|
+/// `offsetof(MODULEENTRY32W, szExePath)` (x64 bytes).
 pub const OFF_MODULEENTRY32W_szExePath : Int = 560
-/// offsetof(PROCESSENTRY32, dwSize)
+///|
+/// `offsetof(PROCESSENTRY32, dwSize)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_dwSize : Int = 0
-/// offsetof(PROCESSENTRY32, cntUsage)
+///|
+/// `offsetof(PROCESSENTRY32, cntUsage)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_cntUsage : Int = 4
-/// offsetof(PROCESSENTRY32, th32ProcessID)
+///|
+/// `offsetof(PROCESSENTRY32, th32ProcessID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_th32ProcessID : Int = 8
-/// offsetof(PROCESSENTRY32, th32DefaultHeapID)
+///|
+/// `offsetof(PROCESSENTRY32, th32DefaultHeapID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_th32DefaultHeapID : Int = 16
-/// offsetof(PROCESSENTRY32, th32ModuleID)
+///|
+/// `offsetof(PROCESSENTRY32, th32ModuleID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_th32ModuleID : Int = 24
-/// offsetof(PROCESSENTRY32, cntThreads)
+///|
+/// `offsetof(PROCESSENTRY32, cntThreads)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_cntThreads : Int = 28
-/// offsetof(PROCESSENTRY32, th32ParentProcessID)
+///|
+/// `offsetof(PROCESSENTRY32, th32ParentProcessID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_th32ParentProcessID : Int = 32
-/// offsetof(PROCESSENTRY32, pcPriClassBase)
+///|
+/// `offsetof(PROCESSENTRY32, pcPriClassBase)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_pcPriClassBase : Int = 36
-/// offsetof(PROCESSENTRY32, dwFlags)
+///|
+/// `offsetof(PROCESSENTRY32, dwFlags)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_dwFlags : Int = 40
-/// offsetof(PROCESSENTRY32, szExeFile)
+///|
+/// `offsetof(PROCESSENTRY32, szExeFile)` (x64 bytes).
 pub const OFF_PROCESSENTRY32_szExeFile : Int = 44
-/// offsetof(PROCESSENTRY32W, dwSize)
+///|
+/// `offsetof(PROCESSENTRY32W, dwSize)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_dwSize : Int = 0
-/// offsetof(PROCESSENTRY32W, cntUsage)
+///|
+/// `offsetof(PROCESSENTRY32W, cntUsage)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_cntUsage : Int = 4
-/// offsetof(PROCESSENTRY32W, th32ProcessID)
+///|
+/// `offsetof(PROCESSENTRY32W, th32ProcessID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_th32ProcessID : Int = 8
-/// offsetof(PROCESSENTRY32W, th32DefaultHeapID)
+///|
+/// `offsetof(PROCESSENTRY32W, th32DefaultHeapID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_th32DefaultHeapID : Int = 16
-/// offsetof(PROCESSENTRY32W, th32ModuleID)
+///|
+/// `offsetof(PROCESSENTRY32W, th32ModuleID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_th32ModuleID : Int = 24
-/// offsetof(PROCESSENTRY32W, cntThreads)
+///|
+/// `offsetof(PROCESSENTRY32W, cntThreads)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_cntThreads : Int = 28
-/// offsetof(PROCESSENTRY32W, th32ParentProcessID)
+///|
+/// `offsetof(PROCESSENTRY32W, th32ParentProcessID)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_th32ParentProcessID : Int = 32
-/// offsetof(PROCESSENTRY32W, pcPriClassBase)
+///|
+/// `offsetof(PROCESSENTRY32W, pcPriClassBase)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_pcPriClassBase : Int = 36
-/// offsetof(PROCESSENTRY32W, dwFlags)
+///|
+/// `offsetof(PROCESSENTRY32W, dwFlags)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_dwFlags : Int = 40
-/// offsetof(PROCESSENTRY32W, szExeFile)
+///|
+/// `offsetof(PROCESSENTRY32W, szExeFile)` (x64 bytes).
 pub const OFF_PROCESSENTRY32W_szExeFile : Int = 44
-/// offsetof(THREADENTRY32, dwSize)
+///|
+/// `offsetof(THREADENTRY32, dwSize)` (x64 bytes).
 pub const OFF_THREADENTRY32_dwSize : Int = 0
-/// offsetof(THREADENTRY32, cntUsage)
+///|
+/// `offsetof(THREADENTRY32, cntUsage)` (x64 bytes).
 pub const OFF_THREADENTRY32_cntUsage : Int = 4
-/// offsetof(THREADENTRY32, th32ThreadID)
+///|
+/// `offsetof(THREADENTRY32, th32ThreadID)` (x64 bytes).
 pub const OFF_THREADENTRY32_th32ThreadID : Int = 8
-/// offsetof(THREADENTRY32, th32OwnerProcessID)
+///|
+/// `offsetof(THREADENTRY32, th32OwnerProcessID)` (x64 bytes).
 pub const OFF_THREADENTRY32_th32OwnerProcessID : Int = 12
-/// offsetof(THREADENTRY32, tpBasePri)
+///|
+/// `offsetof(THREADENTRY32, tpBasePri)` (x64 bytes).
 pub const OFF_THREADENTRY32_tpBasePri : Int = 16
-/// offsetof(THREADENTRY32, tpDeltaPri)
+///|
+/// `offsetof(THREADENTRY32, tpDeltaPri)` (x64 bytes).
 pub const OFF_THREADENTRY32_tpDeltaPri : Int = 20
-/// offsetof(THREADENTRY32, dwFlags)
+///|
+/// `offsetof(THREADENTRY32, dwFlags)` (x64 bytes).
 pub const OFF_THREADENTRY32_dwFlags : Int = 24
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CreateToolhelp32Snapshot` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
 pub extern "C" fn create_toolhelp32_snapshot(dw_flags : UInt32, th32process_id : UInt32) -> UInt64 = "CreateToolhelp32Snapshot"
 
-// dll: KERNEL32.dll
-// lphe: *HEAPENTRY32 (buffer)
+///|
+/// Win32 API `Heap32First` (`KERNEL32.dll`).
+/// - `lphe`: `*HEAPENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
 #cfg(platform="windows")
 #borrow(lphe)
 pub extern "C" fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Int32 = "Heap32First"
 
-// dll: KERNEL32.dll
-// lphl: *HEAPLIST32 (buffer)
+///|
+/// Win32 API `Heap32ListFirst` (`KERNEL32.dll`).
+/// - `lphl`: `*HEAPLIST32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
 #borrow(lphl)
 pub extern "C" fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListFirst"
 
-// dll: KERNEL32.dll
-// lphl: *HEAPLIST32 (buffer)
+///|
+/// Win32 API `Heap32ListNext` (`KERNEL32.dll`).
+/// - `lphl`: `*HEAPLIST32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
 #borrow(lphl)
 pub extern "C" fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListNext"
 
-// dll: KERNEL32.dll
-// lphe: *HEAPENTRY32 (buffer)
+///|
+/// Win32 API `Heap32Next` (`KERNEL32.dll`).
+/// - `lphe`: `*HEAPENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next>
 #cfg(platform="windows")
 #borrow(lphe)
 pub extern "C" fn heap32_next(lphe : Bytes) -> Int32 = "Heap32Next"
 
-// dll: KERNEL32.dll
-// lpme: *MODULEENTRY32 (buffer)
+///|
+/// Win32 API `Module32First` (`KERNEL32.dll`).
+/// - `lpme`: `*MODULEENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
 #borrow(lpme)
 pub extern "C" fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32First"
 
-// dll: KERNEL32.dll
-// lpme: *MODULEENTRY32W (buffer)
+///|
+/// Win32 API `Module32FirstW` (`KERNEL32.dll`).
+/// - `lpme`: `*MODULEENTRY32W` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
 #borrow(lpme)
 pub extern "C" fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32FirstW"
 
-// dll: KERNEL32.dll
-// lpme: *MODULEENTRY32 (buffer)
+///|
+/// Win32 API `Module32Next` (`KERNEL32.dll`).
+/// - `lpme`: `*MODULEENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
 #cfg(platform="windows")
 #borrow(lpme)
 pub extern "C" fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32Next"
 
-// dll: KERNEL32.dll
-// lpme: *MODULEENTRY32W (buffer)
+///|
+/// Win32 API `Module32NextW` (`KERNEL32.dll`).
+/// - `lpme`: `*MODULEENTRY32W` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
 #borrow(lpme)
 pub extern "C" fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32NextW"
 
-// dll: KERNEL32.dll
-// lppe: *PROCESSENTRY32 (buffer)
+///|
+/// Win32 API `Process32First` (`KERNEL32.dll`).
+/// - `lppe`: `*PROCESSENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
 #borrow(lppe)
 pub extern "C" fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32First"
 
-// dll: KERNEL32.dll
-// lppe: *PROCESSENTRY32W (buffer)
+///|
+/// Win32 API `Process32FirstW` (`KERNEL32.dll`).
+/// - `lppe`: `*PROCESSENTRY32W` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
 #borrow(lppe)
 pub extern "C" fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32FirstW"
 
-// dll: KERNEL32.dll
-// lppe: *PROCESSENTRY32 (buffer)
+///|
+/// Win32 API `Process32Next` (`KERNEL32.dll`).
+/// - `lppe`: `*PROCESSENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
 #borrow(lppe)
 pub extern "C" fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32Next"
 
-// dll: KERNEL32.dll
-// lppe: *PROCESSENTRY32W (buffer)
+///|
+/// Win32 API `Process32NextW` (`KERNEL32.dll`).
+/// - `lppe`: `*PROCESSENTRY32W` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
 #borrow(lppe)
 pub extern "C" fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32NextW"
 
-// dll: KERNEL32.dll
-// lpte: *THREADENTRY32 (buffer)
+///|
+/// Win32 API `Thread32First` (`KERNEL32.dll`).
+/// - `lpte`: `*THREADENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
 #borrow(lpte)
 pub extern "C" fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32First"
 
-// dll: KERNEL32.dll
-// lpte: *THREADENTRY32 (buffer)
+///|
+/// Win32 API `Thread32Next` (`KERNEL32.dll`).
+/// - `lpte`: `*THREADENTRY32` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
 #cfg(platform="windows")
 #borrow(lpte)
 pub extern "C" fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32Next"
 
-// dll: KERNEL32.dll
-// lp_base_address: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_number_of_bytes_read: ptr (buffer)
+///|
+/// Win32 API `Toolhelp32ReadProcessMemory` (`KERNEL32.dll`).
+/// - `lp_base_address`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_number_of_bytes_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_read)
 pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_base_address : UInt64, lp_buffer : UInt64, cb_read : UInt64, lp_number_of_bytes_read : Bytes) -> Int32 = "Toolhelp32ReadProcessMemory"

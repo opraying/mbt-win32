@@ -48,65 +48,83 @@ fn winrt_take_string(raw : UInt64) -> String {
 // `Windows.Storage.FileAttributes` (u4)
 
 ///|
+/// `Windows.Storage.FileAttributes::Normal` = `0U`.
 pub const FILE_ATTRIBUTES_NORMAL : UInt = 0U
 
 ///|
+/// `Windows.Storage.FileAttributes::ReadOnly` = `1U`.
 pub const FILE_ATTRIBUTES_READ_ONLY : UInt = 1U
 
 ///|
+/// `Windows.Storage.FileAttributes::Directory` = `16U`.
 pub const FILE_ATTRIBUTES_DIRECTORY : UInt = 16U
 
 ///|
+/// `Windows.Storage.FileAttributes::Archive` = `32U`.
 pub const FILE_ATTRIBUTES_ARCHIVE : UInt = 32U
 
 ///|
+/// `Windows.Storage.FileAttributes::Temporary` = `256U`.
 pub const FILE_ATTRIBUTES_TEMPORARY : UInt = 256U
 
 ///|
+/// `Windows.Storage.FileAttributes::LocallyIncomplete` = `512U`.
 pub const FILE_ATTRIBUTES_LOCALLY_INCOMPLETE : UInt = 512U
 
 // `Windows.Storage.StorageItemTypes` (u4)
 
 ///|
+/// `Windows.Storage.StorageItemTypes::None` = `0U`.
 pub const STORAGE_ITEM_TYPES_NONE : UInt = 0U
 
 ///|
+/// `Windows.Storage.StorageItemTypes::File` = `1U`.
 pub const STORAGE_ITEM_TYPES_FILE : UInt = 1U
 
 ///|
+/// `Windows.Storage.StorageItemTypes::Folder` = `2U`.
 pub const STORAGE_ITEM_TYPES_FOLDER : UInt = 2U
 
 // `Windows.Storage.NameCollisionOption` (i4)
 
 ///|
+/// `Windows.Storage.NameCollisionOption::GenerateUniqueName` = `0`.
 pub const NAME_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int = 0
 
 ///|
+/// `Windows.Storage.NameCollisionOption::ReplaceExisting` = `1`.
 pub const NAME_COLLISION_OPTION_REPLACE_EXISTING : Int = 1
 
 ///|
+/// `Windows.Storage.NameCollisionOption::FailIfExists` = `2`.
 pub const NAME_COLLISION_OPTION_FAIL_IF_EXISTS : Int = 2
 
 // `Windows.Storage.StorageDeleteOption` (i4)
 
 ///|
+/// `Windows.Storage.StorageDeleteOption::Default` = `0`.
 pub const STORAGE_DELETE_OPTION_DEFAULT : Int = 0
 
 ///|
+/// `Windows.Storage.StorageDeleteOption::PermanentDelete` = `1`.
 pub const STORAGE_DELETE_OPTION_PERMANENT_DELETE : Int = 1
 
 // `Windows.Storage.CreationCollisionOption` (i4)
 
 ///|
+/// `Windows.Storage.CreationCollisionOption::GenerateUniqueName` = `0`.
 pub const CREATION_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int = 0
 
 ///|
+/// `Windows.Storage.CreationCollisionOption::ReplaceExisting` = `1`.
 pub const CREATION_COLLISION_OPTION_REPLACE_EXISTING : Int = 1
 
 ///|
+/// `Windows.Storage.CreationCollisionOption::FailIfExists` = `2`.
 pub const CREATION_COLLISION_OPTION_FAIL_IF_EXISTS : Int = 2
 
 ///|
+/// `Windows.Storage.CreationCollisionOption::OpenIfExists` = `3`.
 pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int = 3
 
 // ---------------------------------------------------------------------------
@@ -115,6 +133,7 @@ pub const CREATION_COLLISION_OPTION_OPEN_IF_EXISTS : Int = 3
 
 ///|
 /// `Windows.Storage.IStorageItem` {4207a996-ca2f-42f7-bde8-8b10457a7f30}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istorageitem>
 pub struct IStorageItem {
   ptr : @Win32Runtime.ComPtr
 }
@@ -292,6 +311,7 @@ pub fn IStorageItem::is_of_type(self : IStorageItem, type_ : UInt) -> Bool raise
 
 ///|
 /// `Windows.Storage.IPathIOStatics` {0f2f3758-8ec7-4381-922b-8f6c07d288f3}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.ipathiostatics>
 pub struct IPathIOStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -652,6 +672,7 @@ pub fn IPathIOStatics::write_bytes_async_completed_handler_iid() -> @Win32Runtim
 
 ///|
 /// `Windows.Storage.IStorageFolder` {72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolder>
 pub struct IStorageFolder {
   ptr : @Win32Runtime.ComPtr
 }
@@ -940,6 +961,7 @@ pub fn IStorageFolder::get_items_async_overload_default_start_and_count_complete
 
 ///|
 /// `Windows.Storage.Search.IQueryOptions` {1e5e46ee-0f45-4838-a8e9-d0479d446c30}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptions>
 pub struct IQueryOptions {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1150,6 +1172,7 @@ pub fn IQueryOptions::set_property_prefetch(self : IQueryOptions, options : UInt
 
 ///|
 /// `Windows.Storage.IStorageFolderStatics` {08f327ff-85d5-48b9-aee9-28511e339f9f}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics>
 pub struct IStorageFolderStatics {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1216,6 +1239,7 @@ pub fn IStorageFolderStatics::get_folder_from_path_async_completed_handler_iid()
 
 ///|
 /// `Windows.Storage.IStorageFolderStatics2` {b4656dc3-71d2-467d-8b29-371f0f62bf6f}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefolderstatics2>
 pub struct IStorageFolderStatics2 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1286,6 +1310,7 @@ pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_completed_han
 
 ///|
 /// `Windows.Storage.Search.IQueryOptionsFactory` {032e1f8c-a9c1-4e71-8011-0dee9d4811a3}: an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.iqueryoptionsfactory>
 pub struct IQueryOptionsFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1346,6 +1371,7 @@ pub fn IQueryOptionsFactory::create_common_folder_query(self : IQueryOptionsFact
 
 ///|
 /// `Windows.Foundation.IAsyncOperation`1<Windows.Storage.StorageFolder>` (`pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b}))`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncoperation`1>
 pub struct IAsyncOperation_StorageFolder {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1426,6 +1452,7 @@ pub fn IAsyncOperation_StorageFolder::get_results(self : IAsyncOperation_Storage
 
 ///|
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
   ptr : @Win32Runtime.ComPtr
 }
@@ -1592,6 +1619,7 @@ pub fn IVector_String::replace_all(self : IVector_String, items : Array[String])
 
 ///|
 /// Runtime class name of `Windows.Storage.PathIO`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.pathio>
 pub const PATH_IO_CLASS : String = "Windows.Storage.PathIO"
 
 ///|
@@ -1611,6 +1639,7 @@ pub fn path_io_statics() -> IPathIOStatics raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Storage.StorageFolder`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.storagefolder>
 pub const STORAGE_FOLDER_CLASS : String = "Windows.Storage.StorageFolder"
 
 ///|
@@ -1642,6 +1671,7 @@ pub fn storage_folder_statics() -> IStorageFolderStatics raise @Win32Runtime.Win
 
 ///|
 /// Runtime class name of `Windows.Storage.Search.QueryOptions`.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.search.queryoptions>
 pub const QUERY_OPTIONS_CLASS : String = "Windows.Storage.Search.QueryOptions"
 
 ///|

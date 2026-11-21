@@ -5,102 +5,126 @@
 ///|
 pub const WIN32_PACKAGE : String = "Icu"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_charDigitValue` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_char_digit_value(c : Int32) -> Int32 = "u_charDigitValue"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_charDirection` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_char_direction(c : Int32) -> Int32 = "u_charDirection"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_charMirror` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_char_mirror(c : Int32) -> Int32 = "u_charMirror"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_charType` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_char_type(c : Int32) -> Byte = "u_charType"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_digit` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_digit(ch : Int32, radix : Byte) -> Int32 = "u_digit"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_errorName` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_error_name(code : Int32) -> UInt64 = "u_errorName"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_foldCase` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_fold_case(c : Int32, options : UInt32) -> Int32 = "u_foldCase"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_forDigit` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_for_digit(digit : Int32, radix : Byte) -> Int32 = "u_forDigit"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_getCombiningClass` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_get_combining_class(c : Int32) -> Byte = "u_getCombiningClass"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_hasBinaryProperty` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_has_binary_property(c : Int32, which : Int32) -> Byte = "u_hasBinaryProperty"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isUWhiteSpace` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_is_u_white_space(c : Int32) -> Byte = "u_isUWhiteSpace"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isalnum` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isalnum(c : Int32) -> Byte = "u_isalnum"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isalpha` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isalpha(c : Int32) -> Byte = "u_isalpha"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isblank` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isblank(c : Int32) -> Byte = "u_isblank"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isdigit` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isdigit(c : Int32) -> Byte = "u_isdigit"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_islower` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_islower(c : Int32) -> Byte = "u_islower"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_ispunct` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_ispunct(c : Int32) -> Byte = "u_ispunct"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isspace` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isspace(c : Int32) -> Byte = "u_isspace"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_isupper` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_isupper(c : Int32) -> Byte = "u_isupper"
 
-// dll: icuuc.dll
-// s1: ptr (addr; 0=NULL)
-// s2: ptr (addr; 0=NULL)
+///|
+/// Win32 API `u_strcmp` (`icuuc.dll`).
+/// - `s1`: ptr (addr; 0=NULL)
+/// - `s2`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn u_strcmp(s1 : UInt64, s2 : UInt64) -> Int32 = "u_strcmp"
 
-// dll: icuuc.dll
-// s: ptr (addr; 0=NULL)
+///|
+/// Win32 API `u_strlen` (`icuuc.dll`).
+/// - `s`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn u_strlen(s : UInt64) -> Int32 = "u_strlen"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_tolower` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_tolower(c : Int32) -> Int32 = "u_tolower"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_totitle` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_totitle(c : Int32) -> Int32 = "u_totitle"
 
-// dll: icuuc.dll
+///|
+/// Win32 API `u_toupper` (`icuuc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn u_toupper(c : Int32) -> Int32 = "u_toupper"
 

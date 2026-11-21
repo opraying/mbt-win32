@@ -5,41 +5,69 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mmdeviceapi"
 
-/// sizeof(PROPVARIANT)
+///|
+/// `sizeof(PROPERTYKEY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-propertykey>
+pub const SIZEOF_PROPERTYKEY : Int = 20
+///|
+/// `sizeof(PROPVARIANT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant>
 pub const SIZEOF_PROPVARIANT : Int = 24
 
-/// offsetof(PROPVARIANT, Anonymous)
+///|
+/// `offsetof(PROPERTYKEY, fmtid)` (x64 bytes).
+pub const OFF_PROPERTYKEY_fmtid : Int = 0
+///|
+/// `offsetof(PROPERTYKEY, pid)` (x64 bytes).
+pub const OFF_PROPERTYKEY_pid : Int = 16
+///|
+/// `offsetof(PROPVARIANT, Anonymous)` (x64 bytes).
 pub const OFF_PROPVARIANT_Anonymous : Int = 0
 
 ///|
+/// Win32 constant `DEVICE_STATEMASK_ALL`.
 pub const DEVICE_STATEMASK_ALL : UInt32 = 15U
 ///|
+/// Win32 constant `DEVICE_STATE_ACTIVE`.
 pub const DEVICE_STATE_ACTIVE : UInt32 = 1U
 ///|
+/// Win32 constant `DEVICE_STATE_DISABLED`.
 pub const DEVICE_STATE_DISABLED : UInt32 = 2U
 ///|
+/// Win32 constant `DEVICE_STATE_NOTPRESENT`.
 pub const DEVICE_STATE_NOTPRESENT : UInt32 = 4U
 ///|
+/// Win32 constant `DEVICE_STATE_UNPLUGGED`.
 pub const DEVICE_STATE_UNPLUGGED : UInt32 = 8U
 ///|
+/// Win32 constant `EDataFlow_enum_count`.
 pub const EDataFlow_enum_count : Int32 = 3
 ///|
+/// Win32 constant `ERole_enum_count`.
 pub const ERole_enum_count : Int32 = 3
 ///|
+/// Win32 constant `eAll`.
 pub const EAll : Int32 = 2
 ///|
+/// Win32 constant `eCapture`.
 pub const ECapture : Int32 = 1
 ///|
+/// Win32 constant `eCommunications`.
 pub const ECommunications : Int32 = 2
 ///|
+/// Win32 constant `eConsole`.
 pub const EConsole : Int32 = 0
 ///|
+/// Win32 constant `eMultimedia`.
 pub const EMultimedia : Int32 = 1
 ///|
+/// Win32 constant `eRender`.
 pub const ERender : Int32 = 0
 
-// dll: OLE32.dll
-// pvar: *PROPVARIANT (buffer)
+///|
+/// Win32 API `PropVariantClear` (`OLE32.dll`).
+/// - `pvar`: `*PROPVARIANT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-propvariantclear>
 #cfg(platform="windows")
 #borrow(pvar)
 pub extern "C" fn prop_variant_clear(pvar : Bytes) -> Int32 = "PropVariantClear"
@@ -64,6 +92,7 @@ pub fn iid_imm_device() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDevice` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevice>
 pub struct IMMDevice {
   ptr : @Win32Runtime.ComPtr
 }
@@ -154,6 +183,7 @@ pub fn iid_imm_device_collection() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDeviceCollection` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevicecollection>
 pub struct IMMDeviceCollection {
   ptr : @Win32Runtime.ComPtr
 }
@@ -232,6 +262,7 @@ pub fn iid_imm_device_enumerator() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDeviceEnumerator` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdeviceenumerator>
 pub struct IMMDeviceEnumerator {
   ptr : @Win32Runtime.ComPtr
 }
@@ -328,6 +359,7 @@ pub fn iid_imm_endpoint() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMEndpoint` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immendpoint>
 pub struct IMMEndpoint {
   ptr : @Win32Runtime.ComPtr
 }
@@ -400,6 +432,7 @@ pub fn iid_i_property_store() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IPropertyStore` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystore>
 pub struct IPropertyStore {
   ptr : @Win32Runtime.ComPtr
 }

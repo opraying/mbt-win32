@@ -5,189 +5,264 @@
 ///|
 pub const WIN32_PACKAGE : String = "Fileapi"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
-/// sizeof(WIN32_FIND_DATAW)
+///|
+/// `sizeof(WIN32_FIND_DATAW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw>
 pub const SIZEOF_WIN32_FIND_DATAW : Int = 592
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
-/// offsetof(WIN32_FIND_DATAW, dwFileAttributes)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwFileAttributes)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwFileAttributes : Int = 0
-/// offsetof(WIN32_FIND_DATAW, ftCreationTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftCreationTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftCreationTime : Int = 4
-/// offsetof(WIN32_FIND_DATAW, ftLastAccessTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftLastAccessTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftLastAccessTime : Int = 12
-/// offsetof(WIN32_FIND_DATAW, ftLastWriteTime)
+///|
+/// `offsetof(WIN32_FIND_DATAW, ftLastWriteTime)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_ftLastWriteTime : Int = 20
-/// offsetof(WIN32_FIND_DATAW, nFileSizeHigh)
+///|
+/// `offsetof(WIN32_FIND_DATAW, nFileSizeHigh)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_nFileSizeHigh : Int = 28
-/// offsetof(WIN32_FIND_DATAW, nFileSizeLow)
+///|
+/// `offsetof(WIN32_FIND_DATAW, nFileSizeLow)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_nFileSizeLow : Int = 32
-/// offsetof(WIN32_FIND_DATAW, dwReserved0)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwReserved0)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwReserved0 : Int = 36
-/// offsetof(WIN32_FIND_DATAW, dwReserved1)
+///|
+/// `offsetof(WIN32_FIND_DATAW, dwReserved1)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_dwReserved1 : Int = 40
-/// offsetof(WIN32_FIND_DATAW, cFileName)
+///|
+/// `offsetof(WIN32_FIND_DATAW, cFileName)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_cFileName : Int = 44
-/// offsetof(WIN32_FIND_DATAW, cAlternateFileName)
+///|
+/// `offsetof(WIN32_FIND_DATAW, cAlternateFileName)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int = 564
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `AreFileApisANSI` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-arefileapisansi>
 #cfg(platform="windows")
 pub extern "C" fn are_file_apis_ansi() -> Int32 = "AreFileApisANSI"
 
-// dll: KERNEL32.dll
-// lp_path_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateDirectoryW` (`KERNEL32.dll`).
+/// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn create_directory_w(lp_path_name : UInt64, lp_security_attributes : UInt64) -> Int32 = "CreateDirectoryW"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// h_template_file: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateFileA` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilea>
 #cfg(platform="windows")
 pub extern "C" fn create_file_a(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> UInt64 = "CreateFileA"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
-// h_template_file: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateFileW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilew>
 #cfg(platform="windows")
 pub extern "C" fn create_file_w(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> UInt64 = "CreateFileW"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `DeleteFileA` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilea>
 #cfg(platform="windows")
 pub extern "C" fn delete_file_a(lp_file_name : UInt64) -> Int32 = "DeleteFileA"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DeleteFileW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilew>
 #cfg(platform="windows")
 pub extern "C" fn delete_file_w(lp_file_name : UInt64) -> Int32 = "DeleteFileW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `FindClose` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
 #cfg(platform="windows")
 pub extern "C" fn find_close(h_find_file : UInt64) -> Int32 = "FindClose"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_find_file_data: *WIN32_FIND_DATAW (buffer)
+///|
+/// Win32 API `FindFirstFileW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_find_file_data`: `*WIN32_FIND_DATAW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findfirstfilew>
 #cfg(platform="windows")
 #borrow(lp_find_file_data)
 pub extern "C" fn find_first_file_w(lp_file_name : UInt64, lp_find_file_data : Bytes) -> UInt64 = "FindFirstFileW"
 
-// dll: KERNEL32.dll
-// lp_find_file_data: *WIN32_FIND_DATAW (buffer)
+///|
+/// Win32 API `FindNextFileW` (`KERNEL32.dll`).
+/// - `lp_find_file_data`: `*WIN32_FIND_DATAW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findnextfilew>
 #cfg(platform="windows")
 #borrow(lp_find_file_data)
 pub extern "C" fn find_next_file_w(h_find_file : UInt64, lp_find_file_data : Bytes) -> Int32 = "FindNextFileW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `FlushFileBuffers` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
 #cfg(platform="windows")
 pub extern "C" fn flush_file_buffers(h_file : UInt64) -> Int32 = "FlushFileBuffers"
 
-// dll: KERNEL32.dll
-// lp_directory_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_free_bytes_available_to_caller: ptr (addr; optional, 0=NULL)
-// lp_total_number_of_bytes: ptr (addr; optional, 0=NULL)
-// lp_total_number_of_free_bytes: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetDiskFreeSpaceExW` (`KERNEL32.dll`).
+/// - `lp_directory_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_free_bytes_available_to_caller`: ptr (addr; optional, 0=NULL)
+/// - `lp_total_number_of_bytes`: ptr (addr; optional, 0=NULL)
+/// - `lp_total_number_of_free_bytes`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getdiskfreespaceexw>
 #cfg(platform="windows")
 pub extern "C" fn get_disk_free_space_ex_w(lp_directory_name : UInt64, lp_free_bytes_available_to_caller : UInt64, lp_total_number_of_bytes : UInt64, lp_total_number_of_free_bytes : UInt64) -> Int32 = "GetDiskFreeSpaceExW"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFileAttributesA` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_attributes_a(lp_file_name : UInt64) -> UInt32 = "GetFileAttributesA"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFileAttributesW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesw>
 #cfg(platform="windows")
 pub extern "C" fn get_file_attributes_w(lp_file_name : UInt64) -> UInt32 = "GetFileAttributesW"
 
-// dll: KERNEL32.dll
-// lp_file_size_high: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetFileSize` (`KERNEL32.dll`).
+/// - `lp_file_size_high`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesize>
 #cfg(platform="windows")
 pub extern "C" fn get_file_size(h_file : UInt64, lp_file_size_high : UInt64) -> UInt32 = "GetFileSize"
 
-// dll: KERNEL32.dll
-// lp_file_size: ptr (buffer)
+///|
+/// Win32 API `GetFileSizeEx` (`KERNEL32.dll`).
+/// - `lp_file_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesizeex>
 #cfg(platform="windows")
 #borrow(lp_file_size)
 pub extern "C" fn get_file_size_ex(h_file : UInt64, lp_file_size : Bytes) -> Int32 = "GetFileSizeEx"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetFileType` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfiletype>
 #cfg(platform="windows")
 pub extern "C" fn get_file_type(h_file : UInt64) -> UInt32 = "GetFileType"
 
-// dll: KERNEL32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_file_part: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetFullPathNameW` (`KERNEL32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_file_part`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfullpathnamew>
 #cfg(platform="windows")
 pub extern "C" fn get_full_path_name_w(lp_file_name : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "GetFullPathNameW"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetLogicalDriveStringsW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getlogicaldrivestringsw>
 #cfg(platform="windows")
 pub extern "C" fn get_logical_drive_strings_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetLogicalDriveStringsW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetLogicalDrives` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getlogicaldrives>
 #cfg(platform="windows")
 pub extern "C" fn get_logical_drives() -> UInt32 = "GetLogicalDrives"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetTempPathA` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-gettemppatha>
 #cfg(platform="windows")
 pub extern "C" fn get_temp_path_a(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetTempPathA"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetTempPathW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-gettemppathw>
 #cfg(platform="windows")
 pub extern "C" fn get_temp_path_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetTempPathW"
 
-// dll: KERNEL32.dll
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lp_number_of_bytes_read: ptr (addr; optional, 0=NULL)
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `ReadFile` (`KERNEL32.dll`).
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_number_of_bytes_read`: ptr (addr; optional, 0=NULL)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-readfile>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn read_file(h_file : UInt64, lp_buffer : UInt64, n_number_of_bytes_to_read : UInt32, lp_number_of_bytes_read : UInt64, lp_overlapped : UInt64) -> Int32 = "win32_nogil_Fileapi_ReadFile"
 
-// dll: KERNEL32.dll
-// lp_path_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RemoveDirectoryW` (`KERNEL32.dll`).
+/// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-removedirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn remove_directory_w(lp_path_name : UInt64) -> Int32 = "RemoveDirectoryW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetEndOfFile` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
 #cfg(platform="windows")
 pub extern "C" fn set_end_of_file(h_file : UInt64) -> Int32 = "SetEndOfFile"
 
-// dll: KERNEL32.dll
-// lp_new_file_pointer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetFilePointerEx` (`KERNEL32.dll`).
+/// - `lp_new_file_pointer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
 #cfg(platform="windows")
 pub extern "C" fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, lp_new_file_pointer : UInt64, dw_move_method : UInt32) -> Int32 = "SetFilePointerEx"
 
-// dll: KERNEL32.dll
-// lp_buffer: ptr (addr; optional, 0=NULL)
-// lp_number_of_bytes_written: ptr (addr; optional, 0=NULL)
-// lp_overlapped: *OVERLAPPED (addr; optional, 0=NULL)
-// nogil: releases the MoonBit GIL around the call (GetLastError preserved; nogil.generated.c)
+///|
+/// Win32 API `WriteFile` (`KERNEL32.dll`).
+/// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - `lp_number_of_bytes_written`: ptr (addr; optional, 0=NULL)
+/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-writefile>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn write_file(h_file : UInt64, lp_buffer : UInt64, n_number_of_bytes_to_write : UInt32, lp_number_of_bytes_written : UInt64, lp_overlapped : UInt64) -> Int32 = "win32_nogil_Fileapi_WriteFile"
 

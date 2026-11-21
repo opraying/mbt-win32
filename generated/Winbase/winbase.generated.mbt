@@ -5,107 +5,153 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winbase"
 
-// dll: KERNEL32.dll
-// lp_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `AddAtomW` (`KERNEL32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addatomw>
 #cfg(platform="windows")
 pub extern "C" fn add_atom_w(lp_string : UInt64) -> UInt16 = "AddAtomW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `ConvertFiberToThread` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
 #cfg(platform="windows")
 pub extern "C" fn convert_fiber_to_thread() -> Int32 = "ConvertFiberToThread"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DeleteAtom` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-deleteatom>
 #cfg(platform="windows")
 pub extern "C" fn delete_atom(n_atom : UInt16) -> UInt16 = "DeleteAtom"
 
-// dll: KERNEL32.dll
-// lp_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `FindAtomW` (`KERNEL32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findatomw>
 #cfg(platform="windows")
 pub extern "C" fn find_atom_w(lp_string : UInt64) -> UInt16 = "FindAtomW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetActiveProcessorCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getactiveprocessorcount>
 #cfg(platform="windows")
 pub extern "C" fn get_active_processor_count(group_number : UInt16) -> UInt32 = "GetActiveProcessorCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetActiveProcessorGroupCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getactiveprocessorgroupcount>
 #cfg(platform="windows")
 pub extern "C" fn get_active_processor_group_count() -> UInt16 = "GetActiveProcessorGroupCount"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetAtomNameW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getatomnamew>
 #cfg(platform="windows")
 pub extern "C" fn get_atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt32 = "GetAtomNameW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetEnabledXStateFeatures` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getenabledxstatefeatures>
 #cfg(platform="windows")
 pub extern "C" fn get_enabled_x_state_features() -> UInt64 = "GetEnabledXStateFeatures"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetMaximumProcessorCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getmaximumprocessorcount>
 #cfg(platform="windows")
 pub extern "C" fn get_maximum_processor_count(group_number : UInt16) -> UInt32 = "GetMaximumProcessorCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetMaximumProcessorGroupCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getmaximumprocessorgroupcount>
 #cfg(platform="windows")
 pub extern "C" fn get_maximum_processor_group_count() -> UInt16 = "GetMaximumProcessorGroupCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetSystemDEPPolicy` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getsystemdeppolicy>
 #cfg(platform="windows")
 pub extern "C" fn get_system_dep_policy() -> Int32 = "GetSystemDEPPolicy"
 
-// dll: ADVAPI32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pcb_buffer: ptr (buffer)
+///|
+/// Win32 API `GetUserNameW` (`ADVAPI32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pcb_buffer`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getusernamew>
 #cfg(platform="windows")
 #borrow(pcb_buffer)
 pub extern "C" fn get_user_name_w(lp_buffer : UInt64, pcb_buffer : Bytes) -> Int32 = "GetUserNameW"
 
-// dll: KERNEL32.dll
-// lp_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GlobalAddAtomW` (`KERNEL32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomw>
 #cfg(platform="windows")
 pub extern "C" fn global_add_atom_w(lp_string : UInt64) -> UInt16 = "GlobalAddAtomW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GlobalDeleteAtom` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaldeleteatom>
 #cfg(platform="windows")
 pub extern "C" fn global_delete_atom(n_atom : UInt16) -> UInt16 = "GlobalDeleteAtom"
 
-// dll: KERNEL32.dll
-// lp_string: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GlobalFindAtomW` (`KERNEL32.dll`).
+/// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalfindatomw>
 #cfg(platform="windows")
 pub extern "C" fn global_find_atom_w(lp_string : UInt64) -> UInt16 = "GlobalFindAtomW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `InitAtomTable` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-initatomtable>
 #cfg(platform="windows")
 pub extern "C" fn init_atom_table(n_size : UInt32) -> Int32 = "InitAtomTable"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsSystemResumeAutomatic` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-issystemresumeautomatic>
 #cfg(platform="windows")
 pub extern "C" fn is_system_resume_automatic() -> Int32 = "IsSystemResumeAutomatic"
 
-// dll: KERNEL32.dll
-// h_mem: pointer typedef HLOCAL (addr; optional, 0=NULL)
+///|
+/// Win32 API `LocalFree` (`KERNEL32.dll`).
+/// - `h_mem`: pointer typedef `HLOCAL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localfree>
 #cfg(platform="windows")
 pub extern "C" fn local_free(h_mem : UInt64) -> UInt64 = "LocalFree"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `MulDiv` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-muldiv>
 #cfg(platform="windows")
 pub extern "C" fn mul_div(n_number : Int32, n_numerator : Int32, n_denominator : Int32) -> Int32 = "MulDiv"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `PulseEvent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
 pub extern "C" fn pulse_event(h_event : UInt64) -> Int32 = "PulseEvent"
 
-// dll: KERNEL32.dll
-// lp_exe_name: pointer typedef PWSTR (addr; 0=NULL)
-// lpdw_size: ptr (buffer)
+///|
+/// Win32 API `QueryFullProcessImageNameW` (`KERNEL32.dll`).
+/// - `lp_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lpdw_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-queryfullprocessimagenamew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
 pub extern "C" fn query_full_process_image_name_w(h_process : UInt64, dw_flags : UInt32, lp_exe_name : UInt64, lpdw_size : Bytes) -> Int32 = "QueryFullProcessImageNameW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetHandleCount` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-sethandlecount>
 #cfg(platform="windows")
 pub extern "C" fn set_handle_count(u_number : UInt32) -> UInt32 = "SetHandleCount"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetThreadExecutionState` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_execution_state(es_flags : UInt32) -> UInt32 = "SetThreadExecutionState"
 

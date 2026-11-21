@@ -5,80 +5,114 @@
 ///|
 pub const WIN32_PACKAGE : String = "Consoleapi2"
 
-/// sizeof(COORD)
+///|
+/// `sizeof(COORD)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/coord-str>
 pub const SIZEOF_COORD : Int = 4
 
-/// offsetof(COORD, X)
+///|
+/// `offsetof(COORD, X)` (x64 bytes).
 pub const OFF_COORD_X : Int = 0
-/// offsetof(COORD, Y)
+///|
+/// `offsetof(COORD, Y)` (x64 bytes).
 pub const OFF_COORD_Y : Int = 2
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `FlushConsoleInputBuffer` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
 #cfg(platform="windows")
 pub extern "C" fn flush_console_input_buffer(h_console_input : UInt64) -> Int32 = "FlushConsoleInputBuffer"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GenerateConsoleCtrlEvent` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/generateconsolectrlevent>
 #cfg(platform="windows")
 pub extern "C" fn generate_console_ctrl_event(dw_ctrl_event : UInt32, dw_process_group_id : UInt32) -> Int32 = "GenerateConsoleCtrlEvent"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleOriginalTitleA` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
 pub extern "C" fn get_console_original_title_a(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleOriginalTitleA"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleOriginalTitleW` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
 pub extern "C" fn get_console_original_title_w(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleOriginalTitleW"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleTitleA` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
 pub extern "C" fn get_console_title_a(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleTitleA"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetConsoleTitleW` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
 pub extern "C" fn get_console_title_w(lp_console_title : UInt64, n_size : UInt32) -> UInt32 = "GetConsoleTitleW"
 
-// dll: KERNEL32.dll
-// returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+///|
+/// Win32 API `GetLargestConsoleWindowSize` (`KERNEL32.dll`).
+/// - returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+/// - Docs: <https://learn.microsoft.com/windows/console/getlargestconsolewindowsize>
 #cfg(platform="windows")
 pub extern "C" fn get_largest_console_window_size(h_console_output : UInt64) -> Int32 = "GetLargestConsoleWindowSize"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetConsoleActiveScreenBuffer` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
 #cfg(platform="windows")
 pub extern "C" fn set_console_active_screen_buffer(h_console_output : UInt64) -> Int32 = "SetConsoleActiveScreenBuffer"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetConsoleCP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolecp>
 #cfg(platform="windows")
 pub extern "C" fn set_console_cp(w_code_page_id : UInt32) -> Int32 = "SetConsoleCP"
 
-// dll: KERNEL32.dll
-// dw_cursor_position: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+///|
+/// Win32 API `SetConsoleCursorPosition` (`KERNEL32.dll`).
+/// - `dw_cursor_position`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
 #cfg(platform="windows")
 pub extern "C" fn set_console_cursor_position(h_console_output : UInt64, dw_cursor_position : Int32) -> Int32 = "SetConsoleCursorPosition"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetConsoleOutputCP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoleoutputcp>
 #cfg(platform="windows")
 pub extern "C" fn set_console_output_cp(w_code_page_id : UInt32) -> Int32 = "SetConsoleOutputCP"
 
-// dll: KERNEL32.dll
-// dw_size: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+///|
+/// Win32 API `SetConsoleScreenBufferSize` (`KERNEL32.dll`).
+/// - `dw_size`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
 #cfg(platform="windows")
 pub extern "C" fn set_console_screen_buffer_size(h_console_output : UInt64, dw_size : Int32) -> Int32 = "SetConsoleScreenBufferSize"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetConsoleTextAttribute` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
 #cfg(platform="windows")
 pub extern "C" fn set_console_text_attribute(h_console_output : UInt64, w_attributes : UInt16) -> Int32 = "SetConsoleTextAttribute"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetConsoleTitleA` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>
 #cfg(platform="windows")
 pub extern "C" fn set_console_title_a(lp_console_title : UInt64) -> Int32 = "SetConsoleTitleA"
 
-// dll: KERNEL32.dll
-// lp_console_title: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetConsoleTitleW` (`KERNEL32.dll`).
+/// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>
 #cfg(platform="windows")
 pub extern "C" fn set_console_title_w(lp_console_title : UInt64) -> Int32 = "SetConsoleTitleW"
 

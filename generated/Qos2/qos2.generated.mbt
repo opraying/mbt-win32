@@ -5,93 +5,129 @@
 ///|
 pub const WIN32_PACKAGE : String = "Qos2"
 
-/// sizeof(OVERLAPPED)
+///|
+/// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
-/// sizeof(QOS_VERSION)
+///|
+/// `sizeof(QOS_VERSION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_version>
 pub const SIZEOF_QOS_VERSION : Int = 4
-/// sizeof(SOCKADDR)
+///|
+/// `sizeof(SOCKADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
 
-/// offsetof(OVERLAPPED, Internal)
+///|
+/// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
-/// offsetof(OVERLAPPED, InternalHigh)
+///|
+/// `offsetof(OVERLAPPED, InternalHigh)` (x64 bytes).
 pub const OFF_OVERLAPPED_InternalHigh : Int = 8
-/// offsetof(OVERLAPPED, Anonymous)
+///|
+/// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
-/// offsetof(OVERLAPPED, hEvent)
+///|
+/// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
-/// offsetof(QOS_VERSION, MajorVersion)
+///|
+/// `offsetof(QOS_VERSION, MajorVersion)` (x64 bytes).
 pub const OFF_QOS_VERSION_MajorVersion : Int = 0
-/// offsetof(QOS_VERSION, MinorVersion)
+///|
+/// `offsetof(QOS_VERSION, MinorVersion)` (x64 bytes).
 pub const OFF_QOS_VERSION_MinorVersion : Int = 2
-/// offsetof(SOCKADDR, sa_family)
+///|
+/// `offsetof(SOCKADDR, sa_family)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_family : Int = 0
-/// offsetof(SOCKADDR, sa_data)
+///|
+/// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_data : Int = 2
 
-// dll: qwave.dll
-// dest_addr: *SOCKADDR (addr; optional, 0=NULL)
-// flow_id: ptr (buffer)
+///|
+/// Win32 API `QOSAddSocketToFlow` (`qwave.dll`).
+/// - `dest_addr`: `*SOCKADDR` (addr; optional, 0=NULL)
+/// - `flow_id`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosaddsockettoflow>
 #cfg(platform="windows")
 #borrow(flow_id)
 pub extern "C" fn qos_add_socket_to_flow(qos_handle : UInt64, socket : UInt64, dest_addr : UInt64, traffic_type : Int32, flags : UInt32, flow_id : Bytes) -> Int32 = "QOSAddSocketToFlow"
 
-// dll: qwave.dll
-// overlapped: *OVERLAPPED (addr; 0=NULL)
+///|
+/// Win32 API `QOSCancel` (`qwave.dll`).
+/// - `overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscancel>
 #cfg(platform="windows")
 pub extern "C" fn qos_cancel(qos_handle : UInt64, overlapped : UInt64) -> Int32 = "QOSCancel"
 
-// dll: qwave.dll
+///|
+/// Win32 API `QOSCloseHandle` (`qwave.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn qos_close_handle(qos_handle : UInt64) -> Int32 = "QOSCloseHandle"
 
-// dll: qwave.dll
-// version: *QOS_VERSION (buffer)
-// qos_handle: ptr (buffer)
+///|
+/// Win32 API `QOSCreateHandle` (`qwave.dll`).
+/// - `version`: `*QOS_VERSION` (buffer)
+/// - `qos_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscreatehandle>
 #cfg(platform="windows")
 #borrow(version, qos_handle)
 pub extern "C" fn qos_create_handle(version : Bytes, qos_handle : Bytes) -> Int32 = "QOSCreateHandle"
 
-// dll: qwave.dll
-// size: ptr (buffer)
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `QOSEnumerateFlows` (`qwave.dll`).
+/// - `size`: ptr (buffer)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosenumerateflows>
 #cfg(platform="windows")
 #borrow(size)
 pub extern "C" fn qos_enumerate_flows(qos_handle : UInt64, size : Bytes, buffer : UInt64) -> Int32 = "QOSEnumerateFlows"
 
-// dll: qwave.dll
-// size: ptr (addr; optional, 0=NULL)
-// buffer: ptr (addr; optional, 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `QOSNotifyFlow` (`qwave.dll`).
+/// - `size`: ptr (addr; optional, 0=NULL)
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosnotifyflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_notify_flow(qos_handle : UInt64, flow_id : UInt32, operation : Int32, size : UInt64, buffer : UInt64, flags : UInt32, overlapped : UInt64) -> Int32 = "QOSNotifyFlow"
 
-// dll: qwave.dll
-// size: ptr (buffer)
-// buffer: ptr (addr; 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `QOSQueryFlow` (`qwave.dll`).
+/// - `size`: ptr (buffer)
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosqueryflow>
 #cfg(platform="windows")
 #borrow(size)
 pub extern "C" fn qos_query_flow(qos_handle : UInt64, flow_id : UInt32, operation : Int32, size : Bytes, buffer : UInt64, flags : UInt32, overlapped : UInt64) -> Int32 = "QOSQueryFlow"
 
-// dll: qwave.dll
+///|
+/// Win32 API `QOSRemoveSocketFromFlow` (`qwave.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosremovesocketfromflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_remove_socket_from_flow(qos_handle : UInt64, socket : UInt64, flow_id : UInt32, flags : UInt32) -> Int32 = "QOSRemoveSocketFromFlow"
 
-// dll: qwave.dll
-// buffer: ptr (addr; 0=NULL)
-// overlapped: *OVERLAPPED (addr; optional, 0=NULL)
+///|
+/// Win32 API `QOSSetFlow` (`qwave.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qossetflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_set_flow(qos_handle : UInt64, flow_id : UInt32, operation : Int32, size : UInt32, buffer : UInt64, flags : UInt32, overlapped : UInt64) -> Int32 = "QOSSetFlow"
 
-// dll: qwave.dll
-// dest_addr: *SOCKADDR (buffer)
+///|
+/// Win32 API `QOSStartTrackingClient` (`qwave.dll`).
+/// - `dest_addr`: `*SOCKADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstarttrackingclient>
 #cfg(platform="windows")
 #borrow(dest_addr)
 pub extern "C" fn qos_start_tracking_client(qos_handle : UInt64, dest_addr : Bytes, flags : UInt32) -> Int32 = "QOSStartTrackingClient"
 
-// dll: qwave.dll
-// dest_addr: *SOCKADDR (buffer)
+///|
+/// Win32 API `QOSStopTrackingClient` (`qwave.dll`).
+/// - `dest_addr`: `*SOCKADDR` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstoptrackingclient>
 #cfg(platform="windows")
 #borrow(dest_addr)
 pub extern "C" fn qos_stop_tracking_client(qos_handle : UInt64, dest_addr : Bytes, flags : UInt32) -> Int32 = "QOSStopTrackingClient"

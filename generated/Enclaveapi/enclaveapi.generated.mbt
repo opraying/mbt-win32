@@ -5,173 +5,231 @@
 ///|
 pub const WIN32_PACKAGE : String = "Enclaveapi"
 
-/// sizeof(ENCLAVE_IDENTITY)
+///|
+/// `sizeof(ENCLAVE_IDENTITY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_identity>
 pub const SIZEOF_ENCLAVE_IDENTITY : Int = 152
-/// sizeof(ENCLAVE_INFORMATION)
+///|
+/// `sizeof(ENCLAVE_INFORMATION)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_information>
 pub const SIZEOF_ENCLAVE_INFORMATION : Int = 176
-/// sizeof(TRUSTLET_BINDING_DATA)
+///|
+/// `sizeof(TRUSTLET_BINDING_DATA)` (x64 bytes).
 pub const SIZEOF_TRUSTLET_BINDING_DATA : Int = 56
 
-/// offsetof(ENCLAVE_IDENTITY, OwnerId)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, OwnerId)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_OwnerId : Int = 0
-/// offsetof(ENCLAVE_IDENTITY, UniqueId)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, UniqueId)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_UniqueId : Int = 32
-/// offsetof(ENCLAVE_IDENTITY, AuthorId)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, AuthorId)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int = 64
-/// offsetof(ENCLAVE_IDENTITY, FamilyId)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, FamilyId)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_FamilyId : Int = 96
-/// offsetof(ENCLAVE_IDENTITY, ImageId)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, ImageId)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_ImageId : Int = 112
-/// offsetof(ENCLAVE_IDENTITY, EnclaveSvn)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, EnclaveSvn)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_EnclaveSvn : Int = 128
-/// offsetof(ENCLAVE_IDENTITY, SecureKernelSvn)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, SecureKernelSvn)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_SecureKernelSvn : Int = 132
-/// offsetof(ENCLAVE_IDENTITY, PlatformSvn)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, PlatformSvn)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_PlatformSvn : Int = 136
-/// offsetof(ENCLAVE_IDENTITY, Flags)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, Flags)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_Flags : Int = 140
-/// offsetof(ENCLAVE_IDENTITY, SigningLevel)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, SigningLevel)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_SigningLevel : Int = 144
-/// offsetof(ENCLAVE_IDENTITY, EnclaveType)
+///|
+/// `offsetof(ENCLAVE_IDENTITY, EnclaveType)` (x64 bytes).
 pub const OFF_ENCLAVE_IDENTITY_EnclaveType : Int = 148
-/// offsetof(ENCLAVE_INFORMATION, EnclaveType)
+///|
+/// `offsetof(ENCLAVE_INFORMATION, EnclaveType)` (x64 bytes).
 pub const OFF_ENCLAVE_INFORMATION_EnclaveType : Int = 0
-/// offsetof(ENCLAVE_INFORMATION, Reserved)
+///|
+/// `offsetof(ENCLAVE_INFORMATION, Reserved)` (x64 bytes).
 pub const OFF_ENCLAVE_INFORMATION_Reserved : Int = 4
-/// offsetof(ENCLAVE_INFORMATION, BaseAddress)
+///|
+/// `offsetof(ENCLAVE_INFORMATION, BaseAddress)` (x64 bytes).
 pub const OFF_ENCLAVE_INFORMATION_BaseAddress : Int = 8
-/// offsetof(ENCLAVE_INFORMATION, Size)
+///|
+/// `offsetof(ENCLAVE_INFORMATION, Size)` (x64 bytes).
 pub const OFF_ENCLAVE_INFORMATION_Size : Int = 16
-/// offsetof(ENCLAVE_INFORMATION, Identity)
+///|
+/// `offsetof(ENCLAVE_INFORMATION, Identity)` (x64 bytes).
 pub const OFF_ENCLAVE_INFORMATION_Identity : Int = 24
-/// offsetof(TRUSTLET_BINDING_DATA, TrustletIdentity)
+///|
+/// `offsetof(TRUSTLET_BINDING_DATA, TrustletIdentity)` (x64 bytes).
 pub const OFF_TRUSTLET_BINDING_DATA_TrustletIdentity : Int = 0
-/// offsetof(TRUSTLET_BINDING_DATA, TrustletSessionId)
+///|
+/// `offsetof(TRUSTLET_BINDING_DATA, TrustletSessionId)` (x64 bytes).
 pub const OFF_TRUSTLET_BINDING_DATA_TrustletSessionId : Int = 8
-/// offsetof(TRUSTLET_BINDING_DATA, TrustletSvn)
+///|
+/// `offsetof(TRUSTLET_BINDING_DATA, TrustletSvn)` (x64 bytes).
 pub const OFF_TRUSTLET_BINDING_DATA_TrustletSvn : Int = 40
-/// offsetof(TRUSTLET_BINDING_DATA, Reserved1)
+///|
+/// `offsetof(TRUSTLET_BINDING_DATA, Reserved1)` (x64 bytes).
 pub const OFF_TRUSTLET_BINDING_DATA_Reserved1 : Int = 44
-/// offsetof(TRUSTLET_BINDING_DATA, Reserved2)
+///|
+/// `offsetof(TRUSTLET_BINDING_DATA, Reserved2)` (x64 bytes).
 pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int = 48
 
-// dll: vertdll.dll
-// lp_parameter: ptr (addr; 0=NULL)
-// lp_return_value: ptr (buffer)
+///|
+/// Win32 API `CallEnclave` (`vertdll.dll`).
+/// - `lp_parameter`: ptr (addr; 0=NULL)
+/// - `lp_return_value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
 #borrow(lp_return_value)
 pub extern "C" fn call_enclave(lp_routine : Int64, lp_parameter : UInt64, f_wait_for_thread : Int32, lp_return_value : Bytes) -> Int32 = "CallEnclave"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; optional, 0=NULL)
-// lp_enclave_information: ptr (addr; 0=NULL)
-// lp_enclave_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateEnclave` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; optional, 0=NULL)
+/// - `lp_enclave_information`: ptr (addr; 0=NULL)
+/// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-createenclave>
 #cfg(platform="windows")
 pub extern "C" fn create_enclave(h_process : UInt64, lp_address : UInt64, dw_size : UInt64, dw_initial_commitment : UInt64, fl_enclave_type : UInt32, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> UInt64 = "CreateEnclave"
 
-// dll: api-ms-win-core-enclave-l1-1-1.dll
-// lp_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `DeleteEnclave` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-deleteenclave>
 #cfg(platform="windows")
 pub extern "C" fn delete_enclave(lp_address : UInt64) -> Int32 = "DeleteEnclave"
 
-// dll: vertdll.dll
-// enclave_address: ptr (addr; 0=NULL)
-// unsecure_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `EnclaveCopyIntoEnclave` (`vertdll.dll`).
+/// - `enclave_address`: ptr (addr; 0=NULL)
+/// - `unsecure_address`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn enclave_copy_into_enclave(enclave_address : UInt64, unsecure_address : UInt64, number_of_bytes : UInt64) -> Int32 = "EnclaveCopyIntoEnclave"
 
-// dll: vertdll.dll
-// unsecure_address: ptr (addr; 0=NULL)
-// enclave_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `EnclaveCopyOutOfEnclave` (`vertdll.dll`).
+/// - `unsecure_address`: ptr (addr; 0=NULL)
+/// - `enclave_address`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn enclave_copy_out_of_enclave(unsecure_address : UInt64, enclave_address : UInt64, number_of_bytes : UInt64) -> Int32 = "EnclaveCopyOutOfEnclave"
 
-// dll: vertdll.dll
-// data_to_encrypt: ptr (addr; 0=NULL)
-// trustlet_binding_data: *TRUSTLET_BINDING_DATA (buffer)
-// encrypted_data: ptr (addr; optional, 0=NULL)
-// encrypted_data_size: ptr (buffer)
+///|
+/// Win32 API `EnclaveEncryptDataForTrustlet` (`vertdll.dll`).
+/// - `data_to_encrypt`: ptr (addr; 0=NULL)
+/// - `trustlet_binding_data`: `*TRUSTLET_BINDING_DATA` (buffer)
+/// - `encrypted_data`: ptr (addr; optional, 0=NULL)
+/// - `encrypted_data_size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(trustlet_binding_data, encrypted_data_size)
 pub extern "C" fn enclave_encrypt_data_for_trustlet(data_to_encrypt : UInt64, data_to_encrypt_size : UInt32, trustlet_binding_data : Bytes, encrypted_data : UInt64, buffer_size : UInt32, encrypted_data_size : Bytes) -> Int32 = "EnclaveEncryptDataForTrustlet"
 
-// dll: vertdll.dll
-// enclave_data: ptr (addr; optional, 0=NULL)
-// report: ptr (addr; optional, 0=NULL)
-// output_size: ptr (buffer)
+///|
+/// Win32 API `EnclaveGetAttestationReport` (`vertdll.dll`).
+/// - `enclave_data`: ptr (addr; optional, 0=NULL)
+/// - `report`: ptr (addr; optional, 0=NULL)
+/// - `output_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetattestationreport>
 #cfg(platform="windows")
 #borrow(output_size)
 pub extern "C" fn enclave_get_attestation_report(enclave_data : UInt64, report : UInt64, buffer_size : UInt32, output_size : Bytes) -> Int32 = "EnclaveGetAttestationReport"
 
-// dll: vertdll.dll
-// enclave_information: *ENCLAVE_INFORMATION (buffer)
+///|
+/// Win32 API `EnclaveGetEnclaveInformation` (`vertdll.dll`).
+/// - `enclave_information`: `*ENCLAVE_INFORMATION` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation>
 #cfg(platform="windows")
 #borrow(enclave_information)
 pub extern "C" fn enclave_get_enclave_information(information_size : UInt32, enclave_information : Bytes) -> Int32 = "EnclaveGetEnclaveInformation"
 
-// dll: vertdll.dll
-// previously_restricted: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `EnclaveRestrictContainingProcessAccess` (`vertdll.dll`).
+/// - `previously_restricted`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn enclave_restrict_containing_process_access(restrict_access : Int32, previously_restricted : UInt64) -> Int32 = "EnclaveRestrictContainingProcessAccess"
 
-// dll: vertdll.dll
-// data_to_encrypt: ptr (addr; 0=NULL)
-// protected_blob: ptr (addr; optional, 0=NULL)
-// protected_blob_size: ptr (buffer)
+///|
+/// Win32 API `EnclaveSealData` (`vertdll.dll`).
+/// - `data_to_encrypt`: ptr (addr; 0=NULL)
+/// - `protected_blob`: ptr (addr; optional, 0=NULL)
+/// - `protected_blob_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavesealdata>
 #cfg(platform="windows")
 #borrow(protected_blob_size)
 pub extern "C" fn enclave_seal_data(data_to_encrypt : UInt64, data_to_encrypt_size : UInt32, identity_policy : Int32, runtime_policy : UInt32, protected_blob : UInt64, buffer_size : UInt32, protected_blob_size : Bytes) -> Int32 = "EnclaveSealData"
 
-// dll: vertdll.dll
-// protected_blob: ptr (addr; 0=NULL)
-// decrypted_data: ptr (addr; optional, 0=NULL)
-// decrypted_data_size: ptr (buffer)
-// sealing_identity: *ENCLAVE_IDENTITY (addr; optional, 0=NULL)
-// unsealing_flags: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `EnclaveUnsealData` (`vertdll.dll`).
+/// - `protected_blob`: ptr (addr; 0=NULL)
+/// - `decrypted_data`: ptr (addr; optional, 0=NULL)
+/// - `decrypted_data_size`: ptr (buffer)
+/// - `sealing_identity`: `*ENCLAVE_IDENTITY` (addr; optional, 0=NULL)
+/// - `unsealing_flags`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveunsealdata>
 #cfg(platform="windows")
 #borrow(decrypted_data_size)
 pub extern "C" fn enclave_unseal_data(protected_blob : UInt64, protected_blob_size : UInt32, decrypted_data : UInt64, buffer_size : UInt32, decrypted_data_size : Bytes, sealing_identity : UInt64, unsealing_flags : UInt64) -> Int32 = "EnclaveUnsealData"
 
-// dll: vertdll.dll
-// report: ptr (addr; 0=NULL)
+///|
+/// Win32 API `EnclaveVerifyAttestationReport` (`vertdll.dll`).
+/// - `report`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveverifyattestationreport>
 #cfg(platform="windows")
 pub extern "C" fn enclave_verify_attestation_report(enclave_type : UInt32, report : UInt64, report_size : UInt32) -> Int32 = "EnclaveVerifyAttestationReport"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
-// lp_enclave_information: ptr (addr; 0=NULL)
-// lp_enclave_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `InitializeEnclave` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - `lp_enclave_information`: ptr (addr; 0=NULL)
+/// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave>
 #cfg(platform="windows")
 pub extern "C" fn initialize_enclave(h_process : UInt64, lp_address : UInt64, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> Int32 = "InitializeEnclave"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsEnclaveTypeSupported` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-isenclavetypesupported>
 #cfg(platform="windows")
 pub extern "C" fn is_enclave_type_supported(fl_enclave_type : UInt32) -> Int32 = "IsEnclaveTypeSupported"
 
-// dll: KERNEL32.dll
-// lp_address: ptr (addr; 0=NULL)
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_page_information: ptr (addr; 0=NULL)
-// lp_number_of_bytes_written: ptr (buffer)
-// lp_enclave_error: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `LoadEnclaveData` (`KERNEL32.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_page_information`: ptr (addr; 0=NULL)
+/// - `lp_number_of_bytes_written`: ptr (buffer)
+/// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_written)
 pub extern "C" fn load_enclave_data(h_process : UInt64, lp_address : UInt64, lp_buffer : UInt64, n_size : UInt64, fl_protect : UInt32, lp_page_information : UInt64, dw_info_length : UInt32, lp_number_of_bytes_written : Bytes, lp_enclave_error : UInt64) -> Int32 = "LoadEnclaveData"
 
-// dll: api-ms-win-core-enclave-l1-1-1.dll
-// lp_enclave_address: ptr (addr; 0=NULL)
-// lp_image_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadEnclaveImageA` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// - `lp_enclave_address`: ptr (addr; 0=NULL)
+/// - `lp_image_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagea>
 #cfg(platform="windows")
 pub extern "C" fn load_enclave_image_a(lp_enclave_address : UInt64, lp_image_name : UInt64) -> Int32 = "LoadEnclaveImageA"
 
-// dll: api-ms-win-core-enclave-l1-1-1.dll
-// lp_enclave_address: ptr (addr; 0=NULL)
-// lp_image_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadEnclaveImageW` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// - `lp_enclave_address`: ptr (addr; 0=NULL)
+/// - `lp_image_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew>
 #cfg(platform="windows")
 pub extern "C" fn load_enclave_image_w(lp_enclave_address : UInt64, lp_image_name : UInt64) -> Int32 = "LoadEnclaveImageW"
 
-// dll: vertdll.dll
-// lp_address: ptr (addr; 0=NULL)
+///|
+/// Win32 API `TerminateEnclave` (`vertdll.dll`).
+/// - `lp_address`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>
 #cfg(platform="windows")
 pub extern "C" fn terminate_enclave(lp_address : UInt64, f_wait : Int32) -> Int32 = "TerminateEnclave"
 

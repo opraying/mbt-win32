@@ -5,138 +5,185 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mgmtapi"
 
-/// sizeof(AsnObjectIdentifier)
+///|
+/// `sizeof(AsnObjectIdentifier)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnobjectidentifier>
 pub const SIZEOF_AsnObjectIdentifier : Int = 12
-/// sizeof(AsnOctetString)
+///|
+/// `sizeof(AsnOctetString)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnoctetstring>
 pub const SIZEOF_AsnOctetString : Int = 16
-/// sizeof(SnmpVarBind)
+///|
+/// `sizeof(SnmpVarBind)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbind>
 pub const SIZEOF_SnmpVarBind : Int = 32
-/// sizeof(SnmpVarBindList)
+///|
+/// `sizeof(SnmpVarBindList)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbindlist>
 pub const SIZEOF_SnmpVarBindList : Int = 12
 
-/// offsetof(AsnObjectIdentifier, idLength)
+///|
+/// `offsetof(AsnObjectIdentifier, idLength)` (x64 bytes).
 pub const OFF_AsnObjectIdentifier_idLength : Int = 0
-/// offsetof(AsnObjectIdentifier, ids)
+///|
+/// `offsetof(AsnObjectIdentifier, ids)` (x64 bytes).
 pub const OFF_AsnObjectIdentifier_ids : Int = 4
-/// offsetof(AsnOctetString, stream)
+///|
+/// `offsetof(AsnOctetString, stream)` (x64 bytes).
 pub const OFF_AsnOctetString_stream : Int = 0
-/// offsetof(AsnOctetString, length)
+///|
+/// `offsetof(AsnOctetString, length)` (x64 bytes).
 pub const OFF_AsnOctetString_length : Int = 8
-/// offsetof(AsnOctetString, dynamic)
+///|
+/// `offsetof(AsnOctetString, dynamic)` (x64 bytes).
 pub const OFF_AsnOctetString_dynamic : Int = 12
-/// offsetof(SnmpVarBind, name)
+///|
+/// `offsetof(SnmpVarBind, name)` (x64 bytes).
 pub const OFF_SnmpVarBind_name : Int = 0
-/// offsetof(SnmpVarBind, value)
+///|
+/// `offsetof(SnmpVarBind, value)` (x64 bytes).
 pub const OFF_SnmpVarBind_value : Int = 12
-/// offsetof(SnmpVarBindList, list)
+///|
+/// `offsetof(SnmpVarBindList, list)` (x64 bytes).
 pub const OFF_SnmpVarBindList_list : Int = 0
-/// offsetof(SnmpVarBindList, len)
+///|
+/// `offsetof(SnmpVarBindList, len)` (x64 bytes).
 pub const OFF_SnmpVarBindList_len : Int = 8
 
-// dll: mgmtapi.dll
-// session: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SnmpMgrClose` (`mgmtapi.dll`).
+/// - `session`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrclose>
 #cfg(platform="windows")
 pub extern "C" fn snmp_mgr_close(session : UInt64) -> Int32 = "SnmpMgrClose"
 
-// dll: mgmtapi.dll
-// session: ptr (addr; 0=NULL)
-// lpv_in_buffer: ptr (addr; 0=NULL)
-// lpv_out_buffer: ptr (addr; 0=NULL)
-// lpcb_bytes_returned: ptr (buffer)
+///|
+/// Win32 API `SnmpMgrCtl` (`mgmtapi.dll`).
+/// - `session`: ptr (addr; 0=NULL)
+/// - `lpv_in_buffer`: ptr (addr; 0=NULL)
+/// - `lpv_out_buffer`: ptr (addr; 0=NULL)
+/// - `lpcb_bytes_returned`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
 #cfg(platform="windows")
 #borrow(lpcb_bytes_returned)
 pub extern "C" fn snmp_mgr_ctl(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Int32 = "SnmpMgrCtl"
 
-// dll: mgmtapi.dll
-// enterprise: *AsnObjectIdentifier (buffer)
-// ip_address: *AsnOctetString (buffer)
-// generic_trap: ptr (buffer)
-// specific_trap: ptr (buffer)
-// time_stamp: ptr (buffer)
-// variable_bindings: *SnmpVarBindList (buffer)
+///|
+/// Win32 API `SnmpMgrGetTrap` (`mgmtapi.dll`).
+/// - `enterprise`: `*AsnObjectIdentifier` (buffer)
+/// - `ip_address`: `*AsnOctetString` (buffer)
+/// - `generic_trap`: ptr (buffer)
+/// - `specific_trap`: ptr (buffer)
+/// - `time_stamp`: ptr (buffer)
+/// - `variable_bindings`: `*SnmpVarBindList` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrap>
 #cfg(platform="windows")
 #borrow(enterprise, ip_address, generic_trap, specific_trap, time_stamp, variable_bindings)
 pub extern "C" fn snmp_mgr_get_trap(enterprise : Bytes, ip_address : Bytes, generic_trap : Bytes, specific_trap : Bytes, time_stamp : Bytes, variable_bindings : Bytes) -> Int32 = "SnmpMgrGetTrap"
 
-// dll: mgmtapi.dll
-// enterprise: *AsnObjectIdentifier (buffer)
-// agent_address: *AsnOctetString (buffer)
-// source_address: *AsnOctetString (buffer)
-// generic_trap: ptr (buffer)
-// specific_trap: ptr (buffer)
-// community: *AsnOctetString (buffer)
-// time_stamp: ptr (buffer)
-// variable_bindings: *SnmpVarBindList (buffer)
+///|
+/// Win32 API `SnmpMgrGetTrapEx` (`mgmtapi.dll`).
+/// - `enterprise`: `*AsnObjectIdentifier` (buffer)
+/// - `agent_address`: `*AsnOctetString` (buffer)
+/// - `source_address`: `*AsnOctetString` (buffer)
+/// - `generic_trap`: ptr (buffer)
+/// - `specific_trap`: ptr (buffer)
+/// - `community`: `*AsnOctetString` (buffer)
+/// - `time_stamp`: ptr (buffer)
+/// - `variable_bindings`: `*SnmpVarBindList` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrapex>
 #cfg(platform="windows")
 #borrow(enterprise, agent_address, source_address, generic_trap, specific_trap, community, time_stamp, variable_bindings)
 pub extern "C" fn snmp_mgr_get_trap_ex(enterprise : Bytes, agent_address : Bytes, source_address : Bytes, generic_trap : Bytes, specific_trap : Bytes, community : Bytes, time_stamp : Bytes, variable_bindings : Bytes) -> Int32 = "SnmpMgrGetTrapEx"
 
-// dll: mgmtapi.dll
-// oid: *AsnObjectIdentifier (buffer)
-// string: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SnmpMgrOidToStr` (`mgmtapi.dll`).
+/// - `oid`: `*AsnObjectIdentifier` (buffer)
+/// - `string`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgroidtostr>
 #cfg(platform="windows")
 #borrow(oid)
 pub extern "C" fn snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Int32 = "SnmpMgrOidToStr"
 
-// dll: mgmtapi.dll
-// lp_agent_address: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_agent_community: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SnmpMgrOpen` (`mgmtapi.dll`).
+/// - `lp_agent_address`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_agent_community`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
 pub extern "C" fn snmp_mgr_open(lp_agent_address : UInt64, lp_agent_community : UInt64, n_time_out : Int32, n_retries : Int32) -> UInt64 = "SnmpMgrOpen"
 
-// dll: mgmtapi.dll
-// session: ptr (addr; 0=NULL)
-// variable_bindings: *SnmpVarBindList (buffer)
-// error_status: ptr (buffer)
-// error_index: ptr (buffer)
+///|
+/// Win32 API `SnmpMgrRequest` (`mgmtapi.dll`).
+/// - `session`: ptr (addr; 0=NULL)
+/// - `variable_bindings`: `*SnmpVarBindList` (buffer)
+/// - `error_status`: ptr (buffer)
+/// - `error_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrrequest>
 #cfg(platform="windows")
 #borrow(variable_bindings, error_status, error_index)
 pub extern "C" fn snmp_mgr_request(session : UInt64, request_type : Byte, variable_bindings : Bytes, error_status : Bytes, error_index : Bytes) -> Int32 = "SnmpMgrRequest"
 
-// dll: mgmtapi.dll
-// string: pointer typedef PSTR (addr; optional, 0=NULL)
-// oid: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpMgrStrToOid` (`mgmtapi.dll`).
+/// - `string`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `oid`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
 #borrow(oid)
 pub extern "C" fn snmp_mgr_str_to_oid(string : UInt64, oid : Bytes) -> Int32 = "SnmpMgrStrToOid"
 
-// dll: mgmtapi.dll
-// ph_trap_available: ptr (buffer)
+///|
+/// Win32 API `SnmpMgrTrapListen` (`mgmtapi.dll`).
+/// - `ph_trap_available`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>
 #cfg(platform="windows")
 #borrow(ph_trap_available)
 pub extern "C" fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Int32 = "SnmpMgrTrapListen"
 
-// dll: snmpapi.dll
+///|
+/// Win32 API `SnmpUtilMemAlloc` (`snmpapi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_alloc(n_bytes : UInt32) -> UInt64 = "SnmpUtilMemAlloc"
 
-// dll: snmpapi.dll
-// p_mem: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SnmpUtilMemFree` (`snmpapi.dll`).
+/// - `p_mem`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemfree>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_free(p_mem : UInt64) -> Unit = "SnmpUtilMemFree"
 
-// dll: snmpapi.dll
-// p_oid1: *AsnObjectIdentifier (buffer)
-// p_oid2: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidCmp` (`snmpapi.dll`).
+/// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
 pub extern "C" fn snmp_util_oid_cmp(p_oid1 : Bytes, p_oid2 : Bytes) -> Int32 = "SnmpUtilOidCmp"
 
-// dll: snmpapi.dll
-// p_oid_dst: *AsnObjectIdentifier (buffer)
-// p_oid_src: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidCpy` (`snmpapi.dll`).
+/// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
+/// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
 pub extern "C" fn snmp_util_oid_cpy(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int32 = "SnmpUtilOidCpy"
 
-// dll: snmpapi.dll
-// p_oid: *AsnObjectIdentifier (buffer)
+///|
+/// Win32 API `SnmpUtilOidFree` (`snmpapi.dll`).
+/// - `p_oid`: `*AsnObjectIdentifier` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidfree>
 #cfg(platform="windows")
 #borrow(p_oid)
 pub extern "C" fn snmp_util_oid_free(p_oid : Bytes) -> Unit = "SnmpUtilOidFree"
 
-// dll: snmpapi.dll
-// p_vb: *SnmpVarBind (buffer)
+///|
+/// Win32 API `SnmpUtilVarBindFree` (`snmpapi.dll`).
+/// - `p_vb`: `*SnmpVarBind` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindfree>
 #cfg(platform="windows")
 #borrow(p_vb)
 pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBindFree"

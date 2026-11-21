@@ -5,64 +5,86 @@
 ///|
 pub const WIN32_PACKAGE : String = "Mprapi"
 
-// dll: MPRAPI.dll
-// p_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `MprAdminBufferFree` (`MPRAPI.dll`).
+/// - `p_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminbufferfree>
 #cfg(platform="windows")
 pub extern "C" fn mpr_admin_buffer_free(p_buffer : UInt64) -> UInt32 = "MprAdminBufferFree"
 
-// dll: MPRAPI.dll
-// lplpws_error_string: ptr (buffer)
+///|
+/// Win32 API `MprAdminGetErrorString` (`MPRAPI.dll`).
+/// - `lplpws_error_string`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradmingeterrorstring>
 #cfg(platform="windows")
 #borrow(lplpws_error_string)
 pub extern "C" fn mpr_admin_get_error_string(dw_error : UInt32, lplpws_error_string : Bytes) -> UInt32 = "MprAdminGetErrorString"
 
-// dll: MPRAPI.dll
-// lpws_server_name: pointer typedef PWSTR (addr; 0=NULL)
-// f_is_service_initialized: ptr (buffer)
+///|
+/// Win32 API `MprAdminIsServiceInitialized` (`MPRAPI.dll`).
+/// - `lpws_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `f_is_service_initialized`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminisserviceinitialized>
 #cfg(platform="windows")
 #borrow(f_is_service_initialized)
 pub extern "C" fn mpr_admin_is_service_initialized(lpws_server_name : UInt64, f_is_service_initialized : Bytes) -> UInt32 = "MprAdminIsServiceInitialized"
 
-// dll: MPRAPI.dll
-// lpws_server_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `MprAdminIsServiceRunning` (`MPRAPI.dll`).
+/// - `lpws_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminisservicerunning>
 #cfg(platform="windows")
 pub extern "C" fn mpr_admin_is_service_running(lpws_server_name : UInt64) -> Int32 = "MprAdminIsServiceRunning"
 
-// dll: MPRAPI.dll
-// p_buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `MprConfigBufferFree` (`MPRAPI.dll`).
+/// - `p_buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprconfigbufferfree>
 #cfg(platform="windows")
 pub extern "C" fn mpr_config_buffer_free(p_buffer : UInt64) -> UInt32 = "MprConfigBufferFree"
 
-// dll: MPRAPI.dll
+///|
+/// Win32 API `MprConfigServerDisconnect` (`MPRAPI.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprconfigserverdisconnect>
 #cfg(platform="windows")
 pub extern "C" fn mpr_config_server_disconnect(h_mpr_config : UInt64) -> Unit = "MprConfigServerDisconnect"
 
-// dll: MPRAPI.dll
-// lp_header: ptr (addr; 0=NULL)
+///|
+/// Win32 API `MprInfoBlockQuerySize` (`MPRAPI.dll`).
+/// - `lp_header`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfoblockquerysize>
 #cfg(platform="windows")
 pub extern "C" fn mpr_info_block_query_size(lp_header : UInt64) -> UInt32 = "MprInfoBlockQuerySize"
 
-// dll: MPRAPI.dll
-// lplp_new_header: ptr (buffer)
+///|
+/// Win32 API `MprInfoCreate` (`MPRAPI.dll`).
+/// - `lplp_new_header`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfocreate>
 #cfg(platform="windows")
 #borrow(lplp_new_header)
 pub extern "C" fn mpr_info_create(dw_version : UInt32, lplp_new_header : Bytes) -> UInt32 = "MprInfoCreate"
 
-// dll: MPRAPI.dll
-// lp_header: ptr (addr; 0=NULL)
+///|
+/// Win32 API `MprInfoDelete` (`MPRAPI.dll`).
+/// - `lp_header`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfodelete>
 #cfg(platform="windows")
 pub extern "C" fn mpr_info_delete(lp_header : UInt64) -> UInt32 = "MprInfoDelete"
 
-// dll: MPRAPI.dll
-// lp_header: ptr (addr; 0=NULL)
-// lplp_new_header: ptr (buffer)
+///|
+/// Win32 API `MprInfoDuplicate` (`MPRAPI.dll`).
+/// - `lp_header`: ptr (addr; 0=NULL)
+/// - `lplp_new_header`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfoduplicate>
 #cfg(platform="windows")
 #borrow(lplp_new_header)
 pub extern "C" fn mpr_info_duplicate(lp_header : UInt64, lplp_new_header : Bytes) -> UInt32 = "MprInfoDuplicate"
 
-// dll: MPRAPI.dll
-// lp_header: ptr (addr; 0=NULL)
-// lplp_new_header: ptr (buffer)
+///|
+/// Win32 API `MprInfoRemoveAll` (`MPRAPI.dll`).
+/// - `lp_header`: ptr (addr; 0=NULL)
+/// - `lplp_new_header`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinforemoveall>
 #cfg(platform="windows")
 #borrow(lplp_new_header)
 pub extern "C" fn mpr_info_remove_all(lp_header : UInt64, lplp_new_header : Bytes) -> UInt32 = "MprInfoRemoveAll"

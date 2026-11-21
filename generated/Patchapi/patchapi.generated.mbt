@@ -5,130 +5,163 @@
 ///|
 pub const WIN32_PACKAGE : String = "Patchapi"
 
-/// sizeof(PATCH_IGNORE_RANGE)
+///|
+/// `sizeof(PATCH_IGNORE_RANGE)` (x64 bytes).
 pub const SIZEOF_PATCH_IGNORE_RANGE : Int = 8
-/// sizeof(PATCH_OPTION_DATA)
+///|
+/// `sizeof(PATCH_OPTION_DATA)` (x64 bytes).
 pub const SIZEOF_PATCH_OPTION_DATA : Int = 64
-/// sizeof(PATCH_RETAIN_RANGE)
+///|
+/// `sizeof(PATCH_RETAIN_RANGE)` (x64 bytes).
 pub const SIZEOF_PATCH_RETAIN_RANGE : Int = 12
 
-/// offsetof(PATCH_IGNORE_RANGE, OffsetInOldFile)
+///|
+/// `offsetof(PATCH_IGNORE_RANGE, OffsetInOldFile)` (x64 bytes).
 pub const OFF_PATCH_IGNORE_RANGE_OffsetInOldFile : Int = 0
-/// offsetof(PATCH_IGNORE_RANGE, LengthInBytes)
+///|
+/// `offsetof(PATCH_IGNORE_RANGE, LengthInBytes)` (x64 bytes).
 pub const OFF_PATCH_IGNORE_RANGE_LengthInBytes : Int = 4
-/// offsetof(PATCH_OPTION_DATA, SizeOfThisStruct)
+///|
+/// `offsetof(PATCH_OPTION_DATA, SizeOfThisStruct)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_SizeOfThisStruct : Int = 0
-/// offsetof(PATCH_OPTION_DATA, SymbolOptionFlags)
+///|
+/// `offsetof(PATCH_OPTION_DATA, SymbolOptionFlags)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_SymbolOptionFlags : Int = 4
-/// offsetof(PATCH_OPTION_DATA, NewFileSymbolPath)
+///|
+/// `offsetof(PATCH_OPTION_DATA, NewFileSymbolPath)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_NewFileSymbolPath : Int = 8
-/// offsetof(PATCH_OPTION_DATA, OldFileSymbolPathArray)
+///|
+/// `offsetof(PATCH_OPTION_DATA, OldFileSymbolPathArray)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_OldFileSymbolPathArray : Int = 16
-/// offsetof(PATCH_OPTION_DATA, ExtendedOptionFlags)
+///|
+/// `offsetof(PATCH_OPTION_DATA, ExtendedOptionFlags)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_ExtendedOptionFlags : Int = 24
-/// offsetof(PATCH_OPTION_DATA, SymLoadCallback)
+///|
+/// `offsetof(PATCH_OPTION_DATA, SymLoadCallback)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_SymLoadCallback : Int = 32
-/// offsetof(PATCH_OPTION_DATA, SymLoadContext)
+///|
+/// `offsetof(PATCH_OPTION_DATA, SymLoadContext)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_SymLoadContext : Int = 40
-/// offsetof(PATCH_OPTION_DATA, InterleaveMapArray)
+///|
+/// `offsetof(PATCH_OPTION_DATA, InterleaveMapArray)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_InterleaveMapArray : Int = 48
-/// offsetof(PATCH_OPTION_DATA, MaxLzxWindowSize)
+///|
+/// `offsetof(PATCH_OPTION_DATA, MaxLzxWindowSize)` (x64 bytes).
 pub const OFF_PATCH_OPTION_DATA_MaxLzxWindowSize : Int = 56
-/// offsetof(PATCH_RETAIN_RANGE, OffsetInOldFile)
+///|
+/// `offsetof(PATCH_RETAIN_RANGE, OffsetInOldFile)` (x64 bytes).
 pub const OFF_PATCH_RETAIN_RANGE_OffsetInOldFile : Int = 0
-/// offsetof(PATCH_RETAIN_RANGE, LengthInBytes)
+///|
+/// `offsetof(PATCH_RETAIN_RANGE, LengthInBytes)` (x64 bytes).
 pub const OFF_PATCH_RETAIN_RANGE_LengthInBytes : Int = 4
-/// offsetof(PATCH_RETAIN_RANGE, OffsetInNewFile)
+///|
+/// `offsetof(PATCH_RETAIN_RANGE, OffsetInNewFile)` (x64 bytes).
 pub const OFF_PATCH_RETAIN_RANGE_OffsetInNewFile : Int = 8
 
-// dll: mspatcha.dll
-// patch_file_name: pointer typedef PSTR (addr; 0=NULL)
-// old_file_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// new_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `ApplyPatchToFileA` (`mspatcha.dll`).
+/// - `patch_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `old_file_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `new_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn apply_patch_to_file_a(patch_file_name : UInt64, old_file_name : UInt64, new_file_name : UInt64, apply_option_flags : UInt32) -> Int32 = "ApplyPatchToFileA"
 
-// dll: mspatcha.dll
-// old_file_handle: pointer typedef HANDLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `ApplyPatchToFileByHandles` (`mspatcha.dll`).
+/// - `old_file_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn apply_patch_to_file_by_handles(patch_file_handle : UInt64, old_file_handle : UInt64, new_file_handle : UInt64, apply_option_flags : UInt32) -> Int32 = "ApplyPatchToFileByHandles"
 
-// dll: mspatcha.dll
-// patch_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// old_file_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// new_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ApplyPatchToFileW` (`mspatcha.dll`).
+/// - `patch_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `old_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn apply_patch_to_file_w(patch_file_name : UInt64, old_file_name : UInt64, new_file_name : UInt64, apply_option_flags : UInt32) -> Int32 = "ApplyPatchToFileW"
 
-// dll: mspatchc.dll
-// old_file_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// new_file_name: pointer typedef PSTR (addr; 0=NULL)
-// patch_file_name: pointer typedef PSTR (addr; 0=NULL)
-// option_data: *PATCH_OPTION_DATA (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreatePatchFileA` (`mspatchc.dll`).
+/// - `old_file_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `new_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `patch_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `option_data`: `*PATCH_OPTION_DATA` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn create_patch_file_a(old_file_name : UInt64, new_file_name : UInt64, patch_file_name : UInt64, option_flags : UInt32, option_data : UInt64) -> Int32 = "CreatePatchFileA"
 
-// dll: mspatchc.dll
-// old_file_handle: pointer typedef HANDLE (addr; optional, 0=NULL)
-// option_data: *PATCH_OPTION_DATA (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreatePatchFileByHandles` (`mspatchc.dll`).
+/// - `old_file_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `option_data`: `*PATCH_OPTION_DATA` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn create_patch_file_by_handles(old_file_handle : UInt64, new_file_handle : UInt64, patch_file_handle : UInt64, option_flags : UInt32, option_data : UInt64) -> Int32 = "CreatePatchFileByHandles"
 
-// dll: mspatchc.dll
-// old_file_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// new_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// patch_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// option_data: *PATCH_OPTION_DATA (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreatePatchFileW` (`mspatchc.dll`).
+/// - `old_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `patch_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `option_data`: `*PATCH_OPTION_DATA` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn create_patch_file_w(old_file_name : UInt64, new_file_name : UInt64, patch_file_name : UInt64, option_flags : UInt32, option_data : UInt64) -> Int32 = "CreatePatchFileW"
 
-// dll: mspatchc.dll
-// patch_file_name: pointer typedef PSTR (addr; 0=NULL)
-// patch_header_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `ExtractPatchHeaderToFileA` (`mspatchc.dll`).
+/// - `patch_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `patch_header_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
 #cfg(platform="windows")
 pub extern "C" fn extract_patch_header_to_file_a(patch_file_name : UInt64, patch_header_file_name : UInt64) -> Int32 = "ExtractPatchHeaderToFileA"
 
-// dll: mspatchc.dll
+///|
+/// Win32 API `ExtractPatchHeaderToFileByHandles` (`mspatchc.dll`).
 #cfg(platform="windows")
 pub extern "C" fn extract_patch_header_to_file_by_handles(patch_file_handle : UInt64, patch_header_file_handle : UInt64) -> Int32 = "ExtractPatchHeaderToFileByHandles"
 
-// dll: mspatchc.dll
-// patch_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// patch_header_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ExtractPatchHeaderToFileW` (`mspatchc.dll`).
+/// - `patch_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `patch_header_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
 #cfg(platform="windows")
 pub extern "C" fn extract_patch_header_to_file_w(patch_file_name : UInt64, patch_header_file_name : UInt64) -> Int32 = "ExtractPatchHeaderToFileW"
 
-// dll: mspatcha.dll
-// file_name: pointer typedef PSTR (addr; 0=NULL)
-// option_data: ptr (addr; optional, 0=NULL)
-// ignore_range_array: *PATCH_IGNORE_RANGE (addr; optional, 0=NULL)
-// retain_range_array: *PATCH_RETAIN_RANGE (addr; optional, 0=NULL)
-// signature_buffer: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFilePatchSignatureA` (`mspatcha.dll`).
+/// - `file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `option_data`: ptr (addr; optional, 0=NULL)
+/// - `ignore_range_array`: `*PATCH_IGNORE_RANGE` (addr; optional, 0=NULL)
+/// - `retain_range_array`: `*PATCH_RETAIN_RANGE` (addr; optional, 0=NULL)
+/// - `signature_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn get_file_patch_signature_a(file_name : UInt64, option_flags : UInt32, option_data : UInt64, ignore_range_count : UInt32, ignore_range_array : UInt64, retain_range_count : UInt32, retain_range_array : UInt64, signature_buffer_size : UInt32, signature_buffer : UInt64) -> Int32 = "GetFilePatchSignatureA"
 
-// dll: mspatcha.dll
-// file_name: pointer typedef PWSTR (addr; 0=NULL)
-// option_data: ptr (addr; optional, 0=NULL)
-// ignore_range_array: *PATCH_IGNORE_RANGE (addr; optional, 0=NULL)
-// retain_range_array: *PATCH_RETAIN_RANGE (addr; optional, 0=NULL)
-// signature_buffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetFilePatchSignatureW` (`mspatcha.dll`).
+/// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `option_data`: ptr (addr; optional, 0=NULL)
+/// - `ignore_range_array`: `*PATCH_IGNORE_RANGE` (addr; optional, 0=NULL)
+/// - `retain_range_array`: `*PATCH_RETAIN_RANGE` (addr; optional, 0=NULL)
+/// - `signature_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn get_file_patch_signature_w(file_name : UInt64, option_flags : UInt32, option_data : UInt64, ignore_range_count : UInt32, ignore_range_array : UInt64, retain_range_count : UInt32, retain_range_array : UInt64, signature_buffer_size : UInt32, signature_buffer : UInt64) -> Int32 = "GetFilePatchSignatureW"
 
-// dll: mspatcha.dll
-// patch_file_name: pointer typedef PSTR (addr; 0=NULL)
-// old_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `TestApplyPatchToFileA` (`mspatcha.dll`).
+/// - `patch_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `old_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn test_apply_patch_to_file_a(patch_file_name : UInt64, old_file_name : UInt64, apply_option_flags : UInt32) -> Int32 = "TestApplyPatchToFileA"
 
-// dll: mspatcha.dll
+///|
+/// Win32 API `TestApplyPatchToFileByHandles` (`mspatcha.dll`).
 #cfg(platform="windows")
 pub extern "C" fn test_apply_patch_to_file_by_handles(patch_file_handle : UInt64, old_file_handle : UInt64, apply_option_flags : UInt32) -> Int32 = "TestApplyPatchToFileByHandles"
 
-// dll: mspatcha.dll
-// patch_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// old_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `TestApplyPatchToFileW` (`mspatcha.dll`).
+/// - `patch_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `old_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn test_apply_patch_to_file_w(patch_file_name : UInt64, old_file_name : UInt64, apply_option_flags : UInt32) -> Int32 = "TestApplyPatchToFileW"
 

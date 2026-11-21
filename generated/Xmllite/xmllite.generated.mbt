@@ -5,44 +5,50 @@
 ///|
 pub const WIN32_PACKAGE : String = "Xmllite"
 
-// dll: XmlLite.dll
-// riid: *Guid (buffer)
-// ppv_object: ptr (buffer)
+///|
+/// Win32 API `CreateXmlReader` (`XmlLite.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `ppv_object`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, ppv_object)
 pub extern "C" fn create_xml_reader(riid : Bytes, ppv_object : Bytes, p_malloc : UInt64) -> Int32 = "CreateXmlReader"
 
-// dll: XmlLite.dll
-// pwsz_base_uri: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pp_input: *IUnknown (buffer)
+///|
+/// Win32 API `CreateXmlReaderInputWithEncodingCodePage` (`XmlLite.dll`).
+/// - `pwsz_base_uri`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pp_input`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_input)
 pub extern "C" fn create_xml_reader_input_with_encoding_code_page(p_input_stream : UInt64, p_malloc : UInt64, n_encoding_code_page : UInt32, f_encoding_hint : Int32, pwsz_base_uri : UInt64, pp_input : Bytes) -> Int32 = "CreateXmlReaderInputWithEncodingCodePage"
 
-// dll: XmlLite.dll
-// pwsz_encoding_name: pointer typedef PWSTR (addr; 0=NULL)
-// pwsz_base_uri: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pp_input: *IUnknown (buffer)
+///|
+/// Win32 API `CreateXmlReaderInputWithEncodingName` (`XmlLite.dll`).
+/// - `pwsz_encoding_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pwsz_base_uri`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pp_input`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_input)
 pub extern "C" fn create_xml_reader_input_with_encoding_name(p_input_stream : UInt64, p_malloc : UInt64, pwsz_encoding_name : UInt64, f_encoding_hint : Int32, pwsz_base_uri : UInt64, pp_input : Bytes) -> Int32 = "CreateXmlReaderInputWithEncodingName"
 
-// dll: XmlLite.dll
-// riid: *Guid (buffer)
-// ppv_object: ptr (buffer)
+///|
+/// Win32 API `CreateXmlWriter` (`XmlLite.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `ppv_object`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(riid, ppv_object)
 pub extern "C" fn create_xml_writer(riid : Bytes, ppv_object : Bytes, p_malloc : UInt64) -> Int32 = "CreateXmlWriter"
 
-// dll: XmlLite.dll
-// pp_output: *IUnknown (buffer)
+///|
+/// Win32 API `CreateXmlWriterOutputWithEncodingCodePage` (`XmlLite.dll`).
+/// - `pp_output`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_output)
 pub extern "C" fn create_xml_writer_output_with_encoding_code_page(p_output_stream : UInt64, p_malloc : UInt64, n_encoding_code_page : UInt32, pp_output : Bytes) -> Int32 = "CreateXmlWriterOutputWithEncodingCodePage"
 
-// dll: XmlLite.dll
-// pwsz_encoding_name: pointer typedef PWSTR (addr; 0=NULL)
-// pp_output: *IUnknown (buffer)
+///|
+/// Win32 API `CreateXmlWriterOutputWithEncodingName` (`XmlLite.dll`).
+/// - `pwsz_encoding_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pp_output`: `*IUnknown` (buffer)
 #cfg(platform="windows")
 #borrow(pp_output)
 pub extern "C" fn create_xml_writer_output_with_encoding_name(p_output_stream : UInt64, p_malloc : UInt64, pwsz_encoding_name : UInt64, pp_output : Bytes) -> Int32 = "CreateXmlWriterOutputWithEncodingName"

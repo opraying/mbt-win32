@@ -5,126 +5,172 @@
 ///|
 pub const WIN32_PACKAGE : String = "Processenv"
 
-// dll: KERNEL32.dll
-// lp_src: pointer typedef PSTR (addr; 0=NULL)
-// lp_dst: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ExpandEnvironmentStringsA` (`KERNEL32.dll`).
+/// - `lp_src`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_dst`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa>
 #cfg(platform="windows")
 pub extern "C" fn expand_environment_strings_a(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsA"
 
-// dll: KERNEL32.dll
-// lp_src: pointer typedef PWSTR (addr; 0=NULL)
-// lp_dst: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ExpandEnvironmentStringsW` (`KERNEL32.dll`).
+/// - `lp_src`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_dst`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn expand_environment_strings_w(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsW"
 
-// dll: KERNEL32.dll
-// penv: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `FreeEnvironmentStringsA` (`KERNEL32.dll`).
+/// - `penv`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsa>
 #cfg(platform="windows")
 pub extern "C" fn free_environment_strings_a(penv : UInt64) -> Int32 = "FreeEnvironmentStringsA"
 
-// dll: KERNEL32.dll
-// penv: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FreeEnvironmentStringsW` (`KERNEL32.dll`).
+/// - `penv`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn free_environment_strings_w(penv : UInt64) -> Int32 = "FreeEnvironmentStringsW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCommandLineA` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinea>
 #cfg(platform="windows")
 pub extern "C" fn get_command_line_a() -> UInt64 = "GetCommandLineA"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetCommandLineW` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinew>
 #cfg(platform="windows")
 pub extern "C" fn get_command_line_w() -> UInt64 = "GetCommandLineW"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentDirectoryA` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory>
 #cfg(platform="windows")
 pub extern "C" fn get_current_directory_a(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetCurrentDirectoryA"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetCurrentDirectoryW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory>
 #cfg(platform="windows")
 pub extern "C" fn get_current_directory_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetCurrentDirectoryW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetEnvironmentStrings` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstrings>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_strings() -> UInt64 = "GetEnvironmentStrings"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetEnvironmentStringsW` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_strings_w() -> UInt64 = "GetEnvironmentStringsW"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetEnvironmentVariableA` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_variable_a(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableA"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetEnvironmentVariableW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_variable_w(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetStdHandle` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/getstdhandle>
 #cfg(platform="windows")
 pub extern "C" fn get_std_handle(n_std_handle : UInt32) -> UInt64 = "GetStdHandle"
 
-// dll: KERNEL32.dll
-// exe_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `NeedCurrentDirectoryForExePathA` (`KERNEL32.dll`).
+/// - `exe_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepatha>
 #cfg(platform="windows")
 pub extern "C" fn need_current_directory_for_exe_path_a(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathA"
 
-// dll: KERNEL32.dll
-// exe_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NeedCurrentDirectoryForExePathW` (`KERNEL32.dll`).
+/// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepathw>
 #cfg(platform="windows")
 pub extern "C" fn need_current_directory_for_exe_path_w(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathW"
 
-// dll: KERNEL32.dll
-// lp_path: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_file_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_extension: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_buffer: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_file_part: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SearchPathA` (`KERNEL32.dll`).
+/// - `lp_path`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_extension`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_file_part`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpatha>
 #cfg(platform="windows")
 pub extern "C" fn search_path_a(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathA"
 
-// dll: KERNEL32.dll
-// lp_path: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_extension: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_file_part: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SearchPathW` (`KERNEL32.dll`).
+/// - `lp_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_extension`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_file_part`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpathw>
 #cfg(platform="windows")
 pub extern "C" fn search_path_w(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathW"
 
-// dll: KERNEL32.dll
-// lp_path_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetCurrentDirectoryA` (`KERNEL32.dll`).
+/// - `lp_path_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcurrentdirectory>
 #cfg(platform="windows")
 pub extern "C" fn set_current_directory_a(lp_path_name : UInt64) -> Int32 = "SetCurrentDirectoryA"
 
-// dll: KERNEL32.dll
-// lp_path_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SetCurrentDirectoryW` (`KERNEL32.dll`).
+/// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcurrentdirectory>
 #cfg(platform="windows")
 pub extern "C" fn set_current_directory_w(lp_path_name : UInt64) -> Int32 = "SetCurrentDirectoryW"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PSTR (addr; 0=NULL)
-// lp_value: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetEnvironmentVariableA` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_value`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablea>
 #cfg(platform="windows")
 pub extern "C" fn set_environment_variable_a(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableA"
 
-// dll: KERNEL32.dll
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_value: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetEnvironmentVariableW` (`KERNEL32.dll`).
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_value`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew>
 #cfg(platform="windows")
 pub extern "C" fn set_environment_variable_w(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetStdHandle` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
 #cfg(platform="windows")
 pub extern "C" fn set_std_handle(n_std_handle : UInt32, h_handle : UInt64) -> Int32 = "SetStdHandle"
 
-// dll: KERNEL32.dll
-// ph_prev_value: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetStdHandleEx` (`KERNEL32.dll`).
+/// - `ph_prev_value`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setstdhandleex>
 #cfg(platform="windows")
 pub extern "C" fn set_std_handle_ex(n_std_handle : UInt32, h_handle : UInt64, ph_prev_value : UInt64) -> Int32 = "SetStdHandleEx"
 

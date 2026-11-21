@@ -5,60 +5,81 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dpapi"
 
-/// sizeof(CRYPTPROTECT_PROMPTSTRUCT)
+///|
+/// `sizeof(CRYPTPROTECT_PROMPTSTRUCT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-cryptprotect_promptstruct>
 pub const SIZEOF_CRYPTPROTECT_PROMPTSTRUCT : Int = 24
-/// sizeof(CRYPT_INTEGER_BLOB)
+///|
+/// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
 
-/// offsetof(CRYPTPROTECT_PROMPTSTRUCT, cbSize)
+///|
+/// `offsetof(CRYPTPROTECT_PROMPTSTRUCT, cbSize)` (x64 bytes).
 pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_cbSize : Int = 0
-/// offsetof(CRYPTPROTECT_PROMPTSTRUCT, dwPromptFlags)
+///|
+/// `offsetof(CRYPTPROTECT_PROMPTSTRUCT, dwPromptFlags)` (x64 bytes).
 pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_dwPromptFlags : Int = 4
-/// offsetof(CRYPTPROTECT_PROMPTSTRUCT, hwndApp)
+///|
+/// `offsetof(CRYPTPROTECT_PROMPTSTRUCT, hwndApp)` (x64 bytes).
 pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_hwndApp : Int = 8
-/// offsetof(CRYPTPROTECT_PROMPTSTRUCT, szPrompt)
+///|
+/// `offsetof(CRYPTPROTECT_PROMPTSTRUCT, szPrompt)` (x64 bytes).
 pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_szPrompt : Int = 16
-/// offsetof(CRYPT_INTEGER_BLOB, cbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, cbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int = 0
-/// offsetof(CRYPT_INTEGER_BLOB, pbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, pbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int = 8
 
 ///|
+/// Win32 constant `CRYPTPROTECT_AUDIT`.
 pub const CRYPTPROTECT_AUDIT : UInt32 = 16U
 ///|
+/// Win32 constant `CRYPTPROTECT_LOCAL_MACHINE`.
 pub const CRYPTPROTECT_LOCAL_MACHINE : UInt32 = 4U
 ///|
+/// Win32 constant `CRYPTPROTECT_UI_FORBIDDEN`.
 pub const CRYPTPROTECT_UI_FORBIDDEN : UInt32 = 1U
 
-// dll: CRYPT32.dll
-// p_data_in: *CRYPT_INTEGER_BLOB (buffer)
-// sz_data_descr: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_optional_entropy: *CRYPT_INTEGER_BLOB (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; reserved, pass 0)
-// p_prompt_struct: *CRYPTPROTECT_PROMPTSTRUCT (addr; optional, 0=NULL)
-// p_data_out: *CRYPT_INTEGER_BLOB (buffer)
+///|
+/// Win32 API `CryptProtectData` (`CRYPT32.dll`).
+/// - `p_data_in`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - `sz_data_descr`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_optional_entropy`: `*CRYPT_INTEGER_BLOB` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
+/// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
 pub extern "C" fn crypt_protect_data(p_data_in : Bytes, sz_data_descr : UInt64, p_optional_entropy : UInt64, pv_reserved : UInt64, p_prompt_struct : UInt64, dw_flags : UInt32, p_data_out : Bytes) -> Int32 = "CryptProtectData"
 
-// dll: CRYPT32.dll
-// p_data_in: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptProtectMemory` (`CRYPT32.dll`).
+/// - `p_data_in`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_protect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptProtectMemory"
 
-// dll: CRYPT32.dll
-// p_data_in: *CRYPT_INTEGER_BLOB (buffer)
-// ppsz_data_descr: ptr (addr; optional, 0=NULL)
-// p_optional_entropy: *CRYPT_INTEGER_BLOB (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; reserved, pass 0)
-// p_prompt_struct: *CRYPTPROTECT_PROMPTSTRUCT (addr; optional, 0=NULL)
-// p_data_out: *CRYPT_INTEGER_BLOB (buffer)
+///|
+/// Win32 API `CryptUnprotectData` (`CRYPT32.dll`).
+/// - `p_data_in`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - `ppsz_data_descr`: ptr (addr; optional, 0=NULL)
+/// - `p_optional_entropy`: `*CRYPT_INTEGER_BLOB` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
+/// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
 pub extern "C" fn crypt_unprotect_data(p_data_in : Bytes, ppsz_data_descr : UInt64, p_optional_entropy : UInt64, pv_reserved : UInt64, p_prompt_struct : UInt64, dw_flags : UInt32, p_data_out : Bytes) -> Int32 = "CryptUnprotectData"
 
-// dll: CRYPT32.dll
-// p_data_in: ptr (addr; 0=NULL)
+///|
+/// Win32 API `CryptUnprotectMemory` (`CRYPT32.dll`).
+/// - `p_data_in`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_unprotect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptUnprotectMemory"
 

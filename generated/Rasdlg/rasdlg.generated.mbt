@@ -5,158 +5,222 @@
 ///|
 pub const WIN32_PACKAGE : String = "Rasdlg"
 
-/// sizeof(RASDIALDLG)
+///|
+/// `sizeof(RASDIALDLG)` (x64 bytes).
 pub const SIZEOF_RASDIALDLG : Int = 48
-/// sizeof(RASENTRYDLGA)
+///|
+/// `sizeof(RASENTRYDLGA)` (x64 bytes).
 pub const SIZEOF_RASENTRYDLGA : Int = 304
-/// sizeof(RASENTRYDLGW)
+///|
+/// `sizeof(RASENTRYDLGW)` (x64 bytes).
 pub const SIZEOF_RASENTRYDLGW : Int = 560
-/// sizeof(RASPBDLGA)
+///|
+/// `sizeof(RASPBDLGA)` (x64 bytes).
 pub const SIZEOF_RASPBDLGA : Int = 60
-/// sizeof(RASPBDLGW)
+///|
+/// `sizeof(RASPBDLGW)` (x64 bytes).
 pub const SIZEOF_RASPBDLGW : Int = 60
 
-/// offsetof(RASDIALDLG, dwSize)
+///|
+/// `offsetof(RASDIALDLG, dwSize)` (x64 bytes).
 pub const OFF_RASDIALDLG_dwSize : Int = 0
-/// offsetof(RASDIALDLG, hwndOwner)
+///|
+/// `offsetof(RASDIALDLG, hwndOwner)` (x64 bytes).
 pub const OFF_RASDIALDLG_hwndOwner : Int = 4
-/// offsetof(RASDIALDLG, dwFlags)
+///|
+/// `offsetof(RASDIALDLG, dwFlags)` (x64 bytes).
 pub const OFF_RASDIALDLG_dwFlags : Int = 12
-/// offsetof(RASDIALDLG, xDlg)
+///|
+/// `offsetof(RASDIALDLG, xDlg)` (x64 bytes).
 pub const OFF_RASDIALDLG_xDlg : Int = 16
-/// offsetof(RASDIALDLG, yDlg)
+///|
+/// `offsetof(RASDIALDLG, yDlg)` (x64 bytes).
 pub const OFF_RASDIALDLG_yDlg : Int = 20
-/// offsetof(RASDIALDLG, dwSubEntry)
+///|
+/// `offsetof(RASDIALDLG, dwSubEntry)` (x64 bytes).
 pub const OFF_RASDIALDLG_dwSubEntry : Int = 24
-/// offsetof(RASDIALDLG, dwError)
+///|
+/// `offsetof(RASDIALDLG, dwError)` (x64 bytes).
 pub const OFF_RASDIALDLG_dwError : Int = 28
-/// offsetof(RASDIALDLG, reserved)
+///|
+/// `offsetof(RASDIALDLG, reserved)` (x64 bytes).
 pub const OFF_RASDIALDLG_reserved : Int = 32
-/// offsetof(RASDIALDLG, reserved2)
+///|
+/// `offsetof(RASDIALDLG, reserved2)` (x64 bytes).
 pub const OFF_RASDIALDLG_reserved2 : Int = 40
-/// offsetof(RASENTRYDLGA, dwSize)
+///|
+/// `offsetof(RASENTRYDLGA, dwSize)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_dwSize : Int = 0
-/// offsetof(RASENTRYDLGA, hwndOwner)
+///|
+/// `offsetof(RASENTRYDLGA, hwndOwner)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_hwndOwner : Int = 4
-/// offsetof(RASENTRYDLGA, dwFlags)
+///|
+/// `offsetof(RASENTRYDLGA, dwFlags)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_dwFlags : Int = 12
-/// offsetof(RASENTRYDLGA, xDlg)
+///|
+/// `offsetof(RASENTRYDLGA, xDlg)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_xDlg : Int = 16
-/// offsetof(RASENTRYDLGA, yDlg)
+///|
+/// `offsetof(RASENTRYDLGA, yDlg)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_yDlg : Int = 20
-/// offsetof(RASENTRYDLGA, szEntry)
+///|
+/// `offsetof(RASENTRYDLGA, szEntry)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_szEntry : Int = 24
-/// offsetof(RASENTRYDLGA, dwError)
+///|
+/// `offsetof(RASENTRYDLGA, dwError)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_dwError : Int = 284
-/// offsetof(RASENTRYDLGA, reserved)
+///|
+/// `offsetof(RASENTRYDLGA, reserved)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_reserved : Int = 288
-/// offsetof(RASENTRYDLGA, reserved2)
+///|
+/// `offsetof(RASENTRYDLGA, reserved2)` (x64 bytes).
 pub const OFF_RASENTRYDLGA_reserved2 : Int = 296
-/// offsetof(RASENTRYDLGW, dwSize)
+///|
+/// `offsetof(RASENTRYDLGW, dwSize)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_dwSize : Int = 0
-/// offsetof(RASENTRYDLGW, hwndOwner)
+///|
+/// `offsetof(RASENTRYDLGW, hwndOwner)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_hwndOwner : Int = 4
-/// offsetof(RASENTRYDLGW, dwFlags)
+///|
+/// `offsetof(RASENTRYDLGW, dwFlags)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_dwFlags : Int = 12
-/// offsetof(RASENTRYDLGW, xDlg)
+///|
+/// `offsetof(RASENTRYDLGW, xDlg)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_xDlg : Int = 16
-/// offsetof(RASENTRYDLGW, yDlg)
+///|
+/// `offsetof(RASENTRYDLGW, yDlg)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_yDlg : Int = 20
-/// offsetof(RASENTRYDLGW, szEntry)
+///|
+/// `offsetof(RASENTRYDLGW, szEntry)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_szEntry : Int = 24
-/// offsetof(RASENTRYDLGW, dwError)
+///|
+/// `offsetof(RASENTRYDLGW, dwError)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_dwError : Int = 540
-/// offsetof(RASENTRYDLGW, reserved)
+///|
+/// `offsetof(RASENTRYDLGW, reserved)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_reserved : Int = 544
-/// offsetof(RASENTRYDLGW, reserved2)
+///|
+/// `offsetof(RASENTRYDLGW, reserved2)` (x64 bytes).
 pub const OFF_RASENTRYDLGW_reserved2 : Int = 552
-/// offsetof(RASPBDLGA, dwSize)
+///|
+/// `offsetof(RASPBDLGA, dwSize)` (x64 bytes).
 pub const OFF_RASPBDLGA_dwSize : Int = 0
-/// offsetof(RASPBDLGA, hwndOwner)
+///|
+/// `offsetof(RASPBDLGA, hwndOwner)` (x64 bytes).
 pub const OFF_RASPBDLGA_hwndOwner : Int = 4
-/// offsetof(RASPBDLGA, dwFlags)
+///|
+/// `offsetof(RASPBDLGA, dwFlags)` (x64 bytes).
 pub const OFF_RASPBDLGA_dwFlags : Int = 12
-/// offsetof(RASPBDLGA, xDlg)
+///|
+/// `offsetof(RASPBDLGA, xDlg)` (x64 bytes).
 pub const OFF_RASPBDLGA_xDlg : Int = 16
-/// offsetof(RASPBDLGA, yDlg)
+///|
+/// `offsetof(RASPBDLGA, yDlg)` (x64 bytes).
 pub const OFF_RASPBDLGA_yDlg : Int = 20
-/// offsetof(RASPBDLGA, dwCallbackId)
+///|
+/// `offsetof(RASPBDLGA, dwCallbackId)` (x64 bytes).
 pub const OFF_RASPBDLGA_dwCallbackId : Int = 24
-/// offsetof(RASPBDLGA, pCallback)
+///|
+/// `offsetof(RASPBDLGA, pCallback)` (x64 bytes).
 pub const OFF_RASPBDLGA_pCallback : Int = 32
-/// offsetof(RASPBDLGA, dwError)
+///|
+/// `offsetof(RASPBDLGA, dwError)` (x64 bytes).
 pub const OFF_RASPBDLGA_dwError : Int = 40
-/// offsetof(RASPBDLGA, reserved)
+///|
+/// `offsetof(RASPBDLGA, reserved)` (x64 bytes).
 pub const OFF_RASPBDLGA_reserved : Int = 44
-/// offsetof(RASPBDLGA, reserved2)
+///|
+/// `offsetof(RASPBDLGA, reserved2)` (x64 bytes).
 pub const OFF_RASPBDLGA_reserved2 : Int = 52
-/// offsetof(RASPBDLGW, dwSize)
+///|
+/// `offsetof(RASPBDLGW, dwSize)` (x64 bytes).
 pub const OFF_RASPBDLGW_dwSize : Int = 0
-/// offsetof(RASPBDLGW, hwndOwner)
+///|
+/// `offsetof(RASPBDLGW, hwndOwner)` (x64 bytes).
 pub const OFF_RASPBDLGW_hwndOwner : Int = 4
-/// offsetof(RASPBDLGW, dwFlags)
+///|
+/// `offsetof(RASPBDLGW, dwFlags)` (x64 bytes).
 pub const OFF_RASPBDLGW_dwFlags : Int = 12
-/// offsetof(RASPBDLGW, xDlg)
+///|
+/// `offsetof(RASPBDLGW, xDlg)` (x64 bytes).
 pub const OFF_RASPBDLGW_xDlg : Int = 16
-/// offsetof(RASPBDLGW, yDlg)
+///|
+/// `offsetof(RASPBDLGW, yDlg)` (x64 bytes).
 pub const OFF_RASPBDLGW_yDlg : Int = 20
-/// offsetof(RASPBDLGW, dwCallbackId)
+///|
+/// `offsetof(RASPBDLGW, dwCallbackId)` (x64 bytes).
 pub const OFF_RASPBDLGW_dwCallbackId : Int = 24
-/// offsetof(RASPBDLGW, pCallback)
+///|
+/// `offsetof(RASPBDLGW, pCallback)` (x64 bytes).
 pub const OFF_RASPBDLGW_pCallback : Int = 32
-/// offsetof(RASPBDLGW, dwError)
+///|
+/// `offsetof(RASPBDLGW, dwError)` (x64 bytes).
 pub const OFF_RASPBDLGW_dwError : Int = 40
-/// offsetof(RASPBDLGW, reserved)
+///|
+/// `offsetof(RASPBDLGW, reserved)` (x64 bytes).
 pub const OFF_RASPBDLGW_reserved : Int = 44
-/// offsetof(RASPBDLGW, reserved2)
+///|
+/// `offsetof(RASPBDLGW, reserved2)` (x64 bytes).
 pub const OFF_RASPBDLGW_reserved2 : Int = 52
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_phone_number: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_info: *RASDIALDLG (buffer)
+///|
+/// Win32 API `RasDialDlgA` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_phone_number`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASDIALDLG` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_dial_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lpsz_phone_number : UInt64, lp_info : Bytes) -> Int32 = "RasDialDlgA"
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_phone_number: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_info: *RASDIALDLG (buffer)
+///|
+/// Win32 API `RasDialDlgW` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_phone_number`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASDIALDLG` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_dial_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lpsz_phone_number : UInt64, lp_info : Bytes) -> Int32 = "RasDialDlgW"
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_info: *RASENTRYDLGA (buffer)
+///|
+/// Win32 API `RasEntryDlgA` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASENTRYDLGA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlga>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_entry_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lp_info : Bytes) -> Int32 = "RasEntryDlgA"
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_info: *RASENTRYDLGW (buffer)
+///|
+/// Win32 API `RasEntryDlgW` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASENTRYDLGW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_entry_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lp_info : Bytes) -> Int32 = "RasEntryDlgW"
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_info: *RASPBDLGA (buffer)
+///|
+/// Win32 API `RasPhonebookDlgA` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASPBDLGA` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_phonebook_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lp_info : Bytes) -> Int32 = "RasPhonebookDlgA"
 
-// dll: RASDLG.dll
-// lpsz_phonebook: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lpsz_entry: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_info: *RASPBDLGW (buffer)
+///|
+/// Win32 API `RasPhonebookDlgW` (`RASDLG.dll`).
+/// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_info`: `*RASPBDLGW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
 pub extern "C" fn ras_phonebook_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, lp_info : Bytes) -> Int32 = "RasPhonebookDlgW"

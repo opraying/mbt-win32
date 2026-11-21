@@ -5,16 +5,22 @@
 ///|
 pub const WIN32_PACKAGE : String = "Propapi"
 
-/// sizeof(SERIALIZEDPROPERTYVALUE)
+///|
+/// `sizeof(SERIALIZEDPROPERTYVALUE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue>
 pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int = 8
 
-/// offsetof(SERIALIZEDPROPERTYVALUE, dwType)
+///|
+/// `offsetof(SERIALIZEDPROPERTYVALUE, dwType)` (x64 bytes).
 pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int = 0
-/// offsetof(SERIALIZEDPROPERTYVALUE, rgb)
+///|
+/// `offsetof(SERIALIZEDPROPERTYVALUE, rgb)` (x64 bytes).
 pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int = 4
 
-// dll: ole32.dll
-// p_prop: *SERIALIZEDPROPERTYVALUE (buffer)
+///|
+/// Win32 API `StgPropertyLengthAsVariant` (`ole32.dll`).
+/// - `p_prop`: `*SERIALIZEDPROPERTYVALUE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/propapi/nf-propapi-stgpropertylengthasvariant>
 #cfg(platform="windows")
 #borrow(p_prop)
 pub extern "C" fn stg_property_length_as_variant(p_prop : Bytes, cb_prop : UInt32, code_page : UInt16, b_reserved : Byte) -> UInt32 = "StgPropertyLengthAsVariant"

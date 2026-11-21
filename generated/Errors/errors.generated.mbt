@@ -5,8 +5,10 @@
 ///|
 pub const WIN32_PACKAGE : String = "Errors"
 
-// dll: QUARTZ.dll
-// pbuffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `AMGetErrorTextW` (`QUARTZ.dll`).
+/// - `pbuffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/errors/nf-errors-amgeterrortextw>
 #cfg(platform="windows")
 pub extern "C" fn am_get_error_text_w(hr : Int32, pbuffer : UInt64, max_len : UInt32) -> UInt32 = "AMGetErrorTextW"
 

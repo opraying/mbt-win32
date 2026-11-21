@@ -5,24 +5,30 @@
 ///|
 pub const WIN32_PACKAGE : String = "Secext"
 
-// dll: SECUR32.dll
-// lp_name_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// n_size: ptr (buffer)
+///|
+/// Win32 API `GetComputerObjectNameW` (`SECUR32.dll`).
+/// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `n_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
 #cfg(platform="windows")
 #borrow(n_size)
 pub extern "C" fn get_computer_object_name_w(name_format : Int32, lp_name_buffer : UInt64, n_size : Bytes) -> Byte = "GetComputerObjectNameW"
 
-// dll: SECUR32.dll
-// lp_name_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// n_size: ptr (buffer)
+///|
+/// Win32 API `GetUserNameExW` (`SECUR32.dll`).
+/// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `n_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
 pub extern "C" fn get_user_name_ex_w(name_format : Int32, lp_name_buffer : UInt64, n_size : Bytes) -> Byte = "GetUserNameExW"
 
-// dll: SECUR32.dll
-// lp_account_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_translated_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// n_size: ptr (buffer)
+///|
+/// Win32 API `TranslateNameW` (`SECUR32.dll`).
+/// - `lp_account_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_translated_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `n_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>
 #cfg(platform="windows")
 #borrow(n_size)
 pub extern "C" fn translate_name_w(lp_account_name : UInt64, account_name_format : Int32, desired_name_format : Int32, lp_translated_name : UInt64, n_size : Bytes) -> Byte = "TranslateNameW"

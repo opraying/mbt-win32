@@ -6,136 +6,237 @@
 pub const WIN32_PACKAGE : String = "Shellapi"
 
 ///|
+/// `sizeof(NOTIFYICONDATAW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/ns-shellapi-notifyicondataw>
+pub const SIZEOF_NOTIFYICONDATAW : Int = 976
+
+///|
+/// `offsetof(NOTIFYICONDATAW, cbSize)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_cbSize : Int = 0
+///|
+/// `offsetof(NOTIFYICONDATAW, hWnd)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_hWnd : Int = 8
+///|
+/// `offsetof(NOTIFYICONDATAW, uID)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_uID : Int = 16
+///|
+/// `offsetof(NOTIFYICONDATAW, uFlags)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_uFlags : Int = 20
+///|
+/// `offsetof(NOTIFYICONDATAW, uCallbackMessage)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int = 24
+///|
+/// `offsetof(NOTIFYICONDATAW, hIcon)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_hIcon : Int = 32
+///|
+/// `offsetof(NOTIFYICONDATAW, szTip)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_szTip : Int = 40
+///|
+/// `offsetof(NOTIFYICONDATAW, dwState)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_dwState : Int = 296
+///|
+/// `offsetof(NOTIFYICONDATAW, dwStateMask)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_dwStateMask : Int = 300
+///|
+/// `offsetof(NOTIFYICONDATAW, szInfo)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_szInfo : Int = 304
+///|
+/// `offsetof(NOTIFYICONDATAW, Anonymous)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_Anonymous : Int = 816
+///|
+/// `offsetof(NOTIFYICONDATAW, szInfoTitle)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int = 820
+///|
+/// `offsetof(NOTIFYICONDATAW, dwInfoFlags)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_dwInfoFlags : Int = 948
+///|
+/// `offsetof(NOTIFYICONDATAW, guidItem)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_guidItem : Int = 952
+///|
+/// `offsetof(NOTIFYICONDATAW, hBalloonIcon)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int = 968
+
+///|
+/// Win32 constant `NIF_GUID`.
 pub const NIF_GUID : UInt32 = 32U
 ///|
+/// Win32 constant `NIF_ICON`.
 pub const NIF_ICON : UInt32 = 2U
 ///|
+/// Win32 constant `NIF_INFO`.
 pub const NIF_INFO : UInt32 = 16U
 ///|
+/// Win32 constant `NIF_MESSAGE`.
 pub const NIF_MESSAGE : UInt32 = 1U
 ///|
+/// Win32 constant `NIF_REALTIME`.
 pub const NIF_REALTIME : UInt32 = 64U
 ///|
+/// Win32 constant `NIF_SHOWTIP`.
 pub const NIF_SHOWTIP : UInt32 = 128U
 ///|
+/// Win32 constant `NIF_STATE`.
 pub const NIF_STATE : UInt32 = 8U
 ///|
+/// Win32 constant `NIF_TIP`.
 pub const NIF_TIP : UInt32 = 4U
 ///|
+/// Win32 constant `NIIF_ERROR`.
 pub const NIIF_ERROR : UInt32 = 3U
 ///|
+/// Win32 constant `NIIF_ICON_MASK`.
 pub const NIIF_ICON_MASK : UInt32 = 15U
 ///|
+/// Win32 constant `NIIF_INFO`.
 pub const NIIF_INFO : UInt32 = 1U
 ///|
+/// Win32 constant `NIIF_LARGE_ICON`.
 pub const NIIF_LARGE_ICON : UInt32 = 32U
 ///|
+/// Win32 constant `NIIF_NONE`.
 pub const NIIF_NONE : UInt32 = 0U
 ///|
+/// Win32 constant `NIIF_NOSOUND`.
 pub const NIIF_NOSOUND : UInt32 = 16U
 ///|
+/// Win32 constant `NIIF_RESPECT_QUIET_TIME`.
 pub const NIIF_RESPECT_QUIET_TIME : UInt32 = 128U
 ///|
+/// Win32 constant `NIIF_USER`.
 pub const NIIF_USER : UInt32 = 4U
 ///|
+/// Win32 constant `NIIF_WARNING`.
 pub const NIIF_WARNING : UInt32 = 2U
 ///|
+/// Win32 constant `NIM_ADD`.
 pub const NIM_ADD : UInt32 = 0U
 ///|
+/// Win32 constant `NIM_DELETE`.
 pub const NIM_DELETE : UInt32 = 2U
 ///|
+/// Win32 constant `NIM_MODIFY`.
 pub const NIM_MODIFY : UInt32 = 1U
 ///|
+/// Win32 constant `NIM_SETFOCUS`.
 pub const NIM_SETFOCUS : UInt32 = 3U
 ///|
+/// Win32 constant `NIM_SETVERSION`.
 pub const NIM_SETVERSION : UInt32 = 4U
 
-// dll: SHELL32.dll
-// lp_cmd_line: pointer typedef PWSTR (addr; 0=NULL)
-// p_num_args: ptr (buffer)
+///|
+/// Win32 API `CommandLineToArgvW` (`SHELL32.dll`).
+/// - `lp_cmd_line`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_num_args`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw>
 #cfg(platform="windows")
 #borrow(p_num_args)
 pub extern "C" fn command_line_to_argv_w(lp_cmd_line : UInt64, p_num_args : Bytes) -> UInt64 = "CommandLineToArgvW"
 
-// dll: SHELL32.dll
+///|
+/// Win32 API `DragAcceptFiles` (`SHELL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragacceptfiles>
 #cfg(platform="windows")
 pub extern "C" fn drag_accept_files(h_wnd : UInt64, f_accept : Int32) -> Unit = "DragAcceptFiles"
 
-// dll: SHELL32.dll
+///|
+/// Win32 API `DragFinish` (`SHELL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragfinish>
 #cfg(platform="windows")
 pub extern "C" fn drag_finish(h_drop : UInt64) -> Unit = "DragFinish"
 
-// dll: SHELL32.dll
-// lpsz_file: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DragQueryFileA` (`SHELL32.dll`).
+/// - `lpsz_file`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilea>
 #cfg(platform="windows")
 pub extern "C" fn drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileA"
 
-// dll: SHELL32.dll
-// lpsz_file: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `DragQueryFileW` (`SHELL32.dll`).
+/// - `lpsz_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilew>
 #cfg(platform="windows")
 pub extern "C" fn drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileW"
 
-// dll: SHELL32.dll
-// lpsz_file: pointer typedef PWSTR (addr; 0=NULL)
-// phicon_large: ptr (addr; optional, 0=NULL)
-// phicon_small: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `ExtractIconExW` (`SHELL32.dll`).
+/// - `lpsz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `phicon_large`: ptr (addr; optional, 0=NULL)
+/// - `phicon_small`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonexw>
 #cfg(platform="windows")
 pub extern "C" fn extract_icon_ex_w(lpsz_file : UInt64, n_icon_index : Int32, phicon_large : UInt64, phicon_small : UInt64, n_icons : UInt32) -> UInt32 = "ExtractIconExW"
 
-// dll: SHELL32.dll
-// h_inst: pointer typedef HINSTANCE (addr; reserved, pass 0)
-// psz_exe_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `ExtractIconW` (`SHELL32.dll`).
+/// - `h_inst`: pointer typedef `HINSTANCE` (addr; reserved, pass 0)
+/// - `psz_exe_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonw>
 #cfg(platform="windows")
 pub extern "C" fn extract_icon_w(h_inst : UInt64, psz_exe_file_name : UInt64, n_icon_index : UInt32) -> UInt64 = "ExtractIconW"
 
-// dll: SHELL32.dll
-// lp_file: pointer typedef PSTR (addr; 0=NULL)
-// lp_directory: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_result: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `FindExecutableA` (`SHELL32.dll`).
+/// - `lp_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_directory`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_result`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablea>
 #cfg(platform="windows")
 pub extern "C" fn find_executable_a(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableA"
 
-// dll: SHELL32.dll
-// lp_file: pointer typedef PWSTR (addr; 0=NULL)
-// lp_directory: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_result: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FindExecutableW` (`SHELL32.dll`).
+/// - `lp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_result`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
 pub extern "C" fn find_executable_w(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableW"
 
-// dll: SHELL32.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_root_path: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SHEmptyRecycleBinW` (`SHELL32.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_root_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
 #cfg(platform="windows")
 pub extern "C" fn sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : UInt64, dw_flags : UInt32) -> Int32 = "SHEmptyRecycleBinW"
 
-// dll: SHELL32.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// sz_app: pointer typedef PWSTR (addr; 0=NULL)
-// sz_other_stuff: pointer typedef PWSTR (addr; optional, 0=NULL)
-// h_icon: pointer typedef HICON (addr; optional, 0=NULL)
+///|
+/// Win32 API `ShellAboutW` (`SHELL32.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `sz_app`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `sz_other_stuff`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `h_icon`: pointer typedef `HICON` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
 pub extern "C" fn shell_about_w(h_wnd : UInt64, sz_app : UInt64, sz_other_stuff : UInt64, h_icon : UInt64) -> Int32 = "ShellAboutW"
 
-// dll: SHELL32.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_operation: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_file: pointer typedef PSTR (addr; 0=NULL)
-// lp_parameters: pointer typedef PSTR (addr; optional, 0=NULL)
-// lp_directory: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ShellExecuteA` (`SHELL32.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_operation`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_parameters`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `lp_directory`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutea>
 #cfg(platform="windows")
 pub extern "C" fn shell_execute_a(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteA"
 
-// dll: SHELL32.dll
-// hwnd: pointer typedef HWND (addr; optional, 0=NULL)
-// lp_operation: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_file: pointer typedef PWSTR (addr; 0=NULL)
-// lp_parameters: pointer typedef PWSTR (addr; optional, 0=NULL)
-// lp_directory: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `ShellExecuteW` (`SHELL32.dll`).
+/// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `lp_operation`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_parameters`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `lp_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")
 pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteW"
 
-// dll: SHELL32.dll
-// lp_data: *NOTIFYICONDATAW (buffer)
+///|
+/// Win32 API `Shell_NotifyIconW` (`SHELL32.dll`).
+/// - `lp_data`: `*NOTIFYICONDATAW` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shell_notifyiconw>
 #cfg(platform="windows")
 #borrow(lp_data)
 pub extern "C" fn shell__notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"

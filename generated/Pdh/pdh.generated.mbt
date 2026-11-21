@@ -5,97 +5,133 @@
 ///|
 pub const WIN32_PACKAGE : String = "Pdh"
 
-/// sizeof(PDH_FMT_COUNTERVALUE)
+///|
+/// `sizeof(PDH_FMT_COUNTERVALUE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue>
 pub const SIZEOF_PDH_FMT_COUNTERVALUE : Int = 16
 
-/// offsetof(PDH_FMT_COUNTERVALUE, CStatus)
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, CStatus)` (x64 bytes).
 pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int = 0
-/// offsetof(PDH_FMT_COUNTERVALUE, Anonymous)
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, Anonymous)` (x64 bytes).
 pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int = 8
 
 ///|
+/// Win32 constant `PDH_CSTATUS_NEW_DATA`.
 pub const PDH_CSTATUS_NEW_DATA : UInt32 = 1U
 ///|
+/// Win32 constant `PDH_CSTATUS_VALID_DATA`.
 pub const PDH_CSTATUS_VALID_DATA : UInt32 = 0U
 ///|
+/// Win32 constant `PDH_FMT_DOUBLE`.
 pub const PDH_FMT_DOUBLE : UInt32 = 512U
 ///|
+/// Win32 constant `PDH_FMT_LARGE`.
 pub const PDH_FMT_LARGE : UInt32 = 1024U
 ///|
+/// Win32 constant `PDH_FMT_LONG`.
 pub const PDH_FMT_LONG : UInt32 = 256U
 ///|
+/// Win32 constant `PDH_INVALID_DATA`.
 pub const PDH_INVALID_DATA : UInt32 = 3221228486U
 
-// dll: pdh.dll
-// sz_full_counter_path: pointer typedef PWSTR (addr; 0=NULL)
-// ph_counter: ptr (buffer)
+///|
+/// Win32 API `PdhAddCounterW` (`pdh.dll`).
+/// - `sz_full_counter_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ph_counter`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
 pub extern "C" fn pdh_add_counter_w(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : Bytes) -> UInt32 = "PdhAddCounterW"
 
-// dll: pdh.dll
-// sz_full_counter_path: pointer typedef PWSTR (addr; 0=NULL)
-// ph_counter: ptr (buffer)
+///|
+/// Win32 API `PdhAddEnglishCounterW` (`pdh.dll`).
+/// - `sz_full_counter_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `ph_counter`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddenglishcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
 pub extern "C" fn pdh_add_english_counter_w(h_query : UInt64, sz_full_counter_path : UInt64, dw_user_data : UInt64, ph_counter : Bytes) -> UInt32 = "PdhAddEnglishCounterW"
 
-// dll: pdh.dll
+///|
+/// Win32 API `PdhCloseQuery` (`pdh.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhclosequery>
 #cfg(platform="windows")
 pub extern "C" fn pdh_close_query(h_query : UInt64) -> UInt32 = "PdhCloseQuery"
 
-// dll: pdh.dll
+///|
+/// Win32 API `PdhCollectQueryData` (`pdh.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcollectquerydata>
 #cfg(platform="windows")
 pub extern "C" fn pdh_collect_query_data(h_query : UInt64) -> UInt32 = "PdhCollectQueryData"
 
-// dll: pdh.dll
-// sz_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PdhConnectMachineW` (`pdh.dll`).
+/// - `sz_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinew>
 #cfg(platform="windows")
 pub extern "C" fn pdh_connect_machine_w(sz_machine_name : UInt64) -> UInt32 = "PdhConnectMachineW"
 
-// dll: pdh.dll
-// p_time_base: ptr (buffer)
+///|
+/// Win32 API `PdhGetCounterTimeBase` (`pdh.dll`).
+/// - `p_time_base`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcountertimebase>
 #cfg(platform="windows")
 #borrow(p_time_base)
 pub extern "C" fn pdh_get_counter_time_base(h_counter : UInt64, p_time_base : Bytes) -> UInt32 = "PdhGetCounterTimeBase"
 
-// dll: pdh.dll
-// lpdw_version: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `PdhGetDllVersion` (`pdh.dll`).
+/// - `lpdw_version`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdllversion>
 #cfg(platform="windows")
 pub extern "C" fn pdh_get_dll_version(lpdw_version : UInt64) -> UInt32 = "PdhGetDllVersion"
 
-// dll: pdh.dll
-// lpdw_type: ptr (addr; optional, 0=NULL)
-// p_value: *PDH_FMT_COUNTERVALUE (buffer)
+///|
+/// Win32 API `PdhGetFormattedCounterValue` (`pdh.dll`).
+/// - `lpdw_type`: ptr (addr; optional, 0=NULL)
+/// - `p_value`: `*PDH_FMT_COUNTERVALUE` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcountervalue>
 #cfg(platform="windows")
 #borrow(p_value)
 pub extern "C" fn pdh_get_formatted_counter_value(h_counter : UInt64, dw_format : UInt32, lpdw_type : UInt64, p_value : Bytes) -> UInt32 = "PdhGetFormattedCounterValue"
 
-// dll: pdh.dll
+///|
+/// Win32 API `PdhIsRealTimeQuery` (`pdh.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhisrealtimequery>
 #cfg(platform="windows")
 pub extern "C" fn pdh_is_real_time_query(h_query : UInt64) -> Int32 = "PdhIsRealTimeQuery"
 
-// dll: pdh.dll
-// sz_machine_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// sz_name_buffer: pointer typedef PWSTR (addr; 0=NULL)
-// pdw_index: ptr (buffer)
+///|
+/// Win32 API `PdhLookupPerfIndexByNameW` (`pdh.dll`).
+/// - `sz_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `sz_name_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pdw_index`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
 #cfg(platform="windows")
 #borrow(pdw_index)
 pub extern "C" fn pdh_lookup_perf_index_by_name_w(sz_machine_name : UInt64, sz_name_buffer : UInt64, pdw_index : Bytes) -> UInt32 = "PdhLookupPerfIndexByNameW"
 
-// dll: pdh.dll
-// sz_data_source: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_query: ptr (buffer)
+///|
+/// Win32 API `PdhOpenQueryW` (`pdh.dll`).
+/// - `sz_data_source`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_query`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
 #cfg(platform="windows")
 #borrow(ph_query)
 pub extern "C" fn pdh_open_query_w(sz_data_source : UInt64, dw_user_data : UInt64, ph_query : Bytes) -> UInt32 = "PdhOpenQueryW"
 
-// dll: pdh.dll
+///|
+/// Win32 API `PdhRemoveCounter` (`pdh.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhremovecounter>
 #cfg(platform="windows")
 pub extern "C" fn pdh_remove_counter(h_counter : UInt64) -> UInt32 = "PdhRemoveCounter"
 
-// dll: pdh.dll
-// sz_full_path_buffer: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PdhValidatePathW` (`pdh.dll`).
+/// - `sz_full_path_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathw>
 #cfg(platform="windows")
 pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = "PdhValidatePathW"
 

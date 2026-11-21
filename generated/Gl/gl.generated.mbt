@@ -5,99 +5,145 @@
 ///|
 pub const WIN32_PACKAGE : String = "Gl"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glBegin` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glbegin>
 #cfg(platform="windows")
 pub extern "C" fn gl_begin(mode : UInt32) -> Unit = "glBegin"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glBindTexture` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glbindtexture>
 #cfg(platform="windows")
 pub extern "C" fn gl_bind_texture(target : UInt32, texture : UInt32) -> Unit = "glBindTexture"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glBlendFunc` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glblendfunc>
 #cfg(platform="windows")
 pub extern "C" fn gl_blend_func(sfactor : UInt32, dfactor : UInt32) -> Unit = "glBlendFunc"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glClear` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glclear>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear(mask : UInt32) -> Unit = "glClear"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glClearColor` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glclearcolor>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear_color(red : Float, green : Float, blue : Float, alpha : Float) -> Unit = "glClearColor"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glClearDepth` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glcleardepth>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear_depth(depth : Double) -> Unit = "glClearDepth"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glColor3f` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glcolor3f>
 #cfg(platform="windows")
 pub extern "C" fn gl_color3f(red : Float, green : Float, blue : Float) -> Unit = "glColor3f"
 
-// dll: OPENGL32.dll
-// textures: ptr (buffer)
+///|
+/// Win32 API `glDeleteTextures` (`OPENGL32.dll`).
+/// - `textures`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldeletetextures>
 #cfg(platform="windows")
 #borrow(textures)
 pub extern "C" fn gl_delete_textures(n : Int32, textures : Bytes) -> Unit = "glDeleteTextures"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glDepthFunc` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldepthfunc>
 #cfg(platform="windows")
 pub extern "C" fn gl_depth_func(func : UInt32) -> Unit = "glDepthFunc"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glDisable` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldisable>
 #cfg(platform="windows")
 pub extern "C" fn gl_disable(cap : UInt32) -> Unit = "glDisable"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glDrawArrays` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldrawarrays>
 #cfg(platform="windows")
 pub extern "C" fn gl_draw_arrays(mode : UInt32, first : Int32, count : Int32) -> Unit = "glDrawArrays"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glEnable` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glenable>
 #cfg(platform="windows")
 pub extern "C" fn gl_enable(cap : UInt32) -> Unit = "glEnable"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glEnd` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glend>
 #cfg(platform="windows")
 pub extern "C" fn gl_end() -> Unit = "glEnd"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glFinish` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glfinish>
 #cfg(platform="windows")
 pub extern "C" fn gl_finish() -> Unit = "glFinish"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glFlush` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glflush>
 #cfg(platform="windows")
 pub extern "C" fn gl_flush() -> Unit = "glFlush"
 
-// dll: OPENGL32.dll
-// textures: ptr (buffer)
+///|
+/// Win32 API `glGenTextures` (`OPENGL32.dll`).
+/// - `textures`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glgentextures>
 #cfg(platform="windows")
 #borrow(textures)
 pub extern "C" fn gl_gen_textures(n : Int32, textures : Bytes) -> Unit = "glGenTextures"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glGetError` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glgeterror>
 #cfg(platform="windows")
 pub extern "C" fn gl_get_error() -> UInt32 = "glGetError"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glLoadIdentity` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glloadidentity>
 #cfg(platform="windows")
 pub extern "C" fn gl_load_identity() -> Unit = "glLoadIdentity"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glMatrixMode` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glmatrixmode>
 #cfg(platform="windows")
 pub extern "C" fn gl_matrix_mode(mode : UInt32) -> Unit = "glMatrixMode"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glOrtho` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glortho>
 #cfg(platform="windows")
 pub extern "C" fn gl_ortho(left : Double, right : Double, bottom : Double, top : Double, z_near : Double, z_far : Double) -> Unit = "glOrtho"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glTexParameteri` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteri>
 #cfg(platform="windows")
 pub extern "C" fn gl_tex_parameteri(target : UInt32, pname : UInt32, param2 : Int32) -> Unit = "glTexParameteri"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glVertex3f` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glvertex3f>
 #cfg(platform="windows")
 pub extern "C" fn gl_vertex3f(x : Float, y : Float, z : Float) -> Unit = "glVertex3f"
 
-// dll: OPENGL32.dll
+///|
+/// Win32 API `glViewport` (`OPENGL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glviewport>
 #cfg(platform="windows")
 pub extern "C" fn gl_viewport(x : Int32, y : Int32, width : Int32, height : Int32) -> Unit = "glViewport"
 

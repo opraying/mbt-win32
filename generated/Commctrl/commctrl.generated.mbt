@@ -5,99 +5,141 @@
 ///|
 pub const WIN32_PACKAGE : String = "Commctrl"
 
-/// sizeof(INITCOMMONCONTROLSEX)
+///|
+/// `sizeof(INITCOMMONCONTROLSEX)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/ns-commctrl-initcommoncontrolsex>
 pub const SIZEOF_INITCOMMONCONTROLSEX : Int = 8
 
-/// offsetof(INITCOMMONCONTROLSEX, dwSize)
+///|
+/// `offsetof(INITCOMMONCONTROLSEX, dwSize)` (x64 bytes).
 pub const OFF_INITCOMMONCONTROLSEX_dwSize : Int = 0
-/// offsetof(INITCOMMONCONTROLSEX, dwICC)
+///|
+/// `offsetof(INITCOMMONCONTROLSEX, dwICC)` (x64 bytes).
 pub const OFF_INITCOMMONCONTROLSEX_dwICC : Int = 4
 
 ///|
+/// Win32 constant `ICC_ANIMATE_CLASS`.
 pub const ICC_ANIMATE_CLASS : UInt32 = 128U
 ///|
+/// Win32 constant `ICC_BAR_CLASSES`.
 pub const ICC_BAR_CLASSES : UInt32 = 4U
 ///|
+/// Win32 constant `ICC_COOL_CLASSES`.
 pub const ICC_COOL_CLASSES : UInt32 = 1024U
 ///|
+/// Win32 constant `ICC_DATE_CLASSES`.
 pub const ICC_DATE_CLASSES : UInt32 = 256U
 ///|
+/// Win32 constant `ICC_HOTKEY_CLASS`.
 pub const ICC_HOTKEY_CLASS : UInt32 = 64U
 ///|
+/// Win32 constant `ICC_INTERNET_CLASSES`.
 pub const ICC_INTERNET_CLASSES : UInt32 = 2048U
 ///|
+/// Win32 constant `ICC_LINK_CLASS`.
 pub const ICC_LINK_CLASS : UInt32 = 32768U
 ///|
+/// Win32 constant `ICC_LISTVIEW_CLASSES`.
 pub const ICC_LISTVIEW_CLASSES : UInt32 = 1U
 ///|
+/// Win32 constant `ICC_NATIVEFNTCTL_CLASS`.
 pub const ICC_NATIVEFNTCTL_CLASS : UInt32 = 8192U
 ///|
+/// Win32 constant `ICC_PAGESCROLLER_CLASS`.
 pub const ICC_PAGESCROLLER_CLASS : UInt32 = 4096U
 ///|
+/// Win32 constant `ICC_PROGRESS_CLASS`.
 pub const ICC_PROGRESS_CLASS : UInt32 = 32U
 ///|
+/// Win32 constant `ICC_STANDARD_CLASSES`.
 pub const ICC_STANDARD_CLASSES : UInt32 = 16384U
 ///|
+/// Win32 constant `ICC_TAB_CLASSES`.
 pub const ICC_TAB_CLASSES : UInt32 = 8U
 ///|
+/// Win32 constant `ICC_TREEVIEW_CLASSES`.
 pub const ICC_TREEVIEW_CLASSES : UInt32 = 2U
 ///|
+/// Win32 constant `ICC_UPDOWN_CLASS`.
 pub const ICC_UPDOWN_CLASS : UInt32 = 16U
 ///|
+/// Win32 constant `ICC_USEREX_CLASSES`.
 pub const ICC_USEREX_CLASSES : UInt32 = 512U
 ///|
+/// Win32 constant `ICC_WIN95_CLASSES`.
 pub const ICC_WIN95_CLASSES : UInt32 = 255U
 ///|
+/// Win32 constant `TDCBF_ABORT_BUTTON`.
 pub const TDCBF_ABORT_BUTTON : Int32 = 65536
 ///|
+/// Win32 constant `TDCBF_CANCEL_BUTTON`.
 pub const TDCBF_CANCEL_BUTTON : Int32 = 8
 ///|
+/// Win32 constant `TDCBF_CLOSE_BUTTON`.
 pub const TDCBF_CLOSE_BUTTON : Int32 = 32
 ///|
+/// Win32 constant `TDCBF_CONTINUE_BUTTON`.
 pub const TDCBF_CONTINUE_BUTTON : Int32 = 524288
 ///|
+/// Win32 constant `TDCBF_HELP_BUTTON`.
 pub const TDCBF_HELP_BUTTON : Int32 = 1048576
 ///|
+/// Win32 constant `TDCBF_IGNORE_BUTTON`.
 pub const TDCBF_IGNORE_BUTTON : Int32 = 131072
 ///|
+/// Win32 constant `TDCBF_NO_BUTTON`.
 pub const TDCBF_NO_BUTTON : Int32 = 4
 ///|
+/// Win32 constant `TDCBF_OK_BUTTON`.
 pub const TDCBF_OK_BUTTON : Int32 = 1
 ///|
+/// Win32 constant `TDCBF_RETRY_BUTTON`.
 pub const TDCBF_RETRY_BUTTON : Int32 = 16
 ///|
+/// Win32 constant `TDCBF_TRYAGAIN_BUTTON`.
 pub const TDCBF_TRYAGAIN_BUTTON : Int32 = 262144
 ///|
+/// Win32 constant `TDCBF_YES_BUTTON`.
 pub const TDCBF_YES_BUTTON : Int32 = 2
 
-// dll: COMCTL32.dll
+///|
+/// Win32 API `DefSubclassProc` (`COMCTL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-defsubclassproc>
 #cfg(platform="windows")
 pub extern "C" fn def_subclass_proc(h_wnd : UInt64, u_msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "DefSubclassProc"
 
-// dll: COMCTL32.dll
-// picce: *INITCOMMONCONTROLSEX (buffer)
+///|
+/// Win32 API `InitCommonControlsEx` (`COMCTL32.dll`).
+/// - `picce`: `*INITCOMMONCONTROLSEX` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-initcommoncontrolsex>
 #cfg(platform="windows")
 #borrow(picce)
 pub extern "C" fn init_common_controls_ex(picce : Bytes) -> Int32 = "InitCommonControlsEx"
 
-// dll: COMCTL32.dll
-// pfn_subclass: callback SUBCLASSPROC (code address)
+///|
+/// Win32 API `RemoveWindowSubclass` (`COMCTL32.dll`).
+/// - `pfn_subclass`: callback `SUBCLASSPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-removewindowsubclass>
 #cfg(platform="windows")
 pub extern "C" fn remove_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, u_id_subclass : UInt64) -> Int32 = "RemoveWindowSubclass"
 
-// dll: COMCTL32.dll
-// pfn_subclass: callback SUBCLASSPROC (code address)
+///|
+/// Win32 API `SetWindowSubclass` (`COMCTL32.dll`).
+/// - `pfn_subclass`: callback `SUBCLASSPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-setwindowsubclass>
 #cfg(platform="windows")
 pub extern "C" fn set_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, u_id_subclass : UInt64, dw_ref_data : UInt64) -> Int32 = "SetWindowSubclass"
 
-// dll: COMCTL32.dll
-// hwnd_owner: pointer typedef HWND (addr; optional, 0=NULL)
-// h_instance: pointer typedef HINSTANCE (addr; optional, 0=NULL)
-// psz_window_title: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_main_instruction: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_content: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_icon: pointer typedef PWSTR (addr; optional, 0=NULL)
-// pn_button: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `TaskDialog` (`COMCTL32.dll`).
+/// - `hwnd_owner`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - `psz_window_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_main_instruction`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_content`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_icon`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `pn_button`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-taskdialog>
 #cfg(platform="windows")
 pub extern "C" fn task_dialog(hwnd_owner : UInt64, h_instance : UInt64, psz_window_title : UInt64, psz_main_instruction : UInt64, psz_content : UInt64, dw_common_buttons : Int32, psz_icon : UInt64, pn_button : UInt64) -> Int32 = "TaskDialog"
 

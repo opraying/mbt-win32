@@ -5,101 +5,117 @@
 ///|
 pub const WIN32_PACKAGE : String = "Urlmon"
 
-// dll: urlmon.dll
-// pwz_base_url: pointer typedef PWSTR (addr; 0=NULL)
-// pwz_relative_url: pointer typedef PWSTR (addr; 0=NULL)
-// psz_result: pointer typedef PWSTR (addr; 0=NULL)
-// pcch_result: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CoInternetCombineUrl` (`urlmon.dll`).
+/// - `pwz_base_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pwz_relative_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_result`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pcch_result`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn co_internet_combine_url(pwz_base_url : UInt64, pwz_relative_url : UInt64, dw_combine_flags : UInt32, psz_result : UInt64, cch_result : UInt32, pcch_result : UInt64, dw_reserved : UInt32) -> Int32 = "CoInternetCombineUrl"
 
-// dll: urlmon.dll
-// pwz_url1: pointer typedef PWSTR (addr; 0=NULL)
-// pwz_url2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `CoInternetCompareUrl` (`urlmon.dll`).
+/// - `pwz_url1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pwz_url2`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn co_internet_compare_url(pwz_url1 : UInt64, pwz_url2 : UInt64, dw_flags : UInt32) -> Int32 = "CoInternetCompareUrl"
 
-// dll: urlmon.dll
-// pwz_url: pointer typedef PWSTR (addr; 0=NULL)
-// pdw_flags: ptr (buffer)
+///|
+/// Win32 API `CoInternetGetProtocolFlags` (`urlmon.dll`).
+/// - `pwz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pdw_flags`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pdw_flags)
 pub extern "C" fn co_internet_get_protocol_flags(pwz_url : UInt64, pdw_flags : Bytes, dw_reserved : UInt32) -> Int32 = "CoInternetGetProtocolFlags"
 
-// dll: urlmon.dll
+///|
+/// Win32 API `CoInternetIsFeatureEnabled` (`urlmon.dll`).
 #cfg(platform="windows")
 pub extern "C" fn co_internet_is_feature_enabled(feature_entry : Int32, dw_flags : UInt32) -> Int32 = "CoInternetIsFeatureEnabled"
 
-// dll: urlmon.dll
-// pwz_url: pointer typedef PWSTR (addr; 0=NULL)
-// psz_result: pointer typedef PWSTR (addr; 0=NULL)
-// pcch_result: ptr (buffer)
+///|
+/// Win32 API `CoInternetParseUrl` (`urlmon.dll`).
+/// - `pwz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_result`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pcch_result`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pcch_result)
 pub extern "C" fn co_internet_parse_url(pwz_url : UInt64, parse_action : Int32, dw_flags : UInt32, psz_result : UInt64, cch_result : UInt32, pcch_result : Bytes, dw_reserved : UInt32) -> Int32 = "CoInternetParseUrl"
 
-// dll: urlmon.dll
+///|
+/// Win32 API `CoInternetSetFeatureEnabled` (`urlmon.dll`).
 #cfg(platform="windows")
 pub extern "C" fn co_internet_set_feature_enabled(feature_entry : Int32, dw_flags : UInt32, f_enable : Int32) -> Int32 = "CoInternetSetFeatureEnabled"
 
-// dll: urlmon.dll
-// pwz_url: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_buffer: ptr (addr; optional, 0=NULL)
-// pwz_mime_proposed: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ppwz_mime_out: ptr (buffer)
+///|
+/// Win32 API `FindMimeFromData` (`urlmon.dll`).
+/// - `pwz_url`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_buffer`: ptr (addr; optional, 0=NULL)
+/// - `pwz_mime_proposed`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ppwz_mime_out`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppwz_mime_out)
 pub extern "C" fn find_mime_from_data(p_bc : UInt64, pwz_url : UInt64, p_buffer : UInt64, cb_size : UInt32, pwz_mime_proposed : UInt64, dw_mime_flags : UInt32, ppwz_mime_out : Bytes, dw_reserved : UInt32) -> Int32 = "FindMimeFromData"
 
-// dll: urlmon.dll
-// psz_url: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `IsLoggingEnabledA` (`urlmon.dll`).
+/// - `psz_url`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn is_logging_enabled_a(psz_url : UInt64) -> Int32 = "IsLoggingEnabledA"
 
-// dll: urlmon.dll
-// pwsz_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `IsLoggingEnabledW` (`urlmon.dll`).
+/// - `pwsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn is_logging_enabled_w(pwsz_url : UInt64) -> Int32 = "IsLoggingEnabledW"
 
-// dll: urlmon.dll
-// sz_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `IsValidURL` (`urlmon.dll`).
+/// - `sz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn is_valid_url(p_bc : UInt64, sz_url : UInt64, dw_reserved : UInt32) -> Int32 = "IsValidURL"
 
-// dll: urlmon.dll
-// psz_ua_out: pointer typedef PSTR (addr; 0=NULL)
-// cb_size: ptr (buffer)
+///|
+/// Win32 API `ObtainUserAgentString` (`urlmon.dll`).
+/// - `psz_ua_out`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `cb_size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(cb_size)
 pub extern "C" fn obtain_user_agent_string(dw_option : UInt32, psz_ua_out : UInt64, cb_size : Bytes) -> Int32 = "ObtainUserAgentString"
 
-// dll: urlmon.dll
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `URLDownloadToCacheFileW` (`urlmon.dll`).
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn url_download_to_cache_file_w(param0 : UInt64, param1 : UInt64, param2 : UInt64, cch_file_name : UInt32, param4 : UInt32, param5 : UInt64) -> Int32 = "URLDownloadToCacheFileW"
 
-// dll: urlmon.dll
-// param1: pointer typedef PSTR (addr; 0=NULL)
-// param2: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `URLDownloadToFileA` (`urlmon.dll`).
+/// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `param2`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn url_download_to_file_a(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : UInt32, param4 : UInt64) -> Int32 = "URLDownloadToFileA"
 
-// dll: urlmon.dll
-// param1: pointer typedef PWSTR (addr; 0=NULL)
-// param2: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `URLDownloadToFileW` (`urlmon.dll`).
+/// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `param2`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn url_download_to_file_w(param0 : UInt64, param1 : UInt64, param2 : UInt64, param3 : UInt32, param4 : UInt64) -> Int32 = "URLDownloadToFileW"
 
-// dll: urlmon.dll
-// p_buffer: ptr (addr; optional, 0=NULL)
-// pdw_buffer_length_out: ptr (buffer)
+///|
+/// Win32 API `UrlMkGetSessionOption` (`urlmon.dll`).
+/// - `p_buffer`: ptr (addr; optional, 0=NULL)
+/// - `pdw_buffer_length_out`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pdw_buffer_length_out)
 pub extern "C" fn url_mk_get_session_option(dw_option : UInt32, p_buffer : UInt64, dw_buffer_length : UInt32, pdw_buffer_length_out : Bytes, dw_reserved : UInt32) -> Int32 = "UrlMkGetSessionOption"
 
-// dll: urlmon.dll
-// p_buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `UrlMkSetSessionOption` (`urlmon.dll`).
+/// - `p_buffer`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn url_mk_set_session_option(dw_option : UInt32, p_buffer : UInt64, dw_buffer_length : UInt32, dw_reserved : UInt32) -> Int32 = "UrlMkSetSessionOption"
 

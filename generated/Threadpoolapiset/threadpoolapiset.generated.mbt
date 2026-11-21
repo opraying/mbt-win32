@@ -5,155 +5,222 @@
 ///|
 pub const WIN32_PACKAGE : String = "Threadpoolapiset"
 
-/// sizeof(FILETIME)
+///|
+/// `sizeof(FILETIME)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
-/// sizeof(TP_CALLBACK_ENVIRON_V3)
+///|
+/// `sizeof(TP_CALLBACK_ENVIRON_V3)` (x64 bytes).
 pub const SIZEOF_TP_CALLBACK_ENVIRON_V3 : Int = 72
 
-/// offsetof(FILETIME, dwLowDateTime)
+///|
+/// `offsetof(FILETIME, dwLowDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwLowDateTime : Int = 0
-/// offsetof(FILETIME, dwHighDateTime)
+///|
+/// `offsetof(FILETIME, dwHighDateTime)` (x64 bytes).
 pub const OFF_FILETIME_dwHighDateTime : Int = 4
-/// offsetof(TP_CALLBACK_ENVIRON_V3, Version)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Version)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Version : Int = 0
-/// offsetof(TP_CALLBACK_ENVIRON_V3, Pool)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Pool)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Pool : Int = 8
-/// offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroup)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroup)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroup : Int = 16
-/// offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroupCancelCallback)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, CleanupGroupCancelCallback)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroupCancelCallback : Int = 24
-/// offsetof(TP_CALLBACK_ENVIRON_V3, RaceDll)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, RaceDll)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_RaceDll : Int = 32
-/// offsetof(TP_CALLBACK_ENVIRON_V3, ActivationContext)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, ActivationContext)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_ActivationContext : Int = 40
-/// offsetof(TP_CALLBACK_ENVIRON_V3, FinalizationCallback)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, FinalizationCallback)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int = 48
-/// offsetof(TP_CALLBACK_ENVIRON_V3, u)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, u)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int = 56
-/// offsetof(TP_CALLBACK_ENVIRON_V3, CallbackPriority)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, CallbackPriority)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_CallbackPriority : Int = 60
-/// offsetof(TP_CALLBACK_ENVIRON_V3, Size)
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Size)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int = 64
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CancelThreadpoolIo` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-cancelthreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_threadpool_io(pio : UInt64) -> Unit = "CancelThreadpoolIo"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpool` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpool>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool(ptpp : UInt64) -> Unit = "CloseThreadpool"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpoolCleanupGroup` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolcleanupgroup>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit = "CloseThreadpoolCleanupGroup"
 
-// dll: KERNEL32.dll
-// pv_cleanup_context: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `CloseThreadpoolCleanupGroupMembers` (`KERNEL32.dll`).
+/// - `pv_cleanup_context`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolcleanupgroupmembers>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cancel_pending_callbacks : Int32, pv_cleanup_context : UInt64) -> Unit = "CloseThreadpoolCleanupGroupMembers"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpoolIo` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_io(pio : UInt64) -> Unit = "CloseThreadpoolIo"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpoolTimer` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_timer(pti : UInt64) -> Unit = "CloseThreadpoolTimer"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpoolWait` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_wait(pwa : UInt64) -> Unit = "CloseThreadpoolWait"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CloseThreadpoolWork` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_work(pwk : UInt64) -> Unit = "CloseThreadpoolWork"
 
-// dll: KERNEL32.dll
-// reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `CreateThreadpool` (`KERNEL32.dll`).
+/// - `reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpool>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool(reserved : UInt64) -> UInt64 = "CreateThreadpool"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `CreateThreadpoolCleanupGroup` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolcleanupgroup>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_cleanup_group() -> UInt64 = "CreateThreadpoolCleanupGroup"
 
-// dll: KERNEL32.dll
-// pfnti: callback PTP_TIMER_CALLBACK (code address)
-// pv: ptr (addr; optional, 0=NULL)
-// pcbe: *TP_CALLBACK_ENVIRON_V3 (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateThreadpoolTimer` (`KERNEL32.dll`).
+/// - `pfnti`: callback `PTP_TIMER_CALLBACK` (code address)
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_timer(pfnti : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolTimer"
 
-// dll: KERNEL32.dll
-// pfnwa: callback PTP_WAIT_CALLBACK (code address)
-// pv: ptr (addr; optional, 0=NULL)
-// pcbe: *TP_CALLBACK_ENVIRON_V3 (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateThreadpoolWait` (`KERNEL32.dll`).
+/// - `pfnwa`: callback `PTP_WAIT_CALLBACK` (code address)
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_wait(pfnwa : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWait"
 
-// dll: KERNEL32.dll
-// pfnwk: callback PTP_WORK_CALLBACK (code address)
-// pv: ptr (addr; optional, 0=NULL)
-// pcbe: *TP_CALLBACK_ENVIRON_V3 (addr; optional, 0=NULL)
+///|
+/// Win32 API `CreateThreadpoolWork` (`KERNEL32.dll`).
+/// - `pfnwk`: callback `PTP_WORK_CALLBACK` (code address)
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_work(pfnwk : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWork"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `IsThreadpoolTimerSet` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-isthreadpooltimerset>
 #cfg(platform="windows")
 pub extern "C" fn is_threadpool_timer_set(pti : UInt64) -> Int32 = "IsThreadpoolTimerSet"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetThreadpoolThreadMaximum` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadmaximum>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> Unit = "SetThreadpoolThreadMaximum"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetThreadpoolThreadMinimum` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Int32 = "SetThreadpoolThreadMinimum"
 
-// dll: KERNEL32.dll
-// pft_due_time: *FILETIME (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadpoolTimer` (`KERNEL32.dll`).
+/// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_timer(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Unit = "SetThreadpoolTimer"
 
-// dll: KERNEL32.dll
-// pft_due_time: *FILETIME (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadpoolTimerEx` (`KERNEL32.dll`).
+/// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimerex>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_timer_ex(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Int32 = "SetThreadpoolTimerEx"
 
-// dll: KERNEL32.dll
-// h: pointer typedef HANDLE (addr; optional, 0=NULL)
-// pft_timeout: *FILETIME (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetThreadpoolWait` (`KERNEL32.dll`).
+/// - `h`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - `pft_timeout`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_wait(pwa : UInt64, h : UInt64, pft_timeout : UInt64) -> Unit = "SetThreadpoolWait"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `StartThreadpoolIo` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-startthreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn start_threadpool_io(pio : UInt64) -> Unit = "StartThreadpoolIo"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SubmitThreadpoolWork` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-submitthreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn submit_threadpool_work(pwk : UInt64) -> Unit = "SubmitThreadpoolWork"
 
-// dll: KERNEL32.dll
-// pfns: callback PTP_SIMPLE_CALLBACK (code address)
-// pv: ptr (addr; optional, 0=NULL)
-// pcbe: *TP_CALLBACK_ENVIRON_V3 (addr; optional, 0=NULL)
+///|
+/// Win32 API `TrySubmitThreadpoolCallback` (`KERNEL32.dll`).
+/// - `pfns`: callback `PTP_SIMPLE_CALLBACK` (code address)
+/// - `pv`: ptr (addr; optional, 0=NULL)
+/// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-trysubmitthreadpoolcallback>
 #cfg(platform="windows")
 pub extern "C" fn try_submit_threadpool_callback(pfns : UInt64, pv : UInt64, pcbe : UInt64) -> Int32 = "TrySubmitThreadpoolCallback"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `WaitForThreadpoolIoCallbacks` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooliocallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolIoCallbacks"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `WaitForThreadpoolTimerCallbacks` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooltimercallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolTimerCallbacks"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `WaitForThreadpoolWaitCallbacks` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolwaitcallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWaitCallbacks"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `WaitForThreadpoolWorkCallbacks` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolworkcallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWorkCallbacks"
 

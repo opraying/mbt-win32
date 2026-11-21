@@ -5,121 +5,165 @@
 ///|
 pub const WIN32_PACKAGE : String = "Shlwapi"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
-// psz_more: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathAppendA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psz_more`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathappenda>
 #cfg(platform="windows")
 pub extern "C" fn path_append_a(psz_path : UInt64, psz_more : UInt64) -> Int32 = "PathAppendA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
-// psz_more: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathAppendW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_more`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathappendw>
 #cfg(platform="windows")
 pub extern "C" fn path_append_w(psz_path : UInt64, psz_more : UInt64) -> Int32 = "PathAppendW"
 
-// dll: SHLWAPI.dll
-// psz_buf: pointer typedef PSTR (addr; 0=NULL)
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathCanonicalizeA` (`SHLWAPI.dll`).
+/// - `psz_buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizea>
 #cfg(platform="windows")
 pub extern "C" fn path_canonicalize_a(psz_buf : UInt64, psz_path : UInt64) -> Int32 = "PathCanonicalizeA"
 
-// dll: SHLWAPI.dll
-// psz_buf: pointer typedef PWSTR (addr; 0=NULL)
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathCanonicalizeW` (`SHLWAPI.dll`).
+/// - `psz_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcanonicalizew>
 #cfg(platform="windows")
 pub extern "C" fn path_canonicalize_w(psz_buf : UInt64, psz_path : UInt64) -> Int32 = "PathCanonicalizeW"
 
-// dll: SHLWAPI.dll
-// psz_dest: pointer typedef PSTR (addr; 0=NULL)
-// psz_dir: pointer typedef PSTR (addr; optional, 0=NULL)
-// psz_file: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PathCombineA` (`SHLWAPI.dll`).
+/// - `psz_dest`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `psz_dir`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `psz_file`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcombinea>
 #cfg(platform="windows")
 pub extern "C" fn path_combine_a(psz_dest : UInt64, psz_dir : UInt64, psz_file : UInt64) -> UInt64 = "PathCombineA"
 
-// dll: SHLWAPI.dll
-// psz_dest: pointer typedef PWSTR (addr; 0=NULL)
-// psz_dir: pointer typedef PWSTR (addr; optional, 0=NULL)
-// psz_file: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `PathCombineW` (`SHLWAPI.dll`).
+/// - `psz_dest`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psz_dir`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `psz_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathcombinew>
 #cfg(platform="windows")
 pub extern "C" fn path_combine_w(psz_dest : UInt64, psz_dir : UInt64, psz_file : UInt64) -> UInt64 = "PathCombineW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathFileExistsA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathfileexistsa>
 #cfg(platform="windows")
 pub extern "C" fn path_file_exists_a(psz_path : UInt64) -> Int32 = "PathFileExistsA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathFileExistsW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathfileexistsw>
 #cfg(platform="windows")
 pub extern "C" fn path_file_exists_w(psz_path : UInt64) -> Int32 = "PathFileExistsW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathGetDriveNumberA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathgetdrivenumbera>
 #cfg(platform="windows")
 pub extern "C" fn path_get_drive_number_a(psz_path : UInt64) -> Int32 = "PathGetDriveNumberA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathGetDriveNumberW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathgetdrivenumberw>
 #cfg(platform="windows")
 pub extern "C" fn path_get_drive_number_w(psz_path : UInt64) -> Int32 = "PathGetDriveNumberW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsDirectoryA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisdirectorya>
 #cfg(platform="windows")
 pub extern "C" fn path_is_directory_a(psz_path : UInt64) -> Int32 = "PathIsDirectoryA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsDirectoryW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn path_is_directory_w(psz_path : UInt64) -> Int32 = "PathIsDirectoryW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsRelativeA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisrelativea>
 #cfg(platform="windows")
 pub extern "C" fn path_is_relative_a(psz_path : UInt64) -> Int32 = "PathIsRelativeA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsRelativeW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisrelativew>
 #cfg(platform="windows")
 pub extern "C" fn path_is_relative_w(psz_path : UInt64) -> Int32 = "PathIsRelativeW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsRootA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisroota>
 #cfg(platform="windows")
 pub extern "C" fn path_is_root_a(psz_path : UInt64) -> Int32 = "PathIsRootA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsRootW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisrootw>
 #cfg(platform="windows")
 pub extern "C" fn path_is_root_w(psz_path : UInt64) -> Int32 = "PathIsRootW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsUNCA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisunca>
 #cfg(platform="windows")
 pub extern "C" fn path_is_unca(psz_path : UInt64) -> Int32 = "PathIsUNCA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsUNCW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisuncw>
 #cfg(platform="windows")
 pub extern "C" fn path_is_uncw(psz_path : UInt64) -> Int32 = "PathIsUNCW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsURLA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisurla>
 #cfg(platform="windows")
 pub extern "C" fn path_is_urla(psz_path : UInt64) -> Int32 = "PathIsURLA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsURLW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathisurlw>
 #cfg(platform="windows")
 pub extern "C" fn path_is_urlw(psz_path : UInt64) -> Int32 = "PathIsURLW"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathRemoveFileSpecA` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathremovefilespeca>
 #cfg(platform="windows")
 pub extern "C" fn path_remove_file_spec_a(psz_path : UInt64) -> Int32 = "PathRemoveFileSpecA"
 
-// dll: SHLWAPI.dll
-// psz_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathRemoveFileSpecW` (`SHLWAPI.dll`).
+/// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlwapi/nf-shlwapi-pathremovefilespecw>
 #cfg(platform="windows")
 pub extern "C" fn path_remove_file_spec_w(psz_path : UInt64) -> Int32 = "PathRemoveFileSpecW"
 

@@ -5,66 +5,84 @@
 ///|
 pub const WIN32_PACKAGE : String = "Utilapiset"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `Beep` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/utilapiset/nf-utilapiset-beep>
 #cfg(platform="windows")
 pub extern "C" fn beep(dw_freq : UInt32, dw_duration : UInt32) -> Int32 = "Beep"
 
-// dll: KERNEL32.dll
-// ptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DecodePointer` (`KERNEL32.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn decode_pointer(ptr : UInt64) -> UInt64 = "DecodePointer"
 
-// dll: api-ms-win-core-util-l1-1-1.dll
-// ptr: ptr (addr; optional, 0=NULL)
-// decoded_ptr: ptr (buffer)
+///|
+/// Win32 API `DecodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
+/// - `decoded_ptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(decoded_ptr)
 pub extern "C" fn decode_remote_pointer(process_handle : UInt64, ptr : UInt64, decoded_ptr : Bytes) -> Int32 = "DecodeRemotePointer"
 
-// dll: KERNEL32.dll
-// ptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `DecodeSystemPointer` (`KERNEL32.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn decode_system_pointer(ptr : UInt64) -> UInt64 = "DecodeSystemPointer"
 
-// dll: KERNEL32.dll
-// ptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `EncodePointer` (`KERNEL32.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn encode_pointer(ptr : UInt64) -> UInt64 = "EncodePointer"
 
-// dll: api-ms-win-core-util-l1-1-1.dll
-// ptr: ptr (addr; optional, 0=NULL)
-// encoded_ptr: ptr (buffer)
+///|
+/// Win32 API `EncodeRemotePointer` (`api-ms-win-core-util-l1-1-1.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
+/// - `encoded_ptr`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(encoded_ptr)
 pub extern "C" fn encode_remote_pointer(process_handle : UInt64, ptr : UInt64, encoded_ptr : Bytes) -> Int32 = "EncodeRemotePointer"
 
-// dll: KERNEL32.dll
-// ptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `EncodeSystemPointer` (`KERNEL32.dll`).
+/// - `ptr`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn encode_system_pointer(ptr : UInt64) -> UInt64 = "EncodeSystemPointer"
 
-// dll: KERNEL32.dll
-// lpfn: callback FARPROC (code address)
+///|
+/// Win32 API `IsBadCodePtr` (`KERNEL32.dll`).
+/// - `lpfn`: callback `FARPROC` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadcodeptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_code_ptr(lpfn : UInt64) -> Int32 = "IsBadCodePtr"
 
-// dll: KERNEL32.dll
-// lp: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsBadReadPtr` (`KERNEL32.dll`).
+/// - `lp`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadreadptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_read_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadReadPtr"
 
-// dll: KERNEL32.dll
-// lpsz: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsBadStringPtrA` (`KERNEL32.dll`).
+/// - `lpsz`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptra>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_string_ptr_a(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrA"
 
-// dll: KERNEL32.dll
-// lpsz: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsBadStringPtrW` (`KERNEL32.dll`).
+/// - `lpsz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptrw>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_string_ptr_w(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrW"
 
-// dll: KERNEL32.dll
-// lp: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `IsBadWritePtr` (`KERNEL32.dll`).
+/// - `lp`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadwriteptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_write_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadWritePtr"
 

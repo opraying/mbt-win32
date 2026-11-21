@@ -5,95 +5,130 @@
 ///|
 pub const WIN32_PACKAGE : String = "Restartmanager"
 
-/// sizeof(RM_PROCESS_INFO)
+///|
+/// `sizeof(RM_PROCESS_INFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/ns-restartmanager-rm_process_info>
 pub const SIZEOF_RM_PROCESS_INFO : Int = 668
-/// sizeof(RM_UNIQUE_PROCESS)
+///|
+/// `sizeof(RM_UNIQUE_PROCESS)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/ns-restartmanager-rm_unique_process>
 pub const SIZEOF_RM_UNIQUE_PROCESS : Int = 12
 
-/// offsetof(RM_PROCESS_INFO, Process)
+///|
+/// `offsetof(RM_PROCESS_INFO, Process)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_Process : Int = 0
-/// offsetof(RM_PROCESS_INFO, strAppName)
+///|
+/// `offsetof(RM_PROCESS_INFO, strAppName)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_strAppName : Int = 12
-/// offsetof(RM_PROCESS_INFO, strServiceShortName)
+///|
+/// `offsetof(RM_PROCESS_INFO, strServiceShortName)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_strServiceShortName : Int = 524
-/// offsetof(RM_PROCESS_INFO, ApplicationType)
+///|
+/// `offsetof(RM_PROCESS_INFO, ApplicationType)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_ApplicationType : Int = 652
-/// offsetof(RM_PROCESS_INFO, AppStatus)
+///|
+/// `offsetof(RM_PROCESS_INFO, AppStatus)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_AppStatus : Int = 656
-/// offsetof(RM_PROCESS_INFO, TSSessionId)
+///|
+/// `offsetof(RM_PROCESS_INFO, TSSessionId)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_TSSessionId : Int = 660
-/// offsetof(RM_PROCESS_INFO, bRestartable)
+///|
+/// `offsetof(RM_PROCESS_INFO, bRestartable)` (x64 bytes).
 pub const OFF_RM_PROCESS_INFO_bRestartable : Int = 664
-/// offsetof(RM_UNIQUE_PROCESS, dwProcessId)
+///|
+/// `offsetof(RM_UNIQUE_PROCESS, dwProcessId)` (x64 bytes).
 pub const OFF_RM_UNIQUE_PROCESS_dwProcessId : Int = 0
-/// offsetof(RM_UNIQUE_PROCESS, ProcessStartTime)
+///|
+/// `offsetof(RM_UNIQUE_PROCESS, ProcessStartTime)` (x64 bytes).
 pub const OFF_RM_UNIQUE_PROCESS_ProcessStartTime : Int = 4
 
-// dll: RstrtMgr.dll
-// str_module_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_process: *RM_UNIQUE_PROCESS (addr; optional, 0=NULL)
-// str_service_short_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RmAddFilter` (`RstrtMgr.dll`).
+/// - `str_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_process`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
+/// - `str_service_short_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmaddfilter>
 #cfg(platform="windows")
 pub extern "C" fn rm_add_filter(dw_session_handle : UInt32, str_module_name : UInt64, p_process : UInt64, str_service_short_name : UInt64, filter_action : Int32) -> UInt32 = "RmAddFilter"
 
-// dll: RstrtMgr.dll
+///|
+/// Win32 API `RmCancelCurrentTask` (`RstrtMgr.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmcancelcurrenttask>
 #cfg(platform="windows")
 pub extern "C" fn rm_cancel_current_task(dw_session_handle : UInt32) -> UInt32 = "RmCancelCurrentTask"
 
-// dll: rstrtmgr.dll
+///|
+/// Win32 API `RmEndSession` (`rstrtmgr.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmendsession>
 #cfg(platform="windows")
 pub extern "C" fn rm_end_session(dw_session_handle : UInt32) -> UInt32 = "RmEndSession"
 
-// dll: RstrtMgr.dll
-// pb_filter_buf: ptr (addr; optional, 0=NULL)
-// cb_filter_buf_needed: ptr (buffer)
+///|
+/// Win32 API `RmGetFilterList` (`RstrtMgr.dll`).
+/// - `pb_filter_buf`: ptr (addr; optional, 0=NULL)
+/// - `cb_filter_buf_needed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetfilterlist>
 #cfg(platform="windows")
 #borrow(cb_filter_buf_needed)
 pub extern "C" fn rm_get_filter_list(dw_session_handle : UInt32, pb_filter_buf : UInt64, cb_filter_buf : UInt32, cb_filter_buf_needed : Bytes) -> UInt32 = "RmGetFilterList"
 
-// dll: rstrtmgr.dll
-// pn_proc_info_needed: ptr (buffer)
-// pn_proc_info: ptr (buffer)
-// rg_affected_apps: *RM_PROCESS_INFO (addr; optional, 0=NULL)
-// lpdw_reboot_reasons: ptr (buffer)
+///|
+/// Win32 API `RmGetList` (`rstrtmgr.dll`).
+/// - `pn_proc_info_needed`: ptr (buffer)
+/// - `pn_proc_info`: ptr (buffer)
+/// - `rg_affected_apps`: `*RM_PROCESS_INFO` (addr; optional, 0=NULL)
+/// - `lpdw_reboot_reasons`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetlist>
 #cfg(platform="windows")
 #borrow(pn_proc_info_needed, pn_proc_info, lpdw_reboot_reasons)
 pub extern "C" fn rm_get_list(dw_session_handle : UInt32, pn_proc_info_needed : Bytes, pn_proc_info : Bytes, rg_affected_apps : UInt64, lpdw_reboot_reasons : Bytes) -> UInt32 = "RmGetList"
 
-// dll: RstrtMgr.dll
-// p_session_handle: ptr (buffer)
-// str_session_key: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RmJoinSession` (`RstrtMgr.dll`).
+/// - `p_session_handle`: ptr (buffer)
+/// - `str_session_key`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmjoinsession>
 #cfg(platform="windows")
 #borrow(p_session_handle)
 pub extern "C" fn rm_join_session(p_session_handle : Bytes, str_session_key : UInt64) -> UInt32 = "RmJoinSession"
 
-// dll: rstrtmgr.dll
-// rgs_file_names: ptr (addr; optional, 0=NULL)
-// rg_applications: *RM_UNIQUE_PROCESS (addr; optional, 0=NULL)
-// rgs_service_names: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RmRegisterResources` (`rstrtmgr.dll`).
+/// - `rgs_file_names`: ptr (addr; optional, 0=NULL)
+/// - `rg_applications`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
+/// - `rgs_service_names`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmregisterresources>
 #cfg(platform="windows")
 pub extern "C" fn rm_register_resources(dw_session_handle : UInt32, n_files : UInt32, rgs_file_names : UInt64, n_applications : UInt32, rg_applications : UInt64, n_services : UInt32, rgs_service_names : UInt64) -> UInt32 = "RmRegisterResources"
 
-// dll: RstrtMgr.dll
-// str_module_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_process: *RM_UNIQUE_PROCESS (addr; optional, 0=NULL)
-// str_service_short_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RmRemoveFilter` (`RstrtMgr.dll`).
+/// - `str_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_process`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
+/// - `str_service_short_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmremovefilter>
 #cfg(platform="windows")
 pub extern "C" fn rm_remove_filter(dw_session_handle : UInt32, str_module_name : UInt64, p_process : UInt64, str_service_short_name : UInt64) -> UInt32 = "RmRemoveFilter"
 
-// dll: rstrtmgr.dll
-// fn_status: callback RM_WRITE_STATUS_CALLBACK (code address)
+///|
+/// Win32 API `RmRestart` (`rstrtmgr.dll`).
+/// - `fn_status`: callback `RM_WRITE_STATUS_CALLBACK` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmrestart>
 #cfg(platform="windows")
 pub extern "C" fn rm_restart(dw_session_handle : UInt32, dw_restart_flags : UInt32, fn_status : UInt64) -> UInt32 = "RmRestart"
 
-// dll: rstrtmgr.dll
-// fn_status: callback RM_WRITE_STATUS_CALLBACK (code address)
+///|
+/// Win32 API `RmShutdown` (`rstrtmgr.dll`).
+/// - `fn_status`: callback `RM_WRITE_STATUS_CALLBACK` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmshutdown>
 #cfg(platform="windows")
 pub extern "C" fn rm_shutdown(dw_session_handle : UInt32, l_action_flags : UInt32, fn_status : UInt64) -> UInt32 = "RmShutdown"
 
-// dll: rstrtmgr.dll
-// p_session_handle: ptr (buffer)
-// str_session_key: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RmStartSession` (`rstrtmgr.dll`).
+/// - `p_session_handle`: ptr (buffer)
+/// - `str_session_key`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmstartsession>
 #cfg(platform="windows")
 #borrow(p_session_handle)
 pub extern "C" fn rm_start_session(p_session_handle : Bytes, dw_session_flags : UInt32, str_session_key : UInt64) -> UInt32 = "RmStartSession"

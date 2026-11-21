@@ -5,98 +5,129 @@
 ///|
 pub const WIN32_PACKAGE : String = "Interlockedapi"
 
-/// sizeof(SLIST_ENTRY)
+///|
+/// `sizeof(SLIST_ENTRY)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-slist_entry>
 pub const SIZEOF_SLIST_ENTRY : Int = 8
-/// sizeof(SLIST_HEADER)
+///|
+/// `sizeof(SLIST_HEADER)` (x64 bytes).
 pub const SIZEOF_SLIST_HEADER : Int = 16
 
-/// offsetof(SLIST_ENTRY, Next)
+///|
+/// `offsetof(SLIST_ENTRY, Next)` (x64 bytes).
 pub const OFF_SLIST_ENTRY_Next : Int = 0
-/// offsetof(SLIST_HEADER, Anonymous)
+///|
+/// `offsetof(SLIST_HEADER, Anonymous)` (x64 bytes).
 pub const OFF_SLIST_HEADER_Anonymous : Int = 0
-/// offsetof(SLIST_HEADER, HeaderArm64)
+///|
+/// `offsetof(SLIST_HEADER, HeaderArm64)` (x64 bytes).
 pub const OFF_SLIST_HEADER_HeaderArm64 : Int = 0
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `InitializeSListHead` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-initializeslisthead>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn initialize_s_list_head(list_head : Bytes) -> Unit = "InitializeSListHead"
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `InterlockedFlushSList` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedflushslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn interlocked_flush_s_list(list_head : Bytes) -> UInt64 = "InterlockedFlushSList"
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `InterlockedPopEntrySList` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpopentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 = "InterlockedPopEntrySList"
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
-// list_entry: *SLIST_ENTRY (buffer)
+///|
+/// Win32 API `InterlockedPushEntrySList` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - `list_entry`: `*SLIST_ENTRY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
 pub extern "C" fn interlocked_push_entry_s_list(list_head : Bytes, list_entry : Bytes) -> UInt64 = "InterlockedPushEntrySList"
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
-// list: *SLIST_ENTRY (buffer)
-// list_end: *SLIST_ENTRY (buffer)
+///|
+/// Win32 API `InterlockedPushListSListEx` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - `list`: `*SLIST_ENTRY` (buffer)
+/// - `list_end`: `*SLIST_ENTRY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushlistslistex>
 #cfg(platform="windows")
 #borrow(list_head, list, list_end)
 pub extern "C" fn interlocked_push_list_s_list_ex(list_head : Bytes, list : Bytes, list_end : Bytes, count : UInt32) -> UInt64 = "InterlockedPushListSListEx"
 
-// dll: KERNEL32.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `QueryDepthSList` (`KERNEL32.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-querydepthslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn query_depth_s_list(list_head : Bytes) -> UInt16 = "QueryDepthSList"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `RtlFirstEntrySList` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlfirstentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_first_entry_s_list(list_head : Bytes) -> UInt64 = "RtlFirstEntrySList"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `RtlInitializeSListHead` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinitializeslisthead>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_initialize_s_list_head(list_head : Bytes) -> Unit = "RtlInitializeSListHead"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `RtlInterlockedFlushSList` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedflushslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_interlocked_flush_s_list(list_head : Bytes) -> UInt64 = "RtlInterlockedFlushSList"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `RtlInterlockedPopEntrySList` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpopentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 = "RtlInterlockedPopEntrySList"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
-// list_entry: *SLIST_ENTRY (buffer)
+///|
+/// Win32 API `RtlInterlockedPushEntrySList` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - `list_entry`: `*SLIST_ENTRY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
 pub extern "C" fn rtl_interlocked_push_entry_s_list(list_head : Bytes, list_entry : Bytes) -> UInt64 = "RtlInterlockedPushEntrySList"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
-// list: *SLIST_ENTRY (buffer)
-// list_end: *SLIST_ENTRY (buffer)
+///|
+/// Win32 API `RtlInterlockedPushListSListEx` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - `list`: `*SLIST_ENTRY` (buffer)
+/// - `list_end`: `*SLIST_ENTRY` (buffer)
 #cfg(platform="windows")
 #borrow(list_head, list, list_end)
 pub extern "C" fn rtl_interlocked_push_list_s_list_ex(list_head : Bytes, list : Bytes, list_end : Bytes, count : UInt32) -> UInt64 = "RtlInterlockedPushListSListEx"
 
-// dll: ntdll.dll
-// list_head: *SLIST_HEADER (buffer)
+///|
+/// Win32 API `RtlQueryDepthSList` (`ntdll.dll`).
+/// - `list_head`: `*SLIST_HEADER` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlquerydepthslist>
 #cfg(platform="windows")
 #borrow(list_head)
 pub extern "C" fn rtl_query_depth_s_list(list_head : Bytes) -> UInt16 = "RtlQueryDepthSList"

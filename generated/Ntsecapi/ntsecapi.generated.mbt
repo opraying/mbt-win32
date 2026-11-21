@@ -5,71 +5,100 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ntsecapi"
 
-/// sizeof(ACL)
+///|
+/// `sizeof(ACL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
 pub const SIZEOF_ACL : Int = 8
-/// sizeof(LUID)
+///|
+/// `sizeof(LUID)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-luid>
 pub const SIZEOF_LUID : Int = 8
 
-/// offsetof(ACL, AclRevision)
+///|
+/// `offsetof(ACL, AclRevision)` (x64 bytes).
 pub const OFF_ACL_AclRevision : Int = 0
-/// offsetof(ACL, Sbz1)
+///|
+/// `offsetof(ACL, Sbz1)` (x64 bytes).
 pub const OFF_ACL_Sbz1 : Int = 1
-/// offsetof(ACL, AclSize)
+///|
+/// `offsetof(ACL, AclSize)` (x64 bytes).
 pub const OFF_ACL_AclSize : Int = 2
-/// offsetof(ACL, AceCount)
+///|
+/// `offsetof(ACL, AceCount)` (x64 bytes).
 pub const OFF_ACL_AceCount : Int = 4
-/// offsetof(ACL, Sbz2)
+///|
+/// `offsetof(ACL, Sbz2)` (x64 bytes).
 pub const OFF_ACL_Sbz2 : Int = 6
-/// offsetof(LUID, LowPart)
+///|
+/// `offsetof(LUID, LowPart)` (x64 bytes).
 pub const OFF_LUID_LowPart : Int = 0
-/// offsetof(LUID, HighPart)
+///|
+/// `offsetof(LUID, HighPart)` (x64 bytes).
 pub const OFF_LUID_HighPart : Int = 4
 
-// dll: ADVAPI32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `AuditFree` (`ADVAPI32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditfree>
 #cfg(platform="windows")
 pub extern "C" fn audit_free(buffer : UInt64) -> Unit = "AuditFree"
 
-// dll: ADVAPI32.dll
-// object_type_name: pointer typedef PSTR (addr; 0=NULL)
-// acl: *ACL (addr; optional, 0=NULL)
+///|
+/// Win32 API `AuditSetGlobalSaclA` (`ADVAPI32.dll`).
+/// - `object_type_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `acl`: `*ACL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsacla>
 #cfg(platform="windows")
 pub extern "C" fn audit_set_global_sacl_a(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclA"
 
-// dll: ADVAPI32.dll
-// object_type_name: pointer typedef PWSTR (addr; 0=NULL)
-// acl: *ACL (addr; optional, 0=NULL)
+///|
+/// Win32 API `AuditSetGlobalSaclW` (`ADVAPI32.dll`).
+/// - `object_type_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `acl`: `*ACL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
 #cfg(platform="windows")
 pub extern "C" fn audit_set_global_sacl_w(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclW"
 
-// dll: SECUR32.dll
-// lsa_handle: ptr (buffer)
+///|
+/// Win32 API `LsaConnectUntrusted` (`SECUR32.dll`).
+/// - `lsa_handle`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaconnectuntrusted>
 #cfg(platform="windows")
 #borrow(lsa_handle)
 pub extern "C" fn lsa_connect_untrusted(lsa_handle : Bytes) -> Int32 = "LsaConnectUntrusted"
 
-// dll: SECUR32.dll
+///|
+/// Win32 API `LsaDeregisterLogonProcess` (`SECUR32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
 #cfg(platform="windows")
 pub extern "C" fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Int32 = "LsaDeregisterLogonProcess"
 
-// dll: SECUR32.dll
-// logon_session_count: ptr (buffer)
-// logon_session_list: ptr (buffer)
+///|
+/// Win32 API `LsaEnumerateLogonSessions` (`SECUR32.dll`).
+/// - `logon_session_count`: ptr (buffer)
+/// - `logon_session_list`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
 #cfg(platform="windows")
 #borrow(logon_session_count, logon_session_list)
 pub extern "C" fn lsa_enumerate_logon_sessions(logon_session_count : Bytes, logon_session_list : Bytes) -> Int32 = "LsaEnumerateLogonSessions"
 
-// dll: ADVAPI32.dll
-// buffer: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `LsaFreeMemory` (`ADVAPI32.dll`).
+/// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
 #cfg(platform="windows")
 pub extern "C" fn lsa_free_memory(buffer : UInt64) -> Int32 = "LsaFreeMemory"
 
-// dll: SECUR32.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `LsaFreeReturnBuffer` (`SECUR32.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>
 #cfg(platform="windows")
 pub extern "C" fn lsa_free_return_buffer(buffer : UInt64) -> Int32 = "LsaFreeReturnBuffer"
 
-// dll: ADVAPI32.dll
+///|
+/// Win32 API `LsaNtStatusToWinError` (`ADVAPI32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsantstatustowinerror>
 #cfg(platform="windows")
 pub extern "C" fn lsa_nt_status_to_win_error(status : Int32) -> UInt32 = "LsaNtStatusToWinError"
 

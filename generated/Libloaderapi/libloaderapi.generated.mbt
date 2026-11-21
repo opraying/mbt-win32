@@ -5,112 +5,152 @@
 ///|
 pub const WIN32_PACKAGE : String = "Libloaderapi"
 
-// dll: KERNEL32.dll
-// new_directory: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `AddDllDirectory` (`KERNEL32.dll`).
+/// - `new_directory`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn add_dll_directory(new_directory : UInt64) -> UInt64 = "AddDllDirectory"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `DisableThreadLibraryCalls` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
 #cfg(platform="windows")
 pub extern "C" fn disable_thread_library_calls(h_lib_module : UInt64) -> Int32 = "DisableThreadLibraryCalls"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_type: pointer typedef PWSTR (addr; 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FindResourceExW` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_type`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourceexw>
 #cfg(platform="windows")
 pub extern "C" fn find_resource_ex_w(h_module : UInt64, lp_type : UInt64, lp_name : UInt64, w_language : UInt16) -> UInt64 = "FindResourceExW"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_type: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `FindResourceW` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_type`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourcew>
 #cfg(platform="windows")
 pub extern "C" fn find_resource_w(h_module : UInt64, lp_name : UInt64, lp_type : UInt64) -> UInt64 = "FindResourceW"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `FreeLibrary` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freelibrary>
 #cfg(platform="windows")
 pub extern "C" fn free_library(h_lib_module : UInt64) -> Int32 = "FreeLibrary"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_filename: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetModuleFileNameA` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_filename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_a(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameA"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
-// lp_filename: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetModuleFileNameW` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - `lp_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_w(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameW"
 
-// dll: KERNEL32.dll
-// lp_module_name: pointer typedef PSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetModuleHandleA` (`KERNEL32.dll`).
+/// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_a(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleA"
 
-// dll: KERNEL32.dll
-// lp_module_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// ph_module: ptr (buffer)
+///|
+/// Win32 API `GetModuleHandleExA` (`KERNEL32.dll`).
+/// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `ph_module`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexa>
 #cfg(platform="windows")
 #borrow(ph_module)
 pub extern "C" fn get_module_handle_ex_a(dw_flags : UInt32, lp_module_name : UInt64, ph_module : Bytes) -> Int32 = "GetModuleHandleExA"
 
-// dll: KERNEL32.dll
-// lp_module_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ph_module: ptr (buffer)
+///|
+/// Win32 API `GetModuleHandleExW` (`KERNEL32.dll`).
+/// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ph_module`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw>
 #cfg(platform="windows")
 #borrow(ph_module)
 pub extern "C" fn get_module_handle_ex_w(dw_flags : UInt32, lp_module_name : UInt64, ph_module : Bytes) -> Int32 = "GetModuleHandleExW"
 
-// dll: KERNEL32.dll
-// lp_module_name: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetModuleHandleW` (`KERNEL32.dll`).
+/// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_w(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleW"
 
-// dll: KERNEL32.dll
-// lp_proc_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `GetProcAddress` (`KERNEL32.dll`).
+/// - `lp_proc_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
 #cfg(platform="windows")
 pub extern "C" fn get_proc_address(h_module : UInt64, lp_proc_name : UInt64) -> UInt64 = "GetProcAddress"
 
-// dll: KERNEL32.dll
-// lp_lib_file_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadLibraryA` (`KERNEL32.dll`).
+/// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya>
 #cfg(platform="windows")
 pub extern "C" fn load_library_a(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryA"
 
-// dll: KERNEL32.dll
-// lp_lib_file_name: pointer typedef PSTR (addr; 0=NULL)
-// h_file: pointer typedef HANDLE (addr; reserved, pass 0)
+///|
+/// Win32 API `LoadLibraryExA` (`KERNEL32.dll`).
+/// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexa>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_a(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExA"
 
-// dll: KERNEL32.dll
-// lp_lib_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// h_file: pointer typedef HANDLE (addr; reserved, pass 0)
+///|
+/// Win32 API `LoadLibraryExW` (`KERNEL32.dll`).
+/// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_w(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExW"
 
-// dll: KERNEL32.dll
-// lp_lib_file_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `LoadLibraryW` (`KERNEL32.dll`).
+/// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_w(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryW"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
+///|
+/// Win32 API `LoadResource` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
 #cfg(platform="windows")
 pub extern "C" fn load_resource(h_module : UInt64, h_res_info : UInt64) -> UInt64 = "LoadResource"
 
-// dll: KERNEL32.dll
-// cookie: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RemoveDllDirectory` (`KERNEL32.dll`).
+/// - `cookie`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn remove_dll_directory(cookie : UInt64) -> Int32 = "RemoveDllDirectory"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetDefaultDllDirectories` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>
 #cfg(platform="windows")
 pub extern "C" fn set_default_dll_directories(directory_flags : UInt32) -> Int32 = "SetDefaultDllDirectories"
 
-// dll: KERNEL32.dll
-// h_module: pointer typedef HMODULE (addr; optional, 0=NULL)
+///|
+/// Win32 API `SizeofResource` (`KERNEL32.dll`).
+/// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource>
 #cfg(platform="windows")
 pub extern "C" fn sizeof_resource(h_module : UInt64, h_res_info : UInt64) -> UInt32 = "SizeofResource"
 

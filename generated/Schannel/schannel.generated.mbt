@@ -5,103 +5,142 @@
 ///|
 pub const WIN32_PACKAGE : String = "Schannel"
 
-/// sizeof(CERT_CONTEXT)
+///|
+/// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
-/// sizeof(CRYPT_INTEGER_BLOB)
+///|
+/// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
-/// sizeof(SCH_EXTENSION_DATA)
+///|
+/// `sizeof(SCH_EXTENSION_DATA)` (x64 bytes).
 pub const SIZEOF_SCH_EXTENSION_DATA : Int = 24
-/// sizeof(X509Certificate)
+///|
+/// `sizeof(X509Certificate)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/schannel/ns-schannel-x509certificate>
 pub const SIZEOF_X509Certificate : Int = 64
 
-/// offsetof(CERT_CONTEXT, dwCertEncodingType)
+///|
+/// `offsetof(CERT_CONTEXT, dwCertEncodingType)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int = 0
-/// offsetof(CERT_CONTEXT, pbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, pbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pbCertEncoded : Int = 8
-/// offsetof(CERT_CONTEXT, cbCertEncoded)
+///|
+/// `offsetof(CERT_CONTEXT, cbCertEncoded)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int = 16
-/// offsetof(CERT_CONTEXT, pCertInfo)
+///|
+/// `offsetof(CERT_CONTEXT, pCertInfo)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_pCertInfo : Int = 24
-/// offsetof(CERT_CONTEXT, hCertStore)
+///|
+/// `offsetof(CERT_CONTEXT, hCertStore)` (x64 bytes).
 pub const OFF_CERT_CONTEXT_hCertStore : Int = 32
-/// offsetof(CRYPT_INTEGER_BLOB, cbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, cbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int = 0
-/// offsetof(CRYPT_INTEGER_BLOB, pbData)
+///|
+/// `offsetof(CRYPT_INTEGER_BLOB, pbData)` (x64 bytes).
 pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int = 8
-/// offsetof(SCH_EXTENSION_DATA, ExtensionType)
+///|
+/// `offsetof(SCH_EXTENSION_DATA, ExtensionType)` (x64 bytes).
 pub const OFF_SCH_EXTENSION_DATA_ExtensionType : Int = 0
-/// offsetof(SCH_EXTENSION_DATA, pExtData)
+///|
+/// `offsetof(SCH_EXTENSION_DATA, pExtData)` (x64 bytes).
 pub const OFF_SCH_EXTENSION_DATA_pExtData : Int = 8
-/// offsetof(SCH_EXTENSION_DATA, cbExtData)
+///|
+/// `offsetof(SCH_EXTENSION_DATA, cbExtData)` (x64 bytes).
 pub const OFF_SCH_EXTENSION_DATA_cbExtData : Int = 16
-/// offsetof(X509Certificate, Version)
+///|
+/// `offsetof(X509Certificate, Version)` (x64 bytes).
 pub const OFF_X509Certificate_Version : Int = 0
-/// offsetof(X509Certificate, SerialNumber)
+///|
+/// `offsetof(X509Certificate, SerialNumber)` (x64 bytes).
 pub const OFF_X509Certificate_SerialNumber : Int = 4
-/// offsetof(X509Certificate, SignatureAlgorithm)
+///|
+/// `offsetof(X509Certificate, SignatureAlgorithm)` (x64 bytes).
 pub const OFF_X509Certificate_SignatureAlgorithm : Int = 20
-/// offsetof(X509Certificate, ValidFrom)
+///|
+/// `offsetof(X509Certificate, ValidFrom)` (x64 bytes).
 pub const OFF_X509Certificate_ValidFrom : Int = 24
-/// offsetof(X509Certificate, ValidUntil)
+///|
+/// `offsetof(X509Certificate, ValidUntil)` (x64 bytes).
 pub const OFF_X509Certificate_ValidUntil : Int = 32
-/// offsetof(X509Certificate, pszIssuer)
+///|
+/// `offsetof(X509Certificate, pszIssuer)` (x64 bytes).
 pub const OFF_X509Certificate_pszIssuer : Int = 40
-/// offsetof(X509Certificate, pszSubject)
+///|
+/// `offsetof(X509Certificate, pszSubject)` (x64 bytes).
 pub const OFF_X509Certificate_pszSubject : Int = 48
-/// offsetof(X509Certificate, pPublicKey)
+///|
+/// `offsetof(X509Certificate, pPublicKey)` (x64 bytes).
 pub const OFF_X509Certificate_pPublicKey : Int = 56
 
-// dll: SCHANNEL.dll
-// pb_certificate: ptr (addr; 0=NULL)
-// pp_certificate: ptr (buffer)
+///|
+/// Win32 API `SslCrackCertificate` (`SCHANNEL.dll`).
+/// - `pb_certificate`: ptr (addr; 0=NULL)
+/// - `pp_certificate`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslcrackcertificate>
 #cfg(platform="windows")
 #borrow(pp_certificate)
 pub extern "C" fn ssl_crack_certificate(pb_certificate : UInt64, cb_certificate : UInt32, dw_flags : UInt32, pp_certificate : Bytes) -> Int32 = "SslCrackCertificate"
 
-// dll: SCHANNEL.dll
-// serialized_certificate_store: CRYPT_INTEGER_BLOB by-value (16 bytes, passed as a pointer to a caller copy: pass a SIZEOF_CRYPT_INTEGER_BLOB buffer, the callee may modify it)
-// pp_cert_context: ptr (buffer)
+///|
+/// Win32 API `SslDeserializeCertificateStore` (`SCHANNEL.dll`).
+/// - `serialized_certificate_store`: `CRYPT_INTEGER_BLOB` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_CRYPT_INTEGER_BLOB` buffer, the callee may modify it)
+/// - `pp_cert_context`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(serialized_certificate_store, pp_cert_context)
 pub extern "C" fn ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 = "SslDeserializeCertificateStore"
 
-// dll: SCHANNEL.dll
-// psz_target_name: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `SslEmptyCacheA` (`SCHANNEL.dll`).
+/// - `psz_target_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachea>
 #cfg(platform="windows")
 pub extern "C" fn ssl_empty_cache_a(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheA"
 
-// dll: SCHANNEL.dll
-// psz_target_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `SslEmptyCacheW` (`SCHANNEL.dll`).
+/// - `psz_target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachew>
 #cfg(platform="windows")
 pub extern "C" fn ssl_empty_cache_w(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheW"
 
-// dll: SCHANNEL.dll
-// p_certificate: *X509Certificate (buffer)
+///|
+/// Win32 API `SslFreeCertificate` (`SCHANNEL.dll`).
+/// - `p_certificate`: `*X509Certificate` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslfreecertificate>
 #cfg(platform="windows")
 #borrow(p_certificate)
 pub extern "C" fn ssl_free_certificate(p_certificate : Bytes) -> Unit = "SslFreeCertificate"
 
-// dll: SCHANNEL.dll
-// p_random_data: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SslGenerateRandomBits` (`SCHANNEL.dll`).
+/// - `p_random_data`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn ssl_generate_random_bits(p_random_data : UInt64, c_random_data : Int32) -> Unit = "SslGenerateRandomBits"
 
-// dll: SCHANNEL.dll
-// client_hello: ptr (addr; 0=NULL)
-// generic_extensions: *SCH_EXTENSION_DATA (buffer)
-// bytes_to_read: ptr (buffer)
+///|
+/// Win32 API `SslGetExtensions` (`SCHANNEL.dll`).
+/// - `client_hello`: ptr (addr; 0=NULL)
+/// - `generic_extensions`: `*SCH_EXTENSION_DATA` (buffer)
+/// - `bytes_to_read`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(generic_extensions, bytes_to_read)
 pub extern "C" fn ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 = "SslGetExtensions"
 
-// dll: SCHANNEL.dll
+///|
+/// Win32 API `SslGetMaximumKeySize` (`SCHANNEL.dll`).
 #cfg(platform="windows")
 pub extern "C" fn ssl_get_maximum_key_size(reserved : UInt32) -> UInt32 = "SslGetMaximumKeySize"
 
-// dll: SCHANNEL.dll
-// client_hello: ptr (addr; 0=NULL)
-// server_identity: ptr (buffer)
-// server_identity_size: ptr (buffer)
+///|
+/// Win32 API `SslGetServerIdentity` (`SCHANNEL.dll`).
+/// - `client_hello`: ptr (addr; 0=NULL)
+/// - `server_identity`: ptr (buffer)
+/// - `server_identity_size`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslgetserveridentity>
 #cfg(platform="windows")
 #borrow(server_identity, server_identity_size)
 pub extern "C" fn ssl_get_server_identity(client_hello : UInt64, client_hello_size : UInt32, server_identity : Bytes, server_identity_size : Bytes, flags : UInt32) -> Int32 = "SslGetServerIdentity"

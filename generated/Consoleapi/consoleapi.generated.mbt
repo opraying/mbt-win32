@@ -5,120 +5,164 @@
 ///|
 pub const WIN32_PACKAGE : String = "Consoleapi"
 
-/// sizeof(CONSOLE_READCONSOLE_CONTROL)
+///|
+/// `sizeof(CONSOLE_READCONSOLE_CONTROL)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/console-readconsole-control>
 pub const SIZEOF_CONSOLE_READCONSOLE_CONTROL : Int = 16
-/// sizeof(INPUT_RECORD)
+///|
+/// `sizeof(INPUT_RECORD)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/console/input-record-str>
 pub const SIZEOF_INPUT_RECORD : Int = 20
 
-/// offsetof(CONSOLE_READCONSOLE_CONTROL, nLength)
+///|
+/// `offsetof(CONSOLE_READCONSOLE_CONTROL, nLength)` (x64 bytes).
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_nLength : Int = 0
-/// offsetof(CONSOLE_READCONSOLE_CONTROL, nInitialChars)
+///|
+/// `offsetof(CONSOLE_READCONSOLE_CONTROL, nInitialChars)` (x64 bytes).
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_nInitialChars : Int = 4
-/// offsetof(CONSOLE_READCONSOLE_CONTROL, dwCtrlWakeupMask)
+///|
+/// `offsetof(CONSOLE_READCONSOLE_CONTROL, dwCtrlWakeupMask)` (x64 bytes).
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwCtrlWakeupMask : Int = 8
-/// offsetof(CONSOLE_READCONSOLE_CONTROL, dwControlKeyState)
+///|
+/// `offsetof(CONSOLE_READCONSOLE_CONTROL, dwControlKeyState)` (x64 bytes).
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwControlKeyState : Int = 12
-/// offsetof(INPUT_RECORD, EventType)
+///|
+/// `offsetof(INPUT_RECORD, EventType)` (x64 bytes).
 pub const OFF_INPUT_RECORD_EventType : Int = 0
-/// offsetof(INPUT_RECORD, Event)
+///|
+/// `offsetof(INPUT_RECORD, Event)` (x64 bytes).
 pub const OFF_INPUT_RECORD_Event : Int = 4
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `AllocConsole` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/allocconsole>
 #cfg(platform="windows")
 pub extern "C" fn alloc_console() -> Int32 = "AllocConsole"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `AttachConsole` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/attachconsole>
 #cfg(platform="windows")
 pub extern "C" fn attach_console(dw_process_id : UInt32) -> Int32 = "AttachConsole"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `FreeConsole` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/freeconsole>
 #cfg(platform="windows")
 pub extern "C" fn free_console() -> Int32 = "FreeConsole"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetConsoleCP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolecp>
 #cfg(platform="windows")
 pub extern "C" fn get_console_cp() -> UInt32 = "GetConsoleCP"
 
-// dll: KERNEL32.dll
-// lp_mode: ptr (buffer)
+///|
+/// Win32 API `GetConsoleMode` (`KERNEL32.dll`).
+/// - `lp_mode`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsolemode>
 #cfg(platform="windows")
 #borrow(lp_mode)
 pub extern "C" fn get_console_mode(h_console_handle : UInt64, lp_mode : Bytes) -> Int32 = "GetConsoleMode"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `GetConsoleOutputCP` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoutputcp>
 #cfg(platform="windows")
 pub extern "C" fn get_console_output_cp() -> UInt32 = "GetConsoleOutputCP"
 
-// dll: KERNEL32.dll
-// lp_number_of_events: ptr (buffer)
+///|
+/// Win32 API `GetNumberOfConsoleInputEvents` (`KERNEL32.dll`).
+/// - `lp_number_of_events`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/getnumberofconsoleinputevents>
 #cfg(platform="windows")
 #borrow(lp_number_of_events)
 pub extern "C" fn get_number_of_console_input_events(h_console_input : UInt64, lp_number_of_events : Bytes) -> Int32 = "GetNumberOfConsoleInputEvents"
 
-// dll: KERNEL32.dll
-// lp_buffer: *INPUT_RECORD (buffer)
-// lp_number_of_events_read: ptr (buffer)
+///|
+/// Win32 API `PeekConsoleInputA` (`KERNEL32.dll`).
+/// - `lp_buffer`: `*INPUT_RECORD` (buffer)
+/// - `lp_number_of_events_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/peekconsoleinput>
 #cfg(platform="windows")
 #borrow(lp_buffer, lp_number_of_events_read)
 pub extern "C" fn peek_console_input_a(h_console_input : UInt64, lp_buffer : Bytes, n_length : UInt32, lp_number_of_events_read : Bytes) -> Int32 = "PeekConsoleInputA"
 
-// dll: KERNEL32.dll
-// lp_buffer: *INPUT_RECORD (buffer)
-// lp_number_of_events_read: ptr (buffer)
+///|
+/// Win32 API `PeekConsoleInputW` (`KERNEL32.dll`).
+/// - `lp_buffer`: `*INPUT_RECORD` (buffer)
+/// - `lp_number_of_events_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/peekconsoleinput>
 #cfg(platform="windows")
 #borrow(lp_buffer, lp_number_of_events_read)
 pub extern "C" fn peek_console_input_w(h_console_input : UInt64, lp_buffer : Bytes, n_length : UInt32, lp_number_of_events_read : Bytes) -> Int32 = "PeekConsoleInputW"
 
-// dll: KERNEL32.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_number_of_chars_read: ptr (buffer)
-// p_input_control: *CONSOLE_READCONSOLE_CONTROL (addr; optional, 0=NULL)
+///|
+/// Win32 API `ReadConsoleA` (`KERNEL32.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_number_of_chars_read`: ptr (buffer)
+/// - `p_input_control`: `*CONSOLE_READCONSOLE_CONTROL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/readconsole>
 #cfg(platform="windows")
 #borrow(lp_number_of_chars_read)
 pub extern "C" fn read_console_a(h_console_input : UInt64, lp_buffer : UInt64, n_number_of_chars_to_read : UInt32, lp_number_of_chars_read : Bytes, p_input_control : UInt64) -> Int32 = "ReadConsoleA"
 
-// dll: KERNEL32.dll
-// lp_buffer: *INPUT_RECORD (buffer)
-// lp_number_of_events_read: ptr (buffer)
+///|
+/// Win32 API `ReadConsoleInputA` (`KERNEL32.dll`).
+/// - `lp_buffer`: `*INPUT_RECORD` (buffer)
+/// - `lp_number_of_events_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/readconsoleinput>
 #cfg(platform="windows")
 #borrow(lp_buffer, lp_number_of_events_read)
 pub extern "C" fn read_console_input_a(h_console_input : UInt64, lp_buffer : Bytes, n_length : UInt32, lp_number_of_events_read : Bytes) -> Int32 = "ReadConsoleInputA"
 
-// dll: KERNEL32.dll
-// lp_buffer: *INPUT_RECORD (buffer)
-// lp_number_of_events_read: ptr (buffer)
+///|
+/// Win32 API `ReadConsoleInputW` (`KERNEL32.dll`).
+/// - `lp_buffer`: `*INPUT_RECORD` (buffer)
+/// - `lp_number_of_events_read`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/console/readconsoleinput>
 #cfg(platform="windows")
 #borrow(lp_buffer, lp_number_of_events_read)
 pub extern "C" fn read_console_input_w(h_console_input : UInt64, lp_buffer : Bytes, n_length : UInt32, lp_number_of_events_read : Bytes) -> Int32 = "ReadConsoleInputW"
 
-// dll: KERNEL32.dll
-// lp_buffer: ptr (addr; 0=NULL)
-// lp_number_of_chars_read: ptr (buffer)
-// p_input_control: *CONSOLE_READCONSOLE_CONTROL (addr; optional, 0=NULL)
+///|
+/// Win32 API `ReadConsoleW` (`KERNEL32.dll`).
+/// - `lp_buffer`: ptr (addr; 0=NULL)
+/// - `lp_number_of_chars_read`: ptr (buffer)
+/// - `p_input_control`: `*CONSOLE_READCONSOLE_CONTROL` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/console/readconsole>
 #cfg(platform="windows")
 #borrow(lp_number_of_chars_read)
 pub extern "C" fn read_console_w(h_console_input : UInt64, lp_buffer : UInt64, n_number_of_chars_to_read : UInt32, lp_number_of_chars_read : Bytes, p_input_control : UInt64) -> Int32 = "ReadConsoleW"
 
-// dll: KERNEL32.dll
-// handler_routine: callback PHANDLER_ROUTINE (code address)
+///|
+/// Win32 API `SetConsoleCtrlHandler` (`KERNEL32.dll`).
+/// - `handler_routine`: callback `PHANDLER_ROUTINE` (code address)
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolectrlhandler>
 #cfg(platform="windows")
 pub extern "C" fn set_console_ctrl_handler(handler_routine : UInt64, add : Int32) -> Int32 = "SetConsoleCtrlHandler"
 
-// dll: KERNEL32.dll
+///|
+/// Win32 API `SetConsoleMode` (`KERNEL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
 #cfg(platform="windows")
 pub extern "C" fn set_console_mode(h_console_handle : UInt64, dw_mode : UInt32) -> Int32 = "SetConsoleMode"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PSTR (addr; 0=NULL)
-// lp_number_of_chars_written: ptr (addr; optional, 0=NULL)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WriteConsoleA` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `lp_number_of_chars_written`: ptr (addr; optional, 0=NULL)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/console/writeconsole>
 #cfg(platform="windows")
 pub extern "C" fn write_console_a(h_console_output : UInt64, lp_buffer : UInt64, n_number_of_chars_to_write : UInt32, lp_number_of_chars_written : UInt64, lp_reserved : UInt64) -> Int32 = "WriteConsoleA"
 
-// dll: KERNEL32.dll
-// lp_buffer: pointer typedef PWSTR (addr; 0=NULL)
-// lp_number_of_chars_written: ptr (addr; optional, 0=NULL)
-// lp_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `WriteConsoleW` (`KERNEL32.dll`).
+/// - `lp_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_number_of_chars_written`: ptr (addr; optional, 0=NULL)
+/// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Docs: <https://learn.microsoft.com/windows/console/writeconsole>
 #cfg(platform="windows")
 pub extern "C" fn write_console_w(h_console_output : UInt64, lp_buffer : UInt64, n_number_of_chars_to_write : UInt32, lp_number_of_chars_written : UInt64, lp_reserved : UInt64) -> Int32 = "WriteConsoleW"
 

@@ -5,123 +5,167 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winefs"
 
-/// sizeof(ENCRYPTION_CERTIFICATE)
+///|
+/// `sizeof(ENCRYPTION_CERTIFICATE)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE : Int = 24
-/// sizeof(ENCRYPTION_CERTIFICATE_HASH)
+///|
+/// `sizeof(ENCRYPTION_CERTIFICATE_HASH)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_hash>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_HASH : Int = 32
-/// sizeof(ENCRYPTION_CERTIFICATE_HASH_LIST)
+///|
+/// `sizeof(ENCRYPTION_CERTIFICATE_HASH_LIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_hash_list>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_HASH_LIST : Int = 16
-/// sizeof(ENCRYPTION_CERTIFICATE_LIST)
+///|
+/// `sizeof(ENCRYPTION_CERTIFICATE_LIST)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_list>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_LIST : Int = 16
-/// sizeof(SECURITY_ATTRIBUTES)
+///|
+/// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
-/// offsetof(ENCRYPTION_CERTIFICATE, cbTotalLength)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE, cbTotalLength)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_cbTotalLength : Int = 0
-/// offsetof(ENCRYPTION_CERTIFICATE, pUserSid)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE, pUserSid)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_pUserSid : Int = 8
-/// offsetof(ENCRYPTION_CERTIFICATE, pCertBlob)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE, pCertBlob)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_pCertBlob : Int = 16
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH, cbTotalLength)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH, cbTotalLength)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_cbTotalLength : Int = 0
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH, pUserSid)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH, pUserSid)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_pUserSid : Int = 8
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH, pHash)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH, pHash)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_pHash : Int = 16
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH, lpDisplayInformation)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH, lpDisplayInformation)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_lpDisplayInformation : Int = 24
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH_LIST, nCert_Hash)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH_LIST, nCert_Hash)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_LIST_nCert_Hash : Int = 0
-/// offsetof(ENCRYPTION_CERTIFICATE_HASH_LIST, pUsers)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_HASH_LIST, pUsers)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_LIST_pUsers : Int = 8
-/// offsetof(ENCRYPTION_CERTIFICATE_LIST, nUsers)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_LIST, nUsers)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_LIST_nUsers : Int = 0
-/// offsetof(ENCRYPTION_CERTIFICATE_LIST, pUsers)
+///|
+/// `offsetof(ENCRYPTION_CERTIFICATE_LIST, pUsers)` (x64 bytes).
 pub const OFF_ENCRYPTION_CERTIFICATE_LIST_pUsers : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, nLength)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
-/// offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, lpSecurityDescriptor)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
-/// offsetof(SECURITY_ATTRIBUTES, bInheritHandle)
+///|
+/// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_encryption_certificates: *ENCRYPTION_CERTIFICATE_LIST (buffer)
+///|
+/// Win32 API `AddUsersToEncryptedFile` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_encryption_certificates`: `*ENCRYPTION_CERTIFICATE_LIST` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
 #borrow(p_encryption_certificates)
 pub extern "C" fn add_users_to_encrypted_file(lp_file_name : UInt64, p_encryption_certificates : Bytes) -> UInt32 = "AddUsersToEncryptedFile"
 
-// dll: ADVAPI32.dll
-// src_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// dst_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// lp_security_attributes: *SECURITY_ATTRIBUTES (addr; optional, 0=NULL)
+///|
+/// Win32 API `DuplicateEncryptionInfoFile` (`ADVAPI32.dll`).
+/// - `src_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `dst_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
 #cfg(platform="windows")
 pub extern "C" fn duplicate_encryption_info_file(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> UInt32 = "DuplicateEncryptionInfoFile"
 
-// dll: ADVAPI32.dll
-// dir_path: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `EncryptionDisable` (`ADVAPI32.dll`).
+/// - `dir_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
 #cfg(platform="windows")
 pub extern "C" fn encryption_disable(dir_path : UInt64, disable : Int32) -> Int32 = "EncryptionDisable"
 
-// dll: ADVAPI32.dll
-// pb_metadata: ptr (addr; 0=NULL)
+///|
+/// Win32 API `FreeEncryptedFileMetadata` (`ADVAPI32.dll`).
+/// - `pb_metadata`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn free_encrypted_file_metadata(pb_metadata : UInt64) -> Unit = "FreeEncryptedFileMetadata"
 
-// dll: ADVAPI32.dll
-// p_users: *ENCRYPTION_CERTIFICATE_HASH_LIST (buffer)
+///|
+/// Win32 API `FreeEncryptionCertificateHashList` (`ADVAPI32.dll`).
+/// - `p_users`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-freeencryptioncertificatehashlist>
 #cfg(platform="windows")
 #borrow(p_users)
 pub extern "C" fn free_encryption_certificate_hash_list(p_users : Bytes) -> Unit = "FreeEncryptionCertificateHashList"
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// pcb_metadata: ptr (buffer)
-// ppb_metadata: ptr (buffer)
+///|
+/// Win32 API `GetEncryptedFileMetadata` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pcb_metadata`: ptr (buffer)
+/// - `ppb_metadata`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pcb_metadata, ppb_metadata)
 pub extern "C" fn get_encrypted_file_metadata(lp_file_name : UInt64, pcb_metadata : Bytes, ppb_metadata : Bytes) -> UInt32 = "GetEncryptedFileMetadata"
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_recovery_agents: ptr (buffer)
+///|
+/// Win32 API `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_recovery_agents`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_recovery_agents)
 pub extern "C" fn query_recovery_agents_on_encrypted_file(lp_file_name : UInt64, p_recovery_agents : Bytes) -> UInt32 = "QueryRecoveryAgentsOnEncryptedFile"
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_users: ptr (buffer)
+///|
+/// Win32 API `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_users`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_users)
 pub extern "C" fn query_users_on_encrypted_file(lp_file_name : UInt64, p_users : Bytes) -> UInt32 = "QueryUsersOnEncryptedFile"
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// p_hashes: *ENCRYPTION_CERTIFICATE_HASH_LIST (buffer)
+///|
+/// Win32 API `RemoveUsersFromEncryptedFile` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_hashes`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")
 #borrow(p_hashes)
 pub extern "C" fn remove_users_from_encrypted_file(lp_file_name : UInt64, p_hashes : Bytes) -> UInt32 = "RemoveUsersFromEncryptedFile"
 
-// dll: ADVAPI32.dll
-// lp_file_name: pointer typedef PWSTR (addr; 0=NULL)
-// pb_old_metadata: ptr (addr; optional, 0=NULL)
-// pb_new_metadata: ptr (addr; 0=NULL)
-// p_owner_hash: *ENCRYPTION_CERTIFICATE_HASH (buffer)
-// p_certificates_added: *ENCRYPTION_CERTIFICATE_HASH_LIST (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetEncryptedFileMetadata` (`ADVAPI32.dll`).
+/// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pb_old_metadata`: ptr (addr; optional, 0=NULL)
+/// - `pb_new_metadata`: ptr (addr; 0=NULL)
+/// - `p_owner_hash`: `*ENCRYPTION_CERTIFICATE_HASH` (buffer)
+/// - `p_certificates_added`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(p_owner_hash)
 pub extern "C" fn set_encrypted_file_metadata(lp_file_name : UInt64, pb_old_metadata : UInt64, pb_new_metadata : UInt64, p_owner_hash : Bytes, dw_operation : UInt32, p_certificates_added : UInt64) -> UInt32 = "SetEncryptedFileMetadata"
 
-// dll: ADVAPI32.dll
-// p_encryption_certificate: *ENCRYPTION_CERTIFICATE (addr; optional, 0=NULL)
+///|
+/// Win32 API `SetUserFileEncryptionKey` (`ADVAPI32.dll`).
+/// - `p_encryption_certificate`: `*ENCRYPTION_CERTIFICATE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-setuserfileencryptionkey>
 #cfg(platform="windows")
 pub extern "C" fn set_user_file_encryption_key(p_encryption_certificate : UInt64) -> UInt32 = "SetUserFileEncryptionKey"
 
-// dll: ADVAPI32.dll
-// p_encryption_certificate: *ENCRYPTION_CERTIFICATE (addr; optional, 0=NULL)
-// pv_reserved: ptr (addr; reserved, pass 0)
+///|
+/// Win32 API `SetUserFileEncryptionKeyEx` (`ADVAPI32.dll`).
+/// - `p_encryption_certificate`: `*ENCRYPTION_CERTIFICATE` (addr; optional, 0=NULL)
+/// - `pv_reserved`: ptr (addr; reserved, pass 0)
 #cfg(platform="windows")
 pub extern "C" fn set_user_file_encryption_key_ex(p_encryption_certificate : UInt64, dw_capabilities : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt32 = "SetUserFileEncryptionKeyEx"
 

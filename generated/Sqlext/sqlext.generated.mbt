@@ -5,171 +5,214 @@
 ///|
 pub const WIN32_PACKAGE : String = "Sqlext"
 
-// dll: ODBC32.dll
+///|
+/// Win32 API `ODBCGetTryWaitValue` (`ODBC32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn odbc_get_try_wait_value() -> UInt32 = "ODBCGetTryWaitValue"
 
-// dll: ODBC32.dll
+///|
+/// Win32 API `ODBCSetTryWaitValue` (`ODBC32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn odbc_set_try_wait_value(dw_value : UInt32) -> Int32 = "ODBCSetTryWaitValue"
 
-// dll: ODBC32.dll
-// h_input: ptr (addr; 0=NULL)
-// ph_output: ptr (buffer)
+///|
+/// Win32 API `SQLAllocHandleStd` (`ODBC32.dll`).
+/// - `h_input`: ptr (addr; 0=NULL)
+/// - `ph_output`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ph_output)
 pub extern "C" fn sql_alloc_handle_std(f_handle_type : Int16, h_input : UInt64, ph_output : Bytes) -> Int16 = "SQLAllocHandleStd"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// rgb_value: ptr (addr; 0=NULL)
-// pcb_value: ptr (buffer)
+///|
+/// Win32 API `SQLBindParameter` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `rgb_value`: ptr (addr; 0=NULL)
+/// - `pcb_value`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbindparameter-function>
 #cfg(platform="windows")
 #borrow(pcb_value)
 pub extern "C" fn sql_bind_parameter(hstmt : UInt64, ipar : UInt16, f_param_type : Int16, f_c_type : Int16, f_sql_type : Int16, cb_col_def : UInt64, ib_scale : Int16, rgb_value : UInt64, cb_value_max : Int64, pcb_value : Bytes) -> Int16 = "SQLBindParameter"
 
-// dll: ODBC32.dll
-// hdbc: ptr (addr; 0=NULL)
-// sz_conn_str_in: ptr (addr; 0=NULL)
-// sz_conn_str_out: ptr (addr; optional, 0=NULL)
-// pcch_conn_str_out: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLBrowseConnect` (`ODBC32.dll`).
+/// - `hdbc`: ptr (addr; 0=NULL)
+/// - `sz_conn_str_in`: ptr (addr; 0=NULL)
+/// - `sz_conn_str_out`: ptr (addr; optional, 0=NULL)
+/// - `pcch_conn_str_out`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbrowseconnect-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_browse_connect(hdbc : UInt64, sz_conn_str_in : UInt64, cch_conn_str_in : Int16, sz_conn_str_out : UInt64, cch_conn_str_out_max : Int16, pcch_conn_str_out : UInt64) -> Int16 = "SQLBrowseConnect"
 
-// dll: ODBC32.dll
-// statement_handle: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SQLBulkOperations` (`ODBC32.dll`).
+/// - `statement_handle`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlbulkoperations-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_bulk_operations(statement_handle : UInt64, operation : Int16) -> Int16 = "SQLBulkOperations"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// rgb_desc: ptr (addr; 0=NULL)
-// pcb_desc: ptr (buffer)
-// pf_desc: ptr (buffer)
+///|
+/// Win32 API `SQLColAttributes` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `rgb_desc`: ptr (addr; 0=NULL)
+/// - `pcb_desc`: ptr (buffer)
+/// - `pf_desc`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcolattributes-function>
 #cfg(platform="windows")
 #borrow(pcb_desc, pf_desc)
 pub extern "C" fn sql_col_attributes(hstmt : UInt64, icol : UInt16, f_desc_type : UInt16, rgb_desc : UInt64, cb_desc_max : Int16, pcb_desc : Bytes, pf_desc : Bytes) -> Int16 = "SQLColAttributes"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_schema_name: ptr (addr; optional, 0=NULL)
-// sz_table_name: ptr (addr; optional, 0=NULL)
-// sz_column_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLColumnPrivileges` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_table_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_column_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcolumnprivileges-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_column_privileges(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16, sz_column_name : UInt64, cch_column_name : Int16) -> Int16 = "SQLColumnPrivileges"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// pf_sql_type: ptr (addr; optional, 0=NULL)
-// pcb_param_def: ptr (addr; optional, 0=NULL)
-// pib_scale: ptr (addr; optional, 0=NULL)
-// pf_nullable: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLDescribeParam` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `pf_sql_type`: ptr (addr; optional, 0=NULL)
+/// - `pcb_param_def`: ptr (addr; optional, 0=NULL)
+/// - `pib_scale`: ptr (addr; optional, 0=NULL)
+/// - `pf_nullable`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldescribeparam-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_describe_param(hstmt : UInt64, ipar : UInt16, pf_sql_type : UInt64, pcb_param_def : UInt64, pib_scale : UInt64, pf_nullable : UInt64) -> Int16 = "SQLDescribeParam"
 
-// dll: ODBC32.dll
-// hdbc: ptr (addr; 0=NULL)
-// sz_conn_str_in: ptr (addr; 0=NULL)
-// sz_conn_str_out: ptr (addr; optional, 0=NULL)
-// pcch_conn_str_out: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLDriverConnect` (`ODBC32.dll`).
+/// - `hdbc`: ptr (addr; 0=NULL)
+/// - `sz_conn_str_in`: ptr (addr; 0=NULL)
+/// - `sz_conn_str_out`: ptr (addr; optional, 0=NULL)
+/// - `pcch_conn_str_out`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldriverconnect-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_driver_connect(hdbc : UInt64, hwnd : Int64, sz_conn_str_in : UInt64, cch_conn_str_in : Int16, sz_conn_str_out : UInt64, cch_conn_str_out_max : Int16, pcch_conn_str_out : UInt64, f_driver_completion : UInt16) -> Int16 = "SQLDriverConnect"
 
-// dll: ODBC32.dll
-// henv: ptr (addr; 0=NULL)
-// sz_driver_desc: ptr (addr; optional, 0=NULL)
-// pcch_driver_desc: ptr (addr; optional, 0=NULL)
-// sz_driver_attributes: ptr (addr; optional, 0=NULL)
-// pcch_drvr_attr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLDrivers` (`ODBC32.dll`).
+/// - `henv`: ptr (addr; 0=NULL)
+/// - `sz_driver_desc`: ptr (addr; optional, 0=NULL)
+/// - `pcch_driver_desc`: ptr (addr; optional, 0=NULL)
+/// - `sz_driver_attributes`: ptr (addr; optional, 0=NULL)
+/// - `pcch_drvr_attr`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldrivers-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_drivers(henv : UInt64, f_direction : UInt16, sz_driver_desc : UInt64, cch_driver_desc_max : Int16, pcch_driver_desc : UInt64, sz_driver_attributes : UInt64, cch_drvr_attr_max : Int16, pcch_drvr_attr : UInt64) -> Int16 = "SQLDrivers"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// pcrow: ptr (addr; optional, 0=NULL)
-// rgf_row_status: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLExtendedFetch` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `pcrow`: ptr (addr; optional, 0=NULL)
+/// - `rgf_row_status`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlextendedfetch-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_extended_fetch(hstmt : UInt64, f_fetch_type : UInt16, irow : Int64, pcrow : UInt64, rgf_row_status : UInt64) -> Int16 = "SQLExtendedFetch"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_pk_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_pk_schema_name: ptr (addr; optional, 0=NULL)
-// sz_pk_table_name: ptr (addr; optional, 0=NULL)
-// sz_fk_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_fk_schema_name: ptr (addr; optional, 0=NULL)
-// sz_fk_table_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLForeignKeys` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_pk_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_pk_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_pk_table_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_fk_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_fk_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_fk_table_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlforeignkeys-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_foreign_keys(hstmt : UInt64, sz_pk_catalog_name : UInt64, cch_pk_catalog_name : Int16, sz_pk_schema_name : UInt64, cch_pk_schema_name : Int16, sz_pk_table_name : UInt64, cch_pk_table_name : Int16, sz_fk_catalog_name : UInt64, cch_fk_catalog_name : Int16, sz_fk_schema_name : UInt64, cch_fk_schema_name : Int16, sz_fk_table_name : UInt64, cch_fk_table_name : Int16) -> Int16 = "SQLForeignKeys"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SQLMoreResults` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlmoreresults-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_more_results(hstmt : UInt64) -> Int16 = "SQLMoreResults"
 
-// dll: ODBC32.dll
-// hdbc: ptr (addr; 0=NULL)
-// sz_sql_str_in: ptr (addr; 0=NULL)
-// sz_sql_str: ptr (addr; optional, 0=NULL)
-// pcb_sql_str: ptr (buffer)
+///|
+/// Win32 API `SQLNativeSql` (`ODBC32.dll`).
+/// - `hdbc`: ptr (addr; 0=NULL)
+/// - `sz_sql_str_in`: ptr (addr; 0=NULL)
+/// - `sz_sql_str`: ptr (addr; optional, 0=NULL)
+/// - `pcb_sql_str`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlnativesql-function>
 #cfg(platform="windows")
 #borrow(pcb_sql_str)
 pub extern "C" fn sql_native_sql(hdbc : UInt64, sz_sql_str_in : UInt64, cch_sql_str_in : Int32, sz_sql_str : UInt64, cch_sql_str_max : Int32, pcb_sql_str : Bytes) -> Int16 = "SQLNativeSql"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// pcpar: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLNumParams` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `pcpar`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlnumparams-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_num_params(hstmt : UInt64, pcpar : UInt64) -> Int16 = "SQLNumParams"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// pirow: ptr (buffer)
+///|
+/// Win32 API `SQLParamOptions` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `pirow`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlparamoptions-function>
 #cfg(platform="windows")
 #borrow(pirow)
 pub extern "C" fn sql_param_options(hstmt : UInt64, crow : UInt64, pirow : Bytes) -> Int16 = "SQLParamOptions"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_schema_name: ptr (addr; optional, 0=NULL)
-// sz_table_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLPrimaryKeys` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_table_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprimarykeys-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_primary_keys(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16) -> Int16 = "SQLPrimaryKeys"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_schema_name: ptr (addr; optional, 0=NULL)
-// sz_proc_name: ptr (addr; optional, 0=NULL)
-// sz_column_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLProcedureColumns` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_proc_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_column_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprocedurecolumns-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_procedure_columns(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_proc_name : UInt64, cch_proc_name : Int16, sz_column_name : UInt64, cch_column_name : Int16) -> Int16 = "SQLProcedureColumns"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_schema_name: ptr (addr; optional, 0=NULL)
-// sz_proc_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLProcedures` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_proc_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprocedures-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_procedures(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_proc_name : UInt64, cch_proc_name : Int16) -> Int16 = "SQLProcedures"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SQLSetPos` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetpos-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_set_pos(hstmt : UInt64, irow : UInt64, f_option : UInt16, f_lock : UInt16) -> Int16 = "SQLSetPos"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
+///|
+/// Win32 API `SQLSetScrollOptions` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetscrolloptions-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_set_scroll_options(hstmt : UInt64, f_concurrency : UInt16, crow_keyset : Int64, crow_rowset : UInt16) -> Int16 = "SQLSetScrollOptions"
 
-// dll: ODBC32.dll
-// hstmt: ptr (addr; 0=NULL)
-// sz_catalog_name: ptr (addr; optional, 0=NULL)
-// sz_schema_name: ptr (addr; optional, 0=NULL)
-// sz_table_name: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `SQLTablePrivileges` (`ODBC32.dll`).
+/// - `hstmt`: ptr (addr; 0=NULL)
+/// - `sz_catalog_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_schema_name`: ptr (addr; optional, 0=NULL)
+/// - `sz_table_name`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqltableprivileges-function>
 #cfg(platform="windows")
 pub extern "C" fn sql_table_privileges(hstmt : UInt64, sz_catalog_name : UInt64, cch_catalog_name : Int16, sz_schema_name : UInt64, cch_schema_name : Int16, sz_table_name : UInt64, cch_table_name : Int16) -> Int16 = "SQLTablePrivileges"
 

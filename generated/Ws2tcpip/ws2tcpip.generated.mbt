@@ -5,107 +5,149 @@
 ///|
 pub const WIN32_PACKAGE : String = "Ws2tcpip"
 
-/// sizeof(ADDRINFOA)
+///|
+/// `sizeof(ADDRINFOA)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-addrinfoa>
 pub const SIZEOF_ADDRINFOA : Int = 48
-/// sizeof(ADDRINFOW)
+///|
+/// `sizeof(ADDRINFOW)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-addrinfow>
 pub const SIZEOF_ADDRINFOW : Int = 48
-/// sizeof(SOCKADDR)
+///|
+/// `sizeof(SOCKADDR)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
 
-/// offsetof(ADDRINFOA, ai_flags)
+///|
+/// `offsetof(ADDRINFOA, ai_flags)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_flags : Int = 0
-/// offsetof(ADDRINFOA, ai_family)
+///|
+/// `offsetof(ADDRINFOA, ai_family)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_family : Int = 4
-/// offsetof(ADDRINFOA, ai_socktype)
+///|
+/// `offsetof(ADDRINFOA, ai_socktype)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_socktype : Int = 8
-/// offsetof(ADDRINFOA, ai_protocol)
+///|
+/// `offsetof(ADDRINFOA, ai_protocol)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_protocol : Int = 12
-/// offsetof(ADDRINFOA, ai_addrlen)
+///|
+/// `offsetof(ADDRINFOA, ai_addrlen)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_addrlen : Int = 16
-/// offsetof(ADDRINFOA, ai_canonname)
+///|
+/// `offsetof(ADDRINFOA, ai_canonname)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_canonname : Int = 24
-/// offsetof(ADDRINFOA, ai_addr)
+///|
+/// `offsetof(ADDRINFOA, ai_addr)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_addr : Int = 32
-/// offsetof(ADDRINFOA, ai_next)
+///|
+/// `offsetof(ADDRINFOA, ai_next)` (x64 bytes).
 pub const OFF_ADDRINFOA_ai_next : Int = 40
-/// offsetof(ADDRINFOW, ai_flags)
+///|
+/// `offsetof(ADDRINFOW, ai_flags)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_flags : Int = 0
-/// offsetof(ADDRINFOW, ai_family)
+///|
+/// `offsetof(ADDRINFOW, ai_family)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_family : Int = 4
-/// offsetof(ADDRINFOW, ai_socktype)
+///|
+/// `offsetof(ADDRINFOW, ai_socktype)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_socktype : Int = 8
-/// offsetof(ADDRINFOW, ai_protocol)
+///|
+/// `offsetof(ADDRINFOW, ai_protocol)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_protocol : Int = 12
-/// offsetof(ADDRINFOW, ai_addrlen)
+///|
+/// `offsetof(ADDRINFOW, ai_addrlen)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_addrlen : Int = 16
-/// offsetof(ADDRINFOW, ai_canonname)
+///|
+/// `offsetof(ADDRINFOW, ai_canonname)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_canonname : Int = 24
-/// offsetof(ADDRINFOW, ai_addr)
+///|
+/// `offsetof(ADDRINFOW, ai_addr)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_addr : Int = 32
-/// offsetof(ADDRINFOW, ai_next)
+///|
+/// `offsetof(ADDRINFOW, ai_next)` (x64 bytes).
 pub const OFF_ADDRINFOW_ai_next : Int = 40
-/// offsetof(SOCKADDR, sa_family)
+///|
+/// `offsetof(SOCKADDR, sa_family)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_family : Int = 0
-/// offsetof(SOCKADDR, sa_data)
+///|
+/// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_data : Int = 2
 
-// dll: WS2_32.dll
-// p_addr_info: *ADDRINFOW (addr; optional, 0=NULL)
+///|
+/// Win32 API `FreeAddrInfoW` (`WS2_32.dll`).
+/// - `p_addr_info`: `*ADDRINFOW` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-freeaddrinfow>
 #cfg(platform="windows")
 pub extern "C" fn free_addr_info_w(p_addr_info : UInt64) -> Unit = "FreeAddrInfoW"
 
-// dll: WS2_32.dll
-// p_node_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_service_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_hints: *ADDRINFOW (addr; optional, 0=NULL)
-// pp_result: ptr (buffer)
+///|
+/// Win32 API `GetAddrInfoW` (`WS2_32.dll`).
+/// - `p_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_hints`: `*ADDRINFOW` (addr; optional, 0=NULL)
+/// - `pp_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfow>
 #cfg(platform="windows")
 #borrow(pp_result)
 pub extern "C" fn get_addr_info_w(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "GetAddrInfoW"
 
-// dll: WS2_32.dll
-// p_sockaddr: *SOCKADDR (buffer)
-// p_node_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
-// p_service_buffer: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `GetNameInfoW` (`WS2_32.dll`).
+/// - `p_sockaddr`: `*SOCKADDR` (buffer)
+/// - `p_node_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `p_service_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getnameinfow>
 #cfg(platform="windows")
 #borrow(p_sockaddr)
 pub extern "C" fn get_name_info_w(p_sockaddr : Bytes, sockaddr_length : Int32, p_node_buffer : UInt64, node_buffer_size : UInt32, p_service_buffer : UInt64, service_buffer_size : UInt32, flags : Int32) -> Int32 = "GetNameInfoW"
 
-// dll: WS2_32.dll
-// p_addr: ptr (addr; 0=NULL)
-// p_string_buf: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `InetNtopW` (`WS2_32.dll`).
+/// - `p_addr`: ptr (addr; 0=NULL)
+/// - `p_string_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetntopw>
 #cfg(platform="windows")
 pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "InetNtopW"
 
-// dll: WS2_32.dll
-// psz_addr_string: pointer typedef PWSTR (addr; 0=NULL)
-// p_addr_buf: ptr (addr; 0=NULL)
+///|
+/// Win32 API `InetPtonW` (`WS2_32.dll`).
+/// - `psz_addr_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `p_addr_buf`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
 #cfg(platform="windows")
 pub extern "C" fn inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "InetPtonW"
 
-// dll: WS2_32.dll
-// p_addr_info: *ADDRINFOA (addr; optional, 0=NULL)
+///|
+/// Win32 API `freeaddrinfo` (`WS2_32.dll`).
+/// - `p_addr_info`: `*ADDRINFOA` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-freeaddrinfo>
 #cfg(platform="windows")
 pub extern "C" fn freeaddrinfo(p_addr_info : UInt64) -> Unit = "freeaddrinfo"
 
-// dll: WS2_32.dll
-// p_node_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// p_service_name: pointer typedef PSTR (addr; optional, 0=NULL)
-// p_hints: *ADDRINFOA (addr; optional, 0=NULL)
-// pp_result: ptr (buffer)
+///|
+/// Win32 API `getaddrinfo` (`WS2_32.dll`).
+/// - `p_node_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `p_service_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - `p_hints`: `*ADDRINFOA` (addr; optional, 0=NULL)
+/// - `pp_result`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
 #cfg(platform="windows")
 #borrow(pp_result)
 pub extern "C" fn getaddrinfo(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "getaddrinfo"
 
-// dll: WS2_32.dll
-// p_addr: ptr (addr; 0=NULL)
-// p_string_buf: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `inet_ntop` (`WS2_32.dll`).
+/// - `p_addr`: ptr (addr; 0=NULL)
+/// - `p_string_buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_ntop>
 #cfg(platform="windows")
 pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "inet_ntop"
 
-// dll: WS2_32.dll
-// psz_addr_string: pointer typedef PSTR (addr; 0=NULL)
-// p_addr_buf: ptr (addr; 0=NULL)
+///|
+/// Win32 API `inet_pton` (`WS2_32.dll`).
+/// - `psz_addr_string`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - `p_addr_buf`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
 #cfg(platform="windows")
 pub extern "C" fn inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"
 

@@ -5,96 +5,130 @@
 ///|
 pub const WIN32_PACKAGE : String = "Shlobj"
 
-/// sizeof(SOFTDISTINFO)
+///|
+/// `sizeof(SOFTDISTINFO)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/urlmon/ns-urlmon-softdistinfo>
 pub const SIZEOF_SOFTDISTINFO : Int = 72
 
-/// offsetof(SOFTDISTINFO, cbSize)
+///|
+/// `offsetof(SOFTDISTINFO, cbSize)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_cbSize : Int = 0
-/// offsetof(SOFTDISTINFO, dwFlags)
+///|
+/// `offsetof(SOFTDISTINFO, dwFlags)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwFlags : Int = 4
-/// offsetof(SOFTDISTINFO, dwAdState)
+///|
+/// `offsetof(SOFTDISTINFO, dwAdState)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwAdState : Int = 8
-/// offsetof(SOFTDISTINFO, szTitle)
+///|
+/// `offsetof(SOFTDISTINFO, szTitle)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_szTitle : Int = 16
-/// offsetof(SOFTDISTINFO, szAbstract)
+///|
+/// `offsetof(SOFTDISTINFO, szAbstract)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_szAbstract : Int = 24
-/// offsetof(SOFTDISTINFO, szHREF)
+///|
+/// `offsetof(SOFTDISTINFO, szHREF)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_szHREF : Int = 32
-/// offsetof(SOFTDISTINFO, dwInstalledVersionMS)
+///|
+/// `offsetof(SOFTDISTINFO, dwInstalledVersionMS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwInstalledVersionMS : Int = 40
-/// offsetof(SOFTDISTINFO, dwInstalledVersionLS)
+///|
+/// `offsetof(SOFTDISTINFO, dwInstalledVersionLS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwInstalledVersionLS : Int = 44
-/// offsetof(SOFTDISTINFO, dwUpdateVersionMS)
+///|
+/// `offsetof(SOFTDISTINFO, dwUpdateVersionMS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwUpdateVersionMS : Int = 48
-/// offsetof(SOFTDISTINFO, dwUpdateVersionLS)
+///|
+/// `offsetof(SOFTDISTINFO, dwUpdateVersionLS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwUpdateVersionLS : Int = 52
-/// offsetof(SOFTDISTINFO, dwAdvertisedVersionMS)
+///|
+/// `offsetof(SOFTDISTINFO, dwAdvertisedVersionMS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwAdvertisedVersionMS : Int = 56
-/// offsetof(SOFTDISTINFO, dwAdvertisedVersionLS)
+///|
+/// `offsetof(SOFTDISTINFO, dwAdvertisedVersionLS)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwAdvertisedVersionLS : Int = 60
-/// offsetof(SOFTDISTINFO, dwReserved)
+///|
+/// `offsetof(SOFTDISTINFO, dwReserved)` (x64 bytes).
 pub const OFF_SOFTDISTINFO_dwReserved : Int = 64
 
-// dll: SHDOCVW.dll
-// hwnd_owner: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_url: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `DoPrivacyDlg` (`SHDOCVW.dll`).
+/// - `hwnd_owner`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn do_privacy_dlg(hwnd_owner : UInt64, psz_url : UInt64, p_privacy_enum : UInt64, f_report_all_sites : Int32) -> Int32 = "DoPrivacyDlg"
 
-// dll: SHDOCVW.dll
-// psz_filename: pointer typedef PWSTR (addr; 0=NULL)
-// pf_parse_privacy_preferences: ptr (buffer)
-// pf_parse_per_site_rules: ptr (buffer)
+///|
+/// Win32 API `ImportPrivacySettings` (`SHDOCVW.dll`).
+/// - `psz_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `pf_parse_privacy_preferences`: ptr (buffer)
+/// - `pf_parse_per_site_rules`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pf_parse_privacy_preferences, pf_parse_per_site_rules)
 pub extern "C" fn import_privacy_settings(psz_filename : UInt64, pf_parse_privacy_preferences : Bytes, pf_parse_per_site_rules : Bytes) -> Int32 = "ImportPrivacySettings"
 
-// dll: SHELL32.dll
-// psz_file: pointer typedef PSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsSlowA` (`SHELL32.dll`).
+/// - `psz_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-pathisslowa>
 #cfg(platform="windows")
 pub extern "C" fn path_is_slow_a(psz_file : UInt64, dw_attr : UInt32) -> Int32 = "PathIsSlowA"
 
-// dll: SHELL32.dll
-// psz_file: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathIsSlowW` (`SHELL32.dll`).
+/// - `psz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-pathissloww>
 #cfg(platform="windows")
 pub extern "C" fn path_is_slow_w(psz_file : UInt64, dw_attr : UInt32) -> Int32 = "PathIsSlowW"
 
-// dll: SHELL32.dll
-// psz: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `PathQualify` (`SHELL32.dll`).
+/// - `psz`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn path_qualify(psz : UInt64) -> Unit = "PathQualify"
 
-// dll: SHELL32.dll
+///|
+/// Win32 API `SHChangeNotifyRegisterThread` (`SHELL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shchangenotifyregisterthread>
 #cfg(platform="windows")
 pub extern "C" fn sh_change_notify_register_thread(status : Int32) -> Unit = "SHChangeNotifyRegisterThread"
 
-// dll: SHELL32.dll
-// psz_sub_key: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SHCreatePropSheetExtArray` (`SHELL32.dll`).
+/// - `psz_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatepropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_prop_sheet_ext_array(h_key : UInt64, psz_sub_key : UInt64, max_iface : UInt32) -> UInt64 = "SHCreatePropSheetExtArray"
 
-// dll: SHELL32.dll
-// ppmoniker: *IMoniker (buffer)
+///|
+/// Win32 API `SHCreateQueryCancelAutoPlayMoniker` (`SHELL32.dll`).
+/// - `ppmoniker`: `*IMoniker` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatequerycancelautoplaymoniker>
 #cfg(platform="windows")
 #borrow(ppmoniker)
 pub extern "C" fn sh_create_query_cancel_auto_play_moniker(ppmoniker : Bytes) -> Int32 = "SHCreateQueryCancelAutoPlayMoniker"
 
-// dll: SHELL32.dll
+///|
+/// Win32 API `SHMultiFileProperties` (`SHELL32.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shmultifileproperties>
 #cfg(platform="windows")
 pub extern "C" fn sh_multi_file_properties(pdtobj : UInt64, dw_flags : UInt32) -> Int32 = "SHMultiFileProperties"
 
-// dll: SHELL32.dll
-// psz_caption: pointer typedef PWSTR (addr; optional, 0=NULL)
-// ahkeys: ptr (addr; optional, 0=NULL)
-// pclsid_default: *Guid (addr; optional, 0=NULL)
-// p_start_page: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `SHOpenPropSheetW` (`SHELL32.dll`).
+/// - `psz_caption`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `ahkeys`: ptr (addr; optional, 0=NULL)
+/// - `pclsid_default`: `*Guid` (addr; optional, 0=NULL)
+/// - `p_start_page`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shopenpropsheetw>
 #cfg(platform="windows")
 pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ckeys : UInt32, pclsid_default : UInt64, pdtobj : UInt64, psb : UInt64, p_start_page : UInt64) -> Int32 = "SHOpenPropSheetW"
 
-// dll: SHDOCVW.dll
-// h_wnd: pointer typedef HWND (addr; optional, 0=NULL)
-// psz_dist_unit: pointer typedef PWSTR (addr; 0=NULL)
-// psdi: *SOFTDISTINFO (addr; optional, 0=NULL)
+///|
+/// Win32 API `SoftwareUpdateMessageBox` (`SHDOCVW.dll`).
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - `psz_dist_unit`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `psdi`: `*SOFTDISTINFO` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-softwareupdatemessagebox>
 #cfg(platform="windows")
 pub extern "C" fn software_update_message_box(h_wnd : UInt64, psz_dist_unit : UInt64, dw_flags : UInt32, psdi : UInt64) -> UInt32 = "SoftwareUpdateMessageBox"
 

@@ -5,337 +5,501 @@
 ///|
 pub const WIN32_PACKAGE : String = "Dxgi"
 
-/// sizeof(DXGI_ADAPTER_DESC)
+///|
+/// `sizeof(DXGI_ADAPTER_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc>
 pub const SIZEOF_DXGI_ADAPTER_DESC : Int = 304
-/// sizeof(DXGI_ADAPTER_DESC1)
+///|
+/// `sizeof(DXGI_ADAPTER_DESC1)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc1>
 pub const SIZEOF_DXGI_ADAPTER_DESC1 : Int = 312
-/// sizeof(DXGI_SWAP_CHAIN_DESC)
+///|
+/// `sizeof(DXGI_SWAP_CHAIN_DESC)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc>
 pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int = 72
 
-/// offsetof(DXGI_ADAPTER_DESC, Description)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, Description)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_Description : Int = 0
-/// offsetof(DXGI_ADAPTER_DESC, VendorId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, VendorId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_VendorId : Int = 256
-/// offsetof(DXGI_ADAPTER_DESC, DeviceId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, DeviceId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_DeviceId : Int = 260
-/// offsetof(DXGI_ADAPTER_DESC, SubSysId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, SubSysId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_SubSysId : Int = 264
-/// offsetof(DXGI_ADAPTER_DESC, Revision)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, Revision)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_Revision : Int = 268
-/// offsetof(DXGI_ADAPTER_DESC, DedicatedVideoMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, DedicatedVideoMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_DedicatedVideoMemory : Int = 272
-/// offsetof(DXGI_ADAPTER_DESC, DedicatedSystemMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, DedicatedSystemMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_DedicatedSystemMemory : Int = 280
-/// offsetof(DXGI_ADAPTER_DESC, SharedSystemMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, SharedSystemMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_SharedSystemMemory : Int = 288
-/// offsetof(DXGI_ADAPTER_DESC, AdapterLuid)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC, AdapterLuid)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC_AdapterLuid : Int = 296
-/// offsetof(DXGI_ADAPTER_DESC1, Description)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, Description)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_Description : Int = 0
-/// offsetof(DXGI_ADAPTER_DESC1, VendorId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, VendorId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_VendorId : Int = 256
-/// offsetof(DXGI_ADAPTER_DESC1, DeviceId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, DeviceId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_DeviceId : Int = 260
-/// offsetof(DXGI_ADAPTER_DESC1, SubSysId)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, SubSysId)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_SubSysId : Int = 264
-/// offsetof(DXGI_ADAPTER_DESC1, Revision)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, Revision)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_Revision : Int = 268
-/// offsetof(DXGI_ADAPTER_DESC1, DedicatedVideoMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, DedicatedVideoMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_DedicatedVideoMemory : Int = 272
-/// offsetof(DXGI_ADAPTER_DESC1, DedicatedSystemMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, DedicatedSystemMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_DedicatedSystemMemory : Int = 280
-/// offsetof(DXGI_ADAPTER_DESC1, SharedSystemMemory)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, SharedSystemMemory)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_SharedSystemMemory : Int = 288
-/// offsetof(DXGI_ADAPTER_DESC1, AdapterLuid)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, AdapterLuid)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_AdapterLuid : Int = 296
-/// offsetof(DXGI_ADAPTER_DESC1, Flags)
+///|
+/// `offsetof(DXGI_ADAPTER_DESC1, Flags)` (x64 bytes).
 pub const OFF_DXGI_ADAPTER_DESC1_Flags : Int = 304
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferDesc)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferDesc)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferDesc : Int = 0
-/// offsetof(DXGI_SWAP_CHAIN_DESC, SampleDesc)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, SampleDesc)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_SampleDesc : Int = 28
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferUsage)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferUsage)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferUsage : Int = 36
-/// offsetof(DXGI_SWAP_CHAIN_DESC, BufferCount)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, BufferCount)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_BufferCount : Int = 40
-/// offsetof(DXGI_SWAP_CHAIN_DESC, OutputWindow)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, OutputWindow)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_OutputWindow : Int = 48
-/// offsetof(DXGI_SWAP_CHAIN_DESC, Windowed)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, Windowed)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_Windowed : Int = 56
-/// offsetof(DXGI_SWAP_CHAIN_DESC, SwapEffect)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, SwapEffect)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_SwapEffect : Int = 60
-/// offsetof(DXGI_SWAP_CHAIN_DESC, Flags)
+///|
+/// `offsetof(DXGI_SWAP_CHAIN_DESC, Flags)` (x64 bytes).
 pub const OFF_DXGI_SWAP_CHAIN_DESC_Flags : Int = 64
 
 ///|
+/// Win32 constant `DXGI_CREATE_FACTORY_DEBUG`.
 pub const DXGI_CREATE_FACTORY_DEBUG : UInt32 = 1U
 ///|
+/// Win32 constant `DXGI_FORMAT_420_OPAQUE`.
 pub const DXGI_FORMAT_420_OPAQUE : Int32 = 106
 ///|
+/// Win32 constant `DXGI_FORMAT_A4B4G4R4_UNORM`.
 pub const DXGI_FORMAT_A4B4G4R4_UNORM : Int32 = 191
 ///|
+/// Win32 constant `DXGI_FORMAT_A8P8`.
 pub const DXGI_FORMAT_A8P8 : Int32 = 114
 ///|
+/// Win32 constant `DXGI_FORMAT_A8_UNORM`.
 pub const DXGI_FORMAT_A8_UNORM : Int32 = 65
 ///|
+/// Win32 constant `DXGI_FORMAT_AI44`.
 pub const DXGI_FORMAT_AI44 : Int32 = 111
 ///|
+/// Win32 constant `DXGI_FORMAT_AYUV`.
 pub const DXGI_FORMAT_AYUV : Int32 = 100
 ///|
+/// Win32 constant `DXGI_FORMAT_B4G4R4A4_UNORM`.
 pub const DXGI_FORMAT_B4G4R4A4_UNORM : Int32 = 115
 ///|
+/// Win32 constant `DXGI_FORMAT_B5G5R5A1_UNORM`.
 pub const DXGI_FORMAT_B5G5R5A1_UNORM : Int32 = 86
 ///|
+/// Win32 constant `DXGI_FORMAT_B5G6R5_UNORM`.
 pub const DXGI_FORMAT_B5G6R5_UNORM : Int32 = 85
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8A8_TYPELESS`.
 pub const DXGI_FORMAT_B8G8R8A8_TYPELESS : Int32 = 90
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8A8_UNORM`.
 pub const DXGI_FORMAT_B8G8R8A8_UNORM : Int32 = 87
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8A8_UNORM_SRGB`.
 pub const DXGI_FORMAT_B8G8R8A8_UNORM_SRGB : Int32 = 91
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8X8_TYPELESS`.
 pub const DXGI_FORMAT_B8G8R8X8_TYPELESS : Int32 = 92
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8X8_UNORM`.
 pub const DXGI_FORMAT_B8G8R8X8_UNORM : Int32 = 88
 ///|
+/// Win32 constant `DXGI_FORMAT_B8G8R8X8_UNORM_SRGB`.
 pub const DXGI_FORMAT_B8G8R8X8_UNORM_SRGB : Int32 = 93
 ///|
+/// Win32 constant `DXGI_FORMAT_BC1_TYPELESS`.
 pub const DXGI_FORMAT_BC1_TYPELESS : Int32 = 70
 ///|
+/// Win32 constant `DXGI_FORMAT_BC1_UNORM`.
 pub const DXGI_FORMAT_BC1_UNORM : Int32 = 71
 ///|
+/// Win32 constant `DXGI_FORMAT_BC1_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC1_UNORM_SRGB : Int32 = 72
 ///|
+/// Win32 constant `DXGI_FORMAT_BC2_TYPELESS`.
 pub const DXGI_FORMAT_BC2_TYPELESS : Int32 = 73
 ///|
+/// Win32 constant `DXGI_FORMAT_BC2_UNORM`.
 pub const DXGI_FORMAT_BC2_UNORM : Int32 = 74
 ///|
+/// Win32 constant `DXGI_FORMAT_BC2_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC2_UNORM_SRGB : Int32 = 75
 ///|
+/// Win32 constant `DXGI_FORMAT_BC3_TYPELESS`.
 pub const DXGI_FORMAT_BC3_TYPELESS : Int32 = 76
 ///|
+/// Win32 constant `DXGI_FORMAT_BC3_UNORM`.
 pub const DXGI_FORMAT_BC3_UNORM : Int32 = 77
 ///|
+/// Win32 constant `DXGI_FORMAT_BC3_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC3_UNORM_SRGB : Int32 = 78
 ///|
+/// Win32 constant `DXGI_FORMAT_BC4_SNORM`.
 pub const DXGI_FORMAT_BC4_SNORM : Int32 = 81
 ///|
+/// Win32 constant `DXGI_FORMAT_BC4_TYPELESS`.
 pub const DXGI_FORMAT_BC4_TYPELESS : Int32 = 79
 ///|
+/// Win32 constant `DXGI_FORMAT_BC4_UNORM`.
 pub const DXGI_FORMAT_BC4_UNORM : Int32 = 80
 ///|
+/// Win32 constant `DXGI_FORMAT_BC5_SNORM`.
 pub const DXGI_FORMAT_BC5_SNORM : Int32 = 84
 ///|
+/// Win32 constant `DXGI_FORMAT_BC5_TYPELESS`.
 pub const DXGI_FORMAT_BC5_TYPELESS : Int32 = 82
 ///|
+/// Win32 constant `DXGI_FORMAT_BC5_UNORM`.
 pub const DXGI_FORMAT_BC5_UNORM : Int32 = 83
 ///|
+/// Win32 constant `DXGI_FORMAT_BC6H_SF16`.
 pub const DXGI_FORMAT_BC6H_SF16 : Int32 = 96
 ///|
+/// Win32 constant `DXGI_FORMAT_BC6H_TYPELESS`.
 pub const DXGI_FORMAT_BC6H_TYPELESS : Int32 = 94
 ///|
+/// Win32 constant `DXGI_FORMAT_BC6H_UF16`.
 pub const DXGI_FORMAT_BC6H_UF16 : Int32 = 95
 ///|
+/// Win32 constant `DXGI_FORMAT_BC7_TYPELESS`.
 pub const DXGI_FORMAT_BC7_TYPELESS : Int32 = 97
 ///|
+/// Win32 constant `DXGI_FORMAT_BC7_UNORM`.
 pub const DXGI_FORMAT_BC7_UNORM : Int32 = 98
 ///|
+/// Win32 constant `DXGI_FORMAT_BC7_UNORM_SRGB`.
 pub const DXGI_FORMAT_BC7_UNORM_SRGB : Int32 = 99
 ///|
+/// Win32 constant `DXGI_FORMAT_D16_UNORM`.
 pub const DXGI_FORMAT_D16_UNORM : Int32 = 55
 ///|
+/// Win32 constant `DXGI_FORMAT_D24_UNORM_S8_UINT`.
 pub const DXGI_FORMAT_D24_UNORM_S8_UINT : Int32 = 45
 ///|
+/// Win32 constant `DXGI_FORMAT_D32_FLOAT`.
 pub const DXGI_FORMAT_D32_FLOAT : Int32 = 40
 ///|
+/// Win32 constant `DXGI_FORMAT_D32_FLOAT_S8X24_UINT`.
 pub const DXGI_FORMAT_D32_FLOAT_S8X24_UINT : Int32 = 20
 ///|
+/// Win32 constant `DXGI_FORMAT_G8R8_G8B8_UNORM`.
 pub const DXGI_FORMAT_G8R8_G8B8_UNORM : Int32 = 69
 ///|
+/// Win32 constant `DXGI_FORMAT_IA44`.
 pub const DXGI_FORMAT_IA44 : Int32 = 112
 ///|
+/// Win32 constant `DXGI_FORMAT_NV11`.
 pub const DXGI_FORMAT_NV11 : Int32 = 110
 ///|
+/// Win32 constant `DXGI_FORMAT_NV12`.
 pub const DXGI_FORMAT_NV12 : Int32 = 103
 ///|
+/// Win32 constant `DXGI_FORMAT_P010`.
 pub const DXGI_FORMAT_P010 : Int32 = 104
 ///|
+/// Win32 constant `DXGI_FORMAT_P016`.
 pub const DXGI_FORMAT_P016 : Int32 = 105
 ///|
+/// Win32 constant `DXGI_FORMAT_P208`.
 pub const DXGI_FORMAT_P208 : Int32 = 130
 ///|
+/// Win32 constant `DXGI_FORMAT_P8`.
 pub const DXGI_FORMAT_P8 : Int32 = 113
 ///|
+/// Win32 constant `DXGI_FORMAT_R10G10B10A2_TYPELESS`.
 pub const DXGI_FORMAT_R10G10B10A2_TYPELESS : Int32 = 23
 ///|
+/// Win32 constant `DXGI_FORMAT_R10G10B10A2_UINT`.
 pub const DXGI_FORMAT_R10G10B10A2_UINT : Int32 = 25
 ///|
+/// Win32 constant `DXGI_FORMAT_R10G10B10A2_UNORM`.
 pub const DXGI_FORMAT_R10G10B10A2_UNORM : Int32 = 24
 ///|
+/// Win32 constant `DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM`.
 pub const DXGI_FORMAT_R10G10B10_XR_BIAS_A2_UNORM : Int32 = 89
 ///|
+/// Win32 constant `DXGI_FORMAT_R11G11B10_FLOAT`.
 pub const DXGI_FORMAT_R11G11B10_FLOAT : Int32 = 26
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_FLOAT`.
 pub const DXGI_FORMAT_R16G16B16A16_FLOAT : Int32 = 10
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_SINT`.
 pub const DXGI_FORMAT_R16G16B16A16_SINT : Int32 = 14
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_SNORM`.
 pub const DXGI_FORMAT_R16G16B16A16_SNORM : Int32 = 13
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_TYPELESS`.
 pub const DXGI_FORMAT_R16G16B16A16_TYPELESS : Int32 = 9
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_UINT`.
 pub const DXGI_FORMAT_R16G16B16A16_UINT : Int32 = 12
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16B16A16_UNORM`.
 pub const DXGI_FORMAT_R16G16B16A16_UNORM : Int32 = 11
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_FLOAT`.
 pub const DXGI_FORMAT_R16G16_FLOAT : Int32 = 34
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_SINT`.
 pub const DXGI_FORMAT_R16G16_SINT : Int32 = 38
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_SNORM`.
 pub const DXGI_FORMAT_R16G16_SNORM : Int32 = 37
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_TYPELESS`.
 pub const DXGI_FORMAT_R16G16_TYPELESS : Int32 = 33
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_UINT`.
 pub const DXGI_FORMAT_R16G16_UINT : Int32 = 36
 ///|
+/// Win32 constant `DXGI_FORMAT_R16G16_UNORM`.
 pub const DXGI_FORMAT_R16G16_UNORM : Int32 = 35
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_FLOAT`.
 pub const DXGI_FORMAT_R16_FLOAT : Int32 = 54
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_SINT`.
 pub const DXGI_FORMAT_R16_SINT : Int32 = 59
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_SNORM`.
 pub const DXGI_FORMAT_R16_SNORM : Int32 = 58
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_TYPELESS`.
 pub const DXGI_FORMAT_R16_TYPELESS : Int32 = 53
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_UINT`.
 pub const DXGI_FORMAT_R16_UINT : Int32 = 57
 ///|
+/// Win32 constant `DXGI_FORMAT_R16_UNORM`.
 pub const DXGI_FORMAT_R16_UNORM : Int32 = 56
 ///|
+/// Win32 constant `DXGI_FORMAT_R1_UNORM`.
 pub const DXGI_FORMAT_R1_UNORM : Int32 = 66
 ///|
+/// Win32 constant `DXGI_FORMAT_R24G8_TYPELESS`.
 pub const DXGI_FORMAT_R24G8_TYPELESS : Int32 = 44
 ///|
+/// Win32 constant `DXGI_FORMAT_R24_UNORM_X8_TYPELESS`.
 pub const DXGI_FORMAT_R24_UNORM_X8_TYPELESS : Int32 = 46
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32A32_FLOAT`.
 pub const DXGI_FORMAT_R32G32B32A32_FLOAT : Int32 = 2
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32A32_SINT`.
 pub const DXGI_FORMAT_R32G32B32A32_SINT : Int32 = 4
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32A32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32B32A32_TYPELESS : Int32 = 1
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32A32_UINT`.
 pub const DXGI_FORMAT_R32G32B32A32_UINT : Int32 = 3
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32_FLOAT`.
 pub const DXGI_FORMAT_R32G32B32_FLOAT : Int32 = 6
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32_SINT`.
 pub const DXGI_FORMAT_R32G32B32_SINT : Int32 = 8
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32B32_TYPELESS : Int32 = 5
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32B32_UINT`.
 pub const DXGI_FORMAT_R32G32B32_UINT : Int32 = 7
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32_FLOAT`.
 pub const DXGI_FORMAT_R32G32_FLOAT : Int32 = 16
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32_SINT`.
 pub const DXGI_FORMAT_R32G32_SINT : Int32 = 18
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32_TYPELESS`.
 pub const DXGI_FORMAT_R32G32_TYPELESS : Int32 = 15
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G32_UINT`.
 pub const DXGI_FORMAT_R32G32_UINT : Int32 = 17
 ///|
+/// Win32 constant `DXGI_FORMAT_R32G8X24_TYPELESS`.
 pub const DXGI_FORMAT_R32G8X24_TYPELESS : Int32 = 19
 ///|
+/// Win32 constant `DXGI_FORMAT_R32_FLOAT`.
 pub const DXGI_FORMAT_R32_FLOAT : Int32 = 41
 ///|
+/// Win32 constant `DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS`.
 pub const DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS : Int32 = 21
 ///|
+/// Win32 constant `DXGI_FORMAT_R32_SINT`.
 pub const DXGI_FORMAT_R32_SINT : Int32 = 43
 ///|
+/// Win32 constant `DXGI_FORMAT_R32_TYPELESS`.
 pub const DXGI_FORMAT_R32_TYPELESS : Int32 = 39
 ///|
+/// Win32 constant `DXGI_FORMAT_R32_UINT`.
 pub const DXGI_FORMAT_R32_UINT : Int32 = 42
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_SINT`.
 pub const DXGI_FORMAT_R8G8B8A8_SINT : Int32 = 32
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_SNORM`.
 pub const DXGI_FORMAT_R8G8B8A8_SNORM : Int32 = 31
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_TYPELESS`.
 pub const DXGI_FORMAT_R8G8B8A8_TYPELESS : Int32 = 27
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_UINT`.
 pub const DXGI_FORMAT_R8G8B8A8_UINT : Int32 = 30
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_UNORM`.
 pub const DXGI_FORMAT_R8G8B8A8_UNORM : Int32 = 28
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8B8A8_UNORM_SRGB`.
 pub const DXGI_FORMAT_R8G8B8A8_UNORM_SRGB : Int32 = 29
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_B8G8_UNORM`.
 pub const DXGI_FORMAT_R8G8_B8G8_UNORM : Int32 = 68
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_SINT`.
 pub const DXGI_FORMAT_R8G8_SINT : Int32 = 52
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_SNORM`.
 pub const DXGI_FORMAT_R8G8_SNORM : Int32 = 51
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_TYPELESS`.
 pub const DXGI_FORMAT_R8G8_TYPELESS : Int32 = 48
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_UINT`.
 pub const DXGI_FORMAT_R8G8_UINT : Int32 = 50
 ///|
+/// Win32 constant `DXGI_FORMAT_R8G8_UNORM`.
 pub const DXGI_FORMAT_R8G8_UNORM : Int32 = 49
 ///|
+/// Win32 constant `DXGI_FORMAT_R8_SINT`.
 pub const DXGI_FORMAT_R8_SINT : Int32 = 64
 ///|
+/// Win32 constant `DXGI_FORMAT_R8_SNORM`.
 pub const DXGI_FORMAT_R8_SNORM : Int32 = 63
 ///|
+/// Win32 constant `DXGI_FORMAT_R8_TYPELESS`.
 pub const DXGI_FORMAT_R8_TYPELESS : Int32 = 60
 ///|
+/// Win32 constant `DXGI_FORMAT_R8_UINT`.
 pub const DXGI_FORMAT_R8_UINT : Int32 = 62
 ///|
+/// Win32 constant `DXGI_FORMAT_R8_UNORM`.
 pub const DXGI_FORMAT_R8_UNORM : Int32 = 61
 ///|
+/// Win32 constant `DXGI_FORMAT_R9G9B9E5_SHAREDEXP`.
 pub const DXGI_FORMAT_R9G9B9E5_SHAREDEXP : Int32 = 67
 ///|
+/// Win32 constant `DXGI_FORMAT_SAMPLER_FEEDBACK_MIN_MIP_OPAQUE`.
 pub const DXGI_FORMAT_SAMPLER_FEEDBACK_MIN_MIP_OPAQUE : Int32 = 189
 ///|
+/// Win32 constant `DXGI_FORMAT_SAMPLER_FEEDBACK_MIP_REGION_USED_OPAQUE`.
 pub const DXGI_FORMAT_SAMPLER_FEEDBACK_MIP_REGION_USED_OPAQUE : Int32 = 190
 ///|
+/// Win32 constant `DXGI_FORMAT_UNKNOWN`.
 pub const DXGI_FORMAT_UNKNOWN : Int32 = 0
 ///|
+/// Win32 constant `DXGI_FORMAT_V208`.
 pub const DXGI_FORMAT_V208 : Int32 = 131
 ///|
+/// Win32 constant `DXGI_FORMAT_V408`.
 pub const DXGI_FORMAT_V408 : Int32 = 132
 ///|
+/// Win32 constant `DXGI_FORMAT_X24_TYPELESS_G8_UINT`.
 pub const DXGI_FORMAT_X24_TYPELESS_G8_UINT : Int32 = 47
 ///|
+/// Win32 constant `DXGI_FORMAT_X32_TYPELESS_G8X24_UINT`.
 pub const DXGI_FORMAT_X32_TYPELESS_G8X24_UINT : Int32 = 22
 ///|
+/// Win32 constant `DXGI_FORMAT_Y210`.
 pub const DXGI_FORMAT_Y210 : Int32 = 108
 ///|
+/// Win32 constant `DXGI_FORMAT_Y216`.
 pub const DXGI_FORMAT_Y216 : Int32 = 109
 ///|
+/// Win32 constant `DXGI_FORMAT_Y410`.
 pub const DXGI_FORMAT_Y410 : Int32 = 101
 ///|
+/// Win32 constant `DXGI_FORMAT_Y416`.
 pub const DXGI_FORMAT_Y416 : Int32 = 102
 ///|
+/// Win32 constant `DXGI_FORMAT_YUY2`.
 pub const DXGI_FORMAT_YUY2 : Int32 = 107
 
-// dll: dxgi.dll
-// riid: *Guid (buffer)
-// pp_factory: ptr (buffer)
+///|
+/// Win32 API `CreateDXGIFactory` (`dxgi.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `pp_factory`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
 pub extern "C" fn create_dxgi_factory(riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory"
 
-// dll: dxgi.dll
-// riid: *Guid (buffer)
-// pp_factory: ptr (buffer)
+///|
+/// Win32 API `CreateDXGIFactory1` (`dxgi.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `pp_factory`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory1>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
 pub extern "C" fn create_dxgi_factory1(riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory1"
 
-// dll: dxgi.dll
-// riid: *Guid (buffer)
-// pp_factory: ptr (buffer)
+///|
+/// Win32 API `CreateDXGIFactory2` (`dxgi.dll`).
+/// - `riid`: `*Guid` (buffer)
+/// - `pp_factory`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
 pub extern "C" fn create_dxgi_factory2(flags : UInt32, riid : Bytes, pp_factory : Bytes) -> Int32 = "CreateDXGIFactory2"
 
-// dll: dxgi.dll
+///|
+/// Win32 API `DXGIDeclareAdapterRemovalSupport` (`dxgi.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-dxgideclareadapterremovalsupport>
 #cfg(platform="windows")
 pub extern "C" fn dxgi_declare_adapter_removal_support() -> Int32 = "DXGIDeclareAdapterRemovalSupport"
 
@@ -359,6 +523,7 @@ pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIAdapter` (inherits `IDXGIObject`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter>
 pub struct IDXGIAdapter {
   ptr : @Win32Runtime.ComPtr
 }
@@ -467,6 +632,7 @@ pub fn iid_idxgi_adapter1() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIAdapter1` (inherits `IDXGIAdapter`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter1>
 pub struct IDXGIAdapter1 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -581,6 +747,7 @@ pub fn iid_idxgi_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIFactory` (inherits `IDXGIObject`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory>
 pub struct IDXGIFactory {
   ptr : @Win32Runtime.ComPtr
 }
@@ -701,6 +868,7 @@ pub fn iid_idxgi_factory1() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIFactory1` (inherits `IDXGIFactory`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory1>
 pub struct IDXGIFactory1 {
   ptr : @Win32Runtime.ComPtr
 }
@@ -833,6 +1001,7 @@ pub fn iid_idxgi_object() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIObject` (inherits `IUnknown`).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiobject>
 pub struct IDXGIObject {
   ptr : @Win32Runtime.ComPtr
 }

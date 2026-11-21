@@ -5,33 +5,41 @@
 ///|
 pub const WIN32_PACKAGE : String = "Lmuse"
 
-// dll: NETAPI32.dll
-// servername: ptr (addr; optional, 0=NULL)
-// buf: ptr (addr; 0=NULL)
-// parm_err: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetUseAdd` (`NETAPI32.dll`).
+/// - `servername`: ptr (addr; optional, 0=NULL)
+/// - `buf`: ptr (addr; 0=NULL)
+/// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseadd>
 #cfg(platform="windows")
 pub extern "C" fn net_use_add(servername : UInt64, level_flags : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUseAdd"
 
-// dll: NETAPI32.dll
-// unc_server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// use_name: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `NetUseDel` (`NETAPI32.dll`).
+/// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `use_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusedel>
 #cfg(platform="windows")
 pub extern "C" fn net_use_del(unc_server_name : UInt64, use_name : UInt64, force_level_flags : UInt32) -> UInt32 = "NetUseDel"
 
-// dll: NETAPI32.dll
-// unc_server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// buf_ptr: ptr (addr; optional, 0=NULL)
-// entries_read: ptr (addr; optional, 0=NULL)
-// total_entries: ptr (buffer)
-// resume_handle: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetUseEnum` (`NETAPI32.dll`).
+/// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `buf_ptr`: ptr (addr; optional, 0=NULL)
+/// - `entries_read`: ptr (addr; optional, 0=NULL)
+/// - `total_entries`: ptr (buffer)
+/// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseenum>
 #cfg(platform="windows")
 #borrow(total_entries)
 pub extern "C" fn net_use_enum(unc_server_name : UInt64, level_flags : UInt32, buf_ptr : UInt64, prefered_maximum_size : UInt32, entries_read : UInt64, total_entries : Bytes, resume_handle : UInt64) -> UInt32 = "NetUseEnum"
 
-// dll: NETAPI32.dll
-// unc_server_name: pointer typedef PWSTR (addr; optional, 0=NULL)
-// use_name: pointer typedef PWSTR (addr; 0=NULL)
-// bufptr: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `NetUseGetInfo` (`NETAPI32.dll`).
+/// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - `use_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - `bufptr`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusegetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_use_get_info(unc_server_name : UInt64, use_name : UInt64, level_flags : UInt32, bufptr : UInt64) -> UInt32 = "NetUseGetInfo"
 

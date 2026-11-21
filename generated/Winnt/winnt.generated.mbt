@@ -5,178 +5,245 @@
 ///|
 pub const WIN32_PACKAGE : String = "Winnt"
 
-/// sizeof(CONTEXT)
+///|
+/// `sizeof(CONTEXT)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-context>
 pub const SIZEOF_CONTEXT : Int = 912
-/// sizeof(EXCEPTION_RECORD)
+///|
+/// `sizeof(EXCEPTION_RECORD)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_record>
 pub const SIZEOF_EXCEPTION_RECORD : Int = 152
-/// sizeof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY)
+///|
+/// `sizeof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY)` (x64 bytes).
 pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int = 8
-/// sizeof(UNICODE_STRING)
+///|
+/// `sizeof(UNICODE_STRING)` (x64 bytes).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
 pub const SIZEOF_UNICODE_STRING : Int = 16
-/// sizeof(UNWIND_HISTORY_TABLE)
+///|
+/// `sizeof(UNWIND_HISTORY_TABLE)` (x64 bytes).
 pub const SIZEOF_UNWIND_HISTORY_TABLE : Int = 216
 
-/// offsetof(CONTEXT, ContextFlags)
+///|
+/// `offsetof(CONTEXT, ContextFlags)` (x64 bytes).
 pub const OFF_CONTEXT_ContextFlags : Int = 0
-/// offsetof(CONTEXT, Cpsr)
+///|
+/// `offsetof(CONTEXT, Cpsr)` (x64 bytes).
 pub const OFF_CONTEXT_Cpsr : Int = 4
-/// offsetof(CONTEXT, Anonymous)
+///|
+/// `offsetof(CONTEXT, Anonymous)` (x64 bytes).
 pub const OFF_CONTEXT_Anonymous : Int = 8
-/// offsetof(CONTEXT, Sp)
+///|
+/// `offsetof(CONTEXT, Sp)` (x64 bytes).
 pub const OFF_CONTEXT_Sp : Int = 256
-/// offsetof(CONTEXT, Pc)
+///|
+/// `offsetof(CONTEXT, Pc)` (x64 bytes).
 pub const OFF_CONTEXT_Pc : Int = 264
-/// offsetof(CONTEXT, V)
+///|
+/// `offsetof(CONTEXT, V)` (x64 bytes).
 pub const OFF_CONTEXT_V : Int = 272
-/// offsetof(CONTEXT, Fpcr)
+///|
+/// `offsetof(CONTEXT, Fpcr)` (x64 bytes).
 pub const OFF_CONTEXT_Fpcr : Int = 784
-/// offsetof(CONTEXT, Fpsr)
+///|
+/// `offsetof(CONTEXT, Fpsr)` (x64 bytes).
 pub const OFF_CONTEXT_Fpsr : Int = 788
-/// offsetof(CONTEXT, Bcr)
+///|
+/// `offsetof(CONTEXT, Bcr)` (x64 bytes).
 pub const OFF_CONTEXT_Bcr : Int = 792
-/// offsetof(CONTEXT, Bvr)
+///|
+/// `offsetof(CONTEXT, Bvr)` (x64 bytes).
 pub const OFF_CONTEXT_Bvr : Int = 824
-/// offsetof(CONTEXT, Wcr)
+///|
+/// `offsetof(CONTEXT, Wcr)` (x64 bytes).
 pub const OFF_CONTEXT_Wcr : Int = 888
-/// offsetof(CONTEXT, Wvr)
+///|
+/// `offsetof(CONTEXT, Wvr)` (x64 bytes).
 pub const OFF_CONTEXT_Wvr : Int = 896
-/// offsetof(EXCEPTION_RECORD, ExceptionCode)
+///|
+/// `offsetof(EXCEPTION_RECORD, ExceptionCode)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_ExceptionCode : Int = 0
-/// offsetof(EXCEPTION_RECORD, ExceptionFlags)
+///|
+/// `offsetof(EXCEPTION_RECORD, ExceptionFlags)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_ExceptionFlags : Int = 4
-/// offsetof(EXCEPTION_RECORD, ExceptionRecord)
+///|
+/// `offsetof(EXCEPTION_RECORD, ExceptionRecord)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_ExceptionRecord : Int = 8
-/// offsetof(EXCEPTION_RECORD, ExceptionAddress)
+///|
+/// `offsetof(EXCEPTION_RECORD, ExceptionAddress)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_ExceptionAddress : Int = 16
-/// offsetof(EXCEPTION_RECORD, NumberParameters)
+///|
+/// `offsetof(EXCEPTION_RECORD, NumberParameters)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_NumberParameters : Int = 24
-/// offsetof(EXCEPTION_RECORD, ExceptionInformation)
+///|
+/// `offsetof(EXCEPTION_RECORD, ExceptionInformation)` (x64 bytes).
 pub const OFF_EXCEPTION_RECORD_ExceptionInformation : Int = 32
-/// offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, BeginAddress)
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, BeginAddress)` (x64 bytes).
 pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int = 0
-/// offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Anonymous)
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Anonymous)` (x64 bytes).
 pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int = 4
-/// offsetof(UNICODE_STRING, Length)
+///|
+/// `offsetof(UNICODE_STRING, Length)` (x64 bytes).
 pub const OFF_UNICODE_STRING_Length : Int = 0
-/// offsetof(UNICODE_STRING, MaximumLength)
+///|
+/// `offsetof(UNICODE_STRING, MaximumLength)` (x64 bytes).
 pub const OFF_UNICODE_STRING_MaximumLength : Int = 2
-/// offsetof(UNICODE_STRING, Buffer)
+///|
+/// `offsetof(UNICODE_STRING, Buffer)` (x64 bytes).
 pub const OFF_UNICODE_STRING_Buffer : Int = 8
-/// offsetof(UNWIND_HISTORY_TABLE, Count)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, Count)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_Count : Int = 0
-/// offsetof(UNWIND_HISTORY_TABLE, LocalHint)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, LocalHint)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_LocalHint : Int = 4
-/// offsetof(UNWIND_HISTORY_TABLE, GlobalHint)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, GlobalHint)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_GlobalHint : Int = 5
-/// offsetof(UNWIND_HISTORY_TABLE, Search)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, Search)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_Search : Int = 6
-/// offsetof(UNWIND_HISTORY_TABLE, Once)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, Once)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_Once : Int = 7
-/// offsetof(UNWIND_HISTORY_TABLE, LowAddress)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, LowAddress)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_LowAddress : Int = 8
-/// offsetof(UNWIND_HISTORY_TABLE, HighAddress)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, HighAddress)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int = 16
-/// offsetof(UNWIND_HISTORY_TABLE, Entry)
+///|
+/// `offsetof(UNWIND_HISTORY_TABLE, Entry)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int = 24
 
-// dll: KERNEL32.dll
-// function_table: *IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY (buffer)
+///|
+/// Win32 API `RtlAddFunctionTable` (`KERNEL32.dll`).
+/// - `function_table`: `*IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtladdfunctiontable>
 #cfg(platform="windows")
 #borrow(function_table)
 pub extern "C" fn rtl_add_function_table(function_table : Bytes, entry_count : UInt32, base_address : UInt64) -> Byte = "RtlAddFunctionTable"
 
-// dll: KERNEL32.dll
-// context_record: *CONTEXT (buffer)
+///|
+/// Win32 API `RtlCaptureContext` (`KERNEL32.dll`).
+/// - `context_record`: `*CONTEXT` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturecontext>
 #cfg(platform="windows")
 #borrow(context_record)
 pub extern "C" fn rtl_capture_context(context_record : Bytes) -> Unit = "RtlCaptureContext"
 
-// dll: KERNEL32.dll
-// back_trace: ptr (buffer)
-// back_trace_hash: ptr (addr; optional, 0=NULL)
+///|
+/// Win32 API `RtlCaptureStackBackTrace` (`KERNEL32.dll`).
+/// - `back_trace`: ptr (buffer)
+/// - `back_trace_hash`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturestackbacktrace>
 #cfg(platform="windows")
 #borrow(back_trace)
 pub extern "C" fn rtl_capture_stack_back_trace(frames_to_skip : UInt32, frames_to_capture : UInt32, back_trace : Bytes, back_trace_hash : UInt64) -> UInt16 = "RtlCaptureStackBackTrace"
 
-// dll: KERNEL32.dll
-// source1: ptr (addr; 0=NULL)
-// source2: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlCompareMemory` (`KERNEL32.dll`).
+/// - `source1`: ptr (addr; 0=NULL)
+/// - `source2`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn rtl_compare_memory(source1 : UInt64, source2 : UInt64, length : UInt64) -> UInt64 = "RtlCompareMemory"
 
-// dll: ntdll.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlCrc32` (`ntdll.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn rtl_crc32(buffer : UInt64, size : UInt64, initial_crc : UInt32) -> UInt32 = "RtlCrc32"
 
-// dll: ntdll.dll
-// buffer: ptr (addr; 0=NULL)
+///|
+/// Win32 API `RtlCrc64` (`ntdll.dll`).
+/// - `buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn rtl_crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 = "RtlCrc64"
 
-// dll: KERNEL32.dll
-// function_table: *IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY (buffer)
+///|
+/// Win32 API `RtlDeleteFunctionTable` (`KERNEL32.dll`).
+/// - `function_table`: `*IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtldeletefunctiontable>
 #cfg(platform="windows")
 #borrow(function_table)
 pub extern "C" fn rtl_delete_function_table(function_table : Bytes) -> Byte = "RtlDeleteFunctionTable"
 
-// dll: ntdll.dll
-// unicode_string: *UNICODE_STRING (buffer)
+///|
+/// Win32 API `RtlFreeUnicodeString` (`ntdll.dll`).
+/// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
 pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "RtlFreeUnicodeString"
 
-// dll: ntdll.dll
-// returned_product_type: ptr (buffer)
+///|
+/// Win32 API `RtlGetProductInfo` (`ntdll.dll`).
+/// - `returned_product_type`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(returned_product_type)
 pub extern "C" fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32, returned_product_type : Bytes) -> Byte = "RtlGetProductInfo"
 
-// dll: ntdll.dll
-// destination_string: *UNICODE_STRING (buffer)
-// source_string: pointer typedef PWSTR (addr; 0=NULL)
+///|
+/// Win32 API `RtlInitUnicodeString` (`ntdll.dll`).
+/// - `destination_string`: `*UNICODE_STRING` (buffer)
+/// - `source_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitunicodestring>
 #cfg(platform="windows")
 #borrow(destination_string)
 pub extern "C" fn rtl_init_unicode_string(destination_string : Bytes, source_string : UInt64) -> Unit = "RtlInitUnicodeString"
 
-// dll: KERNEL32.dll
-// callback: callback PGET_RUNTIME_FUNCTION_CALLBACK (code address)
-// context: ptr (addr; optional, 0=NULL)
-// out_of_process_callback_dll: pointer typedef PWSTR (addr; optional, 0=NULL)
+///|
+/// Win32 API `RtlInstallFunctionTableCallback` (`KERNEL32.dll`).
+/// - `callback`: callback `PGET_RUNTIME_FUNCTION_CALLBACK` (code address)
+/// - `context`: ptr (addr; optional, 0=NULL)
+/// - `out_of_process_callback_dll`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinstallfunctiontablecallback>
 #cfg(platform="windows")
 pub extern "C" fn rtl_install_function_table_callback(table_identifier : UInt64, base_address : UInt64, length : UInt32, callback : UInt64, context : UInt64, out_of_process_callback_dll : UInt64) -> Byte = "RtlInstallFunctionTableCallback"
 
-// dll: KERNEL32.dll
-// image_base: ptr (buffer)
-// history_table: *UNWIND_HISTORY_TABLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `RtlLookupFunctionEntry` (`KERNEL32.dll`).
+/// - `image_base`: ptr (buffer)
+/// - `history_table`: `*UNWIND_HISTORY_TABLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtllookupfunctionentry>
 #cfg(platform="windows")
 #borrow(image_base)
 pub extern "C" fn rtl_lookup_function_entry(control_pc : UInt64, image_base : Bytes, history_table : UInt64) -> UInt64 = "RtlLookupFunctionEntry"
 
-// dll: ntdll.dll
+///|
+/// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlntstatustodoserror>
 #cfg(platform="windows")
 pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtStatusToDosError"
 
-// dll: KERNEL32.dll
-// pc_value: ptr (addr; 0=NULL)
-// base_of_image: ptr (buffer)
+///|
+/// Win32 API `RtlPcToFileHeader` (`KERNEL32.dll`).
+/// - `pc_value`: ptr (addr; 0=NULL)
+/// - `base_of_image`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlpctofileheader>
 #cfg(platform="windows")
 #borrow(base_of_image)
 pub extern "C" fn rtl_pc_to_file_header(pc_value : UInt64, base_of_image : Bytes) -> UInt64 = "RtlPcToFileHeader"
 
-// dll: ntdll.dll
-// seed: ptr (buffer)
+///|
+/// Win32 API `RtlUniform` (`ntdll.dll`).
+/// - `seed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtluniform>
 #cfg(platform="windows")
 #borrow(seed)
 pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"
 
-// dll: KERNEL32.dll
-// target_frame: ptr (addr; optional, 0=NULL)
-// target_ip: ptr (addr; optional, 0=NULL)
-// exception_record: *EXCEPTION_RECORD (addr; optional, 0=NULL)
-// return_value: ptr (addr; 0=NULL)
-// context_record: *CONTEXT (buffer)
-// history_table: *UNWIND_HISTORY_TABLE (addr; optional, 0=NULL)
+///|
+/// Win32 API `RtlUnwindEx` (`KERNEL32.dll`).
+/// - `target_frame`: ptr (addr; optional, 0=NULL)
+/// - `target_ip`: ptr (addr; optional, 0=NULL)
+/// - `exception_record`: `*EXCEPTION_RECORD` (addr; optional, 0=NULL)
+/// - `return_value`: ptr (addr; 0=NULL)
+/// - `context_record`: `*CONTEXT` (buffer)
+/// - `history_table`: `*UNWIND_HISTORY_TABLE` (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlunwindex>
 #cfg(platform="windows")
 #borrow(context_record)
 pub extern "C" fn rtl_unwind_ex(target_frame : UInt64, target_ip : UInt64, exception_record : UInt64, return_value : UInt64, context_record : Bytes, history_table : UInt64) -> Unit = "RtlUnwindEx"
