@@ -18,10 +18,46 @@ pub extend Win32Failure with Eq::{equal, not_equal}
 pub extend Win32Failure with @debug.Debug::{to_repr}
 
 ///|
+extern "C" fn win32_format_message_ffi(code : UInt32) -> String = "win32_format_message"
+
+///|
+/// System message text for a Win32 error code or `HRESULT`
+/// (`FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM)`, e.g. `"Access is denied."`).
+/// Empty when the system has no text for `code`, and on non-Windows hosts.
+pub fn format_message(code : UInt32) -> String {
+  win32_format_message_ffi(code)
+}
+
+///|
+/// The raw code: the Win32 error, or the `HRESULT` bits as `UInt32`.
+pub fn Win32Failure::code(self : Win32Failure) -> UInt32 {
+  match self {
+    Win32ErrorCode(code) => code
+    HResultError(hr) => hr.reinterpret_as_uint()
+  }
+}
+
+///|
+/// The system message text for this failure (see `format_message`).
+pub fn Win32Failure::message(self : Win32Failure) -> String {
+  format_message(self.code())
+}
+
+///|
+/// `Win32Error(5): Access is denied.` / `HResult(0x80070005): Access is denied.`
+/// (the message part is omitted when the system has no text, e.g. off Windows).
 pub impl Show for Win32Failure with output(self, logger) {
   match self {
     Win32ErrorCode(code) => logger.write_string("Win32Error(\{code})")
-    HResultError(hr) => logger.write_string("HResult(\{hr})")
+    HResultError(hr) =>
+      logger.write_string(
+        "HResult(0x\{hr.reinterpret_as_uint().to_string(radix=16).pad_start(8, '0')})",
+      )
+  }
+  let msg = self.message()
+  if msg != "" {
+    logger.write_string(": ")
+    logger.write_string(msg)
   }
 }
 
@@ -89,6 +125,32 @@ pub fn[T] raise_win32_error(code : UInt32) -> T raise Win32Failure {
 pub fn check_win32_bool(ok : Int32) -> Unit raise Win32Failure {
   if !bool_from_win32(ok) {
     raise Win32ErrorCode(get_last_error())
+  }
+}
+
+///|
+/// Convert a legacy `Win32Error` (`UInt32`) into a `Win32Failure`.
+pub fn win32_error_to_failure(code : Win32Error) -> Win32Failure {
+  Win32ErrorCode(code)
+}
+
+///|
+/// Bridge a `Result[T, Int32]` HRESULT result (`result_from_hresult`) into
+/// `raise Win32Failure`.
+pub fn[T] unwrap_hresult(r : Result[T, Int32]) -> T raise Win32Failure {
+  match r {
+    Ok(v) => v
+    Err(hr) => raise HResultError(hr)
+  }
+}
+
+///|
+/// Bridge a legacy `Result[T, Win32Error]` (from `try_*` helpers or
+/// `OwnedHandle::close`) into MoonBit's `raise Win32Failure` error model.
+pub fn[T] unwrap_win32(r : Result[T, Win32Error]) -> T raise Win32Failure {
+  match r {
+    Ok(v) => v
+    Err(code) => raise Win32ErrorCode(code)
   }
 }
 

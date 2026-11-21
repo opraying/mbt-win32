@@ -10,8 +10,10 @@
 
 ///|
 /// Windows `GUID` (16-byte binary layout: `u32 LE, u16 LE, u16 LE, [u8; 8]`).
-#derive(Eq, Debug)
-pub struct Guid {
+/// `data4` must hold 8 bytes (`to_bytes` zero-pads / truncates otherwise).
+/// Shows as `00000000-0000-0000-c000-000000000046`; usable as a `Map` key.
+#derive(Eq, Hash, Debug)
+pub(all) struct Guid {
   data1 : UInt32
   data2 : UInt16
   data3 : UInt16
@@ -22,7 +24,18 @@ pub struct Guid {
 pub extend Guid with Eq::{equal, not_equal}
 
 ///|
+pub extend Guid with Hash::{hash_combine, hash}
+
+///|
 pub extend Guid with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for Guid with output(self, logger) {
+  logger.write_string(self.to_string())
+}
+
+///|
+pub extend Guid with Show::{output}
 
 ///|
 pub fn Guid::new(
@@ -693,6 +706,45 @@ pub fn ComPtr::callf12_f64(
 ) -> Double {
   win32_com_callf12_f64_ffi(self, slot, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, fp_mask)
 }
+
+///|
+/// Pointer identity on the raw interface address. COM identity rules say two
+/// interface pointers name the same object only if their `IUnknown` pointers
+/// match; compare `query_interface(iid_iunknown())` results for that.
+pub impl Eq for ComPtr with equal(self, other) {
+  self.raw() == other.raw()
+}
+
+///|
+pub extend ComPtr with Eq::{equal, not_equal}
+
+///|
+/// Hash of the raw interface address (consistent with `Eq`).
+pub impl Hash for ComPtr with hash_combine(self, hasher) {
+  hasher.combine_uint64(self.raw())
+}
+
+///|
+pub extend ComPtr with Hash::{hash_combine, hash}
+
+///|
+/// `ComPtr(0x1f2e3d40)`.
+pub impl Show for ComPtr with output(self, logger) {
+  logger.write_string("ComPtr(0x\{self.raw().to_string(radix=16)})")
+}
+
+///|
+pub extend ComPtr with Show::{output, to_string}
+
+///|
+pub impl @debug.Debug for ComPtr with to_repr(self) {
+  @debug.Repr::ctor("ComPtr", [
+    (None, @debug.Repr::literal("0x\{self.raw().to_string(radix=16)}")),
+  ])
+}
+
+///|
+pub extend ComPtr with @debug.Debug::{to_repr}
 
 ///|
 /// Number of currently live (non-null, unreleased) `ComPtr` wrappers.

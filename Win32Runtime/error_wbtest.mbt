@@ -59,3 +59,24 @@ test "raise_hresult / raise_win32_error raise the matching variant" {
   let r2 : Result[String, Win32Failure] = try Ok(raise_win32_error(5U)) catch { e => Err(e) }
   assert_eq(r2, Err(Win32ErrorCode(5U)))
 }
+///|
+test "Win32Failure Show / code / message and Result bridges" {
+  let denied : Win32Failure = Win32ErrorCode(5U)
+  let hr : Win32Failure = HResultError(0x80004005U.reinterpret_as_int())
+  assert_eq(denied.code(), 5U)
+  assert_eq(hr.code(), 0x80004005U)
+  // Off Windows there is no system message table, so only the code prints.
+  let tail = if denied.message() == "" { "" } else { ": " + denied.message() }
+  assert_eq(denied.to_string(), "Win32Error(5)" + tail)
+  assert_true(hr.to_string().has_prefix("HResult(0x80004005)"))
+  assert_eq(HResultError(1).to_string().has_prefix("HResult(0x00000001)"), true)
+  assert_eq(unwrap_hresult(Ok(7)), 7)
+  let caught = try {
+    let _ : Unit = unwrap_hresult(result_from_hresult(-2147467259))
+    0
+  } catch {
+    HResultError(code) => code
+    _ => 1
+  }
+  assert_eq(caught, -2147467259)
+}

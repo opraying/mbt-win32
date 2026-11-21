@@ -12,62 +12,49 @@ extern "C" fn win32_ptr_cstr_len_ffi(addr : UInt64, max_len : Int) -> Int = "win
 extern "C" fn win32_ptr_wcstr_len_ffi(addr : UInt64, max_units : Int) -> Int = "win32_ptr_wcstr_len"
 
 ///|
+#borrow(s)
+extern "C" fn win32_string_to_wide_cstr_ffi(s : String) -> Bytes = "win32_string_to_wide_cstr"
+
+///|
+#borrow(b)
+extern "C" fn win32_wide_slice_to_string_ffi(
+  b : Bytes,
+  code_units : Int,
+) -> String = "win32_wide_slice_to_string"
+
+///|
+#borrow(b)
+extern "C" fn win32_wide_cstr_to_string_ffi(b : Bytes) -> String = "win32_wide_cstr_to_string"
+
+///|
+extern "C" fn win32_ptr_read_wide_string_ffi(
+  addr : UInt64,
+  units : Int,
+) -> String = "win32_ptr_read_wide_string"
+
+///|
 /// Encode a MoonBit `String` as NUL-terminated UTF-16LE `Bytes` (for `*W` APIs).
+/// Uses a single-allocation C `memcpy` directly from MoonBit's UTF-16LE string payload.
 pub fn to_wide_cstr(s : String) -> Bytes {
-  let n = s.length()
-  let buf = FixedArray::make((n + 1) * 2, b'\x00')
-  let mut i = 0
-  while i < n {
-    let u = s[i]
-    buf[i * 2] = (u.to_int() & 0xFF).to_byte()
-    buf[i * 2 + 1] = ((u.to_int() >> 8) & 0xFF).to_byte()
-    i = i + 1
-  }
-  // Trailing 0x0000 already zero-initialized.
-  Bytes::from_array(buf)
+  win32_string_to_wide_cstr_ffi(s)
 }
 
 ///|
 /// Decode `code_units` UTF-16LE code units from `b` into a MoonBit `String`.
 /// Stops early if `b` is shorter than `code_units * 2`.
+/// Uses a single-allocation C `memcpy` directly into MoonBit's UTF-16LE string payload.
 pub fn from_wide_slice(b : Bytes, code_units : Int) -> String {
-  let avail = b.length() / 2
-  let n = if code_units < avail { code_units } else { avail }
-  if n <= 0 {
+  if code_units <= 0 {
     return ""
   }
-  let sb = StringBuilder()
-  let mut i = 0
-  while i < n {
-    let u = b[i * 2].to_int() | (b[i * 2 + 1].to_int() << 8)
-    // Reconstruct supplementary code points from valid surrogate pairs.
-    if u >= 0xD800 && u <= 0xDBFF && i + 1 < n {
-      let lo = b[(i + 1) * 2].to_int() | (b[(i + 1) * 2 + 1].to_int() << 8)
-      if lo >= 0xDC00 && lo <= 0xDFFF {
-        let cp = 0x10000 + ((u - 0xD800) << 10) + (lo - 0xDC00)
-        sb.write_char(Int::unsafe_to_char(cp))
-        i = i + 2
-        continue
-      }
-    }
-    sb.write_char(Int::unsafe_to_char(u))
-    i = i + 1
-  }
-  sb.to_string()
+  win32_wide_slice_to_string_ffi(b, code_units)
 }
 
 ///|
-/// Decode a NUL-terminated UTF-16LE `Bytes` buffer into a MoonBit `String`.
+/// Decode a NUL-terminated UTF-16LE `Bytes` buffer into a MoonBit `String`
+/// (stops at the first `0x0000` or the end of `b`; single C scan + `memcpy`).
 pub fn from_wide_cstr(b : Bytes) -> String {
-  let max_units = b.length() / 2
-  let mut n = 0
-  while n < max_units {
-    if b[n * 2] == b'\x00' && b[n * 2 + 1] == b'\x00' {
-      break
-    }
-    n = n + 1
-  }
-  from_wide_slice(b, n)
+  win32_wide_cstr_to_string_ffi(b)
 }
 
 ///|
@@ -193,8 +180,7 @@ pub fn ptr_read_wide_cstr(addr : UInt64, max_units? : Int = 65536) -> String {
   if units <= 0 {
     return ""
   }
-  let raw = ptr_read_bytes(addr, units * 2)
-  from_wide_slice(raw, units)
+  win32_ptr_read_wide_string_ffi(addr, units)
 }
 
 ///|

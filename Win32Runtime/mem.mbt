@@ -58,6 +58,17 @@ pub fn keep_alive(b : Bytes) -> Unit {
 }
 
 ///|
+#borrow(b)
+extern "C" fn win32_keep_alive_fixed_ffi(b : FixedArray[Byte]) -> Unit = "win32_keep_alive"
+
+///|
+/// `keep_alive` for a mutable `FixedArray[Byte]` scratch buffer whose address
+/// was passed with `fixed_bytes_ptr(b)` (no `Bytes::from_array` copy needed).
+pub fn keep_alive_fixed(b : FixedArray[Byte]) -> Unit {
+  win32_keep_alive_fixed_ffi(b)
+}
+
+///|
 /// Raw payload address of a mutable `FixedArray[Byte]` buffer.
 /// Caller must keep `b` alive across the Win32 call.
 pub fn fixed_bytes_ptr(b : FixedArray[Byte]) -> UInt64 {
@@ -162,6 +173,52 @@ pub fn read_i32_le(b : Bytes, off : Int) -> Int32 {
 ///|
 pub fn read_i64_le(b : Bytes, off : Int) -> Int64 {
   read_u64_le(b, off).reinterpret_as_int64()
+}
+
+///|
+/// Read an unsigned 16-bit little-endian integer directly from a
+/// `FixedArray[Byte]` without allocating an intermediate `Bytes`.
+pub fn read_u16_le_fixed(b : FixedArray[Byte], off : Int) -> UInt16 {
+  let b0 = b[off].to_int()
+  let b1 = b[off + 1].to_int()
+  (b0 | (b1 << 8)).to_uint16()
+}
+
+///|
+/// Read a signed 16-bit little-endian integer directly from a `FixedArray[Byte]`.
+pub fn read_i16_le_fixed(b : FixedArray[Byte], off : Int) -> Int32 {
+  let u = read_u16_le_fixed(b, off).to_int()
+  (u << 16) >> 16
+}
+
+///|
+/// Read an unsigned 32-bit little-endian integer directly from a `FixedArray[Byte]`.
+pub fn read_u32_le_fixed(b : FixedArray[Byte], off : Int) -> UInt32 {
+  let b0 = b[off].to_int()
+  let b1 = b[off + 1].to_int()
+  let b2 = b[off + 2].to_int()
+  let b3 = b[off + 3].to_int()
+  ((b0 | (b1 << 8) | (b2 << 16) | (b3 << 24)) & 0xFFFFFFFF).reinterpret_as_uint()
+}
+
+///|
+/// Read a signed 32-bit little-endian integer directly from a `FixedArray[Byte]`.
+pub fn read_i32_le_fixed(b : FixedArray[Byte], off : Int) -> Int32 {
+  read_u32_le_fixed(b, off).reinterpret_as_int()
+}
+
+///|
+/// Read an unsigned 64-bit little-endian integer directly from a `FixedArray[Byte]`.
+pub fn read_u64_le_fixed(b : FixedArray[Byte], off : Int) -> UInt64 {
+  let lo = read_u32_le_fixed(b, off).to_uint64()
+  let hi = read_u32_le_fixed(b, off + 4).to_uint64()
+  lo | (hi << 32)
+}
+
+///|
+/// Read a signed 64-bit little-endian integer directly from a `FixedArray[Byte]`.
+pub fn read_i64_le_fixed(b : FixedArray[Byte], off : Int) -> Int64 {
+  read_u64_le_fixed(b, off).reinterpret_as_int64()
 }
 
 ///|

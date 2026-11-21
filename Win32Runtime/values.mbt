@@ -5,8 +5,8 @@
 
 ///|
 /// Win32 `POINT { LONG x; LONG y; }` (8 bytes).
-#derive(Eq, Debug)
-pub struct Point {
+#derive(Eq, Hash, Debug)
+pub(all) struct Point {
   x : Int32
   y : Int32
 }
@@ -15,7 +15,18 @@ pub struct Point {
 pub extend Point with Eq::{equal, not_equal}
 
 ///|
+pub extend Point with Hash::{hash_combine, hash}
+
+///|
 pub extend Point with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for Point with output(self, logger) {
+  logger.write_string("Point(\{self.x}, \{self.y})")
+}
+
+///|
+pub extend Point with Show::{output, to_string}
 
 ///|
 pub fn Point::new(x : Int32, y : Int32) -> Point {
@@ -50,8 +61,8 @@ pub fn Point::from_bytes(b : Bytes) -> Point? {
 
 ///|
 /// Win32 `SIZE { LONG cx; LONG cy; }` (8 bytes).
-#derive(Eq, Debug)
-pub struct Size {
+#derive(Eq, Hash, Debug)
+pub(all) struct Size {
   cx : Int32
   cy : Int32
 }
@@ -60,7 +71,18 @@ pub struct Size {
 pub extend Size with Eq::{equal, not_equal}
 
 ///|
+pub extend Size with Hash::{hash_combine, hash}
+
+///|
 pub extend Size with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for Size with output(self, logger) {
+  logger.write_string("Size(\{self.cx}x\{self.cy})")
+}
+
+///|
+pub extend Size with Show::{output, to_string}
 
 ///|
 pub fn Size::new(cx : Int32, cy : Int32) -> Size {
@@ -95,8 +117,8 @@ pub fn Size::from_bytes(b : Bytes) -> Size? {
 
 ///|
 /// Win32 `RECT { LONG left; LONG top; LONG right; LONG bottom; }` (16 bytes).
-#derive(Eq, Debug)
-pub struct Rect {
+#derive(Eq, Hash, Debug)
+pub(all) struct Rect {
   left : Int32
   top : Int32
   right : Int32
@@ -107,7 +129,20 @@ pub struct Rect {
 pub extend Rect with Eq::{equal, not_equal}
 
 ///|
+pub extend Rect with Hash::{hash_combine, hash}
+
+///|
 pub extend Rect with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for Rect with output(self, logger) {
+  logger.write_string(
+    "Rect(\{self.left}, \{self.top}, \{self.right}, \{self.bottom})",
+  )
+}
+
+///|
+pub extend Rect with Show::{output, to_string}
 
 ///|
 pub fn Rect::new(
@@ -154,8 +189,8 @@ pub fn Rect::from_bytes(b : Bytes) -> Rect? {
 
 ///|
 /// Win32 `FILETIME { DWORD dwLowDateTime; DWORD dwHighDateTime; }` (8 bytes).
-#derive(Eq, Debug)
-pub struct FileTime {
+#derive(Eq, Hash, Debug)
+pub(all) struct FileTime {
   low : UInt32
   high : UInt32
 }
@@ -164,7 +199,18 @@ pub struct FileTime {
 pub extend FileTime with Eq::{equal, not_equal}
 
 ///|
+pub extend FileTime with Hash::{hash_combine, hash}
+
+///|
 pub extend FileTime with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for FileTime with output(self, logger) {
+  logger.write_string("FileTime(\{self.to_u64()})")
+}
+
+///|
+pub extend FileTime with Show::{output, to_string}
 
 ///|
 pub fn FileTime::to_u64(self : FileTime) -> UInt64 {
@@ -197,8 +243,8 @@ pub fn FileTime::from_bytes(b : Bytes) -> FileTime? {
 
 ///|
 /// Win32 `SYSTEMTIME` (16 bytes: 8× `WORD`).
-#derive(Eq, Debug)
-pub struct SystemTime {
+#derive(Eq, Hash, Debug)
+pub(all) struct SystemTime {
   year : UInt16
   month : UInt16
   day_of_week : UInt16
@@ -213,7 +259,20 @@ pub struct SystemTime {
 pub extend SystemTime with Eq::{equal, not_equal}
 
 ///|
+pub extend SystemTime with Hash::{hash_combine, hash}
+
+///|
 pub extend SystemTime with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for SystemTime with output(self, logger) {
+  logger.write_string(
+    "SystemTime(\{self.year}-\{self.month}-\{self.day} \{self.hour}:\{self.minute}:\{self.second}.\{self.milliseconds})",
+  )
+}
+
+///|
+pub extend SystemTime with Show::{output, to_string}
 
 ///|
 pub fn SystemTime::to_bytes(self : SystemTime) -> Bytes {
@@ -248,8 +307,8 @@ pub fn SystemTime::from_bytes(b : Bytes) -> SystemTime? {
 
 ///|
 /// Win32 `LUID { DWORD LowPart; LONG HighPart; }` (8 bytes).
-#derive(Eq, Debug)
-pub struct Luid {
+#derive(Eq, Hash, Debug)
+pub(all) struct Luid {
   low_part : UInt32
   high_part : Int32
 }
@@ -258,7 +317,18 @@ pub struct Luid {
 pub extend Luid with Eq::{equal, not_equal}
 
 ///|
+pub extend Luid with Hash::{hash_combine, hash}
+
+///|
 pub extend Luid with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for Luid with output(self, logger) {
+  logger.write_string("Luid(\{self.high_part}:\{self.low_part})")
+}
+
+///|
+pub extend Luid with Show::{output, to_string}
 
 ///|
 pub fn Luid::to_bytes(self : Luid) -> Bytes {

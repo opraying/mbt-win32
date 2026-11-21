@@ -39,3 +39,25 @@ test "OwnedHandle invalid, close, idempotency, take, live_handles" {
   }
   assert_eq(live_handles(), before)
 }
+///|
+test "OwnedHandle kinds: per-family counters, close_with_flags, finalizer" {
+  let total = live_handles()
+  let http_before = live_handles_of(WinHttp)
+  let store_before = live_handles_of(CertStore)
+  let h = OwnedHandle::from_raw_kind(0x2222UL, WinHttp).unwrap()
+  let s = OwnedHandle::from_raw_kind(0x3333UL, CertStore).unwrap()
+  assert_eq(h.kind(), WinHttp)
+  assert_eq(s.kind(), CertStore)
+  assert_eq(OwnedHandle::from_raw(0x10UL).map(x => x.take()), Some(0x10UL))
+  assert_eq(live_handles_of(WinHttp), http_before + 1L)
+  assert_eq(live_handles_of(CertStore), store_before + 1L)
+  assert_eq(live_handles(), total + 2L)
+  assert_true(OwnedHandle::from_raw_kind(0UL, WinHttp) is None)
+  assert_eq(s.close_with_flags(2U), Ok(()))
+  assert_eq(s.close_with_flags(2U), Ok(()))
+  assert_eq(live_handles_of(CertStore), store_before)
+  assert_eq(h.take(), 0x2222UL)
+  assert_eq(live_handles_of(WinHttp), http_before)
+  assert_eq(live_handles(), total)
+  assert_eq("\{HandleKind::CertStore}", "CertStore")
+}

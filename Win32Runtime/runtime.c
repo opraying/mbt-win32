@@ -707,28 +707,116 @@ int32_t win32_ptr_wcstr_len(uint64_t addr, int32_t max_units) {
  * OwnedHandle (RAII external object with CloseHandle finalizer)
  * ============================================================================ */
 
+/* Handle families with their own close function. Kind 0 (kernel HANDLE) uses
+ * CloseHandle; the others are resolved lazily with LoadLibraryW/GetProcAddress
+ * so Win32Runtime itself keeps linking only kernel32.lib. Keep in sync with
+ * the `HandleKind` enum in handle.mbt. */
+enum {
+  WIN32_HANDLE_KERNEL = 0,
+  WIN32_HANDLE_WINHTTP = 1,
+  WIN32_HANDLE_CERT_STORE = 2,
+  WIN32_HANDLE_KIND_COUNT = 3
+};
+
 typedef struct {
   uint64_t handle;
   int32_t closed;
+  int32_t kind;
 } win32_owned_handle_t;
+
+static volatile int64_t g_live_handles_by_kind[WIN32_HANDLE_KIND_COUNT] = {0, 0, 0};
+
+static int32_t handle_kind_ok(int32_t kind) {
+  return kind >= 0 && kind < WIN32_HANDLE_KIND_COUNT;
+}
+
+static void live_handle_inc(int32_t kind) {
+  atomic_inc_i64(&g_live_handles);
+  atomic_inc_i64(&g_live_handles_by_kind[kind]);
+}
+
+static void live_handle_dec(int32_t kind) {
+  atomic_dec_i64(&g_live_handles);
+  atomic_dec_i64(&g_live_handles_by_kind[kind]);
+}
 
 static int32_t handle_is_invalid_raw(uint64_t h) {
   return h == 0 || h == UINT64_MAX;
 }
 
-static int32_t close_raw_handle(uint64_t h) {
+#ifdef _WIN32
+typedef BOOL(WINAPI *win32_close_handle1_fn)(void *);
+typedef BOOL(WINAPI *win32_close_handle2_fn)(void *, DWORD);
+
+static INIT_ONCE g_winhttp_close_once = INIT_ONCE_STATIC_INIT;
+static INIT_ONCE g_cert_close_once = INIT_ONCE_STATIC_INIT;
+static win32_close_handle1_fn g_winhttp_close_handle = NULL;
+static win32_close_handle2_fn g_cert_close_store = NULL;
+
+static BOOL CALLBACK winhttp_close_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE mod = LoadLibraryW(L"winhttp.dll");
+  if (mod != NULL) {
+    g_winhttp_close_handle =
+        (win32_close_handle1_fn)GetProcAddress(mod, "WinHttpCloseHandle");
+  }
+  return TRUE;
+}
+
+static BOOL CALLBACK cert_close_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE mod = LoadLibraryW(L"crypt32.dll");
+  if (mod != NULL) {
+    g_cert_close_store = (win32_close_handle2_fn)GetProcAddress(mod, "CertCloseStore");
+  }
+  return TRUE;
+}
+#endif
+
+/* Close `h` with the family's close function. `flags` is passed to closers
+ * that take one (CertCloseStore); others ignore it. Returns a Win32 BOOL with
+ * GetLastError() preserved across the GIL restore. */
+static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
   if (handle_is_invalid_raw(h)) {
     return 1;
   }
 #ifdef _WIN32
+  BOOL ok = FALSE;
+  DWORD err = 0;
   int32_t tok = win32_gil_release();
-  BOOL ok = CloseHandle((HANDLE)(uintptr_t)h);
-  DWORD err = GetLastError();
+  switch (kind) {
+  case WIN32_HANDLE_WINHTTP:
+    InitOnceExecuteOnce(&g_winhttp_close_once, winhttp_close_init_cb, NULL, NULL);
+    if (g_winhttp_close_handle != NULL) {
+      ok = g_winhttp_close_handle((void *)(uintptr_t)h);
+    } else {
+      SetLastError(ERROR_PROC_NOT_FOUND);
+    }
+    break;
+  case WIN32_HANDLE_CERT_STORE:
+    InitOnceExecuteOnce(&g_cert_close_once, cert_close_init_cb, NULL, NULL);
+    if (g_cert_close_store != NULL) {
+      ok = g_cert_close_store((void *)(uintptr_t)h, (DWORD)flags);
+    } else {
+      SetLastError(ERROR_PROC_NOT_FOUND);
+    }
+    break;
+  default:
+    ok = CloseHandle((HANDLE)(uintptr_t)h);
+    break;
+  }
+  err = GetLastError();
   win32_gil_restore(tok);
   SetLastError(err);
   return ok ? 1 : 0;
 #else
   (void)h;
+  (void)kind;
+  (void)flags;
   return 1;
 #endif
 }
@@ -741,25 +829,37 @@ static void win32_handle_finalize(void *p) {
     uint64_t h = oh->handle;
     oh->handle = 0;
     if (!handle_is_invalid_raw(h)) {
-      atomic_dec_i64(&g_live_handles);
-      (void)close_raw_handle(h);
+      live_handle_dec(oh->kind);
+      (void)close_raw_handle_kind(h, oh->kind, 0);
     }
   }
 }
 
 MOONBIT_FFI_EXPORT
-void *win32_handle_wrap(uint64_t raw_handle) {
+void *win32_handle_wrap_kind(uint64_t raw_handle, int32_t kind) {
   win32_owned_handle_t *oh = (win32_owned_handle_t *)moonbit_make_external_object(
       win32_handle_finalize, sizeof(win32_owned_handle_t));
+  oh->kind = handle_kind_ok(kind) ? kind : WIN32_HANDLE_KERNEL;
   if (handle_is_invalid_raw(raw_handle)) {
     oh->handle = 0;
     oh->closed = 1;
   } else {
     oh->handle = raw_handle;
     oh->closed = 0;
-    atomic_inc_i64(&g_live_handles);
+    live_handle_inc(oh->kind);
   }
   return oh;
+}
+
+MOONBIT_FFI_EXPORT
+void *win32_handle_wrap(uint64_t raw_handle) {
+  return win32_handle_wrap_kind(raw_handle, WIN32_HANDLE_KERNEL);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_handle_kind(void *obj) {
+  if (obj == NULL) return WIN32_HANDLE_KERNEL;
+  return ((win32_owned_handle_t *)obj)->kind;
 }
 
 MOONBIT_FFI_EXPORT
@@ -777,7 +877,7 @@ int32_t win32_handle_is_valid(void *obj) {
 }
 
 MOONBIT_FFI_EXPORT
-int32_t win32_handle_close(void *obj) {
+int32_t win32_handle_close_flags(void *obj, uint32_t flags) {
   if (obj == NULL) return 1;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)obj;
   if (oh->closed) return 1;
@@ -785,8 +885,13 @@ int32_t win32_handle_close(void *obj) {
   uint64_t h = oh->handle;
   oh->handle = 0;
   if (handle_is_invalid_raw(h)) return 1;
-  atomic_dec_i64(&g_live_handles);
-  return close_raw_handle(h);
+  live_handle_dec(oh->kind);
+  return close_raw_handle_kind(h, oh->kind, flags);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_handle_close(void *obj) {
+  return win32_handle_close_flags(obj, 0);
 }
 
 MOONBIT_FFI_EXPORT
@@ -798,9 +903,15 @@ uint64_t win32_handle_take(void *obj) {
   uint64_t h = oh->handle;
   oh->handle = 0;
   if (!handle_is_invalid_raw(h)) {
-    atomic_dec_i64(&g_live_handles);
+    live_handle_dec(oh->kind);
   }
   return h;
+}
+
+MOONBIT_FFI_EXPORT
+int64_t win32_live_handles_kind(int32_t kind) {
+  if (!handle_kind_ok(kind)) return 0;
+  return atomic_load_i64(&g_live_handles_by_kind[kind]);
 }
 
 MOONBIT_FFI_EXPORT
@@ -2004,6 +2115,96 @@ moonbit_string_t win32_hstring_to_string(void *obj) {
 MOONBIT_FFI_EXPORT
 int32_t win32_live_hstrings(void) {
   return (int32_t)atomic_load_i64(&g_live_hstrings);
+}
+
+/* ============================================================================
+ * Zero-copy UTF-16LE String <-> NUL-terminated wide Bytes fast paths
+ * (MoonBit String is natively UTF-16LE, so BMP + surrogate pairs copy 1:1)
+ * ============================================================================ */
+
+MOONBIT_FFI_EXPORT
+moonbit_bytes_t win32_string_to_wide_cstr(moonbit_string_t s) {
+  int32_t n = s ? (int32_t)Moonbit_array_length(s) : 0;
+  int32_t byte_len = (n + 1) * 2;
+  moonbit_bytes_t out = moonbit_make_bytes_raw(byte_len);
+  if (n > 0) {
+    memcpy(out, s, (size_t)n * 2);
+  }
+  out[n * 2] = 0;
+  out[n * 2 + 1] = 0;
+  return out;
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_wide_slice_to_string(
+    moonbit_bytes_t b, int32_t code_units) {
+  if (b == NULL || code_units <= 0) {
+    return moonbit_make_string_raw(0);
+  }
+  int32_t avail = (int32_t)Moonbit_array_length(b) / 2;
+  int32_t n = code_units < avail ? code_units : avail;
+  if (n <= 0) {
+    return moonbit_make_string_raw(0);
+  }
+  moonbit_string_t out = moonbit_make_string_raw(n);
+  memcpy(out, b, (size_t)n * 2);
+  return out;
+}
+
+/* System message text for a Win32 error / HRESULT (FormatMessageW, trailing
+ * whitespace trimmed); empty when unknown or on non-Windows hosts. */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_format_message(uint32_t code) {
+#ifdef _WIN32
+  WCHAR buf[512];
+  DWORD saved = GetLastError();
+  DWORD n = FormatMessageW(
+      FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS |
+          FORMAT_MESSAGE_MAX_WIDTH_MASK,
+      NULL, (DWORD)code, 0, buf, (DWORD)(sizeof(buf) / sizeof(buf[0])), NULL);
+  SetLastError(saved);
+  while (n > 0 && (buf[n - 1] == L' ' || buf[n - 1] == L'\r' ||
+                   buf[n - 1] == L'\n' || buf[n - 1] == L'\t')) {
+    n -= 1;
+  }
+  moonbit_string_t out = moonbit_make_string_raw((int32_t)n);
+  if (n > 0) {
+    memcpy(out, buf, (size_t)n * 2);
+  }
+  return out;
+#else
+  (void)code;
+  return moonbit_make_string_raw(0);
+#endif
+}
+
+/* NUL-terminated UTF-16LE Bytes -> String (scan + single memcpy). */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_wide_cstr_to_string(moonbit_bytes_t b) {
+  if (b == NULL) {
+    return moonbit_make_string_raw(0);
+  }
+  int32_t avail = (int32_t)Moonbit_array_length(b) / 2;
+  int32_t n = 0;
+  while (n < avail && (b[n * 2] | b[n * 2 + 1]) != 0) {
+    n += 1;
+  }
+  moonbit_string_t out = moonbit_make_string_raw(n);
+  if (n > 0) {
+    memcpy(out, b, (size_t)n * 2);
+  }
+  return out;
+}
+
+/* Raw LPCWSTR -> String without an intermediate Bytes copy. */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_ptr_read_wide_string(uint64_t addr, int32_t units) {
+  if (addr == 0 || units <= 0) {
+    return moonbit_make_string_raw(0);
+  }
+  moonbit_string_t out = moonbit_make_string_raw(units);
+  memcpy(out, (const void *)(uintptr_t)addr, (size_t)units * 2);
+  return out;
 }
 
 /* ============================================================================

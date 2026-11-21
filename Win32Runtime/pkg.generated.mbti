@@ -67,6 +67,8 @@ pub fn[T] fail_last(String) -> T
 
 pub fn fixed_bytes_ptr(FixedArray[Byte]) -> UInt64
 
+pub fn format_message(UInt32) -> String
+
 pub fn from_cstr(Bytes) -> String
 
 pub fn from_cstr_slice(Bytes, Int32) -> String
@@ -105,9 +107,15 @@ pub fn keep_alive(Bytes) -> Unit
 
 pub fn keep_alive_com(ComPtr) -> Unit
 
+pub fn keep_alive_fixed(FixedArray[Byte]) -> Unit
+
+pub fn keep_alive_handle(OwnedHandle) -> Unit
+
 pub fn live_com_ptrs() -> Int64
 
 pub fn live_handles() -> Int64
+
+pub fn live_handles_of(HandleKind) -> Int64
 
 pub fn live_hstrings() -> Int32
 
@@ -163,15 +171,27 @@ pub fn read_f64_le(Bytes, Int32) -> Double
 
 pub fn read_i16_le(Bytes, Int32) -> Int32
 
+pub fn read_i16_le_fixed(FixedArray[Byte], Int32) -> Int32
+
 pub fn read_i32_le(Bytes, Int32) -> Int32
+
+pub fn read_i32_le_fixed(FixedArray[Byte], Int32) -> Int32
 
 pub fn read_i64_le(Bytes, Int32) -> Int64
 
+pub fn read_i64_le_fixed(FixedArray[Byte], Int32) -> Int64
+
 pub fn read_u16_le(Bytes, Int32) -> UInt16
+
+pub fn read_u16_le_fixed(FixedArray[Byte], Int32) -> UInt16
 
 pub fn read_u32_le(Bytes, Int32) -> UInt32
 
+pub fn read_u32_le_fixed(FixedArray[Byte], Int32) -> UInt32
+
 pub fn read_u64_le(Bytes, Int32) -> UInt64
+
+pub fn read_u64_le_fixed(FixedArray[Byte], Int32) -> UInt64
 
 pub fn register_wndproc(UInt64, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Unit
 
@@ -199,6 +219,8 @@ pub fn struct_alloc(Int32) -> Bytes
 
 pub fn struct_arg(Bytes, Int32) -> UInt64
 
+pub fn struct_arg_fixed(FixedArray[Byte], Int32) -> UInt64
+
 pub fn struct_copy(Bytes, Int32) -> Bytes
 
 pub fn struct_from_bits(UInt64, Int32) -> Bytes
@@ -213,9 +235,15 @@ pub fn to_wide_cstr(String) -> Bytes
 
 pub fn unregister_wndproc(UInt64) -> Unit
 
+pub fn[T] unwrap_hresult(Result[T, Int32]) -> T raise Win32Failure
+
+pub fn[T] unwrap_win32(Result[T, UInt32]) -> T raise Win32Failure
+
 pub fn wait_handle(OwnedHandle, UInt32) -> UInt32 raise Win32Failure
 
 pub fn wide_cstr_ptr(Bytes) -> UInt64
+
+pub fn win32_error_to_failure(UInt32) -> Win32Failure
 
 pub fn win32_mbt_wndproc_dispatch(UInt64, UInt32, UInt64, UInt64) -> Int64
 
@@ -263,7 +291,9 @@ pub suberror Win32Failure {
   Win32ErrorCode(UInt32)
   HResultError(Int32)
 }
+pub fn Win32Failure::code(Self) -> UInt32
 pub fn Win32Failure::equal(Self, Self) -> Bool
+pub fn Win32Failure::message(Self) -> String
 pub fn Win32Failure::not_equal(Self, Self) -> Bool
 pub fn Win32Failure::output(Self, &Logger) -> Unit
 pub fn Win32Failure::to_repr(Self) -> @debug.Repr
@@ -292,27 +322,43 @@ pub fn ComPtr::callf_f32(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UI
 pub fn ComPtr::callf_f64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Double
 pub fn ComPtr::callf_i64(Self, Int32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Int32) -> Int64
 pub fn ComPtr::clone(Self) -> Self
+pub fn ComPtr::equal(Self, Self) -> Bool
 pub fn ComPtr::from_raw(UInt64) -> Self?
+pub fn ComPtr::hash(Self) -> Int32
+pub fn ComPtr::hash_combine(Self, Hasher) -> Unit
 pub fn ComPtr::is_null(Self) -> Bool
+pub fn ComPtr::not_equal(Self, Self) -> Bool
+pub fn ComPtr::output(Self, &Logger) -> Unit
 pub fn ComPtr::query_interface(Self, Guid) -> Self raise Win32Failure
 pub fn ComPtr::raw(Self) -> UInt64
 pub fn ComPtr::release(Self) -> UInt32
+pub fn ComPtr::to_repr(Self) -> @debug.Repr
+pub fn ComPtr::to_string(Self) -> String
+pub impl Eq for ComPtr
+pub impl Hash for ComPtr
+pub impl Show for ComPtr
+pub impl @debug.Debug for ComPtr
 
-#derive(Eq, @debug.Debug)
-pub struct FileTime {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct FileTime {
   low : UInt32
   high : UInt32
 }
 pub fn FileTime::equal(Self, Self) -> Bool
 pub fn FileTime::from_bytes(Bytes) -> Self?
 pub fn FileTime::from_u64(UInt64) -> Self
+pub fn FileTime::hash(Self) -> Int32
+pub fn FileTime::hash_combine(Self, Hasher) -> Unit
 pub fn FileTime::not_equal(Self, Self) -> Bool
+pub fn FileTime::output(Self, &Logger) -> Unit
 pub fn FileTime::to_bytes(Self) -> Bytes
 pub fn FileTime::to_repr(Self) -> @debug.Repr
+pub fn FileTime::to_string(Self) -> String
 pub fn FileTime::to_u64(Self) -> UInt64
+pub impl Show for FileTime
 
-#derive(Eq, @debug.Debug)
-pub struct Guid {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Guid {
   data1 : UInt32
   data2 : UInt16
   data3 : UInt16
@@ -320,56 +366,109 @@ pub struct Guid {
 }
 pub fn Guid::equal(Self, Self) -> Bool
 pub fn Guid::from_bytes(Bytes) -> Self?
+pub fn Guid::hash(Self) -> Int32
+pub fn Guid::hash_combine(Self, Hasher) -> Unit
 pub fn Guid::new(UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte) -> Self
 pub fn Guid::not_equal(Self, Self) -> Bool
+pub fn Guid::output(Self, &Logger) -> Unit
 pub fn Guid::parse(String) -> Self?
 pub fn Guid::to_bytes(Self) -> Bytes
 pub fn Guid::to_repr(Self) -> @debug.Repr
 pub fn Guid::to_string(Self) -> String
+pub impl Show for Guid
 
 pub type HString
 pub fn HString::delete(Self) -> Unit
+pub fn HString::equal(Self, Self) -> Bool
 pub fn HString::from_raw(UInt64) -> Self
 pub fn HString::from_string(String) -> Self raise Win32Failure
+pub fn HString::hash(Self) -> Int32
+pub fn HString::hash_combine(Self, Hasher) -> Unit
 pub fn HString::is_empty(Self) -> Bool
+pub fn HString::not_equal(Self, Self) -> Bool
+pub fn HString::output(Self, &Logger) -> Unit
 pub fn HString::raw_ptr(Self) -> UInt64
+pub fn HString::to_repr(Self) -> @debug.Repr
 pub fn HString::to_string(Self) -> String
+pub impl Eq for HString
+pub impl Hash for HString
+pub impl Show for HString
+pub impl @debug.Debug for HString
 
-#derive(Eq, @debug.Debug)
-pub struct Luid {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum HandleKind {
+  Kernel
+  WinHttp
+  CertStore
+}
+pub fn HandleKind::equal(Self, Self) -> Bool
+pub fn HandleKind::hash(Self) -> Int32
+pub fn HandleKind::hash_combine(Self, Hasher) -> Unit
+pub fn HandleKind::not_equal(Self, Self) -> Bool
+pub fn HandleKind::output(Self, &Logger) -> Unit
+pub fn HandleKind::to_repr(Self) -> @debug.Repr
+pub fn HandleKind::to_string(Self) -> String
+pub impl Show for HandleKind
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Luid {
   low_part : UInt32
   high_part : Int32
 }
 pub fn Luid::equal(Self, Self) -> Bool
 pub fn Luid::from_bytes(Bytes) -> Self?
+pub fn Luid::hash(Self) -> Int32
+pub fn Luid::hash_combine(Self, Hasher) -> Unit
 pub fn Luid::not_equal(Self, Self) -> Bool
+pub fn Luid::output(Self, &Logger) -> Unit
 pub fn Luid::to_bytes(Self) -> Bytes
 pub fn Luid::to_repr(Self) -> @debug.Repr
+pub fn Luid::to_string(Self) -> String
+pub impl Show for Luid
 
 pub type OwnedHandle
 pub fn OwnedHandle::close(Self) -> Result[Unit, UInt32]
+pub fn OwnedHandle::close_with_flags(Self, UInt32) -> Result[Unit, UInt32]
+pub fn OwnedHandle::equal(Self, Self) -> Bool
 pub fn OwnedHandle::from_raw(UInt64) -> Self?
 pub fn OwnedHandle::from_raw_checked(UInt64) -> Self raise Win32Failure
+pub fn OwnedHandle::from_raw_kind(UInt64, HandleKind) -> Self?
+pub fn OwnedHandle::hash(Self) -> Int32
+pub fn OwnedHandle::hash_combine(Self, Hasher) -> Unit
 pub fn OwnedHandle::is_valid(Self) -> Bool
+pub fn OwnedHandle::kind(Self) -> HandleKind
+pub fn OwnedHandle::not_equal(Self, Self) -> Bool
+pub fn OwnedHandle::output(Self, &Logger) -> Unit
 pub fn OwnedHandle::raw(Self) -> UInt64
 pub fn OwnedHandle::take(Self) -> UInt64
+pub fn OwnedHandle::to_repr(Self) -> @debug.Repr
+pub fn OwnedHandle::to_string(Self) -> String
+pub impl Eq for OwnedHandle
+pub impl Hash for OwnedHandle
+pub impl Show for OwnedHandle
+pub impl @debug.Debug for OwnedHandle
 
-#derive(Eq, @debug.Debug)
-pub struct Point {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Point {
   x : Int32
   y : Int32
 }
 pub fn Point::equal(Self, Self) -> Bool
 pub fn Point::from_bytes(Bytes) -> Self?
+pub fn Point::hash(Self) -> Int32
+pub fn Point::hash_combine(Self, Hasher) -> Unit
 pub fn Point::new(Int32, Int32) -> Self
 pub fn Point::not_equal(Self, Self) -> Bool
+pub fn Point::output(Self, &Logger) -> Unit
 pub fn Point::pack(Self) -> Int64
 pub fn Point::to_bytes(Self) -> Bytes
 pub fn Point::to_repr(Self) -> @debug.Repr
+pub fn Point::to_string(Self) -> String
 pub fn Point::unpack(Int64) -> Self
+pub impl Show for Point
 
-#derive(Eq, @debug.Debug)
-pub struct Rect {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Rect {
   left : Int32
   top : Int32
   right : Int32
@@ -377,29 +476,39 @@ pub struct Rect {
 }
 pub fn Rect::equal(Self, Self) -> Bool
 pub fn Rect::from_bytes(Bytes) -> Self?
+pub fn Rect::hash(Self) -> Int32
+pub fn Rect::hash_combine(Self, Hasher) -> Unit
 pub fn Rect::height(Self) -> Int32
 pub fn Rect::new(Int32, Int32, Int32, Int32) -> Self
 pub fn Rect::not_equal(Self, Self) -> Bool
+pub fn Rect::output(Self, &Logger) -> Unit
 pub fn Rect::to_bytes(Self) -> Bytes
 pub fn Rect::to_repr(Self) -> @debug.Repr
+pub fn Rect::to_string(Self) -> String
 pub fn Rect::width(Self) -> Int32
+pub impl Show for Rect
 
-#derive(Eq, @debug.Debug)
-pub struct Size {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Size {
   cx : Int32
   cy : Int32
 }
 pub fn Size::equal(Self, Self) -> Bool
 pub fn Size::from_bytes(Bytes) -> Self?
+pub fn Size::hash(Self) -> Int32
+pub fn Size::hash_combine(Self, Hasher) -> Unit
 pub fn Size::new(Int32, Int32) -> Self
 pub fn Size::not_equal(Self, Self) -> Bool
+pub fn Size::output(Self, &Logger) -> Unit
 pub fn Size::pack(Self) -> Int64
 pub fn Size::to_bytes(Self) -> Bytes
 pub fn Size::to_repr(Self) -> @debug.Repr
+pub fn Size::to_string(Self) -> String
 pub fn Size::unpack(Int64) -> Self
+pub impl Show for Size
 
-#derive(Eq, @debug.Debug)
-pub struct SystemTime {
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct SystemTime {
   year : UInt16
   month : UInt16
   day_of_week : UInt16
@@ -411,9 +520,14 @@ pub struct SystemTime {
 }
 pub fn SystemTime::equal(Self, Self) -> Bool
 pub fn SystemTime::from_bytes(Bytes) -> Self?
+pub fn SystemTime::hash(Self) -> Int32
+pub fn SystemTime::hash_combine(Self, Hasher) -> Unit
 pub fn SystemTime::not_equal(Self, Self) -> Bool
+pub fn SystemTime::output(Self, &Logger) -> Unit
 pub fn SystemTime::to_bytes(Self) -> Bytes
 pub fn SystemTime::to_repr(Self) -> @debug.Repr
+pub fn SystemTime::to_string(Self) -> String
+pub impl Show for SystemTime
 
 pub struct ThreadScope {
   open : @ref.Ref[Bool]

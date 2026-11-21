@@ -28,6 +28,19 @@ pub fn struct_arg(b : Bytes, size : Int) -> UInt64 {
 }
 
 ///|
+/// `struct_arg` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
+pub fn struct_arg_fixed(b : FixedArray[Byte], size : Int) -> UInt64 {
+  let n = if size > 8 { 8 } else { size }
+  let mut v = 0UL
+  for i in 0..<n {
+    if i < b.length() {
+      v = v | (b[i].to_uint64() << (8 * i))
+    }
+  }
+  v
+}
+
+///|
 /// Unpack `size` (≤ 8) little-endian bytes of a returned register into `Bytes`.
 pub fn struct_from_bits(bits : UInt64, size : Int) -> Bytes {
   let n = if size > 8 { 8 } else if size < 0 { 0 } else { size }
