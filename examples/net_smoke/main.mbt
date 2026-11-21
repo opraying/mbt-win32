@@ -9,7 +9,7 @@
 fn run_smoke() -> Unit {
   try {
     // 1. WinHTTP session open + close (proves winhttp.lib auto-link + runtime call)
-    let session = @Winhttp.open_session("mbt-windows/1.0")
+    let session = @Winhttp.open_session("mbt-win32/1.0")
     @Winhttp.close_handle(session)
 
     // 2. Winsock2 TCP loopback round-trip on ephemeral port

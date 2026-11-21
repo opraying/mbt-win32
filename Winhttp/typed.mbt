@@ -483,7 +483,7 @@ pub fn http_request(
   headers? : Array[(String, String)] = [],
   body? : Bytes = b"",
   timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-windows/1.0",
+  user_agent? : String = "mbt-win32/1.0",
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   let parts = crack_url(url)
   let access = if is_loopback_host(parts.host) {
@@ -545,7 +545,7 @@ pub fn http_request(
   headers? : Array[(String, String)] = [],
   body? : Bytes = b"",
   timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-windows/1.0",
+  user_agent? : String = "mbt-win32/1.0",
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   ignore(verb)
   ignore(url)

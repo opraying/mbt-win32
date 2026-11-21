@@ -45,7 +45,7 @@ fn run_shell() -> String raise @Win32Runtime.Win32Failure {
   // 3. Shortcut roundtrip.
   let lnk = @Shlwapi.path_combine(@Fileapi.temp_path_string(), "mbt-smoke.lnk")
   let target = @Shlwapi.path_combine(system, "notepad.exe")
-  let desc = "mbt-windows shell_smoke shortcut"
+  let desc = "mbt-win32 shell_smoke shortcut"
   let args = "--mbt-smoke 42"
   let link = @Shobjidl_core.shell_link_new()
   link.put_target_path(target)

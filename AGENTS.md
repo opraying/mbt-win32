@@ -1,4 +1,4 @@
-# win32 (mbt-windows)
+# win32 (mbt-win32)
 
 MoonBit bindings to Win32 (and later WinRT) APIs. **No Rust dependency.**  
 `Windows.Win32.winmd` + optional RDL are the metadata inputs; MSVC is required to link/run.

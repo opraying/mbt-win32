@@ -176,7 +176,7 @@ fn property_set_events() -> String raise @Win32Runtime.Win32Failure {
   let reg = ps.add_map_changed(ev => events.push(ev))
   expect(@WinRT.live_event_delegates() == 1L, "one native delegate")
   expect(!ps.insert_int32("answer", 42), "insert answer")
-  expect(!ps.insert_string("name", "mbt-windows ✓"), "insert name")
+  expect(!ps.insert_string("name", "mbt-win32 ✓"), "insert name")
   expect(!ps.insert_double("pi", 3.25), "insert pi")
   expect(ps.insert_int32("answer", 43), "replace answer")
   expect(ps.remove("name"), "remove name")

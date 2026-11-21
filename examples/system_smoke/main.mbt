@@ -1,6 +1,6 @@
 ///|
 /// Offline system smoke for the Typed Winreg / Bcrypt / Processthreadsapi layer:
-/// - HKCU registry roundtrip (REG_SZ + REG_DWORD) under Software\mbt-windows-smoke, then cleanup
+/// - HKCU registry roundtrip (REG_SZ + REG_DWORD) under Software\mbt-win32-smoke, then cleanup
 /// - CNG random bytes + SHA-256 known-answer test
 /// - child process with captured stdout (anonymous pipe)
 /// - 0 leaked OwnedHandles at the end.
@@ -23,7 +23,7 @@ fn hex(b : Bytes) -> String {
 fn run_smoke() -> Unit {
   try {
     // 1. Registry roundtrip.
-    let sub = "Software\\mbt-windows-smoke"
+    let sub = "Software\\mbt-win32-smoke"
     let key = @Winreg.reg_create_key(@Winreg.HKEY_CURRENT_USER, sub)
     @Winreg.reg_set_string(key, "greeting", "hello-registry \u{4f60}\u{597d}")
     @Winreg.reg_set_dword(key, "answer", 42U)

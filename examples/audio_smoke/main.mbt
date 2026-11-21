@@ -72,7 +72,7 @@ fn run_audio() -> String raise @Win32Runtime.Win32Failure {
 fn run_dialog() -> String raise @Win32Runtime.Win32Failure {
   let dlg = @Shobjidl_core.file_open_dialog_new()
   defer ignore(dlg.release())
-  dlg.put_title("mbt-windows audio_smoke (never shown)")
+  dlg.put_title("mbt-win32 audio_smoke (never shown)")
   let base = dlg.options()
   let want = base |
     @Shobjidl_core.FOS_FORCEFILESYSTEM |

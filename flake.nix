@@ -1,5 +1,5 @@
 {
-  description = "win32 (mbt-windows) — MoonBit Win32 bindings (no Rust)";
+  description = "win32 (mbt-win32) — MoonBit Win32 bindings (no Rust)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/ef34387ddd751e1ab8857adf4676492d32eb24ec";
@@ -39,7 +39,7 @@
               moonbitToolchain
             ];
             shellHook = ''
-              echo "mbt-windows: moon=$(command -v moon || echo missing)"
+              echo "mbt-win32: moon=$(command -v moon || echo missing)"
             '';
           };
         }

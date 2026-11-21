@@ -40,7 +40,7 @@ fn expect(cond : Bool, what : String) -> Unit {
 /// (ERROR_NO_SUCH_LOGON_SESSION, e.g. an OpenSSH network logon).
 #cfg(platform="windows")
 fn cred_roundtrip() -> String raise @Win32Runtime.Win32Failure {
-  let target = "mbt-windows-smoke/test"
+  let target = "mbt-win32-smoke/test"
   let _ = @Wincred.cred_delete_generic(target) catch {
     @Win32Runtime.Win32ErrorCode(1312U) => false
     e => raise e
@@ -74,7 +74,7 @@ fn run_smoke() -> Unit {
   let mut phase = "dpapi"
   try {
     // 1. DPAPI
-    let secret = b"mbt-windows dpapi secret"
+    let secret = b"mbt-win32 dpapi secret"
     let entropy = b"pepper"
     let blob = @Dpapi.protect(secret, entropy~, description="security_smoke")
     expect(blob.length() > secret.length(), "dpapi blob too short")

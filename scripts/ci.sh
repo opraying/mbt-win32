@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release & PR gate for mbt-windows (objc2 scripts/ci.sh analogue).
+# Release & PR gate for mbt-win32 (objc2 scripts/ci.sh analogue).
 # Runs on any host (macOS / Linux / Windows):
 #   1. Win32Tools unit tests (0 warnings)
 #   2. Win32Runtime unit tests (0 warnings; covers strings, mem, errors, OwnedHandle, ComPtr)

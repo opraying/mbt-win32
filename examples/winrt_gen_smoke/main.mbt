@@ -159,10 +159,10 @@ fn uri_check() -> String raise @Win32Runtime.Win32Failure {
 fn json_check() -> String raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Data_Json.json_object_statics()
   let obj = statics.parse(
-    "{\"name\":\"mbt-windows\",\"n\":42,\"ok\":true,\"arr\":[1.5,\"two\",false],\"u\":\"日本🚀\"}",
+    "{\"name\":\"mbt-win32\",\"n\":42,\"ok\":true,\"arr\":[1.5,\"two\",false],\"u\":\"日本🚀\"}",
   )
   defer obj.release()
-  if obj.get_named_string("name") != "mbt-windows" ||
+  if obj.get_named_string("name") != "mbt-win32" ||
     obj.get_named_number("n") != 42.0 ||
     !obj.get_named_boolean("ok") ||
     obj.get_named_string("u") != "日本🚀" {
@@ -236,7 +236,7 @@ fn json_check() -> String raise @Win32Runtime.Win32Failure {
   statics.release()
   let name2 = obj2.get_named_string("name")
   obj2.release()
-  if name2 != "mbt-windows" {
+  if name2 != "mbt-win32" {
     abort("Stringify/Parse round-trip: \{text}")
   }
   // Build a new object from JsonValue statics (Double arg goes through callf).

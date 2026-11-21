@@ -28,7 +28,7 @@ fn smoke() -> Unit {
 
   let dbg = @Debugapi.is_debugger_present()
   println("IsDebuggerPresent=\{dbg}")
-  @Win32Runtime.with_cstr("mbt-windows file_smoke", p => @Debugapi.output_debug_string_a(p))
+  @Win32Runtime.with_cstr("mbt-win32 file_smoke", p => @Debugapi.output_debug_string_a(p))
 
   // CP_ACP=0; fixed out buffer.
   let wide = Bytes::make(16, 0)

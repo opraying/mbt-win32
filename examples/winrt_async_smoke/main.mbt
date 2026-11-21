@@ -82,14 +82,14 @@ fn check_no_leaks(stage : String) -> Unit {
 ///|
 #cfg(platform="windows")
 fn json_roundtrip() -> String raise @Win32Runtime.Win32Failure {
-  let text = "{\"name\":\"mbt-windows\",\"answer\":42,\"ok\":true,\"emoji\":\"日本🚀\"}"
+  let text = "{\"name\":\"mbt-win32\",\"answer\":42,\"ok\":true,\"emoji\":\"日本🚀\"}"
   let obj = @WinRT.json_object_parse(text)
   defer ignore(obj.release())
   let name = @WinRT.json_get_named_string(obj, "name")
   let emoji = @WinRT.json_get_named_string(obj, "emoji")
   let answer = @WinRT.json_get_named_number(obj, "answer")
   let ok = @WinRT.json_get_named_boolean(obj, "ok")
-  if name != "mbt-windows" || emoji != "日本🚀" || answer != 42.0 || !ok {
+  if name != "mbt-win32" || emoji != "日本🚀" || answer != 42.0 || !ok {
     abort(
       "JSON field mismatch: name=\{name} emoji=\{emoji} answer=\{answer} ok=\{ok}",
     )
