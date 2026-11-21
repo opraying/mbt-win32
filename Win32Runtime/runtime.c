@@ -1556,6 +1556,46 @@ uint64_t win32_test_create_dummy_handle(void) {
 #endif
 }
 
+/* A real handle of family `kind` (`HandleKind` index) for close-dispatch tests.
+ * On Windows: a WinHTTP session (WinHttpOpen) or an in-memory certificate
+ * store (CertOpenStore(CERT_STORE_PROV_MEMORY)); both closers dereference the
+ * handle, so tests must never hand them a made-up value. Elsewhere: a fixed
+ * sentinel per family (closing is a no-op there). */
+MOONBIT_FFI_EXPORT
+uint64_t win32_test_create_kind_handle(int32_t kind) {
+#ifdef _WIN32
+  typedef void *(WINAPI *winhttp_open_fn)(const wchar_t *, DWORD, const wchar_t *,
+                                          const wchar_t *, DWORD);
+  typedef void *(WINAPI *cert_open_store_fn)(LPCSTR, DWORD, ULONG_PTR, DWORD,
+                                             const void *);
+  HMODULE mod = NULL;
+  switch (kind) {
+  case WIN32_HANDLE_WINHTTP: {
+    mod = LoadLibraryW(L"winhttp.dll");
+    winhttp_open_fn open =
+        mod ? (winhttp_open_fn)(void *)GetProcAddress(mod, "WinHttpOpen") : NULL;
+    /* WINHTTP_ACCESS_TYPE_NO_PROXY = 1 */
+    return open ? (uint64_t)(uintptr_t)open(L"mbt-win32-test", 1, NULL, NULL, 0) : 0;
+  }
+  case WIN32_HANDLE_CERT_STORE: {
+    mod = LoadLibraryW(L"crypt32.dll");
+    cert_open_store_fn open =
+        mod ? (cert_open_store_fn)(void *)GetProcAddress(mod, "CertOpenStore") : NULL;
+    /* CERT_STORE_PROV_MEMORY = 2 */
+    return open ? (uint64_t)(uintptr_t)open((LPCSTR)(uintptr_t)2, 0, 0, 0, NULL) : 0;
+  }
+  default:
+    return win32_test_create_dummy_handle();
+  }
+#else
+  switch (kind) {
+  case 1: return 0x2222ULL;
+  case 2: return 0x3333ULL;
+  default: return 0x1234ULL;
+  }
+#endif
+}
+
 MOONBIT_FFI_EXPORT
 uint64_t win32_test_mock_com_new(int32_t tag) {
   mock_com_t *m = (mock_com_t *)malloc(sizeof(mock_com_t));

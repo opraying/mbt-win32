@@ -23,23 +23,35 @@ test "is_loopback_host" {
 }
 
 ///|
+/// A real `HINTERNET` session on Windows (WinHttpCloseHandle dereferences the
+/// handle, so tests never feed it made-up values); a sentinel elsewhere.
+#cfg(platform="windows")
+fn test_session() -> UInt64 raise @Win32Runtime.Win32Failure {
+  open_session("mbt-win32-test")
+}
+
+///|
+#cfg(not(platform="windows"))
+fn test_session() -> UInt64 {
+  0x1234UL
+}
+
+///|
 test "InternetHandle bookkeeping" {
   let before = live_internet_handles()
-  let h = InternetHandle::from_raw_checked(0x1234UL)
+  let h = InternetHandle::from_raw_checked(test_session())
   assert_eq(live_internet_handles(), before + 1L)
   assert_true(h.is_open())
-  // Bookkeeping happens even when the close call itself fails (the fake
-  // handle makes WinHttpCloseHandle fail on Windows; a no-op on other hosts).
-  h.close() catch {
-    _ => ()
-  }
   h.close()
+  h.close() // idempotent
   assert_true(!h.is_open())
+  assert_eq(h.raw(), 0UL)
   assert_eq(live_internet_handles(), before)
 }
+
 ///|
 fn drop_unclosed_internet_handle() -> Unit raise {
-  let h = InternetHandle::from_raw_checked(0x5678UL)
+  let h = InternetHandle::from_raw_checked(test_session())
   assert_true(h.is_open())
 }
 
