@@ -97,19 +97,19 @@ pub extern "C" fn update_perf_name_files_w(sz_new_ctr_file_path : UInt64, sz_new
 /// `BackupPerfRegistryToFileW` (`loadperf.dll`), idiomatic form of the raw `backup_perf_registry_to_file_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn backup_perf_registry_to_file(sz_file_name : String, sz_comment_string? : String) -> UInt32 {
-  let sz_file_name_w = @Win32Runtime.to_wide_cstr(sz_file_name)
-  defer @Win32Runtime.keep_alive(sz_file_name_w)
-  let sz_comment_string_w = sz_comment_string.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_comment_string_w)
-  backup_perf_registry_to_file_w(@Win32Runtime.wide_cstr_ptr(sz_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(sz_comment_string_w))
+pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String) -> UInt32 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let comment_string_w = comment_string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(comment_string_w)
+  backup_perf_registry_to_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(comment_string_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn backup_perf_registry_to_file(sz_file_name : String, sz_comment_string? : String) -> UInt32 {
-  ignore(sz_file_name)
-  ignore(sz_comment_string)
+pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String) -> UInt32 {
+  ignore(file_name)
+  ignore(comment_string)
   0U
 }
 
@@ -118,18 +118,18 @@ pub fn backup_perf_registry_to_file(sz_file_name : String, sz_comment_string? : 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
 #cfg(platform="windows")
-pub fn install_perf_dll(sz_computer_name? : String, ini_file : String, flags? : UInt64 = 0UL) -> UInt32 {
-  let sz_computer_name_w = sz_computer_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_computer_name_w)
+pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UInt64 = 0UL) -> UInt32 {
+  let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(computer_name_w)
   let ini_file_w = @Win32Runtime.to_wide_cstr(ini_file)
   defer @Win32Runtime.keep_alive(ini_file_w)
-  install_perf_dll_w(@Win32Runtime.wide_cstr_ptr_opt(sz_computer_name_w), @Win32Runtime.wide_cstr_ptr(ini_file_w), flags)
+  install_perf_dll_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr(ini_file_w), flags)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn install_perf_dll(sz_computer_name? : String, ini_file : String, flags? : UInt64 = 0UL) -> UInt32 {
-  ignore(sz_computer_name)
+pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UInt64 = 0UL) -> UInt32 {
+  ignore(computer_name)
   ignore(ini_file)
   ignore(flags)
   0U
@@ -158,19 +158,19 @@ pub fn load_perf_counter_text_strings(command_line : String, quiet_mode_arg : Bo
 /// `RestorePerfRegistryFromFileW` (`loadperf.dll`), idiomatic form of the raw `restore_perf_registry_from_file_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn restore_perf_registry_from_file(sz_file_name? : String, sz_lang_id? : String) -> UInt32 {
-  let sz_file_name_w = sz_file_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_file_name_w)
-  let sz_lang_id_w = sz_lang_id.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_lang_id_w)
-  restore_perf_registry_from_file_w(@Win32Runtime.wide_cstr_ptr_opt(sz_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(sz_lang_id_w))
+pub fn restore_perf_registry_from_file(file_name? : String, lang_id? : String) -> UInt32 {
+  let file_name_w = file_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(file_name_w)
+  let lang_id_w = lang_id.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(lang_id_w)
+  restore_perf_registry_from_file_w(@Win32Runtime.wide_cstr_ptr_opt(file_name_w), @Win32Runtime.wide_cstr_ptr_opt(lang_id_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn restore_perf_registry_from_file(sz_file_name? : String, sz_lang_id? : String) -> UInt32 {
-  ignore(sz_file_name)
-  ignore(sz_lang_id)
+pub fn restore_perf_registry_from_file(file_name? : String, lang_id? : String) -> UInt32 {
+  ignore(file_name)
+  ignore(lang_id)
   0U
 }
 
@@ -178,19 +178,19 @@ pub fn restore_perf_registry_from_file(sz_file_name? : String, sz_lang_id? : Str
 /// `SetServiceAsTrustedW` (`loadperf.dll`), idiomatic form of the raw `set_service_as_trusted_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn set_service_as_trusted(sz_reserved? : String, sz_service_name : String) -> UInt32 {
-  let sz_reserved_w = sz_reserved.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_reserved_w)
-  let sz_service_name_w = @Win32Runtime.to_wide_cstr(sz_service_name)
-  defer @Win32Runtime.keep_alive(sz_service_name_w)
-  set_service_as_trusted_w(@Win32Runtime.wide_cstr_ptr_opt(sz_reserved_w), @Win32Runtime.wide_cstr_ptr(sz_service_name_w))
+pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt32 {
+  let reserved_w = reserved.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(reserved_w)
+  let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
+  defer @Win32Runtime.keep_alive(service_name_w)
+  set_service_as_trusted_w(@Win32Runtime.wide_cstr_ptr_opt(reserved_w), @Win32Runtime.wide_cstr_ptr(service_name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_service_as_trusted(sz_reserved? : String, sz_service_name : String) -> UInt32 {
-  ignore(sz_reserved)
-  ignore(sz_service_name)
+pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt32 {
+  ignore(reserved)
+  ignore(service_name)
   0U
 }
 
@@ -217,22 +217,22 @@ pub fn unload_perf_counter_text_strings(command_line : String, quiet_mode_arg : 
 /// `UpdatePerfNameFilesW` (`loadperf.dll`), idiomatic form of the raw `update_perf_name_files_w`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn update_perf_name_files(sz_new_ctr_file_path : String, sz_new_hlp_file_path? : String, sz_language_id : String, modes : UInt64) -> UInt32 {
-  let sz_new_ctr_file_path_w = @Win32Runtime.to_wide_cstr(sz_new_ctr_file_path)
-  defer @Win32Runtime.keep_alive(sz_new_ctr_file_path_w)
-  let sz_new_hlp_file_path_w = sz_new_hlp_file_path.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_new_hlp_file_path_w)
-  let sz_language_id_w = @Win32Runtime.to_wide_cstr(sz_language_id)
-  defer @Win32Runtime.keep_alive(sz_language_id_w)
-  update_perf_name_files_w(@Win32Runtime.wide_cstr_ptr(sz_new_ctr_file_path_w), @Win32Runtime.wide_cstr_ptr_opt(sz_new_hlp_file_path_w), @Win32Runtime.wide_cstr_ptr(sz_language_id_w), modes)
+pub fn update_perf_name_files(new_ctr_file_path : String, language_id : String, modes : UInt64, new_hlp_file_path? : String) -> UInt32 {
+  let new_ctr_file_path_w = @Win32Runtime.to_wide_cstr(new_ctr_file_path)
+  defer @Win32Runtime.keep_alive(new_ctr_file_path_w)
+  let new_hlp_file_path_w = new_hlp_file_path.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(new_hlp_file_path_w)
+  let language_id_w = @Win32Runtime.to_wide_cstr(language_id)
+  defer @Win32Runtime.keep_alive(language_id_w)
+  update_perf_name_files_w(@Win32Runtime.wide_cstr_ptr(new_ctr_file_path_w), @Win32Runtime.wide_cstr_ptr_opt(new_hlp_file_path_w), @Win32Runtime.wide_cstr_ptr(language_id_w), modes)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn update_perf_name_files(sz_new_ctr_file_path : String, sz_new_hlp_file_path? : String, sz_language_id : String, modes : UInt64) -> UInt32 {
-  ignore(sz_new_ctr_file_path)
-  ignore(sz_new_hlp_file_path)
-  ignore(sz_language_id)
+pub fn update_perf_name_files(new_ctr_file_path : String, language_id : String, modes : UInt64, new_hlp_file_path? : String) -> UInt32 {
+  ignore(new_ctr_file_path)
+  ignore(new_hlp_file_path)
+  ignore(language_id)
   ignore(modes)
   0U
 }

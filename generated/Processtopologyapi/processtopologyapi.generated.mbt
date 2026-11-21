@@ -143,16 +143,17 @@ pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : By
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : Bytes) -> UInt16? {
+  defer @Win32Runtime.keep_alive_opt(cpu_set_masks)
   let required_mask_count_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(required_mask_count_out)
-  let ok = get_process_default_cpu_set_masks_sys(process, cpu_set_masks, cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  let ok = get_process_default_cpu_set_masks_sys(process, @Win32Runtime.bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
   if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : Bytes) -> UInt16? {
   ignore(process)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)
@@ -165,16 +166,17 @@ pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks? : UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : Bytes) -> UInt16? {
+  defer @Win32Runtime.keep_alive_opt(cpu_set_masks)
   let required_mask_count_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(required_mask_count_out)
-  let ok = get_thread_selected_cpu_set_masks_sys(thread, cpu_set_masks, cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  let ok = get_thread_selected_cpu_set_masks_sys(thread, @Win32Runtime.bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
   if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : Bytes) -> UInt16? {
   ignore(thread)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)

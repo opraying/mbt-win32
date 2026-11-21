@@ -194,7 +194,7 @@ pub const WIN32_PACKAGE : String = "Wincrypt"
 
 pub const X509_ASN_ENCODING : UInt32 = 1
 
-pub fn cert_close_store(h_cert_store? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cert_close_store(cert_store? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cert_context_property(UInt64, UInt32) -> Bytes raise @Win32Runtime.Win32Failure
 

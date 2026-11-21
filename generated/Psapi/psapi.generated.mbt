@@ -211,41 +211,41 @@ pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int
 
 ///|
 /// `K32EnumProcessModules` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_process_modules_sys`.
-/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
 #cfg(platform="windows")
-pub fn k32_enum_process_modules(h_process : UInt64, cb : UInt32) -> (UInt64, UInt32)? {
-  let lph_module_out = Bytes::make(8, b'\x00')
+pub fn k32_enum_process_modules(process : UInt64, lph_module : Bytes, cb : UInt32) -> UInt32? {
   let lpcb_needed_out = Bytes::make(8, b'\x00')
-  let ok = k32_enum_process_modules_sys(h_process, lph_module_out, cb, lpcb_needed_out) != 0
-  if ok { Some((@Win32Runtime.read_u64_le(lph_module_out, 0), @Win32Runtime.read_u32_le(lpcb_needed_out, 0))) } else { None }
+  let ok = k32_enum_process_modules_sys(process, lph_module, cb, lpcb_needed_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(lpcb_needed_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn k32_enum_process_modules(h_process : UInt64, cb : UInt32) -> (UInt64, UInt32)? {
-  ignore(h_process)
+pub fn k32_enum_process_modules(process : UInt64, lph_module : Bytes, cb : UInt32) -> UInt32? {
+  ignore(process)
+  ignore(lph_module)
   ignore(cb)
   None
 }
 
 ///|
 /// `K32EnumProcesses` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_processes_sys`.
-/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
 #cfg(platform="windows")
-pub fn k32_enum_processes(cb : UInt32) -> (UInt32, UInt32)? {
-  let lpid_process_out = Bytes::make(8, b'\x00')
+pub fn k32_enum_processes(lpid_process : Bytes, cb : UInt32) -> UInt32? {
   let lpcb_needed_out = Bytes::make(8, b'\x00')
-  let ok = k32_enum_processes_sys(lpid_process_out, cb, lpcb_needed_out) != 0
-  if ok { Some((@Win32Runtime.read_u32_le(lpid_process_out, 0), @Win32Runtime.read_u32_le(lpcb_needed_out, 0))) } else { None }
+  let ok = k32_enum_processes_sys(lpid_process, cb, lpcb_needed_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(lpcb_needed_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn k32_enum_processes(cb : UInt32) -> (UInt32, UInt32)? {
+pub fn k32_enum_processes(lpid_process : Bytes, cb : UInt32) -> UInt32? {
+  ignore(lpid_process)
   ignore(cb)
   None
 }

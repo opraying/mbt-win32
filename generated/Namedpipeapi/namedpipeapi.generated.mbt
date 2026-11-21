@@ -214,16 +214,16 @@ pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
-pub fn create_pipe(pipe_attributes? : UInt64 = 0UL, size : UInt32) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let h_read_pipe_out = Bytes::make(8, b'\x00')
-  let h_write_pipe_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_pipe_sys(h_read_pipe_out, h_write_pipe_out, pipe_attributes, size))
-  (@Win32Runtime.read_u64_le(h_read_pipe_out, 0), @Win32Runtime.read_u64_le(h_write_pipe_out, 0))
+pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let read_pipe_out = Bytes::make(8, b'\x00')
+  let write_pipe_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_pipe_sys(read_pipe_out, write_pipe_out, pipe_attributes, size))
+  (@Win32Runtime.read_u64_le(read_pipe_out, 0), @Win32Runtime.read_u64_le(write_pipe_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_pipe(pipe_attributes? : UInt64 = 0UL, size : UInt32) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(pipe_attributes)
   ignore(size)
   @Win32Runtime.raise_not_implemented()
@@ -235,14 +235,14 @@ pub fn create_pipe(pipe_attributes? : UInt64 = 0UL, size : UInt32) -> (UInt64, U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
 #cfg(platform="windows")
-pub fn disconnect_named_pipe(h_named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(disconnect_named_pipe_sys(h_named_pipe))
+pub fn disconnect_named_pipe(named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(disconnect_named_pipe_sys(named_pipe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn disconnect_named_pipe(h_named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_named_pipe)
+pub fn disconnect_named_pipe(named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(named_pipe)
   @Win32Runtime.raise_not_implemented()
 }
 

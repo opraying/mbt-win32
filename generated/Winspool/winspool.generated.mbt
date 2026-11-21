@@ -136,14 +136,14 @@ pub extern "C" fn write_printer_sys(h_printer : UInt64, p_buf : UInt64, cb_buf :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/closeprinter>
 #cfg(platform="windows")
-pub fn close_printer(h_printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_printer_sys(h_printer))
+pub fn close_printer(printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_printer_sys(printer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_printer(h_printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_printer)
+pub fn close_printer(printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(printer)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -154,44 +154,43 @@ pub fn close_printer(h_printer : UInt64) -> Unit raise @Win32Runtime.Win32Failur
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/enumprinters>
 #cfg(platform="windows")
-pub fn enum_printers(flags? : UInt32 = 0U, name? : String, level : UInt32, p_printer_enum? : UInt64 = 0UL, cb_buf : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn enum_printers(level : UInt32, cb_buf : UInt32, flags? : UInt32 = 0U, name? : String, printer_enum? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
+  defer @Win32Runtime.keep_alive_opt(printer_enum)
   let pcb_needed_out = Bytes::make(8, b'\x00')
-  let pc_returned_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(enum_printers_w(flags, @Win32Runtime.wide_cstr_ptr_opt(name_w), level, p_printer_enum, cb_buf, pcb_needed_out, pc_returned_out))
-  (@Win32Runtime.read_u32_le(pcb_needed_out, 0), @Win32Runtime.read_u32_le(pc_returned_out, 0))
+  let returned_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(enum_printers_w(flags, @Win32Runtime.wide_cstr_ptr_opt(name_w), level, @Win32Runtime.bytes_ptr_opt(printer_enum), cb_buf, pcb_needed_out, returned_out))
+  (@Win32Runtime.read_u32_le(pcb_needed_out, 0), @Win32Runtime.read_u32_le(returned_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enum_printers(flags? : UInt32 = 0U, name? : String, level : UInt32, p_printer_enum? : UInt64 = 0UL, cb_buf : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn enum_printers(level : UInt32, cb_buf : UInt32, flags? : UInt32 = 0U, name? : String, printer_enum? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(name)
   ignore(level)
-  ignore(p_printer_enum)
+  ignore(printer_enum)
   ignore(cb_buf)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
 /// `GetDefaultPrinterW` (`winspool.drv`), idiomatic form of the raw `get_default_printer_w`.
-/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
 #cfg(platform="windows")
-pub fn get_default_printer(pcch_buffer : Bytes) -> UInt16? {
-  let buffer_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(buffer_out)
-  let ok = get_default_printer_w(@Win32Runtime.bytes_ptr(buffer_out), pcch_buffer) != 0
-  if ok { Some(@Win32Runtime.read_u16_le(buffer_out, 0)) } else { None }
+pub fn get_default_printer(pcch_buffer : Bytes, buffer? : Bytes) -> Bool {
+  defer @Win32Runtime.keep_alive_opt(buffer)
+  get_default_printer_w(@Win32Runtime.bytes_ptr_opt(buffer), pcch_buffer) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_default_printer(pcch_buffer : Bytes) -> UInt16? {
+pub fn get_default_printer(pcch_buffer : Bytes, buffer? : Bytes) -> Bool {
+  ignore(buffer)
   ignore(pcch_buffer)
-  None
+  false
 }
 
 ///|
@@ -201,19 +200,19 @@ pub fn get_default_printer(pcch_buffer : Bytes) -> UInt16? {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/openprinter>
 #cfg(platform="windows")
-pub fn open_printer(p_printer_name? : String, p_default? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let p_printer_name_w = p_printer_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(p_printer_name_w)
+pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let printer_name_w = printer_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(printer_name_w)
   let ph_printer_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(open_printer_w(@Win32Runtime.wide_cstr_ptr_opt(p_printer_name_w), ph_printer_out, p_default))
+  @Win32Runtime.check_win32_bool(open_printer_w(@Win32Runtime.wide_cstr_ptr_opt(printer_name_w), ph_printer_out, default))
   @Win32Runtime.read_u64_le(ph_printer_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_printer(p_printer_name? : String, p_default? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(p_printer_name)
-  ignore(p_default)
+pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(printer_name)
+  ignore(default)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -223,17 +222,18 @@ pub fn open_printer(p_printer_name? : String, p_default? : UInt64 = 0UL) -> UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/readprinter>
 #cfg(platform="windows")
-pub fn read_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32) -> UInt32? {
-  let p_no_bytes_read_out = Bytes::make(8, b'\x00')
-  let ok = read_printer_sys(h_printer, p_buf, cb_buf, p_no_bytes_read_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(p_no_bytes_read_out, 0)) } else { None }
+pub fn read_printer(printer : UInt64, buf : Bytes, cb_buf : UInt32) -> UInt32? {
+  defer @Win32Runtime.keep_alive(buf)
+  let no_bytes_read_out = Bytes::make(8, b'\x00')
+  let ok = read_printer_sys(printer, @Win32Runtime.bytes_ptr(buf), cb_buf, no_bytes_read_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(no_bytes_read_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn read_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32) -> UInt32? {
-  ignore(h_printer)
-  ignore(p_buf)
+pub fn read_printer(printer : UInt64, buf : Bytes, cb_buf : UInt32) -> UInt32? {
+  ignore(printer)
+  ignore(buf)
   ignore(cb_buf)
   None
 }
@@ -244,17 +244,17 @@ pub fn read_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32) -> UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/writeprinter>
 #cfg(platform="windows")
-pub fn write_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32) -> UInt32? {
-  let pc_written_out = Bytes::make(8, b'\x00')
-  let ok = write_printer_sys(h_printer, p_buf, cb_buf, pc_written_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(pc_written_out, 0)) } else { None }
+pub fn write_printer(printer : UInt64, buf : UInt64, cb_buf : UInt32) -> UInt32? {
+  let written_out = Bytes::make(8, b'\x00')
+  let ok = write_printer_sys(printer, buf, cb_buf, written_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(written_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn write_printer(h_printer : UInt64, p_buf : UInt64, cb_buf : UInt32) -> UInt32? {
-  ignore(h_printer)
-  ignore(p_buf)
+pub fn write_printer(printer : UInt64, buf : UInt64, cb_buf : UInt32) -> UInt32? {
+  ignore(printer)
+  ignore(buf)
   ignore(cb_buf)
   None
 }

@@ -166,14 +166,14 @@ pub extern "C" fn open_cluster_resource_sys(h_cluster : UInt64, lpsz_resource_na
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclustergroup>
 #cfg(platform="windows")
-pub fn close_cluster_group(h_group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_cluster_group_sys(h_group))
+pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_cluster_group_sys(group))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_group(h_group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_group)
+pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(group)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -183,14 +183,14 @@ pub fn close_cluster_group(h_group : UInt64) -> Unit raise @Win32Runtime.Win32Fa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusternode>
 #cfg(platform="windows")
-pub fn close_cluster_node(h_node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_cluster_node_sys(h_node))
+pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_cluster_node_sys(node))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_node(h_node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_node)
+pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(node)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -200,14 +200,14 @@ pub fn close_cluster_node(h_node : UInt64) -> Unit raise @Win32Runtime.Win32Fail
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusterresource>
 #cfg(platform="windows")
-pub fn close_cluster_resource(h_resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_cluster_resource_sys(h_resource))
+pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_cluster_resource_sys(resource))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_cluster_resource(h_resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_resource)
+pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(resource)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -220,9 +220,9 @@ pub fn close_cluster_resource(h_resource : UInt64) -> Unit raise @Win32Runtime.W
 pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32) {
   let node_name_w = node_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(node_name_w)
-  let pdw_cluster_state_out = Bytes::make(8, b'\x00')
-  let r = get_node_cluster_state_sys(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), pdw_cluster_state_out)
-  (r, @Win32Runtime.read_u32_le(pdw_cluster_state_out, 0))
+  let cluster_state_out = Bytes::make(8, b'\x00')
+  let r = get_node_cluster_state_sys(@Win32Runtime.wide_cstr_ptr_opt(node_name_w), cluster_state_out)
+  (r, @Win32Runtime.read_u32_le(cluster_state_out, 0))
 }
 
 ///|
@@ -257,16 +257,16 @@ pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
 #cfg(platform="windows")
-pub fn open_cluster_group(h_cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let group_name_w = @Win32Runtime.to_wide_cstr(group_name)
   defer @Win32Runtime.keep_alive(group_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_group_sys(h_cluster, @Win32Runtime.wide_cstr_ptr(group_name_w)))
+  @Win32Runtime.check_win32_handle(open_cluster_group_sys(cluster, @Win32Runtime.wide_cstr_ptr(group_name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_group(h_cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_cluster)
+pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(cluster)
   ignore(group_name)
   @Win32Runtime.raise_not_implemented()
 }
@@ -277,16 +277,16 @@ pub fn open_cluster_group(h_cluster : UInt64, group_name : String) -> UInt64 rai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
 #cfg(platform="windows")
-pub fn open_cluster_node(h_cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let node_name_w = @Win32Runtime.to_wide_cstr(node_name)
   defer @Win32Runtime.keep_alive(node_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_node_sys(h_cluster, @Win32Runtime.wide_cstr_ptr(node_name_w)))
+  @Win32Runtime.check_win32_handle(open_cluster_node_sys(cluster, @Win32Runtime.wide_cstr_ptr(node_name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_node(h_cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_cluster)
+pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(cluster)
   ignore(node_name)
   @Win32Runtime.raise_not_implemented()
 }
@@ -297,16 +297,16 @@ pub fn open_cluster_node(h_cluster : UInt64, node_name : String) -> UInt64 raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>
 #cfg(platform="windows")
-pub fn open_cluster_resource(h_cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_cluster_resource(cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let resource_name_w = @Win32Runtime.to_wide_cstr(resource_name)
   defer @Win32Runtime.keep_alive(resource_name_w)
-  @Win32Runtime.check_win32_handle(open_cluster_resource_sys(h_cluster, @Win32Runtime.wide_cstr_ptr(resource_name_w)))
+  @Win32Runtime.check_win32_handle(open_cluster_resource_sys(cluster, @Win32Runtime.wide_cstr_ptr(resource_name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_cluster_resource(h_cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_cluster)
+pub fn open_cluster_resource(cluster : UInt64, resource_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(cluster)
   ignore(resource_name)
   @Win32Runtime.raise_not_implemented()
 }

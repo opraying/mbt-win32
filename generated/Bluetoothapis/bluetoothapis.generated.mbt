@@ -358,13 +358,13 @@ pub extern "C" fn bluetooth_update_device_record(pbtdi : Bytes) -> UInt32 = "Blu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothdisplaydeviceproperties>
 #cfg(platform="windows")
-pub fn bluetooth_display_device_properties(hwnd_parent? : UInt64 = 0UL, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn bluetooth_display_device_properties(pbtdi : Bytes, hwnd_parent? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(bluetooth_display_device_properties_sys(hwnd_parent, pbtdi))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_display_device_properties(hwnd_parent? : UInt64 = 0UL, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn bluetooth_display_device_properties(pbtdi : Bytes, hwnd_parent? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd_parent)
   ignore(pbtdi)
   @Win32Runtime.raise_not_implemented()
@@ -376,14 +376,14 @@ pub fn bluetooth_display_device_properties(hwnd_parent? : UInt64 = 0UL, pbtdi : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfinddeviceclose>
 #cfg(platform="windows")
-pub fn bluetooth_find_device_close(h_find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(bluetooth_find_device_close_sys(h_find))
+pub fn bluetooth_find_device_close(find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(bluetooth_find_device_close_sys(find))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_find_device_close(h_find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_find)
+pub fn bluetooth_find_device_close(find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(find)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -431,14 +431,14 @@ pub fn bluetooth_find_first_radio(pbtfrp : Bytes) -> (UInt64, UInt64) raise @Win
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextdevice>
 #cfg(platform="windows")
-pub fn bluetooth_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(bluetooth_find_next_device_sys(h_find, pbtdi))
+pub fn bluetooth_find_next_device(find : UInt64, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(bluetooth_find_next_device_sys(find, pbtdi))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_find)
+pub fn bluetooth_find_next_device(find : UInt64, pbtdi : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(find)
   ignore(pbtdi)
   @Win32Runtime.raise_not_implemented()
 }
@@ -450,16 +450,16 @@ pub fn bluetooth_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Unit raise 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextradio>
 #cfg(platform="windows")
-pub fn bluetooth_find_next_radio(h_find : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn bluetooth_find_next_radio(find : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_radio_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(bluetooth_find_next_radio_sys(h_find, ph_radio_out))
+  @Win32Runtime.check_win32_bool(bluetooth_find_next_radio_sys(find, ph_radio_out))
   @Win32Runtime.read_u64_le(ph_radio_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_find_next_radio(h_find : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_find)
+pub fn bluetooth_find_next_radio(find : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(find)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -469,14 +469,14 @@ pub fn bluetooth_find_next_radio(h_find : UInt64) -> UInt64 raise @Win32Runtime.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindradioclose>
 #cfg(platform="windows")
-pub fn bluetooth_find_radio_close(h_find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(bluetooth_find_radio_close_sys(h_find))
+pub fn bluetooth_find_radio_close(find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(bluetooth_find_radio_close_sys(find))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_find_radio_close(h_find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_find)
+pub fn bluetooth_find_radio_close(find : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(find)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -486,14 +486,14 @@ pub fn bluetooth_find_radio_close(h_find : UInt64) -> Unit raise @Win32Runtime.W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothunregisterauthentication>
 #cfg(platform="windows")
-pub fn bluetooth_unregister_authentication(h_reg_handle : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(bluetooth_unregister_authentication_sys(h_reg_handle))
+pub fn bluetooth_unregister_authentication(reg_handle : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(bluetooth_unregister_authentication_sys(reg_handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn bluetooth_unregister_authentication(h_reg_handle : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_reg_handle)
+pub fn bluetooth_unregister_authentication(reg_handle : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(reg_handle)
   @Win32Runtime.raise_not_implemented()
 }
 

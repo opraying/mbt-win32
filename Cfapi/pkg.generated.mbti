@@ -66,13 +66,13 @@ pub const WIN32_PACKAGE : String = "Cfapi"
 
 pub fn cf_connect_sync_root(String, Bytes, callback_context? : UInt64, connect_flags? : Int32) -> Int64 raise @Win32Runtime.Win32Failure
 
-pub fn cf_convert_to_placeholder(UInt64, file_identity? : UInt64, UInt32, convert_flags? : Int32, overlapped? : UInt64) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn cf_convert_to_placeholder(UInt64, UInt32, file_identity? : UInt64, convert_flags? : Int32, overlapped? : UInt64) -> Int64 raise @Win32Runtime.Win32Failure
 
 pub fn cf_dehydrate_placeholder(UInt64, Int64, Int64, dehydrate_flags? : Int32, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cf_disconnect_sync_root(Int64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cf_get_placeholder_info(UInt64, Int32, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cf_get_placeholder_info(UInt64, Int32, Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn cf_get_platform_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

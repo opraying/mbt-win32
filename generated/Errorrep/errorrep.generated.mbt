@@ -71,17 +71,17 @@ pub fn add_er_excluded_application(wsz_application : String) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang>
 #cfg(platform="windows")
-pub fn wer_report_hang(hwnd_hung_app : UInt64, pwz_hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
-  let pwz_hung_application_name_w = pwz_hung_application_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(pwz_hung_application_name_w)
-  @Win32Runtime.check_hresult(wer_report_hang_sys(hwnd_hung_app, @Win32Runtime.wide_cstr_ptr_opt(pwz_hung_application_name_w)))
+pub fn wer_report_hang(hwnd_hung_app : UInt64, hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let hung_application_name_w = hung_application_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(hung_application_name_w)
+  @Win32Runtime.check_hresult(wer_report_hang_sys(hwnd_hung_app, @Win32Runtime.wide_cstr_ptr_opt(hung_application_name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wer_report_hang(hwnd_hung_app : UInt64, pwz_hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wer_report_hang(hwnd_hung_app : UInt64, hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(hwnd_hung_app)
-  ignore(pwz_hung_application_name)
+  ignore(hung_application_name)
   @Win32Runtime.raise_not_implemented()
 }
 

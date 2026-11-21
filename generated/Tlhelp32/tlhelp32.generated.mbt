@@ -349,13 +349,13 @@ pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_bas
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
-pub fn create_toolhelp32_snapshot(flags? : UInt32 = 0U, th32process_id : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_handle(create_toolhelp32_snapshot_sys(flags, th32process_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_toolhelp32_snapshot(flags? : UInt32 = 0U, th32process_id : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(th32process_id)
   @Win32Runtime.raise_not_implemented()
@@ -386,14 +386,14 @@ pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
-pub fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap32_list_first_sys(h_snapshot, lphl))
+pub fn heap32_list_first(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_list_first_sys(snapshot, lphl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn heap32_list_first(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lphl)
   @Win32Runtime.raise_not_implemented()
 }
@@ -404,14 +404,14 @@ pub fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
-pub fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap32_list_next_sys(h_snapshot, lphl))
+pub fn heap32_list_next(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_list_next_sys(snapshot, lphl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn heap32_list_next(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lphl)
   @Win32Runtime.raise_not_implemented()
 }
@@ -439,14 +439,14 @@ pub fn heap32_next(lphe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
-pub fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(module32_first_sys(h_snapshot, lpme))
+pub fn module32_first(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_first_sys(snapshot, lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn module32_first(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
 }
@@ -457,14 +457,14 @@ pub fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Run
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
-pub fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(module32_first_w_sys(h_snapshot, lpme))
+pub fn module32_first_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_first_w_sys(snapshot, lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn module32_first_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
 }
@@ -475,14 +475,14 @@ pub fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
 #cfg(platform="windows")
-pub fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(module32_next_sys(h_snapshot, lpme))
+pub fn module32_next(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_next_sys(snapshot, lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn module32_next(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
 }
@@ -493,14 +493,14 @@ pub fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
-pub fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(module32_next_w_sys(h_snapshot, lpme))
+pub fn module32_next_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_next_w_sys(snapshot, lpme))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn module32_next_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpme)
   @Win32Runtime.raise_not_implemented()
 }
@@ -511,14 +511,14 @@ pub fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
-pub fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(process32_first_sys(h_snapshot, lppe))
+pub fn process32_first(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_first_sys(snapshot, lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn process32_first(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
 }
@@ -529,14 +529,14 @@ pub fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
-pub fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(process32_first_w_sys(h_snapshot, lppe))
+pub fn process32_first_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_first_w_sys(snapshot, lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn process32_first_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
 }
@@ -547,14 +547,14 @@ pub fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
-pub fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(process32_next_sys(h_snapshot, lppe))
+pub fn process32_next(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_next_sys(snapshot, lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn process32_next(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
 }
@@ -565,14 +565,14 @@ pub fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Run
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
-pub fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(process32_next_w_sys(h_snapshot, lppe))
+pub fn process32_next_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_next_w_sys(snapshot, lppe))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn process32_next_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lppe)
   @Win32Runtime.raise_not_implemented()
 }
@@ -583,14 +583,14 @@ pub fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
-pub fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(thread32_first_sys(h_snapshot, lpte))
+pub fn thread32_first(snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(thread32_first_sys(snapshot, lpte))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn thread32_first(snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpte)
   @Win32Runtime.raise_not_implemented()
 }
@@ -601,14 +601,14 @@ pub fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Run
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
 #cfg(platform="windows")
-pub fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(thread32_next_sys(h_snapshot, lpte))
+pub fn thread32_next(snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(thread32_next_sys(snapshot, lpte))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_snapshot)
+pub fn thread32_next(snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(snapshot)
   ignore(lpte)
   @Win32Runtime.raise_not_implemented()
 }

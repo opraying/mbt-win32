@@ -205,7 +205,7 @@ pub extern "C" fn sh_restricted(rest : Int32) -> UInt32 = "SHRestricted"
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectory>
 #cfg(platform="windows")
-pub fn sh_create_directory(hwnd? : UInt64 = 0UL, path : String) -> Int32 {
+pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
   sh_create_directory_sys(hwnd, @Win32Runtime.wide_cstr_ptr(path_w))
@@ -213,7 +213,7 @@ pub fn sh_create_directory(hwnd? : UInt64 = 0UL, path : String) -> Int32 {
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_create_directory(hwnd? : UInt64 = 0UL, path : String) -> Int32 {
+pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
   ignore(hwnd)
   ignore(path)
   0
@@ -224,7 +224,7 @@ pub fn sh_create_directory(hwnd? : UInt64 = 0UL, path : String) -> Int32 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexw>
 #cfg(platform="windows")
-pub fn sh_create_directory_ex(hwnd? : UInt64 = 0UL, path : String, psa? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64 = 0UL) -> Int32 {
   let path_w = @Win32Runtime.to_wide_cstr(path)
   defer @Win32Runtime.keep_alive(path_w)
   sh_create_directory_ex_w(hwnd, @Win32Runtime.wide_cstr_ptr(path_w), psa)
@@ -232,7 +232,7 @@ pub fn sh_create_directory_ex(hwnd? : UInt64 = 0UL, path : String, psa? : UInt64
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_create_directory_ex(hwnd? : UInt64 = 0UL, path : String, psa? : UInt64 = 0UL) -> Int32 {
+pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64 = 0UL) -> Int32 {
   ignore(hwnd)
   ignore(path)
   ignore(psa)
@@ -242,44 +242,40 @@ pub fn sh_create_directory_ex(hwnd? : UInt64 = 0UL, path : String, psa? : UInt64
 ///|
 /// `SHGetFolderPathW` (`SHELL32.dll`), idiomatic form of the raw `sh_get_folder_path_w`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_folder_path(csidl : Int32, h_token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let path_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out)
-  @Win32Runtime.check_hresult(sh_get_folder_path_w(0UL, csidl, h_token, flags, @Win32Runtime.bytes_ptr(path_out)))
-  @Win32Runtime.read_u16_le(path_out, 0)
+pub fn sh_get_folder_path(csidl : Int32, path : Bytes, token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(sh_get_folder_path_w(0UL, csidl, token, flags, @Win32Runtime.bytes_ptr(path)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_folder_path(csidl : Int32, h_token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn sh_get_folder_path(csidl : Int32, path : Bytes, token? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(csidl)
-  ignore(h_token)
+  ignore(token)
   ignore(flags)
+  ignore(path)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
 /// `SHGetSpecialFolderPathW` (`SHELL32.dll`), idiomatic form of the raw `sh_get_special_folder_path_w`.
-/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")
-pub fn sh_get_special_folder_path(csidl : Int32, f_create : Bool) -> UInt16? {
-  let path_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out)
-  let ok = sh_get_special_folder_path_w(0UL, @Win32Runtime.bytes_ptr(path_out), csidl, if f_create { 1 } else { 0 }) != 0
-  if ok { Some(@Win32Runtime.read_u16_le(path_out, 0)) } else { None }
+pub fn sh_get_special_folder_path(path : Bytes, csidl : Int32, create : Bool) -> Bool {
+  defer @Win32Runtime.keep_alive(path)
+  sh_get_special_folder_path_w(0UL, @Win32Runtime.bytes_ptr(path), csidl, if create { 1 } else { 0 }) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sh_get_special_folder_path(csidl : Int32, f_create : Bool) -> UInt16? {
+pub fn sh_get_special_folder_path(path : Bytes, csidl : Int32, create : Bool) -> Bool {
+  ignore(path)
   ignore(csidl)
-  ignore(f_create)
-  None
+  ignore(create)
+  false
 }
 

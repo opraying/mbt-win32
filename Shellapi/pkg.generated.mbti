@@ -90,13 +90,13 @@ pub fn command_line_to_argv(String) -> (UInt64, Int32) raise @Win32Runtime.Win32
 
 pub fn extract_icon(String, UInt32) -> UInt64
 
-pub fn find_executable(String, directory? : String) -> (UInt64, UInt16)
+pub fn find_executable(String, Bytes, directory? : String) -> UInt64
 
 pub fn sh_empty_recycle_bin(hwnd? : UInt64, root_path? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn shell_about(h_wnd? : UInt64, String, sz_other_stuff? : String, h_icon? : UInt64) -> Int32
+pub fn shell_about(String, hwnd? : UInt64, other_stuff? : String, icon? : UInt64) -> Int32
 
-pub fn shell_execute(hwnd? : UInt64, operation? : String, String, parameters? : String, directory? : String, Int32) -> UInt64
+pub fn shell_execute(String, Int32, hwnd? : UInt64, operation? : String, parameters? : String, directory? : String) -> UInt64
 
 pub fn split_command_line(String) -> Array[String] raise @Win32Runtime.Win32Failure
 

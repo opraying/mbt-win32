@@ -6,7 +6,7 @@
 /// Disable: `WIN32_IR_CACHE=0`.
 
 ///|
-pub const IR_CACHE_SCHEMA : String = "wir8"
+pub const IR_CACHE_SCHEMA : String = "wir9"
 
 let ir_cache_hits : Array[Int] = [0]
 let ir_cache_misses : Array[Int] = [0]

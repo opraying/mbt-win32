@@ -22,7 +22,7 @@ pub fn try_add_er_excluded_application_w(Bytes) -> Result[Unit, UInt32]
 #deprecated
 pub fn try_wer_report_hang(UInt64, UInt64) -> Result[Unit, UInt32]
 
-pub fn wer_report_hang(UInt64, pwz_hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wer_report_hang(UInt64, hung_application_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

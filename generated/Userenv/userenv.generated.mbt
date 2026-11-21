@@ -93,16 +93,16 @@ pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
-pub fn create_environment_block(h_token? : UInt64 = 0UL, b_inherit : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_environment_block(b_inherit : Bool, token? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let environment_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_environment_block_sys(environment_out, h_token, if b_inherit { 1 } else { 0 }))
+  @Win32Runtime.check_win32_bool(create_environment_block_sys(environment_out, token, if b_inherit { 1 } else { 0 }))
   @Win32Runtime.read_u64_le(environment_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_environment_block(h_token? : UInt64 = 0UL, b_inherit : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_token)
+pub fn create_environment_block(b_inherit : Bool, token? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(token)
   ignore(b_inherit)
   @Win32Runtime.raise_not_implemented()
 }
@@ -191,14 +191,14 @@ pub fn get_profile_type() -> UInt32 raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
 #cfg(platform="windows")
-pub fn leave_critical_policy_section(h_section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(leave_critical_policy_section_sys(h_section))
+pub fn leave_critical_policy_section(section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(leave_critical_policy_section_sys(section))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn leave_critical_policy_section(h_section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_section)
+pub fn leave_critical_policy_section(section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(section)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -243,14 +243,14 @@ pub fn refresh_policy_ex(machine : Bool, options : UInt32) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
 #cfg(platform="windows")
-pub fn register_gp_notification(h_event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(register_gp_notification_sys(h_event, if machine { 1 } else { 0 }))
+pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(register_gp_notification_sys(event, if machine { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn register_gp_notification(h_event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_event)
+pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(event)
   ignore(machine)
   @Win32Runtime.raise_not_implemented()
 }
@@ -261,15 +261,15 @@ pub fn register_gp_notification(h_event : UInt64, machine : Bool) -> Unit raise 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
 #cfg(platform="windows")
-pub fn unload_user_profile(h_token : UInt64, h_profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(unload_user_profile_sys(h_token, h_profile))
+pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(unload_user_profile_sys(token, profile))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unload_user_profile(h_token : UInt64, h_profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_token)
-  ignore(h_profile)
+pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(token)
+  ignore(profile)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -279,14 +279,14 @@ pub fn unload_user_profile(h_token : UInt64, h_profile : UInt64) -> Unit raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>
 #cfg(platform="windows")
-pub fn unregister_gp_notification(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(unregister_gp_notification_sys(h_event))
+pub fn unregister_gp_notification(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(unregister_gp_notification_sys(event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unregister_gp_notification(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_event)
+pub fn unregister_gp_notification(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
 

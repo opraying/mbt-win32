@@ -143,3 +143,10 @@ WaitMessage = true
 
 [link]
 msvc_libs = "user32.lib"
+
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt); the raw
+# externs move to <name>_sys.
+[typed]
+MessageBeep = true
+SetCursorPos = true
+SetForegroundWindow = true

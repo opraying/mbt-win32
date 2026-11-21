@@ -118,7 +118,7 @@ pub fn crypt_sip_create_indirect_data(Bytes, Bytes, Bytes) -> Unit raise @Win32R
 
 pub fn crypt_sip_get_signed_data_msg(Bytes, Bytes, UInt32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_sip_load(Bytes, flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_sip_load(Bytes, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn crypt_sip_put_signed_data_msg(Bytes, UInt32, Bytes, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

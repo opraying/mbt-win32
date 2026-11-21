@@ -126,11 +126,11 @@ pub fn convert_interface_alias_to_luid(String, Bytes) -> Unit raise @Win32Runtim
 
 pub fn convert_interface_index_to_luid(UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn convert_interface_luid_to_alias(Bytes, UInt64) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn convert_interface_luid_to_alias(Bytes, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn convert_interface_luid_to_index(Bytes) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn convert_interface_luid_to_name(Bytes, UInt64) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn convert_interface_luid_to_name(Bytes, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn convert_interface_name_to_luid(String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

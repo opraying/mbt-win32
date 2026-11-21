@@ -40,9 +40,9 @@ pub fn nt_header(UInt64) -> UInt64
 
 pub fn sym_cleanup(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_get_search_path(UInt64, UInt32) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn sym_get_search_path(UInt64, Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_initialize_w(UInt64, user_search_path? : String, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_initialize_w(UInt64, Bool, user_search_path? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn sym_refresh_module_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -90,7 +90,7 @@ pub fn try_un_decorate_symbol_name_w(UInt64, UInt64, UInt32, UInt32) -> Result[U
 
 pub fn un_decorate_symbol_name_a(UInt64, UInt64, UInt32, UInt32) -> UInt32
 
-pub fn un_decorate_symbol_name_w(String, UInt32, flags? : UInt32) -> (UInt32, UInt16)
+pub fn un_decorate_symbol_name_w(String, Bytes, UInt32, flags? : UInt32) -> UInt32
 
 // Errors
 

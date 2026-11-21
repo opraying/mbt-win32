@@ -46,9 +46,9 @@ pub const SIZEOF_SOCKADDR : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Ws2tcpip"
 
-pub fn get_addr_info(p_node_name? : String, p_service_name? : String, p_hints? : UInt64) -> (Int32, UInt64)
+pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt64) -> (Int32, UInt64)
 
-pub fn getaddrinfo(p_node_name? : String, p_service_name? : String, p_hints? : UInt64) -> (Int32, UInt64)
+pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64) -> (Int32, UInt64)
 
 pub fn inet_pton(Int32, String, UInt64) -> Int32
 

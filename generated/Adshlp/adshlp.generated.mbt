@@ -163,18 +163,18 @@ pub extern "C" fn security_descriptor_to_binary_sd(v_var_sec_des : Bytes, pp_sec
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn a_ds_decode_binary_data(sz_src_data : String, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  let sz_src_data_w = @Win32Runtime.to_wide_cstr(sz_src_data)
-  defer @Win32Runtime.keep_alive(sz_src_data_w)
-  @Win32Runtime.check_hresult(a_ds_decode_binary_data_sys(@Win32Runtime.wide_cstr_ptr(sz_src_data_w), ppb_dest_data, pdw_dest_len))
+pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let src_data_w = @Win32Runtime.to_wide_cstr(src_data)
+  defer @Win32Runtime.keep_alive(src_data_w)
+  @Win32Runtime.check_hresult(a_ds_decode_binary_data_sys(@Win32Runtime.wide_cstr_ptr(src_data_w), ppb_dest_data, dest_len))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_decode_binary_data(sz_src_data : String, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(sz_src_data)
+pub fn a_ds_decode_binary_data(src_data : String, ppb_dest_data : Bytes, dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(src_data)
   ignore(ppb_dest_data)
-  ignore(pdw_dest_len)
+  ignore(dest_len)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -202,24 +202,22 @@ pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64
 ///|
 /// `ADsGetLastError` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_get_last_error_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
-pub fn a_ds_get_last_error(error : Bytes, error_buf_len : UInt32, name_buf_len : UInt32) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
-  let error_buf_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(error_buf_out)
-  let name_buf_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(name_buf_out)
-  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.bytes_ptr(error_buf_out), error_buf_len, @Win32Runtime.bytes_ptr(name_buf_out), name_buf_len))
-  (@Win32Runtime.read_u16_le(error_buf_out, 0), @Win32Runtime.read_u16_le(name_buf_out, 0))
+pub fn a_ds_get_last_error(error : Bytes, error_buf : Bytes, error_buf_len : UInt32, name_buf : Bytes, name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(error_buf)
+  defer @Win32Runtime.keep_alive(name_buf)
+  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.bytes_ptr(error_buf), error_buf_len, @Win32Runtime.bytes_ptr(name_buf), name_buf_len))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn a_ds_get_last_error(error : Bytes, error_buf_len : UInt32, name_buf_len : UInt32) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
+pub fn a_ds_get_last_error(error : Bytes, error_buf : Bytes, error_buf_len : UInt32, name_buf : Bytes, name_buf_len : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(error)
+  ignore(error_buf)
   ignore(error_buf_len)
+  ignore(name_buf)
   ignore(name_buf_len)
   @Win32Runtime.raise_not_implemented()
 }
@@ -229,16 +227,16 @@ pub fn a_ds_get_last_error(error : Bytes, error_buf_len : UInt32, name_buf_len :
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-allocadsstr>
 #cfg(platform="windows")
-pub fn alloc_a_ds_str(p_str : String) -> UInt64 {
-  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
-  defer @Win32Runtime.keep_alive(p_str_w)
-  alloc_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(p_str_w))
+pub fn alloc_a_ds_str(str : String) -> UInt64 {
+  let str_w = @Win32Runtime.to_wide_cstr(str)
+  defer @Win32Runtime.keep_alive(str_w)
+  alloc_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(str_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn alloc_a_ds_str(p_str : String) -> UInt64 {
-  ignore(p_str)
+pub fn alloc_a_ds_str(str : String) -> UInt64 {
+  ignore(str)
   0UL
 }
 
@@ -247,16 +245,16 @@ pub fn alloc_a_ds_str(p_str : String) -> UInt64 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-freeadsstr>
 #cfg(platform="windows")
-pub fn free_a_ds_str(p_str : String) -> Bool {
-  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
-  defer @Win32Runtime.keep_alive(p_str_w)
-  free_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(p_str_w)) != 0
+pub fn free_a_ds_str(str : String) -> Bool {
+  let str_w = @Win32Runtime.to_wide_cstr(str)
+  defer @Win32Runtime.keep_alive(str_w)
+  free_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(str_w)) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn free_a_ds_str(p_str : String) -> Bool {
-  ignore(p_str)
+pub fn free_a_ds_str(str : String) -> Bool {
+  ignore(str)
   false
 }
 
@@ -265,17 +263,17 @@ pub fn free_a_ds_str(p_str : String) -> Bool {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsstr>
 #cfg(platform="windows")
-pub fn realloc_a_ds_str(pp_str : Bytes, p_str : String) -> Bool {
-  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
-  defer @Win32Runtime.keep_alive(p_str_w)
-  realloc_a_ds_str_sys(pp_str, @Win32Runtime.wide_cstr_ptr(p_str_w)) != 0
+pub fn realloc_a_ds_str(pp_str : Bytes, str : String) -> Bool {
+  let str_w = @Win32Runtime.to_wide_cstr(str)
+  defer @Win32Runtime.keep_alive(str_w)
+  realloc_a_ds_str_sys(pp_str, @Win32Runtime.wide_cstr_ptr(str_w)) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn realloc_a_ds_str(pp_str : Bytes, p_str : String) -> Bool {
+pub fn realloc_a_ds_str(pp_str : Bytes, str : String) -> Bool {
   ignore(pp_str)
-  ignore(p_str)
+  ignore(str)
   false
 }
 

@@ -243,20 +243,20 @@ pub fn create_directory_from_app(path_name : String, security_attributes? : UInt
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
 #cfg(platform="windows")
-pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, p_create_ex_params? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, create_ex_params? : UInt64 = 0UL) -> UInt64 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  create_file2_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, creation_disposition, p_create_ex_params)
+  create_file2_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, creation_disposition, create_ex_params)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, p_create_ex_params? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, create_ex_params? : UInt64 = 0UL) -> UInt64 {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
   ignore(creation_disposition)
-  ignore(p_create_ex_params)
+  ignore(create_ex_params)
   0UL
 }
 
@@ -265,22 +265,22 @@ pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
 #cfg(platform="windows")
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, h_template_file)
+  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, template_file)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
   ignore(security_attributes)
   ignore(creation_disposition)
   ignore(flags_and_attributes)
-  ignore(h_template_file)
+  ignore(template_file)
   0UL
 }
 
@@ -290,16 +290,16 @@ pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_m
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
-pub fn create_file_mapping_from_app(h_file : UInt64, security_attributes? : UInt64 = 0UL, page_protection : UInt32, maximum_size : UInt64, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_file_mapping_from_app(file : UInt64, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
-  @Win32Runtime.check_win32_handle(create_file_mapping_from_app_sys(h_file, security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+  @Win32Runtime.check_win32_handle(create_file_mapping_from_app_sys(file, security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_mapping_from_app(h_file : UInt64, security_attributes? : UInt64 = 0UL, page_protection : UInt32, maximum_size : UInt64, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn create_file_mapping_from_app(file : UInt64, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(file)
   ignore(security_attributes)
   ignore(page_protection)
   ignore(maximum_size)
@@ -330,17 +330,17 @@ pub fn delete_file_from_app(file_name : String) -> Bool {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
 #cfg(platform="windows")
-pub fn get_file_attributes_ex_from_app(file_name : String, f_info_level_id : Int32, file_information : UInt64) -> Bool {
+pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32, file_information : UInt64) -> Bool {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  get_file_attributes_ex_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), f_info_level_id, file_information) != 0
+  get_file_attributes_ex_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), info_level_id, file_information) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_attributes_ex_from_app(file_name : String, f_info_level_id : Int32, file_information : UInt64) -> Bool {
+pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32, file_information : UInt64) -> Bool {
   ignore(file_name)
-  ignore(f_info_level_id)
+  ignore(info_level_id)
   ignore(file_information)
   false
 }

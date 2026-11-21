@@ -36,9 +36,9 @@ pub const WIN32_PACKAGE : String = "Mgmtapi"
 
 pub fn snmp_mgr_ctl(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, Int32, Int32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn snmp_mgr_open(Int32, Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn snmp_mgr_str_to_oid(string? : String, Bytes) -> Bool
+pub fn snmp_mgr_str_to_oid(Bytes, string? : String) -> Bool
 
 pub fn snmp_mgr_trap_listen(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

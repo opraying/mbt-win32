@@ -311,18 +311,18 @@ pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) rais
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_select_certificate_from_store(h_cert_store : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, dont_use_column : UInt32, flags? : UInt32 = 0U, pv_reserved : UInt64) -> UInt64 {
+pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_column : UInt32, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, flags? : UInt32 = 0U) -> UInt64 {
   let title_w = title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(title_w)
   let display_string_w = display_string.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(display_string_w)
-  crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store, hwnd, @Win32Runtime.wide_cstr_ptr_opt(title_w), @Win32Runtime.wide_cstr_ptr_opt(display_string_w), dont_use_column, flags, pv_reserved)
+  crypt_ui_dlg_select_certificate_from_store_sys(cert_store, hwnd, @Win32Runtime.wide_cstr_ptr_opt(title_w), @Win32Runtime.wide_cstr_ptr_opt(display_string_w), dont_use_column, flags, pv_reserved)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_select_certificate_from_store(h_cert_store : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, dont_use_column : UInt32, flags? : UInt32 = 0U, pv_reserved : UInt64) -> UInt64 {
-  ignore(h_cert_store)
+pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_column : UInt32, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, display_string? : String, flags? : UInt32 = 0U) -> UInt64 {
+  ignore(cert_store)
   ignore(hwnd)
   ignore(title)
   ignore(display_string)
@@ -339,16 +339,16 @@ pub fn crypt_ui_dlg_select_certificate_from_store(h_cert_store : UInt64, hwnd? :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_view_certificate(p_cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
   let pf_properties_changed_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(crypt_ui_dlg_view_certificate_w(p_cert_view_info, pf_properties_changed_out))
+  @Win32Runtime.check_win32_bool(crypt_ui_dlg_view_certificate_w(cert_view_info, pf_properties_changed_out))
   @Win32Runtime.read_i32_le(pf_properties_changed_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_view_certificate(p_cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
-  ignore(p_cert_view_info)
+pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(cert_view_info)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -357,7 +357,7 @@ pub fn crypt_ui_dlg_view_certificate(p_cert_view_info : Bytes) -> Bool raise @Wi
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
-pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U, pv_reserved : UInt64) -> Bool {
+pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U) -> Bool {
   let title_w = title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(title_w)
   crypt_ui_dlg_view_context_sys(context_type, pv_context, hwnd, @Win32Runtime.wide_cstr_ptr_opt(title_w), flags, pv_reserved) != 0
@@ -365,7 +365,7 @@ pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, hwn
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U, pv_reserved : UInt64) -> Bool {
+pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_reserved : UInt64, hwnd? : UInt64 = 0UL, title? : String, flags? : UInt32 = 0U) -> Bool {
   ignore(context_type)
   ignore(pv_context)
   ignore(hwnd)
@@ -381,22 +381,22 @@ pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, hwn
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_digital_sign(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_digital_sign_info : Bytes) -> UInt64? {
+pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String) -> UInt64? {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
   let pp_sign_context_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(pp_sign_context_out)
-  let ok = crypt_ui_wiz_digital_sign_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), p_digital_sign_info, @Win32Runtime.bytes_ptr(pp_sign_context_out)) != 0
+  let ok = crypt_ui_wiz_digital_sign_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), digital_sign_info, @Win32Runtime.bytes_ptr(pp_sign_context_out)) != 0
   if ok { Some(@Win32Runtime.read_u64_le(pp_sign_context_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_digital_sign(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_digital_sign_info : Bytes) -> UInt64? {
+pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String) -> UInt64? {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
-  ignore(p_digital_sign_info)
+  ignore(digital_sign_info)
   None
 }
 
@@ -406,19 +406,19 @@ pub fn crypt_ui_wiz_digital_sign(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_export(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_export_info : Bytes, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
-  @Win32Runtime.check_win32_bool(crypt_ui_wiz_export_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), p_export_info, pvoid))
+  @Win32Runtime.check_win32_bool(crypt_ui_wiz_export_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), export_info, pvoid))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_export(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_export_info : Bytes, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, pvoid? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
-  ignore(p_export_info)
+  ignore(export_info)
   ignore(pvoid)
   @Win32Runtime.raise_not_implemented()
 }
@@ -429,20 +429,20 @@ pub fn crypt_ui_wiz_export(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
-pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_import_src? : UInt64 = 0UL, h_dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, import_src? : UInt64 = 0UL, dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   let wizard_title_w = wizard_title.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(wizard_title_w)
-  @Win32Runtime.check_win32_bool(crypt_ui_wiz_import_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), p_import_src, h_dest_cert_store))
+  @Win32Runtime.check_win32_bool(crypt_ui_wiz_import_sys(flags, hwnd_parent, @Win32Runtime.wide_cstr_ptr_opt(wizard_title_w), import_src, dest_cert_store))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, p_import_src? : UInt64 = 0UL, h_dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_ui_wiz_import(flags? : UInt32 = 0U, hwnd_parent? : UInt64 = 0UL, wizard_title? : String, import_src? : UInt64 = 0UL, dest_cert_store? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(hwnd_parent)
   ignore(wizard_title)
-  ignore(p_import_src)
-  ignore(h_dest_cert_store)
+  ignore(import_src)
+  ignore(dest_cert_store)
   @Win32Runtime.raise_not_implemented()
 }
 

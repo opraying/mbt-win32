@@ -214,16 +214,16 @@ pub fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16) -> Bool rais
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process>
 #cfg(platform="windows")
-pub fn is_wow64_process(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn is_wow64_process(process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
   let wow64process_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(is_wow64_process_sys(h_process, wow64process_out))
+  @Win32Runtime.check_win32_bool(is_wow64_process_sys(process, wow64process_out))
   @Win32Runtime.read_i32_le(wow64process_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn is_wow64_process(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn is_wow64_process(process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -234,19 +234,19 @@ pub fn is_wow64_process(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2>
 #cfg(platform="windows")
-pub fn is_wow64_process2(h_process : UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
-  let p_process_machine_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(p_process_machine_out)
-  let p_native_machine_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(p_native_machine_out)
-  @Win32Runtime.check_win32_bool(is_wow64_process2_sys(h_process, @Win32Runtime.bytes_ptr(p_process_machine_out), @Win32Runtime.bytes_ptr(p_native_machine_out)))
-  (@Win32Runtime.read_u16_le(p_process_machine_out, 0), @Win32Runtime.read_u16_le(p_native_machine_out, 0))
+pub fn is_wow64_process2(process : UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
+  let process_machine_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(process_machine_out)
+  let native_machine_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(native_machine_out)
+  @Win32Runtime.check_win32_bool(is_wow64_process2_sys(process, @Win32Runtime.bytes_ptr(process_machine_out), @Win32Runtime.bytes_ptr(native_machine_out)))
+  (@Win32Runtime.read_u16_le(process_machine_out, 0), @Win32Runtime.read_u16_le(native_machine_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn is_wow64_process2(h_process : UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn is_wow64_process2(process : UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
+  ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -275,14 +275,14 @@ pub fn wow64_disable_wow64_fs_redirection() -> UInt64 raise @Win32Runtime.Win32F
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64getthreadcontext>
 #cfg(platform="windows")
-pub fn wow64_get_thread_context(h_thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wow64_get_thread_context_sys(h_thread, context))
+pub fn wow64_get_thread_context(thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wow64_get_thread_context_sys(thread, context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wow64_get_thread_context(h_thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_thread)
+pub fn wow64_get_thread_context(thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(thread)
   ignore(context)
   @Win32Runtime.raise_not_implemented()
 }
@@ -310,14 +310,14 @@ pub fn wow64_revert_wow64_fs_redirection(ol_value : UInt64) -> Unit raise @Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64setthreadcontext>
 #cfg(platform="windows")
-pub fn wow64_set_thread_context(h_thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wow64_set_thread_context_sys(h_thread, context))
+pub fn wow64_set_thread_context(thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wow64_set_thread_context_sys(thread, context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wow64_set_thread_context(h_thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_thread)
+pub fn wow64_set_thread_context(thread : UInt64, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(thread)
   ignore(context)
   @Win32Runtime.raise_not_implemented()
 }

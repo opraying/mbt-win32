@@ -420,14 +420,14 @@ pub extern "C" fn pfx_is_pfx_blob(p_pfx : Bytes) -> Int32 = "PFXIsPFXBlob"
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
 #cfg(platform="windows")
-pub fn cert_close_store(h_cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(cert_close_store_sys(h_cert_store, flags))
+pub fn cert_close_store(cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cert_close_store_sys(cert_store, flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cert_close_store(h_cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_cert_store)
+pub fn cert_close_store(cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(cert_store)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
 }

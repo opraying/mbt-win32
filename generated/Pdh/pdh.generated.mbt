@@ -141,19 +141,19 @@ pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
 #cfg(platform="windows")
-pub fn pdh_add_counter(h_query : UInt64, sz_full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
-  let sz_full_counter_path_w = @Win32Runtime.to_wide_cstr(sz_full_counter_path)
-  defer @Win32Runtime.keep_alive(sz_full_counter_path_w)
+pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
+  let full_counter_path_w = @Win32Runtime.to_wide_cstr(full_counter_path)
+  defer @Win32Runtime.keep_alive(full_counter_path_w)
   let ph_counter_out = Bytes::make(8, b'\x00')
-  let r = pdh_add_counter_w(h_query, @Win32Runtime.wide_cstr_ptr(sz_full_counter_path_w), user_data, ph_counter_out)
+  let r = pdh_add_counter_w(query, @Win32Runtime.wide_cstr_ptr(full_counter_path_w), user_data, ph_counter_out)
   (r, @Win32Runtime.read_u64_le(ph_counter_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_add_counter(h_query : UInt64, sz_full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
-  ignore(h_query)
-  ignore(sz_full_counter_path)
+pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : UInt64) -> (UInt32, UInt64) {
+  ignore(query)
+  ignore(full_counter_path)
   ignore(user_data)
   (0U, 0UL)
 }
@@ -163,16 +163,16 @@ pub fn pdh_add_counter(h_query : UInt64, sz_full_counter_path : String, user_dat
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinew>
 #cfg(platform="windows")
-pub fn pdh_connect_machine(sz_machine_name? : String) -> UInt32 {
-  let sz_machine_name_w = sz_machine_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_machine_name_w)
-  pdh_connect_machine_w(@Win32Runtime.wide_cstr_ptr_opt(sz_machine_name_w))
+pub fn pdh_connect_machine(machine_name? : String) -> UInt32 {
+  let machine_name_w = machine_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(machine_name_w)
+  pdh_connect_machine_w(@Win32Runtime.wide_cstr_ptr_opt(machine_name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_connect_machine(sz_machine_name? : String) -> UInt32 {
-  ignore(sz_machine_name)
+pub fn pdh_connect_machine(machine_name? : String) -> UInt32 {
+  ignore(machine_name)
   0U
 }
 
@@ -182,21 +182,21 @@ pub fn pdh_connect_machine(sz_machine_name? : String) -> UInt32 {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
 #cfg(platform="windows")
-pub fn pdh_lookup_perf_index_by_name(sz_machine_name? : String, sz_name_buffer : String) -> (UInt32, UInt32) {
-  let sz_machine_name_w = sz_machine_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_machine_name_w)
-  let sz_name_buffer_w = @Win32Runtime.to_wide_cstr(sz_name_buffer)
-  defer @Win32Runtime.keep_alive(sz_name_buffer_w)
-  let pdw_index_out = Bytes::make(8, b'\x00')
-  let r = pdh_lookup_perf_index_by_name_w(@Win32Runtime.wide_cstr_ptr_opt(sz_machine_name_w), @Win32Runtime.wide_cstr_ptr(sz_name_buffer_w), pdw_index_out)
-  (r, @Win32Runtime.read_u32_le(pdw_index_out, 0))
+pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : String) -> (UInt32, UInt32) {
+  let machine_name_w = machine_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(machine_name_w)
+  let name_buffer_w = @Win32Runtime.to_wide_cstr(name_buffer)
+  defer @Win32Runtime.keep_alive(name_buffer_w)
+  let index_out = Bytes::make(8, b'\x00')
+  let r = pdh_lookup_perf_index_by_name_w(@Win32Runtime.wide_cstr_ptr_opt(machine_name_w), @Win32Runtime.wide_cstr_ptr(name_buffer_w), index_out)
+  (r, @Win32Runtime.read_u32_le(index_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_lookup_perf_index_by_name(sz_machine_name? : String, sz_name_buffer : String) -> (UInt32, UInt32) {
-  ignore(sz_machine_name)
-  ignore(sz_name_buffer)
+pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : String) -> (UInt32, UInt32) {
+  ignore(machine_name)
+  ignore(name_buffer)
   (0U, 0U)
 }
 
@@ -206,18 +206,18 @@ pub fn pdh_lookup_perf_index_by_name(sz_machine_name? : String, sz_name_buffer :
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
 #cfg(platform="windows")
-pub fn pdh_open_query(sz_data_source? : String, user_data : UInt64) -> (UInt32, UInt64) {
-  let sz_data_source_w = sz_data_source.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_data_source_w)
+pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UInt64) {
+  let data_source_w = data_source.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(data_source_w)
   let ph_query_out = Bytes::make(8, b'\x00')
-  let r = pdh_open_query_w(@Win32Runtime.wide_cstr_ptr_opt(sz_data_source_w), user_data, ph_query_out)
+  let r = pdh_open_query_w(@Win32Runtime.wide_cstr_ptr_opt(data_source_w), user_data, ph_query_out)
   (r, @Win32Runtime.read_u64_le(ph_query_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_open_query(sz_data_source? : String, user_data : UInt64) -> (UInt32, UInt64) {
-  ignore(sz_data_source)
+pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UInt64) {
+  ignore(data_source)
   ignore(user_data)
   (0U, 0UL)
 }
@@ -227,16 +227,16 @@ pub fn pdh_open_query(sz_data_source? : String, user_data : UInt64) -> (UInt32, 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathw>
 #cfg(platform="windows")
-pub fn pdh_validate_path(sz_full_path_buffer : String) -> UInt32 {
-  let sz_full_path_buffer_w = @Win32Runtime.to_wide_cstr(sz_full_path_buffer)
-  defer @Win32Runtime.keep_alive(sz_full_path_buffer_w)
-  pdh_validate_path_w(@Win32Runtime.wide_cstr_ptr(sz_full_path_buffer_w))
+pub fn pdh_validate_path(full_path_buffer : String) -> UInt32 {
+  let full_path_buffer_w = @Win32Runtime.to_wide_cstr(full_path_buffer)
+  defer @Win32Runtime.keep_alive(full_path_buffer_w)
+  pdh_validate_path_w(@Win32Runtime.wide_cstr_ptr(full_path_buffer_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pdh_validate_path(sz_full_path_buffer : String) -> UInt32 {
-  ignore(sz_full_path_buffer)
+pub fn pdh_validate_path(full_path_buffer : String) -> UInt32 {
+  ignore(full_path_buffer)
   0U
 }
 

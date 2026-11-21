@@ -38,11 +38,11 @@ pub fn get_theme_color(UInt64, Int32, Int32, Int32) -> UInt32 raise @Win32Runtim
 
 pub fn get_theme_int(UInt64, Int32, Int32, Int32) -> Int32 raise @Win32Runtime.Win32Failure
 
-pub fn open_theme_data(hwnd? : UInt64, String) -> UInt64
+pub fn open_theme_data(String, hwnd? : UInt64) -> UInt64
 
-pub fn open_theme_data_ex(hwnd? : UInt64, String, flags? : UInt32) -> UInt64
+pub fn open_theme_data_ex(String, hwnd? : UInt64, flags? : UInt32) -> UInt64
 
-pub fn open_theme_data_for_dpi(hwnd? : UInt64, String, UInt32) -> UInt64
+pub fn open_theme_data_for_dpi(String, UInt32, hwnd? : UInt64) -> UInt64
 
 pub fn set_window_theme(UInt64, sub_app_name? : String, sub_id_list? : String) -> Unit raise @Win32Runtime.Win32Failure
 

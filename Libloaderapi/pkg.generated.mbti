@@ -26,7 +26,7 @@ pub fn get_proc_address(UInt64, String) -> UInt64 raise @Win32Runtime.Win32Failu
 
 pub fn load_library_ex(String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn load_resource(h_module? : UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn load_resource(UInt64, h_module? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn remove_dll_directory(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

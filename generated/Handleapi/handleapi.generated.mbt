@@ -43,14 +43,14 @@ pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
-pub fn close_handle(h_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_handle_sys(h_object))
+pub fn close_handle(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_handle_sys(object))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_handle(h_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_object)
+pub fn close_handle(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(object)
   @Win32Runtime.raise_not_implemented()
 }
 

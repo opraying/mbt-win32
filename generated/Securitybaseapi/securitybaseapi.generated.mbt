@@ -238,14 +238,14 @@ pub extern "C" fn revert_to_self_sys() -> Int32 = "RevertToSelf"
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
 #cfg(platform="windows")
-pub fn impersonate_logged_on_user(h_token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(impersonate_logged_on_user_sys(h_token))
+pub fn impersonate_logged_on_user(token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(impersonate_logged_on_user_sys(token))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn impersonate_logged_on_user(h_token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_token)
+pub fn impersonate_logged_on_user(token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(token)
   @Win32Runtime.raise_not_implemented()
 }
 

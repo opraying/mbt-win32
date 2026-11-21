@@ -8,7 +8,7 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Urlmon"
 
-pub fn co_internet_combine_url(String, String, combine_flags? : UInt32, UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure
+pub fn co_internet_combine_url(String, String, Bytes, UInt32, combine_flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn co_internet_compare_url(String, String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -16,7 +16,7 @@ pub fn co_internet_get_protocol_flags(String, UInt32) -> UInt32 raise @Win32Runt
 
 pub fn co_internet_is_feature_enabled(Int32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn co_internet_set_feature_enabled(Int32, flags? : UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn co_internet_set_feature_enabled(Int32, Bool, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn is_logging_enabled(String) -> Bool
 
@@ -25,7 +25,7 @@ pub fn is_valid_url(UInt64, String, UInt32) -> Unit raise @Win32Runtime.Win32Fai
 #deprecated
 pub fn logging_enabled_w(Bytes) -> Bool
 
-pub fn obtain_user_agent_string(UInt32, UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn obtain_user_agent_string(UInt32, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_co_internet_combine_url(Bytes, Bytes, UInt32, Bytes, UInt32, UInt64, UInt32) -> Result[Unit, Int32]
@@ -51,7 +51,7 @@ pub fn try_obtain_user_agent_string(UInt32, Bytes, Bytes) -> Result[Unit, Int32]
 #deprecated
 pub fn try_url_download_to_file_w(UInt64, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, Int32]
 
-pub fn url_download_to_file(UInt64, String, param2? : String, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn url_download_to_file(UInt64, String, UInt32, UInt64, param2? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

@@ -72,7 +72,7 @@ pub const SIZEOF_SID_AND_ATTRIBUTES : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Authz"
 
-pub fn authz_add_sids_to_context(UInt64, sids? : UInt64, UInt32, restricted_sids? : UInt64, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_add_sids_to_context(UInt64, UInt32, UInt32, sids? : UInt64, restricted_sids? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn authz_free_audit_event(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -88,29 +88,29 @@ pub fn authz_get_information_from_context(UInt64, Int32, UInt32, UInt64) -> UInt
 
 pub fn authz_initialize_compound_context(UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_context_from_authz_context(flags? : UInt32, UInt64, p_expiration_time? : UInt64, UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_context_from_authz_context(UInt64, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_context_from_sid(flags? : UInt32, UInt64, UInt64, p_expiration_time? : UInt64, UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_context_from_sid(UInt64, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_context_from_token(flags? : UInt32, UInt64, UInt64, p_expiration_time? : UInt64, UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_context_from_token(UInt64, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn authz_initialize_remote_resource_manager(Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_resource_manager(flags? : UInt32, UInt64, UInt64, UInt64, sz_resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_resource_manager(UInt64, UInt64, UInt64, flags? : UInt32, resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_resource_manager_ex(flags? : UInt32, p_authz_init_info? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_resource_manager_ex(flags? : UInt32, authz_init_info? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_install_security_event_source(flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn authz_install_security_event_source(Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn authz_register_security_event_source(flags? : UInt32, String) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_register_security_event_source(String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_set_app_container_information(UInt64, UInt64, UInt32, p_capability_sids? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn authz_set_app_container_information(UInt64, UInt64, UInt32, capability_sids? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn authz_uninstall_security_event_source(flags? : UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn authz_uninstall_security_event_source(String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn authz_unregister_cap_change_notification(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn authz_unregister_security_event_source(flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn authz_unregister_security_event_source(Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn free_audit_event(UInt64) -> Result[Unit, UInt32]

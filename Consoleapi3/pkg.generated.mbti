@@ -71,7 +71,7 @@ pub fn expunge_console_command_history(String) -> Unit
 
 pub fn font_size(UInt64, UInt32) -> Int32
 
-pub fn get_console_alias(String, UInt32, String) -> (UInt32, UInt16)
+pub fn get_console_alias(String, Bytes, UInt32, String) -> UInt32
 
 pub fn get_console_aliases_length(String) -> UInt32
 

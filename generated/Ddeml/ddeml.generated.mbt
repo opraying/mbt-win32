@@ -103,14 +103,14 @@ pub extern "C" fn dde_uninitialize(id_inst : UInt32) -> Int32 = "DdeUninitialize
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
 #cfg(platform="windows")
-pub fn dde_impersonate_client(h_conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(dde_impersonate_client_sys(h_conv))
+pub fn dde_impersonate_client(conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(dde_impersonate_client_sys(conv))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn dde_impersonate_client(h_conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_conv)
+pub fn dde_impersonate_client(conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(conv)
   @Win32Runtime.raise_not_implemented()
 }
 

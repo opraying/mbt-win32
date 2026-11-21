@@ -118,7 +118,7 @@ pub const WIN32_PACKAGE : String = "Bluetoothapis"
 
 pub fn authenticate_device_ex(UInt64, UInt64, Bytes, UInt64, Int32) -> Result[Unit, UInt32]
 
-pub fn bluetooth_display_device_properties(hwnd_parent? : UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn bluetooth_display_device_properties(Bytes, hwnd_parent? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn bluetooth_find_device_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

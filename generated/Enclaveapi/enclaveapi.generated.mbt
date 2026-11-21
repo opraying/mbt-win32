@@ -240,18 +240,18 @@ pub extern "C" fn terminate_enclave_sys(lp_address : UInt64, f_wait : Int32) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
-pub fn call_enclave(routine : Int64, parameter : UInt64, f_wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
   let return_value_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(call_enclave_sys(routine, parameter, if f_wait_for_thread { 1 } else { 0 }, return_value_out))
+  @Win32Runtime.check_win32_bool(call_enclave_sys(routine, parameter, if wait_for_thread { 1 } else { 0 }, return_value_out))
   @Win32Runtime.read_u64_le(return_value_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn call_enclave(routine : Int64, parameter : UInt64, f_wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(routine)
   ignore(parameter)
-  ignore(f_wait_for_thread)
+  ignore(wait_for_thread)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -277,13 +277,14 @@ pub fn delete_enclave(address : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn enclave_copy_into_enclave(enclave_address : UInt64, unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(enclave_copy_into_enclave_sys(enclave_address, unsecure_address, number_of_bytes))
+pub fn enclave_copy_into_enclave(enclave_address : Bytes, unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(enclave_address)
+  @Win32Runtime.check_hresult(enclave_copy_into_enclave_sys(@Win32Runtime.bytes_ptr(enclave_address), unsecure_address, number_of_bytes))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_copy_into_enclave(enclave_address : UInt64, unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_into_enclave(enclave_address : Bytes, unsecure_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(enclave_address)
   ignore(unsecure_address)
   ignore(number_of_bytes)
@@ -295,13 +296,14 @@ pub fn enclave_copy_into_enclave(enclave_address : UInt64, unsecure_address : UI
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 #cfg(platform="windows")
-pub fn enclave_copy_out_of_enclave(unsecure_address : UInt64, enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(enclave_copy_out_of_enclave_sys(unsecure_address, enclave_address, number_of_bytes))
+pub fn enclave_copy_out_of_enclave(unsecure_address : Bytes, enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(unsecure_address)
+  @Win32Runtime.check_hresult(enclave_copy_out_of_enclave_sys(@Win32Runtime.bytes_ptr(unsecure_address), enclave_address, number_of_bytes))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enclave_copy_out_of_enclave(unsecure_address : UInt64, enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn enclave_copy_out_of_enclave(unsecure_address : Bytes, enclave_address : UInt64, number_of_bytes : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(unsecure_address)
   ignore(enclave_address)
   ignore(number_of_bytes)
@@ -353,17 +355,17 @@ pub fn enclave_restrict_containing_process_access(restrict_access : Bool) -> Boo
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave>
 #cfg(platform="windows")
-pub fn initialize_enclave(h_process : UInt64, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn initialize_enclave(process : UInt64, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   let enclave_error_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(enclave_error_out)
-  @Win32Runtime.check_win32_bool(initialize_enclave_sys(h_process, address, enclave_information, info_length, @Win32Runtime.bytes_ptr(enclave_error_out)))
+  @Win32Runtime.check_win32_bool(initialize_enclave_sys(process, address, enclave_information, info_length, @Win32Runtime.bytes_ptr(enclave_error_out)))
   @Win32Runtime.read_u32_le(enclave_error_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn initialize_enclave(h_process : UInt64, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn initialize_enclave(process : UInt64, address : UInt64, enclave_information : UInt64, info_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(address)
   ignore(enclave_information)
   ignore(info_length)
@@ -377,18 +379,18 @@ pub fn initialize_enclave(h_process : UInt64, address : UInt64, enclave_informat
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata>
 #cfg(platform="windows")
-pub fn load_enclave_data(h_process : UInt64, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn load_enclave_data(process : UInt64, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let number_of_bytes_written_out = Bytes::make(8, b'\x00')
   let enclave_error_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(enclave_error_out)
-  @Win32Runtime.check_win32_bool(load_enclave_data_sys(h_process, address, buffer, size, fl_protect, page_information, info_length, number_of_bytes_written_out, @Win32Runtime.bytes_ptr(enclave_error_out)))
+  @Win32Runtime.check_win32_bool(load_enclave_data_sys(process, address, buffer, size, fl_protect, page_information, info_length, number_of_bytes_written_out, @Win32Runtime.bytes_ptr(enclave_error_out)))
   (@Win32Runtime.read_u64_le(number_of_bytes_written_out, 0), @Win32Runtime.read_u32_le(enclave_error_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn load_enclave_data(h_process : UInt64, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn load_enclave_data(process : UInt64, address : UInt64, buffer : UInt64, size : UInt64, fl_protect : UInt32, page_information : UInt64, info_length : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(address)
   ignore(buffer)
   ignore(size)
@@ -424,15 +426,15 @@ pub fn load_enclave_image(enclave_address : UInt64, image_name : String) -> Unit
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>
 #cfg(platform="windows")
-pub fn terminate_enclave(address : UInt64, f_wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(terminate_enclave_sys(address, if f_wait { 1 } else { 0 }))
+pub fn terminate_enclave(address : UInt64, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(terminate_enclave_sys(address, if wait { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn terminate_enclave(address : UInt64, f_wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn terminate_enclave(address : UInt64, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(address)
-  ignore(f_wait)
+  ignore(wait)
   @Win32Runtime.raise_not_implemented()
 }
 

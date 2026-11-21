@@ -11,7 +11,8 @@ pub struct ParamIr {
   name : String
   ty : TypeIr
   /// winmd Param flags: In=0x1, Out=0x2, Optional=0x10 (ECMA ParamAttributes),
-  /// plus `PARAM_FLAG_RESERVED` for `[Reserved]` params. 0 when unknown (RDL).
+  /// plus `PARAM_FLAG_RESERVED` for `[Reserved]` params and `PARAM_FLAG_ARRAY`
+  /// for `[NativeArrayInfo]` / `[MemorySize]` buffers. 0 when unknown (RDL).
   flags : Int
 }
 
@@ -23,6 +24,10 @@ pub const PARAM_FLAG_OPTIONAL : Int = 0x10
 
 ///|
 pub const PARAM_FLAG_RESERVED : Int = 0x10000
+
+///|
+/// `[NativeArrayInfo]` / `[MemorySize]`: the pointer is a caller-sized buffer.
+pub const PARAM_FLAG_ARRAY : Int = 0x20000
 
 ///|
 /// `[Optional]` or `[Reserved]` (NULL must be passable).

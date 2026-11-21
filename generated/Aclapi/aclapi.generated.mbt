@@ -366,17 +366,17 @@ pub extern "C" fn set_security_info_sys(handle : UInt64, object_type : Int32, se
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamew>
 #cfg(platform="windows")
-pub fn build_explicit_access_with_name(p_explicit_access : Bytes, p_trustee_name? : String, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32) -> Unit {
-  let p_trustee_name_w = p_trustee_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(p_trustee_name_w)
-  build_explicit_access_with_name_w(p_explicit_access, @Win32Runtime.wide_cstr_ptr_opt(p_trustee_name_w), access_permissions, access_mode, inheritance)
+pub fn build_explicit_access_with_name(explicit_access : Bytes, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32, trustee_name? : String) -> Unit {
+  let trustee_name_w = trustee_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(trustee_name_w)
+  build_explicit_access_with_name_w(explicit_access, @Win32Runtime.wide_cstr_ptr_opt(trustee_name_w), access_permissions, access_mode, inheritance)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn build_explicit_access_with_name(p_explicit_access : Bytes, p_trustee_name? : String, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32) -> Unit {
-  ignore(p_explicit_access)
-  ignore(p_trustee_name)
+pub fn build_explicit_access_with_name(explicit_access : Bytes, access_permissions : UInt32, access_mode : Int32, inheritance : UInt32, trustee_name? : String) -> Unit {
+  ignore(explicit_access)
+  ignore(trustee_name)
   ignore(access_permissions)
   ignore(access_mode)
   ignore(inheritance)
@@ -390,23 +390,23 @@ pub fn build_explicit_access_with_name(p_explicit_access : Bytes, p_trustee_name
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildsecuritydescriptorw>
 #cfg(platform="windows")
-pub fn build_security_descriptor(p_owner? : UInt64 = 0UL, p_group? : UInt64 = 0UL, c_count_of_access_entries : UInt32, p_list_of_access_entries? : UInt64 = 0UL, c_count_of_audit_entries : UInt32, p_list_of_audit_entries? : UInt64 = 0UL, p_old_sd? : UInt64 = 0UL) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let p_size_new_sd_out = Bytes::make(8, b'\x00')
-  let p_new_sd_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(build_security_descriptor_w(p_owner, p_group, c_count_of_access_entries, p_list_of_access_entries, c_count_of_audit_entries, p_list_of_audit_entries, p_old_sd, p_size_new_sd_out, p_new_sd_out))
-  (@Win32Runtime.read_u32_le(p_size_new_sd_out, 0), @Win32Runtime.read_u64_le(p_new_sd_out, 0))
+pub fn build_security_descriptor(c_count_of_access_entries : UInt32, c_count_of_audit_entries : UInt32, owner? : UInt64 = 0UL, group? : UInt64 = 0UL, list_of_access_entries? : UInt64 = 0UL, list_of_audit_entries? : UInt64 = 0UL, old_sd? : UInt64 = 0UL) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+  let size_new_sd_out = Bytes::make(8, b'\x00')
+  let new_sd_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(build_security_descriptor_w(owner, group, c_count_of_access_entries, list_of_access_entries, c_count_of_audit_entries, list_of_audit_entries, old_sd, size_new_sd_out, new_sd_out))
+  (@Win32Runtime.read_u32_le(size_new_sd_out, 0), @Win32Runtime.read_u64_le(new_sd_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn build_security_descriptor(p_owner? : UInt64 = 0UL, p_group? : UInt64 = 0UL, c_count_of_access_entries : UInt32, p_list_of_access_entries? : UInt64 = 0UL, c_count_of_audit_entries : UInt32, p_list_of_audit_entries? : UInt64 = 0UL, p_old_sd? : UInt64 = 0UL) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  ignore(p_owner)
-  ignore(p_group)
+pub fn build_security_descriptor(c_count_of_access_entries : UInt32, c_count_of_audit_entries : UInt32, owner? : UInt64 = 0UL, group? : UInt64 = 0UL, list_of_access_entries? : UInt64 = 0UL, list_of_audit_entries? : UInt64 = 0UL, old_sd? : UInt64 = 0UL) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(owner)
+  ignore(group)
   ignore(c_count_of_access_entries)
-  ignore(p_list_of_access_entries)
+  ignore(list_of_access_entries)
   ignore(c_count_of_audit_entries)
-  ignore(p_list_of_audit_entries)
-  ignore(p_old_sd)
+  ignore(list_of_audit_entries)
+  ignore(old_sd)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -415,17 +415,17 @@ pub fn build_security_descriptor(p_owner? : UInt64 = 0UL, p_group? : UInt64 = 0U
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamew>
 #cfg(platform="windows")
-pub fn build_trustee_with_name(p_trustee : Bytes, p_name? : String) -> Unit {
-  let p_name_w = p_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(p_name_w)
-  build_trustee_with_name_w(p_trustee, @Win32Runtime.wide_cstr_ptr_opt(p_name_w))
+pub fn build_trustee_with_name(trustee : Bytes, name? : String) -> Unit {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  build_trustee_with_name_w(trustee, @Win32Runtime.wide_cstr_ptr_opt(name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn build_trustee_with_name(p_trustee : Bytes, p_name? : String) -> Unit {
-  ignore(p_trustee)
-  ignore(p_name)
+pub fn build_trustee_with_name(trustee : Bytes, name? : String) -> Unit {
+  ignore(trustee)
+  ignore(name)
   ()
 }
 
@@ -435,14 +435,14 @@ pub fn build_trustee_with_name(p_trustee : Bytes, p_name? : String) -> Unit {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-freeinheritedfromarray>
 #cfg(platform="windows")
-pub fn free_inherited_from_array(p_inherit_array : Bytes, ace_cnt : UInt16, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(free_inherited_from_array_sys(p_inherit_array, ace_cnt, pfn_array))
+pub fn free_inherited_from_array(inherit_array : Bytes, ace_cnt : UInt16, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(free_inherited_from_array_sys(inherit_array, ace_cnt, pfn_array))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn free_inherited_from_array(p_inherit_array : Bytes, ace_cnt : UInt16, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(p_inherit_array)
+pub fn free_inherited_from_array(inherit_array : Bytes, ace_cnt : UInt16, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(inherit_array)
   ignore(ace_cnt)
   ignore(pfn_array)
   @Win32Runtime.raise_not_implemented()
@@ -455,18 +455,18 @@ pub fn free_inherited_from_array(p_inherit_array : Bytes, ace_cnt : UInt16, pfn_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getauditedpermissionsfromaclw>
 #cfg(platform="windows")
-pub fn get_audited_permissions_from_acl(pacl : Bytes, p_trustee : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
-  let p_successful_audited_rights_out = Bytes::make(8, b'\x00')
-  let p_failed_audit_rights_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_audited_permissions_from_acl_w(pacl, p_trustee, p_successful_audited_rights_out, p_failed_audit_rights_out))
-  (@Win32Runtime.read_u32_le(p_successful_audited_rights_out, 0), @Win32Runtime.read_u32_le(p_failed_audit_rights_out, 0))
+pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  let successful_audited_rights_out = Bytes::make(8, b'\x00')
+  let failed_audit_rights_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_audited_permissions_from_acl_w(pacl, trustee, successful_audited_rights_out, failed_audit_rights_out))
+  (@Win32Runtime.read_u32_le(successful_audited_rights_out, 0), @Win32Runtime.read_u32_le(failed_audit_rights_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_audited_permissions_from_acl(pacl : Bytes, p_trustee : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(pacl)
-  ignore(p_trustee)
+  ignore(trustee)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -477,17 +477,17 @@ pub fn get_audited_permissions_from_acl(pacl : Bytes, p_trustee : Bytes) -> (UIn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-geteffectiverightsfromaclw>
 #cfg(platform="windows")
-pub fn get_effective_rights_from_acl(pacl : Bytes, p_trustee : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let p_access_rights_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_effective_rights_from_acl_w(pacl, p_trustee, p_access_rights_out))
-  @Win32Runtime.read_u32_le(p_access_rights_out, 0)
+pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let access_rights_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_effective_rights_from_acl_w(pacl, trustee, access_rights_out))
+  @Win32Runtime.read_u32_le(access_rights_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_effective_rights_from_acl(pacl : Bytes, p_trustee : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(pacl)
-  ignore(p_trustee)
+  ignore(trustee)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -499,10 +499,10 @@ pub fn get_effective_rights_from_acl(pacl : Bytes, p_trustee : Bytes) -> UInt32 
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromaclw>
 #cfg(platform="windows")
 pub fn get_explicit_entries_from_acl(pacl : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  let pc_count_of_explicit_entries_out = Bytes::make(8, b'\x00')
-  let p_list_of_explicit_entries_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_explicit_entries_from_acl_w(pacl, pc_count_of_explicit_entries_out, p_list_of_explicit_entries_out))
-  (@Win32Runtime.read_u32_le(pc_count_of_explicit_entries_out, 0), @Win32Runtime.read_u64_le(p_list_of_explicit_entries_out, 0))
+  let count_of_explicit_entries_out = Bytes::make(8, b'\x00')
+  let list_of_explicit_entries_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_explicit_entries_from_acl_w(pacl, count_of_explicit_entries_out, list_of_explicit_entries_out))
+  (@Win32Runtime.read_u32_le(count_of_explicit_entries_out, 0), @Win32Runtime.read_u64_le(list_of_explicit_entries_out, 0))
 }
 
 ///|
@@ -518,25 +518,25 @@ pub fn get_explicit_entries_from_acl(pacl : Bytes) -> (UInt32, UInt64) raise @Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getinheritancesourcew>
 #cfg(platform="windows")
-pub fn get_inheritance_source(p_object_name : String, object_type : Int32, security_info : UInt32, container : Bool, p_object_class_guids? : UInt64 = 0UL, guid_count : UInt32, p_acl : Bytes, pfn_array? : UInt64 = 0UL, p_generic_mapping : Bytes, p_inherit_array : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  let p_object_name_w = @Win32Runtime.to_wide_cstr(p_object_name)
-  defer @Win32Runtime.keep_alive(p_object_name_w)
-  @Win32Runtime.check_win32_error(get_inheritance_source_w(@Win32Runtime.wide_cstr_ptr(p_object_name_w), object_type, security_info, if container { 1 } else { 0 }, p_object_class_guids, guid_count, p_acl, pfn_array, p_generic_mapping, p_inherit_array))
+pub fn get_inheritance_source(object_name : String, object_type : Int32, security_info : UInt32, container : Bool, guid_count : UInt32, acl : Bytes, generic_mapping : Bytes, inherit_array : Bytes, object_class_guids? : UInt64 = 0UL, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  let object_name_w = @Win32Runtime.to_wide_cstr(object_name)
+  defer @Win32Runtime.keep_alive(object_name_w)
+  @Win32Runtime.check_win32_error(get_inheritance_source_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, if container { 1 } else { 0 }, object_class_guids, guid_count, acl, pfn_array, generic_mapping, inherit_array))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_inheritance_source(p_object_name : String, object_type : Int32, security_info : UInt32, container : Bool, p_object_class_guids? : UInt64 = 0UL, guid_count : UInt32, p_acl : Bytes, pfn_array? : UInt64 = 0UL, p_generic_mapping : Bytes, p_inherit_array : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(p_object_name)
+pub fn get_inheritance_source(object_name : String, object_type : Int32, security_info : UInt32, container : Bool, guid_count : UInt32, acl : Bytes, generic_mapping : Bytes, inherit_array : Bytes, object_class_guids? : UInt64 = 0UL, pfn_array? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(object_name)
   ignore(object_type)
   ignore(security_info)
   ignore(container)
-  ignore(p_object_class_guids)
+  ignore(object_class_guids)
   ignore(guid_count)
-  ignore(p_acl)
+  ignore(acl)
   ignore(pfn_array)
-  ignore(p_generic_mapping)
-  ignore(p_inherit_array)
+  ignore(generic_mapping)
+  ignore(inherit_array)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -547,9 +547,9 @@ pub fn get_inheritance_source(p_object_name : String, object_type : Int32, secur
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfow>
 #cfg(platform="windows")
-pub fn get_named_security_info(p_object_name : String, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  let p_object_name_w = @Win32Runtime.to_wide_cstr(p_object_name)
-  defer @Win32Runtime.keep_alive(p_object_name_w)
+pub fn get_named_security_info(object_name : String, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let object_name_w = @Win32Runtime.to_wide_cstr(object_name)
+  defer @Win32Runtime.keep_alive(object_name_w)
   let ppsid_owner_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(ppsid_owner_out)
   let ppsid_group_out = Bytes::make(8, b'\x00')
@@ -559,14 +559,14 @@ pub fn get_named_security_info(p_object_name : String, object_type : Int32, secu
   let pp_sacl_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(pp_sacl_out)
   let pp_security_descriptor_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(get_named_security_info_w(@Win32Runtime.wide_cstr_ptr(p_object_name_w), object_type, security_info, @Win32Runtime.bytes_ptr(ppsid_owner_out), @Win32Runtime.bytes_ptr(ppsid_group_out), @Win32Runtime.bytes_ptr(pp_dacl_out), @Win32Runtime.bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
+  @Win32Runtime.check_win32_error(get_named_security_info_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, @Win32Runtime.bytes_ptr(ppsid_owner_out), @Win32Runtime.bytes_ptr(ppsid_group_out), @Win32Runtime.bytes_ptr(pp_dacl_out), @Win32Runtime.bytes_ptr(pp_sacl_out), pp_security_descriptor_out))
   (@Win32Runtime.read_u64_le(ppsid_owner_out, 0), @Win32Runtime.read_u64_le(ppsid_group_out, 0), @Win32Runtime.read_u64_le(pp_dacl_out, 0), @Win32Runtime.read_u64_le(pp_sacl_out, 0), @Win32Runtime.read_u64_le(pp_security_descriptor_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_named_security_info(p_object_name : String, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
-  ignore(p_object_name)
+pub fn get_named_security_info(object_name : String, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(object_name)
   ignore(object_type)
   ignore(security_info)
   @Win32Runtime.raise_not_implemented()
@@ -610,25 +610,25 @@ pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-lookupsecuritydescriptorpartsw>
 #cfg(platform="windows")
-pub fn lookup_security_descriptor_parts(p_sd : UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let pp_owner_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(pp_owner_out)
   let pp_group_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(pp_group_out)
-  let pc_count_of_access_entries_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pc_count_of_access_entries_out)
+  let count_of_access_entries_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(count_of_access_entries_out)
   let pp_list_of_access_entries_out = Bytes::make(8, b'\x00')
-  let pc_count_of_audit_entries_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(pc_count_of_audit_entries_out)
+  let count_of_audit_entries_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(count_of_audit_entries_out)
   let pp_list_of_audit_entries_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_w(@Win32Runtime.bytes_ptr(pp_owner_out), @Win32Runtime.bytes_ptr(pp_group_out), @Win32Runtime.bytes_ptr(pc_count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.bytes_ptr(pc_count_of_audit_entries_out), pp_list_of_audit_entries_out, p_sd))
-  (@Win32Runtime.read_u64_le(pp_owner_out, 0), @Win32Runtime.read_u64_le(pp_group_out, 0), @Win32Runtime.read_u32_le(pc_count_of_access_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le(pc_count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_audit_entries_out, 0))
+  @Win32Runtime.check_win32_error(lookup_security_descriptor_parts_w(@Win32Runtime.bytes_ptr(pp_owner_out), @Win32Runtime.bytes_ptr(pp_group_out), @Win32Runtime.bytes_ptr(count_of_access_entries_out), pp_list_of_access_entries_out, @Win32Runtime.bytes_ptr(count_of_audit_entries_out), pp_list_of_audit_entries_out, sd))
+  (@Win32Runtime.read_u64_le(pp_owner_out, 0), @Win32Runtime.read_u64_le(pp_group_out, 0), @Win32Runtime.read_u32_le(count_of_access_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_access_entries_out, 0), @Win32Runtime.read_u32_le(count_of_audit_entries_out, 0), @Win32Runtime.read_u64_le(pp_list_of_audit_entries_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn lookup_security_descriptor_parts(p_sd : UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
-  ignore(p_sd)
+pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(sd)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -639,17 +639,17 @@ pub fn lookup_security_descriptor_parts(p_sd : UInt64) -> (UInt64, UInt64, UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinaclw>
 #cfg(platform="windows")
-pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, p_list_of_explicit_entries? : UInt64 = 0UL, old_acl? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, list_of_explicit_entries? : UInt64 = 0UL, old_acl? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let new_acl_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(set_entries_in_acl_w(c_count_of_explicit_entries, p_list_of_explicit_entries, old_acl, new_acl_out))
+  @Win32Runtime.check_win32_error(set_entries_in_acl_w(c_count_of_explicit_entries, list_of_explicit_entries, old_acl, new_acl_out))
   @Win32Runtime.read_u64_le(new_acl_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, p_list_of_explicit_entries? : UInt64 = 0UL, old_acl? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, list_of_explicit_entries? : UInt64 = 0UL, old_acl? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(c_count_of_explicit_entries)
-  ignore(p_list_of_explicit_entries)
+  ignore(list_of_explicit_entries)
   ignore(old_acl)
   @Win32Runtime.raise_not_implemented()
 }
@@ -660,22 +660,22 @@ pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, p_list_of_explic
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow>
 #cfg(platform="windows")
-pub fn set_named_security_info(p_object_name : String, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, p_dacl? : UInt64 = 0UL, p_sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  let p_object_name_w = @Win32Runtime.to_wide_cstr(p_object_name)
-  defer @Win32Runtime.keep_alive(p_object_name_w)
-  @Win32Runtime.check_win32_error(set_named_security_info_w(@Win32Runtime.wide_cstr_ptr(p_object_name_w), object_type, security_info, psid_owner, psid_group, p_dacl, p_sacl))
+pub fn set_named_security_info(object_name : String, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  let object_name_w = @Win32Runtime.to_wide_cstr(object_name)
+  defer @Win32Runtime.keep_alive(object_name_w)
+  @Win32Runtime.check_win32_error(set_named_security_info_w(@Win32Runtime.wide_cstr_ptr(object_name_w), object_type, security_info, psid_owner, psid_group, dacl, sacl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_named_security_info(p_object_name : String, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, p_dacl? : UInt64 = 0UL, p_sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(p_object_name)
+pub fn set_named_security_info(object_name : String, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(object_name)
   ignore(object_type)
   ignore(security_info)
   ignore(psid_owner)
   ignore(psid_group)
-  ignore(p_dacl)
-  ignore(p_sacl)
+  ignore(dacl)
+  ignore(sacl)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -685,20 +685,20 @@ pub fn set_named_security_info(p_object_name : String, object_type : Int32, secu
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>
 #cfg(platform="windows")
-pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, p_dacl? : UInt64 = 0UL, p_sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(set_security_info_sys(handle, object_type, security_info, psid_owner, psid_group, p_dacl, p_sacl))
+pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(set_security_info_sys(handle, object_type, security_info, psid_owner, psid_group, dacl, sacl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, p_dacl? : UInt64 = 0UL, p_sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(handle)
   ignore(object_type)
   ignore(security_info)
   ignore(psid_owner)
   ignore(psid_group)
-  ignore(p_dacl)
-  ignore(p_sacl)
+  ignore(dacl)
+  ignore(sacl)
   @Win32Runtime.raise_not_implemented()
 }
 

@@ -179,7 +179,7 @@ pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createprivatenamespacew>
 #cfg(platform="windows")
-pub fn create_private_namespace(private_namespace_attributes? : UInt64 = 0UL, boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+pub fn create_private_namespace(boundary_descriptor : UInt64, alias_prefix : String, private_namespace_attributes? : UInt64 = 0UL) -> UInt64 {
   let alias_prefix_w = @Win32Runtime.to_wide_cstr(alias_prefix)
   defer @Win32Runtime.keep_alive(alias_prefix_w)
   create_private_namespace_w(private_namespace_attributes, boundary_descriptor, @Win32Runtime.wide_cstr_ptr(alias_prefix_w))
@@ -187,7 +187,7 @@ pub fn create_private_namespace(private_namespace_attributes? : UInt64 = 0UL, bo
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_private_namespace(private_namespace_attributes? : UInt64 = 0UL, boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+pub fn create_private_namespace(boundary_descriptor : UInt64, alias_prefix : String, private_namespace_attributes? : UInt64 = 0UL) -> UInt64 {
   ignore(private_namespace_attributes)
   ignore(boundary_descriptor)
   ignore(alias_prefix)

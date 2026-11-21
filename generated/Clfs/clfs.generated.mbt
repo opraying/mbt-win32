@@ -257,14 +257,14 @@ pub extern "C" fn validate_log_sys(psz_log_file_name : UInt64, psa_log_file : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-closeandresetlogfile>
 #cfg(platform="windows")
-pub fn close_and_reset_log_file(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_and_reset_log_file_sys(h_log))
+pub fn close_and_reset_log_file(log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_and_reset_log_file_sys(log))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_and_reset_log_file(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_log)
+pub fn close_and_reset_log_file(log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(log)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -274,21 +274,21 @@ pub fn close_and_reset_log_file(h_log : UInt64) -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
 #cfg(platform="windows")
-pub fn create_log_file(log_file_name : String, f_desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_log_file(log_file_name : String, desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, create_disposition : UInt32, flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
   let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
   defer @Win32Runtime.keep_alive(log_file_name_w)
-  @Win32Runtime.check_win32_handle(create_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), f_desired_access, share_mode, psa_log_file, f_create_disposition, f_flags_and_attributes))
+  @Win32Runtime.check_win32_handle(create_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), desired_access, share_mode, psa_log_file, create_disposition, flags_and_attributes))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_log_file(log_file_name : String, f_desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_log_file(log_file_name : String, desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, create_disposition : UInt32, flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(log_file_name)
-  ignore(f_desired_access)
+  ignore(desired_access)
   ignore(share_mode)
   ignore(psa_log_file)
-  ignore(f_create_disposition)
-  ignore(f_flags_and_attributes)
+  ignore(create_disposition)
+  ignore(flags_and_attributes)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -298,14 +298,14 @@ pub fn create_log_file(log_file_name : String, f_desired_access : UInt32, share_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogbyhandle>
 #cfg(platform="windows")
-pub fn delete_log_by_handle(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(delete_log_by_handle_sys(h_log))
+pub fn delete_log_by_handle(log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_log_by_handle_sys(log))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_log_by_handle(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_log)
+pub fn delete_log_by_handle(log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(log)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -335,15 +335,15 @@ pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit rai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
 #cfg(platform="windows")
-pub fn flush_log_buffers(pv_marshal : UInt64, p_overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(flush_log_buffers_sys(pv_marshal, p_overlapped))
+pub fn flush_log_buffers(pv_marshal : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_log_buffers_sys(pv_marshal, overlapped))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_log_buffers(pv_marshal : UInt64, p_overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_log_buffers(pv_marshal : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pv_marshal)
-  ignore(p_overlapped)
+  ignore(overlapped)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -353,14 +353,14 @@ pub fn flush_log_buffers(pv_marshal : UInt64, p_overlapped? : UInt64 = 0UL) -> U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-getlogfileinformation>
 #cfg(platform="windows")
-pub fn get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(get_log_file_information_sys(h_log, pinfo_buffer, cb_buffer))
+pub fn get_log_file_information(log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_log_file_information_sys(log, pinfo_buffer, cb_buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_log)
+pub fn get_log_file_information(log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(log)
   ignore(pinfo_buffer)
   ignore(cb_buffer)
   @Win32Runtime.raise_not_implemented()
@@ -372,14 +372,14 @@ pub fn get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
 #cfg(platform="windows")
-pub fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_log_archive_mode_sys(h_log, e_mode))
+pub fn set_log_archive_mode(log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_log_archive_mode_sys(log, e_mode))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_log)
+pub fn set_log_archive_mode(log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(log)
   ignore(e_mode)
   @Win32Runtime.raise_not_implemented()
 }

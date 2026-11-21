@@ -64,7 +64,7 @@ pub fn release_encryption_certificate_hash_list(Bytes) -> Unit
 
 pub fn remove_users_from_encrypted_file(String, Bytes) -> UInt32
 
-pub fn set_encrypted_file_metadata(String, pb_old_metadata? : UInt64, UInt64, Bytes, UInt32, p_certificates_added? : UInt64) -> UInt32
+pub fn set_encrypted_file_metadata(String, UInt64, Bytes, UInt32, pb_old_metadata? : UInt64, certificates_added? : UInt64) -> UInt32
 
 pub fn try_add_users_to_encrypted_file(UInt64, Bytes) -> Result[Unit, UInt32]
 

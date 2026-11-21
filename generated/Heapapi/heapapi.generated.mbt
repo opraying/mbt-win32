@@ -184,14 +184,14 @@ pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
 #cfg(platform="windows")
-pub fn heap_destroy(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_destroy_sys(h_heap))
+pub fn heap_destroy(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_destroy_sys(heap))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_destroy(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_heap)
+pub fn heap_destroy(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -201,14 +201,14 @@ pub fn heap_destroy(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
 #cfg(platform="windows")
-pub fn heap_free(h_heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_free_sys(h_heap, flags, mem))
+pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_free_sys(heap, flags, mem))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_free(h_heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_heap)
+pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(heap)
   ignore(flags)
   ignore(mem)
   @Win32Runtime.raise_not_implemented()
@@ -220,14 +220,14 @@ pub fn heap_free(h_heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
 #cfg(platform="windows")
-pub fn heap_lock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_lock_sys(h_heap))
+pub fn heap_lock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_lock_sys(heap))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_lock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_heap)
+pub fn heap_lock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -237,14 +237,14 @@ pub fn heap_lock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
 #cfg(platform="windows")
-pub fn heap_unlock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_unlock_sys(h_heap))
+pub fn heap_unlock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_unlock_sys(heap))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_unlock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_heap)
+pub fn heap_unlock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -254,14 +254,14 @@ pub fn heap_unlock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
 #cfg(platform="windows")
-pub fn heap_walk(h_heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_walk_sys(h_heap, entry))
+pub fn heap_walk(heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_walk_sys(heap, entry))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_walk(h_heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_heap)
+pub fn heap_walk(heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(heap)
   ignore(entry)
   @Win32Runtime.raise_not_implemented()
 }

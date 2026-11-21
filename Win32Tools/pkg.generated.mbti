@@ -2,9 +2,11 @@
 package "opraying/win32/Win32Tools"
 
 // Values
-pub const EMIT_SCHEMA : String = "21"
+pub const EMIT_SCHEMA : String = "23"
 
-pub const IR_CACHE_SCHEMA : String = "wir8"
+pub const IR_CACHE_SCHEMA : String = "wir9"
+
+pub const PARAM_FLAG_ARRAY : Int32 = 0x20000
 
 pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
 

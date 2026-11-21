@@ -237,15 +237,15 @@ pub fn set_environment_variable(name : String, value? : String) -> Unit raise @W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
 #cfg(platform="windows")
-pub fn set_std_handle(std_handle : UInt32, h_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_std_handle_sys(std_handle, h_handle))
+pub fn set_std_handle(std_handle : UInt32, handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_std_handle_sys(std_handle, handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_std_handle(std_handle : UInt32, h_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_std_handle(std_handle : UInt32, handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(std_handle)
-  ignore(h_handle)
+  ignore(handle)
   @Win32Runtime.raise_not_implemented()
 }
 

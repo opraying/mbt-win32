@@ -127,14 +127,14 @@ pub extern "C" fn post_queued_completion_status_sys(completion_port : UInt64, dw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelio>
 #cfg(platform="windows")
-pub fn cancel_io(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(cancel_io_sys(h_file))
+pub fn cancel_io(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cancel_io_sys(file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cancel_io(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn cancel_io(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -144,14 +144,14 @@ pub fn cancel_io(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelioex>
 #cfg(platform="windows")
-pub fn cancel_io_ex(h_file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(cancel_io_ex_sys(h_file, overlapped))
+pub fn cancel_io_ex(file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cancel_io_ex_sys(file, overlapped))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cancel_io_ex(h_file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn cancel_io_ex(file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file)
   ignore(overlapped)
   @Win32Runtime.raise_not_implemented()
 }
@@ -162,14 +162,14 @@ pub fn cancel_io_ex(h_file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelsynchronousio>
 #cfg(platform="windows")
-pub fn cancel_synchronous_io(h_thread : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(cancel_synchronous_io_sys(h_thread))
+pub fn cancel_synchronous_io(thread : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cancel_synchronous_io_sys(thread))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cancel_synchronous_io(h_thread : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_thread)
+pub fn cancel_synchronous_io(thread : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(thread)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -179,13 +179,13 @@ pub fn cancel_synchronous_io(h_thread : UInt64) -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-createiocompletionport>
 #cfg(platform="windows")
-pub fn create_io_completion_port(file_handle : UInt64, existing_completion_port? : UInt64 = 0UL, completion_key : UInt64, number_of_concurrent_threads : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_io_completion_port(file_handle : UInt64, completion_key : UInt64, number_of_concurrent_threads : UInt32, existing_completion_port? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_handle(create_io_completion_port_sys(file_handle, existing_completion_port, completion_key, number_of_concurrent_threads))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_io_completion_port(file_handle : UInt64, existing_completion_port? : UInt64 = 0UL, completion_key : UInt64, number_of_concurrent_threads : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_io_completion_port(file_handle : UInt64, completion_key : UInt64, number_of_concurrent_threads : UInt32, existing_completion_port? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(file_handle)
   ignore(existing_completion_port)
   ignore(completion_key)
@@ -200,17 +200,18 @@ pub fn create_io_completion_port(file_handle : UInt64, existing_completion_port?
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-deviceiocontrol>
 #cfg(platform="windows")
-pub fn device_io_control(h_device : UInt64, io_control_code : UInt32, in_buffer? : UInt64 = 0UL, in_buffer_size : UInt32, out_buffer? : UInt64 = 0UL, out_buffer_size : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : Bytes, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_opt(out_buffer)
   let bytes_returned_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(bytes_returned_out)
-  @Win32Runtime.check_win32_bool(device_io_control_sys(h_device, io_control_code, in_buffer, in_buffer_size, out_buffer, out_buffer_size, @Win32Runtime.bytes_ptr(bytes_returned_out), overlapped))
+  @Win32Runtime.check_win32_bool(device_io_control_sys(device, io_control_code, in_buffer, in_buffer_size, @Win32Runtime.bytes_ptr_opt(out_buffer), out_buffer_size, @Win32Runtime.bytes_ptr(bytes_returned_out), overlapped))
   @Win32Runtime.read_u32_le(bytes_returned_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn device_io_control(h_device : UInt64, io_control_code : UInt32, in_buffer? : UInt64 = 0UL, in_buffer_size : UInt32, out_buffer? : UInt64 = 0UL, out_buffer_size : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_device)
+pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_size : UInt32, out_buffer_size : UInt32, in_buffer? : UInt64 = 0UL, out_buffer? : Bytes, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(device)
   ignore(io_control_code)
   ignore(in_buffer)
   ignore(in_buffer_size)
@@ -227,16 +228,16 @@ pub fn device_io_control(h_device : UInt64, io_control_code : UInt32, in_buffer?
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresult>
 #cfg(platform="windows")
-pub fn get_overlapped_result(h_file : UInt64, overlapped : UInt64, wait : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_overlapped_result(file : UInt64, overlapped : UInt64, wait : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   let number_of_bytes_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_overlapped_result_sys(h_file, overlapped, number_of_bytes_transferred_out, if wait { 1 } else { 0 }))
+  @Win32Runtime.check_win32_bool(get_overlapped_result_sys(file, overlapped, number_of_bytes_transferred_out, if wait { 1 } else { 0 }))
   @Win32Runtime.read_u32_le(number_of_bytes_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_overlapped_result(h_file : UInt64, overlapped : UInt64, wait : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn get_overlapped_result(file : UInt64, overlapped : UInt64, wait : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(file)
   ignore(overlapped)
   ignore(wait)
   @Win32Runtime.raise_not_implemented()
@@ -249,16 +250,16 @@ pub fn get_overlapped_result(h_file : UInt64, overlapped : UInt64, wait : Bool) 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresultex>
 #cfg(platform="windows")
-pub fn get_overlapped_result_ex(h_file : UInt64, overlapped : UInt64, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_overlapped_result_ex(file : UInt64, overlapped : UInt64, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   let number_of_bytes_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_overlapped_result_ex_sys(h_file, overlapped, number_of_bytes_transferred_out, milliseconds, if alertable { 1 } else { 0 }))
+  @Win32Runtime.check_win32_bool(get_overlapped_result_ex_sys(file, overlapped, number_of_bytes_transferred_out, milliseconds, if alertable { 1 } else { 0 }))
   @Win32Runtime.read_u32_le(number_of_bytes_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_overlapped_result_ex(h_file : UInt64, overlapped : UInt64, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn get_overlapped_result_ex(file : UInt64, overlapped : UInt64, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(file)
   ignore(overlapped)
   ignore(milliseconds)
   ignore(alertable)
@@ -295,20 +296,20 @@ pub fn get_queued_completion_status(completion_port : UInt64, milliseconds : UIn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatusex>
 #cfg(platform="windows")
-pub fn get_queued_completion_status_ex(completion_port : UInt64, completion_port_entries : Bytes, ul_count : UInt32, milliseconds : UInt32, f_alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let ul_num_entries_removed_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_queued_completion_status_ex_sys(completion_port, completion_port_entries, ul_count, ul_num_entries_removed_out, milliseconds, if f_alertable { 1 } else { 0 }))
-  @Win32Runtime.read_u32_le(ul_num_entries_removed_out, 0)
+pub fn get_queued_completion_status_ex(completion_port : UInt64, completion_port_entries : Bytes, count : UInt32, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let num_entries_removed_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_queued_completion_status_ex_sys(completion_port, completion_port_entries, count, num_entries_removed_out, milliseconds, if alertable { 1 } else { 0 }))
+  @Win32Runtime.read_u32_le(num_entries_removed_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_queued_completion_status_ex(completion_port : UInt64, completion_port_entries : Bytes, ul_count : UInt32, milliseconds : UInt32, f_alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_queued_completion_status_ex(completion_port : UInt64, completion_port_entries : Bytes, count : UInt32, milliseconds : UInt32, alertable : Bool) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(completion_port)
   ignore(completion_port_entries)
-  ignore(ul_count)
+  ignore(count)
   ignore(milliseconds)
-  ignore(f_alertable)
+  ignore(alertable)
   @Win32Runtime.raise_not_implemented()
 }
 

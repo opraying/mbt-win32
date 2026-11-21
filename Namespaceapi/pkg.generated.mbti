@@ -24,7 +24,7 @@ pub fn close_private_namespace(UInt64, flags? : UInt32) -> Unit raise @Win32Runt
 
 pub fn create_boundary_descriptor(String, flags? : UInt32) -> UInt64
 
-pub fn create_private_namespace(private_namespace_attributes? : UInt64, UInt64, String) -> UInt64
+pub fn create_private_namespace(UInt64, String, private_namespace_attributes? : UInt64) -> UInt64
 
 pub fn delete_boundary(UInt64) -> Unit
 

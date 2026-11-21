@@ -328,15 +328,17 @@ pub fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, output_buff
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
-pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, resolution : UInt32, service_async_info? : UInt64 = 0UL, csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, alias_buffer? : UInt64 = 0UL, lpdw_alias_buffer_length : Bytes) -> Int32 {
+pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, resolution : UInt32, csaddr_buffer : Bytes, lpdw_buffer_length : Bytes, lpdw_alias_buffer_length : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, service_async_info? : UInt64 = 0UL, alias_buffer? : Bytes) -> Int32 {
   let service_name_w = service_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(service_name_w)
-  get_address_by_name_w(name_space, service_type, @Win32Runtime.wide_cstr_ptr_opt(service_name_w), lpi_protocols, resolution, service_async_info, csaddr_buffer, lpdw_buffer_length, alias_buffer, lpdw_alias_buffer_length)
+  defer @Win32Runtime.keep_alive(csaddr_buffer)
+  defer @Win32Runtime.keep_alive_opt(alias_buffer)
+  get_address_by_name_w(name_space, service_type, @Win32Runtime.wide_cstr_ptr_opt(service_name_w), lpi_protocols, resolution, service_async_info, @Win32Runtime.bytes_ptr(csaddr_buffer), lpdw_buffer_length, @Win32Runtime.bytes_ptr_opt(alias_buffer), lpdw_alias_buffer_length)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, resolution : UInt32, service_async_info? : UInt64 = 0UL, csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, alias_buffer? : UInt64 = 0UL, lpdw_alias_buffer_length : Bytes) -> Int32 {
+pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, resolution : UInt32, csaddr_buffer : Bytes, lpdw_buffer_length : Bytes, lpdw_alias_buffer_length : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, service_async_info? : UInt64 = 0UL, alias_buffer? : Bytes) -> Int32 {
   ignore(name_space)
   ignore(service_type)
   ignore(service_name)
@@ -355,15 +357,16 @@ pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, service_na
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
-pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : UInt64, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
+pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : Bytes, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
   defer @Win32Runtime.keep_alive(service_name_w)
-  get_service_w(name_space, guid, @Win32Runtime.wide_cstr_ptr(service_name_w), properties, buffer, lpdw_buffer_size, service_async_info)
+  defer @Win32Runtime.keep_alive(buffer)
+  get_service_w(name_space, guid, @Win32Runtime.wide_cstr_ptr(service_name_w), properties, @Win32Runtime.bytes_ptr(buffer), lpdw_buffer_size, service_async_info)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : UInt64, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
+pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : Bytes, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
   ignore(name_space)
   ignore(guid)
   ignore(service_name)

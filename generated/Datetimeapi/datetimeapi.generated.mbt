@@ -104,141 +104,131 @@ pub extern "C" fn get_time_format_w(locale : UInt32, dw_flags : UInt32, lp_time 
 
 ///|
 /// `GetDateFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_date_format_ex_sys`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatex>
 #cfg(platform="windows")
-pub fn get_date_format_ex(locale_name? : String, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, cch_date : Int32, calendar? : String) -> (Int32, UInt16) {
+pub fn get_date_format_ex(cch_date : Int32, locale_name? : String, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, date_str? : Bytes, calendar? : String) -> Int32 {
   let locale_name_w = locale_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(locale_name_w)
   let format_w = format.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(format_w)
-  let date_str_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(date_str_out)
+  defer @Win32Runtime.keep_alive_opt(date_str)
   let calendar_w = calendar.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(calendar_w)
-  let r = get_date_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, date, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr(date_str_out), cch_date, @Win32Runtime.wide_cstr_ptr_opt(calendar_w))
-  (r, @Win32Runtime.read_u16_le(date_str_out, 0))
+  get_date_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, date, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr_opt(date_str), cch_date, @Win32Runtime.wide_cstr_ptr_opt(calendar_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_date_format_ex(locale_name? : String, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, cch_date : Int32, calendar? : String) -> (Int32, UInt16) {
+pub fn get_date_format_ex(cch_date : Int32, locale_name? : String, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, date_str? : Bytes, calendar? : String) -> Int32 {
   ignore(locale_name)
   ignore(flags)
   ignore(date)
   ignore(format)
+  ignore(date_str)
   ignore(cch_date)
   ignore(calendar)
-  (0, 0)
+  0
 }
 
 ///|
 /// `GetDateFormatW` (`KERNEL32.dll`), idiomatic form of the raw `get_date_format_w`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatw>
 #cfg(platform="windows")
-pub fn get_date_format(locale : UInt32, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, cch_date : Int32) -> (Int32, UInt16) {
+pub fn get_date_format(locale : UInt32, cch_date : Int32, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, date_str? : Bytes) -> Int32 {
   let format_w = format.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(format_w)
-  let date_str_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(date_str_out)
-  let r = get_date_format_w(locale, flags, date, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr(date_str_out), cch_date)
-  (r, @Win32Runtime.read_u16_le(date_str_out, 0))
+  defer @Win32Runtime.keep_alive_opt(date_str)
+  get_date_format_w(locale, flags, date, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr_opt(date_str), cch_date)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_date_format(locale : UInt32, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, cch_date : Int32) -> (Int32, UInt16) {
+pub fn get_date_format(locale : UInt32, cch_date : Int32, flags? : UInt32 = 0U, date? : UInt64 = 0UL, format? : String, date_str? : Bytes) -> Int32 {
   ignore(locale)
   ignore(flags)
   ignore(date)
   ignore(format)
+  ignore(date_str)
   ignore(cch_date)
-  (0, 0)
+  0
 }
 
 ///|
 /// `GetDurationFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_duration_format_ex_sys`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getdurationformatex>
 #cfg(platform="windows")
-pub fn get_duration_format_ex(locale_name? : String, flags? : UInt32 = 0U, duration? : UInt64 = 0UL, ull_duration : UInt64, format? : String, cch_duration : Int32) -> (Int32, UInt16) {
+pub fn get_duration_format_ex(ull_duration : UInt64, cch_duration : Int32, locale_name? : String, flags? : UInt32 = 0U, duration? : UInt64 = 0UL, format? : String, duration_str? : Bytes) -> Int32 {
   let locale_name_w = locale_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(locale_name_w)
   let format_w = format.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(format_w)
-  let duration_str_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(duration_str_out)
-  let r = get_duration_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, duration, ull_duration, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr(duration_str_out), cch_duration)
-  (r, @Win32Runtime.read_u16_le(duration_str_out, 0))
+  defer @Win32Runtime.keep_alive_opt(duration_str)
+  get_duration_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, duration, ull_duration, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr_opt(duration_str), cch_duration)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_duration_format_ex(locale_name? : String, flags? : UInt32 = 0U, duration? : UInt64 = 0UL, ull_duration : UInt64, format? : String, cch_duration : Int32) -> (Int32, UInt16) {
+pub fn get_duration_format_ex(ull_duration : UInt64, cch_duration : Int32, locale_name? : String, flags? : UInt32 = 0U, duration? : UInt64 = 0UL, format? : String, duration_str? : Bytes) -> Int32 {
   ignore(locale_name)
   ignore(flags)
   ignore(duration)
   ignore(ull_duration)
   ignore(format)
+  ignore(duration_str)
   ignore(cch_duration)
-  (0, 0)
+  0
 }
 
 ///|
 /// `GetTimeFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_time_format_ex_sys`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatex>
 #cfg(platform="windows")
-pub fn get_time_format_ex(locale_name? : String, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, cch_time : Int32) -> (Int32, UInt16) {
+pub fn get_time_format_ex(cch_time : Int32, locale_name? : String, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, time_str? : Bytes) -> Int32 {
   let locale_name_w = locale_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(locale_name_w)
   let format_w = format.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(format_w)
-  let time_str_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(time_str_out)
-  let r = get_time_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, time, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr(time_str_out), cch_time)
-  (r, @Win32Runtime.read_u16_le(time_str_out, 0))
+  defer @Win32Runtime.keep_alive_opt(time_str)
+  get_time_format_ex_sys(@Win32Runtime.wide_cstr_ptr_opt(locale_name_w), flags, time, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr_opt(time_str), cch_time)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_time_format_ex(locale_name? : String, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, cch_time : Int32) -> (Int32, UInt16) {
+pub fn get_time_format_ex(cch_time : Int32, locale_name? : String, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, time_str? : Bytes) -> Int32 {
   ignore(locale_name)
   ignore(flags)
   ignore(time)
   ignore(format)
+  ignore(time_str)
   ignore(cch_time)
-  (0, 0)
+  0
 }
 
 ///|
 /// `GetTimeFormatW` (`KERNEL32.dll`), idiomatic form of the raw `get_time_format_w`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatw>
 #cfg(platform="windows")
-pub fn get_time_format(locale : UInt32, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, cch_time : Int32) -> (Int32, UInt16) {
+pub fn get_time_format(locale : UInt32, cch_time : Int32, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, time_str? : Bytes) -> Int32 {
   let format_w = format.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(format_w)
-  let time_str_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(time_str_out)
-  let r = get_time_format_w(locale, flags, time, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr(time_str_out), cch_time)
-  (r, @Win32Runtime.read_u16_le(time_str_out, 0))
+  defer @Win32Runtime.keep_alive_opt(time_str)
+  get_time_format_w(locale, flags, time, @Win32Runtime.wide_cstr_ptr_opt(format_w), @Win32Runtime.bytes_ptr_opt(time_str), cch_time)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_time_format(locale : UInt32, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, cch_time : Int32) -> (Int32, UInt16) {
+pub fn get_time_format(locale : UInt32, cch_time : Int32, flags? : UInt32 = 0U, time? : UInt64 = 0UL, format? : String, time_str? : Bytes) -> Int32 {
   ignore(locale)
   ignore(flags)
   ignore(time)
   ignore(format)
+  ignore(time_str)
   ignore(cch_time)
-  (0, 0)
+  0
 }
 

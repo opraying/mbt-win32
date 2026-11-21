@@ -24,9 +24,9 @@ pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Processtopologyapi"
 
-pub fn get_process_default_cpu_set_masks(UInt64, cpu_set_masks? : UInt64, UInt16) -> UInt16?
+pub fn get_process_default_cpu_set_masks(UInt64, UInt16, cpu_set_masks? : Bytes) -> UInt16?
 
-pub fn get_thread_selected_cpu_set_masks(UInt64, cpu_set_masks? : UInt64, UInt16) -> UInt16?
+pub fn get_thread_selected_cpu_set_masks(UInt64, UInt16, cpu_set_masks? : Bytes) -> UInt16?
 
 pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure
 

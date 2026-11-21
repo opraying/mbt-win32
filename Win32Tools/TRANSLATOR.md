@@ -32,7 +32,7 @@ Typed helpers (`Result`, handles, strings) live outside the emitter for now; do 
 - `[rename]` in `translation-config.toml` (`EnumWindows = "enum_windows_sys"`): Win32 API name → emitted Sys extern name, so a hand-written Typed wrapper can own the natural snake_case name without a private raw extern (Winuser `enum_windows` / `enum_child_windows` wrap `enum_windows_sys` / `enum_child_windows_sys`)
 - `[nogil]` in `translation-config.toml` (`WaitForSingleObject = true`): blocking APIs bind a generated GIL-releasing trampoline instead of the DLL export (see "GIL-releasing externs" below)
 - `SIZEOF_*` / `OFF_*` cover structs referenced by flat **and** COM signatures (by value or under a pointer), plus opt-in `[struct_layouts]` names and a bounded `[struct_closure] depth` through struct fields (see "Nested struct layouts" below)
-- emit-stamp (`EMIT_SCHEMA=21`) + WIR5 cache (`IR_CACHE_SCHEMA=wir8`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
+- emit-stamp (`EMIT_SCHEMA=23`) + WIR5 cache (`IR_CACHE_SCHEMA=wir9`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
 - `--with-deps` via `[required-crates]`
 
 ## Cannot (leave skipped)
@@ -239,7 +239,8 @@ Applied: Wincrypt `depth = 1` (`CERT_INFO`, `CRL_INFO`, `CTL_INFO`,
 
 `[typed]` lists allowlisted APIs that get, next to the raw Sys extern, a
 generated idiomatic wrapper whose signature comes from winmd metadata
-(`Win32Tools/typed.mbt`; IR `wir8` carries ImplMap `SupportsLastError`):
+(`Win32Tools/typed.mbt`; IR `wir9` carries ImplMap `SupportsLastError` and the
+`[NativeArrayInfo]` / `[MemorySize]` param flag `PARAM_FLAG_ARRAY`):
 
 | Metadata | Wrapper |
 |---|---|
@@ -249,6 +250,7 @@ generated idiomatic wrapper whose signature comes from winmd metadata
 | `[Reserved]` | dropped (passes 0) |
 | other `[Optional]` pointer, `*flags` integer | labelled optional, default 0 |
 | `[Out]` scalar / handle pointer (`DWORD*`, `PHKEY`, `LARGE_INTEGER*`) | returned (up to 6, as a tuple) |
+| `[Out] PWSTR` / `PSTR` buffer, `[Out]` pointer with `[NativeArrayInfo]` / `[MemorySize]` | caller-sized `Bytes` (`name? : Bytes` when `[Optional]`), kept alive across the call; never decoded as a scalar |
 | `BOOL` / `BOOLEAN` / `H*` / pointer return + `SetLastError` | `raise Win32Failure` (`check_win32_bool` / `check_win32_handle`) |
 | `HRESULT` / `WIN32_ERROR` / `NTSTATUS` / `CONFIGRET` | `raise Win32Failure` (`check_hresult` / `check_win32_error` / `check_ntstatus` / `check_configret`) |
 | `BOOL` without `SetLastError` | `Bool`; with `[Out]` values: `T?` (`Some` when `TRUE`) |
@@ -258,11 +260,14 @@ Names: `FooW` → `foo` (raw `foo_w` unchanged). A non-suffixed API keeps its
 snake name and its raw extern moves to `<name>_sys` (the `[rename]`
 convention); when the stripped name is another API's raw name (`Module32FirstW`
 vs the ANSI `Module32First`) the wrapper keeps `_w`. `Api = "name"` picks an
-explicit name. Every wrapper has a non-Windows twin raising
+explicit name. Positional parameters come first, labelled optional ones last
+(the raw call order is unchanged). Parameter names drop Hungarian prefixes
+(`lpsz_`, `sz_`, `pwz_`, `dw_`, `p_`, `h_`, …; `h_wnd` → `hwnd`, `w_param` kept)
+unless that yields a keyword or a duplicate. Every wrapper has a non-Windows twin raising
 `ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
 Unprojectable entries and name collisions stop the generator. Hand-written
 `try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
-`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 21.
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 23.
 
 ### Cache-state determinism
 
@@ -308,8 +313,10 @@ never inherit vtables; slots 0–5 are IUnknown + IInspectable). Names:
 | configured generic instance (`[winrt] generics`) | its wrapper (`IVector_String`, …) | same |
 | other interface / Object / delegate / generic instance | `@Win32Runtime.ComPtr` | |
 
-Scalar out params / retvals are decoded straight from the `FixedArray[Byte]`
-out buffer (`read_*_le_fixed`, no per-call `Bytes::from_array`); pinned `[in]`
+Scalar, GUID and struct out params / retvals and fill arrays are decoded
+straight from the `FixedArray[Byte]` out buffer (`read_*_le_fixed`,
+`winrt_guid_at_fixed`, `winrt_read_<struct>_fixed`; no per-call
+`Bytes::from_array`); pinned `[in]`
 copies and pass-arrays are `FixedArray`s kept alive with `keep_alive_fixed`.
 `IVector<T>` / `IVectorView<T>` instances also get `to_array()` and `iter()`
 (snapshot over `Size()` + `GetAt(i)`).

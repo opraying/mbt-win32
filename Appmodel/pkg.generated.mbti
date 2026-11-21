@@ -28,21 +28,21 @@ pub fn check_is_msix_package(String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn close_package_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_application_user_model_id(Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn get_current_application_user_model_id(Bytes, application_user_model_id? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_package_family_name(Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn get_current_package_family_name(Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_package_full_name(Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn get_current_package_full_name(Bytes, package_full_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_package_id(Bytes, buffer? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_current_package_id(Bytes, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_package_path(Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn get_current_package_path(Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_package_path_by_full_name(String, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn get_package_path_by_full_name(String, Bytes, path? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn open_package_info_by_full_name(String) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn package_family_name_from_full_name(String, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn package_family_name_from_full_name(String, Bytes, package_family_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_check_is_msix_package(Bytes, Bytes) -> Result[Unit, Int32]

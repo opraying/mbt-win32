@@ -167,7 +167,7 @@ pub extern "C" fn ds_validate_subnet_name_w(subnet_name : UInt64) -> UInt32 = "D
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
-pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL, dns_host_name : String) -> UInt32 {
+pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL) -> UInt32 {
   let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_name_w)
   let dns_domain_name_w = dns_domain_name.map(@Win32Runtime.to_wide_cstr)
@@ -179,7 +179,7 @@ pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL, dns_host_name : String) -> UInt32 {
+pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL) -> UInt32 {
   ignore(server_name)
   ignore(dns_domain_name)
   ignore(domain_guid)

@@ -81,7 +81,7 @@ test "ir_cache_path changes when interfaces change and uses wir6" {
     "Sysinfoapi",
     ifaces=["IUnknown", "IDXGIFactory"],
   )
-  assert_true(p0.contains("/vwir8/"))
+  assert_true(p0.contains("/vwir9/"))
   assert_true(p0 != p1)
   assert_true(p1 != p2)
   assert_true(p0 != p2)

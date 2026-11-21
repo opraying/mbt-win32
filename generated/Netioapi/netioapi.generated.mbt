@@ -374,21 +374,19 @@ pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid 
 ///|
 /// `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_alias_sys`.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let interface_alias_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(interface_alias_out)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.bytes_ptr(interface_alias_out), length))
-  @Win32Runtime.read_u16_le(interface_alias_out, 0)
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(interface_alias)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.bytes_ptr(interface_alias), length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_alias(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
+  ignore(interface_alias)
   ignore(length)
   @Win32Runtime.raise_not_implemented()
 }
@@ -416,21 +414,19 @@ pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @
 ///|
 /// `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_name_w`.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
 #cfg(platform="windows")
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let interface_name_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(interface_name_out)
-  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.bytes_ptr(interface_name_out), length))
-  @Win32Runtime.read_u16_le(interface_name_out, 0)
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(interface_name)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.bytes_ptr(interface_name), length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn convert_interface_luid_to_name(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : Bytes, length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_luid)
+  ignore(interface_name)
   ignore(length)
   @Win32Runtime.raise_not_implemented()
 }

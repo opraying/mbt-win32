@@ -56,7 +56,7 @@ pub fn cancel_query(Bytes) -> Result[Unit, Int32]
 
 pub fn connection_free_name_list(Bytes) -> Unit
 
-pub fn dns_query_config(Int32, UInt32, pws_adapter_name? : String, p_reserved? : UInt64, p_buffer? : UInt64, Bytes) -> Int32
+pub fn dns_query_config(Int32, UInt32, Bytes, pws_adapter_name? : String, reserved? : UInt64, buffer? : Bytes) -> Int32
 
 pub fn dns_validate_name_w(String, Int32) -> Int32
 

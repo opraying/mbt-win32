@@ -99,16 +99,16 @@ pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
 #cfg(platform="windows")
-pub fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(mini_dump_write_dump_sys(h_process, process_id, h_file, dump_type, exception_param, user_stream_param, callback_param))
+pub fn mini_dump_write_dump(process : UInt64, process_id : UInt32, file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(mini_dump_write_dump_sys(process, process_id, file, dump_type, exception_param, user_stream_param, callback_param))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn mini_dump_write_dump(process : UInt64, process_id : UInt32, file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(process_id)
-  ignore(h_file)
+  ignore(file)
   ignore(dump_type)
   ignore(exception_param)
   ignore(user_stream_param)

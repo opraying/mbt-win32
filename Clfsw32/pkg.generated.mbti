@@ -54,7 +54,7 @@ pub fn delete_marshalling_area(UInt64) -> Result[Unit, UInt32]
 #deprecated
 pub fn flush_buffers(UInt64, UInt64) -> Result[Unit, UInt32]
 
-pub fn flush_log_buffers(UInt64, p_overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_log_buffers(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn set_archive_mode(UInt64, Int32) -> Result[Unit, UInt32]

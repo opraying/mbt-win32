@@ -95,9 +95,15 @@ pub fn is_ansi_api(api : String) -> Bool {
 
 ///|
 fn strip_hungarian(arg : String) -> String {
+  match arg {
+    "h_wnd" => return "hwnd"
+    "w_param" | "l_param" => return arg
+    _ => ()
+  }
   let prefixes = [
-    "lpsz_", "lpcsz_", "lpwstr_", "pwsz_", "pcwsz_", "psz_", "pcsz_", "lpc_", "lp_",
-    "dw_", "b_", "u_", "n_",
+    "lpsz_", "lpcsz_", "lpwstr_", "pwsz_", "pcwsz_", "pwz_", "pcwz_", "psz_", "pcsz_",
+    "sz_", "lpc_", "lp_", "pdw_", "pc_", "p_", "dw_", "ul_", "b_", "f_", "u_", "n_",
+    "w_", "h_",
   ]
   for p in prefixes {
     if arg.has_prefix(p) && arg.length() > p.length() {
@@ -129,6 +135,15 @@ fn is_wide_string_param(p : ParamIr, nt : TypeIr) -> Bool {
   }
   match nt.name {
     "PWSTR" | "PCWSTR" | "LPWSTR" | "LPCWSTR" => true
+    _ => false
+  }
+}
+
+///|
+/// `[Out] PWSTR` / `PSTR`: a caller-sized character buffer, never a scalar.
+fn is_string_buffer(nt : TypeIr) -> Bool {
+  match nt.name {
+    "PWSTR" | "LPWSTR" | "PSTR" | "LPSTR" => true
     _ => false
   }
 }
@@ -279,6 +294,8 @@ pub fn emit_typed_wrapper(
       nt.kind == "ptr" &&
       (p.flags & PARAM_FLAG_OUT) != 0 &&
       (p.flags & 0x1) == 0 &&
+      (p.flags & PARAM_FLAG_ARRAY) == 0 &&
+      !is_string_buffer(nt) &&
       out_scalar(nt) is Some((oty, reader)) {
       let v = "\{pname}_out"
       let read = if oty == "Bool" {
@@ -305,6 +322,27 @@ pub fn emit_typed_wrapper(
         pre: [],
         arg: "if \{pname} { 1 } else { 0 }",
       })
+    } else if sys_ty == "UInt64" &&
+      nt.kind == "ptr" &&
+      (p.flags & PARAM_FLAG_OUT) != 0 &&
+      ((p.flags & PARAM_FLAG_ARRAY) != 0 || is_string_buffer(nt)) {
+      // Caller-sized [Out] buffer passed by address in Sys: take `Bytes` and
+      // keep it alive across the call instead of a raw address.
+      if p.nullable() {
+        params.push({
+          sig: "\{pname}? : Bytes",
+          name: pname,
+          pre: ["defer @Win32Runtime.keep_alive_opt(\{pname})"],
+          arg: "@Win32Runtime.bytes_ptr_opt(\{pname})",
+        })
+      } else {
+        params.push({
+          sig: "\{pname} : Bytes",
+          name: pname,
+          pre: ["defer @Win32Runtime.keep_alive(\{pname})"],
+          arg: "@Win32Runtime.bytes_ptr(\{pname})",
+        })
+      }
     } else if p.nullable() && sys_ty == "UInt64" && nt.kind == "ptr" {
       params.push({
         sig: "\{pname}? : UInt64 = 0UL",
@@ -381,7 +419,10 @@ pub fn emit_typed_wrapper(
     "option" => "\{outs_ty}?"
     _ => "(\{ret_ty}, \{outs.map(o => o.ty).join(", ")})"
   }
-  let sig_s = params.filter(p => !p.sig.is_empty()).map(p => p.sig).join(", ")
+  // Positional parameters first, then labelled optional ones (call order of
+  // the raw extern is unchanged: labelled args bind by name).
+  let sigs = params.filter(p => !p.sig.is_empty()).map(p => p.sig)
+  let sig_s = [..sigs.filter(s => !s.contains("? :")), ..sigs.filter(s => s.contains("? :"))].join(", ")
   let ret_s = if raises { "\{final_ty} raise @Win32Runtime.Win32Failure" } else { final_ty }
   // Windows body.
   let body : Array[String] = []

@@ -143,16 +143,17 @@ pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks? : UInt64 = 0UL, processor_mask_count : UInt16) -> UInt16? {
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : Bytes) -> UInt16? {
+  defer @Win32Runtime.keep_alive_opt(processor_masks)
   let required_mask_count_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(required_mask_count_out)
-  let ok = get_numa_node_processor_mask2_sys(node_number, processor_masks, processor_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  let ok = get_numa_node_processor_mask2_sys(node_number, @Win32Runtime.bytes_ptr_opt(processor_masks), processor_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
   if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks? : UInt64 = 0UL, processor_mask_count : UInt16) -> UInt16? {
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_mask_count : UInt16, processor_masks? : Bytes) -> UInt16? {
   ignore(node_number)
   ignore(processor_masks)
   ignore(processor_mask_count)

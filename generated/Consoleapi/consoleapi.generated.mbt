@@ -222,16 +222,16 @@ pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolemode>
 #cfg(platform="windows")
-pub fn get_console_mode(h_console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn get_console_mode(console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
   let mode_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_console_mode_sys(h_console_handle, mode_out))
+  @Win32Runtime.check_win32_bool(get_console_mode_sys(console_handle, mode_out))
   @Win32Runtime.read_u32_le(mode_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_console_mode(h_console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_console_handle)
+pub fn get_console_mode(console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(console_handle)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -242,19 +242,19 @@ pub fn get_console_mode(h_console_handle : UInt64) -> UInt32 raise @Win32Runtime
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/readconsole>
 #cfg(platform="windows")
-pub fn read_console(h_console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, p_input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn read_console(console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   let number_of_chars_read_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(read_console_w(h_console_input, buffer, number_of_chars_to_read, number_of_chars_read_out, p_input_control))
+  @Win32Runtime.check_win32_bool(read_console_w(console_input, buffer, number_of_chars_to_read, number_of_chars_read_out, input_control))
   @Win32Runtime.read_u32_le(number_of_chars_read_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn read_console(h_console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, p_input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_console_input)
+pub fn read_console(console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(console_input)
   ignore(buffer)
   ignore(number_of_chars_to_read)
-  ignore(p_input_control)
+  ignore(input_control)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -282,14 +282,14 @@ pub fn set_console_ctrl_handler(handler_routine : UInt64, add : Bool) -> Unit ra
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
 #cfg(platform="windows")
-pub fn set_console_mode(h_console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_mode_sys(h_console_handle, mode))
+pub fn set_console_mode(console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_mode_sys(console_handle, mode))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_mode(h_console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_console_handle)
+pub fn set_console_mode(console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_handle)
   ignore(mode)
   @Win32Runtime.raise_not_implemented()
 }
@@ -301,19 +301,19 @@ pub fn set_console_mode(h_console_handle : UInt64, mode : UInt32) -> Unit raise 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/writeconsole>
 #cfg(platform="windows")
-pub fn write_console(h_console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn write_console(console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
   let buffer_w = @Win32Runtime.to_wide_cstr(buffer)
   defer @Win32Runtime.keep_alive(buffer_w)
   let number_of_chars_written_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(number_of_chars_written_out)
-  @Win32Runtime.check_win32_bool(write_console_w(h_console_output, @Win32Runtime.wide_cstr_ptr(buffer_w), number_of_chars_to_write, @Win32Runtime.bytes_ptr(number_of_chars_written_out), 0UL))
+  @Win32Runtime.check_win32_bool(write_console_w(console_output, @Win32Runtime.wide_cstr_ptr(buffer_w), number_of_chars_to_write, @Win32Runtime.bytes_ptr(number_of_chars_written_out), 0UL))
   @Win32Runtime.read_u32_le(number_of_chars_written_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn write_console(h_console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_console_output)
+pub fn write_console(console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
   ignore(buffer)
   ignore(number_of_chars_to_write)
   @Win32Runtime.raise_not_implemented()

@@ -252,7 +252,7 @@ pub fn verify_trust(UInt64, Bytes, UInt64) -> Result[Unit, Int32]
 
 pub fn verify_trust_ex(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
 
-pub fn wintrust_add_action_id(Bytes, fdw_flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wintrust_add_action_id(Bytes, Bytes, fdw_flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn wt_helper_cert_check_valid_signature(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

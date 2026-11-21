@@ -578,6 +578,7 @@ pub const WS_VISIBLE : UInt32 = 268435456
 
 pub const WS_VSCROLL : UInt32 = 2097152
 
+#deprecated
 pub fn beep(UInt32) -> Result[Unit, UInt32]
 
 pub fn child_windows(UInt64) -> Array[UInt64] raise @Win32Runtime.Win32Failure
@@ -622,7 +623,10 @@ pub fn live_windows() -> Int32
 
 pub fn lparam_words(UInt64) -> (Int32, Int32)
 
+#deprecated
 pub fn message_a(UInt64, Bytes, Bytes, UInt32) -> Int32
+
+pub fn message_beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn message_box(String, String, style? : UInt32, owner? : UInt64) -> Int32 raise @Win32Runtime.Win32Failure
 
@@ -632,9 +636,15 @@ pub fn pump_messages() -> Int32?
 
 pub fn run_message_loop() -> Int32 raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn set_cursor(Int32, Int32) -> Result[Unit, UInt32]
 
+pub fn set_cursor_pos(Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn set_foreground(UInt64) -> Result[Unit, UInt32]
+
+pub fn set_foreground_window(UInt64) -> Bool
 
 pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool
 

@@ -34,9 +34,9 @@ pub fn cancel_io_ex(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Wi
 
 pub fn cancel_synchronous_io(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_io_completion_port(UInt64, existing_completion_port? : UInt64, UInt64, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_io_completion_port(UInt64, UInt64, UInt32, existing_completion_port? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn device_io_control(UInt64, UInt32, in_buffer? : UInt64, UInt32, out_buffer? : UInt64, UInt32, overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn device_io_control(UInt64, UInt32, UInt32, UInt32, in_buffer? : UInt64, out_buffer? : Bytes, overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn get_overlapped_result(UInt64, UInt64, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
 

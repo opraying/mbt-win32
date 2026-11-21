@@ -292,22 +292,22 @@ pub fn create_directory(path_name : String, security_attributes? : UInt64 = 0UL)
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilew>
 #cfg(platform="windows")
-pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  @Win32Runtime.check_win32_handle(create_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, h_template_file))
+  @Win32Runtime.check_win32_handle(create_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, template_file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
   ignore(security_attributes)
   ignore(creation_disposition)
   ignore(flags_and_attributes)
-  ignore(h_template_file)
+  ignore(template_file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -336,14 +336,14 @@ pub fn delete_file(file_name : String) -> Unit raise @Win32Runtime.Win32Failure 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
 #cfg(platform="windows")
-pub fn find_close(h_find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(find_close_sys(h_find_file))
+pub fn find_close(find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(find_close_sys(find_file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn find_close(h_find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_find_file)
+pub fn find_close(find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(find_file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -353,14 +353,14 @@ pub fn find_close(h_find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
 #cfg(platform="windows")
-pub fn flush_file_buffers(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(flush_file_buffers_sys(h_file))
+pub fn flush_file_buffers(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_file_buffers_sys(file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_file_buffers(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn flush_file_buffers(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -416,16 +416,16 @@ pub fn get_file_attributes(file_name : String) -> UInt32 {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesizeex>
 #cfg(platform="windows")
-pub fn get_file_size_ex(h_file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn get_file_size_ex(file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
   let file_size_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_file_size_ex_sys(h_file, file_size_out))
+  @Win32Runtime.check_win32_bool(get_file_size_ex_sys(file, file_size_out))
   @Win32Runtime.read_u64_le(file_size_out, 0).reinterpret_as_int64()
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_file_size_ex(h_file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn get_file_size_ex(file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -454,14 +454,14 @@ pub fn remove_directory(path_name : String) -> Unit raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
 #cfg(platform="windows")
-pub fn set_end_of_file(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_end_of_file_sys(h_file))
+pub fn set_end_of_file(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_end_of_file_sys(file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_end_of_file(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn set_end_of_file(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -472,17 +472,17 @@ pub fn set_end_of_file(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
 #cfg(platform="windows")
-pub fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn set_file_pointer_ex(file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
   let new_file_pointer_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(new_file_pointer_out)
-  @Win32Runtime.check_win32_bool(set_file_pointer_ex_sys(h_file, li_distance_to_move, @Win32Runtime.bytes_ptr(new_file_pointer_out), move_method))
+  @Win32Runtime.check_win32_bool(set_file_pointer_ex_sys(file, li_distance_to_move, @Win32Runtime.bytes_ptr(new_file_pointer_out), move_method))
   @Win32Runtime.read_u64_le(new_file_pointer_out, 0).reinterpret_as_int64()
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
-  ignore(h_file)
+pub fn set_file_pointer_ex(file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(file)
   ignore(li_distance_to_move)
   ignore(move_method)
   @Win32Runtime.raise_not_implemented()

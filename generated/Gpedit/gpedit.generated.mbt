@@ -352,20 +352,20 @@ pub extern "C" fn rsop_set_policy_setting_status_sys(dw_flags : UInt32, p_servic
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
-pub fn create_gpo_link(gpo : String, container : String, f_high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   let gpo_w = @Win32Runtime.to_wide_cstr(gpo)
   defer @Win32Runtime.keep_alive(gpo_w)
   let container_w = @Win32Runtime.to_wide_cstr(container)
   defer @Win32Runtime.keep_alive(container_w)
-  @Win32Runtime.check_hresult(create_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w), if f_high_priority { 1 } else { 0 }))
+  @Win32Runtime.check_hresult(create_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w), if high_priority { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_gpo_link(gpo : String, container : String, f_high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(gpo)
   ignore(container)
-  ignore(f_high_priority)
+  ignore(high_priority)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -438,14 +438,14 @@ pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolistw>
 #cfg(platform="windows")
-pub fn free_gpo_list(p_gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(free_gpo_list_w(p_gpo_list))
+pub fn free_gpo_list(gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(free_gpo_list_w(gpo_list))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn free_gpo_list(p_gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(p_gpo_list)
+pub fn free_gpo_list(gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(gpo_list)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -456,22 +456,22 @@ pub fn free_gpo_list(p_gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failur
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
 #cfg(platform="windows")
-pub fn get_gpo_list(h_token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn get_gpo_list(token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
   let host_name_w = host_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(host_name_w)
   let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(computer_name_w)
-  let p_gpo_list_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(get_gpo_list_w(h_token, @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, p_gpo_list_out))
-  @Win32Runtime.read_u64_le(p_gpo_list_out, 0)
+  let gpo_list_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_gpo_list_w(token, @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, gpo_list_out))
+  @Win32Runtime.read_u64_le(gpo_list_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_gpo_list(h_token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_token)
+pub fn get_gpo_list(token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(token)
   ignore(name)
   ignore(host_name)
   ignore(computer_name)
@@ -508,25 +508,25 @@ pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
-pub fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid? : UInt64 = 0UL, p_rsop_token : UInt64, desired_access_mask : UInt32, p_object_type_list? : UInt64 = 0UL, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set? : UInt64 = 0UL, pdw_privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
-  let pdw_granted_access_mask_out = Bytes::make(8, b'\x00')
+pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt64, desired_access_mask : UInt32, object_type_list_length : UInt32, generic_mapping : Bytes, principal_self_sid? : UInt64 = 0UL, object_type_list? : UInt64 = 0UL, privilege_set? : UInt64 = 0UL, privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  let granted_access_mask_out = Bytes::make(8, b'\x00')
   let pb_access_status_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_access_check_by_type_sys(p_security_descriptor, p_principal_self_sid, p_rsop_token, desired_access_mask, p_object_type_list, object_type_list_length, p_generic_mapping, p_privilege_set, pdw_privilege_set_length, pdw_granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le(pdw_granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+  @Win32Runtime.check_hresult(rsop_access_check_by_type_sys(security_descriptor, principal_self_sid, rsop_token, desired_access_mask, object_type_list, object_type_list_length, generic_mapping, privilege_set, privilege_set_length, granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le(granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid? : UInt64 = 0UL, p_rsop_token : UInt64, desired_access_mask : UInt32, p_object_type_list? : UInt64 = 0UL, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set? : UInt64 = 0UL, pdw_privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
-  ignore(p_security_descriptor)
-  ignore(p_principal_self_sid)
-  ignore(p_rsop_token)
+pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt64, desired_access_mask : UInt32, object_type_list_length : UInt32, generic_mapping : Bytes, principal_self_sid? : UInt64 = 0UL, object_type_list? : UInt64 = 0UL, privilege_set? : UInt64 = 0UL, privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  ignore(security_descriptor)
+  ignore(principal_self_sid)
+  ignore(rsop_token)
   ignore(desired_access_mask)
-  ignore(p_object_type_list)
+  ignore(object_type_list)
   ignore(object_type_list_length)
-  ignore(p_generic_mapping)
-  ignore(p_privilege_set)
-  ignore(pdw_privilege_set_length)
+  ignore(generic_mapping)
+  ignore(privilege_set)
+  ignore(privilege_set_length)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -537,20 +537,20 @@ pub fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_sel
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
-pub fn rsop_file_access_check(file_name : String, p_rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let pdw_granted_access_mask_out = Bytes::make(8, b'\x00')
+  let granted_access_mask_out = Bytes::make(8, b'\x00')
   let pb_access_status_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_hresult(rsop_file_access_check_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_rsop_token, desired_access_mask, pdw_granted_access_mask_out, pb_access_status_out))
-  (@Win32Runtime.read_u32_le(pdw_granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+  @Win32Runtime.check_hresult(rsop_file_access_check_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), rsop_token, desired_access_mask, granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le(granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_file_access_check(file_name : String, p_rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
   ignore(file_name)
-  ignore(p_rsop_token)
+  ignore(rsop_token)
   ignore(desired_access_mask)
   @Win32Runtime.raise_not_implemented()
 }
@@ -561,16 +561,16 @@ pub fn rsop_file_access_check(file_name : String, p_rsop_token : UInt64, desired
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
-pub fn rsop_reset_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(rsop_reset_policy_setting_status_sys(flags, p_services, p_setting_instance))
+pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(rsop_reset_policy_setting_status_sys(flags, services, setting_instance))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_reset_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(p_services)
-  ignore(p_setting_instance)
+  ignore(services)
+  ignore(setting_instance)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -580,18 +580,18 @@ pub fn rsop_reset_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt6
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
-pub fn rsop_set_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64, info : UInt32, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(rsop_set_policy_setting_status_sys(flags, p_services, p_setting_instance, info, p_status))
+pub fn rsop_set_policy_setting_status(services : UInt64, setting_instance : UInt64, info : UInt32, status : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(rsop_set_policy_setting_status_sys(flags, services, setting_instance, info, status))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn rsop_set_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64, info : UInt32, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn rsop_set_policy_setting_status(services : UInt64, setting_instance : UInt64, info : UInt32, status : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(p_services)
-  ignore(p_setting_instance)
+  ignore(services)
+  ignore(setting_instance)
   ignore(info)
-  ignore(p_status)
+  ignore(status)
   @Win32Runtime.raise_not_implemented()
 }
 

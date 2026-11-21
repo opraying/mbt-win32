@@ -79,7 +79,7 @@ pub fn reg_key_exists(UInt64, String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn reg_open_key(UInt64, String, access? : UInt32) -> RegKey raise @Win32Runtime.Win32Failure
 
-pub fn reg_open_key_ex(UInt64, sub_key? : String, UInt32, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn reg_open_key_ex(UInt64, UInt32, UInt32, sub_key? : String) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn reg_set_dword(RegKey, String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

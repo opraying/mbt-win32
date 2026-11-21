@@ -474,14 +474,14 @@ pub extern "C" fn wintrust_set_reg_policy_flags(dw_policy_flags : UInt32) -> Int
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature>
 #cfg(platform="windows")
-pub fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(wt_helper_cert_check_valid_signature_sys(p_prov_data))
+pub fn wt_helper_cert_check_valid_signature(prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(wt_helper_cert_check_valid_signature_sys(prov_data))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(p_prov_data)
+pub fn wt_helper_cert_check_valid_signature(prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(prov_data)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -491,13 +491,13 @@ pub fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Unit raise @
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid>
 #cfg(platform="windows")
-pub fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags? : UInt32 = 0U, ps_prov_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wintrust_add_action_id(pg_action_id : Bytes, ps_prov_info : Bytes, fdw_flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(wintrust_add_action_id_sys(pg_action_id, fdw_flags, ps_prov_info))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags? : UInt32 = 0U, ps_prov_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wintrust_add_action_id(pg_action_id : Bytes, ps_prov_info : Bytes, fdw_flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(pg_action_id)
   ignore(fdw_flags)
   ignore(ps_prov_info)

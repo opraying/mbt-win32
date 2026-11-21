@@ -179,14 +179,14 @@ pub fn add_dll_directory(new_directory : String) -> UInt64 raise @Win32Runtime.W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
 #cfg(platform="windows")
-pub fn disable_thread_library_calls(h_lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(disable_thread_library_calls_sys(h_lib_module))
+pub fn disable_thread_library_calls(lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(disable_thread_library_calls_sys(lib_module))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn disable_thread_library_calls(h_lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_lib_module)
+pub fn disable_thread_library_calls(lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(lib_module)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -278,15 +278,15 @@ pub fn load_library_ex(lib_file_name : String, flags? : UInt32 = 0U) -> UInt64 r
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
 #cfg(platform="windows")
-pub fn load_resource(h_module? : UInt64 = 0UL, h_res_info : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_handle(load_resource_sys(h_module, h_res_info))
+pub fn load_resource(res_info : UInt64, h_module? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(load_resource_sys(h_module, res_info))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn load_resource(h_module? : UInt64 = 0UL, h_res_info : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn load_resource(res_info : UInt64, h_module? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(h_module)
-  ignore(h_res_info)
+  ignore(res_info)
   @Win32Runtime.raise_not_implemented()
 }
 

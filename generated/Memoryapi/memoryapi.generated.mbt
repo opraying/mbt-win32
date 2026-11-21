@@ -222,14 +222,14 @@ pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UIn
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
-pub fn set_process_working_set_size(h_process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_process_working_set_size_sys(h_process, minimum_working_set_size, maximum_working_set_size))
+pub fn set_process_working_set_size(process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_process_working_set_size_sys(process, minimum_working_set_size, maximum_working_set_size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_process_working_set_size(h_process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn set_process_working_set_size(process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(minimum_working_set_size)
   ignore(maximum_working_set_size)
   @Win32Runtime.raise_not_implemented()

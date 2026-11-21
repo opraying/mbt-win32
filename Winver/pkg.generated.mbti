@@ -8,13 +8,13 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Winver"
 
-pub fn get_file_version_info(String, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_file_version_info(String, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_file_version_info_ex(flags? : UInt32, String, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_file_version_info_ex(String, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_file_version_info_size(String) -> (UInt32, UInt32)
 
-pub fn get_file_version_info_size_ex(flags? : UInt32, String) -> (UInt32, UInt32)
+pub fn get_file_version_info_size_ex(String, flags? : UInt32) -> (UInt32, UInt32)
 
 #deprecated
 pub fn try_get_file_version_info_a(UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]

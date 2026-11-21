@@ -52,13 +52,13 @@ pub extern "C" fn unregister_wait_ex_sys(wait_handle : UInt64, completion_event 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-changetimerqueuetimer>
 #cfg(platform="windows")
-pub fn change_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, due_time : UInt32, period : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn change_timer_queue_timer(timer : UInt64, due_time : UInt32, period : UInt32, timer_queue? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(change_timer_queue_timer_sys(timer_queue, timer, due_time, period))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn change_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, due_time : UInt32, period : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn change_timer_queue_timer(timer : UInt64, due_time : UInt32, period : UInt32, timer_queue? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(timer_queue)
   ignore(timer)
   ignore(due_time)
@@ -123,13 +123,13 @@ pub fn delete_timer_queue_ex(timer_queue : UInt64, completion_event? : UInt64 = 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueuetimer>
 #cfg(platform="windows")
-pub fn delete_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_timer_queue_timer(timer : UInt64, timer_queue? : UInt64 = 0UL, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(delete_timer_queue_timer_sys(timer_queue, timer, completion_event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn delete_timer_queue_timer(timer : UInt64, timer_queue? : UInt64 = 0UL, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(timer_queue)
   ignore(timer)
   ignore(completion_event)

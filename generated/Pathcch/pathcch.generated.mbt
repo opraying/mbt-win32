@@ -220,13 +220,14 @@ pub fn path_alloc_combine(path_in? : String, more? : String, flags? : UInt32 = 0
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddbackslash>
 #cfg(platform="windows")
-pub fn path_cch_add_backslash(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_add_backslash_sys(path, cch_path))
+pub fn path_cch_add_backslash(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_add_backslash_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_add_backslash(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_add_backslash(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()
@@ -238,15 +239,16 @@ pub fn path_cch_add_backslash(path : UInt64, cch_path : UInt64) -> Unit raise @W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddextension>
 #cfg(platform="windows")
-pub fn path_cch_add_extension(path : UInt64, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_add_extension(path : Bytes, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
   let ext_w = @Win32Runtime.to_wide_cstr(ext)
   defer @Win32Runtime.keep_alive(ext_w)
-  @Win32Runtime.check_hresult(path_cch_add_extension_sys(path, cch_path, @Win32Runtime.wide_cstr_ptr(ext_w)))
+  @Win32Runtime.check_hresult(path_cch_add_extension_sys(@Win32Runtime.bytes_ptr(path), cch_path, @Win32Runtime.wide_cstr_ptr(ext_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_add_extension(path : UInt64, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_add_extension(path : Bytes, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   ignore(ext)
@@ -259,15 +261,16 @@ pub fn path_cch_add_extension(path : UInt64, cch_path : UInt64, ext : String) ->
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappend>
 #cfg(platform="windows")
-pub fn path_cch_append(path : UInt64, cch_path : UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_append(path : Bytes, cch_path : UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
   let more_w = more.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(more_w)
-  @Win32Runtime.check_hresult(path_cch_append_sys(path, cch_path, @Win32Runtime.wide_cstr_ptr_opt(more_w)))
+  @Win32Runtime.check_hresult(path_cch_append_sys(@Win32Runtime.bytes_ptr(path), cch_path, @Win32Runtime.wide_cstr_ptr_opt(more_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_append(path : UInt64, cch_path : UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_append(path : Bytes, cch_path : UInt64, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   ignore(more)
@@ -280,15 +283,16 @@ pub fn path_cch_append(path : UInt64, cch_path : UInt64, more? : String) -> Unit
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappendex>
 #cfg(platform="windows")
-pub fn path_cch_append_ex(path : UInt64, cch_path : UInt64, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_append_ex(path : Bytes, cch_path : UInt64, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
   let more_w = more.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(more_w)
-  @Win32Runtime.check_hresult(path_cch_append_ex_sys(path, cch_path, @Win32Runtime.wide_cstr_ptr_opt(more_w), flags))
+  @Win32Runtime.check_hresult(path_cch_append_ex_sys(@Win32Runtime.bytes_ptr(path), cch_path, @Win32Runtime.wide_cstr_ptr_opt(more_w), flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_append_ex(path : UInt64, cch_path : UInt64, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_append_ex(path : Bytes, cch_path : UInt64, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   ignore(more)
@@ -299,22 +303,20 @@ pub fn path_cch_append_ex(path : UInt64, cch_path : UInt64, more? : String, flag
 ///|
 /// `PathCchCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_canonicalize_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalize>
 #cfg(platform="windows")
-pub fn path_cch_canonicalize(cch_path_out : UInt64, path_in : String) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let path_out_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out_out)
+pub fn path_cch_canonicalize(path_out : Bytes, cch_path_out : UInt64, path_in : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path_out)
   let path_in_w = @Win32Runtime.to_wide_cstr(path_in)
   defer @Win32Runtime.keep_alive(path_in_w)
-  @Win32Runtime.check_hresult(path_cch_canonicalize_sys(@Win32Runtime.bytes_ptr(path_out_out), cch_path_out, @Win32Runtime.wide_cstr_ptr(path_in_w)))
-  @Win32Runtime.read_u16_le(path_out_out, 0)
+  @Win32Runtime.check_hresult(path_cch_canonicalize_sys(@Win32Runtime.bytes_ptr(path_out), cch_path_out, @Win32Runtime.wide_cstr_ptr(path_in_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_canonicalize(cch_path_out : UInt64, path_in : String) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn path_cch_canonicalize(path_out : Bytes, cch_path_out : UInt64, path_in : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_out)
   ignore(cch_path_out)
   ignore(path_in)
   @Win32Runtime.raise_not_implemented()
@@ -323,22 +325,20 @@ pub fn path_cch_canonicalize(cch_path_out : UInt64, path_in : String) -> UInt16 
 ///|
 /// `PathCchCanonicalizeEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_canonicalize_ex_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalizeex>
 #cfg(platform="windows")
-pub fn path_cch_canonicalize_ex(cch_path_out : UInt64, path_in : String, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let path_out_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out_out)
+pub fn path_cch_canonicalize_ex(path_out : Bytes, cch_path_out : UInt64, path_in : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path_out)
   let path_in_w = @Win32Runtime.to_wide_cstr(path_in)
   defer @Win32Runtime.keep_alive(path_in_w)
-  @Win32Runtime.check_hresult(path_cch_canonicalize_ex_sys(@Win32Runtime.bytes_ptr(path_out_out), cch_path_out, @Win32Runtime.wide_cstr_ptr(path_in_w), flags))
-  @Win32Runtime.read_u16_le(path_out_out, 0)
+  @Win32Runtime.check_hresult(path_cch_canonicalize_ex_sys(@Win32Runtime.bytes_ptr(path_out), cch_path_out, @Win32Runtime.wide_cstr_ptr(path_in_w), flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_canonicalize_ex(cch_path_out : UInt64, path_in : String, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn path_cch_canonicalize_ex(path_out : Bytes, cch_path_out : UInt64, path_in : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_out)
   ignore(cch_path_out)
   ignore(path_in)
   ignore(flags)
@@ -348,24 +348,22 @@ pub fn path_cch_canonicalize_ex(cch_path_out : UInt64, path_in : String, flags? 
 ///|
 /// `PathCchCombine` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_combine_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombine>
 #cfg(platform="windows")
-pub fn path_cch_combine(cch_path_out : UInt64, path_in? : String, more? : String) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let path_out_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out_out)
+pub fn path_cch_combine(path_out : Bytes, cch_path_out : UInt64, path_in? : String, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path_out)
   let path_in_w = path_in.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(path_in_w)
   let more_w = more.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(more_w)
-  @Win32Runtime.check_hresult(path_cch_combine_sys(@Win32Runtime.bytes_ptr(path_out_out), cch_path_out, @Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w)))
-  @Win32Runtime.read_u16_le(path_out_out, 0)
+  @Win32Runtime.check_hresult(path_cch_combine_sys(@Win32Runtime.bytes_ptr(path_out), cch_path_out, @Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_combine(cch_path_out : UInt64, path_in? : String, more? : String) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn path_cch_combine(path_out : Bytes, cch_path_out : UInt64, path_in? : String, more? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_out)
   ignore(cch_path_out)
   ignore(path_in)
   ignore(more)
@@ -375,24 +373,22 @@ pub fn path_cch_combine(cch_path_out : UInt64, path_in? : String, more? : String
 ///|
 /// `PathCchCombineEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_combine_ex_sys`.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombineex>
 #cfg(platform="windows")
-pub fn path_cch_combine_ex(cch_path_out : UInt64, path_in? : String, more? : String, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let path_out_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(path_out_out)
+pub fn path_cch_combine_ex(path_out : Bytes, cch_path_out : UInt64, path_in? : String, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path_out)
   let path_in_w = path_in.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(path_in_w)
   let more_w = more.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(more_w)
-  @Win32Runtime.check_hresult(path_cch_combine_ex_sys(@Win32Runtime.bytes_ptr(path_out_out), cch_path_out, @Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w), flags))
-  @Win32Runtime.read_u16_le(path_out_out, 0)
+  @Win32Runtime.check_hresult(path_cch_combine_ex_sys(@Win32Runtime.bytes_ptr(path_out), cch_path_out, @Win32Runtime.wide_cstr_ptr_opt(path_in_w), @Win32Runtime.wide_cstr_ptr_opt(more_w), flags))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_combine_ex(cch_path_out : UInt64, path_in? : String, more? : String, flags? : UInt32 = 0U) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn path_cch_combine_ex(path_out : Bytes, cch_path_out : UInt64, path_in? : String, more? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_out)
   ignore(cch_path_out)
   ignore(path_in)
   ignore(more)
@@ -447,13 +443,14 @@ pub fn path_cch_is_root(path? : String) -> Bool {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovebackslash>
 #cfg(platform="windows")
-pub fn path_cch_remove_backslash(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_remove_backslash_sys(path, cch_path))
+pub fn path_cch_remove_backslash(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_remove_backslash_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_remove_backslash(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_remove_backslash(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()
@@ -465,13 +462,14 @@ pub fn path_cch_remove_backslash(path : UInt64, cch_path : UInt64) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremoveextension>
 #cfg(platform="windows")
-pub fn path_cch_remove_extension(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_remove_extension_sys(path, cch_path))
+pub fn path_cch_remove_extension(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_remove_extension_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_remove_extension(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_remove_extension(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()
@@ -483,13 +481,14 @@ pub fn path_cch_remove_extension(path : UInt64, cch_path : UInt64) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovefilespec>
 #cfg(platform="windows")
-pub fn path_cch_remove_file_spec(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_remove_file_spec_sys(path, cch_path))
+pub fn path_cch_remove_file_spec(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_remove_file_spec_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_remove_file_spec(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_remove_file_spec(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()
@@ -501,15 +500,16 @@ pub fn path_cch_remove_file_spec(path : UInt64, cch_path : UInt64) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchrenameextension>
 #cfg(platform="windows")
-pub fn path_cch_rename_extension(path : UInt64, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_rename_extension(path : Bytes, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
   let ext_w = @Win32Runtime.to_wide_cstr(ext)
   defer @Win32Runtime.keep_alive(ext_w)
-  @Win32Runtime.check_hresult(path_cch_rename_extension_sys(path, cch_path, @Win32Runtime.wide_cstr_ptr(ext_w)))
+  @Win32Runtime.check_hresult(path_cch_rename_extension_sys(@Win32Runtime.bytes_ptr(path), cch_path, @Win32Runtime.wide_cstr_ptr(ext_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_rename_extension(path : UInt64, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_rename_extension(path : Bytes, cch_path : UInt64, ext : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   ignore(ext)
@@ -544,13 +544,14 @@ pub fn path_cch_skip_root(path : String) -> UInt64 raise @Win32Runtime.Win32Fail
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstripprefix>
 #cfg(platform="windows")
-pub fn path_cch_strip_prefix(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_strip_prefix_sys(path, cch_path))
+pub fn path_cch_strip_prefix(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_strip_prefix_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_strip_prefix(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_strip_prefix(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()
@@ -562,13 +563,14 @@ pub fn path_cch_strip_prefix(path : UInt64, cch_path : UInt64) -> Unit raise @Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstriptoroot>
 #cfg(platform="windows")
-pub fn path_cch_strip_to_root(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(path_cch_strip_to_root_sys(path, cch_path))
+pub fn path_cch_strip_to_root(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(path)
+  @Win32Runtime.check_hresult(path_cch_strip_to_root_sys(@Win32Runtime.bytes_ptr(path), cch_path))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn path_cch_strip_to_root(path : UInt64, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn path_cch_strip_to_root(path : Bytes, cch_path : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(cch_path)
   @Win32Runtime.raise_not_implemented()

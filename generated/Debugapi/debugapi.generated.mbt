@@ -117,16 +117,16 @@ pub extern "C" fn wait_for_debug_event_ex_sys(lp_debug_event : Bytes, dw_millise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent>
 #cfg(platform="windows")
-pub fn check_remote_debugger_present(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn check_remote_debugger_present(process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
   let pb_debugger_present_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(check_remote_debugger_present_sys(h_process, pb_debugger_present_out))
+  @Win32Runtime.check_win32_bool(check_remote_debugger_present_sys(process, pb_debugger_present_out))
   @Win32Runtime.read_i32_le(pb_debugger_present_out, 0) != 0
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn check_remote_debugger_present(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn check_remote_debugger_present(process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -223,14 +223,14 @@ pub fn debug_set_process_kill_on_exit(kill_on_exit : Bool) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
 #cfg(platform="windows")
-pub fn flush_instruction_cache(h_process : UInt64, base_address? : UInt64 = 0UL, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(flush_instruction_cache_sys(h_process, base_address, size))
+pub fn flush_instruction_cache(process : UInt64, size : UInt64, base_address? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_instruction_cache_sys(process, base_address, size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_instruction_cache(h_process : UInt64, base_address? : UInt64 = 0UL, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn flush_instruction_cache(process : UInt64, size : UInt64, base_address? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(base_address)
   ignore(size)
   @Win32Runtime.raise_not_implemented()

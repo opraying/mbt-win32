@@ -2006,9 +2006,13 @@ static void collect_com_sig_typedefs(const Winmd *w, char **ifilt, int ni,
  *   - delegates (extends MulticastDelegate) -> "fnptr" (a code address)
  *   - everything else                       -> valuetype / class with its name
  * Param rows contribute flags: In=0x1, Out=0x2, Optional=0x10 (ECMA
- * ParamAttributes) plus PARAM_FLAG_RESERVED for [Reserved] (must be NULL/0). */
+ * ParamAttributes) plus PARAM_FLAG_RESERVED for [Reserved] (must be NULL/0)
+ * and PARAM_FLAG_ARRAY for [NativeArrayInfo] / [MemorySize] buffers. */
 
 #define PARAM_FLAG_RESERVED 0x10000u
+/* [NativeArrayInfo] / [MemorySize]: the pointer is a caller-sized buffer,
+ * never a single scalar. */
+#define PARAM_FLAG_ARRAY 0x20000u
 
 static void wir_u8(Buf *b, uint8_t v) { bputc(b, (char)v); }
 static void wir_u16(Buf *b, uint16_t v) {
@@ -2060,7 +2064,8 @@ static uint32_t typeref_td_cached(const Winmd *w, uint32_t tr) {
   return g_tr_memo[tr] == 0xffffffffu ? 0u : g_tr_memo[tr];
 }
 
-/* Build the [Reserved] Param bitmap in one CustomAttribute pass. */
+/* Build the Param attribute bitmap (1 = [Reserved], 2 = [NativeArrayInfo] or
+ * [MemorySize]) in one CustomAttribute pass. */
 static void build_param_reserved(const Winmd *w) {
   uint32_t nca = rows(w, T_CustomAttribute), np = rows(w, T_Param);
   uint32_t ntdef = rows(w, T_TypeDef);
@@ -2094,7 +2099,10 @@ static void build_param_reserved(const Winmd *w) {
       if ((mcls & 7u) == 0u) aname = typedef_name_at(w, midx);
       else if ((mcls & 7u) == 1u) aname = typeref_name_at(w, midx);
     }
-    if (strcmp(aname, "ReservedAttribute") == 0) g_param_reserved[pidx] = 1u;
+    if (strcmp(aname, "ReservedAttribute") == 0) g_param_reserved[pidx] |= 1u;
+    else if (strcmp(aname, "NativeArrayInfoAttribute") == 0 ||
+             strcmp(aname, "MemorySizeAttribute") == 0)
+      g_param_reserved[pidx] |= 2u;
   }
 }
 
@@ -2109,7 +2117,8 @@ static uint32_t param_flags_seq(const Winmd *w, uint32_t param_start,
     if (ru16(prow + 2) != seq) continue;
     flags = ru16(prow);
     build_param_reserved(w);
-    if (g_param_reserved && g_param_reserved[pi]) flags |= PARAM_FLAG_RESERVED;
+    if (g_param_reserved && (g_param_reserved[pi] & 1u)) flags |= PARAM_FLAG_RESERVED;
+    if (g_param_reserved && (g_param_reserved[pi] & 2u)) flags |= PARAM_FLAG_ARRAY;
     return flags;
   }
   return 0;

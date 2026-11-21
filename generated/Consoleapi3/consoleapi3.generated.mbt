@@ -260,28 +260,26 @@ pub fn expunge_console_command_history(exe_name : String) -> Unit {
 
 ///|
 /// `GetConsoleAliasW` (`KERNEL32.dll`), idiomatic form of the raw `get_console_alias_w`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolealias>
 #cfg(platform="windows")
-pub fn get_console_alias(source : String, target_buffer_length : UInt32, exe_name : String) -> (UInt32, UInt16) {
+pub fn get_console_alias(source : String, target_buffer : Bytes, target_buffer_length : UInt32, exe_name : String) -> UInt32 {
   let source_w = @Win32Runtime.to_wide_cstr(source)
   defer @Win32Runtime.keep_alive(source_w)
-  let target_buffer_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(target_buffer_out)
+  defer @Win32Runtime.keep_alive(target_buffer)
   let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
   defer @Win32Runtime.keep_alive(exe_name_w)
-  let r = get_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.bytes_ptr(target_buffer_out), target_buffer_length, @Win32Runtime.wide_cstr_ptr(exe_name_w))
-  (r, @Win32Runtime.read_u16_le(target_buffer_out, 0))
+  get_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.bytes_ptr(target_buffer), target_buffer_length, @Win32Runtime.wide_cstr_ptr(exe_name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_console_alias(source : String, target_buffer_length : UInt32, exe_name : String) -> (UInt32, UInt16) {
+pub fn get_console_alias(source : String, target_buffer : Bytes, target_buffer_length : UInt32, exe_name : String) -> UInt32 {
   ignore(source)
+  ignore(target_buffer)
   ignore(target_buffer_length)
   ignore(exe_name)
-  (0U, 0)
+  0U
 }
 
 ///|
@@ -361,14 +359,14 @@ pub fn get_console_selection_info(console_selection_info : Bytes) -> Unit raise 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
 #cfg(platform="windows")
-pub fn get_current_console_font(h_console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(get_current_console_font_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font))
+pub fn get_current_console_font(console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_current_console_font_sys(console_output, if maximum_window { 1 } else { 0 }, console_current_font))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_console_font(h_console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_console_output)
+pub fn get_current_console_font(console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
   ignore(maximum_window)
   ignore(console_current_font)
   @Win32Runtime.raise_not_implemented()
@@ -380,14 +378,14 @@ pub fn get_current_console_font(h_console_output : UInt64, maximum_window : Bool
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
 #cfg(platform="windows")
-pub fn get_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(get_current_console_font_ex_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
+pub fn get_current_console_font_ex(console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_current_console_font_ex_sys(console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_console_output)
+pub fn get_current_console_font_ex(console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
   ignore(maximum_window)
   ignore(console_current_font_ex)
   @Win32Runtime.raise_not_implemented()
@@ -418,14 +416,14 @@ pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
 #cfg(platform="windows")
-pub fn set_console_display_mode(h_console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_display_mode_sys(h_console_output, flags, new_screen_buffer_dimensions))
+pub fn set_console_display_mode(console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_display_mode_sys(console_output, flags, new_screen_buffer_dimensions))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_display_mode(h_console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_console_output)
+pub fn set_console_display_mode(console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
   ignore(flags)
   ignore(new_screen_buffer_dimensions)
   @Win32Runtime.raise_not_implemented()
@@ -472,14 +470,14 @@ pub fn set_console_number_of_commands(number : UInt32, exe_name : String) -> Boo
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>
 #cfg(platform="windows")
-pub fn set_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_current_console_font_ex_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
+pub fn set_current_console_font_ex(console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_current_console_font_ex_sys(console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_console_output)
+pub fn set_current_console_font_ex(console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
   ignore(maximum_window)
   ignore(console_current_font_ex)
   @Win32Runtime.raise_not_implemented()

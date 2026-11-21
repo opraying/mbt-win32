@@ -228,28 +228,28 @@ pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_location? : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32) -> (UInt16, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   let source_inf_file_name_w = @Win32Runtime.to_wide_cstr(source_inf_file_name)
   defer @Win32Runtime.keep_alive(source_inf_file_name_w)
   let oem_source_media_location_w = oem_source_media_location.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(oem_source_media_location_w)
-  let destination_inf_file_name_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(destination_inf_file_name_out)
+  defer @Win32Runtime.keep_alive_opt(destination_inf_file_name)
   let required_size_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(required_size_out)
   let destination_inf_file_name_component_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(destination_inf_file_name_component_out)
-  @Win32Runtime.check_win32_bool(setup_copy_oem_inf_w(@Win32Runtime.wide_cstr_ptr(source_inf_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w), oem_source_media_type, copy_style, @Win32Runtime.bytes_ptr(destination_inf_file_name_out), destination_inf_file_name_size, @Win32Runtime.bytes_ptr(required_size_out), @Win32Runtime.bytes_ptr(destination_inf_file_name_component_out)))
-  (@Win32Runtime.read_u16_le(destination_inf_file_name_out, 0), @Win32Runtime.read_u32_le(required_size_out, 0), @Win32Runtime.read_u64_le(destination_inf_file_name_component_out, 0))
+  @Win32Runtime.check_win32_bool(setup_copy_oem_inf_w(@Win32Runtime.wide_cstr_ptr(source_inf_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(oem_source_media_location_w), oem_source_media_type, copy_style, @Win32Runtime.bytes_ptr_opt(destination_inf_file_name), destination_inf_file_name_size, @Win32Runtime.bytes_ptr(required_size_out), @Win32Runtime.bytes_ptr(destination_inf_file_name_component_out)))
+  (@Win32Runtime.read_u32_le(required_size_out, 0), @Win32Runtime.read_u64_le(destination_inf_file_name_component_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_location? : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32) -> (UInt16, UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name_size : UInt32, oem_source_media_location? : String, destination_inf_file_name? : Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(source_inf_file_name)
   ignore(oem_source_media_location)
   ignore(oem_source_media_type)
   ignore(copy_style)
+  ignore(destination_inf_file_name)
   ignore(destination_inf_file_name_size)
   @Win32Runtime.raise_not_implemented()
 }
@@ -330,7 +330,7 @@ pub fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
 #cfg(platform="windows")
-pub fn setup_find_first_line(inf_handle : UInt64, section : String, key? : String, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : Bytes, key? : String) -> Unit raise @Win32Runtime.Win32Failure {
   let section_w = @Win32Runtime.to_wide_cstr(section)
   defer @Win32Runtime.keep_alive(section_w)
   let key_w = key.map(@Win32Runtime.to_wide_cstr)
@@ -340,7 +340,7 @@ pub fn setup_find_first_line(inf_handle : UInt64, section : String, key? : Strin
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_find_first_line(inf_handle : UInt64, section : String, key? : String, context : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : Bytes, key? : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(inf_handle)
   ignore(section)
   ignore(key)
@@ -393,7 +393,7 @@ pub fn setup_log_error(message_string : String, severity : UInt32) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilew>
 #cfg(platform="windows")
-pub fn setup_open_inf_file(file_name : String, inf_class? : String, inf_style : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : String) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
   let inf_class_w = inf_class.map(@Win32Runtime.to_wide_cstr)
@@ -406,7 +406,7 @@ pub fn setup_open_inf_file(file_name : String, inf_class? : String, inf_style : 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn setup_open_inf_file(file_name : String, inf_class? : String, inf_style : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : String) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(inf_class)
   ignore(inf_style)

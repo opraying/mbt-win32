@@ -20,21 +20,21 @@ pub fn connect_w(UInt64, Bytes, UInt16, Bytes, Bytes, UInt32, UInt32, UInt64) ->
 
 pub fn get_last_response_info_a(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
-pub fn internet_check_connection(String, flags? : UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn internet_check_connection(String, UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn internet_close_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn internet_connect(UInt64, String, UInt16, user_name? : String, password? : String, UInt32, flags? : UInt32, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn internet_connect(UInt64, String, UInt16, UInt32, UInt64, user_name? : String, password? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn internet_open(agent? : String, UInt32, proxy? : String, proxy_bypass? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn internet_open(UInt32, agent? : String, proxy? : String, proxy_bypass? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn internet_open_url(UInt64, String, headers? : String, UInt32, flags? : UInt32, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn internet_open_url(UInt64, String, UInt32, UInt64, headers? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn internet_query_option(h_internet? : UInt64, UInt32, buffer? : UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn internet_query_option(UInt32, Bytes, internet? : UInt64, buffer? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn internet_read_file(UInt64, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn internet_read_file(UInt64, Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn internet_set_option(h_internet? : UInt64, UInt32, buffer? : UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn internet_set_option(UInt32, UInt32, internet? : UInt64, buffer? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn open_a(Bytes, UInt32, Bytes, Bytes, UInt32) -> Result[UInt64, UInt32]
 

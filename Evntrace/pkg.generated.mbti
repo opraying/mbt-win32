@@ -90,29 +90,29 @@ pub const WIN32_PACKAGE : String = "Evntrace"
 
 pub fn close_trace(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn control_trace(UInt64, instance_name? : String, Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn control_trace(UInt64, Bytes, UInt32, instance_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn create_trace_instance_id(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn enable_trace(UInt32, UInt32, UInt32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn enable_trace_ex(Bytes, source_id? : UInt64, UInt64, UInt32, Byte, UInt64, UInt64, UInt32, enable_filter_desc? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn enable_trace_ex(Bytes, UInt64, UInt32, Byte, UInt64, UInt64, UInt32, source_id? : UInt64, enable_filter_desc? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn enable_trace_ex2(UInt64, Bytes, UInt32, Byte, UInt64, UInt64, UInt32, enable_parameters? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn enumerate_trace_guids(Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn flush_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_trace(UInt64, Bytes, instance_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn query_all_traces(UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+pub fn query_all_traces(Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn query_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn query_trace(UInt64, Bytes, instance_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn remove_trace_callback(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn start_trace(String, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn stop_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn stop_trace(UInt64, Bytes, instance_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_close_trace(UInt64) -> Result[Unit, UInt32]

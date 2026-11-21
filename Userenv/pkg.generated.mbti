@@ -8,7 +8,7 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Userenv"
 
-pub fn create_environment_block(h_token? : UInt64, Bool) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_environment_block(Bool, token? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn delete_profile(String, profile_path? : String, computer_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 

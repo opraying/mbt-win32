@@ -247,20 +247,18 @@ pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : 
 ///|
 /// `CredGetSessionTypes` (`ADVAPI32.dll`), idiomatic form of the raw `cred_get_session_types_sys`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
-pub fn cred_get_session_types(maximum_persist_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let maximum_persist_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_get_session_types_sys(maximum_persist_count, maximum_persist_out))
-  @Win32Runtime.read_u32_le(maximum_persist_out, 0)
+pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cred_get_session_types_sys(maximum_persist_count, maximum_persist))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_get_session_types(maximum_persist_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(maximum_persist_count)
+  ignore(maximum_persist)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -274,9 +272,9 @@ pub fn cred_get_session_types(maximum_persist_count : UInt32) -> UInt32 raise @W
 pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Runtime.Win32Failure {
   let protected_credentials_w = @Win32Runtime.to_wide_cstr(protected_credentials)
   defer @Win32Runtime.keep_alive(protected_credentials_w)
-  let p_protection_type_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(cred_is_protected_w(@Win32Runtime.wide_cstr_ptr(protected_credentials_w), p_protection_type_out))
-  @Win32Runtime.read_i32_le(p_protection_type_out, 0)
+  let protection_type_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(cred_is_protected_w(@Win32Runtime.wide_cstr_ptr(protected_credentials_w), protection_type_out))
+  @Win32Runtime.read_i32_le(protection_type_out, 0)
 }
 
 ///|
@@ -310,27 +308,27 @@ pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64
 ///|
 /// `CredProtectW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_protect_w`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` values.
+/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
-pub fn cred_protect(f_as_self : Bool, credentials : String, cch_credentials : UInt32, pcch_max_chars : Bytes) -> (UInt16, Int32) raise @Win32Runtime.Win32Failure {
+pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt32, protected_credentials : Bytes, pcch_max_chars : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
   let credentials_w = @Win32Runtime.to_wide_cstr(credentials)
   defer @Win32Runtime.keep_alive(credentials_w)
-  let protected_credentials_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(protected_credentials_out)
+  defer @Win32Runtime.keep_alive(protected_credentials)
   let protection_type_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(protection_type_out)
-  @Win32Runtime.check_win32_bool(cred_protect_w(if f_as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(credentials_w), cch_credentials, @Win32Runtime.bytes_ptr(protected_credentials_out), pcch_max_chars, @Win32Runtime.bytes_ptr(protection_type_out)))
-  (@Win32Runtime.read_u16_le(protected_credentials_out, 0), @Win32Runtime.read_i32_le(protection_type_out, 0))
+  @Win32Runtime.check_win32_bool(cred_protect_w(if as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(credentials_w), cch_credentials, @Win32Runtime.bytes_ptr(protected_credentials), pcch_max_chars, @Win32Runtime.bytes_ptr(protection_type_out)))
+  @Win32Runtime.read_i32_le(protection_type_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_protect(f_as_self : Bool, credentials : String, cch_credentials : UInt32, pcch_max_chars : Bytes) -> (UInt16, Int32) raise @Win32Runtime.Win32Failure {
-  ignore(f_as_self)
+pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt32, protected_credentials : Bytes, pcch_max_chars : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
+  ignore(as_self)
   ignore(credentials)
   ignore(cch_credentials)
+  ignore(protected_credentials)
   ignore(pcch_max_chars)
   @Win32Runtime.raise_not_implemented()
 }
@@ -384,25 +382,23 @@ pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt6
 ///|
 /// `CredUnprotectW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_unprotect_w`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
-pub fn cred_unprotect(f_as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes, credentials? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   let protected_credentials_w = @Win32Runtime.to_wide_cstr(protected_credentials)
   defer @Win32Runtime.keep_alive(protected_credentials_w)
-  let credentials_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(credentials_out)
-  @Win32Runtime.check_win32_bool(cred_unprotect_w(if f_as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(protected_credentials_w), cch_protected_credentials, @Win32Runtime.bytes_ptr(credentials_out), pcch_max_chars))
-  @Win32Runtime.read_u16_le(credentials_out, 0)
+  defer @Win32Runtime.keep_alive_opt(credentials)
+  @Win32Runtime.check_win32_bool(cred_unprotect_w(if as_self { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(protected_credentials_w), cch_protected_credentials, @Win32Runtime.bytes_ptr_opt(credentials), pcch_max_chars))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn cred_unprotect(f_as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
-  ignore(f_as_self)
+pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protected_credentials : UInt32, pcch_max_chars : Bytes, credentials? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(as_self)
   ignore(protected_credentials)
   ignore(cch_protected_credentials)
+  ignore(credentials)
   ignore(pcch_max_chars)
   @Win32Runtime.raise_not_implemented()
 }

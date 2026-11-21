@@ -280,16 +280,16 @@ pub extern "C" fn authz_unregister_security_event_source_sys(dw_flags : UInt32, 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzaddsidstocontext>
 #cfg(platform="windows")
-pub fn authz_add_sids_to_context(h_authz_client_context : UInt64, sids? : UInt64 = 0UL, sid_count : UInt32, restricted_sids? : UInt64 = 0UL, restricted_sid_count : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_add_sids_to_context(authz_client_context : UInt64, sid_count : UInt32, restricted_sid_count : UInt32, sids? : UInt64 = 0UL, restricted_sids? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_new_authz_client_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_add_sids_to_context_sys(h_authz_client_context, sids, sid_count, restricted_sids, restricted_sid_count, ph_new_authz_client_context_out))
+  @Win32Runtime.check_win32_bool(authz_add_sids_to_context_sys(authz_client_context, sids, sid_count, restricted_sids, restricted_sid_count, ph_new_authz_client_context_out))
   @Win32Runtime.read_u64_le(ph_new_authz_client_context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_add_sids_to_context(h_authz_client_context : UInt64, sids? : UInt64 = 0UL, sid_count : UInt32, restricted_sids? : UInt64 = 0UL, restricted_sid_count : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_authz_client_context)
+pub fn authz_add_sids_to_context(authz_client_context : UInt64, sid_count : UInt32, restricted_sid_count : UInt32, sids? : UInt64 = 0UL, restricted_sids? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(authz_client_context)
   ignore(sids)
   ignore(sid_count)
   ignore(restricted_sids)
@@ -303,14 +303,14 @@ pub fn authz_add_sids_to_context(h_authz_client_context : UInt64, sids? : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzfreeauditevent>
 #cfg(platform="windows")
-pub fn authz_free_audit_event(h_audit_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_free_audit_event_sys(h_audit_event))
+pub fn authz_free_audit_event(audit_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_free_audit_event_sys(audit_event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_free_audit_event(h_audit_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_audit_event)
+pub fn authz_free_audit_event(audit_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(audit_event)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -336,14 +336,14 @@ pub fn authz_free_central_access_policy_cache() -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzfreecontext>
 #cfg(platform="windows")
-pub fn authz_free_context(h_authz_client_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_free_context_sys(h_authz_client_context))
+pub fn authz_free_context(authz_client_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_free_context_sys(authz_client_context))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_free_context(h_authz_client_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_authz_client_context)
+pub fn authz_free_context(authz_client_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(authz_client_context)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -353,14 +353,14 @@ pub fn authz_free_context(h_authz_client_context : UInt64) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzfreehandle>
 #cfg(platform="windows")
-pub fn authz_free_handle(h_access_check_results : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_free_handle_sys(h_access_check_results))
+pub fn authz_free_handle(access_check_results : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_free_handle_sys(access_check_results))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_free_handle(h_access_check_results : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_access_check_results)
+pub fn authz_free_handle(access_check_results : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(access_check_results)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -370,14 +370,14 @@ pub fn authz_free_handle(h_access_check_results : UInt64) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzfreeresourcemanager>
 #cfg(platform="windows")
-pub fn authz_free_resource_manager(h_authz_resource_manager : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_free_resource_manager_sys(h_authz_resource_manager))
+pub fn authz_free_resource_manager(authz_resource_manager : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_free_resource_manager_sys(authz_resource_manager))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_free_resource_manager(h_authz_resource_manager : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_authz_resource_manager)
+pub fn authz_free_resource_manager(authz_resource_manager : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(authz_resource_manager)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -388,16 +388,16 @@ pub fn authz_free_resource_manager(h_authz_resource_manager : UInt64) -> Unit ra
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzgetinformationfromcontext>
 #cfg(platform="windows")
-pub fn authz_get_information_from_context(h_authz_client_context : UInt64, info_class : Int32, buffer_size : UInt32, buffer : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let p_size_required_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_get_information_from_context_sys(h_authz_client_context, info_class, buffer_size, p_size_required_out, buffer))
-  @Win32Runtime.read_u32_le(p_size_required_out, 0)
+pub fn authz_get_information_from_context(authz_client_context : UInt64, info_class : Int32, buffer_size : UInt32, buffer : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let size_required_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(authz_get_information_from_context_sys(authz_client_context, info_class, buffer_size, size_required_out, buffer))
+  @Win32Runtime.read_u32_le(size_required_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_get_information_from_context(h_authz_client_context : UInt64, info_class : Int32, buffer_size : UInt32, buffer : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
-  ignore(h_authz_client_context)
+pub fn authz_get_information_from_context(authz_client_context : UInt64, info_class : Int32, buffer_size : UInt32, buffer : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(authz_client_context)
   ignore(info_class)
   ignore(buffer_size)
   ignore(buffer)
@@ -432,18 +432,18 @@ pub fn authz_initialize_compound_context(user_context : UInt64, device_context :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializecontextfromauthzcontext>
 #cfg(platform="windows")
-pub fn authz_initialize_context_from_authz_context(flags? : UInt32 = 0U, h_authz_client_context : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_authz_context(authz_client_context : UInt64, identifier : UInt64, dynamic_group_args : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_new_authz_client_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_context_from_authz_context_sys(flags, h_authz_client_context, p_expiration_time, identifier, dynamic_group_args, ph_new_authz_client_context_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_context_from_authz_context_sys(flags, authz_client_context, expiration_time, identifier, dynamic_group_args, ph_new_authz_client_context_out))
   @Win32Runtime.read_u64_le(ph_new_authz_client_context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_context_from_authz_context(flags? : UInt32 = 0U, h_authz_client_context : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_authz_context(authz_client_context : UInt64, identifier : UInt64, dynamic_group_args : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(h_authz_client_context)
-  ignore(p_expiration_time)
+  ignore(authz_client_context)
+  ignore(expiration_time)
   ignore(identifier)
   ignore(dynamic_group_args)
   @Win32Runtime.raise_not_implemented()
@@ -456,19 +456,19 @@ pub fn authz_initialize_context_from_authz_context(flags? : UInt32 = 0U, h_authz
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializecontextfromsid>
 #cfg(platform="windows")
-pub fn authz_initialize_context_from_sid(flags? : UInt32 = 0U, user_sid : UInt64, h_authz_resource_manager : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_sid(user_sid : UInt64, authz_resource_manager : UInt64, identifier : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_authz_client_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_context_from_sid_sys(flags, user_sid, h_authz_resource_manager, p_expiration_time, identifier, dynamic_group_args, ph_authz_client_context_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_context_from_sid_sys(flags, user_sid, authz_resource_manager, expiration_time, identifier, dynamic_group_args, ph_authz_client_context_out))
   @Win32Runtime.read_u64_le(ph_authz_client_context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_context_from_sid(flags? : UInt32 = 0U, user_sid : UInt64, h_authz_resource_manager : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_sid(user_sid : UInt64, authz_resource_manager : UInt64, identifier : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(user_sid)
-  ignore(h_authz_resource_manager)
-  ignore(p_expiration_time)
+  ignore(authz_resource_manager)
+  ignore(expiration_time)
   ignore(identifier)
   ignore(dynamic_group_args)
   @Win32Runtime.raise_not_implemented()
@@ -481,19 +481,19 @@ pub fn authz_initialize_context_from_sid(flags? : UInt32 = 0U, user_sid : UInt64
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializecontextfromtoken>
 #cfg(platform="windows")
-pub fn authz_initialize_context_from_token(flags? : UInt32 = 0U, token_handle : UInt64, h_authz_resource_manager : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_token(token_handle : UInt64, authz_resource_manager : UInt64, identifier : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_authz_client_context_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_context_from_token_sys(flags, token_handle, h_authz_resource_manager, p_expiration_time, identifier, dynamic_group_args, ph_authz_client_context_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_context_from_token_sys(flags, token_handle, authz_resource_manager, expiration_time, identifier, dynamic_group_args, ph_authz_client_context_out))
   @Win32Runtime.read_u64_le(ph_authz_client_context_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_context_from_token(flags? : UInt32 = 0U, token_handle : UInt64, h_authz_resource_manager : UInt64, p_expiration_time? : UInt64 = 0UL, identifier : UInt64, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_context_from_token(token_handle : UInt64, authz_resource_manager : UInt64, identifier : UInt64, flags? : UInt32 = 0U, expiration_time? : UInt64 = 0UL, dynamic_group_args? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(token_handle)
-  ignore(h_authz_resource_manager)
-  ignore(p_expiration_time)
+  ignore(authz_resource_manager)
+  ignore(expiration_time)
   ignore(identifier)
   ignore(dynamic_group_args)
   @Win32Runtime.raise_not_implemented()
@@ -506,16 +506,16 @@ pub fn authz_initialize_context_from_token(flags? : UInt32 = 0U, token_handle : 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializeremoteresourcemanager>
 #cfg(platform="windows")
-pub fn authz_initialize_remote_resource_manager(p_rpc_init_info : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_remote_resource_manager(rpc_init_info : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_authz_resource_manager_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_remote_resource_manager_sys(p_rpc_init_info, ph_authz_resource_manager_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_remote_resource_manager_sys(rpc_init_info, ph_authz_resource_manager_out))
   @Win32Runtime.read_u64_le(ph_authz_resource_manager_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_remote_resource_manager(p_rpc_init_info : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(p_rpc_init_info)
+pub fn authz_initialize_remote_resource_manager(rpc_init_info : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(rpc_init_info)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -526,22 +526,22 @@ pub fn authz_initialize_remote_resource_manager(p_rpc_init_info : Bytes) -> UInt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializeresourcemanager>
 #cfg(platform="windows")
-pub fn authz_initialize_resource_manager(flags? : UInt32 = 0U, pfn_dynamic_access_check : UInt64, pfn_compute_dynamic_groups : UInt64, pfn_free_dynamic_groups : UInt64, sz_resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let sz_resource_manager_name_w = sz_resource_manager_name.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_resource_manager_name_w)
+pub fn authz_initialize_resource_manager(pfn_dynamic_access_check : UInt64, pfn_compute_dynamic_groups : UInt64, pfn_free_dynamic_groups : UInt64, flags? : UInt32 = 0U, resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let resource_manager_name_w = resource_manager_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(resource_manager_name_w)
   let ph_authz_resource_manager_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_resource_manager_sys(flags, pfn_dynamic_access_check, pfn_compute_dynamic_groups, pfn_free_dynamic_groups, @Win32Runtime.wide_cstr_ptr_opt(sz_resource_manager_name_w), ph_authz_resource_manager_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_resource_manager_sys(flags, pfn_dynamic_access_check, pfn_compute_dynamic_groups, pfn_free_dynamic_groups, @Win32Runtime.wide_cstr_ptr_opt(resource_manager_name_w), ph_authz_resource_manager_out))
   @Win32Runtime.read_u64_le(ph_authz_resource_manager_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_resource_manager(flags? : UInt32 = 0U, pfn_dynamic_access_check : UInt64, pfn_compute_dynamic_groups : UInt64, pfn_free_dynamic_groups : UInt64, sz_resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_resource_manager(pfn_dynamic_access_check : UInt64, pfn_compute_dynamic_groups : UInt64, pfn_free_dynamic_groups : UInt64, flags? : UInt32 = 0U, resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(pfn_dynamic_access_check)
   ignore(pfn_compute_dynamic_groups)
   ignore(pfn_free_dynamic_groups)
-  ignore(sz_resource_manager_name)
+  ignore(resource_manager_name)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -552,17 +552,17 @@ pub fn authz_initialize_resource_manager(flags? : UInt32 = 0U, pfn_dynamic_acces
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinitializeresourcemanagerex>
 #cfg(platform="windows")
-pub fn authz_initialize_resource_manager_ex(flags? : UInt32 = 0U, p_authz_init_info? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_resource_manager_ex(flags? : UInt32 = 0U, authz_init_info? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ph_authz_resource_manager_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_initialize_resource_manager_ex_sys(flags, p_authz_init_info, ph_authz_resource_manager_out))
+  @Win32Runtime.check_win32_bool(authz_initialize_resource_manager_ex_sys(flags, authz_init_info, ph_authz_resource_manager_out))
   @Win32Runtime.read_u64_le(ph_authz_resource_manager_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_initialize_resource_manager_ex(flags? : UInt32 = 0U, p_authz_init_info? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_initialize_resource_manager_ex(flags? : UInt32 = 0U, authz_init_info? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(p_authz_init_info)
+  ignore(authz_init_info)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -572,15 +572,15 @@ pub fn authz_initialize_resource_manager_ex(flags? : UInt32 = 0U, p_authz_init_i
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzinstallsecurityeventsource>
 #cfg(platform="windows")
-pub fn authz_install_security_event_source(flags? : UInt32 = 0U, p_registration : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_install_security_event_source_sys(flags, p_registration))
+pub fn authz_install_security_event_source(registration : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_install_security_event_source_sys(flags, registration))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_install_security_event_source(flags? : UInt32 = 0U, p_registration : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn authz_install_security_event_source(registration : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(p_registration)
+  ignore(registration)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -591,19 +591,19 @@ pub fn authz_install_security_event_source(flags? : UInt32 = 0U, p_registration 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzregistersecurityeventsource>
 #cfg(platform="windows")
-pub fn authz_register_security_event_source(flags? : UInt32 = 0U, sz_event_source_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let sz_event_source_name_w = @Win32Runtime.to_wide_cstr(sz_event_source_name)
-  defer @Win32Runtime.keep_alive(sz_event_source_name_w)
+pub fn authz_register_security_event_source(event_source_name : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let event_source_name_w = @Win32Runtime.to_wide_cstr(event_source_name)
+  defer @Win32Runtime.keep_alive(event_source_name_w)
   let ph_event_provider_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(authz_register_security_event_source_sys(flags, @Win32Runtime.wide_cstr_ptr(sz_event_source_name_w), ph_event_provider_out))
+  @Win32Runtime.check_win32_bool(authz_register_security_event_source_sys(flags, @Win32Runtime.wide_cstr_ptr(event_source_name_w), ph_event_provider_out))
   @Win32Runtime.read_u64_le(ph_event_provider_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_register_security_event_source(flags? : UInt32 = 0U, sz_event_source_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn authz_register_security_event_source(event_source_name : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(sz_event_source_name)
+  ignore(event_source_name)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -613,17 +613,17 @@ pub fn authz_register_security_event_source(flags? : UInt32 = 0U, sz_event_sourc
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzsetappcontainerinformation>
 #cfg(platform="windows")
-pub fn authz_set_app_container_information(h_authz_client_context : UInt64, p_app_container_sid : UInt64, capability_count : UInt32, p_capability_sids? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_set_app_container_information_sys(h_authz_client_context, p_app_container_sid, capability_count, p_capability_sids))
+pub fn authz_set_app_container_information(authz_client_context : UInt64, app_container_sid : UInt64, capability_count : UInt32, capability_sids? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_set_app_container_information_sys(authz_client_context, app_container_sid, capability_count, capability_sids))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_set_app_container_information(h_authz_client_context : UInt64, p_app_container_sid : UInt64, capability_count : UInt32, p_capability_sids? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_authz_client_context)
-  ignore(p_app_container_sid)
+pub fn authz_set_app_container_information(authz_client_context : UInt64, app_container_sid : UInt64, capability_count : UInt32, capability_sids? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(authz_client_context)
+  ignore(app_container_sid)
   ignore(capability_count)
-  ignore(p_capability_sids)
+  ignore(capability_sids)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -633,17 +633,17 @@ pub fn authz_set_app_container_information(h_authz_client_context : UInt64, p_ap
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzuninstallsecurityeventsource>
 #cfg(platform="windows")
-pub fn authz_uninstall_security_event_source(flags? : UInt32 = 0U, sz_event_source_name : String) -> Unit raise @Win32Runtime.Win32Failure {
-  let sz_event_source_name_w = @Win32Runtime.to_wide_cstr(sz_event_source_name)
-  defer @Win32Runtime.keep_alive(sz_event_source_name_w)
-  @Win32Runtime.check_win32_bool(authz_uninstall_security_event_source_sys(flags, @Win32Runtime.wide_cstr_ptr(sz_event_source_name_w)))
+pub fn authz_uninstall_security_event_source(event_source_name : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  let event_source_name_w = @Win32Runtime.to_wide_cstr(event_source_name)
+  defer @Win32Runtime.keep_alive(event_source_name_w)
+  @Win32Runtime.check_win32_bool(authz_uninstall_security_event_source_sys(flags, @Win32Runtime.wide_cstr_ptr(event_source_name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_uninstall_security_event_source(flags? : UInt32 = 0U, sz_event_source_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn authz_uninstall_security_event_source(event_source_name : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
-  ignore(sz_event_source_name)
+  ignore(event_source_name)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -653,14 +653,14 @@ pub fn authz_uninstall_security_event_source(flags? : UInt32 = 0U, sz_event_sour
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzunregistercapchangenotification>
 #cfg(platform="windows")
-pub fn authz_unregister_cap_change_notification(h_cap_change_subscription : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(authz_unregister_cap_change_notification_sys(h_cap_change_subscription))
+pub fn authz_unregister_cap_change_notification(cap_change_subscription : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(authz_unregister_cap_change_notification_sys(cap_change_subscription))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_unregister_cap_change_notification(h_cap_change_subscription : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_cap_change_subscription)
+pub fn authz_unregister_cap_change_notification(cap_change_subscription : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(cap_change_subscription)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -670,13 +670,13 @@ pub fn authz_unregister_cap_change_notification(h_cap_change_subscription : UInt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/authz/nf-authz-authzunregistersecurityeventsource>
 #cfg(platform="windows")
-pub fn authz_unregister_security_event_source(flags? : UInt32 = 0U, ph_event_provider : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn authz_unregister_security_event_source(ph_event_provider : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(authz_unregister_security_event_source_sys(flags, ph_event_provider))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn authz_unregister_security_event_source(flags? : UInt32 = 0U, ph_event_provider : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn authz_unregister_security_event_source(ph_event_provider : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(flags)
   ignore(ph_event_provider)
   @Win32Runtime.raise_not_implemented()

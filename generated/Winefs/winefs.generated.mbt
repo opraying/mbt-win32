@@ -174,17 +174,17 @@ pub extern "C" fn set_user_file_encryption_key_ex(p_encryption_certificate : UIn
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
-pub fn add_users_to_encrypted_file(file_name : String, p_encryption_certificates : Bytes) -> UInt32 {
+pub fn add_users_to_encrypted_file(file_name : String, encryption_certificates : Bytes) -> UInt32 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  add_users_to_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_encryption_certificates)
+  add_users_to_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), encryption_certificates)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn add_users_to_encrypted_file(file_name : String, p_encryption_certificates : Bytes) -> UInt32 {
+pub fn add_users_to_encrypted_file(file_name : String, encryption_certificates : Bytes) -> UInt32 {
   ignore(file_name)
-  ignore(p_encryption_certificates)
+  ignore(encryption_certificates)
   0U
 }
 
@@ -262,9 +262,9 @@ pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt6
 pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let p_recovery_agents_out = Bytes::make(8, b'\x00')
-  let r = query_recovery_agents_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_recovery_agents_out)
-  (r, @Win32Runtime.read_u64_le(p_recovery_agents_out, 0))
+  let recovery_agents_out = Bytes::make(8, b'\x00')
+  let r = query_recovery_agents_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), recovery_agents_out)
+  (r, @Win32Runtime.read_u64_le(recovery_agents_out, 0))
 }
 
 ///|
@@ -283,9 +283,9 @@ pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, U
 pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  let p_users_out = Bytes::make(8, b'\x00')
-  let r = query_users_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_users_out)
-  (r, @Win32Runtime.read_u64_le(p_users_out, 0))
+  let users_out = Bytes::make(8, b'\x00')
+  let r = query_users_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), users_out)
+  (r, @Win32Runtime.read_u64_le(users_out, 0))
 }
 
 ///|
@@ -300,17 +300,17 @@ pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")
-pub fn remove_users_from_encrypted_file(file_name : String, p_hashes : Bytes) -> UInt32 {
+pub fn remove_users_from_encrypted_file(file_name : String, hashes : Bytes) -> UInt32 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  remove_users_from_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_hashes)
+  remove_users_from_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), hashes)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn remove_users_from_encrypted_file(file_name : String, p_hashes : Bytes) -> UInt32 {
+pub fn remove_users_from_encrypted_file(file_name : String, hashes : Bytes) -> UInt32 {
   ignore(file_name)
-  ignore(p_hashes)
+  ignore(hashes)
   0U
 }
 
@@ -318,21 +318,21 @@ pub fn remove_users_from_encrypted_file(file_name : String, p_hashes : Bytes) ->
 /// `SetEncryptedFileMetadata` (`ADVAPI32.dll`), idiomatic form of the raw `set_encrypted_file_metadata_sys`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn set_encrypted_file_metadata(file_name : String, pb_old_metadata? : UInt64 = 0UL, pb_new_metadata : UInt64, p_owner_hash : Bytes, operation : UInt32, p_certificates_added? : UInt64 = 0UL) -> UInt32 {
+pub fn set_encrypted_file_metadata(file_name : String, pb_new_metadata : UInt64, owner_hash : Bytes, operation : UInt32, pb_old_metadata? : UInt64 = 0UL, certificates_added? : UInt64 = 0UL) -> UInt32 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  set_encrypted_file_metadata_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), pb_old_metadata, pb_new_metadata, p_owner_hash, operation, p_certificates_added)
+  set_encrypted_file_metadata_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), pb_old_metadata, pb_new_metadata, owner_hash, operation, certificates_added)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_encrypted_file_metadata(file_name : String, pb_old_metadata? : UInt64 = 0UL, pb_new_metadata : UInt64, p_owner_hash : Bytes, operation : UInt32, p_certificates_added? : UInt64 = 0UL) -> UInt32 {
+pub fn set_encrypted_file_metadata(file_name : String, pb_new_metadata : UInt64, owner_hash : Bytes, operation : UInt32, pb_old_metadata? : UInt64 = 0UL, certificates_added? : UInt64 = 0UL) -> UInt32 {
   ignore(file_name)
   ignore(pb_old_metadata)
   ignore(pb_new_metadata)
-  ignore(p_owner_hash)
+  ignore(owner_hash)
   ignore(operation)
-  ignore(p_certificates_added)
+  ignore(certificates_added)
   0U
 }
 

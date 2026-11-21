@@ -205,7 +205,7 @@ pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
 #cfg(platform="windows")
-pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initial_state : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
   @Win32Runtime.check_win32_handle(create_event_w(event_attributes, if manual_reset { 1 } else { 0 }, if initial_state { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
@@ -213,7 +213,7 @@ pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initi
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initial_state : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(event_attributes)
   ignore(manual_reset)
   ignore(initial_state)
@@ -227,7 +227,7 @@ pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
 #cfg(platform="windows")
-pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
   @Win32Runtime.check_win32_handle(create_mutex_w(mutex_attributes, if initial_owner { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
@@ -235,7 +235,7 @@ pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(mutex_attributes)
   ignore(initial_owner)
   ignore(name)
@@ -248,14 +248,14 @@ pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
 #cfg(platform="windows")
-pub fn release_mutex(h_mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(release_mutex_sys(h_mutex))
+pub fn release_mutex(mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(release_mutex_sys(mutex))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn release_mutex(h_mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_mutex)
+pub fn release_mutex(mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(mutex)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -265,14 +265,14 @@ pub fn release_mutex(h_mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
 #cfg(platform="windows")
-pub fn reset_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(reset_event_sys(h_event))
+pub fn reset_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(reset_event_sys(event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn reset_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_event)
+pub fn reset_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -282,14 +282,14 @@ pub fn reset_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
 #cfg(platform="windows")
-pub fn set_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_event_sys(h_event))
+pub fn set_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_event_sys(event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_event)
+pub fn set_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
 

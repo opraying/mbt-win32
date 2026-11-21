@@ -34,7 +34,7 @@ pub fn debug_set_process_kill_on_exit(Bool) -> Unit raise @Win32Runtime.Win32Fai
 
 pub fn debugger_present() -> Bool
 
-pub fn flush_instruction_cache(UInt64, base_address? : UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_instruction_cache(UInt64, UInt64, base_address? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn output_debug_string(output_string? : String) -> Unit
 

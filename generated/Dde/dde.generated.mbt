@@ -237,15 +237,15 @@ pub extern "C" fn unpack_dd_el_param_sys(msg : UInt32, l_param : Int64, pui_lo :
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow>
 #cfg(platform="windows")
-pub fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(impersonate_dde_client_window_sys(h_wnd_client, h_wnd_server))
+pub fn impersonate_dde_client_window(wnd_client : UInt64, wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(impersonate_dde_client_window_sys(wnd_client, wnd_server))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_wnd_client)
-  ignore(h_wnd_server)
+pub fn impersonate_dde_client_window(wnd_client : UInt64, wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(wnd_client)
+  ignore(wnd_server)
   @Win32Runtime.raise_not_implemented()
 }
 

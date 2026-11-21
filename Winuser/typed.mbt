@@ -1,5 +1,6 @@
 ///|
 /// Typed helpers over Winuser sys bindings.
+#deprecated("use `message_box`")
 #cfg(platform="windows")
 pub fn message_a(
   hwnd : UInt64,
@@ -18,6 +19,7 @@ pub fn message_a(
 }
 
 ///|
+#deprecated("use `message_box`")
 #cfg(not(platform="windows"))
 pub fn message_a(
   hwnd : UInt64,
@@ -33,12 +35,14 @@ pub fn message_a(
 }
 
 ///|
+#deprecated("use `message_beep`")
 #cfg(platform="windows")
 pub fn beep(u_type : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(message_beep(u_type))
+  @Win32Runtime.result_from_bool(message_beep_sys(u_type))
 }
 
 ///|
+#deprecated("use `message_beep`")
 #cfg(not(platform="windows"))
 pub fn beep(u_type : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(u_type)
@@ -70,12 +74,14 @@ pub fn foreground_window() -> UInt64 {
 }
 
 ///|
+#deprecated("use `set_foreground_window`")
 #cfg(platform="windows")
 pub fn set_foreground(hwnd : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_foreground_window(hwnd))
+  @Win32Runtime.result_from_bool(set_foreground_window_sys(hwnd))
 }
 
 ///|
+#deprecated("use `set_foreground_window`")
 #cfg(not(platform="windows"))
 pub fn set_foreground(hwnd : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd)
@@ -123,15 +129,17 @@ pub fn system_metrics(index : Int32) -> Int32 {
 }
 
 ///|
+#deprecated("use `set_cursor_pos`")
 #cfg(platform="windows")
 pub fn set_cursor(
   x : Int32,
   y : Int32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_cursor_pos(x, y))
+  @Win32Runtime.result_from_bool(set_cursor_pos_sys(x, y))
 }
 
 ///|
+#deprecated("use `set_cursor_pos`")
 #cfg(not(platform="windows"))
 pub fn set_cursor(
   x : Int32,

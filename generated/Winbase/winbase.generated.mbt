@@ -249,14 +249,14 @@ pub fn global_find_atom(string? : String) -> UInt16 {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
-pub fn pulse_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(pulse_event_sys(h_event))
+pub fn pulse_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(pulse_event_sys(event))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pulse_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_event)
+pub fn pulse_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(event)
   @Win32Runtime.raise_not_implemented()
 }
 

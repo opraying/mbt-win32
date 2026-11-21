@@ -217,7 +217,7 @@ pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
-pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_out : Int32, retries : Int32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_open(time_out : Int32, retries : Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let agent_address_a = agent_address.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(agent_address_a)
   let agent_community_a = agent_community.map(@Win32Runtime.to_cstr)
@@ -227,7 +227,7 @@ pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_ou
 
 ///|
 #cfg(not(platform="windows"))
-pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_out : Int32, retries : Int32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn snmp_mgr_open(time_out : Int32, retries : Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(agent_address)
   ignore(agent_community)
   ignore(time_out)
@@ -240,7 +240,7 @@ pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_ou
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
-pub fn snmp_mgr_str_to_oid(string? : String, oid : Bytes) -> Bool {
+pub fn snmp_mgr_str_to_oid(oid : Bytes, string? : String) -> Bool {
   let string_a = string.map(@Win32Runtime.to_cstr)
   defer @Win32Runtime.keep_alive_opt(string_a)
   snmp_mgr_str_to_oid_sys(@Win32Runtime.cstr_ptr_opt(string_a), oid) != 0
@@ -248,7 +248,7 @@ pub fn snmp_mgr_str_to_oid(string? : String, oid : Bytes) -> Bool {
 
 ///|
 #cfg(not(platform="windows"))
-pub fn snmp_mgr_str_to_oid(string? : String, oid : Bytes) -> Bool {
+pub fn snmp_mgr_str_to_oid(oid : Bytes, string? : String) -> Bool {
   ignore(string)
   ignore(oid)
   false

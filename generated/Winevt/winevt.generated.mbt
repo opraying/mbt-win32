@@ -310,21 +310,19 @@ pub fn evt_close(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 ///|
 /// `EvtNext` (`wevtapi.dll`), idiomatic form of the raw `evt_next_sys`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnext>
 #cfg(platform="windows")
-pub fn evt_next(result_set : UInt64, events_size : UInt32, timeout : UInt32, flags? : UInt32 = 0U, returned : Bytes) -> Int64 raise @Win32Runtime.Win32Failure {
-  let events_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_next_sys(result_set, events_size, events_out, timeout, flags, returned))
-  @Win32Runtime.read_u64_le(events_out, 0).reinterpret_as_int64()
+pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, returned : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(evt_next_sys(result_set, events_size, events, timeout, flags, returned))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_next(result_set : UInt64, events_size : UInt32, timeout : UInt32, flags? : UInt32 = 0U, returned : Bytes) -> Int64 raise @Win32Runtime.Win32Failure {
+pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, returned : Bytes, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(result_set)
   ignore(events_size)
+  ignore(events)
   ignore(timeout)
   ignore(flags)
   ignore(returned)
@@ -334,23 +332,23 @@ pub fn evt_next(result_set : UInt64, events_size : UInt32, timeout : UInt32, fla
 ///|
 /// `EvtNextChannelPath` (`wevtapi.dll`), idiomatic form of the raw `evt_next_channel_path_sys`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` values.
+/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextchannelpath>
 #cfg(platform="windows")
-pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure {
-  let channel_path_buffer_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(channel_path_buffer_out)
+pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer? : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_opt(channel_path_buffer)
   let channel_path_buffer_used_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_next_channel_path_sys(channel_enum, channel_path_buffer_size, @Win32Runtime.bytes_ptr(channel_path_buffer_out), channel_path_buffer_used_out))
-  (@Win32Runtime.read_u16_le(channel_path_buffer_out, 0), @Win32Runtime.read_u32_le(channel_path_buffer_used_out, 0))
+  @Win32Runtime.check_win32_bool(evt_next_channel_path_sys(channel_enum, channel_path_buffer_size, @Win32Runtime.bytes_ptr_opt(channel_path_buffer), channel_path_buffer_used_out))
+  @Win32Runtime.read_u32_le(channel_path_buffer_used_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer? : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(channel_enum)
   ignore(channel_path_buffer_size)
+  ignore(channel_path_buffer)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -361,16 +359,17 @@ pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtrender>
 #cfg(platform="windows")
-pub fn evt_render(context : UInt64, fragment : UInt64, flags? : UInt32 = 0U, buffer_size : UInt32, buffer? : UInt64 = 0UL) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, flags? : UInt32 = 0U, buffer? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_opt(buffer)
   let buffer_used_out = Bytes::make(8, b'\x00')
   let property_count_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(evt_render_sys(context, fragment, flags, buffer_size, buffer, buffer_used_out, property_count_out))
+  @Win32Runtime.check_win32_bool(evt_render_sys(context, fragment, flags, buffer_size, @Win32Runtime.bytes_ptr_opt(buffer), buffer_used_out, property_count_out))
   (@Win32Runtime.read_u32_le(buffer_used_out, 0), @Win32Runtime.read_u32_le(property_count_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn evt_render(context : UInt64, fragment : UInt64, flags? : UInt32 = 0U, buffer_size : UInt32, buffer? : UInt64 = 0UL) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, flags? : UInt32 = 0U, buffer? : Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
   ignore(context)
   ignore(fragment)
   ignore(flags)

@@ -49,14 +49,14 @@ test "typed: BOOL without SetLastError is Bool; with an [Out] it is an Option" {
     make_param("hWnd", ty_named("usize", "HWND"), flags=0x1),
   ])
   let s = emit_typed_wrapper(plain, "is_window_visible", "is_window_visible_sys", false).unwrap()
-  assert_true(s.contains("pub fn is_window_visible(h_wnd : UInt64) -> Bool {"))
-  assert_true(s.contains("is_window_visible_sys(h_wnd) != 0"))
+  assert_true(s.contains("pub fn is_window_visible(hwnd : UInt64) -> Bool {"))
+  assert_true(s.contains("is_window_visible_sys(hwnd) != 0"))
   let lookup = typed_m("GetThing", ty_named("i4", "BOOL"), [
     make_param("pValue", ty_ptr(ty_simple("u4")), flags=PARAM_FLAG_OUT),
   ])
   let o = emit_typed_wrapper(lookup, "get_thing", "get_thing_sys", false).unwrap()
   assert_true(o.contains("pub fn get_thing() -> UInt32? {"))
-  assert_true(o.contains("if ok { Some(@Win32Runtime.read_u32_le(p_value_out, 0)) } else { None }"))
+  assert_true(o.contains("if ok { Some(@Win32Runtime.read_u32_le(value_out, 0)) } else { None }"))
   assert_true(o.contains("  None\n}"))
 }
 
@@ -75,7 +75,7 @@ test "typed: [Out] handle, optional string and flags get idiomatic shapes" {
   let out = emit_typed_wrapper(m, "reg_open_key_ex", "reg_open_key_ex_w", false).unwrap()
   assert_true(
     out.contains(
-      "pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {",
+      "pub fn reg_open_key_ex(key : UInt64, sub_key? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {",
     ),
   )
   assert_true(out.contains("@Win32Runtime.wide_cstr_ptr_opt(sub_key_w)"))
@@ -163,4 +163,32 @@ test "typed: renames, collisions and the W fallback name" {
   // WIR8 keeps the SetLastError set.
   let back = UnitIr::from_hir_bytes(ir.to_hir_bytes()).unwrap()
   assert_true(back.sets_last_error("FlushFileBuffers"))
+}
+///|
+test "typed: [Out] string / array buffers stay caller-sized; optionals go last" {
+  // FindExecutableW-like: [Out] PWSTR result buffer (MAX_PATH) must not be
+  // decoded as a UInt16 scalar out of an 8-byte scratch buffer.
+  let m = typed_m("FindExecutableW", ty_named("ptr", "HINSTANCE"), [
+    make_param("lpFile", pwstr(), flags=0x1),
+    make_param("lpDirectory", pwstr(), flags=0x1 | PARAM_FLAG_OPTIONAL),
+    make_param("lpResult", pwstr(), flags=PARAM_FLAG_OUT),
+  ])
+  let out = emit_typed_wrapper(m, "find_executable", "find_executable_w", false).unwrap()
+  assert_true(out.contains("pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {"))
+  assert_true(out.contains("defer @Win32Runtime.keep_alive(result)"))
+  assert_true(out.contains("@Win32Runtime.bytes_ptr(result))"))
+  assert_false(out.contains("result_out"))
+  // [NativeArrayInfo] u4 out: caller buffer, not a scalar.
+  let a = typed_m("GetThings", ty_named("i4", "BOOL"), [
+    make_param("pItems", ty_ptr(ty_simple("u4")), flags=PARAM_FLAG_OUT | PARAM_FLAG_ARRAY),
+    make_param("cItems", ty_simple("u4"), flags=0x1),
+  ])
+  let s = emit_typed_wrapper(a, "get_things", "get_things_sys", true).unwrap()
+  assert_true(s.contains("pub fn get_things(items : Bytes, c_items : UInt32) -> Unit raise @Win32Runtime.Win32Failure {"))
+  // Hungarian prefixes: sz_ / h_ / pwz_ stripped, h_wnd -> hwnd, w_param kept.
+  assert_eq(strip_hungarian("sz_app"), "app")
+  assert_eq(strip_hungarian("h_icon"), "icon")
+  assert_eq(strip_hungarian("pwz_base_url"), "base_url")
+  assert_eq(strip_hungarian("h_wnd"), "hwnd")
+  assert_eq(strip_hungarian("w_param"), "w_param")
 }

@@ -338,15 +338,16 @@ pub fn close_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress>
 #cfg(platform="windows")
-pub fn compress(compressor_handle : UInt64, uncompressed_data? : UInt64 = 0UL, uncompressed_data_size : UInt64, compressed_buffer? : UInt64 = 0UL, compressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn compress(compressor_handle : UInt64, uncompressed_data_size : UInt64, compressed_buffer_size : UInt64, uncompressed_data? : UInt64 = 0UL, compressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_opt(compressed_buffer)
   let compressed_data_size_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(compress_sys(compressor_handle, uncompressed_data, uncompressed_data_size, compressed_buffer, compressed_buffer_size, compressed_data_size_out))
+  @Win32Runtime.check_win32_bool(compress_sys(compressor_handle, uncompressed_data, uncompressed_data_size, @Win32Runtime.bytes_ptr_opt(compressed_buffer), compressed_buffer_size, compressed_data_size_out))
   @Win32Runtime.read_u64_le(compressed_data_size_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn compress(compressor_handle : UInt64, uncompressed_data? : UInt64 = 0UL, uncompressed_data_size : UInt64, compressed_buffer? : UInt64 = 0UL, compressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn compress(compressor_handle : UInt64, uncompressed_data_size : UInt64, compressed_buffer_size : UInt64, uncompressed_data? : UInt64 = 0UL, compressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(compressor_handle)
   ignore(uncompressed_data)
   ignore(uncompressed_data_size)
@@ -404,16 +405,17 @@ pub fn create_decompressor(algorithm : UInt32, allocation_routines? : UInt64 = 0
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress>
 #cfg(platform="windows")
-pub fn decompress(decompressor_handle : UInt64, compressed_data? : UInt64 = 0UL, compressed_data_size : UInt64, uncompressed_buffer? : UInt64 = 0UL, uncompressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn decompress(decompressor_handle : UInt64, compressed_data_size : UInt64, uncompressed_buffer_size : UInt64, compressed_data? : UInt64 = 0UL, uncompressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_opt(uncompressed_buffer)
   let uncompressed_data_size_out = Bytes::make(8, b'\x00')
   defer @Win32Runtime.keep_alive(uncompressed_data_size_out)
-  @Win32Runtime.check_win32_bool(decompress_sys(decompressor_handle, compressed_data, compressed_data_size, uncompressed_buffer, uncompressed_buffer_size, @Win32Runtime.bytes_ptr(uncompressed_data_size_out)))
+  @Win32Runtime.check_win32_bool(decompress_sys(decompressor_handle, compressed_data, compressed_data_size, @Win32Runtime.bytes_ptr_opt(uncompressed_buffer), uncompressed_buffer_size, @Win32Runtime.bytes_ptr(uncompressed_data_size_out)))
   @Win32Runtime.read_u64_le(uncompressed_data_size_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn decompress(decompressor_handle : UInt64, compressed_data? : UInt64 = 0UL, compressed_data_size : UInt64, uncompressed_buffer? : UInt64 = 0UL, uncompressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn decompress(decompressor_handle : UInt64, compressed_data_size : UInt64, uncompressed_buffer_size : UInt64, compressed_data? : UInt64 = 0UL, uncompressed_buffer? : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(decompressor_handle)
   ignore(compressed_data)
   ignore(compressed_data_size)
@@ -428,13 +430,14 @@ pub fn decompress(decompressor_handle : UInt64, compressed_data? : UInt64 = 0UL,
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation>
 #cfg(platform="windows")
-pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(query_compressor_information_sys(compressor_handle, compress_information_class, compress_information, compress_information_size))
+pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : Bytes, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(compress_information)
+  @Win32Runtime.check_win32_bool(query_compressor_information_sys(compressor_handle, compress_information_class, @Win32Runtime.bytes_ptr(compress_information), compress_information_size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : Bytes, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(compressor_handle)
   ignore(compress_information_class)
   ignore(compress_information)
@@ -448,13 +451,14 @@ pub fn query_compressor_information(compressor_handle : UInt64, compress_informa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation>
 #cfg(platform="windows")
-pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(query_decompressor_information_sys(decompressor_handle, compress_information_class, compress_information, compress_information_size))
+pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : Bytes, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(compress_information)
+  @Win32Runtime.check_win32_bool(query_decompressor_information_sys(decompressor_handle, compress_information_class, @Win32Runtime.bytes_ptr(compress_information), compress_information_size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : Bytes, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(decompressor_handle)
   ignore(compress_information_class)
   ignore(compress_information)

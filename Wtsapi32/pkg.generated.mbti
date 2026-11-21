@@ -41,13 +41,13 @@ pub fn virtual_channel_close(UInt64) -> Result[Unit, UInt32]
 
 pub fn wts_active_session_exists() -> Bool?
 
-pub fn wts_disconnect_session(h_server? : UInt64, UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wts_disconnect_session(UInt32, Bool, server? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn wts_get_child_session_id() -> UInt32?
 
 pub fn wts_is_child_sessions_enabled() -> Bool?
 
-pub fn wts_logoff_session(h_server? : UInt64, UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wts_logoff_session(UInt32, Bool, server? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn wts_open_server(String) -> UInt64
 

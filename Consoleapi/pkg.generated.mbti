@@ -48,7 +48,7 @@ pub fn mode(UInt64) -> Result[UInt32, UInt32]
 
 pub fn output_cp() -> UInt32
 
-pub fn read_console(UInt64, UInt64, UInt32, p_input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn read_console(UInt64, UInt64, UInt32, input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn set_console_ctrl_handler(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
 

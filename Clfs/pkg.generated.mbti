@@ -85,7 +85,7 @@ pub fn delete_log_file(String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn equal(Bytes, Bytes) -> Bool
 
-pub fn flush_log_buffers(UInt64, p_overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_log_buffers(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_log_file_information(UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

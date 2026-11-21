@@ -1151,7 +1151,7 @@ pub extern "C" fn load_icon_w(h_instance : UInt64, lp_icon_name : UInt64) -> UIn
 /// Win32 API `MessageBeep` (`USER32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messagebeep>
 #cfg(platform="windows")
-pub extern "C" fn message_beep(u_type : UInt32) -> Int32 = "MessageBeep"
+pub extern "C" fn message_beep_sys(u_type : UInt32) -> Int32 = "MessageBeep"
 
 ///|
 /// Win32 API `MessageBoxA` (`USER32.dll`).
@@ -1254,13 +1254,13 @@ pub extern "C" fn set_clipboard_data(u_format : UInt32, h_mem : UInt64) -> UInt6
 /// Win32 API `SetCursorPos` (`USER32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcursorpos>
 #cfg(platform="windows")
-pub extern "C" fn set_cursor_pos(x : Int32, y : Int32) -> Int32 = "SetCursorPos"
+pub extern "C" fn set_cursor_pos_sys(x : Int32, y : Int32) -> Int32 = "SetCursorPos"
 
 ///|
 /// Win32 API `SetForegroundWindow` (`USER32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
 #cfg(platform="windows")
-pub extern "C" fn set_foreground_window(h_wnd : UInt64) -> Int32 = "SetForegroundWindow"
+pub extern "C" fn set_foreground_window_sys(h_wnd : UInt64) -> Int32 = "SetForegroundWindow"
 
 ///|
 /// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
@@ -1337,4 +1337,55 @@ pub extern "C" fn update_window(h_wnd : UInt64) -> Int32 = "UpdateWindow"
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn wait_message() -> Int32 = "win32_nogil_Winuser_WaitMessage"
+
+///|
+/// `MessageBeep` (`USER32.dll`), idiomatic form of the raw `message_beep_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messagebeep>
+#cfg(platform="windows")
+pub fn message_beep(u_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(message_beep_sys(u_type))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn message_beep(u_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(u_type)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetCursorPos` (`USER32.dll`), idiomatic form of the raw `set_cursor_pos_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcursorpos>
+#cfg(platform="windows")
+pub fn set_cursor_pos(x : Int32, y : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_cursor_pos_sys(x, y))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_cursor_pos(x : Int32, y : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(x)
+  ignore(y)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetForegroundWindow` (`USER32.dll`), idiomatic form of the raw `set_foreground_window_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
+#cfg(platform="windows")
+pub fn set_foreground_window(hwnd : UInt64) -> Bool {
+  set_foreground_window_sys(hwnd) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_foreground_window(hwnd : UInt64) -> Bool {
+  ignore(hwnd)
+  false
+}
 

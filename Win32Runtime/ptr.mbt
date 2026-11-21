@@ -70,6 +70,15 @@ pub fn wide_cstr_ptr_opt(b : Bytes?) -> UInt64 {
   }
 }
 ///|
+/// `bytes_ptr` for an optional caller buffer: `None` -> `NULL` (`0`).
+pub fn bytes_ptr_opt(b : Bytes?) -> UInt64 {
+  match b {
+    Some(x) => bytes_ptr(x)
+    None => 0UL
+  }
+}
+
+///|
 /// `cstr_ptr` for an optional narrow C string: `None` -> `NULL` (`0`).
 pub fn cstr_ptr_opt(b : Bytes?) -> UInt64 {
   match b {

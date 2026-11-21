@@ -340,7 +340,7 @@ pub const WHITE_PEN : Int32 = 6
 
 pub const WIN32_PACKAGE : String = "Wingdi"
 
-pub fn bit_blt(UInt64, Int32, Int32, Int32, Int32, hdc_src? : UInt64, Int32, Int32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn bit_blt(UInt64, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, hdc_src? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn bk_mode(UInt64, Int32) -> Int32
 

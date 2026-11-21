@@ -37,6 +37,8 @@ pub fn bool_from_win32(Int32) -> Bool
 
 pub fn bytes_ptr(Bytes) -> UInt64
 
+pub fn bytes_ptr_opt(Bytes?) -> UInt64
+
 pub fn check_bool(Int32, String) -> Bool
 
 pub fn check_configret(UInt32) -> Unit raise Win32Failure

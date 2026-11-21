@@ -251,9 +251,9 @@ pub extern "C" fn shell__notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> 
 pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
   let cmd_line_w = @Win32Runtime.to_wide_cstr(cmd_line)
   defer @Win32Runtime.keep_alive(cmd_line_w)
-  let p_num_args_out = Bytes::make(8, b'\x00')
-  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_w(@Win32Runtime.wide_cstr_ptr(cmd_line_w), p_num_args_out))
-  (r, @Win32Runtime.read_i32_le(p_num_args_out, 0))
+  let num_args_out = Bytes::make(8, b'\x00')
+  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_w(@Win32Runtime.wide_cstr_ptr(cmd_line_w), num_args_out))
+  (r, @Win32Runtime.read_i32_le(num_args_out, 0))
 }
 
 ///|
@@ -284,27 +284,25 @@ pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
 
 ///|
 /// `FindExecutableW` (`SHELL32.dll`), idiomatic form of the raw `find_executable_w`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
-pub fn find_executable(file : String, directory? : String) -> (UInt64, UInt16) {
+pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {
   let file_w = @Win32Runtime.to_wide_cstr(file)
   defer @Win32Runtime.keep_alive(file_w)
   let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(directory_w)
-  let result_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(result_out)
-  let r = find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.bytes_ptr(result_out))
-  (r, @Win32Runtime.read_u16_le(result_out, 0))
+  defer @Win32Runtime.keep_alive(result)
+  find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.bytes_ptr(result))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn find_executable(file : String, directory? : String) -> (UInt64, UInt16) {
+pub fn find_executable(file : String, result : Bytes, directory? : String) -> UInt64 {
   ignore(file)
   ignore(directory)
-  (0UL, 0)
+  ignore(result)
+  0UL
 }
 
 ///|
@@ -333,21 +331,21 @@ pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
-pub fn shell_about(h_wnd? : UInt64 = 0UL, sz_app : String, sz_other_stuff? : String, h_icon? : UInt64 = 0UL) -> Int32 {
-  let sz_app_w = @Win32Runtime.to_wide_cstr(sz_app)
-  defer @Win32Runtime.keep_alive(sz_app_w)
-  let sz_other_stuff_w = sz_other_stuff.map(@Win32Runtime.to_wide_cstr)
-  defer @Win32Runtime.keep_alive_opt(sz_other_stuff_w)
-  shell_about_w(h_wnd, @Win32Runtime.wide_cstr_ptr(sz_app_w), @Win32Runtime.wide_cstr_ptr_opt(sz_other_stuff_w), h_icon)
+pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, icon? : UInt64 = 0UL) -> Int32 {
+  let app_w = @Win32Runtime.to_wide_cstr(app)
+  defer @Win32Runtime.keep_alive(app_w)
+  let other_stuff_w = other_stuff.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(other_stuff_w)
+  shell_about_w(hwnd, @Win32Runtime.wide_cstr_ptr(app_w), @Win32Runtime.wide_cstr_ptr_opt(other_stuff_w), icon)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn shell_about(h_wnd? : UInt64 = 0UL, sz_app : String, sz_other_stuff? : String, h_icon? : UInt64 = 0UL) -> Int32 {
-  ignore(h_wnd)
-  ignore(sz_app)
-  ignore(sz_other_stuff)
-  ignore(h_icon)
+pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, icon? : UInt64 = 0UL) -> Int32 {
+  ignore(hwnd)
+  ignore(app)
+  ignore(other_stuff)
+  ignore(icon)
   0
 }
 
@@ -356,7 +354,7 @@ pub fn shell_about(h_wnd? : UInt64 = 0UL, sz_app : String, sz_other_stuff? : Str
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")
-pub fn shell_execute(hwnd? : UInt64 = 0UL, operation? : String, file : String, parameters? : String, directory? : String, show_cmd : Int32) -> UInt64 {
+pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, operation? : String, parameters? : String, directory? : String) -> UInt64 {
   let operation_w = operation.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(operation_w)
   let file_w = @Win32Runtime.to_wide_cstr(file)
@@ -370,7 +368,7 @@ pub fn shell_execute(hwnd? : UInt64 = 0UL, operation? : String, file : String, p
 
 ///|
 #cfg(not(platform="windows"))
-pub fn shell_execute(hwnd? : UInt64 = 0UL, operation? : String, file : String, parameters? : String, directory? : String, show_cmd : Int32) -> UInt64 {
+pub fn shell_execute(file : String, show_cmd : Int32, hwnd? : UInt64 = 0UL, operation? : String, parameters? : String, directory? : String) -> UInt64 {
   ignore(hwnd)
   ignore(operation)
   ignore(file)

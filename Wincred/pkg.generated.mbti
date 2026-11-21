@@ -54,13 +54,13 @@ pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.
 
 pub fn cred_find_best_credential(String, UInt32, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn cred_get_session_types(UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cred_get_session_types(UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cred_is_protected(String) -> Int32 raise @Win32Runtime.Win32Failure
 
 pub fn cred_marshal_credential(Int32, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn cred_protect(Bool, String, UInt32, Bytes) -> (UInt16, Int32) raise @Win32Runtime.Win32Failure
+pub fn cred_protect(Bool, String, UInt32, Bytes, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
 
 pub fn cred_read(String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
@@ -68,7 +68,7 @@ pub fn cred_read_generic(String) -> Credential? raise @Win32Runtime.Win32Failure
 
 pub fn cred_unmarshal_credential(String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure
 
-pub fn cred_unprotect(Bool, String, UInt32, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn cred_unprotect(Bool, String, UInt32, Bytes, credentials? : Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cred_write(Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

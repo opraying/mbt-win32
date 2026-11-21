@@ -51,7 +51,7 @@ pub const WIN32_PACKAGE : String = "Dsgetdc"
 #deprecated
 pub fn deregister_dns_host_records_w(Bytes, Bytes, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
-pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64, dsa_guid? : UInt64, String) -> UInt32
+pub fn ds_deregister_dns_host_records(String, server_name? : String, dns_domain_name? : String, domain_guid? : UInt64, dsa_guid? : UInt64) -> UInt32
 
 pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32) -> (UInt32, UInt64, UInt32)
 

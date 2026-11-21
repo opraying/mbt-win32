@@ -283,23 +283,23 @@ pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")
-pub fn net_unjoin_domain(server? : String, account? : String, password? : String, f_unjoin_options : UInt32) -> UInt32 {
+pub fn net_unjoin_domain(unjoin_options : UInt32, server? : String, account? : String, password? : String) -> UInt32 {
   let server_w = server.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(server_w)
   let account_w = account.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(account_w)
   let password_w = password.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(password_w)
-  net_unjoin_domain_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), @Win32Runtime.wide_cstr_ptr_opt(account_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), f_unjoin_options)
+  net_unjoin_domain_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), @Win32Runtime.wide_cstr_ptr_opt(account_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), unjoin_options)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn net_unjoin_domain(server? : String, account? : String, password? : String, f_unjoin_options : UInt32) -> UInt32 {
+pub fn net_unjoin_domain(unjoin_options : UInt32, server? : String, account? : String, password? : String) -> UInt32 {
   ignore(server)
   ignore(account)
   ignore(password)
-  ignore(f_unjoin_options)
+  ignore(unjoin_options)
   0U
 }
 

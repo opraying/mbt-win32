@@ -113,15 +113,15 @@ pub const WIN32_PACKAGE : String = "Cryptxml"
 #deprecated
 pub fn close(UInt64) -> Result[Unit, Int32]
 
-pub fn crypt_xml_add_object(UInt64, flags? : UInt32, rg_property? : UInt64, UInt32, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_add_object(UInt64, UInt32, Bytes, flags? : UInt32, rg_property? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn crypt_xml_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_create_reference(UInt64, flags? : UInt32, wsz_id? : String, wsz_uri? : String, wsz_type? : String, Bytes, UInt32, rg_transform? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_create_reference(UInt64, Bytes, UInt32, flags? : UInt32, wsz_id? : String, wsz_uri? : String, wsz_type? : String, rg_transform? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_digest_reference(UInt64, flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_digest_reference(UInt64, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_encode(UInt64, Int32, rg_property? : UInt64, UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_encode(UInt64, Int32, UInt32, UInt64, UInt64, rg_property? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn crypt_xml_get_doc_context(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
@@ -129,17 +129,17 @@ pub fn crypt_xml_get_signature(UInt64) -> UInt64 raise @Win32Runtime.Win32Failur
 
 pub fn crypt_xml_get_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_import_public_key(flags? : UInt32, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_import_public_key(Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_open_to_decode(p_config? : UInt64, flags? : UInt32, rg_property? : UInt64, UInt32, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_open_to_decode(UInt32, Bytes, config? : UInt64, flags? : UInt32, rg_property? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_open_to_encode(p_config? : UInt64, flags? : UInt32, wsz_id? : String, rg_property? : UInt64, UInt32, p_encoded? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_open_to_encode(UInt32, config? : UInt64, flags? : UInt32, wsz_id? : String, rg_property? : UInt64, encoded? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn crypt_xml_set_hmac_secret(UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_sign(UInt64, UInt64, UInt32, flags? : UInt32, Int32, pv_key_info_spec? : UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_sign(UInt64, UInt64, UInt32, Int32, Bytes, Bytes, flags? : UInt32, pv_key_info_spec? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_xml_verify_signature(UInt64, h_key? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_xml_verify_signature(UInt64, key? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_add_object(UInt64, UInt32, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]

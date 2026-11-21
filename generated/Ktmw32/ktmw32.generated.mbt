@@ -242,7 +242,7 @@ pub fn commit_transaction_async(transaction_handle : UInt64) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
 #cfg(platform="windows")
-pub fn create_transaction(transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, create_options : UInt32, isolation_level : UInt32, isolation_flags? : UInt32 = 0U, timeout : UInt32, description? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, timeout : UInt32, transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, isolation_flags? : UInt32 = 0U, description? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let description_w = description.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(description_w)
   @Win32Runtime.check_win32_handle(create_transaction_sys(transaction_attributes, uow, create_options, isolation_level, isolation_flags, timeout, @Win32Runtime.wide_cstr_ptr_opt(description_w)))
@@ -250,7 +250,7 @@ pub fn create_transaction(transaction_attributes? : UInt64 = 0UL, uow? : UInt64 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_transaction(transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, create_options : UInt32, isolation_level : UInt32, isolation_flags? : UInt32 = 0U, timeout : UInt32, description? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, timeout : UInt32, transaction_attributes? : UInt64 = 0UL, uow? : UInt64 = 0UL, isolation_flags? : UInt32 = 0U, description? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(transaction_attributes)
   ignore(uow)
   ignore(create_options)
@@ -522,7 +522,7 @@ pub fn rollback_transaction_async(transaction_handle : UInt64) -> Unit raise @Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>
 #cfg(platform="windows")
-pub fn set_transaction_information(transaction_handle : UInt64, isolation_level : UInt32, isolation_flags? : UInt32 = 0U, timeout : UInt32, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_transaction_information(transaction_handle : UInt64, isolation_level : UInt32, timeout : UInt32, isolation_flags? : UInt32 = 0U, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
   let description_w = description.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(description_w)
   @Win32Runtime.check_win32_bool(set_transaction_information_sys(transaction_handle, isolation_level, isolation_flags, timeout, @Win32Runtime.wide_cstr_ptr_opt(description_w)))
@@ -530,7 +530,7 @@ pub fn set_transaction_information(transaction_handle : UInt64, isolation_level 
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_transaction_information(transaction_handle : UInt64, isolation_level : UInt32, isolation_flags? : UInt32 = 0U, timeout : UInt32, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_transaction_information(transaction_handle : UInt64, isolation_level : UInt32, timeout : UInt32, isolation_flags? : UInt32 = 0U, description? : String) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(transaction_handle)
   ignore(isolation_level)
   ignore(isolation_flags)

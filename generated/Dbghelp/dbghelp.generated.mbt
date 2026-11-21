@@ -206,35 +206,33 @@ pub fn make_sure_directory_path_exists(dir_path : String) -> Unit raise @Win32Ru
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symcleanup>
 #cfg(platform="windows")
-pub fn sym_cleanup(h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(sym_cleanup_sys(h_process))
+pub fn sym_cleanup(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(sym_cleanup_sys(process))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_cleanup(h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_cleanup(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
 /// `SymGetSearchPathW` (`dbghelp.dll`), idiomatic form of the raw `sym_get_search_path_w`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw>
 #cfg(platform="windows")
-pub fn sym_get_search_path(h_process : UInt64, search_path_length : UInt32) -> UInt16 raise @Win32Runtime.Win32Failure {
-  let search_path_a_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(search_path_a_out)
-  @Win32Runtime.check_win32_bool(sym_get_search_path_w(h_process, @Win32Runtime.bytes_ptr(search_path_a_out), search_path_length))
-  @Win32Runtime.read_u16_le(search_path_a_out, 0)
+pub fn sym_get_search_path(process : UInt64, search_path_a : Bytes, search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive(search_path_a)
+  @Win32Runtime.check_win32_bool(sym_get_search_path_w(process, @Win32Runtime.bytes_ptr(search_path_a), search_path_length))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_get_search_path(h_process : UInt64, search_path_length : UInt32) -> UInt16 raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_get_search_path(process : UInt64, search_path_a : Bytes, search_path_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
+  ignore(search_path_a)
   ignore(search_path_length)
   @Win32Runtime.raise_not_implemented()
 }
@@ -245,18 +243,18 @@ pub fn sym_get_search_path(h_process : UInt64, search_path_length : UInt32) -> U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitializew>
 #cfg(platform="windows")
-pub fn sym_initialize_w(h_process : UInt64, user_search_path? : String, f_invade_process : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sym_initialize_w(process : UInt64, invade_process : Bool, user_search_path? : String) -> Unit raise @Win32Runtime.Win32Failure {
   let user_search_path_w = user_search_path.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(user_search_path_w)
-  @Win32Runtime.check_win32_bool(sym_initialize_w_sys(h_process, @Win32Runtime.wide_cstr_ptr_opt(user_search_path_w), if f_invade_process { 1 } else { 0 }))
+  @Win32Runtime.check_win32_bool(sym_initialize_w_sys(process, @Win32Runtime.wide_cstr_ptr_opt(user_search_path_w), if invade_process { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_initialize_w(h_process : UInt64, user_search_path? : String, f_invade_process : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_initialize_w(process : UInt64, invade_process : Bool, user_search_path? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(user_search_path)
-  ignore(f_invade_process)
+  ignore(invade_process)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -266,14 +264,14 @@ pub fn sym_initialize_w(h_process : UInt64, user_search_path? : String, f_invade
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symrefreshmodulelist>
 #cfg(platform="windows")
-pub fn sym_refresh_module_list(h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(sym_refresh_module_list_sys(h_process))
+pub fn sym_refresh_module_list(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(sym_refresh_module_list_sys(process))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_refresh_module_list(h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_refresh_module_list(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -300,16 +298,16 @@ pub fn sym_set_parent_window(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Fai
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpathw>
 #cfg(platform="windows")
-pub fn sym_set_search_path(h_process : UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn sym_set_search_path(process : UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure {
   let search_path_a_w = search_path_a.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(search_path_a_w)
-  @Win32Runtime.check_win32_bool(sym_set_search_path_w(h_process, @Win32Runtime.wide_cstr_ptr_opt(search_path_a_w)))
+  @Win32Runtime.check_win32_bool(sym_set_search_path_w(process, @Win32Runtime.wide_cstr_ptr_opt(search_path_a_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_set_search_path(h_process : UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_set_search_path(process : UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(search_path_a)
   @Win32Runtime.raise_not_implemented()
 }
@@ -320,14 +318,14 @@ pub fn sym_set_search_path(h_process : UInt64, search_path_a? : String) -> Unit 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule>
 #cfg(platform="windows")
-pub fn sym_unload_module(h_process : UInt64, base_of_dll : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(sym_unload_module_sys(h_process, base_of_dll))
+pub fn sym_unload_module(process : UInt64, base_of_dll : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(sym_unload_module_sys(process, base_of_dll))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_unload_module(h_process : UInt64, base_of_dll : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_unload_module(process : UInt64, base_of_dll : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(base_of_dll)
   @Win32Runtime.raise_not_implemented()
 }
@@ -338,39 +336,37 @@ pub fn sym_unload_module(h_process : UInt64, base_of_dll : UInt32) -> Unit raise
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule64>
 #cfg(platform="windows")
-pub fn sym_unload_module64(h_process : UInt64, base_of_dll : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(sym_unload_module64_sys(h_process, base_of_dll))
+pub fn sym_unload_module64(process : UInt64, base_of_dll : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(sym_unload_module64_sys(process, base_of_dll))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn sym_unload_module64(h_process : UInt64, base_of_dll : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_process)
+pub fn sym_unload_module64(process : UInt64, base_of_dll : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
   ignore(base_of_dll)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
 /// `UnDecorateSymbolNameW` (`dbghelp.dll`), idiomatic form of the raw `un_decorate_symbol_name_w_sys`.
-/// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew>
 #cfg(platform="windows")
-pub fn un_decorate_symbol_name_w(name : String, max_string_length : UInt32, flags? : UInt32 = 0U) -> (UInt32, UInt16) {
+pub fn un_decorate_symbol_name_w(name : String, output_string : Bytes, max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
   let name_w = @Win32Runtime.to_wide_cstr(name)
   defer @Win32Runtime.keep_alive(name_w)
-  let output_string_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(output_string_out)
-  let r = un_decorate_symbol_name_w_sys(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.bytes_ptr(output_string_out), max_string_length, flags)
-  (r, @Win32Runtime.read_u16_le(output_string_out, 0))
+  defer @Win32Runtime.keep_alive(output_string)
+  un_decorate_symbol_name_w_sys(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.bytes_ptr(output_string), max_string_length, flags)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn un_decorate_symbol_name_w(name : String, max_string_length : UInt32, flags? : UInt32 = 0U) -> (UInt32, UInt16) {
+pub fn un_decorate_symbol_name_w(name : String, output_string : Bytes, max_string_length : UInt32, flags? : UInt32 = 0U) -> UInt32 {
   ignore(name)
+  ignore(output_string)
   ignore(max_string_length)
   ignore(flags)
-  (0U, 0)
+  0U
 }
 

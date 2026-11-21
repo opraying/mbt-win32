@@ -22,15 +22,15 @@ pub const SIZEOF_SYSTEMTIME : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Datetimeapi"
 
-pub fn get_date_format(UInt32, flags? : UInt32, date? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+pub fn get_date_format(UInt32, Int32, flags? : UInt32, date? : UInt64, format? : String, date_str? : Bytes) -> Int32
 
-pub fn get_date_format_ex(locale_name? : String, flags? : UInt32, date? : UInt64, format? : String, Int32, calendar? : String) -> (Int32, UInt16)
+pub fn get_date_format_ex(Int32, locale_name? : String, flags? : UInt32, date? : UInt64, format? : String, date_str? : Bytes, calendar? : String) -> Int32
 
-pub fn get_duration_format_ex(locale_name? : String, flags? : UInt32, duration? : UInt64, UInt64, format? : String, Int32) -> (Int32, UInt16)
+pub fn get_duration_format_ex(UInt64, Int32, locale_name? : String, flags? : UInt32, duration? : UInt64, format? : String, duration_str? : Bytes) -> Int32
 
-pub fn get_time_format(UInt32, flags? : UInt32, time? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+pub fn get_time_format(UInt32, Int32, flags? : UInt32, time? : UInt64, format? : String, time_str? : Bytes) -> Int32
 
-pub fn get_time_format_ex(locale_name? : String, flags? : UInt32, time? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+pub fn get_time_format_ex(Int32, locale_name? : String, flags? : UInt32, time? : UInt64, format? : String, time_str? : Bytes) -> Int32
 
 #deprecated
 pub fn try_date_format_a(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]

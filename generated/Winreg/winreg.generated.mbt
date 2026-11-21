@@ -212,14 +212,14 @@ pub extern "C" fn reg_set_value_ex_w(h_key : UInt64, lp_value_name : UInt64, res
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey>
 #cfg(platform="windows")
-pub fn reg_close_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(reg_close_key_sys(h_key))
+pub fn reg_close_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(reg_close_key_sys(key))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn reg_close_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_key)
+pub fn reg_close_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(key)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -229,14 +229,14 @@ pub fn reg_close_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey>
 #cfg(platform="windows")
-pub fn reg_flush_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(reg_flush_key_sys(h_key))
+pub fn reg_flush_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(reg_flush_key_sys(key))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn reg_flush_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_key)
+pub fn reg_flush_key(key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(key)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -247,20 +247,20 @@ pub fn reg_flush_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw>
 #cfg(platform="windows")
-pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, ul_options : UInt32, sam_desired : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn reg_open_key_ex(key : UInt64, options : UInt32, sam_desired : UInt32, sub_key? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let sub_key_w = sub_key.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(sub_key_w)
   let phk_result_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_error(reg_open_key_ex_w(h_key, @Win32Runtime.wide_cstr_ptr_opt(sub_key_w), ul_options, sam_desired, phk_result_out))
+  @Win32Runtime.check_win32_error(reg_open_key_ex_w(key, @Win32Runtime.wide_cstr_ptr_opt(sub_key_w), options, sam_desired, phk_result_out))
   @Win32Runtime.read_u64_le(phk_result_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, ul_options : UInt32, sam_desired : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_key)
+pub fn reg_open_key_ex(key : UInt64, options : UInt32, sam_desired : UInt32, sub_key? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(key)
   ignore(sub_key)
-  ignore(ul_options)
+  ignore(options)
   ignore(sam_desired)
   @Win32Runtime.raise_not_implemented()
 }

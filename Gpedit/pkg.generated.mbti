@@ -143,20 +143,20 @@ pub fn export_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
 
 pub fn free_gpo_list(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_gpo_list(h_token? : UInt64, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn get_gpo_list(token? : UInt64, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn import_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn import_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
 
-pub fn rsop_access_check_by_type(UInt64, p_principal_self_sid? : UInt64, UInt64, UInt32, p_object_type_list? : UInt64, UInt32, Bytes, p_privilege_set? : UInt64, pdw_privilege_set_length? : UInt64) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn rsop_access_check_by_type(UInt64, UInt64, UInt32, UInt32, Bytes, principal_self_sid? : UInt64, object_type_list? : UInt64, privilege_set? : UInt64, privilege_set_length? : UInt64) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
 
 pub fn rsop_file_access_check(String, UInt64, UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
 
-pub fn rsop_reset_policy_setting_status(flags? : UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn rsop_reset_policy_setting_status(UInt64, UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn rsop_set_policy_setting_status(flags? : UInt32, UInt64, UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn rsop_set_policy_setting_status(UInt64, UInt64, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_create_gpo_link(Bytes, Bytes, Int32) -> Result[Unit, Int32]

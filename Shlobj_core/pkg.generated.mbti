@@ -146,13 +146,13 @@ pub fn prompt_restart_ex(UInt64, UInt64, UInt32, UInt32) -> Int32
 
 pub fn restricted(Int32) -> UInt32
 
-pub fn sh_create_directory(hwnd? : UInt64, String) -> Int32
+pub fn sh_create_directory(String, hwnd? : UInt64) -> Int32
 
-pub fn sh_create_directory_ex(hwnd? : UInt64, String, psa? : UInt64) -> Int32
+pub fn sh_create_directory_ex(String, hwnd? : UInt64, psa? : UInt64) -> Int32
 
-pub fn sh_get_folder_path(Int32, h_token? : UInt64, flags? : UInt32) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn sh_get_folder_path(Int32, Bytes, token? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sh_get_special_folder_path(Int32, Bool) -> UInt16?
+pub fn sh_get_special_folder_path(Bytes, Int32, Bool) -> Bool
 
 // Errors
 

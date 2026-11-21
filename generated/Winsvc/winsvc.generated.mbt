@@ -289,14 +289,14 @@ pub extern "C" fn start_service_w(h_service : UInt64, dw_num_service_args : UInt
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-closeservicehandle>
 #cfg(platform="windows")
-pub fn close_service_handle(h_sc_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_service_handle_sys(h_sc_object))
+pub fn close_service_handle(sc_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_service_handle_sys(sc_object))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_service_handle(h_sc_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_sc_object)
+pub fn close_service_handle(sc_object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sc_object)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -306,14 +306,14 @@ pub fn close_service_handle(h_sc_object : UInt64) -> Unit raise @Win32Runtime.Wi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-controlservice>
 #cfg(platform="windows")
-pub fn control_service(h_service : UInt64, control : UInt32, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(control_service_sys(h_service, control, service_status))
+pub fn control_service(service : UInt64, control : UInt32, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(control_service_sys(service, control, service_status))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn control_service(h_service : UInt64, control : UInt32, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_service)
+pub fn control_service(service : UInt64, control : UInt32, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(service)
   ignore(control)
   ignore(service_status)
   @Win32Runtime.raise_not_implemented()
@@ -325,38 +325,36 @@ pub fn control_service(h_service : UInt64, control : UInt32, service_status : By
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-deleteservice>
 #cfg(platform="windows")
-pub fn delete_service(h_service : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(delete_service_sys(h_service))
+pub fn delete_service(service : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_service_sys(service))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn delete_service(h_service : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_service)
+pub fn delete_service(service : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(service)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
 /// `GetServiceDisplayNameW` (`ADVAPI32.dll`), idiomatic form of the raw `get_service_display_name_w`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicedisplaynamew>
 #cfg(platform="windows")
-pub fn get_service_display_name(h_sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
   defer @Win32Runtime.keep_alive(service_name_w)
-  let display_name_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(display_name_out)
-  @Win32Runtime.check_win32_bool(get_service_display_name_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), @Win32Runtime.bytes_ptr(display_name_out), lpcch_buffer))
-  @Win32Runtime.read_u16_le(display_name_out, 0)
+  defer @Win32Runtime.keep_alive_opt(display_name)
+  @Win32Runtime.check_win32_bool(get_service_display_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), @Win32Runtime.bytes_ptr_opt(display_name), lpcch_buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_service_display_name(h_sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
-  ignore(h_sc_manager)
+pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcch_buffer : Bytes, display_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sc_manager)
   ignore(service_name)
+  ignore(display_name)
   ignore(lpcch_buffer)
   @Win32Runtime.raise_not_implemented()
 }
@@ -364,24 +362,22 @@ pub fn get_service_display_name(h_sc_manager : UInt64, service_name : String, lp
 ///|
 /// `GetServiceKeyNameW` (`ADVAPI32.dll`), idiomatic form of the raw `get_service_key_name_w`.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
-/// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicekeynamew>
 #cfg(platform="windows")
-pub fn get_service_key_name(h_sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   let display_name_w = @Win32Runtime.to_wide_cstr(display_name)
   defer @Win32Runtime.keep_alive(display_name_w)
-  let service_name_out = Bytes::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive(service_name_out)
-  @Win32Runtime.check_win32_bool(get_service_key_name_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(display_name_w), @Win32Runtime.bytes_ptr(service_name_out), lpcch_buffer))
-  @Win32Runtime.read_u16_le(service_name_out, 0)
+  defer @Win32Runtime.keep_alive_opt(service_name)
+  @Win32Runtime.check_win32_bool(get_service_key_name_w(sc_manager, @Win32Runtime.wide_cstr_ptr(display_name_w), @Win32Runtime.bytes_ptr_opt(service_name), lpcch_buffer))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_service_key_name(h_sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
-  ignore(h_sc_manager)
+pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_buffer : Bytes, service_name? : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sc_manager)
   ignore(display_name)
+  ignore(service_name)
   ignore(lpcch_buffer)
   @Win32Runtime.raise_not_implemented()
 }
@@ -392,7 +388,7 @@ pub fn get_service_key_name(h_sc_manager : UInt64, display_name : String, lpcch_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openscmanagerw>
 #cfg(platform="windows")
-pub fn open_sc_manager(machine_name? : String, database_name? : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_sc_manager(desired_access : UInt32, machine_name? : String, database_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   let machine_name_w = machine_name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(machine_name_w)
   let database_name_w = database_name.map(@Win32Runtime.to_wide_cstr)
@@ -402,7 +398,7 @@ pub fn open_sc_manager(machine_name? : String, database_name? : String, desired_
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_sc_manager(machine_name? : String, database_name? : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_sc_manager(desired_access : UInt32, machine_name? : String, database_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(machine_name)
   ignore(database_name)
   ignore(desired_access)
@@ -415,16 +411,16 @@ pub fn open_sc_manager(machine_name? : String, database_name? : String, desired_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openservicew>
 #cfg(platform="windows")
-pub fn open_service(h_sc_manager : UInt64, service_name : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn open_service(sc_manager : UInt64, service_name : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
   let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
   defer @Win32Runtime.keep_alive(service_name_w)
-  @Win32Runtime.check_win32_handle(open_service_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), desired_access))
+  @Win32Runtime.check_win32_handle(open_service_w(sc_manager, @Win32Runtime.wide_cstr_ptr(service_name_w), desired_access))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn open_service(h_sc_manager : UInt64, service_name : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
-  ignore(h_sc_manager)
+pub fn open_service(sc_manager : UInt64, service_name : String, desired_access : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(sc_manager)
   ignore(service_name)
   ignore(desired_access)
   @Win32Runtime.raise_not_implemented()
@@ -436,14 +432,14 @@ pub fn open_service(h_sc_manager : UInt64, service_name : String, desired_access
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatus>
 #cfg(platform="windows")
-pub fn query_service_status(h_service : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(query_service_status_sys(h_service, service_status))
+pub fn query_service_status(service : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(query_service_status_sys(service, service_status))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_service_status(h_service : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_service)
+pub fn query_service_status(service : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(service)
   ignore(service_status)
   @Win32Runtime.raise_not_implemented()
 }
@@ -454,15 +450,15 @@ pub fn query_service_status(h_service : UInt64, service_status : Bytes) -> Unit 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-setservicestatus>
 #cfg(platform="windows")
-pub fn set_service_status(h_service_status : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_service_status_sys(h_service_status, service_status))
+pub fn set_service_status(service_status : UInt64, lp_service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_service_status_sys(service_status, lp_service_status))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_service_status(h_service_status : UInt64, service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_service_status)
+pub fn set_service_status(service_status : UInt64, lp_service_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(service_status)
+  ignore(lp_service_status)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -489,14 +485,14 @@ pub fn start_service_ctrl_dispatcher(service_start_table : Bytes) -> Unit raise 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicew>
 #cfg(platform="windows")
-pub fn start_service(h_service : UInt64, num_service_args : UInt32, service_arg_vectors? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(start_service_w(h_service, num_service_args, service_arg_vectors))
+pub fn start_service(service : UInt64, num_service_args : UInt32, service_arg_vectors? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(start_service_w(service, num_service_args, service_arg_vectors))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn start_service(h_service : UInt64, num_service_args : UInt32, service_arg_vectors? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_service)
+pub fn start_service(service : UInt64, num_service_args : UInt32, service_arg_vectors? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(service)
   ignore(num_service_args)
   ignore(service_arg_vectors)
   @Win32Runtime.raise_not_implemented()

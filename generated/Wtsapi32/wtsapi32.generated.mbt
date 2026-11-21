@@ -110,14 +110,14 @@ pub fn wts_active_session_exists() -> Bool? {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
 #cfg(platform="windows")
-pub fn wts_disconnect_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_disconnect_session_sys(h_server, session_id, if wait { 1 } else { 0 }))
+pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_disconnect_session_sys(server, session_id, if wait { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_disconnect_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_server)
+pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(server)
   ignore(session_id)
   ignore(wait)
   @Win32Runtime.raise_not_implemented()
@@ -130,9 +130,9 @@ pub fn wts_disconnect_session(h_server? : UInt64 = 0UL, session_id : UInt32, wai
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
 #cfg(platform="windows")
 pub fn wts_get_child_session_id() -> UInt32? {
-  let p_session_id_out = Bytes::make(8, b'\x00')
-  let ok = wts_get_child_session_id_sys(p_session_id_out) != 0
-  if ok { Some(@Win32Runtime.read_u32_le(p_session_id_out, 0)) } else { None }
+  let session_id_out = Bytes::make(8, b'\x00')
+  let ok = wts_get_child_session_id_sys(session_id_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(session_id_out, 0)) } else { None }
 }
 
 ///|
@@ -165,14 +165,14 @@ pub fn wts_is_child_sessions_enabled() -> Bool? {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
 #cfg(platform="windows")
-pub fn wts_logoff_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_logoff_session_sys(h_server, session_id, if wait { 1 } else { 0 }))
+pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_logoff_session_sys(server, session_id, if wait { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_logoff_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_server)
+pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(server)
   ignore(session_id)
   ignore(wait)
   @Win32Runtime.raise_not_implemented()
@@ -183,16 +183,16 @@ pub fn wts_logoff_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverw>
 #cfg(platform="windows")
-pub fn wts_open_server(p_server_name : String) -> UInt64 {
-  let p_server_name_w = @Win32Runtime.to_wide_cstr(p_server_name)
-  defer @Win32Runtime.keep_alive(p_server_name_w)
-  wts_open_server_w(@Win32Runtime.wide_cstr_ptr(p_server_name_w))
+pub fn wts_open_server(server_name : String) -> UInt64 {
+  let server_name_w = @Win32Runtime.to_wide_cstr(server_name)
+  defer @Win32Runtime.keep_alive(server_name_w)
+  wts_open_server_w(@Win32Runtime.wide_cstr_ptr(server_name_w))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_open_server(p_server_name : String) -> UInt64 {
-  ignore(p_server_name)
+pub fn wts_open_server(server_name : String) -> UInt64 {
+  ignore(server_name)
   0UL
 }
 
@@ -202,14 +202,14 @@ pub fn wts_open_server(p_server_name : String) -> UInt64 {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification>
 #cfg(platform="windows")
-pub fn wts_un_register_session_notification(h_wnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_un_register_session_notification_sys(h_wnd))
+pub fn wts_un_register_session_notification(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_un_register_session_notification_sys(hwnd))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_un_register_session_notification(h_wnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_wnd)
+pub fn wts_un_register_session_notification(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
   @Win32Runtime.raise_not_implemented()
 }
 
@@ -219,14 +219,14 @@ pub fn wts_un_register_session_notification(h_wnd : UInt64) -> Unit raise @Win32
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
 #cfg(platform="windows")
-pub fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_virtual_channel_close_sys(h_channel_handle))
+pub fn wts_virtual_channel_close(channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_virtual_channel_close_sys(channel_handle))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  ignore(h_channel_handle)
+pub fn wts_virtual_channel_close(channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(channel_handle)
   @Win32Runtime.raise_not_implemented()
 }
 
