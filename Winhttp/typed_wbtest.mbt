@@ -28,11 +28,24 @@ test "InternetHandle bookkeeping" {
   let h = InternetHandle::from_raw_checked(0x1234UL)
   assert_eq(live_internet_handles(), before + 1L)
   assert_true(h.is_open())
-  // Non-Windows close does the bookkeeping, then reports unsupported.
+  // Bookkeeping happens even when the close call itself fails (the fake
+  // handle makes WinHttpCloseHandle fail on Windows; a no-op on other hosts).
   h.close() catch {
     _ => ()
   }
   h.close()
   assert_true(!h.is_open())
+  assert_eq(live_internet_handles(), before)
+}
+///|
+fn drop_unclosed_internet_handle() -> Unit raise {
+  let h = InternetHandle::from_raw_checked(0x5678UL)
+  assert_true(h.is_open())
+}
+
+///|
+test "InternetHandle finalizer closes a dropped handle" {
+  let before = live_internet_handles()
+  drop_unclosed_internet_handle()
   assert_eq(live_internet_handles(), before)
 }

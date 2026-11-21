@@ -146,25 +146,35 @@ pub struct CertInfo {
 }
 
 ///|
-/// An open certificate store (`HCERTSTORE`). Close it with `close`;
+/// An open certificate store (`HCERTSTORE`), backed by an
+/// `@Win32Runtime.OwnedHandle` of kind `CertStore`. Close it with `close`
+/// (which checks for leaked certificate contexts); a store dropped unclosed is
+/// closed by the C finalizer (`CertCloseStore(h, 0)`).
 /// `live_cert_stores()` counts stores opened but not yet closed.
 pub struct CertStore {
-  priv mut handle : UInt64
+  priv handle : @Win32Runtime.OwnedHandle
 }
-
-///|
-let cert_store_live : Ref[Int32] = { val: 0, }
 
 ///|
 /// Number of `CertStore`s opened and not yet closed (leak assertions).
 pub fn live_cert_stores() -> Int32 {
-  cert_store_live.val
+  @Win32Runtime.live_handles_of(CertStore).to_int()
+}
+
+///|
+/// Adopt an `HCERTSTORE` returned by `CertOpenStore`; `0` raises the
+/// thread's last error.
+fn CertStore::adopt(h : UInt64) -> CertStore raise @Win32Runtime.Win32Failure {
+  match @Win32Runtime.OwnedHandle::from_raw_kind(h, CertStore) {
+    Some(handle) => { handle, }
+    None => @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
 }
 
 ///|
 /// Raw `HCERTSTORE` (0 after `close`).
 pub fn CertStore::raw(self : CertStore) -> UInt64 {
-  self.handle
+  self.handle.raw()
 }
 
 ///|
@@ -192,11 +202,7 @@ pub fn CertStore::open_system(
       p,
     )
   })
-  if h == 0UL {
-    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
-  }
-  cert_store_live.val += 1
-  { handle: h, }
+  CertStore::adopt(h)
 }
 
 ///|
@@ -205,43 +211,23 @@ pub fn CertStore::open_system(
   name : String,
 ) -> CertStore raise @Win32Runtime.Win32Failure {
   ignore(name)
-  let unsupported : CertStore = { handle: 0UL, }
-  ignore(unsupported)
   let _ = CERT_SYSTEM_STORE_CURRENT_USER |
     CERT_STORE_READONLY_FLAG |
     CERT_STORE_OPEN_EXISTING_FLAG
-  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+  @Win32Runtime.set_last_error(50U) // ERROR_NOT_SUPPORTED
+  CertStore::adopt(0UL)
 }
 
 ///|
 /// `CertCloseStore(CERT_CLOSE_STORE_CHECK_FLAG)`. Idempotent. The store is
 /// always closed; raises (`CRYPT_E_PENDING_CLOSE`) if certificate contexts
 /// obtained from it were leaked.
-#cfg(platform="windows")
 pub fn CertStore::close(
   self : CertStore,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let h = self.handle
-  if h == 0UL {
-    return
-  }
-  self.handle = 0UL
-  cert_store_live.val -= 1
-  if cert_close_store(h, CERT_CLOSE_STORE_CHECK_FLAG) == 0 {
-    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
-  }
-}
-
-///|
-#cfg(not(platform="windows"))
-pub fn CertStore::close(
-  self : CertStore,
-) -> Unit raise @Win32Runtime.Win32Failure {
-  if self.handle != 0UL {
-    self.handle = 0UL
-    cert_store_live.val -= 1
-    @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
-  }
+  @Win32Runtime.unwrap_win32(
+    self.handle.close_with_flags(CERT_CLOSE_STORE_CHECK_FLAG),
+  )
 }
 
 ///|
@@ -385,10 +371,12 @@ pub fn CertStore::for_each(
   self : CertStore,
   f : (CertInfo) -> Bool raise @Win32Runtime.Win32Failure,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  if self.handle == 0UL {
+  let store = self.handle.raw()
+  if store == 0UL {
     @Win32Runtime.raise_win32_error(6U) // ERROR_INVALID_HANDLE
   }
-  let mut ctx = cert_enum_certificates_in_store(self.handle, 0UL)
+  defer @Win32Runtime.keep_alive_handle(self.handle)
+  let mut ctx = cert_enum_certificates_in_store(store, 0UL)
   while ctx != 0UL {
     let cur = ctx
     let keep_going = {
@@ -402,7 +390,7 @@ pub fn CertStore::for_each(
       return
     }
     // Frees the previous context.
-    ctx = cert_enum_certificates_in_store(self.handle, ctx)
+    ctx = cert_enum_certificates_in_store(store, ctx)
   }
   // CRYPT_E_NOT_FOUND / ERROR_NO_MORE_FILES mark the normal end.
   let err = @Win32Runtime.get_last_error()

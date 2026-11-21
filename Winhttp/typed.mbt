@@ -88,14 +88,13 @@ const INTERNET_SCHEME_HTTPS_RAW : Int = 2
 const ERROR_INSUFFICIENT_BUFFER_RAW : UInt32 = 122U
 
 ///|
-let live_internet : Ref[Int64] = { val: 0L }
-
-///|
-/// Owned WinHTTP `HINTERNET` (session / connection / request).
-/// `close()` calls `WinHttpCloseHandle` once; later calls are no-ops.
-/// Not closed by a finalizer: callers must `close()` (use `with_internet`).
+/// Owned WinHTTP `HINTERNET` (session / connection / request), backed by an
+/// `@Win32Runtime.OwnedHandle` of kind `WinHttp`: `close()` calls
+/// `WinHttpCloseHandle` once (later calls are no-ops), and a handle that is
+/// dropped unclosed is closed by the C finalizer. Prefer `with_internet` for
+/// deterministic, scoped cleanup.
 pub struct InternetHandle {
-  priv raw : Ref[UInt64]
+  priv handle : @Win32Runtime.OwnedHandle
 }
 
 ///|
@@ -105,54 +104,36 @@ pub fn InternetHandle::from_raw_checked(
   raw : UInt64,
 ) -> InternetHandle raise @Win32Runtime.Win32Failure {
   let h = @Win32Runtime.check_win32_handle(raw)
-  live_internet.val += 1L
-  { raw: { val: h } }
+  match @Win32Runtime.OwnedHandle::from_raw_kind(h, WinHttp) {
+    Some(handle) => { handle, }
+    None => @Win32Runtime.raise_win32_error(6U) // ERROR_INVALID_HANDLE
+  }
 }
 
 ///|
 /// Borrow the raw `HINTERNET` (`0UL` once closed).
 pub fn InternetHandle::raw(self : InternetHandle) -> UInt64 {
-  self.raw.val
+  self.handle.raw()
 }
 
 ///|
 /// Whether `close()` has not been called yet.
 pub fn InternetHandle::is_open(self : InternetHandle) -> Bool {
-  self.raw.val != 0UL
+  self.handle.is_valid()
 }
 
 ///|
 /// `WinHttpCloseHandle`. Idempotent.
-#cfg(platform="windows")
 pub fn InternetHandle::close(
   self : InternetHandle,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let h = self.raw.val
-  if h == 0UL {
-    return
-  }
-  self.raw.val = 0UL
-  live_internet.val -= 1L
-  @Win32Runtime.check_win32_bool(win_http_close_handle(h))
-}
-
-///|
-#cfg(not(platform="windows"))
-pub fn InternetHandle::close(
-  self : InternetHandle,
-) -> Unit raise @Win32Runtime.Win32Failure {
-  if self.raw.val == 0UL {
-    return
-  }
-  self.raw.val = 0UL
-  live_internet.val -= 1L
-  unsupported_platform()
+  @Win32Runtime.unwrap_win32(self.handle.close())
 }
 
 ///|
 /// Number of `InternetHandle`s not yet closed (leak checks).
 pub fn live_internet_handles() -> Int64 {
-  live_internet.val
+  @Win32Runtime.live_handles_of(WinHttp)
 }
 
 ///|
