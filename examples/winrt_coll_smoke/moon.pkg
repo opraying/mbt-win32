@@ -2,8 +2,13 @@ import {
   "opraying/win32/Win32Runtime",
   "opraying/win32/Roapi",
   "opraying/win32/WinRT",
+  "opraying/win32/Windows_Foundation_Collections",
 }
 
 supported_targets = "native"
 
 pkgtype(kind: "executable")
+
+// Imports used only by #cfg(platform="windows") Typed code look unused on
+// other hosts.
+warnings = "-unused_package"

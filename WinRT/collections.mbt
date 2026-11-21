@@ -292,6 +292,32 @@ fn string_pairs(
 }
 
 ///|
+/// Entries of `IIterable<IKeyValuePair<HSTRING, IInspectable>>` of `obj`
+/// (values adopted as owned `ComPtr`s; a null value is `None`).
+fn object_entries(
+  obj : @Win32Runtime.ComPtr,
+) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure {
+  let able = @Windows_Foundation_Collections.IIterable_IKeyValuePair_String_Object::query(
+    obj,
+  )
+  defer able.release()
+  let it = able.first()
+  defer it.release()
+  let out : Array[(String, @Win32Runtime.ComPtr?)] = []
+  while it.has_current() {
+    match it.current() {
+      Some(kv) => {
+        defer kv.release()
+        out.push((kv.key(), kv.value()))
+      }
+      None => @Win32Runtime.raise_hresult(E_POINTER)
+    }
+    ignore(it.move_next())
+  }
+  out
+}
+
+///|
 /// Keys of `IIterable<IKeyValuePair<HSTRING, IInspectable>>` of `obj`.
 fn object_keys(
   obj : @Win32Runtime.ComPtr,
@@ -339,7 +365,7 @@ pub fn string_iterable_to_array(
 /// An owned `IIterator<HSTRING>`
 /// (`@Windows_Foundation_Collections.IIterator_String`).
 pub struct StringIterator {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -418,7 +444,7 @@ pub fn StringIterator::release(self : StringIterator) -> Unit {
 /// An owned `IVectorView<HSTRING>`
 /// (`@Windows_Foundation_Collections.IVectorView_String`).
 pub struct StringVectorView {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -475,6 +501,14 @@ pub fn StringVectorView::to_array(
 }
 
 ///|
+/// Iterate over a snapshot of the elements (`for s in v.iter() { ... }`).
+pub fn StringVectorView::iter(
+  self : StringVectorView,
+) -> Iter[String] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
+}
+
+///|
 pub fn StringVectorView::release(self : StringVectorView) -> Unit {
   ignore(self.com.release())
 }
@@ -487,7 +521,7 @@ pub fn StringVectorView::release(self : StringVectorView) -> Unit {
 /// An owned `IVector<HSTRING>`
 /// (`@Windows_Foundation_Collections.IVector_String`).
 pub struct StringVector {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -611,6 +645,14 @@ pub fn StringVector::to_array(
 }
 
 ///|
+/// Iterate over a snapshot of the elements (`for s in v.iter() { ... }`).
+pub fn StringVector::iter(
+  self : StringVector,
+) -> Iter[String] raise @Win32Runtime.Win32Failure {
+  self.to_array().iter()
+}
+
+///|
 /// `ReplaceAll(items)`: the vector becomes exactly `items`.
 pub fn StringVector::replace_all(
   self : StringVector,
@@ -644,7 +686,7 @@ pub fn StringVector::release(self : StringVector) -> Unit {
 /// An owned `IMap<HSTRING, HSTRING>`
 /// (`@Windows_Foundation_Collections.IMap_String_String`).
 pub struct StringMap {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -735,6 +777,22 @@ pub fn StringMap::entries(
 }
 
 ///|
+/// Iterate over a snapshot of the `(key, value)` entries.
+pub fn StringMap::iter(
+  self : StringMap,
+) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure {
+  self.entries().iter()
+}
+
+///|
+/// Key-value `Iter2` over all entries (for `for k, v in map.iter2()`).
+pub fn StringMap::iter2(
+  self : StringMap,
+) -> Iter2[String, String] raise @Win32Runtime.Win32Failure {
+  Iter2(self.entries().iter())
+}
+
+///|
 pub fn StringMap::keys(
   self : StringMap,
 ) -> Array[String] raise @Win32Runtime.Win32Failure {
@@ -758,7 +816,7 @@ pub fn StringMap::release(self : StringMap) -> Unit {
 /// An owned `IMapView<HSTRING, HSTRING>`
 /// (`@Windows_Foundation_Collections.IMapView_String_String`).
 pub struct StringMapView {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -801,6 +859,22 @@ pub fn StringMapView::entries(
   self : StringMapView,
 ) -> Array[(String, String)] raise @Win32Runtime.Win32Failure {
   string_pairs(self.com)
+}
+
+///|
+/// Iterate over a snapshot of the `(key, value)` entries.
+pub fn StringMapView::iter(
+  self : StringMapView,
+) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure {
+  self.entries().iter()
+}
+
+///|
+/// Key-value `Iter2` over all entries (for `for k, v in view.iter2()`).
+pub fn StringMapView::iter2(
+  self : StringMapView,
+) -> Iter2[String, String] raise @Win32Runtime.Win32Failure {
+  Iter2(self.entries().iter())
 }
 
 ///|
@@ -951,7 +1025,7 @@ pub fn property_value_get_string(
 /// `ComPtr`s (box scalars with `property_value_create_*` or the
 /// `insert_*` / `lookup_*` helpers).
 pub struct PropertySet {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1123,6 +1197,32 @@ pub fn PropertySet::keys(
 }
 
 ///|
+/// Every `(key, value)` entry; values are owned `ComPtr`s (`None` for a
+/// null value). Unbox scalars with `property_value_get_*`.
+pub fn PropertySet::entries(
+  self : PropertySet,
+) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure {
+  object_entries(self.com)
+}
+
+///|
+/// Iterate over a snapshot of the `(key, value)` entries.
+pub fn PropertySet::iter(
+  self : PropertySet,
+) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure {
+  self.entries().iter()
+}
+
+///|
+/// Key-value `Iter2` over a snapshot of the entries
+/// (`for k, v in set.iter2() { ... }`).
+pub fn PropertySet::iter2(
+  self : PropertySet,
+) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure {
+  Iter2(self.entries().iter())
+}
+
+///|
 /// `GetView`: an owned `IMapView<HSTRING, IInspectable>`.
 pub fn PropertySet::view(
   self : PropertySet,
@@ -1159,7 +1259,7 @@ pub fn PropertySet::release(self : PropertySet) -> Unit {
 /// An owned `IMapView<HSTRING, IInspectable>`
 /// (`@Windows_Foundation_Collections.IMapView_String_Object`).
 pub struct InspectableMapView {
-  com : @Win32Runtime.ComPtr
+  priv com : @Win32Runtime.ComPtr
 }
 
 ///|
@@ -1204,6 +1304,32 @@ pub fn InspectableMapView::keys(
   self : InspectableMapView,
 ) -> Array[String] raise @Win32Runtime.Win32Failure {
   object_keys(self.com)
+}
+
+///|
+/// Every `(key, value)` entry; values are owned `ComPtr`s (`None` for a
+/// null value). Unbox scalars with `property_value_get_*`.
+pub fn InspectableMapView::entries(
+  self : InspectableMapView,
+) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure {
+  object_entries(self.com)
+}
+
+///|
+/// Iterate over a snapshot of the `(key, value)` entries.
+pub fn InspectableMapView::iter(
+  self : InspectableMapView,
+) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure {
+  self.entries().iter()
+}
+
+///|
+/// Key-value `Iter2` over a snapshot of the entries
+/// (`for k, v in set.iter2() { ... }`).
+pub fn InspectableMapView::iter2(
+  self : InspectableMapView,
+) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure {
+  Iter2(self.entries().iter())
 }
 
 ///|

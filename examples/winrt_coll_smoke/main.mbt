@@ -99,6 +99,13 @@ fn string_map_roundtrip() -> String raise @Win32Runtime.Win32Failure {
   expect(keys == want_keys, "keys in order: " + keys.join(","))
   let entries = m.entries()
   expect(entries.length() == 3 && entries.contains(("zeta", "last")), "entries")
+  // Wave 5: idiomatic iteration (snapshot Iter / Iter2).
+  let mut iter2_n = 0
+  for k, v in m.iter2() {
+    expect(m.lookup(k) == Some(v), "iter2 entry \{k}")
+    iter2_n += 1
+  }
+  expect(iter2_n == 3 && m.iter().count() == 3, "StringMap iter/iter2")
   let v = m.view()
   let vsize = v.size()
   let vmid = v.lookup("mid")
@@ -124,6 +131,15 @@ fn string_vector_roundtrip() -> String raise @Win32Runtime.Win32Failure {
   vec.insert_at(0U, ".md")
   vec.set_at(2U, ".gif")
   expect(vec.to_array() == [".md", ".txt", ".gif", ".jpg"], "vector contents")
+  expect(
+    vec.iter().collect() == [".md", ".txt", ".gif", ".jpg"],
+    "StringVector::iter",
+  )
+  // Generated IVector<HSTRING> wrapper: to_array()/iter() via Size + GetAt.
+  let gen_vec = @Windows_Foundation_Collections.IVector_String::query(vec.com())
+  let gen_items = gen_vec.iter().map(s => s.to_upper()).collect()
+  gen_vec.release()
+  expect(gen_items == [".MD", ".TXT", ".GIF", ".JPG"], "generated IVector iter")
   expect(vec.get_at(3U) == ".jpg", "get_at")
   expect(vec.index_of(".gif") == Some(2U), "index_of hit")
   expect(vec.index_of(".exe") is None, "index_of miss")
@@ -206,8 +222,28 @@ fn property_set_events() -> String raise @Win32Runtime.Win32Failure {
   let view = ps.view()
   let vsize = view.size()
   let vhas = view.has_key("pi")
+  let view_entries = view.entries()
   view.release()
-  expect(vsize == 3U && vhas, "inspectable view")
+  expect(vsize == 3U && vhas && view_entries.length() == 3, "inspectable view")
+  let mut boxed_n = 0
+  for k, v in ps.iter2() {
+    match v {
+      Some(obj) => {
+        if k == "answer" {
+          expect(@WinRT.property_value_get_int32(obj) == 43, "iter2 answer")
+        }
+        ignore(obj.release())
+        boxed_n += 1
+      }
+      None => abort("PropertySet::iter2: null value for \{k}")
+    }
+  }
+  expect(boxed_n == 3, "PropertySet::iter2")
+  for e in view_entries {
+    if e.1 is Some(obj) {
+      ignore(obj.release())
+    }
+  }
   let expected : Array[(@WinRT.CollectionChange, String)] = [
     (ItemInserted, "answer"),
     (ItemInserted, "name"),

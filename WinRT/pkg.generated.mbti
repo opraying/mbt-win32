@@ -247,10 +247,13 @@ pub fn EventDelegate::new(@Win32Runtime.Guid, (UInt64, UInt64) -> Int32) -> Self
 pub fn EventDelegate::ref_count(Self) -> Int32
 
 pub struct InspectableMapView {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn InspectableMapView::com(Self) -> @Win32Runtime.ComPtr
+pub fn InspectableMapView::entries(Self) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
 pub fn InspectableMapView::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::iter(Self) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::iter2(Self) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure
 pub fn InspectableMapView::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 pub fn InspectableMapView::lookup(Self, String) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn InspectableMapView::release(Self) -> Unit
@@ -274,17 +277,20 @@ pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Fai
 pub fn MapChangedRegistration::token(Self) -> Int64
 
 pub struct PropertySet {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn PropertySet::add_map_changed(Self, (MapChangedEvent) -> Unit) -> MapChangedRegistration raise @Win32Runtime.Win32Failure
 pub fn PropertySet::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn PropertySet::com(Self) -> @Win32Runtime.ComPtr
+pub fn PropertySet::entries(Self) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
 pub fn PropertySet::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn PropertySet::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
 pub fn PropertySet::insert(Self, String, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
 pub fn PropertySet::insert_double(Self, String, Double) -> Bool raise @Win32Runtime.Win32Failure
 pub fn PropertySet::insert_int32(Self, String, Int32) -> Bool raise @Win32Runtime.Win32Failure
 pub fn PropertySet::insert_string(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::iter(Self) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn PropertySet::iter2(Self) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure
 pub fn PropertySet::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 pub fn PropertySet::lookup(Self, String) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn PropertySet::lookup_double(Self, String) -> Double? raise @Win32Runtime.Win32Failure
@@ -297,7 +303,7 @@ pub fn PropertySet::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn PropertySet::view(Self) -> InspectableMapView raise @Win32Runtime.Win32Failure
 
 pub struct StringIterator {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn StringIterator::current(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn StringIterator::first(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
@@ -308,7 +314,7 @@ pub fn StringIterator::next(Self) -> String? raise @Win32Runtime.Win32Failure
 pub fn StringIterator::release(Self) -> Unit
 
 pub struct StringMap {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn StringMap::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringMap::com(Self) -> @Win32Runtime.ComPtr
@@ -316,6 +322,8 @@ pub fn StringMap::entries(Self) -> Array[(String, String)] raise @Win32Runtime.W
 pub fn StringMap::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn StringMap::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
 pub fn StringMap::insert(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMap::iter(Self) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMap::iter2(Self) -> Iter2[String, String] raise @Win32Runtime.Win32Failure
 pub fn StringMap::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
 pub fn StringMap::lookup(Self, String) -> String? raise @Win32Runtime.Win32Failure
 pub fn StringMap::new() -> Self raise @Win32Runtime.Win32Failure
@@ -325,17 +333,19 @@ pub fn StringMap::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn StringMap::view(Self) -> StringMapView raise @Win32Runtime.Win32Failure
 
 pub struct StringMapView {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn StringMapView::com(Self) -> @Win32Runtime.ComPtr
 pub fn StringMapView::entries(Self) -> Array[(String, String)] raise @Win32Runtime.Win32Failure
 pub fn StringMapView::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMapView::iter(Self) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMapView::iter2(Self) -> Iter2[String, String] raise @Win32Runtime.Win32Failure
 pub fn StringMapView::lookup(Self, String) -> String? raise @Win32Runtime.Win32Failure
 pub fn StringMapView::release(Self) -> Unit
 pub fn StringMapView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub struct StringVector {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn StringVector::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::append_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
@@ -345,6 +355,7 @@ pub fn StringVector::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.
 pub fn StringVector::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
 pub fn StringVector::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn StringVector::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn StringVector::new_file_type_filter() -> Self raise @Win32Runtime.Win32Failure
 pub fn StringVector::release(Self) -> Unit
 pub fn StringVector::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -356,12 +367,13 @@ pub fn StringVector::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Fa
 pub fn StringVector::view(Self) -> StringVectorView raise @Win32Runtime.Win32Failure
 
 pub struct StringVectorView {
-  com : @Win32Runtime.ComPtr
+  // private fields
 }
 pub fn StringVectorView::com(Self) -> @Win32Runtime.ComPtr
 pub fn StringVectorView::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn StringVectorView::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
 pub fn StringVectorView::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn StringVectorView::release(Self) -> Unit
 pub fn StringVectorView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn StringVectorView::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
