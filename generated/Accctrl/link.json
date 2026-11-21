@@ -1,5 +1,5 @@
 {
-  "package": "win32/Accctrl",
+  "package": "opraying/win32/Accctrl",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

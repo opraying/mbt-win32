@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Adshlp"
+package "opraying/win32/Adshlp"
 
 // Values
 pub const OFF_ADSVALUE_Anonymous : Int32 = 8

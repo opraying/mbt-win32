@@ -1,5 +1,5 @@
 {
-  "package": "win32/Control",
+  "package": "opraying/win32/Control",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

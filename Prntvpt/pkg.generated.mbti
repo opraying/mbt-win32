@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Prntvpt"
+package "opraying/win32/Prntvpt"
 
 // Values
 pub const OFF_DEVMODEA_Anonymous1 : Int32 = 44

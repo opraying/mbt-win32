@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Bthdef"
+package "opraying/win32/Bthdef"
 
 // Values
 pub const WIN32_PACKAGE : String = "Bthdef"

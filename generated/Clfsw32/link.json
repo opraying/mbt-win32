@@ -1,5 +1,5 @@
 {
-  "package": "win32/Clfsw32",
+  "package": "opraying/win32/Clfsw32",
   "dlls": ["clfsw32.dll"],
   "msvc_libs": ["clfsw32.lib"]
 }

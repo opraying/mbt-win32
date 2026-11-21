@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Sensapi"
+package "opraying/win32/Sensapi"
 
 // Values
 pub const OFF_QOCINFO_dwFlags : Int32 = 4

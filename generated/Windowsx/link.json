@@ -1,5 +1,5 @@
 {
-  "package": "win32/Windowsx",
+  "package": "opraying/win32/Windowsx",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

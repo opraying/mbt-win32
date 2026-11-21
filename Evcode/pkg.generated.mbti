@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Evcode"
+package "opraying/win32/Evcode"
 
 // Values
 pub const WIN32_PACKAGE : String = "Evcode"

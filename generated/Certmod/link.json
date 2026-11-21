@@ -1,5 +1,5 @@
 {
-  "package": "win32/Certmod",
+  "package": "opraying/win32/Certmod",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

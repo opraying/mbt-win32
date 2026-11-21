@@ -1,5 +1,5 @@
 {
-  "package": "win32/Icftypes",
+  "package": "opraying/win32/Icftypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

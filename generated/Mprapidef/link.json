@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mprapidef",
+  "package": "opraying/win32/Mprapidef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmstats",
+  "package": "opraying/win32/Lmstats",
   "dlls": ["netapi32.dll"],
   "msvc_libs": ["netapi32.lib"]
 }

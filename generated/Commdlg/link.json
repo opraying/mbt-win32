@@ -1,5 +1,5 @@
 {
-  "package": "win32/Commdlg",
+  "package": "opraying/win32/Commdlg",
   "dlls": ["comdlg32.dll"],
   "msvc_libs": ["comdlg32.lib"]
 }

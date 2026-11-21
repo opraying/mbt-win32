@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winbio"
+package "opraying/win32/Winbio"
 
 // Values
 pub const OFF_WINBIO_UNIT_SCHEMA_BiometricFactor : Int32 = 8

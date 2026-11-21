@@ -1,5 +1,5 @@
 {
-  "package": "win32/Fltuser",
+  "package": "opraying/win32/Fltuser",
   "dlls": ["fltlib.dll"],
   "msvc_libs": ["fltlib.lib"]
 }

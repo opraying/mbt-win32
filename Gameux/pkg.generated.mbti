@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Gameux"
+package "opraying/win32/Gameux"
 
 // Values
 pub const WIN32_PACKAGE : String = "Gameux"

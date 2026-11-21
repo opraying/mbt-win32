@@ -1,5 +1,5 @@
 {
-  "package": "win32/Pdhmsg",
+  "package": "opraying/win32/Pdhmsg",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

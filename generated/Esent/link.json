@@ -1,5 +1,5 @@
 {
-  "package": "win32/Esent",
+  "package": "opraying/win32/Esent",
   "dlls": ["esent.dll"],
   "msvc_libs": ["esent.lib"]
 }

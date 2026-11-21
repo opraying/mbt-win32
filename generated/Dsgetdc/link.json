@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dsgetdc",
+  "package": "opraying/win32/Dsgetdc",
   "dlls": ["netapi32.dll"],
   "msvc_libs": ["netapi32.lib"]
 }

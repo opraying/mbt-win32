@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Gdiplusinit"
+package "opraying/win32/Gdiplusinit"
 
 // Values
 pub const OFF_GdiplusStartupInput_DebugEventCallback : Int32 = 8

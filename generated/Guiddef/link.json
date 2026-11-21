@@ -1,5 +1,5 @@
 {
-  "package": "win32/Guiddef",
+  "package": "opraying/win32/Guiddef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

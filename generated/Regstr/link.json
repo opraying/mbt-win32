@@ -1,5 +1,5 @@
 {
-  "package": "win32/Regstr",
+  "package": "opraying/win32/Regstr",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

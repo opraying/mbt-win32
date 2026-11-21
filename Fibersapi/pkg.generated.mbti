@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fibersapi"
+package "opraying/win32/Fibersapi"
 
 // Values
 pub const WIN32_PACKAGE : String = "Fibersapi"

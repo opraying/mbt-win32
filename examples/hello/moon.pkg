@@ -1,9 +1,9 @@
 import {
-  "win32/Sysinfoapi",
-  "win32/Errhandlingapi",
-  "win32/Synchapi",
-  "win32/Libloaderapi",
-  "win32/Handleapi",
+  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Errhandlingapi",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Libloaderapi",
+  "opraying/win32/Handleapi",
 }
 
 pkgtype(kind: "executable")

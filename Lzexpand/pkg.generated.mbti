@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lzexpand"
+package "opraying/win32/Lzexpand"
 
 // Values
 pub const OFF_OFSTRUCT_Reserved1 : Int32 = 4

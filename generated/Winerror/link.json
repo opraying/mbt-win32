@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winerror",
+  "package": "opraying/win32/Winerror",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

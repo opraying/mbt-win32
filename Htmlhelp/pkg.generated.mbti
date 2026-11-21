@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Htmlhelp"
+package "opraying/win32/Htmlhelp"
 
 // Values
 pub const WIN32_PACKAGE : String = "Htmlhelp"

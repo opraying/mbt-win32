@@ -1,5 +1,5 @@
 {
-  "package": "win32/Jobapi",
+  "package": "opraying/win32/Jobapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

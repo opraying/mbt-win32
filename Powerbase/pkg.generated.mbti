@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Powerbase"
+package "opraying/win32/Powerbase"
 
 // Values
 pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSleep : Int32 = 4

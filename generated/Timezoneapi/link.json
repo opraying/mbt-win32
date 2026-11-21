@@ -1,5 +1,5 @@
 {
-  "package": "win32/Timezoneapi",
+  "package": "opraying/win32/Timezoneapi",
   "dlls": ["advapi32.dll", "kernel32.dll"],
   "msvc_libs": ["advapi32.lib", "kernel32.lib"]
 }

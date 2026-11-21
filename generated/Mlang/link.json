@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mlang",
+  "package": "opraying/win32/Mlang",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Http"
+package "opraying/win32/Http"
 
 // Values
 pub const OFF_HTTPAPI_VERSION_HttpApiMajorVersion : Int32 = 0

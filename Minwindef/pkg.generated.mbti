@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Minwindef"
+package "opraying/win32/Minwindef"
 
 // Values
 pub const WIN32_PACKAGE : String = "Minwindef"

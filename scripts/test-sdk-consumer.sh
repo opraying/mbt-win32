@@ -5,7 +5,7 @@
 #   1. Runs ./scripts/pack-sdk.sh to build _release/win32-<ver>.tar.gz
 #   2. Unpacks the tarball into a clean temp directory (no repo files, no Win32Tools)
 #   3. Creates a minimal standalone MoonBit consumer project wired via moon.work
-#      importing win32/Win32Runtime, win32/Winuser, and win32/Combaseapi
+#      importing opraying/win32/Win32Runtime, opraying/win32/Winuser, and opraying/win32/Combaseapi
 #   4. Runs `moon check --target native`, `moon build --target native`, and runs the binary
 #
 # Usage:
@@ -85,7 +85,7 @@ EOF
 
 cat > "${CONSUMER_DIR}/moon.mod" <<EOF
 import {
-  "win32@${VERSION}",
+  "opraying/win32@${VERSION}",
 }
 
 name = "win32_sdk_consumer"
@@ -99,9 +99,9 @@ EOF
 
 cat > "${CONSUMER_DIR}/moon.pkg" <<'EOF'
 import {
-  "win32/Win32Runtime",
-  "win32/Winuser",
-  "win32/Combaseapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winuser",
+  "opraying/win32/Combaseapi",
 }
 
 supported_targets = "native"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Restrictederrorinfo",
+  "package": "opraying/win32/Restrictederrorinfo",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

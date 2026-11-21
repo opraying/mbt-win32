@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mq",
+  "package": "opraying/win32/Mq",
   "dlls": ["mqrt.dll"],
   "msvc_libs": ["mqrt.lib"]
 }

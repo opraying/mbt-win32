@@ -1,5 +1,5 @@
 {
-  "package": "win32/Roapi",
+  "package": "opraying/win32/Roapi",
   "dlls": ["api-ms-win-core-winrt-l1-1-0.dll"],
   "msvc_libs": ["runtimeobject.lib"]
 }

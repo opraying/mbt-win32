@@ -1,11 +1,11 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Foundation",
-  "win32/Combaseapi",
-  "win32/Fileapi",
-  "win32/D2d1",
-  "win32/Dwrite",
-  "win32/Wincodec",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
+  "opraying/win32/Combaseapi",
+  "opraying/win32/Fileapi",
+  "opraying/win32/D2d1",
+  "opraying/win32/Dwrite",
+  "opraying/win32/Wincodec",
 }
 
 supported_targets = "native"

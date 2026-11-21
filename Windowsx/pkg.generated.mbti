@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Windowsx"
+package "opraying/win32/Windowsx"
 
 // Values
 pub const WIN32_PACKAGE : String = "Windowsx"

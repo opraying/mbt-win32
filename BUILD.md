@@ -116,13 +116,20 @@ Details: `Win32Tools/TRANSLATOR.md` § WinRT projection.
 
 ```bash
 # Tools (any host)
-moon test -p win32/Win32Tools --target native
+moon test -p opraying/win32/Win32Tools --target native
+
+# Scaffold a new example app
+./scripts/new-app.sh my_app
 
 # Windows + vcvars64
 moon build examples/hello --target native
 moon build examples/file_smoke --target native
 ```
 
+## Error style (Typed wrappers)
+
+Prefer `raise Win32Failure` (aligned with `CocoaError` / `JniError`) for new Typed wrappers in `@Win32Runtime` and package-local `typed.mbt` files.
+
 ## Shipping
 
-Registry publish is still open (module name and a public repository, same constraint as objc2).
+Published module identity: `opraying/win32` (`https://github.com/opraying/mbt-win32`, Apache-2.0). Pack a consumer tarball with `./scripts/pack-sdk.sh` and verify with `./scripts/test-sdk-consumer.sh`.

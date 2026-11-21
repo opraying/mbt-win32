@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Consoleapi"
+package "opraying/win32/Consoleapi"
 
 // Values
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwControlKeyState : Int32 = 12

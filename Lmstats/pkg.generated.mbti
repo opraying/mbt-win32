@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmstats"
+package "opraying/win32/Lmstats"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmstats"

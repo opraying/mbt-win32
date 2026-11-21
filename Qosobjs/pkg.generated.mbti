@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Qosobjs"
+package "opraying/win32/Qosobjs"
 
 // Values
 pub const WIN32_PACKAGE : String = "Qosobjs"

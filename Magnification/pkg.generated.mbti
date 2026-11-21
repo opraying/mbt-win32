@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Magnification"
+package "opraying/win32/Magnification"
 
 // Values
 pub const OFF_MAGCOLOREFFECT_transform : Int32 = 0

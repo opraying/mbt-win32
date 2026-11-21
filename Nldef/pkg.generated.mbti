@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Nldef"
+package "opraying/win32/Nldef"
 
 // Values
 pub const NET_IF_CURRENT_SESSION : UInt32 = 4294967295

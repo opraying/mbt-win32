@@ -1,14 +1,14 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Foundation",
-  "win32/Libloaderapi",
-  "win32/Winuser",
-  "win32/Combaseapi",
-  "win32/Dxgi",
-  "win32/D2d1",
-  "win32/Dwrite",
-  "win32/D3d11",
-  "win32/Wincodec",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
+  "opraying/win32/Libloaderapi",
+  "opraying/win32/Winuser",
+  "opraying/win32/Combaseapi",
+  "opraying/win32/Dxgi",
+  "opraying/win32/D2d1",
+  "opraying/win32/Dwrite",
+  "opraying/win32/D3d11",
+  "opraying/win32/Wincodec",
 }
 
 supported_targets = "native"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntddvol",
+  "package": "opraying/win32/Ntddvol",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Shlobj"
+package "opraying/win32/Shlobj"
 
 // Values
 pub const OFF_SOFTDISTINFO_cbSize : Int32 = 0

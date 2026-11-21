@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sherrors",
+  "package": "opraying/win32/Sherrors",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

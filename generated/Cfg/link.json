@@ -1,5 +1,5 @@
 {
-  "package": "win32/Cfg",
+  "package": "opraying/win32/Cfg",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

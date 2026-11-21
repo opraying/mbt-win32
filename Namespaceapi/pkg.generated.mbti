@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Namespaceapi"
+package "opraying/win32/Namespaceapi"
 
 // Values
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16

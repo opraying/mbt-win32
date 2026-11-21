@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fltuser"
+package "opraying/win32/Fltuser"
 
 // Values
 pub const OFF_FILTER_MESSAGE_HEADER_MessageId : Int32 = 8

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Objidlbase"
+package "opraying/win32/Objidlbase"
 
 // Values
 pub const WIN32_PACKAGE : String = "Objidlbase"

@@ -1,10 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/WinRT"
+package "opraying/win32/WinRT"
 
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/ref",
-  "win32/Win32Runtime",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

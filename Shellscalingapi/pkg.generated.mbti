@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Shellscalingapi"
+package "opraying/win32/Shellscalingapi"
 
 // Values
 pub const WIN32_PACKAGE : String = "Shellscalingapi"

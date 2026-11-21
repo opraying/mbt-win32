@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Hidclass"
+package "opraying/win32/Hidclass"
 
 // Values
 pub const WIN32_PACKAGE : String = "Hidclass"

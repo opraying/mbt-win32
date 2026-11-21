@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shared",
+  "package": "opraying/win32/Shared",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

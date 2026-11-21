@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winsafer"
+package "opraying/win32/Winsafer"
 
 // Values
 pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int32 = 104

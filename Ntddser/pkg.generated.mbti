@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntddser"
+package "opraying/win32/Ntddser"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntddser"

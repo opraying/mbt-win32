@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gameux",
+  "package": "opraying/win32/Gameux",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

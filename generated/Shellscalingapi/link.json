@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shellscalingapi",
+  "package": "opraying/win32/Shellscalingapi",
   "dlls": ["api-ms-win-shcore-scaling-l1-1-0.dll", "api-ms-win-shcore-scaling-l1-1-1.dll", "api-ms-win-shcore-scaling-l1-1-2.dll", "user32.dll"],
   "msvc_libs": ["shcore.lib", "user32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ws2tcpip"
+package "opraying/win32/Ws2tcpip"
 
 // Values
 pub const OFF_ADDRINFOA_ai_addr : Int32 = 32

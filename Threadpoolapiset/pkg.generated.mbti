@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Threadpoolapiset"
+package "opraying/win32/Threadpoolapiset"
 
 import {
   "moonbitlang/core/ref",
-  "win32/Win32Runtime",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

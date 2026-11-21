@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shellapi",
+  "package": "opraying/win32/Shellapi",
   "dlls": ["shell32.dll"],
   "msvc_libs": ["shell32.lib"]
 }

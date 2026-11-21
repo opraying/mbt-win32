@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dbghelp"
+package "opraying/win32/Dbghelp"
 
 // Values
 pub const OFF_API_VERSION_MajorVersion : Int32 = 0

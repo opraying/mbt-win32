@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Objbase"
+package "opraying/win32/Objbase"
 
 // Values
 pub const OFF_BIND_OPTS_cbStruct : Int32 = 0

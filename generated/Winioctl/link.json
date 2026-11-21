@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winioctl",
+  "package": "opraying/win32/Winioctl",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

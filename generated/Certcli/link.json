@@ -1,5 +1,5 @@
 {
-  "package": "win32/Certcli",
+  "package": "opraying/win32/Certcli",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

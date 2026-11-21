@@ -1,5 +1,5 @@
 {
-  "package": "win32/Netfw",
+  "package": "opraying/win32/Netfw",
   "dlls": ["api-ms-win-net-isolation-l1-1-0.dll", "firewallapi.dll"],
   "msvc_libs": ["firewallapi.lib"]
 }

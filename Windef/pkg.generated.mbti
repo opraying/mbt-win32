@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Windef"
+package "opraying/win32/Windef"
 
 // Values
 pub const APP_LOCAL_DEVICE_ID_SIZE : Int32 = 32

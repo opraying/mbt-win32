@@ -1,5 +1,5 @@
 {
-  "package": "win32/Adshlp",
+  "package": "opraying/win32/Adshlp",
   "dlls": ["activeds.dll"],
   "msvc_libs": ["activeds.lib"]
 }

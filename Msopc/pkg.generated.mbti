@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Msopc"
+package "opraying/win32/Msopc"
 
 // Values
 pub const WIN32_PACKAGE : String = "Msopc"

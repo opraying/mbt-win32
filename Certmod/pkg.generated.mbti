@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Certmod"
+package "opraying/win32/Certmod"
 
 // Values
 pub const WIN32_PACKAGE : String = "Certmod"

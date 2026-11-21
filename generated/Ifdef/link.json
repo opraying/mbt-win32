@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ifdef",
+  "package": "opraying/win32/Ifdef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

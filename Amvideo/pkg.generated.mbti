@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Amvideo"
+package "opraying/win32/Amvideo"
 
 // Values
 pub const WIN32_PACKAGE : String = "Amvideo"

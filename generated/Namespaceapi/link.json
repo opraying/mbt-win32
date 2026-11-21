@@ -1,5 +1,5 @@
 {
-  "package": "win32/Namespaceapi",
+  "package": "opraying/win32/Namespaceapi",
   "dlls": ["kernel32.dll", "urlmon.dll"],
   "msvc_libs": ["kernel32.lib", "urlmon.lib"]
 }

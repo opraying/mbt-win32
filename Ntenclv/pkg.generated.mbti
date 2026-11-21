@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntenclv"
+package "opraying/win32/Ntenclv"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntenclv"

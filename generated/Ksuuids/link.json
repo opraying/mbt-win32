@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ksuuids",
+  "package": "opraying/win32/Ksuuids",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

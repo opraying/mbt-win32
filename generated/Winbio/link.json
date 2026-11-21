@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winbio",
+  "package": "opraying/win32/Winbio",
   "dlls": ["winbio.dll"],
   "msvc_libs": ["winbio.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dhcpsapi"
+package "opraying/win32/Dhcpsapi"
 
 // Values
 pub const OFF_DHCPDS_SERVERS_Flags : Int32 = 0

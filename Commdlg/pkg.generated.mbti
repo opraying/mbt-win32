@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Commdlg"
+package "opraying/win32/Commdlg"
 
 // Values
 pub const OFF_CHOOSECOLORA_Flags : Int32 = 40

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Certenc"
+package "opraying/win32/Certenc"
 
 // Values
 pub const WIN32_PACKAGE : String = "Certenc"

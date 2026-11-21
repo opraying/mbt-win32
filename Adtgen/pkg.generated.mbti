@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Adtgen"
+package "opraying/win32/Adtgen"
 
 // Values
 pub const WIN32_PACKAGE : String = "Adtgen"

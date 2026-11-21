@@ -1,5 +1,5 @@
 {
-  "package": "win32/Knownfolders",
+  "package": "opraying/win32/Knownfolders",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

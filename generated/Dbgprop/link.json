@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dbgprop",
+  "package": "opraying/win32/Dbgprop",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

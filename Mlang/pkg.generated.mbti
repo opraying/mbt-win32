@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mlang"
+package "opraying/win32/Mlang"
 
 // Values
 pub const WIN32_PACKAGE : String = "Mlang"

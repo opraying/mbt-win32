@@ -1,5 +1,5 @@
 {
-  "package": "win32/Icm",
+  "package": "opraying/win32/Icm",
   "dlls": ["mscms.dll"],
   "msvc_libs": ["mscms.lib"]
 }

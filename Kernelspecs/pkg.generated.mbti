@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Kernelspecs"
+package "opraying/win32/Kernelspecs"
 
 // Values
 pub const WIN32_PACKAGE : String = "Kernelspecs"

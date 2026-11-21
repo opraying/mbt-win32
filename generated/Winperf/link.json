@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winperf",
+  "package": "opraying/win32/Winperf",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

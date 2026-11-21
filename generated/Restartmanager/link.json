@@ -1,5 +1,5 @@
 {
-  "package": "win32/Restartmanager",
+  "package": "opraying/win32/Restartmanager",
   "dlls": ["rstrtmgr.dll"],
   "msvc_libs": ["rstrtmgr.lib"]
 }

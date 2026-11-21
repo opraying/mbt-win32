@@ -1,5 +1,5 @@
 {
-  "package": "win32/Activation",
+  "package": "opraying/win32/Activation",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

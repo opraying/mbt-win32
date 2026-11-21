@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmalert",
+  "package": "opraying/win32/Lmalert",
   "dlls": ["netapi32.dll"],
   "msvc_libs": ["netapi32.lib"]
 }

@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Knownfolders"
+package "opraying/win32/Knownfolders"
 
 import {
-  "win32/Win32Runtime",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

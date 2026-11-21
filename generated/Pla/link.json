@@ -1,5 +1,5 @@
 {
-  "package": "win32/Pla",
+  "package": "opraying/win32/Pla",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Loadperf",
+  "package": "opraying/win32/Loadperf",
   "dlls": ["loadperf.dll"],
   "msvc_libs": ["loadperf.lib"]
 }

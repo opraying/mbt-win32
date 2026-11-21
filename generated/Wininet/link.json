@@ -1,5 +1,5 @@
 {
-  "package": "win32/Wininet",
+  "package": "opraying/win32/Wininet",
   "dlls": ["wininet.dll"],
   "msvc_libs": ["wininet.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Minidumpapiset"
+package "opraying/win32/Minidumpapiset"
 
 // Values
 pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int32 = 8

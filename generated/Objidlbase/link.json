@@ -1,5 +1,5 @@
 {
-  "package": "win32/Objidlbase",
+  "package": "opraying/win32/Objidlbase",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

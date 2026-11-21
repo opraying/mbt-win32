@@ -1,12 +1,12 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Combaseapi",
-  "win32/Knownfolders",
-  "win32/Shlobj_core",
-  "win32/Shobjidl_core",
-  "win32/Objidl",
-  "win32/Shlwapi",
-  "win32/Fileapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Combaseapi",
+  "opraying/win32/Knownfolders",
+  "opraying/win32/Shlobj_core",
+  "opraying/win32/Shobjidl_core",
+  "opraying/win32/Objidl",
+  "opraying/win32/Shlwapi",
+  "opraying/win32/Fileapi",
 }
 
 supported_targets = "native"

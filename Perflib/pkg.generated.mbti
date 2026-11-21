@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Perflib"
+package "opraying/win32/Perflib"
 
 // Values
 pub const OFF_PERF_INSTANCE_HEADER_InstanceId : Int32 = 4

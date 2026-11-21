@@ -1,5 +1,5 @@
 {
-  "package": "win32/Msdrmdefs",
+  "package": "opraying/win32/Msdrmdefs",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

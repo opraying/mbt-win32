@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Virtdisk"
+package "opraying/win32/Virtdisk"
 
 // Values
 pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4

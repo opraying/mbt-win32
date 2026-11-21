@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Minappmodel"
+package "opraying/win32/Minappmodel"
 
 // Values
 pub const WIN32_PACKAGE : String = "Minappmodel"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Httpext"
+package "opraying/win32/Httpext"
 
 // Values
 pub const OFF_EXTENSION_CONTROL_BLOCK_ConnID : Int32 = 8

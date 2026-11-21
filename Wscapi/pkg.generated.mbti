@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Wscapi"
+package "opraying/win32/Wscapi"
 
 // Values
 pub const WIN32_PACKAGE : String = "Wscapi"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lsalookup"
+package "opraying/win32/Lsalookup"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lsalookup"

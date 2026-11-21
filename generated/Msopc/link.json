@@ -1,5 +1,5 @@
 {
-  "package": "win32/Msopc",
+  "package": "opraying/win32/Msopc",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Websocket",
+  "package": "opraying/win32/Websocket",
   "dlls": ["websocket.dll"],
   "msvc_libs": ["websocket.lib"]
 }

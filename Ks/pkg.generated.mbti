@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ks"
+package "opraying/win32/Ks"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ks"

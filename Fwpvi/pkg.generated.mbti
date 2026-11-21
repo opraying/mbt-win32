@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fwpvi"
+package "opraying/win32/Fwpvi"
 
 // Values
 pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Domain : Int32 = 16

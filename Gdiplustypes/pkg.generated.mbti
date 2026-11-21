@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Gdiplustypes"
+package "opraying/win32/Gdiplustypes"
 
 // Values
 pub const WIN32_PACKAGE : String = "Gdiplustypes"

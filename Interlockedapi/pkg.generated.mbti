@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Interlockedapi"
+package "opraying/win32/Interlockedapi"
 
 // Values
 pub const OFF_SLIST_ENTRY_Next : Int32 = 0

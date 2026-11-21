@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winpackagefamily"
+package "opraying/win32/Winpackagefamily"
 
 // Values
 pub const WIN32_PACKAGE : String = "Winpackagefamily"

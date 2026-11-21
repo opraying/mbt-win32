@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gdiplusimaging",
+  "package": "opraying/win32/Gdiplusimaging",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

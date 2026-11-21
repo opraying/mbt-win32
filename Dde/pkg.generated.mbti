@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dde"
+package "opraying/win32/Dde"
 
 // Values
 pub const OFF_CONVCONTEXT_cb : Int32 = 0

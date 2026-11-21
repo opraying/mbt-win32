@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mmeapi",
+  "package": "opraying/win32/Mmeapi",
   "dlls": ["winmm.dll"],
   "msvc_libs": ["winmm.lib"]
 }

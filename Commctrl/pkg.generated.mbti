@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Commctrl"
+package "opraying/win32/Commctrl"
 
 // Values
 pub const ICC_ANIMATE_CLASS : UInt32 = 128

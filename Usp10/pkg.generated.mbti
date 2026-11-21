@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Usp10"
+package "opraying/win32/Usp10"
 
 // Values
 pub const OFF_SCRIPT_ANALYSIS__bitfield : Int32 = 0

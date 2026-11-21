@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Wcmapi"
+package "opraying/win32/Wcmapi"
 
 // Values
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int32 = 8

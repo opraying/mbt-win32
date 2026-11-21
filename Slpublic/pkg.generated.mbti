@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Slpublic"
+package "opraying/win32/Slpublic"
 
 // Values
 pub const OFF_SL_ACTIVATION_INFO_HEADER_cbSize : Int32 = 0

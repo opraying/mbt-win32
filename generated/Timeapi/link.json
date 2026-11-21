@@ -1,5 +1,5 @@
 {
-  "package": "win32/Timeapi",
+  "package": "opraying/win32/Timeapi",
   "dlls": ["kernel32.dll", "winmm.dll"],
   "msvc_libs": ["kernel32.lib", "winmm.lib"]
 }

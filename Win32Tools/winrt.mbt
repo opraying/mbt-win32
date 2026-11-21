@@ -1960,7 +1960,7 @@ pub fn emit_winrt_mbt(
 
 ///|
 /// `generated/<Pkg>/link.json` for a WinRT package (activation goes through
-/// `win32/Roapi`, which carries runtimeobject.lib).
+/// `opraying/win32/Roapi`, which carries runtimeobject.lib).
 pub fn emit_winrt_link_json(pkg_name : String) -> String {
   "{\n  \"package\": \"\{pkg_name}\",\n  \"dlls\": [],\n  \"msvc_libs\": [\"runtimeobject.lib\", \"ole32.lib\"]\n}\n"
 }

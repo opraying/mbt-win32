@@ -1,5 +1,5 @@
 {
-  "package": "win32/Filtereg",
+  "package": "opraying/win32/Filtereg",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

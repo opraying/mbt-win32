@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winternl"
+package "opraying/win32/Winternl"
 
 // Values
 pub const OFF_STRING_Buffer : Int32 = 8

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Msxml6did"
+package "opraying/win32/Msxml6did"
 
 // Values
 pub const WIN32_PACKAGE : String = "Msxml6did"

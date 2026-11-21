@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shlobj",
+  "package": "opraying/win32/Shlobj",
   "dlls": ["shdocvw.dll", "shell32.dll"],
   "msvc_libs": ["shdocvw.lib", "shell32.lib"]
 }

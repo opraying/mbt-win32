@@ -13,7 +13,7 @@
 #   ./scripts/win-remote.sh                         # full suite (DEFAULT_STEPS)
 #   ./scripts/win-remote.sh examples/system_smoke   # only the given steps
 #   ./scripts/win-remote.sh test:Win32Runtime examples/hello
-# A step is either `test:<Pkg>` (moon test -p win32/<Pkg>) or an example dir
+# A step is either `test:<Pkg>` (moon test -p opraying/win32/<Pkg>) or an example dir
 # (moon run <dir>). Parallel agents MUST use distinct WIN32_REMOTE_DIR values;
 # the upload tarball name is derived from it so concurrent runs never collide.
 set -euo pipefail
@@ -32,7 +32,7 @@ if [[ -n "${WIN32_SSH_PASS:-}" ]]; then
   SCP_CMD=(sshpass -p "${WIN32_SSH_PASS}" "${SCP_CMD[@]}")
 fi
 
-# Sync set = transitive closure of win32/* imports reachable from examples/ and
+# Sync set = transitive closure of opraying/win32/* imports reachable from examples/ and
 # the unit-tested packages, plus their generated/<Pkg>/link.json (prebuild input).
 CLOSURE=()
 while IFS= read -r line; do CLOSURE+=("${line}"); done < <(python3 - <<'PY'
@@ -46,7 +46,7 @@ while todo:
     seen.add(d)
     if not d.startswith("examples/"):
         pkgs.add(d)
-    for dep in re.findall(r'"win32/([A-Za-z0-9_]+)"', open(f"{d}/moon.pkg").read()):
+    for dep in re.findall(r'"opraying/win32/([A-Za-z0-9_]+)"', open(f"{d}/moon.pkg").read()):
         todo.append(dep)
 for p in sorted(pkgs):
     print(p)
@@ -83,7 +83,7 @@ RUN_CMDS=""
 for st in "${STEPS[@]}"; do
   if [[ "${st}" == test:* ]]; then
     pkg="${st#test:}"
-    RUN_CMDS+=" && echo === TEST ${pkg} === && moon test -p win32/${pkg} --target native"
+    RUN_CMDS+=" && echo === TEST ${pkg} === && moon test -p opraying/win32/${pkg} --target native"
   else
     RUN_CMDS+=" && echo === RUN ${st} === && moon run ${st} --target native"
   fi

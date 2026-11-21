@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Shdeprecated"
+package "opraying/win32/Shdeprecated"
 
 // Values
 pub const WIN32_PACKAGE : String = "Shdeprecated"

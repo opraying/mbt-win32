@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winperf"
+package "opraying/win32/Winperf"
 
 // Values
 pub const WIN32_PACKAGE : String = "Winperf"

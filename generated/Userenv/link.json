@@ -1,5 +1,5 @@
 {
-  "package": "win32/Userenv",
+  "package": "opraying/win32/Userenv",
   "dlls": ["userenv.dll"],
   "msvc_libs": ["userenv.lib"]
 }

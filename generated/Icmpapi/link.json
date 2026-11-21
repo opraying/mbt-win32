@@ -1,5 +1,5 @@
 {
-  "package": "win32/Icmpapi",
+  "package": "opraying/win32/Icmpapi",
   "dlls": ["iphlpapi.dll"],
   "msvc_libs": ["iphlpapi.lib"]
 }

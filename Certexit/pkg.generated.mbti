@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Certexit"
+package "opraying/win32/Certexit"
 
 // Values
 pub const WIN32_PACKAGE : String = "Certexit"

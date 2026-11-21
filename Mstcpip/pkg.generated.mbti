@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mstcpip"
+package "opraying/win32/Mstcpip"
 
 // Values
 pub const OFF_IN6_ADDR_u : Int32 = 0

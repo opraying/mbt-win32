@@ -1,5 +1,5 @@
 {
-  "package": "win32/Inaddr",
+  "package": "opraying/win32/Inaddr",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Propvarutil"
+package "opraying/win32/Propvarutil"
 
 // Values
 pub const OFF_FILETIME_dwHighDateTime : Int32 = 4

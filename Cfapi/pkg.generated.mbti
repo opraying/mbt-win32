@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Cfapi"
+package "opraying/win32/Cfapi"
 
 // Values
 pub const OFF_CF_CALLBACK_REGISTRATION_Callback : Int32 = 8

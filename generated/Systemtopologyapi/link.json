@@ -1,5 +1,5 @@
 {
-  "package": "win32/Systemtopologyapi",
+  "package": "opraying/win32/Systemtopologyapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

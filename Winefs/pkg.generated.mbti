@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winefs"
+package "opraying/win32/Winefs"
 
 // Values
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_LIST_nCert_Hash : Int32 = 0

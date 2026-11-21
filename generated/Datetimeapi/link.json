@@ -1,5 +1,5 @@
 {
-  "package": "win32/Datetimeapi",
+  "package": "opraying/win32/Datetimeapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

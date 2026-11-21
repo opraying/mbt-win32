@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Playsoundapi"
+package "opraying/win32/Playsoundapi"
 
 // Values
 pub const SND_ALIAS : Int32 = 65536

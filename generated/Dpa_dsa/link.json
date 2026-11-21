@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dpa_dsa",
+  "package": "opraying/win32/Dpa_dsa",
   "dlls": ["comctl32.dll"],
   "msvc_libs": ["comctl32.lib"]
 }

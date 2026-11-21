@@ -1,11 +1,11 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Roapi",
-  "win32/WinRT",
-  "win32/Fileapi",
-  "win32/Windows_Data_Json",
-  "win32/Windows_Foundation",
-  "win32/Windows_Storage",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+  "opraying/win32/WinRT",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Windows_Data_Json",
+  "opraying/win32/Windows_Foundation",
+  "opraying/win32/Windows_Storage",
 }
 
 supported_targets = "native"

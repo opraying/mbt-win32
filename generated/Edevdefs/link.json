@@ -1,5 +1,5 @@
 {
-  "package": "win32/Edevdefs",
+  "package": "opraying/win32/Edevdefs",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

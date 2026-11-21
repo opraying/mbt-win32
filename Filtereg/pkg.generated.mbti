@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Filtereg"
+package "opraying/win32/Filtereg"
 
 // Values
 pub const WIN32_PACKAGE : String = "Filtereg"

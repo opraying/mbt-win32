@@ -1,5 +1,5 @@
 {
-  "package": "win32/Clusapi",
+  "package": "opraying/win32/Clusapi",
   "dlls": ["clusapi.dll"],
   "msvc_libs": ["clusapi.lib"]
 }

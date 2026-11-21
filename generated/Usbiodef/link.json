@@ -1,5 +1,5 @@
 {
-  "package": "win32/Usbiodef",
+  "package": "opraying/win32/Usbiodef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

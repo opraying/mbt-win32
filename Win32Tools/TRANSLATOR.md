@@ -156,7 +156,7 @@ generate):
   clash. The body is `#ifdef _WIN32`; host builds compile an empty unit.
 - Win32Tools never edits `moon.pkg`; it checks it and aborts unless the
   package has `"native-stub": [ …, "nogil.generated.c" ]` and imports
-  `win32/Win32Runtime` (which defines `win32_gil_release/restore`).
+  `opraying/win32/Win32Runtime` (which defines `win32_gil_release/restore`).
 - Borrowed `Bytes` / pinned buffers stay valid while other threads run: the
   caller's frame still owns them and MoonBit never moves objects.
 - Release is a no-op before any thread exists, so single-threaded callers pay

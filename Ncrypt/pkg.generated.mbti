@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ncrypt"
+package "opraying/win32/Ncrypt"
 
 // Values
 pub const OFF_BCryptBufferDesc_cBuffers : Int32 = 4

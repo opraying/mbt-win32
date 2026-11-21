@@ -1,8 +1,8 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Combaseapi",
-  "win32/D2d1",
-  "win32/Wincodec",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Combaseapi",
+  "opraying/win32/D2d1",
+  "opraying/win32/Wincodec",
 }
 
 supported_targets = "native"

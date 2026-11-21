@@ -1,5 +1,5 @@
 {
-  "package": "win32/Snmp",
+  "package": "opraying/win32/Snmp",
   "dlls": ["snmpapi.dll"],
   "msvc_libs": ["snmpapi.lib"]
 }

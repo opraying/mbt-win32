@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ipmib"
+package "opraying/win32/Ipmib"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ipmib"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dpa_dsa"
+package "opraying/win32/Dpa_dsa"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dpa_dsa"

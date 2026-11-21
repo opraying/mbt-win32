@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Schedule"
+package "opraying/win32/Schedule"
 
 // Values
 pub const WIN32_PACKAGE : String = "Schedule"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Tdh"
+package "opraying/win32/Tdh"
 
 // Values
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0

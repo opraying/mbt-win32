@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Timezoneapi"
+package "opraying/win32/Timezoneapi"
 
 // Values
 pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_Bias : Int32 = 0

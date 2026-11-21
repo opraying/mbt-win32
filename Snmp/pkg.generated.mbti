@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Snmp"
+package "opraying/win32/Snmp"
 
 // Values
 pub const OFF_AsnAny_asnType : Int32 = 0

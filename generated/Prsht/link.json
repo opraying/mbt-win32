@@ -1,5 +1,5 @@
 {
-  "package": "win32/Prsht",
+  "package": "opraying/win32/Prsht",
   "dlls": ["comctl32.dll", "compstui.dll", "shell32.dll"],
   "msvc_libs": ["comctl32.lib", "compstui.lib", "shell32.lib"]
 }

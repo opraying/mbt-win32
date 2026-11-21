@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmconfig"
+package "opraying/win32/Lmconfig"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmconfig"

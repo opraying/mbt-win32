@@ -119,7 +119,7 @@ fail=0
 
 echo "==> 1. unit tests (Win32Tools, Win32Runtime, Winsock2, WinRT, Winhttp)"
 for p in Win32Tools Win32Runtime Winsock2 WinRT Winhttp; do
-  out="$(moon test -p "win32/${p}" --target native 2>&1 || true)"
+  out="$(moon test -p "opraying/win32/${p}" --target native 2>&1 || true)"
   line="$(echo "${out}" | grep -E 'Total tests' | tail -1)"
   echo "test ${p}: ${line:-ERROR}"
   if [[ -z "${line}" || "${line}" != *"failed: 0."* ]]; then

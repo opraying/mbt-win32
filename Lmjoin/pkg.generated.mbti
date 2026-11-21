@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmjoin"
+package "opraying/win32/Lmjoin"
 
 // Values
 pub const OFF_DSREG_JOIN_INFO_joinType : Int32 = 0

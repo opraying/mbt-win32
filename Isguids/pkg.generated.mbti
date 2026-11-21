@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Isguids"
+package "opraying/win32/Isguids"
 
 // Values
 pub const WIN32_PACKAGE : String = "Isguids"

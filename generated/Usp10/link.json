@@ -1,5 +1,5 @@
 {
-  "package": "win32/Usp10",
+  "package": "opraying/win32/Usp10",
   "dlls": ["usp10.dll"],
   "msvc_libs": ["usp10.lib"]
 }

@@ -1,10 +1,10 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Synchapi",
-  "win32/Sysinfoapi",
-  "win32/Threadpoolapiset",
-  "win32/Roapi",
-  "win32/WinRT",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Threadpoolapiset",
+  "opraying/win32/Roapi",
+  "opraying/win32/WinRT",
 }
 
 supported_targets = "native"

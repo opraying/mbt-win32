@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winnetwk"
+package "opraying/win32/Winnetwk"
 
 // Values
 pub const WIN32_PACKAGE : String = "Winnetwk"

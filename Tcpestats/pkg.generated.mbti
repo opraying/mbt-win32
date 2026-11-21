@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Tcpestats"
+package "opraying/win32/Tcpestats"
 
 // Values
 pub const TcpBoolOptDisabled : Int32 = 0

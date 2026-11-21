@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Webservices"
+package "opraying/win32/Webservices"
 
 // Values
 pub const OFF_WS_ERROR_PROPERTY_id : Int32 = 0

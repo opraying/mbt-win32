@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mmreg",
+  "package": "opraying/win32/Mmreg",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

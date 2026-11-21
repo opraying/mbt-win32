@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dlgs",
+  "package": "opraying/win32/Dlgs",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

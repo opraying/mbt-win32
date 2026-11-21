@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mswsock",
+  "package": "opraying/win32/Mswsock",
   "dlls": ["mswsock.dll"],
   "msvc_libs": ["mswsock.lib"]
 }

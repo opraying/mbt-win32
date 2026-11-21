@@ -1,5 +1,5 @@
 {
-  "package": "win32/Hidclass",
+  "package": "opraying/win32/Hidclass",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

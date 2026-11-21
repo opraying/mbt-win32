@@ -1,5 +1,5 @@
 {
-  "package": "win32/Imm",
+  "package": "opraying/win32/Imm",
   "dlls": ["imm32.dll"],
   "msvc_libs": ["imm32.lib"]
 }

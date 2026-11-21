@@ -1,9 +1,9 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Dpapi",
-  "win32/Wincrypt",
-  "win32/Wincred",
-  "win32/Bcrypt",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Dpapi",
+  "opraying/win32/Wincrypt",
+  "opraying/win32/Wincred",
+  "opraying/win32/Bcrypt",
 }
 
 supported_targets = "native"

@@ -59,7 +59,7 @@ EOF
 
 cat > "${WS}/consumer/moon.mod" <<EOF
 import {
-  "win32@${VERSION}",
+  "opraying/win32@${VERSION}",
 }
 
 name = "win32_sdk_consumer"
@@ -73,9 +73,9 @@ EOF
 
 cat > "${WS}/consumer/moon.pkg" <<'EOF'
 import {
-  "win32/Win32Runtime",
-  "win32/Winuser",
-  "win32/Combaseapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winuser",
+  "opraying/win32/Combaseapi",
 }
 
 supported_targets = "native"

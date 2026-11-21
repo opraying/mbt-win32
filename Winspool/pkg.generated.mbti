@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winspool"
+package "opraying/win32/Winspool"
 
 // Values
 pub const OFF_PRINTER_DEFAULTSA_DesiredAccess : Int32 = 16

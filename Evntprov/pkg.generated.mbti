@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Evntprov"
+package "opraying/win32/Evntprov"
 
 // Values
 pub const OFF_EVENT_DATA_DESCRIPTOR_Anonymous : Int32 = 12

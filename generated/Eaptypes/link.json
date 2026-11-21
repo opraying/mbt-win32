@@ -1,5 +1,5 @@
 {
-  "package": "win32/Eaptypes",
+  "package": "opraying/win32/Eaptypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

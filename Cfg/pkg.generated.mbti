@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Cfg"
+package "opraying/win32/Cfg"
 
 // Values
 pub const CM_PROB_DEVICE_NOT_THERE : Int32 = 24

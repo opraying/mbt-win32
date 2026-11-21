@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dsgetdc"
+package "opraying/win32/Dsgetdc"
 
 // Values
 pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int32 = 8

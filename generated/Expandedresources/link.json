@@ -1,5 +1,5 @@
 {
-  "package": "win32/Expandedresources",
+  "package": "opraying/win32/Expandedresources",
   "dlls": ["api-ms-win-gaming-expandedresources-l1-1-0.dll"],
   "msvc_libs": ["windowsapp.lib"]
 }

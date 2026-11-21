@@ -1,5 +1,5 @@
 {
-  "package": "win32/Cryptuiapi",
+  "package": "opraying/win32/Cryptuiapi",
   "dlls": ["cryptui.dll"],
   "msvc_libs": ["cryptui.lib"]
 }

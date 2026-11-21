@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmmsg"
+package "opraying/win32/Lmmsg"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmmsg"

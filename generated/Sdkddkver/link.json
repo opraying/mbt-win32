@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sdkddkver",
+  "package": "opraying/win32/Sdkddkver",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

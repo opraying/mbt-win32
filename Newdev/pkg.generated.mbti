@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Newdev"
+package "opraying/win32/Newdev"
 
 // Values
 pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int32 = 16

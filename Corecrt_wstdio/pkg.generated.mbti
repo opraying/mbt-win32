@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Corecrt_wstdio"
+package "opraying/win32/Corecrt_wstdio"
 
 // Values
 pub const WIN32_PACKAGE : String = "Corecrt_wstdio"

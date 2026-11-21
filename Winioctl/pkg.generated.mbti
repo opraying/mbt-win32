@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winioctl"
+package "opraying/win32/Winioctl"
 
 // Values
 pub const WIN32_PACKAGE : String = "Winioctl"

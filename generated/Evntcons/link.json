@@ -1,5 +1,5 @@
 {
-  "package": "win32/Evntcons",
+  "package": "opraying/win32/Evntcons",
   "dlls": ["advapi32.dll"],
   "msvc_libs": ["advapi32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Uxtheme"
+package "opraying/win32/Uxtheme"
 
 // Values
 pub const OFF_RECT_bottom : Int32 = 12

@@ -3,6 +3,11 @@ _build/
 _release/
 spikes/
 metadata/
-scripts/
+scripts/*
+!scripts/prebuild.mjs
 *.md
+!README.md
 Win32Tools/
+!/generated/**
+!**/*.generated.mbt
+!**/*.generated.c

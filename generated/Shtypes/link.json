@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shtypes",
+  "package": "opraying/win32/Shtypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

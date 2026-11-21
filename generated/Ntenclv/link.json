@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntenclv",
+  "package": "opraying/win32/Ntenclv",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

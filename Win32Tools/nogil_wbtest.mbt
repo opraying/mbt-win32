@@ -113,7 +113,7 @@ test "nogil_unknown and moon.pkg checks" {
   assert_eq(nogil_unknown(nogil_test_ir(), ["Sleep", "Zzz", "Nope"]), ["Nope", "Zzz"])
   assert_eq(
     nogil_moon_pkg_problems(
-      "import {\n  \"win32/Win32Runtime\",\n}\noptions(\n  \"native-stub\": [ \"nogil.generated.c\" ],\n)\n",
+      "import {\n  \"opraying/win32/Win32Runtime\",\n}\noptions(\n  \"native-stub\": [ \"nogil.generated.c\" ],\n)\n",
     ).length(),
     0,
   )

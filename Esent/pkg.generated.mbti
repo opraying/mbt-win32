@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Esent"
+package "opraying/win32/Esent"
 
 // Values
 pub const OFF_JET_COLUMNDEF_cbMax : Int32 = 20

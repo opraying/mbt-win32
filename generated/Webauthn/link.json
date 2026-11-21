@@ -1,5 +1,5 @@
 {
-  "package": "win32/Webauthn",
+  "package": "opraying/win32/Webauthn",
   "dlls": ["webauthn.dll"],
   "msvc_libs": ["webauthn.lib"]
 }

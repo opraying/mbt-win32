@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Hidsdi"
+package "opraying/win32/Hidsdi"
 
 // Values
 pub const OFF_HIDD_ATTRIBUTES_ProductID : Int32 = 6

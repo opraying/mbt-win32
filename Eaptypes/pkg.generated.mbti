@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Eaptypes"
+package "opraying/win32/Eaptypes"
 
 // Values
 pub const CERTIFICATE_HASH_LENGTH : Int32 = 20

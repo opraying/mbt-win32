@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Afunix"
+package "opraying/win32/Afunix"
 
 // Values
 pub const WIN32_PACKAGE : String = "Afunix"

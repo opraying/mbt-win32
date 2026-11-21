@@ -249,8 +249,8 @@ pub fn nogil_moon_pkg_problems(moon_pkg : String) -> Array[String] {
   if !moon_pkg.contains("\"nogil.generated.c\"") {
     out.push("options(\"native-stub\": [ ..., \"nogil.generated.c\" ])")
   }
-  if !moon_pkg.contains("\"win32/Win32Runtime\"") {
-    out.push("import \"win32/Win32Runtime\" (links win32_gil_release/restore)")
+  if !moon_pkg.contains("\"opraying/win32/Win32Runtime\"") {
+    out.push("import \"opraying/win32/Win32Runtime\" (links win32_gil_release/restore)")
   }
   out
 }
@@ -346,7 +346,7 @@ fn generate_pkg(pkg : String) -> Unit {
       layouts=cfg.struct_layouts,
       offset_scope=cfg.struct_closure_depth > 0 || cfg.struct_layouts.length() > 0,
     ))
-  write_out(link_out, emit_link_json(ir, "win32/\{pkg}", cfg.msvc_libs))
+  write_out(link_out, emit_link_json(ir, "opraying/win32/\{pkg}", cfg.msvc_libs))
   ensure_pkg_symlink(pkg, stub)
   generate_nogil(pkg, cfg, ir, raw)
   emit_stamp_store(pkg, source, cfg.allowlist, config_text)
@@ -432,7 +432,7 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
       generics=cfg.winrt_generics,
     ),
   )
-  write_out(link_out, emit_winrt_link_json("win32/\{pkg}"))
+  write_out(link_out, emit_winrt_link_json("opraying/win32/\{pkg}"))
   ensure_pkg_symlink(pkg, stub)
   emit_stamp_store(pkg, winmd, stamp_key, config_text)
   last_emit_us[0] = elapsed_us(t_emit)

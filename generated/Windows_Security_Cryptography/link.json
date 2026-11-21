@@ -1,5 +1,5 @@
 {
-  "package": "win32/Windows_Security_Cryptography",
+  "package": "opraying/win32/Windows_Security_Cryptography",
   "dlls": [],
   "msvc_libs": ["runtimeobject.lib", "ole32.lib"]
 }

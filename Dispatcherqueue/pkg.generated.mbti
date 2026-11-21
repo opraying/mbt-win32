@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dispatcherqueue"
+package "opraying/win32/Dispatcherqueue"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dispatcherqueue"

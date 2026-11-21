@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dde",
+  "package": "opraying/win32/Dde",
   "dlls": ["user32.dll"],
   "msvc_libs": ["user32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winbase",
+  "package": "opraying/win32/Winbase",
   "dlls": ["advapi32.dll", "kernel32.dll"],
   "msvc_libs": ["advapi32.lib", "kernel32.lib"]
 }

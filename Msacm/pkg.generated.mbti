@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Msacm"
+package "opraying/win32/Msacm"
 
 // Values
 pub const OFF_ACMDRIVERDETAILSW_cFilterTags : Int32 = 32

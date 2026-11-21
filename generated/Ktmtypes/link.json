@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ktmtypes",
+  "package": "opraying/win32/Ktmtypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -3,11 +3,13 @@
 //
 // Shipping notes: README.md. Packaging filter: .moonignore.
 
-name = "win32"
+name = "opraying/win32"
 
 version = "0.1.0"
 
 readme = "README.md"
+
+repository = "https://github.com/opraying/mbt-win32"
 
 license = "Apache-2.0"
 

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Iketypes"
+package "opraying/win32/Iketypes"
 
 // Values
 pub const IKEEXT_CERT_AUTH_ALLOW_HTTP_CERT_LOOKUP : Int32 = 16

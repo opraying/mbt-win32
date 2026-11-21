@@ -1,5 +1,5 @@
 {
-  "package": "win32/Playsoundapi",
+  "package": "opraying/win32/Playsoundapi",
   "dlls": ["winmm.dll"],
   "msvc_libs": ["winmm.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Netfw"
+package "opraying/win32/Netfw"
 
 // Values
 pub const OFF_INET_FIREWALL_APP_CONTAINER_appContainerName : Int32 = 16

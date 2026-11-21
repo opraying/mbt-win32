@@ -1,6 +1,6 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Winuser",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winuser",
 }
 
 supported_targets = "native"

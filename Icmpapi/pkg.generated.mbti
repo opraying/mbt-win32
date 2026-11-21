@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Icmpapi"
+package "opraying/win32/Icmpapi"
 
 // Values
 pub const OFF_IP_OPTION_INFORMATION_Flags : Int32 = 2

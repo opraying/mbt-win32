@@ -1,5 +1,5 @@
 {
-  "package": "win32/Intshcut",
+  "package": "opraying/win32/Intshcut",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

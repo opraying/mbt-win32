@@ -1,5 +1,5 @@
 {
-  "package": "win32/Memorybuffer",
+  "package": "opraying/win32/Memorybuffer",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntsecapi"
+package "opraying/win32/Ntsecapi"
 
 // Values
 pub const OFF_ACL_AceCount : Int32 = 4

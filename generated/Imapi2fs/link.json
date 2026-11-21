@@ -1,5 +1,5 @@
 {
-  "package": "win32/Imapi2fs",
+  "package": "opraying/win32/Imapi2fs",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

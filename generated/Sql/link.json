@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sql",
+  "package": "opraying/win32/Sql",
   "dlls": ["odbc32.dll"],
   "msvc_libs": ["odbc32.lib"]
 }

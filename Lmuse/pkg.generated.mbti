@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmuse"
+package "opraying/win32/Lmuse"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmuse"

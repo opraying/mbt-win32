@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gdiplusmem",
+  "package": "opraying/win32/Gdiplusmem",
   "dlls": ["gdiplus.dll"],
   "msvc_libs": ["gdiplus.lib"]
 }

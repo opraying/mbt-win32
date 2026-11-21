@@ -1,5 +1,5 @@
 {
-  "package": "win32/Traffic",
+  "package": "opraying/win32/Traffic",
   "dlls": ["traffic.dll"],
   "msvc_libs": ["traffic.lib"]
 }

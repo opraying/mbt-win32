@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Devpkey"
+package "opraying/win32/Devpkey"
 
 // Values
 pub const WIN32_PACKAGE : String = "Devpkey"

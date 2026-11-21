@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmserver"
+package "opraying/win32/Lmserver"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmserver"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Gdiplusgpstubs"
+package "opraying/win32/Gdiplusgpstubs"
 
 // Values
 pub const WIN32_PACKAGE : String = "Gdiplusgpstubs"

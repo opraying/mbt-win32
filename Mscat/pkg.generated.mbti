@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mscat"
+package "opraying/win32/Mscat"
 
 // Values
 pub const OFF_CATALOG_INFO_cbStruct : Int32 = 0

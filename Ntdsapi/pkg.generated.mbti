@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntdsapi"
+package "opraying/win32/Ntdsapi"
 
 // Values
 pub const OFF_DS_NAME_RESULTW_cItems : Int32 = 0

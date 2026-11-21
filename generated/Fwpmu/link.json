@@ -1,5 +1,5 @@
 {
-  "package": "win32/Fwpmu",
+  "package": "opraying/win32/Fwpmu",
   "dlls": ["fwpuclnt.dll"],
   "msvc_libs": ["fwpuclnt.lib"]
 }

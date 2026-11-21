@@ -1,7 +1,7 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Synchapi",
-  "win32/Threadpoolapiset",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Threadpoolapiset",
 }
 
 supported_targets = "native"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Windns"
+package "opraying/win32/Windns"
 
 // Values
 pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int32 = 0

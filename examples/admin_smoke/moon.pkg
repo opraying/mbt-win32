@@ -1,8 +1,8 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Winsvc",
-  "win32/Winevt",
-  "win32/Pdh",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winsvc",
+  "opraying/win32/Winevt",
+  "opraying/win32/Pdh",
 }
 
 supported_targets = "native"

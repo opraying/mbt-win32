@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Netioapi"
+package "opraying/win32/Netioapi"
 
 // Values
 pub const OFF_NET_LUID_LH_Info : Int32 = 0

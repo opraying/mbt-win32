@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winsvc",
+  "package": "opraying/win32/Winsvc",
   "dlls": ["advapi32.dll"],
   "msvc_libs": ["advapi32.lib"]
 }

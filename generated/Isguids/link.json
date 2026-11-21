@@ -1,5 +1,5 @@
 {
-  "package": "win32/Isguids",
+  "package": "opraying/win32/Isguids",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

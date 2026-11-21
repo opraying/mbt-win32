@@ -1,5 +1,5 @@
 {
-  "package": "win32/Cderr",
+  "package": "opraying/win32/Cderr",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

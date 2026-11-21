@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Strsafe"
+package "opraying/win32/Strsafe"
 
 // Values
 pub const STRSAFE_E_END_OF_FILE : Int32 = -2147024858

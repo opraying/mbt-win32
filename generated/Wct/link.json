@@ -1,5 +1,5 @@
 {
-  "package": "win32/Wct",
+  "package": "opraying/win32/Wct",
   "dlls": ["advapi32.dll"],
   "msvc_libs": ["advapi32.lib"]
 }

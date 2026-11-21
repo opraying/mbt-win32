@@ -1,8 +1,8 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Winreg",
-  "win32/Bcrypt",
-  "win32/Processthreadsapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winreg",
+  "opraying/win32/Bcrypt",
+  "opraying/win32/Processthreadsapi",
 }
 
 supported_targets = "native"

@@ -1,8 +1,8 @@
 import {
-  "win32/Sysinfoapi",
-  "win32/Synchapi",
-  "win32/Handleapi",
-  "win32/Profileapi",
+  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Handleapi",
+  "opraying/win32/Profileapi",
 }
 
 pkgtype(kind: "executable")

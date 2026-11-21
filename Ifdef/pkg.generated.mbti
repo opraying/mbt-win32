@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ifdef"
+package "opraying/win32/Ifdef"
 
 // Values
 pub const IFI_UNSPECIFIED : Int32 = 0

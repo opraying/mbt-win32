@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Debugapi"
+package "opraying/win32/Debugapi"
 
 // Values
 pub const OFF_DEBUG_EVENT_dwDebugEventCode : Int32 = 0

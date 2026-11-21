@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntddser",
+  "package": "opraying/win32/Ntddser",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

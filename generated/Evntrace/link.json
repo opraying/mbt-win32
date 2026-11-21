@@ -1,5 +1,5 @@
 {
-  "package": "win32/Evntrace",
+  "package": "opraying/win32/Evntrace",
   "dlls": ["advapi32.dll"],
   "msvc_libs": ["advapi32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ipexport",
+  "package": "opraying/win32/Ipexport",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

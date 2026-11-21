@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Wow64apiset"
+package "opraying/win32/Wow64apiset"
 
 // Values
 pub const OFF_WOW64_CONTEXT_ContextFlags : Int32 = 0

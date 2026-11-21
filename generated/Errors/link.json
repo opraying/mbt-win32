@@ -1,5 +1,5 @@
 {
-  "package": "win32/Errors",
+  "package": "opraying/win32/Errors",
   "dlls": ["quartz.dll"],
   "msvc_libs": ["quartz.lib"]
 }

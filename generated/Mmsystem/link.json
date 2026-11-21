@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mmsystem",
+  "package": "opraying/win32/Mmsystem",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

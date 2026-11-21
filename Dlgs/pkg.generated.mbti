@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dlgs"
+package "opraying/win32/Dlgs"
 
 // Values
 pub const COLORMGMTDLGORD : Int32 = 1551

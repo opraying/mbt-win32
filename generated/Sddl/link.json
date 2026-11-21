@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sddl",
+  "package": "opraying/win32/Sddl",
   "dlls": ["advapi32.dll"],
   "msvc_libs": ["advapi32.lib"]
 }

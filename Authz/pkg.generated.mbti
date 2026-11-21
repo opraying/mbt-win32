@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Authz"
+package "opraying/win32/Authz"
 
 // Values
 pub const OFF_AUTHZ_INIT_INFO_pfnComputeDynamicGroups : Int32 = 24

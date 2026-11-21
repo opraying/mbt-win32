@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gdiplusmatrix",
+  "package": "opraying/win32/Gdiplusmatrix",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

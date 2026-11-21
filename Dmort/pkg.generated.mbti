@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dmort"
+package "opraying/win32/Dmort"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dmort"

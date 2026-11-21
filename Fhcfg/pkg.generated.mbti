@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fhcfg"
+package "opraying/win32/Fhcfg"
 
 // Values
 pub const WIN32_PACKAGE : String = "Fhcfg"

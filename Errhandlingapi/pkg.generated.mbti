@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Errhandlingapi"
+package "opraying/win32/Errhandlingapi"
 
 // Values
 pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int32 = 8

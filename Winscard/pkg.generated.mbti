@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Winscard"
+package "opraying/win32/Winscard"
 
 // Values
 pub const WIN32_PACKAGE : String = "Winscard"

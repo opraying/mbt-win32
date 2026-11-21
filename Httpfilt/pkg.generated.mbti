@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Httpfilt"
+package "opraying/win32/Httpfilt"
 
 // Values
 pub const OFF_HTTP_FILTER_CONTEXT_AddResponseHeaders : Int32 = 40

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntstatus",
+  "package": "opraying/win32/Ntstatus",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

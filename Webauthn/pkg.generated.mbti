@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Webauthn"
+package "opraying/win32/Webauthn"
 
 // Values
 pub const OFF_WEBAUTHN_ASSERTION_Credential : Int32 = 32

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntddtape"
+package "opraying/win32/Ntddtape"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntddtape"

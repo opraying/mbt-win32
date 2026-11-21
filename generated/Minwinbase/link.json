@@ -1,5 +1,5 @@
 {
-  "package": "win32/Minwinbase",
+  "package": "opraying/win32/Minwinbase",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

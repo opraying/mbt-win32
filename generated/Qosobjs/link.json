@@ -1,5 +1,5 @@
 {
-  "package": "win32/Qosobjs",
+  "package": "opraying/win32/Qosobjs",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

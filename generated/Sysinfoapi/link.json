@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sysinfoapi",
+  "package": "opraying/win32/Sysinfoapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

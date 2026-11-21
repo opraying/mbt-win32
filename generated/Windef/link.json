@@ -1,5 +1,5 @@
 {
-  "package": "win32/Windef",
+  "package": "opraying/win32/Windef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

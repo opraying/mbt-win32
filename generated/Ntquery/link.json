@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntquery",
+  "package": "opraying/win32/Ntquery",
   "dlls": ["query.dll"],
   "msvc_libs": ["query.lib"]
 }

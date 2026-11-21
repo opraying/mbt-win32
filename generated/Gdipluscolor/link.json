@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gdipluscolor",
+  "package": "opraying/win32/Gdipluscolor",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dsparse",
+  "package": "opraying/win32/Dsparse",
   "dlls": ["dsparse.dll"],
   "msvc_libs": ["ntdsapi.lib"]
 }

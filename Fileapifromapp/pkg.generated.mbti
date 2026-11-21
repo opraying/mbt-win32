@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fileapifromapp"
+package "opraying/win32/Fileapifromapp"
 
 // Values
 pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileAttributes : Int32 = 4

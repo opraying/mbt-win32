@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Evntcons"
+package "opraying/win32/Evntcons"
 
 // Values
 pub const EVENT_ENABLE_PROPERTY_ENABLE_KEYWORD_0 : Int32 = 64

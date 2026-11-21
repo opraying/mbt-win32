@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ras"
+package "opraying/win32/Ras"
 
 // Values
 pub const OFF_RASAUTODIALENTRYA_dwDialingLocation : Int32 = 8

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Icm"
+package "opraying/win32/Icm"
 
 // Values
 pub const OFF_PROFILEHEADER_phAttributes : Int32 = 56

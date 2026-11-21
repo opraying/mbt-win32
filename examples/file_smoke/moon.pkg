@@ -1,10 +1,10 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Fileapi",
-  "win32/Processenv",
-  "win32/Memoryapi",
-  "win32/Debugapi",
-  "win32/Stringapiset",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Processenv",
+  "opraying/win32/Memoryapi",
+  "opraying/win32/Debugapi",
+  "opraying/win32/Stringapiset",
 }
 
 pkgtype(kind: "executable")

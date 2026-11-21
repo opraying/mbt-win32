@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Cfgmgr32"
+package "opraying/win32/Cfgmgr32"
 
 // Values
 pub const WIN32_PACKAGE : String = "Cfgmgr32"

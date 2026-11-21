@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dxgitype",
+  "package": "opraying/win32/Dxgitype",
   "dlls": [],
   "msvc_libs": ["dxgi.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Softpub"
+package "opraying/win32/Softpub"
 
 // Values
 pub const WIN32_PACKAGE : String = "Softpub"

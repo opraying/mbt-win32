@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Websocket"
+package "opraying/win32/Websocket"
 
 // Values
 pub const OFF_WEB_SOCKET_BUFFER_CloseStatus : Int32 = 0

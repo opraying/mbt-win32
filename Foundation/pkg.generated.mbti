@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Foundation"
+package "opraying/win32/Foundation"
 
 // Values
 pub const CREATE_ALWAYS : UInt32 = 2

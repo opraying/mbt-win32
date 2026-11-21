@@ -1,5 +1,5 @@
 {
-  "package": "win32/Nserror",
+  "package": "opraying/win32/Nserror",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

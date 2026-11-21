@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ntsecapi",
+  "package": "opraying/win32/Ntsecapi",
   "dlls": ["advapi32.dll", "secur32.dll"],
   "msvc_libs": ["advapi32.lib", "secur32.lib"]
 }

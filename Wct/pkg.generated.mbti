@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Wct"
+package "opraying/win32/Wct"
 
 // Values
 pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int32 = 8

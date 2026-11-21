@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Guiddef"
+package "opraying/win32/Guiddef"
 
 // Values
 pub const WIN32_PACKAGE : String = "Guiddef"

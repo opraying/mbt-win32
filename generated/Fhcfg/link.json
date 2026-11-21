@@ -1,5 +1,5 @@
 {
-  "package": "win32/Fhcfg",
+  "package": "opraying/win32/Fhcfg",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

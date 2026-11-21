@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Imapi2"
+package "opraying/win32/Imapi2"
 
 // Values
 pub const WIN32_PACKAGE : String = "Imapi2"

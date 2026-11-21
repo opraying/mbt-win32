@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mssip",
+  "package": "opraying/win32/Mssip",
   "dlls": ["crypt32.dll", "wintrust.dll"],
   "msvc_libs": ["crypt32.lib", "wintrust.lib"]
 }

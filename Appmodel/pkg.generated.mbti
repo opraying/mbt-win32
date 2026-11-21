@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Appmodel"
+package "opraying/win32/Appmodel"
 
 // Values
 pub const OFF_PACKAGE_ID_name : Int32 = 16

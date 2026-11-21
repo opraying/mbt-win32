@@ -1,5 +1,5 @@
 {
-  "package": "win32/Appmodel",
+  "package": "opraying/win32/Appmodel",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

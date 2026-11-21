@@ -1,5 +1,5 @@
 {
-  "package": "win32/Iketypes",
+  "package": "opraying/win32/Iketypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

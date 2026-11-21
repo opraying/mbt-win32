@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dmoreg"
+package "opraying/win32/Dmoreg"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dmoreg"

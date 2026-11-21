@@ -1,10 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Audioclient"
+package "opraying/win32/Audioclient"
 
 import {
-  "win32/Mmdeviceapi",
-  "win32/Synchapi",
-  "win32/Win32Runtime",
+  "opraying/win32/Mmdeviceapi",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

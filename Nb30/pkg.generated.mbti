@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Nb30"
+package "opraying/win32/Nb30"
 
 // Values
 pub const OFF_NCB_ncb_buffer : Int32 = 8

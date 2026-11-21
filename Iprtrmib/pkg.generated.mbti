@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Iprtrmib"
+package "opraying/win32/Iprtrmib"
 
 // Values
 pub const BEST_IF : Int32 = 20

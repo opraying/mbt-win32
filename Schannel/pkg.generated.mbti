@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Schannel"
+package "opraying/win32/Schannel"
 
 // Values
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16

@@ -1,11 +1,11 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Foundation",
-  "win32/Fileapi",
-  "win32/Synchapi",
-  "win32/Sysinfoapi",
-  "win32/Winuser",
-  "win32/Objbase",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Winuser",
+  "opraying/win32/Objbase",
 }
 
 supported_targets = "native"

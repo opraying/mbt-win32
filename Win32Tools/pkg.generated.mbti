@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Win32Tools"
+package "opraying/win32/Win32Tools"
 
 // Values
 pub const EMIT_SCHEMA : String = "13"
@@ -88,6 +88,10 @@ pub fn nogil_unknown(UnitIr, Array[String]) -> Array[String]
 
 pub fn now_us() -> Int64
 
+pub fn package_blurb(String, String, String) -> String
+
+pub fn package_readme(String, String) -> String
+
 pub fn param_arg_name(ParamIr, Int32) -> String
 
 pub fn parse_config(String) -> TranslationConfig
@@ -149,6 +153,8 @@ pub fn winrt_snake(String) -> String
 pub fn write_bytes_file(String, Bytes) -> Result[Unit, String]
 
 pub fn write_deps_sidecar(String, Array[String]) -> Unit
+
+pub fn write_package_readmes(Map[String, TranslationConfig]) -> Int32
 
 pub fn write_utf8_file(String, String) -> Result[Unit, String]
 

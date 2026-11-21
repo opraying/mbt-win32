@@ -15,8 +15,8 @@ if (process.platform !== "win32") {
   process.exit(0);
 }
 
-// Resolve the win32 module root relative to this script (not process.cwd()),
-// so external consumers depending on `win32` via moon.work / path deps
+// Resolve the opraying/win32 module root relative to this script (not process.cwd()),
+// so external consumers depending on `opraying/win32` via moon.work / path deps
 // still locate `generated/*/link.json` reliably.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const gen = path.join(root, "generated");

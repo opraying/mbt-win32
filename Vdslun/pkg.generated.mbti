@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Vdslun"
+package "opraying/win32/Vdslun"
 
 // Values
 pub const VER_VDS_LUN_INFORMATION : Int32 = 1

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Clfsw32"
+package "opraying/win32/Clfsw32"
 
 // Values
 pub const OFF_OVERLAPPED_Anonymous : Int32 = 16

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Basetsd"
+package "opraying/win32/Basetsd"
 
 // Values
 pub const MAXINT : Int32 = 2147483647

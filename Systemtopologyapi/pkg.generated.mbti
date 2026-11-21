@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Systemtopologyapi"
+package "opraying/win32/Systemtopologyapi"
 
 // Values
 pub const OFF_GROUP_AFFINITY_Group : Int32 = 8

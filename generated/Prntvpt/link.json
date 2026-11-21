@@ -1,5 +1,5 @@
 {
-  "package": "win32/Prntvpt",
+  "package": "opraying/win32/Prntvpt",
   "dlls": ["prntvpt.dll"],
   "msvc_libs": ["prntvpt.lib"]
 }

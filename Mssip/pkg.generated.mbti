@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mssip"
+package "opraying/win32/Mssip"
 
 // Values
 pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int32 = 0

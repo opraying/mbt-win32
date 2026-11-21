@@ -1,5 +1,5 @@
 {
-  "package": "win32/Hashtypes",
+  "package": "opraying/win32/Hashtypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

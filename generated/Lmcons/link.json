@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmcons",
+  "package": "opraying/win32/Lmcons",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

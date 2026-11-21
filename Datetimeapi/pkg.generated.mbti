@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Datetimeapi"
+package "opraying/win32/Datetimeapi"
 
 // Values
 pub const OFF_SYSTEMTIME_wDay : Int32 = 6

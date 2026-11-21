@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Setupapi"
+package "opraying/win32/Setupapi"
 
 // Values
 pub const OFF_INFCONTEXT_CurrentInf : Int32 = 8

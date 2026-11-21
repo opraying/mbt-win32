@@ -1,5 +1,5 @@
 {
-  "package": "win32/Verrsrc",
+  "package": "opraying/win32/Verrsrc",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

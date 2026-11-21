@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Bluetoothapis"
+package "opraying/win32/Bluetoothapis"
 
 // Values
 pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int32 = 0

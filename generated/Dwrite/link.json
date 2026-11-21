@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dwrite",
+  "package": "opraying/win32/Dwrite",
   "dlls": ["dwrite.dll"],
   "msvc_libs": ["dwrite.lib"]
 }

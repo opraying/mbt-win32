@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mmiscapi"
+package "opraying/win32/Mmiscapi"
 
 // Values
 pub const OFF_MMCKINFO_ckid : Int32 = 0

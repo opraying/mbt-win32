@@ -1,5 +1,5 @@
 {
-  "package": "win32/Wincodec",
+  "package": "opraying/win32/Wincodec",
   "dlls": ["windowscodecs.dll"],
   "msvc_libs": ["windowscodecs.lib"]
 }

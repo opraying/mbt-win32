@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntddmou"
+package "opraying/win32/Ntddmou"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntddmou"

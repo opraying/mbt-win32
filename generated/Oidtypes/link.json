@@ -1,5 +1,5 @@
 {
-  "package": "win32/Oidtypes",
+  "package": "opraying/win32/Oidtypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

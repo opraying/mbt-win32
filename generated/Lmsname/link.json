@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmsname",
+  "package": "opraying/win32/Lmsname",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

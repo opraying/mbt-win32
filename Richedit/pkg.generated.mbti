@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Richedit"
+package "opraying/win32/Richedit"
 
 // Values
 pub const CFE_AUTOCOLOR : Int32 = 1073741824

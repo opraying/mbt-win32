@@ -1,5 +1,5 @@
 {
-  "package": "win32/Servprov",
+  "package": "opraying/win32/Servprov",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

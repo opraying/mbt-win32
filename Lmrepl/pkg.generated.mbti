@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmrepl"
+package "opraying/win32/Lmrepl"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmrepl"

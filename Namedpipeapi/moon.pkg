@@ -1,8 +1,8 @@
 supported_targets = "native"
 
 import {
-  "win32/Win32Runtime",
-  "win32/Fileapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Fileapi",
 }
 
 options(

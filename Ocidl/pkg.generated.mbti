@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ocidl"
+package "opraying/win32/Ocidl"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ocidl"

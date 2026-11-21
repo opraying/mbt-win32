@@ -1,5 +1,5 @@
 {
-  "package": "win32/Gdiplusflat",
+  "package": "opraying/win32/Gdiplusflat",
   "dlls": ["gdiplus.dll"],
   "msvc_libs": ["gdiplus.lib"]
 }

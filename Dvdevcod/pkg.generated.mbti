@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dvdevcod"
+package "opraying/win32/Dvdevcod"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dvdevcod"

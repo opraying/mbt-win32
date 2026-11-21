@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Fwpmtypes"
+package "opraying/win32/Fwpmtypes"
 
 // Values
 pub const WIN32_PACKAGE : String = "Fwpmtypes"

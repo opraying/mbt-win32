@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/T2embapi"
+package "opraying/win32/T2embapi"
 
 // Values
 pub const WIN32_PACKAGE : String = "T2embapi"

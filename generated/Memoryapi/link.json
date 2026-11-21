@@ -1,5 +1,5 @@
 {
-  "package": "win32/Memoryapi",
+  "package": "opraying/win32/Memoryapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

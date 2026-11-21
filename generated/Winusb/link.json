@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winusb",
+  "package": "opraying/win32/Winusb",
   "dlls": ["winusb.dll"],
   "msvc_libs": ["winusb.lib"]
 }

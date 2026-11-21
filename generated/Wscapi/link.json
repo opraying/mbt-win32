@@ -1,5 +1,5 @@
 {
-  "package": "win32/Wscapi",
+  "package": "opraying/win32/Wscapi",
   "dlls": ["wscapi.dll"],
   "msvc_libs": ["wscapi.lib"]
 }

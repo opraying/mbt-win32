@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ipsectypes",
+  "package": "opraying/win32/Ipsectypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

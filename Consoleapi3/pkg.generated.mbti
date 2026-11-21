@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Consoleapi3"
+package "opraying/win32/Consoleapi3"
 
 // Values
 pub const OFF_CONSOLE_FONT_INFOEX_FaceName : Int32 = 20

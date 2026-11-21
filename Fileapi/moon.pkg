@@ -1,8 +1,8 @@
 supported_targets = "native"
 
 import {
-  "win32/Win32Runtime",
-  "win32/Foundation",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
 }
 
 options(

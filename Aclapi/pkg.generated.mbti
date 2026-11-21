@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Aclapi"
+package "opraying/win32/Aclapi"
 
 // Values
 pub const OFF_ACL_AceCount : Int32 = 4

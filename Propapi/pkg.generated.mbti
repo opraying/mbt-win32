@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Propapi"
+package "opraying/win32/Propapi"
 
 // Values
 pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int32 = 0

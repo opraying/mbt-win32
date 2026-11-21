@@ -1,5 +1,5 @@
 {
-  "package": "win32/Debugapi",
+  "package": "opraying/win32/Debugapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

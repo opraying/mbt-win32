@@ -1,5 +1,5 @@
 {
-  "package": "win32/Ipifcons",
+  "package": "opraying/win32/Ipifcons",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

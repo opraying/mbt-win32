@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Hidusage"
+package "opraying/win32/Hidusage"
 
 // Values
 pub const WIN32_PACKAGE : String = "Hidusage"

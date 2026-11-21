@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Dinput"
+package "opraying/win32/Dinput"
 
 // Values
 pub const WIN32_PACKAGE : String = "Dinput"

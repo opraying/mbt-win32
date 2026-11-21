@@ -1,5 +1,5 @@
 {
-  "package": "win32/Msacm",
+  "package": "opraying/win32/Msacm",
   "dlls": ["msacm32.dll"],
   "msvc_libs": ["msacm32.lib"]
 }

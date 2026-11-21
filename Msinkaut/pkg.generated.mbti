@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Msinkaut"
+package "opraying/win32/Msinkaut"
 
 // Values
 pub const WIN32_PACKAGE : String = "Msinkaut"

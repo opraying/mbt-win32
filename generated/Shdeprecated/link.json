@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shdeprecated",
+  "package": "opraying/win32/Shdeprecated",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

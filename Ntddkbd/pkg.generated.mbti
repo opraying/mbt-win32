@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntddkbd"
+package "opraying/win32/Ntddkbd"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntddkbd"

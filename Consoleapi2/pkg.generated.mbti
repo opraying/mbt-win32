@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Consoleapi2"
+package "opraying/win32/Consoleapi2"
 
 // Values
 pub const OFF_COORD_X : Int32 = 0

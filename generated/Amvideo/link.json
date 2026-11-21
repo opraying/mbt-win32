@@ -1,5 +1,5 @@
 {
-  "package": "win32/Amvideo",
+  "package": "opraying/win32/Amvideo",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

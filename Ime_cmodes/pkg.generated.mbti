@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ime_cmodes"
+package "opraying/win32/Ime_cmodes"
 
 // Values
 pub const IME_CMODE_ALPHANUMERIC : Int32 = 0

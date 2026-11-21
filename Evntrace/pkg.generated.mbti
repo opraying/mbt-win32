@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Evntrace"
+package "opraying/win32/Evntrace"
 
 // Values
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0

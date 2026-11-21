@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mq"
+package "opraying/win32/Mq"
 
 // Values
 pub const OFF_MQCOLUMNSET_aCol : Int32 = 8

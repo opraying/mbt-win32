@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Werapi"
+package "opraying/win32/Werapi"
 
 // Values
 pub const WIN32_PACKAGE : String = "Werapi"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmserver",
+  "package": "opraying/win32/Lmserver",
   "dlls": ["advapi32.dll", "netapi32.dll"],
   "msvc_libs": ["advapi32.lib", "netapi32.lib"]
 }

@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Shobjidl_core"
+package "opraying/win32/Shobjidl_core"
 
 import {
-  "win32/Objidl",
-  "win32/Win32Runtime",
+  "opraying/win32/Objidl",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

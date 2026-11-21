@@ -1,5 +1,5 @@
 {
-  "package": "win32/Hidsdi",
+  "package": "opraying/win32/Hidsdi",
   "dlls": ["hid.dll"],
   "msvc_libs": ["hid.lib"]
 }

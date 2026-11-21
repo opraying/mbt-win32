@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Txfw32"
+package "opraying/win32/Txfw32"
 
 // Values
 pub const OFF_CLS_LSN_Internal : Int32 = 0

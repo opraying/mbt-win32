@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Usbspec"
+package "opraying/win32/Usbspec"
 
 // Values
 pub const WIN32_PACKAGE : String = "Usbspec"

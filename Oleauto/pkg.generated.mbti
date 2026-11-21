@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Oleauto"
+package "opraying/win32/Oleauto"
 
 // Values
 pub const OFF_CUSTDATA_cCustData : Int32 = 0

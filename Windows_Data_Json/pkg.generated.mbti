@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Windows_Data_Json"
+package "opraying/win32/Windows_Data_Json"
 
 import {
-  "win32/Win32Runtime",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

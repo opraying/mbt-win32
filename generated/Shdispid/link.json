@@ -1,5 +1,5 @@
 {
-  "package": "win32/Shdispid",
+  "package": "opraying/win32/Shdispid",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

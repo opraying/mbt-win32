@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Reason"
+package "opraying/win32/Reason"
 
 // Values
 pub const MAX_NUM_REASONS : Int32 = 256

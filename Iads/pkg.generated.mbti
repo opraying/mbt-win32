@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Iads"
+package "opraying/win32/Iads"
 
 // Values
 pub const WIN32_PACKAGE : String = "Iads"

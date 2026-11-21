@@ -1,8 +1,8 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Roapi",
-  "win32/WinRT",
-  "win32/Fileapi",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+  "opraying/win32/WinRT",
+  "opraying/win32/Fileapi",
 }
 
 supported_targets = "native"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Devpropdef",
+  "package": "opraying/win32/Devpropdef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

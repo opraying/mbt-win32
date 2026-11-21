@@ -1,5 +1,5 @@
 {
-  "package": "win32/Synchapi",
+  "package": "opraying/win32/Synchapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

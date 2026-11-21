@@ -1,5 +1,5 @@
 {
-  "package": "win32/Bthledef",
+  "package": "opraying/win32/Bthledef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

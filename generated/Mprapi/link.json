@@ -1,5 +1,5 @@
 {
-  "package": "win32/Mprapi",
+  "package": "opraying/win32/Mprapi",
   "dlls": ["mprapi.dll"],
   "msvc_libs": ["mprapi.lib"]
 }

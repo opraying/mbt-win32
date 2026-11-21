@@ -1,14 +1,14 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Dwmapi",
-  "win32/Processenv",
-  "win32/Processthreadsapi",
-  "win32/Psapi",
-  "win32/Shellapi",
-  "win32/Sysinfoapi",
-  "win32/Tlhelp32",
-  "win32/Wingdi",
-  "win32/Winuser",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Dwmapi",
+  "opraying/win32/Processenv",
+  "opraying/win32/Processthreadsapi",
+  "opraying/win32/Psapi",
+  "opraying/win32/Shellapi",
+  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Tlhelp32",
+  "opraying/win32/Wingdi",
+  "opraying/win32/Winuser",
 }
 
 supported_targets = "native"

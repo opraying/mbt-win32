@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Imm"
+package "opraying/win32/Imm"
 
 // Values
 pub const WIN32_PACKAGE : String = "Imm"

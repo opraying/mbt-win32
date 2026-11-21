@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Tvout"
+package "opraying/win32/Tvout"
 
 // Values
 pub const WIN32_PACKAGE : String = "Tvout"

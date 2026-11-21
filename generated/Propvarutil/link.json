@@ -1,5 +1,5 @@
 {
-  "package": "win32/Propvarutil",
+  "package": "opraying/win32/Propvarutil",
   "dlls": ["propsys.dll"],
   "msvc_libs": ["propsys.lib"]
 }

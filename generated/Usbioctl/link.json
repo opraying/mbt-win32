@@ -1,5 +1,5 @@
 {
-  "package": "win32/Usbioctl",
+  "package": "opraying/win32/Usbioctl",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

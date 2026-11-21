@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Endpointvolume"
+package "opraying/win32/Endpointvolume"
 
 import {
-  "win32/Mmdeviceapi",
-  "win32/Win32Runtime",
+  "opraying/win32/Mmdeviceapi",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

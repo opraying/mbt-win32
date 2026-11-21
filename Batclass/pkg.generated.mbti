@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Batclass"
+package "opraying/win32/Batclass"
 
 // Values
 pub const WIN32_PACKAGE : String = "Batclass"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Poclass"
+package "opraying/win32/Poclass"
 
 // Values
 pub const WIN32_PACKAGE : String = "Poclass"

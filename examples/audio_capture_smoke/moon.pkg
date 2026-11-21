@@ -1,9 +1,9 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Combaseapi",
-  "win32/Mmdeviceapi",
-  "win32/Audioclient",
-  "win32/Endpointvolume",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Combaseapi",
+  "opraying/win32/Mmdeviceapi",
+  "opraying/win32/Audioclient",
+  "opraying/win32/Endpointvolume",
 }
 
 supported_targets = "native"

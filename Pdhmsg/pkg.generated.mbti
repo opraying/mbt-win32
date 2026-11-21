@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Pdhmsg"
+package "opraying/win32/Pdhmsg"
 
 // Values
 pub const WIN32_PACKAGE : String = "Pdhmsg"

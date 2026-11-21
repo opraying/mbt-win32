@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Wincrypt"
+package "opraying/win32/Wincrypt"
 
 import {
-  "win32/Win32Runtime",
+  "opraying/win32/Win32Runtime",
 }
 
 // Values

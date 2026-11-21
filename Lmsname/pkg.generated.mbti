@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmsname"
+package "opraying/win32/Lmsname"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmsname"

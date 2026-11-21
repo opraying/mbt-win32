@@ -1,5 +1,5 @@
 {
-  "package": "win32/Netioapi",
+  "package": "opraying/win32/Netioapi",
   "dlls": ["iphlpapi.dll"],
   "msvc_libs": ["iphlpapi.lib"]
 }

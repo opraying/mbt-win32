@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Rtworkq"
+package "opraying/win32/Rtworkq"
 
 // Values
 pub const WIN32_PACKAGE : String = "Rtworkq"

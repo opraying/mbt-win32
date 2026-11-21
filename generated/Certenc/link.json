@@ -1,5 +1,5 @@
 {
-  "package": "win32/Certenc",
+  "package": "opraying/win32/Certenc",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

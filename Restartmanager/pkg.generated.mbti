@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Restartmanager"
+package "opraying/win32/Restartmanager"
 
 // Values
 pub const OFF_RM_PROCESS_INFO_AppStatus : Int32 = 656

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Nldef",
+  "package": "opraying/win32/Nldef",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

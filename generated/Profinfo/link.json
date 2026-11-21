@@ -1,5 +1,5 @@
 {
-  "package": "win32/Profinfo",
+  "package": "opraying/win32/Profinfo",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

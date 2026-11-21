@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Enclaveapi"
+package "opraying/win32/Enclaveapi"
 
 // Values
 pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int32 = 64

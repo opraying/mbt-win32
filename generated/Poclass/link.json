@@ -1,5 +1,5 @@
 {
-  "package": "win32/Poclass",
+  "package": "opraying/win32/Poclass",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

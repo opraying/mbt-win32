@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Minschannel"
+package "opraying/win32/Minschannel"
 
 // Values
 pub const WIN32_PACKAGE : String = "Minschannel"

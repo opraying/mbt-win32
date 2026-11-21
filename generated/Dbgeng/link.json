@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dbgeng",
+  "package": "opraying/win32/Dbgeng",
   "dlls": ["dbgeng.dll"],
   "msvc_libs": ["dbgeng.lib"]
 }

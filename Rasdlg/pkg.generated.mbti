@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Rasdlg"
+package "opraying/win32/Rasdlg"
 
 // Values
 pub const OFF_RASDIALDLG_dwError : Int32 = 28

@@ -6,12 +6,12 @@
 // generated packages never import WinRT.
 
 import {
-  "win32/Win32Runtime",
-  "win32/Synchapi",
-  "win32/Windows_Data_Json",
-  "win32/Windows_Foundation",
-  "win32/Windows_Foundation_Collections",
-  "win32/Windows_Storage",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Windows_Data_Json",
+  "opraying/win32/Windows_Foundation",
+  "opraying/win32/Windows_Foundation_Collections",
+  "opraying/win32/Windows_Storage",
   "moonbitlang/core/debug",
 }
 

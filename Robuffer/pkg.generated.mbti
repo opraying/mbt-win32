@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Robuffer"
+package "opraying/win32/Robuffer"
 
 // Values
 pub const WIN32_PACKAGE : String = "Robuffer"

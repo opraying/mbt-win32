@@ -1,5 +1,5 @@
 {
-  "package": "win32/Corewindow",
+  "package": "opraying/win32/Corewindow",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

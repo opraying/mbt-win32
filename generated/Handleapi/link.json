@@ -1,5 +1,5 @@
 {
-  "package": "win32/Handleapi",
+  "package": "opraying/win32/Handleapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

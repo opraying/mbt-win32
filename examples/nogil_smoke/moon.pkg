@@ -1,7 +1,7 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Synchapi",
-  "win32/Winsock2",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Winsock2",
 }
 
 supported_targets = "native"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Devpropdef"
+package "opraying/win32/Devpropdef"
 
 // Values
 pub const WIN32_PACKAGE : String = "Devpropdef"

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Mgmtapi"
+package "opraying/win32/Mgmtapi"
 
 // Values
 pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Sal"
+package "opraying/win32/Sal"
 
 // Values
 pub const WIN32_PACKAGE : String = "Sal"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Wincontypes",
+  "package": "opraying/win32/Wincontypes",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

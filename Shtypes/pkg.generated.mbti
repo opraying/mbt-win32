@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Shtypes"
+package "opraying/win32/Shtypes"
 
 // Values
 pub const WIN32_PACKAGE : String = "Shtypes"

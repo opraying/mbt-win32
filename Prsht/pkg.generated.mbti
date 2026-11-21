@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Prsht"
+package "opraying/win32/Prsht"
 
 // Values
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int32 = 24

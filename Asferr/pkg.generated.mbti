@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Asferr"
+package "opraying/win32/Asferr"
 
 // Values
 pub const WIN32_PACKAGE : String = "Asferr"

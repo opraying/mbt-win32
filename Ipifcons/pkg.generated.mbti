@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ipifcons"
+package "opraying/win32/Ipifcons"
 
 // Values
 pub const IF_ADMIN_STATUS_DOWN : Int32 = 2

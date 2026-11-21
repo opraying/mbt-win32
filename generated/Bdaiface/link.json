@@ -1,5 +1,5 @@
 {
-  "package": "win32/Bdaiface",
+  "package": "opraying/win32/Bdaiface",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

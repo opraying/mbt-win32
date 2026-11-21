@@ -1,5 +1,5 @@
 {
-  "package": "win32/Faultrep",
+  "package": "opraying/win32/Faultrep",
   "dlls": ["faultrep.dll"],
   "msvc_libs": ["faultrep.lib"]
 }

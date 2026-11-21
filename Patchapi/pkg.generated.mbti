@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Patchapi"
+package "opraying/win32/Patchapi"
 
 // Values
 pub const OFF_PATCH_IGNORE_RANGE_LengthInBytes : Int32 = 4

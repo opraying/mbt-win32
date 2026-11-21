@@ -1,5 +1,5 @@
 {
-  "package": "win32/Winnetwk",
+  "package": "opraying/win32/Winnetwk",
   "dlls": ["mpr.dll"],
   "msvc_libs": ["mpr.lib"]
 }

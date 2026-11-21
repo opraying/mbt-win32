@@ -1,16 +1,16 @@
-# win32 (mbt-win32)
+# opraying/win32 (mbt-win32)
 
-MoonBit bindings to Win32 (and later WinRT) APIs. **No Rust dependency.**  
+MoonBit bindings to Win32 and WinRT APIs. **No Rust dependency.**  
 `Windows.Win32.winmd` + optional RDL are the metadata inputs; MSVC is required to link/run.
 
-Twin of the Apple bindings repo (`objc2`): same packaging habits, different ABI.
+Twin of the Apple bindings repo (`opraying/objc2`): same packaging habits, different ABI.
 
 ## Layers (align with windows-rs)
 
 | Layer | What | ≈ windows-rs |
 | --- | --- | --- |
 | **Sys** | `*.generated.mbt` + `[allowlist]` in `translation-config.toml` — raw FFI, no ownership / no auto `Result` | `windows-sys` |
-| **Typed** | Hand-written `*.mbt` in the same package and/or `@Win32Runtime` / `@Foundation` helpers — `Result`, handles, strings, constants | `windows` / `windows-core` (starter) |
+| **Typed** | Hand-written `*.mbt` in the same package and/or `@Win32Runtime` / `@Foundation` helpers — `raise Win32Failure`, handles, strings, constants | `windows` / `windows-core` (starter) |
 
 | windows-rs | This repo |
 | --- | --- |
@@ -21,9 +21,9 @@ Twin of the Apple bindings repo (`objc2`): same packaging habits, different ABI.
 
 **Executable rules**
 
-1. **Generate only touches Sys.** `Win32Tools` may write `generated/<Pkg>/*.generated.mbt`, `link.json`, IR/emit caches, and the package symlink to the stub. It must **never** overwrite Typed hand-written `*.mbt` (e.g. `Foundation/constants.mbt`, future `Fileapi/safe.mbt`).
+1. **Generate only touches Sys.** `Win32Tools` may write `generated/<Pkg>/*.generated.mbt`, `link.json`, IR/emit caches, and the package symlink to the stub. It must **never** overwrite Typed hand-written `*.mbt` (e.g. `Foundation/constants.mbt`, `Fileapi/typed.mbt`).
 2. **Libraries consume Sys** (`@Sysinfoapi.get_tick_count`, …). Keep published crates free of Typed sugar unless they own that API surface.
-3. **Applications may prefer Typed** (`@Win32Runtime.result_from_bool`, `@Foundation.INVALID_HANDLE_VALUE`, …).
+3. **Applications may prefer Typed** (`@Win32Runtime.check_win32_bool`, `@Foundation.INVALID_HANDLE_VALUE`, …). Prefer `raise Win32Failure` for new Typed wrappers (aligned with `CocoaError` / `JniError`).
 4. Put new Typed wrappers next to the Sys stub in the same package, or in `Win32Runtime` / `Foundation` when shared.
 5. **Do not hand-edit `<Pkg>/README.md`.** `Win32Tools` writes it (`moon run Win32Tools -- --readmes`, and again when that package is generated). The root `README.md` is the human introduction.
 
@@ -31,14 +31,15 @@ Twin of the Apple bindings repo (`objc2`): same packaging habits, different ABI.
 
 | Path | Role |
 | --- | --- |
-| `Win32Runtime/` | **Typed** helpers: pointers (`null_ptr` / `cstr_ptr` / …), last-error `Result` (`Win32Error` / `result_from_bool` / `result_from_handle` / `fail_last`), HRESULT (`hresult_ok` / `result_from_hresult`), LE readers |
+| `Win32Runtime/` | **Typed** helpers: pointers (`null_ptr` / `cstr_ptr` / …), `raise Win32Failure` (`check_win32_bool` / `check_win32_handle` / `check_hresult`), legacy `Result` helpers, `OwnedHandle`, `ComPtr`, threads, LE readers |
 | `Win32Tools/` | winmd → WIR2 → emit **Sys** only; `moon run Win32Tools -- generate` |
 | `Foundation/` | **Typed** shared constants (`WAIT_*`, `INVALID_HANDLE_VALUE`, `GENERIC_*`, `FILE_SHARE_*`, …) + typedef aliases (hand-written; not generated) |
 | `Sysinfoapi/` `Errhandlingapi/` … | One package per windows-rs `metadata/win32/*.rdl` stem (PascalCase). **Sys** = `*.generated.mbt`; optional Typed = other `*.mbt` |
 | `generated/<Pkg>/` | Single copy of **Sys** stubs; package dirs hold symlinks |
 | `metadata/win32/*.rdl` | Optional / fallback authoring (windows-rs) |
 | `scripts/win32-build.sh` | generate / build / run front end |
-| `scripts/prebuild.py` | Extra `.lib` flags when Python available on Windows |
+| `scripts/new-app.sh` | scaffold a new `examples/<name>/` app importing `opraying/win32/...` |
+| `scripts/prebuild.mjs` | Extra `.lib` flags via Node.js on Windows |
 
 MoonBit never links DLLs by name from `moon.pkg` for the common case: MSVC already pulls `kernel32.lib`. Extra libs go through prebuild `link_configs` (objc2 `-framework` pattern).
 

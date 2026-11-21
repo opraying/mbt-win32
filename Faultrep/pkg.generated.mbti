@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Faultrep"
+package "opraying/win32/Faultrep"
 
 // Values
 pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int32 = 8

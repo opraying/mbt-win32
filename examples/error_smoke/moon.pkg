@@ -1,6 +1,6 @@
 import {
-  "win32/Win32Runtime",
-  "win32/Foundation",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
 }
 
 pkgtype(kind: "executable")

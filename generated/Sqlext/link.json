@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sqlext",
+  "package": "opraying/win32/Sqlext",
   "dlls": ["odbc32.dll"],
   "msvc_libs": ["odbc32.lib"]
 }

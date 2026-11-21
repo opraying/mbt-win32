@@ -1,5 +1,5 @@
 {
-  "package": "win32/Iads",
+  "package": "opraying/win32/Iads",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Clusapi"
+package "opraying/win32/Clusapi"
 
 // Values
 pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int32 = 8

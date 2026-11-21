@@ -1,5 +1,5 @@
 {
-  "package": "win32/Psapi",
+  "package": "opraying/win32/Psapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

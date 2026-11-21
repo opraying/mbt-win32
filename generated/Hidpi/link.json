@@ -1,5 +1,5 @@
 {
-  "package": "win32/Hidpi",
+  "package": "opraying/win32/Hidpi",
   "dlls": ["hid.dll"],
   "msvc_libs": ["hid.lib"]
 }

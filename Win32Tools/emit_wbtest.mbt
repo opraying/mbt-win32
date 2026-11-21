@@ -12,7 +12,7 @@ test "emit_link_json auto-infers msvc_libs from dlls and merges explicit libs" {
     struct_offsets: [],
     interfaces: [],
   }
-  let json = emit_link_json(ir, "win32/Namedpipeapi", ["kernel32.lib"])
+  let json = emit_link_json(ir, "opraying/win32/Namedpipeapi", ["kernel32.lib"])
   assert_true(json.contains("\"advapi32.lib\""))
   assert_true(json.contains("\"kernel32.lib\""))
   assert_true(json.contains("\"advapi32.dll\""))
@@ -33,7 +33,7 @@ test "emit_link_json maps special non-dll extensions and skips api-set dlls" {
     struct_offsets: [],
     interfaces: [],
   }
-  let json = emit_link_json(ir, "win32/Winspool", [])
+  let json = emit_link_json(ir, "opraying/win32/Winspool", [])
   assert_true(json.contains("\"winspool.lib\""))
   assert_true(!json.contains("api-ms-win-core-path-l1-1-0.lib"))
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dbghelp",
+  "package": "opraying/win32/Dbghelp",
   "dlls": ["dbghelp.dll"],
   "msvc_libs": ["dbghelp.lib"]
 }

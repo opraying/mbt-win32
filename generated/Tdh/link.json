@@ -1,5 +1,5 @@
 {
-  "package": "win32/Tdh",
+  "package": "opraying/win32/Tdh",
   "dlls": ["tdh.dll"],
   "msvc_libs": ["tdh.lib"]
 }

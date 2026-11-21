@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Userenv"
+package "opraying/win32/Userenv"
 
 // Values
 pub const WIN32_PACKAGE : String = "Userenv"

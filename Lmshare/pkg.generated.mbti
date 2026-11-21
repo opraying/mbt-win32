@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Lmshare"
+package "opraying/win32/Lmshare"
 
 // Values
 pub const WIN32_PACKAGE : String = "Lmshare"

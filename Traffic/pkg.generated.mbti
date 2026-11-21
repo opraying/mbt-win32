@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Traffic"
+package "opraying/win32/Traffic"
 
 // Values
 pub const OFF_ENUMERATION_BUFFER_FlowName : Int32 = 10

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Sqlucode",
+  "package": "opraying/win32/Sqlucode",
   "dlls": ["odbc32.dll"],
   "msvc_libs": ["odbc32.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Profileapi",
+  "package": "opraying/win32/Profileapi",
   "dlls": ["kernel32.dll"],
   "msvc_libs": ["kernel32.lib"]
 }

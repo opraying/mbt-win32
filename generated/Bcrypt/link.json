@@ -1,5 +1,5 @@
 {
-  "package": "win32/Bcrypt",
+  "package": "opraying/win32/Bcrypt",
   "dlls": ["bcrypt.dll"],
   "msvc_libs": ["bcrypt.lib"]
 }

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Lmwksta",
+  "package": "opraying/win32/Lmwksta",
   "dlls": ["netapi32.dll"],
   "msvc_libs": ["netapi32.lib"]
 }

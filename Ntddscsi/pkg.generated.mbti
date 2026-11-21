@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ntddscsi"
+package "opraying/win32/Ntddscsi"
 
 // Values
 pub const WIN32_PACKAGE : String = "Ntddscsi"

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Rometadata",
+  "package": "opraying/win32/Rometadata",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

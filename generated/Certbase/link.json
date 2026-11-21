@@ -1,5 +1,5 @@
 {
-  "package": "win32/Certbase",
+  "package": "opraying/win32/Certbase",
   "dlls": [],
   "msvc_libs": ["kernel32.lib"]
 }

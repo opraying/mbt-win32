@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Nspapi"
+package "opraying/win32/Nspapi"
 
 // Values
 pub const OFF_SERVICE_ASYNC_INFO_hAsyncTaskHandle : Int32 = 16

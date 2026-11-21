@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Excpt"
+package "opraying/win32/Excpt"
 
 // Values
 pub const WIN32_PACKAGE : String = "Excpt"

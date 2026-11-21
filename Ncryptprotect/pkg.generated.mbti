@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Ncryptprotect"
+package "opraying/win32/Ncryptprotect"
 
 // Values
 pub const OFF_NCRYPT_ALLOC_PARA_cbSize : Int32 = 0

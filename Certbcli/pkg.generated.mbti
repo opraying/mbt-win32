@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "win32/Certbcli"
+package "opraying/win32/Certbcli"
 
 // Values
 pub const OFF_CSEDB_RSTMAPW_pwszDatabaseName : Int32 = 0

@@ -1,5 +1,5 @@
 {
-  "package": "win32/Dmoreg",
+  "package": "opraying/win32/Dmoreg",
   "dlls": ["msdmo.dll"],
   "msvc_libs": ["msdmo.lib"]
 }
