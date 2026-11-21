@@ -34,6 +34,7 @@ pub fn result_from_hresult(hr : Int32) -> Result[Unit, Int32] {
 }
 
 ///|
+/// Read an unsigned 32-bit little-endian integer from `b` at `off`.
 pub fn read_u32_le(b : Bytes, off : Int) -> UInt {
   let b0 = b[off].to_int()
   let b1 = b[off + 1].to_int()
@@ -43,6 +44,7 @@ pub fn read_u32_le(b : Bytes, off : Int) -> UInt {
 }
 
 ///|
+/// Read an unsigned 64-bit little-endian integer from `b` at `off`.
 pub fn read_u64_le(b : Bytes, off : Int) -> UInt64 {
   let lo = read_u32_le(b, off).to_uint64()
   let hi = read_u32_le(b, off + 4).to_uint64()

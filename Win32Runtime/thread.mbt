@@ -26,6 +26,7 @@
 ///   thread exit code (\`GetExitCodeThread\`).
 
 ///|
+/// Thread body for `spawn_thread`; its result becomes the thread exit code.
 pub type ThreadProc = () -> UInt32
 
 ///|

@@ -139,12 +139,15 @@ pub fn iid_ijson_value() -> @Win32Runtime.Guid {
 }
 
 ///|
+/// Runtime class name `Windows.Storage.StorageFolder`.
 pub const STORAGE_FOLDER_CLASS : String = "Windows.Storage.StorageFolder"
 
 ///|
+/// Runtime class name `Windows.Storage.PathIO`.
 pub const PATH_IO_CLASS : String = "Windows.Storage.PathIO"
 
 ///|
+/// Runtime class name `Windows.Data.Json.JsonObject`.
 pub const JSON_OBJECT_CLASS : String = "Windows.Data.Json.JsonObject"
 
 ///|
@@ -203,6 +206,7 @@ pub extend AsyncWaitMode with Eq::{equal, not_equal}
 pub extend AsyncWaitMode with @debug.Debug::{to_repr}
 
 ///|
+/// The variant name (for diagnostics).
 pub fn AsyncWaitMode::name(self : AsyncWaitMode) -> String {
   match self {
     Handler => "handler"

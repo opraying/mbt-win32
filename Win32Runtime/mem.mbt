@@ -76,6 +76,7 @@ pub fn fixed_bytes_ptr(b : FixedArray[Byte]) -> UInt64 {
 }
 
 ///|
+/// `addr == 0` (`NULL`).
 pub fn ptr_is_null(addr : UInt64) -> Bool {
   addr == 0UL
 }
@@ -91,41 +92,49 @@ pub fn ptr_offset(addr : UInt64, byte_offset : Int) -> UInt64 {
 }
 
 ///|
+/// Read a `BYTE` at raw address `addr` (caller guarantees validity).
 pub fn ptr_read_u8(addr : UInt64) -> Byte {
   (win32_ptr_read_u8_ffi(addr) & 0xFFU).reinterpret_as_int().to_byte()
 }
 
 ///|
+/// Read a little-endian `WORD` at raw address `addr`.
 pub fn ptr_read_u16(addr : UInt64) -> UInt16 {
   (win32_ptr_read_u16_ffi(addr) & 0xFFFFU).reinterpret_as_int().to_uint16()
 }
 
 ///|
+/// Read a little-endian `DWORD` at raw address `addr`.
 pub fn ptr_read_u32(addr : UInt64) -> UInt32 {
   win32_ptr_read_u32_ffi(addr)
 }
 
 ///|
+/// Read a little-endian 64-bit value (e.g. a pointer) at raw address `addr`.
 pub fn ptr_read_u64(addr : UInt64) -> UInt64 {
   win32_ptr_read_u64_ffi(addr)
 }
 
 ///|
+/// Write a `BYTE` at raw address `addr` (caller guarantees validity).
 pub fn ptr_write_u8(addr : UInt64, v : Byte) -> Unit {
   win32_ptr_write_u8_ffi(addr, v.to_int().reinterpret_as_uint())
 }
 
 ///|
+/// Write a little-endian `WORD` at raw address `addr`.
 pub fn ptr_write_u16(addr : UInt64, v : UInt16) -> Unit {
   win32_ptr_write_u16_ffi(addr, v.to_int().reinterpret_as_uint())
 }
 
 ///|
+/// Write a little-endian `DWORD` at raw address `addr`.
 pub fn ptr_write_u32(addr : UInt64, v : UInt32) -> Unit {
   win32_ptr_write_u32_ffi(addr, v)
 }
 
 ///|
+/// Write a little-endian 64-bit value at raw address `addr`.
 pub fn ptr_write_u64(addr : UInt64, v : UInt64) -> Unit {
   win32_ptr_write_u64_ffi(addr, v)
 }
@@ -152,6 +161,7 @@ pub fn ptr_write_bytes(dst : UInt64, src : Bytes) -> Unit {
 }
 
 ///|
+/// Read an unsigned 16-bit little-endian integer from `b` at `off`.
 pub fn read_u16_le(b : Bytes, off : Int) -> UInt16 {
   let b0 = b[off].to_int()
   let b1 = b[off + 1].to_int()
@@ -166,11 +176,13 @@ pub fn read_i16_le(b : Bytes, off : Int) -> Int32 {
 }
 
 ///|
+/// Read a signed 32-bit little-endian integer from `b` at `off`.
 pub fn read_i32_le(b : Bytes, off : Int) -> Int32 {
   read_u32_le(b, off).reinterpret_as_int()
 }
 
 ///|
+/// Read a signed 64-bit little-endian integer from `b` at `off`.
 pub fn read_i64_le(b : Bytes, off : Int) -> Int64 {
   read_u64_le(b, off).reinterpret_as_int64()
 }
@@ -222,6 +234,7 @@ pub fn read_i64_le_fixed(b : FixedArray[Byte], off : Int) -> Int64 {
 }
 
 ///|
+/// Write `v` as 16-bit little-endian into `buf` at `off`.
 pub fn write_u16_le(buf : FixedArray[Byte], off : Int, v : UInt16) -> Unit {
   let x = v.to_int()
   buf[off] = (x & 0xFF).to_byte()
@@ -237,6 +250,7 @@ pub fn write_i16_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
 }
 
 ///|
+/// Write `v` as 32-bit little-endian into `buf` at `off`.
 pub fn write_u32_le(buf : FixedArray[Byte], off : Int, v : UInt32) -> Unit {
   let x = v.reinterpret_as_int()
   buf[off] = (x & 0xFF).to_byte()
@@ -246,11 +260,13 @@ pub fn write_u32_le(buf : FixedArray[Byte], off : Int, v : UInt32) -> Unit {
 }
 
 ///|
+/// Write signed `v` as 32-bit little-endian into `buf` at `off`.
 pub fn write_i32_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
   write_u32_le(buf, off, v.reinterpret_as_uint())
 }
 
 ///|
+/// Write `v` as 64-bit little-endian into `buf` at `off`.
 pub fn write_u64_le(buf : FixedArray[Byte], off : Int, v : UInt64) -> Unit {
   write_u32_le(buf, off, (v & 0xFFFFFFFFUL).to_uint())
   write_u32_le(buf, off + 4, ((v >> 32) & 0xFFFFFFFFUL).to_uint())
@@ -276,6 +292,7 @@ pub fn monotonic_now_ns() -> Int64 {
 }
 
 ///|
+/// Write signed `v` as 64-bit little-endian into `buf` at `off`.
 pub fn write_i64_le(buf : FixedArray[Byte], off : Int, v : Int64) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }

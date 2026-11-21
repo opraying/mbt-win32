@@ -5,6 +5,8 @@
 /// can use MoonBit's `raise` error handling when writing idiomatic Typed code.
 
 ///|
+/// Error raised by Typed wrappers: a Win32 error code (`GetLastError`) or a
+/// failing `HRESULT`. `Show` includes the system message on Windows.
 #derive(Eq, Debug)
 pub suberror Win32Failure {
   Win32ErrorCode(UInt32)

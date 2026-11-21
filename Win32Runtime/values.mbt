@@ -29,21 +29,25 @@ pub impl Show for Point with output(self, logger) {
 pub extend Point with Show::{output, to_string}
 
 ///|
+/// `POINT { x, y }`.
 pub fn Point::new(x : Int32, y : Int32) -> Point {
   { x, y }
 }
 
 ///|
+/// Pack into the 8-byte register image used for by-value `POINT` arguments.
 pub fn Point::pack(self : Point) -> Int64 {
   point_pack(self.x, self.y)
 }
 
 ///|
+/// Inverse of `pack`.
 pub fn Point::unpack(packed : Int64) -> Point {
   { x: point_x(packed), y: point_y(packed) }
 }
 
 ///|
+/// Encode as the 8-byte `POINT` memory layout.
 pub fn Point::to_bytes(self : Point) -> Bytes {
   let buf = FixedArray::make(8, b'\x00')
   write_i32_le(buf, 0, self.x)
@@ -52,6 +56,7 @@ pub fn Point::to_bytes(self : Point) -> Bytes {
 }
 
 ///|
+/// Decode an 8-byte `POINT` (`None` if `b` is shorter).
 pub fn Point::from_bytes(b : Bytes) -> Point? {
   if b.length() < 8 {
     return None
@@ -85,21 +90,25 @@ pub impl Show for Size with output(self, logger) {
 pub extend Size with Show::{output, to_string}
 
 ///|
+/// `SIZE { cx, cy }`.
 pub fn Size::new(cx : Int32, cy : Int32) -> Size {
   { cx, cy }
 }
 
 ///|
+/// Pack into the 8-byte register image used for by-value `SIZE` arguments.
 pub fn Size::pack(self : Size) -> Int64 {
   point_pack(self.cx, self.cy)
 }
 
 ///|
+/// Inverse of `pack`.
 pub fn Size::unpack(packed : Int64) -> Size {
   { cx: point_x(packed), cy: point_y(packed) }
 }
 
 ///|
+/// Encode as the 8-byte `SIZE` memory layout.
 pub fn Size::to_bytes(self : Size) -> Bytes {
   let buf = FixedArray::make(8, b'\x00')
   write_i32_le(buf, 0, self.cx)
@@ -108,6 +117,7 @@ pub fn Size::to_bytes(self : Size) -> Bytes {
 }
 
 ///|
+/// Decode an 8-byte `SIZE` (`None` if `b` is shorter).
 pub fn Size::from_bytes(b : Bytes) -> Size? {
   if b.length() < 8 {
     return None
@@ -145,6 +155,7 @@ pub impl Show for Rect with output(self, logger) {
 pub extend Rect with Show::{output, to_string}
 
 ///|
+/// `RECT { left, top, right, bottom }`.
 pub fn Rect::new(
   left : Int32,
   top : Int32,
@@ -155,16 +166,19 @@ pub fn Rect::new(
 }
 
 ///|
+/// `right - left`.
 pub fn Rect::width(self : Rect) -> Int32 {
   self.right - self.left
 }
 
 ///|
+/// `bottom - top`.
 pub fn Rect::height(self : Rect) -> Int32 {
   self.bottom - self.top
 }
 
 ///|
+/// Encode as the 16-byte `RECT` memory layout.
 pub fn Rect::to_bytes(self : Rect) -> Bytes {
   let buf = FixedArray::make(16, b'\x00')
   write_i32_le(buf, 0, self.left)
@@ -175,6 +189,7 @@ pub fn Rect::to_bytes(self : Rect) -> Bytes {
 }
 
 ///|
+/// Decode a 16-byte `RECT` (`None` if `b` is shorter).
 pub fn Rect::from_bytes(b : Bytes) -> Rect? {
   if b.length() < 16 {
     return None
@@ -213,11 +228,13 @@ pub impl Show for FileTime with output(self, logger) {
 pub extend FileTime with Show::{output, to_string}
 
 ///|
+/// 100 ns ticks since 1601-01-01 UTC as one 64-bit value.
 pub fn FileTime::to_u64(self : FileTime) -> UInt64 {
   self.low.to_uint64() | (self.high.to_uint64() << 32)
 }
 
 ///|
+/// Split 100 ns ticks into `dwLowDateTime` / `dwHighDateTime`.
 pub fn FileTime::from_u64(v : UInt64) -> FileTime {
   {
     low: (v & 0xFFFFFFFFUL).to_uint(),
@@ -226,6 +243,7 @@ pub fn FileTime::from_u64(v : UInt64) -> FileTime {
 }
 
 ///|
+/// Encode as the 8-byte `FILETIME` memory layout.
 pub fn FileTime::to_bytes(self : FileTime) -> Bytes {
   let buf = FixedArray::make(8, b'\x00')
   write_u32_le(buf, 0, self.low)
@@ -234,6 +252,7 @@ pub fn FileTime::to_bytes(self : FileTime) -> Bytes {
 }
 
 ///|
+/// Decode an 8-byte `FILETIME` (`None` if `b` is shorter).
 pub fn FileTime::from_bytes(b : Bytes) -> FileTime? {
   if b.length() < 8 {
     return None
@@ -275,6 +294,7 @@ pub impl Show for SystemTime with output(self, logger) {
 pub extend SystemTime with Show::{output, to_string}
 
 ///|
+/// Encode as the 16-byte `SYSTEMTIME` memory layout.
 pub fn SystemTime::to_bytes(self : SystemTime) -> Bytes {
   let buf = FixedArray::make(16, b'\x00')
   write_u16_le(buf, 0, self.year)
@@ -289,6 +309,7 @@ pub fn SystemTime::to_bytes(self : SystemTime) -> Bytes {
 }
 
 ///|
+/// Decode a 16-byte `SYSTEMTIME` (`None` if `b` is shorter).
 pub fn SystemTime::from_bytes(b : Bytes) -> SystemTime? {
   if b.length() < 16 {
     return None
@@ -331,6 +352,7 @@ pub impl Show for Luid with output(self, logger) {
 pub extend Luid with Show::{output, to_string}
 
 ///|
+/// Encode as the 8-byte `LUID` memory layout.
 pub fn Luid::to_bytes(self : Luid) -> Bytes {
   let buf = FixedArray::make(8, b'\x00')
   write_u32_le(buf, 0, self.low_part)
@@ -339,6 +361,7 @@ pub fn Luid::to_bytes(self : Luid) -> Bytes {
 }
 
 ///|
+/// Decode an 8-byte `LUID` (`None` if `b` is shorter).
 pub fn Luid::from_bytes(b : Bytes) -> Luid? {
   if b.length() < 8 {
     return None

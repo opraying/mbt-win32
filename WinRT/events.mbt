@@ -181,6 +181,7 @@ pub extend CollectionChange with Eq::{equal, not_equal}
 pub extend CollectionChange with @debug.Debug::{to_repr}
 
 ///|
+/// Decode a `CollectionChange` ABI value (`None` if unknown).
 pub fn CollectionChange::from_int(v : Int32) -> CollectionChange? {
   match v {
     @Windows_Foundation_Collections.COLLECTION_CHANGE_RESET => Some(Reset)
@@ -195,6 +196,7 @@ pub fn CollectionChange::from_int(v : Int32) -> CollectionChange? {
 }
 
 ///|
+/// The WinRT enum member name (`"ItemInserted"`, ...).
 pub fn CollectionChange::name(self : CollectionChange) -> String {
   match self {
     Reset => "Reset"

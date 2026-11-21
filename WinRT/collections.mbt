@@ -183,15 +183,19 @@ pub fn iid_iquery_options() -> @Win32Runtime.Guid {
 }
 
 ///|
+/// Runtime class name `Windows.Foundation.Collections.StringMap`.
 pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
 
 ///|
+/// Runtime class name `Windows.Foundation.Collections.PropertySet`.
 pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
 
 ///|
+/// Runtime class name `Windows.Foundation.PropertyValue`.
 pub const PROPERTY_VALUE_CLASS : String = "Windows.Foundation.PropertyValue"
 
 ///|
+/// Runtime class name `Windows.Storage.Search.QueryOptions`.
 pub const QUERY_OPTIONS_CLASS : String = "Windows.Storage.Search.QueryOptions"
 
 ///|
@@ -377,6 +381,7 @@ pub fn StringIterator::first(
 }
 
 ///|
+/// `HasCurrent`: whether `current()` is valid.
 pub fn StringIterator::has_current(
   self : StringIterator,
 ) -> Bool raise @Win32Runtime.Win32Failure {
@@ -423,6 +428,7 @@ pub fn StringIterator::get_many(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn StringIterator::release(self : StringIterator) -> Unit {
   ignore(self.com.release())
 }
@@ -454,11 +460,13 @@ pub fn StringVectorView::from_com(
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn StringVectorView::com(self : StringVectorView) -> @Win32Runtime.ComPtr {
   self.com
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn StringVectorView::size(
   self : StringVectorView,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -466,6 +474,7 @@ pub fn StringVectorView::size(
 }
 
 ///|
+/// `GetAt(index)`; raises `E_BOUNDS` past the end.
 pub fn StringVectorView::get_at(
   self : StringVectorView,
   index : UInt32,
@@ -500,6 +509,7 @@ pub fn StringVectorView::iter(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn StringVectorView::release(self : StringVectorView) -> Unit {
   ignore(self.com.release())
 }
@@ -543,11 +553,13 @@ pub fn StringVector::new_file_type_filter() -> StringVector raise @Win32Runtime.
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn StringVector::com(self : StringVector) -> @Win32Runtime.ComPtr {
   self.com
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn StringVector::size(
   self : StringVector,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -555,6 +567,7 @@ pub fn StringVector::size(
 }
 
 ///|
+/// `GetAt(index)`; raises `E_BOUNDS` past the end.
 pub fn StringVector::get_at(
   self : StringVector,
   index : UInt32,
@@ -571,6 +584,7 @@ pub fn StringVector::view(
 }
 
 ///|
+/// `IndexOf(value)`: the first index, or `None`.
 pub fn StringVector::index_of(
   self : StringVector,
   value : String,
@@ -579,6 +593,7 @@ pub fn StringVector::index_of(
 }
 
 ///|
+/// `SetAt(index, value)`.
 pub fn StringVector::set_at(
   self : StringVector,
   index : UInt32,
@@ -588,6 +603,7 @@ pub fn StringVector::set_at(
 }
 
 ///|
+/// `InsertAt(index, value)`.
 pub fn StringVector::insert_at(
   self : StringVector,
   index : UInt32,
@@ -597,6 +613,7 @@ pub fn StringVector::insert_at(
 }
 
 ///|
+/// `RemoveAt(index)`.
 pub fn StringVector::remove_at(
   self : StringVector,
   index : UInt32,
@@ -605,6 +622,7 @@ pub fn StringVector::remove_at(
 }
 
 ///|
+/// `Append(value)`.
 pub fn StringVector::append(
   self : StringVector,
   value : String,
@@ -613,6 +631,7 @@ pub fn StringVector::append(
 }
 
 ///|
+/// `RemoveAtEnd()`.
 pub fn StringVector::remove_at_end(
   self : StringVector,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -620,6 +639,7 @@ pub fn StringVector::remove_at_end(
 }
 
 ///|
+/// `Clear()`: remove every element.
 pub fn StringVector::clear(
   self : StringVector,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -665,6 +685,7 @@ pub fn StringVector::append_all(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn StringVector::release(self : StringVector) -> Unit {
   ignore(self.com.release())
 }
@@ -704,6 +725,7 @@ pub fn StringMap::from_com(
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn StringMap::com(self : StringMap) -> @Win32Runtime.ComPtr {
   self.com
 }
@@ -718,6 +740,7 @@ pub fn StringMap::lookup(
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn StringMap::size(
   self : StringMap,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -725,6 +748,7 @@ pub fn StringMap::size(
 }
 
 ///|
+/// `HasKey(key)`.
 pub fn StringMap::has_key(
   self : StringMap,
   key : String,
@@ -752,6 +776,7 @@ pub fn StringMap::remove(
 }
 
 ///|
+/// `Clear()`: remove every element.
 pub fn StringMap::clear(
   self : StringMap,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -784,6 +809,7 @@ pub fn StringMap::iter2(
 }
 
 ///|
+/// Every key, in iteration order.
 pub fn StringMap::keys(
   self : StringMap,
 ) -> Array[String] raise @Win32Runtime.Win32Failure {
@@ -799,6 +825,7 @@ pub fn StringMap::view(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn StringMap::release(self : StringMap) -> Unit {
   ignore(self.com.release())
 }
@@ -818,11 +845,13 @@ fn StringMapView::gen(
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn StringMapView::com(self : StringMapView) -> @Win32Runtime.ComPtr {
   self.com
 }
 
 ///|
+/// `Lookup(key)`; `None` when the key is absent.
 pub fn StringMapView::lookup(
   self : StringMapView,
   key : String,
@@ -831,6 +860,7 @@ pub fn StringMapView::lookup(
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn StringMapView::size(
   self : StringMapView,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -838,6 +868,7 @@ pub fn StringMapView::size(
 }
 
 ///|
+/// `HasKey(key)`.
 pub fn StringMapView::has_key(
   self : StringMapView,
   key : String,
@@ -846,6 +877,7 @@ pub fn StringMapView::has_key(
 }
 
 ///|
+/// Every `(key, value)` entry, in iteration order.
 pub fn StringMapView::entries(
   self : StringMapView,
 ) -> Array[(String, String)] raise @Win32Runtime.Win32Failure {
@@ -869,6 +901,7 @@ pub fn StringMapView::iter2(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn StringMapView::release(self : StringMapView) -> Unit {
   ignore(self.com.release())
 }
@@ -883,18 +916,23 @@ pub fn StringMapView::release(self : StringMapView) -> Unit {
 pub const PROPERTY_TYPE_EMPTY : Int32 = 0
 
 ///|
+/// `Windows.Foundation.PropertyType` value for Int32 (`4`).
 pub const PROPERTY_TYPE_INT32 : Int32 = 4
 
 ///|
+/// `Windows.Foundation.PropertyType` value for Int64 (`6`).
 pub const PROPERTY_TYPE_INT64 : Int32 = 6
 
 ///|
+/// `Windows.Foundation.PropertyType` value for Double (`9`).
 pub const PROPERTY_TYPE_DOUBLE : Int32 = 9
 
 ///|
+/// `Windows.Foundation.PropertyType` value for Boolean (`11`).
 pub const PROPERTY_TYPE_BOOLEAN : Int32 = 11
 
 ///|
+/// `Windows.Foundation.PropertyType` value for String (`12`).
 pub const PROPERTY_TYPE_STRING : Int32 = 12
 
 ///|
@@ -1043,6 +1081,7 @@ pub fn PropertySet::from_com(
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn PropertySet::com(self : PropertySet) -> @Win32Runtime.ComPtr {
   self.com
 }
@@ -1102,6 +1141,7 @@ pub fn PropertySet::lookup_double(
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn PropertySet::size(
   self : PropertySet,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -1109,6 +1149,7 @@ pub fn PropertySet::size(
 }
 
 ///|
+/// `HasKey(key)`.
 pub fn PropertySet::has_key(
   self : PropertySet,
   key : String,
@@ -1173,6 +1214,7 @@ pub fn PropertySet::remove(
 }
 
 ///|
+/// `Clear()`: remove every element.
 pub fn PropertySet::clear(
   self : PropertySet,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -1242,6 +1284,7 @@ pub fn PropertySet::add_map_changed(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn PropertySet::release(self : PropertySet) -> Unit {
   ignore(self.com.release())
 }
@@ -1261,6 +1304,7 @@ fn InspectableMapView::gen(
 }
 
 ///|
+/// The underlying `ComPtr` (still owned by `self`).
 pub fn InspectableMapView::com(
   self : InspectableMapView,
 ) -> @Win32Runtime.ComPtr {
@@ -1268,6 +1312,7 @@ pub fn InspectableMapView::com(
 }
 
 ///|
+/// `Lookup(key)`; `None` when the key is absent.
 pub fn InspectableMapView::lookup(
   self : InspectableMapView,
   key : String,
@@ -1276,6 +1321,7 @@ pub fn InspectableMapView::lookup(
 }
 
 ///|
+/// `Size`: the number of elements.
 pub fn InspectableMapView::size(
   self : InspectableMapView,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -1283,6 +1329,7 @@ pub fn InspectableMapView::size(
 }
 
 ///|
+/// `HasKey(key)`.
 pub fn InspectableMapView::has_key(
   self : InspectableMapView,
   key : String,
@@ -1291,6 +1338,7 @@ pub fn InspectableMapView::has_key(
 }
 
 ///|
+/// Every key, in iteration order.
 pub fn InspectableMapView::keys(
   self : InspectableMapView,
 ) -> Array[String] raise @Win32Runtime.Win32Failure {
@@ -1324,6 +1372,7 @@ pub fn InspectableMapView::iter2(
 }
 
 ///|
+/// Release the interface pointer (idempotent).
 pub fn InspectableMapView::release(self : InspectableMapView) -> Unit {
   ignore(self.com.release())
 }

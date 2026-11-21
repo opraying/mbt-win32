@@ -10,6 +10,7 @@
 /// does not increment `live_hstrings()`.
 
 ///|
+/// Owned WinRT `HSTRING` (`WindowsDeleteString` on `delete()` or in the finalizer).
 pub type HString
 
 ///|

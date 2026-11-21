@@ -7,6 +7,8 @@
 /// `take()` to transfer ownership of the raw `HANDLE` out without closing.
 
 ///|
+/// Owned Win32 handle (`HandleKind` decides the close function); closed by
+/// `close()` or by the C finalizer when dropped.
 pub type OwnedHandle
 
 ///|
@@ -156,6 +158,7 @@ pub fn OwnedHandle::raw(self : OwnedHandle) -> UInt64 {
 }
 
 ///|
+/// `true` until the handle is closed or taken.
 pub fn OwnedHandle::is_valid(self : OwnedHandle) -> Bool {
   win32_handle_is_valid_ffi(self) != 0
 }

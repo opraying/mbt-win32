@@ -38,6 +38,7 @@ pub impl Show for Guid with output(self, logger) {
 pub extend Guid with Show::{output}
 
 ///|
+/// Build a `Guid` from its `Data1`..`Data3` fields and the 8 `Data4` bytes.
 pub fn Guid::new(
   data1 : UInt32,
   data2 : UInt16,
@@ -109,6 +110,8 @@ pub fn iid_iunknown() -> Guid {
 }
 
 ///|
+/// Owned (`+1`) COM interface pointer; the C finalizer calls `IUnknown::Release`.
+/// `release()` is idempotent, `clone()` calls `AddRef`.
 pub type ComPtr
 
 ///|
@@ -425,11 +428,14 @@ pub fn ComPtr::from_raw(raw : UInt64) -> ComPtr? {
 }
 
 ///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used
+/// (`defer keep_alive_com(p)`).
 pub fn ComPtr::raw(self : ComPtr) -> UInt64 {
   win32_com_raw_ffi(self)
 }
 
 ///|
+/// `true` once released (or when wrapping NULL).
 pub fn ComPtr::is_null(self : ComPtr) -> Bool {
   win32_com_is_null_ffi(self) != 0
 }
@@ -466,16 +472,20 @@ pub fn ComPtr::query_interface(
 }
 
 ///|
+/// Call vtable `slot` with no arguments besides `this`, releasing the MoonBit GIL;
+/// returns the 32-bit result (`HRESULT` for most methods).
 pub fn ComPtr::call0(self : ComPtr, slot : Int) -> Int32 {
   win32_com_call_0_ffi(self, slot)
 }
 
 ///|
+/// Call vtable `slot` with 1 integer/pointer argument (see `call0`).
 pub fn ComPtr::call1(self : ComPtr, slot : Int, a0 : UInt64) -> Int32 {
   win32_com_call_1_ffi(self, slot, a0)
 }
 
 ///|
+/// Call vtable `slot` with 2 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call2(
   self : ComPtr,
   slot : Int,
@@ -486,6 +496,7 @@ pub fn ComPtr::call2(
 }
 
 ///|
+/// Call vtable `slot` with 3 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call3(
   self : ComPtr,
   slot : Int,
@@ -497,6 +508,7 @@ pub fn ComPtr::call3(
 }
 
 ///|
+/// Call vtable `slot` with 4 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call4(
   self : ComPtr,
   slot : Int,
@@ -509,6 +521,7 @@ pub fn ComPtr::call4(
 }
 
 ///|
+/// Call vtable `slot` with 5 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call5(
   self : ComPtr,
   slot : Int,
@@ -522,6 +535,7 @@ pub fn ComPtr::call5(
 }
 
 ///|
+/// Call vtable `slot` with 6 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call6(
   self : ComPtr,
   slot : Int,
@@ -536,6 +550,7 @@ pub fn ComPtr::call6(
 }
 
 ///|
+/// Call vtable `slot` with 7 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call7(
   self : ComPtr,
   slot : Int,
@@ -551,6 +566,7 @@ pub fn ComPtr::call7(
 }
 
 ///|
+/// Call vtable `slot` with 8 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call8(
   self : ComPtr,
   slot : Int,
@@ -567,6 +583,7 @@ pub fn ComPtr::call8(
 }
 
 ///|
+/// Call vtable `slot` with 9 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call9(
   self : ComPtr,
   slot : Int,
@@ -584,6 +601,7 @@ pub fn ComPtr::call9(
 }
 
 ///|
+/// Call vtable `slot` with 10 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call10(
   self : ComPtr,
   slot : Int,
@@ -602,6 +620,7 @@ pub fn ComPtr::call10(
 }
 
 ///|
+/// Call vtable `slot` with 11 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call11(
   self : ComPtr,
   slot : Int,
@@ -621,6 +640,7 @@ pub fn ComPtr::call11(
 }
 
 ///|
+/// Call vtable `slot` with 12 integer/pointer arguments (see `call0`).
 pub fn ComPtr::call12(
   self : ComPtr,
   slot : Int,

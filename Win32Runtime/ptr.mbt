@@ -22,6 +22,7 @@
 /// helper still returns the address (Win32 will mis-read).
 
 ///|
+/// The `NULL` pointer argument (`0UL`).
 pub fn null_ptr() -> UInt64 {
   0UL
 }

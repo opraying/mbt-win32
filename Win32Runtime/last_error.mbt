@@ -35,6 +35,8 @@ pub fn get_last_error() -> UInt32 {
 let stub_last_error : Array[UInt32] = [0U]
 
 ///|
+/// The calling thread's last Win32 error (`GetLastError`; a test-settable value
+/// off Windows).
 #cfg(not(platform="windows"))
 pub fn get_last_error() -> UInt32 {
   // Touch a always-present `@Errhandlingapi` constant so the import stays
@@ -51,6 +53,7 @@ pub fn set_last_error(code : UInt32) -> Unit {
 }
 
 ///|
+/// Set the calling thread's last Win32 error (`SetLastError`).
 #cfg(not(platform="windows"))
 pub fn set_last_error(code : UInt32) -> Unit {
   let _ = @Errhandlingapi.WIN32_PACKAGE
