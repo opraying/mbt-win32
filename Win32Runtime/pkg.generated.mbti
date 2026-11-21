@@ -113,6 +113,8 @@ pub fn live_hstrings() -> Int32
 
 pub fn live_threads() -> Int32
 
+pub fn monotonic_now_ns() -> Int64
+
 pub fn null_ptr() -> UInt64
 
 pub fn point_pack(Int32, Int32) -> Int64
@@ -120,6 +122,8 @@ pub fn point_pack(Int32, Int32) -> Int64
 pub fn point_x(Int64) -> Int32
 
 pub fn point_y(Int64) -> Int32
+
+pub fn process_rss_kb() -> Int64
 
 pub fn ptr_is_null(UInt64) -> Bool
 
@@ -267,7 +271,6 @@ pub fn Win32Failure::to_string(Self) -> String
 pub impl Show for Win32Failure
 
 // Types and methods
-#external
 pub type ComPtr
 pub fn ComPtr::call0(Self, Int32) -> Int32
 pub fn ComPtr::call1(Self, Int32, UInt64) -> Int32
@@ -324,7 +327,6 @@ pub fn Guid::to_bytes(Self) -> Bytes
 pub fn Guid::to_repr(Self) -> @debug.Repr
 pub fn Guid::to_string(Self) -> String
 
-#external
 pub type HString
 pub fn HString::delete(Self) -> Unit
 pub fn HString::from_raw(UInt64) -> Self
@@ -344,7 +346,6 @@ pub fn Luid::not_equal(Self, Self) -> Bool
 pub fn Luid::to_bytes(Self) -> Bytes
 pub fn Luid::to_repr(Self) -> @debug.Repr
 
-#external
 pub type OwnedHandle
 pub fn OwnedHandle::close(Self) -> Result[Unit, UInt32]
 pub fn OwnedHandle::from_raw(UInt64) -> Self?

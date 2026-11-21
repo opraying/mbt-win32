@@ -322,6 +322,9 @@ int32_t win32_test_gil_free_elsewhere(void) {
 #ifndef _WIN32
 #include <time.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#endif
 #endif
 
 MOONBIT_FFI_EXPORT
@@ -336,6 +339,171 @@ int64_t win32_test_now_ns(void) {
   clock_gettime(CLOCK_MONOTONIC, &ts);
   return (int64_t)ts.tv_sec * 1000000000LL + (int64_t)ts.tv_nsec;
 #endif
+}
+
+MOONBIT_FFI_EXPORT
+int64_t win32_process_rss_kb(void) {
+#ifdef _WIN32
+  typedef struct {
+    DWORD cb;
+    DWORD PageFaultCount;
+    SIZE_T PeakWorkingSetSize;
+    SIZE_T WorkingSetSize;
+    SIZE_T QuotaPeakPagedPoolUsage;
+    SIZE_T QuotaPagedPoolUsage;
+    SIZE_T QuotaPeakNonPagedPoolUsage;
+    SIZE_T QuotaNonPagedPoolUsage;
+    SIZE_T PagefileUsage;
+    SIZE_T PeakPagefileUsage;
+  } win32_pmc_t;
+  typedef BOOL(WINAPI *k32_get_pmc_fn)(HANDLE, win32_pmc_t *, DWORD);
+  HMODULE hk32 = GetModuleHandleW(L"kernel32.dll");
+  if (hk32 != NULL) {
+    k32_get_pmc_fn fn = (k32_get_pmc_fn)GetProcAddress(hk32, "K32GetProcessMemoryInfo");
+    if (fn != NULL) {
+      win32_pmc_t pmc;
+      memset(&pmc, 0, sizeof(pmc));
+      pmc.cb = sizeof(pmc);
+      if (fn(GetCurrentProcess(), &pmc, sizeof(pmc))) {
+        return (int64_t)(pmc.WorkingSetSize / 1024u);
+      }
+    }
+  }
+  return 0;
+#elif defined(__APPLE__)
+  struct mach_task_basic_info info;
+  mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;
+  if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO,
+                (task_info_t)&info, &count) == KERN_SUCCESS) {
+    return (int64_t)(info.resident_size / 1024u);
+  }
+  return 0;
+#else
+  FILE *f = fopen("/proc/self/statm", "r");
+  if (!f) return 0;
+  long size = 0, resident = 0;
+  int ok = fscanf(f, "%ld %ld", &size, &resident);
+  fclose(f);
+  if (ok == 2) {
+    long ps = sysconf(_SC_PAGESIZE);
+    return (int64_t)((resident * ps) / 1024L);
+  }
+  return 0;
+#endif
+}
+
+typedef struct {
+  int64_t shared_non_atomic; /* mutated ONLY while holding the GIL */
+  int32_t iters;
+  int32_t err_mismatch;
+} gil_stress_ctx_t;
+
+#ifdef _WIN32
+static DWORD WINAPI gil_stress_worker(LPVOID param) {
+#else
+static void *gil_stress_worker(void *param) {
+#endif
+  gil_stress_ctx_t *ctx = (gil_stress_ctx_t *)param;
+  int32_t i;
+  for (i = 0; i < ctx->iters; i++) {
+    int32_t acq = win32_gil_callback_enter();
+    /* Simulate non-atomic MoonBit RC mutation + nested release/restore */
+    int64_t v = ctx->shared_non_atomic;
+    ctx->shared_non_atomic = v + 1;
+    if ((i & 63) == 0) {
+      /* Exercise source_acquire/release inside foreign callback (must not adopt) */
+      win32_gil_source_acquire();
+      win32_gil_source_release();
+    }
+    if ((i & 127) == 0) {
+      int32_t tok = win32_gil_release();
+#ifdef _WIN32
+      SetLastError(12345u);
+      win32_gil_restore(tok);
+      if (GetLastError() != 12345u) {
+        ctx->err_mismatch = 1;
+      }
+#else
+      win32_gil_restore(tok);
+#endif
+    }
+    win32_gil_callback_exit(acq);
+  }
+  win32_gil_source_release();
+#ifdef _WIN32
+  return 0;
+#else
+  return NULL;
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+int64_t win32_test_gil_stress(int32_t nthreads, int32_t iters) {
+  if (nthreads <= 0 || nthreads > 32 || iters <= 0) return -1;
+  gil_stress_ctx_t ctx = {0, iters, 0};
+  int32_t i;
+#ifdef _WIN32
+  HANDLE hs[32];
+  for (i = 0; i < nthreads; i++) {
+    win32_gil_source_acquire();
+    hs[i] = CreateThread(NULL, 0, gil_stress_worker, &ctx, 0, NULL);
+    if (hs[i] == NULL) {
+      win32_gil_source_release();
+      return -1;
+    }
+  }
+  /* Main thread repeatedly releases/restores GIL while workers hammer it */
+  for (i = 0; i < iters; i++) {
+    int32_t tok = win32_gil_release();
+    SetLastError(54321u);
+    win32_gil_restore(tok);
+    if (GetLastError() != 54321u) {
+      ctx.err_mismatch = 1;
+    }
+    if (GIL_HELD()) {
+      ctx.shared_non_atomic += 1;
+    } else {
+      break;
+    }
+  }
+  int32_t tok = win32_gil_release();
+  WaitForMultipleObjects((DWORD)nthreads, hs, TRUE, INFINITE);
+  win32_gil_restore(tok);
+  for (i = 0; i < nthreads; i++) CloseHandle(hs[i]);
+#else
+  pthread_t ts[32];
+  for (i = 0; i < nthreads; i++) {
+    win32_gil_source_acquire();
+    if (pthread_create(&ts[i], NULL, gil_stress_worker, &ctx) != 0) {
+      win32_gil_source_release();
+      return -1;
+    }
+  }
+  /* Main thread repeatedly releases/restores GIL while workers hammer it */
+  int64_t main_incs = 0;
+  for (i = 0; i < iters; i++) {
+    int32_t tok = win32_gil_release();
+    win32_gil_restore(tok);
+    if (GIL_HELD()) {
+      ctx.shared_non_atomic += 1;
+      main_incs += 1;
+    } else {
+      /* All workers already finished and dropped g_gil_sources to 0 */
+      break;
+    }
+  }
+  int32_t tok = win32_gil_release();
+  for (i = 0; i < nthreads; i++) pthread_join(ts[i], NULL);
+  win32_gil_restore(tok);
+  if (ctx.err_mismatch || GIL_HELD() || atomic_load_i64(&g_gil_sources) != 0) {
+    return -1;
+  }
+  return ctx.shared_non_atomic - main_incs;
+#endif
+  if (ctx.err_mismatch || GIL_HELD() || atomic_load_i64(&g_gil_sources) != 0) {
+    return -1;
+  }
+  return (int64_t)nthreads * (int64_t)iters;
 }
 
 typedef struct {

@@ -7,7 +7,6 @@
 /// `take()` to transfer ownership of the raw `HANDLE` out without closing.
 
 ///|
-#external
 pub type OwnedHandle
 
 ///|

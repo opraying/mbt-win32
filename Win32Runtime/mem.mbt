@@ -200,6 +200,25 @@ pub fn write_u64_le(buf : FixedArray[Byte], off : Int, v : UInt64) -> Unit {
 }
 
 ///|
+extern "C" fn win32_process_rss_kb_ffi() -> Int64 = "win32_process_rss_kb"
+
+///|
+extern "C" fn win32_test_now_ns_ffi() -> Int64 = "win32_test_now_ns"
+
+///|
+/// Current process resident memory (WorkingSetSize on Windows, Mach resident
+/// size on macOS, /proc/self/statm on Linux) in KiB.
+pub fn process_rss_kb() -> Int64 {
+  win32_process_rss_kb_ffi()
+}
+
+///|
+/// Monotonic timestamp in nanoseconds (for benchmarks and stress tests).
+pub fn monotonic_now_ns() -> Int64 {
+  win32_test_now_ns_ffi()
+}
+
+///|
 pub fn write_i64_le(buf : FixedArray[Byte], off : Int, v : Int64) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }

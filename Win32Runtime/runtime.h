@@ -63,6 +63,9 @@ MOONBIT_FFI_EXPORT int32_t win32_gil_adopted(void);
 MOONBIT_FFI_EXPORT int32_t win32_test_gil_free_elsewhere(void);
 MOONBIT_FFI_EXPORT int32_t win32_test_gil_foreign_callback(void);
 MOONBIT_FFI_EXPORT int32_t win32_test_gil_restore_race(void);
+MOONBIT_FFI_EXPORT int64_t win32_test_gil_stress(int32_t nthreads, int32_t iters);
+MOONBIT_FFI_EXPORT int64_t win32_test_now_ns(void);
+MOONBIT_FFI_EXPORT int64_t win32_process_rss_kb(void);
 
 /*
  * Keep-alive barriers (Perceus RC): prevent the MoonBit compiler from dropping

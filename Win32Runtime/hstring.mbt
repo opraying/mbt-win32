@@ -10,7 +10,6 @@
 /// does not increment `live_hstrings()`.
 
 ///|
-#external
 pub type HString
 
 ///|

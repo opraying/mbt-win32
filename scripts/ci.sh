@@ -108,6 +108,7 @@ EXAMPLES=(
   examples/admin_smoke
   examples/http_smoke
   examples/sysmon_app
+  examples/stress_win_e2e
 )
 
 # 0-warning gate. unused_package (0029) is exempt on the host: Typed code is

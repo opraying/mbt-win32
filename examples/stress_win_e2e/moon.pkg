@@ -1,0 +1,16 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Foundation",
+  "opraying/win32/Fileapi",
+  "opraying/win32/Synchapi",
+  "opraying/win32/Threadpoolapiset",
+  "opraying/win32/Wingdi",
+  "opraying/win32/Roapi",
+  "opraying/win32/WinRT",
+  "opraying/win32/Windows_Data_Json",
+  "opraying/win32/Windows_Storage",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

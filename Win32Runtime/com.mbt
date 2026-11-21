@@ -96,7 +96,6 @@ pub fn iid_iunknown() -> Guid {
 }
 
 ///|
-#external
 pub type ComPtr
 
 ///|
