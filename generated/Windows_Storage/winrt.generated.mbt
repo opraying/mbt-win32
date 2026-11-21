@@ -1590,9 +1590,8 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  let w_f1b = Bytes::from_array(w_f1)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
-    items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le(w_f1b, w_i * 8))
+    items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }

@@ -74,6 +74,22 @@ pub fn Guid::to_bytes(self : Guid) -> Bytes {
 }
 
 ///|
+/// Decode a 16-byte little-endian GUID at `off` of a scratch buffer (an
+/// `[out] GUID*` filled by the callee) without an intermediate `Bytes` copy.
+/// `None` when fewer than 16 bytes remain.
+pub fn Guid::from_fixed(b : FixedArray[Byte], off : Int) -> Guid? {
+  if off < 0 || b.length() - off < 16 {
+    return None
+  }
+  Some({
+    data1: read_u32_le_fixed(b, off),
+    data2: read_u16_le_fixed(b, off + 4),
+    data3: read_u16_le_fixed(b, off + 6),
+    data4: Bytes::makei(8, i => b[off + 8 + i]),
+  })
+}
+
+///|
 /// Decode from 16-byte Windows `GUID` binary layout.
 pub fn Guid::from_bytes(b : Bytes) -> Guid? {
   if b.length() < 16 {

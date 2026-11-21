@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "8"
+pub const WINRT_EMIT_SCHEMA : String = "10"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -647,6 +647,7 @@ priv struct RtStruct {
   align : Int
   fields : Array[(String, RtMap, Int)]
   mut used_read : Bool
+  mut used_read_fixed : Bool
   mut used_write : Bool
 }
 
@@ -663,6 +664,7 @@ priv struct RtEmitter {
   mut use_adopt_opt : Bool
   mut use_take_string : Bool
   mut use_guid_at : Bool
+  mut use_guid_at_fixed : Bool
   mut use_put_guid : Bool
   mut use_recv : Bool
   mut use_recv_bytes : Bool
@@ -810,6 +812,7 @@ fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
         align,
         fields,
         used_read: false,
+        used_read_fixed: false,
         used_write: false,
       }
       self.structs.set(t.n, s)
@@ -821,10 +824,17 @@ fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
 
 ///|
 /// Record that the read (or write) helper of a struct / Guid is emitted.
-fn RtEmitter::mark(self : RtEmitter, m : RtMap, write : Bool) -> Unit {
+fn RtEmitter::mark(
+  self : RtEmitter,
+  m : RtMap,
+  write : Bool,
+  fixed? : Bool = false,
+) -> Unit {
   if m.code == "guid" {
     if write {
       self.use_put_guid = true
+    } else if fixed {
+      self.use_guid_at_fixed = true
     } else {
       self.use_guid_at = true
     }
@@ -837,11 +847,13 @@ fn RtEmitter::mark(self : RtEmitter, m : RtMap, write : Bool) -> Unit {
     if s.snake == m.wrap {
       if write {
         s.used_write = true
+      } else if fixed {
+        s.used_read_fixed = true
       } else {
         s.used_read = true
       }
       for f in s.fields {
-        self.mark(f.1, write)
+        self.mark(f.1, write, fixed~)
       }
     }
   }
@@ -899,33 +911,43 @@ fn rt_off(base : String, n : Int) -> String {
 ///|
 /// Expression reading one `m` from `Bytes` `b` at offset `o`. Strings and
 /// interface pointers are adopted (receive-array elements).
-fn RtEmitter::read_expr(self : RtEmitter, m : RtMap, b : String, o : String) -> String {
+/// `fixed`: `b` is a `FixedArray[Byte]` scratch buffer (out / fill params), read
+/// in place with the `*_fixed` readers instead of copying it into `Bytes`.
+fn RtEmitter::read_expr(
+  self : RtEmitter,
+  m : RtMap,
+  b : String,
+  o : String,
+  fixed? : Bool = false,
+) -> String {
+  let sfx = if fixed { "_fixed" } else { "" }
   match m.code {
     "b1" => "(\{b}[\{o}] != b'\\x00')"
     "u1" | "i1" => "\{b}[\{o}]"
-    "i2" => "@Win32Runtime.read_i16_le(\{b}, \{o})"
-    "u2" | "c2" => "@Win32Runtime.read_u16_le(\{b}, \{o})"
-    "i4" => "@Win32Runtime.read_i32_le(\{b}, \{o})"
-    "u4" => "@Win32Runtime.read_u32_le(\{b}, \{o})"
-    "i8" => "@Win32Runtime.read_i64_le(\{b}, \{o})"
-    "u8" => "@Win32Runtime.read_u64_le(\{b}, \{o})"
-    "f4" => "@Win32Runtime.read_f32_le(\{b}, \{o})"
-    "f8" => "@Win32Runtime.read_f64_le(\{b}, \{o})"
+    "i2" => "@Win32Runtime.read_i16_le\{sfx}(\{b}, \{o})"
+    "u2" | "c2" => "@Win32Runtime.read_u16_le\{sfx}(\{b}, \{o})"
+    "i4" => "@Win32Runtime.read_i32_le\{sfx}(\{b}, \{o})"
+    "u4" => "@Win32Runtime.read_u32_le\{sfx}(\{b}, \{o})"
+    "i8" => "@Win32Runtime.read_i64_le\{sfx}(\{b}, \{o})"
+    "u8" => "@Win32Runtime.read_u64_le\{sfx}(\{b}, \{o})"
+    "f4" => "@Win32Runtime.read_f32_le\{sfx}(\{b}, \{o})"
+    "f8" => "@Win32Runtime.read_f64_le\{sfx}(\{b}, \{o})"
     "guid" => {
-      self.mark(m, false)
-      "winrt_guid_at(\{b}, \{o})"
+      self.mark(m, false, fixed~)
+      "winrt_guid_at\{sfx}(\{b}, \{o})"
     }
     "struct" => {
-      self.mark(m, false)
-      "winrt_read_\{m.wrap}(\{b}, \{o})"
+      self.mark(m, false, fixed~)
+      "winrt_read_\{m.wrap}\{sfx}(\{b}, \{o})"
     }
     "string" => {
       self.use_take_string = true
-      "winrt_take_string(@Win32Runtime.read_u64_le(\{b}, \{o}))"
+      "winrt_take_string(@Win32Runtime.read_u64_le\{sfx}(\{b}, \{o}))"
     }
-    "com" => "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(\{b}, \{o}))"
+    "com" =>
+      "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le\{sfx}(\{b}, \{o}))"
     "wrap" =>
-      "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(\{b}, \{o})).map(p => \{m.wrap}::from_com(p))"
+      "@Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le\{sfx}(\{b}, \{o})).map(p => \{m.wrap}::from_com(p))"
     _ => "()"
   }
 }
@@ -985,7 +1007,7 @@ fn RtEmitter::out_expr(
     "u8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0)"
     "f4" => "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(\{buf}, 0))"
     "f8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0).reinterpret_as_double()"
-    "guid" | "struct" => self.read_expr(m, "Bytes::from_array(\{buf})", "0")
+    "guid" | "struct" => self.read_expr(m, buf, "0", fixed=true)
     "string" => {
       self.use_take_string = true
       self.use_out = true
@@ -1203,12 +1225,11 @@ fn RtEmitter::emit_method(
         )
         args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
         args.push("@Win32Runtime.fixed_bytes_ptr(\{fb})")
-        post.push("let \{fb}b = Bytes::from_array(\{fb})")
         post.push(
           "for w_i = 0; w_i < \{pn}.length(); w_i = w_i + 1 {",
         )
         post.push(
-          "  \{pn}[w_i] = \{self.read_expr(em, fb + "b", "w_i * \{em.size}")}",
+          "  \{pn}[w_i] = \{self.read_expr(em, fb, "w_i * \{em.size}", fixed=true)}",
         )
         post.push("}")
         continue
@@ -1739,6 +1760,16 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
     self.line("  \{s.mbt}::{ \{parts.join(", ")} }")
     self.line("}")
   }
+  if s.used_read_fixed {
+    self.line("")
+    self.line("///|")
+    self.line(
+      "fn winrt_read_\{s.snake}_fixed(b : FixedArray[Byte], off : Int) -> \{s.mbt} {",
+    )
+    let parts = s.fields.map(f => "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2), fixed=true)}")
+    self.line("  \{s.mbt}::{ \{parts.join(", ")} }")
+    self.line("}")
+  }
   if s.used_write {
     self.line("")
     self.line("///|")
@@ -1936,6 +1967,7 @@ pub fn emit_winrt_mbt(
     use_adopt_opt: false,
     use_take_string: false,
     use_guid_at: false,
+    use_guid_at_fixed: false,
     use_put_guid: false,
     use_recv: false,
     use_recv_bytes: false,
@@ -2024,7 +2056,12 @@ pub fn emit_winrt_mbt(
   }
   if body.use_guid_at {
     head.write_string(
-      "\n///|\n/// Decode a 16-byte GUID at `off`.\nfn winrt_guid_at(b : Bytes, off : Int) -> @Win32Runtime.Guid {\n  let g = FixedArray::make(16, b'\\x00')\n  for i = 0; i < 16; i = i + 1 {\n    g[i] = b[off + i]\n  }\n  match @Win32Runtime.Guid::from_bytes(Bytes::from_array(g)) {\n    Some(v) => v\n    None => abort(\"WinRT: short GUID buffer\")\n  }\n}\n",
+      "\n///|\n/// Decode a 16-byte GUID at `off` (received-array element).\nfn winrt_guid_at(b : Bytes, off : Int) -> @Win32Runtime.Guid {\n  @Win32Runtime.Guid::{\n    data1: @Win32Runtime.read_u32_le(b, off),\n    data2: @Win32Runtime.read_u16_le(b, off + 4),\n    data3: @Win32Runtime.read_u16_le(b, off + 6),\n    data4: Bytes::makei(8, i => b[off + 8 + i]),\n  }\n}\n",
+    )
+  }
+  if body.use_guid_at_fixed {
+    head.write_string(
+      "\n///|\n/// Decode a 16-byte GUID at `off` of a scratch buffer (no `Bytes` copy).\nfn winrt_guid_at_fixed(b : FixedArray[Byte], off : Int) -> @Win32Runtime.Guid {\n  match @Win32Runtime.Guid::from_fixed(b, off) {\n    Some(v) => v\n    None => abort(\"WinRT: short GUID buffer\")\n  }\n}\n",
     )
   }
   if body.use_put_guid {

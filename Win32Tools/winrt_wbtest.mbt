@@ -259,14 +259,14 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
     s in [
       // Guid return: 16-byte retval buffer; Guid in: pointer to a pinned copy.
       "pub fn IAbi::get_guid(self : IAbi) -> @Win32Runtime.Guid raise", "let w_out0 = FixedArray::make(16, b'\\x00')",
-      "winrt_guid_at(Bytes::from_array(w_out0), 0)", "let w_b0 = value.to_bytes()",
+      "winrt_guid_at_fixed(w_out0, 0)", "let w_b0 = value.to_bytes()",
       "self.ptr.call1(7, @Win32Runtime.bytes_ptr(w_b0))",
       // 8-byte struct by value: raw bits in an integer register (no fp_mask).
        "pub fn IAbi::put_point(self : IAbi, value : Point) -> Unit raise", "self.ptr.call1(8, @Win32Runtime.struct_arg_fixed(w_v0, 8))",
       // 16-byte struct (f4, b1 padded, f8 at offset 8): pointer to a copy; out buffer 16.
-       "pub fn IAbi::get_rect(self : IAbi) -> Rect raise", "winrt_read_rect(Bytes::from_array(w_out0), 0)",
+       "pub fn IAbi::get_rect(self : IAbi) -> Rect raise", "winrt_read_rect_fixed(w_out0, 0)",
       "self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_v0))", "defer @Win32Runtime.keep_alive_fixed(w_v0)", "/// `T.Rect` (WinRT struct; 16 bytes, align 8).",
-      "pub(all) struct Rect {", "  height : Double", "flag: (b[off + 4] != b'\\x00'), height: @Win32Runtime.read_f64_le(b, off + 8)",
+      "pub(all) struct Rect {", "  height : Double", "flag: (b[off + 4] != b'\\x00'), height: @Win32Runtime.read_f64_le_fixed(b, off + 8)",
       "@Win32Runtime.write_f64_le(buf, off + 8, v.height)",
       // Receive-array of HSTRING: (UInt32*, T**), elements adopted, CoTaskMemFree.
        "pub fn IAbi::get_strings(self : IAbi) -> Array[String] raise", "self.ptr.call2(11, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))",
@@ -276,7 +276,7 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
        "pub fn IAbi::put_ints(self : IAbi, value : Array[Int]) -> Unit raise", "@Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)",
       "self.ptr.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))",
       // Fill-array: caller capacity, overwritten in place.
-       "pub fn IAbi::fill(self : IAbi, items : Array[UInt]) -> UInt raise", "items[w_i] = @Win32Runtime.read_u32_le(w_f0b, w_i * 4)",
+       "pub fn IAbi::fill(self : IAbi, items : Array[UInt]) -> UInt raise", "items[w_i] = @Win32Runtime.read_u32_le_fixed(w_f0, w_i * 4)",
       // [in] ref Int64: pointer to a copy.
        "pub fn IAbi::put_ref(self : IAbi, value : Int64) -> Unit raise", "@Win32Runtime.write_i64_le(w_v0, 0, value)",
       // [propget] interface -> Option; receive-array of interfaces -> Array[T?].
@@ -292,6 +292,9 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
   assert_eq(missing, [])
   // Point is only passed in: its reader is not emitted (no unused-fn warning).
   assert_false(out.contains("fn winrt_read_point("))
+  // Out / fill buffers are read in place: no per-call Bytes copy.
+  assert_false(out.contains("Bytes::from_array"))
+  assert_true(out.contains("fn winrt_read_rect_fixed(b : FixedArray[Byte], off : Int) -> Rect {"))
   assert_true(out.contains("fn winrt_write_point("))
 }
 

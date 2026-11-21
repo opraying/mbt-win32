@@ -46,13 +46,20 @@ fn winrt_take_string(raw : UInt64) -> String {
 }
 
 ///|
-/// Decode a 16-byte GUID at `off`.
+/// Decode a 16-byte GUID at `off` (received-array element).
 fn winrt_guid_at(b : Bytes, off : Int) -> @Win32Runtime.Guid {
-  let g = FixedArray::make(16, b'\x00')
-  for i = 0; i < 16; i = i + 1 {
-    g[i] = b[off + i]
+  @Win32Runtime.Guid::{
+    data1: @Win32Runtime.read_u32_le(b, off),
+    data2: @Win32Runtime.read_u16_le(b, off + 4),
+    data3: @Win32Runtime.read_u16_le(b, off + 6),
+    data4: Bytes::makei(8, i => b[off + 8 + i]),
   }
-  match @Win32Runtime.Guid::from_bytes(Bytes::from_array(g)) {
+}
+
+///|
+/// Decode a 16-byte GUID at `off` of a scratch buffer (no `Bytes` copy).
+fn winrt_guid_at_fixed(b : FixedArray[Byte], off : Int) -> @Win32Runtime.Guid {
+  match @Win32Runtime.Guid::from_fixed(b, off) {
     Some(v) => v
     None => abort("WinRT: short GUID buffer")
   }
@@ -711,7 +718,7 @@ pub fn IPropertyValue::get_guid(self : IPropertyValue) -> @Win32Runtime.Guid rai
   let w_out0 = FixedArray::make(16, b'\x00')
   let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_guid_at(Bytes::from_array(w_out0), 0)
+  winrt_guid_at_fixed(w_out0, 0)
 }
 
 ///|
@@ -738,7 +745,7 @@ pub fn IPropertyValue::get_point(self : IPropertyValue) -> Point raise @Win32Run
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_read_point(Bytes::from_array(w_out0), 0)
+  winrt_read_point_fixed(w_out0, 0)
 }
 
 ///|
@@ -747,7 +754,7 @@ pub fn IPropertyValue::get_size(self : IPropertyValue) -> Size raise @Win32Runti
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_read_size(Bytes::from_array(w_out0), 0)
+  winrt_read_size_fixed(w_out0, 0)
 }
 
 ///|
@@ -756,7 +763,7 @@ pub fn IPropertyValue::get_rect(self : IPropertyValue) -> Rect raise @Win32Runti
   let w_out0 = FixedArray::make(16, b'\x00')
   let w_hr = self.ptr.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  winrt_read_rect(Bytes::from_array(w_out0), 0)
+  winrt_read_rect_fixed(w_out0, 0)
 }
 
 ///|
@@ -1857,6 +1864,11 @@ fn winrt_read_rect(b : Bytes, off : Int) -> Rect {
 }
 
 ///|
+fn winrt_read_rect_fixed(b : FixedArray[Byte], off : Int) -> Rect {
+  Rect::{ x: @Win32Runtime.read_f32_le_fixed(b, off), y: @Win32Runtime.read_f32_le_fixed(b, off + 4), width: @Win32Runtime.read_f32_le_fixed(b, off + 8), height: @Win32Runtime.read_f32_le_fixed(b, off + 12) }
+}
+
+///|
 fn winrt_write_rect(buf : FixedArray[Byte], off : Int, v : Rect) -> Unit {
   @Win32Runtime.write_f32_le(buf, off, v.x)
   @Win32Runtime.write_f32_le(buf, off + 4, v.y)
@@ -1885,6 +1897,11 @@ fn winrt_read_size(b : Bytes, off : Int) -> Size {
 }
 
 ///|
+fn winrt_read_size_fixed(b : FixedArray[Byte], off : Int) -> Size {
+  Size::{ width: @Win32Runtime.read_f32_le_fixed(b, off), height: @Win32Runtime.read_f32_le_fixed(b, off + 4) }
+}
+
+///|
 fn winrt_write_size(buf : FixedArray[Byte], off : Int, v : Size) -> Unit {
   @Win32Runtime.write_f32_le(buf, off, v.width)
   @Win32Runtime.write_f32_le(buf, off + 4, v.height)
@@ -1908,6 +1925,11 @@ pub extend Point with @debug.Debug::{to_repr}
 ///|
 fn winrt_read_point(b : Bytes, off : Int) -> Point {
   Point::{ x: @Win32Runtime.read_f32_le(b, off), y: @Win32Runtime.read_f32_le(b, off + 4) }
+}
+
+///|
+fn winrt_read_point_fixed(b : FixedArray[Byte], off : Int) -> Point {
+  Point::{ x: @Win32Runtime.read_f32_le_fixed(b, off), y: @Win32Runtime.read_f32_le_fixed(b, off + 4) }
 }
 
 ///|

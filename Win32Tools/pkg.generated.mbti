@@ -12,7 +12,7 @@ pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
-pub const WINRT_EMIT_SCHEMA : String = "8"
+pub const WINRT_EMIT_SCHEMA : String = "10"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 

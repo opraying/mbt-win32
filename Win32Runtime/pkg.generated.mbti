@@ -181,7 +181,11 @@ pub fn[T] raise_win32_error(UInt32) -> T raise Win32Failure
 
 pub fn read_f32_le(Bytes, Int32) -> Float
 
+pub fn read_f32_le_fixed(FixedArray[Byte], Int32) -> Float
+
 pub fn read_f64_le(Bytes, Int32) -> Double
+
+pub fn read_f64_le_fixed(FixedArray[Byte], Int32) -> Double
 
 pub fn read_i16_le(Bytes, Int32) -> Int32
 
@@ -382,6 +386,7 @@ pub(all) struct Guid {
 }
 pub fn Guid::equal(Self, Self) -> Bool
 pub fn Guid::from_bytes(Bytes) -> Self?
+pub fn Guid::from_fixed(FixedArray[Byte], Int32) -> Self?
 pub fn Guid::hash(Self) -> Int32
 pub fn Guid::hash_combine(Self, Hasher) -> Unit
 pub fn Guid::new(UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte) -> Self

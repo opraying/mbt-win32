@@ -96,3 +96,14 @@ pub fn write_f32_le(buf : FixedArray[Byte], off : Int, v : Float) -> Unit {
 pub fn write_f64_le(buf : FixedArray[Byte], off : Int, v : Double) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }
+///|
+/// `read_f32_le` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
+pub fn read_f32_le_fixed(b : FixedArray[Byte], off : Int) -> Float {
+  Float::reinterpret_from_uint(read_u32_le_fixed(b, off))
+}
+
+///|
+/// `read_f64_le` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
+pub fn read_f64_le_fixed(b : FixedArray[Byte], off : Int) -> Double {
+  read_u64_le_fixed(b, off).reinterpret_as_double()
+}
