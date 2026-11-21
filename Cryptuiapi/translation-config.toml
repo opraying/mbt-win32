@@ -20,3 +20,14 @@ CryptUIWizImport = true
 
 [link]
 msvc_libs = "cryptui.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CertSelectionGetSerializedBlob = true
+CryptUIDlgSelectCertificateFromStore = true
+CryptUIDlgViewCertificateW = true
+CryptUIDlgViewContext = true
+CryptUIWizDigitalSign = true
+CryptUIWizExport = true
+CryptUIWizImport = true

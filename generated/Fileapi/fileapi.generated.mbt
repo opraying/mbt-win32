@@ -120,7 +120,7 @@ pub extern "C" fn delete_file_w(lp_file_name : UInt64) -> Int32 = "DeleteFileW"
 /// Win32 API `FindClose` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
 #cfg(platform="windows")
-pub extern "C" fn find_close(h_find_file : UInt64) -> Int32 = "FindClose"
+pub extern "C" fn find_close_sys(h_find_file : UInt64) -> Int32 = "FindClose"
 
 ///|
 /// Win32 API `FindFirstFileW` (`KERNEL32.dll`).
@@ -143,7 +143,7 @@ pub extern "C" fn find_next_file_w(h_find_file : UInt64, lp_find_file_data : Byt
 /// Win32 API `FlushFileBuffers` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
 #cfg(platform="windows")
-pub extern "C" fn flush_file_buffers(h_file : UInt64) -> Int32 = "FlushFileBuffers"
+pub extern "C" fn flush_file_buffers_sys(h_file : UInt64) -> Int32 = "FlushFileBuffers"
 
 ///|
 /// Win32 API `GetDiskFreeSpaceExW` (`KERNEL32.dll`).
@@ -182,7 +182,7 @@ pub extern "C" fn get_file_size(h_file : UInt64, lp_file_size_high : UInt64) -> 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesizeex>
 #cfg(platform="windows")
 #borrow(lp_file_size)
-pub extern "C" fn get_file_size_ex(h_file : UInt64, lp_file_size : Bytes) -> Int32 = "GetFileSizeEx"
+pub extern "C" fn get_file_size_ex_sys(h_file : UInt64, lp_file_size : Bytes) -> Int32 = "GetFileSizeEx"
 
 ///|
 /// Win32 API `GetFileType` (`KERNEL32.dll`).
@@ -247,14 +247,14 @@ pub extern "C" fn remove_directory_w(lp_path_name : UInt64) -> Int32 = "RemoveDi
 /// Win32 API `SetEndOfFile` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
 #cfg(platform="windows")
-pub extern "C" fn set_end_of_file(h_file : UInt64) -> Int32 = "SetEndOfFile"
+pub extern "C" fn set_end_of_file_sys(h_file : UInt64) -> Int32 = "SetEndOfFile"
 
 ///|
 /// Win32 API `SetFilePointerEx` (`KERNEL32.dll`).
 /// - `lp_new_file_pointer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
 #cfg(platform="windows")
-pub extern "C" fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, lp_new_file_pointer : UInt64, dw_move_method : UInt32) -> Int32 = "SetFilePointerEx"
+pub extern "C" fn set_file_pointer_ex_sys(h_file : UInt64, li_distance_to_move : Int64, lp_new_file_pointer : UInt64, dw_move_method : UInt32) -> Int32 = "SetFilePointerEx"
 
 ///|
 /// Win32 API `WriteFile` (`KERNEL32.dll`).
@@ -265,4 +265,226 @@ pub extern "C" fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn write_file(h_file : UInt64, lp_buffer : UInt64, n_number_of_bytes_to_write : UInt32, lp_number_of_bytes_written : UInt64, lp_overlapped : UInt64) -> Int32 = "win32_nogil_Fileapi_WriteFile"
+
+///|
+/// `CreateDirectoryW` (`KERNEL32.dll`), idiomatic form of the raw `create_directory_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createdirectoryw>
+#cfg(platform="windows")
+pub fn create_directory(path_name : String, security_attributes? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
+  defer @Win32Runtime.keep_alive(path_name_w)
+  @Win32Runtime.check_win32_bool(create_directory_w(@Win32Runtime.wide_cstr_ptr(path_name_w), security_attributes))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_directory(path_name : String, security_attributes? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_name)
+  ignore(security_attributes)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateFileW` (`KERNEL32.dll`), idiomatic form of the raw `create_file_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilew>
+#cfg(platform="windows")
+pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_win32_handle(create_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, h_template_file))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(file_name)
+  ignore(desired_access)
+  ignore(share_mode)
+  ignore(security_attributes)
+  ignore(creation_disposition)
+  ignore(flags_and_attributes)
+  ignore(h_template_file)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteFileW` (`KERNEL32.dll`), idiomatic form of the raw `delete_file_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilew>
+#cfg(platform="windows")
+pub fn delete_file(file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_win32_bool(delete_file_w(@Win32Runtime.wide_cstr_ptr(file_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_file(file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FindClose` (`KERNEL32.dll`), idiomatic form of the raw `find_close_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
+#cfg(platform="windows")
+pub fn find_close(h_find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(find_close_sys(h_find_file))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn find_close(h_find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_find_file)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FlushFileBuffers` (`KERNEL32.dll`), idiomatic form of the raw `flush_file_buffers_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
+#cfg(platform="windows")
+pub fn flush_file_buffers(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_file_buffers_sys(h_file))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn flush_file_buffers(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetDiskFreeSpaceExW` (`KERNEL32.dll`), idiomatic form of the raw `get_disk_free_space_ex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getdiskfreespaceexw>
+#cfg(platform="windows")
+pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let directory_name_w = directory_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(directory_name_w)
+  let free_bytes_available_to_caller_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(free_bytes_available_to_caller_out)
+  let total_number_of_bytes_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(total_number_of_bytes_out)
+  let total_number_of_free_bytes_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(total_number_of_free_bytes_out)
+  @Win32Runtime.check_win32_bool(get_disk_free_space_ex_w(@Win32Runtime.wide_cstr_ptr_opt(directory_name_w), @Win32Runtime.bytes_ptr(free_bytes_available_to_caller_out), @Win32Runtime.bytes_ptr(total_number_of_bytes_out), @Win32Runtime.bytes_ptr(total_number_of_free_bytes_out)))
+  (@Win32Runtime.read_u64_le(free_bytes_available_to_caller_out, 0), @Win32Runtime.read_u64_le(total_number_of_bytes_out, 0), @Win32Runtime.read_u64_le(total_number_of_free_bytes_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(directory_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetFileAttributesW` (`KERNEL32.dll`), idiomatic form of the raw `get_file_attributes_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesw>
+#cfg(platform="windows")
+pub fn get_file_attributes(file_name : String) -> UInt32 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  get_file_attributes_w(@Win32Runtime.wide_cstr_ptr(file_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_file_attributes(file_name : String) -> UInt32 {
+  ignore(file_name)
+  0U
+}
+
+///|
+/// `GetFileSizeEx` (`KERNEL32.dll`), idiomatic form of the raw `get_file_size_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesizeex>
+#cfg(platform="windows")
+pub fn get_file_size_ex(h_file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+  let file_size_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_file_size_ex_sys(h_file, file_size_out))
+  @Win32Runtime.read_u64_le(file_size_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_file_size_ex(h_file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RemoveDirectoryW` (`KERNEL32.dll`), idiomatic form of the raw `remove_directory_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-removedirectoryw>
+#cfg(platform="windows")
+pub fn remove_directory(path_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
+  defer @Win32Runtime.keep_alive(path_name_w)
+  @Win32Runtime.check_win32_bool(remove_directory_w(@Win32Runtime.wide_cstr_ptr(path_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn remove_directory(path_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(path_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetEndOfFile` (`KERNEL32.dll`), idiomatic form of the raw `set_end_of_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
+#cfg(platform="windows")
+pub fn set_end_of_file(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_end_of_file_sys(h_file))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_end_of_file(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetFilePointerEx` (`KERNEL32.dll`), idiomatic form of the raw `set_file_pointer_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
+#cfg(platform="windows")
+pub fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
+  let new_file_pointer_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(new_file_pointer_out)
+  @Win32Runtime.check_win32_bool(set_file_pointer_ex_sys(h_file, li_distance_to_move, @Win32Runtime.bytes_ptr(new_file_pointer_out), move_method))
+  @Win32Runtime.read_u64_le(new_file_pointer_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_file_pointer_ex(h_file : UInt64, li_distance_to_move : Int64, move_method : UInt32) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  ignore(li_distance_to_move)
+  ignore(move_method)
+  @Win32Runtime.raise_not_implemented()
+}
 

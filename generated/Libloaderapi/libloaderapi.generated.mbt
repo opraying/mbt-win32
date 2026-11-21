@@ -10,13 +10,13 @@ pub const WIN32_PACKAGE : String = "Libloaderapi"
 /// - `new_directory`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
 #cfg(platform="windows")
-pub extern "C" fn add_dll_directory(new_directory : UInt64) -> UInt64 = "AddDllDirectory"
+pub extern "C" fn add_dll_directory_sys(new_directory : UInt64) -> UInt64 = "AddDllDirectory"
 
 ///|
 /// Win32 API `DisableThreadLibraryCalls` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
 #cfg(platform="windows")
-pub extern "C" fn disable_thread_library_calls(h_lib_module : UInt64) -> Int32 = "DisableThreadLibraryCalls"
+pub extern "C" fn disable_thread_library_calls_sys(h_lib_module : UInt64) -> Int32 = "DisableThreadLibraryCalls"
 
 ///|
 /// Win32 API `FindResourceExW` (`KERNEL32.dll`).
@@ -95,7 +95,7 @@ pub extern "C" fn get_module_handle_w(lp_module_name : UInt64) -> UInt64 = "GetM
 /// - `lp_proc_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
 #cfg(platform="windows")
-pub extern "C" fn get_proc_address(h_module : UInt64, lp_proc_name : UInt64) -> UInt64 = "GetProcAddress"
+pub extern "C" fn get_proc_address_sys(h_module : UInt64, lp_proc_name : UInt64) -> UInt64 = "GetProcAddress"
 
 ///|
 /// Win32 API `LoadLibraryA` (`KERNEL32.dll`).
@@ -132,20 +132,20 @@ pub extern "C" fn load_library_w(lp_lib_file_name : UInt64) -> UInt64 = "LoadLib
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
 #cfg(platform="windows")
-pub extern "C" fn load_resource(h_module : UInt64, h_res_info : UInt64) -> UInt64 = "LoadResource"
+pub extern "C" fn load_resource_sys(h_module : UInt64, h_res_info : UInt64) -> UInt64 = "LoadResource"
 
 ///|
 /// Win32 API `RemoveDllDirectory` (`KERNEL32.dll`).
 /// - `cookie`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
 #cfg(platform="windows")
-pub extern "C" fn remove_dll_directory(cookie : UInt64) -> Int32 = "RemoveDllDirectory"
+pub extern "C" fn remove_dll_directory_sys(cookie : UInt64) -> Int32 = "RemoveDllDirectory"
 
 ///|
 /// Win32 API `SetDefaultDllDirectories` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>
 #cfg(platform="windows")
-pub extern "C" fn set_default_dll_directories(directory_flags : UInt32) -> Int32 = "SetDefaultDllDirectories"
+pub extern "C" fn set_default_dll_directories_sys(directory_flags : UInt32) -> Int32 = "SetDefaultDllDirectories"
 
 ///|
 /// Win32 API `SizeofResource` (`KERNEL32.dll`).
@@ -153,4 +153,174 @@ pub extern "C" fn set_default_dll_directories(directory_flags : UInt32) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource>
 #cfg(platform="windows")
 pub extern "C" fn sizeof_resource(h_module : UInt64, h_res_info : UInt64) -> UInt32 = "SizeofResource"
+
+///|
+/// `AddDllDirectory` (`KERNEL32.dll`), idiomatic form of the raw `add_dll_directory_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
+#cfg(platform="windows")
+pub fn add_dll_directory(new_directory : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let new_directory_w = @Win32Runtime.to_wide_cstr(new_directory)
+  defer @Win32Runtime.keep_alive(new_directory_w)
+  @Win32Runtime.check_win32_handle(add_dll_directory_sys(@Win32Runtime.wide_cstr_ptr(new_directory_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_dll_directory(new_directory : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(new_directory)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DisableThreadLibraryCalls` (`KERNEL32.dll`), idiomatic form of the raw `disable_thread_library_calls_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
+#cfg(platform="windows")
+pub fn disable_thread_library_calls(h_lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(disable_thread_library_calls_sys(h_lib_module))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn disable_thread_library_calls(h_lib_module : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_lib_module)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetModuleHandleExW` (`KERNEL32.dll`), idiomatic form of the raw `get_module_handle_ex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw>
+#cfg(platform="windows")
+pub fn get_module_handle_ex(flags? : UInt32 = 0U, module_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let module_name_w = module_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(module_name_w)
+  let ph_module_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_module_handle_ex_w(flags, @Win32Runtime.wide_cstr_ptr_opt(module_name_w), ph_module_out))
+  @Win32Runtime.read_u64_le(ph_module_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_module_handle_ex(flags? : UInt32 = 0U, module_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(flags)
+  ignore(module_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetModuleHandleW` (`KERNEL32.dll`), idiomatic form of the raw `get_module_handle_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew>
+#cfg(platform="windows")
+pub fn get_module_handle(module_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let module_name_w = module_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(module_name_w)
+  @Win32Runtime.check_win32_handle(get_module_handle_w(@Win32Runtime.wide_cstr_ptr_opt(module_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_module_handle(module_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(module_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetProcAddress` (`KERNEL32.dll`), idiomatic form of the raw `get_proc_address_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
+#cfg(platform="windows")
+pub fn get_proc_address(h_module : UInt64, proc_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let proc_name_a = @Win32Runtime.to_cstr(proc_name)
+  defer @Win32Runtime.keep_alive(proc_name_a)
+  @Win32Runtime.check_win32_handle(get_proc_address_sys(h_module, @Win32Runtime.cstr_ptr(proc_name_a)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_proc_address(h_module : UInt64, proc_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_module)
+  ignore(proc_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LoadLibraryExW` (`KERNEL32.dll`), idiomatic form of the raw `load_library_ex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw>
+#cfg(platform="windows")
+pub fn load_library_ex(lib_file_name : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let lib_file_name_w = @Win32Runtime.to_wide_cstr(lib_file_name)
+  defer @Win32Runtime.keep_alive(lib_file_name_w)
+  @Win32Runtime.check_win32_handle(load_library_ex_w(@Win32Runtime.wide_cstr_ptr(lib_file_name_w), 0UL, flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn load_library_ex(lib_file_name : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(lib_file_name)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LoadResource` (`KERNEL32.dll`), idiomatic form of the raw `load_resource_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
+#cfg(platform="windows")
+pub fn load_resource(h_module? : UInt64 = 0UL, h_res_info : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(load_resource_sys(h_module, h_res_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn load_resource(h_module? : UInt64 = 0UL, h_res_info : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_module)
+  ignore(h_res_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RemoveDllDirectory` (`KERNEL32.dll`), idiomatic form of the raw `remove_dll_directory_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
+#cfg(platform="windows")
+pub fn remove_dll_directory(cookie : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(remove_dll_directory_sys(cookie))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn remove_dll_directory(cookie : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(cookie)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetDefaultDllDirectories` (`KERNEL32.dll`), idiomatic form of the raw `set_default_dll_directories_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>
+#cfg(platform="windows")
+pub fn set_default_dll_directories(directory_flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_default_dll_directories_sys(directory_flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_default_dll_directories(directory_flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(directory_flags)
+  @Win32Runtime.raise_not_implemented()
+}
 

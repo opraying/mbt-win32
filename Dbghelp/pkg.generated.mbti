@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Dbghelp"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_API_VERSION_MajorVersion : Int32 = 0
 
@@ -26,37 +30,67 @@ pub fn directory_entry_to_data(UInt64, Byte, UInt16, Bytes) -> UInt64
 
 pub fn imagehlp_api_version_ptr() -> UInt64
 
+pub fn make_sure_directory_path_exists(String) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn match_file_name_w(UInt64, UInt64, UInt64, UInt64) -> Bool
 
 pub fn module_base64(UInt64, UInt64) -> UInt64
 
 pub fn nt_header(UInt64) -> UInt64
 
+pub fn sym_cleanup(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_get_search_path(UInt64, UInt32) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn sym_initialize_w(UInt64, user_search_path? : String, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_refresh_module_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_set_parent_window(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_set_search_path(UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_unload_module(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn sym_unload_module64(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_make_sure_directory_path_exists(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_cleanup(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_get_search_path_w(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn try_sym_initialize(UInt64, UInt64, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_initialize_w(UInt64, UInt64, Int32) -> Result[Unit, UInt32]
 
 pub fn try_sym_match_string_w(UInt64, UInt64, Int32) -> Bool
 
+#deprecated
 pub fn try_sym_refresh_module_list(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_set_parent_window(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_set_search_path_w(UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_unload_module(UInt64, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_sym_unload_module64(UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_un_decorate_symbol_name_w(UInt64, UInt64, UInt32, UInt32) -> Result[UInt32, UInt32]
 
 pub fn un_decorate_symbol_name_a(UInt64, UInt64, UInt32, UInt32) -> UInt32
+
+pub fn un_decorate_symbol_name_w(String, UInt32, flags? : UInt32) -> (UInt32, UInt16)
 
 // Errors
 

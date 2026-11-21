@@ -62,8 +62,14 @@ pub const SIZEOF_NETSETUP_PROVISIONING_PARAMS : Int32 = 120
 
 pub const WIN32_PACKAGE : String = "Lmjoin"
 
+pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32)
+
+pub fn net_unjoin_domain(server? : String, account? : String, password? : String, UInt32) -> UInt32
+
+#deprecated
 pub fn try_get_join_information(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_unjoin_domain(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
 
 // Errors

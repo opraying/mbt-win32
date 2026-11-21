@@ -3,31 +3,37 @@
 /// HRESULT → `result_from_hresult`; theme queries → `Bool`; HTHEME is opaque `UInt64`.
 
 #cfg(platform="windows")
+#deprecated("use `buffered_paint_init`")
 pub fn try_buffered_paint_init() -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(buffered_paint_init())
+  @Win32Runtime.result_from_hresult(buffered_paint_init_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `buffered_paint_init`")
 pub fn try_buffered_paint_init() -> Result[Unit, Int32] {
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `buffered_paint_un_init`")
 pub fn try_buffered_paint_un_init() -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(buffered_paint_un_init())
+  @Win32Runtime.result_from_hresult(buffered_paint_un_init_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `buffered_paint_un_init`")
 pub fn try_buffered_paint_un_init() -> Result[Unit, Int32] {
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `close_theme_data`")
 pub fn try_close_theme_data(h_theme : UInt64) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(close_theme_data(h_theme))
+  @Win32Runtime.result_from_hresult(close_theme_data_sys(h_theme))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `close_theme_data`")
 pub fn try_close_theme_data(h_theme : UInt64) -> Result[Unit, Int32] {
   ignore(h_theme)
   Ok(())
@@ -109,17 +115,19 @@ pub fn theme_part_defined(
 }
 
 #cfg(platform="windows")
+#deprecated("use `open_theme_data`")
 pub fn try_open_theme_data(
   hwnd : UInt64,
   class_list_w_z : Bytes,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(class_list_w_z)
   @Win32Runtime.result_from_handle(
-    open_theme_data(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z)),
+    open_theme_data_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z)),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `open_theme_data`")
 pub fn try_open_theme_data(
   hwnd : UInt64,
   class_list_w_z : Bytes,
@@ -130,6 +138,7 @@ pub fn try_open_theme_data(
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_window_theme`")
 pub fn try_set_window_theme(
   hwnd : UInt64,
   sub_app_name_w_z : Bytes,
@@ -138,7 +147,7 @@ pub fn try_set_window_theme(
   defer @Win32Runtime.keep_alive(sub_app_name_w_z)
   defer @Win32Runtime.keep_alive(sub_id_list_w_z)
   @Win32Runtime.result_from_hresult(
-    set_window_theme(
+    set_window_theme_sys(
       hwnd,
       @Win32Runtime.wide_cstr_ptr(sub_app_name_w_z),
       @Win32Runtime.wide_cstr_ptr(sub_id_list_w_z),
@@ -147,6 +156,7 @@ pub fn try_set_window_theme(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_window_theme`")
 pub fn try_set_window_theme(
   hwnd : UInt64,
   sub_app_name_w_z : Bytes,
@@ -161,12 +171,14 @@ pub fn try_set_window_theme(
 ///| Deepen additions
 
 #cfg(platform="windows")
+#deprecated("use `open_theme_data_ex`")
 pub fn try_open_theme_data_ex(hwnd : UInt64, class_list_w_z : Bytes, dw_flags : UInt) -> UInt64 {
   defer @Win32Runtime.keep_alive(class_list_w_z)
-  open_theme_data_ex(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dw_flags)
+  open_theme_data_ex_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dw_flags)
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `open_theme_data_ex`")
 pub fn try_open_theme_data_ex(hwnd : UInt64, class_list_w_z : Bytes, dw_flags : UInt) -> UInt64 {
   ignore(hwnd)
   ignore(class_list_w_z)
@@ -176,12 +188,14 @@ pub fn try_open_theme_data_ex(hwnd : UInt64, class_list_w_z : Bytes, dw_flags : 
 
 
 #cfg(platform="windows")
+#deprecated("use `open_theme_data_for_dpi`")
 pub fn try_open_theme_data_for_dpi(hwnd : UInt64, class_list_w_z : Bytes, dpi : UInt32) -> UInt64 {
   defer @Win32Runtime.keep_alive(class_list_w_z)
-  open_theme_data_for_dpi(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dpi)
+  open_theme_data_for_dpi_sys(hwnd, @Win32Runtime.wide_cstr_ptr(class_list_w_z), dpi)
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `open_theme_data_for_dpi`")
 pub fn try_open_theme_data_for_dpi(hwnd : UInt64, class_list_w_z : Bytes, dpi : UInt32) -> UInt64 {
   ignore(hwnd)
   ignore(class_list_w_z)
@@ -191,11 +205,13 @@ pub fn try_open_theme_data_for_dpi(hwnd : UInt64, class_list_w_z : Bytes, dpi : 
 
 
 #cfg(platform="windows")
+#deprecated("use `get_theme_color`")
 pub fn theme_color(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(get_theme_color(h_theme, i_part_id, i_state_id, i_prop_id, p_color))
+  @Win32Runtime.result_from_hresult(get_theme_color_sys(h_theme, i_part_id, i_state_id, i_prop_id, p_color))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_theme_color`")
 pub fn theme_color(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, p_color : Bytes) -> Result[Unit, Int32] {
   ignore(h_theme)
   ignore(i_part_id)
@@ -207,11 +223,13 @@ pub fn theme_color(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_pr
 
 
 #cfg(platform="windows")
+#deprecated("use `get_theme_bool`")
 pub fn theme_bool(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(get_theme_bool(h_theme, i_part_id, i_state_id, i_prop_id, pf_val))
+  @Win32Runtime.result_from_hresult(get_theme_bool_sys(h_theme, i_part_id, i_state_id, i_prop_id, pf_val))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_theme_bool`")
 pub fn theme_bool(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pf_val : Bytes) -> Result[Unit, Int32] {
   ignore(h_theme)
   ignore(i_part_id)
@@ -223,11 +241,13 @@ pub fn theme_bool(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_pro
 
 
 #cfg(platform="windows")
+#deprecated("use `get_theme_int`")
 pub fn theme_int(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(get_theme_int(h_theme, i_part_id, i_state_id, i_prop_id, pi_val))
+  @Win32Runtime.result_from_hresult(get_theme_int_sys(h_theme, i_part_id, i_state_id, i_prop_id, pi_val))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_theme_int`")
 pub fn theme_int(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32, i_prop_id : Int32, pi_val : Bytes) -> Result[Unit, Int32] {
   ignore(h_theme)
   ignore(i_part_id)
@@ -261,11 +281,13 @@ pub fn apply_theme_app_properties(dw_flags : UInt) -> Unit {
 
 
 #cfg(platform="windows")
+#deprecated("use `enable_theming`")
 pub fn try_enable_theming(f_enable : Int32) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(enable_theming(f_enable))
+  @Win32Runtime.result_from_hresult(enable_theming_sys(f_enable))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `enable_theming`")
 pub fn try_enable_theming(f_enable : Int32) -> Result[Unit, Int32] {
   ignore(f_enable)
   Ok(())
@@ -273,11 +295,13 @@ pub fn try_enable_theming(f_enable : Int32) -> Result[Unit, Int32] {
 
 
 #cfg(platform="windows")
+#deprecated("use `draw_theme_parent_background`")
 pub fn try_draw_theme_parent_background(hwnd : UInt64, hdc : UInt64, prc : UInt64) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(draw_theme_parent_background(hwnd, hdc, prc))
+  @Win32Runtime.result_from_hresult(draw_theme_parent_background_sys(hwnd, hdc, prc))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `draw_theme_parent_background`")
 pub fn try_draw_theme_parent_background(hwnd : UInt64, hdc : UInt64, prc : UInt64) -> Result[Unit, Int32] {
   ignore(hwnd)
   ignore(hdc)

@@ -32,3 +32,18 @@ CRED_MAX_CREDENTIAL_BLOB_SIZE = true
 
 [link]
 msvc_libs = "advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CredDeleteW = true
+CredEnumerateW = true
+CredFindBestCredentialW = true
+CredGetSessionTypes = true
+CredIsProtectedW = true
+CredMarshalCredentialW = true
+CredProtectW = true
+CredReadW = true
+CredUnmarshalCredentialW = true
+CredUnprotectW = true
+CredWriteW = true

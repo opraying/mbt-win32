@@ -32,3 +32,27 @@ AuthzSetAppContainerInformation = true
 
 [link]
 msvc_libs = "authz.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AuthzAddSidsToContext = true
+AuthzFreeAuditEvent = true
+AuthzFreeCentralAccessPolicyCache = true
+AuthzFreeContext = true
+AuthzFreeHandle = true
+AuthzFreeResourceManager = true
+AuthzGetInformationFromContext = true
+AuthzInitializeCompoundContext = true
+AuthzInitializeContextFromAuthzContext = true
+AuthzInitializeContextFromSid = true
+AuthzInitializeContextFromToken = true
+AuthzInitializeRemoteResourceManager = true
+AuthzInitializeResourceManager = true
+AuthzInitializeResourceManagerEx = true
+AuthzInstallSecurityEventSource = true
+AuthzRegisterSecurityEventSource = true
+AuthzSetAppContainerInformation = true
+AuthzUninstallSecurityEventSource = true
+AuthzUnregisterCapChangeNotification = true
+AuthzUnregisterSecurityEventSource = true

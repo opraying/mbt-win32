@@ -3,11 +3,13 @@
 /// `Beep` → `result_from_bool`; Encode/DecodePointer are pass-through.
 
 #cfg(platform="windows")
+#deprecated("use `beep`")
 pub fn try_beep(dw_freq : UInt32, dw_duration : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(beep(dw_freq, dw_duration))
+  @Win32Runtime.result_from_bool(beep_sys(dw_freq, dw_duration))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `beep`")
 pub fn try_beep(dw_freq : UInt32, dw_duration : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_freq)
   ignore(dw_duration)
@@ -58,11 +60,13 @@ pub fn try_encode_system_pointer(ptr : UInt64) -> UInt64 {
   0UL
 }
 #cfg(platform="windows")
+#deprecated("use `encode_remote_pointer`")
 pub fn try_encode_remote_pointer(process_handle : UInt64, ptr : UInt64, encoded_ptr : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(encode_remote_pointer(process_handle, ptr, encoded_ptr))
+  @Win32Runtime.result_from_hresult(encode_remote_pointer_sys(process_handle, ptr, encoded_ptr))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `encode_remote_pointer`")
 pub fn try_encode_remote_pointer(process_handle : UInt64, ptr : UInt64, encoded_ptr : Bytes) -> Result[Unit, Int32] {
   ignore(process_handle)
   ignore(ptr)
@@ -71,11 +75,13 @@ pub fn try_encode_remote_pointer(process_handle : UInt64, ptr : UInt64, encoded_
 }
 
 #cfg(platform="windows")
+#deprecated("use `decode_remote_pointer`")
 pub fn try_decode_remote_pointer(process_handle : UInt64, ptr : UInt64, decoded_ptr : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(decode_remote_pointer(process_handle, ptr, decoded_ptr))
+  @Win32Runtime.result_from_hresult(decode_remote_pointer_sys(process_handle, ptr, decoded_ptr))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `decode_remote_pointer`")
 pub fn try_decode_remote_pointer(process_handle : UInt64, ptr : UInt64, decoded_ptr : Bytes) -> Result[Unit, Int32] {
   ignore(process_handle)
   ignore(ptr)
@@ -118,4 +124,3 @@ pub fn bad_string_ptr_w(lpsz : UInt64, ucch_max : UInt64) -> Bool {
   ignore(ucch_max)
   false
 }
-

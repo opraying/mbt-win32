@@ -4,25 +4,29 @@
 /// Same-signature wrappers use `try_*` to avoid recursing into Sys externs.
 
 #cfg(platform="windows")
+#deprecated("use `cancel_io`")
 pub fn try_cancel_io(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(cancel_io(h_file))
+  @Win32Runtime.result_from_bool(cancel_io_sys(h_file))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cancel_io`")
 pub fn try_cancel_io(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_file)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `cancel_io_ex`")
 pub fn try_cancel_io_ex(
   h_file : UInt64,
   lp_overlapped : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(cancel_io_ex(h_file, lp_overlapped))
+  @Win32Runtime.result_from_bool(cancel_io_ex_sys(h_file, lp_overlapped))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cancel_io_ex`")
 pub fn try_cancel_io_ex(
   h_file : UInt64,
   lp_overlapped : UInt64,
@@ -33,13 +37,15 @@ pub fn try_cancel_io_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cancel_synchronous_io`")
 pub fn try_cancel_synchronous_io(
   h_thread : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(cancel_synchronous_io(h_thread))
+  @Win32Runtime.result_from_bool(cancel_synchronous_io_sys(h_thread))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cancel_synchronous_io`")
 pub fn try_cancel_synchronous_io(
   h_thread : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
@@ -48,6 +54,7 @@ pub fn try_cancel_synchronous_io(
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_io_completion_port`")
 pub fn try_create_io_completion_port(
   file_handle : UInt64,
   existing_completion_port : UInt64,
@@ -55,7 +62,7 @@ pub fn try_create_io_completion_port(
   number_of_concurrent_threads : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(
-    create_io_completion_port(
+    create_io_completion_port_sys(
       file_handle,
       existing_completion_port,
       completion_key,
@@ -65,6 +72,7 @@ pub fn try_create_io_completion_port(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_io_completion_port`")
 pub fn try_create_io_completion_port(
   file_handle : UInt64,
   existing_completion_port : UInt64,
@@ -79,6 +87,7 @@ pub fn try_create_io_completion_port(
 }
 
 #cfg(platform="windows")
+#deprecated("use `device_io_control`")
 pub fn try_device_io_control(
   h_device : UInt64,
   dw_io_control_code : UInt32,
@@ -90,7 +99,7 @@ pub fn try_device_io_control(
   lp_overlapped : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    device_io_control(
+    device_io_control_sys(
       h_device,
       dw_io_control_code,
       lp_in_buffer,
@@ -104,6 +113,7 @@ pub fn try_device_io_control(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `device_io_control`")
 pub fn try_device_io_control(
   h_device : UInt64,
   dw_io_control_code : UInt32,
@@ -126,6 +136,7 @@ pub fn try_device_io_control(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_overlapped_result`")
 pub fn try_get_overlapped_result(
   h_file : UInt64,
   lp_overlapped : UInt64,
@@ -133,7 +144,7 @@ pub fn try_get_overlapped_result(
   b_wait : Int32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_overlapped_result(
+    get_overlapped_result_sys(
       h_file,
       lp_overlapped,
       lp_number_of_bytes_transferred,
@@ -143,6 +154,7 @@ pub fn try_get_overlapped_result(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_overlapped_result`")
 pub fn try_get_overlapped_result(
   h_file : UInt64,
   lp_overlapped : UInt64,
@@ -157,6 +169,7 @@ pub fn try_get_overlapped_result(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_overlapped_result_ex`")
 pub fn try_get_overlapped_result_ex(
   h_file : UInt64,
   lp_overlapped : UInt64,
@@ -165,7 +178,7 @@ pub fn try_get_overlapped_result_ex(
   b_alertable : Int32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_overlapped_result_ex(
+    get_overlapped_result_ex_sys(
       h_file,
       lp_overlapped,
       lp_number_of_bytes_transferred,
@@ -176,6 +189,7 @@ pub fn try_get_overlapped_result_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_overlapped_result_ex`")
 pub fn try_get_overlapped_result_ex(
   h_file : UInt64,
   lp_overlapped : UInt64,
@@ -192,6 +206,7 @@ pub fn try_get_overlapped_result_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_queued_completion_status`")
 pub fn try_get_queued_completion_status(
   completion_port : UInt64,
   lp_number_of_bytes_transferred : Bytes,
@@ -200,7 +215,7 @@ pub fn try_get_queued_completion_status(
   dw_milliseconds : UInt32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_queued_completion_status(
+    get_queued_completion_status_sys(
       completion_port,
       lp_number_of_bytes_transferred,
       lp_completion_key,
@@ -211,6 +226,7 @@ pub fn try_get_queued_completion_status(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_queued_completion_status`")
 pub fn try_get_queued_completion_status(
   completion_port : UInt64,
   lp_number_of_bytes_transferred : Bytes,
@@ -227,6 +243,7 @@ pub fn try_get_queued_completion_status(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_queued_completion_status_ex`")
 pub fn try_get_queued_completion_status_ex(
   completion_port : UInt64,
   lp_completion_port_entries : Bytes,
@@ -236,7 +253,7 @@ pub fn try_get_queued_completion_status_ex(
   f_alertable : Int32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_queued_completion_status_ex(
+    get_queued_completion_status_ex_sys(
       completion_port,
       lp_completion_port_entries,
       ul_count,
@@ -248,6 +265,7 @@ pub fn try_get_queued_completion_status_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_queued_completion_status_ex`")
 pub fn try_get_queued_completion_status_ex(
   completion_port : UInt64,
   lp_completion_port_entries : Bytes,
@@ -266,6 +284,7 @@ pub fn try_get_queued_completion_status_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `post_queued_completion_status`")
 pub fn try_post_queued_completion_status(
   completion_port : UInt64,
   dw_number_of_bytes_transferred : UInt32,
@@ -273,7 +292,7 @@ pub fn try_post_queued_completion_status(
   lp_overlapped : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    post_queued_completion_status(
+    post_queued_completion_status_sys(
       completion_port,
       dw_number_of_bytes_transferred,
       dw_completion_key,
@@ -283,6 +302,7 @@ pub fn try_post_queued_completion_status(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `post_queued_completion_status`")
 pub fn try_post_queued_completion_status(
   completion_port : UInt64,
   dw_number_of_bytes_transferred : UInt32,
@@ -370,7 +390,7 @@ const IOCP_ERROR_NOT_SUPPORTED : UInt32 = 50U
 pub fn IoCompletionPort::new(
   concurrency : UInt32,
 ) -> IoCompletionPort raise @Win32Runtime.Win32Failure {
-  let h = create_io_completion_port(
+  let h = create_io_completion_port_sys(
     IOCP_INVALID_HANDLE_VALUE,
     0UL,
     0UL,
@@ -406,7 +426,7 @@ pub fn IoCompletionPort::associate(
   handle : UInt64,
   key : UInt64,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let r = create_io_completion_port(handle, self.handle.raw(), key, 0U)
+  let r = create_io_completion_port_sys(handle, self.handle.raw(), key, 0U)
   if r == 0UL {
     iocp_fail(@Win32Runtime.get_last_error())
   }
@@ -437,7 +457,7 @@ pub fn IoCompletionPort::post(
   overlapped_ptr : UInt64,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_win32_bool(
-    post_queued_completion_status(
+    post_queued_completion_status_sys(
       self.handle.raw(),
       bytes,
       key,
@@ -473,7 +493,7 @@ pub fn IoCompletionPort::get(
   let n = Bytes::make(4, b'\x00')
   let key = Bytes::make(8, b'\x00')
   let ov = Bytes::make(8, b'\x00')
-  let ok = get_queued_completion_status(
+  let ok = get_queued_completion_status_sys(
     self.handle.raw(),
     n,
     key,

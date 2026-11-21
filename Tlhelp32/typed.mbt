@@ -3,16 +3,18 @@
 /// Toolhelp snapshot: HANDLE → `result_from_handle`; walk APIs → BOOL.
 
 #cfg(platform="windows")
+#deprecated("use `create_toolhelp32_snapshot`")
 pub fn create_snapshot(
   dw_flags : UInt,
   th32process_id : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(
-    create_toolhelp32_snapshot(dw_flags, th32process_id),
+    create_toolhelp32_snapshot_sys(dw_flags, th32process_id),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_toolhelp32_snapshot`")
 pub fn create_snapshot(
   dw_flags : UInt,
   th32process_id : UInt32,
@@ -23,14 +25,16 @@ pub fn create_snapshot(
 }
 
 #cfg(platform="windows")
+#deprecated("use `module32_first`")
 pub fn try_module32_first_w(
   h_snapshot : UInt64,
   lpme : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(module32_first_w(h_snapshot, lpme))
+  @Win32Runtime.result_from_bool(module32_first_w_sys(h_snapshot, lpme))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `module32_first`")
 pub fn try_module32_first_w(
   h_snapshot : UInt64,
   lpme : Bytes,
@@ -41,14 +45,16 @@ pub fn try_module32_first_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `module32_next`")
 pub fn try_module32_next_w(
   h_snapshot : UInt64,
   lpme : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(module32_next_w(h_snapshot, lpme))
+  @Win32Runtime.result_from_bool(module32_next_w_sys(h_snapshot, lpme))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `module32_next`")
 pub fn try_module32_next_w(
   h_snapshot : UInt64,
   lpme : Bytes,
@@ -59,14 +65,16 @@ pub fn try_module32_next_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `process32_first`")
 pub fn try_process32_first(
   h_snapshot : UInt64,
   lppe : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(process32_first(h_snapshot, lppe))
+  @Win32Runtime.result_from_bool(process32_first_sys(h_snapshot, lppe))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `process32_first`")
 pub fn try_process32_first(
   h_snapshot : UInt64,
   lppe : Bytes,
@@ -77,14 +85,16 @@ pub fn try_process32_first(
 }
 
 #cfg(platform="windows")
+#deprecated("use `process32_first`")
 pub fn try_process32_first_w(
   h_snapshot : UInt64,
   lppe : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(process32_first_w(h_snapshot, lppe))
+  @Win32Runtime.result_from_bool(process32_first_w_sys(h_snapshot, lppe))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `process32_first`")
 pub fn try_process32_first_w(
   h_snapshot : UInt64,
   lppe : Bytes,
@@ -95,14 +105,16 @@ pub fn try_process32_first_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `process32_next`")
 pub fn try_process32_next(
   h_snapshot : UInt64,
   lppe : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(process32_next(h_snapshot, lppe))
+  @Win32Runtime.result_from_bool(process32_next_sys(h_snapshot, lppe))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `process32_next`")
 pub fn try_process32_next(
   h_snapshot : UInt64,
   lppe : Bytes,
@@ -113,14 +125,16 @@ pub fn try_process32_next(
 }
 
 #cfg(platform="windows")
+#deprecated("use `process32_next`")
 pub fn try_process32_next_w(
   h_snapshot : UInt64,
   lppe : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(process32_next_w(h_snapshot, lppe))
+  @Win32Runtime.result_from_bool(process32_next_w_sys(h_snapshot, lppe))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `process32_next`")
 pub fn try_process32_next_w(
   h_snapshot : UInt64,
   lppe : Bytes,
@@ -131,14 +145,16 @@ pub fn try_process32_next_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `thread32_first`")
 pub fn try_thread32_first(
   h_snapshot : UInt64,
   lpte : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(thread32_first(h_snapshot, lpte))
+  @Win32Runtime.result_from_bool(thread32_first_sys(h_snapshot, lpte))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `thread32_first`")
 pub fn try_thread32_first(
   h_snapshot : UInt64,
   lpte : Bytes,
@@ -149,14 +165,16 @@ pub fn try_thread32_first(
 }
 
 #cfg(platform="windows")
+#deprecated("use `thread32_next`")
 pub fn try_thread32_next(
   h_snapshot : UInt64,
   lpte : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(thread32_next(h_snapshot, lpte))
+  @Win32Runtime.result_from_bool(thread32_next_sys(h_snapshot, lpte))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `thread32_next`")
 pub fn try_thread32_next(
   h_snapshot : UInt64,
   lpte : Bytes,
@@ -204,11 +222,13 @@ pub fn read_process_memory(
 ///| Deepen additions
 
 #cfg(platform="windows")
+#deprecated("use `heap32_first`")
 pub fn try_heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap32_first(lphe, th32process_id, th32heap_id))
+  @Win32Runtime.result_from_bool(heap32_first_sys(lphe, th32process_id, th32heap_id))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap32_first`")
 pub fn try_heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lphe)
   ignore(th32process_id)
@@ -218,11 +238,13 @@ pub fn try_heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UIn
 
 
 #cfg(platform="windows")
+#deprecated("use `heap32_next`")
 pub fn try_heap32_next(lphe : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap32_next(lphe))
+  @Win32Runtime.result_from_bool(heap32_next_sys(lphe))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap32_next`")
 pub fn try_heap32_next(lphe : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lphe)
   Ok(())
@@ -230,11 +252,13 @@ pub fn try_heap32_next(lphe : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 
 #cfg(platform="windows")
+#deprecated("use `heap32_list_first`")
 pub fn try_heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap32_list_first(h_snapshot, lphl))
+  @Win32Runtime.result_from_bool(heap32_list_first_sys(h_snapshot, lphl))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap32_list_first`")
 pub fn try_heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_snapshot)
   ignore(lphl)
@@ -243,11 +267,13 @@ pub fn try_heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, 
 
 
 #cfg(platform="windows")
+#deprecated("use `heap32_list_next`")
 pub fn try_heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap32_list_next(h_snapshot, lphl))
+  @Win32Runtime.result_from_bool(heap32_list_next_sys(h_snapshot, lphl))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap32_list_next`")
 pub fn try_heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_snapshot)
   ignore(lphl)
@@ -256,11 +282,13 @@ pub fn try_heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Result[Unit, @
 
 
 #cfg(platform="windows")
+#deprecated("use `module32_first`")
 pub fn try_module32_first(h_snapshot : UInt64, lpme : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(module32_first(h_snapshot, lpme))
+  @Win32Runtime.result_from_bool(module32_first_sys(h_snapshot, lpme))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `module32_first`")
 pub fn try_module32_first(h_snapshot : UInt64, lpme : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_snapshot)
   ignore(lpme)
@@ -269,11 +297,13 @@ pub fn try_module32_first(h_snapshot : UInt64, lpme : Bytes) -> Result[Unit, @Wi
 
 
 #cfg(platform="windows")
+#deprecated("use `module32_next`")
 pub fn try_module32_next(h_snapshot : UInt64, lpme : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(module32_next(h_snapshot, lpme))
+  @Win32Runtime.result_from_bool(module32_next_sys(h_snapshot, lpme))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `module32_next`")
 pub fn try_module32_next(h_snapshot : UInt64, lpme : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_snapshot)
   ignore(lpme)
@@ -358,14 +388,14 @@ fn check_walk_end() -> Unit raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 pub fn list_processes() -> Array[ProcessInfo] raise @Win32Runtime.Win32Failure {
   let snap = @Win32Runtime.OwnedHandle::from_raw_checked(
-    create_toolhelp32_snapshot(TH32CS_SNAPPROCESS_T, 0U),
+    create_toolhelp32_snapshot_sys(TH32CS_SNAPPROCESS_T, 0U),
   )
   defer {
     let _ = snap.close()
   }
   let entry = sized_entry(SIZEOF_PROCESSENTRY32W)
   let out : Array[ProcessInfo] = []
-  let mut ok = process32_first_w(snap.raw(), entry)
+  let mut ok = process32_first_w_sys(snap.raw(), entry)
   while ok != 0 {
     out.push({
       pid: @Win32Runtime.read_u32_le(entry, OFF_PROCESSENTRY32W_th32ProcessID),
@@ -375,7 +405,7 @@ pub fn list_processes() -> Array[ProcessInfo] raise @Win32Runtime.Win32Failure {
       threads: @Win32Runtime.read_u32_le(entry, OFF_PROCESSENTRY32W_cntThreads),
       exe_name: wide_field(entry, OFF_PROCESSENTRY32W_szExeFile, 260),
     })
-    ok = process32_next_w(snap.raw(), entry)
+    ok = process32_next_w_sys(snap.raw(), entry)
   }
   check_walk_end()
   out
@@ -395,13 +425,13 @@ pub fn list_processes() -> Array[ProcessInfo] raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 pub fn list_modules(pid : UInt32) -> Array[ModuleInfo] raise @Win32Runtime.Win32Failure {
   let flags = TH32CS_SNAPMODULE_T | TH32CS_SNAPMODULE32_T
-  let mut raw = create_toolhelp32_snapshot(flags, pid)
+  let mut raw = create_toolhelp32_snapshot_sys(flags, pid)
   let mut attempts = 0
   while raw == 0xFFFFFFFFFFFFFFFFUL &&
         @Win32Runtime.get_last_error() == ERROR_BAD_LENGTH_T &&
         attempts < 8 {
     attempts = attempts + 1
-    raw = create_toolhelp32_snapshot(flags, pid)
+    raw = create_toolhelp32_snapshot_sys(flags, pid)
   }
   let snap = @Win32Runtime.OwnedHandle::from_raw_checked(raw)
   defer {
@@ -409,7 +439,7 @@ pub fn list_modules(pid : UInt32) -> Array[ModuleInfo] raise @Win32Runtime.Win32
   }
   let entry = sized_entry(SIZEOF_MODULEENTRY32W)
   let out : Array[ModuleInfo] = []
-  let mut ok = module32_first_w(snap.raw(), entry)
+  let mut ok = module32_first_w_sys(snap.raw(), entry)
   while ok != 0 {
     out.push({
       name: wide_field(entry, OFF_MODULEENTRY32W_szModule, 256),
@@ -417,7 +447,7 @@ pub fn list_modules(pid : UInt32) -> Array[ModuleInfo] raise @Win32Runtime.Win32
       base: @Win32Runtime.read_u64_le(entry, OFF_MODULEENTRY32W_modBaseAddr),
       size: @Win32Runtime.read_u32_le(entry, OFF_MODULEENTRY32W_modBaseSize),
     })
-    ok = module32_next_w(snap.raw(), entry)
+    ok = module32_next_w_sys(snap.raw(), entry)
   }
   check_walk_end()
   out

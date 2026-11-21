@@ -35,3 +35,12 @@ Synchapi = true
 
 [link]
 msvc_libs = "pdh.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+PdhAddCounterW = true
+PdhConnectMachineW = true
+PdhLookupPerfIndexByNameW = true
+PdhOpenQueryW = true
+PdhValidatePathW = true

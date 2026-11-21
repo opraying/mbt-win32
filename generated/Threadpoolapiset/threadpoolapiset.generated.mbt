@@ -155,7 +155,7 @@ pub extern "C" fn set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt
 /// Win32 API `SetThreadpoolThreadMinimum` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
 #cfg(platform="windows")
-pub extern "C" fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Int32 = "SetThreadpoolThreadMinimum"
+pub extern "C" fn set_threadpool_thread_minimum_sys(ptpp : UInt64, cthrd_mic : UInt32) -> Int32 = "SetThreadpoolThreadMinimum"
 
 ///|
 /// Win32 API `SetThreadpoolTimer` (`KERNEL32.dll`).
@@ -223,4 +223,22 @@ pub extern "C" fn wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pend
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolworkcallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWorkCallbacks"
+
+///|
+/// `SetThreadpoolThreadMinimum` (`KERNEL32.dll`), idiomatic form of the raw `set_threadpool_thread_minimum_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
+#cfg(platform="windows")
+pub fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_threadpool_thread_minimum_sys(ptpp, cthrd_mic))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(ptpp)
+  ignore(cthrd_mic)
+  @Win32Runtime.raise_not_implemented()
+}
 

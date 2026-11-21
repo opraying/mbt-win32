@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Timezoneapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_Bias : Int32 = 0
 
@@ -66,10 +70,16 @@ pub const WIN32_PACKAGE : String = "Timezoneapi"
 
 pub fn dynamic_time_zone_information() -> Result[Bytes, UInt32]
 
+pub fn file_time_to_system_time(Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn system_time_to_file_time(Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn time_zone_information() -> Result[Bytes, UInt32]
 
+#deprecated
 pub fn to_file_time(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn to_system_time(Bytes, Bytes) -> Result[Unit, UInt32]
 
 // Errors

@@ -3,6 +3,7 @@
 /// WIN32_ERROR (`0` = success); wide names via `wide_cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `ds_deregister_dns_host_records`")
 pub fn deregister_dns_host_records_w(
   server_name_w_z : Bytes,
   dns_domain_name_w_z : Bytes,
@@ -28,6 +29,7 @@ pub fn deregister_dns_host_records_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_deregister_dns_host_records`")
 pub fn deregister_dns_host_records_w(
   server_name_w_z : Bytes,
   dns_domain_name_w_z : Bytes,
@@ -44,6 +46,7 @@ pub fn deregister_dns_host_records_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_enumerate_domain_trusts`")
 pub fn enumerate_domain_trusts_w(
   server_name_w_z : Bytes,
   flags : UInt32,
@@ -65,6 +68,7 @@ pub fn enumerate_domain_trusts_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_enumerate_domain_trusts`")
 pub fn enumerate_domain_trusts_w(
   server_name_w_z : Bytes,
   flags : UInt32,
@@ -89,6 +93,7 @@ pub fn get_dc_close_w(get_dc_context_handle : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_get_dc_name`")
 pub fn get_dc_name_w(
   computer_name_w_z : Bytes,
   domain_name_w_z : Bytes,
@@ -116,6 +121,7 @@ pub fn get_dc_name_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_get_dc_name`")
 pub fn get_dc_name_w(
   computer_name_w_z : Bytes,
   domain_name_w_z : Bytes,
@@ -168,6 +174,7 @@ pub fn get_dc_next_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_get_dc_open`")
 pub fn get_dc_open_w(
   dns_name_w_z : Bytes,
   option_flags : UInt32,
@@ -197,6 +204,7 @@ pub fn get_dc_open_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_get_dc_open`")
 pub fn get_dc_open_w(
   dns_name_w_z : Bytes,
   option_flags : UInt32,
@@ -217,6 +225,7 @@ pub fn get_dc_open_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_get_dc_site_coverage`")
 pub fn get_dc_site_coverage_w(
   server_name_w_z : Bytes,
   entry_count : Bytes,
@@ -236,6 +245,7 @@ pub fn get_dc_site_coverage_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_get_dc_site_coverage`")
 pub fn get_dc_site_coverage_w(
   server_name_w_z : Bytes,
   entry_count : Bytes,
@@ -248,6 +258,7 @@ pub fn get_dc_site_coverage_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_get_site_name`")
 pub fn get_site_name_w(
   computer_name_w_z : Bytes,
   site_name : Bytes,
@@ -265,6 +276,7 @@ pub fn get_site_name_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_get_site_name`")
 pub fn get_site_name_w(
   computer_name_w_z : Bytes,
   site_name : Bytes,
@@ -275,6 +287,7 @@ pub fn get_site_name_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_validate_subnet_name`")
 pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
   defer @Win32Runtime.keep_alive(subnet_name_w_z)
   let st = ds_validate_subnet_name_w(@Win32Runtime.wide_cstr_ptr(subnet_name_w_z))
@@ -286,6 +299,7 @@ pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_validate_subnet_name`")
 pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
   ignore(subnet_name_w_z)
   Ok(())

@@ -102,12 +102,14 @@ pub fn try_find_executable_w(lp_file : Bytes, lp_directory : Bytes, lp_result : 
 }
 
 #cfg(platform="windows")
+#deprecated("use `sh_empty_recycle_bin`")
 pub fn try_sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(psz_root_path)
   @Win32Runtime.result_from_hresult(sh_empty_recycle_bin_w(hwnd, @Win32Runtime.wide_cstr_ptr(psz_root_path), dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `sh_empty_recycle_bin`")
 pub fn try_sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : Bytes, dw_flags : UInt32) -> Result[Unit, Int32] {
   ignore(hwnd)
   ignore(psz_root_path)

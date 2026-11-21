@@ -3,17 +3,19 @@
 /// BOOL → `result_from_bool`; select-from-store returns cert context pointer.
 
 #cfg(platform="windows")
+#deprecated("use `cert_selection_get_serialized_blob`")
 pub fn selection_get_serialized_blob(
   pcsi : Bytes,
   pp_out_buffer : Bytes,
   pul_out_buffer_size : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    cert_selection_get_serialized_blob(pcsi, pp_out_buffer, pul_out_buffer_size),
+    cert_selection_get_serialized_blob_sys(pcsi, pp_out_buffer, pul_out_buffer_size),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cert_selection_get_serialized_blob`")
 pub fn selection_get_serialized_blob(
   pcsi : Bytes,
   pp_out_buffer : Bytes,
@@ -37,6 +39,7 @@ pub fn dlg_cert_mgr(p_crypt_ui_cert_mgr : Bytes) -> Result[Unit, @Win32Runtime.W
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_dlg_select_certificate_from_store`")
 pub fn dlg_select_certificate_from_store(
   h_cert_store : UInt64,
   hwnd : UInt64,
@@ -47,7 +50,7 @@ pub fn dlg_select_certificate_from_store(
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(title_w_z)
   defer @Win32Runtime.keep_alive(display_string_w_z)
-  let p = crypt_ui_dlg_select_certificate_from_store(
+  let p = crypt_ui_dlg_select_certificate_from_store_sys(
     h_cert_store,
     hwnd,
     @Win32Runtime.wide_cstr_ptr(title_w_z),
@@ -64,6 +67,7 @@ pub fn dlg_select_certificate_from_store(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_dlg_select_certificate_from_store`")
 pub fn dlg_select_certificate_from_store(
   h_cert_store : UInt64,
   hwnd : UInt64,
@@ -82,6 +86,7 @@ pub fn dlg_select_certificate_from_store(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_dlg_view_certificate`")
 pub fn dlg_view_certificate_w(
   p_cert_view_info : Bytes,
   pf_properties_changed : Bytes,
@@ -92,6 +97,7 @@ pub fn dlg_view_certificate_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_dlg_view_certificate`")
 pub fn dlg_view_certificate_w(
   p_cert_view_info : Bytes,
   pf_properties_changed : Bytes,
@@ -102,6 +108,7 @@ pub fn dlg_view_certificate_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_dlg_view_context`")
 pub fn dlg_view_context(
   dw_context_type : UInt32,
   pv_context : UInt64,
@@ -111,7 +118,7 @@ pub fn dlg_view_context(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(title_w_z)
   @Win32Runtime.result_from_bool(
-    crypt_ui_dlg_view_context(
+    crypt_ui_dlg_view_context_sys(
       dw_context_type,
       pv_context,
       hwnd,
@@ -123,6 +130,7 @@ pub fn dlg_view_context(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_dlg_view_context`")
 pub fn dlg_view_context(
   dw_context_type : UInt32,
   pv_context : UInt64,
@@ -139,6 +147,7 @@ pub fn dlg_view_context(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_wiz_digital_sign`")
 pub fn wiz_digital_sign(
   dw_flags : UInt32,
   hwnd_parent : UInt64,
@@ -148,7 +157,7 @@ pub fn wiz_digital_sign(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
-    crypt_ui_wiz_digital_sign(
+    crypt_ui_wiz_digital_sign_sys(
       dw_flags,
       hwnd_parent,
       @Win32Runtime.wide_cstr_ptr(wizard_title_w_z),
@@ -159,6 +168,7 @@ pub fn wiz_digital_sign(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_wiz_digital_sign`")
 pub fn wiz_digital_sign(
   dw_flags : UInt32,
   hwnd_parent : UInt64,
@@ -175,6 +185,7 @@ pub fn wiz_digital_sign(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_wiz_export`")
 pub fn wiz_export(
   dw_flags : UInt,
   hwnd_parent : UInt64,
@@ -184,7 +195,7 @@ pub fn wiz_export(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
-    crypt_ui_wiz_export(
+    crypt_ui_wiz_export_sys(
       dw_flags,
       hwnd_parent,
       @Win32Runtime.wide_cstr_ptr(wizard_title_w_z),
@@ -195,6 +206,7 @@ pub fn wiz_export(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_wiz_export`")
 pub fn wiz_export(
   dw_flags : UInt,
   hwnd_parent : UInt64,
@@ -226,6 +238,7 @@ pub fn wiz_free_digital_sign_context(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_ui_wiz_import`")
 pub fn wiz_import(
   dw_flags : UInt,
   hwnd_parent : UInt64,
@@ -235,7 +248,7 @@ pub fn wiz_import(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(wizard_title_w_z)
   @Win32Runtime.result_from_bool(
-    crypt_ui_wiz_import(
+    crypt_ui_wiz_import_sys(
       dw_flags,
       hwnd_parent,
       @Win32Runtime.wide_cstr_ptr(wizard_title_w_z),
@@ -246,6 +259,7 @@ pub fn wiz_import(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_ui_wiz_import`")
 pub fn wiz_import(
   dw_flags : UInt,
   hwnd_parent : UInt64,

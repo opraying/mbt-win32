@@ -10,32 +10,26 @@ fn smoke() -> Unit {
   println("GetTickCount=\{@Sysinfoapi.tick_ms()}")
   println("Processors=\{@Sysinfoapi.number_of_processors()}")
 
-  match @Libloaderapi.get_module(b"kernel32.dll\x00") {
-    Err(e) => println("GetModuleHandleA err=\{e}")
-    Ok(k32) => {
-      println("GetModuleHandleA=\{k32}")
-      match @Libloaderapi.get_proc(k32, b"GetTickCount\x00") {
-        Err(e) => println("GetProcAddress err=\{e}")
-        Ok(p) => println("GetProcAddress(GetTickCount)=\{p}")
-      }
-    }
+  try {
+    let k32 = @Libloaderapi.get_module_handle(module_name="kernel32.dll")
+    println("GetModuleHandleW=\{k32}")
+    let p = @Libloaderapi.get_proc_address(k32, "GetTickCount")
+    println("GetProcAddress(GetTickCount)=\{p}")
+  } catch {
+    e => println("loader err=\{e}")
   }
 
-  match @Synchapi.create_manual_reset_event() {
-    Err(e) => println("CreateEventA err=\{e}")
-    Ok(ev) => {
-      println("CreateEventA=\{ev}")
-      match @Synchapi.set(ev) {
-        Err(e) => println("SetEvent err=\{e}")
-        Ok(_) => println("SetEvent=ok")
-      }
-      let wr = @Synchapi.wait(ev, 1000U)
-      println("WaitForSingleObject=\{wr}")
-      match @Handleapi.close(ev) {
-        Err(e) => println("CloseHandle err=\{e}")
-        Ok(_) => println("CloseHandle=ok")
-      }
-    }
+  try {
+    let ev = @Synchapi.create_event(true, false)
+    println("CreateEventW=\{ev}")
+    @Synchapi.set_event(ev)
+    println("SetEvent=ok")
+    let wr = @Synchapi.wait(ev, 1000U)
+    println("WaitForSingleObject=\{wr}")
+    @Handleapi.close_handle(ev)
+    println("CloseHandle=ok")
+  } catch {
+    e => println("event API failed: \{e}")
   }
 
   @Synchapi.sleep_ms(1U)

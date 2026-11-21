@@ -69,7 +69,7 @@ pub extern "C" fn abort_system_shutdown_w(lp_machine_name : UInt64) -> Int32 = "
 /// Win32 API `RegCloseKey` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey>
 #cfg(platform="windows")
-pub extern "C" fn reg_close_key(h_key : UInt64) -> UInt32 = "RegCloseKey"
+pub extern "C" fn reg_close_key_sys(h_key : UInt64) -> UInt32 = "RegCloseKey"
 
 ///|
 /// Win32 API `RegConnectRegistryW` (`ADVAPI32.dll`).
@@ -156,7 +156,7 @@ pub extern "C" fn reg_enum_value_w(h_key : UInt64, dw_index : UInt32, lp_value_n
 /// Win32 API `RegFlushKey` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey>
 #cfg(platform="windows")
-pub extern "C" fn reg_flush_key(h_key : UInt64) -> UInt32 = "RegFlushKey"
+pub extern "C" fn reg_flush_key_sys(h_key : UInt64) -> UInt32 = "RegFlushKey"
 
 ///|
 /// Win32 API `RegGetValueW` (`ADVAPI32.dll`).
@@ -205,4 +205,63 @@ pub extern "C" fn reg_query_value_ex_w(h_key : UInt64, lp_value_name : UInt64, l
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexw>
 #cfg(platform="windows")
 pub extern "C" fn reg_set_value_ex_w(h_key : UInt64, lp_value_name : UInt64, reserved : UInt32, dw_type : UInt32, lp_data : UInt64, cb_data : UInt32) -> UInt32 = "RegSetValueExW"
+
+///|
+/// `RegCloseKey` (`ADVAPI32.dll`), idiomatic form of the raw `reg_close_key_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey>
+#cfg(platform="windows")
+pub fn reg_close_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(reg_close_key_sys(h_key))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reg_close_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_key)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RegFlushKey` (`ADVAPI32.dll`), idiomatic form of the raw `reg_flush_key_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey>
+#cfg(platform="windows")
+pub fn reg_flush_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(reg_flush_key_sys(h_key))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reg_flush_key(h_key : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_key)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RegOpenKeyExW` (`ADVAPI32.dll`), idiomatic form of the raw `reg_open_key_ex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw>
+#cfg(platform="windows")
+pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, ul_options : UInt32, sam_desired : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let sub_key_w = sub_key.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(sub_key_w)
+  let phk_result_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(reg_open_key_ex_w(h_key, @Win32Runtime.wide_cstr_ptr_opt(sub_key_w), ul_options, sam_desired, phk_result_out))
+  @Win32Runtime.read_u64_le(phk_result_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reg_open_key_ex(h_key : UInt64, sub_key? : String, ul_options : UInt32, sam_desired : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_key)
+  ignore(sub_key)
+  ignore(ul_options)
+  ignore(sam_desired)
+  @Win32Runtime.raise_not_implemented()
+}
 

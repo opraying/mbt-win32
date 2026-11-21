@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Systemtopologyapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
 
@@ -20,12 +24,21 @@ pub const SIZEOF_PROCESSOR_NUMBER : Int32 = 4
 
 pub const WIN32_PACKAGE : String = "Systemtopologyapi"
 
+pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn get_numa_node_processor_mask2(UInt16, processor_masks? : UInt64, UInt16) -> UInt16?
+
+pub fn get_numa_proximity_node_ex(UInt32) -> UInt16?
+
+#deprecated
 pub fn numa_highest_node_number(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn numa_node_processor_mask2(UInt16, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
 
 pub fn numa_node_processor_mask_ex(UInt16, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn numa_proximity_node_ex(UInt32, UInt64) -> Result[Unit, UInt32]
 
 // Errors

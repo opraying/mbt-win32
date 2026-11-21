@@ -28,3 +28,9 @@ NetValidateName = true
 [link]
 msvc_libs = "netapi32.lib"
 supported_targets = "native"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+NetGetJoinInformation = true
+NetUnjoinDomain = true

@@ -25,3 +25,21 @@ CryptXmlImportPublicKey = true
 
 [link]
 msvc_libs = "cryptxml.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CryptXmlAddObject = true
+CryptXmlClose = true
+CryptXmlCreateReference = true
+CryptXmlDigestReference = true
+CryptXmlEncode = true
+CryptXmlGetDocContext = true
+CryptXmlGetSignature = true
+CryptXmlGetStatus = true
+CryptXmlImportPublicKey = true
+CryptXmlOpenToDecode = true
+CryptXmlOpenToEncode = true
+CryptXmlSetHMACSecret = true
+CryptXmlSign = true
+CryptXmlVerifySignature = true

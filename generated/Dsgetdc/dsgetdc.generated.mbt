@@ -162,3 +162,172 @@ pub extern "C" fn ds_get_site_name_w(computer_name : UInt64, site_name : Bytes) 
 #cfg(platform="windows")
 pub extern "C" fn ds_validate_subnet_name_w(subnet_name : UInt64) -> UInt32 = "DsValidateSubnetNameW"
 
+///|
+/// `DsDeregisterDnsHostRecordsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_deregister_dns_host_records_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
+#cfg(platform="windows")
+pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL, dns_host_name : String) -> UInt32 {
+  let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(server_name_w)
+  let dns_domain_name_w = dns_domain_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(dns_domain_name_w)
+  let dns_host_name_w = @Win32Runtime.to_wide_cstr(dns_host_name)
+  defer @Win32Runtime.keep_alive(dns_host_name_w)
+  ds_deregister_dns_host_records_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), @Win32Runtime.wide_cstr_ptr_opt(dns_domain_name_w), domain_guid, dsa_guid, @Win32Runtime.wide_cstr_ptr(dns_host_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64 = 0UL, dsa_guid? : UInt64 = 0UL, dns_host_name : String) -> UInt32 {
+  ignore(server_name)
+  ignore(dns_domain_name)
+  ignore(domain_guid)
+  ignore(dsa_guid)
+  ignore(dns_host_name)
+  0U
+}
+
+///|
+/// `DsEnumerateDomainTrustsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_enumerate_domain_trusts_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
+#cfg(platform="windows")
+pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64, UInt32) {
+  let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(server_name_w)
+  let domains_out = Bytes::make(8, b'\x00')
+  let domain_count_out = Bytes::make(8, b'\x00')
+  let r = ds_enumerate_domain_trusts_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), flags, domains_out, domain_count_out)
+  (r, @Win32Runtime.read_u64_le(domains_out, 0), @Win32Runtime.read_u32_le(domain_count_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64, UInt32) {
+  ignore(server_name)
+  ignore(flags)
+  (0U, 0UL, 0U)
+}
+
+///|
+/// `DsGetDcNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_name_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
+#cfg(platform="windows")
+pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_guid? : UInt64 = 0UL, site_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+  let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(computer_name_w)
+  let domain_name_w = domain_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(domain_name_w)
+  let site_name_w = site_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(site_name_w)
+  let domain_controller_info_out = Bytes::make(8, b'\x00')
+  let r = ds_get_dc_name_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), @Win32Runtime.wide_cstr_ptr_opt(domain_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), flags, domain_controller_info_out)
+  (r, @Win32Runtime.read_u64_le(domain_controller_info_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_guid? : UInt64 = 0UL, site_name? : String, flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+  ignore(computer_name)
+  ignore(domain_name)
+  ignore(domain_guid)
+  ignore(site_name)
+  ignore(flags)
+  (0U, 0UL)
+}
+
+///|
+/// `DsGetDcOpenW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_open_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
+#cfg(platform="windows")
+pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name? : String, domain_guid? : UInt64 = 0UL, dns_forest_name? : String, dc_flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+  let dns_name_w = @Win32Runtime.to_wide_cstr(dns_name)
+  defer @Win32Runtime.keep_alive(dns_name_w)
+  let site_name_w = site_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(site_name_w)
+  let dns_forest_name_w = dns_forest_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(dns_forest_name_w)
+  let ret_get_dc_context_out = Bytes::make(8, b'\x00')
+  let r = ds_get_dc_open_w(@Win32Runtime.wide_cstr_ptr(dns_name_w), option_flags, @Win32Runtime.wide_cstr_ptr_opt(site_name_w), domain_guid, @Win32Runtime.wide_cstr_ptr_opt(dns_forest_name_w), dc_flags, ret_get_dc_context_out)
+  (r, @Win32Runtime.read_u64_le(ret_get_dc_context_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name? : String, domain_guid? : UInt64 = 0UL, dns_forest_name? : String, dc_flags? : UInt32 = 0U) -> (UInt32, UInt64) {
+  ignore(dns_name)
+  ignore(option_flags)
+  ignore(site_name)
+  ignore(domain_guid)
+  ignore(dns_forest_name)
+  ignore(dc_flags)
+  (0U, 0UL)
+}
+
+///|
+/// `DsGetDcSiteCoverageW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_site_coverage_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
+#cfg(platform="windows")
+pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64) {
+  let server_name_w = server_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(server_name_w)
+  let entry_count_out = Bytes::make(8, b'\x00')
+  let site_names_out = Bytes::make(8, b'\x00')
+  let r = ds_get_dc_site_coverage_w(@Win32Runtime.wide_cstr_ptr_opt(server_name_w), entry_count_out, site_names_out)
+  (r, @Win32Runtime.read_u32_le(entry_count_out, 0), @Win32Runtime.read_u64_le(site_names_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64) {
+  ignore(server_name)
+  (0U, 0U, 0UL)
+}
+
+///|
+/// `DsGetSiteNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_site_name_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetsitenamew>
+#cfg(platform="windows")
+pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64) {
+  let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(computer_name_w)
+  let site_name_out = Bytes::make(8, b'\x00')
+  let r = ds_get_site_name_w(@Win32Runtime.wide_cstr_ptr_opt(computer_name_w), site_name_out)
+  (r, @Win32Runtime.read_u64_le(site_name_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64) {
+  ignore(computer_name)
+  (0U, 0UL)
+}
+
+///|
+/// `DsValidateSubnetNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_validate_subnet_name_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsvalidatesubnetnamew>
+#cfg(platform="windows")
+pub fn ds_validate_subnet_name(subnet_name : String) -> UInt32 {
+  let subnet_name_w = @Win32Runtime.to_wide_cstr(subnet_name)
+  defer @Win32Runtime.keep_alive(subnet_name_w)
+  ds_validate_subnet_name_w(@Win32Runtime.wide_cstr_ptr(subnet_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn ds_validate_subnet_name(subnet_name : String) -> UInt32 {
+  ignore(subnet_name)
+  0U
+}
+

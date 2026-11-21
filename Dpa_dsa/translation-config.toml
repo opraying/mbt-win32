@@ -35,3 +35,8 @@ Str_SetPtrW = true
 
 [link]
 msvc_libs = "comctl32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+Str_SetPtrW = true

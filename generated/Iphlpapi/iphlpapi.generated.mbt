@@ -67,7 +67,7 @@ pub extern "C" fn get_number_of_interfaces(pdw_num_if : Bytes) -> UInt32 = "GetN
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
 #borrow(hop_count, rtt)
-pub extern "C" fn get_rtt_and_hop_count(dest_ip_address : UInt32, hop_count : Bytes, max_hops : UInt32, rtt : Bytes) -> Int32 = "GetRTTAndHopCount"
+pub extern "C" fn get_rtt_and_hop_count_sys(dest_ip_address : UInt32, hop_count : Bytes, max_hops : UInt32, rtt : Bytes) -> Int32 = "GetRTTAndHopCount"
 
 ///|
 /// Win32 API `SendARP` (`IPHLPAPI.dll`).
@@ -83,4 +83,26 @@ pub extern "C" fn send_arp(dest_ip : UInt32, src_ip : UInt32, p_mac_addr : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-setipttl>
 #cfg(platform="windows")
 pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
+
+///|
+/// `GetRTTAndHopCount` (`IPHLPAPI.dll`), idiomatic form of the raw `get_rtt_and_hop_count_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
+#cfg(platform="windows")
+pub fn get_rtt_and_hop_count(dest_ip_address : UInt32, max_hops : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  let hop_count_out = Bytes::make(8, b'\x00')
+  let rtt_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_rtt_and_hop_count_sys(dest_ip_address, hop_count_out, max_hops, rtt_out))
+  (@Win32Runtime.read_u32_le(hop_count_out, 0), @Win32Runtime.read_u32_le(rtt_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_rtt_and_hop_count(dest_ip_address : UInt32, max_hops : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  ignore(dest_ip_address)
+  ignore(max_hops)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -34,3 +34,13 @@ QueryFullProcessImageNameW = true
 
 [link]
 msvc_libs = "kernel32.lib;advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AddAtomW = true
+ConvertFiberToThread = true
+FindAtomW = true
+GlobalAddAtomW = true
+GlobalFindAtomW = true
+PulseEvent = true

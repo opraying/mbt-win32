@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Consoleapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CONSOLE_READCONSOLE_CONTROL_dwControlKeyState : Int32 = 12
 
@@ -20,29 +24,55 @@ pub const SIZEOF_INPUT_RECORD : Int32 = 20
 
 pub const WIN32_PACKAGE : String = "Consoleapi"
 
+#deprecated
 pub fn alloc() -> Result[Unit, UInt32]
 
+pub fn alloc_console() -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn attach(UInt32) -> Result[Unit, UInt32]
 
+pub fn attach_console(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn free() -> Result[Unit, UInt32]
+
+pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_console_mode(UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn input_cp() -> UInt32
 
+#deprecated
 pub fn mode(UInt64) -> Result[UInt32, UInt32]
 
 pub fn output_cp() -> UInt32
 
+pub fn read_console(UInt64, UInt64, UInt32, p_input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn set_console_ctrl_handler(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_mode(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn set_mode(UInt64, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_read_console_a(UInt64, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_read_console_w(UInt64, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_console_ctrl_handler(UInt64, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_write_console_a(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_write_console_w(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn write_console(UInt64, String, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 // Errors
 

@@ -38,5 +38,42 @@ pub extern "C" fn is_destination_reachable_w(lpsz_destination : UInt64, lp_qoc_i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isnetworkalive>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
-pub extern "C" fn is_network_alive(lpdw_flags : Bytes) -> Int32 = "IsNetworkAlive"
+pub extern "C" fn is_network_alive_sys(lpdw_flags : Bytes) -> Int32 = "IsNetworkAlive"
+
+///|
+/// `IsDestinationReachableW` (`SensApi.dll`), idiomatic form of the raw `is_destination_reachable_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isdestinationreachablew>
+#cfg(platform="windows")
+pub fn is_destination_reachable(destination : String, qoc_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let destination_w = @Win32Runtime.to_wide_cstr(destination)
+  defer @Win32Runtime.keep_alive(destination_w)
+  @Win32Runtime.check_win32_bool(is_destination_reachable_w(@Win32Runtime.wide_cstr_ptr(destination_w), qoc_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn is_destination_reachable(destination : String, qoc_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(destination)
+  ignore(qoc_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `IsNetworkAlive` (`SensApi.dll`), idiomatic form of the raw `is_network_alive_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isnetworkalive>
+#cfg(platform="windows")
+pub fn is_network_alive(lpdw_flags : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(is_network_alive_sys(lpdw_flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn is_network_alive(lpdw_flags : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(lpdw_flags)
+  @Win32Runtime.raise_not_implemented()
+}
 

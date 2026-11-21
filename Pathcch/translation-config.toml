@@ -29,3 +29,27 @@ PathAllocCombine = true
 
 [link]
 msvc_libs = "pathcch.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+PathAllocCanonicalize = true
+PathAllocCombine = true
+PathCchAddBackslash = true
+PathCchAddExtension = true
+PathCchAppend = true
+PathCchAppendEx = true
+PathCchCanonicalize = true
+PathCchCanonicalizeEx = true
+PathCchCombine = true
+PathCchCombineEx = true
+PathCchFindExtension = true
+PathCchIsRoot = true
+PathCchRemoveBackslash = true
+PathCchRemoveExtension = true
+PathCchRemoveFileSpec = true
+PathCchRenameExtension = true
+PathCchSkipRoot = true
+PathCchStripPrefix = true
+PathCchStripToRoot = true
+PathIsUNCEx = true

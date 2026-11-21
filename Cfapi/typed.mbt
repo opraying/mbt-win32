@@ -34,6 +34,7 @@ pub fn win32_handle_from_protected(protected_handle : UInt64) -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_register_sync_root`")
 pub fn try_register_sync_root(
   sync_root_path_w_z : Bytes,
   registration : Bytes,
@@ -42,7 +43,7 @@ pub fn try_register_sync_root(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
-    cf_register_sync_root(
+    cf_register_sync_root_sys(
       @Win32Runtime.wide_cstr_ptr(sync_root_path_w_z),
       registration,
       policies,
@@ -52,6 +53,7 @@ pub fn try_register_sync_root(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_register_sync_root`")
 pub fn try_register_sync_root(
   sync_root_path_w_z : Bytes,
   registration : Bytes,
@@ -66,20 +68,23 @@ pub fn try_register_sync_root(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_unregister_sync_root`")
 pub fn try_unregister_sync_root(sync_root_path_w_z : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
-    cf_unregister_sync_root(@Win32Runtime.wide_cstr_ptr(sync_root_path_w_z)),
+    cf_unregister_sync_root_sys(@Win32Runtime.wide_cstr_ptr(sync_root_path_w_z)),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_unregister_sync_root`")
 pub fn try_unregister_sync_root(sync_root_path_w_z : Bytes) -> Result[Unit, Int32] {
   ignore(sync_root_path_w_z)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_connect_sync_root`")
 pub fn try_connect_sync_root(
   sync_root_path_w_z : Bytes,
   callback_table : Bytes,
@@ -89,7 +94,7 @@ pub fn try_connect_sync_root(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(sync_root_path_w_z)
   @Win32Runtime.result_from_hresult(
-    cf_connect_sync_root(
+    cf_connect_sync_root_sys(
       @Win32Runtime.wide_cstr_ptr(sync_root_path_w_z),
       callback_table,
       callback_context,
@@ -100,6 +105,7 @@ pub fn try_connect_sync_root(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_connect_sync_root`")
 pub fn try_connect_sync_root(
   sync_root_path_w_z : Bytes,
   callback_table : Bytes,
@@ -116,17 +122,20 @@ pub fn try_connect_sync_root(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_disconnect_sync_root`")
 pub fn try_disconnect_sync_root(connection_key : Int64) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(cf_disconnect_sync_root(connection_key))
+  @Win32Runtime.result_from_hresult(cf_disconnect_sync_root_sys(connection_key))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_disconnect_sync_root`")
 pub fn try_disconnect_sync_root(connection_key : Int64) -> Result[Unit, Int32] {
   ignore(connection_key)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_open_file_with_oplock`")
 pub fn try_open_file_with_oplock(
   file_path_w_z : Bytes,
   flags : Int32,
@@ -134,7 +143,7 @@ pub fn try_open_file_with_oplock(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(file_path_w_z)
   @Win32Runtime.result_from_hresult(
-    cf_open_file_with_oplock(
+    cf_open_file_with_oplock_sys(
       @Win32Runtime.wide_cstr_ptr(file_path_w_z),
       flags,
       protected_handle,
@@ -143,6 +152,7 @@ pub fn try_open_file_with_oplock(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_open_file_with_oplock`")
 pub fn try_open_file_with_oplock(
   file_path_w_z : Bytes,
   flags : Int32,
@@ -155,17 +165,20 @@ pub fn try_open_file_with_oplock(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_get_platform_info`")
 pub fn try_get_platform_info(platform_version : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(cf_get_platform_info(platform_version))
+  @Win32Runtime.result_from_hresult(cf_get_platform_info_sys(platform_version))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_get_platform_info`")
 pub fn try_get_platform_info(platform_version : Bytes) -> Result[Unit, Int32] {
   ignore(platform_version)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_hydrate_placeholder`")
 pub fn try_hydrate_placeholder(
   file_handle : UInt64,
   starting_offset : Int64,
@@ -174,11 +187,12 @@ pub fn try_hydrate_placeholder(
   overlapped : UInt64,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    cf_hydrate_placeholder(file_handle, starting_offset, length, hydrate_flags, overlapped),
+    cf_hydrate_placeholder_sys(file_handle, starting_offset, length, hydrate_flags, overlapped),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_hydrate_placeholder`")
 pub fn try_hydrate_placeholder(
   file_handle : UInt64,
   starting_offset : Int64,
@@ -195,6 +209,7 @@ pub fn try_hydrate_placeholder(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_dehydrate_placeholder`")
 pub fn try_dehydrate_placeholder(
   file_handle : UInt64,
   starting_offset : Int64,
@@ -203,11 +218,12 @@ pub fn try_dehydrate_placeholder(
   overlapped : UInt64,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    cf_dehydrate_placeholder(file_handle, starting_offset, length, dehydrate_flags, overlapped),
+    cf_dehydrate_placeholder_sys(file_handle, starting_offset, length, dehydrate_flags, overlapped),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_dehydrate_placeholder`")
 pub fn try_dehydrate_placeholder(
   file_handle : UInt64,
   starting_offset : Int64,
@@ -224,6 +240,7 @@ pub fn try_dehydrate_placeholder(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_convert_to_placeholder`")
 pub fn try_convert_to_placeholder(
   file_handle : UInt64,
   file_identity : UInt64,
@@ -233,7 +250,7 @@ pub fn try_convert_to_placeholder(
   overlapped : UInt64,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    cf_convert_to_placeholder(
+    cf_convert_to_placeholder_sys(
       file_handle,
       file_identity,
       file_identity_length,
@@ -245,6 +262,7 @@ pub fn try_convert_to_placeholder(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_convert_to_placeholder`")
 pub fn try_convert_to_placeholder(
   file_handle : UInt64,
   file_identity : UInt64,
@@ -263,15 +281,17 @@ pub fn try_convert_to_placeholder(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_revert_placeholder`")
 pub fn try_revert_placeholder(
   file_handle : UInt64,
   revert_flags : Int32,
   overlapped : UInt64,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(cf_revert_placeholder(file_handle, revert_flags, overlapped))
+  @Win32Runtime.result_from_hresult(cf_revert_placeholder_sys(file_handle, revert_flags, overlapped))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_revert_placeholder`")
 pub fn try_revert_placeholder(
   file_handle : UInt64,
   revert_flags : Int32,
@@ -284,16 +304,18 @@ pub fn try_revert_placeholder(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_set_pin_state`")
 pub fn try_set_pin_state(
   file_handle : UInt64,
   pin_state : Int32,
   pin_flags : Int32,
   overlapped : UInt64,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(cf_set_pin_state(file_handle, pin_state, pin_flags, overlapped))
+  @Win32Runtime.result_from_hresult(cf_set_pin_state_sys(file_handle, pin_state, pin_flags, overlapped))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_set_pin_state`")
 pub fn try_set_pin_state(
   file_handle : UInt64,
   pin_state : Int32,
@@ -308,6 +330,7 @@ pub fn try_set_pin_state(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cf_get_placeholder_info`")
 pub fn try_get_placeholder_info(
   file_handle : UInt64,
   info_class : Int32,
@@ -316,7 +339,7 @@ pub fn try_get_placeholder_info(
   returned_length : UInt64,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    cf_get_placeholder_info(
+    cf_get_placeholder_info_sys(
       file_handle,
       info_class,
       info_buffer,
@@ -327,6 +350,7 @@ pub fn try_get_placeholder_info(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cf_get_placeholder_info`")
 pub fn try_get_placeholder_info(
   file_handle : UInt64,
   info_class : Int32,

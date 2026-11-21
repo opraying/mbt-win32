@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Commdlg"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CHOOSECOLORA_Flags : Int32 = 40
 
@@ -442,9 +446,15 @@ pub const WIN32_PACKAGE : String = "Commdlg"
 
 pub fn extended_error() -> UInt32
 
+#deprecated
 pub fn file_title_a(Bytes, Bytes, UInt16) -> Int16
 
+#deprecated
 pub fn file_title_w(Bytes, Bytes, UInt16) -> Int16
+
+pub fn get_file_title(String, UInt16) -> (Int16, UInt16)
+
+pub fn print_dlg_ex(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn try_choose_color_a(Bytes) -> Result[Unit, UInt32]
 
@@ -468,6 +478,7 @@ pub fn try_page_setup_dlg_w(Bytes) -> Result[Unit, UInt32]
 
 pub fn try_print_dlg_a(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_print_dlg_ex_w(Bytes) -> Result[Unit, Int32]
 
 pub fn try_print_dlg_w(Bytes) -> Result[Unit, UInt32]

@@ -3,11 +3,13 @@
 /// BOOL → `result_from_bool`.
 
 #cfg(platform="windows")
+#deprecated("use `get_file_version_info`")
 pub fn try_get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_file_version_info_a(lptstr_filename, dw_handle, dw_len, lp_data))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_version_info`")
 pub fn try_get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lptstr_filename)
   ignore(dw_handle)
@@ -17,6 +19,7 @@ pub fn try_get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32,
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_version_info_ex`")
 pub fn try_get_file_version_info_ex_w(
   dw_flags : UInt,
   lpwstr_filename : UInt64,
@@ -28,6 +31,7 @@ pub fn try_get_file_version_info_ex_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_version_info_ex`")
 pub fn try_get_file_version_info_ex_w(
   dw_flags : UInt,
   lpwstr_filename : UInt64,
@@ -96,11 +100,13 @@ pub fn try_get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_handle : 
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_version_info`")
 pub fn try_get_file_version_info_w(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_file_version_info_w(lptstr_filename, dw_handle, dw_len, lp_data))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_version_info`")
 pub fn try_get_file_version_info_w(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lptstr_filename)
   ignore(dw_handle)
@@ -146,11 +152,13 @@ pub fn try_ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lang : UIn
 }
 
 #cfg(platform="windows")
+#deprecated("use `ver_query_value`")
 pub fn try_ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(ver_query_value_a(p_block, lp_sub_block, lplp_buffer, pu_len))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ver_query_value`")
 pub fn try_ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(p_block)
   ignore(lp_sub_block)
@@ -160,11 +168,13 @@ pub fn try_ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lplp_buffe
 }
 
 #cfg(platform="windows")
+#deprecated("use `ver_query_value`")
 pub fn try_ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(ver_query_value_w(p_block, lp_sub_block, lplp_buffer, pu_len))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ver_query_value`")
 pub fn try_ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lplp_buffer : Bytes, pu_len : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(p_block)
   ignore(lp_sub_block)
@@ -176,11 +186,13 @@ pub fn try_ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lplp_buffe
 ///| Deepen additions
 
 #cfg(platform="windows")
+#deprecated("use `get_file_version_info_ex`")
 pub fn try_get_file_version_info_ex_a(dw_flags : UInt, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_file_version_info_ex_a(dw_flags, lpwstr_filename, dw_handle, dw_len, lp_data))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_version_info_ex`")
 pub fn try_get_file_version_info_ex_a(dw_flags : UInt, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_flags)
   ignore(lpwstr_filename)

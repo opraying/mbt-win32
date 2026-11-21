@@ -70,11 +70,17 @@ pub const WIN32_PACKAGE : String = "Psapi"
 
 pub fn empty_working_set(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn enum_process_modules(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn enum_processes(Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn initialize_ws_watch(UInt64) -> Result[Unit, UInt32]
+
+pub fn k32_enum_process_modules(UInt64, UInt32) -> (UInt64, UInt32)?
+
+pub fn k32_enum_processes(UInt32) -> (UInt32, UInt32)?
 
 pub fn module_information(UInt64, UInt64) -> Result[Bytes, UInt32]
 

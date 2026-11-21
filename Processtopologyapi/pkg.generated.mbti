@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Processtopologyapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_GROUP_AFFINITY_Group : Int32 = 8
 
@@ -20,10 +24,19 @@ pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Processtopologyapi"
 
+pub fn get_process_default_cpu_set_masks(UInt64, cpu_set_masks? : UInt64, UInt16) -> UInt16?
+
+pub fn get_thread_selected_cpu_set_masks(UInt64, cpu_set_masks? : UInt64, UInt16) -> UInt16?
+
+pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_get_process_default_cpu_set_masks(UInt64, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_thread_selected_cpu_set_masks(UInt64, UInt64, UInt16, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_release_exclusive_cpu_sets() -> Result[Unit, Int32]
 
 pub fn try_set_process_default_cpu_set_masks(UInt64, UInt64, UInt16) -> Result[Unit, UInt32]

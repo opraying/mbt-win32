@@ -18,3 +18,12 @@ SaferiIsExecutableFileType = true
 
 [link]
 msvc_libs = "advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+SaferCloseLevel = true
+SaferComputeTokenFromLevel = true
+SaferCreateLevel = true
+SaferIdentifyLevel = true
+SaferRecordEventLogEntry = true

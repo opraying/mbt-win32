@@ -25,3 +25,9 @@ HidD_SetOutputReport = true
 
 [link]
 msvc_libs = "hid.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+HidD_GetNumInputBuffers = true
+HidD_GetPreparsedData = true

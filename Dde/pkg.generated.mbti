@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Dde"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CONVCONTEXT_cb : Int32 = 0
 
@@ -66,12 +70,18 @@ pub const WIN32_PACKAGE : String = "Dde"
 
 pub fn free_lparam(UInt32, Int64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn impersonate_client_window(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn impersonate_dde_client_window(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn pack_lparam(UInt32, UInt64, UInt64) -> Int64
 
 pub fn reuse_lparam(Int64, UInt32, UInt32, UInt64, UInt64) -> Int64
 
+pub fn unpack_dd_el_param(UInt32, Int64) -> (UInt64, UInt64)?
+
+#deprecated
 pub fn unpack_lparam(UInt32, Int64, Bytes, Bytes) -> Result[Unit, UInt32]
 
 // Errors

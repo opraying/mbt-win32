@@ -10,7 +10,7 @@ pub const WIN32_PACKAGE : String = "Wtsapi32"
 /// - `pb_active_session_exists`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pb_active_session_exists)
-pub extern "C" fn wts_active_session_exists(pb_active_session_exists : Bytes) -> Int32 = "WTSActiveSessionExists"
+pub extern "C" fn wts_active_session_exists_sys(pb_active_session_exists : Bytes) -> Int32 = "WTSActiveSessionExists"
 
 ///|
 /// Win32 API `WTSCloseServer` (`WTSAPI32.dll`).
@@ -23,7 +23,7 @@ pub extern "C" fn wts_close_server(h_server : UInt64) -> Unit = "WTSCloseServer"
 /// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
 #cfg(platform="windows")
-pub extern "C" fn wts_disconnect_session(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSDisconnectSession"
+pub extern "C" fn wts_disconnect_session_sys(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSDisconnectSession"
 
 ///|
 /// Win32 API `WTSEnableChildSessions` (`WTSAPI32.dll`).
@@ -44,7 +44,7 @@ pub extern "C" fn wts_free_memory(p_memory : UInt64) -> Unit = "WTSFreeMemory"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
 #cfg(platform="windows")
 #borrow(p_session_id)
-pub extern "C" fn wts_get_child_session_id(p_session_id : Bytes) -> Int32 = "WTSGetChildSessionId"
+pub extern "C" fn wts_get_child_session_id_sys(p_session_id : Bytes) -> Int32 = "WTSGetChildSessionId"
 
 ///|
 /// Win32 API `WTSIsChildSessionsEnabled` (`WTSAPI32.dll`).
@@ -52,14 +52,14 @@ pub extern "C" fn wts_get_child_session_id(p_session_id : Bytes) -> Int32 = "WTS
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled>
 #cfg(platform="windows")
 #borrow(pb_enabled)
-pub extern "C" fn wts_is_child_sessions_enabled(pb_enabled : Bytes) -> Int32 = "WTSIsChildSessionsEnabled"
+pub extern "C" fn wts_is_child_sessions_enabled_sys(pb_enabled : Bytes) -> Int32 = "WTSIsChildSessionsEnabled"
 
 ///|
 /// Win32 API `WTSLogoffSession` (`WTSAPI32.dll`).
 /// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
 #cfg(platform="windows")
-pub extern "C" fn wts_logoff_session(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSLogoffSession"
+pub extern "C" fn wts_logoff_session_sys(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSLogoffSession"
 
 ///|
 /// Win32 API `WTSOpenServerA` (`WTSAPI32.dll`).
@@ -79,11 +79,154 @@ pub extern "C" fn wts_open_server_w(p_server_name : UInt64) -> UInt64 = "WTSOpen
 /// Win32 API `WTSUnRegisterSessionNotification` (`WTSAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification>
 #cfg(platform="windows")
-pub extern "C" fn wts_un_register_session_notification(h_wnd : UInt64) -> Int32 = "WTSUnRegisterSessionNotification"
+pub extern "C" fn wts_un_register_session_notification_sys(h_wnd : UInt64) -> Int32 = "WTSUnRegisterSessionNotification"
 
 ///|
 /// Win32 API `WTSVirtualChannelClose` (`WTSAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
 #cfg(platform="windows")
-pub extern "C" fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Int32 = "WTSVirtualChannelClose"
+pub extern "C" fn wts_virtual_channel_close_sys(h_channel_handle : UInt64) -> Int32 = "WTSVirtualChannelClose"
+
+///|
+/// `WTSActiveSessionExists` (`WTSAPI32.dll`), idiomatic form of the raw `wts_active_session_exists_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn wts_active_session_exists() -> Bool? {
+  let pb_active_session_exists_out = Bytes::make(8, b'\x00')
+  let ok = wts_active_session_exists_sys(pb_active_session_exists_out) != 0
+  if ok { Some(@Win32Runtime.read_i32_le(pb_active_session_exists_out, 0) != 0) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_active_session_exists() -> Bool? {
+  None
+}
+
+///|
+/// `WTSDisconnectSession` (`WTSAPI32.dll`), idiomatic form of the raw `wts_disconnect_session_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
+#cfg(platform="windows")
+pub fn wts_disconnect_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_disconnect_session_sys(h_server, session_id, if wait { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_disconnect_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_server)
+  ignore(session_id)
+  ignore(wait)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WTSGetChildSessionId` (`WTSAPI32.dll`), idiomatic form of the raw `wts_get_child_session_id_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
+#cfg(platform="windows")
+pub fn wts_get_child_session_id() -> UInt32? {
+  let p_session_id_out = Bytes::make(8, b'\x00')
+  let ok = wts_get_child_session_id_sys(p_session_id_out) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(p_session_id_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_get_child_session_id() -> UInt32? {
+  None
+}
+
+///|
+/// `WTSIsChildSessionsEnabled` (`WTSAPI32.dll`), idiomatic form of the raw `wts_is_child_sessions_enabled_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled>
+#cfg(platform="windows")
+pub fn wts_is_child_sessions_enabled() -> Bool? {
+  let pb_enabled_out = Bytes::make(8, b'\x00')
+  let ok = wts_is_child_sessions_enabled_sys(pb_enabled_out) != 0
+  if ok { Some(@Win32Runtime.read_i32_le(pb_enabled_out, 0) != 0) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_is_child_sessions_enabled() -> Bool? {
+  None
+}
+
+///|
+/// `WTSLogoffSession` (`WTSAPI32.dll`), idiomatic form of the raw `wts_logoff_session_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
+#cfg(platform="windows")
+pub fn wts_logoff_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_logoff_session_sys(h_server, session_id, if wait { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_logoff_session(h_server? : UInt64 = 0UL, session_id : UInt32, wait : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_server)
+  ignore(session_id)
+  ignore(wait)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WTSOpenServerW` (`WTSAPI32.dll`), idiomatic form of the raw `wts_open_server_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverw>
+#cfg(platform="windows")
+pub fn wts_open_server(p_server_name : String) -> UInt64 {
+  let p_server_name_w = @Win32Runtime.to_wide_cstr(p_server_name)
+  defer @Win32Runtime.keep_alive(p_server_name_w)
+  wts_open_server_w(@Win32Runtime.wide_cstr_ptr(p_server_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_open_server(p_server_name : String) -> UInt64 {
+  ignore(p_server_name)
+  0UL
+}
+
+///|
+/// `WTSUnRegisterSessionNotification` (`WTSAPI32.dll`), idiomatic form of the raw `wts_un_register_session_notification_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification>
+#cfg(platform="windows")
+pub fn wts_un_register_session_notification(h_wnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_un_register_session_notification_sys(h_wnd))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_un_register_session_notification(h_wnd : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_wnd)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WTSVirtualChannelClose` (`WTSAPI32.dll`), idiomatic form of the raw `wts_virtual_channel_close_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
+#cfg(platform="windows")
+pub fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wts_virtual_channel_close_sys(h_channel_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wts_virtual_channel_close(h_channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_channel_handle)
+  @Win32Runtime.raise_not_implemented()
+}
 

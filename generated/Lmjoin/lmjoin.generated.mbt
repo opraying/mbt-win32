@@ -151,7 +151,7 @@ pub extern "C" fn net_get_aad_join_information(pcsz_tenant_id : UInt64, pp_join_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoininformation>
 #cfg(platform="windows")
 #borrow(lp_name_buffer, buffer_type)
-pub extern "C" fn net_get_join_information(lp_server : UInt64, lp_name_buffer : Bytes, buffer_type : Bytes) -> UInt32 = "NetGetJoinInformation"
+pub extern "C" fn net_get_join_information_sys(lp_server : UInt64, lp_name_buffer : Bytes, buffer_type : Bytes) -> UInt32 = "NetGetJoinInformation"
 
 ///|
 /// Win32 API `NetGetJoinableOUs` (`NETAPI32.dll`).
@@ -244,7 +244,7 @@ pub extern "C" fn net_set_primary_computer_name(server : UInt64, primary_name : 
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")
-pub extern "C" fn net_unjoin_domain(lp_server : UInt64, lp_account : UInt64, lp_password : UInt64, f_unjoin_options : UInt32) -> UInt32 = "NetUnjoinDomain"
+pub extern "C" fn net_unjoin_domain_sys(lp_server : UInt64, lp_account : UInt64, lp_password : UInt64, f_unjoin_options : UInt32) -> UInt32 = "NetUnjoinDomain"
 
 ///|
 /// Win32 API `NetValidateName` (`NETAPI32.dll`).
@@ -255,4 +255,51 @@ pub extern "C" fn net_unjoin_domain(lp_server : UInt64, lp_account : UInt64, lp_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netvalidatename>
 #cfg(platform="windows")
 pub extern "C" fn net_validate_name(lp_server : UInt64, lp_name : UInt64, lp_account : UInt64, lp_password : UInt64, name_type : Int32) -> UInt32 = "NetValidateName"
+
+///|
+/// `NetGetJoinInformation` (`NETAPI32.dll`), idiomatic form of the raw `net_get_join_information_sys`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoininformation>
+#cfg(platform="windows")
+pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
+  let server_w = server.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(server_w)
+  let name_buffer_out = Bytes::make(8, b'\x00')
+  let buffer_type_out = Bytes::make(8, b'\x00')
+  let r = net_get_join_information_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), name_buffer_out, buffer_type_out)
+  (r, @Win32Runtime.read_u64_le(name_buffer_out, 0), @Win32Runtime.read_i32_le(buffer_type_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
+  ignore(server)
+  (0U, 0UL, 0)
+}
+
+///|
+/// `NetUnjoinDomain` (`NETAPI32.dll`), idiomatic form of the raw `net_unjoin_domain_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
+#cfg(platform="windows")
+pub fn net_unjoin_domain(server? : String, account? : String, password? : String, f_unjoin_options : UInt32) -> UInt32 {
+  let server_w = server.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(server_w)
+  let account_w = account.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(account_w)
+  let password_w = password.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(password_w)
+  net_unjoin_domain_sys(@Win32Runtime.wide_cstr_ptr_opt(server_w), @Win32Runtime.wide_cstr_ptr_opt(account_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), f_unjoin_options)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn net_unjoin_domain(server? : String, account? : String, password? : String, f_unjoin_options : UInt32) -> UInt32 {
+  ignore(server)
+  ignore(account)
+  ignore(password)
+  ignore(f_unjoin_options)
+  0U
+}
 

@@ -24,3 +24,9 @@ LARGE_INTEGER = 8
 
 [link]
 msvc_libs = "winmm.lib;kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+QueryPerformanceCounter = true
+QueryPerformanceFrequency = true

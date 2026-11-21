@@ -124,7 +124,7 @@ pub extern "C" fn open_event_w(dw_desired_access : UInt32, b_inherit_handle : In
 /// Win32 API `ReleaseMutex` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
 #cfg(platform="windows")
-pub extern "C" fn release_mutex(h_mutex : UInt64) -> Int32 = "ReleaseMutex"
+pub extern "C" fn release_mutex_sys(h_mutex : UInt64) -> Int32 = "ReleaseMutex"
 
 ///|
 /// Win32 API `ReleaseSemaphore` (`KERNEL32.dll`).
@@ -137,13 +137,13 @@ pub extern "C" fn release_semaphore(h_semaphore : UInt64, l_release_count : Int3
 /// Win32 API `ResetEvent` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
 #cfg(platform="windows")
-pub extern "C" fn reset_event(h_event : UInt64) -> Int32 = "ResetEvent"
+pub extern "C" fn reset_event_sys(h_event : UInt64) -> Int32 = "ResetEvent"
 
 ///|
 /// Win32 API `SetEvent` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
 #cfg(platform="windows")
-pub extern "C" fn set_event(h_event : UInt64) -> Int32 = "SetEvent"
+pub extern "C" fn set_event_sys(h_event : UInt64) -> Int32 = "SetEvent"
 
 ///|
 /// Win32 API `Sleep` (`KERNEL32.dll`).
@@ -198,4 +198,98 @@ pub extern "C" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UI
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds : UInt32, b_alertable : Int32) -> UInt32 = "win32_nogil_Synchapi_WaitForSingleObjectEx"
+
+///|
+/// `CreateEventW` (`KERNEL32.dll`), idiomatic form of the raw `create_event_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
+#cfg(platform="windows")
+pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initial_state : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  @Win32Runtime.check_win32_handle(create_event_w(event_attributes, if manual_reset { 1 } else { 0 }, if initial_state { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_event(event_attributes? : UInt64 = 0UL, manual_reset : Bool, initial_state : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(event_attributes)
+  ignore(manual_reset)
+  ignore(initial_state)
+  ignore(name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateMutexW` (`KERNEL32.dll`), idiomatic form of the raw `create_mutex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
+#cfg(platform="windows")
+pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  @Win32Runtime.check_win32_handle(create_mutex_w(mutex_attributes, if initial_owner { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_mutex(mutex_attributes? : UInt64 = 0UL, initial_owner : Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(mutex_attributes)
+  ignore(initial_owner)
+  ignore(name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ReleaseMutex` (`KERNEL32.dll`), idiomatic form of the raw `release_mutex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
+#cfg(platform="windows")
+pub fn release_mutex(h_mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(release_mutex_sys(h_mutex))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn release_mutex(h_mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_mutex)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ResetEvent` (`KERNEL32.dll`), idiomatic form of the raw `reset_event_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
+#cfg(platform="windows")
+pub fn reset_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(reset_event_sys(h_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reset_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_event)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetEvent` (`KERNEL32.dll`), idiomatic form of the raw `set_event_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
+#cfg(platform="windows")
+pub fn set_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_event_sys(h_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_event)
+  @Win32Runtime.raise_not_implemented()
+}
 

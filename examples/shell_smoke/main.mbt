@@ -63,9 +63,8 @@ fn run_shell() -> String raise @Win32Runtime.Win32Failure {
   let got_desc = back.description()
   let got_args = back.arguments()
   ignore(back.release())
-  match @Fileapi.delete_file(lnk) {
-    Ok(_) => ()
-    Err(e) => abort("delete_file(\{lnk}) failed: \{e}")
+  @Fileapi.delete_file(lnk) catch {
+    e => abort("delete_file(\{lnk}) failed: \{e}")
   }
   if !same_path(got_target, target) {
     abort("GetPath mismatch: \{got_target} vs \{target}")

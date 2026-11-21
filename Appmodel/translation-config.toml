@@ -29,3 +29,17 @@ CheckIsMSIXPackage = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CheckIsMSIXPackage = true
+ClosePackageInfo = true
+GetCurrentApplicationUserModelId = true
+GetCurrentPackageFamilyName = true
+GetCurrentPackageFullName = true
+GetCurrentPackageId = true
+GetCurrentPackagePath = true
+GetPackagePathByFullName = true
+OpenPackageInfoByFullName = true
+PackageFamilyNameFromFullName = true

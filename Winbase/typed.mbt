@@ -3,11 +3,13 @@
 /// BOOL → `result_from_bool`.
 
 #cfg(platform="windows")
+#deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(convert_fiber_to_thread())
+  @Win32Runtime.result_from_bool(convert_fiber_to_thread_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
@@ -23,11 +25,13 @@ pub fn try_is_system_resume_automatic() -> Bool {
 }
 
 #cfg(platform="windows")
+#deprecated("use `pulse_event`")
 pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(pulse_event(h_event))
+  @Win32Runtime.result_from_bool(pulse_event_sys(h_event))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `pulse_event`")
 pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_event)
   Ok(())
@@ -35,17 +39,7 @@ pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Erro
 
 ///| Deepen additions
 
-#cfg(platform="windows")
-pub fn add_atom(name_w_z : Bytes) -> UInt16 {
-  defer @Win32Runtime.keep_alive(name_w_z)
-  add_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
-}
 
-#cfg(not(platform="windows"))
-pub fn add_atom(name_w_z : Bytes) -> UInt16 {
-  ignore(name_w_z)
-  (0 : UInt16)
-}
 
 
 #cfg(platform="windows")
@@ -60,17 +54,7 @@ pub fn delete_atom_value(n_atom : UInt16) -> UInt16 {
 }
 
 
-#cfg(platform="windows")
-pub fn find_atom(name_w_z : Bytes) -> UInt16 {
-  defer @Win32Runtime.keep_alive(name_w_z)
-  find_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
-}
 
-#cfg(not(platform="windows"))
-pub fn find_atom(name_w_z : Bytes) -> UInt16 {
-  ignore(name_w_z)
-  (0 : UInt16)
-}
 
 
 #cfg(platform="windows")
@@ -87,17 +71,7 @@ pub fn atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt3
 }
 
 
-#cfg(platform="windows")
-pub fn global_add_atom(name_w_z : Bytes) -> UInt16 {
-  defer @Win32Runtime.keep_alive(name_w_z)
-  global_add_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
-}
 
-#cfg(not(platform="windows"))
-pub fn global_add_atom(name_w_z : Bytes) -> UInt16 {
-  ignore(name_w_z)
-  (0 : UInt16)
-}
 
 
 #cfg(platform="windows")
@@ -112,17 +86,7 @@ pub fn global_delete_atom_value(n_atom : UInt16) -> UInt16 {
 }
 
 
-#cfg(platform="windows")
-pub fn global_find_atom(name_w_z : Bytes) -> UInt16 {
-  defer @Win32Runtime.keep_alive(name_w_z)
-  global_find_atom_w(@Win32Runtime.wide_cstr_ptr(name_w_z))
-}
 
-#cfg(not(platform="windows"))
-pub fn global_find_atom(name_w_z : Bytes) -> UInt16 {
-  ignore(name_w_z)
-  (0 : UInt16)
-}
 
 
 #cfg(platform="windows")

@@ -3,14 +3,16 @@
 /// CryptoAPI: BOOL → `result_from_bool`; free helpers; OID / PFX queries.
 
 #cfg(platform="windows")
+#deprecated("use `cert_close_store`")
 pub fn close_store(
   h_cert_store : UInt64,
   dw_flags : UInt32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(cert_close_store(h_cert_store, dw_flags))
+  @Win32Runtime.result_from_bool(cert_close_store_sys(h_cert_store, dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cert_close_store`")
 pub fn close_store(
   h_cert_store : UInt64,
   dw_flags : UInt32,
@@ -76,12 +78,14 @@ pub fn free_certificate_context(
 }
 
 #cfg(platform="windows")
+#deprecated("use `cert_oid_to_alg_id`")
 pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
   defer @Win32Runtime.keep_alive(psz_obj_id_z)
-  cert_oid_to_alg_id(@Win32Runtime.cstr_ptr(psz_obj_id_z))
+  cert_oid_to_alg_id_sys(@Win32Runtime.cstr_ptr(psz_obj_id_z))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cert_oid_to_alg_id`")
 pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
   ignore(psz_obj_id_z)
   0U

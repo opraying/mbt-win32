@@ -32,3 +32,17 @@ ValidateLog = true
 
 [link]
 msvc_libs = "clfsw32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CloseAndResetLogFile = true
+CreateLogFile = true
+DeleteLogByHandle = true
+DeleteLogFile = true
+FlushLogBuffers = true
+GetLogFileInformation = true
+SetLogArchiveMode = true
+TerminateLogArchive = true
+TerminateReadLog = true
+ValidateLog = true

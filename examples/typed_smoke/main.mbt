@@ -4,17 +4,20 @@
 #cfg(platform="windows")
 fn smoke() -> Unit {
   println("tick=\{@Sysinfoapi.tick_ms()} processors=\{@Sysinfoapi.number_of_processors()}")
-  match @Profileapi.performance_frequency() {
-    Err(e) => println("qpc freq err=\{e}")
-    Ok(f) => println("qpc freq=\{f}")
-  }
-  match @Synchapi.create_manual_reset_event() {
-    Err(e) => println("event err=\{e}")
-    Ok(ev) => {
-      ignore(@Synchapi.set(ev))
-      println("wait=\{@Synchapi.wait(ev, 0U)}")
-      ignore(@Handleapi.close(ev))
+  let freq = @Profileapi.query_performance_frequency() catch {
+    e => {
+      println("qpc freq err=\{e}")
+      0L
     }
+  }
+  println("qpc freq=\{freq}")
+  try {
+    let ev = @Synchapi.create_event(true, false)
+    @Synchapi.set_event(ev)
+    println("wait=\{@Synchapi.wait(ev, 0U)}")
+    @Handleapi.close_handle(ev)
+  } catch {
+    e => println("event err=\{e}")
   }
 }
 

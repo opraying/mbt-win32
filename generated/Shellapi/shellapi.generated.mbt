@@ -241,3 +241,142 @@ pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file 
 #borrow(lp_data)
 pub extern "C" fn shell__notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"
 
+///|
+/// `CommandLineToArgvW` (`SHELL32.dll`), idiomatic form of the raw `command_line_to_argv_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw>
+#cfg(platform="windows")
+pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
+  let cmd_line_w = @Win32Runtime.to_wide_cstr(cmd_line)
+  defer @Win32Runtime.keep_alive(cmd_line_w)
+  let p_num_args_out = Bytes::make(8, b'\x00')
+  let r = @Win32Runtime.check_win32_handle(command_line_to_argv_w(@Win32Runtime.wide_cstr_ptr(cmd_line_w), p_num_args_out))
+  (r, @Win32Runtime.read_i32_le(p_num_args_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure {
+  ignore(cmd_line)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ExtractIconW` (`SHELL32.dll`), idiomatic form of the raw `extract_icon_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonw>
+#cfg(platform="windows")
+pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
+  let exe_file_name_w = @Win32Runtime.to_wide_cstr(exe_file_name)
+  defer @Win32Runtime.keep_alive(exe_file_name_w)
+  extract_icon_w(0UL, @Win32Runtime.wide_cstr_ptr(exe_file_name_w), icon_index)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
+  ignore(exe_file_name)
+  ignore(icon_index)
+  0UL
+}
+
+///|
+/// `FindExecutableW` (`SHELL32.dll`), idiomatic form of the raw `find_executable_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
+#cfg(platform="windows")
+pub fn find_executable(file : String, directory? : String) -> (UInt64, UInt16) {
+  let file_w = @Win32Runtime.to_wide_cstr(file)
+  defer @Win32Runtime.keep_alive(file_w)
+  let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(directory_w)
+  let result_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(result_out)
+  let r = find_executable_w(@Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), @Win32Runtime.bytes_ptr(result_out))
+  (r, @Win32Runtime.read_u16_le(result_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn find_executable(file : String, directory? : String) -> (UInt64, UInt16) {
+  ignore(file)
+  ignore(directory)
+  (0UL, 0)
+}
+
+///|
+/// `SHEmptyRecycleBinW` (`SHELL32.dll`), idiomatic form of the raw `sh_empty_recycle_bin_w`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
+#cfg(platform="windows")
+pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  let root_path_w = root_path.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(root_path_w)
+  @Win32Runtime.check_hresult(sh_empty_recycle_bin_w(hwnd, @Win32Runtime.wide_cstr_ptr_opt(root_path_w), flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(root_path)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ShellAboutW` (`SHELL32.dll`), idiomatic form of the raw `shell_about_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
+#cfg(platform="windows")
+pub fn shell_about(h_wnd? : UInt64 = 0UL, sz_app : String, sz_other_stuff? : String, h_icon? : UInt64 = 0UL) -> Int32 {
+  let sz_app_w = @Win32Runtime.to_wide_cstr(sz_app)
+  defer @Win32Runtime.keep_alive(sz_app_w)
+  let sz_other_stuff_w = sz_other_stuff.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(sz_other_stuff_w)
+  shell_about_w(h_wnd, @Win32Runtime.wide_cstr_ptr(sz_app_w), @Win32Runtime.wide_cstr_ptr_opt(sz_other_stuff_w), h_icon)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn shell_about(h_wnd? : UInt64 = 0UL, sz_app : String, sz_other_stuff? : String, h_icon? : UInt64 = 0UL) -> Int32 {
+  ignore(h_wnd)
+  ignore(sz_app)
+  ignore(sz_other_stuff)
+  ignore(h_icon)
+  0
+}
+
+///|
+/// `ShellExecuteW` (`SHELL32.dll`), idiomatic form of the raw `shell_execute_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
+#cfg(platform="windows")
+pub fn shell_execute(hwnd? : UInt64 = 0UL, operation? : String, file : String, parameters? : String, directory? : String, show_cmd : Int32) -> UInt64 {
+  let operation_w = operation.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(operation_w)
+  let file_w = @Win32Runtime.to_wide_cstr(file)
+  defer @Win32Runtime.keep_alive(file_w)
+  let parameters_w = parameters.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(parameters_w)
+  let directory_w = directory.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(directory_w)
+  shell_execute_w(hwnd, @Win32Runtime.wide_cstr_ptr_opt(operation_w), @Win32Runtime.wide_cstr_ptr(file_w), @Win32Runtime.wide_cstr_ptr_opt(parameters_w), @Win32Runtime.wide_cstr_ptr_opt(directory_w), show_cmd)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn shell_execute(hwnd? : UInt64 = 0UL, operation? : String, file : String, parameters? : String, directory? : String, show_cmd : Int32) -> UInt64 {
+  ignore(hwnd)
+  ignore(operation)
+  ignore(file)
+  ignore(parameters)
+  ignore(directory)
+  ignore(show_cmd)
+  0UL
+}
+

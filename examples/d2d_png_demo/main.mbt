@@ -179,7 +179,7 @@ fn read_prefix(path : String, n : Int) -> (Bytes, Int, Int64) raise @Win32Runtim
   )
   defer ignore(h.close())
   let size_buf = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(@Fileapi.get_file_size_ex(h.raw(), size_buf))
+  @Win32Runtime.check_win32_bool(@Fileapi.get_file_size_ex_sys(h.raw(), size_buf))
   let size = @Win32Runtime.read_i64_le(size_buf, 0)
   let buf = Bytes::make(n, b'\x00')
   let read = Bytes::make(4, b'\x00')
@@ -218,9 +218,8 @@ fn run() -> Unit {
   let (head, got, size) = read_prefix(path, 8) catch {
     e => abort("read back \{path} failed: \{e}")
   }
-  match @Fileapi.delete_file(path) {
-    Ok(_) => ()
-    Err(e) => abort("DeleteFileW(\{path}) failed: \{e}")
+  @Fileapi.delete_file(path) catch {
+    e => abort("DeleteFileW(\{path}) failed: \{e}")
   }
   let png_magic = b"\x89PNG\r\n\x1a\n"
   if got != 8 || head != png_magic {

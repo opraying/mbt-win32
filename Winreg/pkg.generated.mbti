@@ -50,11 +50,16 @@ pub const WIN32_PACKAGE : String = "Winreg"
 
 pub fn check_lstatus(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn close_key(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn flush_key(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn open_key_a(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn reg_close_key(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn reg_create_key(UInt64, String, access? : UInt32) -> RegKey raise @Win32Runtime.Win32Failure
 
@@ -64,6 +69,8 @@ pub fn reg_delete_tree(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn reg_delete_value(RegKey, String) -> Unit raise @Win32Runtime.Win32Failure
 
+pub fn reg_flush_key(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn reg_get_dword(RegKey, String) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn reg_get_string(RegKey, String) -> String raise @Win32Runtime.Win32Failure
@@ -71,6 +78,8 @@ pub fn reg_get_string(RegKey, String) -> String raise @Win32Runtime.Win32Failure
 pub fn reg_key_exists(UInt64, String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn reg_open_key(UInt64, String, access? : UInt32) -> RegKey raise @Win32Runtime.Win32Failure
+
+pub fn reg_open_key_ex(UInt64, sub_key? : String, UInt32, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn reg_set_dword(RegKey, String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

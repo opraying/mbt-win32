@@ -2,12 +2,14 @@
 /// Typed helpers over Wininet sys bindings.
 
 #cfg(platform="windows")
+#deprecated("use `internet_check_connection`")
 pub fn check_connection_a(lpsz_url : Bytes, dw_flags : UInt32, dw_reserved : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lpsz_url)
   @Win32Runtime.result_from_bool(internet_check_connection_a(@Win32Runtime.cstr_ptr(lpsz_url), dw_flags, dw_reserved))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `internet_check_connection`")
 pub fn check_connection_a(lpsz_url : Bytes, dw_flags : UInt32, dw_reserved : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lpsz_url)
   ignore(dw_flags)
@@ -16,11 +18,13 @@ pub fn check_connection_a(lpsz_url : Bytes, dw_flags : UInt32, dw_reserved : UIn
 }
 
 #cfg(platform="windows")
+#deprecated("use `internet_close_handle`")
 pub fn close_handle(h_internet : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(internet_close_handle(h_internet))
+  @Win32Runtime.result_from_bool(internet_close_handle_sys(h_internet))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `internet_close_handle`")
 pub fn close_handle(h_internet : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_internet)
   Ok(())
@@ -155,12 +159,14 @@ pub fn open_w(lpsz_agent : Bytes, dw_access_type : UInt32, lpsz_proxy : Bytes, l
 }
 
 #cfg(platform="windows")
+#deprecated("use `internet_query_option`")
 pub fn query_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : Bytes, lpdw_buffer_length : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_buffer)
   @Win32Runtime.result_from_bool(internet_query_option_a(h_internet, dw_option, @Win32Runtime.bytes_ptr(lp_buffer), lpdw_buffer_length))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `internet_query_option`")
 pub fn query_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : Bytes, lpdw_buffer_length : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_internet)
   ignore(dw_option)
@@ -170,11 +176,13 @@ pub fn query_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : Bytes
 }
 
 #cfg(platform="windows")
+#deprecated("use `internet_read_file`")
 pub fn read_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(internet_read_file(h_file, lp_buffer, dw_number_of_bytes_to_read, lpdw_number_of_bytes_read))
+  @Win32Runtime.result_from_bool(internet_read_file_sys(h_file, lp_buffer, dw_number_of_bytes_to_read, lpdw_number_of_bytes_read))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `internet_read_file`")
 pub fn read_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_file)
   ignore(lp_buffer)
@@ -184,12 +192,14 @@ pub fn read_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read
 }
 
 #cfg(platform="windows")
+#deprecated("use `internet_set_option`")
 pub fn set_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : Bytes, dw_buffer_length : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_buffer)
   @Win32Runtime.result_from_bool(internet_set_option_a(h_internet, dw_option, @Win32Runtime.bytes_ptr(lp_buffer), dw_buffer_length))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `internet_set_option`")
 pub fn set_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : Bytes, dw_buffer_length : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_internet)
   ignore(dw_option)

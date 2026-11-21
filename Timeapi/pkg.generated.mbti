@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Timeapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_MMTIME_u : Int32 = 4
 
@@ -30,14 +34,20 @@ pub fn get_time() -> UInt32
 
 pub fn kill_event(UInt32) -> Result[Unit, UInt32]
 
+pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure
+
 pub fn set_event(UInt32, UInt32, UInt64, UInt64, UInt32) -> UInt32
 
 pub fn tick_count() -> UInt32
 
 pub fn tick_count64() -> UInt64
 
+#deprecated
 pub fn try_query_performance_counter(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_query_performance_frequency(Bytes) -> Result[Unit, UInt32]
 
 // Errors

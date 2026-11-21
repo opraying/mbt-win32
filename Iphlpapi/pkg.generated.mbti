@@ -1,10 +1,16 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Iphlpapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const WIN32_PACKAGE : String = "Iphlpapi"
 
 pub fn friendly_if_index(UInt32) -> UInt32
+
+pub fn get_rtt_and_hop_count(UInt32, UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
 
 pub fn try_add_ip_address(UInt32, UInt32, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
 
@@ -20,6 +26,7 @@ pub fn try_get_best_interface(UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_get_number_of_interfaces(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_rtt_and_hop_count(UInt32, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_send_arp(UInt32, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]

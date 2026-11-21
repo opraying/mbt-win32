@@ -31,3 +31,11 @@ DnsConnectionFreeNameList = true
 
 [link]
 msvc_libs = "dnsapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+DnsQueryConfig = true
+DnsValidateName_W = true
+DnsWriteQuestionToBuffer_UTF8 = true
+DnsWriteQuestionToBuffer_W = true

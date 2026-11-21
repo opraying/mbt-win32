@@ -21,3 +21,14 @@ SetServiceAsTrustedA = true
 
 [link]
 msvc_libs = "loadperf.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+BackupPerfRegistryToFileW = true
+InstallPerfDllW = true
+LoadPerfCounterTextStringsW = true
+RestorePerfRegistryFromFileW = true
+SetServiceAsTrustedW = true
+UnloadPerfCounterTextStringsW = true
+UpdatePerfNameFilesW = true

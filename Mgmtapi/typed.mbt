@@ -45,7 +45,7 @@ pub fn try_snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Result[Unit, @Wi
 pub fn try_snmp_mgr_open(lp_agent_address : Bytes, lp_agent_community : Bytes, n_time_out : Int32, n_retries : Int32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_agent_address)
   defer @Win32Runtime.keep_alive(lp_agent_community)
-  @Win32Runtime.result_from_handle(snmp_mgr_open(@Win32Runtime.cstr_ptr(lp_agent_address), @Win32Runtime.cstr_ptr(lp_agent_community), n_time_out, n_retries))
+  @Win32Runtime.result_from_handle(snmp_mgr_open_sys(@Win32Runtime.cstr_ptr(lp_agent_address), @Win32Runtime.cstr_ptr(lp_agent_community), n_time_out, n_retries))
 }
 
 #cfg(not(platform="windows"))
@@ -58,12 +58,14 @@ pub fn try_snmp_mgr_open(lp_agent_address : Bytes, lp_agent_community : Bytes, n
 }
 
 #cfg(platform="windows")
+#deprecated("use `snmp_mgr_str_to_oid`")
 pub fn try_snmp_mgr_str_to_oid(string_z : Bytes, oid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(string_z)
-  @Win32Runtime.result_from_bool(snmp_mgr_str_to_oid(@Win32Runtime.cstr_ptr(string_z), oid))
+  @Win32Runtime.result_from_bool(snmp_mgr_str_to_oid_sys(@Win32Runtime.cstr_ptr(string_z), oid))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `snmp_mgr_str_to_oid`")
 pub fn try_snmp_mgr_str_to_oid(string_z : Bytes, oid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(string_z)
   ignore(oid)
@@ -71,11 +73,13 @@ pub fn try_snmp_mgr_str_to_oid(string_z : Bytes, oid : Bytes) -> Result[Unit, @W
 }
 
 #cfg(platform="windows")
+#deprecated("use `snmp_mgr_trap_listen`")
 pub fn try_snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(snmp_mgr_trap_listen(ph_trap_available))
+  @Win32Runtime.result_from_bool(snmp_mgr_trap_listen_sys(ph_trap_available))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `snmp_mgr_trap_listen`")
 pub fn try_snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(ph_trap_available)
   Ok(())
@@ -96,11 +100,13 @@ pub fn try_snmp_mgr_request(session : UInt64, request_type : Byte, variable_bind
 }
 
 #cfg(platform="windows")
+#deprecated("use `snmp_mgr_ctl`")
 pub fn try_snmp_mgr_ctl(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(snmp_mgr_ctl(session, dw_ctl_code, lpv_in_buffer, cb_in_buffer, lpv_out_buffer, cb_out_buffer, lpcb_bytes_returned))
+  @Win32Runtime.result_from_bool(snmp_mgr_ctl_sys(session, dw_ctl_code, lpv_in_buffer, cb_in_buffer, lpv_out_buffer, cb_out_buffer, lpcb_bytes_returned))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `snmp_mgr_ctl`")
 pub fn try_snmp_mgr_ctl(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(session)
   ignore(dw_ctl_code)

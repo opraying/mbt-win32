@@ -39,3 +39,21 @@ INHERITED_FROMW = 16
 
 [link]
 msvc_libs = "advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+BuildExplicitAccessWithNameW = true
+BuildSecurityDescriptorW = true
+BuildTrusteeWithNameW = true
+FreeInheritedFromArray = true
+GetAuditedPermissionsFromAclW = true
+GetEffectiveRightsFromAclW = true
+GetExplicitEntriesFromAclW = true
+GetInheritanceSourceW = true
+GetNamedSecurityInfoW = true
+GetSecurityInfo = true
+LookupSecurityDescriptorPartsW = true
+SetEntriesInAclW = true
+SetNamedSecurityInfoW = true
+SetSecurityInfo = true

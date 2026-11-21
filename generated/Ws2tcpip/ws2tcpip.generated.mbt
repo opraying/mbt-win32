@@ -115,7 +115,7 @@ pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UI
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
 #cfg(platform="windows")
-pub extern "C" fn inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "InetPtonW"
+pub extern "C" fn inet_pton_w_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "InetPtonW"
 
 ///|
 /// Win32 API `freeaddrinfo` (`WS2_32.dll`).
@@ -133,7 +133,7 @@ pub extern "C" fn freeaddrinfo(p_addr_info : UInt64) -> Unit = "freeaddrinfo"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
 #cfg(platform="windows")
 #borrow(pp_result)
-pub extern "C" fn getaddrinfo(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "getaddrinfo"
+pub extern "C" fn getaddrinfo_sys(p_node_name : UInt64, p_service_name : UInt64, p_hints : UInt64, pp_result : Bytes) -> Int32 = "getaddrinfo"
 
 ///|
 /// Win32 API `inet_ntop` (`WS2_32.dll`).
@@ -149,5 +149,95 @@ pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
 #cfg(platform="windows")
-pub extern "C" fn inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"
+pub extern "C" fn inet_pton_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"
+
+///|
+/// `GetAddrInfoW` (`WS2_32.dll`), idiomatic form of the raw `get_addr_info_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfow>
+#cfg(platform="windows")
+pub fn get_addr_info(p_node_name? : String, p_service_name? : String, p_hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+  let p_node_name_w = p_node_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(p_node_name_w)
+  let p_service_name_w = p_service_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(p_service_name_w)
+  let pp_result_out = Bytes::make(8, b'\x00')
+  let r = get_addr_info_w(@Win32Runtime.wide_cstr_ptr_opt(p_node_name_w), @Win32Runtime.wide_cstr_ptr_opt(p_service_name_w), p_hints, pp_result_out)
+  (r, @Win32Runtime.read_u64_le(pp_result_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_addr_info(p_node_name? : String, p_service_name? : String, p_hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+  ignore(p_node_name)
+  ignore(p_service_name)
+  ignore(p_hints)
+  (0, 0UL)
+}
+
+///|
+/// `InetPtonW` (`WS2_32.dll`), idiomatic form of the raw `inet_pton_w_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
+#cfg(platform="windows")
+pub fn inet_pton_w(family : Int32, addr_string : String, p_addr_buf : UInt64) -> Int32 {
+  let addr_string_w = @Win32Runtime.to_wide_cstr(addr_string)
+  defer @Win32Runtime.keep_alive(addr_string_w)
+  inet_pton_w_sys(family, @Win32Runtime.wide_cstr_ptr(addr_string_w), p_addr_buf)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn inet_pton_w(family : Int32, addr_string : String, p_addr_buf : UInt64) -> Int32 {
+  ignore(family)
+  ignore(addr_string)
+  ignore(p_addr_buf)
+  0
+}
+
+///|
+/// `getaddrinfo` (`WS2_32.dll`), idiomatic form of the raw `getaddrinfo_sys`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
+#cfg(platform="windows")
+pub fn getaddrinfo(p_node_name? : String, p_service_name? : String, p_hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+  let p_node_name_a = p_node_name.map(@Win32Runtime.to_cstr)
+  defer @Win32Runtime.keep_alive_opt(p_node_name_a)
+  let p_service_name_a = p_service_name.map(@Win32Runtime.to_cstr)
+  defer @Win32Runtime.keep_alive_opt(p_service_name_a)
+  let pp_result_out = Bytes::make(8, b'\x00')
+  let r = getaddrinfo_sys(@Win32Runtime.cstr_ptr_opt(p_node_name_a), @Win32Runtime.cstr_ptr_opt(p_service_name_a), p_hints, pp_result_out)
+  (r, @Win32Runtime.read_u64_le(pp_result_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn getaddrinfo(p_node_name? : String, p_service_name? : String, p_hints? : UInt64 = 0UL) -> (Int32, UInt64) {
+  ignore(p_node_name)
+  ignore(p_service_name)
+  ignore(p_hints)
+  (0, 0UL)
+}
+
+///|
+/// `inet_pton` (`WS2_32.dll`), idiomatic form of the raw `inet_pton_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
+#cfg(platform="windows")
+pub fn inet_pton(family : Int32, addr_string : String, p_addr_buf : UInt64) -> Int32 {
+  let addr_string_a = @Win32Runtime.to_cstr(addr_string)
+  defer @Win32Runtime.keep_alive(addr_string_a)
+  inet_pton_sys(family, @Win32Runtime.cstr_ptr(addr_string_a), p_addr_buf)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn inet_pton(family : Int32, addr_string : String, p_addr_buf : UInt64) -> Int32 {
+  ignore(family)
+  ignore(addr_string)
+  ignore(p_addr_buf)
+  0
+}
 

@@ -302,7 +302,7 @@ pub extern "C" fn cert_alg_id_to_oid(dw_alg_id : UInt32) -> UInt64 = "CertAlgIdT
 /// - `h_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
 #cfg(platform="windows")
-pub extern "C" fn cert_close_store(h_cert_store : UInt64, dw_flags : UInt32) -> Int32 = "CertCloseStore"
+pub extern "C" fn cert_close_store_sys(h_cert_store : UInt64, dw_flags : UInt32) -> Int32 = "CertCloseStore"
 
 ///|
 /// Win32 API `CertDuplicateCertificateContext` (`CRYPT32.dll`).
@@ -376,7 +376,7 @@ pub extern "C" fn cert_get_name_string_w(p_cert_context : UInt64, dw_type : UInt
 /// - `psz_obj_id`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certoidtoalgid>
 #cfg(platform="windows")
-pub extern "C" fn cert_oid_to_alg_id(psz_obj_id : UInt64) -> UInt32 = "CertOIDToAlgId"
+pub extern "C" fn cert_oid_to_alg_id_sys(psz_obj_id : UInt64) -> UInt32 = "CertOIDToAlgId"
 
 ///|
 /// Win32 API `CertOpenStore` (`CRYPT32.dll`).
@@ -413,4 +413,40 @@ pub extern "C" fn crypt_mem_free(pv : UInt64) -> Unit = "CryptMemFree"
 #cfg(platform="windows")
 #borrow(p_pfx)
 pub extern "C" fn pfx_is_pfx_blob(p_pfx : Bytes) -> Int32 = "PFXIsPFXBlob"
+
+///|
+/// `CertCloseStore` (`CRYPT32.dll`), idiomatic form of the raw `cert_close_store_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
+#cfg(platform="windows")
+pub fn cert_close_store(h_cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(cert_close_store_sys(h_cert_store, flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cert_close_store(h_cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_cert_store)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CertOIDToAlgId` (`CRYPT32.dll`), idiomatic form of the raw `cert_oid_to_alg_id_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certoidtoalgid>
+#cfg(platform="windows")
+pub fn cert_oid_to_alg_id(obj_id : String) -> UInt32 {
+  let obj_id_a = @Win32Runtime.to_cstr(obj_id)
+  defer @Win32Runtime.keep_alive(obj_id_a)
+  cert_oid_to_alg_id_sys(@Win32Runtime.cstr_ptr(obj_id_a))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cert_oid_to_alg_id(obj_id : String) -> UInt32 {
+  ignore(obj_id)
+  0U
+}
 

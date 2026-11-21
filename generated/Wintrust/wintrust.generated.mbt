@@ -363,7 +363,7 @@ pub extern "C" fn open_personal_trust_db_dialog_ex(hwnd_parent : UInt64, dw_flag
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature>
 #cfg(platform="windows")
 #borrow(p_prov_data)
-pub extern "C" fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Int32 = "WTHelperCertCheckValidSignature"
+pub extern "C" fn wt_helper_cert_check_valid_signature_sys(p_prov_data : Bytes) -> Int32 = "WTHelperCertCheckValidSignature"
 
 ///|
 /// Win32 API `WTHelperCertIsSelfSigned` (`WINTRUST.dll`).
@@ -420,7 +420,7 @@ pub extern "C" fn win_verify_trust_ex(hwnd : UInt64, pg_action_id : Bytes, p_win
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid>
 #cfg(platform="windows")
 #borrow(pg_action_id, ps_prov_info)
-pub extern "C" fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags : UInt32, ps_prov_info : Bytes) -> Int32 = "WintrustAddActionID"
+pub extern "C" fn wintrust_add_action_id_sys(pg_action_id : Bytes, fdw_flags : UInt32, ps_prov_info : Bytes) -> Int32 = "WintrustAddActionID"
 
 ///|
 /// Win32 API `WintrustAddDefaultForUsage` (`WINTRUST.dll`).
@@ -467,4 +467,40 @@ pub extern "C" fn wintrust_set_default_include_pe_page_hashes(f_include_pe_page_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetregpolicyflags>
 #cfg(platform="windows")
 pub extern "C" fn wintrust_set_reg_policy_flags(dw_policy_flags : UInt32) -> Int32 = "WintrustSetRegPolicyFlags"
+
+///|
+/// `WTHelperCertCheckValidSignature` (`WINTRUST.dll`), idiomatic form of the raw `wt_helper_cert_check_valid_signature_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature>
+#cfg(platform="windows")
+pub fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(wt_helper_cert_check_valid_signature_sys(p_prov_data))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wt_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_prov_data)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WintrustAddActionID` (`WINTRUST.dll`), idiomatic form of the raw `wintrust_add_action_id_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid>
+#cfg(platform="windows")
+pub fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags? : UInt32 = 0U, ps_prov_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wintrust_add_action_id_sys(pg_action_id, fdw_flags, ps_prov_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wintrust_add_action_id(pg_action_id : Bytes, fdw_flags? : UInt32 = 0U, ps_prov_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pg_action_id)
+  ignore(fdw_flags)
+  ignore(ps_prov_info)
+  @Win32Runtime.raise_not_implemented()
+}
 

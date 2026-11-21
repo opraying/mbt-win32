@@ -24,3 +24,14 @@ Wow64SetThreadDefaultGuestMachine = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+IsWow64GuestMachineSupported = true
+IsWow64Process = true
+IsWow64Process2 = true
+Wow64DisableWow64FsRedirection = true
+Wow64GetThreadContext = true
+Wow64RevertWow64FsRedirection = true
+Wow64SetThreadContext = true

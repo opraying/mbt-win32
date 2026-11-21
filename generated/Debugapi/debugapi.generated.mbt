@@ -29,25 +29,25 @@ pub const OFF_DEBUG_EVENT_u : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent>
 #cfg(platform="windows")
 #borrow(pb_debugger_present)
-pub extern "C" fn check_remote_debugger_present(h_process : UInt64, pb_debugger_present : Bytes) -> Int32 = "CheckRemoteDebuggerPresent"
+pub extern "C" fn check_remote_debugger_present_sys(h_process : UInt64, pb_debugger_present : Bytes) -> Int32 = "CheckRemoteDebuggerPresent"
 
 ///|
 /// Win32 API `ContinueDebugEvent` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-continuedebugevent>
 #cfg(platform="windows")
-pub extern "C" fn continue_debug_event(dw_process_id : UInt32, dw_thread_id : UInt32, dw_continue_status : Int32) -> Int32 = "ContinueDebugEvent"
+pub extern "C" fn continue_debug_event_sys(dw_process_id : UInt32, dw_thread_id : UInt32, dw_continue_status : Int32) -> Int32 = "ContinueDebugEvent"
 
 ///|
 /// Win32 API `DebugActiveProcess` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocess>
 #cfg(platform="windows")
-pub extern "C" fn debug_active_process(dw_process_id : UInt32) -> Int32 = "DebugActiveProcess"
+pub extern "C" fn debug_active_process_sys(dw_process_id : UInt32) -> Int32 = "DebugActiveProcess"
 
 ///|
 /// Win32 API `DebugActiveProcessStop` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocessstop>
 #cfg(platform="windows")
-pub extern "C" fn debug_active_process_stop(dw_process_id : UInt32) -> Int32 = "DebugActiveProcessStop"
+pub extern "C" fn debug_active_process_stop_sys(dw_process_id : UInt32) -> Int32 = "DebugActiveProcessStop"
 
 ///|
 /// Win32 API `DebugBreak` (`KERNEL32.dll`).
@@ -59,20 +59,20 @@ pub extern "C" fn debug_break() -> Unit = "DebugBreak"
 /// Win32 API `DebugBreakProcess` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugbreakprocess>
 #cfg(platform="windows")
-pub extern "C" fn debug_break_process(process : UInt64) -> Int32 = "DebugBreakProcess"
+pub extern "C" fn debug_break_process_sys(process : UInt64) -> Int32 = "DebugBreakProcess"
 
 ///|
 /// Win32 API `DebugSetProcessKillOnExit` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit>
 #cfg(platform="windows")
-pub extern "C" fn debug_set_process_kill_on_exit(kill_on_exit : Int32) -> Int32 = "DebugSetProcessKillOnExit"
+pub extern "C" fn debug_set_process_kill_on_exit_sys(kill_on_exit : Int32) -> Int32 = "DebugSetProcessKillOnExit"
 
 ///|
 /// Win32 API `FlushInstructionCache` (`KERNEL32.dll`).
 /// - `lp_base_address`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
 #cfg(platform="windows")
-pub extern "C" fn flush_instruction_cache(h_process : UInt64, lp_base_address : UInt64, dw_size : UInt64) -> Int32 = "FlushInstructionCache"
+pub extern "C" fn flush_instruction_cache_sys(h_process : UInt64, lp_base_address : UInt64, dw_size : UInt64) -> Int32 = "FlushInstructionCache"
 
 ///|
 /// Win32 API `IsDebuggerPresent` (`KERNEL32.dll`).
@@ -100,7 +100,7 @@ pub extern "C" fn output_debug_string_w(lp_output_string : UInt64) -> Unit = "Ou
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugevent>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
-pub extern "C" fn wait_for_debug_event(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEvent"
+pub extern "C" fn wait_for_debug_event_sys(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEvent"
 
 ///|
 /// Win32 API `WaitForDebugEventEx` (`KERNEL32.dll`).
@@ -108,5 +108,185 @@ pub extern "C" fn wait_for_debug_event(lp_debug_event : Bytes, dw_milliseconds :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugeventex>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
-pub extern "C" fn wait_for_debug_event_ex(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEventEx"
+pub extern "C" fn wait_for_debug_event_ex_sys(lp_debug_event : Bytes, dw_milliseconds : UInt32) -> Int32 = "WaitForDebugEventEx"
+
+///|
+/// `CheckRemoteDebuggerPresent` (`KERNEL32.dll`), idiomatic form of the raw `check_remote_debugger_present_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent>
+#cfg(platform="windows")
+pub fn check_remote_debugger_present(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+  let pb_debugger_present_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(check_remote_debugger_present_sys(h_process, pb_debugger_present_out))
+  @Win32Runtime.read_i32_le(pb_debugger_present_out, 0) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn check_remote_debugger_present(h_process : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ContinueDebugEvent` (`KERNEL32.dll`), idiomatic form of the raw `continue_debug_event_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-continuedebugevent>
+#cfg(platform="windows")
+pub fn continue_debug_event(process_id : UInt32, thread_id : UInt32, continue_status : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(continue_debug_event_sys(process_id, thread_id, continue_status))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn continue_debug_event(process_id : UInt32, thread_id : UInt32, continue_status : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process_id)
+  ignore(thread_id)
+  ignore(continue_status)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugActiveProcess` (`KERNEL32.dll`), idiomatic form of the raw `debug_active_process_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocess>
+#cfg(platform="windows")
+pub fn debug_active_process(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(debug_active_process_sys(process_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_active_process(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugActiveProcessStop` (`KERNEL32.dll`), idiomatic form of the raw `debug_active_process_stop_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocessstop>
+#cfg(platform="windows")
+pub fn debug_active_process_stop(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(debug_active_process_stop_sys(process_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_active_process_stop(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugBreakProcess` (`KERNEL32.dll`), idiomatic form of the raw `debug_break_process_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugbreakprocess>
+#cfg(platform="windows")
+pub fn debug_break_process(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(debug_break_process_sys(process))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_break_process(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugSetProcessKillOnExit` (`KERNEL32.dll`), idiomatic form of the raw `debug_set_process_kill_on_exit_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit>
+#cfg(platform="windows")
+pub fn debug_set_process_kill_on_exit(kill_on_exit : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(debug_set_process_kill_on_exit_sys(if kill_on_exit { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_set_process_kill_on_exit(kill_on_exit : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(kill_on_exit)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FlushInstructionCache` (`KERNEL32.dll`), idiomatic form of the raw `flush_instruction_cache_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
+#cfg(platform="windows")
+pub fn flush_instruction_cache(h_process : UInt64, base_address? : UInt64 = 0UL, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_instruction_cache_sys(h_process, base_address, size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn flush_instruction_cache(h_process : UInt64, base_address? : UInt64 = 0UL, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  ignore(base_address)
+  ignore(size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `OutputDebugStringW` (`KERNEL32.dll`), idiomatic form of the raw `output_debug_string_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringw>
+#cfg(platform="windows")
+pub fn output_debug_string(output_string? : String) -> Unit {
+  let output_string_w = output_string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(output_string_w)
+  output_debug_string_w(@Win32Runtime.wide_cstr_ptr_opt(output_string_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn output_debug_string(output_string? : String) -> Unit {
+  ignore(output_string)
+  ()
+}
+
+///|
+/// `WaitForDebugEvent` (`KERNEL32.dll`), idiomatic form of the raw `wait_for_debug_event_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugevent>
+#cfg(platform="windows")
+pub fn wait_for_debug_event(debug_event : Bytes, milliseconds : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wait_for_debug_event_sys(debug_event, milliseconds))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wait_for_debug_event(debug_event : Bytes, milliseconds : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(debug_event)
+  ignore(milliseconds)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WaitForDebugEventEx` (`KERNEL32.dll`), idiomatic form of the raw `wait_for_debug_event_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugeventex>
+#cfg(platform="windows")
+pub fn wait_for_debug_event_ex(debug_event : Bytes, milliseconds : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(wait_for_debug_event_ex_sys(debug_event, milliseconds))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wait_for_debug_event_ex(debug_event : Bytes, milliseconds : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(debug_event)
+  ignore(milliseconds)
+  @Win32Runtime.raise_not_implemented()
+}
 

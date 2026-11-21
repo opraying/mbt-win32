@@ -69,22 +69,26 @@ pub fn alloc_tls() -> Result[UInt32, @Win32Runtime.Win32Error] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `tls_free`")
 pub fn free_tls(dw_tls_index : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(tls_free(dw_tls_index))
+  @Win32Runtime.result_from_bool(tls_free_sys(dw_tls_index))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `tls_free`")
 pub fn free_tls(dw_tls_index : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_tls_index)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `tls_set_value`")
 pub fn set_tls(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(tls_set_value(dw_tls_index, lp_tls_value))
+  @Win32Runtime.result_from_bool(tls_set_value_sys(dw_tls_index, lp_tls_value))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `tls_set_value`")
 pub fn set_tls(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_tls_index)
   ignore(lp_tls_value)
@@ -92,26 +96,30 @@ pub fn set_tls(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Result[Unit, @Wi
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_exit_code_process`")
 pub fn exit_code(h_process : UInt64) -> Result[UInt32, @Win32Runtime.Win32Error] {
   let buf = Bytes::make(4, 0)
-  match @Win32Runtime.result_from_bool(get_exit_code_process(h_process, buf)) {
+  match @Win32Runtime.result_from_bool(get_exit_code_process_sys(h_process, buf)) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(buf, 0))
     Err(e) => Err(e)
   }
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_exit_code_process`")
 pub fn exit_code(h_process : UInt64) -> Result[UInt32, @Win32Runtime.Win32Error] {
   ignore(h_process)
   Ok(0U)
 }
 
 #cfg(platform="windows")
+#deprecated("use `terminate_process`")
 pub fn terminate(h_process : UInt64, u_exit_code : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(terminate_process(h_process, u_exit_code))
+  @Win32Runtime.result_from_bool(terminate_process_sys(h_process, u_exit_code))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `terminate_process`")
 pub fn terminate(h_process : UInt64, u_exit_code : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_process)
   ignore(u_exit_code)
@@ -148,7 +156,7 @@ pub fn run_command_capture(
   let sa_b = Bytes::from_array(sa)
   let rd8 = Bytes::make(8, 0)
   let wr8 = Bytes::make(8, 0)
-  let ok = @Namedpipeapi.create_pipe(rd8, wr8, @Win32Runtime.bytes_ptr(sa_b), 0U)
+  let ok = @Namedpipeapi.create_pipe_sys(rd8, wr8, @Win32Runtime.bytes_ptr(sa_b), 0U)
   @Win32Runtime.keep_alive(sa_b)
   @Win32Runtime.check_win32_bool(ok)
   let read_h = @Win32Runtime.OwnedHandle::from_raw_checked(
@@ -178,13 +186,13 @@ pub fn run_command_capture(
   @Win32Runtime.write_u64_le(
     si,
     OFF_STARTUPINFOW_hStdInput,
-    @Processenv.get_std_handle(0xFFFFFFF6U), // STD_INPUT_HANDLE ((DWORD)-10)
+    @Processenv.get_std_handle_sys(0xFFFFFFF6U), // STD_INPUT_HANDLE ((DWORD)-10)
   )
   @Win32Runtime.write_u64_le(si, OFF_STARTUPINFOW_hStdOutput, write_h.raw())
   @Win32Runtime.write_u64_le(
     si,
     OFF_STARTUPINFOW_hStdError,
-    @Processenv.get_std_handle(0xFFFFFFF4U), // STD_ERROR_HANDLE ((DWORD)-12)
+    @Processenv.get_std_handle_sys(0xFFFFFFF4U), // STD_ERROR_HANDLE ((DWORD)-12)
   )
   let si_b = Bytes::from_array(si)
   let pi = Bytes::make(SIZEOF_PROCESS_INFORMATION, 0)
@@ -258,7 +266,7 @@ pub fn run_command_capture(
     @Win32Runtime.check_win32_bool(0)
   }
   let code = Bytes::make(4, 0)
-  @Win32Runtime.check_win32_bool(get_exit_code_process(proc_h.raw(), code))
+  @Win32Runtime.check_win32_bool(get_exit_code_process_sys(proc_h.raw(), code))
   let captured = FixedArray::make(out.length(), b'\x00')
   for i in 0..<out.length() {
     captured[i] = out[i]

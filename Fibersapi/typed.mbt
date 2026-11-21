@@ -3,11 +3,13 @@
 /// BOOL → `result_from_bool`; fiber pointer is opaque `UInt64` (`0` = fail).
 
 #cfg(platform="windows")
+#deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(convert_fiber_to_thread())
+  @Win32Runtime.result_from_bool(convert_fiber_to_thread_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }

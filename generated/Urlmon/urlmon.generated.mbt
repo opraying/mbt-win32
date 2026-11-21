@@ -12,14 +12,14 @@ pub const WIN32_PACKAGE : String = "Urlmon"
 /// - `psz_result`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pcch_result`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn co_internet_combine_url(pwz_base_url : UInt64, pwz_relative_url : UInt64, dw_combine_flags : UInt32, psz_result : UInt64, cch_result : UInt32, pcch_result : UInt64, dw_reserved : UInt32) -> Int32 = "CoInternetCombineUrl"
+pub extern "C" fn co_internet_combine_url_sys(pwz_base_url : UInt64, pwz_relative_url : UInt64, dw_combine_flags : UInt32, psz_result : UInt64, cch_result : UInt32, pcch_result : UInt64, dw_reserved : UInt32) -> Int32 = "CoInternetCombineUrl"
 
 ///|
 /// Win32 API `CoInternetCompareUrl` (`urlmon.dll`).
 /// - `pwz_url1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwz_url2`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn co_internet_compare_url(pwz_url1 : UInt64, pwz_url2 : UInt64, dw_flags : UInt32) -> Int32 = "CoInternetCompareUrl"
+pub extern "C" fn co_internet_compare_url_sys(pwz_url1 : UInt64, pwz_url2 : UInt64, dw_flags : UInt32) -> Int32 = "CoInternetCompareUrl"
 
 ///|
 /// Win32 API `CoInternetGetProtocolFlags` (`urlmon.dll`).
@@ -27,12 +27,12 @@ pub extern "C" fn co_internet_compare_url(pwz_url1 : UInt64, pwz_url2 : UInt64, 
 /// - `pdw_flags`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pdw_flags)
-pub extern "C" fn co_internet_get_protocol_flags(pwz_url : UInt64, pdw_flags : Bytes, dw_reserved : UInt32) -> Int32 = "CoInternetGetProtocolFlags"
+pub extern "C" fn co_internet_get_protocol_flags_sys(pwz_url : UInt64, pdw_flags : Bytes, dw_reserved : UInt32) -> Int32 = "CoInternetGetProtocolFlags"
 
 ///|
 /// Win32 API `CoInternetIsFeatureEnabled` (`urlmon.dll`).
 #cfg(platform="windows")
-pub extern "C" fn co_internet_is_feature_enabled(feature_entry : Int32, dw_flags : UInt32) -> Int32 = "CoInternetIsFeatureEnabled"
+pub extern "C" fn co_internet_is_feature_enabled_sys(feature_entry : Int32, dw_flags : UInt32) -> Int32 = "CoInternetIsFeatureEnabled"
 
 ///|
 /// Win32 API `CoInternetParseUrl` (`urlmon.dll`).
@@ -46,7 +46,7 @@ pub extern "C" fn co_internet_parse_url(pwz_url : UInt64, parse_action : Int32, 
 ///|
 /// Win32 API `CoInternetSetFeatureEnabled` (`urlmon.dll`).
 #cfg(platform="windows")
-pub extern "C" fn co_internet_set_feature_enabled(feature_entry : Int32, dw_flags : UInt32, f_enable : Int32) -> Int32 = "CoInternetSetFeatureEnabled"
+pub extern "C" fn co_internet_set_feature_enabled_sys(feature_entry : Int32, dw_flags : UInt32, f_enable : Int32) -> Int32 = "CoInternetSetFeatureEnabled"
 
 ///|
 /// Win32 API `FindMimeFromData` (`urlmon.dll`).
@@ -74,7 +74,7 @@ pub extern "C" fn is_logging_enabled_w(pwsz_url : UInt64) -> Int32 = "IsLoggingE
 /// Win32 API `IsValidURL` (`urlmon.dll`).
 /// - `sz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn is_valid_url(p_bc : UInt64, sz_url : UInt64, dw_reserved : UInt32) -> Int32 = "IsValidURL"
+pub extern "C" fn is_valid_url_sys(p_bc : UInt64, sz_url : UInt64, dw_reserved : UInt32) -> Int32 = "IsValidURL"
 
 ///|
 /// Win32 API `ObtainUserAgentString` (`urlmon.dll`).
@@ -82,7 +82,7 @@ pub extern "C" fn is_valid_url(p_bc : UInt64, sz_url : UInt64, dw_reserved : UIn
 /// - `cb_size`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(cb_size)
-pub extern "C" fn obtain_user_agent_string(dw_option : UInt32, psz_ua_out : UInt64, cb_size : Bytes) -> Int32 = "ObtainUserAgentString"
+pub extern "C" fn obtain_user_agent_string_sys(dw_option : UInt32, psz_ua_out : UInt64, cb_size : Bytes) -> Int32 = "ObtainUserAgentString"
 
 ///|
 /// Win32 API `URLDownloadToCacheFileW` (`urlmon.dll`).
@@ -118,4 +118,191 @@ pub extern "C" fn url_mk_get_session_option(dw_option : UInt32, p_buffer : UInt6
 /// - `p_buffer`: ptr (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn url_mk_set_session_option(dw_option : UInt32, p_buffer : UInt64, dw_buffer_length : UInt32, dw_reserved : UInt32) -> Int32 = "UrlMkSetSessionOption"
+
+///|
+/// `CoInternetCombineUrl` (`urlmon.dll`), idiomatic form of the raw `co_internet_combine_url_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn co_internet_combine_url(pwz_base_url : String, pwz_relative_url : String, combine_flags? : UInt32 = 0U, cch_result : UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure {
+  let pwz_base_url_w = @Win32Runtime.to_wide_cstr(pwz_base_url)
+  defer @Win32Runtime.keep_alive(pwz_base_url_w)
+  let pwz_relative_url_w = @Win32Runtime.to_wide_cstr(pwz_relative_url)
+  defer @Win32Runtime.keep_alive(pwz_relative_url_w)
+  let result_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(result_out)
+  let pcch_result_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(pcch_result_out)
+  @Win32Runtime.check_hresult(co_internet_combine_url_sys(@Win32Runtime.wide_cstr_ptr(pwz_base_url_w), @Win32Runtime.wide_cstr_ptr(pwz_relative_url_w), combine_flags, @Win32Runtime.bytes_ptr(result_out), cch_result, @Win32Runtime.bytes_ptr(pcch_result_out), 0U))
+  (@Win32Runtime.read_u16_le(result_out, 0), @Win32Runtime.read_u32_le(pcch_result_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn co_internet_combine_url(pwz_base_url : String, pwz_relative_url : String, combine_flags? : UInt32 = 0U, cch_result : UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure {
+  ignore(pwz_base_url)
+  ignore(pwz_relative_url)
+  ignore(combine_flags)
+  ignore(cch_result)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CoInternetCompareUrl` (`urlmon.dll`), idiomatic form of the raw `co_internet_compare_url_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn co_internet_compare_url(pwz_url1 : String, pwz_url2 : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  let pwz_url1_w = @Win32Runtime.to_wide_cstr(pwz_url1)
+  defer @Win32Runtime.keep_alive(pwz_url1_w)
+  let pwz_url2_w = @Win32Runtime.to_wide_cstr(pwz_url2)
+  defer @Win32Runtime.keep_alive(pwz_url2_w)
+  @Win32Runtime.check_hresult(co_internet_compare_url_sys(@Win32Runtime.wide_cstr_ptr(pwz_url1_w), @Win32Runtime.wide_cstr_ptr(pwz_url2_w), flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn co_internet_compare_url(pwz_url1 : String, pwz_url2 : String, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pwz_url1)
+  ignore(pwz_url2)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CoInternetGetProtocolFlags` (`urlmon.dll`), idiomatic form of the raw `co_internet_get_protocol_flags_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn co_internet_get_protocol_flags(pwz_url : String, reserved : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let pwz_url_w = @Win32Runtime.to_wide_cstr(pwz_url)
+  defer @Win32Runtime.keep_alive(pwz_url_w)
+  let pdw_flags_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(co_internet_get_protocol_flags_sys(@Win32Runtime.wide_cstr_ptr(pwz_url_w), pdw_flags_out, reserved))
+  @Win32Runtime.read_u32_le(pdw_flags_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn co_internet_get_protocol_flags(pwz_url : String, reserved : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(pwz_url)
+  ignore(reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CoInternetIsFeatureEnabled` (`urlmon.dll`), idiomatic form of the raw `co_internet_is_feature_enabled_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn co_internet_is_feature_enabled(feature_entry : Int32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(co_internet_is_feature_enabled_sys(feature_entry, flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn co_internet_is_feature_enabled(feature_entry : Int32, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(feature_entry)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CoInternetSetFeatureEnabled` (`urlmon.dll`), idiomatic form of the raw `co_internet_set_feature_enabled_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn co_internet_set_feature_enabled(feature_entry : Int32, flags? : UInt32 = 0U, f_enable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(co_internet_set_feature_enabled_sys(feature_entry, flags, if f_enable { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn co_internet_set_feature_enabled(feature_entry : Int32, flags? : UInt32 = 0U, f_enable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(feature_entry)
+  ignore(flags)
+  ignore(f_enable)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `IsLoggingEnabledW` (`urlmon.dll`), idiomatic form of the raw `is_logging_enabled_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn is_logging_enabled(url : String) -> Bool {
+  let url_w = @Win32Runtime.to_wide_cstr(url)
+  defer @Win32Runtime.keep_alive(url_w)
+  is_logging_enabled_w(@Win32Runtime.wide_cstr_ptr(url_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn is_logging_enabled(url : String) -> Bool {
+  ignore(url)
+  false
+}
+
+///|
+/// `IsValidURL` (`urlmon.dll`), idiomatic form of the raw `is_valid_url_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn is_valid_url(p_bc : UInt64, sz_url : String, reserved : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  let sz_url_w = @Win32Runtime.to_wide_cstr(sz_url)
+  defer @Win32Runtime.keep_alive(sz_url_w)
+  @Win32Runtime.check_hresult(is_valid_url_sys(p_bc, @Win32Runtime.wide_cstr_ptr(sz_url_w), reserved))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn is_valid_url(p_bc : UInt64, sz_url : String, reserved : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_bc)
+  ignore(sz_url)
+  ignore(reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ObtainUserAgentString` (`urlmon.dll`), idiomatic form of the raw `obtain_user_agent_string_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn obtain_user_agent_string(option : UInt32, ua_out : UInt64, cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(obtain_user_agent_string_sys(option, ua_out, cb_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn obtain_user_agent_string(option : UInt32, ua_out : UInt64, cb_size : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(option)
+  ignore(ua_out)
+  ignore(cb_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `URLDownloadToFileW` (`urlmon.dll`), idiomatic form of the raw `url_download_to_file_w`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn url_download_to_file(param0 : UInt64, param1 : String, param2? : String, param3 : UInt32, param4 : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  let param1_w = @Win32Runtime.to_wide_cstr(param1)
+  defer @Win32Runtime.keep_alive(param1_w)
+  let param2_w = param2.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(param2_w)
+  @Win32Runtime.check_hresult(url_download_to_file_w(param0, @Win32Runtime.wide_cstr_ptr(param1_w), @Win32Runtime.wide_cstr_ptr_opt(param2_w), param3, param4))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn url_download_to_file(param0 : UInt64, param1 : String, param2? : String, param3 : UInt32, param4 : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(param0)
+  ignore(param1)
+  ignore(param2)
+  ignore(param3)
+  ignore(param4)
+  @Win32Runtime.raise_not_implemented()
+}
 

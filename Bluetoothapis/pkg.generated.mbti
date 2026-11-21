@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Bluetoothapis"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int32 = 0
 
@@ -114,10 +118,29 @@ pub const WIN32_PACKAGE : String = "Bluetoothapis"
 
 pub fn authenticate_device_ex(UInt64, UInt64, Bytes, UInt64, Int32) -> Result[Unit, UInt32]
 
+pub fn bluetooth_display_device_properties(hwnd_parent? : UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_device_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_first_device(Bytes, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_first_radio(Bytes) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_next_device(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_next_radio(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_radio_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_unregister_authentication(Int64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn close_find_device(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn close_find_radio(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn display_device_properties(UInt64, Bytes) -> Result[Unit, UInt32]
 
 pub fn enable_discovery(UInt64, Bool) -> Result[Unit, UInt32]
@@ -142,16 +165,21 @@ pub fn set_local_service_info(UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt
 
 pub fn set_service_state(UInt64, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_find_first_device(Bytes, Bytes) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_find_first_radio(Bytes, Bytes) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_find_next_device(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_find_next_radio(UInt64, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_remove_device(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn unregister_authentication(Int64) -> Result[Unit, UInt32]
 
 pub fn update_device_record(Bytes) -> Result[Unit, UInt32]

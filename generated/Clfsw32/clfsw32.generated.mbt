@@ -40,7 +40,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// Win32 API `CloseAndResetLogFile` (`clfsw32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-closeandresetlogfile>
 #cfg(platform="windows")
-pub extern "C" fn close_and_reset_log_file(h_log : UInt64) -> Int32 = "CloseAndResetLogFile"
+pub extern "C" fn close_and_reset_log_file_sys(h_log : UInt64) -> Int32 = "CloseAndResetLogFile"
 
 ///|
 /// Win32 API `CreateLogFile` (`clfsw32.dll`).
@@ -48,13 +48,13 @@ pub extern "C" fn close_and_reset_log_file(h_log : UInt64) -> Int32 = "CloseAndR
 /// - `psa_log_file`: `*SECURITY_ATTRIBUTES` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
 #cfg(platform="windows")
-pub extern "C" fn create_log_file(psz_log_file_name : UInt64, f_desired_access : UInt32, dw_share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 = "CreateLogFile"
+pub extern "C" fn create_log_file_sys(psz_log_file_name : UInt64, f_desired_access : UInt32, dw_share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 = "CreateLogFile"
 
 ///|
 /// Win32 API `DeleteLogByHandle` (`clfsw32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogbyhandle>
 #cfg(platform="windows")
-pub extern "C" fn delete_log_by_handle(h_log : UInt64) -> Int32 = "DeleteLogByHandle"
+pub extern "C" fn delete_log_by_handle_sys(h_log : UInt64) -> Int32 = "DeleteLogByHandle"
 
 ///|
 /// Win32 API `DeleteLogFile` (`clfsw32.dll`).
@@ -62,14 +62,14 @@ pub extern "C" fn delete_log_by_handle(h_log : UInt64) -> Int32 = "DeleteLogByHa
 /// - `pv_reserved`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogfile>
 #cfg(platform="windows")
-pub extern "C" fn delete_log_file(psz_log_file_name : UInt64, pv_reserved : UInt64) -> Int32 = "DeleteLogFile"
+pub extern "C" fn delete_log_file_sys(psz_log_file_name : UInt64, pv_reserved : UInt64) -> Int32 = "DeleteLogFile"
 
 ///|
 /// Win32 API `DeleteLogMarshallingArea` (`clfsw32.dll`).
 /// - `pv_marshal`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogmarshallingarea>
 #cfg(platform="windows")
-pub extern "C" fn delete_log_marshalling_area(pv_marshal : UInt64) -> Int32 = "DeleteLogMarshallingArea"
+pub extern "C" fn delete_log_marshalling_area_sys(pv_marshal : UInt64) -> Int32 = "DeleteLogMarshallingArea"
 
 ///|
 /// Win32 API `FlushLogBuffers` (`clfsw32.dll`).
@@ -77,25 +77,190 @@ pub extern "C" fn delete_log_marshalling_area(pv_marshal : UInt64) -> Int32 = "D
 /// - `p_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
 #cfg(platform="windows")
-pub extern "C" fn flush_log_buffers(pv_marshal : UInt64, p_overlapped : UInt64) -> Int32 = "FlushLogBuffers"
+pub extern "C" fn flush_log_buffers_sys(pv_marshal : UInt64, p_overlapped : UInt64) -> Int32 = "FlushLogBuffers"
 
 ///|
 /// Win32 API `SetLogArchiveMode` (`clfsw32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
 #cfg(platform="windows")
-pub extern "C" fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Int32 = "SetLogArchiveMode"
+pub extern "C" fn set_log_archive_mode_sys(h_log : UInt64, e_mode : Int32) -> Int32 = "SetLogArchiveMode"
 
 ///|
 /// Win32 API `TerminateLogArchive` (`clfsw32.dll`).
 /// - `pv_archive_context`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatelogarchive>
 #cfg(platform="windows")
-pub extern "C" fn terminate_log_archive(pv_archive_context : UInt64) -> Int32 = "TerminateLogArchive"
+pub extern "C" fn terminate_log_archive_sys(pv_archive_context : UInt64) -> Int32 = "TerminateLogArchive"
 
 ///|
 /// Win32 API `TerminateReadLog` (`clfsw32.dll`).
 /// - `pv_cursor_context`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatereadlog>
 #cfg(platform="windows")
-pub extern "C" fn terminate_read_log(pv_cursor_context : UInt64) -> Int32 = "TerminateReadLog"
+pub extern "C" fn terminate_read_log_sys(pv_cursor_context : UInt64) -> Int32 = "TerminateReadLog"
+
+///|
+/// `CloseAndResetLogFile` (`clfsw32.dll`), idiomatic form of the raw `close_and_reset_log_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-closeandresetlogfile>
+#cfg(platform="windows")
+pub fn close_and_reset_log_file(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_and_reset_log_file_sys(h_log))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_and_reset_log_file(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_log)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateLogFile` (`clfsw32.dll`), idiomatic form of the raw `create_log_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-createlogfile>
+#cfg(platform="windows")
+pub fn create_log_file(log_file_name : String, f_desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
+  defer @Win32Runtime.keep_alive(log_file_name_w)
+  @Win32Runtime.check_win32_handle(create_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), f_desired_access, share_mode, psa_log_file, f_create_disposition, f_flags_and_attributes))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_log_file(log_file_name : String, f_desired_access : UInt32, share_mode : UInt32, psa_log_file : UInt64, f_create_disposition : UInt32, f_flags_and_attributes : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(log_file_name)
+  ignore(f_desired_access)
+  ignore(share_mode)
+  ignore(psa_log_file)
+  ignore(f_create_disposition)
+  ignore(f_flags_and_attributes)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteLogByHandle` (`clfsw32.dll`), idiomatic form of the raw `delete_log_by_handle_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogbyhandle>
+#cfg(platform="windows")
+pub fn delete_log_by_handle(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_log_by_handle_sys(h_log))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_log_by_handle(h_log : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_log)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteLogFile` (`clfsw32.dll`), idiomatic form of the raw `delete_log_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogfile>
+#cfg(platform="windows")
+pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  let log_file_name_w = @Win32Runtime.to_wide_cstr(log_file_name)
+  defer @Win32Runtime.keep_alive(log_file_name_w)
+  @Win32Runtime.check_win32_bool(delete_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w), pv_reserved))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_log_file(log_file_name : String, pv_reserved : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(log_file_name)
+  ignore(pv_reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteLogMarshallingArea` (`clfsw32.dll`), idiomatic form of the raw `delete_log_marshalling_area_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-deletelogmarshallingarea>
+#cfg(platform="windows")
+pub fn delete_log_marshalling_area(pv_marshal : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_log_marshalling_area_sys(pv_marshal))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_log_marshalling_area(pv_marshal : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pv_marshal)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FlushLogBuffers` (`clfsw32.dll`), idiomatic form of the raw `flush_log_buffers_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-flushlogbuffers>
+#cfg(platform="windows")
+pub fn flush_log_buffers(pv_marshal : UInt64, p_overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(flush_log_buffers_sys(pv_marshal, p_overlapped))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn flush_log_buffers(pv_marshal : UInt64, p_overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pv_marshal)
+  ignore(p_overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetLogArchiveMode` (`clfsw32.dll`), idiomatic form of the raw `set_log_archive_mode_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-setlogarchivemode>
+#cfg(platform="windows")
+pub fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_log_archive_mode_sys(h_log, e_mode))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_log)
+  ignore(e_mode)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TerminateLogArchive` (`clfsw32.dll`), idiomatic form of the raw `terminate_log_archive_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatelogarchive>
+#cfg(platform="windows")
+pub fn terminate_log_archive(pv_archive_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(terminate_log_archive_sys(pv_archive_context))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn terminate_log_archive(pv_archive_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pv_archive_context)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TerminateReadLog` (`clfsw32.dll`), idiomatic form of the raw `terminate_read_log_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/clfsw32/nf-clfsw32-terminatereadlog>
+#cfg(platform="windows")
+pub fn terminate_read_log(pv_cursor_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(terminate_read_log_sys(pv_cursor_context))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn terminate_read_log(pv_cursor_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pv_cursor_context)
+  @Win32Runtime.raise_not_implemented()
+}
 

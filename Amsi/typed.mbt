@@ -3,11 +3,12 @@
 /// HRESULT → `result_from_hresult`; context/session are opaque `Int32`.
 
 #cfg(platform="windows")
+#deprecated("use `amsi_initialize`")
 pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
   defer @Win32Runtime.keep_alive(app_name_w_z)
   let ctx = Bytes::make(8, 0)
   match @Win32Runtime.result_from_hresult(
-    amsi_initialize(@Win32Runtime.wide_cstr_ptr(app_name_w_z), ctx),
+    amsi_initialize_sys(@Win32Runtime.wide_cstr_ptr(app_name_w_z), ctx),
   ) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(ctx, 0).reinterpret_as_int())
     Err(hr) => Err(hr)
@@ -15,6 +16,7 @@ pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `amsi_initialize`")
 pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
   ignore(app_name_w_z)
   Ok(0)
@@ -31,15 +33,17 @@ pub fn uninitialize(amsi_context : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `amsi_open_session`")
 pub fn open_session(amsi_context : UInt64) -> Result[Int32, Int32] {
   let sess = Bytes::make(8, 0)
-  match @Win32Runtime.result_from_hresult(amsi_open_session(amsi_context, sess)) {
+  match @Win32Runtime.result_from_hresult(amsi_open_session_sys(amsi_context, sess)) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(sess, 0).reinterpret_as_int())
     Err(hr) => Err(hr)
   }
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `amsi_open_session`")
 pub fn open_session(amsi_context : UInt64) -> Result[Int32, Int32] {
   ignore(amsi_context)
   Ok(0)
@@ -57,6 +61,7 @@ pub fn close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `amsi_scan_buffer`")
 pub fn try_scan_buffer(
   amsi_context : UInt64,
   buffer : UInt64,
@@ -67,7 +72,7 @@ pub fn try_scan_buffer(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
-    amsi_scan_buffer(
+    amsi_scan_buffer_sys(
       amsi_context,
       buffer,
       length,
@@ -79,6 +84,7 @@ pub fn try_scan_buffer(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `amsi_scan_buffer`")
 pub fn try_scan_buffer(
   amsi_context : UInt64,
   buffer : UInt64,
@@ -97,6 +103,7 @@ pub fn try_scan_buffer(
 }
 
 #cfg(platform="windows")
+#deprecated("use `amsi_scan_string`")
 pub fn try_scan_string(
   amsi_context : UInt64,
   string_w_z : Bytes,
@@ -107,7 +114,7 @@ pub fn try_scan_string(
   defer @Win32Runtime.keep_alive(string_w_z)
   defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
-    amsi_scan_string(
+    amsi_scan_string_sys(
       amsi_context,
       @Win32Runtime.wide_cstr_ptr(string_w_z),
       @Win32Runtime.wide_cstr_ptr(content_name_w_z),
@@ -118,6 +125,7 @@ pub fn try_scan_string(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `amsi_scan_string`")
 pub fn try_scan_string(
   amsi_context : UInt64,
   string_w_z : Bytes,
@@ -134,6 +142,7 @@ pub fn try_scan_string(
 }
 
 #cfg(platform="windows")
+#deprecated("use `amsi_notify_operation`")
 pub fn try_notify_operation(
   amsi_context : UInt64,
   buffer : UInt64,
@@ -143,7 +152,7 @@ pub fn try_notify_operation(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(content_name_w_z)
   @Win32Runtime.result_from_hresult(
-    amsi_notify_operation(
+    amsi_notify_operation_sys(
       amsi_context,
       buffer,
       length,
@@ -154,6 +163,7 @@ pub fn try_notify_operation(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `amsi_notify_operation`")
 pub fn try_notify_operation(
   amsi_context : UInt64,
   buffer : UInt64,

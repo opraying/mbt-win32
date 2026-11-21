@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Consoleapi2"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_COORD_X : Int32 = 0
 
@@ -10,8 +14,14 @@ pub const SIZEOF_COORD : Int32 = 4
 
 pub const WIN32_PACKAGE : String = "Consoleapi2"
 
+pub fn flush_console_input_buffer(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn flush_input(UInt64) -> Result[Unit, UInt32]
 
+pub fn generate_console_ctrl_event(UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn generate_ctrl_event(UInt32, UInt32) -> Result[Unit, UInt32]
 
 pub fn largest_window_size(UInt64) -> Int32
@@ -20,20 +30,42 @@ pub fn original_title_a(Bytes) -> UInt32
 
 pub fn original_title_w(Bytes) -> UInt32
 
+#deprecated
 pub fn set_active_screen_buffer(UInt64) -> Result[Unit, UInt32]
 
+pub fn set_console_active_screen_buffer(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_cp(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_cursor_position(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_output_cp(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_screen_buffer_size(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_text_attribute(UInt64, UInt16) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_console_title(String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn set_cursor_position(UInt64, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_input_cp(UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_output_cp(UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_screen_buffer_size(UInt64, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_text_attribute(UInt64, UInt16) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_title_a(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_title_w(Bytes) -> Result[Unit, UInt32]
 
 pub fn title_a(Bytes) -> UInt32

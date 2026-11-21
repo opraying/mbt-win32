@@ -142,40 +142,85 @@ pub const SIZEOF_THREADENTRY32 : Int32 = 28
 
 pub const WIN32_PACKAGE : String = "Tlhelp32"
 
+#deprecated
 pub fn create_snapshot(UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn create_toolhelp32_snapshot(flags? : UInt32, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn heap32_first(Bytes, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap32_list_first(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap32_list_next(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap32_next(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn list_modules(UInt32) -> Array[ModuleInfo] raise @Win32Runtime.Win32Failure
 
 pub fn list_processes() -> Array[ProcessInfo] raise @Win32Runtime.Win32Failure
 
+pub fn module32_first(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn module32_first_w(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn module32_next(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn module32_next_w(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn process32_first(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn process32_first_w(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn process32_next(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn process32_next_w(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn read_process_memory(UInt32, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+pub fn thread32_first(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn thread32_next(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_heap32_first(Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_heap32_list_first(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_heap32_list_next(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_heap32_next(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_module32_first(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_module32_first_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_module32_next(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_module32_next_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_process32_first(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_process32_first_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_process32_next(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_process32_next_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_thread32_first(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_thread32_next(UInt64, Bytes) -> Result[Unit, UInt32]
 
 // Errors

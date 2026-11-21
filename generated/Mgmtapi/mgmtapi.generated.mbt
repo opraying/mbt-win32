@@ -66,7 +66,7 @@ pub extern "C" fn snmp_mgr_close(session : UInt64) -> Int32 = "SnmpMgrClose"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
 #cfg(platform="windows")
 #borrow(lpcb_bytes_returned)
-pub extern "C" fn snmp_mgr_ctl(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Int32 = "SnmpMgrCtl"
+pub extern "C" fn snmp_mgr_ctl_sys(session : UInt64, dw_ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Int32 = "SnmpMgrCtl"
 
 ///|
 /// Win32 API `SnmpMgrGetTrap` (`mgmtapi.dll`).
@@ -111,7 +111,7 @@ pub extern "C" fn snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Int32 = "
 /// - `lp_agent_community`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
-pub extern "C" fn snmp_mgr_open(lp_agent_address : UInt64, lp_agent_community : UInt64, n_time_out : Int32, n_retries : Int32) -> UInt64 = "SnmpMgrOpen"
+pub extern "C" fn snmp_mgr_open_sys(lp_agent_address : UInt64, lp_agent_community : UInt64, n_time_out : Int32, n_retries : Int32) -> UInt64 = "SnmpMgrOpen"
 
 ///|
 /// Win32 API `SnmpMgrRequest` (`mgmtapi.dll`).
@@ -131,7 +131,7 @@ pub extern "C" fn snmp_mgr_request(session : UInt64, request_type : Byte, variab
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
 #borrow(oid)
-pub extern "C" fn snmp_mgr_str_to_oid(string : UInt64, oid : Bytes) -> Int32 = "SnmpMgrStrToOid"
+pub extern "C" fn snmp_mgr_str_to_oid_sys(string : UInt64, oid : Bytes) -> Int32 = "SnmpMgrStrToOid"
 
 ///|
 /// Win32 API `SnmpMgrTrapListen` (`mgmtapi.dll`).
@@ -139,7 +139,7 @@ pub extern "C" fn snmp_mgr_str_to_oid(string : UInt64, oid : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>
 #cfg(platform="windows")
 #borrow(ph_trap_available)
-pub extern "C" fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Int32 = "SnmpMgrTrapListen"
+pub extern "C" fn snmp_mgr_trap_listen_sys(ph_trap_available : Bytes) -> Int32 = "SnmpMgrTrapListen"
 
 ///|
 /// Win32 API `SnmpUtilMemAlloc` (`snmpapi.dll`).
@@ -187,4 +187,87 @@ pub extern "C" fn snmp_util_oid_free(p_oid : Bytes) -> Unit = "SnmpUtilOidFree"
 #cfg(platform="windows")
 #borrow(p_vb)
 pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBindFree"
+
+///|
+/// `SnmpMgrCtl` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_ctl_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
+#cfg(platform="windows")
+pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(snmp_mgr_ctl_sys(session, ctl_code, lpv_in_buffer, cb_in_buffer, lpv_out_buffer, cb_out_buffer, lpcb_bytes_returned))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64, cb_in_buffer : UInt32, lpv_out_buffer : UInt64, cb_out_buffer : UInt32, lpcb_bytes_returned : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(session)
+  ignore(ctl_code)
+  ignore(lpv_in_buffer)
+  ignore(cb_in_buffer)
+  ignore(lpv_out_buffer)
+  ignore(cb_out_buffer)
+  ignore(lpcb_bytes_returned)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SnmpMgrOpen` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_open_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
+#cfg(platform="windows")
+pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_out : Int32, retries : Int32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let agent_address_a = agent_address.map(@Win32Runtime.to_cstr)
+  defer @Win32Runtime.keep_alive_opt(agent_address_a)
+  let agent_community_a = agent_community.map(@Win32Runtime.to_cstr)
+  defer @Win32Runtime.keep_alive_opt(agent_community_a)
+  @Win32Runtime.check_win32_handle(snmp_mgr_open_sys(@Win32Runtime.cstr_ptr_opt(agent_address_a), @Win32Runtime.cstr_ptr_opt(agent_community_a), time_out, retries))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, time_out : Int32, retries : Int32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(agent_address)
+  ignore(agent_community)
+  ignore(time_out)
+  ignore(retries)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SnmpMgrStrToOid` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_str_to_oid_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
+#cfg(platform="windows")
+pub fn snmp_mgr_str_to_oid(string? : String, oid : Bytes) -> Bool {
+  let string_a = string.map(@Win32Runtime.to_cstr)
+  defer @Win32Runtime.keep_alive_opt(string_a)
+  snmp_mgr_str_to_oid_sys(@Win32Runtime.cstr_ptr_opt(string_a), oid) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn snmp_mgr_str_to_oid(string? : String, oid : Bytes) -> Bool {
+  ignore(string)
+  ignore(oid)
+  false
+}
+
+///|
+/// `SnmpMgrTrapListen` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_trap_listen_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>
+#cfg(platform="windows")
+pub fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(snmp_mgr_trap_listen_sys(ph_trap_available))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn snmp_mgr_trap_listen(ph_trap_available : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(ph_trap_available)
+  @Win32Runtime.raise_not_implemented()
+}
 

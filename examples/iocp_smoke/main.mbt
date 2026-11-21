@@ -45,9 +45,8 @@ fn run_smoke() -> Unit {
     check(@Fileapi.file_exists(path), "file_exists after write")
     let back = @Fileapi.read_file_bytes(path)
     check(back == payload, "file roundtrip mismatch (\{back.length()} bytes)")
-    match @Fileapi.delete_file(path) {
-      Ok(_) => ()
-      Err(e) => check(false, "delete_file error \{e}")
+    @Fileapi.delete_file(path) catch {
+      e => check(false, "delete_file error \{e}")
     }
     check(!@Fileapi.file_exists(path), "file_exists after delete")
 
@@ -83,9 +82,8 @@ fn run_smoke() -> Unit {
       @Fileapi.read_file_bytes(ov_path) == ov_data,
       "overlapped file content mismatch",
     )
-    match @Fileapi.delete_file(ov_path) {
-      Ok(_) => ()
-      Err(e) => check(false, "delete overlapped file \{e}")
+    @Fileapi.delete_file(ov_path) catch {
+      e => check(false, "delete overlapped file \{e}")
     }
     port.close()
 

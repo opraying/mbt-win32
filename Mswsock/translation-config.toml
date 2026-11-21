@@ -31,3 +31,11 @@ msvc_libs = "mswsock.lib"
 [required-crates]
 # OVERLAPPED used as Bytes; inferred from winmd.
 Ioapiset = true
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AcceptEx = true
+GetAddressByNameW = true
+GetServiceW = true
+GetTypeByNameW = true

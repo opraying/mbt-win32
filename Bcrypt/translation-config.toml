@@ -35,3 +35,18 @@ BCRYPT_BLOCK_PADDING = true
 
 [link]
 msvc_libs = "bcrypt.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+BCryptCloseAlgorithmProvider = true
+BCryptDecrypt = true
+BCryptDuplicateHash = true
+BCryptDuplicateKey = true
+BCryptEncrypt = true
+BCryptGenerateSymmetricKey = true
+BCryptHash = true
+BCryptImportKey = true
+BCryptOpenAlgorithmProvider = true
+BCryptSecretAgreement = true
+BCryptSetProperty = true

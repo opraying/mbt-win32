@@ -63,12 +63,14 @@ pub fn is_null(plsn : Bytes) -> Bool {
 ///| Deepen additions
 
 #cfg(platform="windows")
+#deprecated("use `create_log_file`")
 pub fn create_log(log_file_name_w_z : Bytes, f_desired_access : UInt32, dw_share_mode : UInt, psa_log_file : UInt64, f_create_disposition : UInt, f_flags_and_attributes : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(log_file_name_w_z)
-  @Win32Runtime.result_from_handle(create_log_file(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), f_desired_access, dw_share_mode, psa_log_file, f_create_disposition, f_flags_and_attributes))
+  @Win32Runtime.result_from_handle(create_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), f_desired_access, dw_share_mode, psa_log_file, f_create_disposition, f_flags_and_attributes))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_log_file`")
 pub fn create_log(log_file_name_w_z : Bytes, f_desired_access : UInt32, dw_share_mode : UInt, psa_log_file : UInt64, f_create_disposition : UInt, f_flags_and_attributes : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(log_file_name_w_z)
   ignore(f_desired_access)
@@ -81,11 +83,13 @@ pub fn create_log(log_file_name_w_z : Bytes, f_desired_access : UInt32, dw_share
 
 
 #cfg(platform="windows")
+#deprecated("use `flush_log_buffers`")
 pub fn try_flush_log_buffers(pv_marshal : UInt64, p_overlapped : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(flush_log_buffers(pv_marshal, p_overlapped))
+  @Win32Runtime.result_from_bool(flush_log_buffers_sys(pv_marshal, p_overlapped))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `flush_log_buffers`")
 pub fn try_flush_log_buffers(pv_marshal : UInt64, p_overlapped : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pv_marshal)
   ignore(p_overlapped)
@@ -94,11 +98,13 @@ pub fn try_flush_log_buffers(pv_marshal : UInt64, p_overlapped : UInt64) -> Resu
 
 
 #cfg(platform="windows")
+#deprecated("use `close_and_reset_log_file`")
 pub fn try_close_and_reset_log_file(h_log : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(close_and_reset_log_file(h_log))
+  @Win32Runtime.result_from_bool(close_and_reset_log_file_sys(h_log))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `close_and_reset_log_file`")
 pub fn try_close_and_reset_log_file(h_log : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_log)
   Ok(())
@@ -106,11 +112,13 @@ pub fn try_close_and_reset_log_file(h_log : UInt64) -> Result[Unit, @Win32Runtim
 
 
 #cfg(platform="windows")
+#deprecated("use `delete_log_by_handle`")
 pub fn try_delete_log_by_handle(h_log : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(delete_log_by_handle(h_log))
+  @Win32Runtime.result_from_bool(delete_log_by_handle_sys(h_log))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_log_by_handle`")
 pub fn try_delete_log_by_handle(h_log : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_log)
   Ok(())
@@ -118,12 +126,14 @@ pub fn try_delete_log_by_handle(h_log : UInt64) -> Result[Unit, @Win32Runtime.Wi
 
 
 #cfg(platform="windows")
+#deprecated("use `delete_log_file`")
 pub fn try_delete_log_file(log_file_name_w_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(log_file_name_w_z)
-  @Win32Runtime.result_from_bool(delete_log_file(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), @Win32Runtime.null_ptr()))
+  @Win32Runtime.result_from_bool(delete_log_file_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), @Win32Runtime.null_ptr()))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_log_file`")
 pub fn try_delete_log_file(log_file_name_w_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(log_file_name_w_z)
   Ok(())
@@ -131,11 +141,13 @@ pub fn try_delete_log_file(log_file_name_w_z : Bytes) -> Result[Unit, @Win32Runt
 
 
 #cfg(platform="windows")
+#deprecated("use `set_log_archive_mode`")
 pub fn try_set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_log_archive_mode(h_log, e_mode))
+  @Win32Runtime.result_from_bool(set_log_archive_mode_sys(h_log, e_mode))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_log_archive_mode`")
 pub fn try_set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_log)
   ignore(e_mode)
@@ -144,11 +156,13 @@ pub fn try_set_log_archive_mode(h_log : UInt64, e_mode : Int32) -> Result[Unit, 
 
 
 #cfg(platform="windows")
+#deprecated("use `terminate_log_archive`")
 pub fn try_terminate_log_archive(pv_archive_context : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(terminate_log_archive(pv_archive_context))
+  @Win32Runtime.result_from_bool(terminate_log_archive_sys(pv_archive_context))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `terminate_log_archive`")
 pub fn try_terminate_log_archive(pv_archive_context : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pv_archive_context)
   Ok(())
@@ -156,11 +170,13 @@ pub fn try_terminate_log_archive(pv_archive_context : UInt64) -> Result[Unit, @W
 
 
 #cfg(platform="windows")
+#deprecated("use `terminate_read_log`")
 pub fn try_terminate_read_log(pv_cursor_context : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(terminate_read_log(pv_cursor_context))
+  @Win32Runtime.result_from_bool(terminate_read_log_sys(pv_cursor_context))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `terminate_read_log`")
 pub fn try_terminate_read_log(pv_cursor_context : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pv_cursor_context)
   Ok(())
@@ -168,11 +184,13 @@ pub fn try_terminate_read_log(pv_cursor_context : UInt64) -> Result[Unit, @Win32
 
 
 #cfg(platform="windows")
+#deprecated("use `get_log_file_information`")
 pub fn try_get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_log_file_information(h_log, pinfo_buffer, cb_buffer))
+  @Win32Runtime.result_from_bool(get_log_file_information_sys(h_log, pinfo_buffer, cb_buffer))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_log_file_information`")
 pub fn try_get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_log)
   ignore(pinfo_buffer)
@@ -182,12 +200,14 @@ pub fn try_get_log_file_information(h_log : UInt64, pinfo_buffer : Bytes, cb_buf
 
 
 #cfg(platform="windows")
+#deprecated("use `validate_log`")
 pub fn try_validate_log(log_file_name_w_z : Bytes, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(log_file_name_w_z)
-  @Win32Runtime.result_from_bool(validate_log(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), psa_log_file, pinfo_buffer, pcb_buffer))
+  @Win32Runtime.result_from_bool(validate_log_sys(@Win32Runtime.wide_cstr_ptr(log_file_name_w_z), psa_log_file, pinfo_buffer, pcb_buffer))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `validate_log`")
 pub fn try_validate_log(log_file_name_w_z : Bytes, psa_log_file : UInt64, pinfo_buffer : Bytes, pcb_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(log_file_name_w_z)
   ignore(psa_log_file)

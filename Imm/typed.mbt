@@ -153,11 +153,13 @@ pub fn associate_context_ex(param0 : UInt64, param1 : UInt64, param2 : UInt32) -
 }
 
 #cfg(platform="windows")
+#deprecated("use `imm_get_conversion_status`")
 pub fn get_conversion_status(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(imm_get_conversion_status(param0, lpfdw_conversion, lpfdw_sentence))
+  @Win32Runtime.result_from_bool(imm_get_conversion_status_sys(param0, lpfdw_conversion, lpfdw_sentence))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `imm_get_conversion_status`")
 pub fn get_conversion_status(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   ignore(lpfdw_conversion)

@@ -219,7 +219,7 @@ pub const OFF_THREADENTRY32_dwFlags : Int = 24
 /// Win32 API `CreateToolhelp32Snapshot` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
-pub extern "C" fn create_toolhelp32_snapshot(dw_flags : UInt32, th32process_id : UInt32) -> UInt64 = "CreateToolhelp32Snapshot"
+pub extern "C" fn create_toolhelp32_snapshot_sys(dw_flags : UInt32, th32process_id : UInt32) -> UInt64 = "CreateToolhelp32Snapshot"
 
 ///|
 /// Win32 API `Heap32First` (`KERNEL32.dll`).
@@ -227,7 +227,7 @@ pub extern "C" fn create_toolhelp32_snapshot(dw_flags : UInt32, th32process_id :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
 #cfg(platform="windows")
 #borrow(lphe)
-pub extern "C" fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Int32 = "Heap32First"
+pub extern "C" fn heap32_first_sys(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Int32 = "Heap32First"
 
 ///|
 /// Win32 API `Heap32ListFirst` (`KERNEL32.dll`).
@@ -235,7 +235,7 @@ pub extern "C" fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
 #borrow(lphl)
-pub extern "C" fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListFirst"
+pub extern "C" fn heap32_list_first_sys(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListFirst"
 
 ///|
 /// Win32 API `Heap32ListNext` (`KERNEL32.dll`).
@@ -243,7 +243,7 @@ pub extern "C" fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
 #borrow(lphl)
-pub extern "C" fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListNext"
+pub extern "C" fn heap32_list_next_sys(h_snapshot : UInt64, lphl : Bytes) -> Int32 = "Heap32ListNext"
 
 ///|
 /// Win32 API `Heap32Next` (`KERNEL32.dll`).
@@ -251,7 +251,7 @@ pub extern "C" fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next>
 #cfg(platform="windows")
 #borrow(lphe)
-pub extern "C" fn heap32_next(lphe : Bytes) -> Int32 = "Heap32Next"
+pub extern "C" fn heap32_next_sys(lphe : Bytes) -> Int32 = "Heap32Next"
 
 ///|
 /// Win32 API `Module32First` (`KERNEL32.dll`).
@@ -259,7 +259,7 @@ pub extern "C" fn heap32_next(lphe : Bytes) -> Int32 = "Heap32Next"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32First"
+pub extern "C" fn module32_first_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32First"
 
 ///|
 /// Win32 API `Module32FirstW` (`KERNEL32.dll`).
@@ -267,7 +267,7 @@ pub extern "C" fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32FirstW"
+pub extern "C" fn module32_first_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32FirstW"
 
 ///|
 /// Win32 API `Module32Next` (`KERNEL32.dll`).
@@ -275,7 +275,7 @@ pub extern "C" fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32Next"
+pub extern "C" fn module32_next_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32Next"
 
 ///|
 /// Win32 API `Module32NextW` (`KERNEL32.dll`).
@@ -283,7 +283,7 @@ pub extern "C" fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "M
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
 #borrow(lpme)
-pub extern "C" fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32NextW"
+pub extern "C" fn module32_next_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 = "Module32NextW"
 
 ///|
 /// Win32 API `Process32First` (`KERNEL32.dll`).
@@ -291,7 +291,7 @@ pub extern "C" fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32First"
+pub extern "C" fn process32_first_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32First"
 
 ///|
 /// Win32 API `Process32FirstW` (`KERNEL32.dll`).
@@ -299,7 +299,7 @@ pub extern "C" fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Int32 = 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32FirstW"
+pub extern "C" fn process32_first_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32FirstW"
 
 ///|
 /// Win32 API `Process32Next` (`KERNEL32.dll`).
@@ -307,7 +307,7 @@ pub extern "C" fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32Next"
+pub extern "C" fn process32_next_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32Next"
 
 ///|
 /// Win32 API `Process32NextW` (`KERNEL32.dll`).
@@ -315,7 +315,7 @@ pub extern "C" fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
 #borrow(lppe)
-pub extern "C" fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32NextW"
+pub extern "C" fn process32_next_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32 = "Process32NextW"
 
 ///|
 /// Win32 API `Thread32First` (`KERNEL32.dll`).
@@ -323,7 +323,7 @@ pub extern "C" fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Int32 =
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
 #borrow(lpte)
-pub extern "C" fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32First"
+pub extern "C" fn thread32_first_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32First"
 
 ///|
 /// Win32 API `Thread32Next` (`KERNEL32.dll`).
@@ -331,7 +331,7 @@ pub extern "C" fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
 #cfg(platform="windows")
 #borrow(lpte)
-pub extern "C" fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32Next"
+pub extern "C" fn thread32_next_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "Thread32Next"
 
 ///|
 /// Win32 API `Toolhelp32ReadProcessMemory` (`KERNEL32.dll`).
@@ -342,4 +342,274 @@ pub extern "C" fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Int32 = "T
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_read)
 pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_base_address : UInt64, lp_buffer : UInt64, cb_read : UInt64, lp_number_of_bytes_read : Bytes) -> Int32 = "Toolhelp32ReadProcessMemory"
+
+///|
+/// `CreateToolhelp32Snapshot` (`KERNEL32.dll`), idiomatic form of the raw `create_toolhelp32_snapshot_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
+#cfg(platform="windows")
+pub fn create_toolhelp32_snapshot(flags? : UInt32 = 0U, th32process_id : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(create_toolhelp32_snapshot_sys(flags, th32process_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_toolhelp32_snapshot(flags? : UInt32 = 0U, th32process_id : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(flags)
+  ignore(th32process_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Heap32First` (`KERNEL32.dll`), idiomatic form of the raw `heap32_first_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
+#cfg(platform="windows")
+pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_first_sys(lphe, th32process_id, th32heap_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(lphe)
+  ignore(th32process_id)
+  ignore(th32heap_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Heap32ListFirst` (`KERNEL32.dll`), idiomatic form of the raw `heap32_list_first_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
+#cfg(platform="windows")
+pub fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_list_first_sys(h_snapshot, lphl))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap32_list_first(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lphl)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Heap32ListNext` (`KERNEL32.dll`), idiomatic form of the raw `heap32_list_next_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
+#cfg(platform="windows")
+pub fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_list_next_sys(h_snapshot, lphl))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap32_list_next(h_snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lphl)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Heap32Next` (`KERNEL32.dll`), idiomatic form of the raw `heap32_next_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next>
+#cfg(platform="windows")
+pub fn heap32_next(lphe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap32_next_sys(lphe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap32_next(lphe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(lphe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Module32First` (`KERNEL32.dll`), idiomatic form of the raw `module32_first_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
+#cfg(platform="windows")
+pub fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_first_sys(h_snapshot, lpme))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn module32_first(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpme)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Module32FirstW` (`KERNEL32.dll`), idiomatic form of the raw `module32_first_w_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
+#cfg(platform="windows")
+pub fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_first_w_sys(h_snapshot, lpme))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn module32_first_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpme)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Module32Next` (`KERNEL32.dll`), idiomatic form of the raw `module32_next_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
+#cfg(platform="windows")
+pub fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_next_sys(h_snapshot, lpme))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn module32_next(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpme)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Module32NextW` (`KERNEL32.dll`), idiomatic form of the raw `module32_next_w_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
+#cfg(platform="windows")
+pub fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(module32_next_w_sys(h_snapshot, lpme))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn module32_next_w(h_snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpme)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Process32First` (`KERNEL32.dll`), idiomatic form of the raw `process32_first_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
+#cfg(platform="windows")
+pub fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_first_sys(h_snapshot, lppe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn process32_first(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lppe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Process32FirstW` (`KERNEL32.dll`), idiomatic form of the raw `process32_first_w_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
+#cfg(platform="windows")
+pub fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_first_w_sys(h_snapshot, lppe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn process32_first_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lppe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Process32Next` (`KERNEL32.dll`), idiomatic form of the raw `process32_next_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
+#cfg(platform="windows")
+pub fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_next_sys(h_snapshot, lppe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn process32_next(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lppe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Process32NextW` (`KERNEL32.dll`), idiomatic form of the raw `process32_next_w_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
+#cfg(platform="windows")
+pub fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(process32_next_w_sys(h_snapshot, lppe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn process32_next_w(h_snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lppe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Thread32First` (`KERNEL32.dll`), idiomatic form of the raw `thread32_first_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
+#cfg(platform="windows")
+pub fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(thread32_first_sys(h_snapshot, lpte))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn thread32_first(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpte)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Thread32Next` (`KERNEL32.dll`), idiomatic form of the raw `thread32_next_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
+#cfg(platform="windows")
+pub fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(thread32_next_sys(h_snapshot, lpte))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn thread32_next(h_snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_snapshot)
+  ignore(lpte)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -18,3 +18,12 @@ AmsiNotifyOperation = true
 
 [link]
 msvc_libs = "amsi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AmsiInitialize = true
+AmsiNotifyOperation = true
+AmsiOpenSession = true
+AmsiScanBuffer = true
+AmsiScanString = true

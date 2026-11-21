@@ -2,48 +2,56 @@
 /// Typed helpers over Fileapi sys bindings.
 
 #cfg(platform="windows")
+#deprecated("use `delete_file`")
 pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(delete_file_a(@Win32Runtime.cstr_ptr(path_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_file`")
 pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `delete_file`")
 pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(delete_file_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_file`")
 pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
   defer @Win32Runtime.keep_alive(path_z)
   get_file_attributes_a(@Win32Runtime.cstr_ptr(path_z))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
   ignore(path_z)
   0xFFFFFFFFU
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
   defer @Win32Runtime.keep_alive(path_z)
   get_file_attributes_w(@Win32Runtime.wide_cstr_ptr(path_z))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
   ignore(path_z)
   0xFFFFFFFFU
@@ -51,7 +59,7 @@ pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
 
 #cfg(platform="windows")
 pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(flush_file_buffers(h_file))
+  @Win32Runtime.result_from_bool(flush_file_buffers_sys(h_file))
 }
 
 #cfg(not(platform="windows"))
@@ -62,7 +70,7 @@ pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 #cfg(platform="windows")
 pub fn close_find(h_find_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(find_close(h_find_file))
+  @Win32Runtime.result_from_bool(find_close_sys(h_find_file))
 }
 
 #cfg(not(platform="windows"))
@@ -93,6 +101,7 @@ pub fn are_ansi() -> Bool {
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_file`")
 pub fn try_create_file_w(
   path_z : Bytes,
   dw_desired_access : UInt32,
@@ -114,6 +123,7 @@ pub fn try_create_file_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_file`")
 pub fn try_create_file_w(
   path_z : Bytes,
   dw_desired_access : UInt32,
@@ -130,6 +140,7 @@ pub fn try_create_file_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_directory`")
 pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(
@@ -138,18 +149,21 @@ pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win3
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_directory`")
 pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `remove_directory`")
 pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(remove_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `remove_directory`")
 pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
@@ -157,7 +171,7 @@ pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win3
 
 #cfg(platform="windows")
 pub fn set_end(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_end_of_file(h_file))
+  @Win32Runtime.result_from_bool(set_end_of_file_sys(h_file))
 }
 
 #cfg(not(platform="windows"))
@@ -213,52 +227,11 @@ pub fn file_attributes(path : String) -> UInt32 {
   0xFFFFFFFFU
 }
 
-///|
-#cfg(platform="windows")
-pub fn delete_file(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.with_wide_cstr(path, fn(ptr) {
-    @Win32Runtime.result_from_bool(delete_file_w(ptr))
-  })
-}
 
-///|
-#cfg(not(platform="windows"))
-pub fn delete_file(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  ignore(path)
-  Ok(())
-}
 
-///|
-#cfg(platform="windows")
-pub fn create_directory(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.with_wide_cstr(path, fn(ptr) {
-    @Win32Runtime.result_from_bool(
-      create_directory_w(ptr, @Win32Runtime.null_ptr()),
-    )
-  })
-}
 
-///|
-#cfg(not(platform="windows"))
-pub fn create_directory(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  ignore(path)
-  Ok(())
-}
 
-///|
-#cfg(platform="windows")
-pub fn remove_directory(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.with_wide_cstr(path, fn(ptr) {
-    @Win32Runtime.result_from_bool(remove_directory_w(ptr))
-  })
-}
 
-///|
-#cfg(not(platform="windows"))
-pub fn remove_directory(path : String) -> Result[Unit, @Win32Runtime.Win32Error] {
-  ignore(path)
-  Ok(())
-}
 
 ///|
 #cfg(platform="windows")

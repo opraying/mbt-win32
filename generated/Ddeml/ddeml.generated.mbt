@@ -64,7 +64,7 @@ pub extern "C" fn dde_get_last_error(id_inst : UInt32) -> UInt32 = "DdeGetLastEr
 /// Win32 API `DdeImpersonateClient` (`USER32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
 #cfg(platform="windows")
-pub extern "C" fn dde_impersonate_client(h_conv : UInt64) -> Int32 = "DdeImpersonateClient"
+pub extern "C" fn dde_impersonate_client_sys(h_conv : UInt64) -> Int32 = "DdeImpersonateClient"
 
 ///|
 /// Win32 API `DdeKeepStringHandle` (`USER32.dll`).
@@ -96,4 +96,21 @@ pub extern "C" fn dde_unaccess_data(h_data : UInt64) -> Int32 = "DdeUnaccessData
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn dde_uninitialize(id_inst : UInt32) -> Int32 = "DdeUninitialize"
+
+///|
+/// `DdeImpersonateClient` (`USER32.dll`), idiomatic form of the raw `dde_impersonate_client_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
+#cfg(platform="windows")
+pub fn dde_impersonate_client(h_conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(dde_impersonate_client_sys(h_conv))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dde_impersonate_client(h_conv : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_conv)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -27,3 +27,13 @@ NOTIFY_ICON_INFOTIP_FLAGS = true
 
 [link]
 msvc_libs = "shell32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CommandLineToArgvW = true
+ExtractIconW = true
+FindExecutableW = true
+SHEmptyRecycleBinW = true
+ShellAboutW = true
+ShellExecuteW = true

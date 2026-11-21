@@ -3,6 +3,7 @@
 /// AcceptEx / TransmitFile: BOOL; GetAcceptExSockaddrs: Unit; WSARecvEx: bytes or `SOCKET_ERROR`.
 
 #cfg(platform="windows")
+#deprecated("use `accept_ex`")
 pub fn try_accept_ex(
   s_listen_socket : UInt64,
   s_accept_socket : UInt64,
@@ -14,7 +15,7 @@ pub fn try_accept_ex(
   lp_overlapped : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    accept_ex(
+    accept_ex_sys(
       s_listen_socket,
       s_accept_socket,
       lp_output_buffer,
@@ -28,6 +29,7 @@ pub fn try_accept_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `accept_ex`")
 pub fn try_accept_ex(
   s_listen_socket : UInt64,
   s_accept_socket : UInt64,

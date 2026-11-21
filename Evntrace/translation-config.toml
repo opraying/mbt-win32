@@ -34,3 +34,20 @@ CreateTraceInstanceId = true
 
 [link]
 msvc_libs = "advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CloseTrace = true
+ControlTraceW = true
+CreateTraceInstanceId = true
+EnableTrace = true
+EnableTraceEx = true
+EnableTraceEx2 = true
+EnumerateTraceGuids = true
+FlushTraceW = true
+QueryAllTracesW = true
+QueryTraceW = true
+RemoveTraceCallback = true
+StartTraceW = true
+StopTraceW = true

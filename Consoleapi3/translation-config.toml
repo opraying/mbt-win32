@@ -37,3 +37,21 @@ SMALL_RECT = 8
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AddConsoleAliasW = true
+ExpungeConsoleCommandHistoryW = true
+GetConsoleAliasW = true
+GetConsoleAliasesLengthW = true
+GetConsoleDisplayMode = true
+GetConsoleHistoryInfo = true
+GetConsoleSelectionInfo = true
+GetCurrentConsoleFont = true
+GetCurrentConsoleFontEx = true
+GetNumberOfConsoleMouseButtons = true
+SetConsoleDisplayMode = true
+SetConsoleHistoryInfo = true
+SetConsoleNumberOfCommandsW = true
+SetCurrentConsoleFontEx = true

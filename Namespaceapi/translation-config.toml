@@ -25,3 +25,13 @@ SECURITY_ATTRIBUTES = 24
 
 [link]
 msvc_libs = "kernel32.lib;urlmon.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AddIntegrityLabelToBoundaryDescriptor = true
+AddSIDToBoundaryDescriptor = true
+ClosePrivateNamespace = true
+CreateBoundaryDescriptorW = true
+CreatePrivateNamespaceW = true
+OpenPrivateNamespaceW = true

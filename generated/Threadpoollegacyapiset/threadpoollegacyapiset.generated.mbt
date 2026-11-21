@@ -10,26 +10,26 @@ pub const WIN32_PACKAGE : String = "Threadpoollegacyapiset"
 /// - `timer_queue`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-changetimerqueuetimer>
 #cfg(platform="windows")
-pub extern "C" fn change_timer_queue_timer(timer_queue : UInt64, timer : UInt64, due_time : UInt32, period : UInt32) -> Int32 = "ChangeTimerQueueTimer"
+pub extern "C" fn change_timer_queue_timer_sys(timer_queue : UInt64, timer : UInt64, due_time : UInt32, period : UInt32) -> Int32 = "ChangeTimerQueueTimer"
 
 ///|
 /// Win32 API `CreateTimerQueue` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-createtimerqueue>
 #cfg(platform="windows")
-pub extern "C" fn create_timer_queue() -> UInt64 = "CreateTimerQueue"
+pub extern "C" fn create_timer_queue_sys() -> UInt64 = "CreateTimerQueue"
 
 ///|
 /// Win32 API `DeleteTimerQueue` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueue>
 #cfg(platform="windows")
-pub extern "C" fn delete_timer_queue(timer_queue : UInt64) -> Int32 = "DeleteTimerQueue"
+pub extern "C" fn delete_timer_queue_sys(timer_queue : UInt64) -> Int32 = "DeleteTimerQueue"
 
 ///|
 /// Win32 API `DeleteTimerQueueEx` (`KERNEL32.dll`).
 /// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueueex>
 #cfg(platform="windows")
-pub extern "C" fn delete_timer_queue_ex(timer_queue : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueEx"
+pub extern "C" fn delete_timer_queue_ex_sys(timer_queue : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueEx"
 
 ///|
 /// Win32 API `DeleteTimerQueueTimer` (`KERNEL32.dll`).
@@ -37,12 +37,120 @@ pub extern "C" fn delete_timer_queue_ex(timer_queue : UInt64, completion_event :
 /// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueuetimer>
 #cfg(platform="windows")
-pub extern "C" fn delete_timer_queue_timer(timer_queue : UInt64, timer : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueTimer"
+pub extern "C" fn delete_timer_queue_timer_sys(timer_queue : UInt64, timer : UInt64, completion_event : UInt64) -> Int32 = "DeleteTimerQueueTimer"
 
 ///|
 /// Win32 API `UnregisterWaitEx` (`KERNEL32.dll`).
 /// - `completion_event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/Sync/unregisterwaitex>
 #cfg(platform="windows")
-pub extern "C" fn unregister_wait_ex(wait_handle : UInt64, completion_event : UInt64) -> Int32 = "UnregisterWaitEx"
+pub extern "C" fn unregister_wait_ex_sys(wait_handle : UInt64, completion_event : UInt64) -> Int32 = "UnregisterWaitEx"
+
+///|
+/// `ChangeTimerQueueTimer` (`KERNEL32.dll`), idiomatic form of the raw `change_timer_queue_timer_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-changetimerqueuetimer>
+#cfg(platform="windows")
+pub fn change_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, due_time : UInt32, period : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(change_timer_queue_timer_sys(timer_queue, timer, due_time, period))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn change_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, due_time : UInt32, period : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(timer_queue)
+  ignore(timer)
+  ignore(due_time)
+  ignore(period)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateTimerQueue` (`KERNEL32.dll`), idiomatic form of the raw `create_timer_queue_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-createtimerqueue>
+#cfg(platform="windows")
+pub fn create_timer_queue() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(create_timer_queue_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_timer_queue() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteTimerQueue` (`KERNEL32.dll`), idiomatic form of the raw `delete_timer_queue_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueue>
+#cfg(platform="windows")
+pub fn delete_timer_queue(timer_queue : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_timer_queue_sys(timer_queue))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_timer_queue(timer_queue : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(timer_queue)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteTimerQueueEx` (`KERNEL32.dll`), idiomatic form of the raw `delete_timer_queue_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueueex>
+#cfg(platform="windows")
+pub fn delete_timer_queue_ex(timer_queue : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_timer_queue_ex_sys(timer_queue, completion_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_timer_queue_ex(timer_queue : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(timer_queue)
+  ignore(completion_event)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteTimerQueueTimer` (`KERNEL32.dll`), idiomatic form of the raw `delete_timer_queue_timer_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/threadpoollegacyapiset/nf-threadpoollegacyapiset-deletetimerqueuetimer>
+#cfg(platform="windows")
+pub fn delete_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_timer_queue_timer_sys(timer_queue, timer, completion_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_timer_queue_timer(timer_queue? : UInt64 = 0UL, timer : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(timer_queue)
+  ignore(timer)
+  ignore(completion_event)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `UnregisterWaitEx` (`KERNEL32.dll`), idiomatic form of the raw `unregister_wait_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/Sync/unregisterwaitex>
+#cfg(platform="windows")
+pub fn unregister_wait_ex(wait_handle : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(unregister_wait_ex_sys(wait_handle, completion_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn unregister_wait_ex(wait_handle : UInt64, completion_event? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(wait_handle)
+  ignore(completion_event)
+  @Win32Runtime.raise_not_implemented()
+}
 

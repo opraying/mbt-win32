@@ -66,7 +66,7 @@ pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int = 168
 /// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
 #cfg(platform="windows")
-pub extern "C" fn safer_close_level(h_level_handle : UInt64) -> Int32 = "SaferCloseLevel"
+pub extern "C" fn safer_close_level_sys(h_level_handle : UInt64) -> Int32 = "SaferCloseLevel"
 
 ///|
 /// Win32 API `SaferComputeTokenFromLevel` (`ADVAPI32.dll`).
@@ -76,7 +76,7 @@ pub extern "C" fn safer_close_level(h_level_handle : UInt64) -> Int32 = "SaferCl
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
 #borrow(out_access_token)
-pub extern "C" fn safer_compute_token_from_level(level_handle : UInt64, in_access_token : UInt64, out_access_token : Bytes, dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
+pub extern "C" fn safer_compute_token_from_level_sys(level_handle : UInt64, in_access_token : UInt64, out_access_token : Bytes, dw_flags : UInt32, lp_reserved : UInt64) -> Int32 = "SaferComputeTokenFromLevel"
 
 ///|
 /// Win32 API `SaferCreateLevel` (`ADVAPI32.dll`).
@@ -85,7 +85,7 @@ pub extern "C" fn safer_compute_token_from_level(level_handle : UInt64, in_acces
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
-pub extern "C" fn safer_create_level(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
+pub extern "C" fn safer_create_level_sys(dw_scope_id : UInt32, dw_level_id : UInt32, open_flags : UInt32, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferCreateLevel"
 
 ///|
 /// Win32 API `SaferIdentifyLevel` (`ADVAPI32.dll`).
@@ -95,7 +95,7 @@ pub extern "C" fn safer_create_level(dw_scope_id : UInt32, dw_level_id : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
-pub extern "C" fn safer_identify_level(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
+pub extern "C" fn safer_identify_level_sys(dw_num_properties : UInt32, p_code_properties : UInt64, p_level_handle : Bytes, lp_reserved : UInt64) -> Int32 = "SaferIdentifyLevel"
 
 ///|
 /// Win32 API `SaferRecordEventLogEntry` (`ADVAPI32.dll`).
@@ -103,7 +103,7 @@ pub extern "C" fn safer_identify_level(dw_num_properties : UInt32, p_code_proper
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
-pub extern "C" fn safer_record_event_log_entry(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
+pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
 
 ///|
 /// Win32 API `SaferiIsExecutableFileType` (`ADVAPI32.dll`).
@@ -111,4 +111,108 @@ pub extern "C" fn safer_record_event_log_entry(h_level : UInt64, sz_target_path 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype>
 #cfg(platform="windows")
 pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_from_shell_execute : Byte) -> Int32 = "SaferiIsExecutableFileType"
+
+///|
+/// `SaferCloseLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_close_level_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
+#cfg(platform="windows")
+pub fn safer_close_level(h_level_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(safer_close_level_sys(h_level_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn safer_close_level(h_level_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_level_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SaferComputeTokenFromLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_compute_token_from_level_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
+#cfg(platform="windows")
+pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : UInt64 = 0UL, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let out_access_token_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_sys(level_handle, in_access_token, out_access_token_out, flags, reserved))
+  @Win32Runtime.read_u64_le(out_access_token_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : UInt64 = 0UL, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(level_handle)
+  ignore(in_access_token)
+  ignore(flags)
+  ignore(reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SaferCreateLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_create_level_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
+#cfg(platform="windows")
+pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let p_level_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_create_level_sys(scope_id, level_id, open_flags, p_level_handle_out, 0UL))
+  @Win32Runtime.read_u64_le(p_level_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(scope_id)
+  ignore(level_id)
+  ignore(open_flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SaferIdentifyLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_identify_level_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
+#cfg(platform="windows")
+pub fn safer_identify_level(num_properties : UInt32, p_code_properties? : UInt64 = 0UL, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let p_level_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(safer_identify_level_sys(num_properties, p_code_properties, p_level_handle_out, reserved))
+  @Win32Runtime.read_u64_le(p_level_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn safer_identify_level(num_properties : UInt32, p_code_properties? : UInt64 = 0UL, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(num_properties)
+  ignore(p_code_properties)
+  ignore(reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SaferRecordEventLogEntry` (`ADVAPI32.dll`), idiomatic form of the raw `safer_record_event_log_entry_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
+#cfg(platform="windows")
+pub fn safer_record_event_log_entry(h_level : UInt64, sz_target_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let sz_target_path_w = @Win32Runtime.to_wide_cstr(sz_target_path)
+  defer @Win32Runtime.keep_alive(sz_target_path_w)
+  @Win32Runtime.check_win32_bool(safer_record_event_log_entry_sys(h_level, @Win32Runtime.wide_cstr_ptr(sz_target_path_w), 0UL))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn safer_record_event_log_entry(h_level : UInt64, sz_target_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_level)
+  ignore(sz_target_path)
+  @Win32Runtime.raise_not_implemented()
+}
 

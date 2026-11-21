@@ -44,6 +44,14 @@ pub fn ipv6_string_to_address_ex_w(UInt64, Bytes, Bytes, UInt64) -> Result[Unit,
 
 pub fn ipv6_string_to_address_w(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
 
+pub fn rtl_ipv4_string_to_address(String, Byte, Bytes) -> (Int32, UInt64)
+
+pub fn rtl_ipv4_string_to_address_ex(String, Byte, Bytes) -> (Int32, UInt16)
+
+pub fn rtl_ipv6_string_to_address(String, Bytes) -> (Int32, UInt64)
+
+pub fn rtl_ipv6_string_to_address_ex(String, Bytes) -> (Int32, UInt32, UInt16)
+
 // Errors
 
 // Types and methods

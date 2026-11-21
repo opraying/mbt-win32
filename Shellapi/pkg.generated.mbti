@@ -86,6 +86,18 @@ pub const WIN32_PACKAGE : String = "Shellapi"
 
 pub fn command_line_args() -> Array[String] raise @Win32Runtime.Win32Failure
 
+pub fn command_line_to_argv(String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure
+
+pub fn extract_icon(String, UInt32) -> UInt64
+
+pub fn find_executable(String, directory? : String) -> (UInt64, UInt16)
+
+pub fn sh_empty_recycle_bin(hwnd? : UInt64, root_path? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn shell_about(h_wnd? : UInt64, String, sz_other_stuff? : String, h_icon? : UInt64) -> Int32
+
+pub fn shell_execute(hwnd? : UInt64, operation? : String, String, parameters? : String, directory? : String, Int32) -> UInt64
+
 pub fn split_command_line(String) -> Array[String] raise @Win32Runtime.Win32Failure
 
 pub fn try_command_line_to_argv_w(Bytes, Bytes) -> Result[UInt64, UInt32]
@@ -102,6 +114,7 @@ pub fn try_find_executable_a(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
 
 pub fn try_find_executable_w(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_sh_empty_recycle_bin_w(UInt64, Bytes, UInt32) -> Result[Unit, Int32]
 
 pub fn try_shell_about_w(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]

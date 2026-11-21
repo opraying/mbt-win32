@@ -1,14 +1,24 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Profileapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const SIZEOF_LARGE_INTEGER : Int32 = 8
 
 pub const WIN32_PACKAGE : String = "Profileapi"
 
+#deprecated
 pub fn performance_counter() -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn performance_frequency() -> Result[UInt64, UInt32]
+
+pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure
 
 // Errors
 

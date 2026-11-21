@@ -51,7 +51,7 @@ pub extern "C" fn compare_string_ex(lp_locale_name : UInt64, dw_cmp_flags : UInt
 /// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringordinal>
 #cfg(platform="windows")
-pub extern "C" fn compare_string_ordinal(lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, b_ignore_case : Int32) -> Int32 = "CompareStringOrdinal"
+pub extern "C" fn compare_string_ordinal_sys(lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, b_ignore_case : Int32) -> Int32 = "CompareStringOrdinal"
 
 ///|
 /// Win32 API `CompareStringW` (`KERNEL32.dll`).
@@ -145,4 +145,155 @@ pub extern "C" fn multi_byte_to_wide_char(code_page : UInt32, dw_flags : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-widechartomultibyte>
 #cfg(platform="windows")
 pub extern "C" fn wide_char_to_multi_byte(code_page : UInt32, dw_flags : UInt32, lp_wide_char_str : UInt64, cch_wide_char : Int32, lp_multi_byte_str : UInt64, cb_multi_byte : Int32, lp_default_char : UInt64, lp_used_default_char : UInt64) -> Int32 = "WideCharToMultiByte"
+
+///|
+/// `CompareStringOrdinal` (`KERNEL32.dll`), idiomatic form of the raw `compare_string_ordinal_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringordinal>
+#cfg(platform="windows")
+pub fn compare_string_ordinal(string1 : String, cch_count1 : Int32, string2 : String, cch_count2 : Int32, ignore_case : Bool) -> Int32 {
+  let string1_w = @Win32Runtime.to_wide_cstr(string1)
+  defer @Win32Runtime.keep_alive(string1_w)
+  let string2_w = @Win32Runtime.to_wide_cstr(string2)
+  defer @Win32Runtime.keep_alive(string2_w)
+  compare_string_ordinal_sys(@Win32Runtime.wide_cstr_ptr(string1_w), cch_count1, @Win32Runtime.wide_cstr_ptr(string2_w), cch_count2, if ignore_case { 1 } else { 0 })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn compare_string_ordinal(string1 : String, cch_count1 : Int32, string2 : String, cch_count2 : Int32, ignore_case : Bool) -> Int32 {
+  ignore(string1)
+  ignore(cch_count1)
+  ignore(string2)
+  ignore(cch_count2)
+  ignore(ignore_case)
+  0
+}
+
+///|
+/// `CompareStringW` (`KERNEL32.dll`), idiomatic form of the raw `compare_string_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringw>
+#cfg(platform="windows")
+pub fn compare_string(locale : UInt32, cmp_flags? : UInt32 = 0U, string1 : String, cch_count1 : Int32, string2 : String, cch_count2 : Int32) -> Int32 {
+  let string1_w = @Win32Runtime.to_wide_cstr(string1)
+  defer @Win32Runtime.keep_alive(string1_w)
+  let string2_w = @Win32Runtime.to_wide_cstr(string2)
+  defer @Win32Runtime.keep_alive(string2_w)
+  compare_string_w(locale, cmp_flags, @Win32Runtime.wide_cstr_ptr(string1_w), cch_count1, @Win32Runtime.wide_cstr_ptr(string2_w), cch_count2)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn compare_string(locale : UInt32, cmp_flags? : UInt32 = 0U, string1 : String, cch_count1 : Int32, string2 : String, cch_count2 : Int32) -> Int32 {
+  ignore(locale)
+  ignore(cmp_flags)
+  ignore(string1)
+  ignore(cch_count1)
+  ignore(string2)
+  ignore(cch_count2)
+  0
+}
+
+///|
+/// `FoldStringW` (`KERNEL32.dll`), idiomatic form of the raw `fold_string_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-foldstringw>
+#cfg(platform="windows")
+pub fn fold_string(map_flags? : UInt32 = 0U, src_str : String, cch_src : Int32, cch_dest : Int32) -> (Int32, UInt16) {
+  let src_str_w = @Win32Runtime.to_wide_cstr(src_str)
+  defer @Win32Runtime.keep_alive(src_str_w)
+  let dest_str_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(dest_str_out)
+  let r = fold_string_w(map_flags, @Win32Runtime.wide_cstr_ptr(src_str_w), cch_src, @Win32Runtime.bytes_ptr(dest_str_out), cch_dest)
+  (r, @Win32Runtime.read_u16_le(dest_str_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn fold_string(map_flags? : UInt32 = 0U, src_str : String, cch_src : Int32, cch_dest : Int32) -> (Int32, UInt16) {
+  ignore(map_flags)
+  ignore(src_str)
+  ignore(cch_src)
+  ignore(cch_dest)
+  (0, 0)
+}
+
+///|
+/// `GetStringTypeExW` (`KERNEL32.dll`), idiomatic form of the raw `get_string_type_ex_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
+#cfg(platform="windows")
+pub fn get_string_type_ex(locale : UInt32, info_type : UInt32, src_str : String, cch_src : Int32) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let src_str_w = @Win32Runtime.to_wide_cstr(src_str)
+  defer @Win32Runtime.keep_alive(src_str_w)
+  let char_type_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(char_type_out)
+  @Win32Runtime.check_win32_bool(get_string_type_ex_w(locale, info_type, @Win32Runtime.wide_cstr_ptr(src_str_w), cch_src, @Win32Runtime.bytes_ptr(char_type_out)))
+  @Win32Runtime.read_u16_le(char_type_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_string_type_ex(locale : UInt32, info_type : UInt32, src_str : String, cch_src : Int32) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(locale)
+  ignore(info_type)
+  ignore(src_str)
+  ignore(cch_src)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetStringTypeW` (`KERNEL32.dll`), idiomatic form of the raw `get_string_type_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypew>
+#cfg(platform="windows")
+pub fn get_string_type(info_type : UInt32, src_str : String, cch_src : Int32) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let src_str_w = @Win32Runtime.to_wide_cstr(src_str)
+  defer @Win32Runtime.keep_alive(src_str_w)
+  let char_type_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(char_type_out)
+  @Win32Runtime.check_win32_bool(get_string_type_w(info_type, @Win32Runtime.wide_cstr_ptr(src_str_w), cch_src, @Win32Runtime.bytes_ptr(char_type_out)))
+  @Win32Runtime.read_u16_le(char_type_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_string_type(info_type : UInt32, src_str : String, cch_src : Int32) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(info_type)
+  ignore(src_str)
+  ignore(cch_src)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LCMapStringW` (`KERNEL32.dll`), idiomatic form of the raw `lc_map_string_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringw>
+#cfg(platform="windows")
+pub fn lc_map_string(locale : UInt32, map_flags? : UInt32 = 0U, src_str : String, cch_src : Int32, cch_dest : Int32) -> (Int32, UInt16) {
+  let src_str_w = @Win32Runtime.to_wide_cstr(src_str)
+  defer @Win32Runtime.keep_alive(src_str_w)
+  let dest_str_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(dest_str_out)
+  let r = lc_map_string_w(locale, map_flags, @Win32Runtime.wide_cstr_ptr(src_str_w), cch_src, @Win32Runtime.bytes_ptr(dest_str_out), cch_dest)
+  (r, @Win32Runtime.read_u16_le(dest_str_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lc_map_string(locale : UInt32, map_flags? : UInt32 = 0U, src_str : String, cch_src : Int32, cch_dest : Int32) -> (Int32, UInt16) {
+  ignore(locale)
+  ignore(map_flags)
+  ignore(src_str)
+  ignore(cch_src)
+  ignore(cch_dest)
+  (0, 0)
+}
 

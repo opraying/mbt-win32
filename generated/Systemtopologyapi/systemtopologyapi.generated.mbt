@@ -55,7 +55,7 @@ pub extern "C" fn get_numa_available_memory_node_ex(node : UInt16, available_byt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
 #cfg(platform="windows")
 #borrow(highest_node_number)
-pub extern "C" fn get_numa_highest_node_number(highest_node_number : Bytes) -> Int32 = "GetNumaHighestNodeNumber"
+pub extern "C" fn get_numa_highest_node_number_sys(highest_node_number : Bytes) -> Int32 = "GetNumaHighestNodeNumber"
 
 ///|
 /// Win32 API `GetNumaNodeNumberFromHandle` (`KERNEL32.dll`).
@@ -78,7 +78,7 @@ pub extern "C" fn get_numa_node_processor_mask(node : Byte, processor_mask : Byt
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks : UInt64, processor_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetNumaNodeProcessorMask2"
+pub extern "C" fn get_numa_node_processor_mask2_sys(node_number : UInt16, processor_masks : UInt64, processor_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetNumaNodeProcessorMask2"
 
 ///|
 /// Win32 API `GetNumaNodeProcessorMaskEx` (`KERNEL32.dll`).
@@ -116,5 +116,66 @@ pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : U
 /// - `node_number`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
 #cfg(platform="windows")
-pub extern "C" fn get_numa_proximity_node_ex(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"
+pub extern "C" fn get_numa_proximity_node_ex_sys(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"
+
+///|
+/// `GetNumaHighestNodeNumber` (`KERNEL32.dll`), idiomatic form of the raw `get_numa_highest_node_number_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
+#cfg(platform="windows")
+pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure {
+  let highest_node_number_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_numa_highest_node_number_sys(highest_node_number_out))
+  @Win32Runtime.read_u32_le(highest_node_number_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_numa_highest_node_number() -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetNumaNodeProcessorMask2` (`KERNEL32.dll`), idiomatic form of the raw `get_numa_node_processor_mask2_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormask2>
+#cfg(platform="windows")
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks? : UInt64 = 0UL, processor_mask_count : UInt16) -> UInt16? {
+  let required_mask_count_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(required_mask_count_out)
+  let ok = get_numa_node_processor_mask2_sys(node_number, processor_masks, processor_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_numa_node_processor_mask2(node_number : UInt16, processor_masks? : UInt64 = 0UL, processor_mask_count : UInt16) -> UInt16? {
+  ignore(node_number)
+  ignore(processor_masks)
+  ignore(processor_mask_count)
+  None
+}
+
+///|
+/// `GetNumaProximityNodeEx` (`KERNEL32.dll`), idiomatic form of the raw `get_numa_proximity_node_ex_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
+#cfg(platform="windows")
+pub fn get_numa_proximity_node_ex(proximity_id : UInt32) -> UInt16? {
+  let node_number_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(node_number_out)
+  let ok = get_numa_proximity_node_ex_sys(proximity_id, @Win32Runtime.bytes_ptr(node_number_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(node_number_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_numa_proximity_node_ex(proximity_id : UInt32) -> UInt16? {
+  ignore(proximity_id)
+  None
+}
 

@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Newdev"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
 
@@ -32,19 +36,40 @@ pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int32 = 1568
 
 pub const WIN32_PACKAGE : String = "Newdev"
 
+pub fn di_install_device(hwnd_parent? : UInt64, UInt64, Bytes, driver_info_data? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_install_driver(hwnd_parent? : UInt64, String, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_rollback_driver(UInt64, Bytes, hwnd_parent? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_show_update_device(hwnd_parent? : UInt64, UInt64, Bytes, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_uninstall_device(UInt64, UInt64, Bytes, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_uninstall_driver(hwnd_parent? : UInt64, String, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_di_install_device(UInt64, UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_di_install_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_di_rollback_driver(UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_di_show_update_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_di_uninstall_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_di_uninstall_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_update_driver_for_plug_and_play_devices_w(UInt64, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn update_driver_for_plug_and_play_devices(hwnd_parent? : UInt64, String, String, install_flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
 
 // Errors
 

@@ -3,6 +3,7 @@
 /// BOOL → `result_from_bool`; account names via `wide_cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `get_computer_object_name`")
 pub fn computer_object_name_w(
   name_format : Int32,
   lp_name_buffer : UInt64,
@@ -14,6 +15,7 @@ pub fn computer_object_name_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_computer_object_name`")
 pub fn computer_object_name_w(
   name_format : Int32,
   lp_name_buffer : UInt64,
@@ -26,6 +28,7 @@ pub fn computer_object_name_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_user_name_ex`")
 pub fn user_name_ex_w(
   name_format : Int32,
   lp_name_buffer : UInt64,
@@ -37,6 +40,7 @@ pub fn user_name_ex_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_user_name_ex`")
 pub fn user_name_ex_w(
   name_format : Int32,
   lp_name_buffer : UInt64,
@@ -49,6 +53,7 @@ pub fn user_name_ex_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `translate_name`")
 pub fn try_translate_name_w(
   account_name_w_z : Bytes,
   account_name_format : Int32,
@@ -69,6 +74,7 @@ pub fn try_translate_name_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `translate_name`")
 pub fn try_translate_name_w(
   account_name_w_z : Bytes,
   account_name_format : Int32,

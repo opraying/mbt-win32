@@ -31,3 +31,27 @@ SetTransactionInformation = true
 
 [link]
 msvc_libs = "ktmw32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CommitComplete = true
+CommitEnlistment = true
+CommitTransaction = true
+CommitTransactionAsync = true
+CreateTransaction = true
+CreateTransactionManager = true
+GetTransactionId = true
+GetTransactionManagerId = true
+OpenTransaction = true
+OpenTransactionManager = true
+PrepareComplete = true
+PrepareEnlistment = true
+RecoverEnlistment = true
+RecoverResourceManager = true
+RecoverTransactionManager = true
+RollbackComplete = true
+RollbackEnlistment = true
+RollbackTransaction = true
+RollbackTransactionAsync = true
+SetTransactionInformation = true

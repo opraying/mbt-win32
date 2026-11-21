@@ -96,7 +96,7 @@ pub extern "C" fn internet_check_connection_w(lpsz_url : UInt64, dw_flags : UInt
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
 #cfg(platform="windows")
-pub extern "C" fn internet_close_handle(h_internet : UInt64) -> Int32 = "InternetCloseHandle"
+pub extern "C" fn internet_close_handle_sys(h_internet : UInt64) -> Int32 = "InternetCloseHandle"
 
 ///|
 /// Win32 API `InternetConnectA` (`WININET.dll`).
@@ -219,7 +219,7 @@ pub extern "C" fn internet_query_option_w(h_internet : UInt64, dw_option : UInt3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
-pub extern "C" fn internet_read_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Int32 = "InternetReadFile"
+pub extern "C" fn internet_read_file_sys(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_read : UInt32, lpdw_number_of_bytes_read : Bytes) -> Int32 = "InternetReadFile"
 
 ///|
 /// Win32 API `InternetSetCookieW` (`WININET.dll`).
@@ -255,4 +255,187 @@ pub extern "C" fn internet_set_option_w(h_internet : UInt64, dw_option : UInt32,
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_written)
 pub extern "C" fn internet_write_file(h_file : UInt64, lp_buffer : UInt64, dw_number_of_bytes_to_write : UInt32, lpdw_number_of_bytes_written : Bytes) -> Int32 = "InternetWriteFile"
+
+///|
+/// `InternetCheckConnectionW` (`WININET.dll`), idiomatic form of the raw `internet_check_connection_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
+#cfg(platform="windows")
+pub fn internet_check_connection(url : String, flags? : UInt32 = 0U, reserved : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  let url_w = @Win32Runtime.to_wide_cstr(url)
+  defer @Win32Runtime.keep_alive(url_w)
+  @Win32Runtime.check_win32_bool(internet_check_connection_w(@Win32Runtime.wide_cstr_ptr(url_w), flags, reserved))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_check_connection(url : String, flags? : UInt32 = 0U, reserved : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(url)
+  ignore(flags)
+  ignore(reserved)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetCloseHandle` (`WININET.dll`), idiomatic form of the raw `internet_close_handle_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
+#cfg(platform="windows")
+pub fn internet_close_handle(h_internet : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(internet_close_handle_sys(h_internet))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_close_handle(h_internet : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_internet)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetConnectW` (`WININET.dll`), idiomatic form of the raw `internet_connect_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
+#cfg(platform="windows")
+pub fn internet_connect(h_internet : UInt64, server_name : String, server_port : UInt16, user_name? : String, password? : String, service : UInt32, flags? : UInt32 = 0U, context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let server_name_w = @Win32Runtime.to_wide_cstr(server_name)
+  defer @Win32Runtime.keep_alive(server_name_w)
+  let user_name_w = user_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(user_name_w)
+  let password_w = password.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(password_w)
+  @Win32Runtime.check_win32_handle(internet_connect_w(h_internet, @Win32Runtime.wide_cstr_ptr(server_name_w), server_port, @Win32Runtime.wide_cstr_ptr_opt(user_name_w), @Win32Runtime.wide_cstr_ptr_opt(password_w), service, flags, context))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_connect(h_internet : UInt64, server_name : String, server_port : UInt16, user_name? : String, password? : String, service : UInt32, flags? : UInt32 = 0U, context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_internet)
+  ignore(server_name)
+  ignore(server_port)
+  ignore(user_name)
+  ignore(password)
+  ignore(service)
+  ignore(flags)
+  ignore(context)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetOpenUrlW` (`WININET.dll`), idiomatic form of the raw `internet_open_url_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
+#cfg(platform="windows")
+pub fn internet_open_url(h_internet : UInt64, url : String, headers? : String, headers_length : UInt32, flags? : UInt32 = 0U, context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let url_w = @Win32Runtime.to_wide_cstr(url)
+  defer @Win32Runtime.keep_alive(url_w)
+  let headers_w = headers.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(headers_w)
+  @Win32Runtime.check_win32_handle(internet_open_url_w(h_internet, @Win32Runtime.wide_cstr_ptr(url_w), @Win32Runtime.wide_cstr_ptr_opt(headers_w), headers_length, flags, context))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_open_url(h_internet : UInt64, url : String, headers? : String, headers_length : UInt32, flags? : UInt32 = 0U, context : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_internet)
+  ignore(url)
+  ignore(headers)
+  ignore(headers_length)
+  ignore(flags)
+  ignore(context)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetOpenW` (`WININET.dll`), idiomatic form of the raw `internet_open_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
+#cfg(platform="windows")
+pub fn internet_open(agent? : String, access_type : UInt32, proxy? : String, proxy_bypass? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let agent_w = agent.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(agent_w)
+  let proxy_w = proxy.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(proxy_w)
+  let proxy_bypass_w = proxy_bypass.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(proxy_bypass_w)
+  @Win32Runtime.check_win32_handle(internet_open_w(@Win32Runtime.wide_cstr_ptr_opt(agent_w), access_type, @Win32Runtime.wide_cstr_ptr_opt(proxy_w), @Win32Runtime.wide_cstr_ptr_opt(proxy_bypass_w), flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_open(agent? : String, access_type : UInt32, proxy? : String, proxy_bypass? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(agent)
+  ignore(access_type)
+  ignore(proxy)
+  ignore(proxy_bypass)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetQueryOptionW` (`WININET.dll`), idiomatic form of the raw `internet_query_option_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
+#cfg(platform="windows")
+pub fn internet_query_option(h_internet? : UInt64 = 0UL, option : UInt32, buffer? : UInt64 = 0UL, lpdw_buffer_length : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(internet_query_option_w(h_internet, option, buffer, lpdw_buffer_length))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_query_option(h_internet? : UInt64 = 0UL, option : UInt32, buffer? : UInt64 = 0UL, lpdw_buffer_length : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_internet)
+  ignore(option)
+  ignore(buffer)
+  ignore(lpdw_buffer_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetReadFile` (`WININET.dll`), idiomatic form of the raw `internet_read_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
+#cfg(platform="windows")
+pub fn internet_read_file(h_file : UInt64, buffer : UInt64, number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let lpdw_number_of_bytes_read_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(internet_read_file_sys(h_file, buffer, number_of_bytes_to_read, lpdw_number_of_bytes_read_out))
+  @Win32Runtime.read_u32_le(lpdw_number_of_bytes_read_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_read_file(h_file : UInt64, buffer : UInt64, number_of_bytes_to_read : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  ignore(buffer)
+  ignore(number_of_bytes_to_read)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `InternetSetOptionW` (`WININET.dll`), idiomatic form of the raw `internet_set_option_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>
+#cfg(platform="windows")
+pub fn internet_set_option(h_internet? : UInt64 = 0UL, option : UInt32, buffer? : UInt64 = 0UL, buffer_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(internet_set_option_w(h_internet, option, buffer, buffer_length))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn internet_set_option(h_internet? : UInt64 = 0UL, option : UInt32, buffer? : UInt64 = 0UL, buffer_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_internet)
+  ignore(option)
+  ignore(buffer)
+  ignore(buffer_length)
+  @Win32Runtime.raise_not_implemented()
+}
 

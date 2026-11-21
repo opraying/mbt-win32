@@ -22,3 +22,13 @@ ConvertPerformanceCounterToAuxiliaryCounter = true
 # QueryInterruptTime* / Auxiliary* live in api-ms-win-core-realtime-*;
 # MSVC still resolves them via kernel32.lib import libs on modern SDKs.
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+ConvertAuxiliaryCounterToPerformanceCounter = true
+ConvertPerformanceCounterToAuxiliaryCounter = true
+QueryAuxiliaryCounterFrequency = true
+QueryProcessCycleTime = true
+QueryThreadCycleTime = true
+QueryUnbiasedInterruptTime = true

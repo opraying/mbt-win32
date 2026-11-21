@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Mgmtapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0
 
@@ -30,8 +34,17 @@ pub const SIZEOF_SnmpVarBindList : Int32 = 12
 
 pub const WIN32_PACKAGE : String = "Mgmtapi"
 
+pub fn snmp_mgr_ctl(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn snmp_mgr_open(agent_address? : String, agent_community? : String, Int32, Int32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn snmp_mgr_str_to_oid(string? : String, Bytes) -> Bool
+
+pub fn snmp_mgr_trap_listen(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn try_snmp_mgr_close(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_snmp_mgr_ctl(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_snmp_mgr_get_trap(Bytes, Bytes, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
@@ -44,8 +57,10 @@ pub fn try_snmp_mgr_open(Bytes, Bytes, Int32, Int32) -> Result[UInt64, UInt32]
 
 pub fn try_snmp_mgr_request(UInt64, Byte, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_snmp_mgr_str_to_oid(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_snmp_mgr_trap_listen(Bytes) -> Result[Unit, UInt32]
 
 pub fn try_util_oid_cpy(Bytes, Bytes) -> Result[Unit, UInt32]

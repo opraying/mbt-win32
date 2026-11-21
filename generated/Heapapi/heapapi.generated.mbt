@@ -78,26 +78,26 @@ pub extern "C" fn heap_compact(h_heap : UInt64, dw_flags : UInt32) -> UInt64 = "
 /// Win32 API `HeapCreate` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate>
 #cfg(platform="windows")
-pub extern "C" fn heap_create(fl_options : UInt32, dw_initial_size : UInt64, dw_maximum_size : UInt64) -> UInt64 = "HeapCreate"
+pub extern "C" fn heap_create_sys(fl_options : UInt32, dw_initial_size : UInt64, dw_maximum_size : UInt64) -> UInt64 = "HeapCreate"
 
 ///|
 /// Win32 API `HeapDestroy` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
 #cfg(platform="windows")
-pub extern "C" fn heap_destroy(h_heap : UInt64) -> Int32 = "HeapDestroy"
+pub extern "C" fn heap_destroy_sys(h_heap : UInt64) -> Int32 = "HeapDestroy"
 
 ///|
 /// Win32 API `HeapFree` (`KERNEL32.dll`).
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
 #cfg(platform="windows")
-pub extern "C" fn heap_free(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapFree"
+pub extern "C" fn heap_free_sys(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapFree"
 
 ///|
 /// Win32 API `HeapLock` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
 #cfg(platform="windows")
-pub extern "C" fn heap_lock(h_heap : UInt64) -> Int32 = "HeapLock"
+pub extern "C" fn heap_lock_sys(h_heap : UInt64) -> Int32 = "HeapLock"
 
 ///|
 /// Win32 API `HeapQueryInformation` (`KERNEL32.dll`).
@@ -142,7 +142,7 @@ pub extern "C" fn heap_summary(h_heap : UInt64, dw_flags : UInt32, lp_summary : 
 /// Win32 API `HeapUnlock` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
 #cfg(platform="windows")
-pub extern "C" fn heap_unlock(h_heap : UInt64) -> Int32 = "HeapUnlock"
+pub extern "C" fn heap_unlock_sys(h_heap : UInt64) -> Int32 = "HeapUnlock"
 
 ///|
 /// Win32 API `HeapValidate` (`KERNEL32.dll`).
@@ -157,5 +157,112 @@ pub extern "C" fn heap_validate(h_heap : UInt64, dw_flags : UInt32, lp_mem : UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
 #cfg(platform="windows")
 #borrow(lp_entry)
-pub extern "C" fn heap_walk(h_heap : UInt64, lp_entry : Bytes) -> Int32 = "HeapWalk"
+pub extern "C" fn heap_walk_sys(h_heap : UInt64, lp_entry : Bytes) -> Int32 = "HeapWalk"
+
+///|
+/// `HeapCreate` (`KERNEL32.dll`), idiomatic form of the raw `heap_create_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate>
+#cfg(platform="windows")
+pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(heap_create_sys(fl_options, initial_size, maximum_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(fl_options)
+  ignore(initial_size)
+  ignore(maximum_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `HeapDestroy` (`KERNEL32.dll`), idiomatic form of the raw `heap_destroy_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
+#cfg(platform="windows")
+pub fn heap_destroy(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_destroy_sys(h_heap))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_destroy(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_heap)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `HeapFree` (`KERNEL32.dll`), idiomatic form of the raw `heap_free_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
+#cfg(platform="windows")
+pub fn heap_free(h_heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_free_sys(h_heap, flags, mem))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_free(h_heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_heap)
+  ignore(flags)
+  ignore(mem)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `HeapLock` (`KERNEL32.dll`), idiomatic form of the raw `heap_lock_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
+#cfg(platform="windows")
+pub fn heap_lock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_lock_sys(h_heap))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_lock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_heap)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `HeapUnlock` (`KERNEL32.dll`), idiomatic form of the raw `heap_unlock_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
+#cfg(platform="windows")
+pub fn heap_unlock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_unlock_sys(h_heap))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_unlock(h_heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_heap)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `HeapWalk` (`KERNEL32.dll`), idiomatic form of the raw `heap_walk_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
+#cfg(platform="windows")
+pub fn heap_walk(h_heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(heap_walk_sys(h_heap, entry))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn heap_walk(h_heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_heap)
+  ignore(entry)
+  @Win32Runtime.raise_not_implemented()
+}
 

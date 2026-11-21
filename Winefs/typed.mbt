@@ -4,7 +4,7 @@
 
 #cfg(platform="windows")
 pub fn try_add_users_to_encrypted_file(lp_file_name : UInt64, p_encryption_certificates : Bytes) -> Result[Unit, UInt32] {
-  let st = add_users_to_encrypted_file(lp_file_name, p_encryption_certificates)
+  let st = add_users_to_encrypted_file_sys(lp_file_name, p_encryption_certificates)
   if st == 0U {
     Ok(())
   } else {
@@ -21,7 +21,7 @@ pub fn try_add_users_to_encrypted_file(lp_file_name : UInt64, p_encryption_certi
 
 #cfg(platform="windows")
 pub fn try_duplicate_encryption_info_file(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> Result[Unit, UInt32] {
-  let st = duplicate_encryption_info_file(src_file_name, dst_file_name, dw_creation_distribution, dw_attributes, lp_security_attributes)
+  let st = duplicate_encryption_info_file_sys(src_file_name, dst_file_name, dw_creation_distribution, dw_attributes, lp_security_attributes)
   if st == 0U {
     Ok(())
   } else {
@@ -40,11 +40,13 @@ pub fn try_duplicate_encryption_info_file(src_file_name : UInt64, dst_file_name 
 }
 
 #cfg(platform="windows")
+#deprecated("use `encryption_disable`")
 pub fn try_encryption_disable(dir_path : UInt64, disable : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(encryption_disable(dir_path, disable))
+  @Win32Runtime.result_from_bool(encryption_disable_sys(dir_path, disable))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `encryption_disable`")
 pub fn try_encryption_disable(dir_path : UInt64, disable : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dir_path)
   ignore(disable)
@@ -75,7 +77,7 @@ pub fn release_encryption_certificate_hash_list(p_users : Bytes) -> Unit {
 
 #cfg(platform="windows")
 pub fn try_get_encrypted_file_metadata(lp_file_name : UInt64, pcb_metadata : Bytes, ppb_metadata : Bytes) -> Result[Unit, UInt32] {
-  let st = get_encrypted_file_metadata(lp_file_name, pcb_metadata, ppb_metadata)
+  let st = get_encrypted_file_metadata_sys(lp_file_name, pcb_metadata, ppb_metadata)
   if st == 0U {
     Ok(())
   } else {
@@ -93,7 +95,7 @@ pub fn try_get_encrypted_file_metadata(lp_file_name : UInt64, pcb_metadata : Byt
 
 #cfg(platform="windows")
 pub fn try_query_recovery_agents_on_encrypted_file(lp_file_name : UInt64, p_recovery_agents : Bytes) -> Result[Unit, UInt32] {
-  let st = query_recovery_agents_on_encrypted_file(lp_file_name, p_recovery_agents)
+  let st = query_recovery_agents_on_encrypted_file_sys(lp_file_name, p_recovery_agents)
   if st == 0U {
     Ok(())
   } else {
@@ -110,7 +112,7 @@ pub fn try_query_recovery_agents_on_encrypted_file(lp_file_name : UInt64, p_reco
 
 #cfg(platform="windows")
 pub fn try_query_users_on_encrypted_file(lp_file_name : UInt64, p_users : Bytes) -> Result[Unit, UInt32] {
-  let st = query_users_on_encrypted_file(lp_file_name, p_users)
+  let st = query_users_on_encrypted_file_sys(lp_file_name, p_users)
   if st == 0U {
     Ok(())
   } else {
@@ -127,7 +129,7 @@ pub fn try_query_users_on_encrypted_file(lp_file_name : UInt64, p_users : Bytes)
 
 #cfg(platform="windows")
 pub fn try_remove_users_from_encrypted_file(lp_file_name : UInt64, p_hashes : Bytes) -> Result[Unit, UInt32] {
-  let st = remove_users_from_encrypted_file(lp_file_name, p_hashes)
+  let st = remove_users_from_encrypted_file_sys(lp_file_name, p_hashes)
   if st == 0U {
     Ok(())
   } else {
@@ -144,7 +146,7 @@ pub fn try_remove_users_from_encrypted_file(lp_file_name : UInt64, p_hashes : By
 
 #cfg(platform="windows")
 pub fn try_set_encrypted_file_metadata(lp_file_name : UInt64, pb_old_metadata : UInt64, pb_new_metadata : UInt64, p_owner_hash : Bytes, dw_operation : UInt32, p_certificates_added : UInt64) -> Result[Unit, UInt32] {
-  let st = set_encrypted_file_metadata(lp_file_name, pb_old_metadata, pb_new_metadata, p_owner_hash, dw_operation, p_certificates_added)
+  let st = set_encrypted_file_metadata_sys(lp_file_name, pb_old_metadata, pb_new_metadata, p_owner_hash, dw_operation, p_certificates_added)
   if st == 0U {
     Ok(())
   } else {

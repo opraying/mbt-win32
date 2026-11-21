@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Winsafer"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_SAFER_CODE_PROPERTIES_V2_HashAlgorithm : Int32 = 104
 
@@ -40,14 +44,29 @@ pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int32 = 176
 
 pub const WIN32_PACKAGE : String = "Winsafer"
 
+pub fn safer_close_level(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn safer_compute_token_from_level(UInt64, in_access_token? : UInt64, flags? : UInt32, reserved? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn safer_create_level(UInt32, UInt32, open_flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn safer_identify_level(UInt32, p_code_properties? : UInt64, reserved? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn safer_record_event_log_entry(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_safer_close_level(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_safer_compute_token_from_level(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_safer_create_level(UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_safer_identify_level(UInt32, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_safer_record_event_log_entry(UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
 
 pub fn try_saferi_is_executable_file_type(Bytes, Byte) -> Bool

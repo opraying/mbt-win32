@@ -26,11 +26,19 @@ pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 pub const WIN32_PACKAGE : String = "Namedpipeapi"
 
+#deprecated
 pub fn create_anon_pipe(Bytes, Bytes, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn create_anonymous_pipe() -> (@Win32Runtime.OwnedHandle, @Win32Runtime.OwnedHandle) raise @Win32Runtime.Win32Failure
 
+pub fn create_named_pipe(String, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, security_attributes? : UInt64) -> UInt64
+
+pub fn create_pipe(pipe_attributes? : UInt64, UInt32) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn disconnect(UInt64) -> Result[Unit, UInt32]
+
+pub fn disconnect_named_pipe(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_info(UInt64, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
@@ -40,8 +48,12 @@ pub fn pipe_read_to_end(@Win32Runtime.OwnedHandle) -> Bytes raise @Win32Runtime.
 
 pub fn pipe_write(@Win32Runtime.OwnedHandle, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn try_create_named_pipe_w(Bytes, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
 
+pub fn wait_named_pipe(String, UInt32) -> Bool
+
+#deprecated
 pub fn wait_w(Bytes, UInt32) -> Result[Unit, UInt32]
 
 // Errors

@@ -26,3 +26,8 @@ RtlUniform = true
 
 [link]
 msvc_libs = "ntdll.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+RtlGetProductInfo = true

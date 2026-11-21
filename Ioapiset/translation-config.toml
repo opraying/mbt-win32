@@ -31,3 +31,17 @@ GetQueuedCompletionStatusEx = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CancelIo = true
+CancelIoEx = true
+CancelSynchronousIo = true
+CreateIoCompletionPort = true
+DeviceIoControl = true
+GetOverlappedResult = true
+GetOverlappedResultEx = true
+GetQueuedCompletionStatus = true
+GetQueuedCompletionStatusEx = true
+PostQueuedCompletionStatus = true

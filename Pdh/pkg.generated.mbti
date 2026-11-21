@@ -48,6 +48,16 @@ pub fn lookup_perf_index_by_name_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn open_query_w(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
 
+pub fn pdh_add_counter(UInt64, String, UInt64) -> (UInt32, UInt64)
+
+pub fn pdh_connect_machine(sz_machine_name? : String) -> UInt32
+
+pub fn pdh_lookup_perf_index_by_name(sz_machine_name? : String, String) -> (UInt32, UInt32)
+
+pub fn pdh_open_query(sz_data_source? : String, UInt64) -> (UInt32, UInt64)
+
+pub fn pdh_validate_path(String) -> UInt32
+
 pub fn remove_counter(UInt64) -> Result[Unit, UInt32]
 
 pub fn validate_path_w(Bytes) -> Result[Unit, UInt32]

@@ -22,18 +22,35 @@ pub const SIZEOF_SYSTEMTIME : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Datetimeapi"
 
+pub fn get_date_format(UInt32, flags? : UInt32, date? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+
+pub fn get_date_format_ex(locale_name? : String, flags? : UInt32, date? : UInt64, format? : String, Int32, calendar? : String) -> (Int32, UInt16)
+
+pub fn get_duration_format_ex(locale_name? : String, flags? : UInt32, duration? : UInt64, UInt64, format? : String, Int32) -> (Int32, UInt16)
+
+pub fn get_time_format(UInt32, flags? : UInt32, time? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+
+pub fn get_time_format_ex(locale_name? : String, flags? : UInt32, time? : UInt64, format? : String, Int32) -> (Int32, UInt16)
+
+#deprecated
 pub fn try_date_format_a(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_date_format_ex(Bytes, UInt32, UInt64, Bytes, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_date_format_w(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_duration_format_ex(Bytes, UInt32, UInt64, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_time_format_a(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_time_format_ex(Bytes, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
+#deprecated
 pub fn try_time_format_w(UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Int32, UInt32]
 
 // Errors

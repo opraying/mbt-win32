@@ -148,11 +148,13 @@ pub fn try_replace_file_from_app_w(lp_replaced_file_name : Bytes, lp_replacement
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_file_mapping_from_app`")
 pub fn try_create_file_mapping_from_app(h_file : UInt64, security_attributes : UInt64, page_protection : UInt, maximum_size : UInt64, name : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_handle(create_file_mapping_from_app(h_file, security_attributes, page_protection, maximum_size, name))
+  @Win32Runtime.result_from_handle(create_file_mapping_from_app_sys(h_file, security_attributes, page_protection, maximum_size, name))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_file_mapping_from_app`")
 pub fn try_create_file_mapping_from_app(h_file : UInt64, security_attributes : UInt64, page_protection : UInt, maximum_size : UInt64, name : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(h_file)
   ignore(security_attributes)
@@ -177,11 +179,13 @@ pub fn try_virtual_alloc_from_app(base_address : UInt64, size : UInt64, allocati
 }
 
 #cfg(platform="windows")
+#deprecated("use `virtual_protect_from_app`")
 pub fn try_virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(virtual_protect_from_app(address, size, new_protection, old_protection))
+  @Win32Runtime.result_from_bool(virtual_protect_from_app_sys(address, size, new_protection, old_protection))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `virtual_protect_from_app`")
 pub fn try_virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(address)
   ignore(size)

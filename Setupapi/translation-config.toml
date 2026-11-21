@@ -34,3 +34,20 @@ SetupUninstallOEMInfW = true
 
 [link]
 msvc_libs = "setupapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+SetupCancelTemporarySourceList = true
+SetupCopyOEMInfW = true
+SetupDestroyDiskSpaceList = true
+SetupDiCreateDeviceInfoList = true
+SetupDiDeleteDeviceInfo = true
+SetupDiDestroyDeviceInfoList = true
+SetupFindFirstLineW = true
+SetupFindNextLine = true
+SetupLogErrorW = true
+SetupOpenInfFileW = true
+SetupOpenLog = true
+SetupTerminateFileLog = true
+SetupUninstallOEMInfW = true

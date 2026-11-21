@@ -32,3 +32,19 @@ FDICopy = true
 
 [link]
 msvc_libs = "cabinet.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CloseCompressor = true
+CloseDecompressor = true
+Compress = true
+CreateCompressor = true
+CreateDecompressor = true
+Decompress = true
+QueryCompressorInformation = true
+QueryDecompressorInformation = true
+ResetCompressor = true
+ResetDecompressor = true
+SetCompressorInformation = true
+SetDecompressorInformation = true

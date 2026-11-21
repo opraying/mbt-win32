@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Cryptuiapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
 
@@ -126,22 +130,43 @@ pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Cryptuiapi"
 
+pub fn cert_selection_get_serialized_blob(Bytes) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn crypt_ui_dlg_select_certificate_from_store(UInt64, hwnd? : UInt64, title? : String, display_string? : String, UInt32, flags? : UInt32, UInt64) -> UInt64
+
+pub fn crypt_ui_dlg_view_certificate(Bytes) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn crypt_ui_dlg_view_context(UInt32, UInt64, hwnd? : UInt64, title? : String, flags? : UInt32, UInt64) -> Bool
+
+pub fn crypt_ui_wiz_digital_sign(flags? : UInt32, hwnd_parent? : UInt64, wizard_title? : String, Bytes) -> UInt64?
+
+pub fn crypt_ui_wiz_export(flags? : UInt32, hwnd_parent? : UInt64, wizard_title? : String, Bytes, pvoid? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_ui_wiz_import(flags? : UInt32, hwnd_parent? : UInt64, wizard_title? : String, p_import_src? : UInt64, h_dest_cert_store? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn dlg_cert_mgr(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn dlg_select_certificate_from_store(UInt64, UInt64, Bytes, Bytes, UInt32, UInt32) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn dlg_view_certificate_w(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn dlg_view_context(UInt32, UInt64, UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn selection_get_serialized_blob(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn wiz_digital_sign(UInt32, UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn wiz_export(UInt32, UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
 
 pub fn wiz_free_digital_sign_context(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn wiz_import(UInt32, UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
 
 // Errors

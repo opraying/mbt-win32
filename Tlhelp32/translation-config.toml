@@ -24,3 +24,22 @@ Module32Next = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CreateToolhelp32Snapshot = true
+Heap32First = true
+Heap32ListFirst = true
+Heap32ListNext = true
+Heap32Next = true
+Module32First = true
+Module32FirstW = true
+Module32Next = true
+Module32NextW = true
+Process32First = true
+Process32FirstW = true
+Process32Next = true
+Process32NextW = true
+Thread32First = true
+Thread32Next = true

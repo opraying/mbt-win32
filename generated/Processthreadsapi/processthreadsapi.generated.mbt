@@ -156,7 +156,7 @@ pub extern "C" fn get_current_thread_id() -> UInt32 = "GetCurrentThreadId"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
-pub extern "C" fn get_exit_code_process(h_process : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeProcess"
+pub extern "C" fn get_exit_code_process_sys(h_process : UInt64, lp_exit_code : Bytes) -> Int32 = "GetExitCodeProcess"
 
 ///|
 /// Win32 API `GetExitCodeThread` (`KERNEL32.dll`).
@@ -247,7 +247,7 @@ pub extern "C" fn switch_to_thread() -> Int32 = "SwitchToThread"
 /// Win32 API `TerminateProcess` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
 #cfg(platform="windows")
-pub extern "C" fn terminate_process(h_process : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateProcess"
+pub extern "C" fn terminate_process_sys(h_process : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateProcess"
 
 ///|
 /// Win32 API `TerminateThread` (`KERNEL32.dll`).
@@ -265,7 +265,7 @@ pub extern "C" fn tls_alloc() -> UInt32 = "TlsAlloc"
 /// Win32 API `TlsFree` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsfree>
 #cfg(platform="windows")
-pub extern "C" fn tls_free(dw_tls_index : UInt32) -> Int32 = "TlsFree"
+pub extern "C" fn tls_free_sys(dw_tls_index : UInt32) -> Int32 = "TlsFree"
 
 ///|
 /// Win32 API `TlsGetValue` (`KERNEL32.dll`).
@@ -278,5 +278,78 @@ pub extern "C" fn tls_get_value(dw_tls_index : UInt32) -> UInt64 = "TlsGetValue"
 /// - `lp_tls_value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
 #cfg(platform="windows")
-pub extern "C" fn tls_set_value(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
+pub extern "C" fn tls_set_value_sys(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
+
+///|
+/// `GetExitCodeProcess` (`KERNEL32.dll`), idiomatic form of the raw `get_exit_code_process_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
+#cfg(platform="windows")
+pub fn get_exit_code_process(h_process : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let exit_code_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_exit_code_process_sys(h_process, exit_code_out))
+  @Win32Runtime.read_u32_le(exit_code_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_exit_code_process(h_process : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TerminateProcess` (`KERNEL32.dll`), idiomatic form of the raw `terminate_process_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
+#cfg(platform="windows")
+pub fn terminate_process(h_process : UInt64, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(terminate_process_sys(h_process, exit_code))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn terminate_process(h_process : UInt64, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  ignore(exit_code)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TlsFree` (`KERNEL32.dll`), idiomatic form of the raw `tls_free_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsfree>
+#cfg(platform="windows")
+pub fn tls_free(tls_index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(tls_free_sys(tls_index))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn tls_free(tls_index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(tls_index)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TlsSetValue` (`KERNEL32.dll`), idiomatic form of the raw `tls_set_value_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
+#cfg(platform="windows")
+pub fn tls_set_value(tls_index : UInt32, tls_value? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(tls_set_value_sys(tls_index, tls_value))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn tls_set_value(tls_index : UInt32, tls_value? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(tls_index)
+  ignore(tls_value)
+  @Win32Runtime.raise_not_implemented()
+}
 

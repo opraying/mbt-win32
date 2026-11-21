@@ -27,3 +27,18 @@ RsopSetPolicySettingStatus = true
 
 [link]
 msvc_libs = "gpedit.lib;userenv.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CreateGPOLink = true
+DeleteAllGPOLinks = true
+DeleteGPOLink = true
+ExportRSoPData = true
+FreeGPOListW = true
+GetGPOListW = true
+ImportRSoPData = true
+RsopAccessCheckByType = true
+RsopFileAccessCheck = true
+RsopResetPolicySettingStatus = true
+RsopSetPolicySettingStatus = true

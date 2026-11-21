@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Aclapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_ACL_AceCount : Int32 = 4
 
@@ -80,48 +84,94 @@ pub const SIZEOF_TRUSTEE_W : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Aclapi"
 
+#deprecated
 pub fn build_explicit_access_name_w(Bytes, Bytes, UInt32, Int32, UInt32) -> Unit
 
+pub fn build_explicit_access_with_name(Bytes, p_trustee_name? : String, UInt32, Int32, UInt32) -> Unit
+
+pub fn build_security_descriptor(p_owner? : UInt64, p_group? : UInt64, UInt32, p_list_of_access_entries? : UInt64, UInt32, p_list_of_audit_entries? : UInt64, p_old_sd? : UInt64) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn build_trustee_name_w(Bytes, Bytes) -> Unit
 
 pub fn build_trustee_sid_w(Bytes, UInt64) -> Unit
 
+pub fn build_trustee_with_name(Bytes, p_name? : String) -> Unit
+
+pub fn free_inherited_from_array(Bytes, UInt16, pfn_array? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_audited_permissions_from_acl(Bytes, Bytes) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn get_effective_rights_from_acl(Bytes, Bytes) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn get_explicit_entries_from_acl(Bytes) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn get_inheritance_source(String, Int32, UInt32, Bool, p_object_class_guids? : UInt64, UInt32, Bytes, pfn_array? : UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_named_security_info(String, Int32, UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn get_security_info(UInt64, Int32, UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn lookup_security_descriptor_parts(UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn set_entries_in_acl(UInt32, p_list_of_explicit_entries? : UInt64, old_acl? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn set_named_security_info(String, Int32, UInt32, psid_owner? : UInt64, psid_group? : UInt64, p_dacl? : UInt64, p_sacl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_security_info(UInt64, Int32, UInt32, psid_owner? : UInt64, psid_group? : UInt64, p_dacl? : UInt64, p_sacl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn try_build_explicit_access_with_name_a(Bytes, UInt64, UInt32, Int32, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_build_security_descriptor_w(UInt64, UInt64, UInt32, UInt64, UInt32, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_build_trustee_with_name_a(Bytes, UInt64) -> Result[Unit, UInt32]
 
 pub fn try_build_trustee_with_sid_a(Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_free_inherited_from_array(Bytes, UInt16, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_audited_permissions_from_acl_w(Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_effective_rights_from_acl_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_explicit_entries_from_acl_a(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_explicit_entries_from_acl_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_inheritance_source_w(UInt64, Int32, UInt32, Int32, UInt64, UInt32, Bytes, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_named_security_info_a(Bytes, Int32, UInt32, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_named_security_info_w(Bytes, Int32, UInt32, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_security_info(UInt64, Int32, UInt32, UInt64, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_lookup_security_descriptor_parts_w(UInt64, UInt64, UInt64, Bytes, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_entries_in_acl_a(UInt32, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_entries_in_acl_w(UInt32, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_named_security_info_a(Bytes, Int32, UInt32, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_named_security_info_w(Bytes, Int32, UInt32, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_security_info(UInt64, Int32, UInt32, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
 // Errors

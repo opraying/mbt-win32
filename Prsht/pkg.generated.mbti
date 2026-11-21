@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Prsht"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int32 = 24
 
@@ -140,10 +144,13 @@ pub const SIZEOF_PROPSHEETUI_INFO : Int32 = 48
 
 pub const WIN32_PACKAGE : String = "Prsht"
 
+pub fn create_browser_prop_sheet_ext(Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+
 pub fn try_common_property_sheet_uia(UInt64, UInt64, Int64, UInt64) -> Result[Unit, Int32]
 
 pub fn try_common_property_sheet_uiw(UInt64, UInt64, Int64, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_create_browser_prop_sheet_ext(Bytes, Bytes) -> Result[Unit, Int32]
 
 pub fn try_create_property_sheet_page_a(Bytes) -> Result[UInt64, UInt32]

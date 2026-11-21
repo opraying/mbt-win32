@@ -87,11 +87,13 @@ pub fn get_manufacturer_string(hid_device_object : UInt64, buffer : UInt64, buff
 }
 
 #cfg(platform="windows")
+#deprecated("use `hid_d__get_num_input_buffers`")
 pub fn get_num_input_buffers(hid_device_object : UInt64, number_buffers : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(hid_d__get_num_input_buffers(hid_device_object, number_buffers).to_int())
+  @Win32Runtime.result_from_bool(hid_d__get_num_input_buffers_sys(hid_device_object, number_buffers).to_int())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `hid_d__get_num_input_buffers`")
 pub fn get_num_input_buffers(hid_device_object : UInt64, number_buffers : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hid_device_object)
   ignore(number_buffers)
@@ -99,11 +101,13 @@ pub fn get_num_input_buffers(hid_device_object : UInt64, number_buffers : Bytes)
 }
 
 #cfg(platform="windows")
+#deprecated("use `hid_d__get_preparsed_data`")
 pub fn get_preparsed_data(hid_device_object : UInt64, preparsed_data : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(hid_d__get_preparsed_data(hid_device_object, preparsed_data).to_int())
+  @Win32Runtime.result_from_bool(hid_d__get_preparsed_data_sys(hid_device_object, preparsed_data).to_int())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `hid_d__get_preparsed_data`")
 pub fn get_preparsed_data(hid_device_object : UInt64, preparsed_data : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hid_device_object)
   ignore(preparsed_data)

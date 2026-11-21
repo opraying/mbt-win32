@@ -136,7 +136,7 @@ pub const OFF_TRACE_GUID_PROPERTIES_IsEnable : Int = 32
 /// Win32 API `CloseTrace` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-closetrace>
 #cfg(platform="windows")
-pub extern "C" fn close_trace(trace_handle : UInt64) -> UInt32 = "CloseTrace"
+pub extern "C" fn close_trace_sys(trace_handle : UInt64) -> UInt32 = "CloseTrace"
 
 ///|
 /// Win32 API `ControlTraceA` (`ADVAPI32.dll`).
@@ -162,7 +162,7 @@ pub extern "C" fn control_trace_w(trace_id : UInt64, instance_name : UInt64, pro
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid>
 #cfg(platform="windows")
 #borrow(inst_info)
-pub extern "C" fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> UInt32 = "CreateTraceInstanceId"
+pub extern "C" fn create_trace_instance_id_sys(reg_handle : UInt64, inst_info : Bytes) -> UInt32 = "CreateTraceInstanceId"
 
 ///|
 /// Win32 API `EnableTrace` (`ADVAPI32.dll`).
@@ -170,7 +170,7 @@ pub extern "C" fn create_trace_instance_id(reg_handle : UInt64, inst_info : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletrace>
 #cfg(platform="windows")
 #borrow(control_guid)
-pub extern "C" fn enable_trace(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : Bytes, trace_id : UInt64) -> UInt32 = "EnableTrace"
+pub extern "C" fn enable_trace_sys(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : Bytes, trace_id : UInt64) -> UInt32 = "EnableTrace"
 
 ///|
 /// Win32 API `EnableTraceEx` (`ADVAPI32.dll`).
@@ -180,7 +180,7 @@ pub extern "C" fn enable_trace(enable : UInt32, enable_flag : UInt32, enable_lev
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex>
 #cfg(platform="windows")
 #borrow(provider_id)
-pub extern "C" fn enable_trace_ex(provider_id : Bytes, source_id : UInt64, trace_id : UInt64, is_enabled : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc : UInt64) -> UInt32 = "EnableTraceEx"
+pub extern "C" fn enable_trace_ex_sys(provider_id : Bytes, source_id : UInt64, trace_id : UInt64, is_enabled : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc : UInt64) -> UInt32 = "EnableTraceEx"
 
 ///|
 /// Win32 API `EnableTraceEx2` (`ADVAPI32.dll`).
@@ -189,7 +189,7 @@ pub extern "C" fn enable_trace_ex(provider_id : Bytes, source_id : UInt64, trace
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex2>
 #cfg(platform="windows")
 #borrow(provider_id)
-pub extern "C" fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters : UInt64) -> UInt32 = "EnableTraceEx2"
+pub extern "C" fn enable_trace_ex2_sys(trace_id : UInt64, provider_id : Bytes, control_code : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters : UInt64) -> UInt32 = "EnableTraceEx2"
 
 ///|
 /// Win32 API `EnumerateTraceGuids` (`ADVAPI32.dll`).
@@ -198,7 +198,7 @@ pub extern "C" fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, contr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids>
 #cfg(platform="windows")
 #borrow(guid_properties_array, guid_count)
-pub extern "C" fn enumerate_trace_guids(guid_properties_array : Bytes, property_array_count : UInt32, guid_count : Bytes) -> UInt32 = "EnumerateTraceGuids"
+pub extern "C" fn enumerate_trace_guids_sys(guid_properties_array : Bytes, property_array_count : UInt32, guid_count : Bytes) -> UInt32 = "EnumerateTraceGuids"
 
 ///|
 /// Win32 API `FlushTraceA` (`ADVAPI32.dll`).
@@ -270,7 +270,7 @@ pub extern "C" fn query_trace_w(trace_id : UInt64, instance_name : UInt64, prope
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-removetracecallback>
 #cfg(platform="windows")
 #borrow(p_guid)
-pub extern "C" fn remove_trace_callback(p_guid : Bytes) -> UInt32 = "RemoveTraceCallback"
+pub extern "C" fn remove_trace_callback_sys(p_guid : Bytes) -> UInt32 = "RemoveTraceCallback"
 
 ///|
 /// Win32 API `StartTraceA` (`ADVAPI32.dll`).
@@ -315,4 +315,276 @@ pub extern "C" fn stop_trace_w(trace_id : UInt64, instance_name : UInt64, proper
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-unregistertraceguids>
 #cfg(platform="windows")
 pub extern "C" fn unregister_trace_guids(registration_handle : UInt64) -> UInt32 = "UnregisterTraceGuids"
+
+///|
+/// `CloseTrace` (`ADVAPI32.dll`), idiomatic form of the raw `close_trace_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-closetrace>
+#cfg(platform="windows")
+pub fn close_trace(trace_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(close_trace_sys(trace_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_trace(trace_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ControlTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `control_trace_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracew>
+#cfg(platform="windows")
+pub fn control_trace(trace_id : UInt64, instance_name? : String, properties : Bytes, control_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  let instance_name_w = instance_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(instance_name_w)
+  @Win32Runtime.check_win32_error(control_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr_opt(instance_name_w), properties, control_code))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn control_trace(trace_id : UInt64, instance_name? : String, properties : Bytes, control_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_id)
+  ignore(instance_name)
+  ignore(properties)
+  ignore(control_code)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateTraceInstanceId` (`ADVAPI32.dll`), idiomatic form of the raw `create_trace_instance_id_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid>
+#cfg(platform="windows")
+pub fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(create_trace_instance_id_sys(reg_handle, inst_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(reg_handle)
+  ignore(inst_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `EnableTrace` (`ADVAPI32.dll`), idiomatic form of the raw `enable_trace_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletrace>
+#cfg(platform="windows")
+pub fn enable_trace(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : Bytes, trace_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(enable_trace_sys(enable, enable_flag, enable_level, control_guid, trace_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enable_trace(enable : UInt32, enable_flag : UInt32, enable_level : UInt32, control_guid : Bytes, trace_id : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(enable)
+  ignore(enable_flag)
+  ignore(enable_level)
+  ignore(control_guid)
+  ignore(trace_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `EnableTraceEx` (`ADVAPI32.dll`), idiomatic form of the raw `enable_trace_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex>
+#cfg(platform="windows")
+pub fn enable_trace_ex(provider_id : Bytes, source_id? : UInt64 = 0UL, trace_id : UInt64, is_enabled : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(enable_trace_ex_sys(provider_id, source_id, trace_id, is_enabled, level, match_any_keyword, match_all_keyword, enable_property, enable_filter_desc))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enable_trace_ex(provider_id : Bytes, source_id? : UInt64 = 0UL, trace_id : UInt64, is_enabled : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, enable_property : UInt32, enable_filter_desc? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(provider_id)
+  ignore(source_id)
+  ignore(trace_id)
+  ignore(is_enabled)
+  ignore(level)
+  ignore(match_any_keyword)
+  ignore(match_all_keyword)
+  ignore(enable_property)
+  ignore(enable_filter_desc)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `EnableTraceEx2` (`ADVAPI32.dll`), idiomatic form of the raw `enable_trace_ex2_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex2>
+#cfg(platform="windows")
+pub fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(enable_trace_ex2_sys(trace_id, provider_id, control_code, level, match_any_keyword, match_all_keyword, timeout, enable_parameters))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enable_trace_ex2(trace_id : UInt64, provider_id : Bytes, control_code : UInt32, level : Byte, match_any_keyword : UInt64, match_all_keyword : UInt64, timeout : UInt32, enable_parameters? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_id)
+  ignore(provider_id)
+  ignore(control_code)
+  ignore(level)
+  ignore(match_any_keyword)
+  ignore(match_all_keyword)
+  ignore(timeout)
+  ignore(enable_parameters)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `EnumerateTraceGuids` (`ADVAPI32.dll`), idiomatic form of the raw `enumerate_trace_guids_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids>
+#cfg(platform="windows")
+pub fn enumerate_trace_guids(guid_properties_array : Bytes, property_array_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let guid_count_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(enumerate_trace_guids_sys(guid_properties_array, property_array_count, guid_count_out))
+  @Win32Runtime.read_u32_le(guid_count_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn enumerate_trace_guids(guid_properties_array : Bytes, property_array_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(guid_properties_array)
+  ignore(property_array_count)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FlushTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `flush_trace_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracew>
+#cfg(platform="windows")
+pub fn flush_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let instance_name_w = instance_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(instance_name_w)
+  @Win32Runtime.check_win32_error(flush_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr_opt(instance_name_w), properties))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn flush_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_id)
+  ignore(instance_name)
+  ignore(properties)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryAllTracesW` (`ADVAPI32.dll`), idiomatic form of the raw `query_all_traces_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesw>
+#cfg(platform="windows")
+pub fn query_all_traces(property_array_count : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+  let property_array_out = Bytes::make(8, b'\x00')
+  let logger_count_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(query_all_traces_w(property_array_out, property_array_count, logger_count_out))
+  (@Win32Runtime.read_u64_le(property_array_out, 0), @Win32Runtime.read_u32_le(logger_count_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_all_traces(property_array_count : UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure {
+  ignore(property_array_count)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `query_trace_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracew>
+#cfg(platform="windows")
+pub fn query_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let instance_name_w = instance_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(instance_name_w)
+  @Win32Runtime.check_win32_error(query_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr_opt(instance_name_w), properties))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_id)
+  ignore(instance_name)
+  ignore(properties)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RemoveTraceCallback` (`ADVAPI32.dll`), idiomatic form of the raw `remove_trace_callback_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-removetracecallback>
+#cfg(platform="windows")
+pub fn remove_trace_callback(p_guid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(remove_trace_callback_sys(p_guid))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn remove_trace_callback(p_guid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_guid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `StartTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `start_trace_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracew>
+#cfg(platform="windows")
+pub fn start_trace(instance_name : String, properties : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let trace_id_out = Bytes::make(8, b'\x00')
+  let instance_name_w = @Win32Runtime.to_wide_cstr(instance_name)
+  defer @Win32Runtime.keep_alive(instance_name_w)
+  @Win32Runtime.check_win32_error(start_trace_w(trace_id_out, @Win32Runtime.wide_cstr_ptr(instance_name_w), properties))
+  @Win32Runtime.read_u64_le(trace_id_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn start_trace(instance_name : String, properties : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(instance_name)
+  ignore(properties)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `StopTraceW` (`ADVAPI32.dll`), idiomatic form of the raw `stop_trace_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracew>
+#cfg(platform="windows")
+pub fn stop_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let instance_name_w = instance_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(instance_name_w)
+  @Win32Runtime.check_win32_error(stop_trace_w(trace_id, @Win32Runtime.wide_cstr_ptr_opt(instance_name_w), properties))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn stop_trace(trace_id : UInt64, instance_name? : String, properties : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(trace_id)
+  ignore(instance_name)
+  ignore(properties)
+  @Win32Runtime.raise_not_implemented()
+}
 

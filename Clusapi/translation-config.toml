@@ -28,3 +28,15 @@ OfflineClusterGroup = true
 
 [link]
 msvc_libs = "clusapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CloseClusterGroup = true
+CloseClusterNode = true
+CloseClusterResource = true
+GetNodeClusterState = true
+OpenCluster = true
+OpenClusterGroup = true
+OpenClusterNode = true
+OpenClusterResource = true

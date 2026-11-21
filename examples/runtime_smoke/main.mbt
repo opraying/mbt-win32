@@ -21,7 +21,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   })
   let ev = @Win32Runtime.OwnedHandle::from_raw_checked(raw_ev)
   println("OwnedHandle raw=\{ev.raw()} live=\{@Win32Runtime.live_handles() - before}")
-  @Win32Runtime.check_win32_bool(@Synchapi.set_event(ev.raw()))
+  @Win32Runtime.check_win32_bool(@Synchapi.set_event_sys(ev.raw()))
   let w = @Synchapi.wait_for_single_object(ev.raw(), 0U)
   println("WaitForSingleObject=\{w} (WAIT_OBJECT_0=\{@Foundation.WAIT_OBJECT_0})")
   match ev.close() {

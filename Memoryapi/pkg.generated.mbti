@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Memoryapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_MEMORY_BASIC_INFORMATION_AllocationBase : Int32 = 8
 
@@ -34,10 +38,19 @@ pub fn large_page_minimum() -> UInt64
 
 pub fn memory_basic_information(UInt64) -> Result[Bytes, UInt32]
 
+pub fn set_process_working_set_size(UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn set_working_set(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+pub fn virtual_free(UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn virtual_free_mem(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
+pub fn virtual_lock(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn virtual_lock_mem(UInt64, UInt64) -> Result[Unit, UInt32]
 
 pub fn virtual_query_into(UInt64, Bytes) -> Result[UInt64, UInt32]

@@ -23,3 +23,18 @@ GenerateGPNotification = true
 
 [link]
 msvc_libs = "userenv.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CreateEnvironmentBlock = true
+DeleteProfileW = true
+DestroyEnvironmentBlock = true
+EnterCriticalPolicySection = true
+GetProfileType = true
+LeaveCriticalPolicySection = true
+RefreshPolicy = true
+RefreshPolicyEx = true
+RegisterGPNotification = true
+UnloadUserProfile = true
+UnregisterGPNotification = true

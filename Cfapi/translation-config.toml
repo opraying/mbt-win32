@@ -27,3 +27,19 @@ CfReleaseProtectedHandle = true
 
 [link]
 msvc_libs = "cldapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CfConnectSyncRoot = true
+CfConvertToPlaceholder = true
+CfDehydratePlaceholder = true
+CfDisconnectSyncRoot = true
+CfGetPlaceholderInfo = true
+CfGetPlatformInfo = true
+CfHydratePlaceholder = true
+CfOpenFileWithOplock = true
+CfRegisterSyncRoot = true
+CfRevertPlaceholder = true
+CfSetPinState = true
+CfUnregisterSyncRoot = true

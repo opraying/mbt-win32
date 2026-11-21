@@ -136,11 +136,13 @@ pub fn try_set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> 
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_threadpool_thread_minimum`")
 pub fn try_set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_threadpool_thread_minimum(ptpp, cthrd_mic))
+  @Win32Runtime.result_from_bool(set_threadpool_thread_minimum_sys(ptpp, cthrd_mic))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_threadpool_thread_minimum`")
 pub fn try_set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(ptpp)
   ignore(cthrd_mic)

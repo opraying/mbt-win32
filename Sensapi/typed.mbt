@@ -3,6 +3,7 @@
 /// BOOL → `result_from_bool`; wide destination via `wide_cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `is_destination_reachable`")
 pub fn destination_reachable_w(
   destination_w_z : Bytes,
   lp_qoc_info : Bytes,
@@ -14,6 +15,7 @@ pub fn destination_reachable_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `is_destination_reachable`")
 pub fn destination_reachable_w(
   destination_w_z : Bytes,
   lp_qoc_info : Bytes,
@@ -24,11 +26,13 @@ pub fn destination_reachable_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `is_network_alive`")
 pub fn network_alive(lpdw_flags : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(is_network_alive(lpdw_flags))
+  @Win32Runtime.result_from_bool(is_network_alive_sys(lpdw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `is_network_alive`")
 pub fn network_alive(lpdw_flags : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lpdw_flags)
   Ok(())

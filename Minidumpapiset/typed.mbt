@@ -3,6 +3,7 @@
 /// Minidump: BOOL → `result_from_bool`.
 
 #cfg(platform="windows")
+#deprecated("use `mini_dump_read_dump_stream`")
 pub fn read_dump_stream(
   base_of_dump : UInt64,
   stream_number : UInt32,
@@ -11,7 +12,7 @@ pub fn read_dump_stream(
   stream_size : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    mini_dump_read_dump_stream(
+    mini_dump_read_dump_stream_sys(
       base_of_dump,
       stream_number,
       dir,
@@ -22,6 +23,7 @@ pub fn read_dump_stream(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mini_dump_read_dump_stream`")
 pub fn read_dump_stream(
   base_of_dump : UInt64,
   stream_number : UInt32,
@@ -38,6 +40,7 @@ pub fn read_dump_stream(
 }
 
 #cfg(platform="windows")
+#deprecated("use `mini_dump_write_dump`")
 pub fn write_dump(
   h_process : UInt64,
   process_id : UInt32,
@@ -48,7 +51,7 @@ pub fn write_dump(
   callback_param : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    mini_dump_write_dump(
+    mini_dump_write_dump_sys(
       h_process,
       process_id,
       h_file,
@@ -61,6 +64,7 @@ pub fn write_dump(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mini_dump_write_dump`")
 pub fn write_dump(
   h_process : UInt64,
   process_id : UInt32,

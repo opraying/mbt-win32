@@ -39,7 +39,7 @@ pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int = 8
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetProcessDefaultCpuSetMasks"
+pub extern "C" fn get_process_default_cpu_set_masks_sys(process : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetProcessDefaultCpuSetMasks"
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSets` (`KERNEL32.dll`).
@@ -82,7 +82,7 @@ pub extern "C" fn get_thread_group_affinity(h_thread : UInt64, group_affinity : 
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub extern "C" fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetThreadSelectedCpuSetMasks"
+pub extern "C" fn get_thread_selected_cpu_set_masks_sys(thread : UInt64, cpu_set_masks : UInt64, cpu_set_mask_count : UInt16, required_mask_count : UInt64) -> Int32 = "GetThreadSelectedCpuSetMasks"
 
 ///|
 /// Win32 API `GetThreadSelectedCpuSets` (`KERNEL32.dll`).
@@ -97,7 +97,7 @@ pub extern "C" fn get_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : UI
 /// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
 #cfg(platform="windows")
-pub extern "C" fn release_exclusive_cpu_sets() -> Int32 = "ReleaseExclusiveCpuSets"
+pub extern "C" fn release_exclusive_cpu_sets_sys() -> Int32 = "ReleaseExclusiveCpuSets"
 
 ///|
 /// Win32 API `SetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
@@ -136,4 +136,64 @@ pub extern "C" fn set_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mas
 #cfg(platform="windows")
 #borrow(cpu_set_ids)
 pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : Bytes, cpu_set_id_count : UInt32) -> Int32 = "SetThreadSelectedCpuSets"
+
+///|
+/// `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`), idiomatic form of the raw `get_process_default_cpu_set_masks_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
+#cfg(platform="windows")
+pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+  let required_mask_count_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(required_mask_count_out)
+  let ok = get_process_default_cpu_set_masks_sys(process, cpu_set_masks, cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+  ignore(process)
+  ignore(cpu_set_masks)
+  ignore(cpu_set_mask_count)
+  None
+}
+
+///|
+/// `GetThreadSelectedCpuSetMasks` (`KERNEL32.dll`), idiomatic form of the raw `get_thread_selected_cpu_set_masks_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
+#cfg(platform="windows")
+pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+  let required_mask_count_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(required_mask_count_out)
+  let ok = get_thread_selected_cpu_set_masks_sys(thread, cpu_set_masks, cpu_set_mask_count, @Win32Runtime.bytes_ptr(required_mask_count_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(required_mask_count_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_masks? : UInt64 = 0UL, cpu_set_mask_count : UInt16) -> UInt16? {
+  ignore(thread)
+  ignore(cpu_set_masks)
+  ignore(cpu_set_mask_count)
+  None
+}
+
+///|
+/// `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`), idiomatic form of the raw `release_exclusive_cpu_sets_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
+#cfg(platform="windows")
+pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(release_exclusive_cpu_sets_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn release_exclusive_cpu_sets() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

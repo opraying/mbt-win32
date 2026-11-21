@@ -30,3 +30,19 @@ GetThemeSysColor = true
 
 [link]
 msvc_libs = "uxtheme.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+BufferedPaintInit = true
+BufferedPaintUnInit = true
+CloseThemeData = true
+DrawThemeParentBackground = true
+EnableTheming = true
+GetThemeBool = true
+GetThemeColor = true
+GetThemeInt = true
+OpenThemeData = true
+OpenThemeDataEx = true
+OpenThemeDataForDpi = true
+SetWindowTheme = true

@@ -28,3 +28,16 @@ GetConsoleOriginalTitleW = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+FlushConsoleInputBuffer = true
+GenerateConsoleCtrlEvent = true
+SetConsoleActiveScreenBuffer = true
+SetConsoleCP = true
+SetConsoleCursorPosition = true
+SetConsoleOutputCP = true
+SetConsoleScreenBufferSize = true
+SetConsoleTextAttribute = true
+SetConsoleTitleW = true

@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Ddeml"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const WIN32_PACKAGE : String = "Ddeml"
 
@@ -9,6 +13,8 @@ pub fn abandon_transaction(UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
 pub fn cmp_string_handles(UInt64, UInt64) -> Int32
 
 pub fn create_string_handle_w(UInt32, UInt64, Int32) -> UInt64
+
+pub fn dde_impersonate_client(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn disconnect(UInt64) -> Result[Unit, UInt32]
 
@@ -22,6 +28,7 @@ pub fn free_string_handle(UInt32, UInt64) -> Result[Unit, UInt32]
 
 pub fn get_last_error(UInt32) -> UInt32
 
+#deprecated
 pub fn impersonate_client(UInt64) -> Result[Unit, UInt32]
 
 pub fn keep_string_handle(UInt32, UInt64) -> Result[Unit, UInt32]

@@ -12,7 +12,7 @@ pub const WIN32_PACKAGE : String = "Dbgeng"
 /// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
-pub extern "C" fn debug_connect(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnect"
+pub extern "C" fn debug_connect_sys(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnect"
 
 ///|
 /// Win32 API `DebugConnectWide` (`dbgeng.dll`).
@@ -21,7 +21,7 @@ pub extern "C" fn debug_connect(remote_options : UInt64, interface_id : Bytes, i
 /// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
-pub extern "C" fn debug_connect_wide(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnectWide"
+pub extern "C" fn debug_connect_wide_sys(remote_options : UInt64, interface_id : Bytes, interface : Bytes) -> Int32 = "DebugConnectWide"
 
 ///|
 /// Win32 API `DebugCreate` (`dbgeng.dll`).
@@ -29,7 +29,7 @@ pub extern "C" fn debug_connect_wide(remote_options : UInt64, interface_id : Byt
 /// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
-pub extern "C" fn debug_create(interface_id : Bytes, interface : Bytes) -> Int32 = "DebugCreate"
+pub extern "C" fn debug_create_sys(interface_id : Bytes, interface : Bytes) -> Int32 = "DebugCreate"
 
 ///|
 /// Win32 API `DebugCreateEx` (`dbgeng.dll`).
@@ -37,5 +37,88 @@ pub extern "C" fn debug_create(interface_id : Bytes, interface : Bytes) -> Int32
 /// - `interface`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(interface_id, interface)
-pub extern "C" fn debug_create_ex(interface_id : Bytes, dbg_eng_options : UInt32, interface : Bytes) -> Int32 = "DebugCreateEx"
+pub extern "C" fn debug_create_ex_sys(interface_id : Bytes, dbg_eng_options : UInt32, interface : Bytes) -> Int32 = "DebugCreateEx"
+
+///|
+/// `DebugConnect` (`dbgeng.dll`), idiomatic form of the raw `debug_connect_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn debug_connect(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let remote_options_a = @Win32Runtime.to_cstr(remote_options)
+  defer @Win32Runtime.keep_alive(remote_options_a)
+  let interface_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_connect_sys(@Win32Runtime.cstr_ptr(remote_options_a), interface_id, interface_out))
+  @Win32Runtime.read_u64_le(interface_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_connect(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(remote_options)
+  ignore(interface_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugConnectWide` (`dbgeng.dll`), idiomatic form of the raw `debug_connect_wide_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn debug_connect_wide(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let remote_options_w = @Win32Runtime.to_wide_cstr(remote_options)
+  defer @Win32Runtime.keep_alive(remote_options_w)
+  let interface_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_connect_wide_sys(@Win32Runtime.wide_cstr_ptr(remote_options_w), interface_id, interface_out))
+  @Win32Runtime.read_u64_le(interface_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_connect_wide(remote_options : String, interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(remote_options)
+  ignore(interface_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugCreate` (`dbgeng.dll`), idiomatic form of the raw `debug_create_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn debug_create(interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let interface_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_create_sys(interface_id, interface_out))
+  @Win32Runtime.read_u64_le(interface_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_create(interface_id : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(interface_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DebugCreateEx` (`dbgeng.dll`), idiomatic form of the raw `debug_create_ex_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn debug_create_ex(interface_id : Bytes, dbg_eng_options : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let interface_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(debug_create_ex_sys(interface_id, dbg_eng_options, interface_out))
+  @Win32Runtime.read_u64_le(interface_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn debug_create_ex(interface_id : Bytes, dbg_eng_options : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(interface_id)
+  ignore(dbg_eng_options)
+  @Win32Runtime.raise_not_implemented()
+}
 

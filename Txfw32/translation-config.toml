@@ -20,3 +20,14 @@ TxfReadMetadataInfo = true
 
 [link]
 msvc_libs = "txfw32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+TxfLogCreateFileReadContext = true
+TxfLogCreateRangeReadContext = true
+TxfLogDestroyReadContext = true
+TxfLogReadRecords = true
+TxfLogRecordGetFileName = true
+TxfLogRecordGetGenericType = true
+TxfReadMetadataInfo = true

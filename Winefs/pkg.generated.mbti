@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Winefs"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_ENCRYPTION_CERTIFICATE_HASH_LIST_nCert_Hash : Int32 = 0
 
@@ -42,14 +46,31 @@ pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 pub const WIN32_PACKAGE : String = "Winefs"
 
+pub fn add_users_to_encrypted_file(String, Bytes) -> UInt32
+
+pub fn duplicate_encryption_info_file(String, String, UInt32, UInt32, security_attributes? : UInt64) -> UInt32
+
+pub fn encryption_disable(String, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_encrypted_file_metadata(String) -> (UInt32, UInt32, UInt64)
+
+pub fn query_recovery_agents_on_encrypted_file(String) -> (UInt32, UInt64)
+
+pub fn query_users_on_encrypted_file(String) -> (UInt32, UInt64)
+
 pub fn release_encrypted_file_metadata(UInt64) -> Unit
 
 pub fn release_encryption_certificate_hash_list(Bytes) -> Unit
+
+pub fn remove_users_from_encrypted_file(String, Bytes) -> UInt32
+
+pub fn set_encrypted_file_metadata(String, pb_old_metadata? : UInt64, UInt64, Bytes, UInt32, p_certificates_added? : UInt64) -> UInt32
 
 pub fn try_add_users_to_encrypted_file(UInt64, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_duplicate_encryption_info_file(UInt64, UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_encryption_disable(UInt64, Int32) -> Result[Unit, UInt32]
 
 pub fn try_get_encrypted_file_metadata(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]

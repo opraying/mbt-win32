@@ -179,14 +179,14 @@ pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_rgpTransformInfo : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmladdobject>
 #cfg(platform="windows")
 #borrow(p_encoded, pp_object)
-pub extern "C" fn crypt_xml_add_object(h_signature_or_object : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, pp_object : Bytes) -> Int32 = "CryptXmlAddObject"
+pub extern "C" fn crypt_xml_add_object_sys(h_signature_or_object : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, pp_object : Bytes) -> Int32 = "CryptXmlAddObject"
 
 ///|
 /// Win32 API `CryptXmlClose` (`CRYPTXML.dll`).
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlclose>
 #cfg(platform="windows")
-pub extern "C" fn crypt_xml_close(h_crypt_xml : UInt64) -> Int32 = "CryptXmlClose"
+pub extern "C" fn crypt_xml_close_sys(h_crypt_xml : UInt64) -> Int32 = "CryptXmlClose"
 
 ///|
 /// Win32 API `CryptXmlCreateReference` (`CRYPTXML.dll`).
@@ -200,7 +200,7 @@ pub extern "C" fn crypt_xml_close(h_crypt_xml : UInt64) -> Int32 = "CryptXmlClos
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlcreatereference>
 #cfg(platform="windows")
 #borrow(p_digest_method, ph_reference)
-pub extern "C" fn crypt_xml_create_reference(h_crypt_xml : UInt64, dw_flags : UInt32, wsz_id : UInt64, wsz_uri : UInt64, wsz_type : UInt64, p_digest_method : Bytes, c_transform : UInt32, rg_transform : UInt64, ph_reference : Bytes) -> Int32 = "CryptXmlCreateReference"
+pub extern "C" fn crypt_xml_create_reference_sys(h_crypt_xml : UInt64, dw_flags : UInt32, wsz_id : UInt64, wsz_uri : UInt64, wsz_type : UInt64, p_digest_method : Bytes, c_transform : UInt32, rg_transform : UInt64, ph_reference : Bytes) -> Int32 = "CryptXmlCreateReference"
 
 ///|
 /// Win32 API `CryptXmlDigestReference` (`CRYPTXML.dll`).
@@ -209,7 +209,7 @@ pub extern "C" fn crypt_xml_create_reference(h_crypt_xml : UInt64, dw_flags : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmldigestreference>
 #cfg(platform="windows")
 #borrow(p_data_provider_in)
-pub extern "C" fn crypt_xml_digest_reference(h_reference : UInt64, dw_flags : UInt32, p_data_provider_in : Bytes) -> Int32 = "CryptXmlDigestReference"
+pub extern "C" fn crypt_xml_digest_reference_sys(h_reference : UInt64, dw_flags : UInt32, p_data_provider_in : Bytes) -> Int32 = "CryptXmlDigestReference"
 
 ///|
 /// Win32 API `CryptXmlEncode` (`CRYPTXML.dll`).
@@ -219,7 +219,7 @@ pub extern "C" fn crypt_xml_digest_reference(h_reference : UInt64, dw_flags : UI
 /// - `pfn_write`: callback `PFN_CRYPT_XML_WRITE_CALLBACK` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlencode>
 #cfg(platform="windows")
-pub extern "C" fn crypt_xml_encode(h_crypt_xml : UInt64, dw_charset : Int32, rg_property : UInt64, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Int32 = "CryptXmlEncode"
+pub extern "C" fn crypt_xml_encode_sys(h_crypt_xml : UInt64, dw_charset : Int32, rg_property : UInt64, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Int32 = "CryptXmlEncode"
 
 ///|
 /// Win32 API `CryptXmlGetDocContext` (`CRYPTXML.dll`).
@@ -228,7 +228,7 @@ pub extern "C" fn crypt_xml_encode(h_crypt_xml : UInt64, dw_charset : Int32, rg_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetdoccontext>
 #cfg(platform="windows")
 #borrow(pp_struct)
-pub extern "C" fn crypt_xml_get_doc_context(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetDocContext"
+pub extern "C" fn crypt_xml_get_doc_context_sys(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetDocContext"
 
 ///|
 /// Win32 API `CryptXmlGetSignature` (`CRYPTXML.dll`).
@@ -237,7 +237,7 @@ pub extern "C" fn crypt_xml_get_doc_context(h_crypt_xml : UInt64, pp_struct : By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetsignature>
 #cfg(platform="windows")
 #borrow(pp_struct)
-pub extern "C" fn crypt_xml_get_signature(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetSignature"
+pub extern "C" fn crypt_xml_get_signature_sys(h_crypt_xml : UInt64, pp_struct : Bytes) -> Int32 = "CryptXmlGetSignature"
 
 ///|
 /// Win32 API `CryptXmlGetStatus` (`CRYPTXML.dll`).
@@ -246,7 +246,7 @@ pub extern "C" fn crypt_xml_get_signature(h_crypt_xml : UInt64, pp_struct : Byte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetstatus>
 #cfg(platform="windows")
 #borrow(p_status)
-pub extern "C" fn crypt_xml_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Int32 = "CryptXmlGetStatus"
+pub extern "C" fn crypt_xml_get_status_sys(h_crypt_xml : UInt64, p_status : Bytes) -> Int32 = "CryptXmlGetStatus"
 
 ///|
 /// Win32 API `CryptXmlImportPublicKey` (`CRYPTXML.dll`).
@@ -255,7 +255,7 @@ pub extern "C" fn crypt_xml_get_status(h_crypt_xml : UInt64, p_status : Bytes) -
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlimportpublickey>
 #cfg(platform="windows")
 #borrow(p_key_value, ph_key)
-pub extern "C" fn crypt_xml_import_public_key(dw_flags : UInt32, p_key_value : Bytes, ph_key : Bytes) -> Int32 = "CryptXmlImportPublicKey"
+pub extern "C" fn crypt_xml_import_public_key_sys(dw_flags : UInt32, p_key_value : Bytes, ph_key : Bytes) -> Int32 = "CryptXmlImportPublicKey"
 
 ///|
 /// Win32 API `CryptXmlOpenToDecode` (`CRYPTXML.dll`).
@@ -266,7 +266,7 @@ pub extern "C" fn crypt_xml_import_public_key(dw_flags : UInt32, p_key_value : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentodecode>
 #cfg(platform="windows")
 #borrow(p_encoded, ph_crypt_xml)
-pub extern "C" fn crypt_xml_open_to_decode(p_config : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, ph_crypt_xml : Bytes) -> Int32 = "CryptXmlOpenToDecode"
+pub extern "C" fn crypt_xml_open_to_decode_sys(p_config : UInt64, dw_flags : UInt32, rg_property : UInt64, c_property : UInt32, p_encoded : Bytes, ph_crypt_xml : Bytes) -> Int32 = "CryptXmlOpenToDecode"
 
 ///|
 /// Win32 API `CryptXmlOpenToEncode` (`CRYPTXML.dll`).
@@ -278,7 +278,7 @@ pub extern "C" fn crypt_xml_open_to_decode(p_config : UInt64, dw_flags : UInt32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentoencode>
 #cfg(platform="windows")
 #borrow(ph_signature)
-pub extern "C" fn crypt_xml_open_to_encode(p_config : UInt64, dw_flags : UInt32, wsz_id : UInt64, rg_property : UInt64, c_property : UInt32, p_encoded : UInt64, ph_signature : Bytes) -> Int32 = "CryptXmlOpenToEncode"
+pub extern "C" fn crypt_xml_open_to_encode_sys(p_config : UInt64, dw_flags : UInt32, wsz_id : UInt64, rg_property : UInt64, c_property : UInt32, p_encoded : UInt64, ph_signature : Bytes) -> Int32 = "CryptXmlOpenToEncode"
 
 ///|
 /// Win32 API `CryptXmlSetHMACSecret` (`CRYPTXML.dll`).
@@ -286,7 +286,7 @@ pub extern "C" fn crypt_xml_open_to_encode(p_config : UInt64, dw_flags : UInt32,
 /// - `pb_secret`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsethmacsecret>
 #cfg(platform="windows")
-pub extern "C" fn crypt_xml_set_hmac_secret(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Int32 = "CryptXmlSetHMACSecret"
+pub extern "C" fn crypt_xml_set_hmac_secret_sys(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Int32 = "CryptXmlSetHMACSecret"
 
 ///|
 /// Win32 API `CryptXmlSign` (`CRYPTXML.dll`).
@@ -297,7 +297,7 @@ pub extern "C" fn crypt_xml_set_hmac_secret(h_signature : UInt64, pb_secret : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsign>
 #cfg(platform="windows")
 #borrow(p_signature_method, p_canonicalization)
-pub extern "C" fn crypt_xml_sign(h_signature : UInt64, h_key : UInt64, dw_key_spec : UInt32, dw_flags : UInt32, dw_key_info_spec : Int32, pv_key_info_spec : UInt64, p_signature_method : Bytes, p_canonicalization : Bytes) -> Int32 = "CryptXmlSign"
+pub extern "C" fn crypt_xml_sign_sys(h_signature : UInt64, h_key : UInt64, dw_key_spec : UInt32, dw_flags : UInt32, dw_key_info_spec : Int32, pv_key_info_spec : UInt64, p_signature_method : Bytes, p_canonicalization : Bytes) -> Int32 = "CryptXmlSign"
 
 ///|
 /// Win32 API `CryptXmlVerifySignature` (`CRYPTXML.dll`).
@@ -305,5 +305,312 @@ pub extern "C" fn crypt_xml_sign(h_signature : UInt64, h_key : UInt64, dw_key_sp
 /// - `h_key`: pointer typedef `BCRYPT_KEY_HANDLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlverifysignature>
 #cfg(platform="windows")
-pub extern "C" fn crypt_xml_verify_signature(h_signature : UInt64, h_key : UInt64, dw_flags : UInt32) -> Int32 = "CryptXmlVerifySignature"
+pub extern "C" fn crypt_xml_verify_signature_sys(h_signature : UInt64, h_key : UInt64, dw_flags : UInt32) -> Int32 = "CryptXmlVerifySignature"
+
+///|
+/// `CryptXmlAddObject` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_add_object_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmladdobject>
+#cfg(platform="windows")
+pub fn crypt_xml_add_object(h_signature_or_object : UInt64, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let pp_object_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_add_object_sys(h_signature_or_object, flags, rg_property, c_property, p_encoded, pp_object_out))
+  @Win32Runtime.read_u64_le(pp_object_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_add_object(h_signature_or_object : UInt64, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_signature_or_object)
+  ignore(flags)
+  ignore(rg_property)
+  ignore(c_property)
+  ignore(p_encoded)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlClose` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_close_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlclose>
+#cfg(platform="windows")
+pub fn crypt_xml_close(h_crypt_xml : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_close_sys(h_crypt_xml))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_close(h_crypt_xml : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlCreateReference` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_create_reference_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlcreatereference>
+#cfg(platform="windows")
+pub fn crypt_xml_create_reference(h_crypt_xml : UInt64, flags? : UInt32 = 0U, wsz_id? : String, wsz_uri? : String, wsz_type? : String, p_digest_method : Bytes, c_transform : UInt32, rg_transform? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let wsz_id_w = wsz_id.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(wsz_id_w)
+  let wsz_uri_w = wsz_uri.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(wsz_uri_w)
+  let wsz_type_w = wsz_type.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(wsz_type_w)
+  let ph_reference_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_create_reference_sys(h_crypt_xml, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_uri_w), @Win32Runtime.wide_cstr_ptr_opt(wsz_type_w), p_digest_method, c_transform, rg_transform, ph_reference_out))
+  @Win32Runtime.read_u64_le(ph_reference_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_create_reference(h_crypt_xml : UInt64, flags? : UInt32 = 0U, wsz_id? : String, wsz_uri? : String, wsz_type? : String, p_digest_method : Bytes, c_transform : UInt32, rg_transform? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  ignore(flags)
+  ignore(wsz_id)
+  ignore(wsz_uri)
+  ignore(wsz_type)
+  ignore(p_digest_method)
+  ignore(c_transform)
+  ignore(rg_transform)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlDigestReference` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_digest_reference_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmldigestreference>
+#cfg(platform="windows")
+pub fn crypt_xml_digest_reference(h_reference : UInt64, flags? : UInt32 = 0U, p_data_provider_in : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_digest_reference_sys(h_reference, flags, p_data_provider_in))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_digest_reference(h_reference : UInt64, flags? : UInt32 = 0U, p_data_provider_in : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_reference)
+  ignore(flags)
+  ignore(p_data_provider_in)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlEncode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_encode_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlencode>
+#cfg(platform="windows")
+pub fn crypt_xml_encode(h_crypt_xml : UInt64, charset : Int32, rg_property? : UInt64 = 0UL, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_encode_sys(h_crypt_xml, charset, rg_property, c_property, pv_callback_state, pfn_write))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_encode(h_crypt_xml : UInt64, charset : Int32, rg_property? : UInt64 = 0UL, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  ignore(charset)
+  ignore(rg_property)
+  ignore(c_property)
+  ignore(pv_callback_state)
+  ignore(pfn_write)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlGetDocContext` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_doc_context_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetdoccontext>
+#cfg(platform="windows")
+pub fn crypt_xml_get_doc_context(h_crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let pp_struct_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_get_doc_context_sys(h_crypt_xml, pp_struct_out))
+  @Win32Runtime.read_u64_le(pp_struct_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_get_doc_context(h_crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlGetSignature` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_signature_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetsignature>
+#cfg(platform="windows")
+pub fn crypt_xml_get_signature(h_crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let pp_struct_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_get_signature_sys(h_crypt_xml, pp_struct_out))
+  @Win32Runtime.read_u64_le(pp_struct_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_get_signature(h_crypt_xml : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlGetStatus` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_status_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetstatus>
+#cfg(platform="windows")
+pub fn crypt_xml_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_get_status_sys(h_crypt_xml, p_status))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_crypt_xml)
+  ignore(p_status)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlImportPublicKey` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_import_public_key_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlimportpublickey>
+#cfg(platform="windows")
+pub fn crypt_xml_import_public_key(flags? : UInt32 = 0U, p_key_value : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let ph_key_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_import_public_key_sys(flags, p_key_value, ph_key_out))
+  @Win32Runtime.read_u64_le(ph_key_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_import_public_key(flags? : UInt32 = 0U, p_key_value : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(flags)
+  ignore(p_key_value)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlOpenToDecode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_decode_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentodecode>
+#cfg(platform="windows")
+pub fn crypt_xml_open_to_decode(p_config? : UInt64 = 0UL, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let ph_crypt_xml_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_open_to_decode_sys(p_config, flags, rg_property, c_property, p_encoded, ph_crypt_xml_out))
+  @Win32Runtime.read_u64_le(ph_crypt_xml_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_open_to_decode(p_config? : UInt64 = 0UL, flags? : UInt32 = 0U, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(p_config)
+  ignore(flags)
+  ignore(rg_property)
+  ignore(c_property)
+  ignore(p_encoded)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlOpenToEncode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_encode_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentoencode>
+#cfg(platform="windows")
+pub fn crypt_xml_open_to_encode(p_config? : UInt64 = 0UL, flags? : UInt32 = 0U, wsz_id? : String, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let wsz_id_w = wsz_id.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(wsz_id_w)
+  let ph_signature_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(crypt_xml_open_to_encode_sys(p_config, flags, @Win32Runtime.wide_cstr_ptr_opt(wsz_id_w), rg_property, c_property, p_encoded, ph_signature_out))
+  @Win32Runtime.read_u64_le(ph_signature_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_open_to_encode(p_config? : UInt64 = 0UL, flags? : UInt32 = 0U, wsz_id? : String, rg_property? : UInt64 = 0UL, c_property : UInt32, p_encoded? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(p_config)
+  ignore(flags)
+  ignore(wsz_id)
+  ignore(rg_property)
+  ignore(c_property)
+  ignore(p_encoded)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlSetHMACSecret` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_set_hmac_secret_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsethmacsecret>
+#cfg(platform="windows")
+pub fn crypt_xml_set_hmac_secret(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_set_hmac_secret_sys(h_signature, pb_secret, cb_secret))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_set_hmac_secret(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_signature)
+  ignore(pb_secret)
+  ignore(cb_secret)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlSign` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_sign_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsign>
+#cfg(platform="windows")
+pub fn crypt_xml_sign(h_signature : UInt64, h_key : UInt64, key_spec : UInt32, flags? : UInt32 = 0U, key_info_spec : Int32, pv_key_info_spec? : UInt64 = 0UL, p_signature_method : Bytes, p_canonicalization : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_sign_sys(h_signature, h_key, key_spec, flags, key_info_spec, pv_key_info_spec, p_signature_method, p_canonicalization))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_sign(h_signature : UInt64, h_key : UInt64, key_spec : UInt32, flags? : UInt32 = 0U, key_info_spec : Int32, pv_key_info_spec? : UInt64 = 0UL, p_signature_method : Bytes, p_canonicalization : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_signature)
+  ignore(h_key)
+  ignore(key_spec)
+  ignore(flags)
+  ignore(key_info_spec)
+  ignore(pv_key_info_spec)
+  ignore(p_signature_method)
+  ignore(p_canonicalization)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptXmlVerifySignature` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_verify_signature_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlverifysignature>
+#cfg(platform="windows")
+pub fn crypt_xml_verify_signature(h_signature : UInt64, h_key? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(crypt_xml_verify_signature_sys(h_signature, h_key, flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_xml_verify_signature(h_signature : UInt64, h_key? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_signature)
+  ignore(h_key)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -116,20 +116,38 @@ pub const EvtVarTypeUInt64 : Int32 = 10
 
 pub const WIN32_PACKAGE : String = "Winevt"
 
+#deprecated
 pub fn cancel(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn close(UInt64) -> Result[Unit, UInt32]
 
 pub fn create_bookmark(UInt64) -> UInt64
 
 pub fn create_render_context(UInt32, UInt64, UInt32) -> UInt64
 
+pub fn evt_cancel(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_next(UInt64, UInt32, UInt32, flags? : UInt32, Bytes) -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn evt_next_channel_path(UInt64, UInt32) -> (UInt16, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn evt_render(UInt64, UInt64, flags? : UInt32, UInt32, buffer? : UInt64) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn evt_seek(UInt64, Int64, UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_update_bookmark(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn get_extended_status(UInt32, UInt64, Bytes) -> UInt32
 
 pub fn live_evt_handles() -> Int64
 
+#deprecated
 pub fn next(UInt64, UInt32, Bytes, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn next_channel_path(UInt64, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
 
 pub fn open_channel_enum(UInt64, UInt32) -> UInt64
@@ -142,10 +160,13 @@ pub fn query(UInt64, UInt64, UInt64, UInt32) -> UInt64
 
 pub fn query_events(String, xpath? : String, max? : Int32) -> Array[EventRecord] raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn render(UInt64, UInt64, UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn seek(UInt64, Int64, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn update_bookmark(UInt64, UInt64) -> Result[Unit, UInt32]
 
 // Errors

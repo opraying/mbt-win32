@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Cfapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CF_CALLBACK_REGISTRATION_Callback : Int32 = 8
 
@@ -60,34 +64,70 @@ pub const SIZEOF_OVERLAPPED : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Cfapi"
 
+pub fn cf_connect_sync_root(String, Bytes, callback_context? : UInt64, connect_flags? : Int32) -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn cf_convert_to_placeholder(UInt64, file_identity? : UInt64, UInt32, convert_flags? : Int32, overlapped? : UInt64) -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn cf_dehydrate_placeholder(UInt64, Int64, Int64, dehydrate_flags? : Int32, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_disconnect_sync_root(Int64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_get_placeholder_info(UInt64, Int32, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cf_get_platform_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_hydrate_placeholder(UInt64, Int64, Int64, hydrate_flags? : Int32, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_open_file_with_oplock(String, flags? : Int32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn cf_register_sync_root(String, Bytes, Bytes, register_flags? : Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_revert_placeholder(UInt64, revert_flags? : Int32, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_set_pin_state(UInt64, Int32, pin_flags? : Int32, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cf_unregister_sync_root(String) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn close(UInt64) -> Unit
 
 pub fn release_protected(UInt64) -> Unit
 
+#deprecated
 pub fn try_connect_sync_root(Bytes, Bytes, UInt64, Int32, Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_convert_to_placeholder(UInt64, UInt64, UInt32, Int32, UInt64, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_dehydrate_placeholder(UInt64, Int64, Int64, Int32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_disconnect_sync_root(Int64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_get_placeholder_info(UInt64, Int32, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_get_platform_info(Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_hydrate_placeholder(UInt64, Int64, Int64, Int32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_open_file_with_oplock(Bytes, Int32, Bytes) -> Result[Unit, Int32]
 
 pub fn try_reference_protected_handle(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_register_sync_root(Bytes, Bytes, Bytes, Int32) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_revert_placeholder(UInt64, Int32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_set_pin_state(UInt64, Int32, Int32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_unregister_sync_root(Bytes) -> Result[Unit, Int32]
 
 pub fn win32_handle_from_protected(UInt64) -> UInt64

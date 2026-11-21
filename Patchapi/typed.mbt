@@ -125,12 +125,14 @@ pub fn try_extract_patch_header_to_file_w(patch_file_name : Bytes, patch_header_
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_patch_signature`")
 pub fn try_get_file_patch_signature_w(file_name : Bytes, option_flags : UInt32, option_data : UInt64, ignore_range_count : UInt32, ignore_range_array : UInt64, retain_range_count : UInt32, retain_range_array : UInt64, signature_buffer_size : UInt32, signature_buffer : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(file_name)
   @Win32Runtime.result_from_bool(get_file_patch_signature_w(@Win32Runtime.wide_cstr_ptr(file_name), option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, signature_buffer))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_patch_signature`")
 pub fn try_get_file_patch_signature_w(file_name : Bytes, option_flags : UInt32, option_data : UInt64, ignore_range_count : UInt32, ignore_range_array : UInt64, retain_range_count : UInt32, retain_range_array : UInt64, signature_buffer_size : UInt32, signature_buffer : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(file_name)
   ignore(option_flags)

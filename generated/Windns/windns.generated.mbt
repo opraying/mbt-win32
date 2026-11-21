@@ -175,7 +175,7 @@ pub extern "C" fn dns_name_compare_w(p_name1 : UInt64, p_name2 : UInt64) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
 #borrow(p_buf_len)
-pub extern "C" fn dns_query_config(config : Int32, flag : UInt32, pws_adapter_name : UInt64, p_reserved : UInt64, p_buffer : UInt64, p_buf_len : Bytes) -> Int32 = "DnsQueryConfig"
+pub extern "C" fn dns_query_config_sys(config : Int32, flag : UInt32, pws_adapter_name : UInt64, p_reserved : UInt64, p_buffer : UInt64, p_buf_len : Bytes) -> Int32 = "DnsQueryConfig"
 
 ///|
 /// Win32 API `DnsRecordCompare` (`DNSAPI.dll`).
@@ -220,7 +220,7 @@ pub extern "C" fn dns_validate_name_a(psz_name : UInt64, format : Int32) -> Int3
 /// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
 #cfg(platform="windows")
-pub extern "C" fn dns_validate_name_w(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_W"
+pub extern "C" fn dns_validate_name_w_sys(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_W"
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`).
@@ -230,7 +230,7 @@ pub extern "C" fn dns_validate_name_w(psz_name : UInt64, format : Int32) -> Int3
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
-pub extern "C" fn dns_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_UTF8"
+pub extern "C" fn dns_write_question_to_buffer_utf8_sys(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_UTF8"
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`).
@@ -240,5 +240,93 @@ pub extern "C" fn dns_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_bu
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
-pub extern "C" fn dns_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_W"
+pub extern "C" fn dns_write_question_to_buffer_w_sys(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Int32 = "DnsWriteQuestionToBuffer_W"
+
+///|
+/// `DnsQueryConfig` (`DNSAPI.dll`), idiomatic form of the raw `dns_query_config_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
+#cfg(platform="windows")
+pub fn dns_query_config(config : Int32, flag : UInt32, pws_adapter_name? : String, p_reserved? : UInt64 = 0UL, p_buffer? : UInt64 = 0UL, p_buf_len : Bytes) -> Int32 {
+  let pws_adapter_name_w = pws_adapter_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(pws_adapter_name_w)
+  dns_query_config_sys(config, flag, @Win32Runtime.wide_cstr_ptr_opt(pws_adapter_name_w), p_reserved, p_buffer, p_buf_len)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dns_query_config(config : Int32, flag : UInt32, pws_adapter_name? : String, p_reserved? : UInt64 = 0UL, p_buffer? : UInt64 = 0UL, p_buf_len : Bytes) -> Int32 {
+  ignore(config)
+  ignore(flag)
+  ignore(pws_adapter_name)
+  ignore(p_reserved)
+  ignore(p_buffer)
+  ignore(p_buf_len)
+  0
+}
+
+///|
+/// `DnsValidateName_W` (`DNSAPI.dll`), idiomatic form of the raw `dns_validate_name_w_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
+#cfg(platform="windows")
+pub fn dns_validate_name_w(name : String, format : Int32) -> Int32 {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  dns_validate_name_w_sys(@Win32Runtime.wide_cstr_ptr(name_w), format)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dns_validate_name_w(name : String, format : Int32) -> Int32 {
+  ignore(name)
+  ignore(format)
+  0
+}
+
+///|
+/// `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`), idiomatic form of the raw `dns_write_question_to_buffer_utf8_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
+#cfg(platform="windows")
+pub fn dns_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, f_recursion_desired : Bool) -> Bool {
+  let name_a = @Win32Runtime.to_cstr(name)
+  defer @Win32Runtime.keep_alive(name_a)
+  dns_write_question_to_buffer_utf8_sys(p_dns_buffer, pdw_buffer_size, @Win32Runtime.cstr_ptr(name_a), w_type, xid, if f_recursion_desired { 1 } else { 0 }) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dns_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, f_recursion_desired : Bool) -> Bool {
+  ignore(p_dns_buffer)
+  ignore(pdw_buffer_size)
+  ignore(name)
+  ignore(w_type)
+  ignore(xid)
+  ignore(f_recursion_desired)
+  false
+}
+
+///|
+/// `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`), idiomatic form of the raw `dns_write_question_to_buffer_w_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
+#cfg(platform="windows")
+pub fn dns_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, f_recursion_desired : Bool) -> Bool {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  dns_write_question_to_buffer_w_sys(p_dns_buffer, pdw_buffer_size, @Win32Runtime.wide_cstr_ptr(name_w), w_type, xid, if f_recursion_desired { 1 } else { 0 }) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dns_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, name : String, w_type : UInt16, xid : UInt16, f_recursion_desired : Bool) -> Bool {
+  ignore(p_dns_buffer)
+  ignore(pdw_buffer_size)
+  ignore(name)
+  ignore(w_type)
+  ignore(xid)
+  ignore(f_recursion_desired)
+  false
+}
 

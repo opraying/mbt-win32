@@ -25,3 +25,12 @@ GetFilePatchSignatureA = true
 
 [link]
 msvc_libs = "mspatcha.lib;mspatchc.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+ApplyPatchToFileW = true
+CreatePatchFileW = true
+ExtractPatchHeaderToFileW = true
+GetFilePatchSignatureW = true
+TestApplyPatchToFileW = true

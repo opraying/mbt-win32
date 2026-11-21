@@ -20,3 +20,13 @@ EnumPrintersW = true
 
 [link]
 msvc_libs = "winspool.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+ClosePrinter = true
+EnumPrintersW = true
+GetDefaultPrinterW = true
+OpenPrinterW = true
+ReadPrinter = true
+WritePrinter = true

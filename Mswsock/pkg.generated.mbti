@@ -82,8 +82,17 @@ pub const SIZEOF_TRANSMIT_FILE_BUFFERS : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Mswsock"
 
+pub fn accept_ex(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, UInt64) -> UInt32?
+
 pub fn accept_ex_sockaddrs(UInt64, UInt32, UInt32, UInt32, Bytes, Bytes, Bytes, Bytes) -> Unit
 
+pub fn get_address_by_name(UInt32, Bytes, service_name? : String, lpi_protocols? : UInt64, UInt32, service_async_info? : UInt64, UInt64, Bytes, alias_buffer? : UInt64, Bytes) -> Int32
+
+pub fn get_service(UInt32, Bytes, String, UInt32, UInt64, Bytes, service_async_info? : UInt64) -> Int32
+
+pub fn get_type_by_name(String, Bytes) -> Int32
+
+#deprecated
 pub fn try_accept_ex(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
 pub fn try_enum_protocols_a(UInt64, UInt64, Bytes) -> Result[Int32, UInt32]

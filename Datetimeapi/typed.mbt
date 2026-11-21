@@ -3,6 +3,7 @@
 /// Formatters return char counts; `0` → `Err(get_last_error())`.
 
 #cfg(platform="windows")
+#deprecated("use `get_date_format`")
 pub fn try_date_format_a(
   locale : UInt32,
   dw_flags : UInt32,
@@ -28,6 +29,7 @@ pub fn try_date_format_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_date_format`")
 pub fn try_date_format_a(
   locale : UInt32,
   dw_flags : UInt32,
@@ -44,6 +46,7 @@ pub fn try_date_format_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_date_format`")
 pub fn try_date_format_w(
   locale : UInt32,
   dw_flags : UInt32,
@@ -69,6 +72,7 @@ pub fn try_date_format_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_date_format`")
 pub fn try_date_format_w(
   locale : UInt32,
   dw_flags : UInt32,
@@ -85,6 +89,7 @@ pub fn try_date_format_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_date_format_ex`")
 pub fn try_date_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt,
@@ -97,7 +102,7 @@ pub fn try_date_format_ex(
   defer @Win32Runtime.keep_alive(locale_name_w_z)
   defer @Win32Runtime.keep_alive(format_w_z)
   defer @Win32Runtime.keep_alive(calendar_w_z)
-  let n = get_date_format_ex(
+  let n = get_date_format_ex_sys(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,
     lp_date,
@@ -114,6 +119,7 @@ pub fn try_date_format_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_date_format_ex`")
 pub fn try_date_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt,
@@ -132,6 +138,7 @@ pub fn try_date_format_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_time_format`")
 pub fn try_time_format_a(
   locale : UInt32,
   dw_flags : UInt32,
@@ -157,6 +164,7 @@ pub fn try_time_format_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_time_format`")
 pub fn try_time_format_a(
   locale : UInt32,
   dw_flags : UInt32,
@@ -173,6 +181,7 @@ pub fn try_time_format_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_time_format`")
 pub fn try_time_format_w(
   locale : UInt32,
   dw_flags : UInt32,
@@ -198,6 +207,7 @@ pub fn try_time_format_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_time_format`")
 pub fn try_time_format_w(
   locale : UInt32,
   dw_flags : UInt32,
@@ -214,6 +224,7 @@ pub fn try_time_format_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_time_format_ex`")
 pub fn try_time_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt,
@@ -224,7 +235,7 @@ pub fn try_time_format_ex(
   defer @Win32Runtime.keep_alive(time_str)
   defer @Win32Runtime.keep_alive(locale_name_w_z)
   defer @Win32Runtime.keep_alive(format_w_z)
-  let n = get_time_format_ex(
+  let n = get_time_format_ex_sys(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,
     lp_time,
@@ -240,6 +251,7 @@ pub fn try_time_format_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_time_format_ex`")
 pub fn try_time_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt,
@@ -256,6 +268,7 @@ pub fn try_time_format_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_duration_format_ex`")
 pub fn try_duration_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt32,
@@ -267,7 +280,7 @@ pub fn try_duration_format_ex(
   defer @Win32Runtime.keep_alive(duration_str)
   defer @Win32Runtime.keep_alive(locale_name_w_z)
   defer @Win32Runtime.keep_alive(format_w_z)
-  let n = get_duration_format_ex(
+  let n = get_duration_format_ex_sys(
     @Win32Runtime.wide_cstr_ptr(locale_name_w_z),
     dw_flags,
     lp_duration,
@@ -284,6 +297,7 @@ pub fn try_duration_format_ex(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_duration_format_ex`")
 pub fn try_duration_format_ex(
   locale_name_w_z : Bytes,
   dw_flags : UInt32,

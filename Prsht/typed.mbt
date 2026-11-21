@@ -153,11 +153,13 @@ pub fn try_common_property_sheet_uiw(h_wnd_owner : UInt64, pfn_prop_sheet_ui : U
 
 
 #cfg(platform="windows")
+#deprecated("use `create_browser_prop_sheet_ext`")
 pub fn try_create_browser_prop_sheet_ext(riid : Bytes, ppv : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(create_browser_prop_sheet_ext(riid, ppv))
+  @Win32Runtime.result_from_hresult(create_browser_prop_sheet_ext_sys(riid, ppv))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_browser_prop_sheet_ext`")
 pub fn try_create_browser_prop_sheet_ext(riid : Bytes, ppv : Bytes) -> Result[Unit, Int32] {
   ignore(riid)
   ignore(ppv)

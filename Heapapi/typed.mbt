@@ -12,15 +12,17 @@ pub fn process_heap() -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_create`")
 pub fn create(
   fl_options : UInt,
   dw_initial_size : UInt64,
   dw_maximum_size : UInt64,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_handle(heap_create(fl_options, dw_initial_size, dw_maximum_size))
+  @Win32Runtime.result_from_handle(heap_create_sys(fl_options, dw_initial_size, dw_maximum_size))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_create`")
 pub fn create(
   fl_options : UInt,
   dw_initial_size : UInt64,
@@ -33,11 +35,13 @@ pub fn create(
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_destroy`")
 pub fn destroy(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap_destroy(h_heap))
+  @Win32Runtime.result_from_bool(heap_destroy_sys(h_heap))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_destroy`")
 pub fn destroy(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_heap)
   Ok(())
@@ -57,11 +61,13 @@ pub fn alloc(h_heap : UInt64, dw_flags : UInt, dw_bytes : UInt64) -> Result[UInt
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_free`")
 pub fn free(h_heap : UInt64, dw_flags : UInt, lp_mem : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap_free(h_heap, dw_flags, lp_mem))
+  @Win32Runtime.result_from_bool(heap_free_sys(h_heap, dw_flags, lp_mem))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_free`")
 pub fn free(h_heap : UInt64, dw_flags : UInt, lp_mem : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_heap)
   ignore(dw_flags)
@@ -115,22 +121,26 @@ pub fn try_validate(h_heap : UInt64, dw_flags : UInt, lp_mem : UInt64) -> Result
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_lock`")
 pub fn try_lock(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap_lock(h_heap))
+  @Win32Runtime.result_from_bool(heap_lock_sys(h_heap))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_lock`")
 pub fn try_lock(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_heap)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_unlock`")
 pub fn try_unlock(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap_unlock(h_heap))
+  @Win32Runtime.result_from_bool(heap_unlock_sys(h_heap))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_unlock`")
 pub fn try_unlock(h_heap : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_heap)
   Ok(())
@@ -149,11 +159,13 @@ pub fn compact(h_heap : UInt64, dw_flags : UInt) -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `heap_walk`")
 pub fn try_walk(h_heap : UInt64, lp_entry : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(heap_walk(h_heap, lp_entry))
+  @Win32Runtime.result_from_bool(heap_walk_sys(h_heap, lp_entry))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `heap_walk`")
 pub fn try_walk(h_heap : UInt64, lp_entry : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_heap)
   ignore(lp_entry)

@@ -105,13 +105,13 @@ pub const OFF_FDICABINETINFO_hasnext : Int = 20
 /// Win32 API `CloseCompressor` (`Cabinet.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closecompressor>
 #cfg(platform="windows")
-pub extern "C" fn close_compressor(compressor_handle : UInt64) -> Int32 = "CloseCompressor"
+pub extern "C" fn close_compressor_sys(compressor_handle : UInt64) -> Int32 = "CloseCompressor"
 
 ///|
 /// Win32 API `CloseDecompressor` (`Cabinet.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closedecompressor>
 #cfg(platform="windows")
-pub extern "C" fn close_decompressor(decompressor_handle : UInt64) -> Int32 = "CloseDecompressor"
+pub extern "C" fn close_decompressor_sys(decompressor_handle : UInt64) -> Int32 = "CloseDecompressor"
 
 ///|
 /// Win32 API `Compress` (`Cabinet.dll`).
@@ -121,7 +121,7 @@ pub extern "C" fn close_decompressor(decompressor_handle : UInt64) -> Int32 = "C
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress>
 #cfg(platform="windows")
 #borrow(compressed_data_size)
-pub extern "C" fn compress(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : Bytes) -> Int32 = "Compress"
+pub extern "C" fn compress_sys(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : Bytes) -> Int32 = "Compress"
 
 ///|
 /// Win32 API `CreateCompressor` (`Cabinet.dll`).
@@ -130,7 +130,7 @@ pub extern "C" fn compress(compressor_handle : UInt64, uncompressed_data : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor>
 #cfg(platform="windows")
 #borrow(compressor_handle)
-pub extern "C" fn create_compressor(algorithm : UInt32, allocation_routines : UInt64, compressor_handle : Bytes) -> Int32 = "CreateCompressor"
+pub extern "C" fn create_compressor_sys(algorithm : UInt32, allocation_routines : UInt64, compressor_handle : Bytes) -> Int32 = "CreateCompressor"
 
 ///|
 /// Win32 API `CreateDecompressor` (`Cabinet.dll`).
@@ -139,7 +139,7 @@ pub extern "C" fn create_compressor(algorithm : UInt32, allocation_routines : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor>
 #cfg(platform="windows")
 #borrow(decompressor_handle)
-pub extern "C" fn create_decompressor(algorithm : UInt32, allocation_routines : UInt64, decompressor_handle : Bytes) -> Int32 = "CreateDecompressor"
+pub extern "C" fn create_decompressor_sys(algorithm : UInt32, allocation_routines : UInt64, decompressor_handle : Bytes) -> Int32 = "CreateDecompressor"
 
 ///|
 /// Win32 API `Decompress` (`Cabinet.dll`).
@@ -148,7 +148,7 @@ pub extern "C" fn create_decompressor(algorithm : UInt32, allocation_routines : 
 /// - `uncompressed_data_size`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress>
 #cfg(platform="windows")
-pub extern "C" fn decompress(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Int32 = "Decompress"
+pub extern "C" fn decompress_sys(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Int32 = "Decompress"
 
 ///|
 /// Win32 API `FCIAddFile` (`Cabinet.dll`).
@@ -262,38 +262,277 @@ pub extern "C" fn fdi_truncate_cabinet(hfdi : UInt64, psz_cabinet_name : UInt64,
 /// - `compress_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation>
 #cfg(platform="windows")
-pub extern "C" fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryCompressorInformation"
+pub extern "C" fn query_compressor_information_sys(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryCompressorInformation"
 
 ///|
 /// Win32 API `QueryDecompressorInformation` (`Cabinet.dll`).
 /// - `compress_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation>
 #cfg(platform="windows")
-pub extern "C" fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryDecompressorInformation"
+pub extern "C" fn query_decompressor_information_sys(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryDecompressorInformation"
 
 ///|
 /// Win32 API `ResetCompressor` (`Cabinet.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetcompressor>
 #cfg(platform="windows")
-pub extern "C" fn reset_compressor(compressor_handle : UInt64) -> Int32 = "ResetCompressor"
+pub extern "C" fn reset_compressor_sys(compressor_handle : UInt64) -> Int32 = "ResetCompressor"
 
 ///|
 /// Win32 API `ResetDecompressor` (`Cabinet.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetdecompressor>
 #cfg(platform="windows")
-pub extern "C" fn reset_decompressor(decompressor_handle : UInt64) -> Int32 = "ResetDecompressor"
+pub extern "C" fn reset_decompressor_sys(decompressor_handle : UInt64) -> Int32 = "ResetDecompressor"
 
 ///|
 /// Win32 API `SetCompressorInformation` (`Cabinet.dll`).
 /// - `compress_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setcompressorinformation>
 #cfg(platform="windows")
-pub extern "C" fn set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetCompressorInformation"
+pub extern "C" fn set_compressor_information_sys(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetCompressorInformation"
 
 ///|
 /// Win32 API `SetDecompressorInformation` (`Cabinet.dll`).
 /// - `compress_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setdecompressorinformation>
 #cfg(platform="windows")
-pub extern "C" fn set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetDecompressorInformation"
+pub extern "C" fn set_decompressor_information_sys(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetDecompressorInformation"
+
+///|
+/// `CloseCompressor` (`Cabinet.dll`), idiomatic form of the raw `close_compressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closecompressor>
+#cfg(platform="windows")
+pub fn close_compressor(compressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_compressor_sys(compressor_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_compressor(compressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(compressor_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CloseDecompressor` (`Cabinet.dll`), idiomatic form of the raw `close_decompressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closedecompressor>
+#cfg(platform="windows")
+pub fn close_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_decompressor_sys(decompressor_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(decompressor_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Compress` (`Cabinet.dll`), idiomatic form of the raw `compress_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress>
+#cfg(platform="windows")
+pub fn compress(compressor_handle : UInt64, uncompressed_data? : UInt64 = 0UL, uncompressed_data_size : UInt64, compressed_buffer? : UInt64 = 0UL, compressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let compressed_data_size_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(compress_sys(compressor_handle, uncompressed_data, uncompressed_data_size, compressed_buffer, compressed_buffer_size, compressed_data_size_out))
+  @Win32Runtime.read_u64_le(compressed_data_size_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn compress(compressor_handle : UInt64, uncompressed_data? : UInt64 = 0UL, uncompressed_data_size : UInt64, compressed_buffer? : UInt64 = 0UL, compressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(compressor_handle)
+  ignore(uncompressed_data)
+  ignore(uncompressed_data_size)
+  ignore(compressed_buffer)
+  ignore(compressed_buffer_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateCompressor` (`Cabinet.dll`), idiomatic form of the raw `create_compressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor>
+#cfg(platform="windows")
+pub fn create_compressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let compressor_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_compressor_sys(algorithm, allocation_routines, compressor_handle_out))
+  @Win32Runtime.read_u64_le(compressor_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_compressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(algorithm)
+  ignore(allocation_routines)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateDecompressor` (`Cabinet.dll`), idiomatic form of the raw `create_decompressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor>
+#cfg(platform="windows")
+pub fn create_decompressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let decompressor_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_decompressor_sys(algorithm, allocation_routines, decompressor_handle_out))
+  @Win32Runtime.read_u64_le(decompressor_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_decompressor(algorithm : UInt32, allocation_routines? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(algorithm)
+  ignore(allocation_routines)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `Decompress` (`Cabinet.dll`), idiomatic form of the raw `decompress_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress>
+#cfg(platform="windows")
+pub fn decompress(decompressor_handle : UInt64, compressed_data? : UInt64 = 0UL, compressed_data_size : UInt64, uncompressed_buffer? : UInt64 = 0UL, uncompressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let uncompressed_data_size_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(uncompressed_data_size_out)
+  @Win32Runtime.check_win32_bool(decompress_sys(decompressor_handle, compressed_data, compressed_data_size, uncompressed_buffer, uncompressed_buffer_size, @Win32Runtime.bytes_ptr(uncompressed_data_size_out)))
+  @Win32Runtime.read_u64_le(uncompressed_data_size_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn decompress(decompressor_handle : UInt64, compressed_data? : UInt64 = 0UL, compressed_data_size : UInt64, uncompressed_buffer? : UInt64 = 0UL, uncompressed_buffer_size : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(decompressor_handle)
+  ignore(compressed_data)
+  ignore(compressed_data_size)
+  ignore(uncompressed_buffer)
+  ignore(uncompressed_buffer_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryCompressorInformation` (`Cabinet.dll`), idiomatic form of the raw `query_compressor_information_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation>
+#cfg(platform="windows")
+pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(query_compressor_information_sys(compressor_handle, compress_information_class, compress_information, compress_information_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(compressor_handle)
+  ignore(compress_information_class)
+  ignore(compress_information)
+  ignore(compress_information_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryDecompressorInformation` (`Cabinet.dll`), idiomatic form of the raw `query_decompressor_information_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation>
+#cfg(platform="windows")
+pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(query_decompressor_information_sys(decompressor_handle, compress_information_class, compress_information, compress_information_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(decompressor_handle)
+  ignore(compress_information_class)
+  ignore(compress_information)
+  ignore(compress_information_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ResetCompressor` (`Cabinet.dll`), idiomatic form of the raw `reset_compressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetcompressor>
+#cfg(platform="windows")
+pub fn reset_compressor(compressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(reset_compressor_sys(compressor_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reset_compressor(compressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(compressor_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ResetDecompressor` (`Cabinet.dll`), idiomatic form of the raw `reset_decompressor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetdecompressor>
+#cfg(platform="windows")
+pub fn reset_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(reset_decompressor_sys(decompressor_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn reset_decompressor(decompressor_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(decompressor_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetCompressorInformation` (`Cabinet.dll`), idiomatic form of the raw `set_compressor_information_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setcompressorinformation>
+#cfg(platform="windows")
+pub fn set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_compressor_information_sys(compressor_handle, compress_information_class, compress_information, compress_information_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(compressor_handle)
+  ignore(compress_information_class)
+  ignore(compress_information)
+  ignore(compress_information_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetDecompressorInformation` (`Cabinet.dll`), idiomatic form of the raw `set_decompressor_information_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setdecompressorinformation>
+#cfg(platform="windows")
+pub fn set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_decompressor_information_sys(decompressor_handle, compress_information_class, compress_information, compress_information_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(decompressor_handle)
+  ignore(compress_information_class)
+  ignore(compress_information)
+  ignore(compress_information_size)
+  @Win32Runtime.raise_not_implemented()
+}
 

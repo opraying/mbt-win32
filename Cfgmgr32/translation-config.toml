@@ -35,3 +35,26 @@ CM_Is_Dock_Station_Present_Ex = true
 
 [link]
 msvc_libs = "setupapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CM_Disable_DevNode = true
+CM_Disable_DevNode_Ex = true
+CM_Enable_DevNode = true
+CM_Enable_DevNode_Ex = true
+CM_Get_Child = true
+CM_Get_Child_Ex = true
+CM_Get_Depth = true
+CM_Get_Depth_Ex = true
+CM_Get_DevNode_Status = true
+CM_Get_Device_IDA = true
+CM_Get_Device_IDW = true
+CM_Get_Device_ID_Size = true
+CM_Get_Parent = true
+CM_Get_Parent_Ex = true
+CM_Get_Sibling = true
+CM_Get_Sibling_Ex = true
+CM_Is_Dock_Station_Present = true
+CM_Is_Dock_Station_Present_Ex = true
+CM_Locate_DevNodeW = true

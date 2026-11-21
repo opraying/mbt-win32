@@ -131,9 +131,8 @@ fn storage_roundtrip() -> String raise @Win32Runtime.Win32Failure {
   @WinRT.path_io_write_text(file, contents, Handler, timeout)
   let via_handler = @WinRT.path_io_read_text(file, Handler, timeout)
   let via_poll = @WinRT.path_io_read_text(file, Poll, timeout)
-  match @Fileapi.delete_file(file) {
-    Ok(_) => ()
-    Err(e) => abort("DeleteFileW failed: \{e}")
+  @Fileapi.delete_file(file) catch {
+    e => abort("DeleteFileW failed: \{e}")
   }
   if via_handler != contents || via_poll != contents {
     abort("PathIO text mismatch: handler='\{via_handler}' poll='\{via_poll}'")

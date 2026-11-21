@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Heapapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_HEAP_SUMMARY_cb : Int32 = 0
 
@@ -34,11 +38,26 @@ pub fn alloc(UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
 
 pub fn compact(UInt64, UInt32) -> UInt64
 
+#deprecated
 pub fn create(UInt32, UInt64, UInt64) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn destroy(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn heap_create(UInt32, UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn heap_destroy(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap_free(UInt64, flags? : UInt32, mem? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap_lock(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap_unlock(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn heap_walk(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn process_heap() -> UInt64
 
@@ -46,14 +65,17 @@ pub fn realloc(UInt64, UInt32, UInt64, UInt64) -> Result[UInt64, UInt32]
 
 pub fn size(UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_lock(UInt64) -> Result[Unit, UInt32]
 
 pub fn try_summary(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_unlock(UInt64) -> Result[Unit, UInt32]
 
 pub fn try_validate(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_walk(UInt64, Bytes) -> Result[Unit, UInt32]
 
 // Errors

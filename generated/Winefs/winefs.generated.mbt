@@ -76,7 +76,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
 #borrow(p_encryption_certificates)
-pub extern "C" fn add_users_to_encrypted_file(lp_file_name : UInt64, p_encryption_certificates : Bytes) -> UInt32 = "AddUsersToEncryptedFile"
+pub extern "C" fn add_users_to_encrypted_file_sys(lp_file_name : UInt64, p_encryption_certificates : Bytes) -> UInt32 = "AddUsersToEncryptedFile"
 
 ///|
 /// Win32 API `DuplicateEncryptionInfoFile` (`ADVAPI32.dll`).
@@ -85,14 +85,14 @@ pub extern "C" fn add_users_to_encrypted_file(lp_file_name : UInt64, p_encryptio
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
 #cfg(platform="windows")
-pub extern "C" fn duplicate_encryption_info_file(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> UInt32 = "DuplicateEncryptionInfoFile"
+pub extern "C" fn duplicate_encryption_info_file_sys(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> UInt32 = "DuplicateEncryptionInfoFile"
 
 ///|
 /// Win32 API `EncryptionDisable` (`ADVAPI32.dll`).
 /// - `dir_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
 #cfg(platform="windows")
-pub extern "C" fn encryption_disable(dir_path : UInt64, disable : Int32) -> Int32 = "EncryptionDisable"
+pub extern "C" fn encryption_disable_sys(dir_path : UInt64, disable : Int32) -> Int32 = "EncryptionDisable"
 
 ///|
 /// Win32 API `FreeEncryptedFileMetadata` (`ADVAPI32.dll`).
@@ -115,7 +115,7 @@ pub extern "C" fn free_encryption_certificate_hash_list(p_users : Bytes) -> Unit
 /// - `ppb_metadata`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(pcb_metadata, ppb_metadata)
-pub extern "C" fn get_encrypted_file_metadata(lp_file_name : UInt64, pcb_metadata : Bytes, ppb_metadata : Bytes) -> UInt32 = "GetEncryptedFileMetadata"
+pub extern "C" fn get_encrypted_file_metadata_sys(lp_file_name : UInt64, pcb_metadata : Bytes, ppb_metadata : Bytes) -> UInt32 = "GetEncryptedFileMetadata"
 
 ///|
 /// Win32 API `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`).
@@ -124,7 +124,7 @@ pub extern "C" fn get_encrypted_file_metadata(lp_file_name : UInt64, pcb_metadat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_recovery_agents)
-pub extern "C" fn query_recovery_agents_on_encrypted_file(lp_file_name : UInt64, p_recovery_agents : Bytes) -> UInt32 = "QueryRecoveryAgentsOnEncryptedFile"
+pub extern "C" fn query_recovery_agents_on_encrypted_file_sys(lp_file_name : UInt64, p_recovery_agents : Bytes) -> UInt32 = "QueryRecoveryAgentsOnEncryptedFile"
 
 ///|
 /// Win32 API `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`).
@@ -133,7 +133,7 @@ pub extern "C" fn query_recovery_agents_on_encrypted_file(lp_file_name : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_users)
-pub extern "C" fn query_users_on_encrypted_file(lp_file_name : UInt64, p_users : Bytes) -> UInt32 = "QueryUsersOnEncryptedFile"
+pub extern "C" fn query_users_on_encrypted_file_sys(lp_file_name : UInt64, p_users : Bytes) -> UInt32 = "QueryUsersOnEncryptedFile"
 
 ///|
 /// Win32 API `RemoveUsersFromEncryptedFile` (`ADVAPI32.dll`).
@@ -142,7 +142,7 @@ pub extern "C" fn query_users_on_encrypted_file(lp_file_name : UInt64, p_users :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")
 #borrow(p_hashes)
-pub extern "C" fn remove_users_from_encrypted_file(lp_file_name : UInt64, p_hashes : Bytes) -> UInt32 = "RemoveUsersFromEncryptedFile"
+pub extern "C" fn remove_users_from_encrypted_file_sys(lp_file_name : UInt64, p_hashes : Bytes) -> UInt32 = "RemoveUsersFromEncryptedFile"
 
 ///|
 /// Win32 API `SetEncryptedFileMetadata` (`ADVAPI32.dll`).
@@ -153,7 +153,7 @@ pub extern "C" fn remove_users_from_encrypted_file(lp_file_name : UInt64, p_hash
 /// - `p_certificates_added`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 #borrow(p_owner_hash)
-pub extern "C" fn set_encrypted_file_metadata(lp_file_name : UInt64, pb_old_metadata : UInt64, pb_new_metadata : UInt64, p_owner_hash : Bytes, dw_operation : UInt32, p_certificates_added : UInt64) -> UInt32 = "SetEncryptedFileMetadata"
+pub extern "C" fn set_encrypted_file_metadata_sys(lp_file_name : UInt64, pb_old_metadata : UInt64, pb_new_metadata : UInt64, p_owner_hash : Bytes, dw_operation : UInt32, p_certificates_added : UInt64) -> UInt32 = "SetEncryptedFileMetadata"
 
 ///|
 /// Win32 API `SetUserFileEncryptionKey` (`ADVAPI32.dll`).
@@ -168,4 +168,171 @@ pub extern "C" fn set_user_file_encryption_key(p_encryption_certificate : UInt64
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 #cfg(platform="windows")
 pub extern "C" fn set_user_file_encryption_key_ex(p_encryption_certificate : UInt64, dw_capabilities : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt32 = "SetUserFileEncryptionKeyEx"
+
+///|
+/// `AddUsersToEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `add_users_to_encrypted_file_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
+#cfg(platform="windows")
+pub fn add_users_to_encrypted_file(file_name : String, p_encryption_certificates : Bytes) -> UInt32 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  add_users_to_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_encryption_certificates)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_users_to_encrypted_file(file_name : String, p_encryption_certificates : Bytes) -> UInt32 {
+  ignore(file_name)
+  ignore(p_encryption_certificates)
+  0U
+}
+
+///|
+/// `DuplicateEncryptionInfoFile` (`ADVAPI32.dll`), idiomatic form of the raw `duplicate_encryption_info_file_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
+#cfg(platform="windows")
+pub fn duplicate_encryption_info_file(src_file_name : String, dst_file_name : String, creation_distribution : UInt32, attributes : UInt32, security_attributes? : UInt64 = 0UL) -> UInt32 {
+  let src_file_name_w = @Win32Runtime.to_wide_cstr(src_file_name)
+  defer @Win32Runtime.keep_alive(src_file_name_w)
+  let dst_file_name_w = @Win32Runtime.to_wide_cstr(dst_file_name)
+  defer @Win32Runtime.keep_alive(dst_file_name_w)
+  duplicate_encryption_info_file_sys(@Win32Runtime.wide_cstr_ptr(src_file_name_w), @Win32Runtime.wide_cstr_ptr(dst_file_name_w), creation_distribution, attributes, security_attributes)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn duplicate_encryption_info_file(src_file_name : String, dst_file_name : String, creation_distribution : UInt32, attributes : UInt32, security_attributes? : UInt64 = 0UL) -> UInt32 {
+  ignore(src_file_name)
+  ignore(dst_file_name)
+  ignore(creation_distribution)
+  ignore(attributes)
+  ignore(security_attributes)
+  0U
+}
+
+///|
+/// `EncryptionDisable` (`ADVAPI32.dll`), idiomatic form of the raw `encryption_disable_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
+#cfg(platform="windows")
+pub fn encryption_disable(dir_path : String, disable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  let dir_path_w = @Win32Runtime.to_wide_cstr(dir_path)
+  defer @Win32Runtime.keep_alive(dir_path_w)
+  @Win32Runtime.check_win32_bool(encryption_disable_sys(@Win32Runtime.wide_cstr_ptr(dir_path_w), if disable { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn encryption_disable(dir_path : String, disable : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(dir_path)
+  ignore(disable)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetEncryptedFileMetadata` (`ADVAPI32.dll`), idiomatic form of the raw `get_encrypted_file_metadata_sys`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt64) {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let pcb_metadata_out = Bytes::make(8, b'\x00')
+  let ppb_metadata_out = Bytes::make(8, b'\x00')
+  let r = get_encrypted_file_metadata_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), pcb_metadata_out, ppb_metadata_out)
+  (r, @Win32Runtime.read_u32_le(pcb_metadata_out, 0), @Win32Runtime.read_u64_le(ppb_metadata_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt64) {
+  ignore(file_name)
+  (0U, 0U, 0UL)
+}
+
+///|
+/// `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_recovery_agents_on_encrypted_file_sys`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
+#cfg(platform="windows")
+pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let p_recovery_agents_out = Bytes::make(8, b'\x00')
+  let r = query_recovery_agents_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_recovery_agents_out)
+  (r, @Win32Runtime.read_u64_le(p_recovery_agents_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
+  ignore(file_name)
+  (0U, 0UL)
+}
+
+///|
+/// `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_users_on_encrypted_file_sys`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
+#cfg(platform="windows")
+pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let p_users_out = Bytes::make(8, b'\x00')
+  let r = query_users_on_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_users_out)
+  (r, @Win32Runtime.read_u64_le(p_users_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
+  ignore(file_name)
+  (0U, 0UL)
+}
+
+///|
+/// `RemoveUsersFromEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `remove_users_from_encrypted_file_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
+#cfg(platform="windows")
+pub fn remove_users_from_encrypted_file(file_name : String, p_hashes : Bytes) -> UInt32 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  remove_users_from_encrypted_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_hashes)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn remove_users_from_encrypted_file(file_name : String, p_hashes : Bytes) -> UInt32 {
+  ignore(file_name)
+  ignore(p_hashes)
+  0U
+}
+
+///|
+/// `SetEncryptedFileMetadata` (`ADVAPI32.dll`), idiomatic form of the raw `set_encrypted_file_metadata_sys`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn set_encrypted_file_metadata(file_name : String, pb_old_metadata? : UInt64 = 0UL, pb_new_metadata : UInt64, p_owner_hash : Bytes, operation : UInt32, p_certificates_added? : UInt64 = 0UL) -> UInt32 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  set_encrypted_file_metadata_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), pb_old_metadata, pb_new_metadata, p_owner_hash, operation, p_certificates_added)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_encrypted_file_metadata(file_name : String, pb_old_metadata? : UInt64 = 0UL, pb_new_metadata : UInt64, p_owner_hash : Bytes, operation : UInt32, p_certificates_added? : UInt64 = 0UL) -> UInt32 {
+  ignore(file_name)
+  ignore(pb_old_metadata)
+  ignore(pb_new_metadata)
+  ignore(p_owner_hash)
+  ignore(operation)
+  ignore(p_certificates_added)
+  0U
+}
 

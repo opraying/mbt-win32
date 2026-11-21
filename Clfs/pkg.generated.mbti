@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Clfs"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CLS_INFORMATION_Attributes : Int32 = 52
 
@@ -64,13 +68,26 @@ pub const WIN32_PACKAGE : String = "Clfs"
 
 pub fn block_offset(Bytes) -> UInt32
 
+pub fn close_and_reset_log_file(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn container(Bytes) -> UInt32
 
+#deprecated
 pub fn create_log(Bytes, UInt32, UInt32, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn create_log_file(String, UInt32, UInt32, UInt64, UInt32, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn create_lsn(UInt32, UInt32, UInt32) -> UInt64
 
+pub fn delete_log_by_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_log_file(String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn equal(Bytes, Bytes) -> Bool
+
+pub fn flush_log_buffers(UInt64, p_overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_log_file_information(UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn greater(Bytes, Bytes) -> Bool
 
@@ -84,23 +101,40 @@ pub fn less(Bytes, Bytes) -> Bool
 
 pub fn record_sequence(Bytes) -> UInt32
 
+pub fn set_log_archive_mode(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn terminate_log_archive(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn terminate_read_log(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_close_and_reset_log_file(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_delete_log_by_handle(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_delete_log_file(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_flush_log_buffers(UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_log_file_information(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_log_archive_mode(UInt64, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_terminate_log_archive(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_terminate_read_log(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_validate_log(Bytes, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn validate_log(String, UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

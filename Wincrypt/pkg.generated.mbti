@@ -194,10 +194,15 @@ pub const WIN32_PACKAGE : String = "Wincrypt"
 
 pub const X509_ASN_ENCODING : UInt32 = 1
 
+pub fn cert_close_store(h_cert_store? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn cert_context_property(UInt64, UInt32) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn cert_info_from_context(UInt64) -> CertInfo raise @Win32Runtime.Win32Failure
 
+pub fn cert_oid_to_alg_id(String) -> UInt32
+
+#deprecated
 pub fn close_store(UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn filetime_to_unix_seconds(@Win32Runtime.FileTime) -> Int64
@@ -218,6 +223,7 @@ pub fn mem_alloc(UInt32) -> Result[UInt64, UInt32]
 
 pub fn mem_free(UInt64) -> Unit
 
+#deprecated
 pub fn oid_to_alg_id(Bytes) -> UInt32
 
 // Errors

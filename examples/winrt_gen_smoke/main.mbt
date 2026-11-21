@@ -494,9 +494,8 @@ fn storage_check() -> String raise @Win32Runtime.Win32Failure {
   )
   let read = @WinRT.async_operation_get_string(rop)
   ignore(rop.release())
-  match @Fileapi.delete_file(file) {
-    Ok(_) => ()
-    Err(e) => abort("DeleteFileW failed: \{e}")
+  @Fileapi.delete_file(file) catch {
+    e => abort("DeleteFileW failed: \{e}")
   }
   if read != contents {
     abort("PathIO round-trip mismatch: '\{read}'")

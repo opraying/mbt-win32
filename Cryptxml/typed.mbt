@@ -3,17 +3,20 @@
 /// HRESULT → `result_from_hresult`.
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_close`")
 pub fn close(h_crypt_xml : UInt64) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_close(h_crypt_xml))
+  @Win32Runtime.result_from_hresult(crypt_xml_close_sys(h_crypt_xml))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_close`")
 pub fn close(h_crypt_xml : UInt64) -> Result[Unit, Int32] {
   ignore(h_crypt_xml)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_open_to_decode`")
 pub fn try_open_to_decode(
   p_config : UInt64,
   dw_flags : UInt,
@@ -23,7 +26,7 @@ pub fn try_open_to_decode(
   ph_crypt_xml : Bytes,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    crypt_xml_open_to_decode(
+    crypt_xml_open_to_decode_sys(
       p_config,
       dw_flags,
       rg_property,
@@ -35,6 +38,7 @@ pub fn try_open_to_decode(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_open_to_decode`")
 pub fn try_open_to_decode(
   p_config : UInt64,
   dw_flags : UInt,
@@ -53,6 +57,7 @@ pub fn try_open_to_decode(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_open_to_encode`")
 pub fn try_open_to_encode(
   p_config : UInt64,
   dw_flags : UInt,
@@ -64,7 +69,7 @@ pub fn try_open_to_encode(
 ) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(id_w_z)
   @Win32Runtime.result_from_hresult(
-    crypt_xml_open_to_encode(
+    crypt_xml_open_to_encode_sys(
       p_config,
       dw_flags,
       @Win32Runtime.wide_cstr_ptr(id_w_z),
@@ -77,6 +82,7 @@ pub fn try_open_to_encode(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_open_to_encode`")
 pub fn try_open_to_encode(
   p_config : UInt64,
   dw_flags : UInt,
@@ -97,6 +103,7 @@ pub fn try_open_to_encode(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_create_reference`")
 pub fn try_create_reference(
   h_crypt_xml : UInt64,
   dw_flags : UInt32,
@@ -112,7 +119,7 @@ pub fn try_create_reference(
   defer @Win32Runtime.keep_alive(uri_w_z)
   defer @Win32Runtime.keep_alive(type_w_z)
   @Win32Runtime.result_from_hresult(
-    crypt_xml_create_reference(
+    crypt_xml_create_reference_sys(
       h_crypt_xml,
       dw_flags,
       @Win32Runtime.wide_cstr_ptr(id_w_z),
@@ -127,6 +134,7 @@ pub fn try_create_reference(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_create_reference`")
 pub fn try_create_reference(
   h_crypt_xml : UInt64,
   dw_flags : UInt32,
@@ -151,6 +159,7 @@ pub fn try_create_reference(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_add_object`")
 pub fn try_add_object(
   h_signature_or_object : UInt64,
   dw_flags : UInt32,
@@ -160,7 +169,7 @@ pub fn try_add_object(
   pp_object : Bytes,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    crypt_xml_add_object(
+    crypt_xml_add_object_sys(
       h_signature_or_object,
       dw_flags,
       rg_property,
@@ -172,6 +181,7 @@ pub fn try_add_object(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_add_object`")
 pub fn try_add_object(
   h_signature_or_object : UInt64,
   dw_flags : UInt32,
@@ -190,6 +200,7 @@ pub fn try_add_object(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_sign`")
 pub fn try_sign(
   h_signature : UInt64,
   h_key : UInt64,
@@ -201,7 +212,7 @@ pub fn try_sign(
   p_canonicalization : Bytes,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    crypt_xml_sign(
+    crypt_xml_sign_sys(
       h_signature,
       h_key,
       dw_key_spec,
@@ -215,6 +226,7 @@ pub fn try_sign(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_sign`")
 pub fn try_sign(
   h_signature : UInt64,
   h_key : UInt64,
@@ -237,15 +249,17 @@ pub fn try_sign(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_verify_signature`")
 pub fn try_verify_signature(
   h_signature : UInt64,
   h_key : UInt64,
   dw_flags : UInt,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_verify_signature(h_signature, h_key, dw_flags))
+  @Win32Runtime.result_from_hresult(crypt_xml_verify_signature_sys(h_signature, h_key, dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_verify_signature`")
 pub fn try_verify_signature(
   h_signature : UInt64,
   h_key : UInt64,
@@ -258,6 +272,7 @@ pub fn try_verify_signature(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_encode`")
 pub fn try_encode(
   h_crypt_xml : UInt64,
   dw_charset : Int32,
@@ -267,7 +282,7 @@ pub fn try_encode(
   pfn_write : UInt64,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    crypt_xml_encode(
+    crypt_xml_encode_sys(
       h_crypt_xml,
       dw_charset,
       rg_property,
@@ -279,6 +294,7 @@ pub fn try_encode(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_encode`")
 pub fn try_encode(
   h_crypt_xml : UInt64,
   dw_charset : Int32,
@@ -297,15 +313,17 @@ pub fn try_encode(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_digest_reference`")
 pub fn try_digest_reference(
   h_reference : UInt64,
   dw_flags : UInt32,
   p_data_provider_in : Bytes,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_digest_reference(h_reference, dw_flags, p_data_provider_in))
+  @Win32Runtime.result_from_hresult(crypt_xml_digest_reference_sys(h_reference, dw_flags, p_data_provider_in))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_digest_reference`")
 pub fn try_digest_reference(
   h_reference : UInt64,
   dw_flags : UInt32,
@@ -318,11 +336,13 @@ pub fn try_digest_reference(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_get_status`")
 pub fn try_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_get_status(h_crypt_xml, p_status))
+  @Win32Runtime.result_from_hresult(crypt_xml_get_status_sys(h_crypt_xml, p_status))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_get_status`")
 pub fn try_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Result[Unit, Int32] {
   ignore(h_crypt_xml)
   ignore(p_status)
@@ -330,11 +350,13 @@ pub fn try_get_status(h_crypt_xml : UInt64, p_status : Bytes) -> Result[Unit, In
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_get_signature`")
 pub fn try_get_signature(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_get_signature(h_crypt_xml, pp_struct))
+  @Win32Runtime.result_from_hresult(crypt_xml_get_signature_sys(h_crypt_xml, pp_struct))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_get_signature`")
 pub fn try_get_signature(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Unit, Int32] {
   ignore(h_crypt_xml)
   ignore(pp_struct)
@@ -342,11 +364,13 @@ pub fn try_get_signature(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Unit
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_get_doc_context`")
 pub fn try_get_doc_context(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_get_doc_context(h_crypt_xml, pp_struct))
+  @Win32Runtime.result_from_hresult(crypt_xml_get_doc_context_sys(h_crypt_xml, pp_struct))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_get_doc_context`")
 pub fn try_get_doc_context(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Unit, Int32] {
   ignore(h_crypt_xml)
   ignore(pp_struct)
@@ -354,15 +378,17 @@ pub fn try_get_doc_context(h_crypt_xml : UInt64, pp_struct : Bytes) -> Result[Un
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_set_hmac_secret`")
 pub fn try_set_hmac_secret(
   h_signature : UInt64,
   pb_secret : UInt64,
   cb_secret : UInt32,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_set_hmac_secret(h_signature, pb_secret, cb_secret))
+  @Win32Runtime.result_from_hresult(crypt_xml_set_hmac_secret_sys(h_signature, pb_secret, cb_secret))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_set_hmac_secret`")
 pub fn try_set_hmac_secret(
   h_signature : UInt64,
   pb_secret : UInt64,
@@ -375,15 +401,17 @@ pub fn try_set_hmac_secret(
 }
 
 #cfg(platform="windows")
+#deprecated("use `crypt_xml_import_public_key`")
 pub fn try_import_public_key(
   dw_flags : UInt,
   p_key_value : Bytes,
   ph_key : Bytes,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(crypt_xml_import_public_key(dw_flags, p_key_value, ph_key))
+  @Win32Runtime.result_from_hresult(crypt_xml_import_public_key_sys(dw_flags, p_key_value, ph_key))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `crypt_xml_import_public_key`")
 pub fn try_import_public_key(
   dw_flags : UInt,
   p_key_value : Bytes,

@@ -68,14 +68,14 @@ pub extern "C" fn hid_d__get_manufacturer_string(hid_device_object : UInt64, buf
 /// - `number_buffers`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(number_buffers)
-pub extern "C" fn hid_d__get_num_input_buffers(hid_device_object : UInt64, number_buffers : Bytes) -> Byte = "HidD_GetNumInputBuffers"
+pub extern "C" fn hid_d__get_num_input_buffers_sys(hid_device_object : UInt64, number_buffers : Bytes) -> Byte = "HidD_GetNumInputBuffers"
 
 ///|
 /// Win32 API `HidD_GetPreparsedData` (`HID.dll`).
 /// - `preparsed_data`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(preparsed_data)
-pub extern "C" fn hid_d__get_preparsed_data(hid_device_object : UInt64, preparsed_data : Bytes) -> Byte = "HidD_GetPreparsedData"
+pub extern "C" fn hid_d__get_preparsed_data_sys(hid_device_object : UInt64, preparsed_data : Bytes) -> Byte = "HidD_GetPreparsedData"
 
 ///|
 /// Win32 API `HidD_GetProductString` (`HID.dll`).
@@ -105,4 +105,40 @@ pub extern "C" fn hid_d__set_num_input_buffers(hid_device_object : UInt64, numbe
 /// - `report_buffer`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn hid_d__set_output_report(hid_device_object : UInt64, report_buffer : UInt64, report_buffer_length : UInt32) -> Byte = "HidD_SetOutputReport"
+
+///|
+/// `HidD_GetNumInputBuffers` (`HID.dll`), idiomatic form of the raw `hid_d__get_num_input_buffers_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn hid_d__get_num_input_buffers(hid_device_object : UInt64) -> UInt32? {
+  let number_buffers_out = Bytes::make(8, b'\x00')
+  let ok = hid_d__get_num_input_buffers_sys(hid_device_object, number_buffers_out) != b'\x00'
+  if ok { Some(@Win32Runtime.read_u32_le(number_buffers_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hid_d__get_num_input_buffers(hid_device_object : UInt64) -> UInt32? {
+  ignore(hid_device_object)
+  None
+}
+
+///|
+/// `HidD_GetPreparsedData` (`HID.dll`), idiomatic form of the raw `hid_d__get_preparsed_data_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn hid_d__get_preparsed_data(hid_device_object : UInt64) -> UInt64? {
+  let preparsed_data_out = Bytes::make(8, b'\x00')
+  let ok = hid_d__get_preparsed_data_sys(hid_device_object, preparsed_data_out) != b'\x00'
+  if ok { Some(@Win32Runtime.read_u64_le(preparsed_data_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hid_d__get_preparsed_data(hid_device_object : UInt64) -> UInt64? {
+  ignore(hid_device_object)
+  None
+}
 

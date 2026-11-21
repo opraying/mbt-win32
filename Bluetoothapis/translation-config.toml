@@ -31,3 +31,15 @@ BluetoothAuthenticateDeviceEx = true
 
 [link]
 msvc_libs = "bthprops.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+BluetoothDisplayDeviceProperties = true
+BluetoothFindDeviceClose = true
+BluetoothFindFirstDevice = true
+BluetoothFindFirstRadio = true
+BluetoothFindNextDevice = true
+BluetoothFindNextRadio = true
+BluetoothFindRadioClose = true
+BluetoothUnregisterAuthentication = true

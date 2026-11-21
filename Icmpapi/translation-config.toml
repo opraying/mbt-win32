@@ -20,3 +20,10 @@ Icmp6SendEcho2 = true
 
 [link]
 msvc_libs = "iphlpapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+Icmp6CreateFile = true
+IcmpCloseHandle = true
+IcmpCreateFile = true

@@ -90,7 +90,7 @@ pub fn try_inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, s
 
 #cfg(platform="windows")
 pub fn try_inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
-  let st = inet_pton_w(family, psz_addr_string, p_addr_buf)
+  let st = inet_pton_w_sys(family, psz_addr_string, p_addr_buf)
   if st == 1 {
     Ok(())
   } else {
@@ -113,7 +113,7 @@ pub fn try_getaddrinfo(
   p_hints : UInt64,
   pp_result : Bytes,
 ) -> Result[Unit, Int32] {
-  let st = getaddrinfo(p_node_name, p_service_name, p_hints, pp_result)
+  let st = getaddrinfo_sys(p_node_name, p_service_name, p_hints, pp_result)
   if st == 0 {
     Ok(())
   } else {
@@ -156,7 +156,7 @@ pub fn try_inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, str
 
 #cfg(platform="windows")
 pub fn try_inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
-  let st = inet_pton(family, psz_addr_string, p_addr_buf)
+  let st = inet_pton_sys(family, psz_addr_string, p_addr_buf)
   if st == 1 {
     Ok(())
   } else {

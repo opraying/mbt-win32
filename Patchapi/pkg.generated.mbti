@@ -38,6 +38,16 @@ pub const SIZEOF_PATCH_RETAIN_RANGE : Int32 = 12
 
 pub const WIN32_PACKAGE : String = "Patchapi"
 
+pub fn apply_patch_to_file(String, old_file_name? : String, String, apply_option_flags? : UInt32) -> Bool
+
+pub fn create_patch_file(old_file_name? : String, String, String, option_flags? : UInt32, option_data? : UInt64) -> Bool
+
+pub fn extract_patch_header_to_file(String, String) -> Bool
+
+pub fn get_file_patch_signature(String, option_flags? : UInt32, option_data? : UInt64, UInt32, ignore_range_array? : UInt64, UInt32, retain_range_array? : UInt64, UInt32) -> UInt16?
+
+pub fn test_apply_patch_to_file(String, String, apply_option_flags? : UInt32) -> Bool
+
 pub fn try_apply_patch_to_file_a(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
 
 pub fn try_apply_patch_to_file_by_handles(UInt64, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
@@ -48,6 +58,7 @@ pub fn try_create_patch_file_w(Bytes, Bytes, Bytes, UInt32, UInt64) -> Result[Un
 
 pub fn try_extract_patch_header_to_file_w(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_file_patch_signature_w(Bytes, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
 pub fn try_test_apply_patch_to_file_a(Bytes, Bytes, UInt32) -> Result[Unit, UInt32]

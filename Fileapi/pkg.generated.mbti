@@ -52,11 +52,13 @@ pub fn are_ansi() -> Bool
 
 pub fn close_find(UInt64) -> Result[Unit, UInt32]
 
-pub fn create_directory(String) -> Result[Unit, UInt32]
+pub fn create_directory(String, security_attributes? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_file(String, UInt32, UInt32, security_attributes? : UInt64, UInt32, UInt32, h_template_file? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn create_file_owned(String, UInt32, UInt32, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
-pub fn delete_file(String) -> Result[Unit, UInt32]
+pub fn delete_file(String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn disk_free(String) -> DiskSpace raise @Win32Runtime.Win32Failure
 
@@ -66,7 +68,17 @@ pub fn file_exists(String) -> Bool
 
 pub fn file_type(UInt64) -> UInt32
 
+pub fn find_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn flush(UInt64) -> Result[Unit, UInt32]
+
+pub fn flush_file_buffers(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn get_file_attributes(String) -> UInt32
+
+pub fn get_file_size_ex(UInt64) -> Int64 raise @Win32Runtime.Win32Failure
 
 pub fn logical_drive_mask() -> UInt32 raise @Win32Runtime.Win32Failure
 
@@ -82,24 +94,35 @@ pub fn read_handle(UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn read_handle_to_end(UInt64) -> Bytes raise @Win32Runtime.Win32Failure
 
-pub fn remove_directory(String) -> Result[Unit, UInt32]
+pub fn remove_directory(String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_end(UInt64) -> Result[Unit, UInt32]
 
+pub fn set_end_of_file(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_file_pointer_ex(UInt64, Int64, UInt32) -> Int64 raise @Win32Runtime.Win32Failure
+
 pub fn temp_path_string() -> String
 
+#deprecated
 pub fn try_create_directory_w(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_create_file_w(Bytes, UInt32, UInt32, UInt32, UInt32) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_delete_file_a(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_delete_file_w(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_file_attributes_a(Bytes) -> UInt32
 
+#deprecated
 pub fn try_get_file_attributes_w(Bytes) -> UInt32
 
+#deprecated
 pub fn try_remove_directory_w(Bytes) -> Result[Unit, UInt32]
 
 pub fn write_file_bytes(String, Bytes) -> Unit raise @Win32Runtime.Win32Failure

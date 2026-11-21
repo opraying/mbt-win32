@@ -183,7 +183,7 @@ pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "Rtl
 /// - `returned_product_type`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(returned_product_type)
-pub extern "C" fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32, returned_product_type : Bytes) -> Byte = "RtlGetProductInfo"
+pub extern "C" fn rtl_get_product_info_sys(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32, returned_product_type : Bytes) -> Byte = "RtlGetProductInfo"
 
 ///|
 /// Win32 API `RtlInitUnicodeString` (`ntdll.dll`).
@@ -247,4 +247,25 @@ pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"
 #cfg(platform="windows")
 #borrow(context_record)
 pub extern "C" fn rtl_unwind_ex(target_frame : UInt64, target_ip : UInt64, exception_record : UInt64, return_value : UInt64, context_record : Bytes, history_table : UInt64) -> Unit = "RtlUnwindEx"
+
+///|
+/// `RtlGetProductInfo` (`ntdll.dll`), idiomatic form of the raw `rtl_get_product_info_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32) -> UInt32? {
+  let returned_product_type_out = Bytes::make(8, b'\x00')
+  let ok = rtl_get_product_info_sys(os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type_out) != b'\x00'
+  if ok { Some(@Win32Runtime.read_u32_le(returned_product_type_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn rtl_get_product_info(os_major_version : UInt32, os_minor_version : UInt32, sp_major_version : UInt32, sp_minor_version : UInt32) -> UInt32? {
+  ignore(os_major_version)
+  ignore(os_minor_version)
+  ignore(sp_major_version)
+  ignore(sp_minor_version)
+  None
+}
 

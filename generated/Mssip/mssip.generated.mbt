@@ -165,7 +165,7 @@ pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
 #cfg(platform="windows")
 #borrow(ps_new_prov)
-pub extern "C" fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Int32 = "CryptSIPAddProvider"
+pub extern "C" fn crypt_sip_add_provider_sys(ps_new_prov : Bytes) -> Int32 = "CryptSIPAddProvider"
 
 ///|
 /// Win32 API `CryptSIPCreateIndirectData` (`WINTRUST.dll`).
@@ -175,7 +175,7 @@ pub extern "C" fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Int32 = "CryptS
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_indirect_data, p_indirect_data)
-pub extern "C" fn crypt_sip_create_indirect_data(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPCreateIndirectData"
+pub extern "C" fn crypt_sip_create_indirect_data_sys(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPCreateIndirectData"
 
 ///|
 /// Win32 API `CryptSIPGetCaps` (`WINTRUST.dll`).
@@ -205,7 +205,7 @@ pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_encoding_type, pcb_signed_data_msg)
-pub extern "C" fn crypt_sip_get_signed_data_msg(p_subject_info : Bytes, pdw_encoding_type : Bytes, dw_index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPGetSignedDataMsg"
+pub extern "C" fn crypt_sip_get_signed_data_msg_sys(p_subject_info : Bytes, pdw_encoding_type : Bytes, dw_index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPGetSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPLoad` (`CRYPT32.dll`).
@@ -214,7 +214,7 @@ pub extern "C" fn crypt_sip_get_signed_data_msg(p_subject_info : Bytes, pdw_enco
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
 #borrow(pg_subject, p_sip_dispatch)
-pub extern "C" fn crypt_sip_load(pg_subject : Bytes, dw_flags : UInt32, p_sip_dispatch : Bytes) -> Int32 = "CryptSIPLoad"
+pub extern "C" fn crypt_sip_load_sys(pg_subject : Bytes, dw_flags : UInt32, p_sip_dispatch : Bytes) -> Int32 = "CryptSIPLoad"
 
 ///|
 /// Win32 API `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`).
@@ -224,7 +224,7 @@ pub extern "C" fn crypt_sip_load(pg_subject : Bytes, dw_flags : UInt32, p_sip_di
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_index)
-pub extern "C" fn crypt_sip_put_signed_data_msg(p_subject_info : Bytes, dw_encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPPutSignedDataMsg"
+pub extern "C" fn crypt_sip_put_signed_data_msg_sys(p_subject_info : Bytes, dw_encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Int32 = "CryptSIPPutSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPRemoveProvider` (`CRYPT32.dll`).
@@ -232,7 +232,7 @@ pub extern "C" fn crypt_sip_put_signed_data_msg(p_subject_info : Bytes, dw_encod
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
 #cfg(platform="windows")
 #borrow(pg_prov)
-pub extern "C" fn crypt_sip_remove_provider(pg_prov : Bytes) -> Int32 = "CryptSIPRemoveProvider"
+pub extern "C" fn crypt_sip_remove_provider_sys(pg_prov : Bytes) -> Int32 = "CryptSIPRemoveProvider"
 
 ///|
 /// Win32 API `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`).
@@ -240,7 +240,7 @@ pub extern "C" fn crypt_sip_remove_provider(pg_prov : Bytes) -> Int32 = "CryptSI
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info)
-pub extern "C" fn crypt_sip_remove_signed_data_msg(p_subject_info : Bytes, dw_index : UInt32) -> Int32 = "CryptSIPRemoveSignedDataMsg"
+pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(p_subject_info : Bytes, dw_index : UInt32) -> Int32 = "CryptSIPRemoveSignedDataMsg"
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`).
@@ -249,7 +249,7 @@ pub extern "C" fn crypt_sip_remove_signed_data_msg(p_subject_info : Bytes, dw_in
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
 #borrow(pg_subject)
-pub extern "C" fn crypt_sip_retrieve_subject_guid(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuid"
+pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuid"
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`).
@@ -258,7 +258,7 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid(file_name : UInt64, h_file_in 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
 #borrow(pg_subject)
-pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuidForCatalogFile"
+pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(file_name : UInt64, h_file_in : UInt64, pg_subject : Bytes) -> Int32 = "CryptSIPRetrieveSubjectGuidForCatalogFile"
 
 ///|
 /// Win32 API `CryptSIPVerifyIndirectData` (`WINTRUST.dll`).
@@ -267,5 +267,197 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : U
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, p_indirect_data)
-pub extern "C" fn crypt_sip_verify_indirect_data(p_subject_info : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPVerifyIndirectData"
+pub extern "C" fn crypt_sip_verify_indirect_data_sys(p_subject_info : Bytes, p_indirect_data : Bytes) -> Int32 = "CryptSIPVerifyIndirectData"
+
+///|
+/// `CryptSIPAddProvider` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_add_provider_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
+#cfg(platform="windows")
+pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_add_provider_sys(ps_new_prov))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(ps_new_prov)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPCreateIndirectData` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_create_indirect_data_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
+#cfg(platform="windows")
+pub fn crypt_sip_create_indirect_data(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_create_indirect_data_sys(p_subject_info, pcb_indirect_data, p_indirect_data))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_create_indirect_data(p_subject_info : Bytes, pcb_indirect_data : Bytes, p_indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_subject_info)
+  ignore(pcb_indirect_data)
+  ignore(p_indirect_data)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPGetSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_get_signed_data_msg_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
+#cfg(platform="windows")
+pub fn crypt_sip_get_signed_data_msg(p_subject_info : Bytes, pdw_encoding_type : Bytes, index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_get_signed_data_msg_sys(p_subject_info, pdw_encoding_type, index, pcb_signed_data_msg, pb_signed_data_msg))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_get_signed_data_msg(p_subject_info : Bytes, pdw_encoding_type : Bytes, index : UInt32, pcb_signed_data_msg : Bytes, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_subject_info)
+  ignore(pdw_encoding_type)
+  ignore(index)
+  ignore(pcb_signed_data_msg)
+  ignore(pb_signed_data_msg)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPLoad` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_load_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
+#cfg(platform="windows")
+pub fn crypt_sip_load(pg_subject : Bytes, flags? : UInt32 = 0U, p_sip_dispatch : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_load_sys(pg_subject, flags, p_sip_dispatch))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_load(pg_subject : Bytes, flags? : UInt32 = 0U, p_sip_dispatch : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pg_subject)
+  ignore(flags)
+  ignore(p_sip_dispatch)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_put_signed_data_msg_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
+#cfg(platform="windows")
+pub fn crypt_sip_put_signed_data_msg(p_subject_info : Bytes, encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_put_signed_data_msg_sys(p_subject_info, encoding_type, pdw_index, cb_signed_data_msg, pb_signed_data_msg))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_put_signed_data_msg(p_subject_info : Bytes, encoding_type : UInt32, pdw_index : Bytes, cb_signed_data_msg : UInt32, pb_signed_data_msg : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_subject_info)
+  ignore(encoding_type)
+  ignore(pdw_index)
+  ignore(cb_signed_data_msg)
+  ignore(pb_signed_data_msg)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPRemoveProvider` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_remove_provider_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
+#cfg(platform="windows")
+pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_remove_provider_sys(pg_prov))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(pg_prov)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_remove_signed_data_msg_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
+#cfg(platform="windows")
+pub fn crypt_sip_remove_signed_data_msg(p_subject_info : Bytes, index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_remove_signed_data_msg_sys(p_subject_info, index))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_remove_signed_data_msg(p_subject_info : Bytes, index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_subject_info)
+  ignore(index)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_retrieve_subject_guid_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
+#cfg(platform="windows")
+pub fn crypt_sip_retrieve_subject_guid(file_name : String, h_file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), h_file_in, pg_subject))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_retrieve_subject_guid(file_name : String, h_file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_name)
+  ignore(h_file_in)
+  ignore(pg_subject)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_retrieve_subject_guid_for_catalog_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
+#cfg(platform="windows")
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, h_file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_for_catalog_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), h_file_in, pg_subject))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, h_file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_name)
+  ignore(h_file_in)
+  ignore(pg_subject)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CryptSIPVerifyIndirectData` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_verify_indirect_data_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
+#cfg(platform="windows")
+pub fn crypt_sip_verify_indirect_data(p_subject_info : Bytes, p_indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(crypt_sip_verify_indirect_data_sys(p_subject_info, p_indirect_data))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn crypt_sip_verify_indirect_data(p_subject_info : Bytes, p_indirect_data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_subject_info)
+  ignore(p_indirect_data)
+  @Win32Runtime.raise_not_implemented()
+}
 

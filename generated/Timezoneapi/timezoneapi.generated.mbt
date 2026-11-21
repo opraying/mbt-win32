@@ -116,7 +116,7 @@ pub extern "C" fn enum_dynamic_time_zone_information(dw_index : UInt32, lp_time_
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_file_time, lp_system_time)
-pub extern "C" fn file_time_to_system_time(lp_file_time : Bytes, lp_system_time : Bytes) -> Int32 = "FileTimeToSystemTime"
+pub extern "C" fn file_time_to_system_time_sys(lp_file_time : Bytes, lp_system_time : Bytes) -> Int32 = "FileTimeToSystemTime"
 
 ///|
 /// Win32 API `GetDynamicTimeZoneInformation` (`KERNEL32.dll`).
@@ -194,7 +194,7 @@ pub extern "C" fn set_time_zone_information(lp_time_zone_information : Bytes) ->
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time, lp_file_time)
-pub extern "C" fn system_time_to_file_time(lp_system_time : Bytes, lp_file_time : Bytes) -> Int32 = "SystemTimeToFileTime"
+pub extern "C" fn system_time_to_file_time_sys(lp_system_time : Bytes, lp_file_time : Bytes) -> Int32 = "SystemTimeToFileTime"
 
 ///|
 /// Win32 API `SystemTimeToTzSpecificLocalTime` (`KERNEL32.dll`).
@@ -225,4 +225,40 @@ pub extern "C" fn system_time_to_tz_specific_local_time_ex(lp_time_zone_informat
 #cfg(platform="windows")
 #borrow(lp_local_time, lp_universal_time)
 pub extern "C" fn tz_specific_local_time_to_system_time(lp_time_zone_information : UInt64, lp_local_time : Bytes, lp_universal_time : Bytes) -> Int32 = "TzSpecificLocalTimeToSystemTime"
+
+///|
+/// `FileTimeToSystemTime` (`KERNEL32.dll`), idiomatic form of the raw `file_time_to_system_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
+#cfg(platform="windows")
+pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(file_time_to_system_time_sys(file_time, system_time))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_time)
+  ignore(system_time)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SystemTimeToFileTime` (`KERNEL32.dll`), idiomatic form of the raw `system_time_to_file_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>
+#cfg(platform="windows")
+pub fn system_time_to_file_time(system_time : Bytes, file_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(system_time_to_file_time_sys(system_time, file_time))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn system_time_to_file_time(system_time : Bytes, file_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(system_time)
+  ignore(file_time)
+  @Win32Runtime.raise_not_implemented()
+}
 

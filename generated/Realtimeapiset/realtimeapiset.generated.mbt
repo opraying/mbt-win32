@@ -12,7 +12,7 @@ pub const WIN32_PACKAGE : String = "Realtimeapiset"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_counter_value)
-pub extern "C" fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64, lp_performance_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertAuxiliaryCounterToPerformanceCounter"
+pub extern "C" fn convert_auxiliary_counter_to_performance_counter_sys(ull_auxiliary_counter_value : UInt64, lp_performance_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertAuxiliaryCounterToPerformanceCounter"
 
 ///|
 /// Win32 API `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`).
@@ -21,7 +21,7 @@ pub extern "C" fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_value)
-pub extern "C" fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64, lp_auxiliary_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertPerformanceCounterToAuxiliaryCounter"
+pub extern "C" fn convert_performance_counter_to_auxiliary_counter_sys(ull_performance_counter_value : UInt64, lp_auxiliary_counter_value : Bytes, lp_conversion_error : UInt64) -> Int32 = "ConvertPerformanceCounterToAuxiliaryCounter"
 
 ///|
 /// Win32 API `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`).
@@ -29,7 +29,7 @@ pub extern "C" fn convert_performance_counter_to_auxiliary_counter(ull_performan
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_frequency)
-pub extern "C" fn query_auxiliary_counter_frequency(lp_auxiliary_counter_frequency : Bytes) -> Int32 = "QueryAuxiliaryCounterFrequency"
+pub extern "C" fn query_auxiliary_counter_frequency_sys(lp_auxiliary_counter_frequency : Bytes) -> Int32 = "QueryAuxiliaryCounterFrequency"
 
 ///|
 /// Win32 API `QueryInterruptTime` (`api-ms-win-core-realtime-l1-1-1.dll`).
@@ -53,7 +53,7 @@ pub extern "C" fn query_interrupt_time_precise(lp_interrupt_time_precise : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
-pub extern "C" fn query_process_cycle_time(process_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryProcessCycleTime"
+pub extern "C" fn query_process_cycle_time_sys(process_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryProcessCycleTime"
 
 ///|
 /// Win32 API `QueryThreadCycleTime` (`KERNEL32.dll`).
@@ -61,7 +61,7 @@ pub extern "C" fn query_process_cycle_time(process_handle : UInt64, cycle_time :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
-pub extern "C" fn query_thread_cycle_time(thread_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryThreadCycleTime"
+pub extern "C" fn query_thread_cycle_time_sys(thread_handle : UInt64, cycle_time : Bytes) -> Int32 = "QueryThreadCycleTime"
 
 ///|
 /// Win32 API `QueryUnbiasedInterruptTime` (`KERNEL32.dll`).
@@ -69,7 +69,7 @@ pub extern "C" fn query_thread_cycle_time(thread_handle : UInt64, cycle_time : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
 #cfg(platform="windows")
 #borrow(unbiased_time)
-pub extern "C" fn query_unbiased_interrupt_time(unbiased_time : Bytes) -> Int32 = "QueryUnbiasedInterruptTime"
+pub extern "C" fn query_unbiased_interrupt_time_sys(unbiased_time : Bytes) -> Int32 = "QueryUnbiasedInterruptTime"
 
 ///|
 /// Win32 API `QueryUnbiasedInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
@@ -78,4 +78,125 @@ pub extern "C" fn query_unbiased_interrupt_time(unbiased_time : Bytes) -> Int32 
 #cfg(platform="windows")
 #borrow(lp_unbiased_interrupt_time_precise)
 pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_time_precise : Bytes) -> Unit = "QueryUnbiasedInterruptTimePrecise"
+
+///|
+/// `ConvertAuxiliaryCounterToPerformanceCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_auxiliary_counter_to_performance_counter_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
+#cfg(platform="windows")
+pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let performance_counter_value_out = Bytes::make(8, b'\x00')
+  let conversion_error_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(conversion_error_out)
+  @Win32Runtime.check_hresult(convert_auxiliary_counter_to_performance_counter_sys(ull_auxiliary_counter_value, performance_counter_value_out, @Win32Runtime.bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le(performance_counter_value_out, 0), @Win32Runtime.read_u64_le(conversion_error_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(ull_auxiliary_counter_value)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_performance_counter_to_auxiliary_counter_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
+#cfg(platform="windows")
+pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let auxiliary_counter_value_out = Bytes::make(8, b'\x00')
+  let conversion_error_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(conversion_error_out)
+  @Win32Runtime.check_hresult(convert_performance_counter_to_auxiliary_counter_sys(ull_performance_counter_value, auxiliary_counter_value_out, @Win32Runtime.bytes_ptr(conversion_error_out)))
+  (@Win32Runtime.read_u64_le(auxiliary_counter_value_out, 0), @Win32Runtime.read_u64_le(conversion_error_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_value : UInt64) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(ull_performance_counter_value)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `query_auxiliary_counter_frequency_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
+#cfg(platform="windows")
+pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Failure {
+  let auxiliary_counter_frequency_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(query_auxiliary_counter_frequency_sys(auxiliary_counter_frequency_out))
+  @Win32Runtime.read_u64_le(auxiliary_counter_frequency_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryProcessCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_process_cycle_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
+#cfg(platform="windows")
+pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let cycle_time_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_process_cycle_time_sys(process_handle, cycle_time_out))
+  @Win32Runtime.read_u64_le(cycle_time_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(process_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryThreadCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_thread_cycle_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
+#cfg(platform="windows")
+pub fn query_thread_cycle_time(thread_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let cycle_time_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_thread_cycle_time_sys(thread_handle, cycle_time_out))
+  @Win32Runtime.read_u64_le(cycle_time_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_thread_cycle_time(thread_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(thread_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryUnbiasedInterruptTime` (`KERNEL32.dll`), idiomatic form of the raw `query_unbiased_interrupt_time_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
+#cfg(platform="windows")
+pub fn query_unbiased_interrupt_time() -> UInt64? {
+  let unbiased_time_out = Bytes::make(8, b'\x00')
+  let ok = query_unbiased_interrupt_time_sys(unbiased_time_out) != 0
+  if ok { Some(@Win32Runtime.read_u64_le(unbiased_time_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_unbiased_interrupt_time() -> UInt64? {
+  None
+}
 

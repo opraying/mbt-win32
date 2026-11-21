@@ -145,7 +145,7 @@ pub fn change_notify_deregister(ul_id : UInt32) -> Result[Unit, @Win32Runtime.Wi
 
 #cfg(platform="windows")
 pub fn create_directory(hwnd : UInt64, psz_path : UInt64) -> Result[Unit, Int32] {
-  let st = sh_create_directory(hwnd, psz_path)
+  let st = sh_create_directory_sys(hwnd, psz_path)
   if st == 0 {
     Ok(())
   } else {
@@ -218,11 +218,13 @@ pub fn free_mem(pv : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `sh_get_folder_path`")
 pub fn get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(sh_get_folder_path_a(hwnd, csidl, h_token, dw_flags, psz_path))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `sh_get_folder_path`")
 pub fn get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Result[Unit, Int32] {
   ignore(hwnd)
   ignore(csidl)
@@ -233,11 +235,13 @@ pub fn get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flag
 }
 
 #cfg(platform="windows")
+#deprecated("use `sh_get_folder_path`")
 pub fn get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(sh_get_folder_path_w(hwnd, csidl, h_token, dw_flags, psz_path))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `sh_get_folder_path`")
 pub fn get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Result[Unit, Int32] {
   ignore(hwnd)
   ignore(csidl)
@@ -248,11 +252,13 @@ pub fn get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flag
 }
 
 #cfg(platform="windows")
+#deprecated("use `sh_get_special_folder_path`")
 pub fn get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(sh_get_special_folder_path_a(hwnd, psz_path, csidl, f_create))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `sh_get_special_folder_path`")
 pub fn get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd)
   ignore(psz_path)
@@ -262,11 +268,13 @@ pub fn get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64, csidl : Int32
 }
 
 #cfg(platform="windows")
+#deprecated("use `sh_get_special_folder_path`")
 pub fn get_special_folder_path_w(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(sh_get_special_folder_path_w(hwnd, psz_path, csidl, f_create))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `sh_get_special_folder_path`")
 pub fn get_special_folder_path_w(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd)
   ignore(psz_path)

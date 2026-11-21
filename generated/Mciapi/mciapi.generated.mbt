@@ -20,7 +20,7 @@ pub extern "C" fn mci_get_device_ida(psz_device : UInt64) -> UInt32 = "mciGetDev
 /// Win32 API `mciGetDeviceIDW` (`WINMM.dll`).
 /// - `psz_device`: pointer typedef `PWSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn mci_get_device_idw(psz_device : UInt64) -> UInt32 = "mciGetDeviceIDW"
+pub extern "C" fn mci_get_device_idw_sys(psz_device : UInt64) -> UInt32 = "mciGetDeviceIDW"
 
 ///|
 /// Win32 API `mciGetErrorStringA` (`WINMM.dll`).
@@ -59,4 +59,64 @@ pub extern "C" fn mci_send_string_a(lpstr_command : UInt64, lpstr_return_string 
 /// - `hwnd_callback`: pointer typedef `HWND` (addr; optional, 0=NULL)
 #cfg(platform="windows")
 pub extern "C" fn mci_send_string_w(lpstr_command : UInt64, lpstr_return_string : UInt64, u_return_length : UInt32, hwnd_callback : UInt64) -> UInt32 = "mciSendStringW"
+
+///|
+/// `mciGetDeviceIDW` (`WINMM.dll`), idiomatic form of the raw `mci_get_device_idw_sys`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn mci_get_device_idw(device : String) -> UInt32 {
+  let device_w = @Win32Runtime.to_wide_cstr(device)
+  defer @Win32Runtime.keep_alive(device_w)
+  mci_get_device_idw_sys(@Win32Runtime.wide_cstr_ptr(device_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn mci_get_device_idw(device : String) -> UInt32 {
+  ignore(device)
+  0U
+}
+
+///|
+/// `mciGetErrorStringW` (`WINMM.dll`), idiomatic form of the raw `mci_get_error_string_w`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn mci_get_error_string(mcierr : UInt32, cch_text : UInt32) -> UInt16? {
+  let text_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(text_out)
+  let ok = mci_get_error_string_w(mcierr, @Win32Runtime.bytes_ptr(text_out), cch_text) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(text_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn mci_get_error_string(mcierr : UInt32, cch_text : UInt32) -> UInt16? {
+  ignore(mcierr)
+  ignore(cch_text)
+  None
+}
+
+///|
+/// `mciSendStringW` (`WINMM.dll`), idiomatic form of the raw `mci_send_string_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn mci_send_string(lpstr_command : String, return_length : UInt32, hwnd_callback? : UInt64 = 0UL) -> (UInt32, UInt16) {
+  let lpstr_command_w = @Win32Runtime.to_wide_cstr(lpstr_command)
+  defer @Win32Runtime.keep_alive(lpstr_command_w)
+  let lpstr_return_string_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(lpstr_return_string_out)
+  let r = mci_send_string_w(@Win32Runtime.wide_cstr_ptr(lpstr_command_w), @Win32Runtime.bytes_ptr(lpstr_return_string_out), return_length, hwnd_callback)
+  (r, @Win32Runtime.read_u16_le(lpstr_return_string_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn mci_send_string(lpstr_command : String, return_length : UInt32, hwnd_callback? : UInt64 = 0UL) -> (UInt32, UInt16) {
+  ignore(lpstr_command)
+  ignore(return_length)
+  ignore(hwnd_callback)
+  (0U, 0)
+}
 

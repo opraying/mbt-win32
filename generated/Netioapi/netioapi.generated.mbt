@@ -183,7 +183,7 @@ pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
 /// Win32 API `CancelMibChangeNotify2` (`IPHLPAPI.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
 #cfg(platform="windows")
-pub extern "C" fn cancel_mib_change_notify2(notification_handle : UInt64) -> UInt32 = "CancelMibChangeNotify2"
+pub extern "C" fn cancel_mib_change_notify2_sys(notification_handle : UInt64) -> UInt32 = "CancelMibChangeNotify2"
 
 ///|
 /// Win32 API `ConvertInterfaceAliasToLuid` (`IPHLPAPI.dll`).
@@ -192,7 +192,7 @@ pub extern "C" fn cancel_mib_change_notify2(notification_handle : UInt64) -> UIn
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_alias_to_luid(interface_alias : UInt64, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceAliasToLuid"
+pub extern "C" fn convert_interface_alias_to_luid_sys(interface_alias : UInt64, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceAliasToLuid"
 
 ///|
 /// Win32 API `ConvertInterfaceIndexToLuid` (`IPHLPAPI.dll`).
@@ -200,7 +200,7 @@ pub extern "C" fn convert_interface_alias_to_luid(interface_alias : UInt64, inte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceIndexToLuid"
+pub extern "C" fn convert_interface_index_to_luid_sys(interface_index : UInt32, interface_luid : Bytes) -> UInt32 = "ConvertInterfaceIndexToLuid"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`).
@@ -209,7 +209,7 @@ pub extern "C" fn convert_interface_index_to_luid(interface_index : UInt32, inte
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
 #borrow(interface_luid)
-pub extern "C" fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias : UInt64, length : UInt64) -> UInt32 = "ConvertInterfaceLuidToAlias"
+pub extern "C" fn convert_interface_luid_to_alias_sys(interface_luid : Bytes, interface_alias : UInt64, length : UInt64) -> UInt32 = "ConvertInterfaceLuidToAlias"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`).
@@ -218,7 +218,7 @@ pub extern "C" fn convert_interface_luid_to_alias(interface_luid : Bytes, interf
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
 #cfg(platform="windows")
 #borrow(interface_luid, interface_index)
-pub extern "C" fn convert_interface_luid_to_index(interface_luid : Bytes, interface_index : Bytes) -> UInt32 = "ConvertInterfaceLuidToIndex"
+pub extern "C" fn convert_interface_luid_to_index_sys(interface_luid : Bytes, interface_index : Bytes) -> UInt32 = "ConvertInterfaceLuidToIndex"
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`).
@@ -243,7 +243,7 @@ pub extern "C" fn convert_interface_name_to_luid_w(interface_name : UInt64, inte
 /// - `mask_length`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
 #cfg(platform="windows")
-pub extern "C" fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> UInt32 = "ConvertIpv4MaskToLength"
+pub extern "C" fn convert_ipv4_mask_to_length_sys(mask : UInt32, mask_length : UInt64) -> UInt32 = "ConvertIpv4MaskToLength"
 
 ///|
 /// Win32 API `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`).
@@ -251,7 +251,7 @@ pub extern "C" fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
 #cfg(platform="windows")
 #borrow(mask)
-pub extern "C" fn convert_length_to_ipv4_mask(mask_length : UInt32, mask : Bytes) -> UInt32 = "ConvertLengthToIpv4Mask"
+pub extern "C" fn convert_length_to_ipv4_mask_sys(mask_length : UInt32, mask : Bytes) -> UInt32 = "ConvertLengthToIpv4Mask"
 
 ///|
 /// Win32 API `FreeMibTable` (`IPHLPAPI.dll`).
@@ -278,7 +278,7 @@ pub extern "C" fn get_default_compartment_id() -> UInt32 = "GetDefaultCompartmen
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getifentry2>
 #cfg(platform="windows")
 #borrow(row)
-pub extern "C" fn get_if_entry2(row : Bytes) -> UInt32 = "GetIfEntry2"
+pub extern "C" fn get_if_entry2_sys(row : Bytes) -> UInt32 = "GetIfEntry2"
 
 ///|
 /// Win32 API `GetIfTable2` (`IPHLPAPI.dll`).
@@ -286,7 +286,7 @@ pub extern "C" fn get_if_entry2(row : Bytes) -> UInt32 = "GetIfEntry2"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getiftable2>
 #cfg(platform="windows")
 #borrow(table)
-pub extern "C" fn get_if_table2(table : Bytes) -> UInt32 = "GetIfTable2"
+pub extern "C" fn get_if_table2_sys(table : Bytes) -> UInt32 = "GetIfTable2"
 
 ///|
 /// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
@@ -294,13 +294,13 @@ pub extern "C" fn get_if_table2(table : Bytes) -> UInt32 = "GetIfTable2"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
 #borrow(connectivity_hint)
-pub extern "C" fn get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 = "GetNetworkConnectivityHint"
+pub extern "C" fn get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 = "GetNetworkConnectivityHint"
 
 ///|
 /// Win32 API `SetCurrentThreadCompartmentId` (`IPHLPAPI.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>
 #cfg(platform="windows")
-pub extern "C" fn set_current_thread_compartment_id(compartment_id : UInt32) -> UInt32 = "SetCurrentThreadCompartmentId"
+pub extern "C" fn set_current_thread_compartment_id_sys(compartment_id : UInt32) -> UInt32 = "SetCurrentThreadCompartmentId"
 
 ///|
 /// Win32 API `if_indextoname` (`IPHLPAPI.dll`).
@@ -315,4 +315,251 @@ pub extern "C" fn if_indextoname(interface_index : UInt32, interface_name : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-if_nametoindex>
 #cfg(platform="windows")
 pub extern "C" fn if_nametoindex(interface_name : UInt64) -> UInt32 = "if_nametoindex"
+
+///|
+/// `CancelMibChangeNotify2` (`IPHLPAPI.dll`), idiomatic form of the raw `cancel_mib_change_notify2_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
+#cfg(platform="windows")
+pub fn cancel_mib_change_notify2(notification_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(cancel_mib_change_notify2_sys(notification_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cancel_mib_change_notify2(notification_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(notification_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceAliasToLuid` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_alias_to_luid_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
+#cfg(platform="windows")
+pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let interface_alias_w = @Win32Runtime.to_wide_cstr(interface_alias)
+  defer @Win32Runtime.keep_alive(interface_alias_w)
+  @Win32Runtime.check_win32_error(convert_interface_alias_to_luid_sys(@Win32Runtime.wide_cstr_ptr(interface_alias_w), interface_luid))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(interface_alias)
+  ignore(interface_luid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceIndexToLuid` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_index_to_luid_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
+#cfg(platform="windows")
+pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(convert_interface_index_to_luid_sys(interface_index, interface_luid))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(interface_index)
+  ignore(interface_luid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_alias_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
+#cfg(platform="windows")
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let interface_alias_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(interface_alias_out)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_alias_sys(interface_luid, @Win32Runtime.bytes_ptr(interface_alias_out), length))
+  @Win32Runtime.read_u16_le(interface_alias_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_luid_to_alias(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(interface_luid)
+  ignore(length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_index_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
+#cfg(platform="windows")
+pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let interface_index_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_index_sys(interface_luid, interface_index_out))
+  @Win32Runtime.read_u32_le(interface_index_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(interface_luid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_name_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
+#cfg(platform="windows")
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let interface_name_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(interface_name_out)
+  @Win32Runtime.check_win32_error(convert_interface_luid_to_name_w(interface_luid, @Win32Runtime.bytes_ptr(interface_name_out), length))
+  @Win32Runtime.read_u16_le(interface_name_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_luid_to_name(interface_luid : Bytes, length : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(interface_luid)
+  ignore(length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertInterfaceNameToLuidW` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_name_to_luid_w`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacenametoluidw>
+#cfg(platform="windows")
+pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let interface_name_w = @Win32Runtime.to_wide_cstr(interface_name)
+  defer @Win32Runtime.keep_alive(interface_name_w)
+  @Win32Runtime.check_win32_error(convert_interface_name_to_luid_w(@Win32Runtime.wide_cstr_ptr(interface_name_w), interface_luid))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(interface_name)
+  ignore(interface_luid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertIpv4MaskToLength` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_ipv4_mask_to_length_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
+#cfg(platform="windows")
+pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(convert_ipv4_mask_to_length_sys(mask, mask_length))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(mask)
+  ignore(mask_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_length_to_ipv4_mask_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
+#cfg(platform="windows")
+pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let mask_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(convert_length_to_ipv4_mask_sys(mask_length, mask_out))
+  @Win32Runtime.read_u32_le(mask_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(mask_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetIfEntry2` (`IPHLPAPI.dll`), idiomatic form of the raw `get_if_entry2_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getifentry2>
+#cfg(platform="windows")
+pub fn get_if_entry2(row : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(get_if_entry2_sys(row))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_if_entry2(row : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(row)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetIfTable2` (`IPHLPAPI.dll`), idiomatic form of the raw `get_if_table2_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getiftable2>
+#cfg(platform="windows")
+pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure {
+  let table_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(get_if_table2_sys(table_out))
+  @Win32Runtime.read_u64_le(table_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetNetworkConnectivityHint` (`IPHLPAPI.dll`), idiomatic form of the raw `get_network_connectivity_hint_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
+#cfg(platform="windows")
+pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(get_network_connectivity_hint_sys(connectivity_hint))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(connectivity_hint)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetCurrentThreadCompartmentId` (`IPHLPAPI.dll`), idiomatic form of the raw `set_current_thread_compartment_id_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>
+#cfg(platform="windows")
+pub fn set_current_thread_compartment_id(compartment_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(set_current_thread_compartment_id_sys(compartment_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_current_thread_compartment_id(compartment_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(compartment_id)
+  @Win32Runtime.raise_not_implemented()
+}
 

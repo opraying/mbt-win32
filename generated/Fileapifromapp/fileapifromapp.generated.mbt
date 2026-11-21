@@ -91,7 +91,7 @@ pub extern "C" fn create_file_from_app_w(lp_file_name : UInt64, dw_desired_acces
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
-pub extern "C" fn create_file_mapping_from_app(h_file : UInt64, security_attributes : UInt64, page_protection : UInt32, maximum_size : UInt64, name : UInt64) -> UInt64 = "CreateFileMappingFromApp"
+pub extern "C" fn create_file_mapping_from_app_sys(h_file : UInt64, security_attributes : UInt64, page_protection : UInt32, maximum_size : UInt64, name : UInt64) -> UInt64 = "CreateFileMappingFromApp"
 
 ///|
 /// Win32 API `DeleteFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
@@ -195,5 +195,258 @@ pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
 #borrow(old_protection)
-pub extern "C" fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : Bytes) -> Int32 = "VirtualProtectFromApp"
+pub extern "C" fn virtual_protect_from_app_sys(address : UInt64, size : UInt64, new_protection : UInt32, old_protection : Bytes) -> Int32 = "VirtualProtectFromApp"
+
+///|
+/// `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `copy_file_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-copyfilefromappw>
+#cfg(platform="windows")
+pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, fail_if_exists : Bool) -> Bool {
+  let existing_file_name_w = @Win32Runtime.to_wide_cstr(existing_file_name)
+  defer @Win32Runtime.keep_alive(existing_file_name_w)
+  let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
+  defer @Win32Runtime.keep_alive(new_file_name_w)
+  copy_file_from_app_w(@Win32Runtime.wide_cstr_ptr(existing_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w), if fail_if_exists { 1 } else { 0 }) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, fail_if_exists : Bool) -> Bool {
+  ignore(existing_file_name)
+  ignore(new_file_name)
+  ignore(fail_if_exists)
+  false
+}
+
+///|
+/// `CreateDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_directory_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createdirectoryfromappw>
+#cfg(platform="windows")
+pub fn create_directory_from_app(path_name : String, security_attributes? : UInt64 = 0UL) -> Bool {
+  let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
+  defer @Win32Runtime.keep_alive(path_name_w)
+  create_directory_from_app_w(@Win32Runtime.wide_cstr_ptr(path_name_w), security_attributes) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_directory_from_app(path_name : String, security_attributes? : UInt64 = 0UL) -> Bool {
+  ignore(path_name)
+  ignore(security_attributes)
+  false
+}
+
+///|
+/// `CreateFile2FromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_file2_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
+#cfg(platform="windows")
+pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, p_create_ex_params? : UInt64 = 0UL) -> UInt64 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  create_file2_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, creation_disposition, p_create_ex_params)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, p_create_ex_params? : UInt64 = 0UL) -> UInt64 {
+  ignore(file_name)
+  ignore(desired_access)
+  ignore(share_mode)
+  ignore(creation_disposition)
+  ignore(p_create_ex_params)
+  0UL
+}
+
+///|
+/// `CreateFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_file_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
+#cfg(platform="windows")
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, h_template_file)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, security_attributes? : UInt64 = 0UL, creation_disposition : UInt32, flags_and_attributes : UInt32, h_template_file? : UInt64 = 0UL) -> UInt64 {
+  ignore(file_name)
+  ignore(desired_access)
+  ignore(share_mode)
+  ignore(security_attributes)
+  ignore(creation_disposition)
+  ignore(flags_and_attributes)
+  ignore(h_template_file)
+  0UL
+}
+
+///|
+/// `CreateFileMappingFromApp` (`KERNEL32.dll`), idiomatic form of the raw `create_file_mapping_from_app_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
+#cfg(platform="windows")
+pub fn create_file_mapping_from_app(h_file : UInt64, security_attributes? : UInt64 = 0UL, page_protection : UInt32, maximum_size : UInt64, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  @Win32Runtime.check_win32_handle(create_file_mapping_from_app_sys(h_file, security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_file_mapping_from_app(h_file : UInt64, security_attributes? : UInt64 = 0UL, page_protection : UInt32, maximum_size : UInt64, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_file)
+  ignore(security_attributes)
+  ignore(page_protection)
+  ignore(maximum_size)
+  ignore(name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `delete_file_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-deletefilefromappw>
+#cfg(platform="windows")
+pub fn delete_file_from_app(file_name : String) -> Bool {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  delete_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_file_from_app(file_name : String) -> Bool {
+  ignore(file_name)
+  false
+}
+
+///|
+/// `GetFileAttributesExFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `get_file_attributes_ex_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
+#cfg(platform="windows")
+pub fn get_file_attributes_ex_from_app(file_name : String, f_info_level_id : Int32, file_information : UInt64) -> Bool {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  get_file_attributes_ex_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), f_info_level_id, file_information) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_file_attributes_ex_from_app(file_name : String, f_info_level_id : Int32, file_information : UInt64) -> Bool {
+  ignore(file_name)
+  ignore(f_info_level_id)
+  ignore(file_information)
+  false
+}
+
+///|
+/// `MoveFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `move_file_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-movefilefromappw>
+#cfg(platform="windows")
+pub fn move_file_from_app(existing_file_name : String, new_file_name : String) -> Bool {
+  let existing_file_name_w = @Win32Runtime.to_wide_cstr(existing_file_name)
+  defer @Win32Runtime.keep_alive(existing_file_name_w)
+  let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
+  defer @Win32Runtime.keep_alive(new_file_name_w)
+  move_file_from_app_w(@Win32Runtime.wide_cstr_ptr(existing_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn move_file_from_app(existing_file_name : String, new_file_name : String) -> Bool {
+  ignore(existing_file_name)
+  ignore(new_file_name)
+  false
+}
+
+///|
+/// `RemoveDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `remove_directory_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-removedirectoryfromappw>
+#cfg(platform="windows")
+pub fn remove_directory_from_app(path_name : String) -> Bool {
+  let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
+  defer @Win32Runtime.keep_alive(path_name_w)
+  remove_directory_from_app_w(@Win32Runtime.wide_cstr_ptr(path_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn remove_directory_from_app(path_name : String) -> Bool {
+  ignore(path_name)
+  false
+}
+
+///|
+/// `ReplaceFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `replace_file_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-replacefilefromappw>
+#cfg(platform="windows")
+pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name : String, backup_file_name? : String, replace_flags? : UInt32 = 0U) -> Bool {
+  let replaced_file_name_w = @Win32Runtime.to_wide_cstr(replaced_file_name)
+  defer @Win32Runtime.keep_alive(replaced_file_name_w)
+  let replacement_file_name_w = @Win32Runtime.to_wide_cstr(replacement_file_name)
+  defer @Win32Runtime.keep_alive(replacement_file_name_w)
+  let backup_file_name_w = backup_file_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(backup_file_name_w)
+  replace_file_from_app_w(@Win32Runtime.wide_cstr_ptr(replaced_file_name_w), @Win32Runtime.wide_cstr_ptr(replacement_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(backup_file_name_w), replace_flags, 0UL, 0UL) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name : String, backup_file_name? : String, replace_flags? : UInt32 = 0U) -> Bool {
+  ignore(replaced_file_name)
+  ignore(replacement_file_name)
+  ignore(backup_file_name)
+  ignore(replace_flags)
+  false
+}
+
+///|
+/// `SetFileAttributesFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `set_file_attributes_from_app_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-setfileattributesfromappw>
+#cfg(platform="windows")
+pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32) -> Bool {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  set_file_attributes_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), file_attributes) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32) -> Bool {
+  ignore(file_name)
+  ignore(file_attributes)
+  false
+}
+
+///|
+/// `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`), idiomatic form of the raw `virtual_protect_from_app_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
+#cfg(platform="windows")
+pub fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let old_protection_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(virtual_protect_from_app_sys(address, size, new_protection, old_protection_out))
+  @Win32Runtime.read_u32_le(old_protection_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn virtual_protect_from_app(address : UInt64, size : UInt64, new_protection : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(address)
+  ignore(size)
+  ignore(new_protection)
+  @Win32Runtime.raise_not_implemented()
+}
 

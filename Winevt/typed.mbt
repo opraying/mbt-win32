@@ -3,22 +3,26 @@
 /// BOOL → `result_from_bool`; open/create/query return raw handles.
 
 #cfg(platform="windows")
+#deprecated("use `evt_cancel`")
 pub fn cancel(object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_cancel(object))
+  @Win32Runtime.result_from_bool(evt_cancel_sys(object))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_cancel`")
 pub fn cancel(object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(object)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_close`")
 pub fn close(object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_close(object))
+  @Win32Runtime.result_from_bool(evt_close_sys(object))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_close`")
 pub fn close(object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(object)
   Ok(())
@@ -62,11 +66,13 @@ pub fn get_extended_status(buffer_size : UInt32, buffer : UInt64, buffer_used : 
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_next`")
 pub fn next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, flags : UInt32, returned : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_next(result_set, events_size, events, timeout, flags, returned))
+  @Win32Runtime.result_from_bool(evt_next_sys(result_set, events_size, events, timeout, flags, returned))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_next`")
 pub fn next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout : UInt32, flags : UInt32, returned : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(result_set)
   ignore(events_size)
@@ -78,11 +84,13 @@ pub fn next(result_set : UInt64, events_size : UInt32, events : Bytes, timeout :
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_next_channel_path`")
 pub fn next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer : UInt64, channel_path_buffer_used : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_next_channel_path(channel_enum, channel_path_buffer_size, channel_path_buffer, channel_path_buffer_used))
+  @Win32Runtime.result_from_bool(evt_next_channel_path_sys(channel_enum, channel_path_buffer_size, channel_path_buffer, channel_path_buffer_used))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_next_channel_path`")
 pub fn next_channel_path(channel_enum : UInt64, channel_path_buffer_size : UInt32, channel_path_buffer : UInt64, channel_path_buffer_used : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(channel_enum)
   ignore(channel_path_buffer_size)
@@ -145,11 +153,13 @@ pub fn query(session : UInt64, path : UInt64, query : UInt64, flags : UInt32) ->
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_render`")
 pub fn render(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size : UInt32, buffer : UInt64, buffer_used : Bytes, property_count : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_render(context, fragment, flags, buffer_size, buffer, buffer_used, property_count))
+  @Win32Runtime.result_from_bool(evt_render_sys(context, fragment, flags, buffer_size, buffer, buffer_used, property_count))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_render`")
 pub fn render(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size : UInt32, buffer : UInt64, buffer_used : Bytes, property_count : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(context)
   ignore(fragment)
@@ -162,11 +172,13 @@ pub fn render(context : UInt64, fragment : UInt64, flags : UInt32, buffer_size :
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_seek`")
 pub fn seek(result_set : UInt64, position : Int64, bookmark : UInt64, timeout : UInt32, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_seek(result_set, position, bookmark, timeout, flags))
+  @Win32Runtime.result_from_bool(evt_seek_sys(result_set, position, bookmark, timeout, flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_seek`")
 pub fn seek(result_set : UInt64, position : Int64, bookmark : UInt64, timeout : UInt32, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(result_set)
   ignore(position)
@@ -177,11 +189,13 @@ pub fn seek(result_set : UInt64, position : Int64, bookmark : UInt64, timeout : 
 }
 
 #cfg(platform="windows")
+#deprecated("use `evt_update_bookmark`")
 pub fn update_bookmark(bookmark : UInt64, event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(evt_update_bookmark(bookmark, event))
+  @Win32Runtime.result_from_bool(evt_update_bookmark_sys(bookmark, event))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `evt_update_bookmark`")
 pub fn update_bookmark(bookmark : UInt64, event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(bookmark)
   ignore(event)
@@ -248,7 +262,7 @@ pub fn EvtHandle::close(self : EvtHandle) -> Unit raise @Win32Runtime.Win32Failu
   }
   self.handle = 0UL
   live_evt_handles_ref.val -= 1L
-  @Win32Runtime.check_win32_bool(evt_close(h))
+  @Win32Runtime.check_win32_bool(evt_close_sys(h))
 }
 
 ///|
@@ -296,7 +310,7 @@ fn render_xml(event : UInt64) -> String raise @Win32Runtime.Win32Failure {
   for _attempt in 0..<4 {
     let buf = Bytes::make(size, 0)
     defer @Win32Runtime.keep_alive(buf)
-    let ok = evt_render(
+    let ok = evt_render_sys(
       0UL,
       event,
       EvtRenderEventXml,
@@ -337,7 +351,7 @@ fn render_system(
   for _attempt in 0..<4 {
     let buf = Bytes::make(size, 0)
     defer @Win32Runtime.keep_alive(buf)
-    let ok = evt_render(
+    let ok = evt_render_sys(
       ctx,
       event,
       EvtRenderEventValues,
@@ -428,7 +442,7 @@ pub fn query_events(
   while out.length() < max {
     let want = max - out.length()
     let want = if want < batch { want } else { batch }
-    let ok = evt_next(
+    let ok = evt_next_sys(
       results.raw(),
       want.reinterpret_as_uint(),
       handles,

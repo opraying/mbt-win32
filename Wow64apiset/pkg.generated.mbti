@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Wow64apiset"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_WOW64_CONTEXT_ContextFlags : Int32 = 0
 
@@ -56,16 +60,27 @@ pub const SIZEOF_WOW64_CONTEXT : Int32 = 716
 
 pub const WIN32_PACKAGE : String = "Wow64apiset"
 
+#deprecated
 pub fn disable_fs_redirection(Bytes) -> Result[Unit, UInt32]
 
 pub fn enable_fs_redirection(Bool) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn guest_machine_supported(UInt16, Bytes) -> Result[Unit, Int32]
 
+pub fn is_wow64_guest_machine_supported(UInt16) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn is_wow64_process(UInt64) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn is_wow64_process2(UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn process_is_wow64(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn process_is_wow64_2(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn revert_fs_redirection(UInt64) -> Result[Unit, UInt32]
 
 pub fn set_thread_default_guest_machine(UInt16) -> UInt16
@@ -80,9 +95,19 @@ pub fn system_wow64_directory_a(UInt64, UInt32) -> Result[UInt32, UInt32]
 
 pub fn system_wow64_directory_w(UInt64, UInt32) -> Result[UInt32, UInt32]
 
+#deprecated
 pub fn try_wow64_get_thread_context(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_wow64_set_thread_context(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn wow64_disable_wow64_fs_redirection() -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn wow64_get_thread_context(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wow64_revert_wow64_fs_redirection(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wow64_set_thread_context(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

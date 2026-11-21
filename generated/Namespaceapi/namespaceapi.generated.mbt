@@ -26,7 +26,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
-pub extern "C" fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Int32 = "AddIntegrityLabelToBoundaryDescriptor"
+pub extern "C" fn add_integrity_label_to_boundary_descriptor_sys(boundary_descriptor : Bytes, integrity_label : UInt64) -> Int32 = "AddIntegrityLabelToBoundaryDescriptor"
 
 ///|
 /// Win32 API `AddSIDToBoundaryDescriptor` (`KERNEL32.dll`).
@@ -34,13 +34,13 @@ pub extern "C" fn add_integrity_label_to_boundary_descriptor(boundary_descriptor
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
-pub extern "C" fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Int32 = "AddSIDToBoundaryDescriptor"
+pub extern "C" fn add_sid_to_boundary_descriptor_sys(boundary_descriptor : Bytes, required_sid : UInt64) -> Int32 = "AddSIDToBoundaryDescriptor"
 
 ///|
 /// Win32 API `ClosePrivateNamespace` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
-pub extern "C" fn close_private_namespace(handle : UInt64, flags : UInt32) -> Byte = "ClosePrivateNamespace"
+pub extern "C" fn close_private_namespace_sys(handle : UInt64, flags : UInt32) -> Byte = "ClosePrivateNamespace"
 
 ///|
 /// Win32 API `CreateBoundaryDescriptorA` (`KERNEL32.dll`).
@@ -100,4 +100,116 @@ pub extern "C" fn open_private_namespace_a(lp_boundary_descriptor : UInt64, lp_a
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-openprivatenamespacew>
 #cfg(platform="windows")
 pub extern "C" fn open_private_namespace_w(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceW"
+
+///|
+/// `AddIntegrityLabelToBoundaryDescriptor` (`KERNEL32.dll`), idiomatic form of the raw `add_integrity_label_to_boundary_descriptor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
+#cfg(platform="windows")
+pub fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(add_integrity_label_to_boundary_descriptor_sys(boundary_descriptor, integrity_label))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_integrity_label_to_boundary_descriptor(boundary_descriptor : Bytes, integrity_label : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(boundary_descriptor)
+  ignore(integrity_label)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `AddSIDToBoundaryDescriptor` (`KERNEL32.dll`), idiomatic form of the raw `add_sid_to_boundary_descriptor_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
+#cfg(platform="windows")
+pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(add_sid_to_boundary_descriptor_sys(boundary_descriptor, required_sid))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(boundary_descriptor)
+  ignore(required_sid)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ClosePrivateNamespace` (`KERNEL32.dll`), idiomatic form of the raw `close_private_namespace_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
+#cfg(platform="windows")
+pub fn close_private_namespace(handle : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(close_private_namespace_sys(handle, flags).to_int())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_private_namespace(handle : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(handle)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateBoundaryDescriptorW` (`KERNEL32.dll`), idiomatic form of the raw `create_boundary_descriptor_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createboundarydescriptorw>
+#cfg(platform="windows")
+pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64 {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  create_boundary_descriptor_w(@Win32Runtime.wide_cstr_ptr(name_w), flags)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_boundary_descriptor(name : String, flags? : UInt32 = 0U) -> UInt64 {
+  ignore(name)
+  ignore(flags)
+  0UL
+}
+
+///|
+/// `CreatePrivateNamespaceW` (`KERNEL32.dll`), idiomatic form of the raw `create_private_namespace_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-createprivatenamespacew>
+#cfg(platform="windows")
+pub fn create_private_namespace(private_namespace_attributes? : UInt64 = 0UL, boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+  let alias_prefix_w = @Win32Runtime.to_wide_cstr(alias_prefix)
+  defer @Win32Runtime.keep_alive(alias_prefix_w)
+  create_private_namespace_w(private_namespace_attributes, boundary_descriptor, @Win32Runtime.wide_cstr_ptr(alias_prefix_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_private_namespace(private_namespace_attributes? : UInt64 = 0UL, boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+  ignore(private_namespace_attributes)
+  ignore(boundary_descriptor)
+  ignore(alias_prefix)
+  0UL
+}
+
+///|
+/// `OpenPrivateNamespaceW` (`KERNEL32.dll`), idiomatic form of the raw `open_private_namespace_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-openprivatenamespacew>
+#cfg(platform="windows")
+pub fn open_private_namespace(boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+  let alias_prefix_w = @Win32Runtime.to_wide_cstr(alias_prefix)
+  defer @Win32Runtime.keep_alive(alias_prefix_w)
+  open_private_namespace_w(boundary_descriptor, @Win32Runtime.wide_cstr_ptr(alias_prefix_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn open_private_namespace(boundary_descriptor : UInt64, alias_prefix : String) -> UInt64 {
+  ignore(boundary_descriptor)
+  ignore(alias_prefix)
+  0UL
+}
 

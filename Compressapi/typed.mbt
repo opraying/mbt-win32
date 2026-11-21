@@ -3,39 +3,45 @@
 /// BOOL → `result_from_bool`; compressor handles are opaque `Int32`.
 
 #cfg(platform="windows")
+#deprecated("use `close_compressor`")
 pub fn close_comp(compressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(close_compressor(compressor_handle))
+  @Win32Runtime.result_from_bool(close_compressor_sys(compressor_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `close_compressor`")
 pub fn close_comp(compressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(compressor_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `close_decompressor`")
 pub fn close_decomp(decompressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(close_decompressor(decompressor_handle))
+  @Win32Runtime.result_from_bool(close_decompressor_sys(decompressor_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `close_decompressor`")
 pub fn close_decomp(decompressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(decompressor_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_compressor`")
 pub fn try_create_compressor(
   algorithm : UInt,
   allocation_routines : UInt64,
   compressor_handle : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    create_compressor(algorithm, allocation_routines, compressor_handle),
+    create_compressor_sys(algorithm, allocation_routines, compressor_handle),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_compressor`")
 pub fn try_create_compressor(
   algorithm : UInt,
   allocation_routines : UInt64,
@@ -48,17 +54,19 @@ pub fn try_create_compressor(
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_decompressor`")
 pub fn try_create_decompressor(
   algorithm : UInt,
   allocation_routines : UInt64,
   decompressor_handle : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    create_decompressor(algorithm, allocation_routines, decompressor_handle),
+    create_decompressor_sys(algorithm, allocation_routines, decompressor_handle),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_decompressor`")
 pub fn try_create_decompressor(
   algorithm : UInt,
   allocation_routines : UInt64,
@@ -71,28 +79,33 @@ pub fn try_create_decompressor(
 }
 
 #cfg(platform="windows")
+#deprecated("use `reset_compressor`")
 pub fn reset_comp(compressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(reset_compressor(compressor_handle))
+  @Win32Runtime.result_from_bool(reset_compressor_sys(compressor_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reset_compressor`")
 pub fn reset_comp(compressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(compressor_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `reset_decompressor`")
 pub fn reset_decomp(decompressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(reset_decompressor(decompressor_handle))
+  @Win32Runtime.result_from_bool(reset_decompressor_sys(decompressor_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reset_decompressor`")
 pub fn reset_decomp(decompressor_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(decompressor_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `query_compressor_information`")
 pub fn try_query_compressor_information(
   compressor_handle : UInt64,
   compress_information_class : Int32,
@@ -100,7 +113,7 @@ pub fn try_query_compressor_information(
   compress_information_size : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    query_compressor_information(
+    query_compressor_information_sys(
       compressor_handle,
       compress_information_class,
       compress_information,
@@ -110,6 +123,7 @@ pub fn try_query_compressor_information(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `query_compressor_information`")
 pub fn try_query_compressor_information(
   compressor_handle : UInt64,
   compress_information_class : Int32,
@@ -124,6 +138,7 @@ pub fn try_query_compressor_information(
 }
 
 #cfg(platform="windows")
+#deprecated("use `query_decompressor_information`")
 pub fn try_query_decompressor_information(
   decompressor_handle : UInt64,
   compress_information_class : Int32,
@@ -131,7 +146,7 @@ pub fn try_query_decompressor_information(
   compress_information_size : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    query_decompressor_information(
+    query_decompressor_information_sys(
       decompressor_handle,
       compress_information_class,
       compress_information,
@@ -141,6 +156,7 @@ pub fn try_query_decompressor_information(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `query_decompressor_information`")
 pub fn try_query_decompressor_information(
   decompressor_handle : UInt64,
   compress_information_class : Int32,
@@ -155,11 +171,13 @@ pub fn try_query_decompressor_information(
 }
 
 #cfg(platform="windows")
+#deprecated("use `compress`")
 pub fn try_compress(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(compress(compressor_handle, uncompressed_data, uncompressed_data_size, compressed_buffer, compressed_buffer_size, compressed_data_size))
+  @Win32Runtime.result_from_bool(compress_sys(compressor_handle, uncompressed_data, uncompressed_data_size, compressed_buffer, compressed_buffer_size, compressed_data_size))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `compress`")
 pub fn try_compress(compressor_handle : UInt64, uncompressed_data : UInt64, uncompressed_data_size : UInt64, compressed_buffer : UInt64, compressed_buffer_size : UInt64, compressed_data_size : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(compressor_handle)
   ignore(uncompressed_data)
@@ -171,11 +189,13 @@ pub fn try_compress(compressor_handle : UInt64, uncompressed_data : UInt64, unco
 }
 
 #cfg(platform="windows")
+#deprecated("use `decompress`")
 pub fn try_decompress(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(decompress(decompressor_handle, compressed_data, compressed_data_size, uncompressed_buffer, uncompressed_buffer_size, uncompressed_data_size))
+  @Win32Runtime.result_from_bool(decompress_sys(decompressor_handle, compressed_data, compressed_data_size, uncompressed_buffer, uncompressed_buffer_size, uncompressed_data_size))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `decompress`")
 pub fn try_decompress(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(decompressor_handle)
   ignore(compressed_data)
@@ -187,11 +207,13 @@ pub fn try_decompress(decompressor_handle : UInt64, compressed_data : UInt64, co
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_compressor_information`")
 pub fn try_set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_compressor_information(compressor_handle, compress_information_class, compress_information, compress_information_size))
+  @Win32Runtime.result_from_bool(set_compressor_information_sys(compressor_handle, compress_information_class, compress_information, compress_information_size))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_compressor_information`")
 pub fn try_set_compressor_information(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(compressor_handle)
   ignore(compress_information_class)
@@ -201,11 +223,13 @@ pub fn try_set_compressor_information(compressor_handle : UInt64, compress_infor
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_decompressor_information`")
 pub fn try_set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_decompressor_information(decompressor_handle, compress_information_class, compress_information, compress_information_size))
+  @Win32Runtime.result_from_bool(set_decompressor_information_sys(decompressor_handle, compress_information_class, compress_information, compress_information_size))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_decompressor_information`")
 pub fn try_set_decompressor_information(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(decompressor_handle)
   ignore(compress_information_class)

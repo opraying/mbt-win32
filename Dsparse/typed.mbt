@@ -122,12 +122,14 @@ pub fn try_ds_crack_spn_w(psz_spn : Bytes, pc_service_class : UInt64, service_cl
 }
 
 #cfg(platform="windows")
+#deprecated("use `ds_crack_unquoted_mangled_rdn`")
 pub fn try_ds_crack_unquoted_mangled_rdn_w(psz_rdn : Bytes, cch_rdn : UInt32, p_guid : UInt64, pe_ds_mangle_for : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(psz_rdn)
   @Win32Runtime.result_from_bool(ds_crack_unquoted_mangled_rdn_w(@Win32Runtime.wide_cstr_ptr(psz_rdn), cch_rdn, p_guid, pe_ds_mangle_for))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `ds_crack_unquoted_mangled_rdn`")
 pub fn try_ds_crack_unquoted_mangled_rdn_w(psz_rdn : Bytes, cch_rdn : UInt32, p_guid : UInt64, pe_ds_mangle_for : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(psz_rdn)
   ignore(cch_rdn)

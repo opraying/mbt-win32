@@ -22,3 +22,17 @@ AvSetMmMaxThreadCharacteristicsW = true
 
 [link]
 msvc_libs = "avrt.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+AvQuerySystemResponsiveness = true
+AvRevertMmThreadCharacteristics = true
+AvRtCreateThreadOrderingGroup = true
+AvRtDeleteThreadOrderingGroup = true
+AvRtJoinThreadOrderingGroup = true
+AvRtLeaveThreadOrderingGroup = true
+AvRtWaitOnThreadOrderingGroup = true
+AvSetMmMaxThreadCharacteristicsW = true
+AvSetMmThreadCharacteristicsW = true
+AvSetMmThreadPriority = true

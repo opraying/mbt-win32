@@ -122,14 +122,18 @@ pub fn free_mem(UInt64) -> Unit
 
 pub fn free_pidl(UInt64) -> Unit
 
+#deprecated
 pub fn get_folder_path_a(UInt64, Int32, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn get_folder_path_w(UInt64, Int32, UInt64, UInt32, UInt64) -> Result[Unit, Int32]
 
 pub fn get_size(UInt64) -> UInt32
 
+#deprecated
 pub fn get_special_folder_path_a(UInt64, UInt64, Int32, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn get_special_folder_path_w(UInt64, UInt64, Int32, Int32) -> Result[Unit, UInt32]
 
 pub fn is_equal(Bytes, Bytes) -> Bool
@@ -141,6 +145,14 @@ pub fn prompt_restart(UInt64, UInt64, UInt32) -> Int32
 pub fn prompt_restart_ex(UInt64, UInt64, UInt32, UInt32) -> Int32
 
 pub fn restricted(Int32) -> UInt32
+
+pub fn sh_create_directory(hwnd? : UInt64, String) -> Int32
+
+pub fn sh_create_directory_ex(hwnd? : UInt64, String, psa? : UInt64) -> Int32
+
+pub fn sh_get_folder_path(Int32, h_token? : UInt64, flags? : UInt32) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn sh_get_special_folder_path(Int32, Bool) -> UInt16?
 
 // Errors
 

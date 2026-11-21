@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Mssip"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_SIP_ADD_NEWPROVIDER_cbStruct : Int32 = 0
 
@@ -102,28 +106,58 @@ pub const SIZEOF_SIP_SUBJECTINFO : Int32 = 128
 
 pub const WIN32_PACKAGE : String = "Mssip"
 
+#deprecated
 pub fn add_provider(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn create_indirect_data(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn crypt_sip_add_provider(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_create_indirect_data(Bytes, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_get_signed_data_msg(Bytes, Bytes, UInt32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_load(Bytes, flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_put_signed_data_msg(Bytes, UInt32, Bytes, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_remove_provider(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_remove_signed_data_msg(Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_retrieve_subject_guid(String, UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(String, UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_sip_verify_indirect_data(Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_caps(Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn get_sealed_digest(Bytes, UInt64, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn get_signed_data_msg(Bytes, Bytes, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn load(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn put_signed_data_msg(Bytes, UInt32, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn remove_provider(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn remove_signed_data_msg(Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn retrieve_subject_guid(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn retrieve_subject_guid_for_catalog_file(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn verify_indirect_data(Bytes, Bytes) -> Result[Unit, UInt32]
 
 // Errors

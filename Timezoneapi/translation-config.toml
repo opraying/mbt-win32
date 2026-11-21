@@ -31,3 +31,9 @@ FILETIME = 8
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+FileTimeToSystemTime = true
+SystemTimeToFileTime = true

@@ -92,17 +92,19 @@ pub fn verify_trust_ex(
 }
 
 #cfg(platform="windows")
+#deprecated("use `wintrust_add_action_id`")
 pub fn add_action_id(
   pg_action_id : Bytes,
   fdw_flags : UInt32,
   ps_prov_info : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    wintrust_add_action_id(pg_action_id, fdw_flags, ps_prov_info),
+    wintrust_add_action_id_sys(pg_action_id, fdw_flags, ps_prov_info),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wintrust_add_action_id`")
 pub fn add_action_id(
   pg_action_id : Bytes,
   fdw_flags : UInt32,
@@ -136,12 +138,14 @@ pub fn set_reg_policy_flags(dw_policy_flags : UInt) -> Result[Unit, @Win32Runtim
 }
 
 #cfg(platform="windows")
+#deprecated("use `wt_helper_cert_check_valid_signature`")
 pub fn try_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Result[Unit, Int32] {
-  let hr = wt_helper_cert_check_valid_signature(p_prov_data)
+  let hr = wt_helper_cert_check_valid_signature_sys(p_prov_data)
   if hr == 0 { Ok(()) } else { Err(hr) }
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wt_helper_cert_check_valid_signature`")
 pub fn try_helper_cert_check_valid_signature(p_prov_data : Bytes) -> Result[Unit, Int32] {
   ignore(p_prov_data)
   Ok(())

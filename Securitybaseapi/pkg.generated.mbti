@@ -36,7 +36,13 @@ pub const WIN32_PACKAGE : String = "Securitybaseapi"
 
 pub fn current_user_sid() -> String raise @Win32Runtime.Win32Failure
 
+pub fn impersonate_logged_on_user(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn impersonate_self(Int32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn is_elevated() -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn revert_to_self() -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn sid_to_string(UInt64) -> String raise @Win32Runtime.Win32Failure
 
@@ -50,8 +56,10 @@ pub fn try_get_length_sid(UInt64) -> UInt32
 
 pub fn try_get_sid_length_required(Byte) -> UInt32
 
+#deprecated
 pub fn try_impersonate_logged_on_user(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_impersonate_self(Int32) -> Result[Unit, UInt32]
 
 pub fn try_is_token_restricted(UInt64) -> Bool
@@ -62,6 +70,7 @@ pub fn try_is_valid_security_descriptor(UInt64) -> Bool
 
 pub fn try_is_valid_sid(UInt64) -> Bool
 
+#deprecated
 pub fn try_revert_to_self() -> Result[Unit, UInt32]
 
 // Errors

@@ -220,7 +220,7 @@ pub fn Event::new(
 /// `SetEvent`.
 #cfg(platform="windows")
 pub fn Event::set(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_event(self.handle.raw()))
+  @Win32Runtime.check_win32_bool(set_event_sys(self.handle.raw()))
 }
 
 ///|
@@ -234,7 +234,7 @@ pub fn Event::set(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
 /// `ResetEvent`.
 #cfg(platform="windows")
 pub fn Event::reset(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(reset_event(self.handle.raw()))
+  @Win32Runtime.check_win32_bool(reset_event_sys(self.handle.raw()))
 }
 
 ///|
@@ -269,33 +269,39 @@ pub fn Event::close(self : Event) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_event`")
 pub fn create_manual_reset_event() -> Result[UInt64, @Win32Runtime.Win32Error] {
   let h = create_event_a(@Win32Runtime.null_ptr(), 1, 0, 0UL)
   @Win32Runtime.result_from_handle(h)
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_event`")
 pub fn create_manual_reset_event() -> Result[UInt64, @Win32Runtime.Win32Error] {
   Ok(0UL)
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_event`")
 pub fn set(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_event(h))
+  @Win32Runtime.result_from_bool(set_event_sys(h))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_event`")
 pub fn set(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `reset_event`")
 pub fn reset(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(reset_event(h))
+  @Win32Runtime.result_from_bool(reset_event_sys(h))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reset_event`")
 pub fn reset(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h)
   Ok(())
@@ -315,6 +321,7 @@ pub fn wait(h : UInt64, milliseconds : UInt32) -> UInt {
 }
 
 #cfg(platform="windows")
+#deprecated("use `create_mutex`")
 pub fn try_create_mutex_w(initial_owner : Bool) -> Result[UInt64, @Win32Runtime.Win32Error] {
   let h = create_mutex_w(
     @Win32Runtime.null_ptr(),
@@ -325,17 +332,20 @@ pub fn try_create_mutex_w(initial_owner : Bool) -> Result[UInt64, @Win32Runtime.
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `create_mutex`")
 pub fn try_create_mutex_w(initial_owner : Bool) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(initial_owner)
   Ok(0UL)
 }
 
 #cfg(platform="windows")
+#deprecated("use `release_mutex`")
 pub fn release(h_mutex : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(release_mutex(h_mutex))
+  @Win32Runtime.result_from_bool(release_mutex_sys(h_mutex))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `release_mutex`")
 pub fn release(h_mutex : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_mutex)
   Ok(())

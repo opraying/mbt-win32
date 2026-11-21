@@ -37,14 +37,16 @@ pub fn system_wow64_directory_w(lp_buffer : UInt64, u_size : UInt32) -> Result[U
 }
 
 #cfg(platform="windows")
+#deprecated("use `is_wow64_process`")
 pub fn process_is_wow64(
   h_process : UInt64,
   wow64process : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(is_wow64_process(h_process, wow64process))
+  @Win32Runtime.result_from_bool(is_wow64_process_sys(h_process, wow64process))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `is_wow64_process`")
 pub fn process_is_wow64(
   h_process : UInt64,
   wow64process : Bytes,
@@ -55,17 +57,19 @@ pub fn process_is_wow64(
 }
 
 #cfg(platform="windows")
+#deprecated("use `is_wow64_process2`")
 pub fn process_is_wow64_2(
   h_process : UInt64,
   p_process_machine : UInt64,
   p_native_machine : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    is_wow64_process2(h_process, p_process_machine, p_native_machine),
+    is_wow64_process2_sys(h_process, p_process_machine, p_native_machine),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `is_wow64_process2`")
 pub fn process_is_wow64_2(
   h_process : UInt64,
   p_process_machine : UInt64,
@@ -78,11 +82,13 @@ pub fn process_is_wow64_2(
 }
 
 #cfg(platform="windows")
+#deprecated("use `wow64_disable_wow64_fs_redirection`")
 pub fn disable_fs_redirection(old_value : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(wow64_disable_wow64_fs_redirection(old_value))
+  @Win32Runtime.result_from_bool(wow64_disable_wow64_fs_redirection_sys(old_value))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wow64_disable_wow64_fs_redirection`")
 pub fn disable_fs_redirection(old_value : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(old_value)
   Ok(())
@@ -102,11 +108,13 @@ pub fn enable_fs_redirection(wow64fs_enable_redirection : Bool) -> Result[Unit, 
 }
 
 #cfg(platform="windows")
+#deprecated("use `wow64_revert_wow64_fs_redirection`")
 pub fn revert_fs_redirection(ol_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(wow64_revert_wow64_fs_redirection(ol_value))
+  @Win32Runtime.result_from_bool(wow64_revert_wow64_fs_redirection_sys(ol_value))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wow64_revert_wow64_fs_redirection`")
 pub fn revert_fs_redirection(ol_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(ol_value)
   Ok(())
@@ -152,12 +160,14 @@ pub fn system_wow64_directory2_w(lp_buffer : UInt64, u_size : UInt32, image_file
 }
 
 #cfg(platform="windows")
+#deprecated("use `is_wow64_guest_machine_supported`")
 pub fn guest_machine_supported(wow_guest_machine : UInt16, machine_is_supported : Bytes) -> Result[Unit, Int32] {
-  let hr = is_wow64_guest_machine_supported(wow_guest_machine, machine_is_supported)
+  let hr = is_wow64_guest_machine_supported_sys(wow_guest_machine, machine_is_supported)
   if hr == 0 { Ok(()) } else { Err(hr) }
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `is_wow64_guest_machine_supported`")
 pub fn guest_machine_supported(wow_guest_machine : UInt16, machine_is_supported : Bytes) -> Result[Unit, Int32] {
   ignore(wow_guest_machine)
   ignore(machine_is_supported)
@@ -165,11 +175,13 @@ pub fn guest_machine_supported(wow_guest_machine : UInt16, machine_is_supported 
 }
 
 #cfg(platform="windows")
+#deprecated("use `wow64_get_thread_context`")
 pub fn try_wow64_get_thread_context(h_thread : UInt64, lp_context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(wow64_get_thread_context(h_thread, lp_context))
+  @Win32Runtime.result_from_bool(wow64_get_thread_context_sys(h_thread, lp_context))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wow64_get_thread_context`")
 pub fn try_wow64_get_thread_context(h_thread : UInt64, lp_context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_thread)
   ignore(lp_context)
@@ -177,11 +189,13 @@ pub fn try_wow64_get_thread_context(h_thread : UInt64, lp_context : Bytes) -> Re
 }
 
 #cfg(platform="windows")
+#deprecated("use `wow64_set_thread_context`")
 pub fn try_wow64_set_thread_context(h_thread : UInt64, lp_context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(wow64_set_thread_context(h_thread, lp_context))
+  @Win32Runtime.result_from_bool(wow64_set_thread_context_sys(h_thread, lp_context))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `wow64_set_thread_context`")
 pub fn try_wow64_set_thread_context(h_thread : UInt64, lp_context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_thread)
   ignore(lp_context)

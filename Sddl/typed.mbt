@@ -3,6 +3,7 @@
 /// BOOL → `result_from_bool`; string SIDs / SDs via `wide_cstr_ptr` / `cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `convert_security_descriptor_to_string_security_descriptor`")
 pub fn security_descriptor_to_string_a(
   security_descriptor : UInt64,
   requested_string_sd_revision : UInt32,
@@ -22,6 +23,7 @@ pub fn security_descriptor_to_string_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_security_descriptor_to_string_security_descriptor`")
 pub fn security_descriptor_to_string_a(
   security_descriptor : UInt64,
   requested_string_sd_revision : UInt32,
@@ -38,6 +40,7 @@ pub fn security_descriptor_to_string_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_security_descriptor_to_string_security_descriptor`")
 pub fn security_descriptor_to_string_w(
   security_descriptor : UInt64,
   requested_string_sd_revision : UInt32,
@@ -57,6 +60,7 @@ pub fn security_descriptor_to_string_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_security_descriptor_to_string_security_descriptor`")
 pub fn security_descriptor_to_string_w(
   security_descriptor : UInt64,
   requested_string_sd_revision : UInt32,
@@ -73,11 +77,13 @@ pub fn security_descriptor_to_string_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_sid_to_string_sid`")
 pub fn sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(convert_sid_to_string_sid_a(sid, string_sid))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_sid_to_string_sid`")
 pub fn sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(sid)
   ignore(string_sid)
@@ -85,11 +91,13 @@ pub fn sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Wi
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_sid_to_string_sid`")
 pub fn sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(convert_sid_to_string_sid_w(sid, string_sid))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_sid_to_string_sid`")
 pub fn sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(sid)
   ignore(string_sid)
@@ -97,6 +105,7 @@ pub fn sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) -> Result[Unit, @Wi
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_string_security_descriptor_to_security_descriptor`")
 pub fn string_security_descriptor_to_security_descriptor_a(
   string_security_descriptor_z : Bytes,
   string_sd_revision : UInt32,
@@ -115,6 +124,7 @@ pub fn string_security_descriptor_to_security_descriptor_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_string_security_descriptor_to_security_descriptor`")
 pub fn string_security_descriptor_to_security_descriptor_a(
   string_security_descriptor_z : Bytes,
   string_sd_revision : UInt32,
@@ -129,6 +139,7 @@ pub fn string_security_descriptor_to_security_descriptor_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_string_security_descriptor_to_security_descriptor`")
 pub fn string_security_descriptor_to_security_descriptor_w(
   string_security_descriptor_w_z : Bytes,
   string_sd_revision : UInt32,
@@ -147,6 +158,7 @@ pub fn string_security_descriptor_to_security_descriptor_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_string_security_descriptor_to_security_descriptor`")
 pub fn string_security_descriptor_to_security_descriptor_w(
   string_security_descriptor_w_z : Bytes,
   string_sd_revision : UInt32,
@@ -161,6 +173,7 @@ pub fn string_security_descriptor_to_security_descriptor_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_string_sid_to_sid`")
 pub fn string_sid_to_sid_a(
   string_sid_z : Bytes,
   sid : Bytes,
@@ -172,6 +185,7 @@ pub fn string_sid_to_sid_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_string_sid_to_sid`")
 pub fn string_sid_to_sid_a(
   string_sid_z : Bytes,
   sid : Bytes,
@@ -182,6 +196,7 @@ pub fn string_sid_to_sid_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `convert_string_sid_to_sid`")
 pub fn string_sid_to_sid_w(
   string_sid_w_z : Bytes,
   sid : Bytes,
@@ -193,6 +208,7 @@ pub fn string_sid_to_sid_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `convert_string_sid_to_sid`")
 pub fn string_sid_to_sid_w(
   string_sid_w_z : Bytes,
   sid : Bytes,

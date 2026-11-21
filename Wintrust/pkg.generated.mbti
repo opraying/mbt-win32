@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Wintrust"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CERT_INFO_Issuer : Int32 = 48
 
@@ -222,6 +226,7 @@ pub const SIZEOF_WINTRUST_DATA : Int32 = 88
 
 pub const WIN32_PACKAGE : String = "Wintrust"
 
+#deprecated
 pub fn add_action_id(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn get_reg_policy_flags(Bytes) -> Unit
@@ -238,6 +243,7 @@ pub fn set_default_include_pe_page_hashes(Int32) -> Unit
 
 pub fn set_reg_policy_flags(UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_helper_cert_check_valid_signature(Bytes) -> Result[Unit, Int32]
 
 pub fn try_remove_action_id(Bytes) -> Result[Unit, Int32]
@@ -245,6 +251,10 @@ pub fn try_remove_action_id(Bytes) -> Result[Unit, Int32]
 pub fn verify_trust(UInt64, Bytes, UInt64) -> Result[Unit, Int32]
 
 pub fn verify_trust_ex(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn wintrust_add_action_id(Bytes, fdw_flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wt_helper_cert_check_valid_signature(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

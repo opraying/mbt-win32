@@ -61,33 +61,39 @@ pub fn is_version_available(major_version : Byte, minor_version : Byte) -> Bool 
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_device_close`")
 pub fn close_find_device(h_find : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_find_device_close(h_find))
+  @Win32Runtime.result_from_bool(bluetooth_find_device_close_sys(h_find))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_device_close`")
 pub fn close_find_device(h_find : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_find)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_radio_close`")
 pub fn close_find_radio(h_find : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_find_radio_close(h_find))
+  @Win32Runtime.result_from_bool(bluetooth_find_radio_close_sys(h_find))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_radio_close`")
 pub fn close_find_radio(h_find : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_find)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_next_device`")
 pub fn try_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_find_next_device(h_find, pbtdi))
+  @Win32Runtime.result_from_bool(bluetooth_find_next_device_sys(h_find, pbtdi))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_next_device`")
 pub fn try_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_find)
   ignore(pbtdi)
@@ -95,11 +101,13 @@ pub fn try_find_next_device(h_find : UInt64, pbtdi : Bytes) -> Result[Unit, @Win
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_next_radio`")
 pub fn try_find_next_radio(h_find : UInt64, ph_radio : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_find_next_radio(h_find, ph_radio))
+  @Win32Runtime.result_from_bool(bluetooth_find_next_radio_sys(h_find, ph_radio))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_next_radio`")
 pub fn try_find_next_radio(h_find : UInt64, ph_radio : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_find)
   ignore(ph_radio)
@@ -123,8 +131,9 @@ pub fn try_remove_device(p_address : Bytes) -> Result[Unit, UInt32] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_first_device`")
 pub fn try_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
-  let h = bluetooth_find_first_device(pbtsp, pbtdi)
+  let h = bluetooth_find_first_device_sys(pbtsp, pbtdi)
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
   } else {
@@ -133,6 +142,7 @@ pub fn try_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> Result[UInt64, @Wi
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_first_device`")
 pub fn try_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(pbtsp)
   ignore(pbtdi)
@@ -140,8 +150,9 @@ pub fn try_find_first_device(pbtsp : Bytes, pbtdi : Bytes) -> Result[UInt64, @Wi
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_find_first_radio`")
 pub fn try_find_first_radio(pbtfrp : Bytes, ph_radio : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
-  let h = bluetooth_find_first_radio(pbtfrp, ph_radio)
+  let h = bluetooth_find_first_radio_sys(pbtfrp, ph_radio)
   if h == 0 {
     Err(@Win32Runtime.get_last_error())
   } else {
@@ -150,6 +161,7 @@ pub fn try_find_first_radio(pbtfrp : Bytes, ph_radio : Bytes) -> Result[UInt64, 
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_find_first_radio`")
 pub fn try_find_first_radio(pbtfrp : Bytes, ph_radio : Bytes) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(pbtfrp)
   ignore(ph_radio)
@@ -247,22 +259,26 @@ pub fn set_service_state(h_radio : UInt64, pbtdi : Bytes, p_guid_service : Bytes
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_unregister_authentication`")
 pub fn unregister_authentication(h_reg_handle : Int64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_unregister_authentication(h_reg_handle))
+  @Win32Runtime.result_from_bool(bluetooth_unregister_authentication_sys(h_reg_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_unregister_authentication`")
 pub fn unregister_authentication(h_reg_handle : Int64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_reg_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `bluetooth_display_device_properties`")
 pub fn display_device_properties(hwnd_parent : UInt64, pbtdi : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(bluetooth_display_device_properties(hwnd_parent, pbtdi))
+  @Win32Runtime.result_from_bool(bluetooth_display_device_properties_sys(hwnd_parent, pbtdi))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `bluetooth_display_device_properties`")
 pub fn display_device_properties(hwnd_parent : UInt64, pbtdi : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd_parent)
   ignore(pbtdi)

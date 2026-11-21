@@ -59,22 +59,26 @@ pub fn try_get_sid_length_required(n_sub_authority_count : Byte) -> UInt32 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `impersonate_logged_on_user`")
 pub fn try_impersonate_logged_on_user(h_token : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(impersonate_logged_on_user(h_token))
+  @Win32Runtime.result_from_bool(impersonate_logged_on_user_sys(h_token))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `impersonate_logged_on_user`")
 pub fn try_impersonate_logged_on_user(h_token : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_token)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `impersonate_self`")
 pub fn try_impersonate_self(impersonation_level : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(impersonate_self(impersonation_level))
+  @Win32Runtime.result_from_bool(impersonate_self_sys(impersonation_level))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `impersonate_self`")
 pub fn try_impersonate_self(impersonation_level : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(impersonation_level)
   Ok(())
@@ -125,11 +129,13 @@ pub fn try_is_valid_sid(p_sid : UInt64) -> Bool {
 }
 
 #cfg(platform="windows")
+#deprecated("use `revert_to_self`")
 pub fn try_revert_to_self() -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(revert_to_self())
+  @Win32Runtime.result_from_bool(revert_to_self_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `revert_to_self`")
 pub fn try_revert_to_self() -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }

@@ -208,7 +208,7 @@ pub extern "C" fn free_dd_el_param(msg : UInt32, l_param : Int64) -> Int32 = "Fr
 /// Win32 API `ImpersonateDdeClientWindow` (`USER32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow>
 #cfg(platform="windows")
-pub extern "C" fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Int32 = "ImpersonateDdeClientWindow"
+pub extern "C" fn impersonate_dde_client_window_sys(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Int32 = "ImpersonateDdeClientWindow"
 
 ///|
 /// Win32 API `PackDDElParam` (`USER32.dll`).
@@ -229,5 +229,44 @@ pub extern "C" fn reuse_dd_el_param(l_param : Int64, msg_in : UInt32, msg_out : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam>
 #cfg(platform="windows")
 #borrow(pui_lo, pui_hi)
-pub extern "C" fn unpack_dd_el_param(msg : UInt32, l_param : Int64, pui_lo : Bytes, pui_hi : Bytes) -> Int32 = "UnpackDDElParam"
+pub extern "C" fn unpack_dd_el_param_sys(msg : UInt32, l_param : Int64, pui_lo : Bytes, pui_hi : Bytes) -> Int32 = "UnpackDDElParam"
+
+///|
+/// `ImpersonateDdeClientWindow` (`USER32.dll`), idiomatic form of the raw `impersonate_dde_client_window_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow>
+#cfg(platform="windows")
+pub fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(impersonate_dde_client_window_sys(h_wnd_client, h_wnd_server))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn impersonate_dde_client_window(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_wnd_client)
+  ignore(h_wnd_server)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `UnpackDDElParam` (`USER32.dll`), idiomatic form of the raw `unpack_dd_el_param_sys`.
+/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam>
+#cfg(platform="windows")
+pub fn unpack_dd_el_param(msg : UInt32, l_param : Int64) -> (UInt64, UInt64)? {
+  let pui_lo_out = Bytes::make(8, b'\x00')
+  let pui_hi_out = Bytes::make(8, b'\x00')
+  let ok = unpack_dd_el_param_sys(msg, l_param, pui_lo_out, pui_hi_out) != 0
+  if ok { Some((@Win32Runtime.read_u64_le(pui_lo_out, 0), @Win32Runtime.read_u64_le(pui_hi_out, 0))) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn unpack_dd_el_param(msg : UInt32, l_param : Int64) -> (UInt64, UInt64)? {
+  ignore(msg)
+  ignore(l_param)
+  None
+}
 

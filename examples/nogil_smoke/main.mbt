@@ -26,7 +26,7 @@ fn run_smoke() -> Unit {
       }
       @Synchapi.sleep(30U)
       work.val = acc
-      if @Synchapi.set_event(ev.handle().raw()) == 0 {
+      if @Synchapi.set_event_sys(ev.handle().raw()) == 0 {
         return 1U
       }
       0U

@@ -1,13 +1,26 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Secext"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const WIN32_PACKAGE : String = "Secext"
 
+#deprecated
 pub fn computer_object_name_w(Int32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+pub fn get_computer_object_name(Int32, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn get_user_name_ex(Int32, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn translate_name(String, Int32, Int32, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_translate_name_w(Bytes, Int32, Int32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn user_name_ex_w(Int32, UInt64, Bytes) -> Result[Unit, UInt32]
 
 // Errors

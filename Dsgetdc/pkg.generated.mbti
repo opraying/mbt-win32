@@ -48,22 +48,43 @@ pub const SIZEOF_SOCKET_ADDRESS : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Dsgetdc"
 
+#deprecated
 pub fn deregister_dns_host_records_w(Bytes, Bytes, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+pub fn ds_deregister_dns_host_records(server_name? : String, dns_domain_name? : String, domain_guid? : UInt64, dsa_guid? : UInt64, String) -> UInt32
+
+pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32) -> (UInt32, UInt64, UInt32)
+
+pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_guid? : UInt64, site_name? : String, flags? : UInt32) -> (UInt32, UInt64)
+
+pub fn ds_get_dc_open(String, option_flags? : UInt32, site_name? : String, domain_guid? : UInt64, dns_forest_name? : String, dc_flags? : UInt32) -> (UInt32, UInt64)
+
+pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64)
+
+pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64)
+
+pub fn ds_validate_subnet_name(String) -> UInt32
+
+#deprecated
 pub fn enumerate_domain_trusts_w(Bytes, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn get_dc_close_w(UInt64) -> Unit
 
+#deprecated
 pub fn get_dc_name_w(Bytes, Bytes, UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn get_dc_next_w(UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn get_dc_open_w(Bytes, UInt32, Bytes, UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn get_dc_site_coverage_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn get_site_name_w(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn validate_subnet_name_w(Bytes) -> Result[Unit, UInt32]
 
 // Errors

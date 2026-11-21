@@ -137,7 +137,7 @@ pub const OFF_TRANSMIT_FILE_BUFFERS_TailLength : Int = 24
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
 #cfg(platform="windows")
 #borrow(lpdw_bytes_received)
-pub extern "C" fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, lp_output_buffer : UInt64, dw_receive_data_length : UInt32, dw_local_address_length : UInt32, dw_remote_address_length : UInt32, lpdw_bytes_received : Bytes, lp_overlapped : UInt64) -> Int32 = "AcceptEx"
+pub extern "C" fn accept_ex_sys(s_listen_socket : UInt64, s_accept_socket : UInt64, lp_output_buffer : UInt64, dw_receive_data_length : UInt32, dw_local_address_length : UInt32, dw_remote_address_length : UInt32, lpdw_bytes_received : Bytes, lp_overlapped : UInt64) -> Int32 = "AcceptEx"
 
 ///|
 /// Win32 API `EnumProtocolsA` (`MSWSOCK.dll`).
@@ -297,4 +297,99 @@ pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_
 #cfg(platform="windows")
 #borrow(flags)
 pub extern "C" fn wsa_recv_ex(s : UInt64, buf : UInt64, len : Int32, flags : Bytes) -> Int32 = "WSARecvEx"
+
+///|
+/// `AcceptEx` (`MSWSOCK.dll`), idiomatic form of the raw `accept_ex_sys`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
+#cfg(platform="windows")
+pub fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, output_buffer : UInt64, receive_data_length : UInt32, local_address_length : UInt32, remote_address_length : UInt32, overlapped : UInt64) -> UInt32? {
+  let lpdw_bytes_received_out = Bytes::make(8, b'\x00')
+  let ok = accept_ex_sys(s_listen_socket, s_accept_socket, output_buffer, receive_data_length, local_address_length, remote_address_length, lpdw_bytes_received_out, overlapped) != 0
+  if ok { Some(@Win32Runtime.read_u32_le(lpdw_bytes_received_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, output_buffer : UInt64, receive_data_length : UInt32, local_address_length : UInt32, remote_address_length : UInt32, overlapped : UInt64) -> UInt32? {
+  ignore(s_listen_socket)
+  ignore(s_accept_socket)
+  ignore(output_buffer)
+  ignore(receive_data_length)
+  ignore(local_address_length)
+  ignore(remote_address_length)
+  ignore(overlapped)
+  None
+}
+
+///|
+/// `GetAddressByNameW` (`MSWSOCK.dll`), idiomatic form of the raw `get_address_by_name_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
+#cfg(platform="windows")
+pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, resolution : UInt32, service_async_info? : UInt64 = 0UL, csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, alias_buffer? : UInt64 = 0UL, lpdw_alias_buffer_length : Bytes) -> Int32 {
+  let service_name_w = service_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(service_name_w)
+  get_address_by_name_w(name_space, service_type, @Win32Runtime.wide_cstr_ptr_opt(service_name_w), lpi_protocols, resolution, service_async_info, csaddr_buffer, lpdw_buffer_length, alias_buffer, lpdw_alias_buffer_length)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, service_name? : String, lpi_protocols? : UInt64 = 0UL, resolution : UInt32, service_async_info? : UInt64 = 0UL, csaddr_buffer : UInt64, lpdw_buffer_length : Bytes, alias_buffer? : UInt64 = 0UL, lpdw_alias_buffer_length : Bytes) -> Int32 {
+  ignore(name_space)
+  ignore(service_type)
+  ignore(service_name)
+  ignore(lpi_protocols)
+  ignore(resolution)
+  ignore(service_async_info)
+  ignore(csaddr_buffer)
+  ignore(lpdw_buffer_length)
+  ignore(alias_buffer)
+  ignore(lpdw_alias_buffer_length)
+  0
+}
+
+///|
+/// `GetServiceW` (`MSWSOCK.dll`), idiomatic form of the raw `get_service_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
+#cfg(platform="windows")
+pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : UInt64, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
+  let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
+  defer @Win32Runtime.keep_alive(service_name_w)
+  get_service_w(name_space, guid, @Win32Runtime.wide_cstr_ptr(service_name_w), properties, buffer, lpdw_buffer_size, service_async_info)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, properties : UInt32, buffer : UInt64, lpdw_buffer_size : Bytes, service_async_info? : UInt64 = 0UL) -> Int32 {
+  ignore(name_space)
+  ignore(guid)
+  ignore(service_name)
+  ignore(properties)
+  ignore(buffer)
+  ignore(lpdw_buffer_size)
+  ignore(service_async_info)
+  0
+}
+
+///|
+/// `GetTypeByNameW` (`MSWSOCK.dll`), idiomatic form of the raw `get_type_by_name_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
+#cfg(platform="windows")
+pub fn get_type_by_name(service_name : String, service_type : Bytes) -> Int32 {
+  let service_name_w = @Win32Runtime.to_wide_cstr(service_name)
+  defer @Win32Runtime.keep_alive(service_name_w)
+  get_type_by_name_w(@Win32Runtime.wide_cstr_ptr(service_name_w), service_type)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_type_by_name(service_name : String, service_type : Bytes) -> Int32 {
+  ignore(service_name)
+  ignore(service_type)
+  0
+}
 

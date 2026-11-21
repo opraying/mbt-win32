@@ -153,3 +153,22 @@ pub extern "C" fn dsa__set_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int
 #borrow(ppsz)
 pub extern "C" fn str__set_ptr_w(ppsz : Bytes, psz : UInt64) -> Int32 = "Str_SetPtrW"
 
+///|
+/// `Str_SetPtrW` (`COMCTL32.dll`), idiomatic form of the raw `str__set_ptr_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-str_setptrw>
+#cfg(platform="windows")
+pub fn str__set_ptr(ppsz : Bytes, psz? : String) -> Bool {
+  let psz_w = psz.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(psz_w)
+  str__set_ptr_w(ppsz, @Win32Runtime.wide_cstr_ptr_opt(psz_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn str__set_ptr(ppsz : Bytes, psz? : String) -> Bool {
+  ignore(ppsz)
+  ignore(psz)
+  false
+}
+

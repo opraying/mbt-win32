@@ -3,11 +3,13 @@
 /// BOOL → `result_from_bool`; marshal query helpers return Bool.
 
 #cfg(platform="windows")
+#deprecated("use `cred_delete`")
 pub fn delete_w(target_name : UInt64, type_ : UInt, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_delete_w(target_name, type_, flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_delete`")
 pub fn delete_w(target_name : UInt64, type_ : UInt, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(target_name)
   ignore(type_)
@@ -16,11 +18,13 @@ pub fn delete_w(target_name : UInt64, type_ : UInt, flags : UInt32) -> Result[Un
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_enumerate`")
 pub fn enumerate_w(filter : UInt64, flags : UInt, count : Bytes, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_enumerate_w(filter, flags, count, credential))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_enumerate`")
 pub fn enumerate_w(filter : UInt64, flags : UInt, count : Bytes, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(filter)
   ignore(flags)
@@ -30,11 +34,13 @@ pub fn enumerate_w(filter : UInt64, flags : UInt, count : Bytes, credential : By
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_find_best_credential`")
 pub fn find_best_credential_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_find_best_credential_w(target_name, type_, flags, credential))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_find_best_credential`")
 pub fn find_best_credential_w(target_name : UInt64, type_ : UInt32, flags : UInt32, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(target_name)
   ignore(type_)
@@ -55,11 +61,13 @@ pub fn free(buffer : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_get_session_types`")
 pub fn get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(cred_get_session_types(maximum_persist_count, maximum_persist))
+  @Win32Runtime.result_from_bool(cred_get_session_types_sys(maximum_persist_count, maximum_persist))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_get_session_types`")
 pub fn get_session_types(maximum_persist_count : UInt32, maximum_persist : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(maximum_persist_count)
   ignore(maximum_persist)
@@ -78,11 +86,13 @@ pub fn is_marshaled_credential_w(marshaled_credential : UInt64) -> Bool {
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_is_protected`")
 pub fn is_protected_w(psz_protected_credentials : UInt64, p_protection_type : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_is_protected_w(psz_protected_credentials, p_protection_type))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_is_protected`")
 pub fn is_protected_w(psz_protected_credentials : UInt64, p_protection_type : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(psz_protected_credentials)
   ignore(p_protection_type)
@@ -90,11 +100,13 @@ pub fn is_protected_w(psz_protected_credentials : UInt64, p_protection_type : By
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_marshal_credential`")
 pub fn marshal_credential_w(cred_type : Int32, credential : UInt64, marshaled_credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_marshal_credential_w(cred_type, credential, marshaled_credential))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_marshal_credential`")
 pub fn marshal_credential_w(cred_type : Int32, credential : UInt64, marshaled_credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(cred_type)
   ignore(credential)
@@ -103,11 +115,13 @@ pub fn marshal_credential_w(cred_type : Int32, credential : UInt64, marshaled_cr
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_protect`")
 pub fn protect_w(f_as_self : Int32, psz_credentials : UInt64, cch_credentials : UInt32, psz_protected_credentials : UInt64, pcch_max_chars : Bytes, protection_type : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_protect_w(f_as_self, psz_credentials, cch_credentials, psz_protected_credentials, pcch_max_chars, protection_type))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_protect`")
 pub fn protect_w(f_as_self : Int32, psz_credentials : UInt64, cch_credentials : UInt32, psz_protected_credentials : UInt64, pcch_max_chars : Bytes, protection_type : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(f_as_self)
   ignore(psz_credentials)
@@ -119,11 +133,13 @@ pub fn protect_w(f_as_self : Int32, psz_credentials : UInt64, cch_credentials : 
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_read`")
 pub fn read_w(target_name : UInt64, type_ : UInt, flags : UInt32, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_read_w(target_name, type_, flags, credential))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_read`")
 pub fn read_w(target_name : UInt64, type_ : UInt, flags : UInt32, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(target_name)
   ignore(type_)
@@ -133,11 +149,13 @@ pub fn read_w(target_name : UInt64, type_ : UInt, flags : UInt32, credential : B
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_unmarshal_credential`")
 pub fn unmarshal_credential_w(marshaled_credential : UInt64, cred_type : Bytes, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_unmarshal_credential_w(marshaled_credential, cred_type, credential))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_unmarshal_credential`")
 pub fn unmarshal_credential_w(marshaled_credential : UInt64, cred_type : Bytes, credential : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(marshaled_credential)
   ignore(cred_type)
@@ -146,11 +164,13 @@ pub fn unmarshal_credential_w(marshaled_credential : UInt64, cred_type : Bytes, 
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_unprotect`")
 pub fn unprotect_w(f_as_self : Int32, psz_protected_credentials : UInt64, cch_protected_credentials : UInt32, psz_credentials : UInt64, pcch_max_chars : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_unprotect_w(f_as_self, psz_protected_credentials, cch_protected_credentials, psz_credentials, pcch_max_chars))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_unprotect`")
 pub fn unprotect_w(f_as_self : Int32, psz_protected_credentials : UInt64, cch_protected_credentials : UInt32, psz_credentials : UInt64, pcch_max_chars : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(f_as_self)
   ignore(psz_protected_credentials)
@@ -161,11 +181,13 @@ pub fn unprotect_w(f_as_self : Int32, psz_protected_credentials : UInt64, cch_pr
 }
 
 #cfg(platform="windows")
+#deprecated("use `cred_write`")
 pub fn write_w(credential : Bytes, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(cred_write_w(credential, flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `cred_write`")
 pub fn write_w(credential : Bytes, flags : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(credential)
   ignore(flags)

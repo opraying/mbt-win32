@@ -39,6 +39,8 @@ pub const WIN32_PACKAGE : String = "Threadpoolapiset"
 
 pub fn live_threadpool_callbacks() -> Int32
 
+pub fn set_threadpool_thread_minimum(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn submit_work(() -> Unit) -> ThreadpoolWork raise @Win32Runtime.Win32Failure
 
 pub fn try_cancel_threadpool_io(UInt64) -> Unit
@@ -65,6 +67,7 @@ pub fn try_is_threadpool_timer_set(UInt64) -> Result[Unit, UInt32]
 
 pub fn try_set_threadpool_thread_maximum(UInt64, UInt32) -> Unit
 
+#deprecated
 pub fn try_set_threadpool_thread_minimum(UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn try_start_threadpool_io(UInt64) -> Unit

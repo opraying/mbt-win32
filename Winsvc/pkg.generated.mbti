@@ -112,36 +112,69 @@ pub const SIZEOF_SERVICE_TABLE_ENTRYW : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Winsvc"
 
+pub fn close_service_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn control_service(UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_service(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_service_display_name(UInt64, String, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn get_service_key_name(UInt64, String, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
 pub fn list_services() -> Array[ServiceInfo] raise @Win32Runtime.Win32Failure
 
 pub fn live_sc_handles() -> Int64
 
+pub fn open_sc_manager(machine_name? : String, database_name? : String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn open_service(UInt64, String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
 pub fn query_service(String) -> ServiceStatus raise @Win32Runtime.Win32Failure
+
+pub fn query_service_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn service_start_type_name(UInt32) -> String
 
 pub fn service_state_name(UInt32) -> String
 
+pub fn set_service_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn start_service(UInt64, UInt32, service_arg_vectors? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn start_service_ctrl_dispatcher(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_close_service_handle(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_control_service(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_delete_service(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_service_display_name_w(UInt64, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_service_key_name_w(UInt64, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_open_sc_manager_w(Bytes, Bytes, UInt32) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_open_service_w(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_query_service_status(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_service_status(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_start_service_ctrl_dispatcher_w(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_start_service_w(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
 // Errors

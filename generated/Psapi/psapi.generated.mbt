@@ -113,7 +113,7 @@ pub extern "C" fn k32_empty_working_set(h_process : UInt64) -> Int32 = "K32Empty
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
 #cfg(platform="windows")
 #borrow(lph_module, lpcb_needed)
-pub extern "C" fn k32_enum_process_modules(h_process : UInt64, lph_module : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcessModules"
+pub extern "C" fn k32_enum_process_modules_sys(h_process : UInt64, lph_module : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcessModules"
 
 ///|
 /// Win32 API `K32EnumProcessModulesEx` (`KERNEL32.dll`).
@@ -131,7 +131,7 @@ pub extern "C" fn k32_enum_process_modules_ex(h_process : UInt64, lph_module : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
 #cfg(platform="windows")
 #borrow(lpid_process, lpcb_needed)
-pub extern "C" fn k32_enum_processes(lpid_process : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcesses"
+pub extern "C" fn k32_enum_processes_sys(lpid_process : Bytes, cb : UInt32, lpcb_needed : Bytes) -> Int32 = "K32EnumProcesses"
 
 ///|
 /// Win32 API `K32GetModuleBaseNameA` (`KERNEL32.dll`).
@@ -208,4 +208,45 @@ pub extern "C" fn k32_get_process_memory_info(process : UInt64, ppsmem_counters 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-initializeprocessforwswatch>
 #cfg(platform="windows")
 pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int32 = "K32InitializeProcessForWsWatch"
+
+///|
+/// `K32EnumProcessModules` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_process_modules_sys`.
+/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
+#cfg(platform="windows")
+pub fn k32_enum_process_modules(h_process : UInt64, cb : UInt32) -> (UInt64, UInt32)? {
+  let lph_module_out = Bytes::make(8, b'\x00')
+  let lpcb_needed_out = Bytes::make(8, b'\x00')
+  let ok = k32_enum_process_modules_sys(h_process, lph_module_out, cb, lpcb_needed_out) != 0
+  if ok { Some((@Win32Runtime.read_u64_le(lph_module_out, 0), @Win32Runtime.read_u32_le(lpcb_needed_out, 0))) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn k32_enum_process_modules(h_process : UInt64, cb : UInt32) -> (UInt64, UInt32)? {
+  ignore(h_process)
+  ignore(cb)
+  None
+}
+
+///|
+/// `K32EnumProcesses` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_processes_sys`.
+/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
+#cfg(platform="windows")
+pub fn k32_enum_processes(cb : UInt32) -> (UInt32, UInt32)? {
+  let lpid_process_out = Bytes::make(8, b'\x00')
+  let lpcb_needed_out = Bytes::make(8, b'\x00')
+  let ok = k32_enum_processes_sys(lpid_process_out, cb, lpcb_needed_out) != 0
+  if ok { Some((@Win32Runtime.read_u32_le(lpid_process_out, 0), @Win32Runtime.read_u32_le(lpcb_needed_out, 0))) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn k32_enum_processes(cb : UInt32) -> (UInt32, UInt32)? {
+  ignore(cb)
+  None
+}
 

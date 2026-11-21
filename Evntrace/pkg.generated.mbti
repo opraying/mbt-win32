@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Evntrace"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_ENABLE_TRACE_PARAMETERS_ControlFlags : Int32 = 8
 
@@ -84,24 +88,60 @@ pub const SIZEOF_TRACE_GUID_PROPERTIES : Int32 = 36
 
 pub const WIN32_PACKAGE : String = "Evntrace"
 
+pub fn close_trace(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn control_trace(UInt64, instance_name? : String, Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_trace_instance_id(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enable_trace(UInt32, UInt32, UInt32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enable_trace_ex(Bytes, source_id? : UInt64, UInt64, UInt32, Byte, UInt64, UInt64, UInt32, enable_filter_desc? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enable_trace_ex2(UInt64, Bytes, UInt32, Byte, UInt64, UInt64, UInt32, enable_parameters? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enumerate_trace_guids(Bytes, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn flush_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn query_all_traces(UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn query_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn remove_trace_callback(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn start_trace(String, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn stop_trace(UInt64, instance_name? : String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_close_trace(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_control_trace_a(UInt64, UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_control_trace_w(UInt64, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_create_trace_instance_id(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_enable_trace(UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_enable_trace_ex(Bytes, UInt64, UInt64, UInt32, Byte, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_enable_trace_ex2(UInt64, Bytes, UInt32, Byte, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_enumerate_trace_guids(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_flush_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_flush_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_get_trace_enable_flags(UInt64) -> Result[Unit, UInt32]
@@ -110,20 +150,28 @@ pub fn try_get_trace_enable_level(UInt64) -> Byte
 
 pub fn try_get_trace_logger_handle(UInt64) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_query_all_traces_w(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_query_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_query_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_remove_trace_callback(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_start_trace_a(Bytes, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_start_trace_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_stop_trace_a(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_stop_trace_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_unregister_trace_guids(UInt64) -> Result[Unit, UInt32]

@@ -49,7 +49,7 @@ pub extern "C" fn a_ds_build_var_array_str(lpp_path_names : Bytes, dw_path_names
 /// - `pdw_dest_len`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(ppb_dest_data, pdw_dest_len)
-pub extern "C" fn a_ds_decode_binary_data(sz_src_data : UInt64, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Int32 = "ADsDecodeBinaryData"
+pub extern "C" fn a_ds_decode_binary_data_sys(sz_src_data : UInt64, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Int32 = "ADsDecodeBinaryData"
 
 ///|
 /// Win32 API `ADsEncodeBinaryData` (`ACTIVEDS.dll`).
@@ -58,7 +58,7 @@ pub extern "C" fn a_ds_decode_binary_data(sz_src_data : UInt64, ppb_dest_data : 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
 #cfg(platform="windows")
 #borrow(ppsz_dest_data)
-pub extern "C" fn a_ds_encode_binary_data(pb_src_data : UInt64, dw_src_len : UInt32, ppsz_dest_data : Bytes) -> Int32 = "ADsEncodeBinaryData"
+pub extern "C" fn a_ds_encode_binary_data_sys(pb_src_data : UInt64, dw_src_len : UInt32, ppsz_dest_data : Bytes) -> Int32 = "ADsEncodeBinaryData"
 
 ///|
 /// Win32 API `ADsFreeEnumerator` (`ACTIVEDS.dll`).
@@ -74,7 +74,7 @@ pub extern "C" fn a_ds_free_enumerator(p_enum_variant : UInt64) -> Int32 = "ADsF
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
 #borrow(lp_error)
-pub extern "C" fn a_ds_get_last_error(lp_error : Bytes, lp_error_buf : UInt64, dw_error_buf_len : UInt32, lp_name_buf : UInt64, dw_name_buf_len : UInt32) -> Int32 = "ADsGetLastError"
+pub extern "C" fn a_ds_get_last_error_sys(lp_error : Bytes, lp_error_buf : UInt64, dw_error_buf_len : UInt32, lp_name_buf : UInt64, dw_name_buf_len : UInt32) -> Int32 = "ADsGetLastError"
 
 ///|
 /// Win32 API `ADsSetLastError` (`ACTIVEDS.dll`).
@@ -102,7 +102,7 @@ pub extern "C" fn alloc_a_ds_mem(cb : UInt32) -> UInt64 = "AllocADsMem"
 /// - `p_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-allocadsstr>
 #cfg(platform="windows")
-pub extern "C" fn alloc_a_ds_str(p_str : UInt64) -> UInt64 = "AllocADsStr"
+pub extern "C" fn alloc_a_ds_str_sys(p_str : UInt64) -> UInt64 = "AllocADsStr"
 
 ///|
 /// Win32 API `BinarySDToSecurityDescriptor` (`ACTIVEDS.dll`).
@@ -127,7 +127,7 @@ pub extern "C" fn free_a_ds_mem(p_mem : UInt64) -> Int32 = "FreeADsMem"
 /// - `p_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-freeadsstr>
 #cfg(platform="windows")
-pub extern "C" fn free_a_ds_str(p_str : UInt64) -> Int32 = "FreeADsStr"
+pub extern "C" fn free_a_ds_str_sys(p_str : UInt64) -> Int32 = "FreeADsStr"
 
 ///|
 /// Win32 API `ReallocADsMem` (`ACTIVEDS.dll`).
@@ -143,7 +143,7 @@ pub extern "C" fn realloc_a_ds_mem(p_old_mem : UInt64, cb_old : UInt32, cb_new :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsstr>
 #cfg(platform="windows")
 #borrow(pp_str)
-pub extern "C" fn realloc_a_ds_str(pp_str : Bytes, p_str : UInt64) -> Int32 = "ReallocADsStr"
+pub extern "C" fn realloc_a_ds_str_sys(pp_str : Bytes, p_str : UInt64) -> Int32 = "ReallocADsStr"
 
 ///|
 /// Win32 API `SecurityDescriptorToBinarySD` (`ACTIVEDS.dll`).
@@ -157,4 +157,125 @@ pub extern "C" fn realloc_a_ds_str(pp_str : Bytes, p_str : UInt64) -> Int32 = "R
 #cfg(platform="windows")
 #borrow(v_var_sec_des, pp_security_descriptor, pdw_sd_length)
 pub extern "C" fn security_descriptor_to_binary_sd(v_var_sec_des : Bytes, pp_security_descriptor : Bytes, pdw_sd_length : Bytes, psz_server_name : UInt64, user_name : UInt64, pass_word : UInt64, dw_flags : UInt32) -> Int32 = "SecurityDescriptorToBinarySD"
+
+///|
+/// `ADsDecodeBinaryData` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_decode_binary_data_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn a_ds_decode_binary_data(sz_src_data : String, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  let sz_src_data_w = @Win32Runtime.to_wide_cstr(sz_src_data)
+  defer @Win32Runtime.keep_alive(sz_src_data_w)
+  @Win32Runtime.check_hresult(a_ds_decode_binary_data_sys(@Win32Runtime.wide_cstr_ptr(sz_src_data_w), ppb_dest_data, pdw_dest_len))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn a_ds_decode_binary_data(sz_src_data : String, ppb_dest_data : Bytes, pdw_dest_len : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sz_src_data)
+  ignore(ppb_dest_data)
+  ignore(pdw_dest_len)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ADsEncodeBinaryData` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_encode_binary_data_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
+#cfg(platform="windows")
+pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let ppsz_dest_data_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(a_ds_encode_binary_data_sys(pb_src_data, src_len, ppsz_dest_data_out))
+  @Win32Runtime.read_u64_le(ppsz_dest_data_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn a_ds_encode_binary_data(pb_src_data : UInt64, src_len : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(pb_src_data)
+  ignore(src_len)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ADsGetLastError` (`ACTIVEDS.dll`), idiomatic form of the raw `a_ds_get_last_error_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
+#cfg(platform="windows")
+pub fn a_ds_get_last_error(error : Bytes, error_buf_len : UInt32, name_buf_len : UInt32) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
+  let error_buf_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(error_buf_out)
+  let name_buf_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(name_buf_out)
+  @Win32Runtime.check_hresult(a_ds_get_last_error_sys(error, @Win32Runtime.bytes_ptr(error_buf_out), error_buf_len, @Win32Runtime.bytes_ptr(name_buf_out), name_buf_len))
+  (@Win32Runtime.read_u16_le(error_buf_out, 0), @Win32Runtime.read_u16_le(name_buf_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn a_ds_get_last_error(error : Bytes, error_buf_len : UInt32, name_buf_len : UInt32) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure {
+  ignore(error)
+  ignore(error_buf_len)
+  ignore(name_buf_len)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `AllocADsStr` (`ACTIVEDS.dll`), idiomatic form of the raw `alloc_a_ds_str_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-allocadsstr>
+#cfg(platform="windows")
+pub fn alloc_a_ds_str(p_str : String) -> UInt64 {
+  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
+  defer @Win32Runtime.keep_alive(p_str_w)
+  alloc_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(p_str_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn alloc_a_ds_str(p_str : String) -> UInt64 {
+  ignore(p_str)
+  0UL
+}
+
+///|
+/// `FreeADsStr` (`ACTIVEDS.dll`), idiomatic form of the raw `free_a_ds_str_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-freeadsstr>
+#cfg(platform="windows")
+pub fn free_a_ds_str(p_str : String) -> Bool {
+  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
+  defer @Win32Runtime.keep_alive(p_str_w)
+  free_a_ds_str_sys(@Win32Runtime.wide_cstr_ptr(p_str_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn free_a_ds_str(p_str : String) -> Bool {
+  ignore(p_str)
+  false
+}
+
+///|
+/// `ReallocADsStr` (`ACTIVEDS.dll`), idiomatic form of the raw `realloc_a_ds_str_sys`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsstr>
+#cfg(platform="windows")
+pub fn realloc_a_ds_str(pp_str : Bytes, p_str : String) -> Bool {
+  let p_str_w = @Win32Runtime.to_wide_cstr(p_str)
+  defer @Win32Runtime.keep_alive(p_str_w)
+  realloc_a_ds_str_sys(pp_str, @Win32Runtime.wide_cstr_ptr(p_str_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn realloc_a_ds_str(pp_str : Bytes, p_str : String) -> Bool {
+  ignore(pp_str)
+  ignore(p_str)
+  false
+}
 

@@ -110,11 +110,13 @@ pub fn get_last_error(id_inst : UInt32) -> UInt32 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `dde_impersonate_client`")
 pub fn impersonate_client(h_conv : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(dde_impersonate_client(h_conv))
+  @Win32Runtime.result_from_bool(dde_impersonate_client_sys(h_conv))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `dde_impersonate_client`")
 pub fn impersonate_client(h_conv : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_conv)
   Ok(())

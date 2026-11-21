@@ -13,12 +13,14 @@ pub fn empty_working_set(h_process : UInt64) -> Result[Unit, @Win32Runtime.Win32
 }
 
 #cfg(platform="windows")
+#deprecated("use `k32_enum_processes`")
 pub fn enum_processes(lpid_process : Bytes, lpcb_needed : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   let cb = lpid_process.length().reinterpret_as_uint()
-  @Win32Runtime.result_from_bool(k32_enum_processes(lpid_process, cb, lpcb_needed))
+  @Win32Runtime.result_from_bool(k32_enum_processes_sys(lpid_process, cb, lpcb_needed))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `k32_enum_processes`")
 pub fn enum_processes(lpid_process : Bytes, lpcb_needed : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lpid_process)
   ignore(lpcb_needed)
@@ -26,16 +28,18 @@ pub fn enum_processes(lpid_process : Bytes, lpcb_needed : Bytes) -> Result[Unit,
 }
 
 #cfg(platform="windows")
+#deprecated("use `k32_enum_process_modules`")
 pub fn enum_process_modules(
   h_process : UInt64,
   lph_module : Bytes,
   lpcb_needed : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   let cb = lph_module.length().reinterpret_as_uint()
-  @Win32Runtime.result_from_bool(k32_enum_process_modules(h_process, lph_module, cb, lpcb_needed))
+  @Win32Runtime.result_from_bool(k32_enum_process_modules_sys(h_process, lph_module, cb, lpcb_needed))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `k32_enum_process_modules`")
 pub fn enum_process_modules(
   h_process : UInt64,
   lph_module : Bytes,

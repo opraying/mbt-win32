@@ -20,3 +20,16 @@ SetLogArchiveMode = true
 
 [link]
 msvc_libs = "clfsw32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CloseAndResetLogFile = true
+CreateLogFile = true
+DeleteLogByHandle = true
+DeleteLogFile = true
+DeleteLogMarshallingArea = true
+FlushLogBuffers = true
+SetLogArchiveMode = true
+TerminateLogArchive = true
+TerminateReadLog = true

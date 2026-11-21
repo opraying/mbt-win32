@@ -36,10 +36,16 @@ pub const WIN32_PACKAGE : String = "Playsoundapi"
 
 pub fn play_a(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
+pub fn play_sound(sound? : String, hmod? : UInt64, UInt32) -> Bool
+
+#deprecated
 pub fn play_w(Bytes, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn snd_play_a(UInt64, UInt32) -> Result[Unit, UInt32]
 
+pub fn snd_play_sound(sound? : String, UInt32) -> Bool
+
+#deprecated
 pub fn snd_play_w(Bytes, UInt32) -> Result[Unit, UInt32]
 
 // Errors

@@ -28,24 +28,54 @@ pub const SIZEOF_OVERLAPPED_ENTRY : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Ioapiset"
 
+pub fn cancel_io(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cancel_io_ex(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cancel_synchronous_io(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_io_completion_port(UInt64, existing_completion_port? : UInt64, UInt64, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn device_io_control(UInt64, UInt32, in_buffer? : UInt64, UInt32, out_buffer? : UInt64, UInt32, overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn get_overlapped_result(UInt64, UInt64, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn get_overlapped_result_ex(UInt64, UInt64, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn get_queued_completion_status(UInt64, UInt32) -> (UInt32, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn get_queued_completion_status_ex(UInt64, Bytes, UInt32, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn post_queued_completion_status(UInt64, UInt32, UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_cancel_io(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_cancel_io_ex(UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_cancel_synchronous_io(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_create_io_completion_port(UInt64, UInt64, UInt64, UInt32) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_device_io_control(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_overlapped_result(UInt64, UInt64, Bytes, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_overlapped_result_ex(UInt64, UInt64, Bytes, UInt32, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_queued_completion_status(UInt64, Bytes, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_queued_completion_status_ex(UInt64, Bytes, UInt32, Bytes, UInt32, Int32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_post_queued_completion_status(UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
 
 // Errors

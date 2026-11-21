@@ -24,3 +24,11 @@ RtlIpv6StringToAddressExW = true
 
 [link]
 msvc_libs = "ntdll.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+RtlIpv4StringToAddressExW = true
+RtlIpv4StringToAddressW = true
+RtlIpv6StringToAddressExW = true
+RtlIpv6StringToAddressW = true

@@ -101,6 +101,7 @@ pub fn try_save_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32E
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_title`")
 pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   defer @Win32Runtime.keep_alive(buf)
   defer @Win32Runtime.keep_alive(path_z)
@@ -108,6 +109,7 @@ pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_title`")
 pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   ignore(path_z)
   ignore(buf)
@@ -116,6 +118,7 @@ pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_file_title`")
 pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   defer @Win32Runtime.keep_alive(buf)
   defer @Win32Runtime.keep_alive(path_w_z)
@@ -123,6 +126,7 @@ pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_file_title`")
 pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   ignore(path_w_z)
   ignore(buf)
@@ -229,11 +233,13 @@ pub fn try_print_dlg_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error]
 
 
 #cfg(platform="windows")
+#deprecated("use `print_dlg_ex`")
 pub fn try_print_dlg_ex_w(p_pd : Bytes) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(print_dlg_ex_w(p_pd))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `print_dlg_ex`")
 pub fn try_print_dlg_ex_w(p_pd : Bytes) -> Result[Unit, Int32] {
   ignore(p_pd)
   Ok(())

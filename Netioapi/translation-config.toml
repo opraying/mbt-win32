@@ -35,3 +35,20 @@ NL_NETWORK_CONNECTIVITY_HINT = 8
 
 [link]
 msvc_libs = "iphlpapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CancelMibChangeNotify2 = true
+ConvertInterfaceAliasToLuid = true
+ConvertInterfaceIndexToLuid = true
+ConvertInterfaceLuidToAlias = true
+ConvertInterfaceLuidToIndex = true
+ConvertInterfaceLuidToNameW = true
+ConvertInterfaceNameToLuidW = true
+ConvertIpv4MaskToLength = true
+ConvertLengthToIpv4Mask = true
+GetIfEntry2 = true
+GetIfTable2 = true
+GetNetworkConnectivityHint = true
+SetCurrentThreadCompartmentId = true

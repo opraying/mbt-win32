@@ -4,7 +4,10 @@ package "opraying/win32/Htmlhelp"
 // Values
 pub const WIN32_PACKAGE : String = "Htmlhelp"
 
+#deprecated
 pub fn help_w(UInt64, Bytes, UInt32, UInt64) -> UInt64
+
+pub fn html_help(hwnd_caller? : UInt64, String, UInt32, UInt64) -> UInt64
 
 // Errors
 

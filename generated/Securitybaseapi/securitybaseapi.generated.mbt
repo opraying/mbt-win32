@@ -178,13 +178,13 @@ pub extern "C" fn get_token_information(token_handle : UInt64, token_information
 /// Win32 API `ImpersonateLoggedOnUser` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
 #cfg(platform="windows")
-pub extern "C" fn impersonate_logged_on_user(h_token : UInt64) -> Int32 = "ImpersonateLoggedOnUser"
+pub extern "C" fn impersonate_logged_on_user_sys(h_token : UInt64) -> Int32 = "ImpersonateLoggedOnUser"
 
 ///|
 /// Win32 API `ImpersonateSelf` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself>
 #cfg(platform="windows")
-pub extern "C" fn impersonate_self(impersonation_level : Int32) -> Int32 = "ImpersonateSelf"
+pub extern "C" fn impersonate_self_sys(impersonation_level : Int32) -> Int32 = "ImpersonateSelf"
 
 ///|
 /// Win32 API `InitializeAcl` (`ADVAPI32.dll`).
@@ -230,5 +230,55 @@ pub extern "C" fn is_valid_sid(p_sid : UInt64) -> Int32 = "IsValidSid"
 /// Win32 API `RevertToSelf` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself>
 #cfg(platform="windows")
-pub extern "C" fn revert_to_self() -> Int32 = "RevertToSelf"
+pub extern "C" fn revert_to_self_sys() -> Int32 = "RevertToSelf"
+
+///|
+/// `ImpersonateLoggedOnUser` (`ADVAPI32.dll`), idiomatic form of the raw `impersonate_logged_on_user_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
+#cfg(platform="windows")
+pub fn impersonate_logged_on_user(h_token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(impersonate_logged_on_user_sys(h_token))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn impersonate_logged_on_user(h_token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_token)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ImpersonateSelf` (`ADVAPI32.dll`), idiomatic form of the raw `impersonate_self_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself>
+#cfg(platform="windows")
+pub fn impersonate_self(impersonation_level : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(impersonate_self_sys(impersonation_level))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn impersonate_self(impersonation_level : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(impersonation_level)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RevertToSelf` (`ADVAPI32.dll`), idiomatic form of the raw `revert_to_self_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself>
+#cfg(platform="windows")
+pub fn revert_to_self() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(revert_to_self_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn revert_to_self() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

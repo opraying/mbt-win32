@@ -18,3 +18,14 @@ UpdateDriverForPlugAndPlayDevicesW = true
 
 [link]
 msvc_libs = "newdev.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+DiInstallDevice = true
+DiInstallDriverW = true
+DiRollbackDriver = true
+DiShowUpdateDevice = true
+DiUninstallDevice = true
+DiUninstallDriverW = true
+UpdateDriverForPlugAndPlayDevicesW = true

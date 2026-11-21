@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Utilapiset"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const WIN32_PACKAGE : String = "Utilapiset"
 
@@ -10,16 +14,25 @@ pub fn bad_string_ptr_w(UInt64, UInt64) -> Bool
 
 pub fn bad_write_ptr(UInt64, UInt64) -> Bool
 
+pub fn beep(UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn decode_remote_pointer(UInt64, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn encode_remote_pointer(UInt64, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_beep(UInt32, UInt32) -> Result[Unit, UInt32]
 
 pub fn try_decode_pointer(UInt64) -> UInt64
 
+#deprecated
 pub fn try_decode_remote_pointer(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
 
 pub fn try_decode_system_pointer(UInt64) -> UInt64
 
 pub fn try_encode_pointer(UInt64) -> UInt64
 
+#deprecated
 pub fn try_encode_remote_pointer(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
 
 pub fn try_encode_system_pointer(UInt64) -> UInt64

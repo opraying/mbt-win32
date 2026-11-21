@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Enclaveapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int32 = 64
 
@@ -52,30 +56,61 @@ pub const SIZEOF_TRUSTLET_BINDING_DATA : Int32 = 56
 
 pub const WIN32_PACKAGE : String = "Enclaveapi"
 
+pub fn call_enclave(Int64, UInt64, Bool) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn delete_enclave(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enclave_copy_into_enclave(UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enclave_copy_out_of_enclave(UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enclave_get_enclave_information(UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enclave_restrict_containing_process_access(Bool) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn initialize_enclave(UInt64, UInt64, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn load_enclave_data(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn load_enclave_image(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn terminate_enclave(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_call_enclave(Int64, UInt64, Int32, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_create_enclave(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn try_delete_enclave(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_enclave_copy_into_enclave(UInt64, UInt64, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_enclave_copy_out_of_enclave(UInt64, UInt64, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_enclave_get_enclave_information(UInt32, Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_enclave_restrict_containing_process_access(Int32, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_initialize_enclave(UInt64, UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
 pub fn try_is_enclave_type_supported(UInt32) -> Bool
 
+#deprecated
 pub fn try_load_enclave_data(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_load_enclave_image_a(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_load_enclave_image_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_terminate_enclave(UInt64, Int32) -> Result[Unit, UInt32]
 
 // Errors

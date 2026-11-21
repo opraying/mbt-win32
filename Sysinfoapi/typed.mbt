@@ -68,22 +68,26 @@ pub fn system_time_as_file_time_bytes() -> Bytes {
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_system_time`")
 pub fn try_set_system_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_system_time(lp_system_time))
+  @Win32Runtime.result_from_bool(set_system_time_sys(lp_system_time))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_system_time`")
 pub fn try_set_system_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_system_time)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_local_time`")
 pub fn try_set_local_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_local_time(lp_system_time))
+  @Win32Runtime.result_from_bool(set_local_time_sys(lp_system_time))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_local_time`")
 pub fn try_set_local_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_system_time)
   Ok(())

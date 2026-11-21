@@ -169,6 +169,7 @@ pub fn try_get_number_of_interfaces(pdw_num_if : Bytes) -> Result[Unit, UInt32] 
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_rtt_and_hop_count`")
 pub fn try_get_rtt_and_hop_count(
   dest_ip_address : UInt32,
   hop_count : Bytes,
@@ -176,11 +177,12 @@ pub fn try_get_rtt_and_hop_count(
   rtt : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_rtt_and_hop_count(dest_ip_address, hop_count, max_hops, rtt),
+    get_rtt_and_hop_count_sys(dest_ip_address, hop_count, max_hops, rtt),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_rtt_and_hop_count`")
 pub fn try_get_rtt_and_hop_count(
   dest_ip_address : UInt32,
   hop_count : Bytes,

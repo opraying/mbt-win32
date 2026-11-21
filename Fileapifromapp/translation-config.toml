@@ -28,3 +28,19 @@ VirtualAlloc2FromApp = true
 
 [link]
 msvc_libs = "windowsapp.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CopyFileFromAppW = true
+CreateDirectoryFromAppW = true
+CreateFile2FromAppW = true
+CreateFileFromAppW = true
+CreateFileMappingFromApp = true
+DeleteFileFromAppW = true
+GetFileAttributesExFromAppW = true
+MoveFileFromAppW = true
+RemoveDirectoryFromAppW = true
+ReplaceFileFromAppW = true
+SetFileAttributesFromAppW = true
+VirtualProtectFromApp = true

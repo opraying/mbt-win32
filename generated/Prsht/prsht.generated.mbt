@@ -234,7 +234,7 @@ pub extern "C" fn common_property_sheet_uiw(h_wnd_owner : UInt64, pfn_prop_sheet
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shdeprecated/nf-shdeprecated-ibrowserservice2-createbrowserpropsheetext>
 #cfg(platform="windows")
 #borrow(riid, ppv)
-pub extern "C" fn create_browser_prop_sheet_ext(riid : Bytes, ppv : Bytes) -> Int32 = "CreateBrowserPropSheetExt"
+pub extern "C" fn create_browser_prop_sheet_ext_sys(riid : Bytes, ppv : Bytes) -> Int32 = "CreateBrowserPropSheetExt"
 
 ///|
 /// Win32 API `CreatePropertySheetPageA` (`COMCTL32.dll`).
@@ -330,4 +330,24 @@ pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ck
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shreplacefrompropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_replace_from_prop_sheet_ext_array(hpsxa : UInt64, u_page_id : UInt32, lpfn_replace_with : UInt64, l_param : Int64) -> UInt32 = "SHReplaceFromPropSheetExtArray"
+
+///|
+/// `CreateBrowserPropSheetExt` (``), idiomatic form of the raw `create_browser_prop_sheet_ext_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shdeprecated/nf-shdeprecated-ibrowserservice2-createbrowserpropsheetext>
+#cfg(platform="windows")
+pub fn create_browser_prop_sheet_ext(riid : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let ppv_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(create_browser_prop_sheet_ext_sys(riid, ppv_out))
+  @Win32Runtime.read_u64_le(ppv_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_browser_prop_sheet_ext(riid : Bytes) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(riid)
+  @Win32Runtime.raise_not_implemented()
+}
 

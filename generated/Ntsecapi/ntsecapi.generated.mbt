@@ -65,13 +65,13 @@ pub extern "C" fn audit_set_global_sacl_w(object_type_name : UInt64, acl : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaconnectuntrusted>
 #cfg(platform="windows")
 #borrow(lsa_handle)
-pub extern "C" fn lsa_connect_untrusted(lsa_handle : Bytes) -> Int32 = "LsaConnectUntrusted"
+pub extern "C" fn lsa_connect_untrusted_sys(lsa_handle : Bytes) -> Int32 = "LsaConnectUntrusted"
 
 ///|
 /// Win32 API `LsaDeregisterLogonProcess` (`SECUR32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
 #cfg(platform="windows")
-pub extern "C" fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Int32 = "LsaDeregisterLogonProcess"
+pub extern "C" fn lsa_deregister_logon_process_sys(lsa_handle : UInt64) -> Int32 = "LsaDeregisterLogonProcess"
 
 ///|
 /// Win32 API `LsaEnumerateLogonSessions` (`SECUR32.dll`).
@@ -80,25 +80,135 @@ pub extern "C" fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Int32 = "
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
 #cfg(platform="windows")
 #borrow(logon_session_count, logon_session_list)
-pub extern "C" fn lsa_enumerate_logon_sessions(logon_session_count : Bytes, logon_session_list : Bytes) -> Int32 = "LsaEnumerateLogonSessions"
+pub extern "C" fn lsa_enumerate_logon_sessions_sys(logon_session_count : Bytes, logon_session_list : Bytes) -> Int32 = "LsaEnumerateLogonSessions"
 
 ///|
 /// Win32 API `LsaFreeMemory` (`ADVAPI32.dll`).
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
 #cfg(platform="windows")
-pub extern "C" fn lsa_free_memory(buffer : UInt64) -> Int32 = "LsaFreeMemory"
+pub extern "C" fn lsa_free_memory_sys(buffer : UInt64) -> Int32 = "LsaFreeMemory"
 
 ///|
 /// Win32 API `LsaFreeReturnBuffer` (`SECUR32.dll`).
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>
 #cfg(platform="windows")
-pub extern "C" fn lsa_free_return_buffer(buffer : UInt64) -> Int32 = "LsaFreeReturnBuffer"
+pub extern "C" fn lsa_free_return_buffer_sys(buffer : UInt64) -> Int32 = "LsaFreeReturnBuffer"
 
 ///|
 /// Win32 API `LsaNtStatusToWinError` (`ADVAPI32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsantstatustowinerror>
 #cfg(platform="windows")
 pub extern "C" fn lsa_nt_status_to_win_error(status : Int32) -> UInt32 = "LsaNtStatusToWinError"
+
+///|
+/// `AuditSetGlobalSaclW` (`ADVAPI32.dll`), idiomatic form of the raw `audit_set_global_sacl_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
+#cfg(platform="windows")
+pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  let object_type_name_w = @Win32Runtime.to_wide_cstr(object_type_name)
+  defer @Win32Runtime.keep_alive(object_type_name_w)
+  @Win32Runtime.check_win32_bool(audit_set_global_sacl_w(@Win32Runtime.wide_cstr_ptr(object_type_name_w), acl).to_int())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(object_type_name)
+  ignore(acl)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LsaConnectUntrusted` (`SECUR32.dll`), idiomatic form of the raw `lsa_connect_untrusted_sys`.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaconnectuntrusted>
+#cfg(platform="windows")
+pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure {
+  let lsa_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(lsa_connect_untrusted_sys(lsa_handle_out))
+  @Win32Runtime.read_u64_le(lsa_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LsaDeregisterLogonProcess` (`SECUR32.dll`), idiomatic form of the raw `lsa_deregister_logon_process_sys`.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
+#cfg(platform="windows")
+pub fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_ntstatus(lsa_deregister_logon_process_sys(lsa_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(lsa_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LsaEnumerateLogonSessions` (`SECUR32.dll`), idiomatic form of the raw `lsa_enumerate_logon_sessions_sys`.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
+#cfg(platform="windows")
+pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+  let logon_session_count_out = Bytes::make(8, b'\x00')
+  let logon_session_list_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_ntstatus(lsa_enumerate_logon_sessions_sys(logon_session_count_out, logon_session_list_out))
+  (@Win32Runtime.read_u32_le(logon_session_count_out, 0), @Win32Runtime.read_u64_le(logon_session_list_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LsaFreeMemory` (`ADVAPI32.dll`), idiomatic form of the raw `lsa_free_memory_sys`.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
+#cfg(platform="windows")
+pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_ntstatus(lsa_free_memory_sys(buffer))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(buffer)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `LsaFreeReturnBuffer` (`SECUR32.dll`), idiomatic form of the raw `lsa_free_return_buffer_sys`.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>
+#cfg(platform="windows")
+pub fn lsa_free_return_buffer(buffer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_ntstatus(lsa_free_return_buffer_sys(buffer))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn lsa_free_return_buffer(buffer : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(buffer)
+  @Win32Runtime.raise_not_implemented()
+}
 

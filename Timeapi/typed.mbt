@@ -124,22 +124,26 @@ pub fn tick_count64() -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `query_performance_counter`")
 pub fn try_query_performance_counter(lp_performance_count : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(query_performance_counter(lp_performance_count))
+  @Win32Runtime.result_from_bool(query_performance_counter_sys(lp_performance_count))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `query_performance_counter`")
 pub fn try_query_performance_counter(lp_performance_count : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_performance_count)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `query_performance_frequency`")
 pub fn try_query_performance_frequency(lp_frequency : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(query_performance_frequency(lp_frequency))
+  @Win32Runtime.result_from_bool(query_performance_frequency_sys(lp_frequency))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `query_performance_frequency`")
 pub fn try_query_performance_frequency(lp_frequency : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_frequency)
   Ok(())

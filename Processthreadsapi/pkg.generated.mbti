@@ -84,19 +84,31 @@ pub fn current_thread() -> UInt64
 
 pub fn current_thread_id() -> UInt32
 
+#deprecated
 pub fn exit_code(UInt64) -> Result[UInt32, UInt32]
 
+#deprecated
 pub fn free_tls(UInt32) -> Result[Unit, UInt32]
+
+pub fn get_exit_code_process(UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn process_id(UInt64) -> UInt32
 
 pub fn run_command_capture(String) -> (Int32, Bytes) raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn set_tls(UInt32, UInt64) -> Result[Unit, UInt32]
 
 pub fn system_times() -> SystemTimes raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn terminate(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn terminate_process(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn tls_free(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn tls_set_value(UInt32, tls_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

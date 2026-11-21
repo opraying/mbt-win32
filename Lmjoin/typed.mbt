@@ -12,6 +12,7 @@ fn status_ok(st : UInt32) -> Result[Unit, UInt32] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `net_get_join_information`")
 pub fn try_get_join_information(
   server_w_z : Bytes,
   name_buffer : Bytes,
@@ -19,7 +20,7 @@ pub fn try_get_join_information(
 ) -> Result[Unit, UInt32] {
   defer @Win32Runtime.keep_alive(server_w_z)
   status_ok(
-    net_get_join_information(
+    net_get_join_information_sys(
       @Win32Runtime.wide_cstr_ptr(server_w_z),
       name_buffer,
       buffer_type,
@@ -28,6 +29,7 @@ pub fn try_get_join_information(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `net_get_join_information`")
 pub fn try_get_join_information(
   server_w_z : Bytes,
   name_buffer : Bytes,
@@ -40,6 +42,7 @@ pub fn try_get_join_information(
 }
 
 #cfg(platform="windows")
+#deprecated("use `net_unjoin_domain`")
 pub fn try_unjoin_domain(
   server_w_z : Bytes,
   account_w_z : Bytes,
@@ -50,7 +53,7 @@ pub fn try_unjoin_domain(
   defer @Win32Runtime.keep_alive(account_w_z)
   defer @Win32Runtime.keep_alive(password_w_z)
   status_ok(
-    net_unjoin_domain(
+    net_unjoin_domain_sys(
       @Win32Runtime.wide_cstr_ptr(server_w_z),
       @Win32Runtime.wide_cstr_ptr(account_w_z),
       @Win32Runtime.wide_cstr_ptr(password_w_z),
@@ -60,6 +63,7 @@ pub fn try_unjoin_domain(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `net_unjoin_domain`")
 pub fn try_unjoin_domain(
   server_w_z : Bytes,
   account_w_z : Bytes,

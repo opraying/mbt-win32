@@ -132,7 +132,7 @@ pub extern "C" fn read_process_memory(h_process : UInt64, lp_base_address : UInt
 /// Win32 API `SetProcessWorkingSetSize` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
-pub extern "C" fn set_process_working_set_size(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64) -> Int32 = "SetProcessWorkingSetSize"
+pub extern "C" fn set_process_working_set_size_sys(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64) -> Int32 = "SetProcessWorkingSetSize"
 
 ///|
 /// Win32 API `SetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
@@ -164,14 +164,14 @@ pub extern "C" fn virtual_alloc(lp_address : UInt64, dw_size : UInt64, fl_alloca
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
 #cfg(platform="windows")
-pub extern "C" fn virtual_free(lp_address : UInt64, dw_size : UInt64, dw_free_type : UInt32) -> Int32 = "VirtualFree"
+pub extern "C" fn virtual_free_sys(lp_address : UInt64, dw_size : UInt64, dw_free_type : UInt32) -> Int32 = "VirtualFree"
 
 ///|
 /// Win32 API `VirtualLock` (`KERNEL32.dll`).
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
 #cfg(platform="windows")
-pub extern "C" fn virtual_lock(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualLock"
+pub extern "C" fn virtual_lock_sys(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualLock"
 
 ///|
 /// Win32 API `VirtualProtect` (`KERNEL32.dll`).
@@ -215,4 +215,60 @@ pub extern "C" fn virtual_unlock(lp_address : UInt64, dw_size : UInt64) -> Int32
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory>
 #cfg(platform="windows")
 pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_written : UInt64) -> Int32 = "WriteProcessMemory"
+
+///|
+/// `SetProcessWorkingSetSize` (`KERNEL32.dll`), idiomatic form of the raw `set_process_working_set_size_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
+#cfg(platform="windows")
+pub fn set_process_working_set_size(h_process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_process_working_set_size_sys(h_process, minimum_working_set_size, maximum_working_set_size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_process_working_set_size(h_process : UInt64, minimum_working_set_size : UInt64, maximum_working_set_size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  ignore(minimum_working_set_size)
+  ignore(maximum_working_set_size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `VirtualFree` (`KERNEL32.dll`), idiomatic form of the raw `virtual_free_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
+#cfg(platform="windows")
+pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(virtual_free_sys(address, size, free_type))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(address)
+  ignore(size)
+  ignore(free_type)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `VirtualLock` (`KERNEL32.dll`), idiomatic form of the raw `virtual_lock_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
+#cfg(platform="windows")
+pub fn virtual_lock(address : UInt64, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(virtual_lock_sys(address, size))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn virtual_lock(address : UInt64, size : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(address)
+  ignore(size)
+  @Win32Runtime.raise_not_implemented()
+}
 

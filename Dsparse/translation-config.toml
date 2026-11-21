@@ -20,3 +20,11 @@ DsUnquoteRdnValueW = true
 
 [link]
 msvc_libs = "ntdsapi.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+DsCrackUnquotedMangledRdnW = true
+DsMakeSpnW = true
+DsQuoteRdnValueW = true
+DsUnquoteRdnValueW = true

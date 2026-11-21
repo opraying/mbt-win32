@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Minidumpapiset"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_MINIDUMP_CALLBACK_INFORMATION_CallbackParam : Int32 = 8
 
@@ -30,8 +34,14 @@ pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int32 = 12
 
 pub const WIN32_PACKAGE : String = "Minidumpapiset"
 
+pub fn mini_dump_read_dump_stream(UInt64, UInt32) -> (UInt64, UInt64, UInt32)?
+
+pub fn mini_dump_write_dump(UInt64, UInt32, UInt64, Int32, exception_param? : UInt64, user_stream_param? : UInt64, callback_param? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn read_dump_stream(UInt64, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn write_dump(UInt64, UInt32, UInt64, Int32, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
 // Errors

@@ -111,7 +111,7 @@ pub extern "C" fn cf_close_handle(file_handle : UInt64) -> Unit = "CfCloseHandle
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconnectsyncroot>
 #cfg(platform="windows")
 #borrow(callback_table, connection_key)
-pub extern "C" fn cf_connect_sync_root(sync_root_path : UInt64, callback_table : Bytes, callback_context : UInt64, connect_flags : Int32, connection_key : Bytes) -> Int32 = "CfConnectSyncRoot"
+pub extern "C" fn cf_connect_sync_root_sys(sync_root_path : UInt64, callback_table : Bytes, callback_context : UInt64, connect_flags : Int32, connection_key : Bytes) -> Int32 = "CfConnectSyncRoot"
 
 ///|
 /// Win32 API `CfConvertToPlaceholder` (`cldapi.dll`).
@@ -120,19 +120,19 @@ pub extern "C" fn cf_connect_sync_root(sync_root_path : UInt64, callback_table :
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconverttoplaceholder>
 #cfg(platform="windows")
-pub extern "C" fn cf_convert_to_placeholder(file_handle : UInt64, file_identity : UInt64, file_identity_length : UInt32, convert_flags : Int32, convert_usn : UInt64, overlapped : UInt64) -> Int32 = "CfConvertToPlaceholder"
+pub extern "C" fn cf_convert_to_placeholder_sys(file_handle : UInt64, file_identity : UInt64, file_identity_length : UInt32, convert_flags : Int32, convert_usn : UInt64, overlapped : UInt64) -> Int32 = "CfConvertToPlaceholder"
 
 ///|
 /// Win32 API `CfDehydratePlaceholder` (`cldapi.dll`).
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn cf_dehydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, dehydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfDehydratePlaceholder"
+pub extern "C" fn cf_dehydrate_placeholder_sys(file_handle : UInt64, starting_offset : Int64, length : Int64, dehydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfDehydratePlaceholder"
 
 ///|
 /// Win32 API `CfDisconnectSyncRoot` (`cldapi.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfdisconnectsyncroot>
 #cfg(platform="windows")
-pub extern "C" fn cf_disconnect_sync_root(connection_key : Int64) -> Int32 = "CfDisconnectSyncRoot"
+pub extern "C" fn cf_disconnect_sync_root_sys(connection_key : Int64) -> Int32 = "CfDisconnectSyncRoot"
 
 ///|
 /// Win32 API `CfGetPlaceholderInfo` (`cldapi.dll`).
@@ -140,7 +140,7 @@ pub extern "C" fn cf_disconnect_sync_root(connection_key : Int64) -> Int32 = "Cf
 /// - `returned_length`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderinfo>
 #cfg(platform="windows")
-pub extern "C" fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : UInt64, info_buffer_length : UInt32, returned_length : UInt64) -> Int32 = "CfGetPlaceholderInfo"
+pub extern "C" fn cf_get_placeholder_info_sys(file_handle : UInt64, info_class : Int32, info_buffer : UInt64, info_buffer_length : UInt32, returned_length : UInt64) -> Int32 = "CfGetPlaceholderInfo"
 
 ///|
 /// Win32 API `CfGetPlatformInfo` (`cldapi.dll`).
@@ -148,7 +148,7 @@ pub extern "C" fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplatforminfo>
 #cfg(platform="windows")
 #borrow(platform_version)
-pub extern "C" fn cf_get_platform_info(platform_version : Bytes) -> Int32 = "CfGetPlatformInfo"
+pub extern "C" fn cf_get_platform_info_sys(platform_version : Bytes) -> Int32 = "CfGetPlatformInfo"
 
 ///|
 /// Win32 API `CfGetWin32HandleFromProtectedHandle` (`cldapi.dll`).
@@ -161,7 +161,7 @@ pub extern "C" fn cf_get_win32_handle_from_protected_handle(protected_handle : U
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfhydrateplaceholder>
 #cfg(platform="windows")
-pub extern "C" fn cf_hydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, hydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfHydratePlaceholder"
+pub extern "C" fn cf_hydrate_placeholder_sys(file_handle : UInt64, starting_offset : Int64, length : Int64, hydrate_flags : Int32, overlapped : UInt64) -> Int32 = "CfHydratePlaceholder"
 
 ///|
 /// Win32 API `CfOpenFileWithOplock` (`cldapi.dll`).
@@ -170,7 +170,7 @@ pub extern "C" fn cf_hydrate_placeholder(file_handle : UInt64, starting_offset :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfopenfilewithoplock>
 #cfg(platform="windows")
 #borrow(protected_handle)
-pub extern "C" fn cf_open_file_with_oplock(file_path : UInt64, flags : Int32, protected_handle : Bytes) -> Int32 = "CfOpenFileWithOplock"
+pub extern "C" fn cf_open_file_with_oplock_sys(file_path : UInt64, flags : Int32, protected_handle : Bytes) -> Int32 = "CfOpenFileWithOplock"
 
 ///|
 /// Win32 API `CfReferenceProtectedHandle` (`cldapi.dll`).
@@ -186,7 +186,7 @@ pub extern "C" fn cf_reference_protected_handle(protected_handle : UInt64) -> By
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfregistersyncroot>
 #cfg(platform="windows")
 #borrow(registration, policies)
-pub extern "C" fn cf_register_sync_root(sync_root_path : UInt64, registration : Bytes, policies : Bytes, register_flags : Int32) -> Int32 = "CfRegisterSyncRoot"
+pub extern "C" fn cf_register_sync_root_sys(sync_root_path : UInt64, registration : Bytes, policies : Bytes, register_flags : Int32) -> Int32 = "CfRegisterSyncRoot"
 
 ///|
 /// Win32 API `CfReleaseProtectedHandle` (`cldapi.dll`).
@@ -199,19 +199,271 @@ pub extern "C" fn cf_release_protected_handle(protected_handle : UInt64) -> Unit
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfrevertplaceholder>
 #cfg(platform="windows")
-pub extern "C" fn cf_revert_placeholder(file_handle : UInt64, revert_flags : Int32, overlapped : UInt64) -> Int32 = "CfRevertPlaceholder"
+pub extern "C" fn cf_revert_placeholder_sys(file_handle : UInt64, revert_flags : Int32, overlapped : UInt64) -> Int32 = "CfRevertPlaceholder"
 
 ///|
 /// Win32 API `CfSetPinState` (`cldapi.dll`).
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetpinstate>
 #cfg(platform="windows")
-pub extern "C" fn cf_set_pin_state(file_handle : UInt64, pin_state : Int32, pin_flags : Int32, overlapped : UInt64) -> Int32 = "CfSetPinState"
+pub extern "C" fn cf_set_pin_state_sys(file_handle : UInt64, pin_state : Int32, pin_flags : Int32, overlapped : UInt64) -> Int32 = "CfSetPinState"
 
 ///|
 /// Win32 API `CfUnregisterSyncRoot` (`cldapi.dll`).
 /// - `sync_root_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfunregistersyncroot>
 #cfg(platform="windows")
-pub extern "C" fn cf_unregister_sync_root(sync_root_path : UInt64) -> Int32 = "CfUnregisterSyncRoot"
+pub extern "C" fn cf_unregister_sync_root_sys(sync_root_path : UInt64) -> Int32 = "CfUnregisterSyncRoot"
+
+///|
+/// `CfConnectSyncRoot` (`cldapi.dll`), idiomatic form of the raw `cf_connect_sync_root_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconnectsyncroot>
+#cfg(platform="windows")
+pub fn cf_connect_sync_root(sync_root_path : String, callback_table : Bytes, callback_context? : UInt64 = 0UL, connect_flags? : Int32 = 0) -> Int64 raise @Win32Runtime.Win32Failure {
+  let sync_root_path_w = @Win32Runtime.to_wide_cstr(sync_root_path)
+  defer @Win32Runtime.keep_alive(sync_root_path_w)
+  let connection_key_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(cf_connect_sync_root_sys(@Win32Runtime.wide_cstr_ptr(sync_root_path_w), callback_table, callback_context, connect_flags, connection_key_out))
+  @Win32Runtime.read_u64_le(connection_key_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_connect_sync_root(sync_root_path : String, callback_table : Bytes, callback_context? : UInt64 = 0UL, connect_flags? : Int32 = 0) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(sync_root_path)
+  ignore(callback_table)
+  ignore(callback_context)
+  ignore(connect_flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfConvertToPlaceholder` (`cldapi.dll`), idiomatic form of the raw `cf_convert_to_placeholder_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconverttoplaceholder>
+#cfg(platform="windows")
+pub fn cf_convert_to_placeholder(file_handle : UInt64, file_identity? : UInt64 = 0UL, file_identity_length : UInt32, convert_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Int64 raise @Win32Runtime.Win32Failure {
+  let convert_usn_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(convert_usn_out)
+  @Win32Runtime.check_hresult(cf_convert_to_placeholder_sys(file_handle, file_identity, file_identity_length, convert_flags, @Win32Runtime.bytes_ptr(convert_usn_out), overlapped))
+  @Win32Runtime.read_u64_le(convert_usn_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_convert_to_placeholder(file_handle : UInt64, file_identity? : UInt64 = 0UL, file_identity_length : UInt32, convert_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Int64 raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(file_identity)
+  ignore(file_identity_length)
+  ignore(convert_flags)
+  ignore(overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfDehydratePlaceholder` (`cldapi.dll`), idiomatic form of the raw `cf_dehydrate_placeholder_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn cf_dehydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, dehydrate_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_dehydrate_placeholder_sys(file_handle, starting_offset, length, dehydrate_flags, overlapped))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_dehydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, dehydrate_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(starting_offset)
+  ignore(length)
+  ignore(dehydrate_flags)
+  ignore(overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfDisconnectSyncRoot` (`cldapi.dll`), idiomatic form of the raw `cf_disconnect_sync_root_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfdisconnectsyncroot>
+#cfg(platform="windows")
+pub fn cf_disconnect_sync_root(connection_key : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_disconnect_sync_root_sys(connection_key))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_disconnect_sync_root(connection_key : Int64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(connection_key)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfGetPlaceholderInfo` (`cldapi.dll`), idiomatic form of the raw `cf_get_placeholder_info_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderinfo>
+#cfg(platform="windows")
+pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : UInt64, info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let returned_length_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(returned_length_out)
+  @Win32Runtime.check_hresult(cf_get_placeholder_info_sys(file_handle, info_class, info_buffer, info_buffer_length, @Win32Runtime.bytes_ptr(returned_length_out)))
+  @Win32Runtime.read_u32_le(returned_length_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_get_placeholder_info(file_handle : UInt64, info_class : Int32, info_buffer : UInt64, info_buffer_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(info_class)
+  ignore(info_buffer)
+  ignore(info_buffer_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfGetPlatformInfo` (`cldapi.dll`), idiomatic form of the raw `cf_get_platform_info_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplatforminfo>
+#cfg(platform="windows")
+pub fn cf_get_platform_info(platform_version : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_get_platform_info_sys(platform_version))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_get_platform_info(platform_version : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(platform_version)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfHydratePlaceholder` (`cldapi.dll`), idiomatic form of the raw `cf_hydrate_placeholder_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfhydrateplaceholder>
+#cfg(platform="windows")
+pub fn cf_hydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, hydrate_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_hydrate_placeholder_sys(file_handle, starting_offset, length, hydrate_flags, overlapped))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_hydrate_placeholder(file_handle : UInt64, starting_offset : Int64, length : Int64, hydrate_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(starting_offset)
+  ignore(length)
+  ignore(hydrate_flags)
+  ignore(overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfOpenFileWithOplock` (`cldapi.dll`), idiomatic form of the raw `cf_open_file_with_oplock_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfopenfilewithoplock>
+#cfg(platform="windows")
+pub fn cf_open_file_with_oplock(file_path : String, flags? : Int32 = 0) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let file_path_w = @Win32Runtime.to_wide_cstr(file_path)
+  defer @Win32Runtime.keep_alive(file_path_w)
+  let protected_handle_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(cf_open_file_with_oplock_sys(@Win32Runtime.wide_cstr_ptr(file_path_w), flags, protected_handle_out))
+  @Win32Runtime.read_u64_le(protected_handle_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_open_file_with_oplock(file_path : String, flags? : Int32 = 0) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(file_path)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfRegisterSyncRoot` (`cldapi.dll`), idiomatic form of the raw `cf_register_sync_root_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfregistersyncroot>
+#cfg(platform="windows")
+pub fn cf_register_sync_root(sync_root_path : String, registration : Bytes, policies : Bytes, register_flags? : Int32 = 0) -> Unit raise @Win32Runtime.Win32Failure {
+  let sync_root_path_w = @Win32Runtime.to_wide_cstr(sync_root_path)
+  defer @Win32Runtime.keep_alive(sync_root_path_w)
+  @Win32Runtime.check_hresult(cf_register_sync_root_sys(@Win32Runtime.wide_cstr_ptr(sync_root_path_w), registration, policies, register_flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_register_sync_root(sync_root_path : String, registration : Bytes, policies : Bytes, register_flags? : Int32 = 0) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sync_root_path)
+  ignore(registration)
+  ignore(policies)
+  ignore(register_flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfRevertPlaceholder` (`cldapi.dll`), idiomatic form of the raw `cf_revert_placeholder_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfrevertplaceholder>
+#cfg(platform="windows")
+pub fn cf_revert_placeholder(file_handle : UInt64, revert_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_revert_placeholder_sys(file_handle, revert_flags, overlapped))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_revert_placeholder(file_handle : UInt64, revert_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(revert_flags)
+  ignore(overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfSetPinState` (`cldapi.dll`), idiomatic form of the raw `cf_set_pin_state_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetpinstate>
+#cfg(platform="windows")
+pub fn cf_set_pin_state(file_handle : UInt64, pin_state : Int32, pin_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(cf_set_pin_state_sys(file_handle, pin_state, pin_flags, overlapped))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_set_pin_state(file_handle : UInt64, pin_state : Int32, pin_flags? : Int32 = 0, overlapped? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file_handle)
+  ignore(pin_state)
+  ignore(pin_flags)
+  ignore(overlapped)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CfUnregisterSyncRoot` (`cldapi.dll`), idiomatic form of the raw `cf_unregister_sync_root_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfunregistersyncroot>
+#cfg(platform="windows")
+pub fn cf_unregister_sync_root(sync_root_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let sync_root_path_w = @Win32Runtime.to_wide_cstr(sync_root_path)
+  defer @Win32Runtime.keep_alive(sync_root_path_w)
+  @Win32Runtime.check_hresult(cf_unregister_sync_root_sys(@Win32Runtime.wide_cstr_ptr(sync_root_path_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cf_unregister_sync_root(sync_root_path : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(sync_root_path)
+  @Win32Runtime.raise_not_implemented()
+}
 

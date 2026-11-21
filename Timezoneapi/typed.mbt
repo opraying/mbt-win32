@@ -36,14 +36,16 @@ pub fn dynamic_time_zone_information() -> Result[Bytes, @Win32Runtime.Win32Error
 }
 
 #cfg(platform="windows")
+#deprecated("use `file_time_to_system_time`")
 pub fn to_system_time(
   lp_file_time : Bytes,
   lp_system_time : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(file_time_to_system_time(lp_file_time, lp_system_time))
+  @Win32Runtime.result_from_bool(file_time_to_system_time_sys(lp_file_time, lp_system_time))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `file_time_to_system_time`")
 pub fn to_system_time(
   lp_file_time : Bytes,
   lp_system_time : Bytes,
@@ -54,14 +56,16 @@ pub fn to_system_time(
 }
 
 #cfg(platform="windows")
+#deprecated("use `system_time_to_file_time`")
 pub fn to_file_time(
   lp_system_time : Bytes,
   lp_file_time : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(system_time_to_file_time(lp_system_time, lp_file_time))
+  @Win32Runtime.result_from_bool(system_time_to_file_time_sys(lp_system_time, lp_file_time))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `system_time_to_file_time`")
 pub fn to_file_time(
   lp_system_time : Bytes,
   lp_file_time : Bytes,

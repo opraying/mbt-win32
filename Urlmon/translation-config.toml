@@ -25,3 +25,16 @@ IsLoggingEnabledA = true
 
 [link]
 msvc_libs = "urlmon.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CoInternetCombineUrl = true
+CoInternetCompareUrl = true
+CoInternetGetProtocolFlags = true
+CoInternetIsFeatureEnabled = true
+CoInternetSetFeatureEnabled = true
+IsLoggingEnabledW = true
+IsValidURL = true
+ObtainUserAgentString = true
+URLDownloadToFileW = true

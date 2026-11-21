@@ -2,11 +2,13 @@
 /// Typed helpers over Setupapi sys bindings.
 
 #cfg(platform="windows")
+#deprecated("use `setup_cancel_temporary_source_list`")
 pub fn cancel_temporary_source_list() -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_cancel_temporary_source_list())
+  @Win32Runtime.result_from_bool(setup_cancel_temporary_source_list_sys())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_cancel_temporary_source_list`")
 pub fn cancel_temporary_source_list() -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
@@ -44,23 +46,27 @@ pub fn close_log() -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_destroy_disk_space_list`")
 pub fn destroy_disk_space_list(disk_space : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_destroy_disk_space_list(disk_space))
+  @Win32Runtime.result_from_bool(setup_destroy_disk_space_list_sys(disk_space))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_destroy_disk_space_list`")
 pub fn destroy_disk_space_list(disk_space : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(disk_space)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_di_create_device_info_list`")
 pub fn di_create_device_info_list(class_guid : UInt64, hwnd_parent : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
   // HDEVINFO; INVALID_HANDLE_VALUE on failure. Free with SetupDiDestroyDeviceInfoList.
-  @Win32Runtime.result_from_handle(setup_di_create_device_info_list(class_guid, hwnd_parent))
+  @Win32Runtime.result_from_handle(setup_di_create_device_info_list_sys(class_guid, hwnd_parent))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_di_create_device_info_list`")
 pub fn di_create_device_info_list(class_guid : UInt64, hwnd_parent : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(class_guid)
   ignore(hwnd_parent)
@@ -68,11 +74,13 @@ pub fn di_create_device_info_list(class_guid : UInt64, hwnd_parent : UInt64) -> 
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_di_delete_device_info`")
 pub fn di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_di_delete_device_info(device_info_set, device_info_data))
+  @Win32Runtime.result_from_bool(setup_di_delete_device_info_sys(device_info_set, device_info_data))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_di_delete_device_info`")
 pub fn di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(device_info_set)
   ignore(device_info_data)
@@ -80,11 +88,13 @@ pub fn di_delete_device_info(device_info_set : UInt64, device_info_data : Bytes)
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_di_destroy_device_info_list`")
 pub fn di_destroy_device_info_list(device_info_set : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_di_destroy_device_info_list(device_info_set))
+  @Win32Runtime.result_from_bool(setup_di_destroy_device_info_list_sys(device_info_set))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_di_destroy_device_info_list`")
 pub fn di_destroy_device_info_list(device_info_set : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(device_info_set)
   Ok(())
@@ -117,11 +127,13 @@ pub fn open_inf_file_w(file_name : Bytes, inf_class : Bytes, inf_style : UInt, e
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_open_log`")
 pub fn open_log(erase : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_open_log(erase))
+  @Win32Runtime.result_from_bool(setup_open_log_sys(erase))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_open_log`")
 pub fn open_log(erase : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(erase)
   Ok(())
@@ -165,11 +177,13 @@ pub fn open_file_queue() -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_find_first_line`")
 pub fn find_first_line_w(inf_handle : UInt64, section : UInt64, key : UInt64, context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(setup_find_first_line_w(inf_handle, section, key, context))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_find_first_line`")
 pub fn find_first_line_w(inf_handle : UInt64, section : UInt64, key : UInt64, context : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(inf_handle)
   ignore(section)
@@ -179,11 +193,13 @@ pub fn find_first_line_w(inf_handle : UInt64, section : UInt64, key : UInt64, co
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_find_next_line`")
 pub fn find_next_line(context_in : Bytes, context_out : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_find_next_line(context_in, context_out))
+  @Win32Runtime.result_from_bool(setup_find_next_line_sys(context_in, context_out))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_find_next_line`")
 pub fn find_next_line(context_in : Bytes, context_out : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(context_in)
   ignore(context_out)
@@ -214,22 +230,26 @@ pub fn get_field_count(context : Bytes) -> UInt32 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_terminate_file_log`")
 pub fn terminate_file_log(file_log_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(setup_terminate_file_log(file_log_handle))
+  @Win32Runtime.result_from_bool(setup_terminate_file_log_sys(file_log_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_terminate_file_log`")
 pub fn terminate_file_log(file_log_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(file_log_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_log_error`")
 pub fn log_error_w(message_string : UInt64, severity : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(setup_log_error_w(message_string, severity))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_log_error`")
 pub fn log_error_w(message_string : UInt64, severity : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(message_string)
   ignore(severity)
@@ -237,11 +257,13 @@ pub fn log_error_w(message_string : UInt64, severity : UInt32) -> Result[Unit, @
 }
 
 #cfg(platform="windows")
+#deprecated("use `setup_copy_oem_inf`")
 pub fn copy_oem_inf_w(source_inf_file_name : UInt64, oem_source_media_location : UInt64, oem_source_media_type : UInt, copy_style : UInt, destination_inf_file_name : UInt64, destination_inf_file_name_size : UInt32, required_size : UInt64, destination_inf_file_name_component : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(setup_copy_oem_inf_w(source_inf_file_name, oem_source_media_location, oem_source_media_type, copy_style, destination_inf_file_name, destination_inf_file_name_size, required_size, destination_inf_file_name_component))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `setup_copy_oem_inf`")
 pub fn copy_oem_inf_w(source_inf_file_name : UInt64, oem_source_media_location : UInt64, oem_source_media_type : UInt, copy_style : UInt, destination_inf_file_name : UInt64, destination_inf_file_name_size : UInt32, required_size : UInt64, destination_inf_file_name_component : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(source_inf_file_name)
   ignore(oem_source_media_location)

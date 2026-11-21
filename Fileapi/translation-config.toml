@@ -34,6 +34,7 @@ GetFullPathNameW = true
 GetLogicalDrives = true
 GetLogicalDriveStringsW = true
 
+
 [nogil]
 # Blocking APIs: the Sys extern binds a generated trampoline that releases the
 # MoonBit GIL around the call (generated/Fileapi/nogil.generated.c; TRANSLATOR.md).
@@ -42,3 +43,18 @@ WriteFile = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CreateDirectoryW = true
+CreateFileW = true
+DeleteFileW = true
+FindClose = true
+FlushFileBuffers = true
+GetDiskFreeSpaceExW = true
+GetFileAttributesW = true
+GetFileSizeEx = true
+RemoveDirectoryW = true
+SetEndOfFile = true
+SetFilePointerEx = true

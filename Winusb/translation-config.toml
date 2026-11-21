@@ -27,3 +27,22 @@ WinUsb_SetCurrentAlternateSetting = true
 
 [link]
 msvc_libs = "winusb.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+WinUsb_AbortPipe = true
+WinUsb_ControlTransfer = true
+WinUsb_FlushPipe = true
+WinUsb_GetAssociatedInterface = true
+WinUsb_GetDescriptor = true
+WinUsb_GetPipePolicy = true
+WinUsb_Initialize = true
+WinUsb_QueryDeviceInformation = true
+WinUsb_QueryInterfaceSettings = true
+WinUsb_QueryPipe = true
+WinUsb_ReadPipe = true
+WinUsb_ResetPipe = true
+WinUsb_SetCurrentAlternateSetting = true
+WinUsb_SetPipePolicy = true
+WinUsb_WritePipe = true

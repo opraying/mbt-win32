@@ -16,7 +16,7 @@ pub extern "C" fn add_atom_w(lp_string : UInt64) -> UInt16 = "AddAtomW"
 /// Win32 API `ConvertFiberToThread` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
 #cfg(platform="windows")
-pub extern "C" fn convert_fiber_to_thread() -> Int32 = "ConvertFiberToThread"
+pub extern "C" fn convert_fiber_to_thread_sys() -> Int32 = "ConvertFiberToThread"
 
 ///|
 /// Win32 API `DeleteAtom` (`KERNEL32.dll`).
@@ -132,7 +132,7 @@ pub extern "C" fn mul_div(n_number : Int32, n_numerator : Int32, n_denominator :
 /// Win32 API `PulseEvent` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
-pub extern "C" fn pulse_event(h_event : UInt64) -> Int32 = "PulseEvent"
+pub extern "C" fn pulse_event_sys(h_event : UInt64) -> Int32 = "PulseEvent"
 
 ///|
 /// Win32 API `QueryFullProcessImageNameW` (`KERNEL32.dll`).
@@ -154,4 +154,109 @@ pub extern "C" fn set_handle_count(u_number : UInt32) -> UInt32 = "SetHandleCoun
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_execution_state(es_flags : UInt32) -> UInt32 = "SetThreadExecutionState"
+
+///|
+/// `AddAtomW` (`KERNEL32.dll`), idiomatic form of the raw `add_atom_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addatomw>
+#cfg(platform="windows")
+pub fn add_atom(string? : String) -> UInt16 {
+  let string_w = string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(string_w)
+  add_atom_w(@Win32Runtime.wide_cstr_ptr_opt(string_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_atom(string? : String) -> UInt16 {
+  ignore(string)
+  0
+}
+
+///|
+/// `ConvertFiberToThread` (`KERNEL32.dll`), idiomatic form of the raw `convert_fiber_to_thread_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
+#cfg(platform="windows")
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(convert_fiber_to_thread_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FindAtomW` (`KERNEL32.dll`), idiomatic form of the raw `find_atom_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findatomw>
+#cfg(platform="windows")
+pub fn find_atom(string? : String) -> UInt16 {
+  let string_w = string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(string_w)
+  find_atom_w(@Win32Runtime.wide_cstr_ptr_opt(string_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn find_atom(string? : String) -> UInt16 {
+  ignore(string)
+  0
+}
+
+///|
+/// `GlobalAddAtomW` (`KERNEL32.dll`), idiomatic form of the raw `global_add_atom_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomw>
+#cfg(platform="windows")
+pub fn global_add_atom(string? : String) -> UInt16 {
+  let string_w = string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(string_w)
+  global_add_atom_w(@Win32Runtime.wide_cstr_ptr_opt(string_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn global_add_atom(string? : String) -> UInt16 {
+  ignore(string)
+  0
+}
+
+///|
+/// `GlobalFindAtomW` (`KERNEL32.dll`), idiomatic form of the raw `global_find_atom_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalfindatomw>
+#cfg(platform="windows")
+pub fn global_find_atom(string? : String) -> UInt16 {
+  let string_w = string.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(string_w)
+  global_find_atom_w(@Win32Runtime.wide_cstr_ptr_opt(string_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn global_find_atom(string? : String) -> UInt16 {
+  ignore(string)
+  0
+}
+
+///|
+/// `PulseEvent` (`KERNEL32.dll`), idiomatic form of the raw `pulse_event_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
+#cfg(platform="windows")
+pub fn pulse_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(pulse_event_sys(h_event))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn pulse_event(h_event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_event)
+  @Win32Runtime.raise_not_implemented()
+}
 

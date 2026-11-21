@@ -165,3 +165,122 @@ pub extern "C" fn test_apply_patch_to_file_by_handles(patch_file_handle : UInt64
 #cfg(platform="windows")
 pub extern "C" fn test_apply_patch_to_file_w(patch_file_name : UInt64, old_file_name : UInt64, apply_option_flags : UInt32) -> Int32 = "TestApplyPatchToFileW"
 
+///|
+/// `ApplyPatchToFileW` (`mspatcha.dll`), idiomatic form of the raw `apply_patch_to_file_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn apply_patch_to_file(patch_file_name : String, old_file_name? : String, new_file_name : String, apply_option_flags? : UInt32 = 0U) -> Bool {
+  let patch_file_name_w = @Win32Runtime.to_wide_cstr(patch_file_name)
+  defer @Win32Runtime.keep_alive(patch_file_name_w)
+  let old_file_name_w = old_file_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(old_file_name_w)
+  let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
+  defer @Win32Runtime.keep_alive(new_file_name_w)
+  apply_patch_to_file_w(@Win32Runtime.wide_cstr_ptr(patch_file_name_w), @Win32Runtime.wide_cstr_ptr_opt(old_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w), apply_option_flags) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn apply_patch_to_file(patch_file_name : String, old_file_name? : String, new_file_name : String, apply_option_flags? : UInt32 = 0U) -> Bool {
+  ignore(patch_file_name)
+  ignore(old_file_name)
+  ignore(new_file_name)
+  ignore(apply_option_flags)
+  false
+}
+
+///|
+/// `CreatePatchFileW` (`mspatchc.dll`), idiomatic form of the raw `create_patch_file_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn create_patch_file(old_file_name? : String, new_file_name : String, patch_file_name : String, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL) -> Bool {
+  let old_file_name_w = old_file_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(old_file_name_w)
+  let new_file_name_w = @Win32Runtime.to_wide_cstr(new_file_name)
+  defer @Win32Runtime.keep_alive(new_file_name_w)
+  let patch_file_name_w = @Win32Runtime.to_wide_cstr(patch_file_name)
+  defer @Win32Runtime.keep_alive(patch_file_name_w)
+  create_patch_file_w(@Win32Runtime.wide_cstr_ptr_opt(old_file_name_w), @Win32Runtime.wide_cstr_ptr(new_file_name_w), @Win32Runtime.wide_cstr_ptr(patch_file_name_w), option_flags, option_data) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_patch_file(old_file_name? : String, new_file_name : String, patch_file_name : String, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL) -> Bool {
+  ignore(old_file_name)
+  ignore(new_file_name)
+  ignore(patch_file_name)
+  ignore(option_flags)
+  ignore(option_data)
+  false
+}
+
+///|
+/// `ExtractPatchHeaderToFileW` (`mspatchc.dll`), idiomatic form of the raw `extract_patch_header_to_file_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
+#cfg(platform="windows")
+pub fn extract_patch_header_to_file(patch_file_name : String, patch_header_file_name : String) -> Bool {
+  let patch_file_name_w = @Win32Runtime.to_wide_cstr(patch_file_name)
+  defer @Win32Runtime.keep_alive(patch_file_name_w)
+  let patch_header_file_name_w = @Win32Runtime.to_wide_cstr(patch_header_file_name)
+  defer @Win32Runtime.keep_alive(patch_header_file_name_w)
+  extract_patch_header_to_file_w(@Win32Runtime.wide_cstr_ptr(patch_file_name_w), @Win32Runtime.wide_cstr_ptr(patch_header_file_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn extract_patch_header_to_file(patch_file_name : String, patch_header_file_name : String) -> Bool {
+  ignore(patch_file_name)
+  ignore(patch_header_file_name)
+  false
+}
+
+///|
+/// `GetFilePatchSignatureW` (`mspatcha.dll`), idiomatic form of the raw `get_file_patch_signature_w`.
+/// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn get_file_patch_signature(file_name : String, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_count : UInt32, ignore_range_array? : UInt64 = 0UL, retain_range_count : UInt32, retain_range_array? : UInt64 = 0UL, signature_buffer_size : UInt32) -> UInt16? {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let signature_buffer_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(signature_buffer_out)
+  let ok = get_file_patch_signature_w(@Win32Runtime.wide_cstr_ptr(file_name_w), option_flags, option_data, ignore_range_count, ignore_range_array, retain_range_count, retain_range_array, signature_buffer_size, @Win32Runtime.bytes_ptr(signature_buffer_out)) != 0
+  if ok { Some(@Win32Runtime.read_u16_le(signature_buffer_out, 0)) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_file_patch_signature(file_name : String, option_flags? : UInt32 = 0U, option_data? : UInt64 = 0UL, ignore_range_count : UInt32, ignore_range_array? : UInt64 = 0UL, retain_range_count : UInt32, retain_range_array? : UInt64 = 0UL, signature_buffer_size : UInt32) -> UInt16? {
+  ignore(file_name)
+  ignore(option_flags)
+  ignore(option_data)
+  ignore(ignore_range_count)
+  ignore(ignore_range_array)
+  ignore(retain_range_count)
+  ignore(retain_range_array)
+  ignore(signature_buffer_size)
+  None
+}
+
+///|
+/// `TestApplyPatchToFileW` (`mspatcha.dll`), idiomatic form of the raw `test_apply_patch_to_file_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn test_apply_patch_to_file(patch_file_name : String, old_file_name : String, apply_option_flags? : UInt32 = 0U) -> Bool {
+  let patch_file_name_w = @Win32Runtime.to_wide_cstr(patch_file_name)
+  defer @Win32Runtime.keep_alive(patch_file_name_w)
+  let old_file_name_w = @Win32Runtime.to_wide_cstr(old_file_name)
+  defer @Win32Runtime.keep_alive(old_file_name_w)
+  test_apply_patch_to_file_w(@Win32Runtime.wide_cstr_ptr(patch_file_name_w), @Win32Runtime.wide_cstr_ptr(old_file_name_w), apply_option_flags) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn test_apply_patch_to_file(patch_file_name : String, old_file_name : String, apply_option_flags? : UInt32 = 0U) -> Bool {
+  ignore(patch_file_name)
+  ignore(old_file_name)
+  ignore(apply_option_flags)
+  false
+}
+

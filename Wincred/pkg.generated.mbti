@@ -46,36 +46,69 @@ pub const SIZEOF_CREDENTIALW : Int32 = 80
 
 pub const WIN32_PACKAGE : String = "Wincred"
 
+pub fn cred_delete(String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn cred_delete_generic(String) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn cred_find_best_credential(String, UInt32, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn cred_get_session_types(UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cred_is_protected(String) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn cred_marshal_credential(Int32, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn cred_protect(Bool, String, UInt32, Bytes) -> (UInt16, Int32) raise @Win32Runtime.Win32Failure
+
+pub fn cred_read(String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn cred_read_generic(String) -> Credential? raise @Win32Runtime.Win32Failure
 
+pub fn cred_unmarshal_credential(String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn cred_unprotect(Bool, String, UInt32, Bytes) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn cred_write(Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn cred_write_generic(String, String, Bytes, persist? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn delete_w(UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn enumerate_w(UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn find_best_credential_w(UInt64, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn free(UInt64) -> Unit
 
+#deprecated
 pub fn get_session_types(UInt32, Bytes) -> Result[Unit, UInt32]
 
 pub fn is_marshaled_credential_w(UInt64) -> Bool
 
+#deprecated
 pub fn is_protected_w(UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn marshal_credential_w(Int32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn protect_w(Int32, UInt64, UInt32, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn read_w(UInt64, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn unmarshal_credential_w(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn unprotect_w(Int32, UInt64, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn write_w(Bytes, UInt32) -> Result[Unit, UInt32]
 
 // Errors

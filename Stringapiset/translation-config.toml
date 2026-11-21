@@ -25,3 +25,13 @@ LCMapStringEx = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+CompareStringOrdinal = true
+CompareStringW = true
+FoldStringW = true
+GetStringTypeExW = true
+GetStringTypeW = true
+LCMapStringW = true

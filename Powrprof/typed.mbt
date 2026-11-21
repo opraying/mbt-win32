@@ -13,11 +13,13 @@ pub fn try_can_user_write_pwr_scheme() -> Bool {
 }
 
 #cfg(platform="windows")
+#deprecated("use `delete_pwr_scheme`")
 pub fn try_delete_pwr_scheme(ui_id : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(delete_pwr_scheme(ui_id).to_int())
+  @Win32Runtime.result_from_bool(delete_pwr_scheme_sys(ui_id).to_int())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_pwr_scheme`")
 pub fn try_delete_pwr_scheme(ui_id : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(ui_id)
   Ok(())
@@ -45,22 +47,26 @@ pub fn try_device_power_open(debug_mask : UInt32) -> Result[Unit, @Win32Runtime.
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_active_pwr_scheme`")
 pub fn try_get_active_pwr_scheme(pui_id : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_active_pwr_scheme(pui_id).to_int())
+  @Win32Runtime.result_from_bool(get_active_pwr_scheme_sys(pui_id).to_int())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_active_pwr_scheme`")
 pub fn try_get_active_pwr_scheme(pui_id : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pui_id)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_pwr_disk_spindown_range`")
 pub fn try_get_pwr_disk_spindown_range(pui_max : Bytes, pui_min : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_pwr_disk_spindown_range(pui_max, pui_min).to_int())
+  @Win32Runtime.result_from_bool(get_pwr_disk_spindown_range_sys(pui_max, pui_min).to_int())
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_pwr_disk_spindown_range`")
 pub fn try_get_pwr_disk_spindown_range(pui_max : Bytes, pui_min : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pui_max)
   ignore(pui_min)

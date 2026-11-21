@@ -3,6 +3,7 @@
 /// Device install: BOOL → `result_from_bool`; wide paths via `wide_cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `di_install_device`")
 pub fn try_di_install_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -12,7 +13,7 @@ pub fn try_di_install_device(
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    di_install_device(
+    di_install_device_sys(
       hwnd_parent,
       device_info_set,
       device_info_data,
@@ -24,6 +25,7 @@ pub fn try_di_install_device(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_install_device`")
 pub fn try_di_install_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -42,6 +44,7 @@ pub fn try_di_install_device(
 }
 
 #cfg(platform="windows")
+#deprecated("use `di_install_driver`")
 pub fn try_di_install_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
@@ -60,6 +63,7 @@ pub fn try_di_install_driver_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_install_driver`")
 pub fn try_di_install_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
@@ -74,6 +78,7 @@ pub fn try_di_install_driver_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `di_rollback_driver`")
 pub fn try_di_rollback_driver(
   device_info_set : UInt64,
   device_info_data : Bytes,
@@ -82,7 +87,7 @@ pub fn try_di_rollback_driver(
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    di_rollback_driver(
+    di_rollback_driver_sys(
       device_info_set,
       device_info_data,
       hwnd_parent,
@@ -93,6 +98,7 @@ pub fn try_di_rollback_driver(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_rollback_driver`")
 pub fn try_di_rollback_driver(
   device_info_set : UInt64,
   device_info_data : Bytes,
@@ -109,6 +115,7 @@ pub fn try_di_rollback_driver(
 }
 
 #cfg(platform="windows")
+#deprecated("use `di_show_update_device`")
 pub fn try_di_show_update_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -117,7 +124,7 @@ pub fn try_di_show_update_device(
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    di_show_update_device(
+    di_show_update_device_sys(
       hwnd_parent,
       device_info_set,
       device_info_data,
@@ -128,6 +135,7 @@ pub fn try_di_show_update_device(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_show_update_device`")
 pub fn try_di_show_update_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -144,6 +152,7 @@ pub fn try_di_show_update_device(
 }
 
 #cfg(platform="windows")
+#deprecated("use `di_uninstall_device`")
 pub fn try_di_uninstall_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -152,7 +161,7 @@ pub fn try_di_uninstall_device(
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    di_uninstall_device(
+    di_uninstall_device_sys(
       hwnd_parent,
       device_info_set,
       device_info_data,
@@ -163,6 +172,7 @@ pub fn try_di_uninstall_device(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_uninstall_device`")
 pub fn try_di_uninstall_device(
   hwnd_parent : UInt64,
   device_info_set : UInt64,
@@ -179,6 +189,7 @@ pub fn try_di_uninstall_device(
 }
 
 #cfg(platform="windows")
+#deprecated("use `di_uninstall_driver`")
 pub fn try_di_uninstall_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
@@ -197,6 +208,7 @@ pub fn try_di_uninstall_driver_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `di_uninstall_driver`")
 pub fn try_di_uninstall_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
@@ -211,6 +223,7 @@ pub fn try_di_uninstall_driver_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `update_driver_for_plug_and_play_devices`")
 pub fn try_update_driver_for_plug_and_play_devices_w(
   hwnd_parent : UInt64,
   hardware_id_w_z : Bytes,
@@ -232,6 +245,7 @@ pub fn try_update_driver_for_plug_and_play_devices_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `update_driver_for_plug_and_play_devices`")
 pub fn try_update_driver_for_plug_and_play_devices_w(
   hwnd_parent : UInt64,
   hardware_id_w_z : Bytes,

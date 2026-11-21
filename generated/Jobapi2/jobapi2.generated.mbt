@@ -24,7 +24,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// Win32 API `AssignProcessToJobObject` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject>
 #cfg(platform="windows")
-pub extern "C" fn assign_process_to_job_object(h_job : UInt64, h_process : UInt64) -> Int32 = "AssignProcessToJobObject"
+pub extern "C" fn assign_process_to_job_object_sys(h_job : UInt64, h_process : UInt64) -> Int32 = "AssignProcessToJobObject"
 
 ///|
 /// Win32 API `CreateJobObjectW` (`KERNEL32.dll`).
@@ -55,18 +55,139 @@ pub extern "C" fn open_job_object_w(dw_desired_access : UInt32, b_inherit_handle
 /// - `lp_return_length`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject>
 #cfg(platform="windows")
-pub extern "C" fn query_information_job_object(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32, lp_return_length : UInt64) -> Int32 = "QueryInformationJobObject"
+pub extern "C" fn query_information_job_object_sys(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32, lp_return_length : UInt64) -> Int32 = "QueryInformationJobObject"
 
 ///|
 /// Win32 API `SetInformationJobObject` (`KERNEL32.dll`).
 /// - `lp_job_object_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject>
 #cfg(platform="windows")
-pub extern "C" fn set_information_job_object(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Int32 = "SetInformationJobObject"
+pub extern "C" fn set_information_job_object_sys(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Int32 = "SetInformationJobObject"
 
 ///|
 /// Win32 API `TerminateJobObject` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject>
 #cfg(platform="windows")
-pub extern "C" fn terminate_job_object(h_job : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateJobObject"
+pub extern "C" fn terminate_job_object_sys(h_job : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateJobObject"
+
+///|
+/// `AssignProcessToJobObject` (`KERNEL32.dll`), idiomatic form of the raw `assign_process_to_job_object_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject>
+#cfg(platform="windows")
+pub fn assign_process_to_job_object(h_job : UInt64, h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(assign_process_to_job_object_sys(h_job, h_process))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn assign_process_to_job_object(h_job : UInt64, h_process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_job)
+  ignore(h_process)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `CreateJobObjectW` (`KERNEL32.dll`), idiomatic form of the raw `create_job_object_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw>
+#cfg(platform="windows")
+pub fn create_job_object(job_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  @Win32Runtime.check_win32_handle(create_job_object_w(job_attributes, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_job_object(job_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(job_attributes)
+  ignore(name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `OpenJobObjectW` (`KERNEL32.dll`), idiomatic form of the raw `open_job_object_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-openjobobjectw>
+#cfg(platform="windows")
+pub fn open_job_object(desired_access : UInt32, inherit_handle : Bool, name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  @Win32Runtime.check_win32_handle(open_job_object_w(desired_access, if inherit_handle { 1 } else { 0 }, @Win32Runtime.wide_cstr_ptr(name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn open_job_object(desired_access : UInt32, inherit_handle : Bool, name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(desired_access)
+  ignore(inherit_handle)
+  ignore(name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryInformationJobObject` (`KERNEL32.dll`), idiomatic form of the raw `query_information_job_object_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject>
+#cfg(platform="windows")
+pub fn query_information_job_object(h_job? : UInt64 = 0UL, job_object_information_class : Int32, job_object_information : UInt64, cb_job_object_information_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let return_length_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(return_length_out)
+  @Win32Runtime.check_win32_bool(query_information_job_object_sys(h_job, job_object_information_class, job_object_information, cb_job_object_information_length, @Win32Runtime.bytes_ptr(return_length_out)))
+  @Win32Runtime.read_u32_le(return_length_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_information_job_object(h_job? : UInt64 = 0UL, job_object_information_class : Int32, job_object_information : UInt64, cb_job_object_information_length : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_job)
+  ignore(job_object_information_class)
+  ignore(job_object_information)
+  ignore(cb_job_object_information_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetInformationJobObject` (`KERNEL32.dll`), idiomatic form of the raw `set_information_job_object_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject>
+#cfg(platform="windows")
+pub fn set_information_job_object(h_job : UInt64, job_object_information_class : Int32, job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_information_job_object_sys(h_job, job_object_information_class, job_object_information, cb_job_object_information_length))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_information_job_object(h_job : UInt64, job_object_information_class : Int32, job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_job)
+  ignore(job_object_information_class)
+  ignore(job_object_information)
+  ignore(cb_job_object_information_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `TerminateJobObject` (`KERNEL32.dll`), idiomatic form of the raw `terminate_job_object_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject>
+#cfg(platform="windows")
+pub fn terminate_job_object(h_job : UInt64, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(terminate_job_object_sys(h_job, exit_code))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn terminate_job_object(h_job : UInt64, exit_code : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_job)
+  ignore(exit_code)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Clusapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int32 = 8
 
@@ -28,24 +32,48 @@ pub const WIN32_PACKAGE : String = "Clusapi"
 
 pub fn close(UInt64) -> Result[Unit, UInt32]
 
+pub fn close_cluster_group(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_cluster_node(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_cluster_resource(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn close_group(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn close_node(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn close_resource(UInt64) -> Result[Unit, UInt32]
+
+pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32)
 
 pub fn node_state(UInt64) -> Int32
 
+#deprecated
 pub fn open(Bytes) -> Result[UInt64, UInt32]
 
+pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn open_cluster_group(UInt64, String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn open_cluster_node(UInt64, String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn open_cluster_resource(UInt64, String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn open_group(UInt64, Bytes) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn open_node(UInt64, Bytes) -> Result[UInt64, UInt32]
 
+#deprecated
 pub fn open_resource(UInt64, Bytes) -> Result[UInt64, UInt32]
 
 pub fn try_get_information(UInt64, UInt64, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_node_cluster_state(Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn try_offline_group(UInt64) -> Result[Unit, UInt32]

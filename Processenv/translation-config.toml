@@ -33,3 +33,11 @@ SetStdHandleEx = true
 
 [link]
 msvc_libs = "kernel32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+GetStdHandle = true
+SetCurrentDirectoryW = true
+SetEnvironmentVariableW = true
+SetStdHandle = true

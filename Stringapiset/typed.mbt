@@ -6,7 +6,7 @@
 pub fn try_compare_string_ordinal(lp_string1 : Bytes, cch_count1 : Int32, lp_string2 : Bytes, cch_count2 : Int32, b_ignore_case : Int32) -> Result[Int32, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_string1)
   defer @Win32Runtime.keep_alive(lp_string2)
-  let n = compare_string_ordinal(@Win32Runtime.wide_cstr_ptr(lp_string1), cch_count1, @Win32Runtime.wide_cstr_ptr(lp_string2), cch_count2, b_ignore_case)
+  let n = compare_string_ordinal_sys(@Win32Runtime.wide_cstr_ptr(lp_string1), cch_count1, @Win32Runtime.wide_cstr_ptr(lp_string2), cch_count2, b_ignore_case)
   if n == 0 {
     Err(@Win32Runtime.get_last_error())
   } else {
@@ -70,6 +70,7 @@ pub fn try_fold_string_w(dw_map_flags : UInt, lp_src_str : Bytes, cch_src : Int3
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_string_type_ex`")
 pub fn try_get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_str : Bytes, cch_src : Int32, lp_char_type : UInt64) -> Result[Int32, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_src_str)
   let n = get_string_type_ex_w(locale, dw_info_type, @Win32Runtime.wide_cstr_ptr(lp_src_str), cch_src, lp_char_type)
@@ -81,6 +82,7 @@ pub fn try_get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_s
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_string_type_ex`")
 pub fn try_get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_str : Bytes, cch_src : Int32, lp_char_type : UInt64) -> Result[Int32, @Win32Runtime.Win32Error] {
   ignore(locale)
   ignore(dw_info_type)
@@ -91,6 +93,7 @@ pub fn try_get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_s
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_string_type`")
 pub fn try_get_string_type_w(dw_info_type : UInt32, lp_src_str : Bytes, cch_src : Int32, lp_char_type : UInt64) -> Result[Int32, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_src_str)
   let n = get_string_type_w(dw_info_type, @Win32Runtime.wide_cstr_ptr(lp_src_str), cch_src, lp_char_type)
@@ -102,6 +105,7 @@ pub fn try_get_string_type_w(dw_info_type : UInt32, lp_src_str : Bytes, cch_src 
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_string_type`")
 pub fn try_get_string_type_w(dw_info_type : UInt32, lp_src_str : Bytes, cch_src : Int32, lp_char_type : UInt64) -> Result[Int32, @Win32Runtime.Win32Error] {
   ignore(dw_info_type)
   ignore(lp_src_str)

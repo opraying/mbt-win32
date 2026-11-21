@@ -3,6 +3,7 @@
 /// `HtmlHelpW` returns an HWND; wide file via `wide_cstr_ptr`.
 
 #cfg(platform="windows")
+#deprecated("use `html_help`")
 pub fn help_w(
   hwnd_caller : UInt64,
   file_w_z : Bytes,
@@ -14,6 +15,7 @@ pub fn help_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `html_help`")
 pub fn help_w(
   hwnd_caller : UInt64,
   file_w_z : Bytes,

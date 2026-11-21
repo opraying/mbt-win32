@@ -15,7 +15,7 @@ pub extern "C" fn can_user_write_pwr_scheme() -> Byte = "CanUserWritePwrScheme"
 /// Win32 API `DeletePwrScheme` (`POWRPROF.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
 #cfg(platform="windows")
-pub extern "C" fn delete_pwr_scheme(ui_id : UInt32) -> Byte = "DeletePwrScheme"
+pub extern "C" fn delete_pwr_scheme_sys(ui_id : UInt32) -> Byte = "DeletePwrScheme"
 
 ///|
 /// Win32 API `DevicePowerClose` (`POWRPROF.dll`).
@@ -35,7 +35,7 @@ pub extern "C" fn device_power_open(debug_mask : UInt32) -> Byte = "DevicePowerO
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme>
 #cfg(platform="windows")
 #borrow(pui_id)
-pub extern "C" fn get_active_pwr_scheme(pui_id : Bytes) -> Byte = "GetActivePwrScheme"
+pub extern "C" fn get_active_pwr_scheme_sys(pui_id : Bytes) -> Byte = "GetActivePwrScheme"
 
 ///|
 /// Win32 API `GetPwrDiskSpindownRange` (`POWRPROF.dll`).
@@ -44,7 +44,7 @@ pub extern "C" fn get_active_pwr_scheme(pui_id : Bytes) -> Byte = "GetActivePwrS
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
 #cfg(platform="windows")
 #borrow(pui_max, pui_min)
-pub extern "C" fn get_pwr_disk_spindown_range(pui_max : Bytes, pui_min : Bytes) -> Byte = "GetPwrDiskSpindownRange"
+pub extern "C" fn get_pwr_disk_spindown_range_sys(pui_max : Bytes, pui_min : Bytes) -> Byte = "GetPwrDiskSpindownRange"
 
 ///|
 /// Win32 API `IsPwrHibernateAllowed` (`POWRPROF.dll`).
@@ -63,4 +63,60 @@ pub extern "C" fn is_pwr_shutdown_allowed() -> Byte = "IsPwrShutdownAllowed"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrsuspendallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_suspend_allowed() -> Byte = "IsPwrSuspendAllowed"
+
+///|
+/// `DeletePwrScheme` (`POWRPROF.dll`), idiomatic form of the raw `delete_pwr_scheme_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
+#cfg(platform="windows")
+pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(delete_pwr_scheme_sys(ui_id).to_int())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(ui_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetActivePwrScheme` (`POWRPROF.dll`), idiomatic form of the raw `get_active_pwr_scheme_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme>
+#cfg(platform="windows")
+pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
+  let pui_id_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_active_pwr_scheme_sys(pui_id_out).to_int())
+  @Win32Runtime.read_u32_le(pui_id_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetPwrDiskSpindownRange` (`POWRPROF.dll`), idiomatic form of the raw `get_pwr_disk_spindown_range_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
+#cfg(platform="windows")
+pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  let pui_max_out = Bytes::make(8, b'\x00')
+  let pui_min_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_pwr_disk_spindown_range_sys(pui_max_out, pui_min_out).to_int())
+  (@Win32Runtime.read_u32_le(pui_max_out, 0), @Win32Runtime.read_u32_le(pui_min_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_pwr_disk_spindown_range() -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

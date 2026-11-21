@@ -124,7 +124,7 @@ pub extern "C" fn get_console_aliases_length_w(exe_name : UInt64) -> UInt32 = "G
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoledisplaymode>
 #cfg(platform="windows")
 #borrow(lp_mode_flags)
-pub extern "C" fn get_console_display_mode(lp_mode_flags : Bytes) -> Int32 = "GetConsoleDisplayMode"
+pub extern "C" fn get_console_display_mode_sys(lp_mode_flags : Bytes) -> Int32 = "GetConsoleDisplayMode"
 
 ///|
 /// Win32 API `GetConsoleFontSize` (`KERNEL32.dll`).
@@ -139,7 +139,7 @@ pub extern "C" fn get_console_font_size(h_console_output : UInt64, n_font : UInt
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolehistoryinfo>
 #cfg(platform="windows")
 #borrow(lp_console_history_info)
-pub extern "C" fn get_console_history_info(lp_console_history_info : Bytes) -> Int32 = "GetConsoleHistoryInfo"
+pub extern "C" fn get_console_history_info_sys(lp_console_history_info : Bytes) -> Int32 = "GetConsoleHistoryInfo"
 
 ///|
 /// Win32 API `GetConsoleProcessList` (`KERNEL32.dll`).
@@ -155,7 +155,7 @@ pub extern "C" fn get_console_process_list(lpdw_process_list : Bytes, dw_process
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleselectioninfo>
 #cfg(platform="windows")
 #borrow(lp_console_selection_info)
-pub extern "C" fn get_console_selection_info(lp_console_selection_info : Bytes) -> Int32 = "GetConsoleSelectionInfo"
+pub extern "C" fn get_console_selection_info_sys(lp_console_selection_info : Bytes) -> Int32 = "GetConsoleSelectionInfo"
 
 ///|
 /// Win32 API `GetConsoleWindow` (`KERNEL32.dll`).
@@ -169,7 +169,7 @@ pub extern "C" fn get_console_window() -> UInt64 = "GetConsoleWindow"
 /// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
 #cfg(platform="windows")
 #borrow(lp_console_current_font)
-pub extern "C" fn get_current_console_font(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font : Bytes) -> Int32 = "GetCurrentConsoleFont"
+pub extern "C" fn get_current_console_font_sys(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font : Bytes) -> Int32 = "GetCurrentConsoleFont"
 
 ///|
 /// Win32 API `GetCurrentConsoleFontEx` (`KERNEL32.dll`).
@@ -177,7 +177,7 @@ pub extern "C" fn get_current_console_font(h_console_output : UInt64, b_maximum_
 /// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
 #cfg(platform="windows")
 #borrow(lp_console_current_font_ex)
-pub extern "C" fn get_current_console_font_ex(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "GetCurrentConsoleFontEx"
+pub extern "C" fn get_current_console_font_ex_sys(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "GetCurrentConsoleFontEx"
 
 ///|
 /// Win32 API `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`).
@@ -185,14 +185,14 @@ pub extern "C" fn get_current_console_font_ex(h_console_output : UInt64, b_maxim
 /// - Docs: <https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons>
 #cfg(platform="windows")
 #borrow(lp_number_of_mouse_buttons)
-pub extern "C" fn get_number_of_console_mouse_buttons(lp_number_of_mouse_buttons : Bytes) -> Int32 = "GetNumberOfConsoleMouseButtons"
+pub extern "C" fn get_number_of_console_mouse_buttons_sys(lp_number_of_mouse_buttons : Bytes) -> Int32 = "GetNumberOfConsoleMouseButtons"
 
 ///|
 /// Win32 API `SetConsoleDisplayMode` (`KERNEL32.dll`).
 /// - `lp_new_screen_buffer_dimensions`: `*COORD` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
 #cfg(platform="windows")
-pub extern "C" fn set_console_display_mode(h_console_output : UInt64, dw_flags : UInt32, lp_new_screen_buffer_dimensions : UInt64) -> Int32 = "SetConsoleDisplayMode"
+pub extern "C" fn set_console_display_mode_sys(h_console_output : UInt64, dw_flags : UInt32, lp_new_screen_buffer_dimensions : UInt64) -> Int32 = "SetConsoleDisplayMode"
 
 ///|
 /// Win32 API `SetConsoleHistoryInfo` (`KERNEL32.dll`).
@@ -200,7 +200,7 @@ pub extern "C" fn set_console_display_mode(h_console_output : UInt64, dw_flags :
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolehistoryinfo>
 #cfg(platform="windows")
 #borrow(lp_console_history_info)
-pub extern "C" fn set_console_history_info(lp_console_history_info : Bytes) -> Int32 = "SetConsoleHistoryInfo"
+pub extern "C" fn set_console_history_info_sys(lp_console_history_info : Bytes) -> Int32 = "SetConsoleHistoryInfo"
 
 ///|
 /// Win32 API `SetConsoleNumberOfCommandsW` (`KERNEL32.dll`).
@@ -214,5 +214,274 @@ pub extern "C" fn set_console_number_of_commands_w(number : UInt32, exe_name : U
 /// - Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>
 #cfg(platform="windows")
 #borrow(lp_console_current_font_ex)
-pub extern "C" fn set_current_console_font_ex(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "SetCurrentConsoleFontEx"
+pub extern "C" fn set_current_console_font_ex_sys(h_console_output : UInt64, b_maximum_window : Int32, lp_console_current_font_ex : Bytes) -> Int32 = "SetCurrentConsoleFontEx"
+
+///|
+/// `AddConsoleAliasW` (`KERNEL32.dll`), idiomatic form of the raw `add_console_alias_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/addconsolealias>
+#cfg(platform="windows")
+pub fn add_console_alias(source : String, target : String, exe_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let source_w = @Win32Runtime.to_wide_cstr(source)
+  defer @Win32Runtime.keep_alive(source_w)
+  let target_w = @Win32Runtime.to_wide_cstr(target)
+  defer @Win32Runtime.keep_alive(target_w)
+  let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
+  defer @Win32Runtime.keep_alive(exe_name_w)
+  @Win32Runtime.check_win32_bool(add_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.wide_cstr_ptr(target_w), @Win32Runtime.wide_cstr_ptr(exe_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn add_console_alias(source : String, target : String, exe_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(source)
+  ignore(target)
+  ignore(exe_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ExpungeConsoleCommandHistoryW` (`KERNEL32.dll`), idiomatic form of the raw `expunge_console_command_history_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn expunge_console_command_history(exe_name : String) -> Unit {
+  let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
+  defer @Win32Runtime.keep_alive(exe_name_w)
+  expunge_console_command_history_w(@Win32Runtime.wide_cstr_ptr(exe_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn expunge_console_command_history(exe_name : String) -> Unit {
+  ignore(exe_name)
+  ()
+}
+
+///|
+/// `GetConsoleAliasW` (`KERNEL32.dll`), idiomatic form of the raw `get_console_alias_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsolealias>
+#cfg(platform="windows")
+pub fn get_console_alias(source : String, target_buffer_length : UInt32, exe_name : String) -> (UInt32, UInt16) {
+  let source_w = @Win32Runtime.to_wide_cstr(source)
+  defer @Win32Runtime.keep_alive(source_w)
+  let target_buffer_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(target_buffer_out)
+  let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
+  defer @Win32Runtime.keep_alive(exe_name_w)
+  let r = get_console_alias_w(@Win32Runtime.wide_cstr_ptr(source_w), @Win32Runtime.bytes_ptr(target_buffer_out), target_buffer_length, @Win32Runtime.wide_cstr_ptr(exe_name_w))
+  (r, @Win32Runtime.read_u16_le(target_buffer_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_alias(source : String, target_buffer_length : UInt32, exe_name : String) -> (UInt32, UInt16) {
+  ignore(source)
+  ignore(target_buffer_length)
+  ignore(exe_name)
+  (0U, 0)
+}
+
+///|
+/// `GetConsoleAliasesLengthW` (`KERNEL32.dll`), idiomatic form of the raw `get_console_aliases_length_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsolealiaseslength>
+#cfg(platform="windows")
+pub fn get_console_aliases_length(exe_name : String) -> UInt32 {
+  let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
+  defer @Win32Runtime.keep_alive(exe_name_w)
+  get_console_aliases_length_w(@Win32Runtime.wide_cstr_ptr(exe_name_w))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_aliases_length(exe_name : String) -> UInt32 {
+  ignore(exe_name)
+  0U
+}
+
+///|
+/// `GetConsoleDisplayMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_display_mode_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsoledisplaymode>
+#cfg(platform="windows")
+pub fn get_console_display_mode() -> UInt32 raise @Win32Runtime.Win32Failure {
+  let mode_flags_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_console_display_mode_sys(mode_flags_out))
+  @Win32Runtime.read_u32_le(mode_flags_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_display_mode() -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetConsoleHistoryInfo` (`KERNEL32.dll`), idiomatic form of the raw `get_console_history_info_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsolehistoryinfo>
+#cfg(platform="windows")
+pub fn get_console_history_info(console_history_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_console_history_info_sys(console_history_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_history_info(console_history_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_history_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetConsoleSelectionInfo` (`KERNEL32.dll`), idiomatic form of the raw `get_console_selection_info_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsoleselectioninfo>
+#cfg(platform="windows")
+pub fn get_console_selection_info(console_selection_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_console_selection_info_sys(console_selection_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_selection_info(console_selection_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_selection_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentConsoleFont` (`KERNEL32.dll`), idiomatic form of the raw `get_current_console_font_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
+#cfg(platform="windows")
+pub fn get_current_console_font(h_console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_current_console_font_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_console_font(h_console_output : UInt64, maximum_window : Bool, console_current_font : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_console_output)
+  ignore(maximum_window)
+  ignore(console_current_font)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentConsoleFontEx` (`KERNEL32.dll`), idiomatic form of the raw `get_current_console_font_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
+#cfg(platform="windows")
+pub fn get_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(get_current_console_font_ex_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_console_output)
+  ignore(maximum_window)
+  ignore(console_current_font_ex)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`), idiomatic form of the raw `get_number_of_console_mouse_buttons_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons>
+#cfg(platform="windows")
+pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32Failure {
+  let number_of_mouse_buttons_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_number_of_console_mouse_buttons_sys(number_of_mouse_buttons_out))
+  @Win32Runtime.read_u32_le(number_of_mouse_buttons_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetConsoleDisplayMode` (`KERNEL32.dll`), idiomatic form of the raw `set_console_display_mode_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
+#cfg(platform="windows")
+pub fn set_console_display_mode(h_console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_display_mode_sys(h_console_output, flags, new_screen_buffer_dimensions))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_console_display_mode(h_console_output : UInt64, flags? : UInt32 = 0U, new_screen_buffer_dimensions? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_console_output)
+  ignore(flags)
+  ignore(new_screen_buffer_dimensions)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetConsoleHistoryInfo` (`KERNEL32.dll`), idiomatic form of the raw `set_console_history_info_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setconsolehistoryinfo>
+#cfg(platform="windows")
+pub fn set_console_history_info(console_history_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_history_info_sys(console_history_info))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_console_history_info(console_history_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(console_history_info)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetConsoleNumberOfCommandsW` (`KERNEL32.dll`), idiomatic form of the raw `set_console_number_of_commands_w`.
+/// Off Windows: returns a zero value.
+#cfg(platform="windows")
+pub fn set_console_number_of_commands(number : UInt32, exe_name : String) -> Bool {
+  let exe_name_w = @Win32Runtime.to_wide_cstr(exe_name)
+  defer @Win32Runtime.keep_alive(exe_name_w)
+  set_console_number_of_commands_w(number, @Win32Runtime.wide_cstr_ptr(exe_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_console_number_of_commands(number : UInt32, exe_name : String) -> Bool {
+  ignore(number)
+  ignore(exe_name)
+  false
+}
+
+///|
+/// `SetCurrentConsoleFontEx` (`KERNEL32.dll`), idiomatic form of the raw `set_current_console_font_ex_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>
+#cfg(platform="windows")
+pub fn set_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_current_console_font_ex_sys(h_console_output, if maximum_window { 1 } else { 0 }, console_current_font_ex))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_current_console_font_ex(h_console_output : UInt64, maximum_window : Bool, console_current_font_ex : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_console_output)
+  ignore(maximum_window)
+  ignore(console_current_font_ex)
+  @Win32Runtime.raise_not_implemented()
+}
 

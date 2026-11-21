@@ -26,18 +26,21 @@ pub fn get_device_id_a(device_z : Bytes) -> UInt32 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `mci_get_device_idw`")
 pub fn get_device_id_w(device_w_z : Bytes) -> UInt32 {
   defer @Win32Runtime.keep_alive(device_w_z)
-  mci_get_device_idw(@Win32Runtime.wide_cstr_ptr(device_w_z))
+  mci_get_device_idw_sys(@Win32Runtime.wide_cstr_ptr(device_w_z))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mci_get_device_idw`")
 pub fn get_device_id_w(device_w_z : Bytes) -> UInt32 {
   ignore(device_w_z)
   0U
 }
 
 #cfg(platform="windows")
+#deprecated("use `mci_get_error_string`")
 pub fn get_error_string_a(
   mcierr : UInt32,
   psz_text : UInt64,
@@ -47,6 +50,7 @@ pub fn get_error_string_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mci_get_error_string`")
 pub fn get_error_string_a(
   mcierr : UInt32,
   psz_text : UInt64,
@@ -59,6 +63,7 @@ pub fn get_error_string_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `mci_get_error_string`")
 pub fn get_error_string_w(
   mcierr : UInt32,
   psz_text : UInt64,
@@ -68,6 +73,7 @@ pub fn get_error_string_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mci_get_error_string`")
 pub fn get_error_string_w(
   mcierr : UInt32,
   psz_text : UInt64,
@@ -138,6 +144,7 @@ pub fn send_command_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `mci_send_string`")
 pub fn send_string_a(
   command_z : Bytes,
   lpstr_return_string : UInt64,
@@ -159,6 +166,7 @@ pub fn send_string_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mci_send_string`")
 pub fn send_string_a(
   command_z : Bytes,
   lpstr_return_string : UInt64,
@@ -173,6 +181,7 @@ pub fn send_string_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `mci_send_string`")
 pub fn send_string_w(
   command_w_z : Bytes,
   lpstr_return_string : UInt64,
@@ -194,6 +203,7 @@ pub fn send_string_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `mci_send_string`")
 pub fn send_string_w(
   command_w_z : Bytes,
   lpstr_return_string : UInt64,

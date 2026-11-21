@@ -9,25 +9,28 @@ fn wide_cch(path_buf : Bytes) -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_is_root`")
 pub fn is_root(path_w_z : Bytes) -> Bool {
   defer @Win32Runtime.keep_alive(path_w_z)
   @Win32Runtime.bool_from_win32(
-    path_cch_is_root(@Win32Runtime.wide_cstr_ptr(path_w_z)),
+    path_cch_is_root_sys(@Win32Runtime.wide_cstr_ptr(path_w_z)),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_is_root`")
 pub fn is_root(path_w_z : Bytes) -> Bool {
   ignore(path_w_z)
   false
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_append`")
 pub fn append(path_buf : Bytes, more_w_z : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   defer @Win32Runtime.keep_alive(more_w_z)
   @Win32Runtime.result_from_hresult(
-    path_cch_append(
+    path_cch_append_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
       @Win32Runtime.wide_cstr_ptr(more_w_z),
@@ -36,6 +39,7 @@ pub fn append(path_buf : Bytes, more_w_z : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_append`")
 pub fn append(path_buf : Bytes, more_w_z : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   ignore(more_w_z)
@@ -43,24 +47,27 @@ pub fn append(path_buf : Bytes, more_w_z : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_add_backslash`")
 pub fn add_backslash(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   @Win32Runtime.result_from_hresult(
-    path_cch_add_backslash(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf)),
+    path_cch_add_backslash_sys(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf)),
   )
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_add_backslash`")
 pub fn add_backslash(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_remove_backslash`")
 pub fn remove_backslash(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   @Win32Runtime.result_from_hresult(
-    path_cch_remove_backslash(
+    path_cch_remove_backslash_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
     ),
@@ -68,17 +75,19 @@ pub fn remove_backslash(path_buf : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_remove_backslash`")
 pub fn remove_backslash(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_canonicalize`")
 pub fn canonicalize(path_out : Bytes, path_in_w_z : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_out)
   defer @Win32Runtime.keep_alive(path_in_w_z)
   @Win32Runtime.result_from_hresult(
-    path_cch_canonicalize(
+    path_cch_canonicalize_sys(
       @Win32Runtime.wide_cstr_ptr(path_out),
       wide_cch(path_out),
       @Win32Runtime.wide_cstr_ptr(path_in_w_z),
@@ -87,6 +96,7 @@ pub fn canonicalize(path_out : Bytes, path_in_w_z : Bytes) -> Result[Unit, Int32
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_canonicalize`")
 pub fn canonicalize(path_out : Bytes, path_in_w_z : Bytes) -> Result[Unit, Int32] {
   ignore(path_out)
   ignore(path_in_w_z)
@@ -94,6 +104,7 @@ pub fn canonicalize(path_out : Bytes, path_in_w_z : Bytes) -> Result[Unit, Int32
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_combine`")
 pub fn combine(
   path_out : Bytes,
   path_in_w_z : Bytes,
@@ -103,7 +114,7 @@ pub fn combine(
   defer @Win32Runtime.keep_alive(path_in_w_z)
   defer @Win32Runtime.keep_alive(more_w_z)
   @Win32Runtime.result_from_hresult(
-    path_cch_combine(
+    path_cch_combine_sys(
       @Win32Runtime.wide_cstr_ptr(path_out),
       wide_cch(path_out),
       @Win32Runtime.wide_cstr_ptr(path_in_w_z),
@@ -113,6 +124,7 @@ pub fn combine(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_combine`")
 pub fn combine(
   path_out : Bytes,
   path_in_w_z : Bytes,
@@ -125,11 +137,12 @@ pub fn combine(
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_add_extension`")
 pub fn add_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   defer @Win32Runtime.keep_alive(ext_w_z)
   @Win32Runtime.result_from_hresult(
-    path_cch_add_extension(
+    path_cch_add_extension_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
       @Win32Runtime.wide_cstr_ptr(ext_w_z),
@@ -138,6 +151,7 @@ pub fn add_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_add_extension`")
 pub fn add_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   ignore(ext_w_z)
@@ -145,10 +159,11 @@ pub fn add_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_remove_extension`")
 pub fn remove_extension(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   @Win32Runtime.result_from_hresult(
-    path_cch_remove_extension(
+    path_cch_remove_extension_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
     ),
@@ -156,16 +171,18 @@ pub fn remove_extension(path_buf : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_remove_extension`")
 pub fn remove_extension(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_strip_prefix`")
 pub fn strip_prefix(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   @Win32Runtime.result_from_hresult(
-    path_cch_strip_prefix(
+    path_cch_strip_prefix_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
     ),
@@ -173,16 +190,18 @@ pub fn strip_prefix(path_buf : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_strip_prefix`")
 pub fn strip_prefix(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_strip_to_root`")
 pub fn strip_to_root(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   @Win32Runtime.result_from_hresult(
-    path_cch_strip_to_root(
+    path_cch_strip_to_root_sys(
       @Win32Runtime.wide_cstr_ptr(path_buf),
       wide_cch(path_buf),
     ),
@@ -190,6 +209,7 @@ pub fn strip_to_root(path_buf : Bytes) -> Result[Unit, Int32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_strip_to_root`")
 pub fn strip_to_root(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
@@ -198,13 +218,15 @@ pub fn strip_to_root(path_buf : Bytes) -> Result[Unit, Int32] {
 ///| Deepen additions
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_append_ex`")
 pub fn append_ex(path_buf : Bytes, more_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   defer @Win32Runtime.keep_alive(more_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_append_ex(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags))
+  @Win32Runtime.result_from_hresult(path_cch_append_ex_sys(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_append_ex`")
 pub fn append_ex(path_buf : Bytes, more_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   ignore(path_buf)
   ignore(more_w_z)
@@ -214,13 +236,15 @@ pub fn append_ex(path_buf : Bytes, more_w_z : Bytes, dw_flags : UInt) -> Result[
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_canonicalize_ex`")
 pub fn canonicalize_ex(path_out : Bytes, path_in_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_out)
   defer @Win32Runtime.keep_alive(path_in_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_canonicalize_ex(@Win32Runtime.wide_cstr_ptr(path_out), wide_cch(path_out), @Win32Runtime.wide_cstr_ptr(path_in_w_z), dw_flags))
+  @Win32Runtime.result_from_hresult(path_cch_canonicalize_ex_sys(@Win32Runtime.wide_cstr_ptr(path_out), wide_cch(path_out), @Win32Runtime.wide_cstr_ptr(path_in_w_z), dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_canonicalize_ex`")
 pub fn canonicalize_ex(path_out : Bytes, path_in_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   ignore(path_out)
   ignore(path_in_w_z)
@@ -230,14 +254,16 @@ pub fn canonicalize_ex(path_out : Bytes, path_in_w_z : Bytes, dw_flags : UInt) -
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_combine_ex`")
 pub fn combine_ex(path_out : Bytes, path_in_w_z : Bytes, more_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_out)
   defer @Win32Runtime.keep_alive(path_in_w_z)
   defer @Win32Runtime.keep_alive(more_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_combine_ex(@Win32Runtime.wide_cstr_ptr(path_out), wide_cch(path_out), @Win32Runtime.wide_cstr_ptr(path_in_w_z), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags))
+  @Win32Runtime.result_from_hresult(path_cch_combine_ex_sys(@Win32Runtime.wide_cstr_ptr(path_out), wide_cch(path_out), @Win32Runtime.wide_cstr_ptr(path_in_w_z), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_combine_ex`")
 pub fn combine_ex(path_out : Bytes, path_in_w_z : Bytes, more_w_z : Bytes, dw_flags : UInt) -> Result[Unit, Int32] {
   ignore(path_out)
   ignore(path_in_w_z)
@@ -248,12 +274,14 @@ pub fn combine_ex(path_out : Bytes, path_in_w_z : Bytes, more_w_z : Bytes, dw_fl
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_remove_file_spec`")
 pub fn remove_file_spec(path_buf : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
-  @Win32Runtime.result_from_hresult(path_cch_remove_file_spec(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf)))
+  @Win32Runtime.result_from_hresult(path_cch_remove_file_spec_sys(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_remove_file_spec`")
 pub fn remove_file_spec(path_buf : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   Ok(())
@@ -261,13 +289,15 @@ pub fn remove_file_spec(path_buf : Bytes) -> Result[Unit, Int32] {
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_rename_extension`")
 pub fn rename_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_buf)
   defer @Win32Runtime.keep_alive(ext_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_rename_extension(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf), @Win32Runtime.wide_cstr_ptr(ext_w_z)))
+  @Win32Runtime.result_from_hresult(path_cch_rename_extension_sys(@Win32Runtime.wide_cstr_ptr(path_buf), wide_cch(path_buf), @Win32Runtime.wide_cstr_ptr(ext_w_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_rename_extension`")
 pub fn rename_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32] {
   ignore(path_buf)
   ignore(ext_w_z)
@@ -276,12 +306,14 @@ pub fn rename_extension(path_buf : Bytes, ext_w_z : Bytes) -> Result[Unit, Int32
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_skip_root`")
 pub fn skip_root(path_w_z : Bytes, ppsz_root_end : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_skip_root(@Win32Runtime.wide_cstr_ptr(path_w_z), ppsz_root_end))
+  @Win32Runtime.result_from_hresult(path_cch_skip_root_sys(@Win32Runtime.wide_cstr_ptr(path_w_z), ppsz_root_end))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_skip_root`")
 pub fn skip_root(path_w_z : Bytes, ppsz_root_end : Bytes) -> Result[Unit, Int32] {
   ignore(path_w_z)
   ignore(ppsz_root_end)
@@ -290,12 +322,14 @@ pub fn skip_root(path_w_z : Bytes, ppsz_root_end : Bytes) -> Result[Unit, Int32]
 
 
 #cfg(platform="windows")
+#deprecated("use `path_cch_find_extension`")
 pub fn find_extension(path_w_z : Bytes, ppsz_ext : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_w_z)
-  @Win32Runtime.result_from_hresult(path_cch_find_extension(@Win32Runtime.wide_cstr_ptr(path_w_z), wide_cch(path_w_z), ppsz_ext))
+  @Win32Runtime.result_from_hresult(path_cch_find_extension_sys(@Win32Runtime.wide_cstr_ptr(path_w_z), wide_cch(path_w_z), ppsz_ext))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_cch_find_extension`")
 pub fn find_extension(path_w_z : Bytes, ppsz_ext : Bytes) -> Result[Unit, Int32] {
   ignore(path_w_z)
   ignore(ppsz_ext)
@@ -304,12 +338,14 @@ pub fn find_extension(path_w_z : Bytes, ppsz_ext : Bytes) -> Result[Unit, Int32]
 
 
 #cfg(platform="windows")
+#deprecated("use `path_is_unc_ex`")
 pub fn is_unc_ex(path_w_z : Bytes, ppsz_server : UInt64) -> Bool {
   defer @Win32Runtime.keep_alive(path_w_z)
-  @Win32Runtime.bool_from_win32(path_is_unc_ex(@Win32Runtime.wide_cstr_ptr(path_w_z), ppsz_server))
+  @Win32Runtime.bool_from_win32(path_is_unc_ex_sys(@Win32Runtime.wide_cstr_ptr(path_w_z), ppsz_server))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_is_unc_ex`")
 pub fn is_unc_ex(path_w_z : Bytes, ppsz_server : UInt64) -> Bool {
   ignore(path_w_z)
   ignore(ppsz_server)
@@ -318,12 +354,14 @@ pub fn is_unc_ex(path_w_z : Bytes, ppsz_server : UInt64) -> Bool {
 
 
 #cfg(platform="windows")
+#deprecated("use `path_alloc_canonicalize`")
 pub fn alloc_canonicalize(path_in_w_z : Bytes, dw_flags : UInt, ppsz_path_out : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_in_w_z)
-  @Win32Runtime.result_from_hresult(path_alloc_canonicalize(@Win32Runtime.wide_cstr_ptr(path_in_w_z), dw_flags, ppsz_path_out))
+  @Win32Runtime.result_from_hresult(path_alloc_canonicalize_sys(@Win32Runtime.wide_cstr_ptr(path_in_w_z), dw_flags, ppsz_path_out))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_alloc_canonicalize`")
 pub fn alloc_canonicalize(path_in_w_z : Bytes, dw_flags : UInt, ppsz_path_out : Bytes) -> Result[Unit, Int32] {
   ignore(path_in_w_z)
   ignore(dw_flags)
@@ -333,13 +371,15 @@ pub fn alloc_canonicalize(path_in_w_z : Bytes, dw_flags : UInt, ppsz_path_out : 
 
 
 #cfg(platform="windows")
+#deprecated("use `path_alloc_combine`")
 pub fn alloc_combine(path_in_w_z : Bytes, more_w_z : Bytes, dw_flags : UInt, ppsz_path_out : Bytes) -> Result[Unit, Int32] {
   defer @Win32Runtime.keep_alive(path_in_w_z)
   defer @Win32Runtime.keep_alive(more_w_z)
-  @Win32Runtime.result_from_hresult(path_alloc_combine(@Win32Runtime.wide_cstr_ptr(path_in_w_z), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags, ppsz_path_out))
+  @Win32Runtime.result_from_hresult(path_alloc_combine_sys(@Win32Runtime.wide_cstr_ptr(path_in_w_z), @Win32Runtime.wide_cstr_ptr(more_w_z), dw_flags, ppsz_path_out))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `path_alloc_combine`")
 pub fn alloc_combine(path_in_w_z : Bytes, more_w_z : Bytes, dw_flags : UInt, ppsz_path_out : Bytes) -> Result[Unit, Int32] {
   ignore(path_in_w_z)
   ignore(more_w_z)

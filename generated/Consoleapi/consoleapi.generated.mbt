@@ -37,19 +37,19 @@ pub const OFF_INPUT_RECORD_Event : Int = 4
 /// Win32 API `AllocConsole` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/allocconsole>
 #cfg(platform="windows")
-pub extern "C" fn alloc_console() -> Int32 = "AllocConsole"
+pub extern "C" fn alloc_console_sys() -> Int32 = "AllocConsole"
 
 ///|
 /// Win32 API `AttachConsole` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/attachconsole>
 #cfg(platform="windows")
-pub extern "C" fn attach_console(dw_process_id : UInt32) -> Int32 = "AttachConsole"
+pub extern "C" fn attach_console_sys(dw_process_id : UInt32) -> Int32 = "AttachConsole"
 
 ///|
 /// Win32 API `FreeConsole` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/freeconsole>
 #cfg(platform="windows")
-pub extern "C" fn free_console() -> Int32 = "FreeConsole"
+pub extern "C" fn free_console_sys() -> Int32 = "FreeConsole"
 
 ///|
 /// Win32 API `GetConsoleCP` (`KERNEL32.dll`).
@@ -63,7 +63,7 @@ pub extern "C" fn get_console_cp() -> UInt32 = "GetConsoleCP"
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolemode>
 #cfg(platform="windows")
 #borrow(lp_mode)
-pub extern "C" fn get_console_mode(h_console_handle : UInt64, lp_mode : Bytes) -> Int32 = "GetConsoleMode"
+pub extern "C" fn get_console_mode_sys(h_console_handle : UInt64, lp_mode : Bytes) -> Int32 = "GetConsoleMode"
 
 ///|
 /// Win32 API `GetConsoleOutputCP` (`KERNEL32.dll`).
@@ -140,13 +140,13 @@ pub extern "C" fn read_console_w(h_console_input : UInt64, lp_buffer : UInt64, n
 /// - `handler_routine`: callback `PHANDLER_ROUTINE` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolectrlhandler>
 #cfg(platform="windows")
-pub extern "C" fn set_console_ctrl_handler(handler_routine : UInt64, add : Int32) -> Int32 = "SetConsoleCtrlHandler"
+pub extern "C" fn set_console_ctrl_handler_sys(handler_routine : UInt64, add : Int32) -> Int32 = "SetConsoleCtrlHandler"
 
 ///|
 /// Win32 API `SetConsoleMode` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
 #cfg(platform="windows")
-pub extern "C" fn set_console_mode(h_console_handle : UInt64, dw_mode : UInt32) -> Int32 = "SetConsoleMode"
+pub extern "C" fn set_console_mode_sys(h_console_handle : UInt64, dw_mode : UInt32) -> Int32 = "SetConsoleMode"
 
 ///|
 /// Win32 API `WriteConsoleA` (`KERNEL32.dll`).
@@ -165,4 +165,157 @@ pub extern "C" fn write_console_a(h_console_output : UInt64, lp_buffer : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/console/writeconsole>
 #cfg(platform="windows")
 pub extern "C" fn write_console_w(h_console_output : UInt64, lp_buffer : UInt64, n_number_of_chars_to_write : UInt32, lp_number_of_chars_written : UInt64, lp_reserved : UInt64) -> Int32 = "WriteConsoleW"
+
+///|
+/// `AllocConsole` (`KERNEL32.dll`), idiomatic form of the raw `alloc_console_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/allocconsole>
+#cfg(platform="windows")
+pub fn alloc_console() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(alloc_console_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn alloc_console() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `AttachConsole` (`KERNEL32.dll`), idiomatic form of the raw `attach_console_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/attachconsole>
+#cfg(platform="windows")
+pub fn attach_console(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(attach_console_sys(process_id))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn attach_console(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process_id)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FreeConsole` (`KERNEL32.dll`), idiomatic form of the raw `free_console_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/freeconsole>
+#cfg(platform="windows")
+pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(free_console_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetConsoleMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_mode_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getconsolemode>
+#cfg(platform="windows")
+pub fn get_console_mode(h_console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let mode_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_console_mode_sys(h_console_handle, mode_out))
+  @Win32Runtime.read_u32_le(mode_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_console_mode(h_console_handle : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_console_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ReadConsoleW` (`KERNEL32.dll`), idiomatic form of the raw `read_console_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/readconsole>
+#cfg(platform="windows")
+pub fn read_console(h_console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, p_input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let number_of_chars_read_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(read_console_w(h_console_input, buffer, number_of_chars_to_read, number_of_chars_read_out, p_input_control))
+  @Win32Runtime.read_u32_le(number_of_chars_read_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn read_console(h_console_input : UInt64, buffer : UInt64, number_of_chars_to_read : UInt32, p_input_control? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_console_input)
+  ignore(buffer)
+  ignore(number_of_chars_to_read)
+  ignore(p_input_control)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetConsoleCtrlHandler` (`KERNEL32.dll`), idiomatic form of the raw `set_console_ctrl_handler_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setconsolectrlhandler>
+#cfg(platform="windows")
+pub fn set_console_ctrl_handler(handler_routine : UInt64, add : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_ctrl_handler_sys(handler_routine, if add { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_console_ctrl_handler(handler_routine : UInt64, add : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(handler_routine)
+  ignore(add)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetConsoleMode` (`KERNEL32.dll`), idiomatic form of the raw `set_console_mode_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
+#cfg(platform="windows")
+pub fn set_console_mode(h_console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_console_mode_sys(h_console_handle, mode))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_console_mode(h_console_handle : UInt64, mode : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_console_handle)
+  ignore(mode)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WriteConsoleW` (`KERNEL32.dll`), idiomatic form of the raw `write_console_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/writeconsole>
+#cfg(platform="windows")
+pub fn write_console(h_console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let buffer_w = @Win32Runtime.to_wide_cstr(buffer)
+  defer @Win32Runtime.keep_alive(buffer_w)
+  let number_of_chars_written_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(number_of_chars_written_out)
+  @Win32Runtime.check_win32_bool(write_console_w(h_console_output, @Win32Runtime.wide_cstr_ptr(buffer_w), number_of_chars_to_write, @Win32Runtime.bytes_ptr(number_of_chars_written_out), 0UL))
+  @Win32Runtime.read_u32_le(number_of_chars_written_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn write_console(h_console_output : UInt64, buffer : String, number_of_chars_to_write : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(h_console_output)
+  ignore(buffer)
+  ignore(number_of_chars_to_write)
+  @Win32Runtime.raise_not_implemented()
+}
 

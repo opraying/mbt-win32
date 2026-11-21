@@ -211,14 +211,14 @@ pub extern "C" fn browse_for_gpo(lp_browse_info : Bytes) -> Int32 = "BrowseForGP
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
-pub extern "C" fn create_gpo_link(lp_gpo : UInt64, lp_container : UInt64, f_high_priority : Int32) -> Int32 = "CreateGPOLink"
+pub extern "C" fn create_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64, f_high_priority : Int32) -> Int32 = "CreateGPOLink"
 
 ///|
 /// Win32 API `DeleteAllGPOLinks` (`GPEDIT.dll`).
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
 #cfg(platform="windows")
-pub extern "C" fn delete_all_gpo_links(lp_container : UInt64) -> Int32 = "DeleteAllGPOLinks"
+pub extern "C" fn delete_all_gpo_links_sys(lp_container : UInt64) -> Int32 = "DeleteAllGPOLinks"
 
 ///|
 /// Win32 API `DeleteGPOLink` (`GPEDIT.dll`).
@@ -226,7 +226,7 @@ pub extern "C" fn delete_all_gpo_links(lp_container : UInt64) -> Int32 = "Delete
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
 #cfg(platform="windows")
-pub extern "C" fn delete_gpo_link(lp_gpo : UInt64, lp_container : UInt64) -> Int32 = "DeleteGPOLink"
+pub extern "C" fn delete_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64) -> Int32 = "DeleteGPOLink"
 
 ///|
 /// Win32 API `ExportRSoPData` (`GPEDIT.dll`).
@@ -234,7 +234,7 @@ pub extern "C" fn delete_gpo_link(lp_gpo : UInt64, lp_container : UInt64) -> Int
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
 #cfg(platform="windows")
-pub extern "C" fn export_r_so_p_data(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ExportRSoPData"
+pub extern "C" fn export_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ExportRSoPData"
 
 ///|
 /// Win32 API `FreeGPOListA` (`USERENV.dll`).
@@ -304,7 +304,7 @@ pub extern "C" fn get_gpo_list_w(h_token : UInt64, lp_name : UInt64, lp_host_nam
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
 #cfg(platform="windows")
-pub extern "C" fn import_r_so_p_data(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ImportRSoPData"
+pub extern "C" fn import_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ImportRSoPData"
 
 ///|
 /// Win32 API `RsopAccessCheckByType` (`USERENV.dll`).
@@ -319,7 +319,7 @@ pub extern "C" fn import_r_so_p_data(lp_name_space : UInt64, lp_file_name : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
 #borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
-pub extern "C" fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopAccessCheckByType"
+pub extern "C" fn rsop_access_check_by_type_sys(p_security_descriptor : UInt64, p_principal_self_sid : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, p_object_type_list : UInt64, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set : UInt64, pdw_privilege_set_length : UInt64, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopAccessCheckByType"
 
 ///|
 /// Win32 API `RsopFileAccessCheck` (`USERENV.dll`).
@@ -330,13 +330,13 @@ pub extern "C" fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_pr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
 #borrow(pdw_granted_access_mask, pb_access_status)
-pub extern "C" fn rsop_file_access_check(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopFileAccessCheck"
+pub extern "C" fn rsop_file_access_check_sys(psz_file_name : UInt64, p_rsop_token : UInt64, dw_desired_access_mask : UInt32, pdw_granted_access_mask : Bytes, pb_access_status : Bytes) -> Int32 = "RsopFileAccessCheck"
 
 ///|
 /// Win32 API `RsopResetPolicySettingStatus` (`USERENV.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
-pub extern "C" fn rsop_reset_policy_setting_status(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64) -> Int32 = "RsopResetPolicySettingStatus"
+pub extern "C" fn rsop_reset_policy_setting_status_sys(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64) -> Int32 = "RsopResetPolicySettingStatus"
 
 ///|
 /// Win32 API `RsopSetPolicySettingStatus` (`USERENV.dll`).
@@ -344,5 +344,254 @@ pub extern "C" fn rsop_reset_policy_setting_status(dw_flags : UInt32, p_services
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
 #borrow(p_status)
-pub extern "C" fn rsop_set_policy_setting_status(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64, n_info : UInt32, p_status : Bytes) -> Int32 = "RsopSetPolicySettingStatus"
+pub extern "C" fn rsop_set_policy_setting_status_sys(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64, n_info : UInt32, p_status : Bytes) -> Int32 = "RsopSetPolicySettingStatus"
+
+///|
+/// `CreateGPOLink` (`GPEDIT.dll`), idiomatic form of the raw `create_gpo_link_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
+#cfg(platform="windows")
+pub fn create_gpo_link(gpo : String, container : String, f_high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  let gpo_w = @Win32Runtime.to_wide_cstr(gpo)
+  defer @Win32Runtime.keep_alive(gpo_w)
+  let container_w = @Win32Runtime.to_wide_cstr(container)
+  defer @Win32Runtime.keep_alive(container_w)
+  @Win32Runtime.check_hresult(create_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w), if f_high_priority { 1 } else { 0 }))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_gpo_link(gpo : String, container : String, f_high_priority : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(gpo)
+  ignore(container)
+  ignore(f_high_priority)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteAllGPOLinks` (`GPEDIT.dll`), idiomatic form of the raw `delete_all_gpo_links_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
+#cfg(platform="windows")
+pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let container_w = @Win32Runtime.to_wide_cstr(container)
+  defer @Win32Runtime.keep_alive(container_w)
+  @Win32Runtime.check_hresult(delete_all_gpo_links_sys(@Win32Runtime.wide_cstr_ptr(container_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(container)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DeleteGPOLink` (`GPEDIT.dll`), idiomatic form of the raw `delete_gpo_link_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
+#cfg(platform="windows")
+pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let gpo_w = @Win32Runtime.to_wide_cstr(gpo)
+  defer @Win32Runtime.keep_alive(gpo_w)
+  let container_w = @Win32Runtime.to_wide_cstr(container)
+  defer @Win32Runtime.keep_alive(container_w)
+  @Win32Runtime.check_hresult(delete_gpo_link_sys(@Win32Runtime.wide_cstr_ptr(gpo_w), @Win32Runtime.wide_cstr_ptr(container_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(gpo)
+  ignore(container)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ExportRSoPData` (`GPEDIT.dll`), idiomatic form of the raw `export_r_so_p_data_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
+#cfg(platform="windows")
+pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let name_space_w = @Win32Runtime.to_wide_cstr(name_space)
+  defer @Win32Runtime.keep_alive(name_space_w)
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_hresult(export_r_so_p_data_sys(@Win32Runtime.wide_cstr_ptr(name_space_w), @Win32Runtime.wide_cstr_ptr(file_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(name_space)
+  ignore(file_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `FreeGPOListW` (`USERENV.dll`), idiomatic form of the raw `free_gpo_list_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolistw>
+#cfg(platform="windows")
+pub fn free_gpo_list(p_gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(free_gpo_list_w(p_gpo_list))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn free_gpo_list(p_gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_gpo_list)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetGPOListW` (`USERENV.dll`), idiomatic form of the raw `get_gpo_list_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
+#cfg(platform="windows")
+pub fn get_gpo_list(h_token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let name_w = name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(name_w)
+  let host_name_w = host_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(host_name_w)
+  let computer_name_w = computer_name.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(computer_name_w)
+  let p_gpo_list_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(get_gpo_list_w(h_token, @Win32Runtime.wide_cstr_ptr_opt(name_w), @Win32Runtime.wide_cstr_ptr_opt(host_name_w), @Win32Runtime.wide_cstr_ptr_opt(computer_name_w), flags, p_gpo_list_out))
+  @Win32Runtime.read_u64_le(p_gpo_list_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_gpo_list(h_token? : UInt64 = 0UL, name? : String, host_name? : String, computer_name? : String, flags? : UInt32 = 0U) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(h_token)
+  ignore(name)
+  ignore(host_name)
+  ignore(computer_name)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ImportRSoPData` (`GPEDIT.dll`), idiomatic form of the raw `import_r_so_p_data_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
+#cfg(platform="windows")
+pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let name_space_w = @Win32Runtime.to_wide_cstr(name_space)
+  defer @Win32Runtime.keep_alive(name_space_w)
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  @Win32Runtime.check_hresult(import_r_so_p_data_sys(@Win32Runtime.wide_cstr_ptr(name_space_w), @Win32Runtime.wide_cstr_ptr(file_name_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(name_space)
+  ignore(file_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RsopAccessCheckByType` (`USERENV.dll`), idiomatic form of the raw `rsop_access_check_by_type_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
+#cfg(platform="windows")
+pub fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid? : UInt64 = 0UL, p_rsop_token : UInt64, desired_access_mask : UInt32, p_object_type_list? : UInt64 = 0UL, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set? : UInt64 = 0UL, pdw_privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  let pdw_granted_access_mask_out = Bytes::make(8, b'\x00')
+  let pb_access_status_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(rsop_access_check_by_type_sys(p_security_descriptor, p_principal_self_sid, p_rsop_token, desired_access_mask, p_object_type_list, object_type_list_length, p_generic_mapping, p_privilege_set, pdw_privilege_set_length, pdw_granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le(pdw_granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn rsop_access_check_by_type(p_security_descriptor : UInt64, p_principal_self_sid? : UInt64 = 0UL, p_rsop_token : UInt64, desired_access_mask : UInt32, p_object_type_list? : UInt64 = 0UL, object_type_list_length : UInt32, p_generic_mapping : Bytes, p_privilege_set? : UInt64 = 0UL, pdw_privilege_set_length? : UInt64 = 0UL) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  ignore(p_security_descriptor)
+  ignore(p_principal_self_sid)
+  ignore(p_rsop_token)
+  ignore(desired_access_mask)
+  ignore(p_object_type_list)
+  ignore(object_type_list_length)
+  ignore(p_generic_mapping)
+  ignore(p_privilege_set)
+  ignore(pdw_privilege_set_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RsopFileAccessCheck` (`USERENV.dll`), idiomatic form of the raw `rsop_file_access_check_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
+#cfg(platform="windows")
+pub fn rsop_file_access_check(file_name : String, p_rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
+  defer @Win32Runtime.keep_alive(file_name_w)
+  let pdw_granted_access_mask_out = Bytes::make(8, b'\x00')
+  let pb_access_status_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(rsop_file_access_check_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), p_rsop_token, desired_access_mask, pdw_granted_access_mask_out, pb_access_status_out))
+  (@Win32Runtime.read_u32_le(pdw_granted_access_mask_out, 0), @Win32Runtime.read_i32_le(pb_access_status_out, 0) != 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn rsop_file_access_check(file_name : String, p_rsop_token : UInt64, desired_access_mask : UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure {
+  ignore(file_name)
+  ignore(p_rsop_token)
+  ignore(desired_access_mask)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RsopResetPolicySettingStatus` (`USERENV.dll`), idiomatic form of the raw `rsop_reset_policy_setting_status_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
+#cfg(platform="windows")
+pub fn rsop_reset_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(rsop_reset_policy_setting_status_sys(flags, p_services, p_setting_instance))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn rsop_reset_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(flags)
+  ignore(p_services)
+  ignore(p_setting_instance)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `RsopSetPolicySettingStatus` (`USERENV.dll`), idiomatic form of the raw `rsop_set_policy_setting_status_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
+#cfg(platform="windows")
+pub fn rsop_set_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64, info : UInt32, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(rsop_set_policy_setting_status_sys(flags, p_services, p_setting_instance, info, p_status))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn rsop_set_policy_setting_status(flags? : UInt32 = 0U, p_services : UInt64, p_setting_instance : UInt64, info : UInt32, p_status : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(flags)
+  ignore(p_services)
+  ignore(p_setting_instance)
+  ignore(info)
+  ignore(p_status)
+  @Win32Runtime.raise_not_implemented()
+}
 

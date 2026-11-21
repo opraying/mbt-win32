@@ -53,6 +53,7 @@ pub fn crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `rtl_get_product_info`")
 pub fn get_product_info(
   os_major_version : UInt32,
   os_minor_version : UInt32,
@@ -61,7 +62,7 @@ pub fn get_product_info(
   returned_product_type : Bytes,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    rtl_get_product_info(
+    rtl_get_product_info_sys(
       os_major_version,
       os_minor_version,
       sp_major_version,
@@ -72,6 +73,7 @@ pub fn get_product_info(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `rtl_get_product_info`")
 pub fn get_product_info(
   os_major_version : UInt32,
   os_minor_version : UInt32,

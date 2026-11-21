@@ -20,7 +20,7 @@ fn smoke() -> Unit {
   @Win32Runtime.keep_alive(cwd)
   println("GetCurrentDirectoryA len=\{ncwd}")
 
-  let stdout_h = @Processenv.get_std_handle(0xFFFFFFF5U) // STD_OUTPUT_HANDLE ((DWORD)-11)
+  let stdout_h = @Processenv.get_std_handle_sys(0xFFFFFFF5U) // STD_OUTPUT_HANDLE ((DWORD)-11)
   println("GetStdHandle(STD_OUTPUT)=\{stdout_h}")
 
   let large = @Memoryapi.get_large_page_minimum()
@@ -44,6 +44,40 @@ fn smoke() -> Unit {
   })
   @Win32Runtime.keep_alive(wide)
   println("MultiByteToWideChar wrote=\{wrote} decoded=\{@Win32Runtime.from_wide_cstr(wide)}")
+  typed_file_roundtrip()
+}
+
+///|
+/// Generated idiomatic wrappers (`[typed]` in Fileapi/translation-config.toml):
+/// String paths, `raise Win32Failure`, [Out] values returned.
+#cfg(platform="windows")
+fn typed_file_roundtrip() -> Unit {
+  let dir = @Fileapi.temp_path_string() + "mbt-typed-\{@Sysinfoapi.tick_ms()}-ü"
+  let path = dir + "\\probe.bin"
+  try {
+    @Fileapi.create_directory(dir)
+    // GENERIC_READ | GENERIC_WRITE, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL
+    let h = @Fileapi.create_file(path, 0xC0000000U, 0U, 2U, 0x80U)
+    let pos = @Fileapi.set_file_pointer_ex(h, 4096L, 0U) // FILE_BEGIN
+    @Fileapi.set_end_of_file(h)
+    let size = @Fileapi.get_file_size_ex(h)
+    @Fileapi.flush_file_buffers(h)
+    @Handleapi.close_handle(h)
+    let (avail, total, _) = @Fileapi.get_disk_free_space_ex(directory_name=dir)
+    let attrs = @Fileapi.get_file_attributes(path)
+    @Fileapi.delete_file(path)
+    // Failure path: the error carries GetLastError (ERROR_FILE_NOT_FOUND = 2).
+    let missing = @Fileapi.delete_file(path) catch { e => e.code() } noraise { _ => 0U }
+    @Fileapi.remove_directory(dir)
+    if pos != 4096L || size != 4096L || missing != 2U || avail == 0UL || total < avail {
+      abort("typed file roundtrip mismatch: pos=\{pos} size=\{size} missing=\{missing}")
+    }
+    println(
+      "typed file roundtrip ok: size=\{size} attrs=\{attrs} missing_err=\{missing} disk_total>0=\{total > 0UL}",
+    )
+  } catch {
+    e => abort("typed file roundtrip failed: \{e}")
+  }
 }
 
 #cfg(not(platform="windows"))

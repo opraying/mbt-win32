@@ -24,3 +24,12 @@ VerInstallFileW = true
 
 [link]
 msvc_libs = "version.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+GetFileVersionInfoExW = true
+GetFileVersionInfoSizeExW = true
+GetFileVersionInfoSizeW = true
+GetFileVersionInfoW = true
+VerQueryValueW = true

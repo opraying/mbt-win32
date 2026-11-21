@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Ntsecapi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_ACL_AceCount : Int32 = 4
 
@@ -22,22 +26,41 @@ pub const SIZEOF_LUID : Int32 = 8
 
 pub const WIN32_PACKAGE : String = "Ntsecapi"
 
+pub fn audit_set_global_sacl(String, acl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn connect_untrusted(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn deregister_logon_process(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn enumerate_logon_sessions(Bytes, Bytes) -> Result[Unit, UInt32]
 
 pub fn free_audit(UInt64) -> Unit
 
+#deprecated
 pub fn free_memory(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free_return_buffer(UInt64) -> Result[Unit, UInt32]
+
+pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn lsa_deregister_logon_process(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn lsa_free_memory(buffer? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn lsa_free_return_buffer(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn nt_status_to_win_error(Int32) -> UInt32
 
+#deprecated
 pub fn set_global_sacl_a(Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn set_global_sacl_w(Bytes, UInt64) -> Result[Unit, UInt32]
 
 // Errors

@@ -82,7 +82,10 @@ pub fn crc32(UInt64, UInt64, UInt32) -> UInt32
 
 pub fn crc64(UInt64, UInt64, UInt64) -> UInt64
 
+#deprecated
 pub fn get_product_info(UInt32, UInt32, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn rtl_get_product_info(UInt32, UInt32, UInt32, UInt32) -> UInt32?
 
 // Errors
 

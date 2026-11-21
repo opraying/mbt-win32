@@ -33,3 +33,17 @@ SymUnloadModule = true
 
 [link]
 msvc_libs = "dbghelp.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+MakeSureDirectoryPathExists = true
+SymCleanup = true
+SymGetSearchPathW = true
+SymInitializeW = true
+SymRefreshModuleList = true
+SymSetParentWindow = true
+SymSetSearchPathW = true
+SymUnloadModule = true
+SymUnloadModule64 = true
+UnDecorateSymbolNameW = true

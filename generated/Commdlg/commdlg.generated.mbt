@@ -831,3 +831,43 @@ pub extern "C" fn replace_text_a(param0 : Bytes) -> UInt64 = "ReplaceTextA"
 #borrow(param0)
 pub extern "C" fn replace_text_w(param0 : Bytes) -> UInt64 = "ReplaceTextW"
 
+///|
+/// `GetFileTitleW` (`COMDLG32.dll`), idiomatic form of the raw `get_file_title_w`.
+/// Returns `(return value, [Out] values…)`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
+#cfg(platform="windows")
+pub fn get_file_title(param0 : String, cch_size : UInt16) -> (Int16, UInt16) {
+  let param0_w = @Win32Runtime.to_wide_cstr(param0)
+  defer @Win32Runtime.keep_alive(param0_w)
+  let buf_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(buf_out)
+  let r = get_file_title_w(@Win32Runtime.wide_cstr_ptr(param0_w), @Win32Runtime.bytes_ptr(buf_out), cch_size)
+  (r, @Win32Runtime.read_u16_le(buf_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_file_title(param0 : String, cch_size : UInt16) -> (Int16, UInt16) {
+  ignore(param0)
+  ignore(cch_size)
+  (0, 0)
+}
+
+///|
+/// `PrintDlgExW` (`COMDLG32.dll`), idiomatic form of the raw `print_dlg_ex_w`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexw>
+#cfg(platform="windows")
+pub fn print_dlg_ex(p_pd : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(print_dlg_ex_w(p_pd))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn print_dlg_ex(p_pd : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(p_pd)
+  @Win32Runtime.raise_not_implemented()
+}
+

@@ -5,6 +5,8 @@ import {
   "opraying/win32/Memoryapi",
   "opraying/win32/Debugapi",
   "opraying/win32/Stringapiset",
+  "opraying/win32/Handleapi",
+  "opraying/win32/Sysinfoapi",
 }
 
 pkgtype(kind: "executable")

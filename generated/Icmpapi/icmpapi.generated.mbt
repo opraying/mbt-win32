@@ -48,7 +48,7 @@ pub const OFF_SOCKADDR_IN6_Anonymous : Int = 24
 /// Win32 API `Icmp6CreateFile` (`IPHLPAPI.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6createfile>
 #cfg(platform="windows")
-pub extern "C" fn icmp6_create_file() -> UInt64 = "Icmp6CreateFile"
+pub extern "C" fn icmp6_create_file_sys() -> UInt64 = "Icmp6CreateFile"
 
 ///|
 /// Win32 API `Icmp6ParseReplies` (`IPHLPAPI.dll`).
@@ -76,13 +76,13 @@ pub extern "C" fn icmp6_send_echo2(icmp_handle : UInt64, event : UInt64, apc_rou
 /// Win32 API `IcmpCloseHandle` (`IPHLPAPI.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
 #cfg(platform="windows")
-pub extern "C" fn icmp_close_handle(icmp_handle : UInt64) -> Int32 = "IcmpCloseHandle"
+pub extern "C" fn icmp_close_handle_sys(icmp_handle : UInt64) -> Int32 = "IcmpCloseHandle"
 
 ///|
 /// Win32 API `IcmpCreateFile` (`IPHLPAPI.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpcreatefile>
 #cfg(platform="windows")
-pub extern "C" fn icmp_create_file() -> UInt64 = "IcmpCreateFile"
+pub extern "C" fn icmp_create_file_sys() -> UInt64 = "IcmpCreateFile"
 
 ///|
 /// Win32 API `IcmpParseReplies` (`IPHLPAPI.dll`).
@@ -123,4 +123,53 @@ pub extern "C" fn icmp_send_echo2(icmp_handle : UInt64, event : UInt64, apc_rout
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2ex>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo2_ex(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : UInt32, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2Ex"
+
+///|
+/// `Icmp6CreateFile` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp6_create_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6createfile>
+#cfg(platform="windows")
+pub fn icmp6_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(icmp6_create_file_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn icmp6_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `IcmpCloseHandle` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp_close_handle_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
+#cfg(platform="windows")
+pub fn icmp_close_handle(icmp_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(icmp_close_handle_sys(icmp_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn icmp_close_handle(icmp_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(icmp_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `IcmpCreateFile` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp_create_file_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpcreatefile>
+#cfg(platform="windows")
+pub fn icmp_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(icmp_create_file_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn icmp_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

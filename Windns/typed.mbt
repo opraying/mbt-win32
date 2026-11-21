@@ -91,7 +91,7 @@ pub fn validate_name_a(psz_name : UInt64, format : Int32) -> Result[Unit, Int32]
 
 #cfg(platform="windows")
 pub fn validate_name_w(psz_name : UInt64, format : Int32) -> Result[Unit, Int32] {
-  let st = dns_validate_name_w(psz_name, format)
+  let st = dns_validate_name_w_sys(psz_name, format)
   if st == 0 {
     Ok(())
   } else {
@@ -129,7 +129,7 @@ pub fn acquire_context_handle_a(credential_flags : UInt32, credentials : UInt64,
 
 #cfg(platform="windows")
 pub fn query_config(config : Int32, flag : UInt32, pws_adapter_name : UInt64, p_reserved : UInt64, p_buffer : UInt64, p_buf_len : Bytes) -> Result[Unit, Int32] {
-  let st = dns_query_config(config, flag, pws_adapter_name, p_reserved, p_buffer, p_buf_len)
+  let st = dns_query_config_sys(config, flag, pws_adapter_name, p_reserved, p_buffer, p_buf_len)
   if st == 0 {
     Ok(())
   } else {
@@ -177,7 +177,7 @@ pub fn record_set_detach(p_record_list : Bytes) -> UInt64 {
 
 #cfg(platform="windows")
 pub fn try_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(dns_write_question_to_buffer_w(p_dns_buffer, pdw_buffer_size, psz_name, w_type, xid, f_recursion_desired))
+  @Win32Runtime.result_from_bool(dns_write_question_to_buffer_w_sys(p_dns_buffer, pdw_buffer_size, psz_name, w_type, xid, f_recursion_desired))
 }
 
 #cfg(not(platform="windows"))
@@ -194,7 +194,7 @@ pub fn try_write_question_to_buffer_w(p_dns_buffer : Bytes, pdw_buffer_size : By
 
 #cfg(platform="windows")
 pub fn try_write_question_to_buffer_utf8(p_dns_buffer : Bytes, pdw_buffer_size : Bytes, psz_name : UInt64, w_type : UInt16, xid : UInt16, f_recursion_desired : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(dns_write_question_to_buffer_utf8(p_dns_buffer, pdw_buffer_size, psz_name, w_type, xid, f_recursion_desired))
+  @Win32Runtime.result_from_bool(dns_write_question_to_buffer_utf8_sys(p_dns_buffer, pdw_buffer_size, psz_name, w_type, xid, f_recursion_desired))
 }
 
 #cfg(not(platform="windows"))

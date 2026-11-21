@@ -15,3 +15,9 @@ sndPlaySoundA = true
 
 [link]
 msvc_libs = "winmm.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+PlaySoundW = true
+sndPlaySoundW = true

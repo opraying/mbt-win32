@@ -516,7 +516,7 @@ pub const WHITE_PEN : Int32 = 6
 /// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-bitblt>
 #cfg(platform="windows")
-pub extern "C" fn bit_blt(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src : UInt64, x1 : Int32, y1 : Int32, rop : UInt32) -> Int32 = "BitBlt"
+pub extern "C" fn bit_blt_sys(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src : UInt64, x1 : Int32, y1 : Int32, rop : UInt32) -> Int32 = "BitBlt"
 
 ///|
 /// Win32 API `CreateCompatibleBitmap` (`GDI32.dll`).
@@ -718,4 +718,29 @@ pub extern "C" fn stretch_blt(hdc_dest : UInt64, x_dest : Int32, y_dest : Int32,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-textoutw>
 #cfg(platform="windows")
 pub extern "C" fn text_out_w(hdc : UInt64, x : Int32, y : Int32, lp_string : UInt64, c : Int32) -> Int32 = "TextOutW"
+
+///|
+/// `BitBlt` (`GDI32.dll`), idiomatic form of the raw `bit_blt_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-bitblt>
+#cfg(platform="windows")
+pub fn bit_blt(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src? : UInt64 = 0UL, x1 : Int32, y1 : Int32, rop : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(bit_blt_sys(hdc, x, y, cx, cy, hdc_src, x1, y1, rop))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn bit_blt(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src? : UInt64 = 0UL, x1 : Int32, y1 : Int32, rop : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(hdc)
+  ignore(x)
+  ignore(y)
+  ignore(cx)
+  ignore(cy)
+  ignore(hdc_src)
+  ignore(x1)
+  ignore(y1)
+  ignore(rop)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -2,22 +2,26 @@
 /// Typed helpers over Processenv sys bindings.
 
 #cfg(platform="windows")
+#deprecated("use `get_std_handle`")
 pub fn std_handle(n_std_handle : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_handle(get_std_handle(n_std_handle))
+  @Win32Runtime.result_from_handle(get_std_handle_sys(n_std_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_std_handle`")
 pub fn std_handle(n_std_handle : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(n_std_handle)
   Ok(0UL)
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_std_handle`")
 pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_std_handle(n_std_handle, h_handle))
+  @Win32Runtime.result_from_bool(set_std_handle_sys(n_std_handle, h_handle))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_std_handle`")
 pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(n_std_handle)
   ignore(h_handle)
@@ -25,24 +29,28 @@ pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Run
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_current_directory`")
 pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(set_current_directory_a(@Win32Runtime.cstr_ptr(path_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_current_directory`")
 pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_current_directory`")
 pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(set_current_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_current_directory`")
 pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
@@ -85,6 +93,7 @@ pub fn command_line_w() -> UInt64 {
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_environment_variable`")
 pub fn try_set_environment_variable_w(
   name_z : Bytes,
   value_z : Bytes,
@@ -100,6 +109,7 @@ pub fn try_set_environment_variable_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_environment_variable`")
 pub fn try_set_environment_variable_w(
   name_z : Bytes,
   value_z : Bytes,

@@ -2,22 +2,26 @@
 /// Typed helpers over Winsvc sys bindings.
 
 #cfg(platform="windows")
+#deprecated("use `close_service_handle`")
 pub fn try_close_service_handle(h_sc_object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(close_service_handle(h_sc_object))
+  @Win32Runtime.result_from_bool(close_service_handle_sys(h_sc_object))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `close_service_handle`")
 pub fn try_close_service_handle(h_sc_object : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_sc_object)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `control_service`")
 pub fn try_control_service(h_service : UInt64, dw_control : UInt32, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(control_service(h_service, dw_control, lp_service_status))
+  @Win32Runtime.result_from_bool(control_service_sys(h_service, dw_control, lp_service_status))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `control_service`")
 pub fn try_control_service(h_service : UInt64, dw_control : UInt32, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_service)
   ignore(dw_control)
@@ -26,17 +30,20 @@ pub fn try_control_service(h_service : UInt64, dw_control : UInt32, lp_service_s
 }
 
 #cfg(platform="windows")
+#deprecated("use `delete_service`")
 pub fn try_delete_service(h_service : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(delete_service(h_service))
+  @Win32Runtime.result_from_bool(delete_service_sys(h_service))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `delete_service`")
 pub fn try_delete_service(h_service : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_service)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_service_display_name`")
 pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : Bytes, lp_display_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_display_name)
   defer @Win32Runtime.keep_alive(lp_service_name)
@@ -44,6 +51,7 @@ pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : B
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_service_display_name`")
 pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : Bytes, lp_display_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_sc_manager)
   ignore(lp_service_name)
@@ -53,6 +61,7 @@ pub fn try_get_service_display_name_w(h_sc_manager : UInt64, lp_service_name : B
 }
 
 #cfg(platform="windows")
+#deprecated("use `get_service_key_name`")
 pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes, lp_service_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_service_name)
   defer @Win32Runtime.keep_alive(lp_display_name)
@@ -60,6 +69,7 @@ pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `get_service_key_name`")
 pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes, lp_service_name : Bytes, lpcch_buffer : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_sc_manager)
   ignore(lp_display_name)
@@ -69,6 +79,7 @@ pub fn try_get_service_key_name_w(h_sc_manager : UInt64, lp_display_name : Bytes
 }
 
 #cfg(platform="windows")
+#deprecated("use `open_sc_manager`")
 pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_machine_name)
   defer @Win32Runtime.keep_alive(lp_database_name)
@@ -76,6 +87,7 @@ pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, 
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `open_sc_manager`")
 pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(lp_machine_name)
   ignore(lp_database_name)
@@ -84,12 +96,14 @@ pub fn try_open_sc_manager_w(lp_machine_name : Bytes, lp_database_name : Bytes, 
 }
 
 #cfg(platform="windows")
+#deprecated("use `open_service`")
 pub fn try_open_service_w(h_sc_manager : UInt64, lp_service_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(lp_service_name)
   @Win32Runtime.result_from_handle(open_service_w(h_sc_manager, @Win32Runtime.wide_cstr_ptr(lp_service_name), dw_desired_access))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `open_service`")
 pub fn try_open_service_w(h_sc_manager : UInt64, lp_service_name : Bytes, dw_desired_access : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(h_sc_manager)
   ignore(lp_service_name)
@@ -98,11 +112,13 @@ pub fn try_open_service_w(h_sc_manager : UInt64, lp_service_name : Bytes, dw_des
 }
 
 #cfg(platform="windows")
+#deprecated("use `query_service_status`")
 pub fn try_query_service_status(h_service : UInt64, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(query_service_status(h_service, lp_service_status))
+  @Win32Runtime.result_from_bool(query_service_status_sys(h_service, lp_service_status))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `query_service_status`")
 pub fn try_query_service_status(h_service : UInt64, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_service)
   ignore(lp_service_status)
@@ -110,11 +126,13 @@ pub fn try_query_service_status(h_service : UInt64, lp_service_status : Bytes) -
 }
 
 #cfg(platform="windows")
+#deprecated("use `set_service_status`")
 pub fn try_set_service_status(h_service_status : UInt64, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_service_status(h_service_status, lp_service_status))
+  @Win32Runtime.result_from_bool(set_service_status_sys(h_service_status, lp_service_status))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `set_service_status`")
 pub fn try_set_service_status(h_service_status : UInt64, lp_service_status : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_service_status)
   ignore(lp_service_status)
@@ -122,22 +140,26 @@ pub fn try_set_service_status(h_service_status : UInt64, lp_service_status : Byt
 }
 
 #cfg(platform="windows")
+#deprecated("use `start_service_ctrl_dispatcher`")
 pub fn try_start_service_ctrl_dispatcher_w(lp_service_start_table : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(start_service_ctrl_dispatcher_w(lp_service_start_table))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `start_service_ctrl_dispatcher`")
 pub fn try_start_service_ctrl_dispatcher_w(lp_service_start_table : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_service_start_table)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `start_service`")
 pub fn try_start_service_w(h_service : UInt64, dw_num_service_args : UInt32, lp_service_arg_vectors : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(start_service_w(h_service, dw_num_service_args, lp_service_arg_vectors))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `start_service`")
 pub fn try_start_service_w(h_service : UInt64, dw_num_service_args : UInt32, lp_service_arg_vectors : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_service)
   ignore(dw_num_service_args)
@@ -287,7 +309,7 @@ pub fn ServiceManager::close(
   }
   self.handle = 0UL
   live_sc_handles_ref.val -= 1L
-  @Win32Runtime.check_win32_bool(close_service_handle(h))
+  @Win32Runtime.check_win32_bool(close_service_handle_sys(h))
 }
 
 ///|
@@ -400,7 +422,7 @@ pub fn ServiceManager::query_service(
   live_sc_handles_ref.val += 1L
   defer {
     live_sc_handles_ref.val -= 1L
-    ignore(close_service_handle(svc))
+    ignore(close_service_handle_sys(svc))
   }
   // Status
   let st = Bytes::make(SERVICE_STATUS_PROCESS_SIZE, 0)

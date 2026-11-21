@@ -93,7 +93,7 @@ pub extern "C" fn get_environment_variable_w(lp_name : UInt64, lp_buffer : UInt6
 /// Win32 API `GetStdHandle` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/getstdhandle>
 #cfg(platform="windows")
-pub extern "C" fn get_std_handle(n_std_handle : UInt32) -> UInt64 = "GetStdHandle"
+pub extern "C" fn get_std_handle_sys(n_std_handle : UInt32) -> UInt64 = "GetStdHandle"
 
 ///|
 /// Win32 API `NeedCurrentDirectoryForExePathA` (`KERNEL32.dll`).
@@ -165,7 +165,7 @@ pub extern "C" fn set_environment_variable_w(lp_name : UInt64, lp_value : UInt64
 /// Win32 API `SetStdHandle` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
 #cfg(platform="windows")
-pub extern "C" fn set_std_handle(n_std_handle : UInt32, h_handle : UInt64) -> Int32 = "SetStdHandle"
+pub extern "C" fn set_std_handle_sys(n_std_handle : UInt32, h_handle : UInt64) -> Int32 = "SetStdHandle"
 
 ///|
 /// Win32 API `SetStdHandleEx` (`KERNEL32.dll`).
@@ -173,4 +173,79 @@ pub extern "C" fn set_std_handle(n_std_handle : UInt32, h_handle : UInt64) -> In
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setstdhandleex>
 #cfg(platform="windows")
 pub extern "C" fn set_std_handle_ex(n_std_handle : UInt32, h_handle : UInt64, ph_prev_value : UInt64) -> Int32 = "SetStdHandleEx"
+
+///|
+/// `GetStdHandle` (`KERNEL32.dll`), idiomatic form of the raw `get_std_handle_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/getstdhandle>
+#cfg(platform="windows")
+pub fn get_std_handle(std_handle : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_handle(get_std_handle_sys(std_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_std_handle(std_handle : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(std_handle)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetCurrentDirectoryW` (`KERNEL32.dll`), idiomatic form of the raw `set_current_directory_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcurrentdirectory>
+#cfg(platform="windows")
+pub fn set_current_directory(path_name : String) -> Bool {
+  let path_name_w = @Win32Runtime.to_wide_cstr(path_name)
+  defer @Win32Runtime.keep_alive(path_name_w)
+  set_current_directory_w(@Win32Runtime.wide_cstr_ptr(path_name_w)) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_current_directory(path_name : String) -> Bool {
+  ignore(path_name)
+  false
+}
+
+///|
+/// `SetEnvironmentVariableW` (`KERNEL32.dll`), idiomatic form of the raw `set_environment_variable_w`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew>
+#cfg(platform="windows")
+pub fn set_environment_variable(name : String, value? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  let value_w = value.map(@Win32Runtime.to_wide_cstr)
+  defer @Win32Runtime.keep_alive_opt(value_w)
+  @Win32Runtime.check_win32_bool(set_environment_variable_w(@Win32Runtime.wide_cstr_ptr(name_w), @Win32Runtime.wide_cstr_ptr_opt(value_w)))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_environment_variable(name : String, value? : String) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(name)
+  ignore(value)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetStdHandle` (`KERNEL32.dll`), idiomatic form of the raw `set_std_handle_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/console/setstdhandle>
+#cfg(platform="windows")
+pub fn set_std_handle(std_handle : UInt32, h_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_std_handle_sys(std_handle, h_handle))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_std_handle(std_handle : UInt32, h_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(std_handle)
+  ignore(h_handle)
+  @Win32Runtime.raise_not_implemented()
+}
 

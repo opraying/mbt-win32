@@ -340,8 +340,11 @@ pub const WHITE_PEN : Int32 = 6
 
 pub const WIN32_PACKAGE : String = "Wingdi"
 
+pub fn bit_blt(UInt64, Int32, Int32, Int32, Int32, hdc_src? : UInt64, Int32, Int32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn bk_mode(UInt64, Int32) -> Int32
 
+#deprecated
 pub fn blt(UInt64, Int32, Int32, Int32, Int32, UInt64, Int32, Int32, UInt32) -> Result[Unit, UInt32]
 
 pub fn colorref_to_pixel(UInt32, alpha? : Int32) -> UInt32

@@ -15,7 +15,7 @@ pub const SIZEOF_LARGE_INTEGER : Int = 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
-pub extern "C" fn query_performance_counter(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
+pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) -> Int32 = "QueryPerformanceCounter"
 
 ///|
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
@@ -23,5 +23,43 @@ pub extern "C" fn query_performance_counter(lp_performance_count : Bytes) -> Int
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
-pub extern "C" fn query_performance_frequency(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"
+pub extern "C" fn query_performance_frequency_sys(lp_frequency : Bytes) -> Int32 = "QueryPerformanceFrequency"
+
+///|
+/// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
+#cfg(platform="windows")
+pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
+  let performance_count_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_performance_counter_sys(performance_count_out))
+  @Win32Runtime.read_u64_le(performance_count_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
+#cfg(platform="windows")
+pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
+  let frequency_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(query_performance_frequency_sys(frequency_out))
+  @Win32Runtime.read_u64_le(frequency_out, 0).reinterpret_as_int64()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn query_performance_frequency() -> Int64 raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

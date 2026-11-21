@@ -12,17 +12,20 @@ fn result_from_lstatus(st : UInt32) -> Result[Unit, UInt32] {
 }
 
 #cfg(platform="windows")
+#deprecated("use `reg_close_key`")
 pub fn close_key(h_key : UInt64) -> Result[Unit, UInt32] {
-  result_from_lstatus(reg_close_key(h_key))
+  result_from_lstatus(reg_close_key_sys(h_key))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reg_close_key`")
 pub fn close_key(h_key : UInt64) -> Result[Unit, UInt32] {
   ignore(h_key)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `reg_open_key_ex`")
 pub fn open_key_a(
   h_key : UInt64,
   sub_key_z : Bytes,
@@ -45,6 +48,7 @@ pub fn open_key_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reg_open_key_ex`")
 pub fn open_key_a(
   h_key : UInt64,
   sub_key_z : Bytes,
@@ -57,11 +61,13 @@ pub fn open_key_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `reg_flush_key`")
 pub fn flush_key(h_key : UInt64) -> Result[Unit, UInt32] {
-  result_from_lstatus(reg_flush_key(h_key))
+  result_from_lstatus(reg_flush_key_sys(h_key))
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `reg_flush_key`")
 pub fn flush_key(h_key : UInt64) -> Result[Unit, UInt32] {
   ignore(h_key)
   Ok(())
@@ -140,7 +146,7 @@ pub fn RegKey::close(self : RegKey) -> Unit raise @Win32Runtime.Win32Failure {
     return
   }
   self.hkey = 0UL
-  check_lstatus(reg_close_key(h))
+  check_lstatus(reg_close_key_sys(h))
 }
 
 ///|
@@ -465,7 +471,7 @@ pub fn reg_key_exists(
     return false
   }
   check_lstatus(st)
-  check_lstatus(reg_close_key(@Win32Runtime.read_u64_le(out, 0)))
+  check_lstatus(reg_close_key_sys(@Win32Runtime.read_u64_le(out, 0)))
   true
 }
 

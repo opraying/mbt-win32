@@ -40,6 +40,7 @@ pub fn delete_obj(ho : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 
 ///|
 #cfg(platform="windows")
+#deprecated("use `bit_blt`")
 pub fn blt(
   hdc : UInt64,
   x : Int32,
@@ -52,12 +53,13 @@ pub fn blt(
   rop : UInt32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    bit_blt(hdc, x, y, cx, cy, hdc_src, x1, y1, rop),
+    bit_blt_sys(hdc, x, y, cx, cy, hdc_src, x1, y1, rop),
   )
 }
 
 ///|
 #cfg(not(platform="windows"))
+#deprecated("use `bit_blt`")
 pub fn blt(
   hdc : UInt64,
   x : Int32,
@@ -425,7 +427,7 @@ fn gs_bit_blt(
   sy : Int32,
   rop : UInt32,
 ) -> Bool {
-  bit_blt(dst, x, y, w, h, src, sx, sy, rop) != 0
+  bit_blt_sys(dst, x, y, w, h, src, sx, sy, rop) != 0
 }
 
 ///|
@@ -1157,4 +1159,3 @@ pub fn MemoryDC::blit_to(
   @Win32Runtime.set_last_error(0U)
   gdi_check(gs_bit_blt(hdc, x, y, w, h, s, src_x, src_y, rop))
 }
-

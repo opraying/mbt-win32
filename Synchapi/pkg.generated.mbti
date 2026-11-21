@@ -34,20 +34,35 @@ pub const WIN32_PACKAGE : String = "Synchapi"
 
 pub fn create_auto_reset_event_owned(String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
+pub fn create_event(event_attributes? : UInt64, Bool, Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn create_manual_reset_event() -> Result[UInt64, UInt32]
 
 pub fn create_manual_reset_event_owned(String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
+pub fn create_mutex(mutex_attributes? : UInt64, Bool, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
 pub fn create_mutex_owned(Bool, String?) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn release(UInt64) -> Result[Unit, UInt32]
 
+pub fn release_mutex(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn reset(UInt64) -> Result[Unit, UInt32]
 
+pub fn reset_event(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn set(UInt64) -> Result[Unit, UInt32]
+
+pub fn set_event(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn sleep_ms(UInt32) -> Unit
 
+#deprecated
 pub fn try_create_mutex_w(Bool) -> Result[UInt64, UInt32]
 
 pub fn wait(UInt64, UInt32) -> UInt32

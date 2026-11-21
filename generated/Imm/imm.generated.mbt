@@ -66,7 +66,7 @@ pub extern "C" fn imm_get_context(param0 : UInt64) -> UInt64 = "ImmGetContext"
 /// - `lpfdw_sentence`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
 #cfg(platform="windows")
-pub extern "C" fn imm_get_conversion_status(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Int32 = "ImmGetConversionStatus"
+pub extern "C" fn imm_get_conversion_status_sys(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Int32 = "ImmGetConversionStatus"
 
 ///|
 /// Win32 API `ImmGetDefaultIMEWnd` (`IMM32.dll`).
@@ -141,4 +141,26 @@ pub extern "C" fn imm_set_open_status(param0 : UInt64, param1 : Int32) -> Int32 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsimulatehotkey>
 #cfg(platform="windows")
 pub extern "C" fn imm_simulate_hot_key(param0 : UInt64, param1 : UInt32) -> Int32 = "ImmSimulateHotKey"
+
+///|
+/// `ImmGetConversionStatus` (`IMM32.dll`), idiomatic form of the raw `imm_get_conversion_status_sys`.
+/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
+#cfg(platform="windows")
+pub fn imm_get_conversion_status(param0 : UInt64) -> (UInt32, UInt32)? {
+  let lpfdw_conversion_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(lpfdw_conversion_out)
+  let lpfdw_sentence_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(lpfdw_sentence_out)
+  let ok = imm_get_conversion_status_sys(param0, @Win32Runtime.bytes_ptr(lpfdw_conversion_out), @Win32Runtime.bytes_ptr(lpfdw_sentence_out)) != 0
+  if ok { Some((@Win32Runtime.read_u32_le(lpfdw_conversion_out, 0), @Win32Runtime.read_u32_le(lpfdw_sentence_out, 0))) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn imm_get_conversion_status(param0 : UInt64) -> (UInt32, UInt32)? {
+  ignore(param0)
+  None
+}
 

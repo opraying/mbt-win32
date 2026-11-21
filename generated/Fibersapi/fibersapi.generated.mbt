@@ -9,7 +9,7 @@ pub const WIN32_PACKAGE : String = "Fibersapi"
 /// Win32 API `ConvertFiberToThread` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
 #cfg(platform="windows")
-pub extern "C" fn convert_fiber_to_thread() -> Int32 = "ConvertFiberToThread"
+pub extern "C" fn convert_fiber_to_thread_sys() -> Int32 = "ConvertFiberToThread"
 
 ///|
 /// Win32 API `ConvertThreadToFiber` (`KERNEL32.dll`).
@@ -91,4 +91,20 @@ pub extern "C" fn is_thread_a_fiber() -> Int32 = "IsThreadAFiber"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-switchtofiber>
 #cfg(platform="windows")
 pub extern "C" fn switch_to_fiber(lp_fiber : UInt64) -> Unit = "SwitchToFiber"
+
+///|
+/// `ConvertFiberToThread` (`KERNEL32.dll`), idiomatic form of the raw `convert_fiber_to_thread_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
+#cfg(platform="windows")
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(convert_fiber_to_thread_sys())
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.raise_not_implemented()
+}
 

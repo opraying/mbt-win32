@@ -22,6 +22,7 @@ pub fn get_composition_string_w(UInt64, UInt32, UInt64, UInt32) -> Int32
 
 pub fn get_context(UInt64) -> UInt64
 
+#deprecated
 pub fn get_conversion_status(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 
 pub fn get_default_ime_wnd(UInt64) -> UInt64
@@ -35,6 +36,8 @@ pub fn get_open_status(UInt64) -> Bool
 pub fn get_property(UInt64, UInt32) -> UInt32
 
 pub fn get_virtual_key(UInt64) -> UInt32
+
+pub fn imm_get_conversion_status(UInt64) -> (UInt32, UInt32)?
 
 pub fn is_ime(UInt64) -> Bool
 

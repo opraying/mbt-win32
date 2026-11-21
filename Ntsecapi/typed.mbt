@@ -13,6 +13,7 @@ pub fn free_audit(buffer : UInt64) -> Unit {
 }
 
 #cfg(platform="windows")
+#deprecated("use `audit_set_global_sacl`")
 pub fn set_global_sacl_a(
   object_type_name_z : Bytes,
   acl : UInt64,
@@ -24,6 +25,7 @@ pub fn set_global_sacl_a(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `audit_set_global_sacl`")
 pub fn set_global_sacl_a(
   object_type_name_z : Bytes,
   acl : UInt64,
@@ -34,6 +36,7 @@ pub fn set_global_sacl_a(
 }
 
 #cfg(platform="windows")
+#deprecated("use `audit_set_global_sacl`")
 pub fn set_global_sacl_w(
   object_type_name_w_z : Bytes,
   acl : UInt64,
@@ -45,6 +48,7 @@ pub fn set_global_sacl_w(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `audit_set_global_sacl`")
 pub fn set_global_sacl_w(
   object_type_name_w_z : Bytes,
   acl : UInt64,
@@ -55,8 +59,9 @@ pub fn set_global_sacl_w(
 }
 
 #cfg(platform="windows")
+#deprecated("use `lsa_connect_untrusted`")
 pub fn connect_untrusted(lsa_handle : Bytes) -> Result[Unit, UInt32] {
-  let st = lsa_connect_untrusted(lsa_handle)
+  let st = lsa_connect_untrusted_sys(lsa_handle)
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -66,14 +71,16 @@ pub fn connect_untrusted(lsa_handle : Bytes) -> Result[Unit, UInt32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `lsa_connect_untrusted`")
 pub fn connect_untrusted(lsa_handle : Bytes) -> Result[Unit, UInt32] {
   ignore(lsa_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `lsa_deregister_logon_process`")
 pub fn deregister_logon_process(lsa_handle : UInt64) -> Result[Unit, UInt32] {
-  let st = lsa_deregister_logon_process(lsa_handle)
+  let st = lsa_deregister_logon_process_sys(lsa_handle)
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -83,17 +90,19 @@ pub fn deregister_logon_process(lsa_handle : UInt64) -> Result[Unit, UInt32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `lsa_deregister_logon_process`")
 pub fn deregister_logon_process(lsa_handle : UInt64) -> Result[Unit, UInt32] {
   ignore(lsa_handle)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `lsa_enumerate_logon_sessions`")
 pub fn enumerate_logon_sessions(
   logon_session_count : Bytes,
   logon_session_list : Bytes,
 ) -> Result[Unit, UInt32] {
-  let st = lsa_enumerate_logon_sessions(logon_session_count, logon_session_list)
+  let st = lsa_enumerate_logon_sessions_sys(logon_session_count, logon_session_list)
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -103,6 +112,7 @@ pub fn enumerate_logon_sessions(
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `lsa_enumerate_logon_sessions`")
 pub fn enumerate_logon_sessions(
   logon_session_count : Bytes,
   logon_session_list : Bytes,
@@ -113,8 +123,9 @@ pub fn enumerate_logon_sessions(
 }
 
 #cfg(platform="windows")
+#deprecated("use `lsa_free_memory`")
 pub fn free_memory(buffer : UInt64) -> Result[Unit, UInt32] {
-  let st = lsa_free_memory(buffer)
+  let st = lsa_free_memory_sys(buffer)
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -124,14 +135,16 @@ pub fn free_memory(buffer : UInt64) -> Result[Unit, UInt32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `lsa_free_memory`")
 pub fn free_memory(buffer : UInt64) -> Result[Unit, UInt32] {
   ignore(buffer)
   Ok(())
 }
 
 #cfg(platform="windows")
+#deprecated("use `lsa_free_return_buffer`")
 pub fn free_return_buffer(buffer : UInt64) -> Result[Unit, UInt32] {
-  let st = lsa_free_return_buffer(buffer)
+  let st = lsa_free_return_buffer_sys(buffer)
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -141,6 +154,7 @@ pub fn free_return_buffer(buffer : UInt64) -> Result[Unit, UInt32] {
 }
 
 #cfg(not(platform="windows"))
+#deprecated("use `lsa_free_return_buffer`")
 pub fn free_return_buffer(buffer : UInt64) -> Result[Unit, UInt32] {
   ignore(buffer)
   Ok(())

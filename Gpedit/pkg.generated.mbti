@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Gpedit"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_GENERIC_MAPPING_GenericAll : Int32 = 12
 
@@ -126,26 +130,59 @@ pub const SIZEOF_PRIVILEGE_SET : Int32 = 20
 
 pub const WIN32_PACKAGE : String = "Gpedit"
 
+pub fn create_gpo_link(String, String, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_all_gpo_links(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_gpo_link(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn export_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn export_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
 
+pub fn free_gpo_list(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_gpo_list(h_token? : UInt64, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn import_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn import_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
 
+pub fn rsop_access_check_by_type(UInt64, p_principal_self_sid? : UInt64, UInt64, UInt32, p_object_type_list? : UInt64, UInt32, Bytes, p_privilege_set? : UInt64, pdw_privilege_set_length? : UInt64) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+
+pub fn rsop_file_access_check(String, UInt64, UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+
+pub fn rsop_reset_policy_setting_status(flags? : UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rsop_set_policy_setting_status(flags? : UInt32, UInt64, UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn try_create_gpo_link(Bytes, Bytes, Int32) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_delete_all_gpo_links(Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_delete_gpo_link(Bytes, Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_free_gpo_list_w(Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_gpo_list_w(UInt64, UInt64, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_rsop_access_check_by_type(UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_rsop_file_access_check(UInt64, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_rsop_reset_policy_setting_status(UInt32, UInt64, UInt64) -> Result[Unit, Int32]
 
+#deprecated
 pub fn try_rsop_set_policy_setting_status(UInt32, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, Int32]
 
 // Errors

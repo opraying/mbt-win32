@@ -263,7 +263,7 @@ pub extern "C" fn global_memory_status_ex(lp_buffer : Bytes) -> Int32 = "GlobalM
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
-pub extern "C" fn set_local_time(lp_system_time : Bytes) -> Int32 = "SetLocalTime"
+pub extern "C" fn set_local_time_sys(lp_system_time : Bytes) -> Int32 = "SetLocalTime"
 
 ///|
 /// Win32 API `SetSystemTime` (`KERNEL32.dll`).
@@ -271,5 +271,39 @@ pub extern "C" fn set_local_time(lp_system_time : Bytes) -> Int32 = "SetLocalTim
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
-pub extern "C" fn set_system_time(lp_system_time : Bytes) -> Int32 = "SetSystemTime"
+pub extern "C" fn set_system_time_sys(lp_system_time : Bytes) -> Int32 = "SetSystemTime"
+
+///|
+/// `SetLocalTime` (`KERNEL32.dll`), idiomatic form of the raw `set_local_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
+#cfg(platform="windows")
+pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_local_time_sys(system_time))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(system_time)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `SetSystemTime` (`KERNEL32.dll`), idiomatic form of the raw `set_system_time_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>
+#cfg(platform="windows")
+pub fn set_system_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_system_time_sys(system_time))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_system_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(system_time)
+  @Win32Runtime.raise_not_implemented()
+}
 

@@ -59,7 +59,7 @@ pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int = 4
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
 #cfg(platform="windows")
 #borrow(dir, stream_pointer)
-pub extern "C" fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32, dir : Bytes, stream_pointer : Bytes, stream_size : UInt64) -> Int32 = "MiniDumpReadDumpStream"
+pub extern "C" fn mini_dump_read_dump_stream_sys(base_of_dump : UInt64, stream_number : UInt32, dir : Bytes, stream_pointer : Bytes, stream_size : UInt64) -> Int32 = "MiniDumpReadDumpStream"
 
 ///|
 /// Win32 API `MiniDumpWriteDump` (`dbghelp.dll`).
@@ -68,5 +68,51 @@ pub extern "C" fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_numbe
 /// - `callback_param`: `*MINIDUMP_CALLBACK_INFORMATION` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
 #cfg(platform="windows")
-pub extern "C" fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param : UInt64, user_stream_param : UInt64, callback_param : UInt64) -> Int32 = "MiniDumpWriteDump"
+pub extern "C" fn mini_dump_write_dump_sys(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param : UInt64, user_stream_param : UInt64, callback_param : UInt64) -> Int32 = "MiniDumpWriteDump"
+
+///|
+/// `MiniDumpReadDumpStream` (`dbghelp.dll`), idiomatic form of the raw `mini_dump_read_dump_stream_sys`.
+/// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
+#cfg(platform="windows")
+pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32) -> (UInt64, UInt64, UInt32)? {
+  let dir_out = Bytes::make(8, b'\x00')
+  let stream_pointer_out = Bytes::make(8, b'\x00')
+  let stream_size_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(stream_size_out)
+  let ok = mini_dump_read_dump_stream_sys(base_of_dump, stream_number, dir_out, stream_pointer_out, @Win32Runtime.bytes_ptr(stream_size_out)) != 0
+  if ok { Some((@Win32Runtime.read_u64_le(dir_out, 0), @Win32Runtime.read_u64_le(stream_pointer_out, 0), @Win32Runtime.read_u32_le(stream_size_out, 0))) } else { None }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32) -> (UInt64, UInt64, UInt32)? {
+  ignore(base_of_dump)
+  ignore(stream_number)
+  None
+}
+
+///|
+/// `MiniDumpWriteDump` (`dbghelp.dll`), idiomatic form of the raw `mini_dump_write_dump_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>
+#cfg(platform="windows")
+pub fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(mini_dump_write_dump_sys(h_process, process_id, h_file, dump_type, exception_param, user_stream_param, callback_param))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn mini_dump_write_dump(h_process : UInt64, process_id : UInt32, h_file : UInt64, dump_type : Int32, exception_param? : UInt64 = 0UL, user_stream_param? : UInt64 = 0UL, callback_param? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_process)
+  ignore(process_id)
+  ignore(h_file)
+  ignore(dump_type)
+  ignore(exception_param)
+  ignore(user_stream_param)
+  ignore(callback_param)
+  @Win32Runtime.raise_not_implemented()
+}
 

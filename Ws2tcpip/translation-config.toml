@@ -17,3 +17,11 @@ inet_pton = true
 
 [link]
 msvc_libs = "ws2_32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+GetAddrInfoW = true
+InetPtonW = true
+getaddrinfo = true
+inet_pton = true

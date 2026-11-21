@@ -19,3 +19,11 @@ ConvertStringSecurityDescriptorToSecurityDescriptorA = true
 
 [link]
 msvc_libs = "advapi32.lib"
+
+[typed]
+# Idiomatic wrappers derived from metadata (Win32Tools/typed.mbt): String
+# params, raise Win32Failure, [Out] scalars returned, optional args labelled.
+ConvertSecurityDescriptorToStringSecurityDescriptorW = true
+ConvertSidToStringSidW = true
+ConvertStringSecurityDescriptorToSecurityDescriptorW = true
+ConvertStringSidToSidW = true

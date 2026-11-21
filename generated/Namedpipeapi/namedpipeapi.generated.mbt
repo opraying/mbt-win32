@@ -71,13 +71,13 @@ pub extern "C" fn create_named_pipe_w(lp_name : UInt64, dw_open_mode : UInt32, d
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
 #borrow(h_read_pipe, h_write_pipe)
-pub extern "C" fn create_pipe(h_read_pipe : Bytes, h_write_pipe : Bytes, lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
+pub extern "C" fn create_pipe_sys(h_read_pipe : Bytes, h_write_pipe : Bytes, lp_pipe_attributes : UInt64, n_size : UInt32) -> Int32 = "CreatePipe"
 
 ///|
 /// Win32 API `DisconnectNamedPipe` (`KERNEL32.dll`).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
 #cfg(platform="windows")
-pub extern "C" fn disconnect_named_pipe(h_named_pipe : UInt64) -> Int32 = "DisconnectNamedPipe"
+pub extern "C" fn disconnect_named_pipe_sys(h_named_pipe : UInt64) -> Int32 = "DisconnectNamedPipe"
 
 ///|
 /// Win32 API `GetNamedPipeClientComputerNameW` (`KERNEL32.dll`).
@@ -181,4 +181,87 @@ pub extern "C" fn transact_named_pipe(h_named_pipe : UInt64, lp_in_buffer : UInt
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
 #cfg(platform="windows")
 pub extern "C" fn wait_named_pipe_w(lp_named_pipe_name : UInt64, n_time_out : UInt32) -> Int32 = "WaitNamedPipeW"
+
+///|
+/// `CreateNamedPipeW` (`KERNEL32.dll`), idiomatic form of the raw `create_named_pipe_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
+#cfg(platform="windows")
+pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, max_instances : UInt32, out_buffer_size : UInt32, in_buffer_size : UInt32, default_time_out : UInt32, security_attributes? : UInt64 = 0UL) -> UInt64 {
+  let name_w = @Win32Runtime.to_wide_cstr(name)
+  defer @Win32Runtime.keep_alive(name_w)
+  create_named_pipe_w(@Win32Runtime.wide_cstr_ptr(name_w), open_mode, pipe_mode, max_instances, out_buffer_size, in_buffer_size, default_time_out, security_attributes)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, max_instances : UInt32, out_buffer_size : UInt32, in_buffer_size : UInt32, default_time_out : UInt32, security_attributes? : UInt64 = 0UL) -> UInt64 {
+  ignore(name)
+  ignore(open_mode)
+  ignore(pipe_mode)
+  ignore(max_instances)
+  ignore(out_buffer_size)
+  ignore(in_buffer_size)
+  ignore(default_time_out)
+  ignore(security_attributes)
+  0UL
+}
+
+///|
+/// `CreatePipe` (`KERNEL32.dll`), idiomatic form of the raw `create_pipe_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Returns the `[Out]` values.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
+#cfg(platform="windows")
+pub fn create_pipe(pipe_attributes? : UInt64 = 0UL, size : UInt32) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  let h_read_pipe_out = Bytes::make(8, b'\x00')
+  let h_write_pipe_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_bool(create_pipe_sys(h_read_pipe_out, h_write_pipe_out, pipe_attributes, size))
+  (@Win32Runtime.read_u64_le(h_read_pipe_out, 0), @Win32Runtime.read_u64_le(h_write_pipe_out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_pipe(pipe_attributes? : UInt64 = 0UL, size : UInt32) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  ignore(pipe_attributes)
+  ignore(size)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `DisconnectNamedPipe` (`KERNEL32.dll`), idiomatic form of the raw `disconnect_named_pipe_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
+#cfg(platform="windows")
+pub fn disconnect_named_pipe(h_named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(disconnect_named_pipe_sys(h_named_pipe))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn disconnect_named_pipe(h_named_pipe : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_named_pipe)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `WaitNamedPipeW` (`KERNEL32.dll`), idiomatic form of the raw `wait_named_pipe_w`.
+/// Off Windows: returns a zero value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
+#cfg(platform="windows")
+pub fn wait_named_pipe(named_pipe_name : String, time_out : UInt32) -> Bool {
+  let named_pipe_name_w = @Win32Runtime.to_wide_cstr(named_pipe_name)
+  defer @Win32Runtime.keep_alive(named_pipe_name_w)
+  wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(named_pipe_name_w), time_out) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn wait_named_pipe(named_pipe_name : String, time_out : UInt32) -> Bool {
+  ignore(named_pipe_name)
+  ignore(time_out)
+  false
+}
 

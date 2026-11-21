@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Authz"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_AUTHZ_INIT_INFO_pfnComputeDynamicGroups : Int32 = 24
 
@@ -68,44 +72,104 @@ pub const SIZEOF_SID_AND_ATTRIBUTES : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Authz"
 
+pub fn authz_add_sids_to_context(UInt64, sids? : UInt64, UInt32, restricted_sids? : UInt64, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_free_audit_event(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_free_central_access_policy_cache() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_free_context(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_free_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_free_resource_manager(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_get_information_from_context(UInt64, Int32, UInt32, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_compound_context(UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_context_from_authz_context(flags? : UInt32, UInt64, p_expiration_time? : UInt64, UInt64, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_context_from_sid(flags? : UInt32, UInt64, UInt64, p_expiration_time? : UInt64, UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_context_from_token(flags? : UInt32, UInt64, UInt64, p_expiration_time? : UInt64, UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_remote_resource_manager(Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_resource_manager(flags? : UInt32, UInt64, UInt64, UInt64, sz_resource_manager_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_initialize_resource_manager_ex(flags? : UInt32, p_authz_init_info? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_install_security_event_source(flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_register_security_event_source(flags? : UInt32, String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn authz_set_app_container_information(UInt64, UInt64, UInt32, p_capability_sids? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_uninstall_security_event_source(flags? : UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_unregister_cap_change_notification(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn authz_unregister_security_event_source(flags? : UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
 pub fn free_audit_event(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free_central_access_policy_cache() -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free_context(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free_handle(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn free_resource_manager(UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_add_sids_to_context(UInt64, UInt64, UInt32, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_get_information_from_context(UInt64, Int32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_compound_context(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_context_from_authz_context(UInt32, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_context_from_sid(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_context_from_token(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_remote_resource_manager(Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_resource_manager(UInt32, UInt64, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_initialize_resource_manager_ex(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_install_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_register_security_event_source(UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_set_app_container_information(UInt64, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_uninstall_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn try_unregister_security_event_source(UInt32, Bytes) -> Result[Unit, UInt32]
 
+#deprecated
 pub fn unregister_cap_change_notification(UInt64) -> Result[Unit, UInt32]
 
 // Errors

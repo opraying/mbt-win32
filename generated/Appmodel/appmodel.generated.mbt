@@ -38,7 +38,7 @@ pub const OFF_PACKAGE_ID_publisherId : Int = 40
 /// - `is_msix_package`: ptr (buffer)
 #cfg(platform="windows")
 #borrow(is_msix_package)
-pub extern "C" fn check_is_msix_package(package_full_name : UInt64, is_msix_package : Bytes) -> Int32 = "CheckIsMSIXPackage"
+pub extern "C" fn check_is_msix_package_sys(package_full_name : UInt64, is_msix_package : Bytes) -> Int32 = "CheckIsMSIXPackage"
 
 ///|
 /// Win32 API `ClosePackageInfo` (`KERNEL32.dll`).
@@ -46,7 +46,7 @@ pub extern "C" fn check_is_msix_package(package_full_name : UInt64, is_msix_pack
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference)
-pub extern "C" fn close_package_info(package_info_reference : Bytes) -> UInt32 = "ClosePackageInfo"
+pub extern "C" fn close_package_info_sys(package_info_reference : Bytes) -> UInt32 = "ClosePackageInfo"
 
 ///|
 /// Win32 API `FormatApplicationUserModelId` (`KERNEL32.dll`).
@@ -66,7 +66,7 @@ pub extern "C" fn format_application_user_model_id(package_family_name : UInt64,
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(application_user_model_id_length)
-pub extern "C" fn get_current_application_user_model_id(application_user_model_id_length : Bytes, application_user_model_id : UInt64) -> UInt32 = "GetCurrentApplicationUserModelId"
+pub extern "C" fn get_current_application_user_model_id_sys(application_user_model_id_length : Bytes, application_user_model_id : UInt64) -> UInt32 = "GetCurrentApplicationUserModelId"
 
 ///|
 /// Win32 API `GetCurrentPackageFamilyName` (`KERNEL32.dll`).
@@ -75,7 +75,7 @@ pub extern "C" fn get_current_application_user_model_id(application_user_model_i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
-pub extern "C" fn get_current_package_family_name(package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "GetCurrentPackageFamilyName"
+pub extern "C" fn get_current_package_family_name_sys(package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "GetCurrentPackageFamilyName"
 
 ///|
 /// Win32 API `GetCurrentPackageFullName` (`KERNEL32.dll`).
@@ -84,7 +84,7 @@ pub extern "C" fn get_current_package_family_name(package_family_name_length : B
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
 #cfg(platform="windows")
 #borrow(package_full_name_length)
-pub extern "C" fn get_current_package_full_name(package_full_name_length : Bytes, package_full_name : UInt64) -> UInt32 = "GetCurrentPackageFullName"
+pub extern "C" fn get_current_package_full_name_sys(package_full_name_length : Bytes, package_full_name : UInt64) -> UInt32 = "GetCurrentPackageFullName"
 
 ///|
 /// Win32 API `GetCurrentPackageId` (`KERNEL32.dll`).
@@ -93,7 +93,7 @@ pub extern "C" fn get_current_package_full_name(package_full_name_length : Bytes
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
 #cfg(platform="windows")
 #borrow(buffer_length)
-pub extern "C" fn get_current_package_id(buffer_length : Bytes, buffer : UInt64) -> UInt32 = "GetCurrentPackageId"
+pub extern "C" fn get_current_package_id_sys(buffer_length : Bytes, buffer : UInt64) -> UInt32 = "GetCurrentPackageId"
 
 ///|
 /// Win32 API `GetCurrentPackagePath` (`KERNEL32.dll`).
@@ -102,7 +102,7 @@ pub extern "C" fn get_current_package_id(buffer_length : Bytes, buffer : UInt64)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
 #cfg(platform="windows")
 #borrow(path_length)
-pub extern "C" fn get_current_package_path(path_length : Bytes, path : UInt64) -> UInt32 = "GetCurrentPackagePath"
+pub extern "C" fn get_current_package_path_sys(path_length : Bytes, path : UInt64) -> UInt32 = "GetCurrentPackagePath"
 
 ///|
 /// Win32 API `GetPackageInfo` (`KERNEL32.dll`).
@@ -133,7 +133,7 @@ pub extern "C" fn get_package_path(package_id : Bytes, reserved : UInt32, path_l
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
 #cfg(platform="windows")
 #borrow(path_length)
-pub extern "C" fn get_package_path_by_full_name(package_full_name : UInt64, path_length : Bytes, path : UInt64) -> UInt32 = "GetPackagePathByFullName"
+pub extern "C" fn get_package_path_by_full_name_sys(package_full_name : UInt64, path_length : Bytes, path : UInt64) -> UInt32 = "GetPackagePathByFullName"
 
 ///|
 /// Win32 API `GetPackagesByPackageFamily` (`KERNEL32.dll`).
@@ -154,7 +154,7 @@ pub extern "C" fn get_packages_by_package_family(package_family_name : UInt64, c
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-openpackageinfobyfullname>
 #cfg(platform="windows")
 #borrow(package_info_reference)
-pub extern "C" fn open_package_info_by_full_name(package_full_name : UInt64, reserved : UInt32, package_info_reference : Bytes) -> UInt32 = "OpenPackageInfoByFullName"
+pub extern "C" fn open_package_info_by_full_name_sys(package_full_name : UInt64, reserved : UInt32, package_info_reference : Bytes) -> UInt32 = "OpenPackageInfoByFullName"
 
 ///|
 /// Win32 API `PackageFamilyNameFromFullName` (`KERNEL32.dll`).
@@ -164,7 +164,7 @@ pub extern "C" fn open_package_info_by_full_name(package_full_name : UInt64, res
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
-pub extern "C" fn package_family_name_from_full_name(package_full_name : UInt64, package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "PackageFamilyNameFromFullName"
+pub extern "C" fn package_family_name_from_full_name_sys(package_full_name : UInt64, package_family_name_length : Bytes, package_family_name : UInt64) -> UInt32 = "PackageFamilyNameFromFullName"
 
 ///|
 /// Win32 API `PackageFamilyNameFromId` (`KERNEL32.dll`).
@@ -207,4 +207,214 @@ pub extern "C" fn package_id_from_full_name(package_full_name : UInt64, flags : 
 #cfg(platform="windows")
 #borrow(package_family_name_length, package_relative_application_id_length)
 pub extern "C" fn parse_application_user_model_id(application_user_model_id : UInt64, package_family_name_length : Bytes, package_family_name : UInt64, package_relative_application_id_length : Bytes, package_relative_application_id : UInt64) -> UInt32 = "ParseApplicationUserModelId"
+
+///|
+/// `CheckIsMSIXPackage` (`KERNEL32.dll`), idiomatic form of the raw `check_is_msix_package_sys`.
+/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+#cfg(platform="windows")
+pub fn check_is_msix_package(package_full_name : String) -> Bool raise @Win32Runtime.Win32Failure {
+  let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
+  defer @Win32Runtime.keep_alive(package_full_name_w)
+  let is_msix_package_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_hresult(check_is_msix_package_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), is_msix_package_out))
+  @Win32Runtime.read_i32_le(is_msix_package_out, 0) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn check_is_msix_package(package_full_name : String) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(package_full_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `ClosePackageInfo` (`KERNEL32.dll`), idiomatic form of the raw `close_package_info_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
+#cfg(platform="windows")
+pub fn close_package_info(package_info_reference : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(close_package_info_sys(package_info_reference))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn close_package_info(package_info_reference : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(package_info_reference)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentApplicationUserModelId` (`KERNEL32.dll`), idiomatic form of the raw `get_current_application_user_model_id_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
+#cfg(platform="windows")
+pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let application_user_model_id_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(application_user_model_id_out)
+  @Win32Runtime.check_win32_error(get_current_application_user_model_id_sys(application_user_model_id_length, @Win32Runtime.bytes_ptr(application_user_model_id_out)))
+  @Win32Runtime.read_u16_le(application_user_model_id_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_application_user_model_id(application_user_model_id_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(application_user_model_id_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentPackageFamilyName` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_family_name_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
+#cfg(platform="windows")
+pub fn get_current_package_family_name(package_family_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let package_family_name_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(package_family_name_out)
+  @Win32Runtime.check_win32_error(get_current_package_family_name_sys(package_family_name_length, @Win32Runtime.bytes_ptr(package_family_name_out)))
+  @Win32Runtime.read_u16_le(package_family_name_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_package_family_name(package_family_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(package_family_name_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentPackageFullName` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_full_name_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
+#cfg(platform="windows")
+pub fn get_current_package_full_name(package_full_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let package_full_name_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(package_full_name_out)
+  @Win32Runtime.check_win32_error(get_current_package_full_name_sys(package_full_name_length, @Win32Runtime.bytes_ptr(package_full_name_out)))
+  @Win32Runtime.read_u16_le(package_full_name_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_package_full_name(package_full_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(package_full_name_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentPackageId` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_id_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
+#cfg(platform="windows")
+pub fn get_current_package_id(buffer_length : Bytes, buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_error(get_current_package_id_sys(buffer_length, buffer))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_package_id(buffer_length : Bytes, buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(buffer_length)
+  ignore(buffer)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetCurrentPackagePath` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_path_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
+#cfg(platform="windows")
+pub fn get_current_package_path(path_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let path_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(path_out)
+  @Win32Runtime.check_win32_error(get_current_package_path_sys(path_length, @Win32Runtime.bytes_ptr(path_out)))
+  @Win32Runtime.read_u16_le(path_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_current_package_path(path_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(path_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `GetPackagePathByFullName` (`KERNEL32.dll`), idiomatic form of the raw `get_package_path_by_full_name_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
+#cfg(platform="windows")
+pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
+  defer @Win32Runtime.keep_alive(package_full_name_w)
+  let path_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(path_out)
+  @Win32Runtime.check_win32_error(get_package_path_by_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), path_length, @Win32Runtime.bytes_ptr(path_out)))
+  @Win32Runtime.read_u16_le(path_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn get_package_path_by_full_name(package_full_name : String, path_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(package_full_name)
+  ignore(path_length)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `OpenPackageInfoByFullName` (`KERNEL32.dll`), idiomatic form of the raw `open_package_info_by_full_name_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-openpackageinfobyfullname>
+#cfg(platform="windows")
+pub fn open_package_info_by_full_name(package_full_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
+  defer @Win32Runtime.keep_alive(package_full_name_w)
+  let package_info_reference_out = Bytes::make(8, b'\x00')
+  @Win32Runtime.check_win32_error(open_package_info_by_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), 0U, package_info_reference_out))
+  @Win32Runtime.read_u64_le(package_info_reference_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn open_package_info_by_full_name(package_full_name : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(package_full_name)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `PackageFamilyNameFromFullName` (`KERNEL32.dll`), idiomatic form of the raw `package_family_name_from_full_name_sys`.
+/// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
+/// Returns the `[Out]` value.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
+#cfg(platform="windows")
+pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  let package_full_name_w = @Win32Runtime.to_wide_cstr(package_full_name)
+  defer @Win32Runtime.keep_alive(package_full_name_w)
+  let package_family_name_out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(package_family_name_out)
+  @Win32Runtime.check_win32_error(package_family_name_from_full_name_sys(@Win32Runtime.wide_cstr_ptr(package_full_name_w), package_family_name_length, @Win32Runtime.bytes_ptr(package_family_name_out)))
+  @Win32Runtime.read_u16_le(package_family_name_out, 0)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn package_family_name_from_full_name(package_full_name : String, package_family_name_length : Bytes) -> UInt16 raise @Win32Runtime.Win32Failure {
+  ignore(package_full_name)
+  ignore(package_family_name_length)
+  @Win32Runtime.raise_not_implemented()
+}
 
