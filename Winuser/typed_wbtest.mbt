@@ -232,6 +232,8 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_eq(hk_hits.val, 1)
 
   run_winuser_wave12_platform_checks(win)
+  assert_true(!win.set_immersive_dark_mode(true))
+  assert_true(!win.set_immersive_dark_mode(false))
 }
 
 ///|

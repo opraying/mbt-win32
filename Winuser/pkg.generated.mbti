@@ -1007,6 +1007,7 @@ pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> 
 pub fn Window::register_hotkey(Self, Int32, UInt32, UInt32, () -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn Window::set_bounds(Self, @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::set_immersive_dark_mode(Self, Bool) -> Bool
 pub fn Window::set_standard_cursor(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_timer(Self, UInt64, UInt32, on_tick? : () -> Unit) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure

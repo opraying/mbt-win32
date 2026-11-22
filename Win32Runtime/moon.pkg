@@ -23,6 +23,7 @@ options(
       "exports": [
         "win32_mbt_wndproc_dispatch",
       ],
+      "stub-cc-flags": "-O2 -DNDEBUG",
     },
   },
 )

@@ -118,10 +118,14 @@ if [[ "${USE_MSVC}" -eq 1 ]]; then
     "-isystem" "${XWIN_BASE}/sdk/include/um"
     "-isystem" "${XWIN_BASE}/sdk/include/shared"
   )
+  if [[ "${is_compile}" -eq 1 ]]; then
+    msvc_flags+=("-ffunction-sections" "-fdata-sections")
+  fi
   link_flags=()
   if [[ "${is_compile}" -eq 0 ]]; then
     link_flags+=(
       "-fuse-ld=lld"
+      "-Wl,/opt:ref,/opt:icf"
       "-Wl,/libpath:${XWIN_BASE}/crt/lib/${ARCH}"
       "-Wl,/libpath:${XWIN_BASE}/sdk/lib/ucrt/${ARCH}"
       "-Wl,/libpath:${XWIN_BASE}/sdk/lib/um/${ARCH}"
@@ -151,6 +155,9 @@ if [[ -z "${ZIG_BIN}" || ! -x "${ZIG_BIN}" ]]; then
 fi
 
 zig_flags=()
+if [[ "${is_compile}" -eq 1 ]]; then
+  zig_flags+=("-ffunction-sections" "-fdata-sections")
+fi
 if [[ "${is_runtime_c}" -eq 1 ]]; then
   zig_flags+=(
     "-D_MSC_VER=1930"
@@ -165,6 +172,7 @@ fi
 link_flags=()
 if [[ "${is_compile}" -eq 0 ]]; then
   link_flags+=(
+    "-Wl,--gc-sections"
     "-lws2_32"
     "-ladvapi32"
     "-luserenv"

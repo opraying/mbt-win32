@@ -5,5 +5,10 @@ import {
 }
 
 options(
-  "native-stub": [ "shell_drop.c", "nogil.generated.c" ],
+  "native-stub": [ "shell_drop.c", "dwm_dark_mode.c", "nogil.generated.c" ],
+  link: {
+    "native": {
+      "stub-cc-flags": "-O2 -DNDEBUG",
+    },
+  },
 )
