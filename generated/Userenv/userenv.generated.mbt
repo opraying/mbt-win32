@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Userenv"
 
 ///|
 /// Win32 API `CreateEnvironmentBlock` (`USERENV.dll`).
+/// Retrieves the environment variables for the specified user. This block can then be passed to the CreateProcessAsUser function.
 /// - `lp_environment`: ptr (buffer)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
 #borrow(lp_environment)
@@ -16,22 +18,28 @@ pub extern "C" fn create_environment_block_sys(lp_environment : Bytes, h_token :
 
 ///|
 /// Win32 API `DeleteProfileW` (`USERENV.dll`).
+/// Deletes the user profile and all user-related settings from the specified computer. The caller must have administrative privileges to delete a user's profile. (Unicode)
 /// - `lp_sid_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_profile_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-deleteprofilew>
 #cfg(platform="windows")
 pub extern "C" fn delete_profile_w(lp_sid_string : UInt64, lp_profile_path : UInt64, lp_computer_name : UInt64) -> Int32 = "DeleteProfileW"
 
 ///|
 /// Win32 API `DestroyEnvironmentBlock` (`USERENV.dll`).
+/// Frees environment variables created by the CreateEnvironmentBlock function.
 /// - `lp_environment`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-destroyenvironmentblock>
 #cfg(platform="windows")
 pub extern "C" fn destroy_environment_block_sys(lp_environment : UInt64) -> Int32 = "DestroyEnvironmentBlock"
 
 ///|
 /// Win32 API `EnterCriticalPolicySection` (`USERENV.dll`).
+/// The EnterCriticalPolicySection function pauses the application of policy to allow applications to safely read policy settings.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn enter_critical_policy_section_sys(b_machine : Int32) -> UInt64 = "EnterCriticalPolicySection"
@@ -44,7 +52,9 @@ pub extern "C" fn generate_gp_notification(b_machine : Int32, lpwsz_mgmt_product
 
 ///|
 /// Win32 API `GetProfileType` (`USERENV.dll`).
+/// Retrieves the type of profile loaded for the current user.
 /// - `dw_flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getprofiletype>
 #cfg(platform="windows")
 #borrow(dw_flags)
@@ -52,42 +62,55 @@ pub extern "C" fn get_profile_type_sys(dw_flags : Bytes) -> Int32 = "GetProfileT
 
 ///|
 /// Win32 API `LeaveCriticalPolicySection` (`USERENV.dll`).
+/// The LeaveCriticalPolicySection function resumes the background application of policy. This function closes the handle to the policy section.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn leave_critical_policy_section_sys(h_section : UInt64) -> Int32 = "LeaveCriticalPolicySection"
 
 ///|
 /// Win32 API `RefreshPolicy` (`USERENV.dll`).
+/// The RefreshPolicy function causes policy to be applied immediately on the client computer.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicy>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy_sys(b_machine : Int32) -> Int32 = "RefreshPolicy"
 
 ///|
 /// Win32 API `RefreshPolicyEx` (`USERENV.dll`).
+/// The RefreshPolicyEx function causes policy to be applied immediately on the computer. The extended function allows you to specify the type of policy refresh to apply.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicyex>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy_ex_sys(b_machine : Int32, dw_options : UInt32) -> Int32 = "RefreshPolicyEx"
 
 ///|
 /// Win32 API `RegisterGPNotification` (`USERENV.dll`).
+/// The RegisterGPNotification function enables an application to receive notification when there is a change in policy. When a policy change occurs, the specified event object is set to the signaled state.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn register_gp_notification_sys(h_event : UInt64, b_machine : Int32) -> Int32 = "RegisterGPNotification"
 
 ///|
 /// Win32 API `UnloadUserProfile` (`USERENV.dll`).
+/// Unloads a user's profile that was loaded by the LoadUserProfile function. The caller must have administrative privileges on the computer. For more information, see the Remarks section of the LoadUserProfile function.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
 #cfg(platform="windows")
 pub extern "C" fn unload_user_profile_sys(h_token : UInt64, h_profile : UInt64) -> Int32 = "UnloadUserProfile"
 
 ///|
 /// Win32 API `UnregisterGPNotification` (`USERENV.dll`).
+/// The UnregisterGPNotification function unregisters the specified policy-notification handle from receiving policy change notifications.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "UnregisterGPNotification"
 
 ///|
 /// `CreateEnvironmentBlock` (`USERENV.dll`), idiomatic form of the raw `create_environment_block_sys`.
+/// Retrieves the environment variables for the specified user. This block can then be passed to the CreateProcessAsUser function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -109,6 +132,7 @@ pub fn create_environment_block(b_inherit : Bool, token? : UInt64 = 0UL) -> UInt
 
 ///|
 /// `DeleteProfileW` (`USERENV.dll`), idiomatic form of the raw `delete_profile_w`.
+/// Deletes the user profile and all user-related settings from the specified computer. The caller must have administrative privileges to delete a user's profile. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-deleteprofilew>
@@ -134,6 +158,7 @@ pub fn delete_profile(sid_string : String, profile_path? : String, computer_name
 
 ///|
 /// `DestroyEnvironmentBlock` (`USERENV.dll`), idiomatic form of the raw `destroy_environment_block_sys`.
+/// Frees environment variables created by the CreateEnvironmentBlock function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-destroyenvironmentblock>
@@ -151,6 +176,7 @@ pub fn destroy_environment_block(environment : UInt64) -> Unit raise @Win32Runti
 
 ///|
 /// `EnterCriticalPolicySection` (`USERENV.dll`), idiomatic form of the raw `enter_critical_policy_section_sys`.
+/// The EnterCriticalPolicySection function pauses the application of policy to allow applications to safely read policy settings.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection>
@@ -168,6 +194,7 @@ pub fn enter_critical_policy_section(machine : Bool) -> UInt64 raise @Win32Runti
 
 ///|
 /// `GetProfileType` (`USERENV.dll`), idiomatic form of the raw `get_profile_type_sys`.
+/// Retrieves the type of profile loaded for the current user.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -187,6 +214,7 @@ pub fn get_profile_type() -> UInt32 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `LeaveCriticalPolicySection` (`USERENV.dll`), idiomatic form of the raw `leave_critical_policy_section_sys`.
+/// The LeaveCriticalPolicySection function resumes the background application of policy. This function closes the handle to the policy section.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
@@ -204,6 +232,7 @@ pub fn leave_critical_policy_section(section : UInt64) -> Unit raise @Win32Runti
 
 ///|
 /// `RefreshPolicy` (`USERENV.dll`), idiomatic form of the raw `refresh_policy_sys`.
+/// The RefreshPolicy function causes policy to be applied immediately on the client computer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicy>
@@ -221,6 +250,7 @@ pub fn refresh_policy(machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `RefreshPolicyEx` (`USERENV.dll`), idiomatic form of the raw `refresh_policy_ex_sys`.
+/// The RefreshPolicyEx function causes policy to be applied immediately on the computer. The extended function allows you to specify the type of policy refresh to apply.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicyex>
@@ -239,6 +269,7 @@ pub fn refresh_policy_ex(machine : Bool, options : UInt32) -> Unit raise @Win32R
 
 ///|
 /// `RegisterGPNotification` (`USERENV.dll`), idiomatic form of the raw `register_gp_notification_sys`.
+/// The RegisterGPNotification function enables an application to receive notification when there is a change in policy. When a policy change occurs, the specified event object is set to the signaled state.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
@@ -257,6 +288,7 @@ pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @W
 
 ///|
 /// `UnloadUserProfile` (`USERENV.dll`), idiomatic form of the raw `unload_user_profile_sys`.
+/// Unloads a user's profile that was loaded by the LoadUserProfile function. The caller must have administrative privileges on the computer. For more information, see the Remarks section of the LoadUserProfile function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
@@ -275,6 +307,7 @@ pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win3
 
 ///|
 /// `UnregisterGPNotification` (`USERENV.dll`), idiomatic form of the raw `unregister_gp_notification_sys`.
+/// The UnregisterGPNotification function unregisters the specified policy-notification handle from receiving policy change notifications.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>

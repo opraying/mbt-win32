@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Appmodel"
 
 ///|
 /// `sizeof(PACKAGE_ID)` (x64 bytes).
+/// Represents package identification information, such as name, version, and publisher.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/ns-appmodel-package_id>
 pub const SIZEOF_PACKAGE_ID : Int = 48
 
@@ -42,7 +43,9 @@ pub extern "C" fn check_is_msix_package_sys(package_full_name : UInt64, is_msix_
 
 ///|
 /// Win32 API `ClosePackageInfo` (`KERNEL32.dll`).
+/// Closes a reference to the specified package information.
 /// - `package_info_reference`: `*_PACKAGE_INFO_REFERENCE` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference)
@@ -50,10 +53,12 @@ pub extern "C" fn close_package_info_sys(package_info_reference : Bytes) -> UInt
 
 ///|
 /// Win32 API `FormatApplicationUserModelId` (`KERNEL32.dll`).
+/// Constructs an application user model ID from the package family name and the package relative application ID (PRAID).
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `application_user_model_id_length`: ptr (buffer)
 /// - `application_user_model_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-formatapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(application_user_model_id_length)
@@ -61,6 +66,7 @@ pub extern "C" fn format_application_user_model_id(package_family_name : UInt64,
 
 ///|
 /// Win32 API `GetCurrentApplicationUserModelId` (`KERNEL32.dll`).
+/// Gets the application user model ID for the current process.
 /// - `application_user_model_id_length`: ptr (buffer)
 /// - `application_user_model_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
@@ -70,8 +76,10 @@ pub extern "C" fn get_current_application_user_model_id_sys(application_user_mod
 
 ///|
 /// Win32 API `GetCurrentPackageFamilyName` (`KERNEL32.dll`).
+/// Gets the package family name for the calling process.
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
@@ -79,8 +87,10 @@ pub extern "C" fn get_current_package_family_name_sys(package_family_name_length
 
 ///|
 /// Win32 API `GetCurrentPackageFullName` (`KERNEL32.dll`).
+/// Gets the package full name for the calling process.
 /// - `package_full_name_length`: ptr (buffer)
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
 #cfg(platform="windows")
 #borrow(package_full_name_length)
@@ -88,8 +98,10 @@ pub extern "C" fn get_current_package_full_name_sys(package_full_name_length : B
 
 ///|
 /// Win32 API `GetCurrentPackageId` (`KERNEL32.dll`).
+/// Gets the package identifier (ID) for the calling process.
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
 #cfg(platform="windows")
 #borrow(buffer_length)
@@ -97,8 +109,10 @@ pub extern "C" fn get_current_package_id_sys(buffer_length : Bytes, buffer : UIn
 
 ///|
 /// Win32 API `GetCurrentPackagePath` (`KERNEL32.dll`).
+/// Gets the package path for the calling process. (GetCurrentPackagePath)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
 #cfg(platform="windows")
 #borrow(path_length)
@@ -106,10 +120,12 @@ pub extern "C" fn get_current_package_path_sys(path_length : Bytes, path : UInt6
 
 ///|
 /// Win32 API `GetPackageInfo` (`KERNEL32.dll`).
+/// Gets the package information for the specified package. (GetPackageInfo)
 /// - `package_info_reference`: `*_PACKAGE_INFO_REFERENCE` (buffer)
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `count`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference, buffer_length)
@@ -117,9 +133,11 @@ pub extern "C" fn get_package_info(package_info_reference : Bytes, flags : UInt3
 
 ///|
 /// Win32 API `GetPackagePath` (`KERNEL32.dll`).
+/// Gets the path for the specified package.
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepath>
 #cfg(platform="windows")
 #borrow(package_id, path_length)
@@ -127,9 +145,11 @@ pub extern "C" fn get_package_path(package_id : Bytes, reserved : UInt32, path_l
 
 ///|
 /// Win32 API `GetPackagePathByFullName` (`KERNEL32.dll`).
+/// Gets the path of the specified package. (GetPackagePathByFullName)
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
 #cfg(platform="windows")
 #borrow(path_length)
@@ -137,11 +157,13 @@ pub extern "C" fn get_package_path_by_full_name_sys(package_full_name : UInt64, 
 
 ///|
 /// Win32 API `GetPackagesByPackageFamily` (`KERNEL32.dll`).
+/// Gets the packages with the specified family name for the current user.
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `count`: ptr (buffer)
 /// - `package_full_names`: ptr (addr; optional, 0=NULL)
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagesbypackagefamily>
 #cfg(platform="windows")
 #borrow(count, buffer_length)
@@ -149,8 +171,10 @@ pub extern "C" fn get_packages_by_package_family(package_family_name : UInt64, c
 
 ///|
 /// Win32 API `OpenPackageInfoByFullName` (`KERNEL32.dll`).
+/// Opens the package information of the specified package.
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_info_reference`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-openpackageinfobyfullname>
 #cfg(platform="windows")
 #borrow(package_info_reference)
@@ -158,9 +182,11 @@ pub extern "C" fn open_package_info_by_full_name_sys(package_full_name : UInt64,
 
 ///|
 /// Win32 API `PackageFamilyNameFromFullName` (`KERNEL32.dll`).
+/// Gets the package family name for the specified package full name.
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
@@ -168,9 +194,11 @@ pub extern "C" fn package_family_name_from_full_name_sys(package_full_name : UIn
 
 ///|
 /// Win32 API `PackageFamilyNameFromId` (`KERNEL32.dll`).
+/// Gets the package family name for the specified package identifier.
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_family_name_length)
@@ -178,9 +206,11 @@ pub extern "C" fn package_family_name_from_id(package_id : Bytes, package_family
 
 ///|
 /// Win32 API `PackageFullNameFromId` (`KERNEL32.dll`).
+/// Gets the package full name for the specified package identifier (ID).
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `package_full_name_length`: ptr (buffer)
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefullnamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_full_name_length)
@@ -188,9 +218,11 @@ pub extern "C" fn package_full_name_from_id(package_id : Bytes, package_full_nam
 
 ///|
 /// Win32 API `PackageIdFromFullName` (`KERNEL32.dll`).
+/// Gets the package identifier (ID) for the specified package full name.
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packageidfromfullname>
 #cfg(platform="windows")
 #borrow(buffer_length)
@@ -198,11 +230,13 @@ pub extern "C" fn package_id_from_full_name(package_full_name : UInt64, flags : 
 
 ///|
 /// Win32 API `ParseApplicationUserModelId` (`KERNEL32.dll`).
+/// Deconstructs an application user model ID to its package family name and package relative application ID (PRAID).
 /// - `application_user_model_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `package_relative_application_id_length`: ptr (buffer)
 /// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-parseapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(package_family_name_length, package_relative_application_id_length)
@@ -231,6 +265,7 @@ pub fn check_is_msix_package(package_full_name : String) -> Bool raise @Win32Run
 
 ///|
 /// `ClosePackageInfo` (`KERNEL32.dll`), idiomatic form of the raw `close_package_info_sys`.
+/// Closes a reference to the specified package information.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
@@ -248,6 +283,7 @@ pub fn close_package_info(package_info_reference : Bytes) -> Unit raise @Win32Ru
 
 ///|
 /// `GetCurrentApplicationUserModelId` (`KERNEL32.dll`), idiomatic form of the raw `get_current_application_user_model_id_sys`.
+/// Gets the application user model ID for the current process.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentapplicationusermodelid>
@@ -267,6 +303,7 @@ pub fn get_current_application_user_model_id(application_user_model_id_length : 
 
 ///|
 /// `GetCurrentPackageFamilyName` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_family_name_sys`.
+/// Gets the package family name for the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
@@ -286,6 +323,7 @@ pub fn get_current_package_family_name(package_family_name_length : Bytes, packa
 
 ///|
 /// `GetCurrentPackageFullName` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_full_name_sys`.
+/// Gets the package full name for the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
@@ -305,6 +343,7 @@ pub fn get_current_package_full_name(package_full_name_length : Bytes, package_f
 
 ///|
 /// `GetCurrentPackageId` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_id_sys`.
+/// Gets the package identifier (ID) for the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
@@ -324,6 +363,7 @@ pub fn get_current_package_id(buffer_length : Bytes, buffer? : FixedArray[Byte])
 
 ///|
 /// `GetCurrentPackagePath` (`KERNEL32.dll`), idiomatic form of the raw `get_current_package_path_sys`.
+/// Gets the package path for the calling process. (GetCurrentPackagePath)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
@@ -343,6 +383,7 @@ pub fn get_current_package_path(path_length : Bytes, path? : FixedArray[Byte]) -
 
 ///|
 /// `GetPackagePathByFullName` (`KERNEL32.dll`), idiomatic form of the raw `get_package_path_by_full_name_sys`.
+/// Gets the path of the specified package. (GetPackagePathByFullName)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
@@ -365,6 +406,7 @@ pub fn get_package_path_by_full_name(package_full_name : String, path_length : B
 
 ///|
 /// `OpenPackageInfoByFullName` (`KERNEL32.dll`), idiomatic form of the raw `open_package_info_by_full_name_sys`.
+/// Opens the package information of the specified package.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -387,6 +429,7 @@ pub fn open_package_info_by_full_name(package_full_name : String) -> UInt64 rais
 
 ///|
 /// `PackageFamilyNameFromFullName` (`KERNEL32.dll`), idiomatic form of the raw `package_family_name_from_full_name_sys`.
+/// Gets the package family name for the specified package full name.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>

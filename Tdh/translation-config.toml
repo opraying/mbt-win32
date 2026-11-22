@@ -18,5 +18,11 @@ TdhUnloadManifestFromMemory = true
 TdhDeletePayloadFilter = true
 TdhCleanupPayloadEventFilterDescriptor = true
 
+# APIs the SDK headers guard above the windows-target.toml floor (NTDDI_WIN10_19H1)
+# but winmd [SupportedOSPlatform] does not: bound lazily (scripts/check-min-os.sh --windows).
+[since]
+TdhLoadManifestFromMemory = 18362
+TdhUnloadManifestFromMemory = 18362
+
 [link]
 msvc_libs = "tdh.lib"

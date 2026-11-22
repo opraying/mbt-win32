@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Icm"
 
 ///|
 /// `sizeof(PROFILE)` (x64 bytes).
+/// Contains information that defines a color profile.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icm/ns-icm-profile>
 pub const SIZEOF_PROFILE : Int = 24
 ///|
 /// `sizeof(PROFILEHEADER)` (x64 bytes).
+/// Contains information that describes the contents of a device profile file. This header occurs at the beginning of a device profile file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icm/ns-icm-profileheader>
 pub const SIZEOF_PROFILEHEADER : Int = 128
 
@@ -77,6 +79,7 @@ pub const OFF_PROFILEHEADER_phReserved : Int = 84
 
 ///|
 /// Win32 API `AssociateColorProfileWithDeviceW` (`mscms.dll`).
+/// Associates a specified color profile with a specified device. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -86,18 +89,21 @@ pub extern "C" fn associate_color_profile_with_device_w(p_machine_name : UInt64,
 
 ///|
 /// Win32 API `CloseColorProfile` (`mscms.dll`).
+/// Closes an open profile handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-closecolorprofile>
 #cfg(platform="windows")
 pub extern "C" fn close_color_profile(h_profile : Int64) -> Int32 = "CloseColorProfile"
 
 ///|
 /// Win32 API `DeleteColorTransform` (`mscms.dll`).
+/// Deletes a given color transform.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-deletecolortransform>
 #cfg(platform="windows")
 pub extern "C" fn delete_color_transform(hxform : Int64) -> Int32 = "DeleteColorTransform"
 
 ///|
 /// Win32 API `DisassociateColorProfileFromDeviceW` (`mscms.dll`).
+/// Disassociates a specified color profile with a specified device on a specified computer. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -107,6 +113,7 @@ pub extern "C" fn disassociate_color_profile_from_device_w(p_machine_name : UInt
 
 ///|
 /// Win32 API `GetColorDirectoryW` (`mscms.dll`).
+/// Retrieves the path of the Windows COLOR directory on a specified machine. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pdw_size`: ptr (buffer)
@@ -117,6 +124,7 @@ pub extern "C" fn get_color_directory_w(p_machine_name : UInt64, p_buffer : UInt
 
 ///|
 /// Win32 API `GetColorProfileElementTag` (`mscms.dll`).
+/// Retrieves the tag name specified by *dwIndex* in the tag table of a given International Color Consortium (ICC) color profile, where *dwIndex* is a one-based index into that table.
 /// - `p_tag`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcolorprofileelementtag>
 #cfg(platform="windows")
@@ -125,6 +133,7 @@ pub extern "C" fn get_color_profile_element_tag(h_profile : Int64, dw_index : UI
 
 ///|
 /// Win32 API `GetColorProfileHeader` (`mscms.dll`).
+/// Retrieves or derives ICC header structure from either ICC color profile or WCS XML profile. Drivers and applications should assume returning **TRUE** only indicates that a properly structured header is returned.
 /// - `p_header`: `*PROFILEHEADER` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcolorprofileheader>
 #cfg(platform="windows")
@@ -133,6 +142,7 @@ pub extern "C" fn get_color_profile_header(h_profile : Int64, p_header : Bytes) 
 
 ///|
 /// Win32 API `GetCountColorProfileElements` (`mscms.dll`).
+/// Retrieves the number of tagged elements in a given color profile.
 /// - `pn_element_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-getcountcolorprofileelements>
 #cfg(platform="windows")
@@ -141,6 +151,7 @@ pub extern "C" fn get_count_color_profile_elements(h_profile : Int64, pn_element
 
 ///|
 /// Win32 API `GetStandardColorSpaceProfileW` (`mscms.dll`).
+/// Retrieves the color profile registered for the specified standard color space. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcb_size`: ptr (buffer)
@@ -151,6 +162,7 @@ pub extern "C" fn get_standard_color_space_profile_w(p_machine_name : UInt64, dw
 
 ///|
 /// Win32 API `InstallColorProfileW` (`mscms.dll`).
+/// Installs a given profile for use on a specified machine. The profile is also copied to the COLOR directory. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-installcolorprofilew>
@@ -159,6 +171,7 @@ pub extern "C" fn install_color_profile_w(p_machine_name : UInt64, p_profile_nam
 
 ///|
 /// Win32 API `IsColorProfileTagPresent` (`mscms.dll`).
+/// Reports whether a specified International Color Consortium (ICC) tag is present in the specified color profile.
 /// - `pb_present`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-iscolorprofiletagpresent>
 #cfg(platform="windows")
@@ -167,6 +180,7 @@ pub extern "C" fn is_color_profile_tag_present(h_profile : Int64, tag : UInt32, 
 
 ///|
 /// Win32 API `IsColorProfileValid` (`mscms.dll`).
+/// Allows you to determine whether the specified profile is a valid International Color Consortium (ICC) profile, or a valid Windows Color System (WCS) profile handle that can be used for color management.
 /// - `pb_valid`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-iscolorprofilevalid>
 #cfg(platform="windows")
@@ -175,6 +189,7 @@ pub extern "C" fn is_color_profile_valid(h_profile : Int64, pb_valid : Bytes) ->
 
 ///|
 /// Win32 API `OpenColorProfileW` (`mscms.dll`).
+/// Creates a handle to a specified color profile. The handle can then be used in other profile management functions. (Unicode)
 /// - `p_profile`: `*PROFILE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-opencolorprofilew>
 #cfg(platform="windows")
@@ -183,6 +198,7 @@ pub extern "C" fn open_color_profile_w(p_profile : Bytes, dw_desired_access : UI
 
 ///|
 /// Win32 API `SetStandardColorSpaceProfileW` (`mscms.dll`).
+/// Registers a specified profile for a given standard color space. The profile can be queried using GetStandardColorSpaceProfileW. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-setstandardcolorspaceprofilew>
@@ -191,6 +207,7 @@ pub extern "C" fn set_standard_color_space_profile_w(p_machine_name : UInt64, dw
 
 ///|
 /// Win32 API `UninstallColorProfileW` (`mscms.dll`).
+/// Removes a specified color profile from a specified computer. Associated files are optionally deleted from the system. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-uninstallcolorprofilew>
@@ -199,6 +216,7 @@ pub extern "C" fn uninstall_color_profile_w(p_machine_name : UInt64, p_profile_n
 
 ///|
 /// Win32 API `WcsAssociateColorProfileWithDevice` (`mscms.dll`).
+/// WcsAssociateColorProfileWithDevice associates a specified WCS color profile with a specified device.
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsassociatecolorprofilewithdevice>
@@ -207,6 +225,7 @@ pub extern "C" fn wcs_associate_color_profile_with_device(scope : Int32, p_profi
 
 ///|
 /// Win32 API `WcsDisassociateColorProfileFromDevice` (`mscms.dll`).
+/// Disassociates a specified WCS color profile from a specified device on a computer.
 /// - `p_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsdisassociatecolorprofilefromdevice>
@@ -215,6 +234,7 @@ pub extern "C" fn wcs_disassociate_color_profile_from_device(scope : Int32, p_pr
 
 ///|
 /// Win32 API `WcsGetCalibrationManagementState` (`mscms.dll`).
+/// Determines whether system management of the display calibration state is enabled.
 /// - `pb_is_enabled`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetcalibrationmanagementstate>
 #cfg(platform="windows")
@@ -223,6 +243,7 @@ pub extern "C" fn wcs_get_calibration_management_state(pb_is_enabled : Bytes) ->
 
 ///|
 /// Win32 API `WcsGetDefaultRenderingIntent` (`mscms.dll`).
+/// Retrieves the default rendering intent in the specified profile management scope.
 /// - `pdw_rendering_intent`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetdefaultrenderingintent>
 #cfg(platform="windows")
@@ -231,6 +252,7 @@ pub extern "C" fn wcs_get_default_rendering_intent(scope : Int32, pdw_rendering_
 
 ///|
 /// Win32 API `WcsGetUsePerUserProfiles` (`mscms.dll`).
+/// Determines whether the user chose to use a per-user profile association list for the specified device.
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_use_per_user_profiles`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcsgetuseperuserprofiles>
@@ -240,18 +262,21 @@ pub extern "C" fn wcs_get_use_per_user_profiles(p_device_name : UInt64, dw_devic
 
 ///|
 /// Win32 API `WcsSetCalibrationManagementState` (`mscms.dll`).
+/// Enables or disables system management of the display calibration state.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetcalibrationmanagementstate>
 #cfg(platform="windows")
 pub extern "C" fn wcs_set_calibration_management_state(b_is_enabled : Int32) -> Int32 = "WcsSetCalibrationManagementState"
 
 ///|
 /// Win32 API `WcsSetDefaultRenderingIntent` (`mscms.dll`).
+/// Sets the default rendering intent in the specified profile management scope.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetdefaultrenderingintent>
 #cfg(platform="windows")
 pub extern "C" fn wcs_set_default_rendering_intent(scope : Int32, dw_rendering_intent : UInt32) -> Int32 = "WcsSetDefaultRenderingIntent"
 
 ///|
 /// Win32 API `WcsSetUsePerUserProfiles` (`mscms.dll`).
+/// Enables a user to specify whether or not to use a per-user profile association list for the specified device.
 /// - `p_device_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icm/nf-icm-wcssetuseperuserprofiles>
 #cfg(platform="windows")

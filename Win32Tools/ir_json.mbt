@@ -453,6 +453,16 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           }
         _ => ()
       }
+      let min_os : Map[String, String] = Map([])
+      match obj.get("min_os") {
+        Some(Object(m)) =>
+          for k, v in m {
+            if v is String(pl) && !pl.is_empty() {
+              min_os.set(k, pl)
+            }
+          }
+        _ => ()
+      }
       Ok(
         {
           schema: "mbtwin-ir5",
@@ -464,6 +474,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           interfaces: interfaces,
           doc_urls: doc_urls,
           last_error: last_error,
+          min_os: min_os,
         },
       )
     }

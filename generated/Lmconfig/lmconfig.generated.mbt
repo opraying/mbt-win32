@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Lmconfig"
 
 ///|
 /// Win32 API `NetConfigGet` (`NETAPI32.dll`).
+/// The NetConfigGet function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the registry.
 /// - `server`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `component`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `parameter`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -18,6 +19,7 @@ pub extern "C" fn net_config_get(server : UInt64, component : UInt64, parameter 
 
 ///|
 /// Win32 API `NetConfigGetAll` (`NETAPI32.dll`).
+/// The NetConfigGetAll function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the registry.
 /// - `server`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `component`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
@@ -28,6 +30,7 @@ pub extern "C" fn net_config_get_all(server : UInt64, component : UInt64, bufptr
 
 ///|
 /// Win32 API `NetConfigSet` (`NETAPI32.dll`).
+/// The NetConfigSet function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the registry.
 /// - `server`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `reserved1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `component`: pointer typedef `PWSTR` (addr; 0=NULL)

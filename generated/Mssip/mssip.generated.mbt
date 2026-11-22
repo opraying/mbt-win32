@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Mssip"
 
 ///|
 /// `sizeof(SIP_ADD_NEWPROVIDER)` (x64 bytes).
+/// Defines a subject interface package (SIP). This structure is used by the CryptSIPAddProvider function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_add_newprovider>
 pub const SIZEOF_SIP_ADD_NEWPROVIDER : Int = 96
 ///|
 /// `sizeof(SIP_CAP_SET_V3)` (x64 bytes).
+/// The SIP_CAP_SET_V3 structure defines the capabilities of a subject interface package (SIP). (SIP_CAP_SET_V3 structure)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_cap_set_v3>
 pub const SIZEOF_SIP_CAP_SET_V3 : Int = 16
 ///|
 /// `sizeof(SIP_DISPATCH_INFO)` (x64 bytes).
+/// Contains a set of function pointers assigned by the CryptSIPLoad function that your application uses to perform subject interface package (SIP) operations.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_dispatch_info>
 pub const SIZEOF_SIP_DISPATCH_INFO : Int = 56
 ///|
 /// `sizeof(SIP_INDIRECT_DATA)` (x64 bytes).
+/// Contains the digest of the hashed subject information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_indirect_data>
 pub const SIZEOF_SIP_INDIRECT_DATA : Int = 64
 ///|
 /// `sizeof(SIP_SUBJECTINFO)` (x64 bytes).
+/// Specifies subject information data to the subject interface package (SIP) APIs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/ns-mssip-sip_subjectinfo>
 pub const SIZEOF_SIP_SUBJECTINFO : Int = 128
 
@@ -161,7 +166,9 @@ pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120
 
 ///|
 /// Win32 API `CryptSIPAddProvider` (`CRYPT32.dll`).
+/// The CryptSIPAddProvider function registers functions that are exported by a given DLL file that implements a Subject Interface Package (SIP).
 /// - `ps_new_prov`: `*SIP_ADD_NEWPROVIDER` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
 #cfg(platform="windows")
 #borrow(ps_new_prov)
@@ -169,9 +176,11 @@ pub extern "C" fn crypt_sip_add_provider_sys(ps_new_prov : Bytes) -> Int32 = "Cr
 
 ///|
 /// Win32 API `CryptSIPCreateIndirectData` (`WINTRUST.dll`).
+/// Returns a SIP_INDIRECT_DATA structure that contains a hash of the supplied SIP_SUBJECTINFO structure, the digest algorithm, and an encoding attribute. The hash can be used as an indirect reference to the data.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `pcb_indirect_data`: ptr (buffer)
 /// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_indirect_data, p_indirect_data)
@@ -179,8 +188,10 @@ pub extern "C" fn crypt_sip_create_indirect_data_sys(p_subject_info : Bytes, pcb
 
 ///|
 /// Win32 API `CryptSIPGetCaps` (`WINTRUST.dll`).
+/// Retrieves the capabilities of a subject interface package (SIP).
 /// - `p_subj_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `p_caps`: `*SIP_CAP_SET_V3` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetcaps>
 #cfg(platform="windows")
 #borrow(p_subj_info, p_caps)
@@ -198,10 +209,12 @@ pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UI
 
 ///|
 /// Win32 API `CryptSIPGetSignedDataMsg` (`WINTRUST.dll`).
+/// Retrieves an Authenticode signature from the file.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `pdw_encoding_type`: ptr (buffer)
 /// - `pcb_signed_data_msg`: ptr (buffer)
 /// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_encoding_type, pcb_signed_data_msg)
@@ -209,8 +222,10 @@ pub extern "C" fn crypt_sip_get_signed_data_msg_sys(p_subject_info : Bytes, pdw_
 
 ///|
 /// Win32 API `CryptSIPLoad` (`CRYPT32.dll`).
+/// Loads the dynamic-link library (DLL) that implements a subject interface package (SIP) and assigns appropriate library export functions to a SIP_DISPATCH_INFO structure.
 /// - `pg_subject`: `*Guid` (buffer)
 /// - `p_sip_dispatch`: `*SIP_DISPATCH_INFO` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
 #borrow(pg_subject, p_sip_dispatch)
@@ -218,9 +233,11 @@ pub extern "C" fn crypt_sip_load_sys(pg_subject : Bytes, dw_flags : UInt32, p_si
 
 ///|
 /// Win32 API `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`).
+/// Stores an Authenticode signature in the target file.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `pdw_index`: ptr (buffer)
 /// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_index)
@@ -228,7 +245,9 @@ pub extern "C" fn crypt_sip_put_signed_data_msg_sys(p_subject_info : Bytes, dw_e
 
 ///|
 /// Win32 API `CryptSIPRemoveProvider` (`CRYPT32.dll`).
+/// Removes registry details of a Subject Interface Package (SIP) DLL file added by a previous call to the CryptSIPAddProvider function.
 /// - `pg_prov`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
 #cfg(platform="windows")
 #borrow(pg_prov)
@@ -236,7 +255,9 @@ pub extern "C" fn crypt_sip_remove_provider_sys(pg_prov : Bytes) -> Int32 = "Cry
 
 ///|
 /// Win32 API `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`).
+/// Removes a specified Authenticode signature.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info)
@@ -244,8 +265,10 @@ pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(p_subject_info : Bytes, d
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`).
+/// Retrieves a GUID based on the header information in a specified file.
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pg_subject`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
 #borrow(pg_subject)
@@ -253,8 +276,10 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(file_name : UInt64, h_file
 
 ///|
 /// Win32 API `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`).
+/// Retrieves the subject GUID associated with the specified file.
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pg_subject`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
 #borrow(pg_subject)
@@ -262,8 +287,10 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(file_name
 
 ///|
 /// Win32 API `CryptSIPVerifyIndirectData` (`WINTRUST.dll`).
+/// Validates the indirect hashed data against the supplied subject.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, p_indirect_data)
@@ -271,6 +298,7 @@ pub extern "C" fn crypt_sip_verify_indirect_data_sys(p_subject_info : Bytes, p_i
 
 ///|
 /// `CryptSIPAddProvider` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_add_provider_sys`.
+/// The CryptSIPAddProvider function registers functions that are exported by a given DLL file that implements a Subject Interface Package (SIP).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
@@ -288,6 +316,7 @@ pub fn crypt_sip_add_provider(ps_new_prov : Bytes) -> Unit raise @Win32Runtime.W
 
 ///|
 /// `CryptSIPCreateIndirectData` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_create_indirect_data_sys`.
+/// Returns a SIP_INDIRECT_DATA structure that contains a hash of the supplied SIP_SUBJECTINFO structure, the digest algorithm, and an encoding attribute. The hash can be used as an indirect reference to the data.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
@@ -307,6 +336,7 @@ pub fn crypt_sip_create_indirect_data(subject_info : Bytes, pcb_indirect_data : 
 
 ///|
 /// `CryptSIPGetSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_get_signed_data_msg_sys`.
+/// Retrieves an Authenticode signature from the file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
@@ -328,6 +358,7 @@ pub fn crypt_sip_get_signed_data_msg(subject_info : Bytes, encoding_type : Bytes
 
 ///|
 /// `CryptSIPLoad` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_load_sys`.
+/// Loads the dynamic-link library (DLL) that implements a subject interface package (SIP) and assigns appropriate library export functions to a SIP_DISPATCH_INFO structure.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
@@ -347,6 +378,7 @@ pub fn crypt_sip_load(pg_subject : Bytes, sip_dispatch : Bytes, flags? : UInt32 
 
 ///|
 /// `CryptSIPPutSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_put_signed_data_msg_sys`.
+/// Stores an Authenticode signature in the target file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
@@ -368,6 +400,7 @@ pub fn crypt_sip_put_signed_data_msg(subject_info : Bytes, encoding_type : UInt3
 
 ///|
 /// `CryptSIPRemoveProvider` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_remove_provider_sys`.
+/// Removes registry details of a Subject Interface Package (SIP) DLL file added by a previous call to the CryptSIPAddProvider function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
@@ -385,6 +418,7 @@ pub fn crypt_sip_remove_provider(pg_prov : Bytes) -> Unit raise @Win32Runtime.Wi
 
 ///|
 /// `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_remove_signed_data_msg_sys`.
+/// Removes a specified Authenticode signature.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
@@ -403,6 +437,7 @@ pub fn crypt_sip_remove_signed_data_msg(subject_info : Bytes, index : UInt32) ->
 
 ///|
 /// `CryptSIPRetrieveSubjectGuid` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_retrieve_subject_guid_sys`.
+/// Retrieves a GUID based on the header information in a specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
@@ -424,6 +459,7 @@ pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : UInt64, pg_
 
 ///|
 /// `CryptSIPRetrieveSubjectGuidForCatalogFile` (`CRYPT32.dll`), idiomatic form of the raw `crypt_sip_retrieve_subject_guid_for_catalog_file_sys`.
+/// Retrieves the subject GUID associated with the specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
@@ -445,6 +481,7 @@ pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file
 
 ///|
 /// `CryptSIPVerifyIndirectData` (`WINTRUST.dll`), idiomatic form of the raw `crypt_sip_verify_indirect_data_sys`.
+/// Validates the indirect hashed data against the supplied subject.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>

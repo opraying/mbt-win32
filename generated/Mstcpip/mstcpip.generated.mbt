@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Mstcpip"
 
 ///|
 /// `sizeof(IN6_ADDR)` (x64 bytes).
+/// The IN6_ADDR structure specifies an IPv6 transport address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/in6addr/ns-in6addr-in6_addr>
 pub const SIZEOF_IN6_ADDR : Int = 16
 ///|
 /// `sizeof(IN_ADDR)` (x64 bytes).
+/// The in_addr structure represents an IPv4 address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/inaddr/ns-inaddr-in_addr>
 pub const SIZEOF_IN_ADDR : Int = 4
 
@@ -23,8 +25,10 @@ pub const OFF_IN_ADDR_S_un : Int = 0
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringA` (`ntdll.dll`).
+/// Converts an IPv4 address to a string in Internet standard dotted-decimal format. (ANSI)
 /// - `addr`: `*IN_ADDR` (buffer)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
@@ -32,6 +36,7 @@ pub extern "C" fn rtl_ipv4_address_to_string_a(addr : Bytes, s : UInt64) -> UInt
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringExA` (`ntdll.dll`).
+/// Converts an IPv4 address and port number to a string in Internet standard format. (ANSI)
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
@@ -42,9 +47,11 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_a(address : Bytes, port : UInt16
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringExW` (`ntdll.dll`).
+/// Converts an IPv4 address and port number to a string in Internet standard format. (Unicode)
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
@@ -52,8 +59,10 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_w(address : Bytes, port : UInt16
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringW` (`ntdll.dll`).
+/// Converts an IPv4 address to a string in Internet standard dotted-decimal format. (Unicode)
 /// - `addr`: `*IN_ADDR` (buffer)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
@@ -61,9 +70,11 @@ pub extern "C" fn rtl_ipv4_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressA` (`ntdll.dll`).
+/// Converts a string representation of an IPv4 address to a binary IPv4 address. (ANSI)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN_ADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -71,6 +82,7 @@ pub extern "C" fn rtl_ipv4_string_to_address_a(s : UInt64, strict : Byte, termin
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressExA` (`ntdll.dll`).
+/// Converts a string representation of an IPv4 address and port number to a binary IPv4 address and port. (ANSI)
 /// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `port`: ptr (addr; 0=NULL)
@@ -81,9 +93,11 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_a(address_string : UInt64, stric
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressExW` (`ntdll.dll`).
+/// Converts a string representation of an IPv4 address and port number to a binary IPv4 address and port. (Unicode)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `port`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address)
@@ -91,9 +105,11 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_w(address_string : UInt64, stric
 
 ///|
 /// Win32 API `RtlIpv4StringToAddressW` (`ntdll.dll`).
+/// Converts a string representation of an IPv4 address to a binary IPv4 address. (Unicode)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN_ADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -101,8 +117,10 @@ pub extern "C" fn rtl_ipv4_string_to_address_w(s : UInt64, strict : Byte, termin
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringA` (`ntdll.dll`).
+/// Converts an IPv6 address to a string in Internet standard format. (ANSI)
 /// - `addr`: `*IN6_ADDR` (buffer)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
@@ -110,6 +128,7 @@ pub extern "C" fn rtl_ipv6_address_to_string_a(addr : Bytes, s : UInt64) -> UInt
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringExA` (`ntdll.dll`).
+/// Converts an IPv6 address, scope ID, and port number to a string. (ANSI)
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
@@ -120,9 +139,11 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_a(address : Bytes, scope_id : UI
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringExW` (`ntdll.dll`).
+/// Converts an IPv6 address, scope ID, and port number to a string. (Unicode)
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
@@ -130,8 +151,10 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_w(address : Bytes, scope_id : UI
 
 ///|
 /// Win32 API `RtlIpv6AddressToStringW` (`ntdll.dll`).
+/// Converts an IPv6 address to a string in Internet standard format. (Unicode)
 /// - `addr`: `*IN6_ADDR` (buffer)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
@@ -139,9 +162,11 @@ pub extern "C" fn rtl_ipv6_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressA` (`ntdll.dll`).
+/// Converts a string representation of an IPv6 address to a binary IPv6 address. (ANSI)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN6_ADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -149,6 +174,7 @@ pub extern "C" fn rtl_ipv6_string_to_address_a(s : UInt64, terminator : Bytes, a
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressExA` (`ntdll.dll`).
+/// Converts a string representation of an IPv6 address, scope ID, and port number to a binary IPv6 address, scope ID, and port. (ANSI)
 /// - `address_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `scope_id`: ptr (buffer)
@@ -160,10 +186,12 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_a(address_string : UInt64, addre
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressExW` (`ntdll.dll`).
+/// Converts a string representation of an IPv6 address, scope ID, and port number to a binary IPv6 address, scope ID, and port. (Unicode)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `scope_id`: ptr (buffer)
 /// - `port`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address, scope_id)
@@ -171,9 +199,11 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_w(address_string : UInt64, addre
 
 ///|
 /// Win32 API `RtlIpv6StringToAddressW` (`ntdll.dll`).
+/// Converts a string representation of an IPv6 address to a binary IPv6 address. (Unicode)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN6_ADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -181,6 +211,7 @@ pub extern "C" fn rtl_ipv6_string_to_address_w(s : UInt64, terminator : Bytes, a
 
 ///|
 /// `RtlIpv4StringToAddressExW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv4_string_to_address_ex_w`.
+/// Converts a string representation of an IPv4 address and port number to a binary IPv4 address and port. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
@@ -205,6 +236,7 @@ pub fn rtl_ipv4_string_to_address_ex(address_string : String, strict : Byte, add
 
 ///|
 /// `RtlIpv4StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv4_string_to_address_w`.
+/// Converts a string representation of an IPv4 address to a binary IPv4 address. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
@@ -228,6 +260,7 @@ pub fn rtl_ipv4_string_to_address(s : String, strict : Byte, addr : Bytes) -> (I
 
 ///|
 /// `RtlIpv6StringToAddressExW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_ex_w`.
+/// Converts a string representation of an IPv6 address, scope ID, and port number to a binary IPv6 address, scope ID, and port. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
@@ -252,6 +285,7 @@ pub fn rtl_ipv6_string_to_address_ex(address_string : String, address : Bytes) -
 
 ///|
 /// `RtlIpv6StringToAddressW` (`ntdll.dll`), idiomatic form of the raw `rtl_ipv6_string_to_address_w`.
+/// Converts a string representation of an IPv6 address to a binary IPv6 address. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressw>

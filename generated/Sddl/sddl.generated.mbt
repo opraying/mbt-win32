@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Sddl"
 
 ///|
 /// Win32 API `ConvertSecurityDescriptorToStringSecurityDescriptorA` (`ADVAPI32.dll`).
+/// Converts a security descriptor to a string format. You can use the string format to store or transmit the security descriptor. (ANSI)
 /// - `string_security_descriptor`: ptr (buffer)
 /// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptora>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
@@ -16,8 +18,10 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(se
 
 ///|
 /// Win32 API `ConvertSecurityDescriptorToStringSecurityDescriptorW` (`ADVAPI32.dll`).
+/// Converts a security descriptor to a string format. You can use the string format to store or transmit the security descriptor. (Unicode)
 /// - `string_security_descriptor`: ptr (buffer)
 /// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
@@ -25,7 +29,9 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(se
 
 ///|
 /// Win32 API `ConvertSidToStringSidA` (`ADVAPI32.dll`).
+/// Converts a security identifier (SID) to a string format suitable for display, storage, or transmission. (ANSI)
 /// - `string_sid`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsida>
 #cfg(platform="windows")
 #borrow(string_sid)
@@ -33,7 +39,9 @@ pub extern "C" fn convert_sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) 
 
 ///|
 /// Win32 API `ConvertSidToStringSidW` (`ADVAPI32.dll`).
+/// Converts a security identifier (SID) to a string format suitable for display, storage, or transmission. (Unicode)
 /// - `string_sid`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsidw>
 #cfg(platform="windows")
 #borrow(string_sid)
@@ -41,9 +49,11 @@ pub extern "C" fn convert_sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) 
 
 ///|
 /// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorA` (`ADVAPI32.dll`).
+/// Converts a string-format security descriptor into a valid, functional security descriptor. (ANSI)
 /// - `string_security_descriptor`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `security_descriptor`: ptr (buffer)
 /// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptora>
 #cfg(platform="windows")
 #borrow(security_descriptor)
@@ -51,9 +61,11 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(st
 
 ///|
 /// Win32 API `ConvertStringSecurityDescriptorToSecurityDescriptorW` (`ADVAPI32.dll`).
+/// Converts a string-format security descriptor into a valid, functional security descriptor. (Unicode)
 /// - `string_security_descriptor`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `security_descriptor`: ptr (buffer)
 /// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(security_descriptor)
@@ -61,8 +73,10 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(st
 
 ///|
 /// Win32 API `ConvertStringSidToSidA` (`ADVAPI32.dll`).
+/// Converts a string-format security identifier (SID) into a valid, functional SID. You can use this function to retrieve a SID that the ConvertSidToStringSid function converted to string format. (ANSI)
 /// - `string_sid`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sid`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosida>
 #cfg(platform="windows")
 #borrow(sid)
@@ -70,8 +84,10 @@ pub extern "C" fn convert_string_sid_to_sid_a(string_sid : UInt64, sid : Bytes) 
 
 ///|
 /// Win32 API `ConvertStringSidToSidW` (`ADVAPI32.dll`).
+/// Converts a string-format security identifier (SID) into a valid, functional SID. You can use this function to retrieve a SID that the ConvertSidToStringSid function converted to string format. (Unicode)
 /// - `string_sid`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sid`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosidw>
 #cfg(platform="windows")
 #borrow(sid)
@@ -79,6 +95,7 @@ pub extern "C" fn convert_string_sid_to_sid_w(string_sid : UInt64, sid : Bytes) 
 
 ///|
 /// `ConvertSecurityDescriptorToStringSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_security_descriptor_to_string_security_descriptor_w`.
+/// Converts a security descriptor to a string format. You can use the string format to store or transmit the security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -103,6 +120,7 @@ pub fn convert_security_descriptor_to_string_security_descriptor(security_descri
 
 ///|
 /// `ConvertSidToStringSidW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_sid_to_string_sid_w`.
+/// Converts a security identifier (SID) to a string format suitable for display, storage, or transmission. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -123,6 +141,7 @@ pub fn convert_sid_to_string_sid(sid : UInt64) -> UInt64 raise @Win32Runtime.Win
 
 ///|
 /// `ConvertStringSecurityDescriptorToSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_string_security_descriptor_to_security_descriptor_w`.
+/// Converts a string-format security descriptor into a valid, functional security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -148,6 +167,7 @@ pub fn convert_string_security_descriptor_to_security_descriptor(string_security
 
 ///|
 /// `ConvertStringSidToSidW` (`ADVAPI32.dll`), idiomatic form of the raw `convert_string_sid_to_sid_w`.
+/// Converts a string-format security identifier (SID) into a valid, functional SID. You can use this function to retrieve a SID that the ConvertSidToStringSid function converted to string format. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

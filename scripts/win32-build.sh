@@ -60,6 +60,13 @@ ensure_winmd() {
   echo "saved $winmd"
 }
 
+ensure_docs() {
+  if [[ -f _cache/win32-docs.tsv ]]; then
+    return 0
+  fi
+  ./scripts/fetch-api-docs.sh --win32
+}
+
 ensure_tools_exe() {
   echo "==> Building Win32Tools"
   moon build Win32Tools --target native --quiet
@@ -155,6 +162,7 @@ shift
 case "$CMD" in
   generate)
     ensure_winmd
+    ensure_docs
     JOBS="${WIN32_GEN_JOBS:-}"
     WITH_DEPS=0
     WITH_INFERRED=0

@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Audioclient"
 
 ///|
 /// `sizeof(WAVEFORMATEX)` (x64 bytes).
+/// The WAVEFORMATEX structure defines the format of waveform-audio data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformatex>
 pub const SIZEOF_WAVEFORMATEX : Int = 18
 
@@ -95,6 +96,7 @@ pub fn iid_i_audio_capture_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioCaptureClient` (inherits `IUnknown`).
+/// The IAudioCaptureClient interface enables a client to read input data from a capture endpoint buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiocaptureclient>
 pub struct IAudioCaptureClient {
   priv ptr : @Win32Runtime.ComPtr
@@ -149,18 +151,24 @@ pub fn IAudioCaptureClient::add_ref(self : IAudioCaptureClient) -> UInt32 {
 
 ///|
 /// vtable[3]: `IAudioCaptureClient::GetBuffer`
+/// Retrieves a pointer to the next available packet of data in the capture endpoint buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getbuffer>
 pub fn IAudioCaptureClient::get_buffer(self : IAudioCaptureClient, pp_data : UInt64, p_num_frames_to_read : UInt64, pdw_flags : UInt64, pu64device_position : UInt64, pu64qpc_position : UInt64) -> Int32 {
   self.ptr.call5(3, pp_data, p_num_frames_to_read, pdw_flags, pu64device_position, pu64qpc_position)
 }
 
 ///|
 /// vtable[4]: `IAudioCaptureClient::ReleaseBuffer`
+/// The ReleaseBuffer method releases the buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-releasebuffer>
 pub fn IAudioCaptureClient::release_buffer(self : IAudioCaptureClient, num_frames_read : UInt32) -> Int32 {
   self.ptr.call1(4, num_frames_read.to_uint64())
 }
 
 ///|
 /// vtable[5]: `IAudioCaptureClient::GetNextPacketSize`
+/// The GetNextPacketSize method retrieves the number of frames in the next data packet in the capture endpoint buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getnextpacketsize>
 pub fn IAudioCaptureClient::get_next_packet_size(self : IAudioCaptureClient, p_num_frames_in_next_packet : UInt64) -> Int32 {
   self.ptr.call1(5, p_num_frames_in_next_packet)
 }
@@ -185,6 +193,7 @@ pub fn iid_i_audio_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioClient` (inherits `IUnknown`).
+/// The IAudioClient interface enables a client to create and initialize an audio stream between an audio application and the audio engine (for a shared-mode stream) or the hardware buffer of an audio endpoint device (for an exclusive-mode stream).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient>
 pub struct IAudioClient {
   priv ptr : @Win32Runtime.ComPtr
@@ -239,72 +248,96 @@ pub fn IAudioClient::add_ref(self : IAudioClient) -> UInt32 {
 
 ///|
 /// vtable[3]: `IAudioClient::Initialize`
+/// The Initialize method initializes the audio stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize>
 pub fn IAudioClient::initialize(self : IAudioClient, share_mode : Int32, stream_flags : UInt32, hns_buffer_duration : Int64, hns_periodicity : Int64, p_format : UInt64, audio_session_guid : UInt64) -> Int32 {
   self.ptr.call6(3, share_mode.to_int64().reinterpret_as_uint64(), stream_flags.to_uint64(), hns_buffer_duration.reinterpret_as_uint64(), hns_periodicity.reinterpret_as_uint64(), p_format, audio_session_guid)
 }
 
 ///|
 /// vtable[4]: `IAudioClient::GetBufferSize`
+/// The GetBufferSize method retrieves the size (maximum capacity) of the endpoint buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getbuffersize>
 pub fn IAudioClient::get_buffer_size(self : IAudioClient, p_num_buffer_frames : UInt64) -> Int32 {
   self.ptr.call1(4, p_num_buffer_frames)
 }
 
 ///|
 /// vtable[5]: `IAudioClient::GetStreamLatency`
+/// The GetStreamLatency method retrieves the maximum latency for the current stream and can be called any time after the stream has been initialized.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getstreamlatency>
 pub fn IAudioClient::get_stream_latency(self : IAudioClient, phns_latency : UInt64) -> Int32 {
   self.ptr.call1(5, phns_latency)
 }
 
 ///|
 /// vtable[6]: `IAudioClient::GetCurrentPadding`
+/// The GetCurrentPadding method retrieves the number of frames of padding in the endpoint buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getcurrentpadding>
 pub fn IAudioClient::get_current_padding(self : IAudioClient, p_num_padding_frames : UInt64) -> Int32 {
   self.ptr.call1(6, p_num_padding_frames)
 }
 
 ///|
 /// vtable[7]: `IAudioClient::IsFormatSupported`
+/// The IsFormatSupported method indicates whether the audio endpoint device supports a particular stream format.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-isformatsupported>
 pub fn IAudioClient::is_format_supported(self : IAudioClient, share_mode : Int32, p_format : UInt64, pp_closest_match : UInt64) -> Int32 {
   self.ptr.call3(7, share_mode.to_int64().reinterpret_as_uint64(), p_format, pp_closest_match)
 }
 
 ///|
 /// vtable[8]: `IAudioClient::GetMixFormat`
+/// The GetMixFormat method retrieves the stream format that the audio engine uses for its internal processing of shared-mode streams.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getmixformat>
 pub fn IAudioClient::get_mix_format(self : IAudioClient, pp_device_format : UInt64) -> Int32 {
   self.ptr.call1(8, pp_device_format)
 }
 
 ///|
 /// vtable[9]: `IAudioClient::GetDevicePeriod`
+/// The GetDevicePeriod method retrieves the length of the periodic interval separating successive processing passes by the audio engine on the data in the endpoint buffer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getdeviceperiod>
 pub fn IAudioClient::get_device_period(self : IAudioClient, phns_default_device_period : UInt64, phns_minimum_device_period : UInt64) -> Int32 {
   self.ptr.call2(9, phns_default_device_period, phns_minimum_device_period)
 }
 
 ///|
 /// vtable[10]: `IAudioClient::Start`
+/// The Start method starts the audio stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-start>
 pub fn IAudioClient::start(self : IAudioClient) -> Int32 {
   self.ptr.call0(10)
 }
 
 ///|
 /// vtable[11]: `IAudioClient::Stop`
+/// The Stop method stops the audio stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-stop>
 pub fn IAudioClient::stop(self : IAudioClient) -> Int32 {
   self.ptr.call0(11)
 }
 
 ///|
 /// vtable[12]: `IAudioClient::Reset`
+/// The Reset method resets the audio stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-reset>
 pub fn IAudioClient::reset(self : IAudioClient) -> Int32 {
   self.ptr.call0(12)
 }
 
 ///|
 /// vtable[13]: `IAudioClient::SetEventHandle`
+/// The SetEventHandle method sets the event handle that the system signals when an audio buffer is ready to be processed by the client.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-seteventhandle>
 pub fn IAudioClient::set_event_handle(self : IAudioClient, event_handle : UInt64) -> Int32 {
   self.ptr.call1(13, event_handle)
 }
 
 ///|
 /// vtable[14]: `IAudioClient::GetService`
+/// The GetService method accesses additional services from the audio client object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getservice>
 pub fn IAudioClient::get_service(self : IAudioClient, riid : UInt64, ppv : UInt64) -> Int32 {
   self.ptr.call2(14, riid, ppv)
 }
@@ -329,6 +362,7 @@ pub fn iid_i_audio_clock() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioClock` (inherits `IUnknown`).
+/// The IAudioClock interface enables a client to monitor a stream's data rate and the current position in the stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclock>
 pub struct IAudioClock {
   priv ptr : @Win32Runtime.ComPtr
@@ -383,18 +417,24 @@ pub fn IAudioClock::add_ref(self : IAudioClock) -> UInt32 {
 
 ///|
 /// vtable[3]: `IAudioClock::GetFrequency`
+/// The GetFrequency method gets the device frequency.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getfrequency>
 pub fn IAudioClock::get_frequency(self : IAudioClock, pu64frequency : UInt64) -> Int32 {
   self.ptr.call1(3, pu64frequency)
 }
 
 ///|
 /// vtable[4]: `IAudioClock::GetPosition`
+/// The GetPosition method gets the current device position.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getposition>
 pub fn IAudioClock::get_position(self : IAudioClock, pu64position : UInt64, pu64qpc_position : UInt64) -> Int32 {
   self.ptr.call2(4, pu64position, pu64qpc_position)
 }
 
 ///|
 /// vtable[5]: `IAudioClock::GetCharacteristics`
+/// The GetCharacteristics method is reserved for future use.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getcharacteristics>
 pub fn IAudioClock::get_characteristics(self : IAudioClock, pdw_characteristics : UInt64) -> Int32 {
   self.ptr.call1(5, pdw_characteristics)
 }
@@ -419,6 +459,7 @@ pub fn iid_i_audio_render_client() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IAudioRenderClient` (inherits `IUnknown`).
+/// The IAudioRenderClient interface enables a client to write output data to a rendering endpoint buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiorenderclient>
 pub struct IAudioRenderClient {
   priv ptr : @Win32Runtime.ComPtr
@@ -473,12 +514,16 @@ pub fn IAudioRenderClient::add_ref(self : IAudioRenderClient) -> UInt32 {
 
 ///|
 /// vtable[3]: `IAudioRenderClient::GetBuffer`
+/// Retrieves a pointer to the next available space in the rendering endpoint buffer into which the caller can write a data packet.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-getbuffer>
 pub fn IAudioRenderClient::get_buffer(self : IAudioRenderClient, num_frames_requested : UInt32, pp_data : UInt64) -> Int32 {
   self.ptr.call2(3, num_frames_requested.to_uint64(), pp_data)
 }
 
 ///|
 /// vtable[4]: `IAudioRenderClient::ReleaseBuffer`
+/// The ReleaseBuffer method releases the buffer space acquired in the previous call to the IAudioRenderClient::GetBuffer method.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-releasebuffer>
 pub fn IAudioRenderClient::release_buffer(self : IAudioRenderClient, num_frames_written : UInt32, dw_flags : UInt32) -> Int32 {
   self.ptr.call2(4, num_frames_written.to_uint64(), dw_flags.to_uint64())
 }
@@ -503,6 +548,7 @@ pub fn iid_i_simple_audio_volume() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ISimpleAudioVolume` (inherits `IUnknown`).
+/// The ISimpleAudioVolume interface enables a client to control the master volume level of an audio session.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-isimpleaudiovolume>
 pub struct ISimpleAudioVolume {
   priv ptr : @Win32Runtime.ComPtr
@@ -557,24 +603,32 @@ pub fn ISimpleAudioVolume::add_ref(self : ISimpleAudioVolume) -> UInt32 {
 
 ///|
 /// vtable[3]: `ISimpleAudioVolume::SetMasterVolume`
+/// The SetMasterVolume method sets the master volume level for the audio session.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-setmastervolume>
 pub fn ISimpleAudioVolume::set_master_volume(self : ISimpleAudioVolume, f_level : Float, event_context : UInt64) -> Int32 {
   self.ptr.callf_i64(3, @Win32Runtime.f32_arg(f_level), event_context, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
 /// vtable[4]: `ISimpleAudioVolume::GetMasterVolume`
+/// The GetMasterVolume method retrieves the client volume level for the audio session.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmastervolume>
 pub fn ISimpleAudioVolume::get_master_volume(self : ISimpleAudioVolume, pf_level : UInt64) -> Int32 {
   self.ptr.call1(4, pf_level)
 }
 
 ///|
 /// vtable[5]: `ISimpleAudioVolume::SetMute`
+/// The SetMute method sets the muting state for the audio session.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-setmute>
 pub fn ISimpleAudioVolume::set_mute(self : ISimpleAudioVolume, b_mute : Int32, event_context : UInt64) -> Int32 {
   self.ptr.call2(5, b_mute.to_int64().reinterpret_as_uint64(), event_context)
 }
 
 ///|
 /// vtable[6]: `ISimpleAudioVolume::GetMute`
+/// The GetMute method retrieves the current muting state for the audio session.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmute>
 pub fn ISimpleAudioVolume::get_mute(self : ISimpleAudioVolume, pb_mute : UInt64) -> Int32 {
   self.ptr.call1(6, pb_mute)
 }

@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Winspool"
 
 ///|
 /// `sizeof(PRINTER_DEFAULTSA)` (x64 bytes).
+/// The PRINTER_DEFAULTS structure specifies the default data type, environment, initialization data, and access rights for a printer.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/printer-defaults>
 pub const SIZEOF_PRINTER_DEFAULTSA : Int = 24
 ///|
 /// `sizeof(PRINTER_DEFAULTSW)` (x64 bytes).
+/// The PRINTER_DEFAULTS structure specifies the default data type, environment, initialization data, and access rights for a printer.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/printer-defaults>
 pub const SIZEOF_PRINTER_DEFAULTSW : Int = 24
 
@@ -35,30 +37,35 @@ pub const OFF_PRINTER_DEFAULTSW_DesiredAccess : Int = 16
 
 ///|
 /// Win32 API `AbortPrinter` (`winspool.drv`).
+/// The AbortPrinter function deletes a printers spool file if the printer is configured for spooling.
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/abortprinter>
 #cfg(platform="windows")
 pub extern "C" fn abort_printer(h_printer : UInt64) -> Int32 = "AbortPrinter"
 
 ///|
 /// Win32 API `ClosePrinter` (`winspool.drv`).
+/// The ClosePrinter function closes the specified printer object.
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/closeprinter>
 #cfg(platform="windows")
 pub extern "C" fn close_printer_sys(h_printer : UInt64) -> Int32 = "ClosePrinter"
 
 ///|
 /// Win32 API `EndDocPrinter` (`winspool.drv`).
+/// The EndDocPrinter function ends a print job for the specified printer.
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/enddocprinter>
 #cfg(platform="windows")
 pub extern "C" fn end_doc_printer(h_printer : UInt64) -> Int32 = "EndDocPrinter"
 
 ///|
 /// Win32 API `EndPagePrinter` (`winspool.drv`).
+/// The EndPagePrinter function notifies the print spooler that the application is at the end of a page in a print job.
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/endpageprinter>
 #cfg(platform="windows")
 pub extern "C" fn end_page_printer(h_printer : UInt64) -> Int32 = "EndPagePrinter"
 
 ///|
 /// Win32 API `EnumPrintersW` (`winspool.drv`).
+/// The EnumPrinters function enumerates available printers, print servers, domains, or print providers.
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_printer_enum`: ptr (addr; optional, 0=NULL)
 /// - `pcb_needed`: ptr (buffer)
@@ -70,6 +77,7 @@ pub extern "C" fn enum_printers_w(flags : UInt32, name : UInt64, level : UInt32,
 
 ///|
 /// Win32 API `GetDefaultPrinterA` (`winspool.drv`).
+/// The GetDefaultPrinter function retrieves the printer name of the default printer for the current user on the local computer.
 /// - `psz_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `pcch_buffer`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
@@ -79,6 +87,7 @@ pub extern "C" fn get_default_printer_a(psz_buffer : UInt64, pcch_buffer : Bytes
 
 ///|
 /// Win32 API `GetDefaultPrinterW` (`winspool.drv`).
+/// The GetDefaultPrinter function retrieves the printer name of the default printer for the current user on the local computer.
 /// - `psz_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_buffer`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
@@ -88,6 +97,7 @@ pub extern "C" fn get_default_printer_w(psz_buffer : UInt64, pcch_buffer : Bytes
 
 ///|
 /// Win32 API `OpenPrinterA` (`winspool.drv`).
+/// The OpenPrinter function retrieves a handle to the specified printer or print server or other types of handles in the print subsystem.
 /// - `p_printer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `ph_printer`: ptr (buffer)
 /// - `p_default`: `*PRINTER_DEFAULTSA` (addr; optional, 0=NULL)
@@ -98,6 +108,7 @@ pub extern "C" fn open_printer_a(p_printer_name : UInt64, ph_printer : Bytes, p_
 
 ///|
 /// Win32 API `OpenPrinterW` (`winspool.drv`).
+/// The OpenPrinter function retrieves a handle to the specified printer or print server or other types of handles in the print subsystem.
 /// - `p_printer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_printer`: ptr (buffer)
 /// - `p_default`: `*PRINTER_DEFAULTSW` (addr; optional, 0=NULL)
@@ -108,6 +119,7 @@ pub extern "C" fn open_printer_w(p_printer_name : UInt64, ph_printer : Bytes, p_
 
 ///|
 /// Win32 API `ReadPrinter` (`winspool.drv`).
+/// The ReadPrinter function retrieves data from the specified printer.
 /// - `p_buf`: ptr (addr; 0=NULL)
 /// - `p_no_bytes_read`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/readprinter>
@@ -117,12 +129,14 @@ pub extern "C" fn read_printer_sys(h_printer : UInt64, p_buf : UInt64, cb_buf : 
 
 ///|
 /// Win32 API `StartPagePrinter` (`winspool.drv`).
+/// The StartPagePrinter function notifies the spooler that a page is about to be printed on the specified printer.
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/startpageprinter>
 #cfg(platform="windows")
 pub extern "C" fn start_page_printer(h_printer : UInt64) -> Int32 = "StartPagePrinter"
 
 ///|
 /// Win32 API `WritePrinter` (`winspool.drv`).
+/// The WritePrinter function notifies the print spooler that data should be written to the specified printer.
 /// - `p_buf`: ptr (addr; 0=NULL)
 /// - `pc_written`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/printdocs/writeprinter>
@@ -132,6 +146,7 @@ pub extern "C" fn write_printer_sys(h_printer : UInt64, p_buf : UInt64, cb_buf :
 
 ///|
 /// `ClosePrinter` (`winspool.drv`), idiomatic form of the raw `close_printer_sys`.
+/// The ClosePrinter function closes the specified printer object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/closeprinter>
@@ -149,6 +164,7 @@ pub fn close_printer(printer : UInt64) -> Unit raise @Win32Runtime.Win32Failure 
 
 ///|
 /// `EnumPrintersW` (`winspool.drv`), idiomatic form of the raw `enum_printers_w`.
+/// The EnumPrinters function enumerates available printers, print servers, domains, or print providers.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -177,6 +193,7 @@ pub fn enum_printers(level : UInt32, cb_buf : UInt32, flags? : UInt32 = 0U, name
 
 ///|
 /// `GetDefaultPrinterW` (`winspool.drv`), idiomatic form of the raw `get_default_printer_w`.
+/// The GetDefaultPrinter function retrieves the printer name of the default printer for the current user on the local computer.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/getdefaultprinter>
 #cfg(platform="windows")
@@ -195,6 +212,7 @@ pub fn get_default_printer(pcch_buffer : Bytes, buffer? : FixedArray[Byte]) -> B
 
 ///|
 /// `OpenPrinterW` (`winspool.drv`), idiomatic form of the raw `open_printer_w`.
+/// The OpenPrinter function retrieves a handle to the specified printer or print server or other types of handles in the print subsystem.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -218,6 +236,7 @@ pub fn open_printer(printer_name? : String, default? : UInt64 = 0UL) -> UInt64 r
 
 ///|
 /// `ReadPrinter` (`winspool.drv`), idiomatic form of the raw `read_printer_sys`.
+/// The ReadPrinter function retrieves data from the specified printer.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/readprinter>
@@ -240,6 +259,7 @@ pub fn read_printer(printer : UInt64, buf : FixedArray[Byte], cb_buf : UInt32) -
 
 ///|
 /// `WritePrinter` (`winspool.drv`), idiomatic form of the raw `write_printer_sys`.
+/// The WritePrinter function notifies the print spooler that data should be written to the specified printer.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/printdocs/writeprinter>

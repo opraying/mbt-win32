@@ -7,98 +7,122 @@ pub const WIN32_PACKAGE : String = "D2d1"
 
 ///|
 /// `sizeof(D2D1_BITMAP_BRUSH_PROPERTIES)` (x64 bytes).
+/// Describes the extend modes and the interpolation mode of an ID2D1BitmapBrush. (D2D1_BITMAP_BRUSH_PROPERTIES)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_bitmap_brush_properties>
 pub const SIZEOF_D2D1_BITMAP_BRUSH_PROPERTIES : Int = 12
 ///|
 /// `sizeof(D2D1_BITMAP_PROPERTIES)` (x64 bytes).
+/// Describes the pixel format and dpi of a bitmap.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_bitmap_properties>
 pub const SIZEOF_D2D1_BITMAP_PROPERTIES : Int = 16
 ///|
 /// `sizeof(D2D1_BRUSH_PROPERTIES)` (x64 bytes).
+/// Describes the opacity and transformation of a brush.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_brush_properties>
 pub const SIZEOF_D2D1_BRUSH_PROPERTIES : Int = 28
 ///|
 /// `sizeof(D2D1_COLOR_F)` (x64 bytes).
+/// Describes the red, green, blue, and alpha components of a color. | D2D1_COLOR_F (D2DBaseTypes.h)
 /// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/d2d1-color-f>
 pub const SIZEOF_D2D1_COLOR_F : Int = 16
 ///|
 /// `sizeof(D2D1_DRAWING_STATE_DESCRIPTION)` (x64 bytes).
+/// Describes the drawing state of a render target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_drawing_state_description>
 pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION : Int = 48
 ///|
 /// `sizeof(D2D1_ELLIPSE)` (x64 bytes).
+/// Contains the center point, x-radius, and y-radius of an ellipse.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_ellipse>
 pub const SIZEOF_D2D1_ELLIPSE : Int = 16
 ///|
 /// `sizeof(D2D1_FACTORY_OPTIONS)` (x64 bytes).
+/// Contains the debugging level of an ID2D1Factory object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_factory_options>
 pub const SIZEOF_D2D1_FACTORY_OPTIONS : Int = 4
 ///|
 /// `sizeof(D2D1_GRADIENT_STOP)` (x64 bytes).
+/// Contains the position and color of a gradient stop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_gradient_stop>
 pub const SIZEOF_D2D1_GRADIENT_STOP : Int = 20
 ///|
 /// `sizeof(D2D1_HWND_RENDER_TARGET_PROPERTIES)` (x64 bytes).
+/// Contains the HWND, pixel size, and presentation options for an ID2D1HwndRenderTarget.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_hwnd_render_target_properties>
 pub const SIZEOF_D2D1_HWND_RENDER_TARGET_PROPERTIES : Int = 24
 ///|
 /// `sizeof(D2D1_LAYER_PARAMETERS)` (x64 bytes).
+/// Contains the content bounds, mask information, opacity settings, and other options for a layer resource. (D2D1_LAYER_PARAMETERS)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_layer_parameters>
 pub const SIZEOF_D2D1_LAYER_PARAMETERS : Int = 72
 ///|
 /// `sizeof(D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES)` (x64 bytes).
+/// Contains the starting point and endpoint of the gradient axis for an ID2D1LinearGradientBrush.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_linear_gradient_brush_properties>
 pub const SIZEOF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES : Int = 16
 ///|
 /// `sizeof(D2D1_PIXEL_FORMAT)` (x64 bytes).
+/// Contains the data format and alpha mode for a bitmap or render target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d1_pixel_format>
 pub const SIZEOF_D2D1_PIXEL_FORMAT : Int = 8
 ///|
 /// `sizeof(D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES)` (x64 bytes).
+/// Contains the gradient origin offset and the size and position of the gradient ellipse for an ID2D1RadialGradientBrush.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_radial_gradient_brush_properties>
 pub const SIZEOF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES : Int = 24
 ///|
 /// `sizeof(D2D1_RENDER_TARGET_PROPERTIES)` (x64 bytes).
+/// Contains rendering options (hardware or software), pixel format, DPI information, remoting options, and Direct3D support requirements for a render target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_render_target_properties>
 pub const SIZEOF_D2D1_RENDER_TARGET_PROPERTIES : Int = 28
 ///|
 /// `sizeof(D2D1_ROUNDED_RECT)` (x64 bytes).
+/// Contains the dimensions and corner radii of a rounded rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_rounded_rect>
 pub const SIZEOF_D2D1_ROUNDED_RECT : Int = 24
 ///|
 /// `sizeof(D2D1_STROKE_STYLE_PROPERTIES)` (x64 bytes).
+/// Describes the stroke that outlines a shape. (D2D1_STROKE_STYLE_PROPERTIES)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_stroke_style_properties>
 pub const SIZEOF_D2D1_STROKE_STYLE_PROPERTIES : Int = 28
 ///|
 /// `sizeof(D2D_MATRIX_3X2_F)` (x64 bytes).
+/// Represents a 3-by-2 matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_3x2_f>
 pub const SIZEOF_D2D_MATRIX_3X2_F : Int = 24
 ///|
 /// `sizeof(D2D_POINT_2F)` (x64 bytes).
+/// Represents an x-coordinate and y-coordinate pair, expressed as floating-point values, in two-dimensional space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2f>
 pub const SIZEOF_D2D_POINT_2F : Int = 8
 ///|
 /// `sizeof(D2D_POINT_2U)` (x64 bytes).
+/// Represents an x-coordinate and y-coordinate pair, expressed as an unsigned 32-bit integer value, in two-dimensional space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2u>
 pub const SIZEOF_D2D_POINT_2U : Int = 8
 ///|
 /// `sizeof(D2D_RECT_F)` (x64 bytes).
+/// Represents a rectangle defined by the coordinates of the upper-left corner (left, top) and the coordinates of the lower-right corner (right, bottom).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_f>
 pub const SIZEOF_D2D_RECT_F : Int = 16
 ///|
 /// `sizeof(D2D_RECT_U)` (x64 bytes).
+/// Represents a rectangle defined by the upper-left corner pair of coordinates (left,top) and the lower-right corner pair of coordinates (right, bottom). These coordinates are expressed as a 32-bit integer values.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_u>
 pub const SIZEOF_D2D_RECT_U : Int = 16
 ///|
 /// `sizeof(D2D_SIZE_F)` (x64 bytes).
+/// Stores an ordered pair of floating-point values, typically the width and height of a rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_f>
 pub const SIZEOF_D2D_SIZE_F : Int = 8
 ///|
 /// `sizeof(D2D_SIZE_U)` (x64 bytes).
+/// Stores an ordered pair of integers, typically the width and height of a rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_u>
 pub const SIZEOF_D2D_SIZE_U : Int = 8
 ///|
 /// `sizeof(DWRITE_GLYPH_RUN)` (x64 bytes).
+/// Contains the information needed by renderers to draw glyph runs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_glyph_run>
 pub const SIZEOF_DWRITE_GLYPH_RUN : Int = 48
 
@@ -397,9 +421,11 @@ pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
 
 ///|
 /// Win32 API `D2D1CreateFactory` (`d2d1.dll`).
+/// D2D1CreateFactory(D2D1_FACTORY_TYPE,REFIID,D2D1_FACTORY_OPTIONS*,void**) creates a factory object that can be used to create Direct2D resources.
 /// - `riid`: `*Guid` (buffer)
 /// - `p_factory_options`: `*D2D1_FACTORY_OPTIONS` (addr; optional, 0=NULL)
 /// - `pp_i_factory`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1createfactory>
 #cfg(platform="windows")
 #borrow(riid, pp_i_factory)
@@ -407,7 +433,9 @@ pub extern "C" fn d2d1_create_factory(factory_type : Int32, riid : Bytes, p_fact
 
 ///|
 /// Win32 API `D2D1InvertMatrix` (`d2d1.dll`).
+/// Tries to invert the specified matrix.
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1invertmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -415,7 +443,9 @@ pub extern "C" fn d2d1_invert_matrix(matrix : Bytes) -> Int32 = "D2D1InvertMatri
 
 ///|
 /// Win32 API `D2D1IsMatrixInvertible` (`d2d1.dll`).
+/// Indicates whether the specified matrix is invertible.
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1ismatrixinvertible>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -423,8 +453,10 @@ pub extern "C" fn d2d1_is_matrix_invertible(matrix : Bytes) -> Int32 = "D2D1IsMa
 
 ///|
 /// Win32 API `D2D1MakeRotateMatrix` (`d2d1.dll`).
+/// Creates a rotation transformation that rotates by the specified angle about the specified point.
 /// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makerotatematrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -432,8 +464,10 @@ pub extern "C" fn d2d1_make_rotate_matrix(angle : Float, center : UInt64, matrix
 
 ///|
 /// Win32 API `D2D1MakeSkewMatrix` (`d2d1.dll`).
+/// Creates a skew transformation that has the specified x-axis angle, y-axis angle, and center point.
 /// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makeskewmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -459,6 +493,7 @@ pub fn iid_id2d1_bitmap() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Bitmap` (inherits `ID2D1Image`).
+/// Represents a bitmap that has been bound to an ID2D1RenderTarget.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1bitmap>
 pub struct ID2D1Bitmap {
   priv ptr : @Win32Runtime.ComPtr
@@ -519,6 +554,8 @@ pub fn ID2D1Bitmap::get_factory(self : ID2D1Bitmap, factory : UInt64) -> Unit {
 
 ///|
 /// vtable[4]: `ID2D1Bitmap::GetSize`
+/// Returns the size, in device-independent pixels (DIPs), of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-getsize>
 /// Returns `D2D_SIZE_F` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1Bitmap::get_size(self : ID2D1Bitmap) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -529,6 +566,8 @@ pub fn ID2D1Bitmap::get_size(self : ID2D1Bitmap) -> Bytes {
 
 ///|
 /// vtable[5]: `ID2D1Bitmap::GetPixelSize`
+/// Returns the size, in device-dependent units (pixels), of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-getpixelsize>
 /// Returns `D2D_SIZE_U` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1Bitmap::get_pixel_size(self : ID2D1Bitmap) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -539,6 +578,8 @@ pub fn ID2D1Bitmap::get_pixel_size(self : ID2D1Bitmap) -> Bytes {
 
 ///|
 /// vtable[6]: `ID2D1Bitmap::GetPixelFormat`
+/// Retrieves the pixel format and alpha mode of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-getpixelformat>
 /// Returns `D2D1_PIXEL_FORMAT` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1Bitmap::get_pixel_format(self : ID2D1Bitmap) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -549,24 +590,32 @@ pub fn ID2D1Bitmap::get_pixel_format(self : ID2D1Bitmap) -> Bytes {
 
 ///|
 /// vtable[7]: `ID2D1Bitmap::GetDpi`
+/// Return the dots per inch (DPI) of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-getdpi>
 pub fn ID2D1Bitmap::get_dpi(self : ID2D1Bitmap, dpi_x : UInt64, dpi_y : UInt64) -> Unit {
   ignore(self.ptr.call2(7, dpi_x, dpi_y))
 }
 
 ///|
 /// vtable[8]: `ID2D1Bitmap::CopyFromBitmap`
+/// Copies the specified region from the specified bitmap into the current bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-copyfrombitmap>
 pub fn ID2D1Bitmap::copy_from_bitmap(self : ID2D1Bitmap, dest_point : UInt64, bitmap : UInt64, src_rect : UInt64) -> Int32 {
   self.ptr.call3(8, dest_point, bitmap, src_rect)
 }
 
 ///|
 /// vtable[9]: `ID2D1Bitmap::CopyFromRenderTarget`
+/// Copies the specified region from the specified render target into the current bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-copyfromrendertarget>
 pub fn ID2D1Bitmap::copy_from_render_target(self : ID2D1Bitmap, dest_point : UInt64, render_target : UInt64, src_rect : UInt64) -> Int32 {
   self.ptr.call3(9, dest_point, render_target, src_rect)
 }
 
 ///|
 /// vtable[10]: `ID2D1Bitmap::CopyFromMemory`
+/// Copies the specified region from memory into the current bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1bitmap-copyfrommemory>
 pub fn ID2D1Bitmap::copy_from_memory(self : ID2D1Bitmap, dst_rect : UInt64, src_data : UInt64, pitch : UInt32) -> Int32 {
   self.ptr.call3(10, dst_rect, src_data, pitch.to_uint64())
 }
@@ -591,6 +640,7 @@ pub fn iid_id2d1_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Factory` (inherits `IUnknown`).
+/// Creates Direct2D resources. (ID2D1Factory)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1factory>
 pub struct ID2D1Factory {
   priv ptr : @Win32Runtime.ComPtr
@@ -645,84 +695,112 @@ pub fn ID2D1Factory::add_ref(self : ID2D1Factory) -> UInt32 {
 
 ///|
 /// vtable[3]: `ID2D1Factory::ReloadSystemMetrics`
+/// Forces the factory to refresh any system defaults that it might have changed since factory creation.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-reloadsystemmetrics>
 pub fn ID2D1Factory::reload_system_metrics(self : ID2D1Factory) -> Int32 {
   self.ptr.call0(3)
 }
 
 ///|
 /// vtable[4]: `ID2D1Factory::GetDesktopDpi`
+/// Retrieves the current desktop dots per inch (DPI). To refresh this value, call ReloadSystemMetrics.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-getdesktopdpi>
 pub fn ID2D1Factory::get_desktop_dpi(self : ID2D1Factory, dpi_x : UInt64, dpi_y : UInt64) -> Unit {
   ignore(self.ptr.call2(4, dpi_x, dpi_y))
 }
 
 ///|
 /// vtable[5]: `ID2D1Factory::CreateRectangleGeometry`
+/// Creates an ID2D1RectangleGeometry.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createrectanglegeometry>
 pub fn ID2D1Factory::create_rectangle_geometry(self : ID2D1Factory, rectangle : UInt64, rectangle_geometry : UInt64) -> Int32 {
   self.ptr.call2(5, rectangle, rectangle_geometry)
 }
 
 ///|
 /// vtable[6]: `ID2D1Factory::CreateRoundedRectangleGeometry`
+/// Creates an ID2D1RoundedRectangleGeometry.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createroundedrectanglegeometry>
 pub fn ID2D1Factory::create_rounded_rectangle_geometry(self : ID2D1Factory, rounded_rectangle : UInt64, rounded_rectangle_geometry : UInt64) -> Int32 {
   self.ptr.call2(6, rounded_rectangle, rounded_rectangle_geometry)
 }
 
 ///|
 /// vtable[7]: `ID2D1Factory::CreateEllipseGeometry`
+/// Creates an ID2D1EllipseGeometry.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createellipsegeometry>
 pub fn ID2D1Factory::create_ellipse_geometry(self : ID2D1Factory, ellipse : UInt64, ellipse_geometry : UInt64) -> Int32 {
   self.ptr.call2(7, ellipse, ellipse_geometry)
 }
 
 ///|
 /// vtable[8]: `ID2D1Factory::CreateGeometryGroup`
+/// Creates an ID2D1GeometryGroup, which is an object that holds other geometries.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-creategeometrygroup>
 pub fn ID2D1Factory::create_geometry_group(self : ID2D1Factory, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32, geometry_group : UInt64) -> Int32 {
   self.ptr.call4(8, fill_mode.to_int64().reinterpret_as_uint64(), geometries, geometries_count.to_uint64(), geometry_group)
 }
 
 ///|
 /// vtable[9]: `ID2D1Factory::CreateTransformedGeometry`
+/// Transforms the specified geometry and stores the result as an ID2D1TransformedGeometry object.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createtransformedgeometry>
 pub fn ID2D1Factory::create_transformed_geometry(self : ID2D1Factory, source_geometry : UInt64, transform : UInt64, transformed_geometry : UInt64) -> Int32 {
   self.ptr.call3(9, source_geometry, transform, transformed_geometry)
 }
 
 ///|
 /// vtable[10]: `ID2D1Factory::CreatePathGeometry`
+/// Creates an empty ID2D1PathGeometry.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-createpathgeometry>
 pub fn ID2D1Factory::create_path_geometry(self : ID2D1Factory, path_geometry : UInt64) -> Int32 {
   self.ptr.call1(10, path_geometry)
 }
 
 ///|
 /// vtable[11]: `ID2D1Factory::CreateStrokeStyle`
+/// Creates an ID2D1StrokeStyle that describes start cap, dash pattern, and other features of a stroke.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createstrokestyle>
 pub fn ID2D1Factory::create_stroke_style(self : ID2D1Factory, stroke_style_properties : UInt64, dashes : UInt64, dashes_count : UInt32, stroke_style : UInt64) -> Int32 {
   self.ptr.call4(11, stroke_style_properties, dashes, dashes_count.to_uint64(), stroke_style)
 }
 
 ///|
 /// vtable[12]: `ID2D1Factory::CreateDrawingStateBlock`
+/// Creates an ID2D1DrawingStateBlock that can be used with the SaveDrawingState and RestoreDrawingState methods of a render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createdrawingstateblock>
 pub fn ID2D1Factory::create_drawing_state_block(self : ID2D1Factory, drawing_state_description : UInt64, text_rendering_params : UInt64, drawing_state_block : UInt64) -> Int32 {
   self.ptr.call3(12, drawing_state_description, text_rendering_params, drawing_state_block)
 }
 
 ///|
 /// vtable[13]: `ID2D1Factory::CreateWicBitmapRenderTarget`
+/// Creates a render target that renders to a Microsoft Windows Imaging Component (WIC) bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createwicbitmaprendertarget>
 pub fn ID2D1Factory::create_wic_bitmap_render_target(self : ID2D1Factory, target : UInt64, render_target_properties : UInt64, render_target : UInt64) -> Int32 {
   self.ptr.call3(13, target, render_target_properties, render_target)
 }
 
 ///|
 /// vtable[14]: `ID2D1Factory::CreateHwndRenderTarget`
+/// Creates an ID2D1HwndRenderTarget, a render target that renders to a window.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1factory-createhwndrendertarget>
 pub fn ID2D1Factory::create_hwnd_render_target(self : ID2D1Factory, render_target_properties : UInt64, hwnd_render_target_properties : UInt64, hwnd_render_target : UInt64) -> Int32 {
   self.ptr.call3(14, render_target_properties, hwnd_render_target_properties, hwnd_render_target)
 }
 
 ///|
 /// vtable[15]: `ID2D1Factory::CreateDxgiSurfaceRenderTarget`
+/// Creates a render target that draws to a DirectX Graphics Infrastructure (DXGI) surface. (overload 1/2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-createdxgisurfacerendertarget(idxgisurface_constd2d1_render_target_properties__id2d1rendertarget)>
 pub fn ID2D1Factory::create_dxgi_surface_render_target(self : ID2D1Factory, dxgi_surface : UInt64, render_target_properties : UInt64, render_target : UInt64) -> Int32 {
   self.ptr.call3(15, dxgi_surface, render_target_properties, render_target)
 }
 
 ///|
 /// vtable[16]: `ID2D1Factory::CreateDCRenderTarget`
+/// Creates a render target that draws to a Windows Graphics Device Interface (GDI) device context.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1factory-createdcrendertarget>
 pub fn ID2D1Factory::create_dc_render_target(self : ID2D1Factory, render_target_properties : UInt64, dc_render_target : UInt64) -> Int32 {
   self.ptr.call2(16, render_target_properties, dc_render_target)
 }
@@ -747,6 +825,7 @@ pub fn iid_id2d1_image() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Image` (inherits `ID2D1Resource`).
+/// Represents a producer of pixels that can fill an arbitrary 2D plane. (ID2D1Image)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1image>
 pub struct ID2D1Image {
   priv ptr : @Win32Runtime.ComPtr
@@ -825,6 +904,7 @@ pub fn iid_id2d1_render_target() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1RenderTarget` (inherits `ID2D1Resource`).
+/// Represents an object that can receive drawing commands. Interfaces that inherit from ID2D1RenderTarget render the drawing commands they receive in different ways.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1rendertarget>
 pub struct ID2D1RenderTarget {
   priv ptr : @Win32Runtime.ComPtr
@@ -885,6 +965,8 @@ pub fn ID2D1RenderTarget::get_factory(self : ID2D1RenderTarget, factory : UInt64
 
 ///|
 /// vtable[4]: `ID2D1RenderTarget::CreateBitmap`
+/// Creates a Direct2D bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createbitmap>
 /// `size`: `D2D_SIZE_U` by value (8 bytes, passed in an integer register).
 pub fn ID2D1RenderTarget::create_bitmap(self : ID2D1RenderTarget, size : Bytes, src_data : UInt64, pitch : UInt32, bitmap_properties : UInt64, bitmap : UInt64) -> Int32 {
   self.ptr.call5(4, @Win32Runtime.struct_arg(size, 8), src_data, pitch.to_uint64(), bitmap_properties, bitmap)
@@ -892,66 +974,88 @@ pub fn ID2D1RenderTarget::create_bitmap(self : ID2D1RenderTarget, size : Bytes, 
 
 ///|
 /// vtable[5]: `ID2D1RenderTarget::CreateBitmapFromWicBitmap`
+/// Creates an ID2D1Bitmap by copying the specified Microsoft Windows Imaging Component (WIC) bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createbitmapfromwicbitmap>
 pub fn ID2D1RenderTarget::create_bitmap_from_wic_bitmap(self : ID2D1RenderTarget, wic_bitmap_source : UInt64, bitmap_properties : UInt64, bitmap : UInt64) -> Int32 {
   self.ptr.call3(5, wic_bitmap_source, bitmap_properties, bitmap)
 }
 
 ///|
 /// vtable[6]: `ID2D1RenderTarget::CreateSharedBitmap`
+/// Creates an ID2D1Bitmap whose data is shared with another resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-createsharedbitmap>
 pub fn ID2D1RenderTarget::create_shared_bitmap(self : ID2D1RenderTarget, riid : UInt64, data : UInt64, bitmap_properties : UInt64, bitmap : UInt64) -> Int32 {
   self.ptr.call4(6, riid, data, bitmap_properties, bitmap)
 }
 
 ///|
 /// vtable[7]: `ID2D1RenderTarget::CreateBitmapBrush`
+/// Creates an ID2D1BitmapBrush from the specified bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createbitmapbrush>
 pub fn ID2D1RenderTarget::create_bitmap_brush(self : ID2D1RenderTarget, bitmap : UInt64, bitmap_brush_properties : UInt64, brush_properties : UInt64, bitmap_brush : UInt64) -> Int32 {
   self.ptr.call4(7, bitmap, bitmap_brush_properties, brush_properties, bitmap_brush)
 }
 
 ///|
 /// vtable[8]: `ID2D1RenderTarget::CreateSolidColorBrush`
+/// Creates a new ID2D1SolidColorBrush that can be used to paint areas with a solid color.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createsolidcolorbrush>
 pub fn ID2D1RenderTarget::create_solid_color_brush(self : ID2D1RenderTarget, color : UInt64, brush_properties : UInt64, solid_color_brush : UInt64) -> Int32 {
   self.ptr.call3(8, color, brush_properties, solid_color_brush)
 }
 
 ///|
 /// vtable[9]: `ID2D1RenderTarget::CreateGradientStopCollection`
+/// Creates an ID2D1GradientStopCollection from the specified array of D2D1_GRADIENT_STOP structures.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-creategradientstopcollection>
 pub fn ID2D1RenderTarget::create_gradient_stop_collection(self : ID2D1RenderTarget, gradient_stops : UInt64, gradient_stops_count : UInt32, color_interpolation_gamma : Int32, extend_mode : Int32, gradient_stop_collection : UInt64) -> Int32 {
   self.ptr.call5(9, gradient_stops, gradient_stops_count.to_uint64(), color_interpolation_gamma.to_int64().reinterpret_as_uint64(), extend_mode.to_int64().reinterpret_as_uint64(), gradient_stop_collection)
 }
 
 ///|
 /// vtable[10]: `ID2D1RenderTarget::CreateLinearGradientBrush`
+/// Creates an ID2D1LinearGradientBrush object for painting areas with a linear gradient.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createlineargradientbrush>
 pub fn ID2D1RenderTarget::create_linear_gradient_brush(self : ID2D1RenderTarget, linear_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : UInt64, linear_gradient_brush : UInt64) -> Int32 {
   self.ptr.call4(10, linear_gradient_brush_properties, brush_properties, gradient_stop_collection, linear_gradient_brush)
 }
 
 ///|
 /// vtable[11]: `ID2D1RenderTarget::CreateRadialGradientBrush`
+/// Creates an ID2D1RadialGradientBrush object that can be used to paint areas with a radial gradient.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createradialgradientbrush>
 pub fn ID2D1RenderTarget::create_radial_gradient_brush(self : ID2D1RenderTarget, radial_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : UInt64, radial_gradient_brush : UInt64) -> Int32 {
   self.ptr.call4(11, radial_gradient_brush_properties, brush_properties, gradient_stop_collection, radial_gradient_brush)
 }
 
 ///|
 /// vtable[12]: `ID2D1RenderTarget::CreateCompatibleRenderTarget`
+/// Creates a new bitmap render target for use during intermediate offscreen drawing that is compatible with the current render target .
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createcompatiblerendertarget>
 pub fn ID2D1RenderTarget::create_compatible_render_target(self : ID2D1RenderTarget, desired_size : UInt64, desired_pixel_size : UInt64, desired_format : UInt64, options : Int32, bitmap_render_target : UInt64) -> Int32 {
   self.ptr.call5(12, desired_size, desired_pixel_size, desired_format, options.to_int64().reinterpret_as_uint64(), bitmap_render_target)
 }
 
 ///|
 /// vtable[13]: `ID2D1RenderTarget::CreateLayer`
+/// Creates a layer resource that can be used with this render target and its compatible render targets.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-createlayer>
 pub fn ID2D1RenderTarget::create_layer(self : ID2D1RenderTarget, size : UInt64, layer : UInt64) -> Int32 {
   self.ptr.call2(13, size, layer)
 }
 
 ///|
 /// vtable[14]: `ID2D1RenderTarget::CreateMesh`
+/// Create a mesh that uses triangles to describe a shape.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-createmesh>
 pub fn ID2D1RenderTarget::create_mesh(self : ID2D1RenderTarget, mesh : UInt64) -> Int32 {
   self.ptr.call1(14, mesh)
 }
 
 ///|
 /// vtable[15]: `ID2D1RenderTarget::DrawLine`
+/// Draws a line between the specified points using the specified stroke style.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-drawline>
 /// `point0`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
 /// `point1`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
 pub fn ID2D1RenderTarget::draw_line(self : ID2D1RenderTarget, point0 : Bytes, point1 : Bytes, brush : UInt64, stroke_width : Float, stroke_style : UInt64) -> Unit {
@@ -960,78 +1064,104 @@ pub fn ID2D1RenderTarget::draw_line(self : ID2D1RenderTarget, point0 : Bytes, po
 
 ///|
 /// vtable[16]: `ID2D1RenderTarget::DrawRectangle`
+/// Draws the outline of a rectangle that has the specified dimensions and stroke style.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-drawrectangle>
 pub fn ID2D1RenderTarget::draw_rectangle(self : ID2D1RenderTarget, rect : UInt64, brush : UInt64, stroke_width : Float, stroke_style : UInt64) -> Unit {
   ignore(self.ptr.callf_i64(16, rect, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4))
 }
 
 ///|
 /// vtable[17]: `ID2D1RenderTarget::FillRectangle`
+/// Paints the interior of the specified rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-fillrectangle>
 pub fn ID2D1RenderTarget::fill_rectangle(self : ID2D1RenderTarget, rect : UInt64, brush : UInt64) -> Unit {
   ignore(self.ptr.call2(17, rect, brush))
 }
 
 ///|
 /// vtable[18]: `ID2D1RenderTarget::DrawRoundedRectangle`
+/// Draws the outline of the specified rounded rectangle using the specified stroke style.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-drawroundedrectangle>
 pub fn ID2D1RenderTarget::draw_rounded_rectangle(self : ID2D1RenderTarget, rounded_rect : UInt64, brush : UInt64, stroke_width : Float, stroke_style : UInt64) -> Unit {
   ignore(self.ptr.callf_i64(18, rounded_rect, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4))
 }
 
 ///|
 /// vtable[19]: `ID2D1RenderTarget::FillRoundedRectangle`
+/// Paints the interior of the specified rounded rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-fillroundedrectangle>
 pub fn ID2D1RenderTarget::fill_rounded_rectangle(self : ID2D1RenderTarget, rounded_rect : UInt64, brush : UInt64) -> Unit {
   ignore(self.ptr.call2(19, rounded_rect, brush))
 }
 
 ///|
 /// vtable[20]: `ID2D1RenderTarget::DrawEllipse`
+/// Draws the outline of an ellipse with the specified dimensions and stroke.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-drawellipse>
 pub fn ID2D1RenderTarget::draw_ellipse(self : ID2D1RenderTarget, ellipse : UInt64, brush : UInt64, stroke_width : Float, stroke_style : UInt64) -> Unit {
   ignore(self.ptr.callf_i64(20, ellipse, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4))
 }
 
 ///|
 /// vtable[21]: `ID2D1RenderTarget::FillEllipse`
+/// Paints the interior of the specified ellipse.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-fillellipse>
 pub fn ID2D1RenderTarget::fill_ellipse(self : ID2D1RenderTarget, ellipse : UInt64, brush : UInt64) -> Unit {
   ignore(self.ptr.call2(21, ellipse, brush))
 }
 
 ///|
 /// vtable[22]: `ID2D1RenderTarget::DrawGeometry`
+/// Draws the outline of the specified geometry using the specified stroke style.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-drawgeometry>
 pub fn ID2D1RenderTarget::draw_geometry(self : ID2D1RenderTarget, geometry : UInt64, brush : UInt64, stroke_width : Float, stroke_style : UInt64) -> Unit {
   ignore(self.ptr.callf_i64(22, geometry, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4))
 }
 
 ///|
 /// vtable[23]: `ID2D1RenderTarget::FillGeometry`
+/// Paints the interior of the specified geometry.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-fillgeometry>
 pub fn ID2D1RenderTarget::fill_geometry(self : ID2D1RenderTarget, geometry : UInt64, brush : UInt64, opacity_brush : UInt64) -> Unit {
   ignore(self.ptr.call3(23, geometry, brush, opacity_brush))
 }
 
 ///|
 /// vtable[24]: `ID2D1RenderTarget::FillMesh`
+/// Paints the interior of the specified mesh.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-fillmesh>
 pub fn ID2D1RenderTarget::fill_mesh(self : ID2D1RenderTarget, mesh : UInt64, brush : UInt64) -> Unit {
   ignore(self.ptr.call2(24, mesh, brush))
 }
 
 ///|
 /// vtable[25]: `ID2D1RenderTarget::FillOpacityMask`
+/// Applies the opacity mask described by the specified bitmap to a brush and uses that brush to paint a region of the render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-fillopacitymask>
 pub fn ID2D1RenderTarget::fill_opacity_mask(self : ID2D1RenderTarget, opacity_mask : UInt64, brush : UInt64, content : Int32, destination_rectangle : UInt64, source_rectangle : UInt64) -> Unit {
   ignore(self.ptr.call5(25, opacity_mask, brush, content.to_int64().reinterpret_as_uint64(), destination_rectangle, source_rectangle))
 }
 
 ///|
 /// vtable[26]: `ID2D1RenderTarget::DrawBitmap`
+/// Draws the specified ID2D1Bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-drawbitmap>
 pub fn ID2D1RenderTarget::draw_bitmap(self : ID2D1RenderTarget, bitmap : UInt64, destination_rectangle : UInt64, opacity : Float, interpolation_mode : Int32, source_rectangle : UInt64) -> Unit {
   ignore(self.ptr.callf_i64(26, bitmap, destination_rectangle, @Win32Runtime.f32_arg(opacity), interpolation_mode.to_int64().reinterpret_as_uint64(), source_rectangle, 0UL, 4))
 }
 
 ///|
 /// vtable[27]: `ID2D1RenderTarget::DrawText`
+/// Draws the specified text using the format information provided by an IDWriteTextFormat object.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-drawtext>
 pub fn ID2D1RenderTarget::draw_text(self : ID2D1RenderTarget, string : UInt64, string_length : UInt32, text_format : UInt64, layout_rect : UInt64, default_fill_brush : UInt64, options : Int32, measuring_mode : Int32) -> Unit {
   ignore(self.ptr.call7(27, string, string_length.to_uint64(), text_format, layout_rect, default_fill_brush, options.to_int64().reinterpret_as_uint64(), measuring_mode.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[28]: `ID2D1RenderTarget::DrawTextLayout`
+/// Draws the formatted text described by the specified IDWriteTextLayout object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-drawtextlayout>
 /// `origin`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
 pub fn ID2D1RenderTarget::draw_text_layout(self : ID2D1RenderTarget, origin : Bytes, text_layout : UInt64, default_fill_brush : UInt64, options : Int32) -> Unit {
   ignore(self.ptr.call4(28, @Win32Runtime.struct_arg(origin, 8), text_layout, default_fill_brush, options.to_int64().reinterpret_as_uint64()))
@@ -1039,6 +1169,8 @@ pub fn ID2D1RenderTarget::draw_text_layout(self : ID2D1RenderTarget, origin : By
 
 ///|
 /// vtable[29]: `ID2D1RenderTarget::DrawGlyphRun`
+/// Draws the specified glyphs.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-drawglyphrun>
 /// `baseline_origin`: `D2D_POINT_2F` by value (8 bytes, passed in an integer register).
 pub fn ID2D1RenderTarget::draw_glyph_run(self : ID2D1RenderTarget, baseline_origin : Bytes, glyph_run : UInt64, foreground_brush : UInt64, measuring_mode : Int32) -> Unit {
   ignore(self.ptr.call4(29, @Win32Runtime.struct_arg(baseline_origin, 8), glyph_run, foreground_brush, measuring_mode.to_int64().reinterpret_as_uint64()))
@@ -1046,126 +1178,168 @@ pub fn ID2D1RenderTarget::draw_glyph_run(self : ID2D1RenderTarget, baseline_orig
 
 ///|
 /// vtable[30]: `ID2D1RenderTarget::SetTransform`
+/// Applies the specified transform to the render target, replacing the existing transformation. All subsequent drawing operations occur in the transformed space.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-settransform>
 pub fn ID2D1RenderTarget::set_transform(self : ID2D1RenderTarget, transform : UInt64) -> Unit {
   ignore(self.ptr.call1(30, transform))
 }
 
 ///|
 /// vtable[31]: `ID2D1RenderTarget::GetTransform`
+/// Gets the current transform of the render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-gettransform>
 pub fn ID2D1RenderTarget::get_transform(self : ID2D1RenderTarget, transform : UInt64) -> Unit {
   ignore(self.ptr.call1(31, transform))
 }
 
 ///|
 /// vtable[32]: `ID2D1RenderTarget::SetAntialiasMode`
+/// Sets the antialiasing mode of the render target. The antialiasing mode applies to all subsequent drawing operations, excluding text and glyph drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-setantialiasmode>
 pub fn ID2D1RenderTarget::set_antialias_mode(self : ID2D1RenderTarget, antialias_mode : Int32) -> Unit {
   ignore(self.ptr.call1(32, antialias_mode.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[33]: `ID2D1RenderTarget::GetAntialiasMode`
+/// Retrieves the current antialiasing mode for nontext drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getantialiasmode>
 pub fn ID2D1RenderTarget::get_antialias_mode(self : ID2D1RenderTarget) -> Int32 {
   self.ptr.call0(33)
 }
 
 ///|
 /// vtable[34]: `ID2D1RenderTarget::SetTextAntialiasMode`
+/// Specifies the antialiasing mode to use for subsequent text and glyph drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-settextantialiasmode>
 pub fn ID2D1RenderTarget::set_text_antialias_mode(self : ID2D1RenderTarget, text_antialias_mode : Int32) -> Unit {
   ignore(self.ptr.call1(34, text_antialias_mode.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[35]: `ID2D1RenderTarget::GetTextAntialiasMode`
+/// Gets the current antialiasing mode for text and glyph drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-gettextantialiasmode>
 pub fn ID2D1RenderTarget::get_text_antialias_mode(self : ID2D1RenderTarget) -> Int32 {
   self.ptr.call0(35)
 }
 
 ///|
 /// vtable[36]: `ID2D1RenderTarget::SetTextRenderingParams`
+/// Specifies text rendering options to be applied to all subsequent text and glyph drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-settextrenderingparams>
 pub fn ID2D1RenderTarget::set_text_rendering_params(self : ID2D1RenderTarget, text_rendering_params : UInt64) -> Unit {
   ignore(self.ptr.call1(36, text_rendering_params))
 }
 
 ///|
 /// vtable[37]: `ID2D1RenderTarget::GetTextRenderingParams`
+/// Retrieves the render target's current text rendering options.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-gettextrenderingparams>
 pub fn ID2D1RenderTarget::get_text_rendering_params(self : ID2D1RenderTarget, text_rendering_params : UInt64) -> Unit {
   ignore(self.ptr.call1(37, text_rendering_params))
 }
 
 ///|
 /// vtable[38]: `ID2D1RenderTarget::SetTags`
+/// Specifies a label for subsequent drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-settags>
 pub fn ID2D1RenderTarget::set_tags(self : ID2D1RenderTarget, tag1 : UInt64, tag2 : UInt64) -> Unit {
   ignore(self.ptr.call2(38, tag1, tag2))
 }
 
 ///|
 /// vtable[39]: `ID2D1RenderTarget::GetTags`
+/// Gets the label for subsequent drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-gettags>
 pub fn ID2D1RenderTarget::get_tags(self : ID2D1RenderTarget, tag1 : UInt64, tag2 : UInt64) -> Unit {
   ignore(self.ptr.call2(39, tag1, tag2))
 }
 
 ///|
 /// vtable[40]: `ID2D1RenderTarget::PushLayer`
+/// Adds the specified layer to the render target so that it receives all subsequent drawing operations until PopLayer is called. (overload 1/2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-pushlayer(constd2d1_layer_parameters_id2d1layer)>
 pub fn ID2D1RenderTarget::push_layer(self : ID2D1RenderTarget, layer_parameters : UInt64, layer : UInt64) -> Unit {
   ignore(self.ptr.call2(40, layer_parameters, layer))
 }
 
 ///|
 /// vtable[41]: `ID2D1RenderTarget::PopLayer`
+/// Stops redirecting drawing operations to the layer that is specified by the last PushLayer call.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-poplayer>
 pub fn ID2D1RenderTarget::pop_layer(self : ID2D1RenderTarget) -> Unit {
   ignore(self.ptr.call0(41))
 }
 
 ///|
 /// vtable[42]: `ID2D1RenderTarget::Flush`
+/// Executes all pending drawing commands.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-flush>
 pub fn ID2D1RenderTarget::flush(self : ID2D1RenderTarget, tag1 : UInt64, tag2 : UInt64) -> Int32 {
   self.ptr.call2(42, tag1, tag2)
 }
 
 ///|
 /// vtable[43]: `ID2D1RenderTarget::SaveDrawingState`
+/// Saves the current drawing state to the specified ID2D1DrawingStateBlock.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-savedrawingstate>
 pub fn ID2D1RenderTarget::save_drawing_state(self : ID2D1RenderTarget, drawing_state_block : UInt64) -> Unit {
   ignore(self.ptr.call1(43, drawing_state_block))
 }
 
 ///|
 /// vtable[44]: `ID2D1RenderTarget::RestoreDrawingState`
+/// Sets the render target's drawing state to that of the specified ID2D1DrawingStateBlock.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-restoredrawingstate>
 pub fn ID2D1RenderTarget::restore_drawing_state(self : ID2D1RenderTarget, drawing_state_block : UInt64) -> Unit {
   ignore(self.ptr.call1(44, drawing_state_block))
 }
 
 ///|
 /// vtable[45]: `ID2D1RenderTarget::PushAxisAlignedClip`
+/// Specifies a rectangle to which all subsequent drawing operations are clipped.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-pushaxisalignedclip>
 pub fn ID2D1RenderTarget::push_axis_aligned_clip(self : ID2D1RenderTarget, clip_rect : UInt64, antialias_mode : Int32) -> Unit {
   ignore(self.ptr.call2(45, clip_rect, antialias_mode.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[46]: `ID2D1RenderTarget::PopAxisAlignedClip`
+/// Removes the last axis-aligned clip from the render target. After this method is called, the clip is no longer applied to subsequent drawing operations.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-popaxisalignedclip>
 pub fn ID2D1RenderTarget::pop_axis_aligned_clip(self : ID2D1RenderTarget) -> Unit {
   ignore(self.ptr.call0(46))
 }
 
 ///|
 /// vtable[47]: `ID2D1RenderTarget::Clear`
+/// Clears the drawing area to the specified color.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1rendertarget-clear>
 pub fn ID2D1RenderTarget::clear(self : ID2D1RenderTarget, clear_color : UInt64) -> Unit {
   ignore(self.ptr.call1(47, clear_color))
 }
 
 ///|
 /// vtable[48]: `ID2D1RenderTarget::BeginDraw`
+/// Initiates drawing on this render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-begindraw>
 pub fn ID2D1RenderTarget::begin_draw(self : ID2D1RenderTarget) -> Unit {
   ignore(self.ptr.call0(48))
 }
 
 ///|
 /// vtable[49]: `ID2D1RenderTarget::EndDraw`
+/// Ends drawing operations on the render target and indicates the current error state and associated tags.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-enddraw>
 pub fn ID2D1RenderTarget::end_draw(self : ID2D1RenderTarget, tag1 : UInt64, tag2 : UInt64) -> Int32 {
   self.ptr.call2(49, tag1, tag2)
 }
 
 ///|
 /// vtable[50]: `ID2D1RenderTarget::GetPixelFormat`
+/// Retrieves the pixel format and alpha mode of the render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getpixelformat>
 /// Returns `D2D1_PIXEL_FORMAT` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1RenderTarget::get_pixel_format(self : ID2D1RenderTarget) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -1176,18 +1350,24 @@ pub fn ID2D1RenderTarget::get_pixel_format(self : ID2D1RenderTarget) -> Bytes {
 
 ///|
 /// vtable[51]: `ID2D1RenderTarget::SetDpi`
+/// Sets the dots per inch (DPI) of the render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-setdpi>
 pub fn ID2D1RenderTarget::set_dpi(self : ID2D1RenderTarget, dpi_x : Float, dpi_y : Float) -> Unit {
   ignore(self.ptr.callf_i64(51, @Win32Runtime.f32_arg(dpi_x), @Win32Runtime.f32_arg(dpi_y), 0UL, 0UL, 0UL, 0UL, 3))
 }
 
 ///|
 /// vtable[52]: `ID2D1RenderTarget::GetDpi`
+/// Return the render target's dots per inch (DPI).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getdpi>
 pub fn ID2D1RenderTarget::get_dpi(self : ID2D1RenderTarget, dpi_x : UInt64, dpi_y : UInt64) -> Unit {
   ignore(self.ptr.call2(52, dpi_x, dpi_y))
 }
 
 ///|
 /// vtable[53]: `ID2D1RenderTarget::GetSize`
+/// Returns the size of the render target in device-independent pixels.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getsize>
 /// Returns `D2D_SIZE_F` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1RenderTarget::get_size(self : ID2D1RenderTarget) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -1198,6 +1378,8 @@ pub fn ID2D1RenderTarget::get_size(self : ID2D1RenderTarget) -> Bytes {
 
 ///|
 /// vtable[54]: `ID2D1RenderTarget::GetPixelSize`
+/// Returns the size of the render target in device pixels.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getpixelsize>
 /// Returns `D2D_SIZE_U` by value (8 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1RenderTarget::get_pixel_size(self : ID2D1RenderTarget) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(8)
@@ -1208,12 +1390,16 @@ pub fn ID2D1RenderTarget::get_pixel_size(self : ID2D1RenderTarget) -> Bytes {
 
 ///|
 /// vtable[55]: `ID2D1RenderTarget::GetMaximumBitmapSize`
+/// Gets the maximum size, in device-dependent units (pixels), of any one bitmap dimension supported by the render target.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-getmaximumbitmapsize>
 pub fn ID2D1RenderTarget::get_maximum_bitmap_size(self : ID2D1RenderTarget) -> UInt32 {
   self.ptr.call0(55).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[56]: `ID2D1RenderTarget::IsSupported`
+/// Indicates whether the render target supports the specified properties. (overload 1/2)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1rendertarget-issupported(constd2d1_render_target_properties_)>
 pub fn ID2D1RenderTarget::is_supported(self : ID2D1RenderTarget, render_target_properties : UInt64) -> Int32 {
   self.ptr.call1(56, render_target_properties)
 }
@@ -1238,6 +1424,7 @@ pub fn iid_id2d1_resource() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1Resource` (inherits `IUnknown`).
+/// Represents a Direct2D drawing resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1resource>
 pub struct ID2D1Resource {
   priv ptr : @Win32Runtime.ComPtr
@@ -1292,6 +1479,8 @@ pub fn ID2D1Resource::add_ref(self : ID2D1Resource) -> UInt32 {
 
 ///|
 /// vtable[3]: `ID2D1Resource::GetFactory`
+/// Retrieves the factory associated with this resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1resource-getfactory>
 pub fn ID2D1Resource::get_factory(self : ID2D1Resource, factory : UInt64) -> Unit {
   ignore(self.ptr.call1(3, factory))
 }
@@ -1316,6 +1505,7 @@ pub fn iid_id2d1_solid_color_brush() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID2D1SolidColorBrush` (inherits `ID2D1Brush`).
+/// Paints an area with a solid color.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1solidcolorbrush>
 pub struct ID2D1SolidColorBrush {
   priv ptr : @Win32Runtime.ComPtr
@@ -1400,12 +1590,16 @@ pub fn ID2D1SolidColorBrush::get_transform(self : ID2D1SolidColorBrush, transfor
 
 ///|
 /// vtable[8]: `ID2D1SolidColorBrush::SetColor`
+/// Specifies the color of this solid color brush.
+/// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/id2d1solidcolorbrush-setcolor>
 pub fn ID2D1SolidColorBrush::set_color(self : ID2D1SolidColorBrush, color : UInt64) -> Unit {
   ignore(self.ptr.call1(8, color))
 }
 
 ///|
 /// vtable[9]: `ID2D1SolidColorBrush::GetColor`
+/// Retrieves the color of the solid color brush.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-id2d1solidcolorbrush-getcolor>
 /// Returns `D2D1_COLOR_F` by value (16 bytes, via the MSVC hidden return pointer).
 pub fn ID2D1SolidColorBrush::get_color(self : ID2D1SolidColorBrush) -> Bytes {
   let struct_ret = @Win32Runtime.struct_alloc(16)

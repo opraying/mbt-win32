@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Propapi"
 
 ///|
 /// `sizeof(SERIALIZEDPROPERTYVALUE)` (x64 bytes).
+/// A range of memory of arbitrary type that represents a serialized PROPVARIANT structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue>
 pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int = 8
 
@@ -19,7 +20,9 @@ pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int = 4
 
 ///|
 /// Win32 API `StgPropertyLengthAsVariant` (`ole32.dll`).
+/// The StgPropertyLengthAsVariant function examines a SERIALIZEDPROPERTYVALUE and returns the amount of memory that this property would occupy as a PROPVARIANT.
 /// - `p_prop`: `*SERIALIZEDPROPERTYVALUE` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propapi/nf-propapi-stgpropertylengthasvariant>
 #cfg(platform="windows")
 #borrow(p_prop)

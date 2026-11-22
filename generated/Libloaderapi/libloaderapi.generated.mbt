@@ -7,19 +7,24 @@ pub const WIN32_PACKAGE : String = "Libloaderapi"
 
 ///|
 /// Win32 API `AddDllDirectory` (`KERNEL32.dll`).
+/// Adds a directory to the process DLL search path.
 /// - `new_directory`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn add_dll_directory_sys(new_directory : UInt64) -> UInt64 = "AddDllDirectory"
 
 ///|
 /// Win32 API `DisableThreadLibraryCalls` (`KERNEL32.dll`).
+/// Disables the DLL_THREAD_ATTACH and DLL_THREAD_DETACH notifications for the specified dynamic-link library (DLL).
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
 #cfg(platform="windows")
 pub extern "C" fn disable_thread_library_calls_sys(h_lib_module : UInt64) -> Int32 = "DisableThreadLibraryCalls"
 
 ///|
 /// Win32 API `FindResourceExW` (`KERNEL32.dll`).
+/// Determines the location of the resource with the specified type, name, and language in the specified module. (FindResourceExW)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -29,6 +34,7 @@ pub extern "C" fn find_resource_ex_w(h_module : UInt64, lp_type : UInt64, lp_nam
 
 ///|
 /// Win32 API `FindResourceW` (`KERNEL32.dll`).
+/// Determines the location of a resource with the specified type and name in the specified module. (FindResourceW)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_type`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -38,37 +44,47 @@ pub extern "C" fn find_resource_w(h_module : UInt64, lp_name : UInt64, lp_type :
 
 ///|
 /// Win32 API `FreeLibrary` (`KERNEL32.dll`).
+/// Frees the loaded dynamic-link library (DLL) module and, if necessary, decrements its reference count.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freelibrary>
 #cfg(platform="windows")
 pub extern "C" fn free_library(h_lib_module : UInt64) -> Int32 = "FreeLibrary"
 
 ///|
 /// Win32 API `GetModuleFileNameA` (`KERNEL32.dll`).
+/// Retrieves the fully qualified path for the file that contains the specified module. The module must have been loaded by the current process. (ANSI)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_a(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameA"
 
 ///|
 /// Win32 API `GetModuleFileNameW` (`KERNEL32.dll`).
+/// Retrieves the fully qualified path for the file that contains the specified module. The module must have been loaded by the current process. (Unicode)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_w(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameW"
 
 ///|
 /// Win32 API `GetModuleHandleA` (`KERNEL32.dll`).
+/// Retrieves a module handle for the specified module. The module must have been loaded by the calling process. (ANSI)
 /// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_a(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleA"
 
 ///|
 /// Win32 API `GetModuleHandleExA` (`KERNEL32.dll`).
+/// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (ANSI)
 /// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `ph_module`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexa>
 #cfg(platform="windows")
 #borrow(ph_module)
@@ -76,8 +92,10 @@ pub extern "C" fn get_module_handle_ex_a(dw_flags : UInt32, lp_module_name : UIn
 
 ///|
 /// Win32 API `GetModuleHandleExW` (`KERNEL32.dll`).
+/// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (Unicode)
 /// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_module`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw>
 #cfg(platform="windows")
 #borrow(ph_module)
@@ -85,77 +103,98 @@ pub extern "C" fn get_module_handle_ex_w(dw_flags : UInt32, lp_module_name : UIn
 
 ///|
 /// Win32 API `GetModuleHandleW` (`KERNEL32.dll`).
+/// Retrieves a module handle for the specified module. The module must have been loaded by the calling process. (Unicode)
 /// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_w(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleW"
 
 ///|
 /// Win32 API `GetProcAddress` (`KERNEL32.dll`).
+/// Retrieves the address of an exported function or variable from the specified dynamic-link library (DLL).
 /// - `lp_proc_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
 #cfg(platform="windows")
 pub extern "C" fn get_proc_address_sys(h_module : UInt64, lp_proc_name : UInt64) -> UInt64 = "GetProcAddress"
 
 ///|
 /// Win32 API `LoadLibraryA` (`KERNEL32.dll`).
+/// Loads the specified module into the address space of the calling process. (LoadLibraryA)
 /// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya>
 #cfg(platform="windows")
 pub extern "C" fn load_library_a(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryA"
 
 ///|
 /// Win32 API `LoadLibraryExA` (`KERNEL32.dll`).
+/// Loads the specified module into the address space of the calling process. (LoadLibraryExA)
 /// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexa>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_a(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExA"
 
 ///|
 /// Win32 API `LoadLibraryExW` (`KERNEL32.dll`).
+/// Loads the specified module into the address space of the calling process. (LoadLibraryExW)
 /// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_w(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExW"
 
 ///|
 /// Win32 API `LoadLibraryW` (`KERNEL32.dll`).
+/// Loads the specified module into the address space of the calling process. (LoadLibraryW)
 /// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_w(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryW"
 
 ///|
 /// Win32 API `LoadResource` (`KERNEL32.dll`).
+/// Retrieves a handle that can be used to obtain a pointer to the first byte of the specified resource in memory.
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
 #cfg(platform="windows")
 pub extern "C" fn load_resource_sys(h_module : UInt64, h_res_info : UInt64) -> UInt64 = "LoadResource"
 
 ///|
 /// Win32 API `RemoveDllDirectory` (`KERNEL32.dll`).
+/// Removes a directory that was added to the process DLL search path by using AddDllDirectory.
 /// - `cookie`: ptr (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn remove_dll_directory_sys(cookie : UInt64) -> Int32 = "RemoveDllDirectory"
 
 ///|
 /// Win32 API `SetDefaultDllDirectories` (`KERNEL32.dll`).
+/// Specifies a default set of directories to search when the calling process loads a DLL. This search path is used when LoadLibraryEx is called with no LOAD_LIBRARY_SEARCH flags.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>
 #cfg(platform="windows")
 pub extern "C" fn set_default_dll_directories_sys(directory_flags : UInt32) -> Int32 = "SetDefaultDllDirectories"
 
 ///|
 /// Win32 API `SizeofResource` (`KERNEL32.dll`).
+/// Retrieves the size, in bytes, of the specified resource.
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource>
 #cfg(platform="windows")
 pub extern "C" fn sizeof_resource(h_module : UInt64, h_res_info : UInt64) -> UInt32 = "SizeofResource"
 
 ///|
 /// `AddDllDirectory` (`KERNEL32.dll`), idiomatic form of the raw `add_dll_directory_sys`.
+/// Adds a directory to the process DLL search path.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
@@ -175,6 +214,7 @@ pub fn add_dll_directory(new_directory : String) -> UInt64 raise @Win32Runtime.W
 
 ///|
 /// `DisableThreadLibraryCalls` (`KERNEL32.dll`), idiomatic form of the raw `disable_thread_library_calls_sys`.
+/// Disables the DLL_THREAD_ATTACH and DLL_THREAD_DETACH notifications for the specified dynamic-link library (DLL).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
@@ -192,6 +232,7 @@ pub fn disable_thread_library_calls(lib_module : UInt64) -> Unit raise @Win32Run
 
 ///|
 /// `GetModuleHandleExW` (`KERNEL32.dll`), idiomatic form of the raw `get_module_handle_ex_w`.
+/// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -215,6 +256,7 @@ pub fn get_module_handle_ex(flags? : UInt32 = 0U, module_name? : String) -> UInt
 
 ///|
 /// `GetModuleHandleW` (`KERNEL32.dll`), idiomatic form of the raw `get_module_handle_w`.
+/// Retrieves a module handle for the specified module. The module must have been loaded by the calling process. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew>
@@ -234,6 +276,7 @@ pub fn get_module_handle(module_name? : String) -> UInt64 raise @Win32Runtime.Wi
 
 ///|
 /// `GetProcAddress` (`KERNEL32.dll`), idiomatic form of the raw `get_proc_address_sys`.
+/// Retrieves the address of an exported function or variable from the specified dynamic-link library (DLL).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
@@ -254,6 +297,7 @@ pub fn get_proc_address(h_module : UInt64, proc_name : String) -> UInt64 raise @
 
 ///|
 /// `LoadLibraryExW` (`KERNEL32.dll`), idiomatic form of the raw `load_library_ex_w`.
+/// Loads the specified module into the address space of the calling process. (LoadLibraryExW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw>
@@ -274,6 +318,7 @@ pub fn load_library_ex(lib_file_name : String, flags? : UInt32 = 0U) -> UInt64 r
 
 ///|
 /// `LoadResource` (`KERNEL32.dll`), idiomatic form of the raw `load_resource_sys`.
+/// Retrieves a handle that can be used to obtain a pointer to the first byte of the specified resource in memory.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
@@ -292,6 +337,7 @@ pub fn load_resource(res_info : UInt64, h_module? : UInt64 = 0UL) -> UInt64 rais
 
 ///|
 /// `RemoveDllDirectory` (`KERNEL32.dll`), idiomatic form of the raw `remove_dll_directory_sys`.
+/// Removes a directory that was added to the process DLL search path by using AddDllDirectory.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
@@ -309,6 +355,7 @@ pub fn remove_dll_directory(cookie : UInt64) -> Unit raise @Win32Runtime.Win32Fa
 
 ///|
 /// `SetDefaultDllDirectories` (`KERNEL32.dll`), idiomatic form of the raw `set_default_dll_directories_sys`.
+/// Specifies a default set of directories to search when the calling process loads a DLL. This search path is used when LoadLibraryEx is called with no LOAD_LIBRARY_SEARCH flags.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>

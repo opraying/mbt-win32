@@ -214,6 +214,9 @@ pub struct UnitIr {
   /// APIs whose ImplMap has `SupportsLastError` (`[DllImport(SetLastError=true)]`):
   /// on failure they set the thread's last error (WIR8 trailing section).
   last_error : Map[String, Bool]
+  /// `[SupportedOSPlatform("windows10.0.N")]` of methods and requested COM
+  /// interfaces (WIR10 trailing section): API name → platform string.
+  min_os : Map[String, String]
 }
 
 ///|

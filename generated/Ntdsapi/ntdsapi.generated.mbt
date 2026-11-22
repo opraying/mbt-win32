@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Ntdsapi"
 
 ///|
 /// `sizeof(DS_NAME_RESULTW)` (x64 bytes).
+/// The DS_NAME_RESULT structure is used with the DsCrackNames function to contain the names converted by the function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/ns-ntdsapi-ds_name_resultw>
 pub const SIZEOF_DS_NAME_RESULTW : Int = 16
 ///|
 /// `sizeof(DS_SCHEMA_GUID_MAPW)` (x64 bytes).
+/// Contains the results of a call to DsMapSchemaGuids. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/ns-ntdsapi-ds_schema_guid_mapw>
 pub const SIZEOF_DS_SCHEMA_GUID_MAPW : Int = 32
 
@@ -32,9 +34,11 @@ pub const OFF_DS_SCHEMA_GUID_MAPW_pName : Int = 24
 
 ///|
 /// Win32 API `DsBindW` (`NTDSAPI.dll`).
+/// Binds to a domain controller. (Unicode)
 /// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_ds`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindw>
 #cfg(platform="windows")
 #borrow(ph_ds)
@@ -42,11 +46,13 @@ pub extern "C" fn ds_bind_w(domain_controller_name : UInt64, dns_domain_name : U
 
 ///|
 /// Win32 API `DsBindWithSpnExW` (`NTDSAPI.dll`).
+/// Binds to a domain controller using the specified credentials and a specific service principal name (SPN) for mutual authentication. (DsBindWithSpnExW)
 /// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `auth_identity`: ptr (addr; optional, 0=NULL)
 /// - `service_principal_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_ds`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindwithspnexw>
 #cfg(platform="windows")
 #borrow(ph_ds)
@@ -54,11 +60,13 @@ pub extern "C" fn ds_bind_with_spn_ex_w(domain_controller_name : UInt64, dns_dom
 
 ///|
 /// Win32 API `DsBindWithSpnW` (`NTDSAPI.dll`).
+/// Binds to a domain controller using the specified credentials and a specific service principal name (SPN) for mutual authentication. (DsBindWithSpnW)
 /// - `domain_controller_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `auth_identity`: ptr (addr; optional, 0=NULL)
 /// - `service_principal_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_ds`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindwithspnw>
 #cfg(platform="windows")
 #borrow(ph_ds)
@@ -66,15 +74,19 @@ pub extern "C" fn ds_bind_with_spn_w(domain_controller_name : UInt64, dns_domain
 
 ///|
 /// Win32 API `DsBindingSetTimeout` (`NTDSAPI.dll`).
+/// The DsBindingSetTimeout function sets the timeout value that is honored by all RPC calls that use the specified binding handle. RPC calls that required more time than the timeout value are canceled.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsbindingsettimeout>
 #cfg(platform="windows")
 pub extern "C" fn ds_binding_set_timeout(h_ds : UInt64, c_timeout_secs : UInt32) -> UInt32 = "DsBindingSetTimeout"
 
 ///|
 /// Win32 API `DsCrackNamesW` (`NTDSAPI.dll`).
+/// Converts an array of directory service object names from one format to another. (Unicode)
 /// - `h_ds`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `rp_names`: ptr (buffer)
 /// - `pp_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dscracknamesw>
 #cfg(platform="windows")
 #borrow(rp_names, pp_result)
@@ -82,14 +94,18 @@ pub extern "C" fn ds_crack_names_w(h_ds : UInt64, flags : Int32, format_offered 
 
 ///|
 /// Win32 API `DsFreeDomainControllerInfoW` (`NTDSAPI.dll`).
+/// The DsFreeDomainControllerInfo function frees memory that is allocated by DsGetDomainControllerInfo for data about the domain controllers in a domain. (Unicode)
 /// - `p_info`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreedomaincontrollerinfow>
 #cfg(platform="windows")
 pub extern "C" fn ds_free_domain_controller_info_w(info_level : UInt32, c_info : UInt32, p_info : UInt64) -> Unit = "DsFreeDomainControllerInfoW"
 
 ///|
 /// Win32 API `DsFreeNameResultW` (`NTDSAPI.dll`).
+/// Frees the memory held by a DS_NAME_RESULT structure. (Unicode)
 /// - `p_result`: `*DS_NAME_RESULTW` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreenameresultw>
 #cfg(platform="windows")
 #borrow(p_result)
@@ -97,7 +113,9 @@ pub extern "C" fn ds_free_name_result_w(p_result : Bytes) -> Unit = "DsFreeNameR
 
 ///|
 /// Win32 API `DsFreeSchemaGuidMapW` (`NTDSAPI.dll`).
+/// Frees memory that the DsMapSchemaGuids function has allocated for a DS_SCHEMA_GUID_MAP structure. (Unicode)
 /// - `p_guid_map`: `*DS_SCHEMA_GUID_MAPW` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsfreeschemaguidmapw>
 #cfg(platform="windows")
 #borrow(p_guid_map)
@@ -105,9 +123,11 @@ pub extern "C" fn ds_free_schema_guid_map_w(p_guid_map : Bytes) -> Unit = "DsFre
 
 ///|
 /// Win32 API `DsGetDomainControllerInfoW` (`NTDSAPI.dll`).
+/// Retrieves data about the domain controllers in a domain. (Unicode)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pc_out`: ptr (buffer)
 /// - `pp_info`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsgetdomaincontrollerinfow>
 #cfg(platform="windows")
 #borrow(pc_out, pp_info)
@@ -115,8 +135,10 @@ pub extern "C" fn ds_get_domain_controller_info_w(h_ds : UInt64, domain_name : U
 
 ///|
 /// Win32 API `DsListDomainsInSiteW` (`NTDSAPI.dll`).
+/// Lists all the domains in a site. (Unicode)
 /// - `site`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_domains`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistdomainsinsitew>
 #cfg(platform="windows")
 #borrow(pp_domains)
@@ -124,8 +146,10 @@ pub extern "C" fn ds_list_domains_in_site_w(h_ds : UInt64, site : UInt64, pp_dom
 
 ///|
 /// Win32 API `DsListServersInSiteW` (`NTDSAPI.dll`).
+/// Lists all the servers in a site. (Unicode)
 /// - `site`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_servers`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistserversinsitew>
 #cfg(platform="windows")
 #borrow(pp_servers)
@@ -133,7 +157,9 @@ pub extern "C" fn ds_list_servers_in_site_w(h_ds : UInt64, site : UInt64, pp_ser
 
 ///|
 /// Win32 API `DsListSitesW` (`NTDSAPI.dll`).
+/// Lists all the sites in the enterprise forest. (Unicode)
 /// - `pp_sites`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dslistsitesw>
 #cfg(platform="windows")
 #borrow(pp_sites)
@@ -141,8 +167,10 @@ pub extern "C" fn ds_list_sites_w(h_ds : UInt64, pp_sites : Bytes) -> UInt32 = "
 
 ///|
 /// Win32 API `DsMapSchemaGuidsW` (`NTDSAPI.dll`).
+/// Converts GUIDs of directory service schema objects to their display names. (Unicode)
 /// - `r_guids`: `*Guid` (buffer)
 /// - `pp_guid_map`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsmapschemaguidsw>
 #cfg(platform="windows")
 #borrow(r_guids, pp_guid_map)
@@ -150,7 +178,9 @@ pub extern "C" fn ds_map_schema_guids_w(h_ds : UInt64, c_guids : UInt32, r_guids
 
 ///|
 /// Win32 API `DsUnBindW` (`NTDSAPI.dll`).
+/// The DsUnBind function finds an RPC session with a domain controller and unbinds a handle to the directory service (DS). (Unicode)
 /// - `ph_ds`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntdsapi/nf-ntdsapi-dsunbindw>
 #cfg(platform="windows")
 #borrow(ph_ds)

@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Schannel"
 
 ///|
 /// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Contains both the encoded and decoded representations of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
 ///|
 /// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// The CryptoAPI CRYPT_INTEGER_BLOB (dpapi.h) structure is used for an arbitrary array of bytes. It is declared in Wincrypt.h and provides flexibility for objects that can contain various data types. (CRYPT_INTEGER_BLOB)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
 ///|
@@ -18,6 +20,7 @@ pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
 pub const SIZEOF_SCH_EXTENSION_DATA : Int = 24
 ///|
 /// `sizeof(X509Certificate)` (x64 bytes).
+/// Represents an X.509 certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/schannel/ns-schannel-x509certificate>
 pub const SIZEOF_X509Certificate : Int = 64
 
@@ -78,8 +81,10 @@ pub const OFF_X509Certificate_pPublicKey : Int = 56
 
 ///|
 /// Win32 API `SslCrackCertificate` (`SCHANNEL.dll`).
+/// Returns an X509Certificate structure with the information contained in the specified certificate BLOB.
 /// - `pb_certificate`: ptr (addr; 0=NULL)
 /// - `pp_certificate`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslcrackcertificate>
 #cfg(platform="windows")
 #borrow(pp_certificate)
@@ -89,27 +94,47 @@ pub extern "C" fn ssl_crack_certificate(pb_certificate : UInt64, cb_certificate 
 /// Win32 API `SslDeserializeCertificateStore` (`SCHANNEL.dll`).
 /// - `serialized_certificate_store`: `CRYPT_INTEGER_BLOB` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_CRYPT_INTEGER_BLOB` buffer, the callee may modify it)
 /// - `pp_cert_context`: ptr (buffer)
+/// - Since: Windows 10 1903 (build 18362; `[since]`). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+#cfg(platform="windows")
+pub fn ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 raise @Win32Runtime.Win32Failure {
+  if lazy_ssl_deserialize_certificate_store_ready() == 0 {
+    raise @Win32Runtime.requires_windows("SslDeserializeCertificateStore", 18362)
+  }
+  lazy_ssl_deserialize_certificate_store(serialized_certificate_store, pp_cert_context)
+}
+
+///|
+#cfg(platform="windows")
+extern "C" fn lazy_ssl_deserialize_certificate_store_ready() -> Int = "win32_lazy_Schannel_SslDeserializeCertificateStore_ready"
+
+///|
 #cfg(platform="windows")
 #borrow(serialized_certificate_store, pp_cert_context)
-pub extern "C" fn ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 = "SslDeserializeCertificateStore"
+extern "C" fn lazy_ssl_deserialize_certificate_store(serialized_certificate_store : Bytes, pp_cert_context : Bytes) -> Int32 = "win32_lazy_Schannel_SslDeserializeCertificateStore"
 
 ///|
 /// Win32 API `SslEmptyCacheA` (`SCHANNEL.dll`).
+/// Removes the specified string from the Schannel cache. (ANSI)
 /// - `psz_target_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachea>
 #cfg(platform="windows")
 pub extern "C" fn ssl_empty_cache_a(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheA"
 
 ///|
 /// Win32 API `SslEmptyCacheW` (`SCHANNEL.dll`).
+/// Removes the specified string from the Schannel cache. (Unicode)
 /// - `psz_target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslemptycachew>
 #cfg(platform="windows")
 pub extern "C" fn ssl_empty_cache_w(psz_target_name : UInt64, dw_flags : UInt32) -> Int32 = "SslEmptyCacheW"
 
 ///|
 /// Win32 API `SslFreeCertificate` (`SCHANNEL.dll`).
+/// Frees a certificate that was allocated by a previous call to the SslCrackCertificate function.
 /// - `p_certificate`: `*X509Certificate` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslfreecertificate>
 #cfg(platform="windows")
 #borrow(p_certificate)
@@ -126,9 +151,23 @@ pub extern "C" fn ssl_generate_random_bits(p_random_data : UInt64, c_random_data
 /// - `client_hello`: ptr (addr; 0=NULL)
 /// - `generic_extensions`: `*SCH_EXTENSION_DATA` (buffer)
 /// - `bytes_to_read`: ptr (buffer)
+/// - Since: Windows 10 1903 (build 18362; `[since]`). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+#cfg(platform="windows")
+pub fn ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 raise @Win32Runtime.Win32Failure {
+  if lazy_ssl_get_extensions_ready() == 0 {
+    raise @Win32Runtime.requires_windows("SslGetExtensions", 18362)
+  }
+  lazy_ssl_get_extensions(client_hello, client_hello_byte_size, generic_extensions, generic_extensions_count, bytes_to_read, flags)
+}
+
+///|
+#cfg(platform="windows")
+extern "C" fn lazy_ssl_get_extensions_ready() -> Int = "win32_lazy_Schannel_SslGetExtensions_ready"
+
+///|
 #cfg(platform="windows")
 #borrow(generic_extensions, bytes_to_read)
-pub extern "C" fn ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 = "SslGetExtensions"
+extern "C" fn lazy_ssl_get_extensions(client_hello : UInt64, client_hello_byte_size : UInt32, generic_extensions : Bytes, generic_extensions_count : Byte, bytes_to_read : Bytes, flags : Int32) -> Int32 = "win32_lazy_Schannel_SslGetExtensions"
 
 ///|
 /// Win32 API `SslGetMaximumKeySize` (`SCHANNEL.dll`).
@@ -137,9 +176,11 @@ pub extern "C" fn ssl_get_maximum_key_size(reserved : UInt32) -> UInt32 = "SslGe
 
 ///|
 /// Win32 API `SslGetServerIdentity` (`SCHANNEL.dll`).
+/// Gets the identity of the server.
 /// - `client_hello`: ptr (addr; 0=NULL)
 /// - `server_identity`: ptr (buffer)
 /// - `server_identity_size`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/schannel/nf-schannel-sslgetserveridentity>
 #cfg(platform="windows")
 #borrow(server_identity, server_identity_size)

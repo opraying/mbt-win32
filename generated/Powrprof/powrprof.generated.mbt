@@ -7,31 +7,41 @@ pub const WIN32_PACKAGE : String = "Powrprof"
 
 ///|
 /// Win32 API `CanUserWritePwrScheme` (`POWRPROF.dll`).
+/// Determines whether the current user has sufficient privilege to write a power scheme.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-canuserwritepwrscheme>
 #cfg(platform="windows")
 pub extern "C" fn can_user_write_pwr_scheme() -> Byte = "CanUserWritePwrScheme"
 
 ///|
 /// Win32 API `DeletePwrScheme` (`POWRPROF.dll`).
+/// Deletes the specified power scheme.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
 #cfg(platform="windows")
 pub extern "C" fn delete_pwr_scheme_sys(ui_id : UInt32) -> Byte = "DeletePwrScheme"
 
 ///|
 /// Win32 API `DevicePowerClose` (`POWRPROF.dll`).
+/// Frees all nodes in the device list and destroys the device list.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerclose>
 #cfg(platform="windows")
 pub extern "C" fn device_power_close() -> Byte = "DevicePowerClose"
 
 ///|
 /// Win32 API `DevicePowerOpen` (`POWRPROF.dll`).
+/// Initializes a device list by querying all the devices.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepoweropen>
 #cfg(platform="windows")
 pub extern "C" fn device_power_open(debug_mask : UInt32) -> Byte = "DevicePowerOpen"
 
 ///|
 /// Win32 API `GetActivePwrScheme` (`POWRPROF.dll`).
+/// Retrieves the index of the active power scheme.
 /// - `pui_id`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme>
 #cfg(platform="windows")
 #borrow(pui_id)
@@ -39,8 +49,10 @@ pub extern "C" fn get_active_pwr_scheme_sys(pui_id : Bytes) -> Byte = "GetActive
 
 ///|
 /// Win32 API `GetPwrDiskSpindownRange` (`POWRPROF.dll`).
+/// Retrieves the disk spindown range.
 /// - `pui_max`: ptr (buffer)
 /// - `pui_min`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange>
 #cfg(platform="windows")
 #borrow(pui_max, pui_min)
@@ -48,24 +60,31 @@ pub extern "C" fn get_pwr_disk_spindown_range_sys(pui_max : Bytes, pui_min : Byt
 
 ///|
 /// Win32 API `IsPwrHibernateAllowed` (`POWRPROF.dll`).
+/// Determines whether the computer supports hibernation.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrhibernateallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_hibernate_allowed() -> Byte = "IsPwrHibernateAllowed"
 
 ///|
 /// Win32 API `IsPwrShutdownAllowed` (`POWRPROF.dll`).
+/// Determines whether the computer supports the soft off power state.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrshutdownallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_shutdown_allowed() -> Byte = "IsPwrShutdownAllowed"
 
 ///|
 /// Win32 API `IsPwrSuspendAllowed` (`POWRPROF.dll`).
+/// Determines whether the computer supports the sleep states.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrsuspendallowed>
 #cfg(platform="windows")
 pub extern "C" fn is_pwr_suspend_allowed() -> Byte = "IsPwrSuspendAllowed"
 
 ///|
 /// `DeletePwrScheme` (`POWRPROF.dll`), idiomatic form of the raw `delete_pwr_scheme_sys`.
+/// Deletes the specified power scheme.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme>
@@ -83,6 +102,7 @@ pub fn delete_pwr_scheme(ui_id : UInt32) -> Unit raise @Win32Runtime.Win32Failur
 
 ///|
 /// `GetActivePwrScheme` (`POWRPROF.dll`), idiomatic form of the raw `get_active_pwr_scheme_sys`.
+/// Retrieves the index of the active power scheme.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -102,6 +122,7 @@ pub fn get_active_pwr_scheme() -> UInt32 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `GetPwrDiskSpindownRange` (`POWRPROF.dll`), idiomatic form of the raw `get_pwr_disk_spindown_range_sys`.
+/// Retrieves the disk spindown range.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

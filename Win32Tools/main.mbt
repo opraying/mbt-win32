@@ -113,6 +113,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
   let mut got = false
   if win32_file_exists(winmd_path) != 0 &&
@@ -265,6 +266,7 @@ fn generate_nogil(
   cfg : TranslationConfig,
   ir : UnitIr,
   raw : RawPtrConfig,
+  deferred : Array[String],
 ) -> Unit {
   if cfg.nogil.length() == 0 {
     return
@@ -275,8 +277,11 @@ fn generate_nogil(
       "\{pkg}/translation-config.toml: [nogil] names not in this package's methods (add to [allowlist]?): \{join_csv(unknown)}",
     )
   }
+  // Lazy APIs release the GIL in their lazy.generated.c trampoline instead
+  // (a nogil trampoline would import the export statically).
+  let static_nogil = cfg.nogil.filter(n => !deferred.contains(n))
   let c_out = "generated/\{pkg}/nogil.generated.c"
-  write_out(c_out, emit_nogil_c(ir, pkg, cfg.nogil, renames=cfg.renames, raw~))
+  write_out(c_out, emit_nogil_c(ir, pkg, static_nogil, renames=cfg.renames, raw~))
   let link_path = "\{pkg}/nogil.generated.c"
   match symlink_or_copy(link_path, "../generated/\{pkg}/nogil.generated.c") {
     Err(e) => die(e)
@@ -289,6 +294,64 @@ fn generate_nogil(
   let problems = nogil_moon_pkg_problems(moon_pkg)
   if problems.length() != 0 {
     die("\{pkg}/moon.pkg: [nogil] needs \{join_csv(problems)}")
+  }
+}
+
+///|
+/// Missing `moon.pkg` wiring for a package that ships `lazy.generated.c`.
+pub fn lazy_moon_pkg_problems(moon_pkg : String) -> Array[String] {
+  let out : Array[String] = []
+  if !moon_pkg.contains("\"lazy.generated.c\"") {
+    out.push("options(\"native-stub\": [ ..., \"lazy.generated.c\" ])")
+  }
+  if !moon_pkg.contains("\"opraying/win32/Win32Runtime\"") {
+    out.push(
+      "import \"opraying/win32/Win32Runtime\" (requires_windows, win32_lazy_resolve)",
+    )
+  }
+  out
+}
+
+///|
+/// Emit `generated/<Pkg>/lazy.generated.c` + `<Pkg>/lazy.generated.c` symlink
+/// for APIs newer than the floor; die on missing moon.pkg wiring.
+fn generate_lazy(
+  pkg : String,
+  cfg : TranslationConfig,
+  ir : UnitIr,
+  raw : RawPtrConfig,
+  deferred : Array[String],
+  min_build : Int,
+) -> Unit {
+  if deferred.length() == 0 {
+    return
+  }
+  let builds : Map[String, Int] = Map([])
+  for n in deferred {
+    match method_since(ir, cfg.since, n) {
+      Some((b, _)) => builds.set(n, b)
+      None => ()
+    }
+  }
+  let c_out = "generated/\{pkg}/lazy.generated.c"
+  write_out(
+    c_out,
+    emit_lazy_c(ir, pkg, deferred, builds, renames=cfg.renames, raw~, nogil=cfg.nogil.filter(n => deferred.contains(n))),
+  )
+  let link_path = "\{pkg}/lazy.generated.c"
+  match symlink_or_copy(link_path, "../generated/\{pkg}/lazy.generated.c") {
+    Err(e) => die(e)
+    Ok(_) => println("link \{link_path} -> ../generated/\{pkg}/lazy.generated.c")
+  }
+  let moon_pkg = match read_utf8_file("\{pkg}/moon.pkg") {
+    Err(e) => die(e)
+    Ok(t) => t
+  }
+  let problems = lazy_moon_pkg_problems(moon_pkg)
+  if problems.length() != 0 {
+    die(
+      "\{pkg}/moon.pkg: \{deferred.length()} API(s) newer than the floor (build \{min_build}) need \{join_csv(problems)}",
+    )
   }
 }
 
@@ -321,6 +384,10 @@ fn generate_pkg(pkg : String) -> Unit {
     Ok(t) => t
   }
   let source = emit_stamp_source_path(cfg)
+  // The floor changes which APIs are bound lazily: part of the stamp input.
+  let min_build = load_min_build()
+  let config_text = config_text +
+    "\n# windows-target min_build=\{min_build}\n# docs \{docs_fingerprint(WIN32_DOCS_PATH)}\n"
   if emit_stamp_try_skip(pkg, mbt_out, link_out, source, cfg.allowlist, config_text) {
     println("emit-stamp skip \{pkg}")
     ensure_pkg_symlink(pkg, stub)
@@ -342,6 +409,8 @@ fn generate_pkg(pkg : String) -> Unit {
   if typed_errs.length() > 0 {
     die("\{pkg}/translation-config.toml: [typed] \{join_csv(typed_errs)}")
   }
+  let deferred = lazy_methods(ir, min_build, cfg.since)
+
   write_out(mbt_out, emit_mbt(
       ir,
       pkg,
@@ -352,10 +421,13 @@ fn generate_pkg(pkg : String) -> Unit {
       raw~,
       layouts=cfg.struct_layouts,
       offset_scope=cfg.struct_closure_depth > 0 || cfg.struct_layouts.length() > 0,
+      min_build~,
+      since=cfg.since,
     ))
   write_out(link_out, emit_link_json(ir, "opraying/win32/\{pkg}", cfg.msvc_libs))
   ensure_pkg_symlink(pkg, stub)
-  generate_nogil(pkg, cfg, ir, raw)
+  generate_nogil(pkg, cfg, ir, raw, deferred)
+  generate_lazy(pkg, cfg, ir, raw, deferred, min_build)
   emit_stamp_store(pkg, source, cfg.allowlist, config_text)
   last_emit_us[0] = elapsed_us(t_emit)
   print_stage_timing(pkg)
@@ -417,7 +489,17 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
     config_text = config_text + "\n# dep \{dep}\n" + dep_text
   }
   // Stamp key: emitter schema + requested types (+ config text, winmd fingerprint).
-  let stamp_key = ["winrt-emit=\{WINRT_EMIT_SCHEMA}"]
+  let min_build = load_min_build()
+  if !docs_table_present(WINRT_DOCS_PATH) {
+    die(
+      "\{WINRT_DOCS_PATH} missing: run ./scripts/fetch-api-docs.sh --winrt (same Windows SDK source as fetch-winrt-winmd.sh)",
+    )
+  }
+  let stamp_key = [
+    "winrt-emit=\{WINRT_EMIT_SCHEMA}",
+    "min_build=\{min_build}",
+    "docs=\{docs_fingerprint(WINRT_DOCS_PATH)}",
+  ]
   for t in cfg.winrt_types {
     stamp_key.push(t)
   }
@@ -467,6 +549,7 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
       generics=cfg.winrt_generics,
       externals~,
       implement=cfg.winrt_implement,
+      min_build~,
     ),
   )
   write_out(link_out, emit_winrt_link_json("opraying/win32/\{pkg}"))
@@ -691,6 +774,9 @@ fn configs_with_inferred(
     for s in cfg.struct_layouts {
       merged.struct_layouts.push(s)
     }
+    for k, v in cfg.since {
+      merged.since.set(k, v)
+    }
     merged.struct_closure_depth = cfg.struct_closure_depth
     merged.winrt_namespace = cfg.winrt_namespace
     for t in cfg.winrt_types {
@@ -787,6 +873,7 @@ fn usage_tools() -> Unit {
   println("       moon run Win32Tools --target native -- --print-waves [Pkg ...] [--with-deps] [--with-inferred-deps]")
   println("       moon run Win32Tools --target native -- --print-deps [Pkg ...]")
   println("       moon run Win32Tools --target native -- --readmes")
+  println("       moon run Win32Tools --target native -- --os-table")
   println("  Prefers _cache/Windows.Win32.winmd; falls back to metadata/win32/*.rdl")
   println("  --with-deps: also regenerate [required-crates] forward closure (toml)")
   println("  --with-inferred-deps: also walk type-inferred deps (*FOO → owner pkg)")
@@ -805,6 +892,7 @@ fn main {
   let mut print_waves = false
   let mut print_deps = false
   let mut readmes = false
+  let mut os_table = false
   let mut i = 1
   while i < args.length() {
     let a = args[i]
@@ -816,6 +904,8 @@ fn main {
       print_deps = true
     } else if a == "--readmes" {
       readmes = true
+    } else if a == "--os-table" {
+      os_table = true
     } else if a == "--with-deps" {
       with_deps = true
     } else if a == "--with-inferred-deps" {
@@ -827,6 +917,15 @@ fn main {
       pkgs.push(a)
     }
     i = i + 1
+  }
+  if os_table {
+    // Every Win10+ P/Invoke with its [SupportedOSPlatform] build
+    // (scripts/check-min-os.sh filters by the floor).
+    println("# min_build=\{load_min_build()}")
+    for line in os_table_above("_cache/Windows.Win32.winmd", 0) {
+      println(line)
+    }
+    return
   }
   let configs = load_all_configs()
   if readmes {
@@ -845,6 +944,13 @@ fn main {
     usage_tools()
     return
   }
+  ensure_target_header(load_min_build())
+  if !docs_table_present(WIN32_DOCS_PATH) {
+    die(
+      "\{WIN32_DOCS_PATH} missing: run ./scripts/fetch-api-docs.sh --win32 (win32-build.sh generate fetches it)",
+    )
+  }
+  enable_docs()
   let mut ncfg = 0
   for _, _ in configs {
     ncfg = ncfg + 1

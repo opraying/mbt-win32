@@ -171,6 +171,7 @@ test "emit has no P*-prefix pointer heuristic and maps optional / callback / LPA
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
   let mbt = emit_mbt(ir, "SigTest")
   let line = extern_line(mbt, "Legacy")
@@ -232,6 +233,7 @@ test "COM emit routes r4/r8 and 64-bit returns through callf trampolines" {
     ],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
   let mbt = emit_mbt(ir, "SigTest")
   assert_true(
@@ -286,6 +288,7 @@ test "WIR5 roundtrip keeps param flags and typedef names on primitive kinds" {
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
   let back = match UnitIr::from_hir_bytes(ir.to_hir_bytes()) {
     Err(e) => abort(e)

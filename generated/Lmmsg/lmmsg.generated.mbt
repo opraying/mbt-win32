@@ -7,26 +7,32 @@ pub const WIN32_PACKAGE : String = "Lmmsg"
 
 ///|
 /// Win32 API `NetMessageBufferSend` (`NETAPI32.dll`).
+/// The NetMessageBufferSend function sends a buffer of information to a registered message alias.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `msgname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `fromname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmmsg/nf-lmmsg-netmessagebuffersend>
 #cfg(platform="windows")
 pub extern "C" fn net_message_buffer_send(servername : UInt64, msgname : UInt64, fromname : UInt64, buf : UInt64, buflen : UInt32) -> UInt32 = "NetMessageBufferSend"
 
 ///|
 /// Win32 API `NetMessageNameAdd` (`NETAPI32.dll`).
+/// The NetMessageNameAdd function registers a message alias in the message name table. The function requires that the messenger service be started.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `msgname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmmsg/nf-lmmsg-netmessagenameadd>
 #cfg(platform="windows")
 pub extern "C" fn net_message_name_add(servername : UInt64, msgname : UInt64) -> UInt32 = "NetMessageNameAdd"
 
 ///|
 /// Win32 API `NetMessageNameDel` (`NETAPI32.dll`).
+/// The NetMessageNameDel function deletes a message alias in the message name table. The function requires that the messenger service be started.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `msgname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmmsg/nf-lmmsg-netmessagenamedel>
 #cfg(platform="windows")
 pub extern "C" fn net_message_name_del(servername : UInt64, msgname : UInt64) -> UInt32 = "NetMessageNameDel"

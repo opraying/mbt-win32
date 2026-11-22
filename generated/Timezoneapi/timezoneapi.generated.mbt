@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Timezoneapi"
 
 ///|
 /// `sizeof(DYNAMIC_TIME_ZONE_INFORMATION)` (x64 bytes).
+/// Specifies settings for a time zone and dynamic daylight saving time.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-dynamic_time_zone_information>
 pub const SIZEOF_DYNAMIC_TIME_ZONE_INFORMATION : Int = 432
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
+/// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
 ///|
 /// `sizeof(TIME_ZONE_INFORMATION)` (x64 bytes).
+/// Specifies settings for a time zone.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-time_zone_information>
 pub const SIZEOF_TIME_ZONE_INFORMATION : Int = 172
 
@@ -103,7 +107,9 @@ pub const OFF_TIME_ZONE_INFORMATION_DaylightBias : Int = 168
 
 ///|
 /// Win32 API `EnumDynamicTimeZoneInformation` (`ADVAPI32.dll`).
+/// Enumerates DYNAMIC_TIME_ZONE_INFORMATION entries stored in the registry.
 /// - `lp_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-enumdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
@@ -111,8 +117,10 @@ pub extern "C" fn enum_dynamic_time_zone_information(dw_index : UInt32, lp_time_
 
 ///|
 /// Win32 API `FileTimeToSystemTime` (`KERNEL32.dll`).
+/// Converts a file time to system time format. System time is based on Coordinated Universal Time (UTC).
 /// - `lp_file_time`: `*FILETIME` (buffer)
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_file_time, lp_system_time)
@@ -120,7 +128,9 @@ pub extern "C" fn file_time_to_system_time_sys(lp_file_time : Bytes, lp_system_t
 
 ///|
 /// Win32 API `GetDynamicTimeZoneInformation` (`KERNEL32.dll`).
+/// Retrieves the current time zone and dynamic daylight saving time settings. These settings control the translations between Coordinated Universal Time (UTC) and local time.
 /// - `p_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(p_time_zone_information)
@@ -128,9 +138,11 @@ pub extern "C" fn get_dynamic_time_zone_information(p_time_zone_information : By
 
 ///|
 /// Win32 API `GetDynamicTimeZoneInformationEffectiveYears` (`ADVAPI32.dll`).
+/// Gets a range, expressed in years, for which a DYNAMIC_TIME_ZONE_INFORMATION has valid entries.
 /// - `lp_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (buffer)
 /// - `first_year`: ptr (buffer)
 /// - `last_year`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformationeffectiveyears>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information, first_year, last_year)
@@ -138,7 +150,9 @@ pub extern "C" fn get_dynamic_time_zone_information_effective_years(lp_time_zone
 
 ///|
 /// Win32 API `GetTimeZoneInformation` (`KERNEL32.dll`).
+/// Retrieves the current time zone settings. These settings control the translations between Coordinated Universal Time (UTC) and local time.
 /// - `lp_time_zone_information`: `*TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
@@ -146,8 +160,10 @@ pub extern "C" fn get_time_zone_information(lp_time_zone_information : Bytes) ->
 
 ///|
 /// Win32 API `GetTimeZoneInformationForYear` (`KERNEL32.dll`).
+/// Retrieves the time zone settings for the specified year and time zone. These settings control the translations between Coordinated Universal Time (UTC) and local time.
 /// - `pdtzi`: `*DYNAMIC_TIME_ZONE_INFORMATION` (addr; optional, 0=NULL)
 /// - `ptzi`: `*TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformationforyear>
 #cfg(platform="windows")
 #borrow(ptzi)
@@ -173,7 +189,9 @@ pub extern "C" fn local_system_time_to_local_file_time(time_zone_information : U
 
 ///|
 /// Win32 API `SetDynamicTimeZoneInformation` (`KERNEL32.dll`).
+/// Sets the current time zone and dynamic daylight saving time settings. These settings control translations from Coordinated Universal Time (UTC) to local time.
 /// - `lp_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-setdynamictimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
@@ -181,7 +199,9 @@ pub extern "C" fn set_dynamic_time_zone_information(lp_time_zone_information : B
 
 ///|
 /// Win32 API `SetTimeZoneInformation` (`KERNEL32.dll`).
+/// Sets the current time zone settings. These settings control translations from Coordinated Universal Time (UTC) to local time.
 /// - `lp_time_zone_information`: `*TIME_ZONE_INFORMATION` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-settimezoneinformation>
 #cfg(platform="windows")
 #borrow(lp_time_zone_information)
@@ -189,8 +209,10 @@ pub extern "C" fn set_time_zone_information(lp_time_zone_information : Bytes) ->
 
 ///|
 /// Win32 API `SystemTimeToFileTime` (`KERNEL32.dll`).
+/// Converts a system time to file time format. System time is based on Coordinated Universal Time (UTC).
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
 /// - `lp_file_time`: `*FILETIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time, lp_file_time)
@@ -198,9 +220,11 @@ pub extern "C" fn system_time_to_file_time_sys(lp_system_time : Bytes, lp_file_t
 
 ///|
 /// Win32 API `SystemTimeToTzSpecificLocalTime` (`KERNEL32.dll`).
+/// Converts a time in Coordinated Universal Time (UTC) to a specified time zone's corresponding local time.
 /// - `lp_time_zone_information`: `*TIME_ZONE_INFORMATION` (addr; optional, 0=NULL)
 /// - `lp_universal_time`: `*SYSTEMTIME` (buffer)
 /// - `lp_local_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltime>
 #cfg(platform="windows")
 #borrow(lp_universal_time, lp_local_time)
@@ -208,9 +232,11 @@ pub extern "C" fn system_time_to_tz_specific_local_time(lp_time_zone_information
 
 ///|
 /// Win32 API `SystemTimeToTzSpecificLocalTimeEx` (`KERNEL32.dll`).
+/// Converts a time in Coordinated Universal Time (UTC) with dynamic daylight saving time settings to a specified time zone's corresponding local time.
 /// - `lp_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (addr; optional, 0=NULL)
 /// - `lp_universal_time`: `*SYSTEMTIME` (buffer)
 /// - `lp_local_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltimeex>
 #cfg(platform="windows")
 #borrow(lp_universal_time, lp_local_time)
@@ -218,9 +244,11 @@ pub extern "C" fn system_time_to_tz_specific_local_time_ex(lp_time_zone_informat
 
 ///|
 /// Win32 API `TzSpecificLocalTimeToSystemTime` (`KERNEL32.dll`).
+/// Converts a local time to a time in Coordinated Universal Time (UTC).
 /// - `lp_time_zone_information`: `*TIME_ZONE_INFORMATION` (addr; optional, 0=NULL)
 /// - `lp_local_time`: `*SYSTEMTIME` (buffer)
 /// - `lp_universal_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-tzspecificlocaltimetosystemtime>
 #cfg(platform="windows")
 #borrow(lp_local_time, lp_universal_time)
@@ -228,6 +256,7 @@ pub extern "C" fn tz_specific_local_time_to_system_time(lp_time_zone_information
 
 ///|
 /// `FileTimeToSystemTime` (`KERNEL32.dll`), idiomatic form of the raw `file_time_to_system_time_sys`.
+/// Converts a file time to system time format. System time is based on Coordinated Universal Time (UTC).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime>
@@ -246,6 +275,7 @@ pub fn file_time_to_system_time(file_time : Bytes, system_time : Bytes) -> Unit 
 
 ///|
 /// `SystemTimeToFileTime` (`KERNEL32.dll`), idiomatic form of the raw `system_time_to_file_time_sys`.
+/// Converts a system time to file time format. System time is based on Coordinated Universal Time (UTC).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime>

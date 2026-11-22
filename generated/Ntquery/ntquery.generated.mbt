@@ -7,7 +7,9 @@ pub const WIN32_PACKAGE : String = "Ntquery"
 
 ///|
 /// Win32 API `BindIFilterFromStorage` (`query.dll`).
+/// Retrieves the IFilter interface pointer for the specified storage object. This is especially useful when filtering the contents of a document and processing embedded OLE objects that are accessible through their IStorage interfaces.
 /// - `pp_i_unk`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstorage>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
@@ -15,7 +17,9 @@ pub extern "C" fn bind_i_filter_from_storage(p_stg : UInt64, p_unk_outer : UInt6
 
 ///|
 /// Win32 API `BindIFilterFromStream` (`query.dll`).
+/// Retrieves the IFilter interface pointer for the specified storage object. This is especially useful when filtering the contents of a document and processing embedded OLE objects accessible through their IStream interfaces.
 /// - `pp_i_unk`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstream>
 #cfg(platform="windows")
 #borrow(pp_i_unk)
@@ -23,8 +27,10 @@ pub extern "C" fn bind_i_filter_from_stream(p_stm : UInt64, p_unk_outer : UInt64
 
 ///|
 /// Win32 API `LoadIFilter` (`query.dll`).
+/// Retrieves IFilter from path name for object.
 /// - `pwcs_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_i_unk`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-loadifilter>
 #cfg(platform="windows")
 #borrow(pp_i_unk)

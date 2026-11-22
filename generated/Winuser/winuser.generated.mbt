@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Winuser"
 
 ///|
 /// `sizeof(MSG)` (x64 bytes).
+/// Contains message information from a thread's message queue.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-msg>
 pub const SIZEOF_MSG : Int = 48
 ///|
 /// `sizeof(PAINTSTRUCT)` (x64 bytes).
+/// The PAINTSTRUCT structure contains information for an application. This information can be used to paint the client area of a window owned by that application.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-paintstruct>
 pub const SIZEOF_PAINTSTRUCT : Int = 72
 ///|
 /// `sizeof(POINT)` (x64 bytes).
+/// The POINT structure defines the x- and y-coordinates of a point.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
 ///|
 /// `sizeof(RECT)` (x64 bytes).
+/// The RECT structure defines a rectangle by the coordinates of its upper-left and lower-right corners.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
 ///|
 /// `sizeof(WNDCLASSEXW)` (x64 bytes).
+/// Contains window class information. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-wndclassexw>
 pub const SIZEOF_WNDCLASSEXW : Int = 80
 
@@ -870,14 +875,18 @@ pub const WS_VSCROLL : UInt32 = 2097152U
 
 ///|
 /// Win32 API `AppendMenuW` (`USER32.dll`).
+/// Appends a new item to the end of the specified menu bar, drop-down menu, submenu, or shortcut menu. You can use this function to specify the content, appearance, and behavior of the menu item. (Unicode)
 /// - `lp_new_item`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-appendmenuw>
 #cfg(platform="windows")
 pub extern "C" fn append_menu_w(h_menu : UInt64, u_flags : UInt32, u_id_new_item : UInt64, lp_new_item : UInt64) -> Int32 = "AppendMenuW"
 
 ///|
 /// Win32 API `BeginPaint` (`USER32.dll`).
+/// The BeginPaint function prepares the specified window for painting and fills a PAINTSTRUCT structure with information about the painting.
 /// - `lp_paint`: `*PAINTSTRUCT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-beginpaint>
 #cfg(platform="windows")
 #borrow(lp_paint)
@@ -885,49 +894,63 @@ pub extern "C" fn begin_paint(h_wnd : UInt64, lp_paint : Bytes) -> UInt64 = "Beg
 
 ///|
 /// Win32 API `CloseClipboard` (`USER32.dll`).
+/// Closes the clipboard.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closeclipboard>
 #cfg(platform="windows")
 pub extern "C" fn close_clipboard() -> Int32 = "CloseClipboard"
 
 ///|
 /// Win32 API `CreatePopupMenu` (`USER32.dll`).
+/// Creates a drop-down menu, submenu, or shortcut menu.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createpopupmenu>
 #cfg(platform="windows")
 pub extern "C" fn create_popup_menu() -> UInt64 = "CreatePopupMenu"
 
 ///|
 /// Win32 API `CreateWindowExW` (`USER32.dll`).
+/// Creates an overlapped, pop-up, or child window with an extended window style; otherwise, this function is identical to the CreateWindow function. (Unicode)
 /// - `lp_class_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_window_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `h_wnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `h_menu`: pointer typedef `HMENU` (addr; optional, 0=NULL)
 /// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
 /// - `lp_param`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createwindowexw>
 #cfg(platform="windows")
 pub extern "C" fn create_window_ex_w(dw_ex_style : UInt32, lp_class_name : UInt64, lp_window_name : UInt64, dw_style : UInt32, x : Int32, y : Int32, n_width : Int32, n_height : Int32, h_wnd_parent : UInt64, h_menu : UInt64, h_instance : UInt64, lp_param : UInt64) -> UInt64 = "CreateWindowExW"
 
 ///|
 /// Win32 API `DefWindowProcW` (`USER32.dll`).
+/// Calls the default window procedure to provide default processing for any window messages that an application does not process. (Unicode)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-defwindowprocw>
 #cfg(platform="windows")
 pub extern "C" fn def_window_proc_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "DefWindowProcW"
 
 ///|
 /// Win32 API `DestroyMenu` (`USER32.dll`).
+/// Destroys the specified menu and frees any memory that the menu occupies.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-destroymenu>
 #cfg(platform="windows")
 pub extern "C" fn destroy_menu(h_menu : UInt64) -> Int32 = "DestroyMenu"
 
 ///|
 /// Win32 API `DestroyWindow` (`USER32.dll`).
+/// Destroys the specified window.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-destroywindow>
 #cfg(platform="windows")
 pub extern "C" fn destroy_window(h_wnd : UInt64) -> Int32 = "DestroyWindow"
 
 ///|
 /// Win32 API `DispatchMessageW` (`USER32.dll`).
+/// Dispatches a message to a window procedure. It is typically used to dispatch a message retrieved by the GetMessage function. (DispatchMessageW)
 /// - `lp_msg`: `*MSG` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-dispatchmessagew>
 #cfg(platform="windows")
 #borrow(lp_msg)
@@ -935,8 +958,10 @@ pub extern "C" fn dispatch_message_w(lp_msg : Bytes) -> Int64 = "DispatchMessage
 
 ///|
 /// Win32 API `DrawTextW` (`USER32.dll`).
+/// The DrawText function draws formatted text in the specified rectangle. It formats the text according to the specified method (expanding tabs, justifying characters, breaking lines, and so forth). (DrawTextW)
 /// - `lpch_text`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lprc`: `*RECT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-drawtextw>
 #cfg(platform="windows")
 #borrow(lprc)
@@ -944,13 +969,17 @@ pub extern "C" fn draw_text_w(hdc : UInt64, lpch_text : UInt64, cch_text : Int32
 
 ///|
 /// Win32 API `EmptyClipboard` (`USER32.dll`).
+/// Empties the clipboard and frees handles to data in the clipboard. The function then assigns ownership of the clipboard to the window that currently has the clipboard open.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-emptyclipboard>
 #cfg(platform="windows")
 pub extern "C" fn empty_clipboard() -> Int32 = "EmptyClipboard"
 
 ///|
 /// Win32 API `EndPaint` (`USER32.dll`).
+/// The EndPaint function marks the end of painting in the specified window. This function is required for each call to the BeginPaint function, but only after painting is complete.
 /// - `lp_paint`: `*PAINTSTRUCT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-endpaint>
 #cfg(platform="windows")
 #borrow(lp_paint)
@@ -958,22 +987,28 @@ pub extern "C" fn end_paint(h_wnd : UInt64, lp_paint : Bytes) -> Int32 = "EndPai
 
 ///|
 /// Win32 API `EnumChildWindows` (`USER32.dll`).
+/// Enumerates the child windows that belong to the specified parent window by passing the handle to each child window, in turn, to an application-defined callback function.
 /// - `h_wnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_enum_func`: callback `WNDENUMPROC` (code address)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumchildwindows>
 #cfg(platform="windows")
 pub extern "C" fn enum_child_windows_sys(h_wnd_parent : UInt64, lp_enum_func : UInt64, l_param : Int64) -> Int32 = "EnumChildWindows"
 
 ///|
 /// Win32 API `EnumWindows` (`USER32.dll`).
+/// Enumerates all top-level windows on the screen by passing the handle to each window, in turn, to an application-defined callback function. EnumWindows continues until the last top-level window is enumerated or the callback function returns FALSE.
 /// - `lp_enum_func`: callback `WNDENUMPROC` (code address)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumwindows>
 #cfg(platform="windows")
 pub extern "C" fn enum_windows_sys(lp_enum_func : UInt64, l_param : Int64) -> Int32 = "EnumWindows"
 
 ///|
 /// Win32 API `FillRect` (`USER32.dll`).
+/// The FillRect function fills a rectangle by using the specified brush. This function includes the left and top borders, but excludes the right and bottom borders of the rectangle.
 /// - `lprc`: `*RECT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-fillrect>
 #cfg(platform="windows")
 #borrow(lprc)
@@ -981,7 +1016,9 @@ pub extern "C" fn fill_rect(h_dc : UInt64, lprc : Bytes, hbr : UInt64) -> Int32 
 
 ///|
 /// Win32 API `FrameRect` (`USER32.dll`).
+/// The FrameRect function draws a border around the specified rectangle by using the specified brush. The width and height of the border are always one logical unit.
 /// - `lprc`: `*RECT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-framerect>
 #cfg(platform="windows")
 #borrow(lprc)
@@ -989,13 +1026,17 @@ pub extern "C" fn frame_rect(h_dc : UInt64, lprc : Bytes, hbr : UInt64) -> Int32
 
 ///|
 /// Win32 API `GetAsyncKeyState` (`USER32.dll`).
+/// Determines whether a key is up or down at the time the function is called, and whether the key was pressed after a previous call to GetAsyncKeyState.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getasynckeystate>
 #cfg(platform="windows")
 pub extern "C" fn get_async_key_state(v_key : Int32) -> Int16 = "GetAsyncKeyState"
 
 ///|
 /// Win32 API `GetClientRect` (`USER32.dll`).
+/// Retrieves the coordinates of a window's client area.
 /// - `lp_rect`: `*RECT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclientrect>
 #cfg(platform="windows")
 #borrow(lp_rect)
@@ -1003,13 +1044,17 @@ pub extern "C" fn get_client_rect(h_wnd : UInt64, lp_rect : Bytes) -> Int32 = "G
 
 ///|
 /// Win32 API `GetClipboardData` (`USER32.dll`).
+/// Retrieves data from the clipboard in a specified format. The clipboard must have been opened previously.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboarddata>
 #cfg(platform="windows")
 pub extern "C" fn get_clipboard_data(u_format : UInt32) -> UInt64 = "GetClipboardData"
 
 ///|
 /// Win32 API `GetCursorPos` (`USER32.dll`).
+/// Retrieves the position of the mouse cursor, in screen coordinates.
 /// - `lp_point`: `*POINT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcursorpos>
 #cfg(platform="windows")
 #borrow(lp_point)
@@ -1017,45 +1062,59 @@ pub extern "C" fn get_cursor_pos(lp_point : Bytes) -> Int32 = "GetCursorPos"
 
 ///|
 /// Win32 API `GetDC` (`USER32.dll`).
+/// The GetDC function retrieves a handle to a device context (DC) for the client area of a specified window or for the entire screen.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdc>
 #cfg(platform="windows")
 pub extern "C" fn get_dc(h_wnd : UInt64) -> UInt64 = "GetDC"
 
 ///|
 /// Win32 API `GetDesktopWindow` (`USER32.dll`).
+/// Retrieves a handle to the desktop window. The desktop window covers the entire screen. The desktop window is the area on top of which other windows are painted.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdesktopwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_desktop_window() -> UInt64 = "GetDesktopWindow"
 
 ///|
 /// Win32 API `GetDpiForWindow` (`USER32.dll`).
+/// Returns the dots per inch (dpi) value for the specified window.
+/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_dpi_for_window(hwnd : UInt64) -> UInt32 = "GetDpiForWindow"
 
 ///|
 /// Win32 API `GetForegroundWindow` (`USER32.dll`).
+/// Retrieves a handle to the foreground window (the window with which the user is currently working). The system assigns a slightly higher priority to the thread that creates the foreground window than it does to other threads.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_foreground_window() -> UInt64 = "GetForegroundWindow"
 
 ///|
 /// Win32 API `GetGuiResources` (`USER32.dll`).
+/// Retrieves the count of handles to graphical user interface (GUI) objects in use by the specified process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getguiresources>
 #cfg(platform="windows")
 pub extern "C" fn get_gui_resources(h_process : UInt64, ui_flags : UInt32) -> UInt32 = "GetGuiResources"
 
 ///|
 /// Win32 API `GetMessagePos` (`USER32.dll`).
+/// Retrieves the cursor position for the last message retrieved by the GetMessage function.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmessagepos>
 #cfg(platform="windows")
 pub extern "C" fn get_message_pos() -> UInt32 = "GetMessagePos"
 
 ///|
 /// Win32 API `GetMessageW` (`USER32.dll`).
+/// Retrieves a message from the calling thread's message queue. The function dispatches incoming sent messages until a posted message is available for retrieval. (GetMessageW)
 /// - `lp_msg`: `*MSG` (buffer)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmessagew>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -1064,33 +1123,43 @@ pub extern "C" fn get_message_w(lp_msg : Bytes, h_wnd : UInt64, w_msg_filter_min
 
 ///|
 /// Win32 API `GetProcessWindowStation` (`USER32.dll`).
+/// Retrieves a handle to the current window station for the calling process.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getprocesswindowstation>
 #cfg(platform="windows")
 pub extern "C" fn get_process_window_station() -> UInt64 = "GetProcessWindowStation"
 
 ///|
 /// Win32 API `GetSystemMetrics` (`USER32.dll`).
+/// Retrieves the specified system metric or system configuration setting.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetrics>
 #cfg(platform="windows")
 pub extern "C" fn get_system_metrics(n_index : Int32) -> Int32 = "GetSystemMetrics"
 
 ///|
 /// Win32 API `GetUserObjectInformationW` (`USER32.dll`).
+/// Retrieves information about the specified window station or desktop object. (Unicode)
 /// - `pv_info`: ptr (addr; optional, 0=NULL)
 /// - `lpn_length_needed`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getuserobjectinformationw>
 #cfg(platform="windows")
 pub extern "C" fn get_user_object_information_w(h_obj : UInt64, n_index : Int32, pv_info : UInt64, n_length : UInt32, lpn_length_needed : UInt64) -> Int32 = "GetUserObjectInformationW"
 
 ///|
 /// Win32 API `GetWindowLongPtrW` (`USER32.dll`).
+/// Retrieves information about the specified window. The function also retrieves the value at a specified offset into the extra window memory. (Unicode)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowlongptrw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_long_ptr_w(h_wnd : UInt64, n_index : Int32) -> Int64 = "GetWindowLongPtrW"
 
 ///|
 /// Win32 API `GetWindowRect` (`USER32.dll`).
+/// Retrieves the dimensions of the bounding rectangle of the specified window. The dimensions are given in screen coordinates that are relative to the upper-left corner of the screen.
 /// - `lp_rect`: `*RECT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowrect>
 #cfg(platform="windows")
 #borrow(lp_rect)
@@ -1098,88 +1167,112 @@ pub extern "C" fn get_window_rect(h_wnd : UInt64, lp_rect : Bytes) -> Int32 = "G
 
 ///|
 /// Win32 API `GetWindowTextLengthW` (`USER32.dll`).
+/// Retrieves the length, in characters, of the specified window's title bar text (if the window has a title bar). (Unicode)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowtextlengthw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_text_length_w(h_wnd : UInt64) -> Int32 = "GetWindowTextLengthW"
 
 ///|
 /// Win32 API `GetWindowTextW` (`USER32.dll`).
+/// Copies the text of the specified window's title bar (if it has one) into a buffer. If the specified window is a control, the text of the control is copied. However, GetWindowText cannot retrieve the text of a control in another application. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowtextw>
 #cfg(platform="windows")
 pub extern "C" fn get_window_text_w(h_wnd : UInt64, lp_string : UInt64, n_max_count : Int32) -> Int32 = "GetWindowTextW"
 
 ///|
 /// Win32 API `InvalidateRect` (`USER32.dll`).
+/// The InvalidateRect function adds a rectangle to the specified window's update region. The update region represents the portion of the window's client area that must be redrawn.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_rect`: `*RECT` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-invalidaterect>
 #cfg(platform="windows")
 pub extern "C" fn invalidate_rect(h_wnd : UInt64, lp_rect : UInt64, b_erase : Int32) -> Int32 = "InvalidateRect"
 
 ///|
 /// Win32 API `IsWindow` (`USER32.dll`).
+/// Determines whether the specified window handle identifies an existing window.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-iswindow>
 #cfg(platform="windows")
 pub extern "C" fn is_window(h_wnd : UInt64) -> Int32 = "IsWindow"
 
 ///|
 /// Win32 API `KillTimer` (`USER32.dll`).
+/// Destroys the specified timer.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-killtimer>
 #cfg(platform="windows")
 pub extern "C" fn kill_timer(h_wnd : UInt64, u_id_event : UInt64) -> Int32 = "KillTimer"
 
 ///|
 /// Win32 API `LoadCursorW` (`USER32.dll`).
+/// Loads the specified cursor resource from the executable (.EXE) file associated with an application instance. (Unicode)
 /// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
 /// - `lp_cursor_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadcursorw>
 #cfg(platform="windows")
 pub extern "C" fn load_cursor_w(h_instance : UInt64, lp_cursor_name : UInt64) -> UInt64 = "LoadCursorW"
 
 ///|
 /// Win32 API `LoadIconW` (`USER32.dll`).
+/// Loads the specified icon resource from the executable (.exe) file associated with an application instance. (Unicode)
 /// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
 /// - `lp_icon_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadiconw>
 #cfg(platform="windows")
 pub extern "C" fn load_icon_w(h_instance : UInt64, lp_icon_name : UInt64) -> UInt64 = "LoadIconW"
 
 ///|
 /// Win32 API `MessageBeep` (`USER32.dll`).
+/// Plays a waveform sound. The waveform sound for each sound type is identified by an entry in the registry.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messagebeep>
 #cfg(platform="windows")
 pub extern "C" fn message_beep_sys(u_type : UInt32) -> Int32 = "MessageBeep"
 
 ///|
 /// Win32 API `MessageBoxA` (`USER32.dll`).
+/// Displays a modal dialog box that contains a system icon, a set of buttons, and a brief application-specific message, such as status or error information. The message box returns an integer value that indicates which button the user clicked. (MessageBoxA)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_text`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_caption`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messageboxa>
 #cfg(platform="windows")
 pub extern "C" fn message_box_a(h_wnd : UInt64, lp_text : UInt64, lp_caption : UInt64, u_type : UInt32) -> Int32 = "MessageBoxA"
 
 ///|
 /// Win32 API `MessageBoxW` (`USER32.dll`).
+/// Displays a modal dialog box that contains a system icon, a set of buttons, and a brief application-specific message, such as status or error information. The message box returns an integer value that indicates which button the user clicked. (MessageBoxW)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_text`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_caption`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messageboxw>
 #cfg(platform="windows")
 pub extern "C" fn message_box_w(h_wnd : UInt64, lp_text : UInt64, lp_caption : UInt64, u_type : UInt32) -> Int32 = "MessageBoxW"
 
 ///|
 /// Win32 API `MoveWindow` (`USER32.dll`).
+/// Changes the position and dimensions of the specified window.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-movewindow>
 #cfg(platform="windows")
 pub extern "C" fn move_window(h_wnd : UInt64, x : Int32, y : Int32, n_width : Int32, n_height : Int32, b_repaint : Int32) -> Int32 = "MoveWindow"
 
 ///|
 /// Win32 API `MsgWaitForMultipleObjects` (`USER32.dll`).
+/// Waits until one or all of the specified objects are in the signaled state or the time-out interval elapses. The objects can include input event objects.
 /// - `p_handles`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-msgwaitformultipleobjects>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -1187,7 +1280,9 @@ pub extern "C" fn msg_wait_for_multiple_objects(n_count : UInt32, p_handles : UI
 
 ///|
 /// Win32 API `MsgWaitForMultipleObjectsEx` (`USER32.dll`).
+/// Waits until one or all of the specified objects are in the signaled state, an I/O completion routine or asynchronous procedure call (APC) is queued to the thread, or the time-out interval elapses. The array of objects can include input event objects.
 /// - `p_handles`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-msgwaitformultipleobjectsex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -1195,15 +1290,19 @@ pub extern "C" fn msg_wait_for_multiple_objects_ex(n_count : UInt32, p_handles :
 
 ///|
 /// Win32 API `OpenClipboard` (`USER32.dll`).
+/// Opens the clipboard for examination and prevents other applications from modifying the clipboard content.
 /// - `h_wnd_new_owner`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openclipboard>
 #cfg(platform="windows")
 pub extern "C" fn open_clipboard(h_wnd_new_owner : UInt64) -> Int32 = "OpenClipboard"
 
 ///|
 /// Win32 API `PeekMessageW` (`USER32.dll`).
+/// Dispatches incoming nonqueued messages, checks the thread message queue for a posted message, and retrieves the message (if any exist). (Unicode)
 /// - `lp_msg`: `*MSG` (buffer)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-peekmessagew>
 #cfg(platform="windows")
 #borrow(lp_msg)
@@ -1211,20 +1310,26 @@ pub extern "C" fn peek_message_w(lp_msg : Bytes, h_wnd : UInt64, w_msg_filter_mi
 
 ///|
 /// Win32 API `PostMessageW` (`USER32.dll`).
+/// Places (posts) a message in the message queue associated with the thread that created the specified window and returns without waiting for the thread to process the message. (Unicode)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-postmessagew>
 #cfg(platform="windows")
 pub extern "C" fn post_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int32 = "PostMessageW"
 
 ///|
 /// Win32 API `PostQuitMessage` (`USER32.dll`).
+/// Indicates to the system that a thread has made a request to terminate (quit). It is typically used in response to a WM_DESTROY message.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-postquitmessage>
 #cfg(platform="windows")
 pub extern "C" fn post_quit_message(n_exit_code : Int32) -> Unit = "PostQuitMessage"
 
 ///|
 /// Win32 API `RegisterClassExW` (`USER32.dll`).
+/// Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function. (RegisterClassExW)
 /// - `param0`: `*WNDCLASSEXW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerclassexw>
 #cfg(platform="windows")
 #borrow(param0)
@@ -1232,86 +1337,112 @@ pub extern "C" fn register_class_ex_w(param0 : Bytes) -> UInt16 = "RegisterClass
 
 ///|
 /// Win32 API `ReleaseDC` (`USER32.dll`).
+/// The ReleaseDC function releases a device context (DC), freeing it for use by other applications. The effect of the ReleaseDC function depends on the type of DC. It frees only common and window DCs. It has no effect on class or private DCs.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-releasedc>
 #cfg(platform="windows")
 pub extern "C" fn release_dc(h_wnd : UInt64, h_dc : UInt64) -> Int32 = "ReleaseDC"
 
 ///|
 /// Win32 API `SendMessageW` (`USER32.dll`).
+/// Sends the specified message to a window or windows. The SendMessage function calls the window procedure for the specified window and does not return until the window procedure has processed the message. (SendMessageW)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendmessagew>
 #cfg(platform="windows")
 pub extern "C" fn send_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "SendMessageW"
 
 ///|
 /// Win32 API `SetClipboardData` (`USER32.dll`).
+/// Places data on the clipboard in a specified clipboard format.
 /// - `h_mem`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setclipboarddata>
 #cfg(platform="windows")
 pub extern "C" fn set_clipboard_data(u_format : UInt32, h_mem : UInt64) -> UInt64 = "SetClipboardData"
 
 ///|
 /// Win32 API `SetCursorPos` (`USER32.dll`).
+/// Moves the cursor to the specified screen coordinates.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcursorpos>
 #cfg(platform="windows")
 pub extern "C" fn set_cursor_pos_sys(x : Int32, y : Int32) -> Int32 = "SetCursorPos"
 
 ///|
 /// Win32 API `SetForegroundWindow` (`USER32.dll`).
+/// Brings the thread that created the specified window into the foreground and activates the window.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn set_foreground_window_sys(h_wnd : UInt64) -> Int32 = "SetForegroundWindow"
 
 ///|
 /// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
+/// Sets the current process to a specified dots per inch (dpi) awareness context. The DPI awareness contexts are from the DPI_AWARENESS_CONTEXT value.
+/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocessdpiawarenesscontext>
 #cfg(platform="windows")
 pub extern "C" fn set_process_dpi_awareness_context(value : UInt64) -> Int32 = "SetProcessDpiAwarenessContext"
 
 ///|
 /// Win32 API `SetTimer` (`USER32.dll`).
+/// Creates a timer with the specified time-out value.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_timer_func`: callback `TIMERPROC` (code address)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-settimer>
 #cfg(platform="windows")
 pub extern "C" fn set_timer(h_wnd : UInt64, n_id_event : UInt64, u_elapse : UInt32, lp_timer_func : UInt64) -> UInt64 = "SetTimer"
 
 ///|
 /// Win32 API `SetWindowLongPtrW` (`USER32.dll`).
+/// Changes an attribute of the specified window. (Unicode)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowlongptrw>
 #cfg(platform="windows")
 pub extern "C" fn set_window_long_ptr_w(h_wnd : UInt64, n_index : Int32, dw_new_long : Int64) -> Int64 = "SetWindowLongPtrW"
 
 ///|
 /// Win32 API `SetWindowPos` (`USER32.dll`).
+/// Changes the size, position, and Z order of a child, pop-up, or top-level window. These windows are ordered according to their appearance on the screen. The topmost window receives the highest rank and is the first window in the Z order.
 /// - `h_wnd_insert_after`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowpos>
 #cfg(platform="windows")
 pub extern "C" fn set_window_pos(h_wnd : UInt64, h_wnd_insert_after : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, u_flags : UInt32) -> Int32 = "SetWindowPos"
 
 ///|
 /// Win32 API `SetWindowTextW` (`USER32.dll`).
+/// Changes the text of the specified window's title bar (if it has one). If the specified window is a control, the text of the control is changed. However, SetWindowText cannot change the text of a control in another application. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setwindowtextw>
 #cfg(platform="windows")
 pub extern "C" fn set_window_text_w(h_wnd : UInt64, lp_string : UInt64) -> Int32 = "SetWindowTextW"
 
 ///|
 /// Win32 API `ShowWindow` (`USER32.dll`).
+/// Sets the specified window's show state.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-showwindow>
 #cfg(platform="windows")
 pub extern "C" fn show_window(h_wnd : UInt64, n_cmd_show : Int32) -> Int32 = "ShowWindow"
 
 ///|
 /// Win32 API `TrackPopupMenu` (`USER32.dll`).
+/// Displays a shortcut menu at the specified location and tracks the selection of items on the menu. The shortcut menu can appear anywhere on the screen.
 /// - `prc_rect`: `*RECT` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackpopupmenu>
 #cfg(platform="windows")
 pub extern "C" fn track_popup_menu(h_menu : UInt64, u_flags : UInt32, x : Int32, y : Int32, n_reserved : Int32, h_wnd : UInt64, prc_rect : UInt64) -> Int32 = "TrackPopupMenu"
 
 ///|
 /// Win32 API `TranslateMessage` (`USER32.dll`).
+/// Translates virtual-key messages into character messages. The character messages are posted to the calling thread's message queue, to be read the next time the thread calls the GetMessage or PeekMessage function.
 /// - `lp_msg`: `*MSG` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-translatemessage>
 #cfg(platform="windows")
 #borrow(lp_msg)
@@ -1319,20 +1450,26 @@ pub extern "C" fn translate_message(lp_msg : Bytes) -> Int32 = "TranslateMessage
 
 ///|
 /// Win32 API `UnregisterClassW` (`USER32.dll`).
+/// Unregisters a window class, freeing the memory required for the class. (Unicode)
 /// - `lp_class_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `h_instance`: pointer typedef `HINSTANCE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterclassw>
 #cfg(platform="windows")
 pub extern "C" fn unregister_class_w(lp_class_name : UInt64, h_instance : UInt64) -> Int32 = "UnregisterClassW"
 
 ///|
 /// Win32 API `UpdateWindow` (`USER32.dll`).
+/// The UpdateWindow function updates the client area of the specified window by sending a WM_PAINT message to the window if the window's update region is not empty.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-updatewindow>
 #cfg(platform="windows")
 pub extern "C" fn update_window(h_wnd : UInt64) -> Int32 = "UpdateWindow"
 
 ///|
 /// Win32 API `WaitMessage` (`USER32.dll`).
+/// Yields control to other threads when a thread has no other messages in its message queue. The WaitMessage function suspends the thread and does not return until a new message is placed in the thread's message queue.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-waitmessage>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -1340,6 +1477,7 @@ pub extern "C" fn wait_message() -> Int32 = "win32_nogil_Winuser_WaitMessage"
 
 ///|
 /// `MessageBeep` (`USER32.dll`), idiomatic form of the raw `message_beep_sys`.
+/// Plays a waveform sound. The waveform sound for each sound type is identified by an entry in the registry.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-messagebeep>
@@ -1357,6 +1495,7 @@ pub fn message_beep(u_type : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `SetCursorPos` (`USER32.dll`), idiomatic form of the raw `set_cursor_pos_sys`.
+/// Moves the cursor to the specified screen coordinates.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcursorpos>
@@ -1375,6 +1514,7 @@ pub fn set_cursor_pos(x : Int32, y : Int32) -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 /// `SetForegroundWindow` (`USER32.dll`), idiomatic form of the raw `set_foreground_window_sys`.
+/// Brings the thread that created the specified window into the foreground and activates the window.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
 #cfg(platform="windows")

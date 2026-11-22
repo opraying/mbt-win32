@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Data.Json"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -49,32 +47,40 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `Windows.Data.Json.JsonValueType::Null` = `0`.
+/// The JsonValue object is Null.
 pub const JSON_VALUE_TYPE_NULL : Int = 0
 
 ///|
 /// `Windows.Data.Json.JsonValueType::Boolean` = `1`.
+/// The JsonValue object is a **Boolean**.
 pub const JSON_VALUE_TYPE_BOOLEAN : Int = 1
 
 ///|
 /// `Windows.Data.Json.JsonValueType::Number` = `2`.
+/// The JsonValue object is a **Double**.
 pub const JSON_VALUE_TYPE_NUMBER : Int = 2
 
 ///|
 /// `Windows.Data.Json.JsonValueType::String` = `3`.
+/// The JsonValue object is a **String**.
 pub const JSON_VALUE_TYPE_STRING : Int = 3
 
 ///|
 /// `Windows.Data.Json.JsonValueType::Array` = `4`.
+/// The JsonValue object is an Array.
 pub const JSON_VALUE_TYPE_ARRAY : Int = 4
 
 ///|
 /// `Windows.Data.Json.JsonValueType::Object` = `5`.
+/// The JsonValue object is an Object.
 pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 
 ///|
 /// `Windows.Data.Json.JsonValueType` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `JSON_VALUE_TYPE_*` constants stay for `Int` interop).
+/// Specifies the JSON value type of a JsonValue object.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvaluetype>
 #derive(Eq, Hash, Debug)
 pub(all) enum JsonValueType {
@@ -152,6 +158,8 @@ pub extend JsonValueType with Show::{output, to_string}
 
 ///|
 /// `Windows.Data.Json.IJsonArray` {08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81}: an owned interface pointer.
+/// Represents a JSON array.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray>
 pub struct IJsonArray {
   priv ptr : @Win32Runtime.ComPtr
@@ -160,7 +168,7 @@ pub struct IJsonArray {
 ///|
 /// IID of `IJsonArray`.
 pub fn IJsonArray::iid() -> @Win32Runtime.Guid {
-  winrt_guid("08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81")
+  winrt_guid(0x08C1DDB6U, 0x0CBD, 0x4A9A, 0xB5D32F852DC37E81UL)
 }
 
 ///|
@@ -190,6 +198,8 @@ pub fn IJsonArray::release(self : IJsonArray) -> Unit {
 
 ///|
 /// `IJsonArray::GetObjectAt` (vtable slot 6).
+/// Gets the JsonObject at the specified index if the ValueType of the encapsulated value is **Object**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getobjectat>
 pub fn IJsonArray::get_object_at(self : IJsonArray, index : UInt) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -199,6 +209,8 @@ pub fn IJsonArray::get_object_at(self : IJsonArray, index : UInt) -> IJsonObject
 
 ///|
 /// `IJsonArray::GetArrayAt` (vtable slot 7).
+/// Gets the JsonArray at the specified index if the ValueType of the encapsulated value is **Array** .
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getarrayat>
 pub fn IJsonArray::get_array_at(self : IJsonArray, index : UInt) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(7, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -208,6 +220,8 @@ pub fn IJsonArray::get_array_at(self : IJsonArray, index : UInt) -> IJsonArray r
 
 ///|
 /// `IJsonArray::GetStringAt` (vtable slot 8).
+/// Gets the String at the specified index if the ValueType of the encapsulated value is **String**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getstringat>
 pub fn IJsonArray::get_string_at(self : IJsonArray, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -217,6 +231,8 @@ pub fn IJsonArray::get_string_at(self : IJsonArray, index : UInt) -> String rais
 
 ///|
 /// `IJsonArray::GetNumberAt` (vtable slot 9).
+/// Gets the number (a Double ) at the specified index if the ValueType of the value at that index is **Number**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getnumberat>
 pub fn IJsonArray::get_number_at(self : IJsonArray, index : UInt) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(9, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -226,6 +242,8 @@ pub fn IJsonArray::get_number_at(self : IJsonArray, index : UInt) -> Double rais
 
 ///|
 /// `IJsonArray::GetBooleanAt` (vtable slot 10).
+/// Gets the Boolean value at the specified index if the ValueType of the value at that index is **Boolean**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getbooleanat>
 pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(10, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -239,6 +257,8 @@ pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise
 
 ///|
 /// `Windows.Data.Json.IJsonValue` {a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}: an owned interface pointer.
+/// Encapsulates a JSON value.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue>
 pub struct IJsonValue {
   priv ptr : @Win32Runtime.ComPtr
@@ -247,7 +267,7 @@ pub struct IJsonValue {
 ///|
 /// IID of `IJsonValue`.
 pub fn IJsonValue::iid() -> @Win32Runtime.Guid {
-  winrt_guid("a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e")
+  winrt_guid(0xA3219ECBU, 0xF0B3, 0x4DCD, 0xBEEE19D48CD3ED1EUL)
 }
 
 ///|
@@ -277,6 +297,8 @@ pub fn IJsonValue::release(self : IJsonValue) -> Unit {
 
 ///|
 /// `IJsonValue::get_ValueType` [propget] (vtable slot 6).
+/// Gets the type of the encapsulated JSON value. Possible types are defined by JsonValueType.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.valuetype>
 pub fn IJsonValue::value_type(self : IJsonValue) -> JsonValueType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -286,6 +308,8 @@ pub fn IJsonValue::value_type(self : IJsonValue) -> JsonValueType raise @Win32Ru
 
 ///|
 /// `IJsonValue::Stringify` (vtable slot 7).
+/// Retrieves the JSON representation of the encapsulated value.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.stringify>
 pub fn IJsonValue::stringify(self : IJsonValue) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -295,6 +319,8 @@ pub fn IJsonValue::stringify(self : IJsonValue) -> String raise @Win32Runtime.Wi
 
 ///|
 /// `IJsonValue::GetString` (vtable slot 8).
+/// Returns the String if the ValueType of the encapsulated value is String. If it is not, an exception is thrown.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getstring>
 pub fn IJsonValue::get_string(self : IJsonValue) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -304,6 +330,8 @@ pub fn IJsonValue::get_string(self : IJsonValue) -> String raise @Win32Runtime.W
 
 ///|
 /// `IJsonValue::GetNumber` (vtable slot 9).
+/// Returns the number (a Double ) if the ValueType of the encapsulated value is **Number**. If it is not, an exception is thrown.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getnumber>
 pub fn IJsonValue::get_number(self : IJsonValue) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -313,6 +341,8 @@ pub fn IJsonValue::get_number(self : IJsonValue) -> Double raise @Win32Runtime.W
 
 ///|
 /// `IJsonValue::GetBoolean` (vtable slot 10).
+/// Returns the Boolean if the ValueType of the encapsulated value is Boolean. If it is not, an exception is thrown.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getboolean>
 pub fn IJsonValue::get_boolean(self : IJsonValue) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -322,6 +352,8 @@ pub fn IJsonValue::get_boolean(self : IJsonValue) -> Bool raise @Win32Runtime.Wi
 
 ///|
 /// `IJsonValue::GetArray` (vtable slot 11).
+/// Returns a pointer to the array if the ValueType of the encapsulated value is **Array**. If it is not, an exception is thrown.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getarray>
 pub fn IJsonValue::get_array(self : IJsonValue) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -331,6 +363,8 @@ pub fn IJsonValue::get_array(self : IJsonValue) -> IJsonArray raise @Win32Runtim
 
 ///|
 /// `IJsonValue::GetObject` (vtable slot 12).
+/// Returns a pointer to the object if the ValueType of the encapsulated value is **Object**. If it is not, an exception is thrown.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getobject>
 pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -344,6 +378,8 @@ pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runt
 
 ///|
 /// `Windows.Data.Json.IJsonObject` {064e24dd-29c2-4f83-9ac1-9ee11578beb3}: an owned interface pointer.
+/// Represents a JSON object containing a collection of name and JsonValue pairs.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject>
 pub struct IJsonObject {
   priv ptr : @Win32Runtime.ComPtr
@@ -352,7 +388,7 @@ pub struct IJsonObject {
 ///|
 /// IID of `IJsonObject`.
 pub fn IJsonObject::iid() -> @Win32Runtime.Guid {
-  winrt_guid("064e24dd-29c2-4f83-9ac1-9ee11578beb3")
+  winrt_guid(0x064E24DDU, 0x29C2, 0x4F83, 0x9AC19EE11578BEB3UL)
 }
 
 ///|
@@ -382,6 +418,8 @@ pub fn IJsonObject::release(self : IJsonObject) -> Unit {
 
 ///|
 /// `IJsonObject::GetNamedValue` (vtable slot 6).
+/// Gets the JsonValue value with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamedvalue>
 pub fn IJsonObject::get_named_value(self : IJsonObject, name : String) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -393,6 +431,8 @@ pub fn IJsonObject::get_named_value(self : IJsonObject, name : String) -> IJsonV
 
 ///|
 /// `IJsonObject::SetNamedValue` (vtable slot 7).
+/// Sets the value of the first JsonValue object with the specified name to the specified value. If no such object is found, a new name and JsonValue pair is inserted into the JSON object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.setnamedvalue>
 pub fn IJsonObject::set_named_value(self : IJsonObject, name : String, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -403,6 +443,8 @@ pub fn IJsonObject::set_named_value(self : IJsonObject, name : String, value : I
 
 ///|
 /// `IJsonObject::GetNamedObject` (vtable slot 8).
+/// Gets the JsonObject value with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamedobject>
 pub fn IJsonObject::get_named_object(self : IJsonObject, name : String) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -414,6 +456,8 @@ pub fn IJsonObject::get_named_object(self : IJsonObject, name : String) -> IJson
 
 ///|
 /// `IJsonObject::GetNamedArray` (vtable slot 9).
+/// Gets the JsonArray value with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamedarray>
 pub fn IJsonObject::get_named_array(self : IJsonObject, name : String) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -425,6 +469,8 @@ pub fn IJsonObject::get_named_array(self : IJsonObject, name : String) -> IJsonA
 
 ///|
 /// `IJsonObject::GetNamedString` (vtable slot 10).
+/// Gets the String value with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamedstring>
 pub fn IJsonObject::get_named_string(self : IJsonObject, name : String) -> String raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -436,6 +482,8 @@ pub fn IJsonObject::get_named_string(self : IJsonObject, name : String) -> Strin
 
 ///|
 /// `IJsonObject::GetNamedNumber` (vtable slot 11).
+/// Gets the number value (a Double ) with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamednumber>
 pub fn IJsonObject::get_named_number(self : IJsonObject, name : String) -> Double raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -447,6 +495,8 @@ pub fn IJsonObject::get_named_number(self : IJsonObject, name : String) -> Doubl
 
 ///|
 /// `IJsonObject::GetNamedBoolean` (vtable slot 12).
+/// Gets the Boolean value with the specified name.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject.getnamedboolean>
 pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
@@ -462,6 +512,8 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
 
 ///|
 /// `Windows.Data.Json.IJsonArrayStatics` {db1434a9-e164-499f-93e2-8a8f49bb90ba}: an owned interface pointer.
+/// Represents a JSON array.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics>
 pub struct IJsonArrayStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -470,7 +522,7 @@ pub struct IJsonArrayStatics {
 ///|
 /// IID of `IJsonArrayStatics`.
 pub fn IJsonArrayStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("db1434a9-e164-499f-93e2-8a8f49bb90ba")
+  winrt_guid(0xDB1434A9U, 0xE164, 0x499F, 0x93E28A8F49BB90BAUL)
 }
 
 ///|
@@ -500,6 +552,8 @@ pub fn IJsonArrayStatics::release(self : IJsonArrayStatics) -> Unit {
 
 ///|
 /// `IJsonArrayStatics::Parse` (vtable slot 6).
+/// Parses the specified JSON string that represents a JsonArray.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics.parse>
 pub fn IJsonArrayStatics::parse(self : IJsonArrayStatics, input : String) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -511,6 +565,8 @@ pub fn IJsonArrayStatics::parse(self : IJsonArrayStatics, input : String) -> IJs
 
 ///|
 /// `IJsonArrayStatics::TryParse` (vtable slot 7).
+/// Parses the provided string into a JsonArray.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics.tryparse>
 pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) -> IJsonArray? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -528,6 +584,8 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
 
 ///|
 /// `Windows.Data.Json.IJsonValueStatics` {5f6b544a-2f53-48e1-91a3-f78b50a6345c}: an owned interface pointer.
+/// Implements the IJsonValue interface which represents a JSON value.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics>
 pub struct IJsonValueStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -536,7 +594,7 @@ pub struct IJsonValueStatics {
 ///|
 /// IID of `IJsonValueStatics`.
 pub fn IJsonValueStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("5f6b544a-2f53-48e1-91a3-f78b50a6345c")
+  winrt_guid(0x5F6B544AU, 0x2F53, 0x48E1, 0x91A3F78B50A6345CUL)
 }
 
 ///|
@@ -566,6 +624,8 @@ pub fn IJsonValueStatics::release(self : IJsonValueStatics) -> Unit {
 
 ///|
 /// `IJsonValueStatics::Parse` (vtable slot 6).
+/// Parses the specified JSON string into a JsonValue.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.parse>
 pub fn IJsonValueStatics::parse(self : IJsonValueStatics, input : String) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -577,6 +637,8 @@ pub fn IJsonValueStatics::parse(self : IJsonValueStatics, input : String) -> IJs
 
 ///|
 /// `IJsonValueStatics::TryParse` (vtable slot 7).
+/// Parses the specified string into a JsonValue.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.tryparse>
 pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) -> IJsonValue? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -590,6 +652,8 @@ pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) ->
 
 ///|
 /// `IJsonValueStatics::CreateBooleanValue` (vtable slot 8).
+/// Creates a JsonValue from a Boolean.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.createbooleanvalue>
 pub fn IJsonValueStatics::create_boolean_value(self : IJsonValueStatics, input : Bool) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, (if input { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -599,6 +663,8 @@ pub fn IJsonValueStatics::create_boolean_value(self : IJsonValueStatics, input :
 
 ///|
 /// `IJsonValueStatics::CreateNumberValue` (vtable slot 9).
+/// Creates a JsonValue from a Number (**Double**).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.createnumbervalue>
 pub fn IJsonValueStatics::create_number_value(self : IJsonValueStatics, input : Double) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.callf_i64(9, @Win32Runtime.f64_arg(input), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
@@ -608,6 +674,8 @@ pub fn IJsonValueStatics::create_number_value(self : IJsonValueStatics, input : 
 
 ///|
 /// `IJsonValueStatics::CreateStringValue` (vtable slot 10).
+/// Creates the string for a JsonValue.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.createstringvalue>
 pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : String) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -623,6 +691,8 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
 
 ///|
 /// `Windows.Data.Json.IJsonObjectStatics` {2289f159-54de-45d8-abcc-22603fa066a0}: an owned interface pointer.
+/// Represents a JSON object containing a collection of name and JsonValue pairs.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics>
 pub struct IJsonObjectStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -631,7 +701,7 @@ pub struct IJsonObjectStatics {
 ///|
 /// IID of `IJsonObjectStatics`.
 pub fn IJsonObjectStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("2289f159-54de-45d8-abcc-22603fa066a0")
+  winrt_guid(0x2289F159U, 0x54DE, 0x45D8, 0xABCC22603FA066A0UL)
 }
 
 ///|
@@ -661,6 +731,8 @@ pub fn IJsonObjectStatics::release(self : IJsonObjectStatics) -> Unit {
 
 ///|
 /// `IJsonObjectStatics::Parse` (vtable slot 6).
+/// Parses the specified JSON string that represents a JsonObject into a JSON value.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics.parse>
 pub fn IJsonObjectStatics::parse(self : IJsonObjectStatics, input : String) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -672,6 +744,8 @@ pub fn IJsonObjectStatics::parse(self : IJsonObjectStatics, input : String) -> I
 
 ///|
 /// `IJsonObjectStatics::TryParse` (vtable slot 7).
+/// Parses the specified string that represents a JSON object into a JsonObject.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics.tryparse>
 pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) -> IJsonObject? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
@@ -689,6 +763,8 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
 
 ///|
 /// `Windows.Data.Json.IJsonValueStatics2` {1d9ecbe4-3fe8-4335-8392-93d8e36865f0}: an owned interface pointer.
+/// Implements the IJsonValue interface which represents a JSON value.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2>
 pub struct IJsonValueStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -697,7 +773,7 @@ pub struct IJsonValueStatics2 {
 ///|
 /// IID of `IJsonValueStatics2`.
 pub fn IJsonValueStatics2::iid() -> @Win32Runtime.Guid {
-  winrt_guid("1d9ecbe4-3fe8-4335-8392-93d8e36865f0")
+  winrt_guid(0x1D9ECBE4U, 0x3FE8, 0x4335, 0x839293D8E36865F0UL)
 }
 
 ///|
@@ -727,6 +803,8 @@ pub fn IJsonValueStatics2::release(self : IJsonValueStatics2) -> Unit {
 
 ///|
 /// `IJsonValueStatics2::CreateNullValue` (vtable slot 6).
+/// Creates a JsonValue with a **NULL** value.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2.createnullvalue>
 pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -743,6 +821,8 @@ pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJson
 
 ///|
 /// `Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`): an owned interface pointer.
+/// Represents a random-access collection of elements.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_IJsonValue {
   priv ptr : @Win32Runtime.ComPtr
@@ -751,7 +831,7 @@ pub struct IVector_IJsonValue {
 ///|
 /// IID of `IVector`1`.
 pub fn IVector_IJsonValue::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("913337e9-11a1-4345-a3a2-4e7f956e222d"), ["{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}"])
 }
 
 ///|
@@ -781,6 +861,8 @@ pub fn IVector_IJsonValue::release(self : IVector_IJsonValue) -> Unit {
 
 ///|
 /// `IVector`1::GetAt` (vtable slot 6).
+/// Returns the item at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
 pub fn IVector_IJsonValue::get_at(self : IVector_IJsonValue, index : UInt) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -790,6 +872,8 @@ pub fn IVector_IJsonValue::get_at(self : IVector_IJsonValue, index : UInt) -> IJ
 
 ///|
 /// `IVector`1::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>
 pub fn IVector_IJsonValue::size(self : IVector_IJsonValue) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -799,6 +883,8 @@ pub fn IVector_IJsonValue::size(self : IVector_IJsonValue) -> UInt raise @Win32R
 
 ///|
 /// `IVector`1::GetView` (vtable slot 8).
+/// Returns an immutable view of the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview>
 pub fn IVector_IJsonValue::get_view(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -810,11 +896,13 @@ pub fn IVector_IJsonValue::get_view(self : IVector_IJsonValue) -> @Win32Runtime.
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_view`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`).
 pub fn IVector_IJsonValue::get_view_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}"])
 }
 
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
+/// Retrieves the index of a specified item in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.indexof>
 pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValue) -> UInt? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -827,6 +915,8 @@ pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValu
 
 ///|
 /// `IVector`1::SetAt` (vtable slot 10).
+/// Sets the value at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
 pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_hr = self.ptr.call2(10, index.to_uint64(), value.as_com().raw())
@@ -835,6 +925,8 @@ pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value
 
 ///|
 /// `IVector`1::InsertAt` (vtable slot 11).
+/// Inserts an item at a specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.insertat>
 pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_hr = self.ptr.call2(11, index.to_uint64(), value.as_com().raw())
@@ -843,6 +935,8 @@ pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, va
 
 ///|
 /// `IVector`1::RemoveAt` (vtable slot 12).
+/// Removes the item at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat>
 pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, index.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -850,6 +944,8 @@ pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) ->
 
 ///|
 /// `IVector`1::Append` (vtable slot 13).
+/// Appends an item to the end of the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.append>
 pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_hr = self.ptr.call1(13, value.as_com().raw())
@@ -858,6 +954,8 @@ pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue)
 
 ///|
 /// `IVector`1::RemoveAtEnd` (vtable slot 14).
+/// Removes the last item from the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend>
 pub fn IVector_IJsonValue::remove_at_end(self : IVector_IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(14)
   @Win32Runtime.check_hresult(w_hr)
@@ -865,6 +963,8 @@ pub fn IVector_IJsonValue::remove_at_end(self : IVector_IJsonValue) -> Unit rais
 
 ///|
 /// `IVector`1::Clear` (vtable slot 15).
+/// Removes all items from the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear>
 pub fn IVector_IJsonValue::clear(self : IVector_IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(15)
   @Win32Runtime.check_hresult(w_hr)
@@ -872,6 +972,8 @@ pub fn IVector_IJsonValue::clear(self : IVector_IJsonValue) -> Unit raise @Win32
 
 ///|
 /// `IVector`1::GetMany` (vtable slot 16).
+/// Gets a collection of items from the vector beginning at the given index.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getmany>
 pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UInt, items : Array[IJsonValue?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -885,6 +987,8 @@ pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UIn
 
 ///|
 /// `IVector`1::ReplaceAll` (vtable slot 17).
+/// Replaces all the items in the vector with the specified items.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall>
 pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : Array[IJsonValue]) -> Unit raise @Win32Runtime.Win32Failure {
   defer items.each(w_e => @Win32Runtime.keep_alive_com(w_e.as_com()))
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
@@ -919,6 +1023,8 @@ pub fn IVector_IJsonValue::iter(self : IVector_IJsonValue) -> Iter[IJsonValue] r
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonArray`.
+/// Represents a JSON array.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonarray>
 pub const JSON_ARRAY_CLASS : String = "Windows.Data.Json.JsonArray"
 
@@ -930,7 +1036,7 @@ pub const JSON_ARRAY_SIG : String = "rc(Windows.Data.Json.JsonArray;{08c1ddb6-0c
 ///|
 /// IID of the default interface `Windows.Data.Json.IJsonArray`.
 pub fn json_array_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81")
+  winrt_guid(0x08C1DDB6U, 0x0CBD, 0x4A9A, 0xB5D32F852DC37E81UL)
 }
 
 ///|
@@ -943,6 +1049,7 @@ pub fn json_array_new() -> IJsonArray raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `JsonArray` statics (`IJsonArrayStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_array_statics() -> IJsonArrayStatics raise @Win32Runtime.Win32Failure {
   IJsonArrayStatics::from_com(@Roapi.ro_get_activation_factory(JSON_ARRAY_CLASS, IJsonArrayStatics::iid()))
 }
@@ -953,6 +1060,8 @@ pub fn json_array_statics() -> IJsonArrayStatics raise @Win32Runtime.Win32Failur
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonValue`.
+/// Implements the IJsonValue interface which represents a JSON value.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvalue>
 pub const JSON_VALUE_CLASS : String = "Windows.Data.Json.JsonValue"
 
@@ -964,17 +1073,19 @@ pub const JSON_VALUE_SIG : String = "rc(Windows.Data.Json.JsonValue;{a3219ecb-f0
 ///|
 /// IID of the default interface `Windows.Data.Json.IJsonValue`.
 pub fn json_value_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e")
+  winrt_guid(0xA3219ECBU, 0xF0B3, 0x4DCD, 0xBEEE19D48CD3ED1EUL)
 }
 
 ///|
 /// `JsonValue` statics (`IJsonValueStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_value_statics() -> IJsonValueStatics raise @Win32Runtime.Win32Failure {
   IJsonValueStatics::from_com(@Roapi.ro_get_activation_factory(JSON_VALUE_CLASS, IJsonValueStatics::iid()))
 }
 
 ///|
 /// `JsonValue` statics (`IJsonValueStatics2`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Failure {
   IJsonValueStatics2::from_com(@Roapi.ro_get_activation_factory(JSON_VALUE_CLASS, IJsonValueStatics2::iid()))
 }
@@ -985,6 +1096,8 @@ pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Fail
 
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonObject`.
+/// Represents a JSON object containing a collection of name and JsonValue pairs.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonobject>
 pub const JSON_OBJECT_CLASS : String = "Windows.Data.Json.JsonObject"
 
@@ -996,7 +1109,7 @@ pub const JSON_OBJECT_SIG : String = "rc(Windows.Data.Json.JsonObject;{064e24dd-
 ///|
 /// IID of the default interface `Windows.Data.Json.IJsonObject`.
 pub fn json_object_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("064e24dd-29c2-4f83-9ac1-9ee11578beb3")
+  winrt_guid(0x064E24DDU, 0x29C2, 0x4F83, 0x9AC19EE11578BEB3UL)
 }
 
 ///|
@@ -1009,6 +1122,7 @@ pub fn json_object_new() -> IJsonObject raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `JsonObject` statics (`IJsonObjectStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_object_statics() -> IJsonObjectStatics raise @Win32Runtime.Win32Failure {
   IJsonObjectStatics::from_com(@Roapi.ro_get_activation_factory(JSON_OBJECT_CLASS, IJsonObjectStatics::iid()))
 }

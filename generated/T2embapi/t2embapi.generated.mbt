@@ -7,15 +7,19 @@ pub const WIN32_PACKAGE : String = "T2embapi"
 
 ///|
 /// Win32 API `TTCharToUnicode` (`t2embed.dll`).
+/// Converts an array of 8-bit character code values to 16-bit Unicode values.
 /// - `puc_char_codes`: ptr (addr; 0=NULL)
 /// - `pus_short_codes`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttchartounicode>
 #cfg(platform="windows")
 pub extern "C" fn tt_char_to_unicode(h_dc : UInt64, puc_char_codes : UInt64, ul_char_code_size : UInt32, pus_short_codes : UInt64, ul_short_code_size : UInt32, ul_flags : UInt32) -> Int32 = "TTCharToUnicode"
 
 ///|
 /// Win32 API `TTDeleteEmbeddedFont` (`t2embed.dll`).
+/// Releases memory used by an embedded font, hFontReference.
 /// - `pul_status`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttdeleteembeddedfont>
 #cfg(platform="windows")
 #borrow(pul_status)
@@ -23,14 +27,18 @@ pub extern "C" fn tt_delete_embedded_font(h_font_reference : UInt64, ul_flags : 
 
 ///|
 /// Win32 API `TTEnableEmbeddingForFacename` (`t2embed.dll`).
+/// Adds or removes facenames from the typeface exclusion list.
 /// - `lpsz_facename`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttenableembeddingforfacename>
 #cfg(platform="windows")
 pub extern "C" fn tt_enable_embedding_for_facename(lpsz_facename : UInt64, b_enable : Int32) -> Int32 = "TTEnableEmbeddingForFacename"
 
 ///|
 /// Win32 API `TTGetEmbeddingType` (`t2embed.dll`).
+/// Obtains the embedding privileges of a font.
 /// - `pul_embed_type`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttgetembeddingtype>
 #cfg(platform="windows")
 #borrow(pul_embed_type)
@@ -38,9 +46,11 @@ pub extern "C" fn tt_get_embedding_type(h_dc : UInt64, pul_embed_type : Bytes) -
 
 ///|
 /// Win32 API `TTGetNewFontName` (`t2embed.dll`).
+/// Obtains the family name for the font loaded through TTLoadEmbeddedFont.
 /// - `ph_font_reference`: ptr (buffer)
 /// - `wz_win_family_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_mac_family_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttgetnewfontname>
 #cfg(platform="windows")
 #borrow(ph_font_reference)
@@ -48,7 +58,9 @@ pub extern "C" fn tt_get_new_font_name(ph_font_reference : Bytes, wz_win_family_
 
 ///|
 /// Win32 API `TTIsEmbeddingEnabled` (`t2embed.dll`).
+/// Determines whether the typeface exclusion list contains a specified font.
 /// - `pb_enabled`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttisembeddingenabled>
 #cfg(platform="windows")
 #borrow(pb_enabled)
@@ -56,8 +68,10 @@ pub extern "C" fn tt_is_embedding_enabled(h_dc : UInt64, pb_enabled : Bytes) -> 
 
 ///|
 /// Win32 API `TTIsEmbeddingEnabledForFacename` (`t2embed.dll`).
+/// Determines whether embedding is enabled for a specified font.
 /// - `lpsz_facename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pb_enabled`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/t2embapi/nf-t2embapi-ttisembeddingenabledforfacename>
 #cfg(platform="windows")
 #borrow(pb_enabled)

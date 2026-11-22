@@ -193,5 +193,6 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
 }

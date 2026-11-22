@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Shellapi"
 
 ///|
 /// `sizeof(NOTIFYICONDATAW)` (x64 bytes).
+/// Contains information that the system needs to display notifications in the notification area. Used by Shell_NotifyIcon. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/ns-shellapi-notifyicondataw>
 pub const SIZEOF_NOTIFYICONDATAW : Int = 976
 
@@ -125,8 +126,10 @@ pub const NIM_SETVERSION : UInt32 = 4U
 
 ///|
 /// Win32 API `CommandLineToArgvW` (`SHELL32.dll`).
+/// Parses a Unicode command line string and returns an array of pointers to the command line arguments, along with a count of such arguments, in a way that is similar to the standard C run-time argv and argc values.
 /// - `lp_cmd_line`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_num_args`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw>
 #cfg(platform="windows")
 #borrow(p_num_args)
@@ -134,108 +137,134 @@ pub extern "C" fn command_line_to_argv_w(lp_cmd_line : UInt64, p_num_args : Byte
 
 ///|
 /// Win32 API `DragAcceptFiles` (`SHELL32.dll`).
+/// Registers whether a window accepts dropped files.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragacceptfiles>
 #cfg(platform="windows")
 pub extern "C" fn drag_accept_files(h_wnd : UInt64, f_accept : Int32) -> Unit = "DragAcceptFiles"
 
 ///|
 /// Win32 API `DragFinish` (`SHELL32.dll`).
+/// Releases memory that the system allocated for use in transferring file names to the application.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragfinish>
 #cfg(platform="windows")
 pub extern "C" fn drag_finish(h_drop : UInt64) -> Unit = "DragFinish"
 
 ///|
 /// Win32 API `DragQueryFileA` (`SHELL32.dll`).
+/// Retrieves the names of dropped files that result from a successful drag-and-drop operation. (ANSI)
 /// - `lpsz_file`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilea>
 #cfg(platform="windows")
 pub extern "C" fn drag_query_file_a(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileA"
 
 ///|
 /// Win32 API `DragQueryFileW` (`SHELL32.dll`).
+/// Retrieves the names of dropped files that result from a successful drag-and-drop operation. (Unicode)
 /// - `lpsz_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-dragqueryfilew>
 #cfg(platform="windows")
 pub extern "C" fn drag_query_file_w(h_drop : UInt64, i_file : UInt32, lpsz_file : UInt64, cch : UInt32) -> UInt32 = "DragQueryFileW"
 
 ///|
 /// Win32 API `ExtractIconExW` (`SHELL32.dll`).
+/// The ExtractIconEx function creates an array of handles to large or small icons extracted from the specified executable file, DLL, or icon file. (Unicode)
 /// - `lpsz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `phicon_large`: ptr (addr; optional, 0=NULL)
 /// - `phicon_small`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonexw>
 #cfg(platform="windows")
 pub extern "C" fn extract_icon_ex_w(lpsz_file : UInt64, n_icon_index : Int32, phicon_large : UInt64, phicon_small : UInt64, n_icons : UInt32) -> UInt32 = "ExtractIconExW"
 
 ///|
 /// Win32 API `ExtractIconW` (`SHELL32.dll`).
+/// Gets a handle to an icon from the specified executable file, DLL, or icon file. To retrieve an array of handles to large or small icons, use the ExtractIconEx function. (Unicode)
 /// - `h_inst`: pointer typedef `HINSTANCE` (addr; reserved, pass 0)
 /// - `psz_exe_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonw>
 #cfg(platform="windows")
 pub extern "C" fn extract_icon_w(h_inst : UInt64, psz_exe_file_name : UInt64, n_icon_index : UInt32) -> UInt64 = "ExtractIconW"
 
 ///|
 /// Win32 API `FindExecutableA` (`SHELL32.dll`).
+/// Retrieves the name of and handle to the executable (.exe) file associated with a specific document file. (ANSI)
 /// - `lp_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_directory`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_result`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablea>
 #cfg(platform="windows")
 pub extern "C" fn find_executable_a(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableA"
 
 ///|
 /// Win32 API `FindExecutableW` (`SHELL32.dll`).
+/// Retrieves the name of and handle to the executable (.exe) file associated with a specific document file. (Unicode)
 /// - `lp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_result`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
 pub extern "C" fn find_executable_w(lp_file : UInt64, lp_directory : UInt64, lp_result : UInt64) -> UInt64 = "FindExecutableW"
 
 ///|
 /// Win32 API `SHEmptyRecycleBinW` (`SHELL32.dll`).
+/// Empties the Recycle Bin on the specified drive. (Unicode)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_root_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
 #cfg(platform="windows")
 pub extern "C" fn sh_empty_recycle_bin_w(hwnd : UInt64, psz_root_path : UInt64, dw_flags : UInt32) -> Int32 = "SHEmptyRecycleBinW"
 
 ///|
 /// Win32 API `ShellAboutW` (`SHELL32.dll`).
+/// Displays a ShellAbout dialog box. (Unicode)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `sz_app`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_other_stuff`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `h_icon`: pointer typedef `HICON` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
 pub extern "C" fn shell_about_w(h_wnd : UInt64, sz_app : UInt64, sz_other_stuff : UInt64, h_icon : UInt64) -> Int32 = "ShellAboutW"
 
 ///|
 /// Win32 API `ShellExecuteA` (`SHELL32.dll`).
+/// Performs an operation on a specified file. (ShellExecuteA)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_operation`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_parameters`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_directory`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutea>
 #cfg(platform="windows")
 pub extern "C" fn shell_execute_a(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteA"
 
 ///|
 /// Win32 API `ShellExecuteW` (`SHELL32.dll`).
+/// Performs an operation on a specified file. (ShellExecuteW)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `lp_operation`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_parameters`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")
 pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file : UInt64, lp_parameters : UInt64, lp_directory : UInt64, n_show_cmd : Int32) -> UInt64 = "ShellExecuteW"
 
 ///|
 /// Win32 API `Shell_NotifyIconW` (`SHELL32.dll`).
+/// Sends a message to the taskbar's status area. (Unicode)
 /// - `lp_data`: `*NOTIFYICONDATAW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shell_notifyiconw>
 #cfg(platform="windows")
 #borrow(lp_data)
@@ -243,6 +272,7 @@ pub extern "C" fn shell__notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> 
 
 ///|
 /// `CommandLineToArgvW` (`SHELL32.dll`), idiomatic form of the raw `command_line_to_argv_w`.
+/// Parses a Unicode command line string and returns an array of pointers to the command line arguments, along with a count of such arguments, in a way that is similar to the standard C run-time argv and argc values.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -265,6 +295,7 @@ pub fn command_line_to_argv(cmd_line : String) -> (UInt64, Int32) raise @Win32Ru
 
 ///|
 /// `ExtractIconW` (`SHELL32.dll`), idiomatic form of the raw `extract_icon_w`.
+/// Gets a handle to an icon from the specified executable file, DLL, or icon file. To retrieve an array of handles to large or small icons, use the ExtractIconEx function. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-extracticonw>
 #cfg(platform="windows")
@@ -284,6 +315,7 @@ pub fn extract_icon(exe_file_name : String, icon_index : UInt32) -> UInt64 {
 
 ///|
 /// `FindExecutableW` (`SHELL32.dll`), idiomatic form of the raw `find_executable_w`.
+/// Retrieves the name of and handle to the executable (.exe) file associated with a specific document file. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-findexecutablew>
 #cfg(platform="windows")
@@ -307,6 +339,7 @@ pub fn find_executable(file : String, result : FixedArray[Byte], directory? : St
 
 ///|
 /// `SHEmptyRecycleBinW` (`SHELL32.dll`), idiomatic form of the raw `sh_empty_recycle_bin_w`.
+/// Empties the Recycle Bin on the specified drive. (Unicode)
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw>
@@ -328,6 +361,7 @@ pub fn sh_empty_recycle_bin(hwnd? : UInt64 = 0UL, root_path? : String, flags? : 
 
 ///|
 /// `ShellAboutW` (`SHELL32.dll`), idiomatic form of the raw `shell_about_w`.
+/// Displays a ShellAbout dialog box. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellaboutw>
 #cfg(platform="windows")
@@ -351,6 +385,7 @@ pub fn shell_about(app : String, hwnd? : UInt64 = 0UL, other_stuff? : String, ic
 
 ///|
 /// `ShellExecuteW` (`SHELL32.dll`), idiomatic form of the raw `shell_execute_w`.
+/// Performs an operation on a specified file. (ShellExecuteW)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shellexecutew>
 #cfg(platform="windows")

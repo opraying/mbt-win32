@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Networking"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -49,24 +47,30 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `Windows.Networking.HostNameType::DomainName` = `0`.
+/// A domain name.
 pub const HOST_NAME_TYPE_DOMAIN_NAME : Int = 0
 
 ///|
 /// `Windows.Networking.HostNameType::Ipv4` = `1`.
+/// An IPv4 address.
 pub const HOST_NAME_TYPE_IPV4 : Int = 1
 
 ///|
 /// `Windows.Networking.HostNameType::Ipv6` = `2`.
+/// An IPv6 address.
 pub const HOST_NAME_TYPE_IPV6 : Int = 2
 
 ///|
 /// `Windows.Networking.HostNameType::Bluetooth` = `3`.
+/// A Bluetooth address. This represents the hardware or media access control (MAC) address for a Bluetooth device.
 pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 
 ///|
 /// `Windows.Networking.HostNameType` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `HOST_NAME_TYPE_*` constants stay for `Int` interop).
+/// The type of a HostName object.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostnametype>
 #derive(Eq, Hash, Debug)
 pub(all) enum HostNameType {
@@ -136,6 +140,8 @@ pub extend HostNameType with Show::{output, to_string}
 
 ///|
 /// `Windows.Networking.IHostName` {bf8ecaad-ed96-49a7-9084-d416cae88dcb}: an owned interface pointer.
+/// Provides data for a hostname or an IP address.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname>
 pub struct IHostName {
   priv ptr : @Win32Runtime.ComPtr
@@ -144,7 +150,7 @@ pub struct IHostName {
 ///|
 /// IID of `IHostName`.
 pub fn IHostName::iid() -> @Win32Runtime.Guid {
-  winrt_guid("bf8ecaad-ed96-49a7-9084-d416cae88dcb")
+  winrt_guid(0xBF8ECAADU, 0xED96, 0x49A7, 0x9084D416CAE88DCBUL)
 }
 
 ///|
@@ -174,6 +180,8 @@ pub fn IHostName::release(self : IHostName) -> Unit {
 
 ///|
 /// `IHostName::get_IPInformation` [propget] (vtable slot 6).
+/// Gets the IPInformation object for a local IP address assigned to a HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.ipinformation>
 pub fn IHostName::ip_information(self : IHostName) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -183,6 +191,8 @@ pub fn IHostName::ip_information(self : IHostName) -> @Win32Runtime.ComPtr? rais
 
 ///|
 /// `IHostName::get_RawName` [propget] (vtable slot 7).
+/// Gets the original string used to construct the HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.rawname>
 pub fn IHostName::raw_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -192,6 +202,8 @@ pub fn IHostName::raw_name(self : IHostName) -> String raise @Win32Runtime.Win32
 
 ///|
 /// `IHostName::get_DisplayName` [propget] (vtable slot 8).
+/// Gets the display name for the HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.displayname>
 pub fn IHostName::display_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -201,6 +213,8 @@ pub fn IHostName::display_name(self : IHostName) -> String raise @Win32Runtime.W
 
 ///|
 /// `IHostName::get_CanonicalName` [propget] (vtable slot 9).
+/// Gets the canonical name for the HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.canonicalname>
 pub fn IHostName::canonical_name(self : IHostName) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -210,6 +224,8 @@ pub fn IHostName::canonical_name(self : IHostName) -> String raise @Win32Runtime
 
 ///|
 /// `IHostName::get_Type` [propget] (vtable slot 10).
+/// Gets the HostNameType of the HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.type>
 pub fn IHostName::type_(self : IHostName) -> HostNameType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -219,6 +235,8 @@ pub fn IHostName::type_(self : IHostName) -> HostNameType raise @Win32Runtime.Wi
 
 ///|
 /// `IHostName::IsEqual` (vtable slot 11).
+/// Determines whether the specified HostName object has an equivalent value to the current HostName object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname.isequal>
 pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(host_name.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -233,6 +251,8 @@ pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool rais
 
 ///|
 /// `Windows.Networking.IHostNameFactory` {458c23ed-712f-4576-adf1-c20b2c643558}: an owned interface pointer.
+/// Provides data for a hostname or an IP address.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory>
 pub struct IHostNameFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -241,7 +261,7 @@ pub struct IHostNameFactory {
 ///|
 /// IID of `IHostNameFactory`.
 pub fn IHostNameFactory::iid() -> @Win32Runtime.Guid {
-  winrt_guid("458c23ed-712f-4576-adf1-c20b2c643558")
+  winrt_guid(0x458C23EDU, 0x712F, 0x4576, 0xADF1C20B2C643558UL)
 }
 
 ///|
@@ -271,6 +291,7 @@ pub fn IHostNameFactory::release(self : IHostNameFactory) -> Unit {
 
 ///|
 /// `IHostNameFactory::CreateHostName` (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory.createhostname>
 pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : String) -> IHostName raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(host_name)
   defer w_h0.delete()
@@ -286,6 +307,8 @@ pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : S
 
 ///|
 /// `Windows.Networking.IHostNameStatics` {f68cd4bf-a388-4e8b-91ea-54dd6dd901c0}: an owned interface pointer.
+/// Provides data for a hostname or an IP address.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics>
 pub struct IHostNameStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -294,7 +317,7 @@ pub struct IHostNameStatics {
 ///|
 /// IID of `IHostNameStatics`.
 pub fn IHostNameStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("f68cd4bf-a388-4e8b-91ea-54dd6dd901c0")
+  winrt_guid(0xF68CD4BFU, 0xA388, 0x4E8B, 0x91EA54DD6DD901C0UL)
 }
 
 ///|
@@ -324,6 +347,8 @@ pub fn IHostNameStatics::release(self : IHostNameStatics) -> Unit {
 
 ///|
 /// `IHostNameStatics::Compare` (vtable slot 6).
+/// Compares two strings to determine if they represent the same hostname.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics.compare>
 pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value2 : String) -> Int raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value1)
   defer w_h0.delete()
@@ -341,6 +366,8 @@ pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value
 
 ///|
 /// Runtime class name of `Windows.Networking.HostName`.
+/// Provides data for a hostname or an IP address.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostname>
 pub const HOST_NAME_CLASS : String = "Windows.Networking.HostName"
 
@@ -352,17 +379,19 @@ pub const HOST_NAME_SIG : String = "rc(Windows.Networking.HostName;{bf8ecaad-ed9
 ///|
 /// IID of the default interface `Windows.Networking.IHostName`.
 pub fn host_name_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("bf8ecaad-ed96-49a7-9084-d416cae88dcb")
+  winrt_guid(0xBF8ECAADU, 0xED96, 0x49A7, 0x9084D416CAE88DCBUL)
 }
 
 ///|
 /// `HostName` activation factory (`IHostNameFactory`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn host_name_factory() -> IHostNameFactory raise @Win32Runtime.Win32Failure {
   IHostNameFactory::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameFactory::iid()))
 }
 
 ///|
 /// `HostName` statics (`IHostNameStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn host_name_statics() -> IHostNameStatics raise @Win32Runtime.Win32Failure {
   IHostNameStatics::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameStatics::iid()))
 }

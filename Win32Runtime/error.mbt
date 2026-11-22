@@ -11,6 +11,11 @@
 pub suberror Win32Failure {
   Win32ErrorCode(UInt32)
   HResultError(Int32)
+  /// An API newer than the running Windows: (API name, first Windows build
+  /// that has it, running build). Raised by the availability guards on
+  /// bindings above the floor (`availability.mbt`); `code()` is
+  /// `ERROR_OLD_WIN_VERSION` (1150).
+  RequiresWindows(String, Int, Int)
 }
 
 ///|
@@ -36,6 +41,7 @@ pub fn Win32Failure::code(self : Win32Failure) -> UInt32 {
   match self {
     Win32ErrorCode(code) => code
     HResultError(hr) => hr.reinterpret_as_uint()
+    RequiresWindows(_, _, _) => 1150U
   }
 }
 
@@ -55,6 +61,11 @@ pub impl Show for Win32Failure with output(self, logger) {
       logger.write_string(
         "HResult(0x\{hr.reinterpret_as_uint().to_string(radix=16).pad_start(8, '0')})",
       )
+    RequiresWindows(api, build, running) => {
+      logger.write_string(
+        "RequiresWindows(\{api} needs Windows build \{build}; running build \{running})",
+      )
+    }
   }
   let msg = self.message()
   if msg != "" {

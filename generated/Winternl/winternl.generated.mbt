@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Winternl"
 
 ///|
 /// `sizeof(STRING)` (x64 bytes).
+/// The ANSI_STRING structure defines a counted string used for ANSI strings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-string>
 pub const SIZEOF_STRING : Int = 16
 ///|
 /// `sizeof(UNICODE_STRING)` (x64 bytes).
+/// Used by various Local Security Authority (LSA) functions to specify a Unicode string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
 pub const SIZEOF_UNICODE_STRING : Int = 16
 
@@ -35,8 +37,10 @@ pub const OFF_UNICODE_STRING_Buffer : Int = 8
 
 ///|
 /// Win32 API `RtlCharToInteger` (`ntdll.dll`).
+/// Converts a character string to an integer.
 /// - `string`: ptr (addr; 0=NULL)
 /// - `value`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlchartointeger>
 #cfg(platform="windows")
 #borrow(value)
@@ -44,7 +48,9 @@ pub extern "C" fn rtl_char_to_integer(string : UInt64, base : UInt32, value : By
 
 ///|
 /// Win32 API `RtlConvertSidToUnicodeString` (`ntdll.dll`).
+/// Converts a security identifier (SID) to its Unicode character representation.
 /// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlconvertsidtounicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
@@ -52,7 +58,9 @@ pub extern "C" fn rtl_convert_sid_to_unicode_string(unicode_string : Bytes, sid 
 
 ///|
 /// Win32 API `RtlFreeAnsiString` (`ntdll.dll`).
+/// Frees the string buffer allocated by RtlUnicodeStringToAnsiString.
 /// - `ansi_string`: `*STRING` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeansistring>
 #cfg(platform="windows")
 #borrow(ansi_string)
@@ -60,7 +68,9 @@ pub extern "C" fn rtl_free_ansi_string(ansi_string : Bytes) -> Unit = "RtlFreeAn
 
 ///|
 /// Win32 API `RtlFreeOemString` (`ntdll.dll`).
+/// Frees the string buffer allocated by RtlUnicodeStringToOemString.
 /// - `oem_string`: `*STRING` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeoemstring>
 #cfg(platform="windows")
 #borrow(oem_string)
@@ -68,7 +78,9 @@ pub extern "C" fn rtl_free_oem_string(oem_string : Bytes) -> Unit = "RtlFreeOemS
 
 ///|
 /// Win32 API `RtlFreeUnicodeString` (`ntdll.dll`).
+/// Frees the string buffer allocated by RtlAnsiStringToUnicodeString or by RtlUpcaseUnicodeString.
 /// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
@@ -76,6 +88,7 @@ pub extern "C" fn rtl_free_unicode_string(unicode_string : Bytes) -> Unit = "Rtl
 
 ///|
 /// Win32 API `RtlIsNameLegalDOS8Dot3` (`ntdll.dll`).
+/// Determines whether or not a specified name can be used to create a file on the FAT file system.
 /// - `name`: `*UNICODE_STRING` (buffer)
 /// - `oem_name`: `*STRING` (buffer)
 /// - `name_contains_spaces`: ptr (addr; 0=NULL)
@@ -86,6 +99,7 @@ pub extern "C" fn rtl_is_name_legal_dos8_dot3(name : Bytes, oem_name : Bytes, na
 
 ///|
 /// Win32 API `RtlLocalTimeToSystemTime` (`ntdll.dll`).
+/// Converts the specified local time to system time.
 /// - `local_time`: ptr (buffer)
 /// - `system_time`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtllocaltimetosystemtime>
@@ -95,12 +109,15 @@ pub extern "C" fn rtl_local_time_to_system_time(local_time : Bytes, system_time 
 
 ///|
 /// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
+/// Converts the specified NTSTATUS code to its equivalent system error code.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlntstatustodoserror>
 #cfg(platform="windows")
 pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtStatusToDosError"
 
 ///|
 /// Win32 API `RtlTimeToSecondsSince1970` (`ntdll.dll`).
+/// Converts the specified 64-bit system time to the number of seconds since the beginning of January 1, 1970.
 /// - `time`: ptr (buffer)
 /// - `elapsed_seconds`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtltimetosecondssince1970>
@@ -110,8 +127,10 @@ pub extern "C" fn rtl_time_to_seconds_since1970(time : Bytes, elapsed_seconds : 
 
 ///|
 /// Win32 API `RtlUnicodeToMultiByteSize` (`ntdll.dll`).
+/// Determines how many bytes are needed to represent a Unicode string as an ANSI string.
 /// - `bytes_in_multi_byte_string`: ptr (buffer)
 /// - `unicode_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodetomultibytesize>
 #cfg(platform="windows")
 #borrow(bytes_in_multi_byte_string)
@@ -119,6 +138,7 @@ pub extern "C" fn rtl_unicode_to_multi_byte_size(bytes_in_multi_byte_string : By
 
 ///|
 /// Win32 API `RtlUniform` (`ntdll.dll`).
+/// Generates a uniform random number using D.H. Lehmer's 1948 algorithm.
 /// - `seed`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtluniform>
 #cfg(platform="windows")

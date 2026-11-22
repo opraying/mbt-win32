@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Powerbase"
 
 ///|
 /// `sizeof(ADMINISTRATOR_POWER_POLICY)` (x64 bytes).
+/// Represents the administrator override power policy settings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-administrator_power_policy>
 pub const SIZEOF_ADMINISTRATOR_POWER_POLICY : Int = 24
 ///|
 /// `sizeof(GLOBAL_POWER_POLICY)` (x64 bytes).
+/// Contains global power policy settings that apply to all power schemes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-global_power_policy>
 pub const SIZEOF_GLOBAL_POWER_POLICY : Int = 192
 ///|
 /// `sizeof(POWER_POLICY)` (x64 bytes).
+/// Contains power policy settings that are unique to each power scheme.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-power_policy>
 pub const SIZEOF_POWER_POLICY : Int = 144
 ///|
 /// `sizeof(SYSTEM_POWER_CAPABILITIES)` (x64 bytes).
+/// Contains information about the power capabilities of the system.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_power_capabilities>
 pub const SIZEOF_SYSTEM_POWER_CAPABILITIES : Int = 76
 ///|
 /// `sizeof(THERMAL_EVENT)` (x64 bytes).
+/// Contains a thermal event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-thermal_event>
 pub const SIZEOF_THERMAL_EVENT : Int = 32
 
@@ -176,16 +181,20 @@ pub const OFF_THERMAL_EVENT_Initiator : Int = 24
 
 ///|
 /// Win32 API `CallNtPowerInformation` (`POWRPROF.dll`).
+/// Sets or retrieves power information.
 /// - `input_buffer`: ptr (addr; optional, 0=NULL)
 /// - `output_buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation>
 #cfg(platform="windows")
 pub extern "C" fn call_nt_power_information(information_level : Int32, input_buffer : UInt64, input_buffer_length : UInt32, output_buffer : UInt64, output_buffer_length : UInt32) -> Int32 = "CallNtPowerInformation"
 
 ///|
 /// Win32 API `DevicePowerEnumDevices` (`POWRPROF.dll`).
+/// Enumerates devices on the system that meet the specified criteria.
 /// - `p_return_buffer`: ptr (addr; optional, 0=NULL)
 /// - `p_buffer_size`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerenumdevices>
 #cfg(platform="windows")
 #borrow(p_buffer_size)
@@ -193,15 +202,19 @@ pub extern "C" fn device_power_enum_devices(query_index : UInt32, query_interpre
 
 ///|
 /// Win32 API `EnumPwrSchemes` (`POWRPROF.dll`).
+/// Enumerates all power schemes.
 /// - `lpfn`: callback `PWRSCHEMESENUMPROC` (code address)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-enumpwrschemes>
 #cfg(platform="windows")
 pub extern "C" fn enum_pwr_schemes(lpfn : UInt64, l_param : Int64) -> Byte = "EnumPwrSchemes"
 
 ///|
 /// Win32 API `GetCurrentPowerPolicies` (`POWRPROF.dll`).
+/// Retrieves the current system power policy settings.
 /// - `p_global_power_policy`: `*GLOBAL_POWER_POLICY` (buffer)
 /// - `p_power_policy`: `*POWER_POLICY` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getcurrentpowerpolicies>
 #cfg(platform="windows")
 #borrow(p_global_power_policy, p_power_policy)
@@ -209,7 +222,9 @@ pub extern "C" fn get_current_power_policies(p_global_power_policy : Bytes, p_po
 
 ///|
 /// Win32 API `GetPwrCapabilities` (`POWRPROF.dll`).
+/// Retrieves information about the system power capabilities.
 /// - `lpspc`: `*SYSTEM_POWER_CAPABILITIES` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-getpwrcapabilities>
 #cfg(platform="windows")
 #borrow(lpspc)
@@ -224,23 +239,29 @@ pub extern "C" fn is_admin_override_active(papp : Bytes) -> Byte = "IsAdminOverr
 
 ///|
 /// Win32 API `PowerDeterminePlatformRole` (`POWRPROF.dll`).
+/// Determines the computer role for Windows 7, Windows Server 2008 R2, Windows Vista or Windows Server 2008.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerdetermineplatformrole>
 #cfg(platform="windows")
 pub extern "C" fn power_determine_platform_role() -> Int32 = "PowerDeterminePlatformRole"
 
 ///|
 /// Win32 API `PowerDeterminePlatformRoleEx` (`POWRPROF.dll`).
+/// Determines the computer role for the specified platform.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerdetermineplatformroleex>
 #cfg(platform="windows")
 pub extern "C" fn power_determine_platform_role_ex(version : UInt32) -> Int32 = "PowerDeterminePlatformRoleEx"
 
 ///|
 /// Win32 API `PowerEnumerate` (`POWRPROF.dll`).
+/// Enumerates the specified elements in a power scheme.
 /// - `root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
 /// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerenumerate>
 #cfg(platform="windows")
 #borrow(buffer_size)
@@ -262,9 +283,11 @@ pub extern "C" fn power_get_user_configured_dc_power_mode(power_mode_guid : Byte
 
 ///|
 /// Win32 API `PowerRegisterForEffectivePowerModeNotifications` (`POWRPROF.dll`).
+/// Registers a callback to receive effective power mode change notifications.
 /// - `callback`: callback `EFFECTIVE_POWER_MODE_CALLBACK` (code address)
 /// - `context`: ptr (addr; optional, 0=NULL)
 /// - `registration_handle`: ptr (buffer)
+/// - Since: Windows 10 1809 (build 17763)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerregisterforeffectivepowermodenotifications>
 #cfg(platform="windows")
 #borrow(registration_handle)
@@ -272,7 +295,9 @@ pub extern "C" fn power_register_for_effective_power_mode_notifications(version 
 
 ///|
 /// Win32 API `PowerRegisterSuspendResumeNotification` (`POWRPROF.dll`).
+/// Registers to receive notification when the system is suspended or resumed.
 /// - `registration_handle`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerregistersuspendresumenotification>
 #cfg(platform="windows")
 #borrow(registration_handle)
@@ -280,13 +305,17 @@ pub extern "C" fn power_register_suspend_resume_notification(flags : UInt32, rec
 
 ///|
 /// Win32 API `PowerReplaceDefaultPowerSchemes` (`POWRPROF.dll`).
+/// Replaces the default power schemes with the current user's power schemes.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreplacedefaultpowerschemes>
 #cfg(platform="windows")
 pub extern "C" fn power_replace_default_power_schemes() -> UInt32 = "PowerReplaceDefaultPowerSchemes"
 
 ///|
 /// Win32 API `PowerReportThermalEvent` (`POWRPROF.dll`).
+/// Notifies the operating system of thermal events.
 /// - `event`: `*THERMAL_EVENT` (buffer)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreportthermalevent>
 #cfg(platform="windows")
 #borrow(event)
@@ -294,6 +323,8 @@ pub extern "C" fn power_report_thermal_event(event : Bytes) -> UInt32 = "PowerRe
 
 ///|
 /// Win32 API `PowerRestoreDefaultPowerSchemes` (`POWRPROF.dll`).
+/// Replaces the power schemes for the system with default power schemes. All current power schemes and settings are deleted and replaced with the default system power schemes.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerrestoredefaultpowerschemes>
 #cfg(platform="windows")
 pub extern "C" fn power_restore_default_power_schemes() -> UInt32 = "PowerRestoreDefaultPowerSchemes"
@@ -314,8 +345,10 @@ pub extern "C" fn power_set_user_configured_dc_power_mode(power_mode_guid : Byte
 
 ///|
 /// Win32 API `PowerSettingRegisterNotification` (`POWRPROF.dll`).
+/// Registers to receive notification when a power setting changes.
 /// - `setting_guid`: `*Guid` (buffer)
 /// - `registration_handle`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingregisternotification>
 #cfg(platform="windows")
 #borrow(setting_guid, registration_handle)
@@ -323,19 +356,25 @@ pub extern "C" fn power_setting_register_notification(setting_guid : Bytes, flag
 
 ///|
 /// Win32 API `PowerSettingUnregisterNotification` (`POWRPROF.dll`).
+/// Cancels a registration to receive notification when a power setting changes.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingunregisternotification>
 #cfg(platform="windows")
 pub extern "C" fn power_setting_unregister_notification(registration_handle : UInt64) -> UInt32 = "PowerSettingUnregisterNotification"
 
 ///|
 /// Win32 API `PowerUnregisterFromEffectivePowerModeNotifications` (`POWRPROF.dll`).
+/// Unregisters from effective power mode change notifications. This function is intended to be called from cleanup code and will wait for all callbacks to complete before unregistering.
 /// - `registration_handle`: ptr (addr; 0=NULL)
+/// - Since: Windows 10 1809 (build 17763)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerunregisterfromeffectivepowermodenotifications>
 #cfg(platform="windows")
 pub extern "C" fn power_unregister_from_effective_power_mode_notifications(registration_handle : UInt64) -> Int32 = "PowerUnregisterFromEffectivePowerModeNotifications"
 
 ///|
 /// Win32 API `PowerUnregisterSuspendResumeNotification` (`POWRPROF.dll`).
+/// Cancels a registration to receive notification when the system is suspended or resumed.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerunregistersuspendresumenotification>
 #cfg(platform="windows")
 pub extern "C" fn power_unregister_suspend_resume_notification(registration_handle : UInt64) -> UInt32 = "PowerUnregisterSuspendResumeNotification"

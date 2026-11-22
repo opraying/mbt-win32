@@ -7,30 +7,37 @@ pub const WIN32_PACKAGE : String = "Tlhelp32"
 
 ///|
 /// `sizeof(HEAPENTRY32)` (x64 bytes).
+/// Describes one entry (block) of a heap that is being examined.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heapentry32>
 pub const SIZEOF_HEAPENTRY32 : Int = 56
 ///|
 /// `sizeof(HEAPLIST32)` (x64 bytes).
+/// Describes an entry from a list that enumerates the heaps used by a specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heaplist32>
 pub const SIZEOF_HEAPLIST32 : Int = 32
 ///|
 /// `sizeof(MODULEENTRY32)` (x64 bytes).
+/// The MODULEENTRY32 (tlhelp32.h) structure describes an entry from a list of the modules belonging to the specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32>
 pub const SIZEOF_MODULEENTRY32 : Int = 568
 ///|
 /// `sizeof(MODULEENTRY32W)` (x64 bytes).
+/// The MODULEENTRY32W (Unicode) structure (tlhelp32.h) describes an entry from a list of the modules belonging to the specified process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32w>
 pub const SIZEOF_MODULEENTRY32W : Int = 1080
 ///|
 /// `sizeof(PROCESSENTRY32)` (x64 bytes).
+/// The PROCESSENTRY32 (tlhelp32.h) structure describes an entry from a list of the processes residing in the system address space when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32>
 pub const SIZEOF_PROCESSENTRY32 : Int = 304
 ///|
 /// `sizeof(PROCESSENTRY32W)` (x64 bytes).
+/// The PROCESSENTRY32W (Unicode) structure (tlhelp32.h) describes an entry from a list of the processes residing in the system address space when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w>
 pub const SIZEOF_PROCESSENTRY32W : Int = 568
 ///|
 /// `sizeof(THREADENTRY32)` (x64 bytes).
+/// Describes an entry from a list of the threads executing in the system when a snapshot was taken.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-threadentry32>
 pub const SIZEOF_THREADENTRY32 : Int = 28
 
@@ -217,13 +224,17 @@ pub const OFF_THREADENTRY32_dwFlags : Int = 24
 
 ///|
 /// Win32 API `CreateToolhelp32Snapshot` (`KERNEL32.dll`).
+/// Takes a snapshot of the specified processes, as well as the heaps, modules, and threads used by these processes.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
 #cfg(platform="windows")
 pub extern "C" fn create_toolhelp32_snapshot_sys(dw_flags : UInt32, th32process_id : UInt32) -> UInt64 = "CreateToolhelp32Snapshot"
 
 ///|
 /// Win32 API `Heap32First` (`KERNEL32.dll`).
+/// Retrieves information about the first block of a heap that has been allocated by a process.
 /// - `lphe`: `*HEAPENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
 #cfg(platform="windows")
 #borrow(lphe)
@@ -231,7 +242,9 @@ pub extern "C" fn heap32_first_sys(lphe : Bytes, th32process_id : UInt32, th32he
 
 ///|
 /// Win32 API `Heap32ListFirst` (`KERNEL32.dll`).
+/// Retrieves information about the first heap that has been allocated by a specified process.
 /// - `lphl`: `*HEAPLIST32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
 #cfg(platform="windows")
 #borrow(lphl)
@@ -239,7 +252,9 @@ pub extern "C" fn heap32_list_first_sys(h_snapshot : UInt64, lphl : Bytes) -> In
 
 ///|
 /// Win32 API `Heap32ListNext` (`KERNEL32.dll`).
+/// Retrieves information about the next heap that has been allocated by a process.
 /// - `lphl`: `*HEAPLIST32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
 #cfg(platform="windows")
 #borrow(lphl)
@@ -247,7 +262,9 @@ pub extern "C" fn heap32_list_next_sys(h_snapshot : UInt64, lphl : Bytes) -> Int
 
 ///|
 /// Win32 API `Heap32Next` (`KERNEL32.dll`).
+/// Retrieves information about the next block of a heap that has been allocated by a process.
 /// - `lphe`: `*HEAPENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next>
 #cfg(platform="windows")
 #borrow(lphe)
@@ -255,7 +272,9 @@ pub extern "C" fn heap32_next_sys(lphe : Bytes) -> Int32 = "Heap32Next"
 
 ///|
 /// Win32 API `Module32First` (`KERNEL32.dll`).
+/// The Module32First function (tlhelp32.h) retrieves information about the first module associated with a process.
 /// - `lpme`: `*MODULEENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
 #cfg(platform="windows")
 #borrow(lpme)
@@ -263,7 +282,9 @@ pub extern "C" fn module32_first_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32
 
 ///|
 /// Win32 API `Module32FirstW` (`KERNEL32.dll`).
+/// The Module32FirstW (Unicode) function (tlhelp32.h) retrieves information about the first module associated with a process.
 /// - `lpme`: `*MODULEENTRY32W` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
 #cfg(platform="windows")
 #borrow(lpme)
@@ -271,7 +292,9 @@ pub extern "C" fn module32_first_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int
 
 ///|
 /// Win32 API `Module32Next` (`KERNEL32.dll`).
+/// The Module32Next function (tlhelp32.h) retrieves information about the next module associated with a process or thread.
 /// - `lpme`: `*MODULEENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
 #cfg(platform="windows")
 #borrow(lpme)
@@ -279,7 +302,9 @@ pub extern "C" fn module32_next_sys(h_snapshot : UInt64, lpme : Bytes) -> Int32 
 
 ///|
 /// Win32 API `Module32NextW` (`KERNEL32.dll`).
+/// The Module32NextW (Unicode) function (tlhelp32.h) retrieves information about the next module associated with a process or thread.
 /// - `lpme`: `*MODULEENTRY32W` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
 #cfg(platform="windows")
 #borrow(lpme)
@@ -287,7 +312,9 @@ pub extern "C" fn module32_next_w_sys(h_snapshot : UInt64, lpme : Bytes) -> Int3
 
 ///|
 /// Win32 API `Process32First` (`KERNEL32.dll`).
+/// The Process32First function (tlhelp32.h) retrieves information about the first process encountered in a system snapshot.
 /// - `lppe`: `*PROCESSENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
 #cfg(platform="windows")
 #borrow(lppe)
@@ -295,7 +322,9 @@ pub extern "C" fn process32_first_sys(h_snapshot : UInt64, lppe : Bytes) -> Int3
 
 ///|
 /// Win32 API `Process32FirstW` (`KERNEL32.dll`).
+/// The Process32FirstW (Unicode) function (tlhelp32.h) retrieves information about the first process encountered in a system snapshot.
 /// - `lppe`: `*PROCESSENTRY32W` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
 #cfg(platform="windows")
 #borrow(lppe)
@@ -303,7 +332,9 @@ pub extern "C" fn process32_first_w_sys(h_snapshot : UInt64, lppe : Bytes) -> In
 
 ///|
 /// Win32 API `Process32Next` (`KERNEL32.dll`).
+/// The Process32Next function (tlhelp32.h) retrieves information about the next process recorded in a system snapshot.
 /// - `lppe`: `*PROCESSENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
 #cfg(platform="windows")
 #borrow(lppe)
@@ -311,7 +342,9 @@ pub extern "C" fn process32_next_sys(h_snapshot : UInt64, lppe : Bytes) -> Int32
 
 ///|
 /// Win32 API `Process32NextW` (`KERNEL32.dll`).
+/// The Process32NextW (Unicode) function (tlhelp32.h) retrieves information about the next process recorded in a system snapshot.
 /// - `lppe`: `*PROCESSENTRY32W` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
 #cfg(platform="windows")
 #borrow(lppe)
@@ -319,7 +352,9 @@ pub extern "C" fn process32_next_w_sys(h_snapshot : UInt64, lppe : Bytes) -> Int
 
 ///|
 /// Win32 API `Thread32First` (`KERNEL32.dll`).
+/// Retrieves information about the first thread of any process encountered in a system snapshot.
 /// - `lpte`: `*THREADENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
 #cfg(platform="windows")
 #borrow(lpte)
@@ -327,7 +362,9 @@ pub extern "C" fn thread32_first_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32
 
 ///|
 /// Win32 API `Thread32Next` (`KERNEL32.dll`).
+/// Retrieves information about the next thread of any process encountered in the system memory snapshot.
 /// - `lpte`: `*THREADENTRY32` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>
 #cfg(platform="windows")
 #borrow(lpte)
@@ -335,9 +372,11 @@ pub extern "C" fn thread32_next_sys(h_snapshot : UInt64, lpte : Bytes) -> Int32 
 
 ///|
 /// Win32 API `Toolhelp32ReadProcessMemory` (`KERNEL32.dll`).
+/// Copies memory allocated to another process into an application-supplied buffer.
 /// - `lp_base_address`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_number_of_bytes_read`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_read)
@@ -345,6 +384,7 @@ pub extern "C" fn toolhelp32_read_process_memory(th32process_id : UInt32, lp_bas
 
 ///|
 /// `CreateToolhelp32Snapshot` (`KERNEL32.dll`), idiomatic form of the raw `create_toolhelp32_snapshot_sys`.
+/// Takes a snapshot of the specified processes, as well as the heaps, modules, and threads used by these processes.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot>
@@ -363,6 +403,7 @@ pub fn create_toolhelp32_snapshot(th32process_id : UInt32, flags? : UInt32 = 0U)
 
 ///|
 /// `Heap32First` (`KERNEL32.dll`), idiomatic form of the raw `heap32_first_sys`.
+/// Retrieves information about the first block of a heap that has been allocated by a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first>
@@ -382,6 +423,7 @@ pub fn heap32_first(lphe : Bytes, th32process_id : UInt32, th32heap_id : UInt64)
 
 ///|
 /// `Heap32ListFirst` (`KERNEL32.dll`), idiomatic form of the raw `heap32_list_first_sys`.
+/// Retrieves information about the first heap that has been allocated by a specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst>
@@ -400,6 +442,7 @@ pub fn heap32_list_first(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Ru
 
 ///|
 /// `Heap32ListNext` (`KERNEL32.dll`), idiomatic form of the raw `heap32_list_next_sys`.
+/// Retrieves information about the next heap that has been allocated by a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext>
@@ -418,6 +461,7 @@ pub fn heap32_list_next(snapshot : UInt64, lphl : Bytes) -> Unit raise @Win32Run
 
 ///|
 /// `Heap32Next` (`KERNEL32.dll`), idiomatic form of the raw `heap32_next_sys`.
+/// Retrieves information about the next block of a heap that has been allocated by a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next>
@@ -435,6 +479,7 @@ pub fn heap32_next(lphe : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `Module32First` (`KERNEL32.dll`), idiomatic form of the raw `module32_first_sys`.
+/// The Module32First function (tlhelp32.h) retrieves information about the first module associated with a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first>
@@ -453,6 +498,7 @@ pub fn module32_first(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runti
 
 ///|
 /// `Module32FirstW` (`KERNEL32.dll`), idiomatic form of the raw `module32_first_w_sys`.
+/// The Module32FirstW (Unicode) function (tlhelp32.h) retrieves information about the first module associated with a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw>
@@ -471,6 +517,7 @@ pub fn module32_first_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Run
 
 ///|
 /// `Module32Next` (`KERNEL32.dll`), idiomatic form of the raw `module32_next_sys`.
+/// The Module32Next function (tlhelp32.h) retrieves information about the next module associated with a process or thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next>
@@ -489,6 +536,7 @@ pub fn module32_next(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runtim
 
 ///|
 /// `Module32NextW` (`KERNEL32.dll`), idiomatic form of the raw `module32_next_w_sys`.
+/// The Module32NextW (Unicode) function (tlhelp32.h) retrieves information about the next module associated with a process or thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw>
@@ -507,6 +555,7 @@ pub fn module32_next_w(snapshot : UInt64, lpme : Bytes) -> Unit raise @Win32Runt
 
 ///|
 /// `Process32First` (`KERNEL32.dll`), idiomatic form of the raw `process32_first_sys`.
+/// The Process32First function (tlhelp32.h) retrieves information about the first process encountered in a system snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first>
@@ -525,6 +574,7 @@ pub fn process32_first(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runt
 
 ///|
 /// `Process32FirstW` (`KERNEL32.dll`), idiomatic form of the raw `process32_first_w_sys`.
+/// The Process32FirstW (Unicode) function (tlhelp32.h) retrieves information about the first process encountered in a system snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw>
@@ -543,6 +593,7 @@ pub fn process32_first_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Ru
 
 ///|
 /// `Process32Next` (`KERNEL32.dll`), idiomatic form of the raw `process32_next_sys`.
+/// The Process32Next function (tlhelp32.h) retrieves information about the next process recorded in a system snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next>
@@ -561,6 +612,7 @@ pub fn process32_next(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Runti
 
 ///|
 /// `Process32NextW` (`KERNEL32.dll`), idiomatic form of the raw `process32_next_w_sys`.
+/// The Process32NextW (Unicode) function (tlhelp32.h) retrieves information about the next process recorded in a system snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw>
@@ -579,6 +631,7 @@ pub fn process32_next_w(snapshot : UInt64, lppe : Bytes) -> Unit raise @Win32Run
 
 ///|
 /// `Thread32First` (`KERNEL32.dll`), idiomatic form of the raw `thread32_first_sys`.
+/// Retrieves information about the first thread of any process encountered in a system snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first>
@@ -597,6 +650,7 @@ pub fn thread32_first(snapshot : UInt64, lpte : Bytes) -> Unit raise @Win32Runti
 
 ///|
 /// `Thread32Next` (`KERNEL32.dll`), idiomatic form of the raw `thread32_next_sys`.
+/// Retrieves information about the next thread of any process encountered in the system memory snapshot.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next>

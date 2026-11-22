@@ -7,28 +7,34 @@ pub const WIN32_PACKAGE : String = "Lmuse"
 
 ///|
 /// Win32 API `NetUseAdd` (`NETAPI32.dll`).
+/// The NetUseAdd function establishes a connection between the local computer and a remote server.
 /// - `servername`: ptr (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseadd>
 #cfg(platform="windows")
 pub extern "C" fn net_use_add(servername : UInt64, level_flags : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUseAdd"
 
 ///|
 /// Win32 API `NetUseDel` (`NETAPI32.dll`).
+/// The NetUseDel function ends a connection to a shared resource.
 /// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `use_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusedel>
 #cfg(platform="windows")
 pub extern "C" fn net_use_del(unc_server_name : UInt64, use_name : UInt64, force_level_flags : UInt32) -> UInt32 = "NetUseDel"
 
 ///|
 /// Win32 API `NetUseEnum` (`NETAPI32.dll`).
+/// The NetUseEnum function lists all current connections between the local computer and resources on remote servers.
 /// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf_ptr`: ptr (addr; optional, 0=NULL)
 /// - `entries_read`: ptr (addr; optional, 0=NULL)
 /// - `total_entries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseenum>
 #cfg(platform="windows")
 #borrow(total_entries)
@@ -36,9 +42,11 @@ pub extern "C" fn net_use_enum(unc_server_name : UInt64, level_flags : UInt32, b
 
 ///|
 /// Win32 API `NetUseGetInfo` (`NETAPI32.dll`).
+/// The NetUseGetInfo function retrieves information about a connection to a shared resource.
 /// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `use_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusegetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_use_get_info(unc_server_name : UInt64, use_name : UInt64, level_flags : UInt32, bufptr : UInt64) -> UInt32 = "NetUseGetInfo"

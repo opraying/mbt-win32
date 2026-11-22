@@ -31,10 +31,12 @@ pub const SIZEOF_MQRESTRICTION : Int = 16
 pub const SIZEOF_MQSORTSET : Int = 16
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(PROPVARIANT)` (x64 bytes).
+/// The PROPVARIANT structure is used in the ReadMultiple and WriteMultiple methods of IPropertyStorage to define the type tag and the value of a property in a property set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant>
 pub const SIZEOF_PROPVARIANT : Int = 24
 

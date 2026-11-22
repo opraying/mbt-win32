@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Winsvc"
 
 ///|
 /// `sizeof(QUERY_SERVICE_CONFIGW)` (x64 bytes).
+/// Contains configuration information for an installed service. It is used by the QueryServiceConfig function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-query_service_configw>
 pub const SIZEOF_QUERY_SERVICE_CONFIGW : Int = 64
 ///|
 /// `sizeof(SERVICE_STATUS)` (x64 bytes).
+/// Contains status information for a service.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-service_status>
 pub const SIZEOF_SERVICE_STATUS : Int = 28
 ///|
 /// `sizeof(SERVICE_TABLE_ENTRYW)` (x64 bytes).
+/// Specifies the ServiceMain function for a service that can run in the calling process. It is used by the StartServiceCtrlDispatcher function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/ns-winsvc-service_table_entryw>
 pub const SIZEOF_SERVICE_TABLE_ENTRYW : Int = 16
 
@@ -169,13 +172,17 @@ pub const SERVICE_WIN32_SHARE_PROCESS : UInt32 = 32U
 
 ///|
 /// Win32 API `CloseServiceHandle` (`ADVAPI32.dll`).
+/// Closes a handle to a service control manager or service object.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-closeservicehandle>
 #cfg(platform="windows")
 pub extern "C" fn close_service_handle_sys(h_sc_object : UInt64) -> Int32 = "CloseServiceHandle"
 
 ///|
 /// Win32 API `ControlService` (`ADVAPI32.dll`).
+/// Sends a control code to a service. (ControlService)
 /// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-controlservice>
 #cfg(platform="windows")
 #borrow(lp_service_status)
@@ -183,17 +190,21 @@ pub extern "C" fn control_service_sys(h_service : UInt64, dw_control : UInt32, l
 
 ///|
 /// Win32 API `DeleteService` (`ADVAPI32.dll`).
+/// Marks the specified service for deletion from the service control manager database.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-deleteservice>
 #cfg(platform="windows")
 pub extern "C" fn delete_service_sys(h_service : UInt64) -> Int32 = "DeleteService"
 
 ///|
 /// Win32 API `EnumServicesStatusExW` (`ADVAPI32.dll`).
+/// Enumerates services in the specified service control manager database. The name and status of each service are provided, along with additional data based on the specified information level. (Unicode)
 /// - `lp_services`: ptr (addr; optional, 0=NULL)
 /// - `pcb_bytes_needed`: ptr (buffer)
 /// - `lp_services_returned`: ptr (buffer)
 /// - `lp_resume_handle`: ptr (addr; optional, 0=NULL)
 /// - `psz_group_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-enumservicesstatusexw>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed, lp_services_returned)
@@ -201,9 +212,11 @@ pub extern "C" fn enum_services_status_ex_w(h_sc_manager : UInt64, info_level : 
 
 ///|
 /// Win32 API `GetServiceDisplayNameW` (`ADVAPI32.dll`).
+/// Retrieves the display name of the specified service. (Unicode)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_display_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_buffer`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicedisplaynamew>
 #cfg(platform="windows")
 #borrow(lpcch_buffer)
@@ -211,9 +224,11 @@ pub extern "C" fn get_service_display_name_w(h_sc_manager : UInt64, lp_service_n
 
 ///|
 /// Win32 API `GetServiceKeyNameW` (`ADVAPI32.dll`).
+/// Retrieves the service name of the specified service. (Unicode)
 /// - `lp_display_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_buffer`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicekeynamew>
 #cfg(platform="windows")
 #borrow(lpcch_buffer)
@@ -221,23 +236,29 @@ pub extern "C" fn get_service_key_name_w(h_sc_manager : UInt64, lp_display_name 
 
 ///|
 /// Win32 API `OpenSCManagerW` (`ADVAPI32.dll`).
+/// Establishes a connection to the service control manager on the specified computer and opens the specified service control manager database. (Unicode)
 /// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_database_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openscmanagerw>
 #cfg(platform="windows")
 pub extern "C" fn open_sc_manager_w(lp_machine_name : UInt64, lp_database_name : UInt64, dw_desired_access : UInt32) -> UInt64 = "OpenSCManagerW"
 
 ///|
 /// Win32 API `OpenServiceW` (`ADVAPI32.dll`).
+/// Opens an existing service. (Unicode)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openservicew>
 #cfg(platform="windows")
 pub extern "C" fn open_service_w(h_sc_manager : UInt64, lp_service_name : UInt64, dw_desired_access : UInt32) -> UInt64 = "OpenServiceW"
 
 ///|
 /// Win32 API `QueryServiceConfigW` (`ADVAPI32.dll`).
+/// Retrieves the configuration parameters of the specified service. (Unicode)
 /// - `lp_service_config`: `*QUERY_SERVICE_CONFIGW` (addr; optional, 0=NULL)
 /// - `pcb_bytes_needed`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryserviceconfigw>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed)
@@ -245,7 +266,9 @@ pub extern "C" fn query_service_config_w(h_service : UInt64, lp_service_config :
 
 ///|
 /// Win32 API `QueryServiceStatus` (`ADVAPI32.dll`).
+/// Retrieves the current status of the specified service.
 /// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatus>
 #cfg(platform="windows")
 #borrow(lp_service_status)
@@ -253,8 +276,10 @@ pub extern "C" fn query_service_status_sys(h_service : UInt64, lp_service_status
 
 ///|
 /// Win32 API `QueryServiceStatusEx` (`ADVAPI32.dll`).
+/// Retrieves the current status of the specified service based on the specified information level.
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `pcb_bytes_needed`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatusex>
 #cfg(platform="windows")
 #borrow(pcb_bytes_needed)
@@ -262,7 +287,9 @@ pub extern "C" fn query_service_status_ex(h_service : UInt64, info_level : Int32
 
 ///|
 /// Win32 API `SetServiceStatus` (`ADVAPI32.dll`).
+/// Updates the service control manager's status information for the calling service.
 /// - `lp_service_status`: `*SERVICE_STATUS` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-setservicestatus>
 #cfg(platform="windows")
 #borrow(lp_service_status)
@@ -270,7 +297,9 @@ pub extern "C" fn set_service_status_sys(h_service_status : UInt64, lp_service_s
 
 ///|
 /// Win32 API `StartServiceCtrlDispatcherW` (`ADVAPI32.dll`).
+/// Connects the main thread of a service process to the service control manager, which causes the thread to be the service control dispatcher thread for the calling process. (Unicode)
 /// - `lp_service_start_table`: `*SERVICE_TABLE_ENTRYW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicectrldispatcherw>
 #cfg(platform="windows")
 #borrow(lp_service_start_table)
@@ -278,13 +307,16 @@ pub extern "C" fn start_service_ctrl_dispatcher_w(lp_service_start_table : Bytes
 
 ///|
 /// Win32 API `StartServiceW` (`ADVAPI32.dll`).
+/// Starts a service. (Unicode)
 /// - `lp_service_arg_vectors`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicew>
 #cfg(platform="windows")
 pub extern "C" fn start_service_w(h_service : UInt64, dw_num_service_args : UInt32, lp_service_arg_vectors : UInt64) -> Int32 = "StartServiceW"
 
 ///|
 /// `CloseServiceHandle` (`ADVAPI32.dll`), idiomatic form of the raw `close_service_handle_sys`.
+/// Closes a handle to a service control manager or service object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-closeservicehandle>
@@ -302,6 +334,7 @@ pub fn close_service_handle(sc_object : UInt64) -> Unit raise @Win32Runtime.Win3
 
 ///|
 /// `ControlService` (`ADVAPI32.dll`), idiomatic form of the raw `control_service_sys`.
+/// Sends a control code to a service. (ControlService)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-controlservice>
@@ -321,6 +354,7 @@ pub fn control_service(service : UInt64, control : UInt32, service_status : Byte
 
 ///|
 /// `DeleteService` (`ADVAPI32.dll`), idiomatic form of the raw `delete_service_sys`.
+/// Marks the specified service for deletion from the service control manager database.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-deleteservice>
@@ -338,6 +372,7 @@ pub fn delete_service(service : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 ///|
 /// `GetServiceDisplayNameW` (`ADVAPI32.dll`), idiomatic form of the raw `get_service_display_name_w`.
+/// Retrieves the display name of the specified service. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicedisplaynamew>
@@ -361,6 +396,7 @@ pub fn get_service_display_name(sc_manager : UInt64, service_name : String, lpcc
 
 ///|
 /// `GetServiceKeyNameW` (`ADVAPI32.dll`), idiomatic form of the raw `get_service_key_name_w`.
+/// Retrieves the service name of the specified service. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-getservicekeynamew>
@@ -384,6 +420,7 @@ pub fn get_service_key_name(sc_manager : UInt64, display_name : String, lpcch_bu
 
 ///|
 /// `OpenSCManagerW` (`ADVAPI32.dll`), idiomatic form of the raw `open_sc_manager_w`.
+/// Establishes a connection to the service control manager on the specified computer and opens the specified service control manager database. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openscmanagerw>
@@ -407,6 +444,7 @@ pub fn open_sc_manager(desired_access : UInt32, machine_name? : String, database
 
 ///|
 /// `OpenServiceW` (`ADVAPI32.dll`), idiomatic form of the raw `open_service_w`.
+/// Opens an existing service. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-openservicew>
@@ -428,6 +466,7 @@ pub fn open_service(sc_manager : UInt64, service_name : String, desired_access :
 
 ///|
 /// `QueryServiceStatus` (`ADVAPI32.dll`), idiomatic form of the raw `query_service_status_sys`.
+/// Retrieves the current status of the specified service.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-queryservicestatus>
@@ -446,6 +485,7 @@ pub fn query_service_status(service : UInt64, service_status : Bytes) -> Unit ra
 
 ///|
 /// `SetServiceStatus` (`ADVAPI32.dll`), idiomatic form of the raw `set_service_status_sys`.
+/// Updates the service control manager's status information for the calling service.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-setservicestatus>
@@ -464,6 +504,7 @@ pub fn set_service_status(service_status : UInt64, lp_service_status : Bytes) ->
 
 ///|
 /// `StartServiceCtrlDispatcherW` (`ADVAPI32.dll`), idiomatic form of the raw `start_service_ctrl_dispatcher_w`.
+/// Connects the main thread of a service process to the service control manager, which causes the thread to be the service control dispatcher thread for the calling process. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicectrldispatcherw>
@@ -481,6 +522,7 @@ pub fn start_service_ctrl_dispatcher(service_start_table : Bytes) -> Unit raise 
 
 ///|
 /// `StartServiceW` (`ADVAPI32.dll`), idiomatic form of the raw `start_service_w`.
+/// Starts a service. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsvc/nf-winsvc-startservicew>

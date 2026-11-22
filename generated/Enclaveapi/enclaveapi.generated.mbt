@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Enclaveapi"
 
 ///|
 /// `sizeof(ENCLAVE_IDENTITY)` (x64 bytes).
+/// Describes the identity of the primary module of an enclave.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_identity>
 pub const SIZEOF_ENCLAVE_IDENTITY : Int = 152
 ///|
 /// `sizeof(ENCLAVE_INFORMATION)` (x64 bytes).
+/// Contains information about the currently executing enclave.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_information>
 pub const SIZEOF_ENCLAVE_INFORMATION : Int = 176
 ///|
@@ -83,8 +85,10 @@ pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int = 48
 
 ///|
 /// Win32 API `CallEnclave` (`vertdll.dll`).
+/// Calls a function within an enclave.
 /// - `lp_parameter`: ptr (addr; 0=NULL)
 /// - `lp_return_value`: ptr (buffer)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave>
 #cfg(platform="windows")
 #borrow(lp_return_value)
@@ -92,16 +96,20 @@ pub extern "C" fn call_enclave_sys(lp_routine : Int64, lp_parameter : UInt64, f_
 
 ///|
 /// Win32 API `CreateEnclave` (`KERNEL32.dll`).
+/// Creates a new uninitialized enclave. An enclave is an isolated region of code and data within the address space for an application. Only code that runs within the enclave can access data within the same enclave.
 /// - `lp_address`: ptr (addr; optional, 0=NULL)
 /// - `lp_enclave_information`: ptr (addr; 0=NULL)
 /// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-createenclave>
 #cfg(platform="windows")
 pub extern "C" fn create_enclave(h_process : UInt64, lp_address : UInt64, dw_size : UInt64, dw_initial_commitment : UInt64, fl_enclave_type : UInt32, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> UInt64 = "CreateEnclave"
 
 ///|
 /// Win32 API `DeleteEnclave` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// Deletes the specified enclave.
 /// - `lp_address`: ptr (addr; 0=NULL)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-deleteenclave>
 #cfg(platform="windows")
 pub extern "C" fn delete_enclave_sys(lp_address : UInt64) -> Int32 = "DeleteEnclave"
@@ -132,9 +140,11 @@ pub extern "C" fn enclave_encrypt_data_for_trustlet(data_to_encrypt : UInt64, da
 
 ///|
 /// Win32 API `EnclaveGetAttestationReport` (`vertdll.dll`).
+/// Gets an enclave attestation report that describes the current enclave and is signed by the authority that is responsible for the type of the enclave.
 /// - `enclave_data`: ptr (addr; optional, 0=NULL)
 /// - `report`: ptr (addr; optional, 0=NULL)
 /// - `output_size`: ptr (buffer)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetattestationreport>
 #cfg(platform="windows")
 #borrow(output_size)
@@ -142,7 +152,9 @@ pub extern "C" fn enclave_get_attestation_report(enclave_data : UInt64, report :
 
 ///|
 /// Win32 API `EnclaveGetEnclaveInformation` (`vertdll.dll`).
+/// Gets information about the currently executing enclave.
 /// - `enclave_information`: `*ENCLAVE_INFORMATION` (buffer)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation>
 #cfg(platform="windows")
 #borrow(enclave_information)
@@ -156,9 +168,11 @@ pub extern "C" fn enclave_restrict_containing_process_access_sys(restrict_access
 
 ///|
 /// Win32 API `EnclaveSealData` (`vertdll.dll`).
+/// Generates an encrypted binary large object (blob) from unencypted data.
 /// - `data_to_encrypt`: ptr (addr; 0=NULL)
 /// - `protected_blob`: ptr (addr; optional, 0=NULL)
 /// - `protected_blob_size`: ptr (buffer)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavesealdata>
 #cfg(platform="windows")
 #borrow(protected_blob_size)
@@ -166,11 +180,13 @@ pub extern "C" fn enclave_seal_data(data_to_encrypt : UInt64, data_to_encrypt_si
 
 ///|
 /// Win32 API `EnclaveUnsealData` (`vertdll.dll`).
+/// Decrypts an encrypted binary large object (blob).
 /// - `protected_blob`: ptr (addr; 0=NULL)
 /// - `decrypted_data`: ptr (addr; optional, 0=NULL)
 /// - `decrypted_data_size`: ptr (buffer)
 /// - `sealing_identity`: `*ENCLAVE_IDENTITY` (addr; optional, 0=NULL)
 /// - `unsealing_flags`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveunsealdata>
 #cfg(platform="windows")
 #borrow(decrypted_data_size)
@@ -178,33 +194,41 @@ pub extern "C" fn enclave_unseal_data(protected_blob : UInt64, protected_blob_si
 
 ///|
 /// Win32 API `EnclaveVerifyAttestationReport` (`vertdll.dll`).
+/// Verifies an attestation report that was generated on the current system.
 /// - `report`: ptr (addr; 0=NULL)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveverifyattestationreport>
 #cfg(platform="windows")
 pub extern "C" fn enclave_verify_attestation_report(enclave_type : UInt32, report : UInt64, report_size : UInt32) -> Int32 = "EnclaveVerifyAttestationReport"
 
 ///|
 /// Win32 API `InitializeEnclave` (`KERNEL32.dll`).
+/// Initializes an enclave that you created and loaded with data.
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - `lp_enclave_information`: ptr (addr; 0=NULL)
 /// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave>
 #cfg(platform="windows")
 pub extern "C" fn initialize_enclave_sys(h_process : UInt64, lp_address : UInt64, lp_enclave_information : UInt64, dw_info_length : UInt32, lp_enclave_error : UInt64) -> Int32 = "InitializeEnclave"
 
 ///|
 /// Win32 API `IsEnclaveTypeSupported` (`KERNEL32.dll`).
+/// Retrieves whether the specified type of enclave is supported.
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-isenclavetypesupported>
 #cfg(platform="windows")
 pub extern "C" fn is_enclave_type_supported(fl_enclave_type : UInt32) -> Int32 = "IsEnclaveTypeSupported"
 
 ///|
 /// Win32 API `LoadEnclaveData` (`KERNEL32.dll`).
+/// Loads data into an uninitialized enclave that you created by calling CreateEnclave.
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_page_information`: ptr (addr; 0=NULL)
 /// - `lp_number_of_bytes_written`: ptr (buffer)
 /// - `lp_enclave_error`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_written)
@@ -212,6 +236,7 @@ pub extern "C" fn load_enclave_data_sys(h_process : UInt64, lp_address : UInt64,
 
 ///|
 /// Win32 API `LoadEnclaveImageA` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// Loads an image and all of its imports into an enclave. (ANSI)
 /// - `lp_enclave_address`: ptr (addr; 0=NULL)
 /// - `lp_image_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagea>
@@ -220,21 +245,26 @@ pub extern "C" fn load_enclave_image_a(lp_enclave_address : UInt64, lp_image_nam
 
 ///|
 /// Win32 API `LoadEnclaveImageW` (`api-ms-win-core-enclave-l1-1-1.dll`).
+/// Loads an image and all of its imports into an enclave. (Unicode)
 /// - `lp_enclave_address`: ptr (addr; 0=NULL)
 /// - `lp_image_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew>
 #cfg(platform="windows")
 pub extern "C" fn load_enclave_image_w(lp_enclave_address : UInt64, lp_image_name : UInt64) -> Int32 = "LoadEnclaveImageW"
 
 ///|
 /// Win32 API `TerminateEnclave` (`vertdll.dll`).
+/// Ends the execution of the threads that are running within an enclave.
 /// - `lp_address`: ptr (addr; 0=NULL)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>
 #cfg(platform="windows")
 pub extern "C" fn terminate_enclave_sys(lp_address : UInt64, f_wait : Int32) -> Int32 = "TerminateEnclave"
 
 ///|
 /// `CallEnclave` (`vertdll.dll`), idiomatic form of the raw `call_enclave_sys`.
+/// Calls a function within an enclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -257,6 +287,7 @@ pub fn call_enclave(routine : Int64, parameter : UInt64, wait_for_thread : Bool)
 
 ///|
 /// `DeleteEnclave` (`api-ms-win-core-enclave-l1-1-1.dll`), idiomatic form of the raw `delete_enclave_sys`.
+/// Deletes the specified enclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-deleteenclave>
@@ -312,6 +343,7 @@ pub fn enclave_copy_out_of_enclave(unsecure_address : FixedArray[Byte], enclave_
 
 ///|
 /// `EnclaveGetEnclaveInformation` (`vertdll.dll`), idiomatic form of the raw `enclave_get_enclave_information_sys`.
+/// Gets information about the currently executing enclave.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation>
@@ -350,6 +382,7 @@ pub fn enclave_restrict_containing_process_access(restrict_access : Bool) -> Boo
 
 ///|
 /// `InitializeEnclave` (`KERNEL32.dll`), idiomatic form of the raw `initialize_enclave_sys`.
+/// Initializes an enclave that you created and loaded with data.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -374,6 +407,7 @@ pub fn initialize_enclave(process : UInt64, address : UInt64, enclave_informatio
 
 ///|
 /// `LoadEnclaveData` (`KERNEL32.dll`), idiomatic form of the raw `load_enclave_data_sys`.
+/// Loads data into an uninitialized enclave that you created by calling CreateEnclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -402,6 +436,7 @@ pub fn load_enclave_data(process : UInt64, address : UInt64, buffer : UInt64, si
 
 ///|
 /// `LoadEnclaveImageW` (`api-ms-win-core-enclave-l1-1-1.dll`), idiomatic form of the raw `load_enclave_image_w`.
+/// Loads an image and all of its imports into an enclave. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew>
@@ -422,6 +457,7 @@ pub fn load_enclave_image(enclave_address : UInt64, image_name : String) -> Unit
 
 ///|
 /// `TerminateEnclave` (`vertdll.dll`), idiomatic form of the raw `terminate_enclave_sys`.
+/// Ends the execution of the threads that are running within an enclave.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave>

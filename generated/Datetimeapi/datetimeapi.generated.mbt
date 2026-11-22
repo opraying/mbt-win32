@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Datetimeapi"
 
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
 
@@ -37,73 +38,88 @@ pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
 
 ///|
 /// Win32 API `GetDateFormatA` (`KERNEL32.dll`).
+/// Formats a date as a date string for a locale specified by the locale identifier. (ANSI)
 /// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformata>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_a(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatA"
 
 ///|
 /// Win32 API `GetDateFormatEx` (`KERNEL32.dll`).
+/// Formats a date as a date string for a locale specified by name.
 /// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_calendar`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32, lp_calendar : UInt64) -> Int32 = "GetDateFormatEx"
 
 ///|
 /// Win32 API `GetDateFormatW` (`KERNEL32.dll`).
+/// Formats a date as a date string for a locale specified by the locale identifier. (Unicode)
 /// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_w(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatW"
 
 ///|
 /// Win32 API `GetDurationFormatEx` (`KERNEL32.dll`).
+/// Formats a duration of time as a time string for a locale specified by name.
 /// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_duration`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_duration_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getdurationformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_duration_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_duration : UInt64, ull_duration : UInt64, lp_format : UInt64, lp_duration_str : UInt64, cch_duration : Int32) -> Int32 = "GetDurationFormatEx"
 
 ///|
 /// Win32 API `GetTimeFormatA` (`KERNEL32.dll`).
+/// Formats time as a time string for a locale specified by identifier. The function formats either a specified time or the local system time. (ANSI)
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformata>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_a(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatA"
 
 ///|
 /// Win32 API `GetTimeFormatEx` (`KERNEL32.dll`).
+/// Formats time as a time string for a locale specified by name.
 /// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatEx"
 
 ///|
 /// Win32 API `GetTimeFormatW` (`KERNEL32.dll`).
+/// Formats time as a time string for a locale specified by identifier. The function formats either a specified time or the local system time. (Unicode)
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_w(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatW"
 
 ///|
 /// `GetDateFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_date_format_ex_sys`.
+/// Formats a date as a date string for a locale specified by name.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatex>
 #cfg(platform="windows")
@@ -133,6 +149,7 @@ pub fn get_date_format_ex(cch_date : Int32, locale_name? : String, flags? : UInt
 
 ///|
 /// `GetDateFormatW` (`KERNEL32.dll`), idiomatic form of the raw `get_date_format_w`.
+/// Formats a date as a date string for a locale specified by the locale identifier. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatw>
 #cfg(platform="windows")
@@ -157,6 +174,7 @@ pub fn get_date_format(locale : UInt32, cch_date : Int32, flags? : UInt32 = 0U, 
 
 ///|
 /// `GetDurationFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_duration_format_ex_sys`.
+/// Formats a duration of time as a time string for a locale specified by name.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getdurationformatex>
 #cfg(platform="windows")
@@ -184,6 +202,7 @@ pub fn get_duration_format_ex(ull_duration : UInt64, cch_duration : Int32, local
 
 ///|
 /// `GetTimeFormatEx` (`KERNEL32.dll`), idiomatic form of the raw `get_time_format_ex_sys`.
+/// Formats time as a time string for a locale specified by name.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatex>
 #cfg(platform="windows")
@@ -210,6 +229,7 @@ pub fn get_time_format_ex(cch_time : Int32, locale_name? : String, flags? : UInt
 
 ///|
 /// `GetTimeFormatW` (`KERNEL32.dll`), idiomatic form of the raw `get_time_format_w`.
+/// Formats time as a time string for a locale specified by identifier. The function formats either a specified time or the local system time. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatw>
 #cfg(platform="windows")

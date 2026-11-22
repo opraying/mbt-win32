@@ -215,6 +215,7 @@ pub fn emit_typed_wrapper(
   raw? : RawPtrConfig = RawPtrConfig::new(),
   doc_url? : String = "",
   narrow_strings? : Bool = true,
+  sys_raises? : Bool = false,
 ) -> Result[String, String] {
   let sig = method_sig(m, sizes, Map([]), raw)
   if sig.params.length() != m.params.length() {
@@ -396,7 +397,10 @@ pub fn emit_typed_wrapper(
   } else {
     ("raw", sig.ret)
   }
-  let raises = ret_kind == "bool_raise" ||
+  // `sys_raises`: the Sys binding is lazy (newer than the floor) and raises
+  // `RequiresWindows` itself, so the wrapper raises too.
+  let raises = sys_raises ||
+    ret_kind == "bool_raise" ||
     ret_kind == "hresult" ||
     ret_kind == "ntstatus" ||
     ret_kind == "configret" ||
@@ -482,7 +486,7 @@ pub fn emit_typed_wrapper(
     _ => ()
   }
   // Docs.
-  let mut doc = "///|\n/// `\{m.name}` (`\{m.dll}`), idiomatic form of the raw `\{sys_name}`.\n"
+  let mut doc = "///|\n/// `\{m.name}` (`\{m.dll}`), idiomatic form of the raw `\{sys_name}`.\n" + doc_line(win32_summary(m.name))
   match ret_kind {
     "bool_raise" | "handle" =>
       doc = doc +

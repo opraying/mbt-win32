@@ -19,6 +19,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 OUT="_cache/Windows.winmd"
 if [[ -f "${OUT}" && "${1:-}" != "--force" ]]; then
   echo "${OUT} already present (use --force to refetch)"
+  ./scripts/fetch-api-docs.sh --winrt
   exit 0
 fi
 mkdir -p _cache
@@ -50,3 +51,5 @@ else
   "${SCP_CMD[@]}" "${HOST}:${KITS}/${ver}/Windows.winmd" "${OUT}"
 fi
 echo "saved ${OUT} ($(wc -c <"${OUT}" | tr -d ' ') bytes)"
+# WinRT documentation summaries from the same SDK (_cache/winrt-docs.tsv).
+./scripts/fetch-api-docs.sh --winrt ${1:+"$1"}

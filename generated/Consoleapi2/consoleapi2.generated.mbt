@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Consoleapi2"
 
 ///|
 /// `sizeof(COORD)` (x64 bytes).
+/// Defines the coordinates of a character cell in a console screen buffer.
 /// Docs: <https://learn.microsoft.com/windows/console/coord-str>
 pub const SIZEOF_COORD : Int = 4
 
@@ -19,18 +20,21 @@ pub const OFF_COORD_Y : Int = 2
 
 ///|
 /// Win32 API `FlushConsoleInputBuffer` (`KERNEL32.dll`).
+/// Flushes the console input buffer. All input records currently in the input buffer are discarded.
 /// - Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
 #cfg(platform="windows")
 pub extern "C" fn flush_console_input_buffer_sys(h_console_input : UInt64) -> Int32 = "FlushConsoleInputBuffer"
 
 ///|
 /// Win32 API `GenerateConsoleCtrlEvent` (`KERNEL32.dll`).
+/// Sends a specified signal to processes that share the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/generateconsolectrlevent>
 #cfg(platform="windows")
 pub extern "C" fn generate_console_ctrl_event_sys(dw_ctrl_event : UInt32, dw_process_group_id : UInt32) -> Int32 = "GenerateConsoleCtrlEvent"
 
 ///|
 /// Win32 API `GetConsoleOriginalTitleA` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleOriginalTitle function, which retrieves the original title for the current console window.
 /// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
@@ -38,6 +42,7 @@ pub extern "C" fn get_console_original_title_a(lp_console_title : UInt64, n_size
 
 ///|
 /// Win32 API `GetConsoleOriginalTitleW` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleOriginalTitle function, which retrieves the original title for the current console window.
 /// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoriginaltitle>
 #cfg(platform="windows")
@@ -45,6 +50,7 @@ pub extern "C" fn get_console_original_title_w(lp_console_title : UInt64, n_size
 
 ///|
 /// Win32 API `GetConsoleTitleA` (`KERNEL32.dll`).
+/// Retrieves the title and size of the title for the current console window.
 /// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
@@ -52,6 +58,7 @@ pub extern "C" fn get_console_title_a(lp_console_title : UInt64, n_size : UInt32
 
 ///|
 /// Win32 API `GetConsoleTitleW` (`KERNEL32.dll`).
+/// Retrieves the title and size of the title for the current console window.
 /// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoletitle>
 #cfg(platform="windows")
@@ -59,6 +66,7 @@ pub extern "C" fn get_console_title_w(lp_console_title : UInt64, n_size : UInt32
 
 ///|
 /// Win32 API `GetLargestConsoleWindowSize` (`KERNEL32.dll`).
+/// Retrieves the size of the largest possible console window, based on the current font and the size of the display.
 /// - returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/getlargestconsolewindowsize>
 #cfg(platform="windows")
@@ -66,18 +74,21 @@ pub extern "C" fn get_largest_console_window_size(h_console_output : UInt64) -> 
 
 ///|
 /// Win32 API `SetConsoleActiveScreenBuffer` (`KERNEL32.dll`).
+/// Sets the specified screen buffer to be the currently displayed console screen buffer.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
 #cfg(platform="windows")
 pub extern "C" fn set_console_active_screen_buffer_sys(h_console_output : UInt64) -> Int32 = "SetConsoleActiveScreenBuffer"
 
 ///|
 /// Win32 API `SetConsoleCP` (`KERNEL32.dll`).
+/// Sets the input code page used by the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolecp>
 #cfg(platform="windows")
 pub extern "C" fn set_console_cp_sys(w_code_page_id : UInt32) -> Int32 = "SetConsoleCP"
 
 ///|
 /// Win32 API `SetConsoleCursorPosition` (`KERNEL32.dll`).
+/// See reference information about the SetConsoleCursorPosition function, which sets the cursor position in the specified console screen buffer.
 /// - `dw_cursor_position`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
 #cfg(platform="windows")
@@ -85,12 +96,14 @@ pub extern "C" fn set_console_cursor_position_sys(h_console_output : UInt64, dw_
 
 ///|
 /// Win32 API `SetConsoleOutputCP` (`KERNEL32.dll`).
+/// Sets the output code page used by the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoleoutputcp>
 #cfg(platform="windows")
 pub extern "C" fn set_console_output_cp_sys(w_code_page_id : UInt32) -> Int32 = "SetConsoleOutputCP"
 
 ///|
 /// Win32 API `SetConsoleScreenBufferSize` (`KERNEL32.dll`).
+/// See reference information about the SetConsoleScreenBufferSize function, which changes the size of the specified console screen buffer.
 /// - `dw_size`: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
 #cfg(platform="windows")
@@ -98,12 +111,14 @@ pub extern "C" fn set_console_screen_buffer_size_sys(h_console_output : UInt64, 
 
 ///|
 /// Win32 API `SetConsoleTextAttribute` (`KERNEL32.dll`).
+/// Sets the attributes of characters written to the console screen buffer by the WriteFile or WriteConsole function, or echoed by the ReadFile or ReadConsole function.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
 #cfg(platform="windows")
 pub extern "C" fn set_console_text_attribute_sys(h_console_output : UInt64, w_attributes : UInt16) -> Int32 = "SetConsoleTextAttribute"
 
 ///|
 /// Win32 API `SetConsoleTitleA` (`KERNEL32.dll`).
+/// See reference information about the SetConsoleTitle function, which sets the title for the current console window.
 /// - `lp_console_title`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>
 #cfg(platform="windows")
@@ -111,6 +126,7 @@ pub extern "C" fn set_console_title_a(lp_console_title : UInt64) -> Int32 = "Set
 
 ///|
 /// Win32 API `SetConsoleTitleW` (`KERNEL32.dll`).
+/// See reference information about the SetConsoleTitle function, which sets the title for the current console window.
 /// - `lp_console_title`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>
 #cfg(platform="windows")
@@ -118,6 +134,7 @@ pub extern "C" fn set_console_title_w(lp_console_title : UInt64) -> Int32 = "Set
 
 ///|
 /// `FlushConsoleInputBuffer` (`KERNEL32.dll`), idiomatic form of the raw `flush_console_input_buffer_sys`.
+/// Flushes the console input buffer. All input records currently in the input buffer are discarded.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
@@ -135,6 +152,7 @@ pub fn flush_console_input_buffer(console_input : UInt64) -> Unit raise @Win32Ru
 
 ///|
 /// `GenerateConsoleCtrlEvent` (`KERNEL32.dll`), idiomatic form of the raw `generate_console_ctrl_event_sys`.
+/// Sends a specified signal to processes that share the console associated with the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/generateconsolectrlevent>
@@ -153,6 +171,7 @@ pub fn generate_console_ctrl_event(ctrl_event : UInt32, process_group_id : UInt3
 
 ///|
 /// `SetConsoleActiveScreenBuffer` (`KERNEL32.dll`), idiomatic form of the raw `set_console_active_screen_buffer_sys`.
+/// Sets the specified screen buffer to be the currently displayed console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
@@ -170,6 +189,7 @@ pub fn set_console_active_screen_buffer(console_output : UInt64) -> Unit raise @
 
 ///|
 /// `SetConsoleCP` (`KERNEL32.dll`), idiomatic form of the raw `set_console_cp_sys`.
+/// Sets the input code page used by the console associated with the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolecp>
@@ -187,6 +207,7 @@ pub fn set_console_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Fa
 
 ///|
 /// `SetConsoleCursorPosition` (`KERNEL32.dll`), idiomatic form of the raw `set_console_cursor_position_sys`.
+/// See reference information about the SetConsoleCursorPosition function, which sets the cursor position in the specified console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
@@ -205,6 +226,7 @@ pub fn set_console_cursor_position(console_output : UInt64, cursor_position : In
 
 ///|
 /// `SetConsoleOutputCP` (`KERNEL32.dll`), idiomatic form of the raw `set_console_output_cp_sys`.
+/// Sets the output code page used by the console associated with the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoleoutputcp>
@@ -222,6 +244,7 @@ pub fn set_console_output_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.
 
 ///|
 /// `SetConsoleScreenBufferSize` (`KERNEL32.dll`), idiomatic form of the raw `set_console_screen_buffer_size_sys`.
+/// See reference information about the SetConsoleScreenBufferSize function, which changes the size of the specified console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
@@ -240,6 +263,7 @@ pub fn set_console_screen_buffer_size(console_output : UInt64, size : Int32) -> 
 
 ///|
 /// `SetConsoleTextAttribute` (`KERNEL32.dll`), idiomatic form of the raw `set_console_text_attribute_sys`.
+/// Sets the attributes of characters written to the console screen buffer by the WriteFile or WriteConsole function, or echoed by the ReadFile or ReadConsole function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
@@ -258,6 +282,7 @@ pub fn set_console_text_attribute(console_output : UInt64, attributes : UInt16) 
 
 ///|
 /// `SetConsoleTitleW` (`KERNEL32.dll`), idiomatic form of the raw `set_console_title_w`.
+/// See reference information about the SetConsoleTitle function, which sets the title for the current console window.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoletitle>

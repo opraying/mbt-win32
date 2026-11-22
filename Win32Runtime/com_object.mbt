@@ -102,6 +102,7 @@ fn comobj_dispatch(
         } else {
           ((e & 0xFFFFU) | 0x80070000U).reinterpret_as_int()
         }
+    RequiresWindows(_, _, _) => return 0x8007047E // HRESULT_FROM_WIN32(ERROR_OLD_WIN_VERSION)
   }
   0
 }

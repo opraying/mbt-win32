@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Setupapi"
 
 ///|
 /// `sizeof(INFCONTEXT)` (x64 bytes).
+/// The INFCONTEXT structure stores context information that functions such as SetupGetLineText use to navigate INF files.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-infcontext>
 pub const SIZEOF_INFCONTEXT : Int = 24
 ///|
 /// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
+/// An SP_DEVINFO_DATA structure defines a device instance that is a member of a device information set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
 pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
 
@@ -41,59 +43,75 @@ pub const OFF_SP_DEVINFO_DATA_Reserved : Int = 24
 
 ///|
 /// Win32 API `SetupCancelTemporarySourceList` (`SETUPAPI.dll`).
+/// The SetupCancelTemporarySourceList function cancels any temporary list and no-browse behavior and reestablishes standard list behavior.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcanceltemporarysourcelist>
 #cfg(platform="windows")
 pub extern "C" fn setup_cancel_temporary_source_list_sys() -> Int32 = "SetupCancelTemporarySourceList"
 
 ///|
 /// Win32 API `SetupCloseFileQueue` (`SETUPAPI.dll`).
+/// The SetupCloseFileQueue function destroys a setup file queue.
 /// - `queue_handle`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupclosefilequeue>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_file_queue(queue_handle : UInt64) -> Int32 = "SetupCloseFileQueue"
 
 ///|
 /// Win32 API `SetupCloseInfFile` (`SETUPAPI.dll`).
+/// The SetupCloseInfFile function closes the INF file opened by a call to SetupOpenInfFile. This function closes any INF files appended to it by calling SetupOpenAppendInfFile.
 /// - `inf_handle`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcloseinffile>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_inf_file(inf_handle : UInt64) -> Unit = "SetupCloseInfFile"
 
 ///|
 /// Win32 API `SetupCloseLog` (`SETUPAPI.dll`).
+/// The SetupCloseLog function closes the log files.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcloselog>
 #cfg(platform="windows")
 pub extern "C" fn setup_close_log() -> Unit = "SetupCloseLog"
 
 ///|
 /// Win32 API `SetupCopyOEMInfW` (`SETUPAPI.dll`).
+/// The SetupCopyOEMInf function copies a specified .inf file to the %windir%/Inf directory. (Unicode)
 /// - `source_inf_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `oem_source_media_location`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `destination_inf_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `required_size`: ptr (addr; optional, 0=NULL)
 /// - `destination_inf_file_name_component`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfw>
 #cfg(platform="windows")
 pub extern "C" fn setup_copy_oem_inf_w(source_inf_file_name : UInt64, oem_source_media_location : UInt64, oem_source_media_type : UInt32, copy_style : UInt32, destination_inf_file_name : UInt64, destination_inf_file_name_size : UInt32, required_size : UInt64, destination_inf_file_name_component : UInt64) -> Int32 = "SetupCopyOEMInfW"
 
 ///|
 /// Win32 API `SetupDestroyDiskSpaceList` (`SETUPAPI.dll`).
+/// The SetupDestroyDiskSpaceList function destroys a disk-space list and releases the resources allocated to it.
 /// - `disk_space`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdestroydiskspacelist>
 #cfg(platform="windows")
 pub extern "C" fn setup_destroy_disk_space_list_sys(disk_space : UInt64) -> Int32 = "SetupDestroyDiskSpaceList"
 
 ///|
 /// Win32 API `SetupDiCreateDeviceInfoList` (`SETUPAPI.dll`).
+/// The SetupDiCreateDeviceInfoList function creates an empty device information set and optionally associates the set with a device setup class and a top-level window.
 /// - `class_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdicreatedeviceinfolist>
 #cfg(platform="windows")
 pub extern "C" fn setup_di_create_device_info_list_sys(class_guid : UInt64, hwnd_parent : UInt64) -> UInt64 = "SetupDiCreateDeviceInfoList"
 
 ///|
 /// Win32 API `SetupDiDeleteDeviceInfo` (`SETUPAPI.dll`).
+/// The SetupDiDeleteDeviceInfo function deletes a device information element from a device information set. This function does not delete the actual device.
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdideletedeviceinfo>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -101,16 +119,20 @@ pub extern "C" fn setup_di_delete_device_info_sys(device_info_set : UInt64, devi
 
 ///|
 /// Win32 API `SetupDiDestroyDeviceInfoList` (`SETUPAPI.dll`).
+/// The SetupDiDestroyDeviceInfoList function deletes a device information set and frees all associated memory.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist>
 #cfg(platform="windows")
 pub extern "C" fn setup_di_destroy_device_info_list_sys(device_info_set : UInt64) -> Int32 = "SetupDiDestroyDeviceInfoList"
 
 ///|
 /// Win32 API `SetupFindFirstLineW` (`SETUPAPI.dll`).
+/// The SetupFindFirstLine function locates a line in the specified section of an INF file. If the Key parameter is NULL, SetupFindFirstLine returns the first line of the section. (Unicode)
 /// - `inf_handle`: ptr (addr; 0=NULL)
 /// - `section`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `context`: `*INFCONTEXT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
 #cfg(platform="windows")
 #borrow(context)
@@ -118,8 +140,10 @@ pub extern "C" fn setup_find_first_line_w(inf_handle : UInt64, section : UInt64,
 
 ///|
 /// Win32 API `SetupFindNextLine` (`SETUPAPI.dll`).
+/// The SetupFindNextLine returns the location of the next line in an INF file section relative to ContextIn.Line.
 /// - `context_in`: `*INFCONTEXT` (buffer)
 /// - `context_out`: `*INFCONTEXT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindnextline>
 #cfg(platform="windows")
 #borrow(context_in, context_out)
@@ -127,7 +151,9 @@ pub extern "C" fn setup_find_next_line_sys(context_in : Bytes, context_out : Byt
 
 ///|
 /// Win32 API `SetupGetFieldCount` (`SETUPAPI.dll`).
+/// The SetupGetFieldCount function retrieves the number of fields in the specified line in an INF file.
 /// - `context`: `*INFCONTEXT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetfieldcount>
 #cfg(platform="windows")
 #borrow(context)
@@ -135,78 +161,99 @@ pub extern "C" fn setup_get_field_count(context : Bytes) -> UInt32 = "SetupGetFi
 
 ///|
 /// Win32 API `SetupGetLineCountW` (`SETUPAPI.dll`).
+/// The SetupGetLineCount function returns the number of lines in a specified section of an INF file. (Unicode)
 /// - `inf_handle`: ptr (addr; 0=NULL)
 /// - `section`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetlinecountw>
 #cfg(platform="windows")
 pub extern "C" fn setup_get_line_count_w(inf_handle : UInt64, section : UInt64) -> Int32 = "SetupGetLineCountW"
 
 ///|
 /// Win32 API `SetupGetThreadLogToken` (`SETUPAPI.dll`).
+/// The SetupGetThreadLogToken function retrieves the log token for the thread from which this function was called.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupgetthreadlogtoken>
 #cfg(platform="windows")
 pub extern "C" fn setup_get_thread_log_token() -> UInt64 = "SetupGetThreadLogToken"
 
 ///|
 /// Win32 API `SetupLogErrorW` (`SETUPAPI.dll`).
+/// The SetupLogError function writes an error message to a log file. (Unicode)
 /// - `message_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setuplogerrorw>
 #cfg(platform="windows")
 pub extern "C" fn setup_log_error_w(message_string : UInt64, severity : UInt32) -> Int32 = "SetupLogErrorW"
 
 ///|
 /// Win32 API `SetupOpenFileQueue` (`SETUPAPI.dll`).
+/// The SetupOpenFileQueue function creates a setup file queue.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopenfilequeue>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_file_queue() -> UInt64 = "SetupOpenFileQueue"
 
 ///|
 /// Win32 API `SetupOpenInfFileA` (`SETUPAPI.dll`).
+/// The SetupOpenInfFile function opens an INF file and returns a handle to it. (ANSI)
 /// - `file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `inf_class`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `error_line`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilea>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_inf_file_a(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileA"
 
 ///|
 /// Win32 API `SetupOpenInfFileW` (`SETUPAPI.dll`).
+/// The SetupOpenInfFile function opens an INF file and returns a handle to it. (Unicode)
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `inf_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `error_line`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopeninffilew>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_inf_file_w(file_name : UInt64, inf_class : UInt64, inf_style : UInt32, error_line : UInt64) -> UInt64 = "SetupOpenInfFileW"
 
 ///|
 /// Win32 API `SetupOpenLog` (`SETUPAPI.dll`).
+/// The SetupOpenLog function opens the log files.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopenlog>
 #cfg(platform="windows")
 pub extern "C" fn setup_open_log_sys(erase : Int32) -> Int32 = "SetupOpenLog"
 
 ///|
 /// Win32 API `SetupSetThreadLogToken` (`SETUPAPI.dll`).
+/// The SetupSetThreadLogToken function sets the log context, as represented by a log token, for the thread from which this function was called.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupsetthreadlogtoken>
 #cfg(platform="windows")
 pub extern "C" fn setup_set_thread_log_token(log_token : UInt64) -> Unit = "SetupSetThreadLogToken"
 
 ///|
 /// Win32 API `SetupTerminateFileLog` (`SETUPAPI.dll`).
+/// The SetupTerminateFileLog function releases resources associated with a file log.
 /// - `file_log_handle`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupterminatefilelog>
 #cfg(platform="windows")
 pub extern "C" fn setup_terminate_file_log_sys(file_log_handle : UInt64) -> Int32 = "SetupTerminateFileLog"
 
 ///|
 /// Win32 API `SetupUninstallOEMInfW` (`SETUPAPI.dll`).
+/// The SetupUninstallOEMInf function uninstalls a specified .inf file and any associated .pnf file. (Unicode)
 /// - `inf_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupuninstalloeminfw>
 #cfg(platform="windows")
 pub extern "C" fn setup_uninstall_oem_inf_w(inf_file_name : UInt64, flags : UInt32, reserved : UInt64) -> Int32 = "SetupUninstallOEMInfW"
 
 ///|
 /// `SetupCancelTemporarySourceList` (`SETUPAPI.dll`), idiomatic form of the raw `setup_cancel_temporary_source_list_sys`.
+/// The SetupCancelTemporarySourceList function cancels any temporary list and no-browse behavior and reestablishes standard list behavior.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupcanceltemporarysourcelist>
@@ -223,6 +270,7 @@ pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 /// `SetupCopyOEMInfW` (`SETUPAPI.dll`), idiomatic form of the raw `setup_copy_oem_inf_w`.
+/// The SetupCopyOEMInf function copies a specified .inf file to the %windir%/Inf directory. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -256,6 +304,7 @@ pub fn setup_copy_oem_inf(source_inf_file_name : String, oem_source_media_type :
 
 ///|
 /// `SetupDestroyDiskSpaceList` (`SETUPAPI.dll`), idiomatic form of the raw `setup_destroy_disk_space_list_sys`.
+/// The SetupDestroyDiskSpaceList function destroys a disk-space list and releases the resources allocated to it.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdestroydiskspacelist>
@@ -273,6 +322,7 @@ pub fn setup_destroy_disk_space_list(disk_space : UInt64) -> Unit raise @Win32Ru
 
 ///|
 /// `SetupDiCreateDeviceInfoList` (`SETUPAPI.dll`), idiomatic form of the raw `setup_di_create_device_info_list_sys`.
+/// The SetupDiCreateDeviceInfoList function creates an empty device information set and optionally associates the set with a device setup class and a top-level window.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdicreatedeviceinfolist>
@@ -291,6 +341,7 @@ pub fn setup_di_create_device_info_list(class_guid? : UInt64 = 0UL, hwnd_parent?
 
 ///|
 /// `SetupDiDeleteDeviceInfo` (`SETUPAPI.dll`), idiomatic form of the raw `setup_di_delete_device_info_sys`.
+/// The SetupDiDeleteDeviceInfo function deletes a device information element from a device information set. This function does not delete the actual device.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdideletedeviceinfo>
@@ -309,6 +360,7 @@ pub fn setup_di_delete_device_info(device_info_set : UInt64, device_info_data : 
 
 ///|
 /// `SetupDiDestroyDeviceInfoList` (`SETUPAPI.dll`), idiomatic form of the raw `setup_di_destroy_device_info_list_sys`.
+/// The SetupDiDestroyDeviceInfoList function deletes a device information set and frees all associated memory.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupdidestroydeviceinfolist>
@@ -326,6 +378,7 @@ pub fn setup_di_destroy_device_info_list(device_info_set : UInt64) -> Unit raise
 
 ///|
 /// `SetupFindFirstLineW` (`SETUPAPI.dll`), idiomatic form of the raw `setup_find_first_line_w`.
+/// The SetupFindFirstLine function locates a line in the specified section of an INF file. If the Key parameter is NULL, SetupFindFirstLine returns the first line of the section. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindfirstlinew>
@@ -350,6 +403,7 @@ pub fn setup_find_first_line(inf_handle : UInt64, section : String, context : By
 
 ///|
 /// `SetupFindNextLine` (`SETUPAPI.dll`), idiomatic form of the raw `setup_find_next_line_sys`.
+/// The SetupFindNextLine returns the location of the next line in an INF file section relative to ContextIn.Line.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupfindnextline>
@@ -368,6 +422,7 @@ pub fn setup_find_next_line(context_in : Bytes, context_out : Bytes) -> Unit rai
 
 ///|
 /// `SetupLogErrorW` (`SETUPAPI.dll`), idiomatic form of the raw `setup_log_error_w`.
+/// The SetupLogError function writes an error message to a log file. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setuplogerrorw>
@@ -388,6 +443,7 @@ pub fn setup_log_error(message_string : String, severity : UInt32) -> Unit raise
 
 ///|
 /// `SetupOpenInfFileW` (`SETUPAPI.dll`), idiomatic form of the raw `setup_open_inf_file_w`.
+/// The SetupOpenInfFile function opens an INF file and returns a handle to it. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -415,6 +471,7 @@ pub fn setup_open_inf_file(file_name : String, inf_style : UInt32, inf_class? : 
 
 ///|
 /// `SetupOpenLog` (`SETUPAPI.dll`), idiomatic form of the raw `setup_open_log_sys`.
+/// The SetupOpenLog function opens the log files.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupopenlog>
@@ -432,6 +489,7 @@ pub fn setup_open_log(erase : Bool) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `SetupTerminateFileLog` (`SETUPAPI.dll`), idiomatic form of the raw `setup_terminate_file_log_sys`.
+/// The SetupTerminateFileLog function releases resources associated with a file log.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupterminatefilelog>
@@ -449,6 +507,7 @@ pub fn setup_terminate_file_log(file_log_handle : UInt64) -> Unit raise @Win32Ru
 
 ///|
 /// `SetupUninstallOEMInfW` (`SETUPAPI.dll`), idiomatic form of the raw `setup_uninstall_oem_inf_w`.
+/// The SetupUninstallOEMInf function uninstalls a specified .inf file and any associated .pnf file. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/nf-setupapi-setupuninstalloeminfw>
 #cfg(platform="windows")

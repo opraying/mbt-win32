@@ -7,11 +7,15 @@ pub const WIN32_PACKAGE : String = "Profileapi"
 
 ///|
 /// `sizeof(LARGE_INTEGER)` (x64 bytes).
+/// The LARGE_INTEGER structure represents a 64-bit signed integer value. (LARGE_INTEGER union (winnt.h))
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-large_integer~r1>
 pub const SIZEOF_LARGE_INTEGER : Int = 8
 
 ///|
 /// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
+/// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// - `lp_performance_count`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
@@ -19,7 +23,9 @@ pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) ->
 
 ///|
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
+/// Retrieves the frequency of the performance counter.
 /// - `lp_frequency`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
@@ -27,6 +33,7 @@ pub extern "C" fn query_performance_frequency_sys(lp_frequency : Bytes) -> Int32
 
 ///|
 /// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
+/// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -46,6 +53,7 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
+/// Retrieves the frequency of the performance counter.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

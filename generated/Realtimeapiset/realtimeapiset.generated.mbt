@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Realtimeapiset"
 
 ///|
 /// Win32 API `ConvertAuxiliaryCounterToPerformanceCounter` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// Converts the specified auxiliary counter value to the corresponding performance counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// - `lp_performance_counter_value`: ptr (buffer)
 /// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_counter_value)
@@ -16,8 +18,10 @@ pub extern "C" fn convert_auxiliary_counter_to_performance_counter_sys(ull_auxil
 
 ///|
 /// Win32 API `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// Converts the specified performance counter value to the corresponding auxiliary counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// - `lp_auxiliary_counter_value`: ptr (buffer)
 /// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_value)
@@ -25,7 +29,9 @@ pub extern "C" fn convert_performance_counter_to_auxiliary_counter_sys(ull_perfo
 
 ///|
 /// Win32 API `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`).
+/// Queries the auxiliary counter frequency.
 /// - `lp_auxiliary_counter_frequency`: ptr (buffer)
+/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_frequency)
@@ -33,7 +39,9 @@ pub extern "C" fn query_auxiliary_counter_frequency_sys(lp_auxiliary_counter_fre
 
 ///|
 /// Win32 API `QueryInterruptTime` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// Gets the current interrupt-time count.
 /// - `lp_interrupt_time`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time)
@@ -41,7 +49,9 @@ pub extern "C" fn query_interrupt_time(lp_interrupt_time : Bytes) -> Unit = "Que
 
 ///|
 /// Win32 API `QueryInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// Gets the current interrupt-time count, in a more precise form than QueryInterruptTime does.
 /// - `lp_interrupt_time_precise`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time_precise)
@@ -49,7 +59,9 @@ pub extern "C" fn query_interrupt_time_precise(lp_interrupt_time_precise : Bytes
 
 ///|
 /// Win32 API `QueryProcessCycleTime` (`KERNEL32.dll`).
+/// Retrieves the sum of the cycle time of all threads of the specified process.
 /// - `cycle_time`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
@@ -57,7 +69,9 @@ pub extern "C" fn query_process_cycle_time_sys(process_handle : UInt64, cycle_ti
 
 ///|
 /// Win32 API `QueryThreadCycleTime` (`KERNEL32.dll`).
+/// Retrieves the cycle time for the specified thread.
 /// - `cycle_time`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
@@ -65,7 +79,9 @@ pub extern "C" fn query_thread_cycle_time_sys(thread_handle : UInt64, cycle_time
 
 ///|
 /// Win32 API `QueryUnbiasedInterruptTime` (`KERNEL32.dll`).
+/// Gets the current unbiased interrupt-time count, in units of 100 nanoseconds. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// - `unbiased_time`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
 #cfg(platform="windows")
 #borrow(unbiased_time)
@@ -73,7 +89,9 @@ pub extern "C" fn query_unbiased_interrupt_time_sys(unbiased_time : Bytes) -> In
 
 ///|
 /// Win32 API `QueryUnbiasedInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
+/// Gets the current unbiased interrupt-time count, in a more precise form than QueryUnbiasedInterruptTime does. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// - `lp_unbiased_interrupt_time_precise`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_unbiased_interrupt_time_precise)
@@ -81,6 +99,7 @@ pub extern "C" fn query_unbiased_interrupt_time_precise(lp_unbiased_interrupt_ti
 
 ///|
 /// `ConvertAuxiliaryCounterToPerformanceCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_auxiliary_counter_to_performance_counter_sys`.
+/// Converts the specified auxiliary counter value to the corresponding performance counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -103,6 +122,7 @@ pub fn convert_auxiliary_counter_to_performance_counter(ull_auxiliary_counter_va
 
 ///|
 /// `ConvertPerformanceCounterToAuxiliaryCounter` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `convert_performance_counter_to_auxiliary_counter_sys`.
+/// Converts the specified performance counter value to the corresponding auxiliary counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -125,6 +145,7 @@ pub fn convert_performance_counter_to_auxiliary_counter(ull_performance_counter_
 
 ///|
 /// `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`), idiomatic form of the raw `query_auxiliary_counter_frequency_sys`.
+/// Queries the auxiliary counter frequency.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -144,6 +165,7 @@ pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Fa
 
 ///|
 /// `QueryProcessCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_process_cycle_time_sys`.
+/// Retrieves the sum of the cycle time of all threads of the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -164,6 +186,7 @@ pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32R
 
 ///|
 /// `QueryThreadCycleTime` (`KERNEL32.dll`), idiomatic form of the raw `query_thread_cycle_time_sys`.
+/// Retrieves the cycle time for the specified thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -184,6 +207,7 @@ pub fn query_thread_cycle_time(thread_handle : UInt64) -> UInt64 raise @Win32Run
 
 ///|
 /// `QueryUnbiasedInterruptTime` (`KERNEL32.dll`), idiomatic form of the raw `query_unbiased_interrupt_time_sys`.
+/// Gets the current unbiased interrupt-time count, in units of 100 nanoseconds. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>

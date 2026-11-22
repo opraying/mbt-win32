@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Dbghelp"
 
 ///|
 /// `sizeof(API_VERSION)` (x64 bytes).
+/// Contains the library version.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/ns-dbghelp-api_version>
 pub const SIZEOF_API_VERSION : Int = 8
 ///|
 /// `sizeof(IMAGE_NT_HEADERS64)` (x64 bytes).
+/// Represents the PE header format. (64 bit)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-image_nt_headers64>
 pub const SIZEOF_IMAGE_NT_HEADERS64 : Int = 264
 
@@ -38,12 +40,14 @@ pub const OFF_IMAGE_NT_HEADERS64_OptionalHeader : Int = 24
 
 ///|
 /// Win32 API `GetSymLoadError` (`dbghelp.dll`).
+/// Gets the last symbol load error.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-getsymloaderror>
 #cfg(platform="windows")
 pub extern "C" fn get_sym_load_error() -> UInt32 = "GetSymLoadError"
 
 ///|
 /// Win32 API `ImageDirectoryEntryToData` (`dbghelp.dll`).
+/// Obtains access to image-specific data.
 /// - `base`: ptr (addr; 0=NULL)
 /// - `size`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagedirectoryentrytodata>
@@ -53,6 +57,7 @@ pub extern "C" fn image_directory_entry_to_data(base : UInt64, mapped_as_image :
 
 ///|
 /// Win32 API `ImageNtHeader` (`dbghelp.dll`).
+/// Locates the IMAGE_NT_HEADERS structure in a PE image and returns a pointer to the data.
 /// - `base`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagentheader>
 #cfg(platform="windows")
@@ -60,12 +65,14 @@ pub extern "C" fn image_nt_header(base : UInt64) -> UInt64 = "ImageNtHeader"
 
 ///|
 /// Win32 API `ImagehlpApiVersion` (`dbghelp.dll`).
+/// Retrieves the version information of the DbgHelp library installed on the system.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-imagehlpapiversion>
 #cfg(platform="windows")
 pub extern "C" fn imagehlp_api_version() -> UInt64 = "ImagehlpApiVersion"
 
 ///|
 /// Win32 API `MakeSureDirectoryPathExists` (`dbghelp.dll`).
+/// Creates all the directories in the specified path, beginning with the root.
 /// - `dir_path`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-makesuredirectorypathexists>
 #cfg(platform="windows")
@@ -73,24 +80,28 @@ pub extern "C" fn make_sure_directory_path_exists_sys(dir_path : UInt64) -> Int3
 
 ///|
 /// Win32 API `SymCleanup` (`dbghelp.dll`).
+/// Deallocates all resources associated with the process handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symcleanup>
 #cfg(platform="windows")
 pub extern "C" fn sym_cleanup_sys(h_process : UInt64) -> Int32 = "SymCleanup"
 
 ///|
 /// Win32 API `SymGetModuleBase64` (`dbghelp.dll`).
+/// Retrieves the base address of the module that contains the specified address. (SymGetModuleBase64)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetmodulebase64>
 #cfg(platform="windows")
 pub extern "C" fn sym_get_module_base64(h_process : UInt64, qw_addr : UInt64) -> UInt64 = "SymGetModuleBase64"
 
 ///|
 /// Win32 API `SymGetOptions` (`dbghelp.dll`).
+/// Retrieves the current option mask.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetoptions>
 #cfg(platform="windows")
 pub extern "C" fn sym_get_options() -> UInt32 = "SymGetOptions"
 
 ///|
 /// Win32 API `SymGetSearchPathW` (`dbghelp.dll`).
+/// The SymGetSearchPathW (Unicode) function retrieves the symbol search path for the specified process.
 /// - `search_path_a`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw>
 #cfg(platform="windows")
@@ -98,6 +109,7 @@ pub extern "C" fn sym_get_search_path_w(h_process : UInt64, search_path_a : UInt
 
 ///|
 /// Win32 API `SymInitialize` (`dbghelp.dll`).
+/// The SymInitialize function (dbghelp.h) initializes the symbol handler for a process.
 /// - `user_search_path`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitialize>
 #cfg(platform="windows")
@@ -105,6 +117,7 @@ pub extern "C" fn sym_initialize(h_process : UInt64, user_search_path : UInt64, 
 
 ///|
 /// Win32 API `SymInitializeW` (`dbghelp.dll`).
+/// The SymInitializeW (Unicode) function initializes the symbol handler for a process.
 /// - `user_search_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitializew>
 #cfg(platform="windows")
@@ -112,6 +125,7 @@ pub extern "C" fn sym_initialize_w_sys(h_process : UInt64, user_search_path : UI
 
 ///|
 /// Win32 API `SymMatchFileNameW` (`dbghelp.dll`).
+/// The SymMatchFileNameW (Unicode) function compares a string to a file name and path.
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `match_`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `file_name_stop`: ptr (addr; optional, 0=NULL)
@@ -122,6 +136,7 @@ pub extern "C" fn sym_match_file_name_w(file_name : UInt64, match_ : UInt64, fil
 
 ///|
 /// Win32 API `SymMatchStringW` (`dbghelp.dll`).
+/// The SymMatchStringW (Unicode) function compares the specified string to the specified wildcard expression.
 /// - `string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `expression`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symmatchstringw>
@@ -130,24 +145,28 @@ pub extern "C" fn sym_match_string_w(string : UInt64, expression : UInt64, f_cas
 
 ///|
 /// Win32 API `SymRefreshModuleList` (`dbghelp.dll`).
+/// Refreshes the module list for the process.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symrefreshmodulelist>
 #cfg(platform="windows")
 pub extern "C" fn sym_refresh_module_list_sys(h_process : UInt64) -> Int32 = "SymRefreshModuleList"
 
 ///|
 /// Win32 API `SymSetOptions` (`dbghelp.dll`).
+/// Sets the options mask.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetoptions>
 #cfg(platform="windows")
 pub extern "C" fn sym_set_options(sym_options : UInt32) -> UInt32 = "SymSetOptions"
 
 ///|
 /// Win32 API `SymSetParentWindow` (`dbghelp.dll`).
+/// Sets the window that the caller will use to display a user interface.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetparentwindow>
 #cfg(platform="windows")
 pub extern "C" fn sym_set_parent_window_sys(hwnd : UInt64) -> Int32 = "SymSetParentWindow"
 
 ///|
 /// Win32 API `SymSetSearchPathW` (`dbghelp.dll`).
+/// The SymSetSearchPathW (Unicode) function (dbghelp.h) sets the search path for the specified process.
 /// - `search_path_a`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpathw>
 #cfg(platform="windows")
@@ -155,18 +174,21 @@ pub extern "C" fn sym_set_search_path_w(h_process : UInt64, search_path_a : UInt
 
 ///|
 /// Win32 API `SymUnloadModule` (`dbghelp.dll`).
+/// Unloads the symbol table. (SymUnloadModule)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule>
 #cfg(platform="windows")
 pub extern "C" fn sym_unload_module_sys(h_process : UInt64, base_of_dll : UInt32) -> Int32 = "SymUnloadModule"
 
 ///|
 /// Win32 API `SymUnloadModule64` (`dbghelp.dll`).
+/// Unloads the symbol table. (SymUnloadModule64)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule64>
 #cfg(platform="windows")
 pub extern "C" fn sym_unload_module64_sys(h_process : UInt64, base_of_dll : UInt64) -> Int32 = "SymUnloadModule64"
 
 ///|
 /// Win32 API `UnDecorateSymbolName` (`dbghelp.dll`).
+/// The UnDecorateSymbolName function (dbghelp.h) undecorates the specified decorated C++ symbol name.
 /// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `output_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolname>
@@ -175,6 +197,7 @@ pub extern "C" fn un_decorate_symbol_name(name : UInt64, output_string : UInt64,
 
 ///|
 /// Win32 API `UnDecorateSymbolNameW` (`dbghelp.dll`).
+/// The UnDecorateSymbolNameW (Unicode) function (dbghelp.h) undecorates the specified decorated C++ symbol name.
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `output_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew>
@@ -183,6 +206,7 @@ pub extern "C" fn un_decorate_symbol_name_w_sys(name : UInt64, output_string : U
 
 ///|
 /// `MakeSureDirectoryPathExists` (`dbghelp.dll`), idiomatic form of the raw `make_sure_directory_path_exists_sys`.
+/// Creates all the directories in the specified path, beginning with the root.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-makesuredirectorypathexists>
@@ -202,6 +226,7 @@ pub fn make_sure_directory_path_exists(dir_path : String) -> Unit raise @Win32Ru
 
 ///|
 /// `SymCleanup` (`dbghelp.dll`), idiomatic form of the raw `sym_cleanup_sys`.
+/// Deallocates all resources associated with the process handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symcleanup>
@@ -219,6 +244,7 @@ pub fn sym_cleanup(process : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `SymGetSearchPathW` (`dbghelp.dll`), idiomatic form of the raw `sym_get_search_path_w`.
+/// The SymGetSearchPathW (Unicode) function retrieves the symbol search path for the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw>
@@ -239,6 +265,7 @@ pub fn sym_get_search_path(process : UInt64, search_path_a : FixedArray[Byte], s
 
 ///|
 /// `SymInitializeW` (`dbghelp.dll`), idiomatic form of the raw `sym_initialize_w_sys`.
+/// The SymInitializeW (Unicode) function initializes the symbol handler for a process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-syminitializew>
@@ -260,6 +287,7 @@ pub fn sym_initialize_w(process : UInt64, invade_process : Bool, user_search_pat
 
 ///|
 /// `SymRefreshModuleList` (`dbghelp.dll`), idiomatic form of the raw `sym_refresh_module_list_sys`.
+/// Refreshes the module list for the process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symrefreshmodulelist>
@@ -277,6 +305,7 @@ pub fn sym_refresh_module_list(process : UInt64) -> Unit raise @Win32Runtime.Win
 
 ///|
 /// `SymSetParentWindow` (`dbghelp.dll`), idiomatic form of the raw `sym_set_parent_window_sys`.
+/// Sets the window that the caller will use to display a user interface.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetparentwindow>
@@ -294,6 +323,7 @@ pub fn sym_set_parent_window(hwnd : UInt64) -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 /// `SymSetSearchPathW` (`dbghelp.dll`), idiomatic form of the raw `sym_set_search_path_w`.
+/// The SymSetSearchPathW (Unicode) function (dbghelp.h) sets the search path for the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpathw>
@@ -314,6 +344,7 @@ pub fn sym_set_search_path(process : UInt64, search_path_a? : String) -> Unit ra
 
 ///|
 /// `SymUnloadModule` (`dbghelp.dll`), idiomatic form of the raw `sym_unload_module_sys`.
+/// Unloads the symbol table. (SymUnloadModule)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule>
@@ -332,6 +363,7 @@ pub fn sym_unload_module(process : UInt64, base_of_dll : UInt32) -> Unit raise @
 
 ///|
 /// `SymUnloadModule64` (`dbghelp.dll`), idiomatic form of the raw `sym_unload_module64_sys`.
+/// Unloads the symbol table. (SymUnloadModule64)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule64>
@@ -350,6 +382,7 @@ pub fn sym_unload_module64(process : UInt64, base_of_dll : UInt64) -> Unit raise
 
 ///|
 /// `UnDecorateSymbolNameW` (`dbghelp.dll`), idiomatic form of the raw `un_decorate_symbol_name_w_sys`.
+/// The UnDecorateSymbolNameW (Unicode) function (dbghelp.h) undecorates the specified decorated C++ symbol name.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew>
 #cfg(platform="windows")

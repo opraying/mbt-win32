@@ -7,9 +7,11 @@ pub const WIN32_PACKAGE : String = "Lmstats"
 
 ///|
 /// Win32 API `NetStatisticsGet` (`NETAPI32.dll`).
+/// Retrieves operating statistics for a service. Currently, only the workstation and server services are supported.
 /// - `server_name`: ptr (addr; 0=NULL)
 /// - `service`: ptr (addr; 0=NULL)
 /// - `buffer`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmstats/nf-lmstats-netstatisticsget>
 #cfg(platform="windows")
 #borrow(buffer)

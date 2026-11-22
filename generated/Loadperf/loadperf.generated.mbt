@@ -14,6 +14,7 @@ pub extern "C" fn backup_perf_registry_to_file_w(sz_file_name : UInt64, sz_comme
 
 ///|
 /// Win32 API `InstallPerfDllA` (`loadperf.dll`).
+/// Installs performance counter strings, as defined in an input .ini file, into the system registry. (ANSI)
 /// - `sz_computer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_ini_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdlla>
@@ -22,6 +23,7 @@ pub extern "C" fn install_perf_dll_a(sz_computer_name : UInt64, lp_ini_file : UI
 
 ///|
 /// Win32 API `InstallPerfDllW` (`loadperf.dll`).
+/// Installs performance counter strings, as defined in an input .ini file, into the system registry. (Unicode)
 /// - `sz_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_ini_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
@@ -30,14 +32,18 @@ pub extern "C" fn install_perf_dll_w(sz_computer_name : UInt64, lp_ini_file : UI
 
 ///|
 /// Win32 API `LoadPerfCounterTextStringsA` (`loadperf.dll`).
+/// Loads onto the computer the performance objects and counters defined in the specified initialization file. (ANSI)
 /// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsa>
 #cfg(platform="windows")
 pub extern "C" fn load_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsA"
 
 ///|
 /// Win32 API `LoadPerfCounterTextStringsW` (`loadperf.dll`).
+/// Loads onto the computer the performance objects and counters defined in the specified initialization file. (Unicode)
 /// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw>
 #cfg(platform="windows")
 pub extern "C" fn load_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "LoadPerfCounterTextStringsW"
@@ -65,14 +71,18 @@ pub extern "C" fn set_service_as_trusted_w(sz_reserved : UInt64, sz_service_name
 
 ///|
 /// Win32 API `UnloadPerfCounterTextStringsA` (`loadperf.dll`).
+/// Unloads performance objects and counters from the computer for the specified application. (ANSI)
 /// - `lp_command_line`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsa>
 #cfg(platform="windows")
 pub extern "C" fn unload_perf_counter_text_strings_a(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsA"
 
 ///|
 /// Win32 API `UnloadPerfCounterTextStringsW` (`loadperf.dll`).
+/// Unloads performance objects and counters from the computer for the specified application. (Unicode)
 /// - `lp_command_line`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw>
 #cfg(platform="windows")
 pub extern "C" fn unload_perf_counter_text_strings_w(lp_command_line : UInt64, b_quiet_mode_arg : Int32) -> UInt32 = "UnloadPerfCounterTextStringsW"
@@ -115,6 +125,7 @@ pub fn backup_perf_registry_to_file(file_name : String, comment_string? : String
 
 ///|
 /// `InstallPerfDllW` (`loadperf.dll`), idiomatic form of the raw `install_perf_dll_w`.
+/// Installs performance counter strings, as defined in an input .ini file, into the system registry. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw>
 #cfg(platform="windows")
@@ -137,6 +148,7 @@ pub fn install_perf_dll(ini_file : String, computer_name? : String, flags? : UIn
 
 ///|
 /// `LoadPerfCounterTextStringsW` (`loadperf.dll`), idiomatic form of the raw `load_perf_counter_text_strings_w`.
+/// Loads onto the computer the performance objects and counters defined in the specified initialization file. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw>
 #cfg(platform="windows")
@@ -196,6 +208,7 @@ pub fn set_service_as_trusted(service_name : String, reserved? : String) -> UInt
 
 ///|
 /// `UnloadPerfCounterTextStringsW` (`loadperf.dll`), idiomatic form of the raw `unload_perf_counter_text_strings_w`.
+/// Unloads performance objects and counters from the computer for the specified application. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw>
 #cfg(platform="windows")

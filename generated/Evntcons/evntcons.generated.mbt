@@ -7,7 +7,9 @@ pub const WIN32_PACKAGE : String = "Evntcons"
 
 ///|
 /// Win32 API `EventAccessControl` (`ADVAPI32.dll`).
+/// Adds or modifies the permissions of the specified provider or session.
 /// - `guid`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccesscontrol>
 #cfg(platform="windows")
 #borrow(guid)
@@ -15,9 +17,11 @@ pub extern "C" fn event_access_control(guid : Bytes, operation : UInt32, sid : U
 
 ///|
 /// Win32 API `EventAccessQuery` (`ADVAPI32.dll`).
+/// Retrieves the permissions for the specified controller or provider.
 /// - `guid`: `*Guid` (buffer)
 /// - `buffer`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessquery>
 #cfg(platform="windows")
 #borrow(guid, buffer_size)
@@ -25,7 +29,9 @@ pub extern "C" fn event_access_query(guid : Bytes, buffer : UInt64, buffer_size 
 
 ///|
 /// Win32 API `EventAccessRemove` (`ADVAPI32.dll`).
+/// Removes the permissions defined in the registry for the specified provider or session.
 /// - `guid`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessremove>
 #cfg(platform="windows")
 #borrow(guid)

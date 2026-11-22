@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Shobjidl_core"
 
 ///|
 /// `sizeof(COMDLG_FILTERSPEC)` (x64 bytes).
+/// Used generically to filter elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-comdlg_filterspec>
 pub const SIZEOF_COMDLG_FILTERSPEC : Int = 16
 ///|
 /// `sizeof(ITEMIDLIST)` (x64 bytes).
+/// Contains a list of item identifiers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
 pub const SIZEOF_ITEMIDLIST : Int = 3
 ///|
 /// `sizeof(WIN32_FIND_DATAW)` (x64 bytes).
+/// Contains information about the file that is found by the FindFirstFile, FindFirstFileEx, or FindNextFile function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw>
 pub const SIZEOF_WIN32_FIND_DATAW : Int = 592
 
@@ -160,9 +163,11 @@ pub const SIGDN_URL : Int32 = -2147057664
 
 ///|
 /// Win32 API `SHCreateItemFromParsingName` (`SHELL32.dll`).
+/// Creates and initializes a Shell item object from a parsing name.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateitemfromparsingname>
 #cfg(platform="windows")
 #borrow(riid, ppv)
@@ -188,6 +193,7 @@ pub fn iid_i_file_dialog() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IFileDialog` (inherits `IModalWindow`).
+/// Exposes methods that initialize, show, and get results from the common file dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog>
 pub struct IFileDialog {
   priv ptr : @Win32Runtime.ComPtr
@@ -248,138 +254,184 @@ pub fn IFileDialog::show(self : IFileDialog, hwnd_owner : UInt64) -> Int32 {
 
 ///|
 /// vtable[4]: `IFileDialog::SetFileTypes`
+/// Sets the file types that the dialog can open or save.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfiletypes>
 pub fn IFileDialog::set_file_types(self : IFileDialog, c_file_types : UInt32, rg_filter_spec : UInt64) -> Int32 {
   self.ptr.call2(4, c_file_types.to_uint64(), rg_filter_spec)
 }
 
 ///|
 /// vtable[5]: `IFileDialog::SetFileTypeIndex`
+/// Sets the file type that appears as selected in the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfiletypeindex>
 pub fn IFileDialog::set_file_type_index(self : IFileDialog, i_file_type : UInt32) -> Int32 {
   self.ptr.call1(5, i_file_type.to_uint64())
 }
 
 ///|
 /// vtable[6]: `IFileDialog::GetFileTypeIndex`
+/// Gets the currently selected file type.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfiletypeindex>
 pub fn IFileDialog::get_file_type_index(self : IFileDialog, pi_file_type : UInt64) -> Int32 {
   self.ptr.call1(6, pi_file_type)
 }
 
 ///|
 /// vtable[7]: `IFileDialog::Advise`
+/// Assigns an event handler that listens for events coming from the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-advise>
 pub fn IFileDialog::advise(self : IFileDialog, pfde : UInt64, pdw_cookie : UInt64) -> Int32 {
   self.ptr.call2(7, pfde, pdw_cookie)
 }
 
 ///|
 /// vtable[8]: `IFileDialog::Unadvise`
+/// Removes an event handler that was attached through the IFileDialog::Advise method.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-unadvise>
 pub fn IFileDialog::unadvise(self : IFileDialog, dw_cookie : UInt32) -> Int32 {
   self.ptr.call1(8, dw_cookie.to_uint64())
 }
 
 ///|
 /// vtable[9]: `IFileDialog::SetOptions`
+/// Sets flags to control the behavior of the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setoptions>
 pub fn IFileDialog::set_options(self : IFileDialog, fos : UInt32) -> Int32 {
   self.ptr.call1(9, fos.to_uint64())
 }
 
 ///|
 /// vtable[10]: `IFileDialog::GetOptions`
+/// Gets the current flags that are set to control dialog behavior.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getoptions>
 pub fn IFileDialog::get_options(self : IFileDialog, pfos : UInt64) -> Int32 {
   self.ptr.call1(10, pfos)
 }
 
 ///|
 /// vtable[11]: `IFileDialog::SetDefaultFolder`
+/// Sets the folder used as a default if there is not a recently used folder value available.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setdefaultfolder>
 pub fn IFileDialog::set_default_folder(self : IFileDialog, psi : UInt64) -> Int32 {
   self.ptr.call1(11, psi)
 }
 
 ///|
 /// vtable[12]: `IFileDialog::SetFolder`
+/// Sets a folder that is always selected when the dialog is opened, regardless of previous user action.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfolder>
 pub fn IFileDialog::set_folder(self : IFileDialog, psi : UInt64) -> Int32 {
   self.ptr.call1(12, psi)
 }
 
 ///|
 /// vtable[13]: `IFileDialog::GetFolder`
+/// Gets either the folder currently selected in the dialog, or, if the dialog is not currently displayed, the folder that is to be selected when the dialog is opened.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfolder>
 pub fn IFileDialog::get_folder(self : IFileDialog, ppsi : UInt64) -> Int32 {
   self.ptr.call1(13, ppsi)
 }
 
 ///|
 /// vtable[14]: `IFileDialog::GetCurrentSelection`
+/// Gets the user's current selection in the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getcurrentselection>
 pub fn IFileDialog::get_current_selection(self : IFileDialog, ppsi : UInt64) -> Int32 {
   self.ptr.call1(14, ppsi)
 }
 
 ///|
 /// vtable[15]: `IFileDialog::SetFileName`
+/// Sets the file name that appears in the File name edit box when that dialog box is opened.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilename>
 pub fn IFileDialog::set_file_name(self : IFileDialog, psz_name : UInt64) -> Int32 {
   self.ptr.call1(15, psz_name)
 }
 
 ///|
 /// vtable[16]: `IFileDialog::GetFileName`
+/// Retrieves the text currently entered in the dialog's File name edit box.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfilename>
 pub fn IFileDialog::get_file_name(self : IFileDialog, psz_name : UInt64) -> Int32 {
   self.ptr.call1(16, psz_name)
 }
 
 ///|
 /// vtable[17]: `IFileDialog::SetTitle`
+/// Sets the title of the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-settitle>
 pub fn IFileDialog::set_title(self : IFileDialog, psz_title : UInt64) -> Int32 {
   self.ptr.call1(17, psz_title)
 }
 
 ///|
 /// vtable[18]: `IFileDialog::SetOkButtonLabel`
+/// Sets the text of the Open or Save button.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setokbuttonlabel>
 pub fn IFileDialog::set_ok_button_label(self : IFileDialog, psz_text : UInt64) -> Int32 {
   self.ptr.call1(18, psz_text)
 }
 
 ///|
 /// vtable[19]: `IFileDialog::SetFileNameLabel`
+/// Sets the text of the label next to the file name edit box.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilenamelabel>
 pub fn IFileDialog::set_file_name_label(self : IFileDialog, psz_label : UInt64) -> Int32 {
   self.ptr.call1(19, psz_label)
 }
 
 ///|
 /// vtable[20]: `IFileDialog::GetResult`
+/// Gets the choice that the user made in the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getresult>
 pub fn IFileDialog::get_result(self : IFileDialog, ppsi : UInt64) -> Int32 {
   self.ptr.call1(20, ppsi)
 }
 
 ///|
 /// vtable[21]: `IFileDialog::AddPlace`
+/// Adds a folder to the list of places available for the user to open or save items.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-addplace>
 pub fn IFileDialog::add_place(self : IFileDialog, psi : UInt64, fdap : Int32) -> Int32 {
   self.ptr.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[22]: `IFileDialog::SetDefaultExtension`
+/// Sets the default extension to be added to file names.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setdefaultextension>
 pub fn IFileDialog::set_default_extension(self : IFileDialog, psz_default_extension : UInt64) -> Int32 {
   self.ptr.call1(22, psz_default_extension)
 }
 
 ///|
 /// vtable[23]: `IFileDialog::Close`
+/// Closes the dialog.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-close>
 pub fn IFileDialog::close(self : IFileDialog, hr : Int32) -> Int32 {
   self.ptr.call1(23, hr.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[24]: `IFileDialog::SetClientGuid`
+/// Enables a calling application to associate a GUID with a dialog's persisted state.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setclientguid>
 pub fn IFileDialog::set_client_guid(self : IFileDialog, guid : UInt64) -> Int32 {
   self.ptr.call1(24, guid)
 }
 
 ///|
 /// vtable[25]: `IFileDialog::ClearClientData`
+/// Instructs the dialog to clear all persisted state information.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-clearclientdata>
 pub fn IFileDialog::clear_client_data(self : IFileDialog) -> Int32 {
   self.ptr.call0(25)
 }
 
 ///|
 /// vtable[26]: `IFileDialog::SetFilter`
+/// SetFilter is no longer available for use as of Windows 7.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilter>
 pub fn IFileDialog::set_filter(self : IFileDialog, p_filter : UInt64) -> Int32 {
   self.ptr.call1(26, p_filter)
 }
@@ -404,6 +456,7 @@ pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IFileOpenDialog` (inherits `IFileDialog`).
+/// Extends the IFileDialog interface by adding methods specific to the open dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileopendialog>
 pub struct IFileOpenDialog {
   priv ptr : @Win32Runtime.ComPtr
@@ -602,12 +655,16 @@ pub fn IFileOpenDialog::set_filter(self : IFileOpenDialog, p_filter : UInt64) ->
 
 ///|
 /// vtable[27]: `IFileOpenDialog::GetResults`
+/// Gets the user's choices in a dialog that allows multiple selection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileopendialog-getresults>
 pub fn IFileOpenDialog::get_results(self : IFileOpenDialog, ppenum : UInt64) -> Int32 {
   self.ptr.call1(27, ppenum)
 }
 
 ///|
 /// vtable[28]: `IFileOpenDialog::GetSelectedItems`
+/// Gets the currently selected items in the dialog. These items may be items selected in the view, or text selected in the file name edit box.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileopendialog-getselecteditems>
 pub fn IFileOpenDialog::get_selected_items(self : IFileOpenDialog, ppsai : UInt64) -> Int32 {
   self.ptr.call1(28, ppsai)
 }
@@ -632,6 +689,7 @@ pub fn iid_i_modal_window() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IModalWindow` (inherits `IUnknown`).
+/// Exposes a method that represents a modal window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-imodalwindow>
 pub struct IModalWindow {
   priv ptr : @Win32Runtime.ComPtr
@@ -686,6 +744,8 @@ pub fn IModalWindow::add_ref(self : IModalWindow) -> UInt32 {
 
 ///|
 /// vtable[3]: `IModalWindow::Show`
+/// Launches the modal window.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-imodalwindow-show>
 pub fn IModalWindow::show(self : IModalWindow, hwnd_owner : UInt64) -> Int32 {
   self.ptr.call1(3, hwnd_owner)
 }
@@ -710,6 +770,7 @@ pub fn iid_i_shell_item() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IShellItem` (inherits `IUnknown`).
+/// Exposes methods that retrieve information about a Shell item. IShellItem and IShellItem2 are the preferred representations of items in any new code.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitem>
 pub struct IShellItem {
   priv ptr : @Win32Runtime.ComPtr
@@ -764,30 +825,40 @@ pub fn IShellItem::add_ref(self : IShellItem) -> UInt32 {
 
 ///|
 /// vtable[3]: `IShellItem::BindToHandler`
+/// Binds to a handler for an item as specified by the handler ID value (BHID).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-bindtohandler>
 pub fn IShellItem::bind_to_handler(self : IShellItem, pbc : UInt64, bhid : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
   self.ptr.call4(3, pbc, bhid, riid, ppv)
 }
 
 ///|
 /// vtable[4]: `IShellItem::GetParent`
+/// Gets the parent of an IShellItem object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getparent>
 pub fn IShellItem::get_parent(self : IShellItem, ppsi : UInt64) -> Int32 {
   self.ptr.call1(4, ppsi)
 }
 
 ///|
 /// vtable[5]: `IShellItem::GetDisplayName`
+/// Gets the display name of the IShellItem object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getdisplayname>
 pub fn IShellItem::get_display_name(self : IShellItem, sigdn_name : Int32, ppsz_name : UInt64) -> Int32 {
   self.ptr.call2(5, sigdn_name.to_int64().reinterpret_as_uint64(), ppsz_name)
 }
 
 ///|
 /// vtable[6]: `IShellItem::GetAttributes`
+/// Gets a requested set of attributes of the IShellItem object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getattributes>
 pub fn IShellItem::get_attributes(self : IShellItem, sfgao_mask : UInt32, psfgao_attribs : UInt64) -> Int32 {
   self.ptr.call2(6, sfgao_mask.to_uint64(), psfgao_attribs)
 }
 
 ///|
 /// vtable[7]: `IShellItem::Compare`
+/// Compares two IShellItem objects.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-compare>
 pub fn IShellItem::compare(self : IShellItem, psi : UInt64, hint : UInt32, pi_order : UInt64) -> Int32 {
   self.ptr.call3(7, psi, hint.to_uint64(), pi_order)
 }
@@ -812,6 +883,7 @@ pub fn iid_i_shell_link_w() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IShellLinkW` (inherits `IUnknown`).
+/// Exposes methods that create, modify, and resolve Shell links. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishelllinkw>
 pub struct IShellLinkW {
   priv ptr : @Win32Runtime.ComPtr
@@ -866,108 +938,144 @@ pub fn IShellLinkW::add_ref(self : IShellLinkW) -> UInt32 {
 
 ///|
 /// vtable[3]: `IShellLinkW::GetPath`
+/// Gets the path and file name of the target of a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getpath>
 pub fn IShellLinkW::get_path(self : IShellLinkW, psz_file : UInt64, cch : Int32, pfd : UInt64, f_flags : UInt32) -> Int32 {
   self.ptr.call4(3, psz_file, cch.to_int64().reinterpret_as_uint64(), pfd, f_flags.to_uint64())
 }
 
 ///|
 /// vtable[4]: `IShellLinkW::GetIDList`
+/// Gets the list of item identifiers for the target of a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getidlist>
 pub fn IShellLinkW::get_id_list(self : IShellLinkW, ppidl : UInt64) -> Int32 {
   self.ptr.call1(4, ppidl)
 }
 
 ///|
 /// vtable[5]: `IShellLinkW::SetIDList`
+/// Sets the pointer to an item identifier list (PIDL) for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setidlist>
 pub fn IShellLinkW::set_id_list(self : IShellLinkW, pidl : UInt64) -> Int32 {
   self.ptr.call1(5, pidl)
 }
 
 ///|
 /// vtable[6]: `IShellLinkW::GetDescription`
+/// Gets the description string for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getdescription>
 pub fn IShellLinkW::get_description(self : IShellLinkW, psz_name : UInt64, cch : Int32) -> Int32 {
   self.ptr.call2(6, psz_name, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[7]: `IShellLinkW::SetDescription`
+/// Sets the description for a Shell link object. The description can be any application-defined string. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setdescription>
 pub fn IShellLinkW::set_description(self : IShellLinkW, psz_name : UInt64) -> Int32 {
   self.ptr.call1(7, psz_name)
 }
 
 ///|
 /// vtable[8]: `IShellLinkW::GetWorkingDirectory`
+/// Gets the name of the working directory for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getworkingdirectory>
 pub fn IShellLinkW::get_working_directory(self : IShellLinkW, psz_dir : UInt64, cch : Int32) -> Int32 {
   self.ptr.call2(8, psz_dir, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[9]: `IShellLinkW::SetWorkingDirectory`
+/// Sets the name of the working directory for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setworkingdirectory>
 pub fn IShellLinkW::set_working_directory(self : IShellLinkW, psz_dir : UInt64) -> Int32 {
   self.ptr.call1(9, psz_dir)
 }
 
 ///|
 /// vtable[10]: `IShellLinkW::GetArguments`
+/// Gets the command-line arguments associated with a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getarguments>
 pub fn IShellLinkW::get_arguments(self : IShellLinkW, psz_args : UInt64, cch : Int32) -> Int32 {
   self.ptr.call2(10, psz_args, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[11]: `IShellLinkW::SetArguments`
+/// Sets the command-line arguments for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setarguments>
 pub fn IShellLinkW::set_arguments(self : IShellLinkW, psz_args : UInt64) -> Int32 {
   self.ptr.call1(11, psz_args)
 }
 
 ///|
 /// vtable[12]: `IShellLinkW::GetHotkey`
+/// Gets the keyboard shortcut (hot key) for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-gethotkey>
 pub fn IShellLinkW::get_hotkey(self : IShellLinkW, pw_hotkey : UInt64) -> Int32 {
   self.ptr.call1(12, pw_hotkey)
 }
 
 ///|
 /// vtable[13]: `IShellLinkW::SetHotkey`
+/// Sets a keyboard shortcut (hot key) for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-sethotkey>
 pub fn IShellLinkW::set_hotkey(self : IShellLinkW, w_hotkey : UInt16) -> Int32 {
   self.ptr.call1(13, w_hotkey.to_uint64())
 }
 
 ///|
 /// vtable[14]: `IShellLinkW::GetShowCmd`
+/// Gets the show command for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getshowcmd>
 pub fn IShellLinkW::get_show_cmd(self : IShellLinkW, pi_show_cmd : UInt64) -> Int32 {
   self.ptr.call1(14, pi_show_cmd)
 }
 
 ///|
 /// vtable[15]: `IShellLinkW::SetShowCmd`
+/// Sets the show command for a Shell link object. The show command sets the initial show state of the window. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setshowcmd>
 pub fn IShellLinkW::set_show_cmd(self : IShellLinkW, i_show_cmd : Int32) -> Int32 {
   self.ptr.call1(15, i_show_cmd.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[16]: `IShellLinkW::GetIconLocation`
+/// Gets the location (path and index) of the icon for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-geticonlocation>
 pub fn IShellLinkW::get_icon_location(self : IShellLinkW, psz_icon_path : UInt64, cch : Int32, pi_icon : UInt64) -> Int32 {
   self.ptr.call3(16, psz_icon_path, cch.to_int64().reinterpret_as_uint64(), pi_icon)
 }
 
 ///|
 /// vtable[17]: `IShellLinkW::SetIconLocation`
+/// Sets the location (path and index) of the icon for a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-seticonlocation>
 pub fn IShellLinkW::set_icon_location(self : IShellLinkW, psz_icon_path : UInt64, i_icon : Int32) -> Int32 {
   self.ptr.call2(17, psz_icon_path, i_icon.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[18]: `IShellLinkW::SetRelativePath`
+/// Sets the relative path to the Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setrelativepath>
 pub fn IShellLinkW::set_relative_path(self : IShellLinkW, psz_path_rel : UInt64, dw_reserved : UInt32) -> Int32 {
   self.ptr.call2(18, psz_path_rel, dw_reserved.to_uint64())
 }
 
 ///|
 /// vtable[19]: `IShellLinkW::Resolve`
+/// Attempts to find the target of a Shell link, even if it has been moved or renamed. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-resolve>
 pub fn IShellLinkW::resolve(self : IShellLinkW, hwnd : UInt64, f_flags : UInt32) -> Int32 {
   self.ptr.call2(19, hwnd, f_flags.to_uint64())
 }
 
 ///|
 /// vtable[20]: `IShellLinkW::SetPath`
+/// Sets the path and file name for the target of a Shell link object. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setpath>
 pub fn IShellLinkW::set_path(self : IShellLinkW, psz_file : UInt64) -> Int32 {
   self.ptr.call1(20, psz_file)
 }

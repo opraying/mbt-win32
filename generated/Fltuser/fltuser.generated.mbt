@@ -13,10 +13,12 @@ pub const SIZEOF_FILTER_MESSAGE_HEADER : Int = 16
 pub const SIZEOF_FILTER_REPLY_HEADER : Int = 16
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -56,6 +58,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `FilterAttach` (`FLTLIB.dll`).
+/// The FilterAttach function attaches a new minifilter instance to the given volume.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -66,6 +69,7 @@ pub extern "C" fn filter_attach(lp_filter_name : UInt64, lp_volume_name : UInt64
 
 ///|
 /// Win32 API `FilterAttachAtAltitude` (`FLTLIB.dll`).
+/// The FilterAttachAtAltitude function is a debugging support function that attaches a new minifilter instance to a volume at a specified altitude, overriding any settings in the minifilter's setup information (INF) file.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_altitude`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -77,12 +81,14 @@ pub extern "C" fn filter_attach_at_altitude(lp_filter_name : UInt64, lp_volume_n
 
 ///|
 /// Win32 API `FilterClose` (`FLTLIB.dll`).
+/// The FilterClose function closes an open minifilter handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_close(h_filter : UInt64) -> Int32 = "FilterClose"
 
 ///|
 /// Win32 API `FilterConnectCommunicationPort` (`FLTLIB.dll`).
+/// FilterConnectCommunicationPort opens a new connection to a communication server port that is created by a file system minifilter.
 /// - `lp_port_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_context`: ptr (addr; optional, 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
@@ -94,6 +100,7 @@ pub extern "C" fn filter_connect_communication_port(lp_port_name : UInt64, dw_op
 
 ///|
 /// Win32 API `FilterCreate` (`FLTLIB.dll`).
+/// The FilterCreate function creates a handle for the given minifilter.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `h_filter`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtercreate>
@@ -103,6 +110,7 @@ pub extern "C" fn filter_create(lp_filter_name : UInt64, h_filter : Bytes) -> In
 
 ///|
 /// Win32 API `FilterDetach` (`FLTLIB.dll`).
+/// The FilterDetach function detaches the given minifilter instance from the given volume.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -112,12 +120,14 @@ pub extern "C" fn filter_detach(lp_filter_name : UInt64, lp_volume_name : UInt64
 
 ///|
 /// Win32 API `FilterFindClose` (`FLTLIB.dll`).
+/// The FilterFindClose function closes the specified minifilter search handle. The FilterFindFirst and FilterFindNext functions use this search handle to locate minifilters.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterfindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_find_close(h_filter_find : UInt64) -> Int32 = "FilterFindClose"
 
 ///|
 /// Win32 API `FilterFindFirst` (`FLTLIB.dll`).
+/// The FilterFindFirst function returns information about a filter driver (minifilter driver instance or legacy filter driver) and is used to begin scanning the filters in the global list of registered filters.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - `lp_filter_find`: ptr (buffer)
@@ -128,6 +138,7 @@ pub extern "C" fn filter_find_first(dw_information_class : Int32, lp_buffer : UI
 
 ///|
 /// Win32 API `FilterFindNext` (`FLTLIB.dll`).
+/// The FilterFindNext function continues a filter search started by a call to FilterFindFirst.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterfindnext>
@@ -137,6 +148,7 @@ pub extern "C" fn filter_find_next(h_filter_find : UInt64, dw_information_class 
 
 ///|
 /// Win32 API `FilterGetDosName` (`FLTLIB.dll`).
+/// The FilterGetDosName function returns the MS-DOS device name that corresponds to the given volume name.
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_dos_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetdosname>
@@ -145,6 +157,7 @@ pub extern "C" fn filter_get_dos_name(lp_volume_name : UInt64, lp_dos_name : UIn
 
 ///|
 /// Win32 API `FilterGetInformation` (`FLTLIB.dll`).
+/// The FilterGetInformation function returns various kinds of information about a minifilter.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetinformation>
@@ -154,6 +167,7 @@ pub extern "C" fn filter_get_information(h_filter : UInt64, dw_information_class
 
 ///|
 /// Win32 API `FilterGetMessage` (`FLTLIB.dll`).
+/// The FilterGetMessage function gets a message from a kernel-mode minifilter.
 /// - `lp_message_buffer`: `*FILTER_MESSAGE_HEADER` (buffer)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtergetmessage>
@@ -163,12 +177,14 @@ pub extern "C" fn filter_get_message(h_port : UInt64, lp_message_buffer : Bytes,
 
 ///|
 /// Win32 API `FilterInstanceClose` (`FLTLIB.dll`).
+/// The FilterInstanceClose function closes a minifilter instance handle opened by FilterInstanceCreate.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstanceclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_instance_close(h_instance : UInt64) -> Int32 = "FilterInstanceClose"
 
 ///|
 /// Win32 API `FilterInstanceCreate` (`FLTLIB.dll`).
+/// The FilterInstanceCreate function creates a handle that can be used to communicate with the given minifilter instance.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -180,12 +196,14 @@ pub extern "C" fn filter_instance_create(lp_filter_name : UInt64, lp_volume_name
 
 ///|
 /// Win32 API `FilterInstanceFindClose` (`FLTLIB.dll`).
+/// The FilterInstanceFindClose function closes the specified minifilter instance search handle. The FilterInstanceFindFirst and FilterInstanceFindNext functions use this search handle to locate instances of a minifilter.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_instance_find_close(h_filter_instance_find : UInt64) -> Int32 = "FilterInstanceFindClose"
 
 ///|
 /// Win32 API `FilterInstanceFindFirst` (`FLTLIB.dll`).
+/// The FilterInstanceFindFirst function returns information about a minifilter driver instance and is used as a starting point for scanning the instances of a minifilter.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
@@ -197,6 +215,7 @@ pub extern "C" fn filter_instance_find_first(lp_filter_name : UInt64, dw_informa
 
 ///|
 /// Win32 API `FilterInstanceFindNext` (`FLTLIB.dll`).
+/// The FilterInstanceFindNext function continues a minifilter driver instance search started by a call to FilterInstanceFindFirst.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancefindnext>
@@ -206,6 +225,7 @@ pub extern "C" fn filter_instance_find_next(h_filter_instance_find : UInt64, dw_
 
 ///|
 /// Win32 API `FilterInstanceGetInformation` (`FLTLIB.dll`).
+/// The FilterInstanceGetInformation function returns various kinds of information about a minifilter instance.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterinstancegetinformation>
@@ -215,6 +235,7 @@ pub extern "C" fn filter_instance_get_information(h_instance : UInt64, dw_inform
 
 ///|
 /// Win32 API `FilterLoad` (`FLTLIB.dll`).
+/// The FilterLoad function dynamically loads a minifilter driver into the system.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterload>
 #cfg(platform="windows")
@@ -222,7 +243,9 @@ pub extern "C" fn filter_load(lp_filter_name : UInt64) -> Int32 = "FilterLoad"
 
 ///|
 /// Win32 API `FilterReplyMessage` (`FLTLIB.dll`).
+/// The FilterReplyMessage function replies to a message from a kernel-mode minifilter.
 /// - `lp_reply_buffer`: `*FILTER_REPLY_HEADER` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterreplymessage>
 #cfg(platform="windows")
 #borrow(lp_reply_buffer)
@@ -230,6 +253,7 @@ pub extern "C" fn filter_reply_message(h_port : UInt64, lp_reply_buffer : Bytes,
 
 ///|
 /// Win32 API `FilterSendMessage` (`FLTLIB.dll`).
+/// The FilterSendMessage function sends a message to a kernel-mode minifilter.
 /// - `lp_in_buffer`: ptr (addr; 0=NULL)
 /// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
@@ -240,6 +264,7 @@ pub extern "C" fn filter_send_message(h_port : UInt64, lp_in_buffer : UInt64, dw
 
 ///|
 /// Win32 API `FilterUnload` (`FLTLIB.dll`).
+/// An application that has loaded a supporting minifilter by calling FilterLoad can unload the minifilter by calling the FilterUnload function.
 /// - `lp_filter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterunload>
 #cfg(platform="windows")
@@ -247,12 +272,14 @@ pub extern "C" fn filter_unload(lp_filter_name : UInt64) -> Int32 = "FilterUnloa
 
 ///|
 /// Win32 API `FilterVolumeFindClose` (`FLTLIB.dll`).
+/// The FilterVolumeFindClose function closes the specified volume search handle. FilterVolumeFindFirst and FilterVolumeFindNext use this search handle to locate volumes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_volume_find_close(h_volume_find : UInt64) -> Int32 = "FilterVolumeFindClose"
 
 ///|
 /// Win32 API `FilterVolumeFindFirst` (`FLTLIB.dll`).
+/// The FilterVolumeFindFirst function returns information about a volume.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - `lp_volume_find`: ptr (buffer)
@@ -263,6 +290,7 @@ pub extern "C" fn filter_volume_find_first(dw_information_class : Int32, lp_buff
 
 ///|
 /// Win32 API `FilterVolumeFindNext` (`FLTLIB.dll`).
+/// The FilterVolumeFindNext function continues a volume search started by a call to FilterVolumeFindFirst.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumefindnext>
@@ -272,12 +300,14 @@ pub extern "C" fn filter_volume_find_next(h_volume_find : UInt64, dw_information
 
 ///|
 /// Win32 API `FilterVolumeInstanceFindClose` (`FLTLIB.dll`).
+/// The FilterVolumeInstanceFindClose function closes the specified volume instance search handle. FilterVolumeInstanceFindFirst and FilterVolumeInstanceFindNext use this search handle to locate instances on a volume.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumeinstancefindclose>
 #cfg(platform="windows")
 pub extern "C" fn filter_volume_instance_find_close(h_volume_instance_find : UInt64) -> Int32 = "FilterVolumeInstanceFindClose"
 
 ///|
 /// Win32 API `FilterVolumeInstanceFindFirst` (`FLTLIB.dll`).
+/// The FilterVolumeInstanceFindFirst function returns information about a minifilter driver instance or legacy filter driver and is used to begin scanning the filter drivers that are attached to a volume.
 /// - `lp_volume_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
@@ -289,6 +319,7 @@ pub extern "C" fn filter_volume_instance_find_first(lp_volume_name : UInt64, dw_
 
 ///|
 /// Win32 API `FilterVolumeInstanceFindNext` (`FLTLIB.dll`).
+/// The FilterVolumeInstanceFindNext function continues a minifilter driver instance or legacy filter driver search started by a call to FilterVolumeInstanceFindFirst.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_bytes_returned`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filtervolumeinstancefindnext>

@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Namedpipeapi"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -38,6 +40,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `CallNamedPipeW` (`KERNEL32.dll`).
+/// Connects to a message-type pipe (and waits if an instance of the pipe is not available), writes to and reads from the pipe, and then closes the pipe. (CallNamedPipeW)
 /// - `lp_named_pipe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
@@ -49,7 +52,9 @@ pub extern "C" fn call_named_pipe_w(lp_named_pipe_name : UInt64, lp_in_buffer : 
 
 ///|
 /// Win32 API `ConnectNamedPipe` (`KERNEL32.dll`).
+/// Enables a named pipe server process to wait for a client process to connect to an instance of a named pipe.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-connectnamedpipe>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -57,6 +62,7 @@ pub extern "C" fn connect_named_pipe(h_named_pipe : UInt64, lp_overlapped : UInt
 
 ///|
 /// Win32 API `CreateNamedPipeW` (`KERNEL32.dll`).
+/// The CreateNamedPipeW (Unicode) function (winbase.h) creates an instance of a named pipe and returns a handle for subsequent pipe operations.
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
@@ -65,9 +71,11 @@ pub extern "C" fn create_named_pipe_w(lp_name : UInt64, dw_open_mode : UInt32, d
 
 ///|
 /// Win32 API `CreatePipe` (`KERNEL32.dll`).
+/// Creates an anonymous pipe, and returns handles to the read and write ends of the pipe.
 /// - `h_read_pipe`: ptr (buffer)
 /// - `h_write_pipe`: ptr (buffer)
 /// - `lp_pipe_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe>
 #cfg(platform="windows")
 #borrow(h_read_pipe, h_write_pipe)
@@ -75,12 +83,15 @@ pub extern "C" fn create_pipe_sys(h_read_pipe : Bytes, h_write_pipe : Bytes, lp_
 
 ///|
 /// Win32 API `DisconnectNamedPipe` (`KERNEL32.dll`).
+/// Disconnects the server end of a named pipe instance from a client process.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
 #cfg(platform="windows")
 pub extern "C" fn disconnect_named_pipe_sys(h_named_pipe : UInt64) -> Int32 = "DisconnectNamedPipe"
 
 ///|
 /// Win32 API `GetNamedPipeClientComputerNameW` (`KERNEL32.dll`).
+/// The GetNamedPipeClientComputerNameW (Unicode) function (winbase.h) retrieves the client computer name for the specified named pipe.
 /// - `client_computer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeclientcomputernamew>
 #cfg(platform="windows")
@@ -88,7 +99,9 @@ pub extern "C" fn get_named_pipe_client_computer_name_w(pipe : UInt64, client_co
 
 ///|
 /// Win32 API `GetNamedPipeClientProcessId` (`KERNEL32.dll`).
+/// Retrieves the client process identifier for the specified named pipe.
 /// - `client_process_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientprocessid>
 #cfg(platform="windows")
 #borrow(client_process_id)
@@ -96,7 +109,9 @@ pub extern "C" fn get_named_pipe_client_process_id(pipe : UInt64, client_process
 
 ///|
 /// Win32 API `GetNamedPipeClientSessionId` (`KERNEL32.dll`).
+/// Retrieves the client session identifier for the specified named pipe.
 /// - `client_session_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid>
 #cfg(platform="windows")
 #borrow(client_session_id)
@@ -104,6 +119,7 @@ pub extern "C" fn get_named_pipe_client_session_id(pipe : UInt64, client_session
 
 ///|
 /// Win32 API `GetNamedPipeHandleStateW` (`KERNEL32.dll`).
+/// The GetNamedPipeHandleStateW (Unicode) function (winbase.h) retrieves information about a specified named pipe.
 /// - `lp_state`: ptr (addr; optional, 0=NULL)
 /// - `lp_cur_instances`: ptr (addr; optional, 0=NULL)
 /// - `lp_max_collection_count`: ptr (addr; optional, 0=NULL)
@@ -115,17 +131,21 @@ pub extern "C" fn get_named_pipe_handle_state_w(h_named_pipe : UInt64, lp_state 
 
 ///|
 /// Win32 API `GetNamedPipeInfo` (`KERNEL32.dll`).
+/// Retrieves information about the specified named pipe.
 /// - `lp_flags`: ptr (addr; optional, 0=NULL)
 /// - `lp_out_buffer_size`: ptr (addr; optional, 0=NULL)
 /// - `lp_in_buffer_size`: ptr (addr; optional, 0=NULL)
 /// - `lp_max_instances`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo>
 #cfg(platform="windows")
 pub extern "C" fn get_named_pipe_info(h_named_pipe : UInt64, lp_flags : UInt64, lp_out_buffer_size : UInt64, lp_in_buffer_size : UInt64, lp_max_instances : UInt64) -> Int32 = "GetNamedPipeInfo"
 
 ///|
 /// Win32 API `GetNamedPipeServerProcessId` (`KERNEL32.dll`).
+/// Retrieves the server process identifier for the specified named pipe.
 /// - `server_process_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid>
 #cfg(platform="windows")
 #borrow(server_process_id)
@@ -133,7 +153,9 @@ pub extern "C" fn get_named_pipe_server_process_id(pipe : UInt64, server_process
 
 ///|
 /// Win32 API `GetNamedPipeServerSessionId` (`KERNEL32.dll`).
+/// Retrieves the server session identifier for the specified named pipe.
 /// - `server_session_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserversessionid>
 #cfg(platform="windows")
 #borrow(server_session_id)
@@ -141,35 +163,43 @@ pub extern "C" fn get_named_pipe_server_session_id(pipe : UInt64, server_session
 
 ///|
 /// Win32 API `ImpersonateNamedPipeClient` (`ADVAPI32.dll`).
+/// Impersonates a named-pipe client application.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_named_pipe_client(h_named_pipe : UInt64) -> Int32 = "ImpersonateNamedPipeClient"
 
 ///|
 /// Win32 API `PeekNamedPipe` (`KERNEL32.dll`).
+/// Copies data from a named or anonymous pipe into a buffer without removing it from the pipe.
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_bytes_read`: ptr (addr; optional, 0=NULL)
 /// - `lp_total_bytes_avail`: ptr (addr; optional, 0=NULL)
 /// - `lp_bytes_left_this_message`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe>
 #cfg(platform="windows")
 pub extern "C" fn peek_named_pipe(h_named_pipe : UInt64, lp_buffer : UInt64, n_buffer_size : UInt32, lp_bytes_read : UInt64, lp_total_bytes_avail : UInt64, lp_bytes_left_this_message : UInt64) -> Int32 = "PeekNamedPipe"
 
 ///|
 /// Win32 API `SetNamedPipeHandleState` (`KERNEL32.dll`).
+/// Sets the read mode and the blocking mode of the specified named pipe. If the specified handle is to the client end of a named pipe and if the named pipe server process is on a remote computer, the function can also be used to control local buffering.
 /// - `lp_mode`: ptr (addr; optional, 0=NULL)
 /// - `lp_max_collection_count`: ptr (addr; optional, 0=NULL)
 /// - `lp_collect_data_timeout`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate>
 #cfg(platform="windows")
 pub extern "C" fn set_named_pipe_handle_state(h_named_pipe : UInt64, lp_mode : UInt64, lp_max_collection_count : UInt64, lp_collect_data_timeout : UInt64) -> Int32 = "SetNamedPipeHandleState"
 
 ///|
 /// Win32 API `TransactNamedPipe` (`KERNEL32.dll`).
+/// Combines the functions that write a message to and read a message from the specified named pipe into a single operation.
 /// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_bytes_read`: ptr (buffer)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-transactnamedpipe>
 #cfg(platform="windows")
 #borrow(lp_bytes_read)
@@ -177,6 +207,7 @@ pub extern "C" fn transact_named_pipe(h_named_pipe : UInt64, lp_in_buffer : UInt
 
 ///|
 /// Win32 API `WaitNamedPipeW` (`KERNEL32.dll`).
+/// The WaitNamedPipeW (Unicode) function (winbase.h) waits until either a time-out interval elapses or an instance of the specified named pipe is available for connection.
 /// - `lp_named_pipe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
 #cfg(platform="windows")
@@ -184,6 +215,7 @@ pub extern "C" fn wait_named_pipe_w(lp_named_pipe_name : UInt64, n_time_out : UI
 
 ///|
 /// `CreateNamedPipeW` (`KERNEL32.dll`), idiomatic form of the raw `create_named_pipe_w`.
+/// The CreateNamedPipeW (Unicode) function (winbase.h) creates an instance of a named pipe and returns a handle for subsequent pipe operations.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew>
 #cfg(platform="windows")
@@ -209,6 +241,7 @@ pub fn create_named_pipe(name : String, open_mode : UInt32, pipe_mode : UInt32, 
 
 ///|
 /// `CreatePipe` (`KERNEL32.dll`), idiomatic form of the raw `create_pipe_sys`.
+/// Creates an anonymous pipe, and returns handles to the read and write ends of the pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -231,6 +264,7 @@ pub fn create_pipe(size : UInt32, pipe_attributes? : UInt64 = 0UL) -> (UInt64, U
 
 ///|
 /// `DisconnectNamedPipe` (`KERNEL32.dll`), idiomatic form of the raw `disconnect_named_pipe_sys`.
+/// Disconnects the server end of a named pipe instance from a client process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe>
@@ -248,6 +282,7 @@ pub fn disconnect_named_pipe(named_pipe : UInt64) -> Unit raise @Win32Runtime.Wi
 
 ///|
 /// `WaitNamedPipeW` (`KERNEL32.dll`), idiomatic form of the raw `wait_named_pipe_w`.
+/// The WaitNamedPipeW (Unicode) function (winbase.h) waits until either a time-out interval elapses or an instance of the specified named pipe is available for connection.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew>
 #cfg(platform="windows")

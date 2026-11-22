@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Webauthn"
 
 ///|
 /// `sizeof(WEBAUTHN_ASSERTION)` (x64 bytes).
+/// A structure that contains the data necessary to verify an assertion.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_assertion>
 pub const SIZEOF_WEBAUTHN_ASSERTION : Int = 168
 ///|
@@ -14,10 +15,12 @@ pub const SIZEOF_WEBAUTHN_ASSERTION : Int = 168
 pub const SIZEOF_WEBAUTHN_AUTHENTICATOR_DETAILS_LIST : Int = 16
 ///|
 /// `sizeof(WEBAUTHN_CREDENTIAL_ATTESTATION)` (x64 bytes).
+/// Contains the attestation data for a credential.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential_attestation>
 pub const SIZEOF_WEBAUTHN_CREDENTIAL_ATTESTATION : Int = 192
 ///|
 /// `sizeof(WEBAUTHN_CREDENTIAL_DETAILS_LIST)` (x64 bytes).
+/// The list of credentials.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential_details_list>
 pub const SIZEOF_WEBAUTHN_CREDENTIAL_DETAILS_LIST : Int = 16
 
@@ -177,6 +180,7 @@ pub const OFF_WEBAUTHN_CREDENTIAL_DETAILS_LIST_ppCredentialDetails : Int = 8
 
 ///|
 /// Win32 API `WebAuthNCancelCurrentOperation` (`webauthn.dll`).
+/// Terminates operation currently in progress in the authenticator session.
 /// - `p_cancellation_id`: `*Guid` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthncancelcurrentoperation>
 #cfg(platform="windows")
@@ -185,6 +189,7 @@ pub extern "C" fn web_auth_n_cancel_current_operation(p_cancellation_id : Bytes)
 
 ///|
 /// Win32 API `WebAuthNDeletePlatformCredential` (`webauthn.dll`).
+/// Removes a credential source stored on an authenticator.
 /// - `pb_credential_id`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthndeleteplatformcredential>
 #cfg(platform="windows")
@@ -192,6 +197,7 @@ pub extern "C" fn web_auth_n_delete_platform_credential(cb_credential_id : UInt3
 
 ///|
 /// Win32 API `WebAuthNFreeAssertion` (`webauthn.dll`).
+/// Frees a previously allocated WebAuthN assertion.
 /// - `p_web_auth_n_assertion`: `*WEBAUTHN_ASSERTION` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreeassertion>
 #cfg(platform="windows")
@@ -207,6 +213,7 @@ pub extern "C" fn web_auth_n_free_authenticator_list(p_authenticator_details_lis
 
 ///|
 /// Win32 API `WebAuthNFreeCredentialAttestation` (`webauthn.dll`).
+/// Frees a previously allocated credential attestation.
 /// - `p_web_auth_n_credential_attestation`: `*WEBAUTHN_CREDENTIAL_ATTESTATION` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreecredentialattestation>
 #cfg(platform="windows")
@@ -214,6 +221,7 @@ pub extern "C" fn web_auth_n_free_credential_attestation(p_web_auth_n_credential
 
 ///|
 /// Win32 API `WebAuthNFreePlatformCredentialList` (`webauthn.dll`).
+/// Frees the allocation for the platform credential list.
 /// - `p_credential_details_list`: `*WEBAUTHN_CREDENTIAL_DETAILS_LIST` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreeplatformcredentiallist>
 #cfg(platform="windows")
@@ -222,12 +230,14 @@ pub extern "C" fn web_auth_n_free_platform_credential_list(p_credential_details_
 
 ///|
 /// Win32 API `WebAuthNGetApiVersionNumber` (`webauthn.dll`).
+/// Gets the API version number.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetapiversionnumber>
 #cfg(platform="windows")
 pub extern "C" fn web_auth_n_get_api_version_number() -> UInt32 = "WebAuthNGetApiVersionNumber"
 
 ///|
 /// Win32 API `WebAuthNGetCancellationId` (`webauthn.dll`).
+/// Gets the cancellation ID for a canceled operation.
 /// - `p_cancellation_id`: `*Guid` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetcancellationid>
 #cfg(platform="windows")
@@ -236,18 +246,21 @@ pub extern "C" fn web_auth_n_get_cancellation_id(p_cancellation_id : Bytes) -> I
 
 ///|
 /// Win32 API `WebAuthNGetErrorName` (`webauthn.dll`).
+/// Gets the error name for an error code.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngeterrorname>
 #cfg(platform="windows")
 pub extern "C" fn web_auth_n_get_error_name(hr : Int32) -> UInt64 = "WebAuthNGetErrorName"
 
 ///|
 /// Win32 API `WebAuthNGetW3CExceptionDOMError` (`webauthn.dll`).
+/// Gets the W3C DOM error code for the last failed operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetw3cexceptiondomerror>
 #cfg(platform="windows")
 pub extern "C" fn web_auth_n_get_w3c_exception_dom_error(hr : Int32) -> Int32 = "WebAuthNGetW3CExceptionDOMError"
 
 ///|
 /// Win32 API `WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable` (`webauthn.dll`).
+/// Determines if the platform authenticator service is available.
 /// - `pb_is_user_verifying_platform_authenticator_available`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnisuserverifyingplatformauthenticatoravailable>
 #cfg(platform="windows")

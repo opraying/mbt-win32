@@ -7,48 +7,56 @@ pub const WIN32_PACKAGE : String = "Gl"
 
 ///|
 /// Win32 API `glBegin` (`OPENGL32.dll`).
+/// The glBegin and glend functions delimit the vertices of a primitive or a group of like primitives. | glBegin function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glbegin>
 #cfg(platform="windows")
 pub extern "C" fn gl_begin(mode : UInt32) -> Unit = "glBegin"
 
 ///|
 /// Win32 API `glBindTexture` (`OPENGL32.dll`).
+/// The glBindTexture function enables the creation of a named texture that is bound to a texture target.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glbindtexture>
 #cfg(platform="windows")
 pub extern "C" fn gl_bind_texture(target : UInt32, texture : UInt32) -> Unit = "glBindTexture"
 
 ///|
 /// Win32 API `glBlendFunc` (`OPENGL32.dll`).
+/// The glBlendFunc function specifies pixel arithmetic.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glblendfunc>
 #cfg(platform="windows")
 pub extern "C" fn gl_blend_func(sfactor : UInt32, dfactor : UInt32) -> Unit = "glBlendFunc"
 
 ///|
 /// Win32 API `glClear` (`OPENGL32.dll`).
+/// The glClear function clears buffers to preset values.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glclear>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear(mask : UInt32) -> Unit = "glClear"
 
 ///|
 /// Win32 API `glClearColor` (`OPENGL32.dll`).
+/// The glClearColor function specifies clear values for the color buffers.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glclearcolor>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear_color(red : Float, green : Float, blue : Float, alpha : Float) -> Unit = "glClearColor"
 
 ///|
 /// Win32 API `glClearDepth` (`OPENGL32.dll`).
+/// The glClearDepth function specifies the clear value for the depth buffer.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glcleardepth>
 #cfg(platform="windows")
 pub extern "C" fn gl_clear_depth(depth : Double) -> Unit = "glClearDepth"
 
 ///|
 /// Win32 API `glColor3f` (`OPENGL32.dll`).
+/// Sets the current color. | glColor3f function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glcolor3f>
 #cfg(platform="windows")
 pub extern "C" fn gl_color3f(red : Float, green : Float, blue : Float) -> Unit = "glColor3f"
 
 ///|
 /// Win32 API `glDeleteTextures` (`OPENGL32.dll`).
+/// The glDeleteTextures function deletes named textures.
 /// - `textures`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldeletetextures>
 #cfg(platform="windows")
@@ -57,48 +65,56 @@ pub extern "C" fn gl_delete_textures(n : Int32, textures : Bytes) -> Unit = "glD
 
 ///|
 /// Win32 API `glDepthFunc` (`OPENGL32.dll`).
+/// The glDepthFunc function specifies the value used for depth-buffer comparisons.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldepthfunc>
 #cfg(platform="windows")
 pub extern "C" fn gl_depth_func(func : UInt32) -> Unit = "glDepthFunc"
 
 ///|
 /// Win32 API `glDisable` (`OPENGL32.dll`).
+/// The glEnable and glDisable functions enable or disable OpenGL capabilities. | glDisable function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldisable>
 #cfg(platform="windows")
 pub extern "C" fn gl_disable(cap : UInt32) -> Unit = "glDisable"
 
 ///|
 /// Win32 API `glDrawArrays` (`OPENGL32.dll`).
+/// The glDrawArrays function specifies multiple primitives to render.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gldrawarrays>
 #cfg(platform="windows")
 pub extern "C" fn gl_draw_arrays(mode : UInt32, first : Int32, count : Int32) -> Unit = "glDrawArrays"
 
 ///|
 /// Win32 API `glEnable` (`OPENGL32.dll`).
+/// The glEnable and glDisable functions enable or disable OpenGL capabilities. | glEnable function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glenable>
 #cfg(platform="windows")
 pub extern "C" fn gl_enable(cap : UInt32) -> Unit = "glEnable"
 
 ///|
 /// Win32 API `glEnd` (`OPENGL32.dll`).
+/// The glBegin and glEnd functions delimit the vertices of a primitive or a group of like primitives. | glEnd function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glend>
 #cfg(platform="windows")
 pub extern "C" fn gl_end() -> Unit = "glEnd"
 
 ///|
 /// Win32 API `glFinish` (`OPENGL32.dll`).
+/// The glFinish function blocks until all OpenGL execution is complete.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glfinish>
 #cfg(platform="windows")
 pub extern "C" fn gl_finish() -> Unit = "glFinish"
 
 ///|
 /// Win32 API `glFlush` (`OPENGL32.dll`).
+/// The glFlush function forces execution of OpenGL functions in finite time.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glflush>
 #cfg(platform="windows")
 pub extern "C" fn gl_flush() -> Unit = "glFlush"
 
 ///|
 /// Win32 API `glGenTextures` (`OPENGL32.dll`).
+/// The glGenTextures function generates texture names.
 /// - `textures`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glgentextures>
 #cfg(platform="windows")
@@ -107,42 +123,49 @@ pub extern "C" fn gl_gen_textures(n : Int32, textures : Bytes) -> Unit = "glGenT
 
 ///|
 /// Win32 API `glGetError` (`OPENGL32.dll`).
+/// The glGetError function returns error information.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glgeterror>
 #cfg(platform="windows")
 pub extern "C" fn gl_get_error() -> UInt32 = "glGetError"
 
 ///|
 /// Win32 API `glLoadIdentity` (`OPENGL32.dll`).
+/// The glLoadIdentity function replaces the current matrix with the identity matrix.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glloadidentity>
 #cfg(platform="windows")
 pub extern "C" fn gl_load_identity() -> Unit = "glLoadIdentity"
 
 ///|
 /// Win32 API `glMatrixMode` (`OPENGL32.dll`).
+/// The glMatrixMode function specifies which matrix is the current matrix.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glmatrixmode>
 #cfg(platform="windows")
 pub extern "C" fn gl_matrix_mode(mode : UInt32) -> Unit = "glMatrixMode"
 
 ///|
 /// Win32 API `glOrtho` (`OPENGL32.dll`).
+/// The glOrtho function multiplies the current matrix by an orthographic matrix.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glortho>
 #cfg(platform="windows")
 pub extern "C" fn gl_ortho(left : Double, right : Double, bottom : Double, top : Double, z_near : Double, z_far : Double) -> Unit = "glOrtho"
 
 ///|
 /// Win32 API `glTexParameteri` (`OPENGL32.dll`).
+/// Sets texture parameters. | glTexParameteri function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteri>
 #cfg(platform="windows")
 pub extern "C" fn gl_tex_parameteri(target : UInt32, pname : UInt32, param2 : Int32) -> Unit = "glTexParameteri"
 
 ///|
 /// Win32 API `glVertex3f` (`OPENGL32.dll`).
+/// Specifies a vertex. | glVertex3f function (Gl.h)
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glvertex3f>
 #cfg(platform="windows")
 pub extern "C" fn gl_vertex3f(x : Float, y : Float, z : Float) -> Unit = "glVertex3f"
 
 ///|
 /// Win32 API `glViewport` (`OPENGL32.dll`).
+/// The glViewport function sets the viewport.
 /// - Docs: <https://learn.microsoft.com/windows/win32/OpenGL/glviewport>
 #cfg(platform="windows")
 pub extern "C" fn gl_viewport(x : Int32, y : Int32, width : Int32, height : Int32) -> Unit = "glViewport"

@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Evntprov"
 
 ///|
 /// `sizeof(EVENT_DATA_DESCRIPTOR)` (x64 bytes).
+/// The EVENT_DATA_DESCRIPTOR structure defines a block of data that will be used in an ETW event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_data_descriptor>
 pub const SIZEOF_EVENT_DATA_DESCRIPTOR : Int = 16
 ///|
 /// `sizeof(EVENT_DESCRIPTOR)` (x64 bytes).
+/// The EVENT_DESCRIPTOR structure contains information (metadata) about an ETW event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_descriptor>
 pub const SIZEOF_EVENT_DESCRIPTOR : Int = 16
 
@@ -47,7 +49,9 @@ pub const OFF_EVENT_DESCRIPTOR_Keyword : Int = 8
 
 ///|
 /// Win32 API `EventActivityIdControl` (`ADVAPI32.dll`).
+/// Creates, queries, and sets activity identifiers for use in ETW events.
 /// - `activity_id`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventactivityidcontrol>
 #cfg(platform="windows")
 #borrow(activity_id)
@@ -55,7 +59,9 @@ pub extern "C" fn event_activity_id_control(control_code : UInt32, activity_id :
 
 ///|
 /// Win32 API `EventEnabled` (`ADVAPI32.dll`).
+/// Determines whether an event provider should generate a particular event based on the event's EVENT_DESCRIPTOR.
 /// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventenabled>
 #cfg(platform="windows")
 #borrow(event_descriptor)
@@ -63,16 +69,20 @@ pub extern "C" fn event_enabled(reg_handle : Int64, event_descriptor : Bytes) ->
 
 ///|
 /// Win32 API `EventProviderEnabled` (`ADVAPI32.dll`).
+/// Determines whether an event provider should generate a particular event based on the event's Level and Keyword.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventproviderenabled>
 #cfg(platform="windows")
 pub extern "C" fn event_provider_enabled(reg_handle : Int64, level : Byte, keyword : UInt64) -> Byte = "EventProviderEnabled"
 
 ///|
 /// Win32 API `EventRegister` (`ADVAPI32.dll`).
+/// Registers an ETW event provider, creating a handle that can be used to write ETW events.
 /// - `provider_id`: `*Guid` (buffer)
 /// - `enable_callback`: callback `PENABLECALLBACK` (code address)
 /// - `callback_context`: ptr (addr; optional, 0=NULL)
 /// - `reg_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventregister>
 #cfg(platform="windows")
 #borrow(provider_id, reg_handle)
@@ -80,21 +90,27 @@ pub extern "C" fn event_register(provider_id : Bytes, enable_callback : UInt64, 
 
 ///|
 /// Win32 API `EventSetInformation` (`ADVAPI32.dll`).
+/// Configures an ETW event provider.
 /// - `event_information`: ptr (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventsetinformation>
 #cfg(platform="windows")
 pub extern "C" fn event_set_information(reg_handle : Int64, information_class : Int32, event_information : UInt64, information_length : UInt32) -> UInt32 = "EventSetInformation"
 
 ///|
 /// Win32 API `EventUnregister` (`ADVAPI32.dll`).
+/// Unregisters an ETW event provider.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventunregister>
 #cfg(platform="windows")
 pub extern "C" fn event_unregister(reg_handle : Int64) -> UInt32 = "EventUnregister"
 
 ///|
 /// Win32 API `EventWrite` (`ADVAPI32.dll`).
+/// Writes an ETW event that uses the current thread's activity ID.
 /// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
 /// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwrite>
 #cfg(platform="windows")
 #borrow(event_descriptor)
@@ -102,10 +118,12 @@ pub extern "C" fn event_write(reg_handle : Int64, event_descriptor : Bytes, user
 
 ///|
 /// Win32 API `EventWriteEx` (`ADVAPI32.dll`).
+/// Writes an ETW event with an activity ID, an optional related activity ID, session filters, and special options.
 /// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
 /// - `activity_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `related_activity_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwriteex>
 #cfg(platform="windows")
 #borrow(event_descriptor)
@@ -113,17 +131,21 @@ pub extern "C" fn event_write_ex(reg_handle : Int64, event_descriptor : Bytes, f
 
 ///|
 /// Win32 API `EventWriteString` (`ADVAPI32.dll`).
+/// Writes an ETW event that contains a string as its data. This function should not be used.
 /// - `string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritestring>
 #cfg(platform="windows")
 pub extern "C" fn event_write_string(reg_handle : Int64, level : Byte, keyword : UInt64, string : UInt64) -> UInt32 = "EventWriteString"
 
 ///|
 /// Win32 API `EventWriteTransfer` (`ADVAPI32.dll`).
+/// Writes an ETW event with an activity ID and an optional related activity ID.
 /// - `event_descriptor`: `*EVENT_DESCRIPTOR` (buffer)
 /// - `activity_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `related_activity_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `user_data`: `*EVENT_DATA_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritetransfer>
 #cfg(platform="windows")
 #borrow(event_descriptor)

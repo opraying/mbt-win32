@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.System"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -41,24 +39,30 @@ fn winrt_adopt_opt(raw : UInt64) -> @Win32Runtime.ComPtr? {
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::Low` = `0`.
+/// Low app memory usage.
 pub const APP_MEMORY_USAGE_LEVEL_LOW : Int = 0
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::Medium` = `1`.
+/// Medium app memory usage.
 pub const APP_MEMORY_USAGE_LEVEL_MEDIUM : Int = 1
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::High` = `2`.
+/// High app memory usage.
 pub const APP_MEMORY_USAGE_LEVEL_HIGH : Int = 2
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel::OverLimit` = `3`.
+/// App memory usage is over the limit.
 pub const APP_MEMORY_USAGE_LEVEL_OVER_LIMIT : Int = 3
 
 ///|
 /// `Windows.System.AppMemoryUsageLevel` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `APP_MEMORY_USAGE_LEVEL_*` constants stay for `Int` interop).
+/// An enumeration containing 4 levels of app memory usage: low, medium, high, and overlimit.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.appmemoryusagelevel>
 #derive(Eq, Hash, Debug)
 pub(all) enum AppMemoryUsageLevel {
@@ -126,36 +130,45 @@ pub extend AppMemoryUsageLevel with Show::{output, to_string}
 
 ///|
 /// `Windows.System.ProcessorArchitecture::X86` = `0`.
+/// The x86 processor architecture.
 pub const PROCESSOR_ARCHITECTURE_X86 : Int = 0
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Arm` = `5`.
+/// The ARM processor architecture.
 pub const PROCESSOR_ARCHITECTURE_ARM : Int = 5
 
 ///|
 /// `Windows.System.ProcessorArchitecture::X64` = `9`.
+/// The x64 processor architecture.
 pub const PROCESSOR_ARCHITECTURE_X64 : Int = 9
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Neutral` = `11`.
+/// A neutral processor architecture.
 pub const PROCESSOR_ARCHITECTURE_NEUTRAL : Int = 11
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Arm64` = `12`.
+/// The Arm64 processor architecture
 pub const PROCESSOR_ARCHITECTURE_ARM64 : Int = 12
 
 ///|
 /// `Windows.System.ProcessorArchitecture::X86OnArm64` = `14`.
+/// The Arm64 processor architecture emulating the X86 architecture
 pub const PROCESSOR_ARCHITECTURE_X86_ON_ARM64 : Int = 14
 
 ///|
 /// `Windows.System.ProcessorArchitecture::Unknown` = `65535`.
+/// An unknown processor architecture.
 pub const PROCESSOR_ARCHITECTURE_UNKNOWN : Int = 65535
 
 ///|
 /// `Windows.System.ProcessorArchitecture` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `PROCESSOR_ARCHITECTURE_*` constants stay for `Int` interop).
+/// Specifies the processor architecture supported by an app.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.processorarchitecture>
 #derive(Eq, Hash, Debug)
 pub(all) enum ProcessorArchitecture {
@@ -235,20 +248,25 @@ pub extend ProcessorArchitecture with Show::{output, to_string}
 
 ///|
 /// `Windows.System.DispatcherQueuePriority::Low` = `-10`.
+/// **Low** priority work will be scheduled when there isn't any other work to process. Work at **Low** priority can be preempted by new incoming **High** and **Normal** priority tasks.
 pub const DISPATCHER_QUEUE_PRIORITY_LOW : Int = -10
 
 ///|
 /// `Windows.System.DispatcherQueuePriority::Normal` = `0`.
+/// Work will be dispatched once all **High** priority tasks are dispatched. If a new **High** priority work is scheduled, all new **High** priority tasks are processed before resuming **Normal** tasks. This is the default priority.
 pub const DISPATCHER_QUEUE_PRIORITY_NORMAL : Int = 0
 
 ///|
 /// `Windows.System.DispatcherQueuePriority::High` = `10`.
+/// Work scheduled at **High** priority will be dispatched first, along with other **High** priority System tasks, before processing **Normal** or **Low** priority work.
 pub const DISPATCHER_QUEUE_PRIORITY_HIGH : Int = 10
 
 ///|
 /// `Windows.System.DispatcherQueuePriority` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `DISPATCHER_QUEUE_PRIORITY_*` constants stay for `Int` interop).
+/// Defines the priority levels that can be given to work assigned to a DispatcherQueue.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueuepriority>
 #derive(Eq, Hash, Debug)
 pub(all) enum DispatcherQueuePriority {
@@ -314,6 +332,8 @@ pub extend DispatcherQueuePriority with Show::{output, to_string}
 
 ///|
 /// `Windows.System.IDispatcherQueue` {603e88e4-a338-4ffe-a457-a5cfb9ceb899}: an owned interface pointer.
+/// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue>
 pub struct IDispatcherQueue {
   priv ptr : @Win32Runtime.ComPtr
@@ -322,7 +342,7 @@ pub struct IDispatcherQueue {
 ///|
 /// IID of `IDispatcherQueue`.
 pub fn IDispatcherQueue::iid() -> @Win32Runtime.Guid {
-  winrt_guid("603e88e4-a338-4ffe-a457-a5cfb9ceb899")
+  winrt_guid(0x603E88E4U, 0xA338, 0x4FFE, 0xA457A5CFB9CEB899UL)
 }
 
 ///|
@@ -352,6 +372,8 @@ pub fn IDispatcherQueue::release(self : IDispatcherQueue) -> Unit {
 
 ///|
 /// `IDispatcherQueue::CreateTimer` (vtable slot 6).
+/// Creates a **DispatcherQueueTimer** on the **DispatcherQueue** to execute a task periodically after a time interval has elapsed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.createtimer>
 pub fn IDispatcherQueue::create_timer(self : IDispatcherQueue) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -361,6 +383,8 @@ pub fn IDispatcherQueue::create_timer(self : IDispatcherQueue) -> @Win32Runtime.
 
 ///|
 /// `IDispatcherQueue::TryEnqueue` (vtable slot 7).
+/// Adds a task to the **DispatcherQueue** which will be executed on the thread associated with the **DispatcherQueue**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.tryenqueue>
 pub fn IDispatcherQueue::try_enqueue(self : IDispatcherQueue, callback : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(callback)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -371,6 +395,8 @@ pub fn IDispatcherQueue::try_enqueue(self : IDispatcherQueue, callback : @Win32R
 
 ///|
 /// `IDispatcherQueue::TryEnqueueWithPriority` (vtable slot 8).
+/// Adds a task to the **DispatcherQueue** which will be executed on the thread associated with the **DispatcherQueue**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.tryenqueue>
 pub fn IDispatcherQueue::try_enqueue_with_priority(self : IDispatcherQueue, priority : DispatcherQueuePriority, callback : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(callback)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -381,6 +407,8 @@ pub fn IDispatcherQueue::try_enqueue_with_priority(self : IDispatcherQueue, prio
 
 ///|
 /// `IDispatcherQueue::add_ShutdownStarting` [event] (vtable slot 9).
+/// Fires before the dispatcher queue initiates an exit from its event loop.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdownstarting>
 pub fn IDispatcherQueue::add_shutdown_starting(self : IDispatcherQueue, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -391,6 +419,8 @@ pub fn IDispatcherQueue::add_shutdown_starting(self : IDispatcherQueue, handler 
 
 ///|
 /// `IDispatcherQueue::remove_ShutdownStarting` [event] (vtable slot 10).
+/// Fires before the dispatcher queue initiates an exit from its event loop.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdownstarting>
 pub fn IDispatcherQueue::remove_shutdown_starting(self : IDispatcherQueue, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(10, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -398,6 +428,8 @@ pub fn IDispatcherQueue::remove_shutdown_starting(self : IDispatcherQueue, token
 
 ///|
 /// `IDispatcherQueue::add_ShutdownCompleted` [event] (vtable slot 11).
+/// Fires after the **DispatcherQueue** event loop stops which is the last step in the **DispatcherQueue** shutdown process.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdowncompleted>
 pub fn IDispatcherQueue::add_shutdown_completed(self : IDispatcherQueue, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -408,6 +440,8 @@ pub fn IDispatcherQueue::add_shutdown_completed(self : IDispatcherQueue, handler
 
 ///|
 /// `IDispatcherQueue::remove_ShutdownCompleted` [event] (vtable slot 12).
+/// Fires after the **DispatcherQueue** event loop stops which is the last step in the **DispatcherQueue** shutdown process.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue.shutdowncompleted>
 pub fn IDispatcherQueue::remove_shutdown_completed(self : IDispatcherQueue, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -419,6 +453,8 @@ pub fn IDispatcherQueue::remove_shutdown_completed(self : IDispatcherQueue, toke
 
 ///|
 /// `Windows.System.IMemoryManagerStatics` {5c6c279c-d7ca-4779-9188-4057219ce64c}: an owned interface pointer.
+/// Provides access to information on an app's memory usage.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics>
 pub struct IMemoryManagerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -427,7 +463,7 @@ pub struct IMemoryManagerStatics {
 ///|
 /// IID of `IMemoryManagerStatics`.
 pub fn IMemoryManagerStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("5c6c279c-d7ca-4779-9188-4057219ce64c")
+  winrt_guid(0x5C6C279CU, 0xD7CA, 0x4779, 0x91884057219CE64CUL)
 }
 
 ///|
@@ -457,6 +493,8 @@ pub fn IMemoryManagerStatics::release(self : IMemoryManagerStatics) -> Unit {
 
 ///|
 /// `IMemoryManagerStatics::get_AppMemoryUsage` [propget] (vtable slot 6).
+/// Gets the app's current memory usage.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusage>
 pub fn IMemoryManagerStatics::app_memory_usage(self : IMemoryManagerStatics) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -466,6 +504,8 @@ pub fn IMemoryManagerStatics::app_memory_usage(self : IMemoryManagerStatics) -> 
 
 ///|
 /// `IMemoryManagerStatics::get_AppMemoryUsageLimit` [propget] (vtable slot 7).
+/// Gets the app's memory usage limit.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimit>
 pub fn IMemoryManagerStatics::app_memory_usage_limit(self : IMemoryManagerStatics) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -475,6 +515,8 @@ pub fn IMemoryManagerStatics::app_memory_usage_limit(self : IMemoryManagerStatic
 
 ///|
 /// `IMemoryManagerStatics::get_AppMemoryUsageLevel` [propget] (vtable slot 8).
+/// Gets the app's memory usage level.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelevel>
 pub fn IMemoryManagerStatics::app_memory_usage_level(self : IMemoryManagerStatics) -> AppMemoryUsageLevel raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -484,6 +526,8 @@ pub fn IMemoryManagerStatics::app_memory_usage_level(self : IMemoryManagerStatic
 
 ///|
 /// `IMemoryManagerStatics::add_AppMemoryUsageIncreased` [event] (vtable slot 9).
+/// Raised when the app's memory consumption has increased to a higher value in the AppMemoryUsageLevel enumeration.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusageincreased>
 pub fn IMemoryManagerStatics::add_app_memory_usage_increased(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -494,6 +538,8 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_increased(self : IMemoryManag
 
 ///|
 /// `IMemoryManagerStatics::remove_AppMemoryUsageIncreased` [event] (vtable slot 10).
+/// Raised when the app's memory consumption has increased to a higher value in the AppMemoryUsageLevel enumeration.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusageincreased>
 pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(10, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -501,6 +547,8 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(self : IMemoryMa
 
 ///|
 /// `IMemoryManagerStatics::add_AppMemoryUsageDecreased` [event] (vtable slot 11).
+/// Raised when the app's memory consumption has decreased to a lower value in the AppMemoryUsageLevel enumeration.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagedecreased>
 pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -511,6 +559,8 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_decreased(self : IMemoryManag
 
 ///|
 /// `IMemoryManagerStatics::remove_AppMemoryUsageDecreased` [event] (vtable slot 12).
+/// Raised when the app's memory consumption has decreased to a lower value in the AppMemoryUsageLevel enumeration.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagedecreased>
 pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -518,6 +568,8 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(self : IMemoryMa
 
 ///|
 /// `IMemoryManagerStatics::add_AppMemoryUsageLimitChanging` [event] (vtable slot 13).
+/// Raised just before the limit of how much total memory the app can use is changed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimitchanging>
 pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(self : IMemoryManagerStatics, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -528,6 +580,8 @@ pub fn IMemoryManagerStatics::add_app_memory_usage_limit_changing(self : IMemory
 
 ///|
 /// `IMemoryManagerStatics::remove_AppMemoryUsageLimitChanging` [event] (vtable slot 14).
+/// Raised just before the limit of how much total memory the app can use is changed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics.appmemoryusagelimitchanging>
 pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(self : IMemoryManagerStatics, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(14, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -539,6 +593,8 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(self : IMem
 
 ///|
 /// `Windows.System.IMemoryManagerStatics2` {6eee351f-6d62-423f-9479-b01f9c9f7669}: an owned interface pointer.
+/// Provides access to information on an app's memory usage.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2>
 pub struct IMemoryManagerStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -547,7 +603,7 @@ pub struct IMemoryManagerStatics2 {
 ///|
 /// IID of `IMemoryManagerStatics2`.
 pub fn IMemoryManagerStatics2::iid() -> @Win32Runtime.Guid {
-  winrt_guid("6eee351f-6d62-423f-9479-b01f9c9f7669")
+  winrt_guid(0x6EEE351FU, 0x6D62, 0x423F, 0x9479B01F9C9F7669UL)
 }
 
 ///|
@@ -577,6 +633,8 @@ pub fn IMemoryManagerStatics2::release(self : IMemoryManagerStatics2) -> Unit {
 
 ///|
 /// `IMemoryManagerStatics2::GetAppMemoryReport` (vtable slot 6).
+/// Gets an AppMemoryReport for the app, which provides information about its memory usage.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2.getappmemoryreport>
 pub fn IMemoryManagerStatics2::get_app_memory_report(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -586,6 +644,8 @@ pub fn IMemoryManagerStatics2::get_app_memory_report(self : IMemoryManagerStatic
 
 ///|
 /// `IMemoryManagerStatics2::GetProcessMemoryReport` (vtable slot 7).
+/// Gets a ProcessMemoryReport for a process, which provides information about its memory usage.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2.getprocessmemoryreport>
 pub fn IMemoryManagerStatics2::get_process_memory_report(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -599,6 +659,8 @@ pub fn IMemoryManagerStatics2::get_process_memory_report(self : IMemoryManagerSt
 
 ///|
 /// `Windows.System.IMemoryManagerStatics3` {149b59ce-92ad-4e35-89eb-50dfb4c0d91c}: an owned interface pointer.
+/// Provides access to information on an app's memory usage.
+/// - Since: `Windows.Foundation.UniversalApiContract` v2 (Windows 10 1511, build 10586).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics3>
 pub struct IMemoryManagerStatics3 {
   priv ptr : @Win32Runtime.ComPtr
@@ -607,7 +669,7 @@ pub struct IMemoryManagerStatics3 {
 ///|
 /// IID of `IMemoryManagerStatics3`.
 pub fn IMemoryManagerStatics3::iid() -> @Win32Runtime.Guid {
-  winrt_guid("149b59ce-92ad-4e35-89eb-50dfb4c0d91c")
+  winrt_guid(0x149B59CEU, 0x92AD, 0x4E35, 0x89EB50DFB4C0D91CUL)
 }
 
 ///|
@@ -637,6 +699,8 @@ pub fn IMemoryManagerStatics3::release(self : IMemoryManagerStatics3) -> Unit {
 
 ///|
 /// `IMemoryManagerStatics3::TrySetAppMemoryUsageLimit` (vtable slot 6).
+/// Tries to set a specific memory cap for the current app or task. In cases where memory caps are shared between foreground and background components, any difference between the default cap and the new request will be assigned to the other component.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics3.trysetappmemoryusagelimit>
 pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(self : IMemoryManagerStatics3, value : UInt64) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, value, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -650,6 +714,8 @@ pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(self : IMemoryMana
 
 ///|
 /// `Windows.System.IMemoryManagerStatics4` {c5a94828-e84e-4886-8a0d-44b3190e3b72}: an owned interface pointer.
+/// Provides access to information on an app's memory usage.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics4>
 pub struct IMemoryManagerStatics4 {
   priv ptr : @Win32Runtime.ComPtr
@@ -658,7 +724,7 @@ pub struct IMemoryManagerStatics4 {
 ///|
 /// IID of `IMemoryManagerStatics4`.
 pub fn IMemoryManagerStatics4::iid() -> @Win32Runtime.Guid {
-  winrt_guid("c5a94828-e84e-4886-8a0d-44b3190e3b72")
+  winrt_guid(0xC5A94828U, 0xE84E, 0x4886, 0x8A0D44B3190E3B72UL)
 }
 
 ///|
@@ -688,6 +754,8 @@ pub fn IMemoryManagerStatics4::release(self : IMemoryManagerStatics4) -> Unit {
 
 ///|
 /// `IMemoryManagerStatics4::get_ExpectedAppMemoryUsageLimit` [propget] (vtable slot 6).
+/// Gets the amount of memory that your app may expect to have available.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics4.expectedappmemoryusagelimit>
 pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(self : IMemoryManagerStatics4) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -701,6 +769,8 @@ pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(self : IMemoryMan
 
 ///|
 /// `Windows.System.IDispatcherQueueStatics` {a96d83d7-9371-4517-9245-d0824ac12c74}: an owned interface pointer.
+/// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuestatics>
 pub struct IDispatcherQueueStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -709,7 +779,7 @@ pub struct IDispatcherQueueStatics {
 ///|
 /// IID of `IDispatcherQueueStatics`.
 pub fn IDispatcherQueueStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("a96d83d7-9371-4517-9245-d0824ac12c74")
+  winrt_guid(0xA96D83D7U, 0x9371, 0x4517, 0x9245D0824AC12C74UL)
 }
 
 ///|
@@ -739,6 +809,8 @@ pub fn IDispatcherQueueStatics::release(self : IDispatcherQueueStatics) -> Unit 
 
 ///|
 /// `IDispatcherQueueStatics::GetForCurrentThread` (vtable slot 6).
+/// Gets the **DispatcherQueue** associated with the current thread.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuestatics.getforcurrentthread>
 pub fn IDispatcherQueueStatics::get_for_current_thread(self : IDispatcherQueueStatics) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -752,6 +824,8 @@ pub fn IDispatcherQueueStatics::get_for_current_thread(self : IDispatcherQueueSt
 
 ///|
 /// `Windows.System.IDispatcherQueueController` {22f34e66-50db-4e36-a98d-61c01b384d20}: an owned interface pointer.
+/// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller>
 pub struct IDispatcherQueueController {
   priv ptr : @Win32Runtime.ComPtr
@@ -760,7 +834,7 @@ pub struct IDispatcherQueueController {
 ///|
 /// IID of `IDispatcherQueueController`.
 pub fn IDispatcherQueueController::iid() -> @Win32Runtime.Guid {
-  winrt_guid("22f34e66-50db-4e36-a98d-61c01b384d20")
+  winrt_guid(0x22F34E66U, 0x50DB, 0x4E36, 0xA98D61C01B384D20UL)
 }
 
 ///|
@@ -790,6 +864,8 @@ pub fn IDispatcherQueueController::release(self : IDispatcherQueueController) ->
 
 ///|
 /// `IDispatcherQueueController::get_DispatcherQueue` [propget] (vtable slot 6).
+/// Gets the **DispatcherQueue** associated with this **DispatcherQueueController**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.dispatcherqueue>
 pub fn IDispatcherQueueController::dispatcher_queue(self : IDispatcherQueueController) -> IDispatcherQueue? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -799,18 +875,20 @@ pub fn IDispatcherQueueController::dispatcher_queue(self : IDispatcherQueueContr
 
 ///|
 /// `IDispatcherQueueController::ShutdownQueueAsync` (vtable slot 7).
+/// Stops the **DispatcherQueue** associated with this **DispatcherQueueController**. Shuts down the thread if the **DispatcherQueueController** was created by **CreateOnDedicatedThread**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.shutdownqueueasync>
 pub fn IDispatcherQueueController::shutdown_queue_async(self : IDispatcherQueueController) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid("a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7"), completed_slot=6, results_slot=8, result_size=0, _ => ())
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
 }
 
 ///|
 /// IID of the completion handler for `shutdown_queue_async`'s `Windows.Foundation.IAsyncAction` (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IDispatcherQueueController::shutdown_queue_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  winrt_guid("a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7")
+  winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL)
 }
 
 // ---------------------------------------------------------------------------
@@ -819,6 +897,8 @@ pub fn IDispatcherQueueController::shutdown_queue_async_completed_handler_iid() 
 
 ///|
 /// `Windows.System.IDispatcherQueueControllerStatics` {0a6c98e0-5198-49a2-a313-3f70d1f13c27}: an owned interface pointer.
+/// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontrollerstatics>
 pub struct IDispatcherQueueControllerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -827,7 +907,7 @@ pub struct IDispatcherQueueControllerStatics {
 ///|
 /// IID of `IDispatcherQueueControllerStatics`.
 pub fn IDispatcherQueueControllerStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("0a6c98e0-5198-49a2-a313-3f70d1f13c27")
+  winrt_guid(0x0A6C98E0U, 0x5198, 0x49A2, 0xA3133F70D1F13C27UL)
 }
 
 ///|
@@ -857,6 +937,8 @@ pub fn IDispatcherQueueControllerStatics::release(self : IDispatcherQueueControl
 
 ///|
 /// `IDispatcherQueueControllerStatics::CreateOnDedicatedThread` (vtable slot 6).
+/// Creates a DispatcherQueue that you can use to run tasks on a dedicated thread.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontrollerstatics.createondedicatedthread>
 pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(self : IDispatcherQueueControllerStatics) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -870,6 +952,8 @@ pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(self : IDis
 
 ///|
 /// Runtime class name of `Windows.System.MemoryManager`.
+/// Provides access to information on an app's memory usage.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.memorymanager>
 pub const MEMORY_MANAGER_CLASS : String = "Windows.System.MemoryManager"
 
@@ -880,24 +964,28 @@ pub const MEMORY_MANAGER_SIG : String = "rc(Windows.System.MemoryManager;)"
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn memory_manager_statics() -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics3`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v2 (Windows 10 1511, build 10586).
 pub fn memory_manager_statics3() -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics3::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics3::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics4`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn memory_manager_statics4() -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics4::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics4::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics2`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics2::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics2::iid()))
 }
@@ -908,6 +996,8 @@ pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.W
 
 ///|
 /// Runtime class name of `Windows.System.DispatcherQueue`.
+/// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueue>
 pub const DISPATCHER_QUEUE_CLASS : String = "Windows.System.DispatcherQueue"
 
@@ -919,11 +1009,12 @@ pub const DISPATCHER_QUEUE_SIG : String = "rc(Windows.System.DispatcherQueue;{60
 ///|
 /// IID of the default interface `Windows.System.IDispatcherQueue`.
 pub fn dispatcher_queue_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("603e88e4-a338-4ffe-a457-a5cfb9ceb899")
+  winrt_guid(0x603E88E4U, 0xA338, 0x4FFE, 0xA457A5CFB9CEB899UL)
 }
 
 ///|
 /// `DispatcherQueue` statics (`IDispatcherQueueStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
   IDispatcherQueueStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CLASS, IDispatcherQueueStatics::iid()))
 }
@@ -934,6 +1025,8 @@ pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime
 
 ///|
 /// Runtime class name of `Windows.System.DispatcherQueueController`.
+/// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueuecontroller>
 pub const DISPATCHER_QUEUE_CONTROLLER_CLASS : String = "Windows.System.DispatcherQueueController"
 
@@ -945,11 +1038,12 @@ pub const DISPATCHER_QUEUE_CONTROLLER_SIG : String = "rc(Windows.System.Dispatch
 ///|
 /// IID of the default interface `Windows.System.IDispatcherQueueController`.
 pub fn dispatcher_queue_controller_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("22f34e66-50db-4e36-a98d-61c01b384d20")
+  winrt_guid(0x22F34E66U, 0x50DB, 0x4E36, 0xA98D61C01B384D20UL)
 }
 
 ///|
 /// `DispatcherQueueController` statics (`IDispatcherQueueControllerStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn dispatcher_queue_controller_statics() -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
   IDispatcherQueueControllerStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CONTROLLER_CLASS, IDispatcherQueueControllerStatics::iid()))
 }

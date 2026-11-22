@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Ktmw32"
 
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -22,7 +23,9 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `CommitComplete` (`ktmw32.dll`).
+/// Indicates that a resource manager (RM) has finished committing a transaction that was requested by the transaction manager (TM).
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -30,7 +33,9 @@ pub extern "C" fn commit_complete_sys(enlistment_handle : UInt64, tm_virtual_clo
 
 ///|
 /// Win32 API `CommitEnlistment` (`ktmw32.dll`).
+/// Commits the transaction associated with this enlistment handle. This function is used by communication resource managers (sometimes called superior transaction managers).
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -38,36 +43,46 @@ pub extern "C" fn commit_enlistment_sys(enlistment_handle : UInt64, tm_virtual_c
 
 ///|
 /// Win32 API `CommitTransaction` (`ktmw32.dll`).
+/// Requests that the specified transaction be committed. (CommitTransaction)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransaction>
 #cfg(platform="windows")
 pub extern "C" fn commit_transaction_sys(transaction_handle : UInt64) -> Int32 = "CommitTransaction"
 
 ///|
 /// Win32 API `CommitTransactionAsync` (`ktmw32.dll`).
+/// Requests that the specified transaction be committed. (CommitTransactionAsync)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransactionasync>
 #cfg(platform="windows")
 pub extern "C" fn commit_transaction_async_sys(transaction_handle : UInt64) -> Int32 = "CommitTransactionAsync"
 
 ///|
 /// Win32 API `CreateTransaction` (`ktmw32.dll`).
+/// Creates a new transaction object.
 /// - `lp_transaction_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `uow`: `*Guid` (addr; optional, 0=NULL)
 /// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
 #cfg(platform="windows")
 pub extern "C" fn create_transaction_sys(lp_transaction_attributes : UInt64, uow : UInt64, create_options : UInt32, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> UInt64 = "CreateTransaction"
 
 ///|
 /// Win32 API `CreateTransactionManager` (`ktmw32.dll`).
+/// Creates a new transaction manager (TM) object and returns a handle with the specified access.
 /// - `lp_transaction_attributes`: `*SECURITY_ATTRIBUTES` (addr; 0=NULL)
 /// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn create_transaction_manager_sys(lp_transaction_attributes : UInt64, log_file_name : UInt64, create_options : UInt32, commit_strength : UInt32) -> UInt64 = "CreateTransactionManager"
 
 ///|
 /// Win32 API `GetTransactionId` (`ktmw32.dll`).
+/// Obtains the identifier (ID) for the specified transaction.
 /// - `transaction_id`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionid>
 #cfg(platform="windows")
 #borrow(transaction_id)
@@ -75,7 +90,9 @@ pub extern "C" fn get_transaction_id_sys(transaction_handle : UInt64, transactio
 
 ///|
 /// Win32 API `GetTransactionManagerId` (`ktmw32.dll`).
+/// Obtains an identifier for the specified transaction manager.
 /// - `transaction_manager_id`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionmanagerid>
 #cfg(platform="windows")
 #borrow(transaction_manager_id)
@@ -83,7 +100,9 @@ pub extern "C" fn get_transaction_manager_id_sys(transaction_manager_handle : UI
 
 ///|
 /// Win32 API `OpenTransaction` (`ktmw32.dll`).
+/// Opens an existing transaction.
 /// - `transaction_id`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransaction>
 #cfg(platform="windows")
 #borrow(transaction_id)
@@ -91,14 +110,18 @@ pub extern "C" fn open_transaction_sys(dw_desired_access : UInt32, transaction_i
 
 ///|
 /// Win32 API `OpenTransactionManager` (`ktmw32.dll`).
+/// Opens an existing transaction manager. (OpenTransactionManager)
 /// - `log_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn open_transaction_manager_sys(log_file_name : UInt64, desired_access : UInt32, open_options : UInt32) -> UInt64 = "OpenTransactionManager"
 
 ///|
 /// Win32 API `PrepareComplete` (`ktmw32.dll`).
+/// Indicates that the resource manager (RM) has completed all processing necessary to guarantee that a commit or abort operation will succeed for the specified transaction.
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-preparecomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -106,7 +129,9 @@ pub extern "C" fn prepare_complete_sys(enlistment_handle : UInt64, tm_virtual_cl
 
 ///|
 /// Win32 API `PrepareEnlistment` (`ktmw32.dll`).
+/// Prepares the transaction associated with this enlistment handle. This function is used by communication resource managers (sometimes called superior transaction managers).
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-prepareenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -114,26 +139,34 @@ pub extern "C" fn prepare_enlistment_sys(enlistment_handle : UInt64, tm_virtual_
 
 ///|
 /// Win32 API `RecoverEnlistment` (`ktmw32.dll`).
+/// Recovers an enlistment's state.
 /// - `enlistment_key`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverenlistment>
 #cfg(platform="windows")
 pub extern "C" fn recover_enlistment_sys(enlistment_handle : UInt64, enlistment_key : UInt64) -> Int32 = "RecoverEnlistment"
 
 ///|
 /// Win32 API `RecoverResourceManager` (`ktmw32.dll`).
+/// Recovers a resource manager's state from its log file.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverresourcemanager>
 #cfg(platform="windows")
 pub extern "C" fn recover_resource_manager_sys(resource_manager_handle : UInt64) -> Int32 = "RecoverResourceManager"
 
 ///|
 /// Win32 API `RecoverTransactionManager` (`ktmw32.dll`).
+/// Recovers a transaction manager's state from its log file.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recovertransactionmanager>
 #cfg(platform="windows")
 pub extern "C" fn recover_transaction_manager_sys(transaction_manager_handle : UInt64) -> Int32 = "RecoverTransactionManager"
 
 ///|
 /// Win32 API `RollbackComplete` (`ktmw32.dll`).
+/// Indicates that the resource manager (RM) has successfully completed rolling back a transaction.
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackcomplete>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -141,7 +174,9 @@ pub extern "C" fn rollback_complete_sys(enlistment_handle : UInt64, tm_virtual_c
 
 ///|
 /// Win32 API `RollbackEnlistment` (`ktmw32.dll`).
+/// Rolls back the specified transaction that is associated with an enlistment. This function cannot be called for read-only enlistments.
 /// - `tm_virtual_clock`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackenlistment>
 #cfg(platform="windows")
 #borrow(tm_virtual_clock)
@@ -149,25 +184,32 @@ pub extern "C" fn rollback_enlistment_sys(enlistment_handle : UInt64, tm_virtual
 
 ///|
 /// Win32 API `RollbackTransaction` (`ktmw32.dll`).
+/// Requests that the specified transaction be rolled back.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransaction>
 #cfg(platform="windows")
 pub extern "C" fn rollback_transaction_sys(transaction_handle : UInt64) -> Int32 = "RollbackTransaction"
 
 ///|
 /// Win32 API `RollbackTransactionAsync` (`ktmw32.dll`).
+/// Requests that the specified transaction be rolled back. This function returns asynchronously.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransactionasync>
 #cfg(platform="windows")
 pub extern "C" fn rollback_transaction_async_sys(transaction_handle : UInt64) -> Int32 = "RollbackTransactionAsync"
 
 ///|
 /// Win32 API `SetTransactionInformation` (`ktmw32.dll`).
+/// Sets the transaction information for the specified transaction.
 /// - `description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>
 #cfg(platform="windows")
 pub extern "C" fn set_transaction_information_sys(transaction_handle : UInt64, isolation_level : UInt32, isolation_flags : UInt32, timeout : UInt32, description : UInt64) -> Int32 = "SetTransactionInformation"
 
 ///|
 /// `CommitComplete` (`ktmw32.dll`), idiomatic form of the raw `commit_complete_sys`.
+/// Indicates that a resource manager (RM) has finished committing a transaction that was requested by the transaction manager (TM).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitcomplete>
@@ -186,6 +228,7 @@ pub fn commit_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -> 
 
 ///|
 /// `CommitEnlistment` (`ktmw32.dll`), idiomatic form of the raw `commit_enlistment_sys`.
+/// Commits the transaction associated with this enlistment handle. This function is used by communication resource managers (sometimes called superior transaction managers).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-commitenlistment>
@@ -204,6 +247,7 @@ pub fn commit_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -
 
 ///|
 /// `CommitTransaction` (`ktmw32.dll`), idiomatic form of the raw `commit_transaction_sys`.
+/// Requests that the specified transaction be committed. (CommitTransaction)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransaction>
@@ -221,6 +265,7 @@ pub fn commit_transaction(transaction_handle : UInt64) -> Unit raise @Win32Runti
 
 ///|
 /// `CommitTransactionAsync` (`ktmw32.dll`), idiomatic form of the raw `commit_transaction_async_sys`.
+/// Requests that the specified transaction be committed. (CommitTransactionAsync)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-committransactionasync>
@@ -238,6 +283,7 @@ pub fn commit_transaction_async(transaction_handle : UInt64) -> Unit raise @Win3
 
 ///|
 /// `CreateTransaction` (`ktmw32.dll`), idiomatic form of the raw `create_transaction_sys`.
+/// Creates a new transaction object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransaction>
@@ -263,6 +309,7 @@ pub fn create_transaction(create_options : UInt32, isolation_level : UInt32, tim
 
 ///|
 /// `CreateTransactionManager` (`ktmw32.dll`), idiomatic form of the raw `create_transaction_manager_sys`.
+/// Creates a new transaction manager (TM) object and returns a handle with the specified access.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-createtransactionmanager>
@@ -285,6 +332,7 @@ pub fn create_transaction_manager(transaction_attributes : UInt64, log_file_name
 
 ///|
 /// `GetTransactionId` (`ktmw32.dll`), idiomatic form of the raw `get_transaction_id_sys`.
+/// Obtains the identifier (ID) for the specified transaction.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionid>
@@ -303,6 +351,7 @@ pub fn get_transaction_id(transaction_handle : UInt64, transaction_id : Bytes) -
 
 ///|
 /// `GetTransactionManagerId` (`ktmw32.dll`), idiomatic form of the raw `get_transaction_manager_id_sys`.
+/// Obtains an identifier for the specified transaction manager.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-gettransactionmanagerid>
@@ -321,6 +370,7 @@ pub fn get_transaction_manager_id(transaction_manager_handle : UInt64, transacti
 
 ///|
 /// `OpenTransaction` (`ktmw32.dll`), idiomatic form of the raw `open_transaction_sys`.
+/// Opens an existing transaction.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransaction>
@@ -339,6 +389,7 @@ pub fn open_transaction(desired_access : UInt32, transaction_id : Bytes) -> UInt
 
 ///|
 /// `OpenTransactionManager` (`ktmw32.dll`), idiomatic form of the raw `open_transaction_manager_sys`.
+/// Opens an existing transaction manager. (OpenTransactionManager)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-opentransactionmanager>
@@ -360,6 +411,7 @@ pub fn open_transaction_manager(log_file_name : String, desired_access : UInt32,
 
 ///|
 /// `PrepareComplete` (`ktmw32.dll`), idiomatic form of the raw `prepare_complete_sys`.
+/// Indicates that the resource manager (RM) has completed all processing necessary to guarantee that a commit or abort operation will succeed for the specified transaction.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-preparecomplete>
@@ -378,6 +430,7 @@ pub fn prepare_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) ->
 
 ///|
 /// `PrepareEnlistment` (`ktmw32.dll`), idiomatic form of the raw `prepare_enlistment_sys`.
+/// Prepares the transaction associated with this enlistment handle. This function is used by communication resource managers (sometimes called superior transaction managers).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-prepareenlistment>
@@ -396,6 +449,7 @@ pub fn prepare_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes) 
 
 ///|
 /// `RecoverEnlistment` (`ktmw32.dll`), idiomatic form of the raw `recover_enlistment_sys`.
+/// Recovers an enlistment's state.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverenlistment>
@@ -414,6 +468,7 @@ pub fn recover_enlistment(enlistment_handle : UInt64, enlistment_key : UInt64) -
 
 ///|
 /// `RecoverResourceManager` (`ktmw32.dll`), idiomatic form of the raw `recover_resource_manager_sys`.
+/// Recovers a resource manager's state from its log file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recoverresourcemanager>
@@ -431,6 +486,7 @@ pub fn recover_resource_manager(resource_manager_handle : UInt64) -> Unit raise 
 
 ///|
 /// `RecoverTransactionManager` (`ktmw32.dll`), idiomatic form of the raw `recover_transaction_manager_sys`.
+/// Recovers a transaction manager's state from its log file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-recovertransactionmanager>
@@ -448,6 +504,7 @@ pub fn recover_transaction_manager(transaction_manager_handle : UInt64) -> Unit 
 
 ///|
 /// `RollbackComplete` (`ktmw32.dll`), idiomatic form of the raw `rollback_complete_sys`.
+/// Indicates that the resource manager (RM) has successfully completed rolling back a transaction.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackcomplete>
@@ -466,6 +523,7 @@ pub fn rollback_complete(enlistment_handle : UInt64, tm_virtual_clock : Bytes) -
 
 ///|
 /// `RollbackEnlistment` (`ktmw32.dll`), idiomatic form of the raw `rollback_enlistment_sys`.
+/// Rolls back the specified transaction that is associated with an enlistment. This function cannot be called for read-only enlistments.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbackenlistment>
@@ -484,6 +542,7 @@ pub fn rollback_enlistment(enlistment_handle : UInt64, tm_virtual_clock : Bytes)
 
 ///|
 /// `RollbackTransaction` (`ktmw32.dll`), idiomatic form of the raw `rollback_transaction_sys`.
+/// Requests that the specified transaction be rolled back.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransaction>
@@ -501,6 +560,7 @@ pub fn rollback_transaction(transaction_handle : UInt64) -> Unit raise @Win32Run
 
 ///|
 /// `RollbackTransactionAsync` (`ktmw32.dll`), idiomatic form of the raw `rollback_transaction_async_sys`.
+/// Requests that the specified transaction be rolled back. This function returns asynchronously.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-rollbacktransactionasync>
@@ -518,6 +578,7 @@ pub fn rollback_transaction_async(transaction_handle : UInt64) -> Unit raise @Wi
 
 ///|
 /// `SetTransactionInformation` (`ktmw32.dll`), idiomatic form of the raw `set_transaction_information_sys`.
+/// Sets the transaction information for the specified transaction.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ktmw32/nf-ktmw32-settransactioninformation>

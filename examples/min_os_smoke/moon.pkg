@@ -1,0 +1,10 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Netioapi",
+  "opraying/win32/Roapi",
+  "opraying/win32/Windows_Storage",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")

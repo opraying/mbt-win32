@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Wingdi"
 
 ///|
 /// `sizeof(BITMAPINFO)` (x64 bytes).
+/// The BITMAPINFO structure defines the dimensions and color information for a DIB.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-bitmapinfo>
 pub const SIZEOF_BITMAPINFO : Int = 44
 ///|
 /// `sizeof(DEVMODEW)` (x64 bytes).
+/// The DEVMODEW structure is used for specifying characteristics of display and print devices in the Unicode (wide) character set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-devmodew>
 pub const SIZEOF_DEVMODEW : Int = 220
 ///|
 /// `sizeof(LOGFONTW)` (x64 bytes).
+/// Defines the attributes of a font. (LOGFONTW)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
 pub const SIZEOF_LOGFONTW : Int = 92
 ///|
 /// `sizeof(POINT)` (x64 bytes).
+/// The POINT structure defines the x- and y-coordinates of a point.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
 ///|
 /// `sizeof(SIZE)` (x64 bytes).
+/// The SIZE structure defines the width and height of a rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-size>
 pub const SIZEOF_SIZE : Int = 8
 
@@ -513,40 +518,50 @@ pub const WHITE_PEN : Int32 = 6
 
 ///|
 /// Win32 API `BitBlt` (`GDI32.dll`).
+/// The BitBlt function performs a bit-block transfer of the color data corresponding to a rectangle of pixels from the specified source device context into a destination device context.
 /// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-bitblt>
 #cfg(platform="windows")
 pub extern "C" fn bit_blt_sys(hdc : UInt64, x : Int32, y : Int32, cx : Int32, cy : Int32, hdc_src : UInt64, x1 : Int32, y1 : Int32, rop : UInt32) -> Int32 = "BitBlt"
 
 ///|
 /// Win32 API `CreateCompatibleBitmap` (`GDI32.dll`).
+/// The CreateCompatibleBitmap function creates a bitmap compatible with the device that is associated with the specified device context.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createcompatiblebitmap>
 #cfg(platform="windows")
 pub extern "C" fn create_compatible_bitmap(hdc : UInt64, cx : Int32, cy : Int32) -> UInt64 = "CreateCompatibleBitmap"
 
 ///|
 /// Win32 API `CreateCompatibleDC` (`GDI32.dll`).
+/// The CreateCompatibleDC function creates a memory device context (DC) compatible with the specified device.
 /// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createcompatibledc>
 #cfg(platform="windows")
 pub extern "C" fn create_compatible_dc(hdc : UInt64) -> UInt64 = "CreateCompatibleDC"
 
 ///|
 /// Win32 API `CreateDCW` (`GDI32.dll`).
+/// The CreateDC function creates a device context (DC) for a device using the specified name. (Unicode)
 /// - `pwsz_driver`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pwsz_device`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_port`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pdm`: `*DEVMODEW` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createdcw>
 #cfg(platform="windows")
 pub extern "C" fn create_dcw(pwsz_driver : UInt64, pwsz_device : UInt64, psz_port : UInt64, pdm : UInt64) -> UInt64 = "CreateDCW"
 
 ///|
 /// Win32 API `CreateDIBSection` (`GDI32.dll`).
+/// The CreateDIBSection function creates a DIB that applications can write to directly.
 /// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
 /// - `pbmi`: `*BITMAPINFO` (buffer)
 /// - `ppv_bits`: ptr (buffer)
 /// - `h_section`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createdibsection>
 #cfg(platform="windows")
 #borrow(pbmi, ppv_bits)
@@ -554,7 +569,9 @@ pub extern "C" fn create_dib_section(hdc : UInt64, pbmi : Bytes, usage : UInt32,
 
 ///|
 /// Win32 API `CreateFontIndirectW` (`GDI32.dll`).
+/// The CreateFontIndirect function creates a logical font that has the specified characteristics. The font can subsequently be selected as the current font for any device context. (Unicode)
 /// - `lplf`: `*LOGFONTW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createfontindirectw>
 #cfg(platform="windows")
 #borrow(lplf)
@@ -562,77 +579,101 @@ pub extern "C" fn create_font_indirect_w(lplf : Bytes) -> UInt64 = "CreateFontIn
 
 ///|
 /// Win32 API `CreateFontW` (`GDI32.dll`).
+/// The CreateFont function creates a logical font with the specified characteristics. The logical font can subsequently be selected as the font for any device. (Unicode)
 /// - `psz_face_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createfontw>
 #cfg(platform="windows")
 pub extern "C" fn create_font_w(c_height : Int32, c_width : Int32, c_escapement : Int32, c_orientation : Int32, c_weight : Int32, b_italic : UInt32, b_underline : UInt32, b_strike_out : UInt32, i_char_set : UInt32, i_out_precision : UInt32, i_clip_precision : UInt32, i_quality : UInt32, i_pitch_and_family : UInt32, psz_face_name : UInt64) -> UInt64 = "CreateFontW"
 
 ///|
 /// Win32 API `CreatePen` (`GDI32.dll`).
+/// The CreatePen function creates a logical pen that has the specified style, width, and color. The pen can subsequently be selected into a device context and used to draw lines and curves.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createpen>
 #cfg(platform="windows")
 pub extern "C" fn create_pen(i_style : Int32, c_width : Int32, color : UInt32) -> UInt64 = "CreatePen"
 
 ///|
 /// Win32 API `CreateSolidBrush` (`GDI32.dll`).
+/// The CreateSolidBrush function creates a logical brush that has the specified solid color.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createsolidbrush>
 #cfg(platform="windows")
 pub extern "C" fn create_solid_brush(color : UInt32) -> UInt64 = "CreateSolidBrush"
 
 ///|
 /// Win32 API `DeleteDC` (`GDI32.dll`).
+/// The DeleteDC function deletes the specified device context (DC).
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-deletedc>
 #cfg(platform="windows")
 pub extern "C" fn delete_dc(hdc : UInt64) -> Int32 = "DeleteDC"
 
 ///|
 /// Win32 API `DeleteObject` (`GDI32.dll`).
+/// The DeleteObject function deletes a logical pen, brush, font, bitmap, region, or palette, freeing all system resources associated with the object. After the object is deleted, the specified handle is no longer valid.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-deleteobject>
 #cfg(platform="windows")
 pub extern "C" fn delete_object(ho : UInt64) -> Int32 = "DeleteObject"
 
 ///|
 /// Win32 API `Ellipse` (`GDI32.dll`).
+/// Creates a D2D1_ELLIPSE structure.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1helper/nf-d2d1helper-ellipse>
 #cfg(platform="windows")
 pub extern "C" fn ellipse(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Ellipse"
 
 ///|
 /// Win32 API `GdiFlush` (`GDI32.dll`).
+/// The GdiFlush function flushes the calling thread's current batch.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-gdiflush>
 #cfg(platform="windows")
 pub extern "C" fn gdi_flush() -> Int32 = "GdiFlush"
 
 ///|
 /// Win32 API `GetDeviceCaps` (`GDI32.dll`).
+/// The GetDeviceCaps function retrieves device-specific information for the specified device.
 /// - `hdc`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getdevicecaps>
 #cfg(platform="windows")
 pub extern "C" fn get_device_caps(hdc : UInt64, index : Int32) -> Int32 = "GetDeviceCaps"
 
 ///|
 /// Win32 API `GetObjectW` (`GDI32.dll`).
+/// The GetObjectW (Unicode) function (wingdi.h) retrieves information for the specified graphics object.
 /// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getobjectw>
 #cfg(platform="windows")
 pub extern "C" fn get_object_w(h : UInt64, c : Int32, pv : UInt64) -> Int32 = "GetObjectW"
 
 ///|
 /// Win32 API `GetPixel` (`GDI32.dll`).
+/// The GetPixel function retrieves the red, green, blue (RGB) color value of the pixel at the specified coordinates.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getpixel>
 #cfg(platform="windows")
 pub extern "C" fn get_pixel(hdc : UInt64, x : Int32, y : Int32) -> UInt32 = "GetPixel"
 
 ///|
 /// Win32 API `GetStockObject` (`GDI32.dll`).
+/// The GetStockObject function retrieves a handle to one of the stock pens, brushes, fonts, or palettes.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getstockobject>
 #cfg(platform="windows")
 pub extern "C" fn get_stock_object(i : Int32) -> UInt64 = "GetStockObject"
 
 ///|
 /// Win32 API `GetTextExtentPoint32W` (`GDI32.dll`).
+/// The GetTextExtentPoint32 function computes the width and height of the specified string of text. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psizl`: `*SIZE` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-gettextextentpoint32w>
 #cfg(platform="windows")
 #borrow(psizl)
@@ -640,87 +681,114 @@ pub extern "C" fn get_text_extent_point32w(hdc : UInt64, lp_string : UInt64, c :
 
 ///|
 /// Win32 API `LineTo` (`GDI32.dll`).
+/// The LineTo function draws a line from the current position up to, but not including, the specified point.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-lineto>
 #cfg(platform="windows")
 pub extern "C" fn line_to(hdc : UInt64, x : Int32, y : Int32) -> Int32 = "LineTo"
 
 ///|
 /// Win32 API `MoveToEx` (`GDI32.dll`).
+/// The MoveToEx function updates the current position to the specified point and optionally returns the previous position.
 /// - `lppt`: `*POINT` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-movetoex>
 #cfg(platform="windows")
 pub extern "C" fn move_to_ex(hdc : UInt64, x : Int32, y : Int32, lppt : UInt64) -> Int32 = "MoveToEx"
 
 ///|
 /// Win32 API `PatBlt` (`GDI32.dll`).
+/// The PatBlt function paints the specified rectangle using the brush that is currently selected into the specified device context. The brush color and the surface color or colors are combined by using the specified raster operation.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-patblt>
 #cfg(platform="windows")
 pub extern "C" fn pat_blt(hdc : UInt64, x : Int32, y : Int32, w : Int32, h : Int32, rop : UInt32) -> Int32 = "PatBlt"
 
 ///|
 /// Win32 API `Rectangle` (`GDI32.dll`).
+/// The Rectangle function draws a rectangle. The rectangle is outlined by using the current pen and filled by using the current brush.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-rectangle>
 #cfg(platform="windows")
 pub extern "C" fn rectangle(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Rectangle"
 
 ///|
 /// Win32 API `RestoreDC` (`GDI32.dll`).
+/// The RestoreDC function restores a device context (DC) to the specified state. The DC is restored by popping state information off a stack created by earlier calls to the SaveDC function.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-restoredc>
 #cfg(platform="windows")
 pub extern "C" fn restore_dc(hdc : UInt64, n_saved_dc : Int32) -> Int32 = "RestoreDC"
 
 ///|
 /// Win32 API `SaveDC` (`GDI32.dll`).
+/// The SaveDC function saves the current state of the specified device context (DC) by copying data describing selected objects and graphic modes (such as the bitmap, brush, palette, font, pen, region, drawing mode, and mapping mode) to a context stack.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-savedc>
 #cfg(platform="windows")
 pub extern "C" fn save_dc(hdc : UInt64) -> Int32 = "SaveDC"
 
 ///|
 /// Win32 API `SelectObject` (`GDI32.dll`).
+/// The SelectObject function selects an object into the specified device context (DC). The new object replaces the previous object of the same type.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-selectobject>
 #cfg(platform="windows")
 pub extern "C" fn select_object(hdc : UInt64, h : UInt64) -> UInt64 = "SelectObject"
 
 ///|
 /// Win32 API `SetBkColor` (`GDI32.dll`).
+/// The SetBkColor function sets the current background color to the specified color value, or to the nearest physical color if the device cannot represent the specified color value.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setbkcolor>
 #cfg(platform="windows")
 pub extern "C" fn set_bk_color(hdc : UInt64, color : UInt32) -> UInt32 = "SetBkColor"
 
 ///|
 /// Win32 API `SetBkMode` (`GDI32.dll`).
+/// The SetBkMode function sets the background mix mode of the specified device context. The background mix mode is used with text, hatched brushes, and pen styles that are not solid lines.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setbkmode>
 #cfg(platform="windows")
 pub extern "C" fn set_bk_mode(hdc : UInt64, mode : Int32) -> Int32 = "SetBkMode"
 
 ///|
 /// Win32 API `SetPixel` (`GDI32.dll`).
+/// The SetPixel function sets the pixel at the specified coordinates to the specified color.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setpixel>
 #cfg(platform="windows")
 pub extern "C" fn set_pixel(hdc : UInt64, x : Int32, y : Int32, color : UInt32) -> UInt32 = "SetPixel"
 
 ///|
 /// Win32 API `SetTextColor` (`GDI32.dll`).
+/// The SetTextColor function sets the text color for the specified device context to the specified color.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-settextcolor>
 #cfg(platform="windows")
 pub extern "C" fn set_text_color(hdc : UInt64, color : UInt32) -> UInt32 = "SetTextColor"
 
 ///|
 /// Win32 API `StretchBlt` (`GDI32.dll`).
+/// The StretchBlt function copies a bitmap from a source rectangle into a destination rectangle, stretching or compressing the bitmap to fit the dimensions of the destination rectangle, if necessary.
 /// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-stretchblt>
 #cfg(platform="windows")
 pub extern "C" fn stretch_blt(hdc_dest : UInt64, x_dest : Int32, y_dest : Int32, w_dest : Int32, h_dest : Int32, hdc_src : UInt64, x_src : Int32, y_src : Int32, w_src : Int32, h_src : Int32, rop : UInt32) -> Int32 = "StretchBlt"
 
 ///|
 /// Win32 API `TextOutW` (`GDI32.dll`).
+/// The TextOut function writes a character string at the specified location, using the currently selected font, background color, and text color. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-textoutw>
 #cfg(platform="windows")
 pub extern "C" fn text_out_w(hdc : UInt64, x : Int32, y : Int32, lp_string : UInt64, c : Int32) -> Int32 = "TextOutW"
 
 ///|
 /// `BitBlt` (`GDI32.dll`), idiomatic form of the raw `bit_blt_sys`.
+/// The BitBlt function performs a bit-block transfer of the color data corresponding to a rectangle of pixels from the specified source device context into a destination device context.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-bitblt>

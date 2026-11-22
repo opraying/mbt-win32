@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Icmpapi"
 
 ///|
 /// `sizeof(IP_OPTION_INFORMATION)` (x64 bytes).
+/// Describes the options to be included in the header of an IP packet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ipexport/ns-ipexport-ip_option_information>
 pub const SIZEOF_IP_OPTION_INFORMATION : Int = 16
 ///|
@@ -46,19 +47,24 @@ pub const OFF_SOCKADDR_IN6_Anonymous : Int = 24
 
 ///|
 /// Win32 API `Icmp6CreateFile` (`IPHLPAPI.dll`).
+/// The Icmp6CreateFile function opens a handle on which IPv6 ICMP echo requests can be issued.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6createfile>
 #cfg(platform="windows")
 pub extern "C" fn icmp6_create_file_sys() -> UInt64 = "Icmp6CreateFile"
 
 ///|
 /// Win32 API `Icmp6ParseReplies` (`IPHLPAPI.dll`).
+/// The Icmp6ParseReplies function parses the reply buffer provided and returns an IPv6 ICMPv6 echo response reply if found.
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6parsereplies>
 #cfg(platform="windows")
 pub extern "C" fn icmp6_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "Icmp6ParseReplies"
 
 ///|
 /// Win32 API `Icmp6SendEcho2` (`IPHLPAPI.dll`).
+/// The Icmp6SendEcho2 function sends an IPv6 ICMPv6 echo request and returns either immediately (if Event or ApcRoutine is non-NULL) or returns after the specified time-out. The ReplyBuffer contains the IPv6 ICMPv6 echo response, if any.
 /// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
 /// - `apc_context`: ptr (addr; optional, 0=NULL)
@@ -67,6 +73,7 @@ pub extern "C" fn icmp6_parse_replies(reply_buffer : UInt64, reply_size : UInt32
 /// - `request_data`: ptr (addr; 0=NULL)
 /// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6sendecho2>
 #cfg(platform="windows")
 #borrow(source_address, destination_address)
@@ -74,58 +81,71 @@ pub extern "C" fn icmp6_send_echo2(icmp_handle : UInt64, event : UInt64, apc_rou
 
 ///|
 /// Win32 API `IcmpCloseHandle` (`IPHLPAPI.dll`).
+/// The IcmpCloseHandle function closes a handle opened by a call to the IcmpCreateFile or Icmp6CreateFile functions.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn icmp_close_handle_sys(icmp_handle : UInt64) -> Int32 = "IcmpCloseHandle"
 
 ///|
 /// Win32 API `IcmpCreateFile` (`IPHLPAPI.dll`).
+/// The IcmpCreateFile function opens a handle on which IPv4 ICMP echo requests can be issued.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpcreatefile>
 #cfg(platform="windows")
 pub extern "C" fn icmp_create_file_sys() -> UInt64 = "IcmpCreateFile"
 
 ///|
 /// Win32 API `IcmpParseReplies` (`IPHLPAPI.dll`).
+/// Parses the reply buffer provided and returns the number of ICMP echo request responses found.
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpparsereplies>
 #cfg(platform="windows")
 pub extern "C" fn icmp_parse_replies(reply_buffer : UInt64, reply_size : UInt32) -> UInt32 = "IcmpParseReplies"
 
 ///|
 /// Win32 API `IcmpSendEcho` (`IPHLPAPI.dll`).
+/// The IcmpSendEcho function sends an IPv4 ICMP echo request and returns any echo response replies. The call returns when the time-out has expired or the reply buffer is filled.
 /// - `request_data`: ptr (addr; 0=NULL)
 /// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo(icmp_handle : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho"
 
 ///|
 /// Win32 API `IcmpSendEcho2` (`IPHLPAPI.dll`).
+/// The **IcmpSendEcho2** function sends an IPv4 ICMP echo request, and returns either immediately (if *Event* or *ApcRoutine* is non-**NULL**), or returns after the specified time-out. The *ReplyBuffer* contains the ICMP echo responses, if any.
 /// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
 /// - `apc_context`: ptr (addr; optional, 0=NULL)
 /// - `request_data`: ptr (addr; 0=NULL)
 /// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo2(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2"
 
 ///|
 /// Win32 API `IcmpSendEcho2Ex` (`IPHLPAPI.dll`).
+/// Sends an IPv4 ICMP echo request and returns either immediately (if Event or ApcRoutine is non-NULL) or returns after the specified time-out. The ReplyBuffer contains the ICMP responses, if any.
 /// - `event`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `apc_routine`: callback `PIO_APC_ROUTINE` (code address)
 /// - `apc_context`: ptr (addr; optional, 0=NULL)
 /// - `request_data`: ptr (addr; 0=NULL)
 /// - `request_options`: `*IP_OPTION_INFORMATION` (addr; optional, 0=NULL)
 /// - `reply_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpsendecho2ex>
 #cfg(platform="windows")
 pub extern "C" fn icmp_send_echo2_ex(icmp_handle : UInt64, event : UInt64, apc_routine : UInt64, apc_context : UInt64, source_address : UInt32, destination_address : UInt32, request_data : UInt64, request_size : UInt16, request_options : UInt64, reply_buffer : UInt64, reply_size : UInt32, timeout : UInt32) -> UInt32 = "IcmpSendEcho2Ex"
 
 ///|
 /// `Icmp6CreateFile` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp6_create_file_sys`.
+/// The Icmp6CreateFile function opens a handle on which IPv6 ICMP echo requests can be issued.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmp6createfile>
@@ -142,6 +162,7 @@ pub fn icmp6_create_file() -> UInt64 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `IcmpCloseHandle` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp_close_handle_sys`.
+/// The IcmpCloseHandle function closes a handle opened by a call to the IcmpCreateFile or Icmp6CreateFile functions.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpclosehandle>
@@ -159,6 +180,7 @@ pub fn icmp_close_handle(icmp_handle : UInt64) -> Unit raise @Win32Runtime.Win32
 
 ///|
 /// `IcmpCreateFile` (`IPHLPAPI.dll`), idiomatic form of the raw `icmp_create_file_sys`.
+/// The IcmpCreateFile function opens a handle on which IPv4 ICMP echo requests can be issued.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/icmpapi/nf-icmpapi-icmpcreatefile>

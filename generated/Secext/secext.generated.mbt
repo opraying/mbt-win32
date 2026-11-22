@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Secext"
 
 ///|
 /// Win32 API `GetComputerObjectNameW` (`SECUR32.dll`).
+/// Retrieves the local computer's name in a specified format. (Unicode)
 /// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -16,8 +18,10 @@ pub extern "C" fn get_computer_object_name_w(name_format : Int32, lp_name_buffer
 
 ///|
 /// Win32 API `GetUserNameExW` (`SECUR32.dll`).
+/// Retrieves the name of the user or other security principal associated with the calling thread. You can specify the format of the returned name. (Unicode)
 /// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -25,9 +29,11 @@ pub extern "C" fn get_user_name_ex_w(name_format : Int32, lp_name_buffer : UInt6
 
 ///|
 /// Win32 API `TranslateNameW` (`SECUR32.dll`).
+/// Converts a directory service object name from one format to another. (Unicode)
 /// - `lp_account_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_translated_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -35,6 +41,7 @@ pub extern "C" fn translate_name_w(lp_account_name : UInt64, account_name_format
 
 ///|
 /// `GetComputerObjectNameW` (`SECUR32.dll`), idiomatic form of the raw `get_computer_object_name_w`.
+/// Retrieves the local computer's name in a specified format. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
@@ -55,6 +62,7 @@ pub fn get_computer_object_name(name_format : Int32, size : Bytes, name_buffer? 
 
 ///|
 /// `GetUserNameExW` (`SECUR32.dll`), idiomatic form of the raw `get_user_name_ex_w`.
+/// Retrieves the name of the user or other security principal associated with the calling thread. You can specify the format of the returned name. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
@@ -75,6 +83,7 @@ pub fn get_user_name_ex(name_format : Int32, size : Bytes, name_buffer? : FixedA
 
 ///|
 /// `TranslateNameW` (`SECUR32.dll`), idiomatic form of the raw `translate_name_w`.
+/// Converts a directory service object name from one format to another. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>

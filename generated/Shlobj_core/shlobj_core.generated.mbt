@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Shlobj_core"
 
 ///|
 /// `sizeof(ITEMIDLIST)` (x64 bytes).
+/// Contains a list of item identifiers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
 pub const SIZEOF_ITEMIDLIST : Int = 3
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -29,22 +31,28 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `ILFree` (`SHELL32.dll`).
+/// Frees an ITEMIDLIST structure allocated by the Shell.
 /// - `pidl`: `*ITEMIDLIST` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-ilfree>
 #cfg(platform="windows")
 pub extern "C" fn il_free(pidl : UInt64) -> Unit = "ILFree"
 
 ///|
 /// Win32 API `ILGetSize` (`SHELL32.dll`).
+/// Returns the size, in bytes, of an ITEMIDLIST structure.
 /// - `pidl`: `*ITEMIDLIST` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-ilgetsize>
 #cfg(platform="windows")
 pub extern "C" fn il_get_size(pidl : UInt64) -> UInt32 = "ILGetSize"
 
 ///|
 /// Win32 API `ILIsEqual` (`SHELL32.dll`).
+/// Tests whether two ITEMIDLIST structures are equal in a binary comparison.
 /// - `pidl1`: `*ITEMIDLIST` (buffer)
 /// - `pidl2`: `*ITEMIDLIST` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-ilisequal>
 #cfg(platform="windows")
 #borrow(pidl1, pidl2)
@@ -52,127 +60,161 @@ pub extern "C" fn il_is_equal(pidl1 : Bytes, pidl2 : Bytes) -> Int32 = "ILIsEqua
 
 ///|
 /// Win32 API `IsNetDrive` (`SHELL32.dll`).
+/// Tests whether a drive is a network drive.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-isnetdrive>
 #cfg(platform="windows")
 pub extern "C" fn is_net_drive(i_drive : Int32) -> Int32 = "IsNetDrive"
 
 ///|
 /// Win32 API `IsUserAnAdmin` (`SHELL32.dll`).
+/// IsUserAnAdmin may be altered or unavailable.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-isuseranadmin>
 #cfg(platform="windows")
 pub extern "C" fn is_user_an_admin() -> Int32 = "IsUserAnAdmin"
 
 ///|
 /// Win32 API `PathIsExe` (`SHELL32.dll`).
+/// PathIsExe may be altered or unavailable.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-pathisexe>
 #cfg(platform="windows")
 pub extern "C" fn path_is_exe(psz_path : UInt64) -> Int32 = "PathIsExe"
 
 ///|
 /// Win32 API `RealDriveType` (`SHELL32.dll`).
+/// RealDriveType may be altered or unavailable.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-realdrivetype>
 #cfg(platform="windows")
 pub extern "C" fn real_drive_type(i_drive : Int32, f_ok_to_hit_net : Int32) -> Int32 = "RealDriveType"
 
 ///|
 /// Win32 API `RestartDialog` (`SHELL32.dll`).
+/// Displays a dialog box that prompts the user to restart Windows. When the user clicks the button, the function calls ExitWindowsEx to attempt to restart Windows.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_prompt`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-restartdialog>
 #cfg(platform="windows")
 pub extern "C" fn restart_dialog(hwnd : UInt64, psz_prompt : UInt64, dw_return : UInt32) -> Int32 = "RestartDialog"
 
 ///|
 /// Win32 API `RestartDialogEx` (`SHELL32.dll`).
+/// Displays a dialog box that asks the user to restart Windows. When the user clicks the button, the function calls ExitWindowsEx to attempt to restart Windows.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_prompt`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-restartdialogex>
 #cfg(platform="windows")
 pub extern "C" fn restart_dialog_ex(hwnd : UInt64, psz_prompt : UInt64, dw_return : UInt32, dw_reason_code : UInt32) -> Int32 = "RestartDialogEx"
 
 ///|
 /// Win32 API `SHAlloc` (`SHELL32.dll`).
+/// Allocates memory from the Shell's heap.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shalloc>
 #cfg(platform="windows")
 pub extern "C" fn sh_alloc(cb : UInt64) -> UInt64 = "SHAlloc"
 
 ///|
 /// Win32 API `SHChangeNotify` (`SHELL32.dll`).
+/// Notifies the system of an event that an application has performed. An application should use this function if it performs an action that may affect the Shell.
 /// - `dw_item1`: ptr (addr; optional, 0=NULL)
 /// - `dw_item2`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shchangenotify>
 #cfg(platform="windows")
 pub extern "C" fn sh_change_notify(w_event_id : Int32, u_flags : UInt32, dw_item1 : UInt64, dw_item2 : UInt64) -> Unit = "SHChangeNotify"
 
 ///|
 /// Win32 API `SHChangeNotifyDeregister` (`SHELL32.dll`).
+/// Unregisters the client's window process from receiving SHChangeNotify messages.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shchangenotifyderegister>
 #cfg(platform="windows")
 pub extern "C" fn sh_change_notify_deregister(ul_id : UInt32) -> Int32 = "SHChangeNotifyDeregister"
 
 ///|
 /// Win32 API `SHCreateDirectory` (`SHELL32.dll`).
+/// Creates a new file system folder.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectory>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_directory_sys(hwnd : UInt64, psz_path : UInt64) -> Int32 = "SHCreateDirectory"
 
 ///|
 /// Win32 API `SHCreateDirectoryExA` (`SHELL32.dll`).
+/// Creates a new file system folder, with optional security attributes. (ANSI)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `psa`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexa>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_directory_ex_a(hwnd : UInt64, psz_path : UInt64, psa : UInt64) -> Int32 = "SHCreateDirectoryExA"
 
 ///|
 /// Win32 API `SHCreateDirectoryExW` (`SHELL32.dll`).
+/// Creates a new file system folder, with optional security attributes. (Unicode)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psa`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexw>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_directory_ex_w(hwnd : UInt64, psz_path : UInt64, psa : UInt64) -> Int32 = "SHCreateDirectoryExW"
 
 ///|
 /// Win32 API `SHFlushSFCache` (`SHELL32.dll`).
+/// SHFlushSFCache may be altered or unavailable.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shflushsfcache>
 #cfg(platform="windows")
 pub extern "C" fn sh_flush_sf_cache() -> Unit = "SHFlushSFCache"
 
 ///|
 /// Win32 API `SHFree` (`SHELL32.dll`).
+/// Frees the memory allocated by SHAlloc.
 /// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shfree>
 #cfg(platform="windows")
 pub extern "C" fn sh_free(pv : UInt64) -> Unit = "SHFree"
 
 ///|
 /// Win32 API `SHGetFolderPathA` (`SHELL32.dll`).
+/// Deprecated. (SHGetFolderPathA)
 /// - `hwnd`: pointer typedef `HWND` (addr; reserved, pass 0)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpatha>
 #cfg(platform="windows")
 pub extern "C" fn sh_get_folder_path_a(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Int32 = "SHGetFolderPathA"
 
 ///|
 /// Win32 API `SHGetFolderPathW` (`SHELL32.dll`).
+/// Deprecated. (SHGetFolderPathW)
 /// - `hwnd`: pointer typedef `HWND` (addr; reserved, pass 0)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
 #cfg(platform="windows")
 pub extern "C" fn sh_get_folder_path_w(hwnd : UInt64, csidl : Int32, h_token : UInt64, dw_flags : UInt32, psz_path : UInt64) -> Int32 = "SHGetFolderPathW"
 
 ///|
 /// Win32 API `SHGetKnownFolderPath` (`SHELL32.dll`).
+/// Retrieves the full path of a known folder identified by the folder's KNOWNFOLDERID.
 /// - `rfid`: `*Guid` (buffer)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `ppsz_path`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath>
 #cfg(platform="windows")
 #borrow(rfid, ppsz_path)
@@ -180,28 +222,35 @@ pub extern "C" fn sh_get_known_folder_path(rfid : Bytes, dw_flags : UInt32, h_to
 
 ///|
 /// Win32 API `SHGetSpecialFolderPathA` (`SHELL32.dll`).
+/// SHGetSpecialFolderPath is not supported. Instead, use ShGetFolderPath. (ANSI)
 /// - `hwnd`: pointer typedef `HWND` (addr; reserved, pass 0)
 /// - `psz_path`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpatha>
 #cfg(platform="windows")
 pub extern "C" fn sh_get_special_folder_path_a(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Int32 = "SHGetSpecialFolderPathA"
 
 ///|
 /// Win32 API `SHGetSpecialFolderPathW` (`SHELL32.dll`).
+/// SHGetSpecialFolderPath is not supported. Instead, use ShGetFolderPath. (Unicode)
 /// - `hwnd`: pointer typedef `HWND` (addr; reserved, pass 0)
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")
 pub extern "C" fn sh_get_special_folder_path_w(hwnd : UInt64, psz_path : UInt64, csidl : Int32, f_create : Int32) -> Int32 = "SHGetSpecialFolderPathW"
 
 ///|
 /// Win32 API `SHRestricted` (`SHELL32.dll`).
+/// SHRestricted may be altered or unavailable.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shrestricted>
 #cfg(platform="windows")
 pub extern "C" fn sh_restricted(rest : Int32) -> UInt32 = "SHRestricted"
 
 ///|
 /// `SHCreateDirectory` (`SHELL32.dll`), idiomatic form of the raw `sh_create_directory_sys`.
+/// Creates a new file system folder.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectory>
 #cfg(platform="windows")
@@ -221,6 +270,7 @@ pub fn sh_create_directory(path : String, hwnd? : UInt64 = 0UL) -> Int32 {
 
 ///|
 /// `SHCreateDirectoryExW` (`SHELL32.dll`), idiomatic form of the raw `sh_create_directory_ex_w`.
+/// Creates a new file system folder, with optional security attributes. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedirectoryexw>
 #cfg(platform="windows")
@@ -241,6 +291,7 @@ pub fn sh_create_directory_ex(path : String, hwnd? : UInt64 = 0UL, psa? : UInt64
 
 ///|
 /// `SHGetFolderPathW` (`SHELL32.dll`), idiomatic form of the raw `sh_get_folder_path_w`.
+/// Deprecated. (SHGetFolderPathW)
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetfolderpathw>
@@ -262,6 +313,7 @@ pub fn sh_get_folder_path(csidl : Int32, path : FixedArray[Byte], token? : UInt6
 
 ///|
 /// `SHGetSpecialFolderPathW` (`SHELL32.dll`), idiomatic form of the raw `sh_get_special_folder_path_w`.
+/// SHGetSpecialFolderPath is not supported. Instead, use ShGetFolderPath. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw>
 #cfg(platform="windows")

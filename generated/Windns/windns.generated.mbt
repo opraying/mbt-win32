@@ -10,18 +10,22 @@ pub const WIN32_PACKAGE : String = "Windns"
 pub const SIZEOF_DNS_CONNECTION_NAME_LIST : Int = 16
 ///|
 /// `sizeof(DNS_CUSTOM_SERVER)` (x64 bytes).
+/// Represents a DNS custom server. A **DNS_CUSTOM_SERVER** object is passed to DnsQueryEx via the DNS_QUERY_REQUEST3 structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_custom_server>
 pub const SIZEOF_DNS_CUSTOM_SERVER : Int = 56
 ///|
 /// `sizeof(DNS_MESSAGE_BUFFER)` (x64 bytes).
+/// The DNS_MESSAGE_BUFFER structure stores message information for DNS queries.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_message_buffer>
 pub const SIZEOF_DNS_MESSAGE_BUFFER : Int = 13
 ///|
 /// `sizeof(DNS_QUERY_CANCEL)` (x64 bytes).
+/// A DNS_QUERY_CANCEL structure can be used to cancel an asynchronous DNS query.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_cancel>
 pub const SIZEOF_DNS_QUERY_CANCEL : Int = 32
 ///|
 /// `sizeof(DNS_RECORDA)` (x64 bytes).
+/// Stores a DNS resource record (RR). (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_recorda>
 pub const SIZEOF_DNS_RECORDA : Int = 88
 
@@ -79,8 +83,10 @@ pub const OFF_DNS_RECORDA_Data : Int = 32
 
 ///|
 /// Win32 API `DnsAcquireContextHandle_A` (`DNSAPI.dll`).
+/// The DnsAcquireContextHandle function type acquires a context handle to a set of credentials. (ANSI)
 /// - `credentials`: ptr (addr; optional, 0=NULL)
 /// - `p_context`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a>
 #cfg(platform="windows")
 #borrow(p_context)
@@ -88,8 +94,10 @@ pub extern "C" fn dns_acquire_context_handle_a(credential_flags : UInt32, creden
 
 ///|
 /// Win32 API `DnsAcquireContextHandle_W` (`DNSAPI.dll`).
+/// The DnsAcquireContextHandle function type acquires a context handle to a set of credentials. (Unicode)
 /// - `credentials`: ptr (addr; optional, 0=NULL)
 /// - `p_context`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w>
 #cfg(platform="windows")
 #borrow(p_context)
@@ -97,7 +105,9 @@ pub extern "C" fn dns_acquire_context_handle_w(credential_flags : UInt32, creden
 
 ///|
 /// Win32 API `DnsCancelQuery` (`DNSAPI.dll`).
+/// The DnsCancelQuery function can be used to cancel a pending query to the DNS namespace.
 /// - `p_cancel_handle`: `*DNS_QUERY_CANCEL` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnscancelquery>
 #cfg(platform="windows")
 #borrow(p_cancel_handle)
@@ -112,8 +122,10 @@ pub extern "C" fn dns_connection_free_name_list(p_name_list : Bytes) -> Unit = "
 
 ///|
 /// Win32 API `DnsExtractRecordsFromMessage_W` (`DNSAPI.dll`).
+/// The DnsExtractRecordsFromMessage function type extracts resource records (RR) from a DNS message, and stores those records in a DNS_RECORD structure. (DnsExtractRecordsFromMessage_W)
 /// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
 /// - `pp_record`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pp_record)
@@ -121,13 +133,16 @@ pub extern "C" fn dns_extract_records_from_message_w(p_dns_buffer : Bytes, w_mes
 
 ///|
 /// Win32 API `DnsFree` (`DNSAPI.dll`).
+/// Frees memory allocated for DNS records that was obtained using the DnsQuery function.
 /// - `p_data`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfree>
 #cfg(platform="windows")
 pub extern "C" fn dns_free(p_data : UInt64, free_type : Int32) -> Unit = "DnsFree"
 
 ///|
 /// Win32 API `DnsFreeCustomServers` (`DNSAPI.dll`).
+/// Frees the array of custom servers that was returned from a previous call to DnsGetApplicationSettings.
 /// - `pc_servers`: ptr (buffer)
 /// - `pp_servers`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreecustomservers>
@@ -137,7 +152,9 @@ pub extern "C" fn dns_free_custom_servers(pc_servers : Bytes, pp_servers : Bytes
 
 ///|
 /// Win32 API `DnsFreeProxyName` (`DNSAPI.dll`).
+/// Frees memory allocated for the proxyName member of a DNS_PROXY_INFORMATION structure obtained using the DnsGetProxyInformation function.
 /// - `proxy_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreeproxyname>
 #cfg(platform="windows")
 pub extern "C" fn dns_free_proxy_name(proxy_name : UInt64) -> Unit = "DnsFreeProxyName"
@@ -152,26 +169,32 @@ pub extern "C" fn dns_is_flat_record(p_record : Bytes, ull_flags : UInt64, pf_fl
 
 ///|
 /// Win32 API `DnsNameCompare_A` (`DNSAPI.dll`).
+/// The DnsNameCompare function compares two DNS names. (DnsNameCompare_A)
 /// - `p_name1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `p_name2`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_a>
 #cfg(platform="windows")
 pub extern "C" fn dns_name_compare_a(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_A"
 
 ///|
 /// Win32 API `DnsNameCompare_W` (`DNSAPI.dll`).
+/// The DnsNameCompare function compares two DNS names. (DnsNameCompare_W)
 /// - `p_name1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_name2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_w>
 #cfg(platform="windows")
 pub extern "C" fn dns_name_compare_w(p_name1 : UInt64, p_name2 : UInt64) -> Int32 = "DnsNameCompare_W"
 
 ///|
 /// Win32 API `DnsQueryConfig` (`DNSAPI.dll`).
+/// The DnsQueryConfig function enables application programmers to query for the configuration of the local computer or a specific adapter.
 /// - `pws_adapter_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_reserved`: ptr (addr; optional, 0=NULL)
 /// - `p_buffer`: ptr (addr; optional, 0=NULL)
 /// - `p_buf_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
 #borrow(p_buf_len)
@@ -179,8 +202,10 @@ pub extern "C" fn dns_query_config_sys(config : Int32, flag : UInt32, pws_adapte
 
 ///|
 /// Win32 API `DnsRecordCompare` (`DNSAPI.dll`).
+/// The DnsRecordCompare function compares two DNS resource records (RR).
 /// - `p_record1`: `*DNS_RECORDA` (buffer)
 /// - `p_record2`: `*DNS_RECORDA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcompare>
 #cfg(platform="windows")
 #borrow(p_record1, p_record2)
@@ -188,7 +213,9 @@ pub extern "C" fn dns_record_compare(p_record1 : Bytes, p_record2 : Bytes) -> In
 
 ///|
 /// Win32 API `DnsRecordCopyEx` (`DNSAPI.dll`).
+/// The DnsRecordCopyEx function creates a copy of a specified resource record (RR). The DnsRecordCopyEx function is also capable of converting the character encoding during the copy operation.
 /// - `p_record`: `*DNS_RECORDA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcopyex>
 #cfg(platform="windows")
 #borrow(p_record)
@@ -196,7 +223,9 @@ pub extern "C" fn dns_record_copy_ex(p_record : Bytes, char_set_in : Int32, char
 
 ///|
 /// Win32 API `DnsRecordSetDetach` (`DNSAPI.dll`).
+/// The DnsRecordSetDetach function detaches the first record set from a specified list of DNS records.
 /// - `p_record_list`: `*DNS_RECORDA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordsetdetach>
 #cfg(platform="windows")
 #borrow(p_record_list)
@@ -204,29 +233,37 @@ pub extern "C" fn dns_record_set_detach(p_record_list : Bytes) -> UInt64 = "DnsR
 
 ///|
 /// Win32 API `DnsReleaseContextHandle` (`DNSAPI.dll`).
+/// The DnsReleaseContextHandle function releases memory used to store the credentials of a specific account.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreleasecontexthandle>
 #cfg(platform="windows")
 pub extern "C" fn dns_release_context_handle(h_context : UInt64) -> Unit = "DnsReleaseContextHandle"
 
 ///|
 /// Win32 API `DnsValidateName_A` (`DNSAPI.dll`).
+/// The DnsValidateName function validates the status of a specified DNS name. (DnsValidateName_A)
 /// - `psz_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_a>
 #cfg(platform="windows")
 pub extern "C" fn dns_validate_name_a(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_A"
 
 ///|
 /// Win32 API `DnsValidateName_W` (`DNSAPI.dll`).
+/// The DnsValidateName function validates the status of a specified DNS name. (DnsValidateName_W)
 /// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
 #cfg(platform="windows")
 pub extern "C" fn dns_validate_name_w_sys(psz_name : UInt64, format : Int32) -> Int32 = "DnsValidateName_W"
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`).
+/// The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure. (DnsWriteQuestionToBuffer_UTF8)
 /// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
 /// - `pdw_buffer_size`: ptr (buffer)
 /// - `psz_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
@@ -234,9 +271,11 @@ pub extern "C" fn dns_write_question_to_buffer_utf8_sys(p_dns_buffer : Bytes, pd
 
 ///|
 /// Win32 API `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`).
+/// The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure. (DnsWriteQuestionToBuffer_W)
 /// - `p_dns_buffer`: `*DNS_MESSAGE_BUFFER` (buffer)
 /// - `pdw_buffer_size`: ptr (buffer)
 /// - `psz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")
 #borrow(p_dns_buffer, pdw_buffer_size)
@@ -244,6 +283,7 @@ pub extern "C" fn dns_write_question_to_buffer_w_sys(p_dns_buffer : Bytes, pdw_b
 
 ///|
 /// `DnsQueryConfig` (`DNSAPI.dll`), idiomatic form of the raw `dns_query_config_sys`.
+/// The DnsQueryConfig function enables application programmers to query for the configuration of the local computer or a specific adapter.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig>
 #cfg(platform="windows")
@@ -268,6 +308,7 @@ pub fn dns_query_config(config : Int32, flag : UInt32, buf_len : Bytes, pws_adap
 
 ///|
 /// `DnsValidateName_W` (`DNSAPI.dll`), idiomatic form of the raw `dns_validate_name_w_sys`.
+/// The DnsValidateName function validates the status of a specified DNS name. (DnsValidateName_W)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w>
 #cfg(platform="windows")
@@ -287,6 +328,7 @@ pub fn dns_validate_name_w(name : String, format : Int32) -> Int32 {
 
 ///|
 /// `DnsWriteQuestionToBuffer_UTF8` (`DNSAPI.dll`), idiomatic form of the raw `dns_write_question_to_buffer_utf8_sys`.
+/// The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure. (DnsWriteQuestionToBuffer_UTF8)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8>
 #cfg(platform="windows")
@@ -310,6 +352,7 @@ pub fn dns_write_question_to_buffer_utf8(dns_buffer : Bytes, buffer_size : Bytes
 
 ///|
 /// `DnsWriteQuestionToBuffer_W` (`DNSAPI.dll`), idiomatic form of the raw `dns_write_question_to_buffer_w_sys`.
+/// The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure. (DnsWriteQuestionToBuffer_W)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w>
 #cfg(platform="windows")

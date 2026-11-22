@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Msdrm"
 
 ///|
 /// `sizeof(DRM_ACTSERV_INFO)` (x64 bytes).
+/// The DRM_ACTSERV_INFO structure stores information about the activation server.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/msdrmdefs/ns-msdrmdefs-drm_actserv_info>
 pub const SIZEOF_DRM_ACTSERV_INFO : Int = 24
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
 
@@ -50,42 +52,49 @@ pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
 
 ///|
 /// Win32 API `DRMCheckSecurity` (`msdrm.dll`).
+/// Returns S_OK for any level of the security check being run.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmchecksecurity>
 #cfg(platform="windows")
 pub extern "C" fn drm_check_security(h_env : UInt32, c_level : UInt32) -> Int32 = "DRMCheckSecurity"
 
 ///|
 /// Win32 API `DRMCloseEnvironmentHandle` (`msdrm.dll`).
+/// Closes an environment handle.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmcloseenvironmenthandle>
 #cfg(platform="windows")
 pub extern "C" fn drm_close_environment_handle(h_env : UInt32) -> Int32 = "DRMCloseEnvironmentHandle"
 
 ///|
 /// Win32 API `DRMCloseHandle` (`msdrm.dll`).
+/// Closes handles to objects created with DRMCreate* functions and libraries loaded by using DRMLoadLibrary.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn drm_close_handle(handle : UInt32) -> Int32 = "DRMCloseHandle"
 
 ///|
 /// Win32 API `DRMClosePubHandle` (`msdrm.dll`).
+/// Closes a previously created DRMPUBHANDLE.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmclosepubhandle>
 #cfg(platform="windows")
 pub extern "C" fn drm_close_pub_handle(h_pub : UInt32) -> Int32 = "DRMClosePubHandle"
 
 ///|
 /// Win32 API `DRMCloseQueryHandle` (`msdrm.dll`).
+/// Closes a handle to an unbound license object.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmclosequeryhandle>
 #cfg(platform="windows")
 pub extern "C" fn drm_close_query_handle(h_query : UInt32) -> Int32 = "DRMCloseQueryHandle"
 
 ///|
 /// Win32 API `DRMCloseSession` (`msdrm.dll`).
+/// Closes a client session or a license storage session.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmclosesession>
 #cfg(platform="windows")
 pub extern "C" fn drm_close_session(h_session : UInt32) -> Int32 = "DRMCloseSession"
 
 ///|
 /// Win32 API `DRMCreateClientSession` (`msdrm.dll`).
+/// Creates a client session, which hosts license storage sessions and is used in activation and other function calls.
 /// - `pfn_callback`: callback `DRMCALLBACK` (code address)
 /// - `wsz_group_id_provider_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `wsz_group_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -97,6 +106,7 @@ pub extern "C" fn drm_create_client_session(pfn_callback : UInt64, u_callback_ve
 
 ///|
 /// Win32 API `DRMCreateLicenseStorageSession` (`msdrm.dll`).
+/// Creates a license storage session, which is needed to acquire or manipulate a license.
 /// - `wsz_issuance_license`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_license_storage`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmcreatelicensestoragesession>
@@ -106,6 +116,7 @@ pub extern "C" fn drm_create_license_storage_session(h_env : UInt32, h_default_l
 
 ///|
 /// Win32 API `DRMDuplicateEnvironmentHandle` (`msdrm.dll`).
+/// Creates a copy of an environment handle.
 /// - `ph_copy`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicateenvironmenthandle>
 #cfg(platform="windows")
@@ -114,6 +125,7 @@ pub extern "C" fn drm_duplicate_environment_handle(h_to_copy : UInt32, ph_copy :
 
 ///|
 /// Win32 API `DRMDuplicateHandle` (`msdrm.dll`).
+/// Creates a copy of a DRMHANDLE.
 /// - `ph_copy`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicatehandle>
 #cfg(platform="windows")
@@ -122,6 +134,7 @@ pub extern "C" fn drm_duplicate_handle(h_to_copy : UInt32, ph_copy : Bytes) -> I
 
 ///|
 /// Win32 API `DRMDuplicateSession` (`msdrm.dll`).
+/// Duplicates a client or license storage session.
 /// - `ph_session_out`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmduplicatesession>
 #cfg(platform="windows")
@@ -130,6 +143,7 @@ pub extern "C" fn drm_duplicate_session(h_session_in : UInt32, ph_session_out : 
 
 ///|
 /// Win32 API `DRMGetSecurityProvider` (`msdrm.dll`).
+/// Retrieves the path to a lockbox.
 /// - `pu_type_len`: ptr (buffer)
 /// - `wsz_type`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pu_path_len`: ptr (buffer)
@@ -141,6 +155,7 @@ pub extern "C" fn drm_get_security_provider(u_flags : UInt32, pu_type_len : Byte
 
 ///|
 /// Win32 API `DRMGetTime` (`msdrm.dll`).
+/// Requests a secure time from the rights management system.
 /// - `po_time_object`: `*SYSTEMTIME` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmgettime>
 #cfg(platform="windows")
@@ -149,6 +164,7 @@ pub extern "C" fn drm_get_time(h_env : UInt32, e_timer_id_type : Int32, po_time_
 
 ///|
 /// Win32 API `DRMGetUnboundLicenseObjectCount` (`msdrm.dll`).
+/// Counts the instances of an object within a specified branch of the license.
 /// - `wsz_sub_object_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pc_sub_objects`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmgetunboundlicenseobjectcount>
@@ -158,6 +174,7 @@ pub extern "C" fn drm_get_unbound_license_object_count(h_query_root : UInt32, ws
 
 ///|
 /// Win32 API `DRMIsActivated` (`msdrm.dll`).
+/// Indicates whether the current user or machine is activated.
 /// - `p_act_serv_info`: `*DRM_ACTSERV_INFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmisactivated>
 #cfg(platform="windows")
@@ -166,6 +183,7 @@ pub extern "C" fn drm_is_activated(h_client : UInt32, u_flags : UInt32, p_act_se
 
 ///|
 /// Win32 API `DRMSetGlobalOptions` (`msdrm.dll`).
+/// Sets the transport protocol to a specified value and optionally specifies whether the server lockbox is used.
 /// - `pvdata`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msdrm/nf-msdrm-drmsetglobaloptions>
 #cfg(platform="windows")

@@ -92,7 +92,7 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
   for
     s in [
       // IID from GuidAttribute + wrapper type.
-      "pub struct IFoo {", "winrt_guid(\"11111111-2222-3333-4444-555555555555\")",
+      "pub struct IFoo {", "winrt_guid(0x11111111U, 0x2222, 0x3333, 0x4444555555555555UL)",
       // [propget] get_Name -> name, slot 6; [propput] put_Name -> set_name, slot 7.
        "pub fn IFoo::name(self : IFoo) -> String raise @Win32Runtime.Win32Failure {",
       "self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))", "pub fn IFoo::set_name(self : IFoo, value : String) -> Unit raise",
@@ -105,7 +105,7 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
       "if w_out1[0] != b'\\x00' { w_r0 } else { None }",
       // IAsyncOperation<String> -> typed AsyncOperation + parameterized IID helpers.
        "pub fn IFoo::load_async(self : IFoo) -> @Win32Runtime.AsyncOperation[String] raise",
-      "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"9fc2b0bb-e446-44e2-aa61-9cab8f636af2\"), [\"string\"])",
+      "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), [\"string\"])",
       "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
       // UInt8 pass-array -> Bytes (length + pointer).
        "pub fn IFoo::bytes(self : IFoo, data : Bytes) -> Unit raise", "self.ptr.call2(11, data.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(data))",
@@ -359,14 +359,14 @@ test "winrt generics: instantiated wrappers, substitution, typed returns" {
   let missing : Array[String] = []
   for
     s in [
-      "pub struct IVec_String {", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"913337e9-11a1-4345-a3a2-4e7f956e222d\"), [\"string\"])",
+      "pub struct IVec_String {", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), [\"string\"])",
       // var 0 -> String
        "pub fn IVec_String::get_at(self : IVec_String, index : UInt) -> String raise",
       // nested instance signature recomputed after substitution
-       "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"bbe1fa4c-b0e3-4583-baef-1f1b2e483e56\"), [\"string\"])",
+       "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), [\"string\"])",
       "pub fn IVec_String::replace_all(self : IVec_String, items : Array[String]) -> Unit raise",
       // async instance: completion handler IID + typed result (class -> default iface)
-       "pub fn IOp_Folder::completed_handler_iid() -> @Win32Runtime.Guid {", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"fcdcf02c-e5d8-4478-915a-4d90b74b83a5\"), [\"rc(S.Folder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})\"])",
+       "pub fn IOp_Folder::completed_handler_iid() -> @Win32Runtime.Guid {", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), [\"rc(S.Folder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})\"])",
       "pub fn IOp_Folder::get_results(self : IOp_Folder) -> IFolder raise",
       // methods elsewhere returning a configured instance use its wrapper
        "pub fn IFolder::names(self : IFolder) -> IVec_String raise", "pub fn IFolder::open(self : IFolder) -> IOp_Folder raise",
@@ -472,12 +472,12 @@ test "winrt emitter: flags enums, overload families, async shapes" {
       "Some(attrs) => self.open_slot8(name, attrs)", "None => self.open_slot7(name)",
       "fn IBar::open_slot7(", "attrs.bits().to_uint64()",
       // IAsyncAction: handler a4ed5c81, slots 6/8, no result.
-       "handler_iid=winrt_guid(\"a4ed5c81-76c9-40bd-8be6-b1d90fb20ae7\"), completed_slot=6, results_slot=8, result_size=0, _ => ()",
+       "handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ()",
       // A single [Overload]-named method keeps the plain ABI name;
       // WithProgress<UInt, UInt>: typed progress (handler IID per instance).
        "pub fn IBar::fetch(self : IBar) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise",
       "@Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(",
-      "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(\"55690902-0aab-421a-8778-f8ce5026d758\"), [\"u4\", \"u4\"]), result_size=8, w_b => ",
+      "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), [\"u4\", \"u4\"]), result_size=8, w_b => ",
       ", v => v.to_uint())",
     ] {
     if !out.contains(s) {

@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Dxgi"
 
 ///|
 /// `sizeof(DXGI_ADAPTER_DESC)` (x64 bytes).
+/// Describes an adapter (or video card) by using DXGI 1.0.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc>
 pub const SIZEOF_DXGI_ADAPTER_DESC : Int = 304
 ///|
 /// `sizeof(DXGI_ADAPTER_DESC1)` (x64 bytes).
+/// Describes an adapter (or video card) using DXGI 1.1.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc1>
 pub const SIZEOF_DXGI_ADAPTER_DESC1 : Int = 312
 ///|
 /// `sizeof(DXGI_SWAP_CHAIN_DESC)` (x64 bytes).
+/// Describes a swap chain. (DXGI_SWAP_CHAIN_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc>
 pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int = 72
 
@@ -472,6 +475,7 @@ pub const DXGI_FORMAT_YUY2 : Int32 = 107
 
 ///|
 /// Win32 API `CreateDXGIFactory` (`dxgi.dll`).
+/// Creates a DXGI 1.0 factory that you can use to generate other DXGI objects.
 /// - `riid`: `*Guid` (buffer)
 /// - `pp_factory`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory>
@@ -481,8 +485,10 @@ pub extern "C" fn create_dxgi_factory(riid : Bytes, pp_factory : Bytes) -> Int32
 
 ///|
 /// Win32 API `CreateDXGIFactory1` (`dxgi.dll`).
+/// Creates a DXGI 1.1 factory that you can use to generate other DXGI objects.
 /// - `riid`: `*Guid` (buffer)
 /// - `pp_factory`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory1>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
@@ -490,8 +496,10 @@ pub extern "C" fn create_dxgi_factory1(riid : Bytes, pp_factory : Bytes) -> Int3
 
 ///|
 /// Win32 API `CreateDXGIFactory2` (`dxgi.dll`).
+/// Creates a DXGI 1.3 factory that you can use to generate other DXGI objects.
 /// - `riid`: `*Guid` (buffer)
 /// - `pp_factory`: ptr (buffer)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
@@ -499,6 +507,8 @@ pub extern "C" fn create_dxgi_factory2(flags : UInt32, riid : Bytes, pp_factory 
 
 ///|
 /// Win32 API `DXGIDeclareAdapterRemovalSupport` (`dxgi.dll`).
+/// Allows a process to indicate that it's resilient to any of its graphics devices being removed.
+/// - Since: Windows 10 1803 (build 17134)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-dxgideclareadapterremovalsupport>
 #cfg(platform="windows")
 pub extern "C" fn dxgi_declare_adapter_removal_support() -> Int32 = "DXGIDeclareAdapterRemovalSupport"
@@ -523,6 +533,7 @@ pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIAdapter` (inherits `IDXGIObject`).
+/// The IDXGIAdapter interface represents a display subsystem (including one or more GPUs, DACs and video memory).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter>
 pub struct IDXGIAdapter {
   priv ptr : @Win32Runtime.ComPtr
@@ -601,18 +612,24 @@ pub fn IDXGIAdapter::get_parent(self : IDXGIAdapter, riid : UInt64, pp_parent : 
 
 ///|
 /// vtable[7]: `IDXGIAdapter::EnumOutputs`
+/// Enumerate adapter (video card) outputs.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-enumoutputs>
 pub fn IDXGIAdapter::enum_outputs(self : IDXGIAdapter, output : UInt32, pp_output : UInt64) -> Int32 {
   self.ptr.call2(7, output.to_uint64(), pp_output)
 }
 
 ///|
 /// vtable[8]: `IDXGIAdapter::GetDesc`
+/// Gets a DXGI 1.0 description of an adapter (or video card).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-getdesc>
 pub fn IDXGIAdapter::get_desc(self : IDXGIAdapter, p_desc : UInt64) -> Int32 {
   self.ptr.call1(8, p_desc)
 }
 
 ///|
 /// vtable[9]: `IDXGIAdapter::CheckInterfaceSupport`
+/// Checks whether the system supports a device interface for a graphics component.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-checkinterfacesupport>
 pub fn IDXGIAdapter::check_interface_support(self : IDXGIAdapter, interface_name : UInt64, p_umd_version : UInt64) -> Int32 {
   self.ptr.call2(9, interface_name, p_umd_version)
 }
@@ -637,6 +654,7 @@ pub fn iid_idxgi_adapter1() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIAdapter1` (inherits `IDXGIAdapter`).
+/// The IDXGIAdapter1 interface represents a display sub-system (including one or more GPU's, DACs and video memory).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter1>
 pub struct IDXGIAdapter1 {
   priv ptr : @Win32Runtime.ComPtr
@@ -733,6 +751,8 @@ pub fn IDXGIAdapter1::check_interface_support(self : IDXGIAdapter1, interface_na
 
 ///|
 /// vtable[10]: `IDXGIAdapter1::GetDesc1`
+/// Gets a DXGI 1.1 description of an adapter (or video card).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter1-getdesc1>
 pub fn IDXGIAdapter1::get_desc1(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 {
   self.ptr.call1(10, p_desc)
 }
@@ -757,6 +777,7 @@ pub fn iid_idxgi_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIFactory` (inherits `IDXGIObject`).
+/// An IDXGIFactory interface implements methods for generating DXGI objects (which handle full screen transitions).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory>
 pub struct IDXGIFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -835,30 +856,40 @@ pub fn IDXGIFactory::get_parent(self : IDXGIFactory, riid : UInt64, pp_parent : 
 
 ///|
 /// vtable[7]: `IDXGIFactory::EnumAdapters`
+/// Enumerates the adapters (video cards).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-enumadapters>
 pub fn IDXGIFactory::enum_adapters(self : IDXGIFactory, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
   self.ptr.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// vtable[8]: `IDXGIFactory::MakeWindowAssociation`
+/// Allows DXGI to monitor an application's message queue for the alt-enter key sequence (which causes the application to switch from windowed to full screen or vice versa).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-makewindowassociation>
 pub fn IDXGIFactory::make_window_association(self : IDXGIFactory, window_handle : UInt64, flags : UInt32) -> Int32 {
   self.ptr.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
 /// vtable[9]: `IDXGIFactory::GetWindowAssociation`
+/// Get the window through which the user controls the transition to and from full screen.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-getwindowassociation>
 pub fn IDXGIFactory::get_window_association(self : IDXGIFactory, p_window_handle : UInt64) -> Int32 {
   self.ptr.call1(9, p_window_handle)
 }
 
 ///|
 /// vtable[10]: `IDXGIFactory::CreateSwapChain`
+/// Creates a swap chain.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain>
 pub fn IDXGIFactory::create_swap_chain(self : IDXGIFactory, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
   self.ptr.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
 /// vtable[11]: `IDXGIFactory::CreateSoftwareAdapter`
+/// Create an adapter interface that represents a software adapter.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createsoftwareadapter>
 pub fn IDXGIFactory::create_software_adapter(self : IDXGIFactory, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
   self.ptr.call2(11, module_, pp_adapter)
 }
@@ -883,6 +914,7 @@ pub fn iid_idxgi_factory1() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIFactory1` (inherits `IDXGIFactory`).
+/// The IDXGIFactory1 interface implements methods for generating DXGI objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory1>
 pub struct IDXGIFactory1 {
   priv ptr : @Win32Runtime.ComPtr
@@ -991,12 +1023,16 @@ pub fn IDXGIFactory1::create_software_adapter(self : IDXGIFactory1, module_ : UI
 
 ///|
 /// vtable[12]: `IDXGIFactory1::EnumAdapters1`
+/// Enumerates both adapters (video cards) with or without outputs.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-enumadapters1>
 pub fn IDXGIFactory1::enum_adapters1(self : IDXGIFactory1, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
   self.ptr.call2(12, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
 /// vtable[13]: `IDXGIFactory1::IsCurrent`
+/// Informs an application of the possible need to re-enumerate adapters.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-iscurrent>
 pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {
   self.ptr.call0(13)
 }
@@ -1021,6 +1057,7 @@ pub fn iid_idxgi_object() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDXGIObject` (inherits `IUnknown`).
+/// An IDXGIObject interface is a base interface for all DXGI objects; IDXGIObject supports associating caller-defined (private data) with an object and retrieval of an interface to the parent object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiobject>
 pub struct IDXGIObject {
   priv ptr : @Win32Runtime.ComPtr
@@ -1075,24 +1112,32 @@ pub fn IDXGIObject::add_ref(self : IDXGIObject) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDXGIObject::SetPrivateData`
+/// Sets application-defined data to the object and associates that data with a GUID.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedata>
 pub fn IDXGIObject::set_private_data(self : IDXGIObject, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
   self.ptr.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// vtable[4]: `IDXGIObject::SetPrivateDataInterface`
+/// Set an interface in the object's private data.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedatainterface>
 pub fn IDXGIObject::set_private_data_interface(self : IDXGIObject, name : UInt64, p_unknown : UInt64) -> Int32 {
   self.ptr.call2(4, name, p_unknown)
 }
 
 ///|
 /// vtable[5]: `IDXGIObject::GetPrivateData`
+/// Get a pointer to the object's data.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getprivatedata>
 pub fn IDXGIObject::get_private_data(self : IDXGIObject, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
   self.ptr.call3(5, name, p_data_size, p_data)
 }
 
 ///|
 /// vtable[6]: `IDXGIObject::GetParent`
+/// Gets the parent of the object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getparent>
 pub fn IDXGIObject::get_parent(self : IDXGIObject, riid : UInt64, pp_parent : UInt64) -> Int32 {
   self.ptr.call2(6, riid, pp_parent)
 }

@@ -85,7 +85,10 @@ pub fn load_manifest(manifest : UInt64) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> Result[Unit, UInt32] {
-  let st = tdh_load_manifest_from_memory(p_data, cb_data)
+  // Windows 10 1903+ (bound lazily): ERROR_OLD_WIN_VERSION below that.
+  let st = tdh_load_manifest_from_memory(p_data, cb_data) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U {
     Ok(())
   } else {
@@ -134,7 +137,9 @@ pub fn unload_manifest(manifest : UInt64) -> Result[Unit, UInt32] {
 
 #cfg(platform="windows")
 pub fn unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> Result[Unit, UInt32] {
-  let st = tdh_unload_manifest_from_memory(p_data, cb_data)
+  let st = tdh_unload_manifest_from_memory(p_data, cb_data) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U {
     Ok(())
   } else {

@@ -43,6 +43,7 @@ fn nogil_test_ir() -> UnitIr {
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
 }
 

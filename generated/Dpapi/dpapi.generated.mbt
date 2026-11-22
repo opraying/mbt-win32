@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Dpapi"
 
 ///|
 /// `sizeof(CRYPTPROTECT_PROMPTSTRUCT)` (x64 bytes).
+/// Provides the text of a prompt and information about when and where that prompt is to be displayed when using the CryptProtectData and CryptUnprotectData functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-cryptprotect_promptstruct>
 pub const SIZEOF_CRYPTPROTECT_PROMPTSTRUCT : Int = 24
 ///|
 /// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// The CryptoAPI CRYPT_INTEGER_BLOB (dpapi.h) structure is used for an arbitrary array of bytes. It is declared in Wincrypt.h and provides flexibility for objects that can contain various data types. (CRYPT_INTEGER_BLOB)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
 
@@ -45,12 +47,14 @@ pub const CRYPTPROTECT_UI_FORBIDDEN : UInt32 = 1U
 
 ///|
 /// Win32 API `CryptProtectData` (`CRYPT32.dll`).
+/// Performs encryption on the data in a DATA_BLOB structure.
 /// - `p_data_in`: `*CRYPT_INTEGER_BLOB` (buffer)
 /// - `sz_data_descr`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_optional_entropy`: `*CRYPT_INTEGER_BLOB` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
 /// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
@@ -58,19 +62,23 @@ pub extern "C" fn crypt_protect_data(p_data_in : Bytes, sz_data_descr : UInt64, 
 
 ///|
 /// Win32 API `CryptProtectMemory` (`CRYPT32.dll`).
+/// encrypts memory to prevent others from viewing sensitive information in your process.
 /// - `p_data_in`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_protect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptProtectMemory"
 
 ///|
 /// Win32 API `CryptUnprotectData` (`CRYPT32.dll`).
+/// Decrypts and does an integrity check of the data in a DATA_BLOB structure.
 /// - `p_data_in`: `*CRYPT_INTEGER_BLOB` (buffer)
 /// - `ppsz_data_descr`: ptr (addr; optional, 0=NULL)
 /// - `p_optional_entropy`: `*CRYPT_INTEGER_BLOB` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
 /// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
@@ -78,7 +86,9 @@ pub extern "C" fn crypt_unprotect_data(p_data_in : Bytes, ppsz_data_descr : UInt
 
 ///|
 /// Win32 API `CryptUnprotectMemory` (`CRYPT32.dll`).
+/// Decrypts memory that was encrypted using the CryptProtectMemory function.
 /// - `p_data_in`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_unprotect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptUnprotectMemory"

@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Winnt"
 
 ///|
 /// `sizeof(CONTEXT)` (x64 bytes).
+/// Contains processor-specific register data. The system uses CONTEXT structures to perform various internal operations. (CONTEXT)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-context>
 pub const SIZEOF_CONTEXT : Int = 912
 ///|
 /// `sizeof(EXCEPTION_RECORD)` (x64 bytes).
+/// Describes an exception. (EXCEPTION_RECORD)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_record>
 pub const SIZEOF_EXCEPTION_RECORD : Int = 152
 ///|
@@ -18,6 +20,7 @@ pub const SIZEOF_EXCEPTION_RECORD : Int = 152
 pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int = 8
 ///|
 /// `sizeof(UNICODE_STRING)` (x64 bytes).
+/// Used by various Local Security Authority (LSA) functions to specify a Unicode string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/subauth/ns-subauth-unicode_string>
 pub const SIZEOF_UNICODE_STRING : Int = 16
 ///|
@@ -120,6 +123,7 @@ pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int = 24
 
 ///|
 /// Win32 API `RtlAddFunctionTable` (`KERNEL32.dll`).
+/// Adds a dynamic function table to the dynamic function table list. (RtlAddFunctionTable)
 /// - `function_table`: `*IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtladdfunctiontable>
 #cfg(platform="windows")
@@ -128,7 +132,9 @@ pub extern "C" fn rtl_add_function_table(function_table : Bytes, entry_count : U
 
 ///|
 /// Win32 API `RtlCaptureContext` (`KERNEL32.dll`).
+/// Retrieves a context record in the context of the caller.
 /// - `context_record`: `*CONTEXT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturecontext>
 #cfg(platform="windows")
 #borrow(context_record)
@@ -136,8 +142,10 @@ pub extern "C" fn rtl_capture_context(context_record : Bytes) -> Unit = "RtlCapt
 
 ///|
 /// Win32 API `RtlCaptureStackBackTrace` (`KERNEL32.dll`).
+/// The RtlCaptureStackBackTrace routine captures a stack back trace by walking up the stack and recording the information for each frame.
 /// - `back_trace`: ptr (buffer)
 /// - `back_trace_hash`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturestackbacktrace>
 #cfg(platform="windows")
 #borrow(back_trace)
@@ -164,6 +172,7 @@ pub extern "C" fn rtl_crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64
 
 ///|
 /// Win32 API `RtlDeleteFunctionTable` (`KERNEL32.dll`).
+/// Removes a dynamic function table from the dynamic function table list.
 /// - `function_table`: `*IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtldeletefunctiontable>
 #cfg(platform="windows")
@@ -172,7 +181,9 @@ pub extern "C" fn rtl_delete_function_table(function_table : Bytes) -> Byte = "R
 
 ///|
 /// Win32 API `RtlFreeUnicodeString` (`ntdll.dll`).
+/// Frees the string buffer allocated by RtlAnsiStringToUnicodeString or by RtlUpcaseUnicodeString.
 /// - `unicode_string`: `*UNICODE_STRING` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
@@ -187,8 +198,10 @@ pub extern "C" fn rtl_get_product_info_sys(os_major_version : UInt32, os_minor_v
 
 ///|
 /// Win32 API `RtlInitUnicodeString` (`ntdll.dll`).
+/// Initializes a counted Unicode string.
 /// - `destination_string`: `*UNICODE_STRING` (buffer)
 /// - `source_string`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitunicodestring>
 #cfg(platform="windows")
 #borrow(destination_string)
@@ -196,6 +209,7 @@ pub extern "C" fn rtl_init_unicode_string(destination_string : Bytes, source_str
 
 ///|
 /// Win32 API `RtlInstallFunctionTableCallback` (`KERNEL32.dll`).
+/// Adds a dynamic function table to the dynamic function table list. (RtlInstallFunctionTableCallback)
 /// - `callback`: callback `PGET_RUNTIME_FUNCTION_CALLBACK` (code address)
 /// - `context`: ptr (addr; optional, 0=NULL)
 /// - `out_of_process_callback_dll`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -205,6 +219,7 @@ pub extern "C" fn rtl_install_function_table_callback(table_identifier : UInt64,
 
 ///|
 /// Win32 API `RtlLookupFunctionEntry` (`KERNEL32.dll`).
+/// Searches the active function tables for an entry that corresponds to the specified PC value.
 /// - `image_base`: ptr (buffer)
 /// - `history_table`: `*UNWIND_HISTORY_TABLE` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtllookupfunctionentry>
@@ -214,12 +229,15 @@ pub extern "C" fn rtl_lookup_function_entry(control_pc : UInt64, image_base : By
 
 ///|
 /// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
+/// Converts the specified NTSTATUS code to its equivalent system error code.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlntstatustodoserror>
 #cfg(platform="windows")
 pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtStatusToDosError"
 
 ///|
 /// Win32 API `RtlPcToFileHeader` (`KERNEL32.dll`).
+/// Retrieves the base address of the image that contains the specified PC value.
 /// - `pc_value`: ptr (addr; 0=NULL)
 /// - `base_of_image`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlpctofileheader>
@@ -229,6 +247,7 @@ pub extern "C" fn rtl_pc_to_file_header(pc_value : UInt64, base_of_image : Bytes
 
 ///|
 /// Win32 API `RtlUniform` (`ntdll.dll`).
+/// Generates a uniform random number using D.H. Lehmer's 1948 algorithm.
 /// - `seed`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtluniform>
 #cfg(platform="windows")
@@ -237,6 +256,7 @@ pub extern "C" fn rtl_uniform(seed : Bytes) -> UInt32 = "RtlUniform"
 
 ///|
 /// Win32 API `RtlUnwindEx` (`KERNEL32.dll`).
+/// Initiates an unwind of procedure call frames.
 /// - `target_frame`: ptr (addr; optional, 0=NULL)
 /// - `target_ip`: ptr (addr; optional, 0=NULL)
 /// - `exception_record`: `*EXCEPTION_RECORD` (addr; optional, 0=NULL)

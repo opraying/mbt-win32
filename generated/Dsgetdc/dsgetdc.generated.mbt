@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Dsgetdc"
 
 ///|
 /// `sizeof(DOMAIN_CONTROLLER_INFOW)` (x64 bytes).
+/// Used with the DsGetDcName function to receive data about a domain controller. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/ns-dsgetdc-domain_controller_infow>
 pub const SIZEOF_DOMAIN_CONTROLLER_INFOW : Int = 80
 ///|
 /// `sizeof(DS_DOMAIN_TRUSTSW)` (x64 bytes).
+/// Used with the DsEnumerateDomainTrusts function to contain trust data for a domain. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/ns-dsgetdc-ds_domain_trustsw>
 pub const SIZEOF_DS_DOMAIN_TRUSTSW : Int = 56
 ///|
 /// `sizeof(SOCKET_ADDRESS)` (x64 bytes).
+/// SOCKET_ADDRESS structure stores protocol-specific address information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ws2def/ns-ws2def-socket_address>
 pub const SIZEOF_SOCKET_ADDRESS : Int = 16
 
@@ -78,20 +81,24 @@ pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int = 8
 
 ///|
 /// Win32 API `DsDeregisterDnsHostRecordsW` (`NETAPI32.dll`).
+/// The DsDeregisterDnsHostRecords function deletes DNS entries, except for type A records registered by a domain controller. Only an administrator, account operator, or server operator may call this function. (Unicode)
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `dns_domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dsa_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dns_host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
 pub extern "C" fn ds_deregister_dns_host_records_w(server_name : UInt64, dns_domain_name : UInt64, domain_guid : UInt64, dsa_guid : UInt64, dns_host_name : UInt64) -> UInt32 = "DsDeregisterDnsHostRecordsW"
 
 ///|
 /// Win32 API `DsEnumerateDomainTrustsW` (`NETAPI32.dll`).
+/// Obtains domain trust data for a specified domain. (Unicode)
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domains`: ptr (buffer)
 /// - `domain_count`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
 #cfg(platform="windows")
 #borrow(domains, domain_count)
@@ -99,17 +106,21 @@ pub extern "C" fn ds_enumerate_domain_trusts_w(server_name : UInt64, flags : UIn
 
 ///|
 /// Win32 API `DsGetDcCloseW` (`NETAPI32.dll`).
+/// Closes a domain controller enumeration operation.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcclosew>
 #cfg(platform="windows")
 pub extern "C" fn ds_get_dc_close_w(get_dc_context_handle : UInt64) -> Unit = "DsGetDcCloseW"
 
 ///|
 /// Win32 API `DsGetDcNameW` (`NETAPI32.dll`).
+/// Returns the name of a domain controller in a specified domain. (Unicode)
 /// - `computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `site_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_controller_info`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
 #cfg(platform="windows")
 #borrow(domain_controller_info)
@@ -117,20 +128,24 @@ pub extern "C" fn ds_get_dc_name_w(computer_name : UInt64, domain_name : UInt64,
 
 ///|
 /// Win32 API `DsGetDcNextW` (`NETAPI32.dll`).
+/// Retrieves the next domain controller in a domain controller enumeration operation. (Unicode)
 /// - `sock_address_count`: ptr (addr; optional, 0=NULL)
 /// - `sock_addresses`: ptr (addr; optional, 0=NULL)
 /// - `dns_host_name`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnextw>
 #cfg(platform="windows")
 pub extern "C" fn ds_get_dc_next_w(get_dc_context_handle : UInt64, sock_address_count : UInt64, sock_addresses : UInt64, dns_host_name : UInt64) -> UInt32 = "DsGetDcNextW"
 
 ///|
 /// Win32 API `DsGetDcOpenW` (`NETAPI32.dll`).
+/// Opens a new domain controller enumeration operation. (Unicode)
 /// - `dns_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `site_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dns_forest_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ret_get_dc_context`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
 #cfg(platform="windows")
 #borrow(ret_get_dc_context)
@@ -138,9 +153,11 @@ pub extern "C" fn ds_get_dc_open_w(dns_name : UInt64, option_flags : UInt32, sit
 
 ///|
 /// Win32 API `DsGetDcSiteCoverageW` (`NETAPI32.dll`).
+/// The DsGetDcSiteCoverage function returns the site names of all sites covered by a domain controller. (Unicode)
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `entry_count`: ptr (buffer)
 /// - `site_names`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
 #cfg(platform="windows")
 #borrow(entry_count, site_names)
@@ -148,8 +165,10 @@ pub extern "C" fn ds_get_dc_site_coverage_w(server_name : UInt64, entry_count : 
 
 ///|
 /// Win32 API `DsGetSiteNameW` (`NETAPI32.dll`).
+/// The DsGetSiteName function returns the name of the site where a computer resides. (Unicode)
 /// - `computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `site_name`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetsitenamew>
 #cfg(platform="windows")
 #borrow(site_name)
@@ -157,13 +176,16 @@ pub extern "C" fn ds_get_site_name_w(computer_name : UInt64, site_name : Bytes) 
 
 ///|
 /// Win32 API `DsValidateSubnetNameW` (`NETAPI32.dll`).
+/// The DsValidateSubnetName function validates a subnet name in the form xxx.xxx.xxx.xxx/YY. (Unicode)
 /// - `subnet_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsvalidatesubnetnamew>
 #cfg(platform="windows")
 pub extern "C" fn ds_validate_subnet_name_w(subnet_name : UInt64) -> UInt32 = "DsValidateSubnetNameW"
 
 ///|
 /// `DsDeregisterDnsHostRecordsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_deregister_dns_host_records_w`.
+/// The DsDeregisterDnsHostRecords function deletes DNS entries, except for type A records registered by a domain controller. Only an administrator, account operator, or server operator may call this function. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
@@ -190,6 +212,7 @@ pub fn ds_deregister_dns_host_records(dns_host_name : String, server_name? : Str
 
 ///|
 /// `DsEnumerateDomainTrustsW` (`NETAPI32.dll`), idiomatic form of the raw `ds_enumerate_domain_trusts_w`.
+/// Obtains domain trust data for a specified domain. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
@@ -213,6 +236,7 @@ pub fn ds_enumerate_domain_trusts(server_name? : String, flags? : UInt32 = 0U) -
 
 ///|
 /// `DsGetDcNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_name_w`.
+/// Returns the name of a domain controller in a specified domain. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
@@ -242,6 +266,7 @@ pub fn ds_get_dc_name(computer_name? : String, domain_name? : String, domain_gui
 
 ///|
 /// `DsGetDcOpenW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_open_w`.
+/// Opens a new domain controller enumeration operation. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
@@ -272,6 +297,7 @@ pub fn ds_get_dc_open(dns_name : String, option_flags? : UInt32 = 0U, site_name?
 
 ///|
 /// `DsGetDcSiteCoverageW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_dc_site_coverage_w`.
+/// The DsGetDcSiteCoverage function returns the site names of all sites covered by a domain controller. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
@@ -294,6 +320,7 @@ pub fn ds_get_dc_site_coverage(server_name? : String) -> (UInt32, UInt32, UInt64
 
 ///|
 /// `DsGetSiteNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_get_site_name_w`.
+/// The DsGetSiteName function returns the name of the site where a computer resides. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetsitenamew>
@@ -315,6 +342,7 @@ pub fn ds_get_site_name(computer_name? : String) -> (UInt32, UInt64) {
 
 ///|
 /// `DsValidateSubnetNameW` (`NETAPI32.dll`), idiomatic form of the raw `ds_validate_subnet_name_w`.
+/// The DsValidateSubnetName function validates a subnet name in the form xxx.xxx.xxx.xxx/YY. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsvalidatesubnetnamew>
 #cfg(platform="windows")

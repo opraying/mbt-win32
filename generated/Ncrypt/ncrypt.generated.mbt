@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Ncrypt"
 
 ///|
 /// `sizeof(BCryptBufferDesc)` (x64 bytes).
+/// Describes how the BCryptBufferDesc structure contains a set of generic Cryptography API: Next Generation (CNG) buffers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/ns-bcrypt-bcryptbufferdesc>
 pub const SIZEOF_BCryptBufferDesc : Int = 16
 ///|
 /// `sizeof(NCryptAlgorithmName)` (x64 bytes).
+/// Used to contain information about a CNG algorithm.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptalgorithmname>
 pub const SIZEOF_NCryptAlgorithmName : Int = 24
 ///|
 /// `sizeof(NCryptKeyName)` (x64 bytes).
+/// Used to contain information about a CNG key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptkeyname>
 pub const SIZEOF_NCryptKeyName : Int = 24
 ///|
 /// `sizeof(NCryptProviderName)` (x64 bytes).
+/// Used to contain the name of a CNG key storage provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/ns-ncrypt-ncryptprovidername>
 pub const SIZEOF_NCryptProviderName : Int = 16
 
@@ -64,9 +68,11 @@ pub const OFF_NCryptProviderName_pszComment : Int = 8
 
 ///|
 /// Win32 API `NCryptCreatePersistedKey` (`ncrypt.dll`).
+/// Creates a new key and stores it in the specified key storage provider.
 /// - `ph_key`: ptr (buffer)
 /// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_key_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptcreatepersistedkey>
 #cfg(platform="windows")
 #borrow(ph_key)
@@ -74,10 +80,12 @@ pub extern "C" fn n_crypt_create_persisted_key(h_provider : UInt64, ph_key : Byt
 
 ///|
 /// Win32 API `NCryptDecrypt` (`ncrypt.dll`).
+/// Decrypts a block of encrypted data.
 /// - `pb_input`: ptr (addr; optional, 0=NULL)
 /// - `p_padding_info`: ptr (addr; optional, 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdecrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -85,16 +93,20 @@ pub extern "C" fn n_crypt_decrypt(h_key : UInt64, pb_input : UInt64, cb_input : 
 
 ///|
 /// Win32 API `NCryptDeleteKey` (`ncrypt.dll`).
+/// Deletes a CNG key.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptdeletekey>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_delete_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptDeleteKey"
 
 ///|
 /// Win32 API `NCryptEncrypt` (`ncrypt.dll`).
+/// Encrypts a block of data. (NCryptEncrypt)
 /// - `pb_input`: ptr (addr; optional, 0=NULL)
 /// - `p_padding_info`: ptr (addr; optional, 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptencrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -102,8 +114,10 @@ pub extern "C" fn n_crypt_encrypt(h_key : UInt64, pb_input : UInt64, cb_input : 
 
 ///|
 /// Win32 API `NCryptEnumAlgorithms` (`ncrypt.dll`).
+/// Obtains the names of the algorithms that are supported by the specified key storage provider.
 /// - `pdw_alg_count`: ptr (buffer)
 /// - `pp_alg_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumalgorithms>
 #cfg(platform="windows")
 #borrow(pdw_alg_count, pp_alg_list)
@@ -111,9 +125,11 @@ pub extern "C" fn n_crypt_enum_algorithms(h_provider : UInt64, dw_alg_operations
 
 ///|
 /// Win32 API `NCryptEnumKeys` (`ncrypt.dll`).
+/// Obtains the names of the keys that are stored by the provider.
 /// - `psz_scope`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pp_key_name`: ptr (buffer)
 /// - `pp_enum_state`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumkeys>
 #cfg(platform="windows")
 #borrow(pp_key_name, pp_enum_state)
@@ -121,8 +137,10 @@ pub extern "C" fn n_crypt_enum_keys(h_provider : UInt64, psz_scope : UInt64, pp_
 
 ///|
 /// Win32 API `NCryptEnumStorageProviders` (`ncrypt.dll`).
+/// Obtains the names of the registered key storage providers.
 /// - `pdw_provider_count`: ptr (buffer)
 /// - `pp_provider_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptenumstorageproviders>
 #cfg(platform="windows")
 #borrow(pdw_provider_count, pp_provider_list)
@@ -130,10 +148,12 @@ pub extern "C" fn n_crypt_enum_storage_providers(pdw_provider_count : Bytes, pp_
 
 ///|
 /// Win32 API `NCryptExportKey` (`ncrypt.dll`).
+/// Exports a CNG key to a memory BLOB.
 /// - `psz_blob_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_parameter_list`: `*BCryptBufferDesc` (addr; optional, 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptexportkey>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -141,28 +161,36 @@ pub extern "C" fn n_crypt_export_key(h_key : UInt64, h_export_key : UInt64, psz_
 
 ///|
 /// Win32 API `NCryptFinalizeKey` (`ncrypt.dll`).
+/// Completes a CNG key storage key.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfinalizekey>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_finalize_key(h_key : UInt64, dw_flags : UInt32) -> Int32 = "NCryptFinalizeKey"
 
 ///|
 /// Win32 API `NCryptFreeBuffer` (`ncrypt.dll`).
+/// Releases a block of memory allocated by a CNG key storage provider.
 /// - `pv_input`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfreebuffer>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_free_buffer(pv_input : UInt64) -> Int32 = "NCryptFreeBuffer"
 
 ///|
 /// Win32 API `NCryptFreeObject` (`ncrypt.dll`).
+/// Frees a CNG key storage object.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptfreeobject>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_free_object(h_object : UInt64) -> Int32 = "NCryptFreeObject"
 
 ///|
 /// Win32 API `NCryptGetProperty` (`ncrypt.dll`).
+/// Retrieves the value of a named property for a key storage object.
 /// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptgetproperty>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -170,10 +198,12 @@ pub extern "C" fn n_crypt_get_property(h_object : UInt64, psz_property : UInt64,
 
 ///|
 /// Win32 API `NCryptImportKey` (`ncrypt.dll`).
+/// Imports a Cryptography API:_Next Generation (CNG) key from a memory BLOB.
 /// - `psz_blob_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_parameter_list`: `*BCryptBufferDesc` (addr; optional, 0=NULL)
 /// - `ph_key`: ptr (buffer)
 /// - `pb_data`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptimportkey>
 #cfg(platform="windows")
 #borrow(ph_key)
@@ -181,21 +211,27 @@ pub extern "C" fn n_crypt_import_key(h_provider : UInt64, h_import_key : UInt64,
 
 ///|
 /// Win32 API `NCryptIsAlgSupported` (`ncrypt.dll`).
+/// Determines if a CNG key storage provider supports a specific cryptographic algorithm.
 /// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptisalgsupported>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_is_alg_supported(h_provider : UInt64, psz_alg_id : UInt64, dw_flags : UInt32) -> Int32 = "NCryptIsAlgSupported"
 
 ///|
 /// Win32 API `NCryptIsKeyHandle` (`ncrypt.dll`).
+/// Determines if the specified handle is a CNG key handle.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptiskeyhandle>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_is_key_handle(h_key : UInt64) -> Int32 = "NCryptIsKeyHandle"
 
 ///|
 /// Win32 API `NCryptOpenKey` (`ncrypt.dll`).
+/// Opens a key that exists in the specified CNG key storage provider.
 /// - `ph_key`: ptr (buffer)
 /// - `psz_key_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenkey>
 #cfg(platform="windows")
 #borrow(ph_key)
@@ -203,8 +239,10 @@ pub extern "C" fn n_crypt_open_key(h_provider : UInt64, ph_key : Bytes, psz_key_
 
 ///|
 /// Win32 API `NCryptOpenStorageProvider` (`ncrypt.dll`).
+/// Loads and initializes a CNG key storage provider.
 /// - `ph_provider`: ptr (buffer)
 /// - `psz_provider_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptopenstorageprovider>
 #cfg(platform="windows")
 #borrow(ph_provider)
@@ -212,18 +250,22 @@ pub extern "C" fn n_crypt_open_storage_provider(ph_provider : Bytes, psz_provide
 
 ///|
 /// Win32 API `NCryptSetProperty` (`ncrypt.dll`).
+/// Sets the value for a named property for a CNG key storage object.
 /// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_input`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "NCryptSetProperty"
 
 ///|
 /// Win32 API `NCryptSignHash` (`ncrypt.dll`).
+/// Creates a signature of a hash value. (NCryptSignHash)
 /// - `p_padding_info`: ptr (addr; optional, 0=NULL)
 /// - `pb_hash_value`: ptr (addr; 0=NULL)
 /// - `pb_signature`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptsignhash>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -231,9 +273,11 @@ pub extern "C" fn n_crypt_sign_hash(h_key : UInt64, p_padding_info : UInt64, pb_
 
 ///|
 /// Win32 API `NCryptVerifySignature` (`ncrypt.dll`).
+/// Verifies that the specified signature matches the specified hash. (NCryptVerifySignature)
 /// - `p_padding_info`: ptr (addr; optional, 0=NULL)
 /// - `pb_hash_value`: ptr (addr; 0=NULL)
 /// - `pb_signature`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncrypt/nf-ncrypt-ncryptverifysignature>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_verify_signature(h_key : UInt64, p_padding_info : UInt64, pb_hash_value : UInt64, cb_hash_value : UInt32, pb_signature : UInt64, cb_signature : UInt32, dw_flags : UInt32) -> Int32 = "NCryptVerifySignature"

@@ -7,62 +7,80 @@ pub const WIN32_PACKAGE : String = "Fibersapi"
 
 ///|
 /// Win32 API `ConvertFiberToThread` (`KERNEL32.dll`).
+/// Converts the current fiber into a thread.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
 #cfg(platform="windows")
 pub extern "C" fn convert_fiber_to_thread_sys() -> Int32 = "ConvertFiberToThread"
 
 ///|
 /// Win32 API `ConvertThreadToFiber` (`KERNEL32.dll`).
+/// Converts the current thread into a fiber. You must convert a thread into a fiber before you can schedule other fibers. (ConvertThreadToFiber)
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertthreadtofiber>
 #cfg(platform="windows")
 pub extern "C" fn convert_thread_to_fiber(lp_parameter : UInt64) -> UInt64 = "ConvertThreadToFiber"
 
 ///|
 /// Win32 API `ConvertThreadToFiberEx` (`KERNEL32.dll`).
+/// Converts the current thread into a fiber. You must convert a thread into a fiber before you can schedule other fibers. (ConvertThreadToFiberEx)
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertthreadtofiberex>
 #cfg(platform="windows")
 pub extern "C" fn convert_thread_to_fiber_ex(lp_parameter : UInt64, dw_flags : UInt32) -> UInt64 = "ConvertThreadToFiberEx"
 
 ///|
 /// Win32 API `CreateFiber` (`KERNEL32.dll`).
+/// Allocates a fiber object, assigns it a stack, and sets up execution to begin at the specified start address, typically the fiber function. This function does not schedule the fiber. (CreateFiber)
 /// - `lp_start_address`: callback `LPFIBER_START_ROUTINE` (code address)
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfiber>
 #cfg(platform="windows")
 pub extern "C" fn create_fiber(dw_stack_size : UInt64, lp_start_address : UInt64, lp_parameter : UInt64) -> UInt64 = "CreateFiber"
 
 ///|
 /// Win32 API `CreateFiberEx` (`KERNEL32.dll`).
+/// Allocates a fiber object, assigns it a stack, and sets up execution to begin at the specified start address, typically the fiber function. This function does not schedule the fiber. (CreateFiberEx)
 /// - `lp_start_address`: callback `LPFIBER_START_ROUTINE` (code address)
 /// - `lp_parameter`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfiberex>
 #cfg(platform="windows")
 pub extern "C" fn create_fiber_ex(dw_stack_commit_size : UInt64, dw_stack_reserve_size : UInt64, dw_flags : UInt32, lp_start_address : UInt64, lp_parameter : UInt64) -> UInt64 = "CreateFiberEx"
 
 ///|
 /// Win32 API `DeleteFiber` (`KERNEL32.dll`).
+/// Deletes an existing fiber.
 /// - `lp_fiber`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-deletefiber>
 #cfg(platform="windows")
 pub extern "C" fn delete_fiber(lp_fiber : UInt64) -> Unit = "DeleteFiber"
 
 ///|
 /// Win32 API `FlsAlloc` (`KERNEL32.dll`).
+/// Allocates a fiber local storage (FLS) index.
 /// - `lp_callback`: callback `PFLS_CALLBACK_FUNCTION` (code address)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-flsalloc>
 #cfg(platform="windows")
 pub extern "C" fn fls_alloc(lp_callback : UInt64) -> UInt32 = "FlsAlloc"
 
 ///|
 /// Win32 API `FlsFree` (`KERNEL32.dll`).
+/// Releases a fiber local storage (FLS) index, making it available for reuse.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-flsfree>
 #cfg(platform="windows")
 pub extern "C" fn fls_free(dw_fls_index : UInt32) -> Int32 = "FlsFree"
 
 ///|
 /// Win32 API `FlsGetValue` (`KERNEL32.dll`).
+/// Retrieves the value in the calling fiber's fiber local storage (FLS) slot for the specified FLS index. Each fiber has its own slot for each FLS index.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-flsgetvalue>
 #cfg(platform="windows")
 pub extern "C" fn fls_get_value(dw_fls_index : UInt32) -> UInt64 = "FlsGetValue"
@@ -74,26 +92,33 @@ pub extern "C" fn fls_get_value2(dw_tls_index : UInt32) -> UInt64 = "FlsGetValue
 
 ///|
 /// Win32 API `FlsSetValue` (`KERNEL32.dll`).
+/// Stores a value in the calling fiber's fiber local storage (FLS) slot for the specified FLS index. Each fiber has its own slot for each FLS index.
 /// - `lp_fls_data`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-flssetvalue>
 #cfg(platform="windows")
 pub extern "C" fn fls_set_value(dw_fls_index : UInt32, lp_fls_data : UInt64) -> Int32 = "FlsSetValue"
 
 ///|
 /// Win32 API `IsThreadAFiber` (`KERNEL32.dll`).
+/// Determines whether the current thread is a fiber.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fibersapi/nf-fibersapi-isthreadafiber>
 #cfg(platform="windows")
 pub extern "C" fn is_thread_a_fiber() -> Int32 = "IsThreadAFiber"
 
 ///|
 /// Win32 API `SwitchToFiber` (`KERNEL32.dll`).
+/// Schedules a fiber. The function must be called on a fiber.
 /// - `lp_fiber`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-switchtofiber>
 #cfg(platform="windows")
 pub extern "C" fn switch_to_fiber(lp_fiber : UInt64) -> Unit = "SwitchToFiber"
 
 ///|
 /// `ConvertFiberToThread` (`KERNEL32.dll`), idiomatic form of the raw `convert_fiber_to_thread_sys`.
+/// Converts the current fiber into a thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>

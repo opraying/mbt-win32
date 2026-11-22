@@ -23,6 +23,7 @@
 // the GIL before dispatching. A closed object answers RO_E_CLOSED
 // (0x80000013) from its methods and never enters MoonBit.
 
+#include "win32_target.generated.h" /* windows-target.toml floor; before <windows.h> */
 #include <moonbit.h>
 #include <stdint.h>
 #include <stdlib.h>

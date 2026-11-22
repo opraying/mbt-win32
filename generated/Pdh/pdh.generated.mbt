@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Pdh"
 
 ///|
 /// `sizeof(PDH_FMT_COUNTERVALUE)` (x64 bytes).
+/// The PDH_FMT_COUNTERVALUE structure contains the computed value of the counter and its status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue>
 pub const SIZEOF_PDH_FMT_COUNTERVALUE : Int = 16
 
@@ -38,8 +39,10 @@ pub const PDH_INVALID_DATA : UInt32 = 3221228486U
 
 ///|
 /// Win32 API `PdhAddCounterW` (`pdh.dll`).
+/// Adds the specified counter to the query. (Unicode)
 /// - `sz_full_counter_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_counter`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
@@ -47,8 +50,10 @@ pub extern "C" fn pdh_add_counter_w(h_query : UInt64, sz_full_counter_path : UIn
 
 ///|
 /// Win32 API `PdhAddEnglishCounterW` (`pdh.dll`).
+/// Adds the specified language-neutral counter to the query. (Unicode)
 /// - `sz_full_counter_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_counter`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddenglishcounterw>
 #cfg(platform="windows")
 #borrow(ph_counter)
@@ -56,26 +61,34 @@ pub extern "C" fn pdh_add_english_counter_w(h_query : UInt64, sz_full_counter_pa
 
 ///|
 /// Win32 API `PdhCloseQuery` (`pdh.dll`).
+/// Closes all counters contained in the specified query, closes all handles related to the query, and frees all memory associated with the query.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhclosequery>
 #cfg(platform="windows")
 pub extern "C" fn pdh_close_query(h_query : UInt64) -> UInt32 = "PdhCloseQuery"
 
 ///|
 /// Win32 API `PdhCollectQueryData` (`pdh.dll`).
+/// Collects the current raw data value for all counters in the specified query and updates the status code of each counter. (PdhCollectQueryData)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcollectquerydata>
 #cfg(platform="windows")
 pub extern "C" fn pdh_collect_query_data(h_query : UInt64) -> UInt32 = "PdhCollectQueryData"
 
 ///|
 /// Win32 API `PdhConnectMachineW` (`pdh.dll`).
+/// Connects to the specified computer. (Unicode)
 /// - `sz_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinew>
 #cfg(platform="windows")
 pub extern "C" fn pdh_connect_machine_w(sz_machine_name : UInt64) -> UInt32 = "PdhConnectMachineW"
 
 ///|
 /// Win32 API `PdhGetCounterTimeBase` (`pdh.dll`).
+/// Returns the time base of the specified counter.
 /// - `p_time_base`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcountertimebase>
 #cfg(platform="windows")
 #borrow(p_time_base)
@@ -83,15 +96,19 @@ pub extern "C" fn pdh_get_counter_time_base(h_counter : UInt64, p_time_base : By
 
 ///|
 /// Win32 API `PdhGetDllVersion` (`pdh.dll`).
+/// Returns the version of the currently installed Pdh.dll file.
 /// - `lpdw_version`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdllversion>
 #cfg(platform="windows")
 pub extern "C" fn pdh_get_dll_version(lpdw_version : UInt64) -> UInt32 = "PdhGetDllVersion"
 
 ///|
 /// Win32 API `PdhGetFormattedCounterValue` (`pdh.dll`).
+/// Computes a displayable value for the specified counter.
 /// - `lpdw_type`: ptr (addr; optional, 0=NULL)
 /// - `p_value`: `*PDH_FMT_COUNTERVALUE` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcountervalue>
 #cfg(platform="windows")
 #borrow(p_value)
@@ -99,15 +116,19 @@ pub extern "C" fn pdh_get_formatted_counter_value(h_counter : UInt64, dw_format 
 
 ///|
 /// Win32 API `PdhIsRealTimeQuery` (`pdh.dll`).
+/// Determines if the specified query is a real-time query.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhisrealtimequery>
 #cfg(platform="windows")
 pub extern "C" fn pdh_is_real_time_query(h_query : UInt64) -> Int32 = "PdhIsRealTimeQuery"
 
 ///|
 /// Win32 API `PdhLookupPerfIndexByNameW` (`pdh.dll`).
+/// Returns the counter index corresponding to the specified counter name. (Unicode)
 /// - `sz_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `sz_name_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pdw_index`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
 #cfg(platform="windows")
 #borrow(pdw_index)
@@ -115,8 +136,10 @@ pub extern "C" fn pdh_lookup_perf_index_by_name_w(sz_machine_name : UInt64, sz_n
 
 ///|
 /// Win32 API `PdhOpenQueryW` (`pdh.dll`).
+/// Creates a new query that is used to manage the collection of performance data. To use handles to data sources, use the PdhOpenQueryH function. (Unicode)
 /// - `sz_data_source`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_query`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
 #cfg(platform="windows")
 #borrow(ph_query)
@@ -124,19 +147,24 @@ pub extern "C" fn pdh_open_query_w(sz_data_source : UInt64, dw_user_data : UInt6
 
 ///|
 /// Win32 API `PdhRemoveCounter` (`pdh.dll`).
+/// Removes a counter from a query.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhremovecounter>
 #cfg(platform="windows")
 pub extern "C" fn pdh_remove_counter(h_counter : UInt64) -> UInt32 = "PdhRemoveCounter"
 
 ///|
 /// Win32 API `PdhValidatePathW` (`pdh.dll`).
+/// Validates that the counter is present on the computer specified in the counter path. (Unicode)
 /// - `sz_full_path_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathw>
 #cfg(platform="windows")
 pub extern "C" fn pdh_validate_path_w(sz_full_path_buffer : UInt64) -> UInt32 = "PdhValidatePathW"
 
 ///|
 /// `PdhAddCounterW` (`pdh.dll`), idiomatic form of the raw `pdh_add_counter_w`.
+/// Adds the specified counter to the query. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw>
@@ -160,6 +188,7 @@ pub fn pdh_add_counter(query : UInt64, full_counter_path : String, user_data : U
 
 ///|
 /// `PdhConnectMachineW` (`pdh.dll`), idiomatic form of the raw `pdh_connect_machine_w`.
+/// Connects to the specified computer. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinew>
 #cfg(platform="windows")
@@ -178,6 +207,7 @@ pub fn pdh_connect_machine(machine_name? : String) -> UInt32 {
 
 ///|
 /// `PdhLookupPerfIndexByNameW` (`pdh.dll`), idiomatic form of the raw `pdh_lookup_perf_index_by_name_w`.
+/// Returns the counter index corresponding to the specified counter name. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew>
@@ -202,6 +232,7 @@ pub fn pdh_lookup_perf_index_by_name(name_buffer : String, machine_name? : Strin
 
 ///|
 /// `PdhOpenQueryW` (`pdh.dll`), idiomatic form of the raw `pdh_open_query_w`.
+/// Creates a new query that is used to manage the collection of performance data. To use handles to data sources, use the PdhOpenQueryH function. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw>
@@ -224,6 +255,7 @@ pub fn pdh_open_query(user_data : UInt64, data_source? : String) -> (UInt32, UIn
 
 ///|
 /// `PdhValidatePathW` (`pdh.dll`), idiomatic form of the raw `pdh_validate_path_w`.
+/// Validates that the counter is present on the computer specified in the counter path. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathw>
 #cfg(platform="windows")

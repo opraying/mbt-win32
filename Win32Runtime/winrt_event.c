@@ -26,6 +26,7 @@
 // registration slot id (never a raw MoonBit pointer); a slot that MoonBit has
 // already dropped makes Invoke a no-op returning S_OK.
 
+#include "win32_target.generated.h" /* windows-target.toml floor; before <windows.h> */
 #include <moonbit.h>
 #include <stdint.h>
 #include <stdlib.h>

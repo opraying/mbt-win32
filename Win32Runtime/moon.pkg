@@ -9,7 +9,7 @@ import {
 supported_targets = "native"
 
 options(
-  "native-stub": [ "ptr.c", "runtime.c", "winrt_async.c", "winrt_event.c", "com_object.c" ],
+  "native-stub": [ "ptr.c", "runtime.c", "winrt_async.c", "winrt_event.c", "com_object.c", "availability.c" ],
   link: {
     "native": {
       "exports": [

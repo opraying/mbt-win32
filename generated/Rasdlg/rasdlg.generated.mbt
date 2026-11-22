@@ -165,10 +165,12 @@ pub const OFF_RASPBDLGW_reserved2 : Int = 52
 
 ///|
 /// Win32 API `RasDialDlgA` (`RASDLG.dll`).
+/// The RasDialDlg function establishes a RAS connection using a specified phone-book entry and the credentials of the logged-on user. The function displays a stream of dialog boxes that indicate the state of the connection operation. (ANSI)
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_phone_number`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASDIALDLG` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -176,10 +178,12 @@ pub extern "C" fn ras_dial_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, l
 
 ///|
 /// Win32 API `RasDialDlgW` (`RASDLG.dll`).
+/// The RasDialDlg function establishes a RAS connection using a specified phone-book entry and the credentials of the logged-on user. The function displays a stream of dialog boxes that indicate the state of the connection operation. (Unicode)
 /// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_phone_number`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASDIALDLG` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -187,9 +191,11 @@ pub extern "C" fn ras_dial_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, l
 
 ///|
 /// Win32 API `RasEntryDlgA` (`RASDLG.dll`).
+/// The RasEntryDlg function displays modal property sheets that allow a user to manipulate phone-book entries. (ANSI)
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASENTRYDLGA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -197,9 +203,11 @@ pub extern "C" fn ras_entry_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, 
 
 ///|
 /// Win32 API `RasEntryDlgW` (`RASDLG.dll`).
+/// The RasEntryDlg function displays modal property sheets that allow a user to manipulate phone-book entries. (Unicode)
 /// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASENTRYDLGW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -207,9 +215,11 @@ pub extern "C" fn ras_entry_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, 
 
 ///|
 /// Win32 API `RasPhonebookDlgA` (`RASDLG.dll`).
+/// The RasPhonebookDlg function displays the main Dial-Up Networking dialog box. (ANSI)
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASPBDLGA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -217,9 +227,11 @@ pub extern "C" fn ras_phonebook_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt
 
 ///|
 /// Win32 API `RasPhonebookDlgW` (`RASDLG.dll`).
+/// The RasPhonebookDlg function displays the main Dial-Up Networking dialog box. (Unicode)
 /// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASPBDLGW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)

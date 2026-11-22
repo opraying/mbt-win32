@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Dmoreg"
 
 ///|
 /// `sizeof(DMO_PARTIAL_MEDIATYPE)` (x64 bytes).
+/// The DMO_PARTIAL_MEDIATYPE structure partially describes a media type used by a Microsoft DirectX Media Object (DMO). The DMO registration functions use this structure to specify supported media types.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/ns-dmoreg-dmo_partial_mediatype>
 pub const SIZEOF_DMO_PARTIAL_MEDIATYPE : Int = 32
 
@@ -19,6 +20,7 @@ pub const OFF_DMO_PARTIAL_MEDIATYPE_subtype : Int = 16
 
 ///|
 /// Win32 API `DMOGetName` (`msdmo.dll`).
+/// The DMOGetName function retrieves the name of a DMO from the registry.
 /// - `clsid_dmo`: `*Guid` (buffer)
 /// - `sz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/nf-dmoreg-dmogetname>
@@ -28,6 +30,7 @@ pub extern "C" fn dmo_get_name(clsid_dmo : Bytes, sz_name : UInt64) -> Int32 = "
 
 ///|
 /// Win32 API `DMORegister` (`msdmo.dll`).
+/// The DMORegister function registers a DMO.
 /// - `sz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `clsid_dmo`: `*Guid` (buffer)
 /// - `guid_category`: `*Guid` (buffer)
@@ -40,6 +43,7 @@ pub extern "C" fn dmo_register(sz_name : UInt64, clsid_dmo : Bytes, guid_categor
 
 ///|
 /// Win32 API `DMOUnregister` (`msdmo.dll`).
+/// The DMOUnregister function unregisters a DMO.
 /// - `clsid_dmo`: `*Guid` (buffer)
 /// - `guid_category`: `*Guid` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmoreg/nf-dmoreg-dmounregister>

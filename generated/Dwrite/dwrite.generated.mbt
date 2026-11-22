@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Dwrite"
 
 ///|
 /// `sizeof(DWRITE_GLYPH_RUN)` (x64 bytes).
+/// Contains the information needed by renderers to draw glyph runs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_glyph_run>
 pub const SIZEOF_DWRITE_GLYPH_RUN : Int = 48
 ///|
 /// `sizeof(DWRITE_MATRIX)` (x64 bytes).
+/// The DWRITE_MATRIX structure specifies the graphics transform to be applied to rendered glyphs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_matrix>
 pub const SIZEOF_DWRITE_MATRIX : Int = 24
 ///|
 /// `sizeof(DWRITE_TRIMMING)` (x64 bytes).
+/// Specifies the trimming option for text overflowing the layout box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/ns-dwrite-dwrite_trimming>
 pub const SIZEOF_DWRITE_TRIMMING : Int = 12
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
+/// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 
@@ -89,8 +93,10 @@ pub const DWRITE_FACTORY_TYPE_SHARED : Int32 = 0
 
 ///|
 /// Win32 API `DWriteCreateFactory` (`DWrite.dll`).
+/// Creates a DirectWrite factory object that is used for subsequent creation of individual DirectWrite objects.
 /// - `iid`: `*Guid` (buffer)
 /// - `factory`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-dwritecreatefactory>
 #cfg(platform="windows")
 #borrow(iid, factory)
@@ -116,6 +122,7 @@ pub fn iid_id_write_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteFactory` (inherits `IUnknown`).
+/// Used to create all subsequent DirectWrite objects. This interface is the root factory interface for all DirectWrite objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefactory>
 pub struct IDWriteFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -170,126 +177,168 @@ pub fn IDWriteFactory::add_ref(self : IDWriteFactory) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDWriteFactory::GetSystemFontCollection`
+/// Gets an object which represents the set of installed fonts.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-getsystemfontcollection>
 pub fn IDWriteFactory::get_system_font_collection(self : IDWriteFactory, font_collection : UInt64, check_for_updates : Int32) -> Int32 {
   self.ptr.call2(3, font_collection, check_for_updates.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[4]: `IDWriteFactory::CreateCustomFontCollection`
+/// Creates a font collection using a custom font collection loader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createcustomfontcollection>
 pub fn IDWriteFactory::create_custom_font_collection(self : IDWriteFactory, collection_loader : UInt64, collection_key : UInt64, collection_key_size : UInt32, font_collection : UInt64) -> Int32 {
   self.ptr.call4(4, collection_loader, collection_key, collection_key_size.to_uint64(), font_collection)
 }
 
 ///|
 /// vtable[5]: `IDWriteFactory::RegisterFontCollectionLoader`
+/// Registers a custom font collection loader with the factory object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-registerfontcollectionloader>
 pub fn IDWriteFactory::register_font_collection_loader(self : IDWriteFactory, font_collection_loader : UInt64) -> Int32 {
   self.ptr.call1(5, font_collection_loader)
 }
 
 ///|
 /// vtable[6]: `IDWriteFactory::UnregisterFontCollectionLoader`
+/// Unregisters a custom font collection loader that was previously registered using RegisterFontCollectionLoader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-unregisterfontcollectionloader>
 pub fn IDWriteFactory::unregister_font_collection_loader(self : IDWriteFactory, font_collection_loader : UInt64) -> Int32 {
   self.ptr.call1(6, font_collection_loader)
 }
 
 ///|
 /// vtable[7]: `IDWriteFactory::CreateFontFileReference`
+/// Creates a font file reference object from a local font file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createfontfilereference>
 pub fn IDWriteFactory::create_font_file_reference(self : IDWriteFactory, file_path : UInt64, last_write_time : UInt64, font_file : UInt64) -> Int32 {
   self.ptr.call3(7, file_path, last_write_time, font_file)
 }
 
 ///|
 /// vtable[8]: `IDWriteFactory::CreateCustomFontFileReference`
+/// Creates a reference to an application-specific font file resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createcustomfontfilereference>
 pub fn IDWriteFactory::create_custom_font_file_reference(self : IDWriteFactory, font_file_reference_key : UInt64, font_file_reference_key_size : UInt32, font_file_loader : UInt64, font_file : UInt64) -> Int32 {
   self.ptr.call4(8, font_file_reference_key, font_file_reference_key_size.to_uint64(), font_file_loader, font_file)
 }
 
 ///|
 /// vtable[9]: `IDWriteFactory::CreateFontFace`
+/// Creates an object that represents a font face.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createfontface>
 pub fn IDWriteFactory::create_font_face(self : IDWriteFactory, font_face_type : Int32, number_of_files : UInt32, font_files : UInt64, face_index : UInt32, font_face_simulation_flags : Int32, font_face : UInt64) -> Int32 {
   self.ptr.call6(9, font_face_type.to_int64().reinterpret_as_uint64(), number_of_files.to_uint64(), font_files, face_index.to_uint64(), font_face_simulation_flags.to_int64().reinterpret_as_uint64(), font_face)
 }
 
 ///|
 /// vtable[10]: `IDWriteFactory::CreateRenderingParams`
+/// Creates a rendering parameters object with default settings for the primary monitor. Different monitors may have different rendering parameters, for more information see the How to Add Support for Multiple Monitors topic.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createrenderingparams>
 pub fn IDWriteFactory::create_rendering_params(self : IDWriteFactory, rendering_params : UInt64) -> Int32 {
   self.ptr.call1(10, rendering_params)
 }
 
 ///|
 /// vtable[11]: `IDWriteFactory::CreateMonitorRenderingParams`
+/// Creates a rendering parameters object with default settings for the specified monitor. In most cases, this is the preferred way to create a rendering parameters object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createmonitorrenderingparams>
 pub fn IDWriteFactory::create_monitor_rendering_params(self : IDWriteFactory, monitor : UInt64, rendering_params : UInt64) -> Int32 {
   self.ptr.call2(11, monitor, rendering_params)
 }
 
 ///|
 /// vtable[12]: `IDWriteFactory::CreateCustomRenderingParams`
+/// Creates a rendering parameters object with the specified properties. (IDWriteFactory.CreateCustomRenderingParams)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createcustomrenderingparams>
 pub fn IDWriteFactory::create_custom_rendering_params(self : IDWriteFactory, gamma : Float, enhanced_contrast : Float, clear_type_level : Float, pixel_geometry : Int32, rendering_mode : Int32, rendering_params : UInt64) -> Int32 {
   self.ptr.callf_i64(12, @Win32Runtime.f32_arg(gamma), @Win32Runtime.f32_arg(enhanced_contrast), @Win32Runtime.f32_arg(clear_type_level), pixel_geometry.to_int64().reinterpret_as_uint64(), rendering_mode.to_int64().reinterpret_as_uint64(), rendering_params, 7).to_int()
 }
 
 ///|
 /// vtable[13]: `IDWriteFactory::RegisterFontFileLoader`
+/// Registers a font file loader with DirectWrite.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-registerfontfileloader>
 pub fn IDWriteFactory::register_font_file_loader(self : IDWriteFactory, font_file_loader : UInt64) -> Int32 {
   self.ptr.call1(13, font_file_loader)
 }
 
 ///|
 /// vtable[14]: `IDWriteFactory::UnregisterFontFileLoader`
+/// Unregisters a font file loader that was previously registered with the DirectWrite font system using RegisterFontFileLoader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-unregisterfontfileloader>
 pub fn IDWriteFactory::unregister_font_file_loader(self : IDWriteFactory, font_file_loader : UInt64) -> Int32 {
   self.ptr.call1(14, font_file_loader)
 }
 
 ///|
 /// vtable[15]: `IDWriteFactory::CreateTextFormat`
+/// Creates a text format object used for text layout. (IDWriteFactory.CreateTextFormat)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createtextformat>
 pub fn IDWriteFactory::create_text_format(self : IDWriteFactory, font_family_name : UInt64, font_collection : UInt64, font_weight : Int32, font_style : Int32, font_stretch : Int32, font_size : Float, locale_name : UInt64, text_format : UInt64) -> Int32 {
   self.ptr.callf12_i64(15, font_family_name, font_collection, font_weight.to_int64().reinterpret_as_uint64(), font_style.to_int64().reinterpret_as_uint64(), font_stretch.to_int64().reinterpret_as_uint64(), @Win32Runtime.f32_arg(font_size), locale_name, text_format, 0UL, 0UL, 0UL, 0UL, 32).to_int()
 }
 
 ///|
 /// vtable[16]: `IDWriteFactory::CreateTypography`
+/// Creates a typography object for use in a text layout.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createtypography>
 pub fn IDWriteFactory::create_typography(self : IDWriteFactory, typography : UInt64) -> Int32 {
   self.ptr.call1(16, typography)
 }
 
 ///|
 /// vtable[17]: `IDWriteFactory::GetGdiInterop`
+/// Creates an object that is used for interoperability with GDI.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-getgdiinterop>
 pub fn IDWriteFactory::get_gdi_interop(self : IDWriteFactory, gdi_interop : UInt64) -> Int32 {
   self.ptr.call1(17, gdi_interop)
 }
 
 ///|
 /// vtable[18]: `IDWriteFactory::CreateTextLayout`
+/// Takes a string, text format, and associated constraints, and produces an object that represents the fully analyzed and formatted result.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createtextlayout>
 pub fn IDWriteFactory::create_text_layout(self : IDWriteFactory, string : UInt64, string_length : UInt32, text_format : UInt64, max_width : Float, max_height : Float, text_layout : UInt64) -> Int32 {
   self.ptr.callf_i64(18, string, string_length.to_uint64(), text_format, @Win32Runtime.f32_arg(max_width), @Win32Runtime.f32_arg(max_height), text_layout, 24).to_int()
 }
 
 ///|
 /// vtable[19]: `IDWriteFactory::CreateGdiCompatibleTextLayout`
+/// Takes a string, format, and associated constraints, and produces an object representing the result, formatted for a particular display resolution and measuring mode.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-creategdicompatibletextlayout>
 pub fn IDWriteFactory::create_gdi_compatible_text_layout(self : IDWriteFactory, string : UInt64, string_length : UInt32, text_format : UInt64, layout_width : Float, layout_height : Float, pixels_per_dip : Float, transform : UInt64, use_gdi_natural : Int32, text_layout : UInt64) -> Int32 {
   self.ptr.callf12_i64(19, string, string_length.to_uint64(), text_format, @Win32Runtime.f32_arg(layout_width), @Win32Runtime.f32_arg(layout_height), @Win32Runtime.f32_arg(pixels_per_dip), transform, use_gdi_natural.to_int64().reinterpret_as_uint64(), text_layout, 0UL, 0UL, 0UL, 56).to_int()
 }
 
 ///|
 /// vtable[20]: `IDWriteFactory::CreateEllipsisTrimmingSign`
+/// Creates an inline object for trimming, using an ellipsis as the omission sign.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createellipsistrimmingsign>
 pub fn IDWriteFactory::create_ellipsis_trimming_sign(self : IDWriteFactory, text_format : UInt64, trimming_sign : UInt64) -> Int32 {
   self.ptr.call2(20, text_format, trimming_sign)
 }
 
 ///|
 /// vtable[21]: `IDWriteFactory::CreateTextAnalyzer`
+/// Returns an interface for performing text analysis.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createtextanalyzer>
 pub fn IDWriteFactory::create_text_analyzer(self : IDWriteFactory, text_analyzer : UInt64) -> Int32 {
   self.ptr.call1(21, text_analyzer)
 }
 
 ///|
 /// vtable[22]: `IDWriteFactory::CreateNumberSubstitution`
+/// Creates a number substitution object using a locale name, substitution method, and an indicator whether to ignore user overrides (use NLS defaults for the given culture instead).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createnumbersubstitution>
 pub fn IDWriteFactory::create_number_substitution(self : IDWriteFactory, substitution_method : Int32, locale_name : UInt64, ignore_user_override : Int32, number_substitution : UInt64) -> Int32 {
   self.ptr.call4(22, substitution_method.to_int64().reinterpret_as_uint64(), locale_name, ignore_user_override.to_int64().reinterpret_as_uint64(), number_substitution)
 }
 
 ///|
 /// vtable[23]: `IDWriteFactory::CreateGlyphRunAnalysis`
+/// Creates a glyph run analysis object, which encapsulates information used to render a glyph run. (IDWriteFactory.CreateGlyphRunAnalysis)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefactory-createglyphrunanalysis>
 pub fn IDWriteFactory::create_glyph_run_analysis(self : IDWriteFactory, glyph_run : UInt64, pixels_per_dip : Float, transform : UInt64, rendering_mode : Int32, measuring_mode : Int32, baseline_origin_x : Float, baseline_origin_y : Float, glyph_run_analysis : UInt64) -> Int32 {
   self.ptr.callf12_i64(23, glyph_run, @Win32Runtime.f32_arg(pixels_per_dip), transform, rendering_mode.to_int64().reinterpret_as_uint64(), measuring_mode.to_int64().reinterpret_as_uint64(), @Win32Runtime.f32_arg(baseline_origin_x), @Win32Runtime.f32_arg(baseline_origin_y), glyph_run_analysis, 0UL, 0UL, 0UL, 0UL, 98).to_int()
 }
@@ -314,6 +363,7 @@ pub fn iid_id_write_font_collection() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteFontCollection` (inherits `IUnknown`).
+/// An object that encapsulates a set of fonts, such as the set of fonts installed on the system, or the set of fonts in a particular directory. (IDWriteFontCollection)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritefontcollection>
 pub struct IDWriteFontCollection {
   priv ptr : @Win32Runtime.ComPtr
@@ -368,24 +418,32 @@ pub fn IDWriteFontCollection::add_ref(self : IDWriteFontCollection) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDWriteFontCollection::GetFontFamilyCount`
+/// Gets the number of font families in the collection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontcollection-getfontfamilycount>
 pub fn IDWriteFontCollection::get_font_family_count(self : IDWriteFontCollection) -> UInt32 {
   self.ptr.call0(3).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[4]: `IDWriteFontCollection::GetFontFamily`
+/// Creates a font family object given a zero-based font family index.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontcollection-getfontfamily>
 pub fn IDWriteFontCollection::get_font_family(self : IDWriteFontCollection, index : UInt32, font_family : UInt64) -> Int32 {
   self.ptr.call2(4, index.to_uint64(), font_family)
 }
 
 ///|
 /// vtable[5]: `IDWriteFontCollection::FindFamilyName`
+/// Finds the font family with the specified family name.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontcollection-findfamilyname>
 pub fn IDWriteFontCollection::find_family_name(self : IDWriteFontCollection, family_name : UInt64, index : UInt64, exists : UInt64) -> Int32 {
   self.ptr.call3(5, family_name, index, exists)
 }
 
 ///|
 /// vtable[6]: `IDWriteFontCollection::GetFontFromFontFace`
+/// Gets the font object that corresponds to the same physical font as the specified font face object. The specified physical font must belong to the font collection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritefontcollection-getfontfromfontface>
 pub fn IDWriteFontCollection::get_font_from_font_face(self : IDWriteFontCollection, font_face : UInt64, font : UInt64) -> Int32 {
   self.ptr.call2(6, font_face, font)
 }
@@ -410,6 +468,7 @@ pub fn iid_id_write_text_format() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IDWriteTextFormat` (inherits `IUnknown`).
+/// The IDWriteTextFormat interface describes the font and paragraph properties used to format text, and it describes locale information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nn-dwrite-idwritetextformat>
 pub struct IDWriteTextFormat {
   priv ptr : @Win32Runtime.ComPtr
@@ -464,150 +523,200 @@ pub fn IDWriteTextFormat::add_ref(self : IDWriteTextFormat) -> UInt32 {
 
 ///|
 /// vtable[3]: `IDWriteTextFormat::SetTextAlignment`
+/// Sets the alignment of text in a paragraph, relative to the leading and trailing edge of a layout box for a IDWriteTextFormat interface.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-settextalignment>
 pub fn IDWriteTextFormat::set_text_alignment(self : IDWriteTextFormat, text_alignment : Int32) -> Int32 {
   self.ptr.call1(3, text_alignment.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[4]: `IDWriteTextFormat::SetParagraphAlignment`
+/// Sets the alignment option of a paragraph relative to the layout box's top and bottom edge.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setparagraphalignment>
 pub fn IDWriteTextFormat::set_paragraph_alignment(self : IDWriteTextFormat, paragraph_alignment : Int32) -> Int32 {
   self.ptr.call1(4, paragraph_alignment.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[5]: `IDWriteTextFormat::SetWordWrapping`
+/// Sets the word wrapping option.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setwordwrapping>
 pub fn IDWriteTextFormat::set_word_wrapping(self : IDWriteTextFormat, word_wrapping : Int32) -> Int32 {
   self.ptr.call1(5, word_wrapping.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[6]: `IDWriteTextFormat::SetReadingDirection`
+/// Sets the paragraph reading direction.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setreadingdirection>
 pub fn IDWriteTextFormat::set_reading_direction(self : IDWriteTextFormat, reading_direction : Int32) -> Int32 {
   self.ptr.call1(6, reading_direction.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[7]: `IDWriteTextFormat::SetFlowDirection`
+/// Sets the paragraph flow direction.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setflowdirection>
 pub fn IDWriteTextFormat::set_flow_direction(self : IDWriteTextFormat, flow_direction : Int32) -> Int32 {
   self.ptr.call1(7, flow_direction.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[8]: `IDWriteTextFormat::SetIncrementalTabStop`
+/// Sets a fixed distance between two adjacent tab stops.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setincrementaltabstop>
 pub fn IDWriteTextFormat::set_incremental_tab_stop(self : IDWriteTextFormat, incremental_tab_stop : Float) -> Int32 {
   self.ptr.callf_i64(8, @Win32Runtime.f32_arg(incremental_tab_stop), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
 /// vtable[9]: `IDWriteTextFormat::SetTrimming`
+/// Sets trimming options for text overflowing the layout width.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-settrimming>
 pub fn IDWriteTextFormat::set_trimming(self : IDWriteTextFormat, trimming_options : UInt64, trimming_sign : UInt64) -> Int32 {
   self.ptr.call2(9, trimming_options, trimming_sign)
 }
 
 ///|
 /// vtable[10]: `IDWriteTextFormat::SetLineSpacing`
+/// Sets the line spacing.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-setlinespacing>
 pub fn IDWriteTextFormat::set_line_spacing(self : IDWriteTextFormat, line_spacing_method : Int32, line_spacing : Float, baseline : Float) -> Int32 {
   self.ptr.callf_i64(10, line_spacing_method.to_int64().reinterpret_as_uint64(), @Win32Runtime.f32_arg(line_spacing), @Win32Runtime.f32_arg(baseline), 0UL, 0UL, 0UL, 6).to_int()
 }
 
 ///|
 /// vtable[11]: `IDWriteTextFormat::GetTextAlignment`
+/// Gets the alignment option of text relative to the layout box's leading and trailing edge.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-gettextalignment>
 pub fn IDWriteTextFormat::get_text_alignment(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(11)
 }
 
 ///|
 /// vtable[12]: `IDWriteTextFormat::GetParagraphAlignment`
+/// Gets the alignment option of a paragraph which is relative to the top and bottom edges of a layout box.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getparagraphalignment>
 pub fn IDWriteTextFormat::get_paragraph_alignment(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(12)
 }
 
 ///|
 /// vtable[13]: `IDWriteTextFormat::GetWordWrapping`
+/// Gets the word wrapping option.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getwordwrapping>
 pub fn IDWriteTextFormat::get_word_wrapping(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(13)
 }
 
 ///|
 /// vtable[14]: `IDWriteTextFormat::GetReadingDirection`
+/// Gets the current reading direction for text in a paragraph.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getreadingdirection>
 pub fn IDWriteTextFormat::get_reading_direction(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(14)
 }
 
 ///|
 /// vtable[15]: `IDWriteTextFormat::GetFlowDirection`
+/// Gets the direction that text lines flow.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getflowdirection>
 pub fn IDWriteTextFormat::get_flow_direction(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(15)
 }
 
 ///|
 /// vtable[16]: `IDWriteTextFormat::GetIncrementalTabStop`
+/// Gets the incremental tab stop position.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getincrementaltabstop>
 pub fn IDWriteTextFormat::get_incremental_tab_stop(self : IDWriteTextFormat) -> Float {
   self.ptr.callf_f32(16, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[17]: `IDWriteTextFormat::GetTrimming`
+/// Gets the trimming options for text that overflows the layout box.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-gettrimming>
 pub fn IDWriteTextFormat::get_trimming(self : IDWriteTextFormat, trimming_options : UInt64, trimming_sign : UInt64) -> Int32 {
   self.ptr.call2(17, trimming_options, trimming_sign)
 }
 
 ///|
 /// vtable[18]: `IDWriteTextFormat::GetLineSpacing`
+/// Gets the line spacing adjustment set for a multiline text paragraph. (IDWriteTextFormat.GetLineSpacing)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getlinespacing>
 pub fn IDWriteTextFormat::get_line_spacing(self : IDWriteTextFormat, line_spacing_method : UInt64, line_spacing : UInt64, baseline : UInt64) -> Int32 {
   self.ptr.call3(18, line_spacing_method, line_spacing, baseline)
 }
 
 ///|
 /// vtable[19]: `IDWriteTextFormat::GetFontCollection`
+/// Gets the current font collection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontcollection>
 pub fn IDWriteTextFormat::get_font_collection(self : IDWriteTextFormat, font_collection : UInt64) -> Int32 {
   self.ptr.call1(19, font_collection)
 }
 
 ///|
 /// vtable[20]: `IDWriteTextFormat::GetFontFamilyNameLength`
+/// Gets the length of the font family name.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontfamilynamelength>
 pub fn IDWriteTextFormat::get_font_family_name_length(self : IDWriteTextFormat) -> UInt32 {
   self.ptr.call0(20).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[21]: `IDWriteTextFormat::GetFontFamilyName`
+/// Gets a copy of the font family name.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontfamilyname>
 pub fn IDWriteTextFormat::get_font_family_name(self : IDWriteTextFormat, font_family_name : UInt64, name_size : UInt32) -> Int32 {
   self.ptr.call2(21, font_family_name, name_size.to_uint64())
 }
 
 ///|
 /// vtable[22]: `IDWriteTextFormat::GetFontWeight`
+/// Gets the font weight of the text.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontweight>
 pub fn IDWriteTextFormat::get_font_weight(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(22)
 }
 
 ///|
 /// vtable[23]: `IDWriteTextFormat::GetFontStyle`
+/// Gets the font style of the text.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontstyle>
 pub fn IDWriteTextFormat::get_font_style(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(23)
 }
 
 ///|
 /// vtable[24]: `IDWriteTextFormat::GetFontStretch`
+/// Gets the font stretch of the text.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontstretch>
 pub fn IDWriteTextFormat::get_font_stretch(self : IDWriteTextFormat) -> Int32 {
   self.ptr.call0(24)
 }
 
 ///|
 /// vtable[25]: `IDWriteTextFormat::GetFontSize`
+/// Gets the font size in DIP unites.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getfontsize>
 pub fn IDWriteTextFormat::get_font_size(self : IDWriteTextFormat) -> Float {
   self.ptr.callf_f32(25, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[26]: `IDWriteTextFormat::GetLocaleNameLength`
+/// Gets the length of the locale name.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getlocalenamelength>
 pub fn IDWriteTextFormat::get_locale_name_length(self : IDWriteTextFormat) -> UInt32 {
   self.ptr.call0(26).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[27]: `IDWriteTextFormat::GetLocaleName`
+/// Gets a copy of the locale name.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getlocalename>
 pub fn IDWriteTextFormat::get_locale_name(self : IDWriteTextFormat, locale_name : UInt64, name_size : UInt32) -> Int32 {
   self.ptr.call2(27, locale_name, name_size.to_uint64())
 }

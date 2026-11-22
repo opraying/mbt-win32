@@ -7,54 +7,67 @@ pub const WIN32_PACKAGE : String = "Commdlg"
 
 ///|
 /// `sizeof(CHOOSECOLORA)` (x64 bytes).
+/// The CHOOSECOLORA (ANSI) structure (commdlg.h) contains information the ChooseColor function uses to initialize the Color dialog box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolora>
 pub const SIZEOF_CHOOSECOLORA : Int = 72
 ///|
 /// `sizeof(CHOOSECOLORW)` (x64 bytes).
+/// The CHOOSECOLORW (Unicode) structure (commdlg.h) contains information the ChooseColor function uses to initialize the Color dialog box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolorw>
 pub const SIZEOF_CHOOSECOLORW : Int = 72
 ///|
 /// `sizeof(CHOOSEFONTA)` (x64 bytes).
+/// Contains information that the ChooseFont function uses to initialize the Font dialog box. After the user closes the dialog box, the system returns information about the user's selection in this structure. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefonta>
 pub const SIZEOF_CHOOSEFONTA : Int = 104
 ///|
 /// `sizeof(CHOOSEFONTW)` (x64 bytes).
+/// Contains information that the ChooseFont function uses to initialize the Font dialog box. After the user closes the dialog box, the system returns information about the user's selection in this structure. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefontw>
 pub const SIZEOF_CHOOSEFONTW : Int = 104
 ///|
 /// `sizeof(FINDREPLACEA)` (x64 bytes).
+/// Contains information that the FindText and ReplaceText functions use to initialize the Find and Replace dialog boxes. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacea>
 pub const SIZEOF_FINDREPLACEA : Int = 80
 ///|
 /// `sizeof(FINDREPLACEW)` (x64 bytes).
+/// Contains information that the FindText and ReplaceText functions use to initialize the Find and Replace dialog boxes. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacew>
 pub const SIZEOF_FINDREPLACEW : Int = 80
 ///|
 /// `sizeof(OPENFILENAMEA)` (x64 bytes).
+/// Contains information that the GetOpenFileName and GetSaveFileName functions use to initialize an Open or Save As dialog box. After the user closes the dialog box, the system returns information about the user's selection in this structure. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamea>
 pub const SIZEOF_OPENFILENAMEA : Int = 152
 ///|
 /// `sizeof(OPENFILENAMEW)` (x64 bytes).
+/// Contains information that the GetOpenFileName and GetSaveFileName functions use to initialize an Open or Save As dialog box. After the user closes the dialog box, the system returns information about the user's selection in this structure. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamew>
 pub const SIZEOF_OPENFILENAMEW : Int = 152
 ///|
 /// `sizeof(PAGESETUPDLGA)` (x64 bytes).
+/// Contains information the PageSetupDlg function uses to initialize the Page Setup dialog box. After the user closes the dialog box, the system returns information about the user-defined page parameters in this structure. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlga>
 pub const SIZEOF_PAGESETUPDLGA : Int = 128
 ///|
 /// `sizeof(PAGESETUPDLGW)` (x64 bytes).
+/// Contains information the PageSetupDlg function uses to initialize the Page Setup dialog box. After the user closes the dialog box, the system returns information about the user-defined page parameters in this structure. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlgw>
 pub const SIZEOF_PAGESETUPDLGW : Int = 128
 ///|
 /// `sizeof(PRINTDLGA)` (x64 bytes).
+/// Contains information that the PrintDlg function uses to initialize the Print Dialog Box. After the user closes the dialog box, the system uses this structure to return information about the user's selections. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlga>
 pub const SIZEOF_PRINTDLGA : Int = 120
 ///|
 /// `sizeof(PRINTDLGEXW)` (x64 bytes).
+/// Contains information that the PrintDlgEx function uses to initialize the Print property sheet. After the user closes the property sheet, the system uses this structure to return information about the user's selections. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgexw>
 pub const SIZEOF_PRINTDLGEXW : Int = 136
 ///|
 /// `sizeof(PRINTDLGW)` (x64 bytes).
+/// Contains information that the PrintDlg function uses to initialize the Print Dialog Box. After the user closes the dialog box, the system uses this structure to return information about the user's selections. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgw>
 pub const SIZEOF_PRINTDLGW : Int = 120
 
@@ -683,6 +696,7 @@ pub extern "C" fn choose_color_a(param0 : Bytes) -> Int32 = "ChooseColorA"
 
 ///|
 /// Win32 API `ChooseColorW` (`COMDLG32.dll`).
+/// Wide string version of ChooseColor
 /// - `param0`: `*CHOOSECOLORW` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosecolorw>
 #cfg(platform="windows")
@@ -691,6 +705,7 @@ pub extern "C" fn choose_color_w(param0 : Bytes) -> Int32 = "ChooseColorW"
 
 ///|
 /// Win32 API `ChooseFontA` (`COMDLG32.dll`).
+/// ASCII version of ChooseFont
 /// - `param0`: `*CHOOSEFONTA` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefonta>
 #cfg(platform="windows")
@@ -699,6 +714,7 @@ pub extern "C" fn choose_font_a(param0 : Bytes) -> Int32 = "ChooseFontA"
 
 ///|
 /// Win32 API `ChooseFontW` (`COMDLG32.dll`).
+/// Wide string version of ChooseFont
 /// - `param0`: `*CHOOSEFONTW` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefontw>
 #cfg(platform="windows")
@@ -707,13 +723,17 @@ pub extern "C" fn choose_font_w(param0 : Bytes) -> Int32 = "ChooseFontW"
 
 ///|
 /// Win32 API `CommDlgExtendedError` (`COMDLG32.dll`).
+/// The CommDlgExtendedError function (commdlg.h) returns a common dialog box error code.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-commdlgextendederror>
 #cfg(platform="windows")
 pub extern "C" fn comm_dlg_extended_error() -> UInt32 = "CommDlgExtendedError"
 
 ///|
 /// Win32 API `FindTextA` (`COMDLG32.dll`).
+/// Creates a system-defined modeless Find dialog box that lets the user specify a string to search for and options to use when searching for text in a document. (ANSI)
 /// - `param0`: `*FINDREPLACEA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtexta>
 #cfg(platform="windows")
 #borrow(param0)
@@ -721,7 +741,9 @@ pub extern "C" fn find_text_a(param0 : Bytes) -> UInt64 = "FindTextA"
 
 ///|
 /// Win32 API `FindTextW` (`COMDLG32.dll`).
+/// Creates a system-defined modeless Find dialog box that lets the user specify a string to search for and options to use when searching for text in a document. (Unicode)
 /// - `param0`: `*FINDREPLACEW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtextw>
 #cfg(platform="windows")
 #borrow(param0)
@@ -729,23 +751,29 @@ pub extern "C" fn find_text_w(param0 : Bytes) -> UInt64 = "FindTextW"
 
 ///|
 /// Win32 API `GetFileTitleA` (`COMDLG32.dll`).
+/// Retrieves the name of the specified file. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlea>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_a(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleA"
 
 ///|
 /// Win32 API `GetFileTitleW` (`COMDLG32.dll`).
+/// Retrieves the name of the specified file. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_w(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleW"
 
 ///|
 /// Win32 API `GetOpenFileNameA` (`COMDLG32.dll`).
+/// Creates an Open dialog box that lets the user specify the drive, directory, and the name of a file or set of files to be opened. (ANSI)
 /// - `param0`: `*OPENFILENAMEA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamea>
 #cfg(platform="windows")
 #borrow(param0)
@@ -753,7 +781,9 @@ pub extern "C" fn get_open_file_name_a(param0 : Bytes) -> Int32 = "GetOpenFileNa
 
 ///|
 /// Win32 API `GetOpenFileNameW` (`COMDLG32.dll`).
+/// Creates an Open dialog box that lets the user specify the drive, directory, and the name of a file or set of files to be opened. (Unicode)
 /// - `param0`: `*OPENFILENAMEW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamew>
 #cfg(platform="windows")
 #borrow(param0)
@@ -761,7 +791,9 @@ pub extern "C" fn get_open_file_name_w(param0 : Bytes) -> Int32 = "GetOpenFileNa
 
 ///|
 /// Win32 API `GetSaveFileNameA` (`COMDLG32.dll`).
+/// Creates a Save dialog box that lets the user specify the drive, directory, and name of a file to save. (ANSI)
 /// - `param0`: `*OPENFILENAMEA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamea>
 #cfg(platform="windows")
 #borrow(param0)
@@ -769,7 +801,9 @@ pub extern "C" fn get_save_file_name_a(param0 : Bytes) -> Int32 = "GetSaveFileNa
 
 ///|
 /// Win32 API `GetSaveFileNameW` (`COMDLG32.dll`).
+/// Creates a Save dialog box that lets the user specify the drive, directory, and name of a file to save. (Unicode)
 /// - `param0`: `*OPENFILENAMEW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamew>
 #cfg(platform="windows")
 #borrow(param0)
@@ -777,6 +811,7 @@ pub extern "C" fn get_save_file_name_w(param0 : Bytes) -> Int32 = "GetSaveFileNa
 
 ///|
 /// Win32 API `PageSetupDlgA` (`COMDLG32.dll`).
+/// ASCII version of PageSetupDlg
 /// - `param0`: `*PAGESETUPDLGA` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlga>
 #cfg(platform="windows")
@@ -785,6 +820,7 @@ pub extern "C" fn page_setup_dlg_a(param0 : Bytes) -> Int32 = "PageSetupDlgA"
 
 ///|
 /// Win32 API `PageSetupDlgW` (`COMDLG32.dll`).
+/// Wide string version of PageSetupDlg
 /// - `param0`: `*PAGESETUPDLGW` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlgw>
 #cfg(platform="windows")
@@ -793,6 +829,7 @@ pub extern "C" fn page_setup_dlg_w(param0 : Bytes) -> Int32 = "PageSetupDlgW"
 
 ///|
 /// Win32 API `PrintDlgA` (`COMDLG32.dll`).
+/// ASCII version of PrintDlg
 /// - `p_pd`: `*PRINTDLGA` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlga>
 #cfg(platform="windows")
@@ -801,6 +838,7 @@ pub extern "C" fn print_dlg_a(p_pd : Bytes) -> Int32 = "PrintDlgA"
 
 ///|
 /// Win32 API `PrintDlgExW` (`COMDLG32.dll`).
+/// Wide string version of PrintDlgEx
 /// - `p_pd`: `*PRINTDLGEXW` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexw>
 #cfg(platform="windows")
@@ -809,6 +847,7 @@ pub extern "C" fn print_dlg_ex_w(p_pd : Bytes) -> Int32 = "PrintDlgExW"
 
 ///|
 /// Win32 API `PrintDlgW` (`COMDLG32.dll`).
+/// Wide string version of PrintDlg
 /// - `p_pd`: `*PRINTDLGW` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgw>
 #cfg(platform="windows")
@@ -817,7 +856,9 @@ pub extern "C" fn print_dlg_w(p_pd : Bytes) -> Int32 = "PrintDlgW"
 
 ///|
 /// Win32 API `ReplaceTextA` (`COMDLG32.dll`).
+/// Creates a system-defined modeless dialog box that lets the user specify a string to search for and a replacement string, as well as options to control the find and replace operations. (ANSI)
 /// - `param0`: `*FINDREPLACEA` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetexta>
 #cfg(platform="windows")
 #borrow(param0)
@@ -825,7 +866,9 @@ pub extern "C" fn replace_text_a(param0 : Bytes) -> UInt64 = "ReplaceTextA"
 
 ///|
 /// Win32 API `ReplaceTextW` (`COMDLG32.dll`).
+/// Creates a system-defined modeless dialog box that lets the user specify a string to search for and a replacement string, as well as options to control the find and replace operations. (Unicode)
 /// - `param0`: `*FINDREPLACEW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetextw>
 #cfg(platform="windows")
 #borrow(param0)
@@ -833,6 +876,7 @@ pub extern "C" fn replace_text_w(param0 : Bytes) -> UInt64 = "ReplaceTextW"
 
 ///|
 /// `GetFileTitleW` (`COMDLG32.dll`), idiomatic form of the raw `get_file_title_w`.
+/// Retrieves the name of the specified file. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
 #cfg(platform="windows")
@@ -854,6 +898,7 @@ pub fn get_file_title(param0 : String, buf : FixedArray[Byte], cch_size : UInt16
 
 ///|
 /// `PrintDlgExW` (`COMDLG32.dll`), idiomatic form of the raw `print_dlg_ex_w`.
+/// Wide string version of PrintDlgEx
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexw>

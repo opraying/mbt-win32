@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Iphlpapi"
 
 ///|
 /// Win32 API `AddIPAddress` (`IPHLPAPI.dll`).
+/// The AddIPAddress function adds the specified IPv4 address to the specified adapter.
 /// - `nte_context`: ptr (buffer)
 /// - `nte_instance`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-addipaddress>
 #cfg(platform="windows")
 #borrow(nte_context, nte_instance)
@@ -16,31 +18,41 @@ pub extern "C" fn add_ip_address(address : UInt32, ip_mask : UInt32, if_index : 
 
 ///|
 /// Win32 API `CreateProxyArpEntry` (`IPHLPAPI.dll`).
+/// The CreateProxyArpEnry function creates a Proxy Address Resolution Protocol (PARP) entry on the local computer for the specified IPv4 address.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-createproxyarpentry>
 #cfg(platform="windows")
 pub extern "C" fn create_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "CreateProxyArpEntry"
 
 ///|
 /// Win32 API `DeleteIPAddress` (`IPHLPAPI.dll`).
+/// The DeleteIPAddress function deletes an IP address previously added using AddIPAddress.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-deleteipaddress>
 #cfg(platform="windows")
 pub extern "C" fn delete_ip_address(nte_context : UInt32) -> UInt32 = "DeleteIPAddress"
 
 ///|
 /// Win32 API `DeleteProxyArpEntry` (`IPHLPAPI.dll`).
+/// The DeleteProxyArpEntry function deletes the PARP entry on the local computer specified by the dwAddress and dwIfIndex parameters.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-deleteproxyarpentry>
 #cfg(platform="windows")
 pub extern "C" fn delete_proxy_arp_entry(dw_address : UInt32, dw_mask : UInt32, dw_if_index : UInt32) -> UInt32 = "DeleteProxyArpEntry"
 
 ///|
 /// Win32 API `FlushIpNetTable` (`IPHLPAPI.dll`).
+/// The FlushIpNetTable function deletes all ARP entries for the specified interface from the ARP table on the local computer.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-flushipnettable>
 #cfg(platform="windows")
 pub extern "C" fn flush_ip_net_table(dw_if_index : UInt32) -> UInt32 = "FlushIpNetTable"
 
 ///|
 /// Win32 API `GetBestInterface` (`IPHLPAPI.dll`).
+/// The GetBestInterface function retrieves the index of the interface that has the best route to the specified IPv4 address.
 /// - `pdw_best_if_index`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getbestinterface>
 #cfg(platform="windows")
 #borrow(pdw_best_if_index)
@@ -48,13 +60,17 @@ pub extern "C" fn get_best_interface(dw_dest_addr : UInt32, pdw_best_if_index : 
 
 ///|
 /// Win32 API `GetFriendlyIfIndex` (`IPHLPAPI.dll`).
+/// Takes an interface index and returns a backward-compatible interface index, that is, an index that uses only the lower 24 bits.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getfriendlyifindex>
 #cfg(platform="windows")
 pub extern "C" fn get_friendly_if_index(if_index : UInt32) -> UInt32 = "GetFriendlyIfIndex"
 
 ///|
 /// Win32 API `GetNumberOfInterfaces` (`IPHLPAPI.dll`).
+/// The GetNumberOfInterfaces functions retrieves the number of interfaces on the local computer.
 /// - `pdw_num_if`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getnumberofinterfaces>
 #cfg(platform="windows")
 #borrow(pdw_num_if)
@@ -62,8 +78,10 @@ pub extern "C" fn get_number_of_interfaces(pdw_num_if : Bytes) -> UInt32 = "GetN
 
 ///|
 /// Win32 API `GetRTTAndHopCount` (`IPHLPAPI.dll`).
+/// The GetRTTAndHopCount function determines the round-trip time (RTT) and hop count to the specified destination.
 /// - `hop_count`: ptr (buffer)
 /// - `rtt`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-getrttandhopcount>
 #cfg(platform="windows")
 #borrow(hop_count, rtt)
@@ -71,8 +89,10 @@ pub extern "C" fn get_rtt_and_hop_count_sys(dest_ip_address : UInt32, hop_count 
 
 ///|
 /// Win32 API `SendARP` (`IPHLPAPI.dll`).
+/// The SendARP function sends an Address Resolution Protocol (ARP) request to obtain the physical address that corresponds to the specified destination IPv4 address.
 /// - `p_mac_addr`: ptr (addr; 0=NULL)
 /// - `phy_addr_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-sendarp>
 #cfg(platform="windows")
 #borrow(phy_addr_len)
@@ -80,12 +100,15 @@ pub extern "C" fn send_arp(dest_ip : UInt32, src_ip : UInt32, p_mac_addr : UInt6
 
 ///|
 /// Win32 API `SetIpTTL` (`IPHLPAPI.dll`).
+/// The SetIpTTL function sets the default time-to-live (TTL) value for the local computer.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-setipttl>
 #cfg(platform="windows")
 pub extern "C" fn set_ip_ttl(n_ttl : UInt32) -> UInt32 = "SetIpTTL"
 
 ///|
 /// `GetRTTAndHopCount` (`IPHLPAPI.dll`), idiomatic form of the raw `get_rtt_and_hop_count_sys`.
+/// The GetRTTAndHopCount function determines the round-trip time (RTT) and hop count to the specified destination.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

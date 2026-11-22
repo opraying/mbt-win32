@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Fwpvi"
 
 ///|
 /// `sizeof(FWPM_FILTER0)` (x64 bytes).
+/// Stores the state associated with a filter.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_filter0>
 pub const SIZEOF_FWPM_FILTER0 : Int = 200
 ///|
 /// `sizeof(FWPM_PROVIDER0)` (x64 bytes).
+/// Stores the state associated with a policy provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_provider0>
 pub const SIZEOF_FWPM_PROVIDER0 : Int = 64
 ///|
 /// `sizeof(FWPM_SESSION0)` (x64 bytes).
+/// Stores the state associated with a client session.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_session0>
 pub const SIZEOF_FWPM_SESSION0 : Int = 72
 ///|
 /// `sizeof(FWPM_SUBLAYER0)` (x64 bytes).
+/// Stores the state associated with a sublayer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fwpmtypes/ns-fwpmtypes-fwpm_sublayer0>
 pub const SIZEOF_FWPM_SUBLAYER0 : Int = 72
 ///|
 /// `sizeof(SEC_WINNT_AUTH_IDENTITY_W)` (x64 bytes).
+/// The SEC_WINNT_AUTH_IDENTITY structure enables passing a particular user name and password to the run-time library for the purpose of authentication. The structure is valid for Windows and Macintosh. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/rpcdce/ns-rpcdce-sec_winnt_auth_identity_w>
 pub const SIZEOF_SEC_WINNT_AUTH_IDENTITY_W : Int = 48
 
@@ -152,13 +157,17 @@ pub const OFF_SEC_WINNT_AUTH_IDENTITY_W_Flags : Int = 44
 
 ///|
 /// Win32 API `FwpmCalloutDeleteById0` (`fwpuclnt.dll`).
+/// Removes a callout object from the system. (FwpmCalloutDeleteById0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebyid0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_callout_delete_by_id0(engine_handle : UInt64, id : UInt32) -> UInt32 = "FwpmCalloutDeleteById0"
 
 ///|
 /// Win32 API `FwpmCalloutDeleteByKey0` (`fwpuclnt.dll`).
+/// Removes a callout object from the system. (FwpmCalloutDeleteByKey0)
 /// - `key`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmcalloutdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
@@ -166,16 +175,20 @@ pub extern "C" fn fwpm_callout_delete_by_key0(engine_handle : UInt64, key : Byte
 
 ///|
 /// Win32 API `FwpmEngineClose0` (`fwpuclnt.dll`).
+/// Closes a session to a filter engine.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineclose0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_engine_close0(engine_handle : UInt64) -> UInt32 = "FwpmEngineClose0"
 
 ///|
 /// Win32 API `FwpmEngineOpen0` (`fwpuclnt.dll`).
+/// Opens a session to the filter engine.
 /// - `server_name`: pointer typedef `PWSTR` (addr; reserved, pass 0)
 /// - `auth_identity`: `*SEC_WINNT_AUTH_IDENTITY_W` (addr; optional, 0=NULL)
 /// - `session`: `*FWPM_SESSION0` (addr; optional, 0=NULL)
 /// - `engine_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmengineopen0>
 #cfg(platform="windows")
 #borrow(engine_handle)
@@ -183,9 +196,11 @@ pub extern "C" fn fwpm_engine_open0(server_name : UInt64, authn_service : UInt32
 
 ///|
 /// Win32 API `FwpmFilterAdd0` (`fwpuclnt.dll`).
+/// Adds a new filter object to the system.
 /// - `filter`: `*FWPM_FILTER0` (buffer)
 /// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
 /// - `id`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilteradd0>
 #cfg(platform="windows")
 #borrow(filter)
@@ -193,13 +208,17 @@ pub extern "C" fn fwpm_filter_add0(engine_handle : UInt64, filter : Bytes, sd : 
 
 ///|
 /// Win32 API `FwpmFilterDeleteById0` (`fwpuclnt.dll`).
+/// Removes a filter object from the system. (FwpmFilterDeleteById0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebyid0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_filter_delete_by_id0(engine_handle : UInt64, id : UInt64) -> UInt32 = "FwpmFilterDeleteById0"
 
 ///|
 /// Win32 API `FwpmFilterDeleteByKey0` (`fwpuclnt.dll`).
+/// Removes a filter object from the system. (FwpmFilterDeleteByKey0)
 /// - `key`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfilterdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
@@ -207,7 +226,9 @@ pub extern "C" fn fwpm_filter_delete_by_key0(engine_handle : UInt64, key : Bytes
 
 ///|
 /// Win32 API `FwpmFreeMemory0` (`fwpuclnt.dll`).
+/// Is used to release memory resources allocated by the Windows Filtering Platform (WFP) functions.
 /// - `p`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmfreememory0>
 #cfg(platform="windows")
 #borrow(p)
@@ -215,8 +236,10 @@ pub extern "C" fn fwpm_free_memory0(p : Bytes) -> Unit = "FwpmFreeMemory0"
 
 ///|
 /// Win32 API `FwpmProviderAdd0` (`fwpuclnt.dll`).
+/// Adds a new provider to the system.
 /// - `provider`: `*FWPM_PROVIDER0` (buffer)
 /// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmprovideradd0>
 #cfg(platform="windows")
 #borrow(provider)
@@ -224,7 +247,9 @@ pub extern "C" fn fwpm_provider_add0(engine_handle : UInt64, provider : Bytes, s
 
 ///|
 /// Win32 API `FwpmProviderDeleteByKey0` (`fwpuclnt.dll`).
+/// Removes a provider from the system.
 /// - `key`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmproviderdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
@@ -232,8 +257,10 @@ pub extern "C" fn fwpm_provider_delete_by_key0(engine_handle : UInt64, key : Byt
 
 ///|
 /// Win32 API `FwpmSubLayerAdd0` (`fwpuclnt.dll`).
+/// Adds a new sublayer to the system.
 /// - `sub_layer`: `*FWPM_SUBLAYER0` (buffer)
 /// - `sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayeradd0>
 #cfg(platform="windows")
 #borrow(sub_layer)
@@ -241,7 +268,9 @@ pub extern "C" fn fwpm_sub_layer_add0(engine_handle : UInt64, sub_layer : Bytes,
 
 ///|
 /// Win32 API `FwpmSubLayerDeleteByKey0` (`fwpuclnt.dll`).
+/// Deletes a sublayer from the system by its key.
 /// - `key`: `*Guid` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmsublayerdeletebykey0>
 #cfg(platform="windows")
 #borrow(key)
@@ -249,18 +278,24 @@ pub extern "C" fn fwpm_sub_layer_delete_by_key0(engine_handle : UInt64, key : By
 
 ///|
 /// Win32 API `FwpmTransactionAbort0` (`fwpuclnt.dll`).
+/// Causes the current transaction within the current session to abort and rollback.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionabort0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_abort0(engine_handle : UInt64) -> UInt32 = "FwpmTransactionAbort0"
 
 ///|
 /// Win32 API `FwpmTransactionBegin0` (`fwpuclnt.dll`).
+/// Begins an explicit transaction within the current session.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactionbegin0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_begin0(engine_handle : UInt64, flags : UInt32) -> UInt32 = "FwpmTransactionBegin0"
 
 ///|
 /// Win32 API `FwpmTransactionCommit0` (`fwpuclnt.dll`).
+/// Commits the current transaction within the current session.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fwpmu/nf-fwpmu-fwpmtransactioncommit0>
 #cfg(platform="windows")
 pub extern "C" fn fwpm_transaction_commit0(engine_handle : UInt64) -> UInt32 = "FwpmTransactionCommit0"

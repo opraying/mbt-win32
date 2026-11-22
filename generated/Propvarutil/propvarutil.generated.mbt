@@ -7,26 +7,32 @@ pub const WIN32_PACKAGE : String = "Propvarutil"
 
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
+/// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 ///|
 /// `sizeof(ITEMIDLIST)` (x64 bytes).
+/// Contains a list of item identifiers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist>
 pub const SIZEOF_ITEMIDLIST : Int = 3
 ///|
 /// `sizeof(PROPVARIANT)` (x64 bytes).
+/// The PROPVARIANT structure is used in the ReadMultiple and WriteMultiple methods of IPropertyStorage to define the type tag and the value of a property in a property set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant>
 pub const SIZEOF_PROPVARIANT : Int = 24
 ///|
 /// `sizeof(SERIALIZEDPROPERTYVALUE)` (x64 bytes).
+/// A range of memory of arbitrary type that represents a serialized PROPVARIANT structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue>
 pub const SIZEOF_SERIALIZEDPROPERTYVALUE : Int = 8
 ///|
 /// `sizeof(STRRET)` (x64 bytes).
+/// Contains strings returned from the IShellFolder interface methods.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-strret>
 pub const SIZEOF_STRRET : Int = 272
 ///|
 /// `sizeof(VARIANT)` (x64 bytes).
+/// VARIANTARG describes arguments passed within DISPPARAMS, and VARIANT to specify variant data that cannot be passed by reference.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-variant>
 pub const SIZEOF_VARIANT : Int = 24
 
@@ -60,7 +66,9 @@ pub const OFF_VARIANT_Anonymous : Int = 0
 
 ///|
 /// Win32 API `ClearPropVariantArray` (`PROPSYS.dll`).
+/// Frees the memory and references used by an array of PROPVARIANT structures stored in an array.
 /// - `rg_prop_var`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-clearpropvariantarray>
 #cfg(platform="windows")
 #borrow(rg_prop_var)
@@ -68,7 +76,9 @@ pub extern "C" fn clear_prop_variant_array(rg_prop_var : Bytes, c_vars : UInt32)
 
 ///|
 /// Win32 API `ClearVariantArray` (`PROPSYS.dll`).
+/// Frees the memory and references used by an array of VARIANT structures stored in an array.
 /// - `pvars`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-clearvariantarray>
 #cfg(platform="windows")
 #borrow(pvars)
@@ -76,8 +86,10 @@ pub extern "C" fn clear_variant_array(pvars : Bytes, cvars : UInt32) -> Unit = "
 
 ///|
 /// Win32 API `InitPropVariantFromBooleanVector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure from a specified Boolean vector.
 /// - `prgf`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombooleanvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -85,8 +97,10 @@ pub extern "C" fn init_prop_variant_from_boolean_vector(prgf : UInt64, c_elems :
 
 ///|
 /// Win32 API `InitPropVariantFromBuffer` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure using the contents of a buffer.
 /// - `pv`: ptr (addr; 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombuffer>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -94,8 +108,10 @@ pub extern "C" fn init_prop_variant_from_buffer(pv : UInt64, cb : UInt32, ppropv
 
 ///|
 /// Win32 API `InitPropVariantFromCLSID` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a class identifier (CLSID).
 /// - `clsid`: `*Guid` (buffer)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromclsid>
 #cfg(platform="windows")
 #borrow(clsid, ppropvar)
@@ -103,8 +119,10 @@ pub extern "C" fn init_prop_variant_from_clsid(clsid : Bytes, ppropvar : Bytes) 
 
 ///|
 /// Win32 API `InitPropVariantFromDoubleVector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a specified vector of double values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromdoublevector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -112,8 +130,10 @@ pub extern "C" fn init_prop_variant_from_double_vector(prgn : UInt64, c_elems : 
 
 ///|
 /// Win32 API `InitPropVariantFromFileTime` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on information stored in a FILETIME structure.
 /// - `pft_in`: `*FILETIME` (buffer)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletime>
 #cfg(platform="windows")
 #borrow(pft_in, ppropvar)
@@ -121,8 +141,10 @@ pub extern "C" fn init_prop_variant_from_file_time(pft_in : Bytes, ppropvar : By
 
 ///|
 /// Win32 API `InitPropVariantFromFileTimeVector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure from a specified vector of FILETIME values.
 /// - `prgft`: `*FILETIME` (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletimevector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -130,8 +152,10 @@ pub extern "C" fn init_prop_variant_from_file_time_vector(prgft : UInt64, c_elem
 
 ///|
 /// Win32 API `InitPropVariantFromGUIDAsString` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a GUID. The structure is initialized as VT_LPWSTR.
 /// - `guid`: `*Guid` (buffer)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromguidasstring>
 #cfg(platform="windows")
 #borrow(guid, ppropvar)
@@ -139,8 +163,10 @@ pub extern "C" fn init_prop_variant_from_guid_as_string(guid : Bytes, ppropvar :
 
 ///|
 /// Win32 API `InitPropVariantFromInt16Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a specified vector of 16-bit integer values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint16vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -148,8 +174,10 @@ pub extern "C" fn init_prop_variant_from_int16_vector(prgn : UInt64, c_elems : U
 
 ///|
 /// Win32 API `InitPropVariantFromInt32Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a vector of 32-bit integer values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint32vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -157,8 +185,10 @@ pub extern "C" fn init_prop_variant_from_int32_vector(prgn : UInt64, c_elems : U
 
 ///|
 /// Win32 API `InitPropVariantFromInt64Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a vector of Int64 values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint64vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -166,8 +196,10 @@ pub extern "C" fn init_prop_variant_from_int64_vector(prgn : UInt64, c_elems : U
 
 ///|
 /// Win32 API `InitPropVariantFromPropVariantVectorElem` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a specified PROPVARIANT vector element.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrompropvariantvectorelem>
 #cfg(platform="windows")
 #borrow(propvar_in, ppropvar)
@@ -175,7 +207,9 @@ pub extern "C" fn init_prop_variant_from_prop_variant_vector_elem(propvar_in : B
 
 ///|
 /// Win32 API `InitPropVariantFromResource` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a string resource embedded in an executable file.
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromresource>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -183,9 +217,11 @@ pub extern "C" fn init_prop_variant_from_resource(hinst : UInt64, id : UInt32, p
 
 ///|
 /// Win32 API `InitPropVariantFromStrRet` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a string stored in a STRRET structure.
 /// - `pstrret`: `*STRRET` (buffer)
 /// - `pidl`: `*ITEMIDLIST` (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstrret>
 #cfg(platform="windows")
 #borrow(pstrret, ppropvar)
@@ -193,8 +229,10 @@ pub extern "C" fn init_prop_variant_from_str_ret(pstrret : Bytes, pidl : UInt64,
 
 ///|
 /// Win32 API `InitPropVariantFromStringAsVector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure from a specified string. The string is parsed as a semi-colon delimited list (for example:_"A;B;C").
 /// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringasvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -202,8 +240,10 @@ pub extern "C" fn init_prop_variant_from_string_as_vector(psz : UInt64, ppropvar
 
 ///|
 /// Win32 API `InitPropVariantFromStringVector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure from a specified string vector.
 /// - `prgsz`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringvector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -211,8 +251,10 @@ pub extern "C" fn init_prop_variant_from_string_vector(prgsz : UInt64, c_elems :
 
 ///|
 /// Win32 API `InitPropVariantFromUInt16Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a vector of 16-bit unsigned integer values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint16vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -220,8 +262,10 @@ pub extern "C" fn init_prop_variant_from_u_int16_vector(prgn : UInt64, c_elems :
 
 ///|
 /// Win32 API `InitPropVariantFromUInt32Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a vector of 32-bit unsigned integer values.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint32vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -229,8 +273,10 @@ pub extern "C" fn init_prop_variant_from_u_int32_vector(prgn : UInt64, c_elems :
 
 ///|
 /// Win32 API `InitPropVariantFromUInt64Vector` (`PROPSYS.dll`).
+/// Initializes a PROPVARIANT structure based on a vector of 64-bit unsigned integers.
 /// - `prgn`: ptr (addr; optional, 0=NULL)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint64vector>
 #cfg(platform="windows")
 #borrow(ppropvar)
@@ -238,8 +284,10 @@ pub extern "C" fn init_prop_variant_from_u_int64_vector(prgn : UInt64, c_elems :
 
 ///|
 /// Win32 API `InitPropVariantVectorFromPropVariant` (`PROPSYS.dll`).
+/// Initializes a vector element in a PROPVARIANT structure with a value stored in another PROPVARIANT.
 /// - `propvar_single`: `*PROPVARIANT` (buffer)
 /// - `ppropvar_vector`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantvectorfrompropvariant>
 #cfg(platform="windows")
 #borrow(propvar_single, ppropvar_vector)
@@ -247,8 +295,10 @@ pub extern "C" fn init_prop_variant_vector_from_prop_variant(propvar_single : By
 
 ///|
 /// Win32 API `InitVariantFromBooleanArray` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure from an array of Boolean values.
 /// - `prgf`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfrombooleanarray>
 #cfg(platform="windows")
 #borrow(prgf, pvar)
@@ -256,8 +306,10 @@ pub extern "C" fn init_variant_from_boolean_array(prgf : Bytes, c_elems : UInt32
 
 ///|
 /// Win32 API `InitVariantFromBuffer` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with the contents of a buffer.
 /// - `pv`: ptr (addr; 0=NULL)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfrombuffer>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -265,8 +317,10 @@ pub extern "C" fn init_variant_from_buffer(pv : UInt64, cb : UInt32, pvar : Byte
 
 ///|
 /// Win32 API `InitVariantFromDoubleArray` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of values of type DOUBLE.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromdoublearray>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -274,8 +328,10 @@ pub extern "C" fn init_variant_from_double_array(prgn : Bytes, c_elems : UInt32,
 
 ///|
 /// Win32 API `InitVariantFromFileTime` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with the contents of a FILETIME structure.
 /// - `pft`: `*FILETIME` (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromfiletime>
 #cfg(platform="windows")
 #borrow(pft, pvar)
@@ -283,8 +339,10 @@ pub extern "C" fn init_variant_from_file_time(pft : Bytes, pvar : Bytes) -> Int3
 
 ///|
 /// Win32 API `InitVariantFromFileTimeArray` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of FILETIME structures.
 /// - `prgft`: `*FILETIME` (addr; optional, 0=NULL)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromfiletimearray>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -292,8 +350,10 @@ pub extern "C" fn init_variant_from_file_time_array(prgft : UInt64, c_elems : UI
 
 ///|
 /// Win32 API `InitVariantFromGUIDAsString` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure based on a GUID. The structure is initialized as a VT_BSTR type.
 /// - `guid`: `*Guid` (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromguidasstring>
 #cfg(platform="windows")
 #borrow(guid, pvar)
@@ -301,8 +361,10 @@ pub extern "C" fn init_variant_from_guid_as_string(guid : Bytes, pvar : Bytes) -
 
 ///|
 /// Win32 API `InitVariantFromInt16Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of 16-bit integer values.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint16array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -310,8 +372,10 @@ pub extern "C" fn init_variant_from_int16_array(prgn : Bytes, c_elems : UInt32, 
 
 ///|
 /// Win32 API `InitVariantFromInt32Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of 32-bit integer values.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint32array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -319,8 +383,10 @@ pub extern "C" fn init_variant_from_int32_array(prgn : Bytes, c_elems : UInt32, 
 
 ///|
 /// Win32 API `InitVariantFromInt64Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of 64-bit integer values.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromint64array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -328,7 +394,9 @@ pub extern "C" fn init_variant_from_int64_array(prgn : Bytes, c_elems : UInt32, 
 
 ///|
 /// Win32 API `InitVariantFromResource` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure based on a string resource embedded in an executable file.
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromresource>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -336,9 +404,11 @@ pub extern "C" fn init_variant_from_resource(hinst : UInt64, id : UInt32, pvar :
 
 ///|
 /// Win32 API `InitVariantFromStrRet` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with a string stored in a STRRET structure.
 /// - `pstrret`: `*STRRET` (buffer)
 /// - `pidl`: `*ITEMIDLIST` (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromstrret>
 #cfg(platform="windows")
 #borrow(pstrret, pidl, pvar)
@@ -346,8 +416,10 @@ pub extern "C" fn init_variant_from_str_ret(pstrret : Bytes, pidl : Bytes, pvar 
 
 ///|
 /// Win32 API `InitVariantFromStringArray` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of strings.
 /// - `prgsz`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromstringarray>
 #cfg(platform="windows")
 #borrow(prgsz, pvar)
@@ -355,8 +427,10 @@ pub extern "C" fn init_variant_from_string_array(prgsz : Bytes, c_elems : UInt32
 
 ///|
 /// Win32 API `InitVariantFromUInt16Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of unsigned 16-bit integer values.
 /// - `prgn`: ptr (addr; 0=NULL)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint16array>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -364,8 +438,10 @@ pub extern "C" fn init_variant_from_u_int16_array(prgn : UInt64, c_elems : UInt3
 
 ///|
 /// Win32 API `InitVariantFromUInt32Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of unsigned 32-bit integer values.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint32array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -373,8 +449,10 @@ pub extern "C" fn init_variant_from_u_int32_array(prgn : Bytes, c_elems : UInt32
 
 ///|
 /// Win32 API `InitVariantFromUInt64Array` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with an array of unsigned 64-bit integer values.
 /// - `prgn`: ptr (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromuint64array>
 #cfg(platform="windows")
 #borrow(prgn, pvar)
@@ -382,8 +460,10 @@ pub extern "C" fn init_variant_from_u_int64_array(prgn : Bytes, c_elems : UInt32
 
 ///|
 /// Win32 API `InitVariantFromVariantArrayElem` (`PROPSYS.dll`).
+/// Initializes a VARIANT structure with a value stored in another VARIANT structure.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pvar`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initvariantfromvariantarrayelem>
 #cfg(platform="windows")
 #borrow(var_in, pvar)
@@ -391,8 +471,10 @@ pub extern "C" fn init_variant_from_variant_array_elem(var_in : Bytes, i_elem : 
 
 ///|
 /// Win32 API `PropVariantChangeType` (`PROPSYS.dll`).
+/// Coerces a value stored as a PROPVARIANT structure to an equivalent value of a different variant type.
 /// - `ppropvar_dest`: `*PROPVARIANT` (buffer)
 /// - `propvar_src`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantchangetype>
 #cfg(platform="windows")
 #borrow(ppropvar_dest, propvar_src)
@@ -400,8 +482,10 @@ pub extern "C" fn prop_variant_change_type(ppropvar_dest : Bytes, propvar_src : 
 
 ///|
 /// Win32 API `PropVariantCompareEx` (`PROPSYS.dll`).
+/// Extends PropVariantCompare by allowing the caller to compare two PROPVARIANT structures based on specified comparison units and flags.
 /// - `propvar1`: `*PROPVARIANT` (buffer)
 /// - `propvar2`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantcompareex>
 #cfg(platform="windows")
 #borrow(propvar1, propvar2)
@@ -409,8 +493,10 @@ pub extern "C" fn prop_variant_compare_ex(propvar1 : Bytes, propvar2 : Bytes, un
 
 ///|
 /// Win32 API `PropVariantGetBooleanElem` (`PROPSYS.dll`).
+/// Extracts a single Boolean element from a PROPVARIANT structure of type VT_BOOL, VT_VECTOR | VT_BOOL, or VT_ARRAY | VT_BOOL.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pf_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetbooleanelem>
 #cfg(platform="windows")
 #borrow(propvar, pf_val)
@@ -418,8 +504,10 @@ pub extern "C" fn prop_variant_get_boolean_elem(propvar : Bytes, i_elem : UInt32
 
 ///|
 /// Win32 API `PropVariantGetDoubleElem` (`PROPSYS.dll`).
+/// Extracts a single double element from a PROPVARIANT structure of type VT_R8, VT_VECTOR | VT_R8, or VT_ARRAY | VT_R8.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetdoubleelem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -427,7 +515,9 @@ pub extern "C" fn prop_variant_get_double_elem(propvar : Bytes, i_elem : UInt32,
 
 ///|
 /// Win32 API `PropVariantGetElementCount` (`PROPSYS.dll`).
+/// Retrieves the element count of a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetelementcount>
 #cfg(platform="windows")
 #borrow(propvar)
@@ -435,8 +525,10 @@ pub extern "C" fn prop_variant_get_element_count(propvar : Bytes) -> UInt32 = "P
 
 ///|
 /// Win32 API `PropVariantGetFileTimeElem` (`PROPSYS.dll`).
+/// Extracts a single FILETIME element from a PROPVARIANT structure of type VT_FILETIME, VT_VECTOR | VT_FILETIME, or VT_ARRAY | VT_FILETIME.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pft_val`: `*FILETIME` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetfiletimeelem>
 #cfg(platform="windows")
 #borrow(propvar, pft_val)
@@ -444,8 +536,10 @@ pub extern "C" fn prop_variant_get_file_time_elem(propvar : Bytes, i_elem : UInt
 
 ///|
 /// Win32 API `PropVariantGetInt16Elem` (`PROPSYS.dll`).
+/// Extracts a single Int16 element from a PROPVARIANT structure of type VT_I2, VT_VECTOR | VT_I2, or VT_ARRAY | VT_I2.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint16elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -453,8 +547,10 @@ pub extern "C" fn prop_variant_get_int16_elem(propvar : Bytes, i_elem : UInt32, 
 
 ///|
 /// Win32 API `PropVariantGetInt32Elem` (`PROPSYS.dll`).
+/// Extracts a single Int32 element from a PROPVARIANT of type VT_I4, VT_VECTOR | VT_I4, or VT_ARRAY | VT_I4.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint32elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -462,8 +558,10 @@ pub extern "C" fn prop_variant_get_int32_elem(propvar : Bytes, i_elem : UInt32, 
 
 ///|
 /// Win32 API `PropVariantGetInt64Elem` (`PROPSYS.dll`).
+/// Extracts a single Int64 element from a PROPVARIANT structure of type VT_I8, VT_VECTOR | VT_I8, or VT_ARRAY | VT_I8.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint64elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -471,8 +569,10 @@ pub extern "C" fn prop_variant_get_int64_elem(propvar : Bytes, i_elem : UInt32, 
 
 ///|
 /// Win32 API `PropVariantGetStringElem` (`PROPSYS.dll`).
+/// Extracts a single Unicode string element from a PROPVARIANT structure of type VT_LPWSTR, VT_BSTR, VT_VECTOR | VT_LPWSTR, VT_VECTOR | VT_BSTR, or VT_ARRAY | VT_BSTR.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `ppsz_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetstringelem>
 #cfg(platform="windows")
 #borrow(propvar, ppsz_val)
@@ -480,8 +580,10 @@ pub extern "C" fn prop_variant_get_string_elem(propvar : Bytes, i_elem : UInt32,
 
 ///|
 /// Win32 API `PropVariantGetUInt16Elem` (`PROPSYS.dll`).
+/// Extracts a single unsigned Int16 element from a PROPVARIANT structure of type VT_U12, VT_VECTOR | VT_U12, or VT_ARRAY | VT_U12.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint16elem>
 #cfg(platform="windows")
 #borrow(propvar)
@@ -489,8 +591,10 @@ pub extern "C" fn prop_variant_get_u_int16_elem(propvar : Bytes, i_elem : UInt32
 
 ///|
 /// Win32 API `PropVariantGetUInt32Elem` (`PROPSYS.dll`).
+/// Extracts a single unsigned Int32 element from a PROPVARIANT structure of type VT_UI4, VT_VECTOR | VT_UI4, or VT_ARRAY | VT_UI4.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint32elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -498,8 +602,10 @@ pub extern "C" fn prop_variant_get_u_int32_elem(propvar : Bytes, i_elem : UInt32
 
 ///|
 /// Win32 API `PropVariantGetUInt64Elem` (`PROPSYS.dll`).
+/// Extracts a single unsigned Int64 element from a PROPVARIANT structure of type VT_UI8, VT_VECTOR | VT_UI8, or VT_ARRAY | VT_UI8.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pn_val`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint64elem>
 #cfg(platform="windows")
 #borrow(propvar, pn_val)
@@ -507,8 +613,10 @@ pub extern "C" fn prop_variant_get_u_int64_elem(propvar : Bytes, i_elem : UInt32
 
 ///|
 /// Win32 API `PropVariantToBSTR` (`PROPSYS.dll`).
+/// Extracts the BSTR property value of a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pbstr_out`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobstr>
 #cfg(platform="windows")
 #borrow(propvar, pbstr_out)
@@ -516,8 +624,10 @@ pub extern "C" fn prop_variant_to_bstr(propvar : Bytes, pbstr_out : Bytes) -> In
 
 ///|
 /// Win32 API `PropVariantToBoolean` (`PROPSYS.dll`).
+/// Extracts a Boolean property value of a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pf_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoboolean>
 #cfg(platform="windows")
 #borrow(propvar_in, pf_ret)
@@ -525,9 +635,11 @@ pub extern "C" fn prop_variant_to_boolean(propvar_in : Bytes, pf_ret : Bytes) ->
 
 ///|
 /// Win32 API `PropVariantToBooleanVector` (`PROPSYS.dll`).
+/// Extracts a Boolean vector from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgf`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvector>
 #cfg(platform="windows")
 #borrow(propvar, prgf, pc_elem)
@@ -535,9 +647,11 @@ pub extern "C" fn prop_variant_to_boolean_vector(propvar : Bytes, prgf : Bytes, 
 
 ///|
 /// Win32 API `PropVariantToBooleanVectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly allocated Boolean vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgf`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgf, pc_elem)
@@ -545,7 +659,9 @@ pub extern "C" fn prop_variant_to_boolean_vector_alloc(propvar : Bytes, pprgf : 
 
 ///|
 /// Win32 API `PropVariantToBooleanWithDefault` (`PROPSYS.dll`).
+/// Extracts the Boolean property value of a PROPVARIANT structure. If no value exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanwithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -553,8 +669,10 @@ pub extern "C" fn prop_variant_to_boolean_with_default(propvar_in : Bytes, f_def
 
 ///|
 /// Win32 API `PropVariantToBuffer` (`PROPSYS.dll`).
+/// Extracts the buffer value from a PROPVARIANT structure of type VT_VECTOR | VT_UI1 or VT_ARRRAY | VT_UI1.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pv`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobuffer>
 #cfg(platform="windows")
 #borrow(propvar)
@@ -562,8 +680,10 @@ pub extern "C" fn prop_variant_to_buffer(propvar : Bytes, pv : UInt64, cb : UInt
 
 ///|
 /// Win32 API `PropVariantToDouble` (`PROPSYS.dll`).
+/// Extracts double value from a PROPVARIANT structure.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pdbl_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodouble>
 #cfg(platform="windows")
 #borrow(propvar_in, pdbl_ret)
@@ -571,9 +691,11 @@ pub extern "C" fn prop_variant_to_double(propvar_in : Bytes, pdbl_ret : Bytes) -
 
 ///|
 /// Win32 API `PropVariantToDoubleVector` (`PROPSYS.dll`).
+/// Extracts a vector of doubles from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -581,9 +703,11 @@ pub extern "C" fn prop_variant_to_double_vector(propvar : Bytes, prgn : Bytes, c
 
 ///|
 /// Win32 API `PropVariantToDoubleVectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated double vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -591,7 +715,9 @@ pub extern "C" fn prop_variant_to_double_vector_alloc(propvar : Bytes, pprgn : B
 
 ///|
 /// Win32 API `PropVariantToDoubleWithDefault` (`PROPSYS.dll`).
+/// Extracts a double property value of a PROPVARIANT structure. If no value exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublewithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -599,8 +725,10 @@ pub extern "C" fn prop_variant_to_double_with_default(propvar_in : Bytes, dbl_de
 
 ///|
 /// Win32 API `PropVariantToFileTime` (`PROPSYS.dll`).
+/// Extracts the FILETIME structure from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pft_out`: `*FILETIME` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletime>
 #cfg(platform="windows")
 #borrow(propvar, pft_out)
@@ -608,9 +736,11 @@ pub extern "C" fn prop_variant_to_file_time(propvar : Bytes, pstf_out : Int32, p
 
 ///|
 /// Win32 API `PropVariantToFileTimeVector` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a FILETIME vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgft`: `*FILETIME` (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevector>
 #cfg(platform="windows")
 #borrow(propvar, prgft, pc_elem)
@@ -618,9 +748,11 @@ pub extern "C" fn prop_variant_to_file_time_vector(propvar : Bytes, prgft : Byte
 
 ///|
 /// Win32 API `PropVariantToFileTimeVectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated FILETIME vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgft`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgft, pc_elem)
@@ -628,8 +760,10 @@ pub extern "C" fn prop_variant_to_file_time_vector_alloc(propvar : Bytes, pprgft
 
 ///|
 /// Win32 API `PropVariantToGUID` (`PROPSYS.dll`).
+/// Extracts a GUID value from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pguid`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoguid>
 #cfg(platform="windows")
 #borrow(propvar, pguid)
@@ -637,8 +771,10 @@ pub extern "C" fn prop_variant_to_guid(propvar : Bytes, pguid : Bytes) -> Int32 
 
 ///|
 /// Win32 API `PropVariantToInt16` (`PROPSYS.dll`).
+/// Extracts an Int16 property value of a PROPVARIANT structure.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pi_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16>
 #cfg(platform="windows")
 #borrow(propvar_in, pi_ret)
@@ -646,9 +782,11 @@ pub extern "C" fn prop_variant_to_int16(propvar_in : Bytes, pi_ret : Bytes) -> I
 
 ///|
 /// Win32 API `PropVariantToInt16Vector` (`PROPSYS.dll`).
+/// Extracts a vector of Int16 values from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -656,9 +794,11 @@ pub extern "C" fn prop_variant_to_int16_vector(propvar : Bytes, prgn : Bytes, cr
 
 ///|
 /// Win32 API `PropVariantToInt16VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly allocated Int16 vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -666,7 +806,9 @@ pub extern "C" fn prop_variant_to_int16_vector_alloc(propvar : Bytes, pprgn : By
 
 ///|
 /// Win32 API `PropVariantToInt16WithDefault` (`PROPSYS.dll`).
+/// Extracts the Int16 property value of a PROPVARIANT structure. If no value currently exists, then specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -674,8 +816,10 @@ pub extern "C" fn prop_variant_to_int16_with_default(propvar_in : Bytes, i_defau
 
 ///|
 /// Win32 API `PropVariantToInt32` (`PROPSYS.dll`).
+/// Extracts the Int32 property value of a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pl_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32>
 #cfg(platform="windows")
 #borrow(propvar_in, pl_ret)
@@ -683,9 +827,11 @@ pub extern "C" fn prop_variant_to_int32(propvar_in : Bytes, pl_ret : Bytes) -> I
 
 ///|
 /// Win32 API `PropVariantToInt32Vector` (`PROPSYS.dll`).
+/// Extracts a vector of long values from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -693,9 +839,11 @@ pub extern "C" fn prop_variant_to_int32_vector(propvar : Bytes, prgn : Bytes, cr
 
 ///|
 /// Win32 API `PropVariantToInt32VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated Int32 vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -703,7 +851,9 @@ pub extern "C" fn prop_variant_to_int32_vector_alloc(propvar : Bytes, pprgn : By
 
 ///|
 /// Win32 API `PropVariantToInt32WithDefault` (`PROPSYS.dll`).
+/// Extracts an Int32 value from a PROPVARIANT structure. If no value currently exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -711,8 +861,10 @@ pub extern "C" fn prop_variant_to_int32_with_default(propvar_in : Bytes, l_defau
 
 ///|
 /// Win32 API `PropVariantToInt64` (`PROPSYS.dll`).
+/// Extracts a LONGLONG value from a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pll_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64>
 #cfg(platform="windows")
 #borrow(propvar_in, pll_ret)
@@ -720,9 +872,11 @@ pub extern "C" fn prop_variant_to_int64(propvar_in : Bytes, pll_ret : Bytes) -> 
 
 ///|
 /// Win32 API `PropVariantToInt64Vector` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into an Int64 vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -730,9 +884,11 @@ pub extern "C" fn prop_variant_to_int64_vector(propvar : Bytes, prgn : Bytes, cr
 
 ///|
 /// Win32 API `PropVariantToInt64VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated LONGLONG vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -740,7 +896,9 @@ pub extern "C" fn prop_variant_to_int64_vector_alloc(propvar : Bytes, pprgn : By
 
 ///|
 /// Win32 API `PropVariantToInt64WithDefault` (`PROPSYS.dll`).
+/// Extracts the Int64 property value of a PROPVARIANT structure. If no value exists, then specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -748,8 +906,10 @@ pub extern "C" fn prop_variant_to_int64_with_default(propvar_in : Bytes, ll_defa
 
 ///|
 /// Win32 API `PropVariantToStrRet` (`PROPSYS.dll`).
+/// Extracts a string from a PROPVARIANT structure and places it into a STRRET structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pstrret`: `*STRRET` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostrret>
 #cfg(platform="windows")
 #borrow(propvar, pstrret)
@@ -757,8 +917,10 @@ pub extern "C" fn prop_variant_to_str_ret(propvar : Bytes, pstrret : Bytes) -> I
 
 ///|
 /// Win32 API `PropVariantToString` (`PROPSYS.dll`).
+/// Extracts a string value from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `psz`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostring>
 #cfg(platform="windows")
 #borrow(propvar)
@@ -766,8 +928,10 @@ pub extern "C" fn prop_variant_to_string(propvar : Bytes, psz : UInt64, cch : UI
 
 ///|
 /// Win32 API `PropVariantToStringAlloc` (`PROPSYS.dll`).
+/// Extracts a string property value from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `ppsz_out`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringalloc>
 #cfg(platform="windows")
 #borrow(propvar, ppsz_out)
@@ -775,9 +939,11 @@ pub extern "C" fn prop_variant_to_string_alloc(propvar : Bytes, ppsz_out : Bytes
 
 ///|
 /// Win32 API `PropVariantToStringVector` (`PROPSYS.dll`).
+/// Extracts a vector of strings from a PROPVARIANT structure.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgsz`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvector>
 #cfg(platform="windows")
 #borrow(propvar, prgsz, pc_elem)
@@ -785,9 +951,11 @@ pub extern "C" fn prop_variant_to_string_vector(propvar : Bytes, prgsz : Bytes, 
 
 ///|
 /// Win32 API `PropVariantToStringVectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly allocated strings in a newly allocated vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgsz`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgsz, pc_elem)
@@ -795,8 +963,10 @@ pub extern "C" fn prop_variant_to_string_vector_alloc(propvar : Bytes, pprgsz : 
 
 ///|
 /// Win32 API `PropVariantToStringWithDefault` (`PROPSYS.dll`).
+/// Extracts the string property value of a PROPVARIANT structure. If no value exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `psz_default`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringwithdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -804,8 +974,10 @@ pub extern "C" fn prop_variant_to_string_with_default(propvar_in : Bytes, psz_de
 
 ///|
 /// Win32 API `PropVariantToUInt16` (`PROPSYS.dll`).
+/// Extracts a unsigned short value from a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pui_ret`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -813,9 +985,11 @@ pub extern "C" fn prop_variant_to_u_int16(propvar_in : Bytes, pui_ret : UInt64) 
 
 ///|
 /// Win32 API `PropVariantToUInt16Vector` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into an unsigned short vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (addr; 0=NULL)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vector>
 #cfg(platform="windows")
 #borrow(propvar, pc_elem)
@@ -823,9 +997,11 @@ pub extern "C" fn prop_variant_to_u_int16_vector(propvar : Bytes, prgn : UInt64,
 
 ///|
 /// Win32 API `PropVariantToUInt16VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated unsigned short vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -833,7 +1009,9 @@ pub extern "C" fn prop_variant_to_u_int16_vector_alloc(propvar : Bytes, pprgn : 
 
 ///|
 /// Win32 API `PropVariantToUInt16WithDefault` (`PROPSYS.dll`).
+/// Extracts an unsigned short value from a PROPVARIANT structure. If no value exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -841,8 +1019,10 @@ pub extern "C" fn prop_variant_to_u_int16_with_default(propvar_in : Bytes, ui_de
 
 ///|
 /// Win32 API `PropVariantToUInt32` (`PROPSYS.dll`).
+/// Extracts an ULONG value from a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pul_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32>
 #cfg(platform="windows")
 #borrow(propvar_in, pul_ret)
@@ -850,9 +1030,11 @@ pub extern "C" fn prop_variant_to_u_int32(propvar_in : Bytes, pul_ret : Bytes) -
 
 ///|
 /// Win32 API `PropVariantToUInt32Vector` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into an ULONG vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -860,9 +1042,11 @@ pub extern "C" fn prop_variant_to_u_int32_vector(propvar : Bytes, prgn : Bytes, 
 
 ///|
 /// Win32 API `PropVariantToUInt32VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated ULONG vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -870,7 +1054,9 @@ pub extern "C" fn prop_variant_to_u_int32_vector_alloc(propvar : Bytes, pprgn : 
 
 ///|
 /// Win32 API `PropVariantToUInt32WithDefault` (`PROPSYS.dll`).
+/// Extracts a ULONG value from a PROPVARIANT structure. If no value exists, then a specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -878,8 +1064,10 @@ pub extern "C" fn prop_variant_to_u_int32_with_default(propvar_in : Bytes, ul_de
 
 ///|
 /// Win32 API `PropVariantToUInt64` (`PROPSYS.dll`).
+/// Extracts a UInt64 value from a PROPVARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
 /// - `pull_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64>
 #cfg(platform="windows")
 #borrow(propvar_in, pull_ret)
@@ -887,9 +1075,11 @@ pub extern "C" fn prop_variant_to_u_int64(propvar_in : Bytes, pull_ret : Bytes) 
 
 ///|
 /// Win32 API `PropVariantToUInt64Vector` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a ULONGLONG vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `prgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vector>
 #cfg(platform="windows")
 #borrow(propvar, prgn, pc_elem)
@@ -897,9 +1087,11 @@ pub extern "C" fn prop_variant_to_u_int64_vector(propvar : Bytes, prgn : Bytes, 
 
 ///|
 /// Win32 API `PropVariantToUInt64VectorAlloc` (`PROPSYS.dll`).
+/// Extracts data from a PROPVARIANT structure into a newly-allocated ULONGLONG vector.
 /// - `propvar`: `*PROPVARIANT` (buffer)
 /// - `pprgn`: ptr (buffer)
 /// - `pc_elem`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vectoralloc>
 #cfg(platform="windows")
 #borrow(propvar, pprgn, pc_elem)
@@ -907,7 +1099,9 @@ pub extern "C" fn prop_variant_to_u_int64_vector_alloc(propvar : Bytes, pprgn : 
 
 ///|
 /// Win32 API `PropVariantToUInt64WithDefault` (`PROPSYS.dll`).
+/// Extracts ULONGLONG value from a PROPVARIANT structure. If no value exists, then the specified default value is returned.
 /// - `propvar_in`: `*PROPVARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64withdefault>
 #cfg(platform="windows")
 #borrow(propvar_in)
@@ -915,8 +1109,10 @@ pub extern "C" fn prop_variant_to_u_int64_with_default(propvar_in : Bytes, ull_d
 
 ///|
 /// Win32 API `PropVariantToVariant` (`PROPSYS.dll`).
+/// Converts the contents of a PROPVARIANT structure to a VARIANT structure.
 /// - `p_prop_var`: `*PROPVARIANT` (buffer)
 /// - `p_var`: `*VARIANT` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttovariant>
 #cfg(platform="windows")
 #borrow(p_prop_var, p_var)
@@ -924,8 +1120,10 @@ pub extern "C" fn prop_variant_to_variant(p_prop_var : Bytes, p_var : Bytes) -> 
 
 ///|
 /// Win32 API `StgDeserializePropVariant` (`PROPSYS.dll`).
+/// The StgDeserializePropVariant function converts a SERIALIZEDPROPERTYVALUE data type to a PROPVARIANT data type.
 /// - `pprop`: `*SERIALIZEDPROPERTYVALUE` (buffer)
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgdeserializepropvariant>
 #cfg(platform="windows")
 #borrow(pprop, ppropvar)
@@ -933,9 +1131,11 @@ pub extern "C" fn stg_deserialize_prop_variant(pprop : Bytes, cb_max : UInt32, p
 
 ///|
 /// Win32 API `StgSerializePropVariant` (`PROPSYS.dll`).
+/// The StgSerializePropVariant function converts a PROPVARIANT data type to a SERIALIZEDPROPERTYVALUE data type.
 /// - `ppropvar`: `*PROPVARIANT` (buffer)
 /// - `pp_prop`: ptr (buffer)
 /// - `pcb`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgserializepropvariant>
 #cfg(platform="windows")
 #borrow(ppropvar, pp_prop, pcb)
@@ -943,8 +1143,10 @@ pub extern "C" fn stg_serialize_prop_variant(ppropvar : Bytes, pp_prop : Bytes, 
 
 ///|
 /// Win32 API `VariantCompare` (`PROPSYS.dll`).
+/// Compares two variant structures, based on default comparison rules.
 /// - `var1`: `*VARIANT` (buffer)
 /// - `var2`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-variantcompare>
 #cfg(platform="windows")
 #borrow(var1, var2)
@@ -952,7 +1154,9 @@ pub extern "C" fn variant_compare(var1 : Bytes, var2 : Bytes) -> Int32 = "Varian
 
 ///|
 /// Win32 API `VariantGetElementCount` (`PROPSYS.dll`).
+/// Retrieves the element count of a variant structure.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-variantgetelementcount>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -960,8 +1164,10 @@ pub extern "C" fn variant_get_element_count(var_in : Bytes) -> UInt32 = "Variant
 
 ///|
 /// Win32 API `VariantToBoolean` (`PROPSYS.dll`).
+/// Extracts the value of a Boolean property from a VARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pf_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoboolean>
 #cfg(platform="windows")
 #borrow(var_in, pf_ret)
@@ -969,7 +1175,9 @@ pub extern "C" fn variant_to_boolean(var_in : Bytes, pf_ret : Bytes) -> Int32 = 
 
 ///|
 /// Win32 API `VariantToBooleanWithDefault` (`PROPSYS.dll`).
+/// Extracts a BOOL value from a VARIANT structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttobooleanwithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -977,8 +1185,10 @@ pub extern "C" fn variant_to_boolean_with_default(var_in : Bytes, f_default : In
 
 ///|
 /// Win32 API `VariantToBuffer` (`PROPSYS.dll`).
+/// Extracts the contents of a buffer stored in a VARIANT structure of type VT_ARRRAY | VT_UI1.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pv`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttobuffer>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -986,9 +1196,11 @@ pub extern "C" fn variant_to_buffer(var_in : Bytes, pv : UInt64, cb : UInt32) ->
 
 ///|
 /// Win32 API `VariantToDosDateTime` (`PROPSYS.dll`).
+/// Extracts a date and time value in Microsoft MS-DOS format from a VARIANT structure.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pw_date`: ptr (addr; 0=NULL)
 /// - `pw_time`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttodosdatetime>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -996,8 +1208,10 @@ pub extern "C" fn variant_to_dos_date_time(var_in : Bytes, pw_date : UInt64, pw_
 
 ///|
 /// Win32 API `VariantToDouble` (`PROPSYS.dll`).
+/// Extracts a DOUBLE value from a VARIANT structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pdbl_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttodouble>
 #cfg(platform="windows")
 #borrow(var_in, pdbl_ret)
@@ -1005,7 +1219,9 @@ pub extern "C" fn variant_to_double(var_in : Bytes, pdbl_ret : Bytes) -> Int32 =
 
 ///|
 /// Win32 API `VariantToDoubleWithDefault` (`PROPSYS.dll`).
+/// Extracts a DOUBLE value from a VARIANT structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttodoublewithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1013,8 +1229,10 @@ pub extern "C" fn variant_to_double_with_default(var_in : Bytes, dbl_default : D
 
 ///|
 /// Win32 API `VariantToFileTime` (`PROPSYS.dll`).
+/// Extracts a FILETIME structure from a variant structure.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pft_out`: `*FILETIME` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttofiletime>
 #cfg(platform="windows")
 #borrow(var_in, pft_out)
@@ -1022,8 +1240,10 @@ pub extern "C" fn variant_to_file_time(var_in : Bytes, stf_out : Int32, pft_out 
 
 ///|
 /// Win32 API `VariantToGUID` (`PROPSYS.dll`).
+/// Extracts a GUID property value of a variant structure.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pguid`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoguid>
 #cfg(platform="windows")
 #borrow(var_in, pguid)
@@ -1031,8 +1251,10 @@ pub extern "C" fn variant_to_guid(var_in : Bytes, pguid : Bytes) -> Int32 = "Var
 
 ///|
 /// Win32 API `VariantToInt16` (`PROPSYS.dll`).
+/// Extracts the Int16 property value of a variant structure. If no value can be extracted, then a default value is assigned by this function.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pi_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint16>
 #cfg(platform="windows")
 #borrow(var_in, pi_ret)
@@ -1040,7 +1262,9 @@ pub extern "C" fn variant_to_int16(var_in : Bytes, pi_ret : Bytes) -> Int32 = "V
 
 ///|
 /// Win32 API `VariantToInt16WithDefault` (`PROPSYS.dll`).
+/// Extracts an Int16 property value of a variant structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint16withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1048,8 +1272,10 @@ pub extern "C" fn variant_to_int16_with_default(var_in : Bytes, i_default : Int1
 
 ///|
 /// Win32 API `VariantToInt32` (`PROPSYS.dll`).
+/// Extracts an Int32 property value of a variant structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pl_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint32>
 #cfg(platform="windows")
 #borrow(var_in, pl_ret)
@@ -1057,7 +1283,9 @@ pub extern "C" fn variant_to_int32(var_in : Bytes, pl_ret : Bytes) -> Int32 = "V
 
 ///|
 /// Win32 API `VariantToInt32WithDefault` (`PROPSYS.dll`).
+/// Extracts an Int32 property value of a variant structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint32withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1065,8 +1293,10 @@ pub extern "C" fn variant_to_int32_with_default(var_in : Bytes, l_default : Int3
 
 ///|
 /// Win32 API `VariantToInt64` (`PROPSYS.dll`).
+/// Extracts an Int64 property value of a variant structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pll_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint64>
 #cfg(platform="windows")
 #borrow(var_in, pll_ret)
@@ -1074,7 +1304,9 @@ pub extern "C" fn variant_to_int64(var_in : Bytes, pll_ret : Bytes) -> Int32 = "
 
 ///|
 /// Win32 API `VariantToInt64WithDefault` (`PROPSYS.dll`).
+/// Extracts an Int64 property value of a variant structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttoint64withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1082,8 +1314,10 @@ pub extern "C" fn variant_to_int64_with_default(var_in : Bytes, ll_default : Int
 
 ///|
 /// Win32 API `VariantToPropVariant` (`PROPSYS.dll`).
+/// Copies the contents of a VARIANT structure to a PROPVARIANT structure.
 /// - `p_var`: `*VARIANT` (buffer)
 /// - `p_prop_var`: `*PROPVARIANT` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttopropvariant>
 #cfg(platform="windows")
 #borrow(p_var, p_prop_var)
@@ -1091,8 +1325,10 @@ pub extern "C" fn variant_to_prop_variant(p_var : Bytes, p_prop_var : Bytes) -> 
 
 ///|
 /// Win32 API `VariantToStrRet` (`PROPSYS.dll`).
+/// If the source variant is a VT_BSTR, extracts string and places it into a STRRET structure.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pstrret`: `*STRRET` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostrret>
 #cfg(platform="windows")
 #borrow(var_in, pstrret)
@@ -1100,8 +1336,10 @@ pub extern "C" fn variant_to_str_ret(var_in : Bytes, pstrret : Bytes) -> Int32 =
 
 ///|
 /// Win32 API `VariantToString` (`PROPSYS.dll`).
+/// Extracts the variant value of a variant structure to a string. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `psz_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostring>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1109,8 +1347,10 @@ pub extern "C" fn variant_to_string(var_in : Bytes, psz_buf : UInt64, cch_buf : 
 
 ///|
 /// Win32 API `VariantToStringAlloc` (`PROPSYS.dll`).
+/// Extracts the variant value of a variant structure to a newly-allocated string. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `ppsz_buf`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostringalloc>
 #cfg(platform="windows")
 #borrow(var_in, ppsz_buf)
@@ -1118,8 +1358,10 @@ pub extern "C" fn variant_to_string_alloc(var_in : Bytes, ppsz_buf : Bytes) -> I
 
 ///|
 /// Win32 API `VariantToStringWithDefault` (`PROPSYS.dll`).
+/// Extracts the string property value of a variant structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `psz_default`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttostringwithdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1127,8 +1369,10 @@ pub extern "C" fn variant_to_string_with_default(var_in : Bytes, psz_default : U
 
 ///|
 /// Win32 API `VariantToUInt16` (`PROPSYS.dll`).
+/// Extracts an unsigned Int16 property value of a variant structure. If no value can be extracted, then a default value is assigned by this function.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pui_ret`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint16>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1136,7 +1380,9 @@ pub extern "C" fn variant_to_u_int16(var_in : Bytes, pui_ret : UInt64) -> Int32 
 
 ///|
 /// Win32 API `VariantToUInt16WithDefault` (`PROPSYS.dll`).
+/// Extracts an unsigned Int16 property value of a variant structure. If no value exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint16withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1144,8 +1390,10 @@ pub extern "C" fn variant_to_u_int16_with_default(var_in : Bytes, ui_default : U
 
 ///|
 /// Win32 API `VariantToUInt32` (`PROPSYS.dll`).
+/// Extracts unsigned Int32 property value of a variant structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pul_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint32>
 #cfg(platform="windows")
 #borrow(var_in, pul_ret)
@@ -1153,7 +1401,9 @@ pub extern "C" fn variant_to_u_int32(var_in : Bytes, pul_ret : Bytes) -> Int32 =
 
 ///|
 /// Win32 API `VariantToUInt32WithDefault` (`PROPSYS.dll`).
+/// Extracts an unsigned Int32 property value of a variant structure. If no value currently exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint32withdefault>
 #cfg(platform="windows")
 #borrow(var_in)
@@ -1161,8 +1411,10 @@ pub extern "C" fn variant_to_u_int32_with_default(var_in : Bytes, ul_default : U
 
 ///|
 /// Win32 API `VariantToUInt64` (`PROPSYS.dll`).
+/// Extracts unsigned Int64 property value of a variant structure. If no value can be extracted, then a default value is assigned.
 /// - `var_in`: `*VARIANT` (buffer)
 /// - `pull_ret`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint64>
 #cfg(platform="windows")
 #borrow(var_in, pull_ret)
@@ -1170,7 +1422,9 @@ pub extern "C" fn variant_to_u_int64(var_in : Bytes, pull_ret : Bytes) -> Int32 
 
 ///|
 /// Win32 API `VariantToUInt64WithDefault` (`PROPSYS.dll`).
+/// Extracts an unsigned Int64 property value of a variant structure. If no value currently exists, then the specified default value is returned.
 /// - `var_in`: `*VARIANT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttouint64withdefault>
 #cfg(platform="windows")
 #borrow(var_in)

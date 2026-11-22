@@ -53,6 +53,10 @@ pub struct TranslationConfig {
   /// (`FooW` -> `foo`; otherwise the snake name, and the raw extern moves to
   /// `<name>_sys`). `CreateFileW = true` / `FlushFileBuffers = "flush"`.
   typed : Map[String, String]
+  /// `[since]`: API name → first Windows build that exports it, for APIs
+  /// whose winmd `[SupportedOSPlatform]` is missing or too old
+  /// (`GetMachineTypeAttributes = 22000`). Overrides the metadata.
+  since : Map[String, Int]
 }
 
 ///|
@@ -81,6 +85,7 @@ fn empty_config() -> TranslationConfig {
     struct_layouts: [],
     struct_closure_depth: 0,
     typed: Map([]),
+    since: Map([]),
   }
 }
 
@@ -315,6 +320,11 @@ pub fn parse_config(text : String) -> TranslationConfig {
             cfg.typed.set(unquote(k), "")
           } else if v != "false" && v != "False" {
             cfg.typed.set(unquote(k), unquote(v))
+          }
+        } else if section == "since" {
+          match parse_int(unquote(v)) {
+            Some(n) => cfg.since.set(unquote(k), n)
+            None => ()
           }
         } else if section == "rename" {
           let to = unquote(v)

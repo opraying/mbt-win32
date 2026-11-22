@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Stringapiset"
 
 ///|
 /// `sizeof(NLSVERSIONINFO)` (x64 bytes).
+/// The NLSVERSIONINFO structure (winnls.h) is deprecated and should not be used.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/ns-winnls-nlsversioninfo~r1>
 pub const SIZEOF_NLSVERSIONINFO : Int = 32
 
@@ -28,65 +29,80 @@ pub const OFF_NLSVERSIONINFO_guidCustomVersion : Int = 16
 
 ///|
 /// Win32 API `CompareStringA` (`KERNEL32.dll`).
+/// Compares two character strings, for a locale specified by identifier.Caution Using CompareString incorrectly can compromise the security of your application. (CompareStringA)
 /// - `lp_string1`: ptr (addr; 0=NULL)
 /// - `lp_string2`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-comparestringa>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_a(locale : UInt32, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32) -> Int32 = "CompareStringA"
 
 ///|
 /// Win32 API `CompareStringEx` (`KERNEL32.dll`).
+/// Compares two Unicode (wide character) strings, for a locale specified by name.Caution Using CompareStringEx incorrectly can compromise the security of your application.
 /// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_version_information`: `*NLSVERSIONINFO` (addr; reserved, pass 0)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringex>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_ex(lp_locale_name : UInt64, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, lp_version_information : UInt64, lp_reserved : UInt64, l_param : Int64) -> Int32 = "CompareStringEx"
 
 ///|
 /// Win32 API `CompareStringOrdinal` (`KERNEL32.dll`).
+/// Compares two Unicode strings to test binary equivalence.
 /// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringordinal>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_ordinal_sys(lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32, b_ignore_case : Int32) -> Int32 = "CompareStringOrdinal"
 
 ///|
 /// Win32 API `CompareStringW` (`KERNEL32.dll`).
+/// The CompareStringW (Unicode) function (stringapiset.h) compares two character strings, for a locale specified by identifier.
 /// - `lp_string1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_string2`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringw>
 #cfg(platform="windows")
 pub extern "C" fn compare_string_w(locale : UInt32, dw_cmp_flags : UInt32, lp_string1 : UInt64, cch_count1 : Int32, lp_string2 : UInt64, cch_count2 : Int32) -> Int32 = "CompareStringW"
 
 ///|
 /// Win32 API `FoldStringA` (`KERNEL32.dll`).
+/// Maps one Unicode string to another, performing the specified transformation. (FoldStringA)
 /// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_dest_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-foldstringa>
 #cfg(platform="windows")
 pub extern "C" fn fold_string_a(dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "FoldStringA"
 
 ///|
 /// Win32 API `FoldStringW` (`KERNEL32.dll`).
+/// Maps one Unicode string to another, performing the specified transformation. (FoldStringW)
 /// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-foldstringw>
 #cfg(platform="windows")
 pub extern "C" fn fold_string_w(dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "FoldStringW"
 
 ///|
 /// Win32 API `GetStringTypeA` (`KERNEL32.dll`).
+/// Deprecated. (GetStringTypeA)
 /// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getstringtypea>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_a(locale : UInt32, dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeA"
 
 ///|
 /// Win32 API `GetStringTypeExA` (`KERNEL32.dll`).
+/// Retrieves character type information for the characters in the specified source string.
 /// - `lp_src_str`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_char_type`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
@@ -95,59 +111,72 @@ pub extern "C" fn get_string_type_ex_a(locale : UInt32, dw_info_type : UInt32, l
 
 ///|
 /// Win32 API `GetStringTypeExW` (`KERNEL32.dll`).
+/// Retrieves character type information for the characters in the specified source string.
 /// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_ex_w(locale : UInt32, dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeExW"
 
 ///|
 /// Win32 API `GetStringTypeW` (`KERNEL32.dll`).
+/// Retrieves character type information for the characters in the specified Unicode source string.
 /// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_char_type`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypew>
 #cfg(platform="windows")
 pub extern "C" fn get_string_type_w(dw_info_type : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_char_type : UInt64) -> Int32 = "GetStringTypeW"
 
 ///|
 /// Win32 API `LCMapStringEx` (`KERNEL32.dll`).
+/// For a locale specified by name, maps an input character string to another using a specified transformation, or generates a sort key for the input string.Note The application should call this function in preference to LCMapString if designed to run only on Windows Vista and later.
 /// - `lp_locale_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_version_information`: `*NLSVERSIONINFO` (addr; optional, 0=NULL)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringex>
 #cfg(platform="windows")
 pub extern "C" fn lc_map_string_ex(lp_locale_name : UInt64, dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32, lp_version_information : UInt64, lp_reserved : UInt64, sort_handle : Int64) -> Int32 = "LCMapStringEx"
 
 ///|
 /// Win32 API `LCMapStringW` (`KERNEL32.dll`).
+/// For a locale specified by identifier, maps one input character string to another using a specified transformation, or generates a sort key for the input string. (Unicode)
 /// - `lp_src_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_dest_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringw>
 #cfg(platform="windows")
 pub extern "C" fn lc_map_string_w(locale : UInt32, dw_map_flags : UInt32, lp_src_str : UInt64, cch_src : Int32, lp_dest_str : UInt64, cch_dest : Int32) -> Int32 = "LCMapStringW"
 
 ///|
 /// Win32 API `MultiByteToWideChar` (`KERNEL32.dll`).
+/// Maps a character string to a UTF-16 (wide character) string.
 /// - `lp_multi_byte_str`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_wide_char_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar>
 #cfg(platform="windows")
 pub extern "C" fn multi_byte_to_wide_char(code_page : UInt32, dw_flags : UInt32, lp_multi_byte_str : UInt64, cb_multi_byte : Int32, lp_wide_char_str : UInt64, cch_wide_char : Int32) -> Int32 = "MultiByteToWideChar"
 
 ///|
 /// Win32 API `WideCharToMultiByte` (`KERNEL32.dll`).
+/// Maps a UTF-16 (wide character) string to a new character string.
 /// - `lp_wide_char_str`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_multi_byte_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_default_char`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_used_default_char`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-widechartomultibyte>
 #cfg(platform="windows")
 pub extern "C" fn wide_char_to_multi_byte(code_page : UInt32, dw_flags : UInt32, lp_wide_char_str : UInt64, cch_wide_char : Int32, lp_multi_byte_str : UInt64, cb_multi_byte : Int32, lp_default_char : UInt64, lp_used_default_char : UInt64) -> Int32 = "WideCharToMultiByte"
 
 ///|
 /// `CompareStringOrdinal` (`KERNEL32.dll`), idiomatic form of the raw `compare_string_ordinal_sys`.
+/// Compares two Unicode strings to test binary equivalence.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringordinal>
 #cfg(platform="windows")
@@ -172,6 +201,7 @@ pub fn compare_string_ordinal(string1 : String, cch_count1 : Int32, string2 : St
 
 ///|
 /// `CompareStringW` (`KERNEL32.dll`), idiomatic form of the raw `compare_string_w`.
+/// The CompareStringW (Unicode) function (stringapiset.h) compares two character strings, for a locale specified by identifier.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-comparestringw>
 #cfg(platform="windows")
@@ -197,6 +227,7 @@ pub fn compare_string(locale : UInt32, string1 : String, cch_count1 : Int32, str
 
 ///|
 /// `FoldStringW` (`KERNEL32.dll`), idiomatic form of the raw `fold_string_w`.
+/// Maps one Unicode string to another, performing the specified transformation. (FoldStringW)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-foldstringw>
 #cfg(platform="windows")
@@ -220,6 +251,7 @@ pub fn fold_string(src_str : String, cch_src : Int32, cch_dest : Int32, map_flag
 
 ///|
 /// `GetStringTypeExW` (`KERNEL32.dll`), idiomatic form of the raw `get_string_type_ex_w`.
+/// Retrieves character type information for the characters in the specified source string.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/stringapiset/nf-stringapiset-getstringtypeexw>
@@ -244,6 +276,7 @@ pub fn get_string_type_ex(locale : UInt32, info_type : UInt32, src_str : String,
 
 ///|
 /// `GetStringTypeW` (`KERNEL32.dll`), idiomatic form of the raw `get_string_type_w`.
+/// Retrieves character type information for the characters in the specified Unicode source string.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -269,6 +302,7 @@ pub fn get_string_type(info_type : UInt32, src_str : String, cch_src : Int32) ->
 
 ///|
 /// `LCMapStringW` (`KERNEL32.dll`), idiomatic form of the raw `lc_map_string_w`.
+/// For a locale specified by identifier, maps one input character string to another using a specified transformation, or generates a sort key for the input string. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-lcmapstringw>
 #cfg(platform="windows")

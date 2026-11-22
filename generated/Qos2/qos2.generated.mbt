@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Qos2"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(QOS_VERSION)` (x64 bytes).
+/// The QOS_VERSION structure indicates the version of the QOS protocol.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_version>
 pub const SIZEOF_QOS_VERSION : Int = 4
 ///|
 /// `sizeof(SOCKADDR)` (x64 bytes).
+/// The sockaddr structure varies depending on the protocol selected. (sockaddr)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
 
@@ -45,8 +48,10 @@ pub const OFF_SOCKADDR_sa_data : Int = 2
 
 ///|
 /// Win32 API `QOSAddSocketToFlow` (`qwave.dll`).
+/// Adds a new flow for traffic.
 /// - `dest_addr`: `*SOCKADDR` (addr; optional, 0=NULL)
 /// - `flow_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosaddsockettoflow>
 #cfg(platform="windows")
 #borrow(flow_id)
@@ -54,21 +59,27 @@ pub extern "C" fn qos_add_socket_to_flow(qos_handle : UInt64, socket : UInt64, d
 
 ///|
 /// Win32 API `QOSCancel` (`qwave.dll`).
+/// Cancels a pending overlapped operation, like QOSSetFlow.
 /// - `overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscancel>
 #cfg(platform="windows")
 pub extern "C" fn qos_cancel(qos_handle : UInt64, overlapped : UInt64) -> Int32 = "QOSCancel"
 
 ///|
 /// Win32 API `QOSCloseHandle` (`qwave.dll`).
+/// The QOSCloseHandle function closes a handle returned by the QOSCreateHandle function.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn qos_close_handle(qos_handle : UInt64) -> Int32 = "QOSCloseHandle"
 
 ///|
 /// Win32 API `QOSCreateHandle` (`qwave.dll`).
+/// This function initializes the QOS subsystem and the QOSHandle parameter. The QOSHandle parameter is used when calling other QOS functions. QOSCreateHandle must be called before any other functions.
 /// - `version`: `*QOS_VERSION` (buffer)
 /// - `qos_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscreatehandle>
 #cfg(platform="windows")
 #borrow(version, qos_handle)
@@ -76,8 +87,10 @@ pub extern "C" fn qos_create_handle(version : Bytes, qos_handle : Bytes) -> Int3
 
 ///|
 /// Win32 API `QOSEnumerateFlows` (`qwave.dll`).
+/// Enumerates all existing flows.
 /// - `size`: ptr (buffer)
 /// - `buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosenumerateflows>
 #cfg(platform="windows")
 #borrow(size)
@@ -85,18 +98,22 @@ pub extern "C" fn qos_enumerate_flows(qos_handle : UInt64, size : Bytes, buffer 
 
 ///|
 /// Win32 API `QOSNotifyFlow` (`qwave.dll`).
+/// Registers the calling application to receive a notification.
 /// - `size`: ptr (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosnotifyflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_notify_flow(qos_handle : UInt64, flow_id : UInt32, operation : Int32, size : UInt64, buffer : UInt64, flags : UInt32, overlapped : UInt64) -> Int32 = "QOSNotifyFlow"
 
 ///|
 /// Win32 API `QOSQueryFlow` (`qwave.dll`).
+/// Requests information about a specific flow.
 /// - `size`: ptr (buffer)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosqueryflow>
 #cfg(platform="windows")
 #borrow(size)
@@ -104,21 +121,27 @@ pub extern "C" fn qos_query_flow(qos_handle : UInt64, flow_id : UInt32, operatio
 
 ///|
 /// Win32 API `QOSRemoveSocketFromFlow` (`qwave.dll`).
+/// Notifies the QOS subsystem that a previously added flow has been terminated.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosremovesocketfromflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_remove_socket_from_flow(qos_handle : UInt64, socket : UInt64, flow_id : UInt32, flags : UInt32) -> Int32 = "QOSRemoveSocketFromFlow"
 
 ///|
 /// Win32 API `QOSSetFlow` (`qwave.dll`).
+/// Is called by an application to request the QOS subsystem to prioritize the application's packets and change the flow traffic.
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qossetflow>
 #cfg(platform="windows")
 pub extern "C" fn qos_set_flow(qos_handle : UInt64, flow_id : UInt32, operation : Int32, size : UInt32, buffer : UInt64, flags : UInt32, overlapped : UInt64) -> Int32 = "QOSSetFlow"
 
 ///|
 /// Win32 API `QOSStartTrackingClient` (`qwave.dll`).
+/// The QOSStartTrackingClient function notifies the QOS subsystem of the existence of a new client.
 /// - `dest_addr`: `*SOCKADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstarttrackingclient>
 #cfg(platform="windows")
 #borrow(dest_addr)
@@ -126,7 +149,9 @@ pub extern "C" fn qos_start_tracking_client(qos_handle : UInt64, dest_addr : Byt
 
 ///|
 /// Win32 API `QOSStopTrackingClient` (`qwave.dll`).
+/// The QOSStopTrackingClient function notifies the QoS subsystem to stop tracking a client that has previously used the QOSStartTrackingClient function. If a flow is currently in progress, this function will not affect it.
 /// - `dest_addr`: `*SOCKADDR` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstoptrackingclient>
 #cfg(platform="windows")
 #borrow(dest_addr)

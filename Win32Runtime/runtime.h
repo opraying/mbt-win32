@@ -1,6 +1,7 @@
 #ifndef WIN32_RUNTIME_H
 #define WIN32_RUNTIME_H
 
+#include "win32_target.generated.h"
 #include <moonbit.h>
 #include <stdint.h>
 

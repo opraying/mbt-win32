@@ -26,6 +26,7 @@ test "wir2_roundtrip" {
     interfaces: [],
     doc_urls: Map([]),
     last_error: Map([]),
+    min_os: Map([]),
   }
   let bytes = ir.to_hir_bytes()
   inspect(bytes.length() > 8, content="true")

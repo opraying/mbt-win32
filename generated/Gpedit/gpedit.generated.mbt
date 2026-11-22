@@ -7,30 +7,37 @@ pub const WIN32_PACKAGE : String = "Gpedit"
 
 ///|
 /// `sizeof(GENERIC_MAPPING)` (x64 bytes).
+/// Defines the mapping of generic access rights to specific and standard access rights for an object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping>
 pub const SIZEOF_GENERIC_MAPPING : Int = 16
 ///|
 /// `sizeof(GPOBROWSEINFO)` (x64 bytes).
+/// The GPOBROWSEINFO structure contains information that the BrowseForGPO function uses to initialize a GPO browser dialog box. After the user closes the dialog box, the system returns information about the user's actions in this structure.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/ns-gpedit-gpobrowseinfo>
 pub const SIZEOF_GPOBROWSEINFO : Int = 72
 ///|
 /// `sizeof(GROUP_POLICY_OBJECTA)` (x64 bytes).
+/// The GROUP_POLICY_OBJECT structure provides information about a GPO in a GPO list. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objecta>
 pub const SIZEOF_GROUP_POLICY_OBJECTA : Int = 136
 ///|
 /// `sizeof(GROUP_POLICY_OBJECTW)` (x64 bytes).
+/// The GROUP_POLICY_OBJECT structure provides information about a GPO in a GPO list. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-group_policy_objectw>
 pub const SIZEOF_GROUP_POLICY_OBJECTW : Int = 184
 ///|
 /// `sizeof(OBJECT_TYPE_LIST)` (x64 bytes).
+/// Identifies an object type element in a hierarchy of object types.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-object_type_list>
 pub const SIZEOF_OBJECT_TYPE_LIST : Int = 16
 ///|
 /// `sizeof(POLICYSETTINGSTATUSINFO)` (x64 bytes).
+/// The POLICYSETTINGSTATUSINFO structure provides information about a policy-setting event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/ns-userenv-policysettingstatusinfo>
 pub const SIZEOF_POLICYSETTINGSTATUSINFO : Int = 56
 ///|
 /// `sizeof(PRIVILEGE_SET)` (x64 bytes).
+/// Specifies a set of privileges.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-privilege_set>
 pub const SIZEOF_PRIVILEGE_SET : Int = 20
 
@@ -199,7 +206,9 @@ pub const OFF_PRIVILEGE_SET_Privilege : Int = 8
 
 ///|
 /// Win32 API `BrowseForGPO` (`GPEDIT.dll`).
+/// The BrowseForGPO function creates a GPO browser dialog box that allows the user to open or create a GPO.
 /// - `lp_browse_info`: `*GPOBROWSEINFO` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-browseforgpo>
 #cfg(platform="windows")
 #borrow(lp_browse_info)
@@ -207,38 +216,48 @@ pub extern "C" fn browse_for_gpo(lp_browse_info : Bytes) -> Int32 = "BrowseForGP
 
 ///|
 /// Win32 API `CreateGPOLink` (`GPEDIT.dll`).
+/// The CreateGPOLink function creates a link between the specified GPO and the specified site, domain, or organizational unit.
 /// - `lp_gpo`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
 #cfg(platform="windows")
 pub extern "C" fn create_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64, f_high_priority : Int32) -> Int32 = "CreateGPOLink"
 
 ///|
 /// Win32 API `DeleteAllGPOLinks` (`GPEDIT.dll`).
+/// The DeleteAllGPOLinks function deletes all GPO links for the specified site, domain, or organizational unit.
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
 #cfg(platform="windows")
 pub extern "C" fn delete_all_gpo_links_sys(lp_container : UInt64) -> Int32 = "DeleteAllGPOLinks"
 
 ///|
 /// Win32 API `DeleteGPOLink` (`GPEDIT.dll`).
+/// The DeleteGPOLink function deletes the link between the specified GPO and the specified site, domain, or organizational unit.
 /// - `lp_gpo`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_container`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
 #cfg(platform="windows")
 pub extern "C" fn delete_gpo_link_sys(lp_gpo : UInt64, lp_container : UInt64) -> Int32 = "DeleteGPOLink"
 
 ///|
 /// Win32 API `ExportRSoPData` (`GPEDIT.dll`).
+/// The ExportRSoPData function exports a WMI namespace that contains RSoP information to a data file. The function writes the information to a data file that can be imported to a WMI namespace with a call to the ImportRSoPData function.
 /// - `lp_name_space`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
 #cfg(platform="windows")
 pub extern "C" fn export_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ExportRSoPData"
 
 ///|
 /// Win32 API `FreeGPOListA` (`USERENV.dll`).
+/// The FreeGPOList function frees the specified list of GPOs. (ANSI)
 /// - `p_gpo_list`: `*GROUP_POLICY_OBJECTA` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolista>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
@@ -246,7 +265,9 @@ pub extern "C" fn free_gpo_list_a(p_gpo_list : Bytes) -> Int32 = "FreeGPOListA"
 
 ///|
 /// Win32 API `FreeGPOListW` (`USERENV.dll`).
+/// The FreeGPOList function frees the specified list of GPOs. (Unicode)
 /// - `p_gpo_list`: `*GROUP_POLICY_OBJECTW` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolistw>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
@@ -254,10 +275,12 @@ pub extern "C" fn free_gpo_list_w(p_gpo_list : Bytes) -> Int32 = "FreeGPOListW"
 
 ///|
 /// Win32 API `GetAppliedGPOListA` (`USERENV.dll`).
+/// The GetAppliedGPOList function retrieves the list of GPOs applied for the specified user or computer. (ANSI)
 /// - `p_machine_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `p_sid_user`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_guid_extension`: `*Guid` (buffer)
 /// - `pp_gpo_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolista>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
@@ -265,10 +288,12 @@ pub extern "C" fn get_applied_gpo_list_a(dw_flags : UInt32, p_machine_name : UIn
 
 ///|
 /// Win32 API `GetAppliedGPOListW` (`USERENV.dll`).
+/// The GetAppliedGPOList function retrieves the list of GPOs applied for the specified user or computer. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_sid_user`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_guid_extension`: `*Guid` (buffer)
 /// - `pp_gpo_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getappliedgpolistw>
 #cfg(platform="windows")
 #borrow(p_guid_extension, pp_gpo_list)
@@ -276,11 +301,13 @@ pub extern "C" fn get_applied_gpo_list_w(dw_flags : UInt32, p_machine_name : UIn
 
 ///|
 /// Win32 API `GetGPOListA` (`USERENV.dll`).
+/// The GetGPOList function retrieves the list of GPOs for the specified user or computer. (ANSI)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_host_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_computer_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `p_gpo_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolista>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
@@ -288,11 +315,13 @@ pub extern "C" fn get_gpo_list_a(h_token : UInt64, lp_name : UInt64, lp_host_nam
 
 ///|
 /// Win32 API `GetGPOListW` (`USERENV.dll`).
+/// The GetGPOList function retrieves the list of GPOs for the specified user or computer. (Unicode)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_host_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_gpo_list`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getgpolistw>
 #cfg(platform="windows")
 #borrow(p_gpo_list)
@@ -300,14 +329,17 @@ pub extern "C" fn get_gpo_list_w(h_token : UInt64, lp_name : UInt64, lp_host_nam
 
 ///|
 /// Win32 API `ImportRSoPData` (`GPEDIT.dll`).
+/// The ImportRSoPData function imports a data file containing RSoP data to a WMI namespace. The file must be one generated by a call to the ExportRSoPData function.
 /// - `lp_name_space`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
 #cfg(platform="windows")
 pub extern "C" fn import_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : UInt64) -> Int32 = "ImportRSoPData"
 
 ///|
 /// Win32 API `RsopAccessCheckByType` (`USERENV.dll`).
+/// The RSoPAccessCheckByType function determines whether a security descriptor grants a specified set of access rights to the client identified by an RSOPTOKEN.
 /// - `p_principal_self_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_rsop_token`: ptr (addr; 0=NULL)
 /// - `p_object_type_list`: `*OBJECT_TYPE_LIST` (addr; optional, 0=NULL)
@@ -316,6 +348,7 @@ pub extern "C" fn import_r_so_p_data_sys(lp_name_space : UInt64, lp_file_name : 
 /// - `pdw_privilege_set_length`: ptr (addr; optional, 0=NULL)
 /// - `pdw_granted_access_mask`: ptr (buffer)
 /// - `pb_access_status`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopaccesscheckbytype>
 #cfg(platform="windows")
 #borrow(p_generic_mapping, pdw_granted_access_mask, pb_access_status)
@@ -323,10 +356,12 @@ pub extern "C" fn rsop_access_check_by_type_sys(p_security_descriptor : UInt64, 
 
 ///|
 /// Win32 API `RsopFileAccessCheck` (`USERENV.dll`).
+/// The RSoPFileAccessCheck function determines whether a file's security descriptor grants a specified set of file access rights to the client identified by an RSOPTOKEN.
 /// - `psz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_rsop_token`: ptr (addr; 0=NULL)
 /// - `pdw_granted_access_mask`: ptr (buffer)
 /// - `pb_access_status`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopfileaccesscheck>
 #cfg(platform="windows")
 #borrow(pdw_granted_access_mask, pb_access_status)
@@ -334,13 +369,17 @@ pub extern "C" fn rsop_file_access_check_sys(psz_file_name : UInt64, p_rsop_toke
 
 ///|
 /// Win32 API `RsopResetPolicySettingStatus` (`USERENV.dll`).
+/// The RSoPResetPolicySettingStatus function unlinks the RSOP_PolicySettingStatus instance from its RSOP_PolicySetting instance.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
 #cfg(platform="windows")
 pub extern "C" fn rsop_reset_policy_setting_status_sys(dw_flags : UInt32, p_services : UInt64, p_setting_instance : UInt64) -> Int32 = "RsopResetPolicySettingStatus"
 
 ///|
 /// Win32 API `RsopSetPolicySettingStatus` (`USERENV.dll`).
+/// The RSoPSetPolicySettingStatus function creates an instance of RSOP_PolicySettingStatus and an instance of RSOP_PolicySettingLink. The function links (associates) RSOP_PolicySettingStatus to its RSOP_PolicySetting instance.
 /// - `p_status`: `*POLICYSETTINGSTATUSINFO` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>
 #cfg(platform="windows")
 #borrow(p_status)
@@ -348,6 +387,7 @@ pub extern "C" fn rsop_set_policy_setting_status_sys(dw_flags : UInt32, p_servic
 
 ///|
 /// `CreateGPOLink` (`GPEDIT.dll`), idiomatic form of the raw `create_gpo_link_sys`.
+/// The CreateGPOLink function creates a link between the specified GPO and the specified site, domain, or organizational unit.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-creategpolink>
@@ -371,6 +411,7 @@ pub fn create_gpo_link(gpo : String, container : String, high_priority : Bool) -
 
 ///|
 /// `DeleteAllGPOLinks` (`GPEDIT.dll`), idiomatic form of the raw `delete_all_gpo_links_sys`.
+/// The DeleteAllGPOLinks function deletes all GPO links for the specified site, domain, or organizational unit.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deleteallgpolinks>
@@ -390,6 +431,7 @@ pub fn delete_all_gpo_links(container : String) -> Unit raise @Win32Runtime.Win3
 
 ///|
 /// `DeleteGPOLink` (`GPEDIT.dll`), idiomatic form of the raw `delete_gpo_link_sys`.
+/// The DeleteGPOLink function deletes the link between the specified GPO and the specified site, domain, or organizational unit.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-deletegpolink>
@@ -412,6 +454,7 @@ pub fn delete_gpo_link(gpo : String, container : String) -> Unit raise @Win32Run
 
 ///|
 /// `ExportRSoPData` (`GPEDIT.dll`), idiomatic form of the raw `export_r_so_p_data_sys`.
+/// The ExportRSoPData function exports a WMI namespace that contains RSoP information to a data file. The function writes the information to a data file that can be imported to a WMI namespace with a call to the ImportRSoPData function.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-exportrsopdata>
@@ -434,6 +477,7 @@ pub fn export_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 
 ///|
 /// `FreeGPOListW` (`USERENV.dll`), idiomatic form of the raw `free_gpo_list_w`.
+/// The FreeGPOList function frees the specified list of GPOs. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-freegpolistw>
@@ -451,6 +495,7 @@ pub fn free_gpo_list(gpo_list : Bytes) -> Unit raise @Win32Runtime.Win32Failure 
 
 ///|
 /// `GetGPOListW` (`USERENV.dll`), idiomatic form of the raw `get_gpo_list_w`.
+/// The GetGPOList function retrieves the list of GPOs for the specified user or computer. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -481,6 +526,7 @@ pub fn get_gpo_list(token? : UInt64 = 0UL, name? : String, host_name? : String, 
 
 ///|
 /// `ImportRSoPData` (`GPEDIT.dll`), idiomatic form of the raw `import_r_so_p_data_sys`.
+/// The ImportRSoPData function imports a data file containing RSoP data to a WMI namespace. The file must be one generated by a call to the ExportRSoPData function.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/gpedit/nf-gpedit-importrsopdata>
@@ -503,6 +549,7 @@ pub fn import_r_so_p_data(name_space : String, file_name : String) -> Unit raise
 
 ///|
 /// `RsopAccessCheckByType` (`USERENV.dll`), idiomatic form of the raw `rsop_access_check_by_type_sys`.
+/// The RSoPAccessCheckByType function determines whether a security descriptor grants a specified set of access rights to the client identified by an RSOPTOKEN.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -532,6 +579,7 @@ pub fn rsop_access_check_by_type(security_descriptor : UInt64, rsop_token : UInt
 
 ///|
 /// `RsopFileAccessCheck` (`USERENV.dll`), idiomatic form of the raw `rsop_file_access_check_sys`.
+/// The RSoPFileAccessCheck function determines whether a file's security descriptor grants a specified set of file access rights to the client identified by an RSOPTOKEN.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -557,6 +605,7 @@ pub fn rsop_file_access_check(file_name : String, rsop_token : UInt64, desired_a
 
 ///|
 /// `RsopResetPolicySettingStatus` (`USERENV.dll`), idiomatic form of the raw `rsop_reset_policy_setting_status_sys`.
+/// The RSoPResetPolicySettingStatus function unlinks the RSOP_PolicySettingStatus instance from its RSOP_PolicySetting instance.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopresetpolicysettingstatus>
@@ -576,6 +625,7 @@ pub fn rsop_reset_policy_setting_status(services : UInt64, setting_instance : UI
 
 ///|
 /// `RsopSetPolicySettingStatus` (`USERENV.dll`), idiomatic form of the raw `rsop_set_policy_setting_status_sys`.
+/// The RSoPSetPolicySettingStatus function creates an instance of RSOP_PolicySettingStatus and an instance of RSOP_PolicySettingLink. The function links (associates) RSOP_PolicySettingStatus to its RSOP_PolicySetting instance.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-rsopsetpolicysettingstatus>

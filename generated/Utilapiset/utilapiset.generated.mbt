@@ -7,6 +7,8 @@ pub const WIN32_PACKAGE : String = "Utilapiset"
 
 ///|
 /// Win32 API `Beep` (`KERNEL32.dll`).
+/// Generates simple tones on the speaker.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/utilapiset/nf-utilapiset-beep>
 #cfg(platform="windows")
 pub extern "C" fn beep_sys(dw_freq : UInt32, dw_duration : UInt32) -> Int32 = "Beep"
@@ -53,41 +55,52 @@ pub extern "C" fn encode_system_pointer(ptr : UInt64) -> UInt64 = "EncodeSystemP
 
 ///|
 /// Win32 API `IsBadCodePtr` (`KERNEL32.dll`).
+/// Determines whether the calling process has read access to the memory at the specified address.
 /// - `lpfn`: callback `FARPROC` (code address)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadcodeptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_code_ptr(lpfn : UInt64) -> Int32 = "IsBadCodePtr"
 
 ///|
 /// Win32 API `IsBadReadPtr` (`KERNEL32.dll`).
+/// Verifies that the calling process has read access to the specified range of memory. (IsBadReadPtr)
 /// - `lp`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadreadptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_read_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadReadPtr"
 
 ///|
 /// Win32 API `IsBadStringPtrA` (`KERNEL32.dll`).
+/// Verifies that the calling process has read access to the specified range of memory. (IsBadStringPtrA)
 /// - `lpsz`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptra>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_string_ptr_a(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrA"
 
 ///|
 /// Win32 API `IsBadStringPtrW` (`KERNEL32.dll`).
+/// Verifies that the calling process has read access to the specified range of memory. (IsBadStringPtrW)
 /// - `lpsz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptrw>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_string_ptr_w(lpsz : UInt64, ucch_max : UInt64) -> Int32 = "IsBadStringPtrW"
 
 ///|
 /// Win32 API `IsBadWritePtr` (`KERNEL32.dll`).
+/// Verifies that the calling process has write access to the specified range of memory.
 /// - `lp`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadwriteptr>
 #cfg(platform="windows")
 pub extern "C" fn is_bad_write_ptr(lp : UInt64, ucb : UInt64) -> Int32 = "IsBadWritePtr"
 
 ///|
 /// `Beep` (`KERNEL32.dll`), idiomatic form of the raw `beep_sys`.
+/// Generates simple tones on the speaker.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/utilapiset/nf-utilapiset-beep>

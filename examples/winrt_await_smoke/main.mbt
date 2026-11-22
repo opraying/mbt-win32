@@ -10,7 +10,9 @@
 ///   concurrently in one task group while a third task keeps ticking
 /// - GetFileAsync on a missing name raises through `wait_async`
 /// - IOutputStream.WriteAsync and RandomAccessStream.CopyAsync (WithProgress)
-///   via `wait_async_with_progress`
+///   via `wait_async_with_progress`; real OS progress events from
+///   HttpStreamContent.BufferAllAsync (Windows.Web.Http) over 64 MiB (at least
+///   one, non-decreasing, first > 0)
 /// - `@async.with_timeout_opt(1, ...)` on a 64 MiB CopyAsync: cancellation
 ///   reaches `IAsyncInfo::Cancel` (status Canceled, or Completed if it won
 ///   the race)
@@ -212,6 +214,40 @@ async fn streams_check() -> String {
     defer op.release()
     ignore(@Win32Async.wait_async_with_progress(op, _ => ()))
   }
+  // Real OS progress events: HttpStreamContent.BufferAllAsync over the
+  // 64 MiB stream reports bytes buffered (one event per 32-64 KiB chunk,
+  // raised on a WinRT thread pool thread). RandomAccessStream.CopyAsync and
+  // stream Read/WriteAsync never report progress on Windows 11 (checked
+  // with C++/WinRT too), so they only cover the plumbing below.
+  let hfac = @Windows_Web_Http.http_stream_content_factory()
+  defer hfac.release()
+  let hsrc = big.get_input_stream_at(0UL)
+  defer hsrc.release()
+  let content = hfac.create_from_input_stream(hsrc)
+  defer content.release()
+  let hop = content.buffer_all_async()
+  defer hop.release()
+  let hreports : Ref[Int] = { val: 0 }
+  let hfirst : Ref[UInt64] = { val: 0UL }
+  let hlast : Ref[UInt64] = { val: 0UL }
+  let hbuffered = @Win32Async.wait_async_with_progress(hop, p => {
+    if p < hlast.val {
+      abort("BufferAllAsync progress went backwards: \{p} < \{hlast.val}")
+    }
+    if hreports.val == 0 {
+      hfirst.val = p
+    }
+    hreports.val += 1
+    hlast.val = p
+  })
+  if hbuffered != (64 * n).to_uint64() ||
+    hreports.val < 1 ||
+    hfirst.val == 0UL ||
+    hlast.val > hbuffered {
+    abort(
+      "BufferAllAsync: buffered=\{hbuffered} reports=\{hreports.val} first=\{hfirst.val} last=\{hlast.val} (want >= 1 real OS progress event)",
+    )
+  }
   // Full 64 MiB copy: progress reports arrive on this task (coalesced).
   let fsrc = big.get_input_stream_at(0UL)
   defer fsrc.release()
@@ -262,7 +298,7 @@ async fn streams_check() -> String {
     (Some(_), Completed) => "completed-first"
     _ => abort("cancel mismatch: finished=\{r is Some(_)} status=\{status.name()}")
   }
-  "write=\{written}(\{wreports.val} reports) copy=\{copied}(\{creports.val} reports) copy64M=\{fcopied}(\{freports.val} reports, last=\{flast.val}; blocking on_progress \{greports.val}) cancel=\{cancel}"
+  "http_progress=\{hreports.val} events(first=\{hfirst.val} last=\{hlast.val} of \{hbuffered}) write=\{written}(\{wreports.val} reports) copy=\{copied}(\{creports.val} reports) copy64M=\{fcopied}(\{freports.val} reports, last=\{flast.val}; blocking on_progress \{greports.val}) cancel=\{cancel}"
 }
 
 ///|

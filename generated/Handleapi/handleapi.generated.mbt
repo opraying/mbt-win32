@@ -11,13 +11,17 @@ pub const HANDLE_FLAG_INHERIT : UInt32 = 1U
 
 ///|
 /// Win32 API `CloseHandle` (`KERNEL32.dll`).
+/// Closes an open object handle.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
 pub extern "C" fn close_handle_sys(h_object : UInt64) -> Int32 = "CloseHandle"
 
 ///|
 /// Win32 API `DuplicateHandle` (`KERNEL32.dll`).
+/// Duplicates an object handle.
 /// - `lp_target_handle`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-duplicatehandle>
 #cfg(platform="windows")
 #borrow(lp_target_handle)
@@ -25,7 +29,9 @@ pub extern "C" fn duplicate_handle(h_source_process_handle : UInt64, h_source_ha
 
 ///|
 /// Win32 API `GetHandleInformation` (`KERNEL32.dll`).
+/// Retrieves certain properties of an object handle.
 /// - `lpdw_flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-gethandleinformation>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
@@ -33,12 +39,15 @@ pub extern "C" fn get_handle_information(h_object : UInt64, lpdw_flags : Bytes) 
 
 ///|
 /// Win32 API `SetHandleInformation` (`KERNEL32.dll`).
+/// Sets certain properties of an object handle.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-sethandleinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw_flags : UInt32) -> Int32 = "SetHandleInformation"
 
 ///|
 /// `CloseHandle` (`KERNEL32.dll`), idiomatic form of the raw `close_handle_sys`.
+/// Closes an open object handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>

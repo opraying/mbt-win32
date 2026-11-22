@@ -7,94 +7,117 @@ pub const WIN32_PACKAGE : String = "D3d11"
 
 ///|
 /// `sizeof(D3D11_BLEND_DESC)` (x64 bytes).
+/// Describes the blend state that you use in a call to ID3D11Device::CreateBlendState to create a blend-state object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_blend_desc>
 pub const SIZEOF_D3D11_BLEND_DESC : Int = 264
 ///|
 /// `sizeof(D3D11_BOX)` (x64 bytes).
+/// Defines a 3D box. (D3D11_BOX)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_box>
 pub const SIZEOF_D3D11_BOX : Int = 24
 ///|
 /// `sizeof(D3D11_BUFFER_DESC)` (x64 bytes).
+/// Describes a buffer resource. (D3D11_BUFFER_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_buffer_desc>
 pub const SIZEOF_D3D11_BUFFER_DESC : Int = 24
 ///|
 /// `sizeof(D3D11_COUNTER_DESC)` (x64 bytes).
+/// Describes a counter. (D3D11_COUNTER_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_counter_desc>
 pub const SIZEOF_D3D11_COUNTER_DESC : Int = 8
 ///|
 /// `sizeof(D3D11_COUNTER_INFO)` (x64 bytes).
+/// Information about the video card's performance counter capabilities. (D3D11_COUNTER_INFO)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_counter_info>
 pub const SIZEOF_D3D11_COUNTER_INFO : Int = 12
 ///|
 /// `sizeof(D3D11_DEPTH_STENCIL_DESC)` (x64 bytes).
+/// Describes depth-stencil state. (D3D11_DEPTH_STENCIL_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_depth_stencil_desc>
 pub const SIZEOF_D3D11_DEPTH_STENCIL_DESC : Int = 52
 ///|
 /// `sizeof(D3D11_DEPTH_STENCIL_VIEW_DESC)` (x64 bytes).
+/// Specifies the subresources of a texture that are accessible from a depth-stencil view.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_depth_stencil_view_desc>
 pub const SIZEOF_D3D11_DEPTH_STENCIL_VIEW_DESC : Int = 24
 ///|
 /// `sizeof(D3D11_INPUT_ELEMENT_DESC)` (x64 bytes).
+/// A description of a single element for the input-assembler stage. (D3D11_INPUT_ELEMENT_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_input_element_desc>
 pub const SIZEOF_D3D11_INPUT_ELEMENT_DESC : Int = 32
 ///|
 /// `sizeof(D3D11_MAPPED_SUBRESOURCE)` (x64 bytes).
+/// Provides access to subresource data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_mapped_subresource>
 pub const SIZEOF_D3D11_MAPPED_SUBRESOURCE : Int = 16
 ///|
 /// `sizeof(D3D11_QUERY_DESC)` (x64 bytes).
+/// Describes a query. (D3D11_QUERY_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_query_desc>
 pub const SIZEOF_D3D11_QUERY_DESC : Int = 8
 ///|
 /// `sizeof(D3D11_RASTERIZER_DESC)` (x64 bytes).
+/// Describes rasterizer state. (D3D11_RASTERIZER_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_rasterizer_desc>
 pub const SIZEOF_D3D11_RASTERIZER_DESC : Int = 40
 ///|
 /// `sizeof(D3D11_RENDER_TARGET_VIEW_DESC)` (x64 bytes).
+/// Specifies the subresources from a resource that are accessible using a render-target view.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_render_target_view_desc>
 pub const SIZEOF_D3D11_RENDER_TARGET_VIEW_DESC : Int = 20
 ///|
 /// `sizeof(D3D11_SAMPLER_DESC)` (x64 bytes).
+/// Describes a sampler state. (D3D11_SAMPLER_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_sampler_desc>
 pub const SIZEOF_D3D11_SAMPLER_DESC : Int = 52
 ///|
 /// `sizeof(D3D11_SHADER_RESOURCE_VIEW_DESC)` (x64 bytes).
+/// Describes a shader-resource view. (D3D11_SHADER_RESOURCE_VIEW_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_shader_resource_view_desc>
 pub const SIZEOF_D3D11_SHADER_RESOURCE_VIEW_DESC : Int = 24
 ///|
 /// `sizeof(D3D11_SO_DECLARATION_ENTRY)` (x64 bytes).
+/// Description of a vertex element in a vertex buffer in an output slot. (D3D11_SO_DECLARATION_ENTRY)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_so_declaration_entry>
 pub const SIZEOF_D3D11_SO_DECLARATION_ENTRY : Int = 24
 ///|
 /// `sizeof(D3D11_SUBRESOURCE_DATA)` (x64 bytes).
+/// Specifies data for initializing a subresource. (D3D11_SUBRESOURCE_DATA)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_subresource_data>
 pub const SIZEOF_D3D11_SUBRESOURCE_DATA : Int = 16
 ///|
 /// `sizeof(D3D11_TEXTURE1D_DESC)` (x64 bytes).
+/// Describes a 1D texture. (D3D11_TEXTURE1D_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture1d_desc>
 pub const SIZEOF_D3D11_TEXTURE1D_DESC : Int = 32
 ///|
 /// `sizeof(D3D11_TEXTURE2D_DESC)` (x64 bytes).
+/// Describes a 2D texture. (D3D11_TEXTURE2D_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture2d_desc>
 pub const SIZEOF_D3D11_TEXTURE2D_DESC : Int = 44
 ///|
 /// `sizeof(D3D11_TEXTURE3D_DESC)` (x64 bytes).
+/// Describes a 3D texture. (D3D11_TEXTURE3D_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_texture3d_desc>
 pub const SIZEOF_D3D11_TEXTURE3D_DESC : Int = 36
 ///|
 /// `sizeof(D3D11_UNORDERED_ACCESS_VIEW_DESC)` (x64 bytes).
+/// Specifies the subresources from a resource that are accessible using an unordered-access view.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_unordered_access_view_desc>
 pub const SIZEOF_D3D11_UNORDERED_ACCESS_VIEW_DESC : Int = 20
 ///|
 /// `sizeof(D3D11_VIEWPORT)` (x64 bytes).
+/// Defines the dimensions of a viewport. (D3D11_VIEWPORT)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/ns-d3d11-d3d11_viewport>
 pub const SIZEOF_D3D11_VIEWPORT : Int = 24
 ///|
 /// `sizeof(DXGI_SWAP_CHAIN_DESC)` (x64 bytes).
+/// Describes a swap chain. (DXGI_SWAP_CHAIN_DESC)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc>
 pub const SIZEOF_DXGI_SWAP_CHAIN_DESC : Int = 72
 ///|
 /// `sizeof(RECT)` (x64 bytes).
+/// The RECT structure defines a rectangle by the coordinates of its upper-left and lower-right corners.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
 
@@ -567,6 +590,7 @@ pub const D3D_FEATURE_LEVEL_9_3 : Int32 = 37632
 
 ///|
 /// Win32 API `D3D11CreateDevice` (`d3d11.dll`).
+/// Creates a device that represents the display adapter. (D3D11CreateDevice)
 /// - `software`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `p_feature_levels`: ptr (addr; optional, 0=NULL)
 /// - `pp_device`: `*ID3D11Device` (addr; optional, 0=NULL)
@@ -578,6 +602,7 @@ pub extern "C" fn d3d11_create_device(p_adapter : UInt64, driver_type : Int32, s
 
 ///|
 /// Win32 API `D3D11CreateDeviceAndSwapChain` (`d3d11.dll`).
+/// Creates a device that represents the display adapter and a swap chain used for rendering.
 /// - `p_feature_levels`: ptr (addr; optional, 0=NULL)
 /// - `p_swap_chain_desc`: `*DXGI_SWAP_CHAIN_DESC` (addr; optional, 0=NULL)
 /// - `pp_swap_chain`: `*IDXGISwapChain` (addr; optional, 0=NULL)
@@ -608,6 +633,7 @@ pub fn iid_id3d11_device() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID3D11Device` (inherits `IUnknown`).
+/// The device interface represents a virtual adapter; it is used to create resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11device>
 pub struct ID3D11Device {
   priv ptr : @Win32Runtime.ComPtr
@@ -662,240 +688,320 @@ pub fn ID3D11Device::add_ref(self : ID3D11Device) -> UInt32 {
 
 ///|
 /// vtable[3]: `ID3D11Device::CreateBuffer`
+/// Creates a buffer (vertex buffer, index buffer, or shader-constant buffer).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createbuffer>
 pub fn ID3D11Device::create_buffer(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_buffer : UInt64) -> Int32 {
   self.ptr.call3(3, p_desc, p_initial_data, pp_buffer)
 }
 
 ///|
 /// vtable[4]: `ID3D11Device::CreateTexture1D`
+/// Creates an array of 1D textures.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createtexture1d>
 pub fn ID3D11Device::create_texture1d(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_texture1d : UInt64) -> Int32 {
   self.ptr.call3(4, p_desc, p_initial_data, pp_texture1d)
 }
 
 ///|
 /// vtable[5]: `ID3D11Device::CreateTexture2D`
+/// Create an array of 2D textures.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createtexture2d>
 pub fn ID3D11Device::create_texture2d(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_texture2d : UInt64) -> Int32 {
   self.ptr.call3(5, p_desc, p_initial_data, pp_texture2d)
 }
 
 ///|
 /// vtable[6]: `ID3D11Device::CreateTexture3D`
+/// Create a single 3D texture.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createtexture3d>
 pub fn ID3D11Device::create_texture3d(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_texture3d : UInt64) -> Int32 {
   self.ptr.call3(6, p_desc, p_initial_data, pp_texture3d)
 }
 
 ///|
 /// vtable[7]: `ID3D11Device::CreateShaderResourceView`
+/// Create a shader-resource view for accessing data in a resource. (ID3D11Device.CreateShaderResourceView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createshaderresourceview>
 pub fn ID3D11Device::create_shader_resource_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_sr_view : UInt64) -> Int32 {
   self.ptr.call3(7, p_resource, p_desc, pp_sr_view)
 }
 
 ///|
 /// vtable[8]: `ID3D11Device::CreateUnorderedAccessView`
+/// Creates a view for accessing an unordered access resource. (ID3D11Device.CreateUnorderedAccessView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createunorderedaccessview>
 pub fn ID3D11Device::create_unordered_access_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_ua_view : UInt64) -> Int32 {
   self.ptr.call3(8, p_resource, p_desc, pp_ua_view)
 }
 
 ///|
 /// vtable[9]: `ID3D11Device::CreateRenderTargetView`
+/// Creates a render-target view for accessing resource data. (ID3D11Device.CreateRenderTargetView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createrendertargetview>
 pub fn ID3D11Device::create_render_target_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_rt_view : UInt64) -> Int32 {
   self.ptr.call3(9, p_resource, p_desc, pp_rt_view)
 }
 
 ///|
 /// vtable[10]: `ID3D11Device::CreateDepthStencilView`
+/// Create a depth-stencil view for accessing resource data. (ID3D11Device.CreateDepthStencilView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createdepthstencilview>
 pub fn ID3D11Device::create_depth_stencil_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_depth_stencil_view : UInt64) -> Int32 {
   self.ptr.call3(10, p_resource, p_desc, pp_depth_stencil_view)
 }
 
 ///|
 /// vtable[11]: `ID3D11Device::CreateInputLayout`
+/// Create an input-layout object to describe the input-buffer data for the input-assembler stage. (ID3D11Device.CreateInputLayout)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createinputlayout>
 pub fn ID3D11Device::create_input_layout(self : ID3D11Device, p_input_element_descs : UInt64, num_elements : UInt32, p_shader_bytecode_with_input_signature : UInt64, bytecode_length : UInt64, pp_input_layout : UInt64) -> Int32 {
   self.ptr.call5(11, p_input_element_descs, num_elements.to_uint64(), p_shader_bytecode_with_input_signature, bytecode_length, pp_input_layout)
 }
 
 ///|
 /// vtable[12]: `ID3D11Device::CreateVertexShader`
+/// Create a vertex-shader object from a compiled shader. (ID3D11Device.CreateVertexShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createvertexshader>
 pub fn ID3D11Device::create_vertex_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_vertex_shader : UInt64) -> Int32 {
   self.ptr.call4(12, p_shader_bytecode, bytecode_length, p_class_linkage, pp_vertex_shader)
 }
 
 ///|
 /// vtable[13]: `ID3D11Device::CreateGeometryShader`
+/// Create a geometry shader. (ID3D11Device.CreateGeometryShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-creategeometryshader>
 pub fn ID3D11Device::create_geometry_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_geometry_shader : UInt64) -> Int32 {
   self.ptr.call4(13, p_shader_bytecode, bytecode_length, p_class_linkage, pp_geometry_shader)
 }
 
 ///|
 /// vtable[14]: `ID3D11Device::CreateGeometryShaderWithStreamOutput`
+/// Creates a geometry shader that can write to streaming output buffers. (ID3D11Device.CreateGeometryShaderWithStreamOutput)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-creategeometryshaderwithstreamoutput>
 pub fn ID3D11Device::create_geometry_shader_with_stream_output(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_so_declaration : UInt64, num_entries : UInt32, p_buffer_strides : UInt64, num_strides : UInt32, rasterized_stream : UInt32, p_class_linkage : UInt64, pp_geometry_shader : UInt64) -> Int32 {
   self.ptr.call9(14, p_shader_bytecode, bytecode_length, p_so_declaration, num_entries.to_uint64(), p_buffer_strides, num_strides.to_uint64(), rasterized_stream.to_uint64(), p_class_linkage, pp_geometry_shader)
 }
 
 ///|
 /// vtable[15]: `ID3D11Device::CreatePixelShader`
+/// Create a pixel shader. (ID3D11Device.CreatePixelShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createpixelshader>
 pub fn ID3D11Device::create_pixel_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_pixel_shader : UInt64) -> Int32 {
   self.ptr.call4(15, p_shader_bytecode, bytecode_length, p_class_linkage, pp_pixel_shader)
 }
 
 ///|
 /// vtable[16]: `ID3D11Device::CreateHullShader`
+/// Create a hull shader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createhullshader>
 pub fn ID3D11Device::create_hull_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_hull_shader : UInt64) -> Int32 {
   self.ptr.call4(16, p_shader_bytecode, bytecode_length, p_class_linkage, pp_hull_shader)
 }
 
 ///|
 /// vtable[17]: `ID3D11Device::CreateDomainShader`
+/// Create a domain shader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createdomainshader>
 pub fn ID3D11Device::create_domain_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_domain_shader : UInt64) -> Int32 {
   self.ptr.call4(17, p_shader_bytecode, bytecode_length, p_class_linkage, pp_domain_shader)
 }
 
 ///|
 /// vtable[18]: `ID3D11Device::CreateComputeShader`
+/// Create a compute shader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createcomputeshader>
 pub fn ID3D11Device::create_compute_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_compute_shader : UInt64) -> Int32 {
   self.ptr.call4(18, p_shader_bytecode, bytecode_length, p_class_linkage, pp_compute_shader)
 }
 
 ///|
 /// vtable[19]: `ID3D11Device::CreateClassLinkage`
+/// Creates class linkage libraries to enable dynamic shader linkage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createclasslinkage>
 pub fn ID3D11Device::create_class_linkage(self : ID3D11Device, pp_linkage : UInt64) -> Int32 {
   self.ptr.call1(19, pp_linkage)
 }
 
 ///|
 /// vtable[20]: `ID3D11Device::CreateBlendState`
+/// Create a blend-state object that encapsulates blend state for the output-merger stage. (ID3D11Device.CreateBlendState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createblendstate>
 pub fn ID3D11Device::create_blend_state(self : ID3D11Device, p_blend_state_desc : UInt64, pp_blend_state : UInt64) -> Int32 {
   self.ptr.call2(20, p_blend_state_desc, pp_blend_state)
 }
 
 ///|
 /// vtable[21]: `ID3D11Device::CreateDepthStencilState`
+/// Create a depth-stencil state object that encapsulates depth-stencil test information for the output-merger stage. (ID3D11Device.CreateDepthStencilState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createdepthstencilstate>
 pub fn ID3D11Device::create_depth_stencil_state(self : ID3D11Device, p_depth_stencil_desc : UInt64, pp_depth_stencil_state : UInt64) -> Int32 {
   self.ptr.call2(21, p_depth_stencil_desc, pp_depth_stencil_state)
 }
 
 ///|
 /// vtable[22]: `ID3D11Device::CreateRasterizerState`
+/// Create a rasterizer state object that tells the rasterizer stage how to behave. (ID3D11Device.CreateRasterizerState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createrasterizerstate>
 pub fn ID3D11Device::create_rasterizer_state(self : ID3D11Device, p_rasterizer_desc : UInt64, pp_rasterizer_state : UInt64) -> Int32 {
   self.ptr.call2(22, p_rasterizer_desc, pp_rasterizer_state)
 }
 
 ///|
 /// vtable[23]: `ID3D11Device::CreateSamplerState`
+/// Create a sampler-state object that encapsulates sampling information for a texture. (ID3D11Device.CreateSamplerState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createsamplerstate>
 pub fn ID3D11Device::create_sampler_state(self : ID3D11Device, p_sampler_desc : UInt64, pp_sampler_state : UInt64) -> Int32 {
   self.ptr.call2(23, p_sampler_desc, pp_sampler_state)
 }
 
 ///|
 /// vtable[24]: `ID3D11Device::CreateQuery`
+/// This interface encapsulates methods for querying information from the GPU. (ID3D11Device.CreateQuery)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createquery>
 pub fn ID3D11Device::create_query(self : ID3D11Device, p_query_desc : UInt64, pp_query : UInt64) -> Int32 {
   self.ptr.call2(24, p_query_desc, pp_query)
 }
 
 ///|
 /// vtable[25]: `ID3D11Device::CreatePredicate`
+/// Creates a predicate. (ID3D11Device.CreatePredicate)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createpredicate>
 pub fn ID3D11Device::create_predicate(self : ID3D11Device, p_predicate_desc : UInt64, pp_predicate : UInt64) -> Int32 {
   self.ptr.call2(25, p_predicate_desc, pp_predicate)
 }
 
 ///|
 /// vtable[26]: `ID3D11Device::CreateCounter`
+/// Create a counter object for measuring GPU performance. (ID3D11Device.CreateCounter)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createcounter>
 pub fn ID3D11Device::create_counter(self : ID3D11Device, p_counter_desc : UInt64, pp_counter : UInt64) -> Int32 {
   self.ptr.call2(26, p_counter_desc, pp_counter)
 }
 
 ///|
 /// vtable[27]: `ID3D11Device::CreateDeferredContext`
+/// Creates a deferred context, which can record command lists. (ID3D11Device.CreateDeferredContext)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createdeferredcontext>
 pub fn ID3D11Device::create_deferred_context(self : ID3D11Device, context_flags : UInt32, pp_deferred_context : UInt64) -> Int32 {
   self.ptr.call2(27, context_flags.to_uint64(), pp_deferred_context)
 }
 
 ///|
 /// vtable[28]: `ID3D11Device::OpenSharedResource`
+/// Give a device access to a shared resource created on a different device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-opensharedresource>
 pub fn ID3D11Device::open_shared_resource(self : ID3D11Device, h_resource : UInt64, returned_interface : UInt64, pp_resource : UInt64) -> Int32 {
   self.ptr.call3(28, h_resource, returned_interface, pp_resource)
 }
 
 ///|
 /// vtable[29]: `ID3D11Device::CheckFormatSupport`
+/// Get the support of a given format on the installed video device. (ID3D11Device.CheckFormatSupport)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkformatsupport>
 pub fn ID3D11Device::check_format_support(self : ID3D11Device, format : Int32, p_format_support : UInt64) -> Int32 {
   self.ptr.call2(29, format.to_int64().reinterpret_as_uint64(), p_format_support)
 }
 
 ///|
 /// vtable[30]: `ID3D11Device::CheckMultisampleQualityLevels`
+/// Get the number of quality levels available during multisampling. (ID3D11Device.CheckMultisampleQualityLevels)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkmultisamplequalitylevels>
 pub fn ID3D11Device::check_multisample_quality_levels(self : ID3D11Device, format : Int32, sample_count : UInt32, p_num_quality_levels : UInt64) -> Int32 {
   self.ptr.call3(30, format.to_int64().reinterpret_as_uint64(), sample_count.to_uint64(), p_num_quality_levels)
 }
 
 ///|
 /// vtable[31]: `ID3D11Device::CheckCounterInfo`
+/// Get a counter's information. (ID3D11Device.CheckCounterInfo)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkcounterinfo>
 pub fn ID3D11Device::check_counter_info(self : ID3D11Device, p_counter_info : UInt64) -> Unit {
   ignore(self.ptr.call1(31, p_counter_info))
 }
 
 ///|
 /// vtable[32]: `ID3D11Device::CheckCounter`
+/// Get the type, name, units of measure, and a description of an existing counter. (ID3D11Device.CheckCounter)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkcounter>
 pub fn ID3D11Device::check_counter(self : ID3D11Device, p_desc : UInt64, p_type : UInt64, p_active_counters : UInt64, sz_name : UInt64, p_name_length : UInt64, sz_units : UInt64, p_units_length : UInt64, sz_description : UInt64, p_description_length : UInt64) -> Int32 {
   self.ptr.call9(32, p_desc, p_type, p_active_counters, sz_name, p_name_length, sz_units, p_units_length, sz_description, p_description_length)
 }
 
 ///|
 /// vtable[33]: `ID3D11Device::CheckFeatureSupport`
+/// Gets information about the features that are supported by the current graphics driver. (ID3D11Device.CheckFeatureSupport)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkfeaturesupport>
 pub fn ID3D11Device::check_feature_support(self : ID3D11Device, feature : Int32, p_feature_support_data : UInt64, feature_support_data_size : UInt32) -> Int32 {
   self.ptr.call3(33, feature.to_int64().reinterpret_as_uint64(), p_feature_support_data, feature_support_data_size.to_uint64())
 }
 
 ///|
 /// vtable[34]: `ID3D11Device::GetPrivateData`
+/// Get application-defined data from a device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getprivatedata>
 pub fn ID3D11Device::get_private_data(self : ID3D11Device, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
   self.ptr.call3(34, guid, p_data_size, p_data)
 }
 
 ///|
 /// vtable[35]: `ID3D11Device::SetPrivateData`
+/// Set data to a device and associate that data with a guid. (ID3D11Device.SetPrivateData)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setprivatedata>
 pub fn ID3D11Device::set_private_data(self : ID3D11Device, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
   self.ptr.call3(35, guid, data_size.to_uint64(), p_data)
 }
 
 ///|
 /// vtable[36]: `ID3D11Device::SetPrivateDataInterface`
+/// Associate an IUnknown-derived interface with this device child and associate that interface with an application-defined guid. (ID3D11Device.SetPrivateDataInterface)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setprivatedatainterface>
 pub fn ID3D11Device::set_private_data_interface(self : ID3D11Device, guid : UInt64, p_data : UInt64) -> Int32 {
   self.ptr.call2(36, guid, p_data)
 }
 
 ///|
 /// vtable[37]: `ID3D11Device::GetFeatureLevel`
+/// Gets the feature level of the hardware device. (ID3D11Device.GetFeatureLevel)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getfeaturelevel>
 pub fn ID3D11Device::get_feature_level(self : ID3D11Device) -> Int32 {
   self.ptr.call0(37)
 }
 
 ///|
 /// vtable[38]: `ID3D11Device::GetCreationFlags`
+/// Get the flags used during the call to create the device with D3D11CreateDevice.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getcreationflags>
 pub fn ID3D11Device::get_creation_flags(self : ID3D11Device) -> UInt32 {
   self.ptr.call0(38).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[39]: `ID3D11Device::GetDeviceRemovedReason`
+/// Get the reason why the device was removed. (ID3D11Device.GetDeviceRemovedReason)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getdeviceremovedreason>
 pub fn ID3D11Device::get_device_removed_reason(self : ID3D11Device) -> Int32 {
   self.ptr.call0(39)
 }
 
 ///|
 /// vtable[40]: `ID3D11Device::GetImmediateContext`
+/// Gets an immediate context, which can play back command lists. (ID3D11Device.GetImmediateContext)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getimmediatecontext>
 pub fn ID3D11Device::get_immediate_context(self : ID3D11Device, pp_immediate_context : UInt64) -> Unit {
   ignore(self.ptr.call1(40, pp_immediate_context))
 }
 
 ///|
 /// vtable[41]: `ID3D11Device::SetExceptionMode`
+/// Get the exception-mode flags. (ID3D11Device.SetExceptionMode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setexceptionmode>
 pub fn ID3D11Device::set_exception_mode(self : ID3D11Device, raise_flags : UInt32) -> Int32 {
   self.ptr.call1(41, raise_flags.to_uint64())
 }
 
 ///|
 /// vtable[42]: `ID3D11Device::GetExceptionMode`
+/// Get the exception-mode flags. (ID3D11Device.GetExceptionMode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getexceptionmode>
 pub fn ID3D11Device::get_exception_mode(self : ID3D11Device) -> UInt32 {
   self.ptr.call0(42).reinterpret_as_uint()
 }
@@ -920,6 +1026,7 @@ pub fn iid_id3d11_device_context() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `ID3D11DeviceContext` (inherits `ID3D11DeviceChild`).
+/// The ID3D11DeviceContext interface represents a device context which generates rendering commands.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11devicecontext>
 pub struct ID3D11DeviceContext {
   priv ptr : @Win32Runtime.ComPtr
@@ -998,648 +1105,864 @@ pub fn ID3D11DeviceContext::set_private_data_interface(self : ID3D11DeviceContex
 
 ///|
 /// vtable[7]: `ID3D11DeviceContext::VSSetConstantBuffers`
+/// Sets the constant buffers used by the vertex shader pipeline stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vssetconstantbuffers>
 pub fn ID3D11DeviceContext::vs_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(7, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[8]: `ID3D11DeviceContext::PSSetShaderResources`
+/// Bind an array of shader resources to the pixel shader stage. (ID3D11DeviceContext.PSSetShaderResources)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-pssetshaderresources>
 pub fn ID3D11DeviceContext::ps_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(8, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[9]: `ID3D11DeviceContext::PSSetShader`
+/// Sets a pixel shader to the device. (ID3D11DeviceContext.PSSetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-pssetshader>
 pub fn ID3D11DeviceContext::ps_set_shader(self : ID3D11DeviceContext, p_pixel_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(9, p_pixel_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[10]: `ID3D11DeviceContext::PSSetSamplers`
+/// Set an array of sampler states to the pixel shader pipeline stage. (ID3D11DeviceContext.PSSetSamplers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-pssetsamplers>
 pub fn ID3D11DeviceContext::ps_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(10, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[11]: `ID3D11DeviceContext::VSSetShader`
+/// Set a vertex shader to the device. (ID3D11DeviceContext.VSSetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vssetshader>
 pub fn ID3D11DeviceContext::vs_set_shader(self : ID3D11DeviceContext, p_vertex_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(11, p_vertex_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[12]: `ID3D11DeviceContext::DrawIndexed`
+/// Draw indexed, non-instanced primitives. (ID3D11DeviceContext.DrawIndexed)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawindexed>
 pub fn ID3D11DeviceContext::draw_indexed(self : ID3D11DeviceContext, index_count : UInt32, start_index_location : UInt32, base_vertex_location : Int32) -> Unit {
   ignore(self.ptr.call3(12, index_count.to_uint64(), start_index_location.to_uint64(), base_vertex_location.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[13]: `ID3D11DeviceContext::Draw`
+/// Draw non-indexed, non-instanced primitives. (ID3D11DeviceContext.Draw)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-draw>
 pub fn ID3D11DeviceContext::draw(self : ID3D11DeviceContext, vertex_count : UInt32, start_vertex_location : UInt32) -> Unit {
   ignore(self.ptr.call2(13, vertex_count.to_uint64(), start_vertex_location.to_uint64()))
 }
 
 ///|
 /// vtable[14]: `ID3D11DeviceContext::Map`
+/// Gets a pointer to the data contained in a subresource, and denies the GPU access to that subresource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-map>
 pub fn ID3D11DeviceContext::map(self : ID3D11DeviceContext, p_resource : UInt64, subresource : UInt32, map_type : Int32, map_flags : UInt32, p_mapped_resource : UInt64) -> Int32 {
   self.ptr.call5(14, p_resource, subresource.to_uint64(), map_type.to_int64().reinterpret_as_uint64(), map_flags.to_uint64(), p_mapped_resource)
 }
 
 ///|
 /// vtable[15]: `ID3D11DeviceContext::Unmap`
+/// Invalidate the pointer to a resource and reenable the GPU's access to that resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-unmap>
 pub fn ID3D11DeviceContext::unmap(self : ID3D11DeviceContext, p_resource : UInt64, subresource : UInt32) -> Unit {
   ignore(self.ptr.call2(15, p_resource, subresource.to_uint64()))
 }
 
 ///|
 /// vtable[16]: `ID3D11DeviceContext::PSSetConstantBuffers`
+/// Sets the constant buffers used by the pixel shader pipeline stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-pssetconstantbuffers>
 pub fn ID3D11DeviceContext::ps_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(16, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[17]: `ID3D11DeviceContext::IASetInputLayout`
+/// Bind an input-layout object to the input-assembler stage. (ID3D11DeviceContext.IASetInputLayout)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iasetinputlayout>
 pub fn ID3D11DeviceContext::ia_set_input_layout(self : ID3D11DeviceContext, p_input_layout : UInt64) -> Unit {
   ignore(self.ptr.call1(17, p_input_layout))
 }
 
 ///|
 /// vtable[18]: `ID3D11DeviceContext::IASetVertexBuffers`
+/// Bind an array of vertex buffers to the input-assembler stage. (ID3D11DeviceContext.IASetVertexBuffers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iasetvertexbuffers>
 pub fn ID3D11DeviceContext::ia_set_vertex_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_vertex_buffers : UInt64, p_strides : UInt64, p_offsets : UInt64) -> Unit {
   ignore(self.ptr.call5(18, start_slot.to_uint64(), num_buffers.to_uint64(), pp_vertex_buffers, p_strides, p_offsets))
 }
 
 ///|
 /// vtable[19]: `ID3D11DeviceContext::IASetIndexBuffer`
+/// Bind an index buffer to the input-assembler stage. (ID3D11DeviceContext.IASetIndexBuffer)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iasetindexbuffer>
 pub fn ID3D11DeviceContext::ia_set_index_buffer(self : ID3D11DeviceContext, p_index_buffer : UInt64, format : Int32, offset : UInt32) -> Unit {
   ignore(self.ptr.call3(19, p_index_buffer, format.to_int64().reinterpret_as_uint64(), offset.to_uint64()))
 }
 
 ///|
 /// vtable[20]: `ID3D11DeviceContext::DrawIndexedInstanced`
+/// Draw indexed, instanced primitives. (ID3D11DeviceContext.DrawIndexedInstanced)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawindexedinstanced>
 pub fn ID3D11DeviceContext::draw_indexed_instanced(self : ID3D11DeviceContext, index_count_per_instance : UInt32, instance_count : UInt32, start_index_location : UInt32, base_vertex_location : Int32, start_instance_location : UInt32) -> Unit {
   ignore(self.ptr.call5(20, index_count_per_instance.to_uint64(), instance_count.to_uint64(), start_index_location.to_uint64(), base_vertex_location.to_int64().reinterpret_as_uint64(), start_instance_location.to_uint64()))
 }
 
 ///|
 /// vtable[21]: `ID3D11DeviceContext::DrawInstanced`
+/// Draw non-indexed, instanced primitives. (ID3D11DeviceContext.DrawInstanced)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawinstanced>
 pub fn ID3D11DeviceContext::draw_instanced(self : ID3D11DeviceContext, vertex_count_per_instance : UInt32, instance_count : UInt32, start_vertex_location : UInt32, start_instance_location : UInt32) -> Unit {
   ignore(self.ptr.call4(21, vertex_count_per_instance.to_uint64(), instance_count.to_uint64(), start_vertex_location.to_uint64(), start_instance_location.to_uint64()))
 }
 
 ///|
 /// vtable[22]: `ID3D11DeviceContext::GSSetConstantBuffers`
+/// Sets the constant buffers used by the geometry shader pipeline stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gssetconstantbuffers>
 pub fn ID3D11DeviceContext::gs_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(22, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[23]: `ID3D11DeviceContext::GSSetShader`
+/// Set a geometry shader to the device. (ID3D11DeviceContext.GSSetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gssetshader>
 pub fn ID3D11DeviceContext::gs_set_shader(self : ID3D11DeviceContext, p_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(23, p_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[24]: `ID3D11DeviceContext::IASetPrimitiveTopology`
+/// Bind information about the primitive type, and data order that describes input data for the input assembler stage. (ID3D11DeviceContext.IASetPrimitiveTopology)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iasetprimitivetopology>
 pub fn ID3D11DeviceContext::ia_set_primitive_topology(self : ID3D11DeviceContext, topology : Int32) -> Unit {
   ignore(self.ptr.call1(24, topology.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[25]: `ID3D11DeviceContext::VSSetShaderResources`
+/// Bind an array of shader resources to the vertex-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vssetshaderresources>
 pub fn ID3D11DeviceContext::vs_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(25, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[26]: `ID3D11DeviceContext::VSSetSamplers`
+/// Set an array of sampler states to the vertex shader pipeline stage. (ID3D11DeviceContext.VSSetSamplers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vssetsamplers>
 pub fn ID3D11DeviceContext::vs_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(26, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[27]: `ID3D11DeviceContext::Begin`
+/// Mark the beginning of a series of commands.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-begin>
 pub fn ID3D11DeviceContext::begin(self : ID3D11DeviceContext, p_async : UInt64) -> Unit {
   ignore(self.ptr.call1(27, p_async))
 }
 
 ///|
 /// vtable[28]: `ID3D11DeviceContext::End`
+/// Mark the end of a series of commands.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-end>
 pub fn ID3D11DeviceContext::end(self : ID3D11DeviceContext, p_async : UInt64) -> Unit {
   ignore(self.ptr.call1(28, p_async))
 }
 
 ///|
 /// vtable[29]: `ID3D11DeviceContext::GetData`
+/// Get data from the graphics processing unit (GPU) asynchronously.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-getdata>
 pub fn ID3D11DeviceContext::get_data(self : ID3D11DeviceContext, p_async : UInt64, p_data : UInt64, data_size : UInt32, get_data_flags : UInt32) -> Int32 {
   self.ptr.call4(29, p_async, p_data, data_size.to_uint64(), get_data_flags.to_uint64())
 }
 
 ///|
 /// vtable[30]: `ID3D11DeviceContext::SetPredication`
+/// Set a rendering predicate. (ID3D11DeviceContext.SetPredication)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-setpredication>
 pub fn ID3D11DeviceContext::set_predication(self : ID3D11DeviceContext, p_predicate : UInt64, predicate_value : Int32) -> Unit {
   ignore(self.ptr.call2(30, p_predicate, predicate_value.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[31]: `ID3D11DeviceContext::GSSetShaderResources`
+/// Bind an array of shader resources to the geometry shader stage. (ID3D11DeviceContext.GSSetShaderResources)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gssetshaderresources>
 pub fn ID3D11DeviceContext::gs_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(31, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[32]: `ID3D11DeviceContext::GSSetSamplers`
+/// Set an array of sampler states to the geometry shader pipeline stage. (ID3D11DeviceContext.GSSetSamplers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gssetsamplers>
 pub fn ID3D11DeviceContext::gs_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(32, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[33]: `ID3D11DeviceContext::OMSetRenderTargets`
+/// Bind one or more render targets atomically and the depth-stencil buffer to the output-merger stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omsetrendertargets>
 pub fn ID3D11DeviceContext::om_set_render_targets(self : ID3D11DeviceContext, num_views : UInt32, pp_render_target_views : UInt64, p_depth_stencil_view : UInt64) -> Unit {
   ignore(self.ptr.call3(33, num_views.to_uint64(), pp_render_target_views, p_depth_stencil_view))
 }
 
 ///|
 /// vtable[34]: `ID3D11DeviceContext::OMSetRenderTargetsAndUnorderedAccessViews`
+/// Binds resources to the output-merger stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omsetrendertargetsandunorderedaccessviews>
 pub fn ID3D11DeviceContext::om_set_render_targets_and_unordered_access_views(self : ID3D11DeviceContext, num_rt_vs : UInt32, pp_render_target_views : UInt64, p_depth_stencil_view : UInt64, uav_start_slot : UInt32, num_ua_vs : UInt32, pp_unordered_access_views : UInt64, p_uav_initial_counts : UInt64) -> Unit {
   ignore(self.ptr.call7(34, num_rt_vs.to_uint64(), pp_render_target_views, p_depth_stencil_view, uav_start_slot.to_uint64(), num_ua_vs.to_uint64(), pp_unordered_access_views, p_uav_initial_counts))
 }
 
 ///|
 /// vtable[35]: `ID3D11DeviceContext::OMSetBlendState`
+/// Set the blend state of the output-merger stage. (ID3D11DeviceContext.OMSetBlendState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omsetblendstate>
 pub fn ID3D11DeviceContext::om_set_blend_state(self : ID3D11DeviceContext, p_blend_state : UInt64, blend_factor : UInt64, sample_mask : UInt32) -> Unit {
   ignore(self.ptr.call3(35, p_blend_state, blend_factor, sample_mask.to_uint64()))
 }
 
 ///|
 /// vtable[36]: `ID3D11DeviceContext::OMSetDepthStencilState`
+/// Sets the depth-stencil state of the output-merger stage. (ID3D11DeviceContext.OMSetDepthStencilState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omsetdepthstencilstate>
 pub fn ID3D11DeviceContext::om_set_depth_stencil_state(self : ID3D11DeviceContext, p_depth_stencil_state : UInt64, stencil_ref : UInt32) -> Unit {
   ignore(self.ptr.call2(36, p_depth_stencil_state, stencil_ref.to_uint64()))
 }
 
 ///|
 /// vtable[37]: `ID3D11DeviceContext::SOSetTargets`
+/// Set the target output buffers for the stream-output stage of the pipeline.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-sosettargets>
 pub fn ID3D11DeviceContext::so_set_targets(self : ID3D11DeviceContext, num_buffers : UInt32, pp_so_targets : UInt64, p_offsets : UInt64) -> Unit {
   ignore(self.ptr.call3(37, num_buffers.to_uint64(), pp_so_targets, p_offsets))
 }
 
 ///|
 /// vtable[38]: `ID3D11DeviceContext::DrawAuto`
+/// Draw geometry of an unknown size.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawauto>
 pub fn ID3D11DeviceContext::draw_auto(self : ID3D11DeviceContext) -> Unit {
   ignore(self.ptr.call0(38))
 }
 
 ///|
 /// vtable[39]: `ID3D11DeviceContext::DrawIndexedInstancedIndirect`
+/// Draw indexed, instanced, GPU-generated primitives.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawindexedinstancedindirect>
 pub fn ID3D11DeviceContext::draw_indexed_instanced_indirect(self : ID3D11DeviceContext, p_buffer_for_args : UInt64, aligned_byte_offset_for_args : UInt32) -> Unit {
   ignore(self.ptr.call2(39, p_buffer_for_args, aligned_byte_offset_for_args.to_uint64()))
 }
 
 ///|
 /// vtable[40]: `ID3D11DeviceContext::DrawInstancedIndirect`
+/// Draw instanced, GPU-generated primitives.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-drawinstancedindirect>
 pub fn ID3D11DeviceContext::draw_instanced_indirect(self : ID3D11DeviceContext, p_buffer_for_args : UInt64, aligned_byte_offset_for_args : UInt32) -> Unit {
   ignore(self.ptr.call2(40, p_buffer_for_args, aligned_byte_offset_for_args.to_uint64()))
 }
 
 ///|
 /// vtable[41]: `ID3D11DeviceContext::Dispatch`
+/// Execute a command list from a thread group.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dispatch>
 pub fn ID3D11DeviceContext::dispatch(self : ID3D11DeviceContext, thread_group_count_x : UInt32, thread_group_count_y : UInt32, thread_group_count_z : UInt32) -> Unit {
   ignore(self.ptr.call3(41, thread_group_count_x.to_uint64(), thread_group_count_y.to_uint64(), thread_group_count_z.to_uint64()))
 }
 
 ///|
 /// vtable[42]: `ID3D11DeviceContext::DispatchIndirect`
+/// Execute a command list over one or more thread groups.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dispatchindirect>
 pub fn ID3D11DeviceContext::dispatch_indirect(self : ID3D11DeviceContext, p_buffer_for_args : UInt64, aligned_byte_offset_for_args : UInt32) -> Unit {
   ignore(self.ptr.call2(42, p_buffer_for_args, aligned_byte_offset_for_args.to_uint64()))
 }
 
 ///|
 /// vtable[43]: `ID3D11DeviceContext::RSSetState`
+/// Set the rasterizer state for the rasterizer stage of the pipeline. (ID3D11DeviceContext.RSSetState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rssetstate>
 pub fn ID3D11DeviceContext::rs_set_state(self : ID3D11DeviceContext, p_rasterizer_state : UInt64) -> Unit {
   ignore(self.ptr.call1(43, p_rasterizer_state))
 }
 
 ///|
 /// vtable[44]: `ID3D11DeviceContext::RSSetViewports`
+/// Bind an array of viewports to the rasterizer stage of the pipeline. (ID3D11DeviceContext.RSSetViewports)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rssetviewports>
 pub fn ID3D11DeviceContext::rs_set_viewports(self : ID3D11DeviceContext, num_viewports : UInt32, p_viewports : UInt64) -> Unit {
   ignore(self.ptr.call2(44, num_viewports.to_uint64(), p_viewports))
 }
 
 ///|
 /// vtable[45]: `ID3D11DeviceContext::RSSetScissorRects`
+/// Bind an array of scissor rectangles to the rasterizer stage. (ID3D11DeviceContext.RSSetScissorRects)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rssetscissorrects>
 pub fn ID3D11DeviceContext::rs_set_scissor_rects(self : ID3D11DeviceContext, num_rects : UInt32, p_rects : UInt64) -> Unit {
   ignore(self.ptr.call2(45, num_rects.to_uint64(), p_rects))
 }
 
 ///|
 /// vtable[46]: `ID3D11DeviceContext::CopySubresourceRegion`
+/// Copy a region from a source resource to a destination resource. (ID3D11DeviceContext.CopySubresourceRegion)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-copysubresourceregion>
 pub fn ID3D11DeviceContext::copy_subresource_region(self : ID3D11DeviceContext, p_dst_resource : UInt64, dst_subresource : UInt32, dst_x : UInt32, dst_y : UInt32, dst_z : UInt32, p_src_resource : UInt64, src_subresource : UInt32, p_src_box : UInt64) -> Unit {
   ignore(self.ptr.call8(46, p_dst_resource, dst_subresource.to_uint64(), dst_x.to_uint64(), dst_y.to_uint64(), dst_z.to_uint64(), p_src_resource, src_subresource.to_uint64(), p_src_box))
 }
 
 ///|
 /// vtable[47]: `ID3D11DeviceContext::CopyResource`
+/// Copy the entire contents of the source resource to the destination resource using the GPU. (ID3D11DeviceContext.CopyResource)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-copyresource>
 pub fn ID3D11DeviceContext::copy_resource(self : ID3D11DeviceContext, p_dst_resource : UInt64, p_src_resource : UInt64) -> Unit {
   ignore(self.ptr.call2(47, p_dst_resource, p_src_resource))
 }
 
 ///|
 /// vtable[48]: `ID3D11DeviceContext::UpdateSubresource`
+/// The CPU copies data from memory to a subresource created in non-mappable memory. (ID3D11DeviceContext.UpdateSubresource)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-updatesubresource>
 pub fn ID3D11DeviceContext::update_subresource(self : ID3D11DeviceContext, p_dst_resource : UInt64, dst_subresource : UInt32, p_dst_box : UInt64, p_src_data : UInt64, src_row_pitch : UInt32, src_depth_pitch : UInt32) -> Unit {
   ignore(self.ptr.call6(48, p_dst_resource, dst_subresource.to_uint64(), p_dst_box, p_src_data, src_row_pitch.to_uint64(), src_depth_pitch.to_uint64()))
 }
 
 ///|
 /// vtable[49]: `ID3D11DeviceContext::CopyStructureCount`
+/// Copies data from a buffer holding variable length data.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-copystructurecount>
 pub fn ID3D11DeviceContext::copy_structure_count(self : ID3D11DeviceContext, p_dst_buffer : UInt64, dst_aligned_byte_offset : UInt32, p_src_view : UInt64) -> Unit {
   ignore(self.ptr.call3(49, p_dst_buffer, dst_aligned_byte_offset.to_uint64(), p_src_view))
 }
 
 ///|
 /// vtable[50]: `ID3D11DeviceContext::ClearRenderTargetView`
+/// Set all the elements in a render target to one value. (ID3D11DeviceContext.ClearRenderTargetView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-clearrendertargetview>
 pub fn ID3D11DeviceContext::clear_render_target_view(self : ID3D11DeviceContext, p_render_target_view : UInt64, color_rgba : UInt64) -> Unit {
   ignore(self.ptr.call2(50, p_render_target_view, color_rgba))
 }
 
 ///|
 /// vtable[51]: `ID3D11DeviceContext::ClearUnorderedAccessViewUint`
+/// Clears an unordered access resource with bit-precise values.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-clearunorderedaccessviewuint>
 pub fn ID3D11DeviceContext::clear_unordered_access_view_uint(self : ID3D11DeviceContext, p_unordered_access_view : UInt64, values : UInt64) -> Unit {
   ignore(self.ptr.call2(51, p_unordered_access_view, values))
 }
 
 ///|
 /// vtable[52]: `ID3D11DeviceContext::ClearUnorderedAccessViewFloat`
+/// Clears an unordered access resource with a float value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-clearunorderedaccessviewfloat>
 pub fn ID3D11DeviceContext::clear_unordered_access_view_float(self : ID3D11DeviceContext, p_unordered_access_view : UInt64, values : UInt64) -> Unit {
   ignore(self.ptr.call2(52, p_unordered_access_view, values))
 }
 
 ///|
 /// vtable[53]: `ID3D11DeviceContext::ClearDepthStencilView`
+/// Clears the depth-stencil resource. (ID3D11DeviceContext.ClearDepthStencilView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cleardepthstencilview>
 pub fn ID3D11DeviceContext::clear_depth_stencil_view(self : ID3D11DeviceContext, p_depth_stencil_view : UInt64, clear_flags : UInt32, depth : Float, stencil : Byte) -> Unit {
   ignore(self.ptr.callf_i64(53, p_depth_stencil_view, clear_flags.to_uint64(), @Win32Runtime.f32_arg(depth), stencil.to_uint64(), 0UL, 0UL, 4))
 }
 
 ///|
 /// vtable[54]: `ID3D11DeviceContext::GenerateMips`
+/// Generates mipmaps for the given shader resource. (ID3D11DeviceContext.GenerateMips)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-generatemips>
 pub fn ID3D11DeviceContext::generate_mips(self : ID3D11DeviceContext, p_shader_resource_view : UInt64) -> Unit {
   ignore(self.ptr.call1(54, p_shader_resource_view))
 }
 
 ///|
 /// vtable[55]: `ID3D11DeviceContext::SetResourceMinLOD`
+/// Sets the minimum level-of-detail (LOD) for a resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-setresourceminlod>
 pub fn ID3D11DeviceContext::set_resource_min_lod(self : ID3D11DeviceContext, p_resource : UInt64, min_lod : Float) -> Unit {
   ignore(self.ptr.callf_i64(55, p_resource, @Win32Runtime.f32_arg(min_lod), 0UL, 0UL, 0UL, 0UL, 2))
 }
 
 ///|
 /// vtable[56]: `ID3D11DeviceContext::GetResourceMinLOD`
+/// Gets the minimum level-of-detail (LOD).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-getresourceminlod>
 pub fn ID3D11DeviceContext::get_resource_min_lod(self : ID3D11DeviceContext, p_resource : UInt64) -> Float {
   self.ptr.callf_f32(56, p_resource, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[57]: `ID3D11DeviceContext::ResolveSubresource`
+/// Copy a multisampled resource into a non-multisampled resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-resolvesubresource>
 pub fn ID3D11DeviceContext::resolve_subresource(self : ID3D11DeviceContext, p_dst_resource : UInt64, dst_subresource : UInt32, p_src_resource : UInt64, src_subresource : UInt32, format : Int32) -> Unit {
   ignore(self.ptr.call5(57, p_dst_resource, dst_subresource.to_uint64(), p_src_resource, src_subresource.to_uint64(), format.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[58]: `ID3D11DeviceContext::ExecuteCommandList`
+/// Queues commands from a command list onto a device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-executecommandlist>
 pub fn ID3D11DeviceContext::execute_command_list(self : ID3D11DeviceContext, p_command_list : UInt64, restore_context_state : Int32) -> Unit {
   ignore(self.ptr.call2(58, p_command_list, restore_context_state.to_int64().reinterpret_as_uint64()))
 }
 
 ///|
 /// vtable[59]: `ID3D11DeviceContext::HSSetShaderResources`
+/// Bind an array of shader resources to the hull-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hssetshaderresources>
 pub fn ID3D11DeviceContext::hs_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(59, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[60]: `ID3D11DeviceContext::HSSetShader`
+/// Set a hull shader to the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hssetshader>
 pub fn ID3D11DeviceContext::hs_set_shader(self : ID3D11DeviceContext, p_hull_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(60, p_hull_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[61]: `ID3D11DeviceContext::HSSetSamplers`
+/// Set an array of sampler states to the hull-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hssetsamplers>
 pub fn ID3D11DeviceContext::hs_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(61, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[62]: `ID3D11DeviceContext::HSSetConstantBuffers`
+/// Set the constant buffers used by the hull-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hssetconstantbuffers>
 pub fn ID3D11DeviceContext::hs_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(62, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[63]: `ID3D11DeviceContext::DSSetShaderResources`
+/// Bind an array of shader resources to the domain-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dssetshaderresources>
 pub fn ID3D11DeviceContext::ds_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(63, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[64]: `ID3D11DeviceContext::DSSetShader`
+/// Set a domain shader to the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dssetshader>
 pub fn ID3D11DeviceContext::ds_set_shader(self : ID3D11DeviceContext, p_domain_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(64, p_domain_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[65]: `ID3D11DeviceContext::DSSetSamplers`
+/// Set an array of sampler states to the domain-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dssetsamplers>
 pub fn ID3D11DeviceContext::ds_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(65, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[66]: `ID3D11DeviceContext::DSSetConstantBuffers`
+/// Sets the constant buffers used by the domain-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dssetconstantbuffers>
 pub fn ID3D11DeviceContext::ds_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(66, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[67]: `ID3D11DeviceContext::CSSetShaderResources`
+/// Bind an array of shader resources to the compute-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cssetshaderresources>
 pub fn ID3D11DeviceContext::cs_set_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(67, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[68]: `ID3D11DeviceContext::CSSetUnorderedAccessViews`
+/// Sets an array of views for an unordered resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cssetunorderedaccessviews>
 pub fn ID3D11DeviceContext::cs_set_unordered_access_views(self : ID3D11DeviceContext, start_slot : UInt32, num_ua_vs : UInt32, pp_unordered_access_views : UInt64, p_uav_initial_counts : UInt64) -> Unit {
   ignore(self.ptr.call4(68, start_slot.to_uint64(), num_ua_vs.to_uint64(), pp_unordered_access_views, p_uav_initial_counts))
 }
 
 ///|
 /// vtable[69]: `ID3D11DeviceContext::CSSetShader`
+/// Set a compute shader to the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cssetshader>
 pub fn ID3D11DeviceContext::cs_set_shader(self : ID3D11DeviceContext, p_compute_shader : UInt64, pp_class_instances : UInt64, num_class_instances : UInt32) -> Unit {
   ignore(self.ptr.call3(69, p_compute_shader, pp_class_instances, num_class_instances.to_uint64()))
 }
 
 ///|
 /// vtable[70]: `ID3D11DeviceContext::CSSetSamplers`
+/// Set an array of sampler states to the compute-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cssetsamplers>
 pub fn ID3D11DeviceContext::cs_set_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(70, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[71]: `ID3D11DeviceContext::CSSetConstantBuffers`
+/// Sets the constant buffers used by the compute-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-cssetconstantbuffers>
 pub fn ID3D11DeviceContext::cs_set_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(71, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[72]: `ID3D11DeviceContext::VSGetConstantBuffers`
+/// Get the constant buffers used by the vertex shader pipeline stage. (ID3D11DeviceContext.VSGetConstantBuffers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vsgetconstantbuffers>
 pub fn ID3D11DeviceContext::vs_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(72, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[73]: `ID3D11DeviceContext::PSGetShaderResources`
+/// Get the pixel shader resources. (ID3D11DeviceContext.PSGetShaderResources)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-psgetshaderresources>
 pub fn ID3D11DeviceContext::ps_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(73, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[74]: `ID3D11DeviceContext::PSGetShader`
+/// Get the pixel shader currently set on the device. (ID3D11DeviceContext.PSGetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-psgetshader>
 pub fn ID3D11DeviceContext::ps_get_shader(self : ID3D11DeviceContext, pp_pixel_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(74, pp_pixel_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[75]: `ID3D11DeviceContext::PSGetSamplers`
+/// Get an array of sampler states from the pixel shader pipeline stage. (ID3D11DeviceContext.PSGetSamplers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-psgetsamplers>
 pub fn ID3D11DeviceContext::ps_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(75, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[76]: `ID3D11DeviceContext::VSGetShader`
+/// Get the vertex shader currently set on the device. (ID3D11DeviceContext.VSGetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vsgetshader>
 pub fn ID3D11DeviceContext::vs_get_shader(self : ID3D11DeviceContext, pp_vertex_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(76, pp_vertex_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[77]: `ID3D11DeviceContext::PSGetConstantBuffers`
+/// Get the constant buffers used by the pixel shader pipeline stage. (ID3D11DeviceContext.PSGetConstantBuffers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-psgetconstantbuffers>
 pub fn ID3D11DeviceContext::ps_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(77, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[78]: `ID3D11DeviceContext::IAGetInputLayout`
+/// Get a pointer to the input-layout object that is bound to the input-assembler stage. (ID3D11DeviceContext.IAGetInputLayout)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iagetinputlayout>
 pub fn ID3D11DeviceContext::ia_get_input_layout(self : ID3D11DeviceContext, pp_input_layout : UInt64) -> Unit {
   ignore(self.ptr.call1(78, pp_input_layout))
 }
 
 ///|
 /// vtable[79]: `ID3D11DeviceContext::IAGetVertexBuffers`
+/// Get the vertex buffers bound to the input-assembler stage. (ID3D11DeviceContext.IAGetVertexBuffers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iagetvertexbuffers>
 pub fn ID3D11DeviceContext::ia_get_vertex_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_vertex_buffers : UInt64, p_strides : UInt64, p_offsets : UInt64) -> Unit {
   ignore(self.ptr.call5(79, start_slot.to_uint64(), num_buffers.to_uint64(), pp_vertex_buffers, p_strides, p_offsets))
 }
 
 ///|
 /// vtable[80]: `ID3D11DeviceContext::IAGetIndexBuffer`
+/// Get a pointer to the index buffer that is bound to the input-assembler stage. (ID3D11DeviceContext.IAGetIndexBuffer)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iagetindexbuffer>
 pub fn ID3D11DeviceContext::ia_get_index_buffer(self : ID3D11DeviceContext, p_index_buffer : UInt64, format : UInt64, offset : UInt64) -> Unit {
   ignore(self.ptr.call3(80, p_index_buffer, format, offset))
 }
 
 ///|
 /// vtable[81]: `ID3D11DeviceContext::GSGetConstantBuffers`
+/// Get the constant buffers used by the geometry shader pipeline stage. (ID3D11DeviceContext.GSGetConstantBuffers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gsgetconstantbuffers>
 pub fn ID3D11DeviceContext::gs_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(81, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[82]: `ID3D11DeviceContext::GSGetShader`
+/// Get the geometry shader currently set on the device. (ID3D11DeviceContext.GSGetShader)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gsgetshader>
 pub fn ID3D11DeviceContext::gs_get_shader(self : ID3D11DeviceContext, pp_geometry_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(82, pp_geometry_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[83]: `ID3D11DeviceContext::IAGetPrimitiveTopology`
+/// Get information about the primitive type, and data order that describes input data for the input assembler stage. (ID3D11DeviceContext.IAGetPrimitiveTopology)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-iagetprimitivetopology>
 pub fn ID3D11DeviceContext::ia_get_primitive_topology(self : ID3D11DeviceContext, p_topology : UInt64) -> Unit {
   ignore(self.ptr.call1(83, p_topology))
 }
 
 ///|
 /// vtable[84]: `ID3D11DeviceContext::VSGetShaderResources`
+/// Get the vertex shader resources. (ID3D11DeviceContext.VSGetShaderResources)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vsgetshaderresources>
 pub fn ID3D11DeviceContext::vs_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(84, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[85]: `ID3D11DeviceContext::VSGetSamplers`
+/// Get an array of sampler states from the vertex shader pipeline stage. (ID3D11DeviceContext.VSGetSamplers)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-vsgetsamplers>
 pub fn ID3D11DeviceContext::vs_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(85, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[86]: `ID3D11DeviceContext::GetPredication`
+/// Get the rendering predicate state. (ID3D11DeviceContext.GetPredication)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-getpredication>
 pub fn ID3D11DeviceContext::get_predication(self : ID3D11DeviceContext, pp_predicate : UInt64, p_predicate_value : UInt64) -> Unit {
   ignore(self.ptr.call2(86, pp_predicate, p_predicate_value))
 }
 
 ///|
 /// vtable[87]: `ID3D11DeviceContext::GSGetShaderResources`
+/// Get the geometry shader resources. (ID3D11DeviceContext.GSGetShaderResources)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gsgetshaderresources>
 pub fn ID3D11DeviceContext::gs_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(87, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[88]: `ID3D11DeviceContext::GSGetSamplers`
+/// Get an array of sampler state interfaces from the geometry shader pipeline stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gsgetsamplers>
 pub fn ID3D11DeviceContext::gs_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(88, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[89]: `ID3D11DeviceContext::OMGetRenderTargets`
+/// Get pointers to the resources bound to the output-merger stage. (ID3D11DeviceContext.OMGetRenderTargets)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omgetrendertargets>
 pub fn ID3D11DeviceContext::om_get_render_targets(self : ID3D11DeviceContext, num_views : UInt32, pp_render_target_views : UInt64, pp_depth_stencil_view : UInt64) -> Unit {
   ignore(self.ptr.call3(89, num_views.to_uint64(), pp_render_target_views, pp_depth_stencil_view))
 }
 
 ///|
 /// vtable[90]: `ID3D11DeviceContext::OMGetRenderTargetsAndUnorderedAccessViews`
+/// Get pointers to the resources bound to the output-merger stage. (ID3D11DeviceContext.OMGetRenderTargetsAndUnorderedAccessViews)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omgetrendertargetsandunorderedaccessviews>
 pub fn ID3D11DeviceContext::om_get_render_targets_and_unordered_access_views(self : ID3D11DeviceContext, num_rt_vs : UInt32, pp_render_target_views : UInt64, pp_depth_stencil_view : UInt64, uav_start_slot : UInt32, num_ua_vs : UInt32, pp_unordered_access_views : UInt64) -> Unit {
   ignore(self.ptr.call6(90, num_rt_vs.to_uint64(), pp_render_target_views, pp_depth_stencil_view, uav_start_slot.to_uint64(), num_ua_vs.to_uint64(), pp_unordered_access_views))
 }
 
 ///|
 /// vtable[91]: `ID3D11DeviceContext::OMGetBlendState`
+/// Get the blend state of the output-merger stage. (ID3D11DeviceContext.OMGetBlendState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omgetblendstate>
 pub fn ID3D11DeviceContext::om_get_blend_state(self : ID3D11DeviceContext, pp_blend_state : UInt64, blend_factor : UInt64, p_sample_mask : UInt64) -> Unit {
   ignore(self.ptr.call3(91, pp_blend_state, blend_factor, p_sample_mask))
 }
 
 ///|
 /// vtable[92]: `ID3D11DeviceContext::OMGetDepthStencilState`
+/// Gets the depth-stencil state of the output-merger stage. (ID3D11DeviceContext.OMGetDepthStencilState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-omgetdepthstencilstate>
 pub fn ID3D11DeviceContext::om_get_depth_stencil_state(self : ID3D11DeviceContext, pp_depth_stencil_state : UInt64, p_stencil_ref : UInt64) -> Unit {
   ignore(self.ptr.call2(92, pp_depth_stencil_state, p_stencil_ref))
 }
 
 ///|
 /// vtable[93]: `ID3D11DeviceContext::SOGetTargets`
+/// Get the target output buffers for the stream-output stage of the pipeline.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-sogettargets>
 pub fn ID3D11DeviceContext::so_get_targets(self : ID3D11DeviceContext, num_buffers : UInt32, pp_so_targets : UInt64) -> Unit {
   ignore(self.ptr.call2(93, num_buffers.to_uint64(), pp_so_targets))
 }
 
 ///|
 /// vtable[94]: `ID3D11DeviceContext::RSGetState`
+/// Get the rasterizer state from the rasterizer stage of the pipeline. (ID3D11DeviceContext.RSGetState)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rsgetstate>
 pub fn ID3D11DeviceContext::rs_get_state(self : ID3D11DeviceContext, pp_rasterizer_state : UInt64) -> Unit {
   ignore(self.ptr.call1(94, pp_rasterizer_state))
 }
 
 ///|
 /// vtable[95]: `ID3D11DeviceContext::RSGetViewports`
+/// Gets the array of viewports bound to the rasterizer stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rsgetviewports>
 pub fn ID3D11DeviceContext::rs_get_viewports(self : ID3D11DeviceContext, p_num_viewports : UInt64, p_viewports : UInt64) -> Unit {
   ignore(self.ptr.call2(95, p_num_viewports, p_viewports))
 }
 
 ///|
 /// vtable[96]: `ID3D11DeviceContext::RSGetScissorRects`
+/// Get the array of scissor rectangles bound to the rasterizer stage. (ID3D11DeviceContext.RSGetScissorRects)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-rsgetscissorrects>
 pub fn ID3D11DeviceContext::rs_get_scissor_rects(self : ID3D11DeviceContext, p_num_rects : UInt64, p_rects : UInt64) -> Unit {
   ignore(self.ptr.call2(96, p_num_rects, p_rects))
 }
 
 ///|
 /// vtable[97]: `ID3D11DeviceContext::HSGetShaderResources`
+/// Get the hull-shader resources.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hsgetshaderresources>
 pub fn ID3D11DeviceContext::hs_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(97, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[98]: `ID3D11DeviceContext::HSGetShader`
+/// Get the hull shader currently set on the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hsgetshader>
 pub fn ID3D11DeviceContext::hs_get_shader(self : ID3D11DeviceContext, pp_hull_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(98, pp_hull_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[99]: `ID3D11DeviceContext::HSGetSamplers`
+/// Get an array of sampler state interfaces from the hull-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hsgetsamplers>
 pub fn ID3D11DeviceContext::hs_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(99, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[100]: `ID3D11DeviceContext::HSGetConstantBuffers`
+/// Get the constant buffers used by the hull-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-hsgetconstantbuffers>
 pub fn ID3D11DeviceContext::hs_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(100, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[101]: `ID3D11DeviceContext::DSGetShaderResources`
+/// Get the domain-shader resources.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dsgetshaderresources>
 pub fn ID3D11DeviceContext::ds_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(101, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[102]: `ID3D11DeviceContext::DSGetShader`
+/// Get the domain shader currently set on the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dsgetshader>
 pub fn ID3D11DeviceContext::ds_get_shader(self : ID3D11DeviceContext, pp_domain_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(102, pp_domain_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[103]: `ID3D11DeviceContext::DSGetSamplers`
+/// Get an array of sampler state interfaces from the domain-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dsgetsamplers>
 pub fn ID3D11DeviceContext::ds_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(103, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[104]: `ID3D11DeviceContext::DSGetConstantBuffers`
+/// Get the constant buffers used by the domain-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-dsgetconstantbuffers>
 pub fn ID3D11DeviceContext::ds_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(104, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[105]: `ID3D11DeviceContext::CSGetShaderResources`
+/// Get the compute-shader resources.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-csgetshaderresources>
 pub fn ID3D11DeviceContext::cs_get_shader_resources(self : ID3D11DeviceContext, start_slot : UInt32, num_views : UInt32, pp_shader_resource_views : UInt64) -> Unit {
   ignore(self.ptr.call3(105, start_slot.to_uint64(), num_views.to_uint64(), pp_shader_resource_views))
 }
 
 ///|
 /// vtable[106]: `ID3D11DeviceContext::CSGetUnorderedAccessViews`
+/// Gets an array of views for an unordered resource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-csgetunorderedaccessviews>
 pub fn ID3D11DeviceContext::cs_get_unordered_access_views(self : ID3D11DeviceContext, start_slot : UInt32, num_ua_vs : UInt32, pp_unordered_access_views : UInt64) -> Unit {
   ignore(self.ptr.call3(106, start_slot.to_uint64(), num_ua_vs.to_uint64(), pp_unordered_access_views))
 }
 
 ///|
 /// vtable[107]: `ID3D11DeviceContext::CSGetShader`
+/// Get the compute shader currently set on the device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-csgetshader>
 pub fn ID3D11DeviceContext::cs_get_shader(self : ID3D11DeviceContext, pp_compute_shader : UInt64, pp_class_instances : UInt64, p_num_class_instances : UInt64) -> Unit {
   ignore(self.ptr.call3(107, pp_compute_shader, pp_class_instances, p_num_class_instances))
 }
 
 ///|
 /// vtable[108]: `ID3D11DeviceContext::CSGetSamplers`
+/// Get an array of sampler state interfaces from the compute-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-csgetsamplers>
 pub fn ID3D11DeviceContext::cs_get_samplers(self : ID3D11DeviceContext, start_slot : UInt32, num_samplers : UInt32, pp_samplers : UInt64) -> Unit {
   ignore(self.ptr.call3(108, start_slot.to_uint64(), num_samplers.to_uint64(), pp_samplers))
 }
 
 ///|
 /// vtable[109]: `ID3D11DeviceContext::CSGetConstantBuffers`
+/// Get the constant buffers used by the compute-shader stage.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-csgetconstantbuffers>
 pub fn ID3D11DeviceContext::cs_get_constant_buffers(self : ID3D11DeviceContext, start_slot : UInt32, num_buffers : UInt32, pp_constant_buffers : UInt64) -> Unit {
   ignore(self.ptr.call3(109, start_slot.to_uint64(), num_buffers.to_uint64(), pp_constant_buffers))
 }
 
 ///|
 /// vtable[110]: `ID3D11DeviceContext::ClearState`
+/// Restore all default settings.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-clearstate>
 pub fn ID3D11DeviceContext::clear_state(self : ID3D11DeviceContext) -> Unit {
   ignore(self.ptr.call0(110))
 }
 
 ///|
 /// vtable[111]: `ID3D11DeviceContext::Flush`
+/// Sends queued-up commands in the command buffer to the graphics processing unit (GPU).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-flush>
 pub fn ID3D11DeviceContext::flush(self : ID3D11DeviceContext) -> Unit {
   ignore(self.ptr.call0(111))
 }
 
 ///|
 /// vtable[112]: `ID3D11DeviceContext::GetType`
+/// Gets the type of device context.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-gettype>
 pub fn ID3D11DeviceContext::get_type(self : ID3D11DeviceContext) -> Int32 {
   self.ptr.call0(112)
 }
 
 ///|
 /// vtable[113]: `ID3D11DeviceContext::GetContextFlags`
+/// Gets the initialization flags associated with the current deferred context.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-getcontextflags>
 pub fn ID3D11DeviceContext::get_context_flags(self : ID3D11DeviceContext) -> UInt32 {
   self.ptr.call0(113).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[114]: `ID3D11DeviceContext::FinishCommandList`
+/// Create a command list and record graphics commands into it.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-finishcommandlist>
 pub fn ID3D11DeviceContext::finish_command_list(self : ID3D11DeviceContext, restore_deferred_context_state : Int32, pp_command_list : UInt64) -> Int32 {
   self.ptr.call2(114, restore_deferred_context_state.to_int64().reinterpret_as_uint64(), pp_command_list)
 }

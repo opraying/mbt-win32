@@ -7,42 +7,50 @@ pub const WIN32_PACKAGE : String = "Wininet"
 
 ///|
 /// Win32 API `HttpAddRequestHeadersW` (`WININET.dll`).
+/// Adds one or more HTTP request headers to the HTTP request handle. (HttpAddRequestHeadersW)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpaddrequestheadersw>
 #cfg(platform="windows")
 pub extern "C" fn http_add_request_headers_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_modifiers : UInt32) -> Int32 = "HttpAddRequestHeadersW"
 
 ///|
 /// Win32 API `HttpOpenRequestA` (`WININET.dll`).
+/// Creates an HTTP request handle. (ANSI)
 /// - `h_connect`: ptr (addr; 0=NULL)
 /// - `lpsz_verb`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_object_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_version`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_referrer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequesta>
 #cfg(platform="windows")
 pub extern "C" fn http_open_request_a(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestA"
 
 ///|
 /// Win32 API `HttpOpenRequestW` (`WININET.dll`).
+/// Creates an HTTP request handle. (Unicode)
 /// - `h_connect`: ptr (addr; 0=NULL)
 /// - `lpsz_verb`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_object_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_version`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_referrer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lplpsz_accept_types`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpopenrequestw>
 #cfg(platform="windows")
 pub extern "C" fn http_open_request_w(h_connect : UInt64, lpsz_verb : UInt64, lpsz_object_name : UInt64, lpsz_version : UInt64, lpsz_referrer : UInt64, lplpsz_accept_types : UInt64, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "HttpOpenRequestW"
 
 ///|
 /// Win32 API `HttpQueryInfoA` (`WININET.dll`).
+/// Retrieves header information associated with an HTTP request. (ANSI)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lpdw_index`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -50,10 +58,12 @@ pub extern "C" fn http_query_info_a(h_request : UInt64, dw_info_level : UInt32, 
 
 ///|
 /// Win32 API `HttpQueryInfoW` (`WININET.dll`).
+/// Retrieves header information associated with an HTTP request. (Unicode)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lpdw_index`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpqueryinfow>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -61,66 +71,82 @@ pub extern "C" fn http_query_info_w(h_request : UInt64, dw_info_level : UInt32, 
 
 ///|
 /// Win32 API `HttpSendRequestA` (`WININET.dll`).
+/// Sends the specified request to the HTTP server, allowing callers to send extra data beyond what is normally passed to HttpSendRequestEx. (ANSI)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_optional`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequesta>
 #cfg(platform="windows")
 pub extern "C" fn http_send_request_a(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestA"
 
 ///|
 /// Win32 API `HttpSendRequestW` (`WININET.dll`).
+/// Sends the specified request to the HTTP server, allowing callers to send extra data beyond what is normally passed to HttpSendRequestEx. (Unicode)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_optional`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-httpsendrequestw>
 #cfg(platform="windows")
 pub extern "C" fn http_send_request_w(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, lp_optional : UInt64, dw_optional_length : UInt32) -> Int32 = "HttpSendRequestW"
 
 ///|
 /// Win32 API `InternetCheckConnectionA` (`WININET.dll`).
+/// Allows an application to check if a connection to the Internet can be established. (ANSI)
 /// - `lpsz_url`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectiona>
 #cfg(platform="windows")
 pub extern "C" fn internet_check_connection_a(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionA"
 
 ///|
 /// Win32 API `InternetCheckConnectionW` (`WININET.dll`).
+/// Allows an application to check if a connection to the Internet can be established. (Unicode)
 /// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
 #cfg(platform="windows")
 pub extern "C" fn internet_check_connection_w(lpsz_url : UInt64, dw_flags : UInt32, dw_reserved : UInt32) -> Int32 = "InternetCheckConnectionW"
 
 ///|
 /// Win32 API `InternetCloseHandle` (`WININET.dll`).
+/// Closes a single Internet handle.
 /// - `h_internet`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn internet_close_handle_sys(h_internet : UInt64) -> Int32 = "InternetCloseHandle"
 
 ///|
 /// Win32 API `InternetConnectA` (`WININET.dll`).
+/// Opens an File Transfer Protocol (FTP) or HTTP session for a given site. (ANSI)
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - `lpsz_server_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpsz_user_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_password`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnecta>
 #cfg(platform="windows")
 pub extern "C" fn internet_connect_a(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectA"
 
 ///|
 /// Win32 API `InternetConnectW` (`WININET.dll`).
+/// Opens an File Transfer Protocol (FTP) or HTTP session for a given site. (Unicode)
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - `lpsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_user_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
 #cfg(platform="windows")
 pub extern "C" fn internet_connect_w(h_internet : UInt64, lpsz_server_name : UInt64, n_server_port : UInt16, lpsz_user_name : UInt64, lpsz_password : UInt64, dw_service : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetConnectW"
 
 ///|
 /// Win32 API `InternetGetConnectedState` (`WININET.dll`).
+/// The InternetGetConnectedState function (wininet.h) retrieves the connected state of the local system and is not recommended for use.
 /// - `lpdw_flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetconnectedstate>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
@@ -128,10 +154,12 @@ pub extern "C" fn internet_get_connected_state(lpdw_flags : Bytes, dw_reserved :
 
 ///|
 /// Win32 API `InternetGetCookieW` (`WININET.dll`).
+/// Retrieves the cookie for the specified URL. (Unicode)
 /// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_cookie_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_cookie_data`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpdw_size`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetcookiew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
@@ -139,9 +167,11 @@ pub extern "C" fn internet_get_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UI
 
 ///|
 /// Win32 API `InternetGetLastResponseInfoA` (`WININET.dll`).
+/// Retrieves the last error description or server response on the thread calling this function. (ANSI)
 /// - `lpdw_error`: ptr (buffer)
 /// - `lpsz_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetgetlastresponseinfoa>
 #cfg(platform="windows")
 #borrow(lpdw_error, lpdw_buffer_length)
@@ -149,53 +179,65 @@ pub extern "C" fn internet_get_last_response_info_a(lpdw_error : Bytes, lpsz_buf
 
 ///|
 /// Win32 API `InternetOpenA` (`WININET.dll`).
+/// Initializes an application's use of the WinINet functions. (ANSI)
 /// - `lpsz_agent`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_proxy`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_proxy_bypass`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopena>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_a(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenA"
 
 ///|
 /// Win32 API `InternetOpenUrlA` (`WININET.dll`).
+/// Opens a resource specified by a complete FTP or HTTP URL. (ANSI)
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - `lpsz_url`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurla>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_url_a(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlA"
 
 ///|
 /// Win32 API `InternetOpenUrlW` (`WININET.dll`).
+/// Opens a resource specified by a complete FTP or HTTP URL. (Unicode)
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_url_w(h_internet : UInt64, lpsz_url : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_flags : UInt32, dw_context : UInt64) -> UInt64 = "InternetOpenUrlW"
 
 ///|
 /// Win32 API `InternetOpenW` (`WININET.dll`).
+/// Initializes an application's use of the WinINet functions. (Unicode)
 /// - `lpsz_agent`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_proxy`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_proxy_bypass`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
 #cfg(platform="windows")
 pub extern "C" fn internet_open_w(lpsz_agent : UInt64, dw_access_type : UInt32, lpsz_proxy : UInt64, lpsz_proxy_bypass : UInt64, dw_flags : UInt32) -> UInt64 = "InternetOpenW"
 
 ///|
 /// Win32 API `InternetQueryDataAvailable` (`WININET.dll`).
+/// Queries the server to determine the amount of data available.
 /// - `h_file`: ptr (addr; 0=NULL)
 /// - `lpdw_number_of_bytes_available`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetquerydataavailable>
 #cfg(platform="windows")
 pub extern "C" fn internet_query_data_available(h_file : UInt64, lpdw_number_of_bytes_available : UInt64, dw_flags : UInt32, dw_context : UInt64) -> Int32 = "InternetQueryDataAvailable"
 
 ///|
 /// Win32 API `InternetQueryOptionA` (`WININET.dll`).
+/// Queries an Internet option on the specified handle. (ANSI)
 /// - `h_internet`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptiona>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -203,9 +245,11 @@ pub extern "C" fn internet_query_option_a(h_internet : UInt64, dw_option : UInt3
 
 ///|
 /// Win32 API `InternetQueryOptionW` (`WININET.dll`).
+/// Queries an Internet option on the specified handle. (Unicode)
 /// - `h_internet`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -213,9 +257,11 @@ pub extern "C" fn internet_query_option_w(h_internet : UInt64, dw_option : UInt3
 
 ///|
 /// Win32 API `InternetReadFile` (`WININET.dll`).
+/// Reads data from a handle opened by the InternetOpenUrl, FtpOpenFile, or HttpOpenRequest function.
 /// - `h_file`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_number_of_bytes_read`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetreadfile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_read)
@@ -223,34 +269,42 @@ pub extern "C" fn internet_read_file_sys(h_file : UInt64, lp_buffer : UInt64, dw
 
 ///|
 /// Win32 API `InternetSetCookieW` (`WININET.dll`).
+/// Creates a cookie associated with the specified URL. (InternetSetCookieW)
 /// - `lpsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_cookie_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_cookie_data`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetcookiew>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_cookie_w(lpsz_url : UInt64, lpsz_cookie_name : UInt64, lpsz_cookie_data : UInt64) -> Int32 = "InternetSetCookieW"
 
 ///|
 /// Win32 API `InternetSetOptionA` (`WININET.dll`).
+/// Sets an Internet option. (ANSI)
 /// - `h_internet`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptiona>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_option_a(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionA"
 
 ///|
 /// Win32 API `InternetSetOptionW` (`WININET.dll`).
+/// Sets an Internet option. (Unicode)
 /// - `h_internet`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>
 #cfg(platform="windows")
 pub extern "C" fn internet_set_option_w(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "InternetSetOptionW"
 
 ///|
 /// Win32 API `InternetWriteFile` (`WININET.dll`).
+/// Writes data to an open Internet file.
 /// - `h_file`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_number_of_bytes_written`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetwritefile>
 #cfg(platform="windows")
 #borrow(lpdw_number_of_bytes_written)
@@ -258,6 +312,7 @@ pub extern "C" fn internet_write_file(h_file : UInt64, lp_buffer : UInt64, dw_nu
 
 ///|
 /// `InternetCheckConnectionW` (`WININET.dll`), idiomatic form of the raw `internet_check_connection_w`.
+/// Allows an application to check if a connection to the Internet can be established. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetcheckconnectionw>
@@ -279,6 +334,7 @@ pub fn internet_check_connection(url : String, reserved : UInt32, flags? : UInt3
 
 ///|
 /// `InternetCloseHandle` (`WININET.dll`), idiomatic form of the raw `internet_close_handle_sys`.
+/// Closes a single Internet handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetclosehandle>
@@ -296,6 +352,7 @@ pub fn internet_close_handle(internet : UInt64) -> Unit raise @Win32Runtime.Win3
 
 ///|
 /// `InternetConnectW` (`WININET.dll`), idiomatic form of the raw `internet_connect_w`.
+/// Opens an File Transfer Protocol (FTP) or HTTP session for a given site. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetconnectw>
@@ -326,6 +383,7 @@ pub fn internet_connect(internet : UInt64, server_name : String, server_port : U
 
 ///|
 /// `InternetOpenUrlW` (`WININET.dll`), idiomatic form of the raw `internet_open_url_w`.
+/// Opens a resource specified by a complete FTP or HTTP URL. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenurlw>
@@ -352,6 +410,7 @@ pub fn internet_open_url(internet : UInt64, url : String, headers_length : UInt3
 
 ///|
 /// `InternetOpenW` (`WININET.dll`), idiomatic form of the raw `internet_open_w`.
+/// Initializes an application's use of the WinINet functions. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetopenw>
@@ -379,6 +438,7 @@ pub fn internet_open(access_type : UInt32, agent? : String, proxy? : String, pro
 
 ///|
 /// `InternetQueryOptionW` (`WININET.dll`), idiomatic form of the raw `internet_query_option_w`.
+/// Queries an Internet option on the specified handle. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetqueryoptionw>
@@ -400,6 +460,7 @@ pub fn internet_query_option(option : UInt32, lpdw_buffer_length : Bytes, intern
 
 ///|
 /// `InternetReadFile` (`WININET.dll`), idiomatic form of the raw `internet_read_file_sys`.
+/// Reads data from a handle opened by the InternetOpenUrl, FtpOpenFile, or HttpOpenRequest function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -423,6 +484,7 @@ pub fn internet_read_file(file : UInt64, buffer : FixedArray[Byte], number_of_by
 
 ///|
 /// `InternetSetOptionW` (`WININET.dll`), idiomatic form of the raw `internet_set_option_w`.
+/// Sets an Internet option. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wininet/nf-wininet-internetsetoptionw>

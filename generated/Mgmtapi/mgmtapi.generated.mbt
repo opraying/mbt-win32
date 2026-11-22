@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Mgmtapi"
 
 ///|
 /// `sizeof(AsnObjectIdentifier)` (x64 bytes).
+/// The AsnObjectIdentifier structure represents object identifiers. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnobjectidentifier>
 pub const SIZEOF_AsnObjectIdentifier : Int = 12
 ///|
 /// `sizeof(AsnOctetString)` (x64 bytes).
+/// The AsnOctetString structure contains octet quantities, usually bytes. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnoctetstring>
 pub const SIZEOF_AsnOctetString : Int = 16
 ///|
 /// `sizeof(SnmpVarBind)` (x64 bytes).
+/// The SnmpVarBind structure represents an SNMP variable binding. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbind>
 pub const SIZEOF_SnmpVarBind : Int = 32
 ///|
 /// `sizeof(SnmpVarBindList)` (x64 bytes).
+/// The SnmpVarBindList structure represents an SNMP variable bindings list. This structure is used by multiple SNMP functions. This structure is not used by the WinSNMP API functions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbindlist>
 pub const SIZEOF_SnmpVarBindList : Int = 12
 
@@ -52,17 +56,21 @@ pub const OFF_SnmpVarBindList_len : Int = 8
 
 ///|
 /// Win32 API `SnmpMgrClose` (`mgmtapi.dll`).
+/// The SnmpMgrClose function closes the communications sockets and data structures that are associated with the specified session. This function is an element of the SNMP Management API.
 /// - `session`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrclose>
 #cfg(platform="windows")
 pub extern "C" fn snmp_mgr_close(session : UInt64) -> Int32 = "SnmpMgrClose"
 
 ///|
 /// Win32 API `SnmpMgrCtl` (`mgmtapi.dll`).
+/// The SnmpMgrCtl function sets an operating parameter associated with an SNMP session. This function is an element of the SNMP Management API.
 /// - `session`: ptr (addr; 0=NULL)
 /// - `lpv_in_buffer`: ptr (addr; 0=NULL)
 /// - `lpv_out_buffer`: ptr (addr; 0=NULL)
 /// - `lpcb_bytes_returned`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
 #cfg(platform="windows")
 #borrow(lpcb_bytes_returned)
@@ -70,12 +78,14 @@ pub extern "C" fn snmp_mgr_ctl_sys(session : UInt64, dw_ctl_code : UInt32, lpv_i
 
 ///|
 /// Win32 API `SnmpMgrGetTrap` (`mgmtapi.dll`).
+/// The SnmpMgrGetTrap function returns outstanding trap data that the caller has not received if trap reception is enabled. This function is an element of the SNMP Management API.
 /// - `enterprise`: `*AsnObjectIdentifier` (buffer)
 /// - `ip_address`: `*AsnOctetString` (buffer)
 /// - `generic_trap`: ptr (buffer)
 /// - `specific_trap`: ptr (buffer)
 /// - `time_stamp`: ptr (buffer)
 /// - `variable_bindings`: `*SnmpVarBindList` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrap>
 #cfg(platform="windows")
 #borrow(enterprise, ip_address, generic_trap, specific_trap, time_stamp, variable_bindings)
@@ -83,6 +93,7 @@ pub extern "C" fn snmp_mgr_get_trap(enterprise : Bytes, ip_address : Bytes, gene
 
 ///|
 /// Win32 API `SnmpMgrGetTrapEx` (`mgmtapi.dll`).
+/// The SnmpMgrGetTrapEx function returns outstanding trap data that the caller has not received if trap reception is enabled.
 /// - `enterprise`: `*AsnObjectIdentifier` (buffer)
 /// - `agent_address`: `*AsnOctetString` (buffer)
 /// - `source_address`: `*AsnOctetString` (buffer)
@@ -91,6 +102,7 @@ pub extern "C" fn snmp_mgr_get_trap(enterprise : Bytes, ip_address : Bytes, gene
 /// - `community`: `*AsnOctetString` (buffer)
 /// - `time_stamp`: ptr (buffer)
 /// - `variable_bindings`: `*SnmpVarBindList` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrapex>
 #cfg(platform="windows")
 #borrow(enterprise, agent_address, source_address, generic_trap, specific_trap, community, time_stamp, variable_bindings)
@@ -98,8 +110,10 @@ pub extern "C" fn snmp_mgr_get_trap_ex(enterprise : Bytes, agent_address : Bytes
 
 ///|
 /// Win32 API `SnmpMgrOidToStr` (`mgmtapi.dll`).
+/// The SnmpMgrOidToStr function converts an internal object identifier structure to its string representation. This function is an element of the SNMP Management API.
 /// - `oid`: `*AsnObjectIdentifier` (buffer)
 /// - `string`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgroidtostr>
 #cfg(platform="windows")
 #borrow(oid)
@@ -107,18 +121,22 @@ pub extern "C" fn snmp_mgr_oid_to_str(oid : Bytes, string : UInt64) -> Int32 = "
 
 ///|
 /// Win32 API `SnmpMgrOpen` (`mgmtapi.dll`).
+/// The SnmpMgrOpen function initializes communications sockets and data structures, allowing communications with the specified SNMP agent. This function is an element of the SNMP Management API.
 /// - `lp_agent_address`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_agent_community`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
 #cfg(platform="windows")
 pub extern "C" fn snmp_mgr_open_sys(lp_agent_address : UInt64, lp_agent_community : UInt64, n_time_out : Int32, n_retries : Int32) -> UInt64 = "SnmpMgrOpen"
 
 ///|
 /// Win32 API `SnmpMgrRequest` (`mgmtapi.dll`).
+/// The SnmpMgrRequest function requests the specified operation be performed with the specified agent. This function is an element of the SNMP Management API.
 /// - `session`: ptr (addr; 0=NULL)
 /// - `variable_bindings`: `*SnmpVarBindList` (buffer)
 /// - `error_status`: ptr (buffer)
 /// - `error_index`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrrequest>
 #cfg(platform="windows")
 #borrow(variable_bindings, error_status, error_index)
@@ -126,8 +144,10 @@ pub extern "C" fn snmp_mgr_request(session : UInt64, request_type : Byte, variab
 
 ///|
 /// Win32 API `SnmpMgrStrToOid` (`mgmtapi.dll`).
+/// The SnmpMgrStrToOid function converts the string format of an object identifier to its internal object identifier structure. This function is an element of the SNMP Management API.
 /// - `string`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `oid`: `*AsnObjectIdentifier` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
 #borrow(oid)
@@ -135,7 +155,9 @@ pub extern "C" fn snmp_mgr_str_to_oid_sys(string : UInt64, oid : Bytes) -> Int32
 
 ///|
 /// Win32 API `SnmpMgrTrapListen` (`mgmtapi.dll`).
+/// The SnmpMgrTrapListen function registers the ability of an SNMP manager application to receive SNMP traps from the SNMP Trap Service. This function is an element of the SNMP Management API.
 /// - `ph_trap_available`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>
 #cfg(platform="windows")
 #borrow(ph_trap_available)
@@ -143,21 +165,27 @@ pub extern "C" fn snmp_mgr_trap_listen_sys(ph_trap_available : Bytes) -> Int32 =
 
 ///|
 /// Win32 API `SnmpUtilMemAlloc` (`snmpapi.dll`).
+/// The SnmpUtilMemAlloc function allocates dynamic memory from the process heap. This function is an element of the SNMP Utility API.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_alloc(n_bytes : UInt32) -> UInt64 = "SnmpUtilMemAlloc"
 
 ///|
 /// Win32 API `SnmpUtilMemFree` (`snmpapi.dll`).
+/// The SnmpUtilMemFree function frees the specified memory object. This function is an element of the SNMP Utility API.
 /// - `p_mem`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemfree>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_free(p_mem : UInt64) -> Unit = "SnmpUtilMemFree"
 
 ///|
 /// Win32 API `SnmpUtilOidCmp` (`snmpapi.dll`).
+/// The SnmpUtilOidCmp function compares two object identifiers. This function is an element of the SNMP Utility API.
 /// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
@@ -165,8 +193,10 @@ pub extern "C" fn snmp_util_oid_cmp(p_oid1 : Bytes, p_oid2 : Bytes) -> Int32 = "
 
 ///|
 /// Win32 API `SnmpUtilOidCpy` (`snmpapi.dll`).
+/// The SnmpUtilOidCpy function copies the variable pointed to by the pOidSrc parameter to the pOidDst parameter, allocating any necessary memory for the destination's copy. This function is an element of the SNMP Utility API.
 /// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
@@ -174,7 +204,9 @@ pub extern "C" fn snmp_util_oid_cpy(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int
 
 ///|
 /// Win32 API `SnmpUtilOidFree` (`snmpapi.dll`).
+/// The SnmpUtilOidFree function frees the memory allocated for the specified object identifier. This function is an element of the SNMP Utility API.
 /// - `p_oid`: `*AsnObjectIdentifier` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidfree>
 #cfg(platform="windows")
 #borrow(p_oid)
@@ -182,7 +214,9 @@ pub extern "C" fn snmp_util_oid_free(p_oid : Bytes) -> Unit = "SnmpUtilOidFree"
 
 ///|
 /// Win32 API `SnmpUtilVarBindFree` (`snmpapi.dll`).
+/// The SnmpUtilVarBindFree function frees the memory allocated for an SnmpVarBind structure. This function is an element of the SNMP Utility API.
 /// - `p_vb`: `*SnmpVarBind` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindfree>
 #cfg(platform="windows")
 #borrow(p_vb)
@@ -190,6 +224,7 @@ pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBi
 
 ///|
 /// `SnmpMgrCtl` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_ctl_sys`.
+/// The SnmpMgrCtl function sets an operating parameter associated with an SNMP session. This function is an element of the SNMP Management API.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl>
@@ -213,6 +248,7 @@ pub fn snmp_mgr_ctl(session : UInt64, ctl_code : UInt32, lpv_in_buffer : UInt64,
 
 ///|
 /// `SnmpMgrOpen` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_open_sys`.
+/// The SnmpMgrOpen function initializes communications sockets and data structures, allowing communications with the specified SNMP agent. This function is an element of the SNMP Management API.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen>
@@ -237,6 +273,7 @@ pub fn snmp_mgr_open(time_out : Int32, retries : Int32, agent_address? : String,
 
 ///|
 /// `SnmpMgrStrToOid` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_str_to_oid_sys`.
+/// The SnmpMgrStrToOid function converts the string format of an object identifier to its internal object identifier structure. This function is an element of the SNMP Management API.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid>
 #cfg(platform="windows")
@@ -256,6 +293,7 @@ pub fn snmp_mgr_str_to_oid(oid : Bytes, string? : String) -> Bool {
 
 ///|
 /// `SnmpMgrTrapListen` (`mgmtapi.dll`), idiomatic form of the raw `snmp_mgr_trap_listen_sys`.
+/// The SnmpMgrTrapListen function registers the ability of an SNMP manager application to receive SNMP traps from the SNMP Trap Service. This function is an element of the SNMP Management API.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten>

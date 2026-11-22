@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Processtopologyapi"
 
 ///|
 /// `sizeof(GROUP_AFFINITY)` (x64 bytes).
+/// Represents a processor group-specific affinity, such as the affinity of a thread.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity>
 pub const SIZEOF_GROUP_AFFINITY : Int = 16
 ///|
 /// `sizeof(SYSTEM_CPU_SET_INFORMATION)` (x64 bytes).
+/// This structure is returned by GetSystemCpuSetInformation. It is used to enumerate the CPU Sets on the system and determine their current state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_cpu_set_information>
 pub const SIZEOF_SYSTEM_CPU_SET_INFORMATION : Int = 32
 
@@ -35,6 +37,7 @@ pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int = 8
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
+/// Retrieves the list of CPU Sets in the process default set that was set by SetProcessDefaultCpuSetMasks or SetProcessDefaultCpuSets.
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
@@ -43,6 +46,7 @@ pub extern "C" fn get_process_default_cpu_set_masks_sys(process : UInt64, cpu_se
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSets` (`KERNEL32.dll`).
+/// Retrieves the list of CPU Sets in the process default set that was set by SetProcessDefaultCpuSets.
 /// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
 /// - `required_id_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusets>
@@ -52,14 +56,17 @@ pub extern "C" fn get_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 
 ///|
 /// Win32 API `GetProcessGroupAffinity` (`KERNEL32.dll`).
+/// Retrieves the processor group affinity of the specified process.
 /// - `group_count`: ptr (addr; 0=NULL)
 /// - `group_array`: ptr (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getprocessgroupaffinity>
 #cfg(platform="windows")
 pub extern "C" fn get_process_group_affinity(h_process : UInt64, group_count : UInt64, group_array : UInt64) -> Int32 = "GetProcessGroupAffinity"
 
 ///|
 /// Win32 API `GetSystemCpuSetInformation` (`KERNEL32.dll`).
+/// Allows an application to query the available CPU Sets on the system, and their current state.
 /// - `information`: `*SYSTEM_CPU_SET_INFORMATION` (addr; optional, 0=NULL)
 /// - `returned_length`: ptr (buffer)
 /// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
@@ -70,7 +77,9 @@ pub extern "C" fn get_system_cpu_set_information(information : UInt64, buffer_le
 
 ///|
 /// Win32 API `GetThreadGroupAffinity` (`KERNEL32.dll`).
+/// Retrieves the processor group affinity of the specified thread.
 /// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
@@ -78,6 +87,7 @@ pub extern "C" fn get_thread_group_affinity(h_thread : UInt64, group_affinity : 
 
 ///|
 /// Win32 API `GetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
+/// Returns the explicit CPU Set assignment of the specified thread, if any assignment was set using SetThreadSelectedCpuSetMasks or SetThreadSelectedCpuSets.
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - `required_mask_count`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
@@ -86,6 +96,7 @@ pub extern "C" fn get_thread_selected_cpu_set_masks_sys(thread : UInt64, cpu_set
 
 ///|
 /// Win32 API `GetThreadSelectedCpuSets` (`KERNEL32.dll`).
+/// Returns the explicit CPU Set assignment of the specified thread, if any assignment was set using the SetThreadSelectedCpuSets API.
 /// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
 /// - `required_id_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusets>
@@ -95,12 +106,14 @@ pub extern "C" fn get_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : UI
 
 ///|
 /// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
+/// Opts out of CPU exclusivity, giving the app access to all cores, but at the cost of having to share them with other processes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
 #cfg(platform="windows")
 pub extern "C" fn release_exclusive_cpu_sets_sys() -> Int32 = "ReleaseExclusiveCpuSets"
 
 ///|
 /// Win32 API `SetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).
+/// The SetProcessDefaultCpuSetMasks function (processthreadsapi.h) sets the default CPU Sets assignment for threads in the specified process.
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusetmasks>
 #cfg(platform="windows")
@@ -108,6 +121,7 @@ pub extern "C" fn set_process_default_cpu_set_masks(process : UInt64, cpu_set_ma
 
 ///|
 /// Win32 API `SetProcessDefaultCpuSets` (`KERNEL32.dll`).
+/// The SetProcessDefaultCpuSets function (processthreadsapi.h) sets the default CPU Sets assignment for threads in the specified process.
 /// - `cpu_set_ids`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdefaultcpusets>
 #cfg(platform="windows")
@@ -115,8 +129,10 @@ pub extern "C" fn set_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 
 ///|
 /// Win32 API `SetThreadGroupAffinity` (`KERNEL32.dll`).
+/// Sets the processor group affinity for the specified thread.
 /// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
 /// - `previous_group_affinity`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-setthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
@@ -124,6 +140,7 @@ pub extern "C" fn set_thread_group_affinity(h_thread : UInt64, group_affinity : 
 
 ///|
 /// Win32 API `SetThreadSelectedCpuSetMasks` (`KERNEL32.dll`).
+/// Sets the selected CPU Sets assignment for the specified thread. This assignment overrides the process default assignment, if one is set. (SetThreadSelectedCpuSetMasks)
 /// - `cpu_set_masks`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusetmasks>
 #cfg(platform="windows")
@@ -131,6 +148,7 @@ pub extern "C" fn set_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mas
 
 ///|
 /// Win32 API `SetThreadSelectedCpuSets` (`KERNEL32.dll`).
+/// Sets the selected CPU Sets assignment for the specified thread. This assignment overrides the process default assignment, if one is set. (SetThreadSelectedCpuSets)
 /// - `cpu_set_ids`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadselectedcpusets>
 #cfg(platform="windows")
@@ -139,6 +157,7 @@ pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : By
 
 ///|
 /// `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`), idiomatic form of the raw `get_process_default_cpu_set_masks_sys`.
+/// Retrieves the list of CPU Sets in the process default set that was set by SetProcessDefaultCpuSetMasks or SetProcessDefaultCpuSets.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
@@ -162,6 +181,7 @@ pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : 
 
 ///|
 /// `GetThreadSelectedCpuSetMasks` (`KERNEL32.dll`), idiomatic form of the raw `get_thread_selected_cpu_set_masks_sys`.
+/// Returns the explicit CPU Set assignment of the specified thread, if any assignment was set using SetThreadSelectedCpuSetMasks or SetThreadSelectedCpuSets.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
@@ -185,6 +205,7 @@ pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mask_count : U
 
 ///|
 /// `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`), idiomatic form of the raw `release_exclusive_cpu_sets_sys`.
+/// Opts out of CPU exclusivity, giving the app access to all cores, but at the cost of having to share them with other processes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>

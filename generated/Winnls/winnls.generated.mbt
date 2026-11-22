@@ -7,72 +7,96 @@ pub const WIN32_PACKAGE : String = "Winnls"
 
 ///|
 /// Win32 API `GetACP` (`KERNEL32.dll`).
+/// Retrieves the current Windows ANSI code page identifier for the operating system.Caution The ANSI API functions, for example, the ANSI version of TextOut, implicitly use GetACP to translate text to or from Unicode.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getacp>
 #cfg(platform="windows")
 pub extern "C" fn get_acp() -> UInt32 = "GetACP"
 
 ///|
 /// Win32 API `GetOEMCP` (`KERNEL32.dll`).
+/// Returns the current original equipment manufacturer (OEM) code page identifier for the operating system.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getoemcp>
 #cfg(platform="windows")
 pub extern "C" fn get_oemcp() -> UInt32 = "GetOEMCP"
 
 ///|
 /// Win32 API `GetSystemDefaultLCID` (`KERNEL32.dll`).
+/// Returns the locale identifier for the system locale.Note Any application that runs only on Windows Vista and later should use GetSystemDefaultLocaleName in preference to this function.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultlcid>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_lcid() -> UInt32 = "GetSystemDefaultLCID"
 
 ///|
 /// Win32 API `GetSystemDefaultLangID` (`KERNEL32.dll`).
+/// Returns the language identifier for the system locale.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultlangid>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_lang_id() -> UInt16 = "GetSystemDefaultLangID"
 
 ///|
 /// Win32 API `GetSystemDefaultUILanguage` (`KERNEL32.dll`).
+/// Retrieves the language identifier for the system default UI language of the operating system, also known as the "install language" on Windows Vista and later. For more information, see User Interface Language Management.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getsystemdefaultuilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_system_default_ui_language() -> UInt16 = "GetSystemDefaultUILanguage"
 
 ///|
 /// Win32 API `GetThreadLocale` (`KERNEL32.dll`).
+/// Returns the locale identifier of the current locale for the calling thread.Note This function can retrieve data that changes between releases, for example, due to a custom locale.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getthreadlocale>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_locale() -> UInt32 = "GetThreadLocale"
 
 ///|
 /// Win32 API `GetThreadUILanguage` (`KERNEL32.dll`).
+/// Returns the language identifier of the first user interface language for the current thread.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getthreaduilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_ui_language() -> UInt16 = "GetThreadUILanguage"
 
 ///|
 /// Win32 API `GetUserDefaultLCID` (`KERNEL32.dll`).
+/// Returns the locale identifier for the user default locale.Caution If the user default locale is a custom locale, an application cannot accurately tag data with the value or exchange it.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultlcid>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_lcid() -> UInt32 = "GetUserDefaultLCID"
 
 ///|
 /// Win32 API `GetUserDefaultLangID` (`KERNEL32.dll`).
+/// Returns the language identifier of the Region Format setting for the current user.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultlangid>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_lang_id() -> UInt16 = "GetUserDefaultLangID"
 
 ///|
 /// Win32 API `GetUserDefaultUILanguage` (`KERNEL32.dll`).
+/// Returns the language identifier for the user UI language for the current user.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getuserdefaultuilanguage>
 #cfg(platform="windows")
 pub extern "C" fn get_user_default_ui_language() -> UInt16 = "GetUserDefaultUILanguage"
 
 ///|
 /// Win32 API `IsDBCSLeadByte` (`KERNEL32.dll`).
+/// Determines if a specified character is a lead byte for the system default Windows ANSI code page (CP_ACP). A lead byte is the first byte of a two-byte character in a double-byte character set (DBCS) for the code page.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-isdbcsleadbyte>
 #cfg(platform="windows")
 pub extern "C" fn is_dbcs_lead_byte(test_char : Byte) -> Int32 = "IsDBCSLeadByte"
 
 ///|
 /// Win32 API `IsValidCodePage` (`KERNEL32.dll`).
+/// Determines if a specified code page is valid.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-isvalidcodepage>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_code_page(code_page : UInt32) -> Int32 = "IsValidCodePage"

@@ -107,6 +107,7 @@ pub extern "C" fn create_patch_file_w(old_file_name : UInt64, new_file_name : UI
 
 ///|
 /// Win32 API `ExtractPatchHeaderToFileA` (`mspatchc.dll`).
+/// Extracts the header information from a delta.
 /// - `patch_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `patch_header_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
@@ -120,6 +121,7 @@ pub extern "C" fn extract_patch_header_to_file_by_handles(patch_file_handle : UI
 
 ///|
 /// Win32 API `ExtractPatchHeaderToFileW` (`mspatchc.dll`).
+/// Extracts the header information from a delta.
 /// - `patch_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `patch_header_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
@@ -216,6 +218,7 @@ pub fn create_patch_file(new_file_name : String, patch_file_name : String, old_f
 
 ///|
 /// `ExtractPatchHeaderToFileW` (`mspatchc.dll`), idiomatic form of the raw `extract_patch_header_to_file_w`.
+/// Extracts the header information from a delta.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/DevNotes/patchapi-extractpatchheadertofile>
 #cfg(platform="windows")

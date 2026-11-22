@@ -70,6 +70,7 @@ moon run Win32Tools --target native -- --print-deps Namedpipeapi Winreg
 | `_cache/win32-ir/vwir2/*.hir` | Compact `UnitIr` (no `@json.parse` on hit); key = winmd/RDL fingerprint + allowlist + **package name** (empty allowlists must not share a key across pkgs). Bust after ClassLayout/`struct_sizes` selection changes in `winmd_ir.c`. | winmd change; bump `IR_CACHE_SCHEMA` |
 | `_cache/emit-stamps/*.stamp` | Skip emit/write if inputs unchanged | Emitter change; bump `EMIT_SCHEMA` |
 | `_cache/Windows.Win32.winmd` | NuGet Win32 metadata | SDK / NuGet upgrade |
+| `_cache/win32-docs.tsv`, `_cache/winrt-docs.tsv` | API doc summaries + links (`scripts/fetch-api-docs.sh`); fingerprint is part of every emit stamp | `--force` refetch / pin bump |
 
 ```bash
 WIN32_IR_CACHE=0 …     # disable IR cache
@@ -118,7 +119,8 @@ Generated WinRT packages: `Windows_Data_Json`, `Windows_Data_Xml_Dom`,
 `Windows_Foundation`, `Windows_Foundation_Collections`, `Windows_Globalization`,
 `Windows_Networking`, `Windows_Networking_Connectivity`,
 `Windows_Security_Cryptography`, `Windows_Storage`, `Windows_Storage_Streams`,
-`Windows_System`, `Windows_System_Profile`, `Windows_UI_Notifications`. A
+`Windows_System`, `Windows_System_Profile`, `Windows_UI_Notifications`,
+`Windows_Web_Http` (HTTP content types only). A
 package's emit stamp covers its own config and every `deps` config, so editing
 a dep's `types` regenerates its dependents. `Win32Async` (not generated)
 bridges `AsyncOperation[T]` to `moonbitlang/core/async`; it needs
@@ -127,6 +129,91 @@ bridges `AsyncOperation[T]` to `moonbitlang/core/async`; it needs
 `./scripts/win32-build.sh generate Windows_Data_Json` → `generated/Windows_Data_Json/winrt.generated.mbt`
 + `link.json` (stamp-cached like Win32 packages; bump `WINRT_EMIT_SCHEMA` on emitter changes).
 Details: `Win32Tools/TRANSLATOR.md` § WinRT projection.
+
+## Minimum OS target (`windows-target.toml`)
+
+One setting: `min_build` (default **17763**, Windows 10 1809 = `NTDDI_WIN10_RS5`,
+the Windows App SDK floor). It drives:
+
+- **C glue**: `generated/Win32Runtime/win32_target.generated.h` (symlinked into
+  `Win32Runtime/`) defines `WIN32_MIN_OS_BUILD` and, unless already set,
+  `_WIN32_WINNT` / `WINVER` = `0x0A00` and `NTDDI_VERSION` = the newest
+  `NTDDI_WIN10_*` at or below the floor. Every hand-written `.c` includes it
+  before `<windows.h>`, so newer SDK declarations are hidden at compile time.
+- **Generator**: every binding gets `/// - Since: …` from win32metadata
+  `[SupportedOSPlatform]` or WinRT `[ContractVersion]` (UniversalApiContract /
+  FoundationContract → first Windows build). A package's `[since]` table
+  (`Api = 18362`) overrides / completes the metadata (it only tags Win10 APIs
+  coarsely).
+- **Guards above the floor**: a Win32 export newer than the floor is never
+  imported statically: the Sys `pub fn` keeps its name and signature, binds a
+  `lazy.generated.c` trampoline (`GetProcAddress` from System32 once, cached)
+  and raises `Win32Failure::RequiresWindows(api, needed, running)` (code 1150,
+  `ERROR_OLD_WIN_VERSION`) where the export is missing. WinRT types newer than
+  the floor check `ApiInformation.IsApiContractPresent` (cached; ~8 ns per call
+  after the first) in `query`, `_new` and factory / statics accessors. Runtime
+  helpers: `@Win32Runtime.os_build()` (RtlGetVersion), `min_os_build()`,
+  `require_os_build`, `export_available`, `api_contract_present`.
+- **CI**: `./scripts/check-min-os.sh` (in `ci.sh`) fails when any generated
+  extern, `[nogil]` trampoline, hand-written C glue or hand-written
+  `extern "C"` binds an export the metadata / `[since]` places above the
+  floor. `./scripts/check-min-os.sh --windows` (needs `WIN32_SSH_HOST` or a
+  Windows host with vcvars64) also preprocesses every package header at the
+  floor vs. the newest `NTDDI_VERSION` and reports statically bound APIs the
+  SDK hides at the floor, with the `[since]` line to add.
+
+Today (floor 17763): 7 Win32 APIs are bound lazily (`GetNetworkConnectivityHint`,
+`GetNetworkConnectivityHintForInterface`, `NotifyNetworkConnectivityHintChange`
+from metadata; `TdhLoadManifestFromMemory`, `TdhUnloadManifestFromMemory`,
+`SslDeserializeCertificateStore`, `SslGetExtensions` from the header probe) and 4
+WinRT interfaces are guarded (`ILanguageStatics3`, `IStorageFolderStatics2`,
+`IStorageFileStatics2`, `IToastNotificationStatics`). Changing `min_build` and
+running R2 regenerates everything (it is part of every emit stamp).
+`examples/min_os_smoke` checks the guards on Windows.
+
+## API docs (`/// <summary>` + learn.microsoft.com links)
+
+`generate` puts the first sentence(s) of the official documentation and a
+`Docs:` link on Sys externs, `[typed]` wrappers, `SIZEOF_*` structs, COM
+interfaces / methods, and WinRT interfaces, methods, runtime classes, enums,
+enum values and structs. Sources (fetched once into `_cache/`, sorted TSV,
+binary-searched by Win32Tools):
+
+```bash
+./scripts/fetch-api-docs.sh --win32   # NuGet Microsoft.Windows.SDK.Win32Docs (WIN32_DOCS_VERSION, default 0.1.42-alpha); win32-build.sh generate runs it when missing
+./scripts/fetch-api-docs.sh --winrt   # Windows SDK IntelliSense XML (UniversalApiContract + FoundationContract); fetch-winrt-winmd.sh runs it
+```
+
+WinRT members documented only on the runtime class (`IStorageFileStatics2` →
+`StorageFile`) fall back to it. Coverage today: Sys 88% summaries / 90%
+links, typed 92% / 94%, SIZEOF 86% / 86%, COM interfaces 100%, COM methods 74% /
+75%, WinRT interfaces 96% / 100%, WinRT methods 79% / 100%, runtime classes,
+enums and structs 100% (6634 declarations: 86.6% summaries, 90.1% links).
+
+## Runtime overhead (`examples/runtime_bench`)
+
+Median ns/op, Windows 11 26200 x64, MSVC debug build, `./scripts/win-remote.sh examples/runtime_bench`:
+
+| Operation | ns/op |
+| --- | --- |
+| Static Win32 extern (`GetTickCount64`, `GetCurrentProcessId`) | 1 |
+| Typed wrapper + error check (`SetEvent`, a syscall) | 92 |
+| `[nogil]` trampoline (`WaitForSingleObject(signaled, 0)`), no / with GIL held | 127 / 149 |
+| Lazily bound export above the floor (`GetNetworkConnectivityHint`) | 405 (the API itself; the guard is one cached C call) |
+| `ComPtr` AddRef + Release | 51 |
+| `HString::from_string` + `delete` (51 chars) / `to_string` | 97 / 40 |
+| WinRT `iid()` / `query_interface` | 81 / 286 (was 1368 / 1616) |
+| `winrt_parameterized_iid` (pinterface IID) | 99 (was 4660) |
+| `RoActivateInstance` / activation + default-interface QI / statics accessor | 2355 / 2819 / 1022 (was – / 4299 / 2401) |
+| WinRT method call (`IRandomAccessStream::size`) | 118 |
+| Async op create + release (`FlushAsync`) | 1280 (was 7356) |
+| Await an already-complete op: `wait_async` / blocking `wait` | 3261 / 2986 (was 9522 / 9225) |
+| Contract guard (`require_api_contract`, cached) | 8 (was 386) |
+
+The two optimized hotspots: generated WinRT GUID literals are integer
+arguments (`winrt_guid(0x905A0FE1U, 0xBC53, …)`) instead of a string parsed on
+every `iid()`, and parameterized (pinterface) IIDs are memoized instead of
+hashing (SHA-1) the signature on every async call.
 
 ## Test / check (forced recipes)
 

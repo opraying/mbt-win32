@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Shlobj"
 
 ///|
 /// `sizeof(SOFTDISTINFO)` (x64 bytes).
+/// Contains information about a software update.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/urlmon/ns-urlmon-softdistinfo>
 pub const SIZEOF_SOFTDISTINFO : Int = 72
 
@@ -68,14 +69,18 @@ pub extern "C" fn import_privacy_settings(psz_filename : UInt64, pf_parse_privac
 
 ///|
 /// Win32 API `PathIsSlowA` (`SHELL32.dll`).
+/// PathIsSlow may be altered or unavailable. (ANSI)
 /// - `psz_file`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-pathisslowa>
 #cfg(platform="windows")
 pub extern "C" fn path_is_slow_a(psz_file : UInt64, dw_attr : UInt32) -> Int32 = "PathIsSlowA"
 
 ///|
 /// Win32 API `PathIsSlowW` (`SHELL32.dll`).
+/// PathIsSlow may be altered or unavailable. (Unicode)
 /// - `psz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-pathissloww>
 #cfg(platform="windows")
 pub extern "C" fn path_is_slow_w(psz_file : UInt64, dw_attr : UInt32) -> Int32 = "PathIsSlowW"
@@ -88,20 +93,26 @@ pub extern "C" fn path_qualify(psz : UInt64) -> Unit = "PathQualify"
 
 ///|
 /// Win32 API `SHChangeNotifyRegisterThread` (`SHELL32.dll`).
+/// Enables asynchronous register and deregister of a thread.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shchangenotifyregisterthread>
 #cfg(platform="windows")
 pub extern "C" fn sh_change_notify_register_thread(status : Int32) -> Unit = "SHChangeNotifyRegisterThread"
 
 ///|
 /// Win32 API `SHCreatePropSheetExtArray` (`SHELL32.dll`).
+/// SHCreatePropSheetExtArray may be altered or unavailable.
 /// - `psz_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatepropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_prop_sheet_ext_array(h_key : UInt64, psz_sub_key : UInt64, max_iface : UInt32) -> UInt64 = "SHCreatePropSheetExtArray"
 
 ///|
 /// Win32 API `SHCreateQueryCancelAutoPlayMoniker` (`SHELL32.dll`).
+/// Deprecated. Creates a QueryCancelAutoPlay class moniker, which can then be used to register the IQueryCancelAutoPlay handler in the running object table (ROT).
 /// - `ppmoniker`: `*IMoniker` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatequerycancelautoplaymoniker>
 #cfg(platform="windows")
 #borrow(ppmoniker)
@@ -109,25 +120,31 @@ pub extern "C" fn sh_create_query_cancel_auto_play_moniker(ppmoniker : Bytes) ->
 
 ///|
 /// Win32 API `SHMultiFileProperties` (`SHELL32.dll`).
+/// Displays a merged property sheet for a set of files. Property values common to all the files are shown while those that differ display the string (multiple values).
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shmultifileproperties>
 #cfg(platform="windows")
 pub extern "C" fn sh_multi_file_properties(pdtobj : UInt64, dw_flags : UInt32) -> Int32 = "SHMultiFileProperties"
 
 ///|
 /// Win32 API `SHOpenPropSheetW` (`SHELL32.dll`).
+/// SHOpenPropSheet may be altered or unavailable. (Unicode)
 /// - `psz_caption`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ahkeys`: ptr (addr; optional, 0=NULL)
 /// - `pclsid_default`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_start_page`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shopenpropsheetw>
 #cfg(platform="windows")
 pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ckeys : UInt32, pclsid_default : UInt64, pdtobj : UInt64, psb : UInt64, p_start_page : UInt64) -> Int32 = "SHOpenPropSheetW"
 
 ///|
 /// Win32 API `SoftwareUpdateMessageBox` (`SHDOCVW.dll`).
+/// Displays a standard message box that can be used to notify a user that an application has been updated.
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_dist_unit`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psdi`: `*SOFTDISTINFO` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-softwareupdatemessagebox>
 #cfg(platform="windows")
 pub extern "C" fn software_update_message_box(h_wnd : UInt64, psz_dist_unit : UInt64, dw_flags : UInt32, psdi : UInt64) -> UInt32 = "SoftwareUpdateMessageBox"

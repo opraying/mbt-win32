@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Lmjoin"
 
 ///|
 /// `sizeof(DSREG_JOIN_INFO)` (x64 bytes).
+/// Contains information about how a device is joined to Microsoft Azure Active Directory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/ns-lmjoin-dsreg_join_info>
 pub const SIZEOF_DSREG_JOIN_INFO : Int = 96
 ///|
 /// `sizeof(NETSETUP_PROVISIONING_PARAMS)` (x64 bytes).
+/// The NETSETUP_PROVISIONING_PARAMS structure contains information that is used when creating a provisioning package using the NetCreateProvisionPackage function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/ns-lmjoin-netsetup_provisioning_params>
 pub const SIZEOF_NETSETUP_PROVISIONING_PARAMS : Int = 120
 
@@ -98,20 +100,24 @@ pub const OFF_NETSETUP_PROVISIONING_PARAMS_lpPrimaryDNSDomain : Int = 112
 
 ///|
 /// Win32 API `NetAddAlternateComputerName` (`NETAPI32.dll`).
+/// Adds an alternate name for the specified computer.
 /// - `server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `alternate_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `domain_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netaddalternatecomputername>
 #cfg(platform="windows")
 pub extern "C" fn net_add_alternate_computer_name(server : UInt64, alternate_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetAddAlternateComputerName"
 
 ///|
 /// Win32 API `NetCreateProvisioningPackage` (`NETAPI32.dll`).
+/// Creates a provisioning package that provisions a computer account for later use in an offline domain join operation. The package may also contain information about certificates and policies to add to the machine during provisioning.
 /// - `p_provisioning_params`: `*NETSETUP_PROVISIONING_PARAMS` (buffer)
 /// - `pp_package_bin_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_package_bin_data_size`: ptr (addr; optional, 0=NULL)
 /// - `pp_package_text_data`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netcreateprovisioningpackage>
 #cfg(platform="windows")
 #borrow(p_provisioning_params)
@@ -119,9 +125,11 @@ pub extern "C" fn net_create_provisioning_package(p_provisioning_params : Bytes,
 
 ///|
 /// Win32 API `NetEnumerateComputerNames` (`NETAPI32.dll`).
+/// Enumerates names for the specified computer.
 /// - `server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `entry_count`: ptr (buffer)
 /// - `computer_names`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netenumeratecomputernames>
 #cfg(platform="windows")
 #borrow(entry_count, computer_names)
@@ -129,15 +137,19 @@ pub extern "C" fn net_enumerate_computer_names(server : UInt64, name_type : Int3
 
 ///|
 /// Win32 API `NetFreeAadJoinInformation` (`NETAPI32.dll`).
+/// Frees the memory allocated for the specified DSREG_JOIN_INFO structure, which contains join information for a tenant and which you retrieved by calling the NetGetAadJoinInformation function.
 /// - `p_join_info`: `*DSREG_JOIN_INFO` (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netfreeaadjoininformation>
 #cfg(platform="windows")
 pub extern "C" fn net_free_aad_join_information(p_join_info : UInt64) -> Unit = "NetFreeAadJoinInformation"
 
 ///|
 /// Win32 API `NetGetAadJoinInformation` (`NETAPI32.dll`).
+/// Retrieves the join information for the specified tenant. This function examines the join information for Microsoft Azure Active Directory and the work account that the current user added.
 /// - `pcsz_tenant_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pp_join_info`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetaadjoininformation>
 #cfg(platform="windows")
 #borrow(pp_join_info)
@@ -145,9 +157,11 @@ pub extern "C" fn net_get_aad_join_information(pcsz_tenant_id : UInt64, pp_join_
 
 ///|
 /// Win32 API `NetGetJoinInformation` (`NETAPI32.dll`).
+/// The NetGetJoinInformation function retrieves join status information for the specified computer.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_name_buffer`: ptr (buffer)
 /// - `buffer_type`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoininformation>
 #cfg(platform="windows")
 #borrow(lp_name_buffer, buffer_type)
@@ -155,12 +169,14 @@ pub extern "C" fn net_get_join_information_sys(lp_server : UInt64, lp_name_buffe
 
 ///|
 /// Win32 API `NetGetJoinableOUs` (`NETAPI32.dll`).
+/// The NetGetJoinableOUs function retrieves a list of organizational units (OUs) in which a computer account can be created.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_domain`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ou_count`: ptr (buffer)
 /// - `o_us`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoinableous>
 #cfg(platform="windows")
 #borrow(ou_count, o_us)
@@ -168,17 +184,20 @@ pub extern "C" fn net_get_joinable_o_us(lp_server : UInt64, lp_domain : UInt64, 
 
 ///|
 /// Win32 API `NetJoinDomain` (`NETAPI32.dll`).
+/// The NetJoinDomain function joins a computer to a workgroup or domain.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_domain`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_machine_account_ou`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netjoindomain>
 #cfg(platform="windows")
 pub extern "C" fn net_join_domain(lp_server : UInt64, lp_domain : UInt64, lp_machine_account_ou : UInt64, lp_account : UInt64, lp_password : UInt64, f_join_options : UInt32) -> UInt32 = "NetJoinDomain"
 
 ///|
 /// Win32 API `NetProvisionComputerAccount` (`NETAPI32.dll`).
+/// Provisions a computer account for later use in an offline domain join operation.
 /// - `lp_domain`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_machine_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_machine_account_ou`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -186,78 +205,94 @@ pub extern "C" fn net_join_domain(lp_server : UInt64, lp_domain : UInt64, lp_mac
 /// - `p_provision_bin_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_provision_bin_data_size`: ptr (addr; optional, 0=NULL)
 /// - `p_provision_text_data`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netprovisioncomputeraccount>
 #cfg(platform="windows")
 pub extern "C" fn net_provision_computer_account(lp_domain : UInt64, lp_machine_name : UInt64, lp_machine_account_ou : UInt64, lp_dc_name : UInt64, dw_options : UInt32, p_provision_bin_data : UInt64, pdw_provision_bin_data_size : UInt64, p_provision_text_data : UInt64) -> UInt32 = "NetProvisionComputerAccount"
 
 ///|
 /// Win32 API `NetRemoveAlternateComputerName` (`NETAPI32.dll`).
+/// Removes an alternate name for the specified computer.
 /// - `server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `alternate_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `domain_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netremovealternatecomputername>
 #cfg(platform="windows")
 pub extern "C" fn net_remove_alternate_computer_name(server : UInt64, alternate_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetRemoveAlternateComputerName"
 
 ///|
 /// Win32 API `NetRenameMachineInDomain` (`NETAPI32.dll`).
+/// The NetRenameMachineInDomain function changes the name of a computer in a domain.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_new_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrenamemachineindomain>
 #cfg(platform="windows")
 pub extern "C" fn net_rename_machine_in_domain(lp_server : UInt64, lp_new_machine_name : UInt64, lp_account : UInt64, lp_password : UInt64, f_rename_options : UInt32) -> UInt32 = "NetRenameMachineInDomain"
 
 ///|
 /// Win32 API `NetRequestOfflineDomainJoin` (`NETAPI32.dll`).
+/// Executes locally on a machine to modify a Windows operating system image mounted on a volume. (NetRequestOfflineDomainJoin)
 /// - `p_provision_bin_data`: ptr (addr; 0=NULL)
 /// - `lp_windows_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrequestofflinedomainjoin>
 #cfg(platform="windows")
 pub extern "C" fn net_request_offline_domain_join(p_provision_bin_data : UInt64, cb_provision_bin_data_size : UInt32, dw_options : UInt32, lp_windows_path : UInt64) -> UInt32 = "NetRequestOfflineDomainJoin"
 
 ///|
 /// Win32 API `NetRequestProvisioningPackageInstall` (`NETAPI32.dll`).
+/// Executes locally on a machine to modify a Windows operating system image mounted on a volume. (NetRequestProvisioningPackageInstall)
 /// - `p_package_bin_data`: ptr (addr; 0=NULL)
 /// - `lp_windows_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netrequestprovisioningpackageinstall>
 #cfg(platform="windows")
 pub extern "C" fn net_request_provisioning_package_install(p_package_bin_data : UInt64, dw_package_bin_data_size : UInt32, dw_provision_options : UInt32, lp_windows_path : UInt64, pv_reserved : UInt64) -> UInt32 = "NetRequestProvisioningPackageInstall"
 
 ///|
 /// Win32 API `NetSetPrimaryComputerName` (`NETAPI32.dll`).
+/// Sets the primary computer name for the specified computer.
 /// - `server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `primary_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `domain_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_account_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netsetprimarycomputername>
 #cfg(platform="windows")
 pub extern "C" fn net_set_primary_computer_name(server : UInt64, primary_name : UInt64, domain_account : UInt64, domain_account_password : UInt64, reserved : UInt32) -> UInt32 = "NetSetPrimaryComputerName"
 
 ///|
 /// Win32 API `NetUnjoinDomain` (`NETAPI32.dll`).
+/// The NetUnjoinDomain function unjoins a computer from a workgroup or a domain.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")
 pub extern "C" fn net_unjoin_domain_sys(lp_server : UInt64, lp_account : UInt64, lp_password : UInt64, f_unjoin_options : UInt32) -> UInt32 = "NetUnjoinDomain"
 
 ///|
 /// Win32 API `NetValidateName` (`NETAPI32.dll`).
+/// The NetValidateName function verifies that a name is valid for name type specified(computer name, workgroup name, domain name, or DNS computer name).
 /// - `lp_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_account`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_password`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netvalidatename>
 #cfg(platform="windows")
 pub extern "C" fn net_validate_name(lp_server : UInt64, lp_name : UInt64, lp_account : UInt64, lp_password : UInt64, name_type : Int32) -> UInt32 = "NetValidateName"
 
 ///|
 /// `NetGetJoinInformation` (`NETAPI32.dll`), idiomatic form of the raw `net_get_join_information_sys`.
+/// The NetGetJoinInformation function retrieves join status information for the specified computer.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netgetjoininformation>
@@ -280,6 +315,7 @@ pub fn net_get_join_information(server? : String) -> (UInt32, UInt64, Int32) {
 
 ///|
 /// `NetUnjoinDomain` (`NETAPI32.dll`), idiomatic form of the raw `net_unjoin_domain_sys`.
+/// The NetUnjoinDomain function unjoins a computer from a workgroup or a domain.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/lmjoin/nf-lmjoin-netunjoindomain>
 #cfg(platform="windows")

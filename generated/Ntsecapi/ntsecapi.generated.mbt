@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Ntsecapi"
 
 ///|
 /// `sizeof(ACL)` (x64 bytes).
+/// Header of an access control list (ACL).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
 pub const SIZEOF_ACL : Int = 8
 ///|
 /// `sizeof(LUID)` (x64 bytes).
+/// The LUID structure is an opaque structure that specifies an identifier that is guaranteed to be unique on the local machine. For more information, see the reference page for LUID in the Microsoft Windows SDK documentation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-luid>
 pub const SIZEOF_LUID : Int = 8
 
@@ -38,30 +40,38 @@ pub const OFF_LUID_HighPart : Int = 4
 
 ///|
 /// Win32 API `AuditFree` (`ADVAPI32.dll`).
+/// Frees the memory allocated by audit functions for the specified buffer.
 /// - `buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditfree>
 #cfg(platform="windows")
 pub extern "C" fn audit_free(buffer : UInt64) -> Unit = "AuditFree"
 
 ///|
 /// Win32 API `AuditSetGlobalSaclA` (`ADVAPI32.dll`).
+/// Sets a global system access control list (SACL) that delegates access to the audit messages. (ANSI)
 /// - `object_type_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `acl`: `*ACL` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsacla>
 #cfg(platform="windows")
 pub extern "C" fn audit_set_global_sacl_a(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclA"
 
 ///|
 /// Win32 API `AuditSetGlobalSaclW` (`ADVAPI32.dll`).
+/// Sets a global system access control list (SACL) that delegates access to the audit messages. (Unicode)
 /// - `object_type_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `acl`: `*ACL` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
 #cfg(platform="windows")
 pub extern "C" fn audit_set_global_sacl_w(object_type_name : UInt64, acl : UInt64) -> Byte = "AuditSetGlobalSaclW"
 
 ///|
 /// Win32 API `LsaConnectUntrusted` (`SECUR32.dll`).
+/// Establishes an untrusted connection to the LSA server.
 /// - `lsa_handle`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaconnectuntrusted>
 #cfg(platform="windows")
 #borrow(lsa_handle)
@@ -69,14 +79,18 @@ pub extern "C" fn lsa_connect_untrusted_sys(lsa_handle : Bytes) -> Int32 = "LsaC
 
 ///|
 /// Win32 API `LsaDeregisterLogonProcess` (`SECUR32.dll`).
+/// Deletes the caller's logon application context and closes the connection to the LSA server.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
 #cfg(platform="windows")
 pub extern "C" fn lsa_deregister_logon_process_sys(lsa_handle : UInt64) -> Int32 = "LsaDeregisterLogonProcess"
 
 ///|
 /// Win32 API `LsaEnumerateLogonSessions` (`SECUR32.dll`).
+/// Retrieves the set of existing logon session identifiers (LUIDs) and the number of sessions.
 /// - `logon_session_count`: ptr (buffer)
 /// - `logon_session_list`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaenumeratelogonsessions>
 #cfg(platform="windows")
 #borrow(logon_session_count, logon_session_list)
@@ -84,26 +98,33 @@ pub extern "C" fn lsa_enumerate_logon_sessions_sys(logon_session_count : Bytes, 
 
 ///|
 /// Win32 API `LsaFreeMemory` (`ADVAPI32.dll`).
+/// The LsaFreeMemory function frees memory allocated for an output buffer by an LSA function call.
 /// - `buffer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
 #cfg(platform="windows")
 pub extern "C" fn lsa_free_memory_sys(buffer : UInt64) -> Int32 = "LsaFreeMemory"
 
 ///|
 /// Win32 API `LsaFreeReturnBuffer` (`SECUR32.dll`).
+/// Frees the memory used by a buffer previously allocated by the LSA.
 /// - `buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>
 #cfg(platform="windows")
 pub extern "C" fn lsa_free_return_buffer_sys(buffer : UInt64) -> Int32 = "LsaFreeReturnBuffer"
 
 ///|
 /// Win32 API `LsaNtStatusToWinError` (`ADVAPI32.dll`).
+/// The LsaNtStatusToWinError function converts an NTSTATUS code returned by an LSA function to a Windows error code.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsantstatustowinerror>
 #cfg(platform="windows")
 pub extern "C" fn lsa_nt_status_to_win_error(status : Int32) -> UInt32 = "LsaNtStatusToWinError"
 
 ///|
 /// `AuditSetGlobalSaclW` (`ADVAPI32.dll`), idiomatic form of the raw `audit_set_global_sacl_w`.
+/// Sets a global system access control list (SACL) that delegates access to the audit messages. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-auditsetglobalsaclw>
@@ -124,6 +145,7 @@ pub fn audit_set_global_sacl(object_type_name : String, acl? : UInt64 = 0UL) -> 
 
 ///|
 /// `LsaConnectUntrusted` (`SECUR32.dll`), idiomatic form of the raw `lsa_connect_untrusted_sys`.
+/// Establishes an untrusted connection to the LSA server.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -143,6 +165,7 @@ pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `LsaDeregisterLogonProcess` (`SECUR32.dll`), idiomatic form of the raw `lsa_deregister_logon_process_sys`.
+/// Deletes the caller's logon application context and closes the connection to the LSA server.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsaderegisterlogonprocess>
@@ -160,6 +183,7 @@ pub fn lsa_deregister_logon_process(lsa_handle : UInt64) -> Unit raise @Win32Run
 
 ///|
 /// `LsaEnumerateLogonSessions` (`SECUR32.dll`), idiomatic form of the raw `lsa_enumerate_logon_sessions_sys`.
+/// Retrieves the set of existing logon session identifiers (LUIDs) and the number of sessions.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -180,6 +204,7 @@ pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Wi
 
 ///|
 /// `LsaFreeMemory` (`ADVAPI32.dll`), idiomatic form of the raw `lsa_free_memory_sys`.
+/// The LsaFreeMemory function frees memory allocated for an output buffer by an LSA function call.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreememory>
@@ -197,6 +222,7 @@ pub fn lsa_free_memory(buffer? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32
 
 ///|
 /// `LsaFreeReturnBuffer` (`SECUR32.dll`), idiomatic form of the raw `lsa_free_return_buffer_sys`.
+/// Frees the memory used by a buffer previously allocated by the LSA.
 /// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ntsecapi/nf-ntsecapi-lsafreereturnbuffer>

@@ -267,7 +267,30 @@ unless that yields a keyword or a duplicate. Every wrapper has a non-Windows twi
 `ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
 Unprojectable entries and name collisions stop the generator. Hand-written
 `try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
-`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 24.
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 25.
+
+### Minimum OS (`windows-target.toml`, `[since]`)
+
+`method_since` = package `[since] Api = <build>` override, else winmd
+`[SupportedOSPlatform]` (`windows10.0.N` → N; pre-Win10 → 0). APIs with a build
+above `min_build` (`lazy_methods`) are emitted by `emit_lazy_method`: a `pub fn`
+with the extern's name that raises `RequiresWindows` when
+`lazy_<fn>_ready()` (generated `lazy.generated.c`, `win32_lazy_resolve`) finds
+no export, then calls the trampoline; `[nogil]` lazies release the GIL in the
+trampoline. The package `moon.pkg` must list `lazy.generated.c` as a
+`native-stub` and import `Win32Runtime` (generate fails with the exact fix
+otherwise). Typed wrappers over a lazy Sys fn raise. WinRT: `RtTypeDef.contract`
+/ `contract_ver` from `[ContractVersion]`; `contract_above_floor` types get a
+`require_api_contract` guard in `query`, `_new` and factory / statics accessors.
+
+### API docs
+
+`docs.mbt` looks names up in `_cache/win32-docs.tsv` (`Name`, `IFoo`,
+`IFoo.Method`) and `_cache/winrt-docs.tsv` (`T:` / `M:` / `P:` / `E:` / `F:`
+keys, interface → runtime class fallback) through the C binary search in
+`winmd_ir.c` (`win32_docs_lookup`). Lookups are off unless `generate` called
+`enable_docs()`, so unit tests do not depend on `_cache/`. The table
+fingerprints are part of the Win32 and WinRT emit stamps.
 
 ### Cache-state determinism
 
@@ -278,6 +301,10 @@ Output must not depend on `_cache/` state. IR builders copy the
 generates with the IR cache off, cold and warm (no emit stamp) and diffs.
 
 ## WinRT projection (`[winrt]`)
+
+GUID literals are emitted as `winrt_guid(d1, d2, d3, d4)` integers (never a
+string parsed per call); `@Win32Runtime.winrt_parameterized_iid` memoizes
+pinterface IIDs. Bump `WINRT_EMIT_SCHEMA` (now 20) on emitter changes.
 
 `winrt_ir.c` (self-contained ECMA-335 reader; every table sized) reads
 `_cache/Windows.winmd` → JSON; `winrt.mbt` parses it (`RtUnit`) and emits

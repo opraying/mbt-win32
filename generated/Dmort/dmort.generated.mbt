@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Dmort"
 
 ///|
 /// `sizeof(DMO_MEDIA_TYPE)` (x64 bytes).
+/// The DMO_MEDIA_TYPE structure describes the format of the data used by a stream in a Microsoft DirectX Media Object (DMO).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mediaobj/ns-mediaobj-dmo_media_type>
 pub const SIZEOF_DMO_MEDIA_TYPE : Int = 88
 
@@ -40,6 +41,7 @@ pub const OFF_DMO_MEDIA_TYPE_pbFormat : Int = 80
 
 ///|
 /// Win32 API `MoCopyMediaType` (`msdmo.dll`).
+/// The MoCopyMediaType function copies the members of one media type structure into another media type structure.
 /// - `pmt_dest`: `*DMO_MEDIA_TYPE` (buffer)
 /// - `pmt_src`: `*DMO_MEDIA_TYPE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-mocopymediatype>
@@ -49,6 +51,7 @@ pub extern "C" fn mo_copy_media_type(pmt_dest : Bytes, pmt_src : Bytes) -> Int32
 
 ///|
 /// Win32 API `MoCreateMediaType` (`msdmo.dll`).
+/// The MoCreateMediaType function allocates a new media type structure.
 /// - `ppmt`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-mocreatemediatype>
 #cfg(platform="windows")
@@ -57,6 +60,7 @@ pub extern "C" fn mo_create_media_type(ppmt : Bytes, cb_format : UInt32) -> Int3
 
 ///|
 /// Win32 API `MoDeleteMediaType` (`msdmo.dll`).
+/// The MoDeleteMediaType function deletes a media type structure that was previously allocated.
 /// - `pmt`: `*DMO_MEDIA_TYPE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-modeletemediatype>
 #cfg(platform="windows")
@@ -65,6 +69,7 @@ pub extern "C" fn mo_delete_media_type(pmt : Bytes) -> Int32 = "MoDeleteMediaTyp
 
 ///|
 /// Win32 API `MoDuplicateMediaType` (`msdmo.dll`).
+/// The MoDuplicateMediaType function duplicates a media type structure.
 /// - `ppmt_dest`: ptr (buffer)
 /// - `pmt_src`: `*DMO_MEDIA_TYPE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-moduplicatemediatype>
@@ -74,6 +79,7 @@ pub extern "C" fn mo_duplicate_media_type(ppmt_dest : Bytes, pmt_src : Bytes) ->
 
 ///|
 /// Win32 API `MoFreeMediaType` (`msdmo.dll`).
+/// The MoFreeMediaType function frees the allocated members of a media type structure.
 /// - `pmt`: `*DMO_MEDIA_TYPE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-mofreemediatype>
 #cfg(platform="windows")
@@ -82,6 +88,7 @@ pub extern "C" fn mo_free_media_type(pmt : Bytes) -> Int32 = "MoFreeMediaType"
 
 ///|
 /// Win32 API `MoInitMediaType` (`msdmo.dll`).
+/// The MoInitMediaType function initializes a media type structure.
 /// - `pmt`: `*DMO_MEDIA_TYPE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dmort/nf-dmort-moinitmediatype>
 #cfg(platform="windows")

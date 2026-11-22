@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Pathcch"
 
 ///|
 /// Win32 API `PathAllocCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Converts a path string into a canonical form.This function differs from PathCchCanonicalize and PathCchCanonicalizeEx in that it returns the result on the heap.
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppsz_path_out`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathalloccanonicalize>
 #cfg(platform="windows")
 #borrow(ppsz_path_out)
@@ -16,9 +18,11 @@ pub extern "C" fn path_alloc_canonicalize_sys(psz_path_in : UInt64, dw_flags : U
 
 ///|
 /// Win32 API `PathAllocCombine` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Concatenates two path fragments into a single path.
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_more`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ppsz_path_out`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathalloccombine>
 #cfg(platform="windows")
 #borrow(ppsz_path_out)
@@ -26,73 +30,91 @@ pub extern "C" fn path_alloc_combine_sys(psz_path_in : UInt64, psz_more : UInt64
 
 ///|
 /// Win32 API `PathCchAddBackslash` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Adds a backslash to the end of a string to create the correct syntax for a path. (PathCchAddBackslash)
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddbackslash>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_add_backslash_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchAddBackslash"
 
 ///|
 /// Win32 API `PathCchAddExtension` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Adds a file name extension to a path string.This function differs from PathAddExtension in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_ext`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddextension>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_add_extension_sys(psz_path : UInt64, cch_path : UInt64, psz_ext : UInt64) -> Int32 = "PathCchAddExtension"
 
 ///|
 /// Win32 API `PathCchAppend` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Appends one path to the end of another.This function differs from PathCchAppendEx in that you are restricted to a final path of length MAX_PATH.This function differs from PathAppend in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_more`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappend>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_append_sys(psz_path : UInt64, cch_path : UInt64, psz_more : UInt64) -> Int32 = "PathCchAppend"
 
 ///|
 /// Win32 API `PathCchAppendEx` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Appends one path to the end of another.This function differs from PathCchAppend in that it allows for a longer final path to be constructed.This function differs from PathAppend in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_more`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappendex>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_append_ex_sys(psz_path : UInt64, cch_path : UInt64, psz_more : UInt64, dw_flags : UInt32) -> Int32 = "PathCchAppendEx"
 
 ///|
 /// Win32 API `PathCchCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Converts a path string into a canonical form.This function differs from PathCchCanonicalizeEx in that you are restricted to a final path of length MAX_PATH.This function differs from PathAllocCanonicalize in that the caller must declare the size of the returned string, which is…
 /// - `psz_path_out`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalize>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_canonicalize_sys(psz_path_out : UInt64, cch_path_out : UInt64, psz_path_in : UInt64) -> Int32 = "PathCchCanonicalize"
 
 ///|
 /// Win32 API `PathCchCanonicalizeEx` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Simplifies a path by removing navigation elements such as "." and ".." to produce a direct, well-formed path.This function differs from PathCchCanonicalize in that it allows for a longer final path to be constructed.This function differs from PathAllocCanonicalize in that the…
 /// - `psz_path_out`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalizeex>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_canonicalize_ex_sys(psz_path_out : UInt64, cch_path_out : UInt64, psz_path_in : UInt64, dw_flags : UInt32) -> Int32 = "PathCchCanonicalizeEx"
 
 ///|
 /// Win32 API `PathCchCombine` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Combines two path fragments into a single path. (PathCchCombine)
 /// - `psz_path_out`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_more`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombine>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_combine_sys(psz_path_out : UInt64, cch_path_out : UInt64, psz_path_in : UInt64, psz_more : UInt64) -> Int32 = "PathCchCombine"
 
 ///|
 /// Win32 API `PathCchCombineEx` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Combines two path fragments into a single path. (PathCchCombineEx)
 /// - `psz_path_out`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_path_in`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_more`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombineex>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_combine_ex_sys(psz_path_out : UInt64, cch_path_out : UInt64, psz_path_in : UInt64, psz_more : UInt64, dw_flags : UInt32) -> Int32 = "PathCchCombineEx"
 
 ///|
 /// Win32 API `PathCchFindExtension` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Searches a path to find its file name extension, such as ".exe" or ".ini".
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppsz_ext`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchfindextension>
 #cfg(platform="windows")
 #borrow(ppsz_ext)
@@ -100,44 +122,56 @@ pub extern "C" fn path_cch_find_extension_sys(psz_path : UInt64, cch_path : UInt
 
 ///|
 /// Win32 API `PathCchIsRoot` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Determines whether a path string refers to the root of a volume.This function differs from PathIsRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchisroot>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_is_root_sys(psz_path : UInt64) -> Int32 = "PathCchIsRoot"
 
 ///|
 /// Win32 API `PathCchRemoveBackslash` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Removes the trailing backslash from the end of a path string.This function differs from PathRemoveBackslash in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovebackslash>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_remove_backslash_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchRemoveBackslash"
 
 ///|
 /// Win32 API `PathCchRemoveExtension` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Removes the file name extension from a path, if one is present.This function differs from PathRemoveExtension in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremoveextension>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_remove_extension_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchRemoveExtension"
 
 ///|
 /// Win32 API `PathCchRemoveFileSpec` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Removes the last element in a path string, whether that element is a file name or a directory name.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovefilespec>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_remove_file_spec_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchRemoveFileSpec"
 
 ///|
 /// Win32 API `PathCchRenameExtension` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Replaces a file name's extension at the end of a path string with a new extension.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_ext`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchrenameextension>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_rename_extension_sys(psz_path : UInt64, cch_path : UInt64, psz_ext : UInt64) -> Int32 = "PathCchRenameExtension"
 
 ///|
 /// Win32 API `PathCchSkipRoot` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Retrieves a pointer to the first character in a path following the drive letter or Universal Naming Convention (UNC) server/share path elements.This function differs from PathSkipRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppsz_root_end`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchskiproot>
 #cfg(platform="windows")
 #borrow(ppsz_root_end)
@@ -145,28 +179,35 @@ pub extern "C" fn path_cch_skip_root_sys(psz_path : UInt64, ppsz_root_end : Byte
 
 ///|
 /// Win32 API `PathCchStripPrefix` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Removes the "\\?\" prefix, if present, from a file path.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstripprefix>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_strip_prefix_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchStripPrefix"
 
 ///|
 /// Win32 API `PathCchStripToRoot` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Removes all file and directory elements in a path except for the root information.This function differs from PathStripToRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstriptoroot>
 #cfg(platform="windows")
 pub extern "C" fn path_cch_strip_to_root_sys(psz_path : UInt64, cch_path : UInt64) -> Int32 = "PathCchStripToRoot"
 
 ///|
 /// Win32 API `PathIsUNCEx` (`api-ms-win-core-path-l1-1-0.dll`).
+/// Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter.This function differs from PathIsUNC in that it also allows you to extract the name of the server from the path.
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppsz_server`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathisuncex>
 #cfg(platform="windows")
 pub extern "C" fn path_is_unc_ex_sys(psz_path : UInt64, ppsz_server : UInt64) -> Int32 = "PathIsUNCEx"
 
 ///|
 /// `PathAllocCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_alloc_canonicalize_sys`.
+/// Converts a path string into a canonical form.This function differs from PathCchCanonicalize and PathCchCanonicalizeEx in that it returns the result on the heap.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -190,6 +231,7 @@ pub fn path_alloc_canonicalize(path_in : String, flags? : UInt32 = 0U) -> UInt64
 
 ///|
 /// `PathAllocCombine` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_alloc_combine_sys`.
+/// Concatenates two path fragments into a single path.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -216,6 +258,7 @@ pub fn path_alloc_combine(path_in? : String, more? : String, flags? : UInt32 = 0
 
 ///|
 /// `PathCchAddBackslash` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_add_backslash_sys`.
+/// Adds a backslash to the end of a string to create the correct syntax for a path. (PathCchAddBackslash)
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddbackslash>
@@ -235,6 +278,7 @@ pub fn path_cch_add_backslash(path : FixedArray[Byte], cch_path : UInt64) -> Uni
 
 ///|
 /// `PathCchAddExtension` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_add_extension_sys`.
+/// Adds a file name extension to a path string.This function differs from PathAddExtension in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchaddextension>
@@ -257,6 +301,7 @@ pub fn path_cch_add_extension(path : FixedArray[Byte], cch_path : UInt64, ext : 
 
 ///|
 /// `PathCchAppend` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_append_sys`.
+/// Appends one path to the end of another.This function differs from PathCchAppendEx in that you are restricted to a final path of length MAX_PATH.This function differs from PathAppend in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappend>
@@ -279,6 +324,7 @@ pub fn path_cch_append(path : FixedArray[Byte], cch_path : UInt64, more? : Strin
 
 ///|
 /// `PathCchAppendEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_append_ex_sys`.
+/// Appends one path to the end of another.This function differs from PathCchAppend in that it allows for a longer final path to be constructed.This function differs from PathAppend in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchappendex>
@@ -302,6 +348,7 @@ pub fn path_cch_append_ex(path : FixedArray[Byte], cch_path : UInt64, more? : St
 
 ///|
 /// `PathCchCanonicalize` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_canonicalize_sys`.
+/// Converts a path string into a canonical form.This function differs from PathCchCanonicalizeEx in that you are restricted to a final path of length MAX_PATH.This function differs from PathAllocCanonicalize in that the caller must declare the size of the returned string, which is…
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalize>
@@ -324,6 +371,7 @@ pub fn path_cch_canonicalize(path_out : FixedArray[Byte], cch_path_out : UInt64,
 
 ///|
 /// `PathCchCanonicalizeEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_canonicalize_ex_sys`.
+/// Simplifies a path by removing navigation elements such as "." and ".." to produce a direct, well-formed path.This function differs from PathCchCanonicalize in that it allows for a longer final path to be constructed.This function differs from PathAllocCanonicalize in that the…
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcanonicalizeex>
@@ -347,6 +395,7 @@ pub fn path_cch_canonicalize_ex(path_out : FixedArray[Byte], cch_path_out : UInt
 
 ///|
 /// `PathCchCombine` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_combine_sys`.
+/// Combines two path fragments into a single path. (PathCchCombine)
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombine>
@@ -372,6 +421,7 @@ pub fn path_cch_combine(path_out : FixedArray[Byte], cch_path_out : UInt64, path
 
 ///|
 /// `PathCchCombineEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_combine_ex_sys`.
+/// Combines two path fragments into a single path. (PathCchCombineEx)
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchcombineex>
@@ -398,6 +448,7 @@ pub fn path_cch_combine_ex(path_out : FixedArray[Byte], cch_path_out : UInt64, p
 
 ///|
 /// `PathCchFindExtension` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_find_extension_sys`.
+/// Searches a path to find its file name extension, such as ".exe" or ".ini".
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -421,6 +472,7 @@ pub fn path_cch_find_extension(path : String, cch_path : UInt64) -> UInt64 raise
 
 ///|
 /// `PathCchIsRoot` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_is_root_sys`.
+/// Determines whether a path string refers to the root of a volume.This function differs from PathIsRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchisroot>
 #cfg(platform="windows")
@@ -439,6 +491,7 @@ pub fn path_cch_is_root(path? : String) -> Bool {
 
 ///|
 /// `PathCchRemoveBackslash` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_remove_backslash_sys`.
+/// Removes the trailing backslash from the end of a path string.This function differs from PathRemoveBackslash in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovebackslash>
@@ -458,6 +511,7 @@ pub fn path_cch_remove_backslash(path : FixedArray[Byte], cch_path : UInt64) -> 
 
 ///|
 /// `PathCchRemoveExtension` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_remove_extension_sys`.
+/// Removes the file name extension from a path, if one is present.This function differs from PathRemoveExtension in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremoveextension>
@@ -477,6 +531,7 @@ pub fn path_cch_remove_extension(path : FixedArray[Byte], cch_path : UInt64) -> 
 
 ///|
 /// `PathCchRemoveFileSpec` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_remove_file_spec_sys`.
+/// Removes the last element in a path string, whether that element is a file name or a directory name.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchremovefilespec>
@@ -496,6 +551,7 @@ pub fn path_cch_remove_file_spec(path : FixedArray[Byte], cch_path : UInt64) -> 
 
 ///|
 /// `PathCchRenameExtension` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_rename_extension_sys`.
+/// Replaces a file name's extension at the end of a path string with a new extension.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchrenameextension>
@@ -518,6 +574,7 @@ pub fn path_cch_rename_extension(path : FixedArray[Byte], cch_path : UInt64, ext
 
 ///|
 /// `PathCchSkipRoot` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_skip_root_sys`.
+/// Retrieves a pointer to the first character in a path following the drive letter or Universal Naming Convention (UNC) server/share path elements.This function differs from PathSkipRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -540,6 +597,7 @@ pub fn path_cch_skip_root(path : String) -> UInt64 raise @Win32Runtime.Win32Fail
 
 ///|
 /// `PathCchStripPrefix` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_strip_prefix_sys`.
+/// Removes the "\\?\" prefix, if present, from a file path.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstripprefix>
@@ -559,6 +617,7 @@ pub fn path_cch_strip_prefix(path : FixedArray[Byte], cch_path : UInt64) -> Unit
 
 ///|
 /// `PathCchStripToRoot` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_cch_strip_to_root_sys`.
+/// Removes all file and directory elements in a path except for the root information.This function differs from PathStripToRoot in that it accepts paths with "\\", "\\?\" and "\\?\UNC\" prefixes.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathcchstriptoroot>
@@ -578,6 +637,7 @@ pub fn path_cch_strip_to_root(path : FixedArray[Byte], cch_path : UInt64) -> Uni
 
 ///|
 /// `PathIsUNCEx` (`api-ms-win-core-path-l1-1-0.dll`), idiomatic form of the raw `path_is_unc_ex_sys`.
+/// Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter.This function differs from PathIsUNC in that it also allows you to extract the name of the server from the path.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/pathcch/nf-pathcch-pathisuncex>

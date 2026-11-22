@@ -7,26 +7,34 @@ pub const WIN32_PACKAGE : String = "Wlanapi"
 
 ///|
 /// Win32 API `WFDCancelOpenSession` (`wlanapi.dll`).
+/// Indicates that the application wants to cancel a pending WFDStartOpenSession function that has not completed.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdcancelopensession>
 #cfg(platform="windows")
 pub extern "C" fn wfd_cancel_open_session(h_session_handle : UInt64) -> UInt32 = "WFDCancelOpenSession"
 
 ///|
 /// Win32 API `WFDCloseHandle` (`wlanapi.dll`).
+/// Closes a handle to the Wi-Fi Direct service.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn wfd_close_handle(h_client_handle : UInt64) -> UInt32 = "WFDCloseHandle"
 
 ///|
 /// Win32 API `WFDCloseSession` (`wlanapi.dll`).
+/// Closes a session after a previously successful call to the WFDStartOpenSession function.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdclosesession>
 #cfg(platform="windows")
 pub extern "C" fn wfd_close_session(h_session_handle : UInt64) -> UInt32 = "WFDCloseSession"
 
 ///|
 /// Win32 API `WFDOpenHandle` (`wlanapi.dll`).
+/// Opens a handle to the Wi-Fi Direct service and negotiates a version of the Wi-FI Direct API to use.
 /// - `pdw_negotiated_version`: ptr (buffer)
 /// - `ph_client_handle`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wfdopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
@@ -34,22 +42,28 @@ pub extern "C" fn wfd_open_handle(dw_client_version : UInt32, pdw_negotiated_ver
 
 ///|
 /// Win32 API `WlanAllocateMemory` (`wlanapi.dll`).
+/// Allocates memory.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanallocatememory>
 #cfg(platform="windows")
 pub extern "C" fn wlan_allocate_memory(dw_memory_size : UInt32) -> UInt64 = "WlanAllocateMemory"
 
 ///|
 /// Win32 API `WlanCloseHandle` (`wlanapi.dll`).
+/// Closes a connection to the server.
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn wlan_close_handle(h_client_handle : UInt64, p_reserved : UInt64) -> UInt32 = "WlanCloseHandle"
 
 ///|
 /// Win32 API `WlanDeleteProfile` (`wlanapi.dll`).
+/// Deletes a wireless profile for a wireless interface on the local computer.
 /// - `p_interface_guid`: `*Guid` (buffer)
 /// - `str_profile_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandeleteprofile>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
@@ -57,8 +71,10 @@ pub extern "C" fn wlan_delete_profile(h_client_handle : UInt64, p_interface_guid
 
 ///|
 /// Win32 API `WlanDisconnect` (`wlanapi.dll`).
+/// Disconnects an interface from its current network.
 /// - `p_interface_guid`: `*Guid` (buffer)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlandisconnect>
 #cfg(platform="windows")
 #borrow(p_interface_guid)
@@ -66,24 +82,30 @@ pub extern "C" fn wlan_disconnect(h_client_handle : UInt64, p_interface_guid : B
 
 ///|
 /// Win32 API `WlanFreeMemory` (`wlanapi.dll`).
+/// Frees memory.
 /// - `p_memory`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wlan_free_memory(p_memory : UInt64) -> Unit = "WlanFreeMemory"
 
 ///|
 /// Win32 API `WlanHostedNetworkForceStop` (`wlanapi.dll`).
+/// Transitions the wireless Hosted Network to the wlan_hosted_network_idle without associating the request with the application's calling handle.
 /// - `p_fail_reason`: ptr (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanhostednetworkforcestop>
 #cfg(platform="windows")
 pub extern "C" fn wlan_hosted_network_force_stop(h_client_handle : UInt64, p_fail_reason : UInt64, pv_reserved : UInt64) -> UInt32 = "WlanHostedNetworkForceStop"
 
 ///|
 /// Win32 API `WlanOpenHandle` (`wlanapi.dll`).
+/// Opens a connection to the server.
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - `pdw_negotiated_version`: ptr (buffer)
 /// - `ph_client_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanopenhandle>
 #cfg(platform="windows")
 #borrow(pdw_negotiated_version, ph_client_handle)
@@ -91,8 +113,10 @@ pub extern "C" fn wlan_open_handle(dw_client_version : UInt32, p_reserved : UInt
 
 ///|
 /// Win32 API `WlanReasonCodeToString` (`wlanapi.dll`).
+/// Retrieves a string that describes a specified reason code.
 /// - `p_string_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wlanapi/nf-wlanapi-wlanreasoncodetostring>
 #cfg(platform="windows")
 pub extern "C" fn wlan_reason_code_to_string(dw_reason_code : UInt32, dw_buffer_size : UInt32, p_string_buffer : UInt64, p_reserved : UInt64) -> UInt32 = "WlanReasonCodeToString"

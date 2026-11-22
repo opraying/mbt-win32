@@ -7,34 +7,42 @@ pub const WIN32_PACKAGE : String = "Cryptuiapi"
 
 ///|
 /// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Contains both the encoded and decoded representations of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
 ///|
 /// `sizeof(CERT_SELECTUI_INPUT)` (x64 bytes).
+/// Used by the CertSelectionGetSerializedBlob function to serialize the certificates contained in a store or an array of certificate chains. The returned serialized BLOB can be passed to the CredUIPromptForWindowsCredentials function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cert_selectui_input>
 pub const SIZEOF_CERT_SELECTUI_INPUT : Int = 24
 ///|
 /// `sizeof(CRYPTUI_CERT_MGR_STRUCT)` (x64 bytes).
+/// Contains information about a certificate manager dialog box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_cert_mgr_struct>
 pub const SIZEOF_CRYPTUI_CERT_MGR_STRUCT : Int = 40
 ///|
 /// `sizeof(CRYPTUI_VIEWCERTIFICATE_STRUCTW)` (x64 bytes).
+/// Contains information about a certificate to view. This structure is used in the CryptUIDlgViewCertificate function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_viewcertificate_structw>
 pub const SIZEOF_CRYPTUI_VIEWCERTIFICATE_STRUCTW : Int = 120
 ///|
 /// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT)` (x64 bytes).
+/// Used with the CryptUIWizDigitalSign function to contain information about a BLOB.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_context>
 pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT : Int = 16
 ///|
 /// `sizeof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO)` (x64 bytes).
+/// Contains information about digital signing.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_digital_sign_info>
 pub const SIZEOF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO : Int = 56
 ///|
 /// `sizeof(CRYPTUI_WIZ_EXPORT_INFO)` (x64 bytes).
+/// Contains information that controls the operation of the CryptUIWizExport function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_export_info>
 pub const SIZEOF_CRYPTUI_WIZ_EXPORT_INFO : Int = 48
 ///|
 /// `sizeof(CRYPTUI_WIZ_IMPORT_SRC_INFO)` (x64 bytes).
+/// Contains the subject to import into the CryptUIWizImport function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/ns-cryptuiapi-cryptui_wiz_import_src_info>
 pub const SIZEOF_CRYPTUI_WIZ_IMPORT_SRC_INFO : Int = 32
 
@@ -200,9 +208,11 @@ pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int = 24
 
 ///|
 /// Win32 API `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`).
+/// A helper function used to retrieve a serialized certificate BLOB from a CERT_SELECTUI_INPUT structure.
 /// - `pcsi`: `*CERT_SELECTUI_INPUT` (buffer)
 /// - `pp_out_buffer`: ptr (buffer)
 /// - `pul_out_buffer_size`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
 #borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
@@ -210,7 +220,9 @@ pub extern "C" fn cert_selection_get_serialized_blob_sys(pcsi : Bytes, pp_out_bu
 
 ///|
 /// Win32 API `CryptUIDlgCertMgr` (`CRYPTUI.dll`).
+/// Displays a dialog box that allows the user to manage certificates.
 /// - `p_crypt_ui_cert_mgr`: `*CRYPTUI_CERT_MGR_STRUCT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgcertmgr>
 #cfg(platform="windows")
 #borrow(p_crypt_ui_cert_mgr)
@@ -218,18 +230,22 @@ pub extern "C" fn crypt_ui_dlg_cert_mgr(p_crypt_ui_cert_mgr : Bytes) -> Int32 = 
 
 ///|
 /// Win32 API `CryptUIDlgSelectCertificateFromStore` (`CRYPTUI.dll`).
+/// Displays a dialog box that allows the selection of a certificate from a specified store.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pwsz_display_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store : UInt64, hwnd : UInt64, pwsz_title : UInt64, pwsz_display_string : UInt64, dw_dont_use_column : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt64 = "CryptUIDlgSelectCertificateFromStore"
 
 ///|
 /// Win32 API `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`).
+/// Presents a dialog box that displays a specified certificate. (Unicode)
 /// - `p_cert_view_info`: `*CRYPTUI_VIEWCERTIFICATE_STRUCTW` (buffer)
 /// - `pf_properties_changed`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
 #borrow(p_cert_view_info, pf_properties_changed)
@@ -237,20 +253,24 @@ pub extern "C" fn crypt_ui_dlg_view_certificate_w(p_cert_view_info : Bytes, pf_p
 
 ///|
 /// Win32 API `CryptUIDlgViewContext` (`CRYPTUI.dll`).
+/// Displays a certificate, CTL, or CRL context.
 /// - `pv_context`: ptr (addr; 0=NULL)
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_view_context_sys(dw_context_type : UInt32, pv_context : UInt64, hwnd : UInt64, pwsz_title : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "CryptUIDlgViewContext"
 
 ///|
 /// Win32 API `CryptUIWizDigitalSign` (`CRYPTUI.dll`).
+/// Digitally signs a document or BLOB.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_digital_sign_info`: `*CRYPTUI_WIZ_DIGITAL_SIGN_INFO` (buffer)
 /// - `pp_sign_context`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
 #borrow(p_digital_sign_info)
@@ -258,10 +278,12 @@ pub extern "C" fn crypt_ui_wiz_digital_sign_sys(dw_flags : UInt32, hwnd_parent :
 
 ///|
 /// Win32 API `CryptUIWizExport` (`CRYPTUI.dll`).
+/// Exports a certificate, a certificate trust list (CTL), a certificate revocation list (CRL), or a certificate store to a file.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_export_info`: `*CRYPTUI_WIZ_EXPORT_INFO` (buffer)
 /// - `pvoid`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
 #borrow(p_export_info)
@@ -269,7 +291,9 @@ pub extern "C" fn crypt_ui_wiz_export_sys(dw_flags : UInt32, hwnd_parent : UInt6
 
 ///|
 /// Win32 API `CryptUIWizFreeDigitalSignContext` (`CRYPTUI.dll`).
+/// Frees the CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT structure allocated by the CryptUIWizDigitalSign function.
 /// - `p_sign_context`: `*CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizfreedigitalsigncontext>
 #cfg(platform="windows")
 #borrow(p_sign_context)
@@ -277,16 +301,19 @@ pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes)
 
 ///|
 /// Win32 API `CryptUIWizImport` (`CRYPTUI.dll`).
+/// Imports a certificate, a certificate trust list (CTL), a certificate revocation list (CRL), or a certificate store to a certificate store.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_import_src`: `*CRYPTUI_WIZ_IMPORT_SRC_INFO` (addr; optional, 0=NULL)
 /// - `h_dest_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_wiz_import_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_import_src : UInt64, h_dest_cert_store : UInt64) -> Int32 = "CryptUIWizImport"
 
 ///|
 /// `CertSelectionGetSerializedBlob` (`CRYPTUI.dll`), idiomatic form of the raw `cert_selection_get_serialized_blob_sys`.
+/// A helper function used to retrieve a serialized certificate BLOB from a CERT_SELECTUI_INPUT structure.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -308,6 +335,7 @@ pub fn cert_selection_get_serialized_blob(pcsi : Bytes) -> (UInt64, UInt32) rais
 
 ///|
 /// `CryptUIDlgSelectCertificateFromStore` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_dlg_select_certificate_from_store_sys`.
+/// Displays a dialog box that allows the selection of a certificate from a specified store.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
@@ -334,6 +362,7 @@ pub fn crypt_ui_dlg_select_certificate_from_store(cert_store : UInt64, dont_use_
 
 ///|
 /// `CryptUIDlgViewCertificateW` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_dlg_view_certificate_w`.
+/// Presents a dialog box that displays a specified certificate. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -354,6 +383,7 @@ pub fn crypt_ui_dlg_view_certificate(cert_view_info : Bytes) -> Bool raise @Win3
 
 ///|
 /// `CryptUIDlgViewContext` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_dlg_view_context_sys`.
+/// Displays a certificate, CTL, or CRL context.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
@@ -377,6 +407,7 @@ pub fn crypt_ui_dlg_view_context(context_type : UInt32, pv_context : UInt64, pv_
 
 ///|
 /// `CryptUIWizDigitalSign` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_wiz_digital_sign_sys`.
+/// Digitally signs a document or BLOB.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
@@ -402,6 +433,7 @@ pub fn crypt_ui_wiz_digital_sign(digital_sign_info : Bytes, flags? : UInt32 = 0U
 
 ///|
 /// `CryptUIWizExport` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_wiz_export_sys`.
+/// Exports a certificate, a certificate trust list (CTL), a certificate revocation list (CRL), or a certificate store to a file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
@@ -425,6 +457,7 @@ pub fn crypt_ui_wiz_export(export_info : Bytes, flags? : UInt32 = 0U, hwnd_paren
 
 ///|
 /// `CryptUIWizImport` (`CRYPTUI.dll`), idiomatic form of the raw `crypt_ui_wiz_import_sys`.
+/// Imports a certificate, a certificate trust list (CTL), a certificate revocation list (CRL), or a certificate store to a certificate store.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>

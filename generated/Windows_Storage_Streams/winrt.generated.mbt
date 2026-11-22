@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Storage.Streams"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -51,16 +49,20 @@ fn winrt_guid_at_fixed(b : FixedArray[Byte], off : Int) -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Storage.Streams.ByteOrder::LittleEndian` = `0`.
+/// The least significant byte (lowest address) is stored first.
 pub const BYTE_ORDER_LITTLE_ENDIAN : Int = 0
 
 ///|
 /// `Windows.Storage.Streams.ByteOrder::BigEndian` = `1`.
+/// The most significant byte (highest address) is stored first.
 pub const BYTE_ORDER_BIG_ENDIAN : Int = 1
 
 ///|
 /// `Windows.Storage.Streams.ByteOrder` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `BYTE_ORDER_*` constants stay for `Int` interop).
+/// Specifies the byte order of a stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.byteorder>
 #derive(Eq, Hash, Debug)
 pub(all) enum ByteOrder {
@@ -120,20 +122,25 @@ pub extend ByteOrder with Show::{output, to_string}
 
 ///|
 /// `Windows.Storage.Streams.UnicodeEncoding::Utf8` = `0`.
+/// The encoding is UTF-8.
 pub const UNICODE_ENCODING_UTF8 : Int = 0
 
 ///|
 /// `Windows.Storage.Streams.UnicodeEncoding::Utf16LE` = `1`.
+/// The encoding is UTF-16, with the least significant byte first in the two eight-bit bytes.
 pub const UNICODE_ENCODING_UTF16_LE : Int = 1
 
 ///|
 /// `Windows.Storage.Streams.UnicodeEncoding::Utf16BE` = `2`.
+/// The encoding is UTF-16, with the most significant byte first in the two eight-bit bytes.
 pub const UNICODE_ENCODING_UTF16_BE : Int = 2
 
 ///|
 /// `Windows.Storage.Streams.UnicodeEncoding` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `UNICODE_ENCODING_*` constants stay for `Int` interop).
+/// Specifies the type of character encoding for a stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.unicodeencoding>
 #derive(Eq, Hash, Debug)
 pub(all) enum UnicodeEncoding {
@@ -197,20 +204,25 @@ pub extend UnicodeEncoding with Show::{output, to_string}
 
 ///|
 /// `Windows.Storage.Streams.InputStreamOptions::None` = `0U`.
+/// No options are specified.
 pub const INPUT_STREAM_OPTIONS_NONE : UInt = 0U
 
 ///|
 /// `Windows.Storage.Streams.InputStreamOptions::Partial` = `1U`.
+/// The asynchronous read operation completes when one or more bytes is available.
 pub const INPUT_STREAM_OPTIONS_PARTIAL : UInt = 1U
 
 ///|
 /// `Windows.Storage.Streams.InputStreamOptions::ReadAhead` = `2U`.
+/// The asynchronous read operation may optionally read ahead and prefetch additional bytes.
 pub const INPUT_STREAM_OPTIONS_READ_AHEAD : UInt = 2U
 
 ///|
 /// `Windows.Storage.Streams.InputStreamOptions` (WinRT `[Flags]` enum, UInt32): the raw bits, combined
 /// with `|` (e.g. `InputStreamOptions::read_ahead() | ...`); the
 /// `INPUT_STREAM_OPTIONS_*` constants stay for `UInt` interop.
+/// Specifies the read options for an input stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.inputstreamoptions>
 #derive(Eq, Hash, Debug)
 pub(all) struct InputStreamOptions(UInt)
@@ -324,6 +336,8 @@ pub extend InputStreamOptions with Show::{output, to_string}
 
 ///|
 /// `Windows.Storage.Streams.IBuffer` {905a0fe0-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
+/// Represents a referenced array of bytes used by byte stream read and write interfaces. Buffer is the class implementation of this interface.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer>
 pub struct IBuffer {
   priv ptr : @Win32Runtime.ComPtr
@@ -332,7 +346,7 @@ pub struct IBuffer {
 ///|
 /// IID of `IBuffer`.
 pub fn IBuffer::iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe0-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE0U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|
@@ -362,6 +376,8 @@ pub fn IBuffer::release(self : IBuffer) -> Unit {
 
 ///|
 /// `IBuffer::get_Capacity` [propget] (vtable slot 6).
+/// Gets the maximum number of bytes that the buffer can hold.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.capacity>
 pub fn IBuffer::capacity(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -371,6 +387,8 @@ pub fn IBuffer::capacity(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failur
 
 ///|
 /// `IBuffer::get_Length` [propget] (vtable slot 7).
+/// Gets the number of bytes currently in use in the buffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.length>
 pub fn IBuffer::length(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -380,6 +398,8 @@ pub fn IBuffer::length(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure 
 
 ///|
 /// `IBuffer::put_Length` [propput] (vtable slot 8).
+/// Gets the number of bytes currently in use in the buffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.length>
 pub fn IBuffer::set_length(self : IBuffer, value : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(8, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -391,6 +411,8 @@ pub fn IBuffer::set_length(self : IBuffer, value : UInt) -> Unit raise @Win32Run
 
 ///|
 /// `Windows.Storage.Streams.IDataReader` {e2b50029-b4c1-4314-a4b8-fb813a2f275e}: an owned interface pointer.
+/// Provides read access to an input stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader>
 pub struct IDataReader {
   priv ptr : @Win32Runtime.ComPtr
@@ -399,7 +421,7 @@ pub struct IDataReader {
 ///|
 /// IID of `IDataReader`.
 pub fn IDataReader::iid() -> @Win32Runtime.Guid {
-  winrt_guid("e2b50029-b4c1-4314-a4b8-fb813a2f275e")
+  winrt_guid(0xE2B50029U, 0xB4C1, 0x4314, 0xA4B8FB813A2F275EUL)
 }
 
 ///|
@@ -429,6 +451,8 @@ pub fn IDataReader::release(self : IDataReader) -> Unit {
 
 ///|
 /// `IDataReader::get_UnconsumedBufferLength` [propget] (vtable slot 6).
+/// Gets the size of the buffer that has not been read.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unconsumedbufferlength>
 pub fn IDataReader::unconsumed_buffer_length(self : IDataReader) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -438,6 +462,8 @@ pub fn IDataReader::unconsumed_buffer_length(self : IDataReader) -> UInt raise @
 
 ///|
 /// `IDataReader::get_UnicodeEncoding` [propget] (vtable slot 7).
+/// Gets or sets the Unicode character encoding for the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unicodeencoding>
 pub fn IDataReader::unicode_encoding(self : IDataReader) -> UnicodeEncoding raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -447,6 +473,8 @@ pub fn IDataReader::unicode_encoding(self : IDataReader) -> UnicodeEncoding rais
 
 ///|
 /// `IDataReader::put_UnicodeEncoding` [propput] (vtable slot 8).
+/// Gets or sets the Unicode character encoding for the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unicodeencoding>
 pub fn IDataReader::set_unicode_encoding(self : IDataReader, value : UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -454,6 +482,8 @@ pub fn IDataReader::set_unicode_encoding(self : IDataReader, value : UnicodeEnco
 
 ///|
 /// `IDataReader::get_ByteOrder` [propget] (vtable slot 9).
+/// Gets or sets the byte order of the data in the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.byteorder>
 pub fn IDataReader::byte_order(self : IDataReader) -> ByteOrder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -463,6 +493,8 @@ pub fn IDataReader::byte_order(self : IDataReader) -> ByteOrder raise @Win32Runt
 
 ///|
 /// `IDataReader::put_ByteOrder` [propput] (vtable slot 10).
+/// Gets or sets the byte order of the data in the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.byteorder>
 pub fn IDataReader::set_byte_order(self : IDataReader, value : ByteOrder) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -470,6 +502,8 @@ pub fn IDataReader::set_byte_order(self : IDataReader, value : ByteOrder) -> Uni
 
 ///|
 /// `IDataReader::get_InputStreamOptions` [propget] (vtable slot 11).
+/// Gets or sets the read options for the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.inputstreamoptions>
 pub fn IDataReader::input_stream_options(self : IDataReader) -> InputStreamOptions raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -479,6 +513,8 @@ pub fn IDataReader::input_stream_options(self : IDataReader) -> InputStreamOptio
 
 ///|
 /// `IDataReader::put_InputStreamOptions` [propput] (vtable slot 12).
+/// Gets or sets the read options for the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.inputstreamoptions>
 pub fn IDataReader::set_input_stream_options(self : IDataReader, value : InputStreamOptions) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, value.bits().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -486,6 +522,8 @@ pub fn IDataReader::set_input_stream_options(self : IDataReader, value : InputSt
 
 ///|
 /// `IDataReader::ReadByte` (vtable slot 13).
+/// Reads a byte value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbyte>
 pub fn IDataReader::read_byte(self : IDataReader) -> Byte raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -495,6 +533,8 @@ pub fn IDataReader::read_byte(self : IDataReader) -> Byte raise @Win32Runtime.Wi
 
 ///|
 /// `IDataReader::ReadBytes` (vtable slot 14).
+/// Reads an array of byte values from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbytes>
 pub fn IDataReader::read_bytes(self : IDataReader, value : Array[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(value.length() * 1, b'\x00')
   let w_hr = self.ptr.call2(14, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0))
@@ -506,6 +546,8 @@ pub fn IDataReader::read_bytes(self : IDataReader, value : Array[Byte]) -> Unit 
 
 ///|
 /// `IDataReader::ReadBuffer` (vtable slot 15).
+/// Reads a buffer from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbuffer>
 pub fn IDataReader::read_buffer(self : IDataReader, length : UInt) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(15, length.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -515,6 +557,8 @@ pub fn IDataReader::read_buffer(self : IDataReader, length : UInt) -> IBuffer ra
 
 ///|
 /// `IDataReader::ReadBoolean` (vtable slot 16).
+/// Reads a Boolean value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readboolean>
 pub fn IDataReader::read_boolean(self : IDataReader) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -524,6 +568,8 @@ pub fn IDataReader::read_boolean(self : IDataReader) -> Bool raise @Win32Runtime
 
 ///|
 /// `IDataReader::ReadGuid` (vtable slot 17).
+/// Reads a GUID value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readguid>
 pub fn IDataReader::read_guid(self : IDataReader) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(16, b'\x00')
   let w_hr = self.ptr.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -533,6 +579,8 @@ pub fn IDataReader::read_guid(self : IDataReader) -> @Win32Runtime.Guid raise @W
 
 ///|
 /// `IDataReader::ReadInt16` (vtable slot 18).
+/// Reads a 16-bit integer value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint16>
 pub fn IDataReader::read_int16(self : IDataReader) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -542,6 +590,8 @@ pub fn IDataReader::read_int16(self : IDataReader) -> Int raise @Win32Runtime.Wi
 
 ///|
 /// `IDataReader::ReadInt32` (vtable slot 19).
+/// Reads a 32-bit integer value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint32>
 pub fn IDataReader::read_int32(self : IDataReader) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -551,6 +601,8 @@ pub fn IDataReader::read_int32(self : IDataReader) -> Int raise @Win32Runtime.Wi
 
 ///|
 /// `IDataReader::ReadInt64` (vtable slot 20).
+/// Reads a 64-bit integer value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint64>
 pub fn IDataReader::read_int64(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -560,6 +612,8 @@ pub fn IDataReader::read_int64(self : IDataReader) -> Int64 raise @Win32Runtime.
 
 ///|
 /// `IDataReader::ReadUInt16` (vtable slot 21).
+/// Reads a 16-bit unsigned integer from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint16>
 pub fn IDataReader::read_u_int16(self : IDataReader) -> UInt16 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -569,6 +623,8 @@ pub fn IDataReader::read_u_int16(self : IDataReader) -> UInt16 raise @Win32Runti
 
 ///|
 /// `IDataReader::ReadUInt32` (vtable slot 22).
+/// Reads a 32-bit unsigned integer from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint32>
 pub fn IDataReader::read_u_int32(self : IDataReader) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -578,6 +634,8 @@ pub fn IDataReader::read_u_int32(self : IDataReader) -> UInt raise @Win32Runtime
 
 ///|
 /// `IDataReader::ReadUInt64` (vtable slot 23).
+/// Reads a 64-bit unsigned integer from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint64>
 pub fn IDataReader::read_u_int64(self : IDataReader) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -587,6 +645,8 @@ pub fn IDataReader::read_u_int64(self : IDataReader) -> UInt64 raise @Win32Runti
 
 ///|
 /// `IDataReader::ReadSingle` (vtable slot 24).
+/// Reads a floating-point value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readsingle>
 pub fn IDataReader::read_single(self : IDataReader) -> Float raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -596,6 +656,8 @@ pub fn IDataReader::read_single(self : IDataReader) -> Float raise @Win32Runtime
 
 ///|
 /// `IDataReader::ReadDouble` (vtable slot 25).
+/// Reads a floating-point value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readdouble>
 pub fn IDataReader::read_double(self : IDataReader) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -605,6 +667,8 @@ pub fn IDataReader::read_double(self : IDataReader) -> Double raise @Win32Runtim
 
 ///|
 /// `IDataReader::ReadString` (vtable slot 26).
+/// Reads a string value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readstring>
 pub fn IDataReader::read_string(self : IDataReader, code_unit_count : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(26, code_unit_count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -614,6 +678,8 @@ pub fn IDataReader::read_string(self : IDataReader, code_unit_count : UInt) -> S
 
 ///|
 /// `IDataReader::ReadDateTime` (vtable slot 27).
+/// Reads a date and time value from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readdatetime>
 pub fn IDataReader::read_date_time(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -623,6 +689,8 @@ pub fn IDataReader::read_date_time(self : IDataReader) -> Int64 raise @Win32Runt
 
 ///|
 /// `IDataReader::ReadTimeSpan` (vtable slot 28).
+/// Reads a time interval from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readtimespan>
 pub fn IDataReader::read_time_span(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -632,6 +700,8 @@ pub fn IDataReader::read_time_span(self : IDataReader) -> Int64 raise @Win32Runt
 
 ///|
 /// `IDataReader::LoadAsync` (vtable slot 29).
+/// Loads data from the input stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.loadasync>
 pub fn IDataReader::load_async(self : IDataReader, count : UInt) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(29, count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -641,6 +711,8 @@ pub fn IDataReader::load_async(self : IDataReader, count : UInt) -> @Win32Runtim
 
 ///|
 /// `IDataReader::DetachBuffer` (vtable slot 30).
+/// Detaches a buffer that was previously attached to the reader.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.detachbuffer>
 pub fn IDataReader::detach_buffer(self : IDataReader) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -650,6 +722,8 @@ pub fn IDataReader::detach_buffer(self : IDataReader) -> IBuffer raise @Win32Run
 
 ///|
 /// `IDataReader::DetachStream` (vtable slot 31).
+/// Detaches a stream that was previously attached to the reader.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.detachstream>
 pub fn IDataReader::detach_stream(self : IDataReader) -> IInputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -663,6 +737,8 @@ pub fn IDataReader::detach_stream(self : IDataReader) -> IInputStream raise @Win
 
 ///|
 /// `Windows.Storage.Streams.IDataWriter` {64b89265-d341-4922-b38a-dd4af8808c4e}: an owned interface pointer.
+/// Provides write access to an output stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter>
 pub struct IDataWriter {
   priv ptr : @Win32Runtime.ComPtr
@@ -671,7 +747,7 @@ pub struct IDataWriter {
 ///|
 /// IID of `IDataWriter`.
 pub fn IDataWriter::iid() -> @Win32Runtime.Guid {
-  winrt_guid("64b89265-d341-4922-b38a-dd4af8808c4e")
+  winrt_guid(0x64B89265U, 0xD341, 0x4922, 0xB38ADD4AF8808C4EUL)
 }
 
 ///|
@@ -701,6 +777,8 @@ pub fn IDataWriter::release(self : IDataWriter) -> Unit {
 
 ///|
 /// `IDataWriter::get_UnstoredBufferLength` [propget] (vtable slot 6).
+/// Gets the size of the buffer that has not been used.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unstoredbufferlength>
 pub fn IDataWriter::unstored_buffer_length(self : IDataWriter) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -710,6 +788,8 @@ pub fn IDataWriter::unstored_buffer_length(self : IDataWriter) -> UInt raise @Wi
 
 ///|
 /// `IDataWriter::get_UnicodeEncoding` [propget] (vtable slot 7).
+/// Gets or sets the Unicode character encoding for the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unicodeencoding>
 pub fn IDataWriter::unicode_encoding(self : IDataWriter) -> UnicodeEncoding raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -719,6 +799,8 @@ pub fn IDataWriter::unicode_encoding(self : IDataWriter) -> UnicodeEncoding rais
 
 ///|
 /// `IDataWriter::put_UnicodeEncoding` [propput] (vtable slot 8).
+/// Gets or sets the Unicode character encoding for the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unicodeencoding>
 pub fn IDataWriter::set_unicode_encoding(self : IDataWriter, value : UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -726,6 +808,8 @@ pub fn IDataWriter::set_unicode_encoding(self : IDataWriter, value : UnicodeEnco
 
 ///|
 /// `IDataWriter::get_ByteOrder` [propget] (vtable slot 9).
+/// Gets or sets the byte order of the data in the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.byteorder>
 pub fn IDataWriter::byte_order(self : IDataWriter) -> ByteOrder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -735,6 +819,8 @@ pub fn IDataWriter::byte_order(self : IDataWriter) -> ByteOrder raise @Win32Runt
 
 ///|
 /// `IDataWriter::put_ByteOrder` [propput] (vtable slot 10).
+/// Gets or sets the byte order of the data in the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.byteorder>
 pub fn IDataWriter::set_byte_order(self : IDataWriter, value : ByteOrder) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -742,6 +828,8 @@ pub fn IDataWriter::set_byte_order(self : IDataWriter, value : ByteOrder) -> Uni
 
 ///|
 /// `IDataWriter::WriteByte` (vtable slot 11).
+/// Writes a byte value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebyte>
 pub fn IDataWriter::write_byte(self : IDataWriter, value : Byte) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(11, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -749,6 +837,8 @@ pub fn IDataWriter::write_byte(self : IDataWriter, value : Byte) -> Unit raise @
 
 ///|
 /// `IDataWriter::WriteBytes` (vtable slot 12).
+/// Writes an array of byte values to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebytes>
 pub fn IDataWriter::write_bytes(self : IDataWriter, value : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive(value)
   let w_hr = self.ptr.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(value))
@@ -757,6 +847,8 @@ pub fn IDataWriter::write_bytes(self : IDataWriter, value : Bytes) -> Unit raise
 
 ///|
 /// `IDataWriter::WriteBuffer` (vtable slot 13).
+/// Writes a number of bytes from a buffer to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebuffer>
 fn IDataWriter::write_buffer_slot13(self : IDataWriter, buffer : IBuffer) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_hr = self.ptr.call1(13, buffer.as_com().raw())
@@ -765,6 +857,8 @@ fn IDataWriter::write_buffer_slot13(self : IDataWriter, buffer : IBuffer) -> Uni
 
 ///|
 /// `IDataWriter::WriteBufferRange` (vtable slot 14).
+/// Writes a number of bytes from a buffer to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebuffer>
 fn IDataWriter::write_buffer_slot14(self : IDataWriter, buffer : IBuffer, start : UInt, count : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_hr = self.ptr.call3(14, buffer.as_com().raw(), start.to_uint64(), count.to_uint64())
@@ -775,6 +869,8 @@ fn IDataWriter::write_buffer_slot14(self : IDataWriter, buffer : IBuffer, start 
 /// `IDataWriter::WriteBuffer` overloads: `WriteBuffer` (slot 13, 1 params), `WriteBufferRange` (slot 14, 3 params).
 /// Optional arguments select the overload; giving only some of one overload's
 /// extra arguments raises `E_INVALIDARG`.
+/// Writes a number of bytes from a buffer to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebuffer>
 pub fn IDataWriter::write_buffer(self : IDataWriter, buffer : IBuffer, start? : UInt, count? : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   match (start, count) {
     (None, None) => self.write_buffer_slot13(buffer)
@@ -785,6 +881,8 @@ pub fn IDataWriter::write_buffer(self : IDataWriter, buffer : IBuffer, start? : 
 
 ///|
 /// `IDataWriter::WriteBoolean` (vtable slot 15).
+/// Writes a Boolean value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeboolean>
 pub fn IDataWriter::write_boolean(self : IDataWriter, value : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(15, (if value { 1UL } else { 0UL }))
   @Win32Runtime.check_hresult(w_hr)
@@ -792,6 +890,8 @@ pub fn IDataWriter::write_boolean(self : IDataWriter, value : Bool) -> Unit rais
 
 ///|
 /// `IDataWriter::WriteGuid` (vtable slot 16).
+/// Writes a GUID value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeguid>
 pub fn IDataWriter::write_guid(self : IDataWriter, value : @Win32Runtime.Guid) -> Unit raise @Win32Runtime.Win32Failure {
   let w_b0 = value.to_bytes()
   defer @Win32Runtime.keep_alive(w_b0)
@@ -801,6 +901,8 @@ pub fn IDataWriter::write_guid(self : IDataWriter, value : @Win32Runtime.Guid) -
 
 ///|
 /// `IDataWriter::WriteInt16` (vtable slot 17).
+/// Writes a 16-bit integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint16>
 pub fn IDataWriter::write_int16(self : IDataWriter, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(17, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -808,6 +910,8 @@ pub fn IDataWriter::write_int16(self : IDataWriter, value : Int) -> Unit raise @
 
 ///|
 /// `IDataWriter::WriteInt32` (vtable slot 18).
+/// Writes a 32-bit integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint32>
 pub fn IDataWriter::write_int32(self : IDataWriter, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(18, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -815,6 +919,8 @@ pub fn IDataWriter::write_int32(self : IDataWriter, value : Int) -> Unit raise @
 
 ///|
 /// `IDataWriter::WriteInt64` (vtable slot 19).
+/// Writes a 64-bit integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint64>
 pub fn IDataWriter::write_int64(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(19, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -822,6 +928,8 @@ pub fn IDataWriter::write_int64(self : IDataWriter, value : Int64) -> Unit raise
 
 ///|
 /// `IDataWriter::WriteUInt16` (vtable slot 20).
+/// Writes a 16-bit unsigned integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint16>
 pub fn IDataWriter::write_u_int16(self : IDataWriter, value : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(20, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -829,6 +937,8 @@ pub fn IDataWriter::write_u_int16(self : IDataWriter, value : UInt16) -> Unit ra
 
 ///|
 /// `IDataWriter::WriteUInt32` (vtable slot 21).
+/// Writes a 32-bit unsigned integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint32>
 pub fn IDataWriter::write_u_int32(self : IDataWriter, value : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(21, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -836,6 +946,8 @@ pub fn IDataWriter::write_u_int32(self : IDataWriter, value : UInt) -> Unit rais
 
 ///|
 /// `IDataWriter::WriteUInt64` (vtable slot 22).
+/// Writes a 64-bit unsigned integer value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint64>
 pub fn IDataWriter::write_u_int64(self : IDataWriter, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(22, value)
   @Win32Runtime.check_hresult(w_hr)
@@ -843,6 +955,8 @@ pub fn IDataWriter::write_u_int64(self : IDataWriter, value : UInt64) -> Unit ra
 
 ///|
 /// `IDataWriter::WriteSingle` (vtable slot 23).
+/// Write a floating-point value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writesingle>
 pub fn IDataWriter::write_single(self : IDataWriter, value : Float) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.callf_i64(23, @Win32Runtime.f32_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
@@ -850,6 +964,8 @@ pub fn IDataWriter::write_single(self : IDataWriter, value : Float) -> Unit rais
 
 ///|
 /// `IDataWriter::WriteDouble` (vtable slot 24).
+/// Writes a floating-point value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writedouble>
 pub fn IDataWriter::write_double(self : IDataWriter, value : Double) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.callf_i64(24, @Win32Runtime.f64_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
@@ -857,6 +973,8 @@ pub fn IDataWriter::write_double(self : IDataWriter, value : Double) -> Unit rai
 
 ///|
 /// `IDataWriter::WriteDateTime` (vtable slot 25).
+/// Writes a date and time value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writedatetime>
 pub fn IDataWriter::write_date_time(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(25, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -864,6 +982,8 @@ pub fn IDataWriter::write_date_time(self : IDataWriter, value : Int64) -> Unit r
 
 ///|
 /// `IDataWriter::WriteTimeSpan` (vtable slot 26).
+/// Writes a time interval value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writetimespan>
 pub fn IDataWriter::write_time_span(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(26, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -871,6 +991,8 @@ pub fn IDataWriter::write_time_span(self : IDataWriter, value : Int64) -> Unit r
 
 ///|
 /// `IDataWriter::WriteString` (vtable slot 27).
+/// Writes a string value to the output stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writestring>
 pub fn IDataWriter::write_string(self : IDataWriter, value : String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -882,6 +1004,8 @@ pub fn IDataWriter::write_string(self : IDataWriter, value : String) -> UInt rai
 
 ///|
 /// `IDataWriter::MeasureString` (vtable slot 28).
+/// Gets the size of a string.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.measurestring>
 pub fn IDataWriter::measure_string(self : IDataWriter, value : String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -893,6 +1017,8 @@ pub fn IDataWriter::measure_string(self : IDataWriter, value : String) -> UInt r
 
 ///|
 /// `IDataWriter::StoreAsync` (vtable slot 29).
+/// Commits data in the buffer to a backing store.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.storeasync>
 pub fn IDataWriter::store_async(self : IDataWriter) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -902,29 +1028,33 @@ pub fn IDataWriter::store_async(self : IDataWriter) -> @Win32Runtime.ComPtr rais
 
 ///|
 /// `IDataWriter::FlushAsync` (vtable slot 30).
+/// Flushes data asynchronously.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.flushasync>
 pub fn IDataWriter::flush_async(self : IDataWriter) -> @Win32Runtime.AsyncOperation[Bool] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `flush_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};b1)`).
 pub fn IDataWriter::flush_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9fc2b0bb-e446-44e2-aa61-9cab8f636af2"), ["b1"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["b1"])
 }
 
 ///|
 /// IID of the completion handler for `flush_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IDataWriter::flush_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["b1"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"])
 }
 
 ///|
 /// `IDataWriter::DetachBuffer` (vtable slot 31).
+/// Detaches a buffer that was previously attached to the writer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.detachbuffer>
 pub fn IDataWriter::detach_buffer(self : IDataWriter) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -934,6 +1064,8 @@ pub fn IDataWriter::detach_buffer(self : IDataWriter) -> IBuffer raise @Win32Run
 
 ///|
 /// `IDataWriter::DetachStream` (vtable slot 32).
+/// Detaches a stream that was previously attached to the writer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.detachstream>
 pub fn IDataWriter::detach_stream(self : IDataWriter) -> IOutputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(32, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -947,6 +1079,8 @@ pub fn IDataWriter::detach_stream(self : IDataWriter) -> IOutputStream raise @Wi
 
 ///|
 /// `Windows.Storage.Streams.IInputStream` {905a0fe2-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
+/// Represents a sequential stream of bytes to be read.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.iinputstream>
 pub struct IInputStream {
   priv ptr : @Win32Runtime.ComPtr
@@ -955,7 +1089,7 @@ pub struct IInputStream {
 ///|
 /// IID of `IInputStream`.
 pub fn IInputStream::iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe2-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE2U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|
@@ -985,26 +1119,28 @@ pub fn IInputStream::release(self : IInputStream) -> Unit {
 
 ///|
 /// `IInputStream::ReadAsync` (vtable slot 6).
+/// Reads data from the stream asynchronously.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.iinputstream.readasync>
 pub fn IInputStream::read_async(self : IInputStream, buffer : IBuffer, count : UInt, options : InputStreamOptions) -> @Win32Runtime.AsyncOperationWithProgress[IBuffer, UInt] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(6, buffer.as_com().raw(), count.to_uint64(), options.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("55690902-0aab-421a-8778-f8ce5026d758"), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), result_size=8, w_b => IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))), v => v.to_uint())
+  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), result_size=8, w_b => IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))), v => v.to_uint())
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperationWithProgress`2` instance returned by `read_async`
 /// (signature `pinterface({b5d036d7-e297-498f-ba60-0289e76e23dd};{905a0fe0-bc53-11df-8c49-001e4fc686da};u4)`).
 pub fn IInputStream::read_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("b5d036d7-e297-498f-ba60-0289e76e23dd"), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xB5D036D7U, 0xE297, 0x498F, 0xBA600289E76E23DDUL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"])
 }
 
 ///|
 /// IID of the completion handler for `read_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IInputStream::read_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1013,6 +1149,8 @@ pub fn IInputStream::read_async_completed_handler_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Storage.Streams.IOutputStream` {905a0fe6-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
+/// Represents a sequential stream of bytes to be written.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ioutputstream>
 pub struct IOutputStream {
   priv ptr : @Win32Runtime.ComPtr
@@ -1021,7 +1159,7 @@ pub struct IOutputStream {
 ///|
 /// IID of `IOutputStream`.
 pub fn IOutputStream::iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe6-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE6U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|
@@ -1051,49 +1189,53 @@ pub fn IOutputStream::release(self : IOutputStream) -> Unit {
 
 ///|
 /// `IOutputStream::WriteAsync` (vtable slot 6).
+/// Writes data asynchronously in a sequential stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ioutputstream.writeasync>
 pub fn IOutputStream::write_async(self : IOutputStream, buffer : IBuffer) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u4", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("55690902-0aab-421a-8778-f8ce5026d758"), ["u4", "u4"]), result_size=8, w_b => @Win32Runtime.read_u32_le_fixed(w_b, 0), v => v.to_uint())
+  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u4", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u4", "u4"]), result_size=8, w_b => @Win32Runtime.read_u32_le_fixed(w_b, 0), v => v.to_uint())
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperationWithProgress`2` instance returned by `write_async`
 /// (signature `pinterface({b5d036d7-e297-498f-ba60-0289e76e23dd};u4;u4)`).
 pub fn IOutputStream::write_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("b5d036d7-e297-498f-ba60-0289e76e23dd"), ["u4", "u4"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xB5D036D7U, 0xE297, 0x498F, 0xBA600289E76E23DDUL), ["u4", "u4"])
 }
 
 ///|
 /// IID of the completion handler for `write_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IOutputStream::write_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u4", "u4"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u4", "u4"])
 }
 
 ///|
 /// `IOutputStream::FlushAsync` (vtable slot 7).
+/// Flushes data asynchronously in a sequential stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ioutputstream.flushasync>
 pub fn IOutputStream::flush_async(self : IOutputStream) -> @Win32Runtime.AsyncOperation[Bool] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `flush_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};b1)`).
 pub fn IOutputStream::flush_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9fc2b0bb-e446-44e2-aa61-9cab8f636af2"), ["b1"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["b1"])
 }
 
 ///|
 /// IID of the completion handler for `flush_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IOutputStream::flush_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["b1"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1102,6 +1244,8 @@ pub fn IOutputStream::flush_async_completed_handler_iid() -> @Win32Runtime.Guid 
 
 ///|
 /// `Windows.Storage.Streams.IBufferFactory` {71af914d-c10f-484b-bc50-14bc623b3a27}: an owned interface pointer.
+/// Provides a default implementation of the IBuffer interface and its related interfaces.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferfactory>
 pub struct IBufferFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -1110,7 +1254,7 @@ pub struct IBufferFactory {
 ///|
 /// IID of `IBufferFactory`.
 pub fn IBufferFactory::iid() -> @Win32Runtime.Guid {
-  winrt_guid("71af914d-c10f-484b-bc50-14bc623b3a27")
+  winrt_guid(0x71AF914DU, 0xC10F, 0x484B, 0xBC5014BC623B3A27UL)
 }
 
 ///|
@@ -1140,6 +1284,7 @@ pub fn IBufferFactory::release(self : IBufferFactory) -> Unit {
 
 ///|
 /// `IBufferFactory::Create` (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferfactory.create>
 pub fn IBufferFactory::create(self : IBufferFactory, capacity : UInt) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, capacity.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1153,6 +1298,8 @@ pub fn IBufferFactory::create(self : IBufferFactory, capacity : UInt) -> IBuffer
 
 ///|
 /// `Windows.Storage.Streams.IBufferStatics` {e901e65b-d716-475a-a90a-af7229b1e741}: an owned interface pointer.
+/// Provides a default implementation of the IBuffer interface and its related interfaces.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferstatics>
 pub struct IBufferStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1161,7 +1308,7 @@ pub struct IBufferStatics {
 ///|
 /// IID of `IBufferStatics`.
 pub fn IBufferStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("e901e65b-d716-475a-a90a-af7229b1e741")
+  winrt_guid(0xE901E65BU, 0xD716, 0x475A, 0xA90AAF7229B1E741UL)
 }
 
 ///|
@@ -1191,6 +1338,8 @@ pub fn IBufferStatics::release(self : IBufferStatics) -> Unit {
 
 ///|
 /// `IBufferStatics::CreateCopyFromMemoryBuffer` (vtable slot 6).
+/// Creates a new buffer containing a copy of a specified buffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferstatics.createcopyfrommemorybuffer>
 pub fn IBufferStatics::create_copy_from_memory_buffer(self : IBufferStatics, input : @Win32Runtime.ComPtr) -> IBuffer raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1201,6 +1350,8 @@ pub fn IBufferStatics::create_copy_from_memory_buffer(self : IBufferStatics, inp
 
 ///|
 /// `IBufferStatics::CreateMemoryBufferOverIBuffer` (vtable slot 7).
+/// Creates a MemoryBuffer from an existing IBuffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferstatics.creatememorybufferoveribuffer>
 pub fn IBufferStatics::create_memory_buffer_over_i_buffer(self : IBufferStatics, input : IBuffer) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1215,6 +1366,8 @@ pub fn IBufferStatics::create_memory_buffer_over_i_buffer(self : IBufferStatics,
 
 ///|
 /// `Windows.Storage.Streams.IDataReaderFactory` {d7527847-57da-4e15-914c-06806699a098}: an owned interface pointer.
+/// Reads data from an input stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderfactory>
 pub struct IDataReaderFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -1223,7 +1376,7 @@ pub struct IDataReaderFactory {
 ///|
 /// IID of `IDataReaderFactory`.
 pub fn IDataReaderFactory::iid() -> @Win32Runtime.Guid {
-  winrt_guid("d7527847-57da-4e15-914c-06806699a098")
+  winrt_guid(0xD7527847U, 0x57DA, 0x4E15, 0x914C06806699A098UL)
 }
 
 ///|
@@ -1253,6 +1406,7 @@ pub fn IDataReaderFactory::release(self : IDataReaderFactory) -> Unit {
 
 ///|
 /// `IDataReaderFactory::CreateDataReader` (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderfactory.createdatareader>
 pub fn IDataReaderFactory::create_data_reader(self : IDataReaderFactory, input_stream : IInputStream) -> IDataReader raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input_stream.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1267,6 +1421,8 @@ pub fn IDataReaderFactory::create_data_reader(self : IDataReaderFactory, input_s
 
 ///|
 /// `Windows.Storage.Streams.IDataReaderStatics` {11fcbfc8-f93a-471b-b121-f379e349313c}: an owned interface pointer.
+/// Reads data from an input stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderstatics>
 pub struct IDataReaderStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1275,7 +1431,7 @@ pub struct IDataReaderStatics {
 ///|
 /// IID of `IDataReaderStatics`.
 pub fn IDataReaderStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("11fcbfc8-f93a-471b-b121-f379e349313c")
+  winrt_guid(0x11FCBFC8U, 0xF93A, 0x471B, 0xB121F379E349313CUL)
 }
 
 ///|
@@ -1305,6 +1461,8 @@ pub fn IDataReaderStatics::release(self : IDataReaderStatics) -> Unit {
 
 ///|
 /// `IDataReaderStatics::FromBuffer` (vtable slot 6).
+/// Creates a new instance of the data reader with data from the specified buffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderstatics.frombuffer>
 pub fn IDataReaderStatics::from_buffer(self : IDataReaderStatics, buffer : IBuffer) -> IDataReader raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1319,6 +1477,8 @@ pub fn IDataReaderStatics::from_buffer(self : IDataReaderStatics, buffer : IBuff
 
 ///|
 /// `Windows.Storage.Streams.IDataWriterFactory` {338c67c2-8b84-4c2b-9c50-7b8767847a1f}: an owned interface pointer.
+/// Writes data to an output stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriterfactory>
 pub struct IDataWriterFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -1327,7 +1487,7 @@ pub struct IDataWriterFactory {
 ///|
 /// IID of `IDataWriterFactory`.
 pub fn IDataWriterFactory::iid() -> @Win32Runtime.Guid {
-  winrt_guid("338c67c2-8b84-4c2b-9c50-7b8767847a1f")
+  winrt_guid(0x338C67C2U, 0x8B84, 0x4C2B, 0x9C507B8767847A1FUL)
 }
 
 ///|
@@ -1357,6 +1517,7 @@ pub fn IDataWriterFactory::release(self : IDataWriterFactory) -> Unit {
 
 ///|
 /// `IDataWriterFactory::CreateDataWriter` (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriterfactory.createdatawriter>
 pub fn IDataWriterFactory::create_data_writer(self : IDataWriterFactory, output_stream : IOutputStream) -> IDataWriter raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(output_stream.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1371,6 +1532,8 @@ pub fn IDataWriterFactory::create_data_writer(self : IDataWriterFactory, output_
 
 ///|
 /// `Windows.Storage.Streams.IRandomAccessStream` {905a0fe1-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
+/// Supports random access of data in input and output streams.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream>
 pub struct IRandomAccessStream {
   priv ptr : @Win32Runtime.ComPtr
@@ -1379,7 +1542,7 @@ pub struct IRandomAccessStream {
 ///|
 /// IID of `IRandomAccessStream`.
 pub fn IRandomAccessStream::iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe1-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE1U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|
@@ -1409,6 +1572,8 @@ pub fn IRandomAccessStream::release(self : IRandomAccessStream) -> Unit {
 
 ///|
 /// `IRandomAccessStream::get_Size` [propget] (vtable slot 6).
+/// Gets or sets the size of the random access stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.size>
 pub fn IRandomAccessStream::size(self : IRandomAccessStream) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1418,6 +1583,8 @@ pub fn IRandomAccessStream::size(self : IRandomAccessStream) -> UInt64 raise @Wi
 
 ///|
 /// `IRandomAccessStream::put_Size` [propput] (vtable slot 7).
+/// Gets or sets the size of the random access stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.size>
 pub fn IRandomAccessStream::set_size(self : IRandomAccessStream, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(7, value)
   @Win32Runtime.check_hresult(w_hr)
@@ -1425,6 +1592,8 @@ pub fn IRandomAccessStream::set_size(self : IRandomAccessStream, value : UInt64)
 
 ///|
 /// `IRandomAccessStream::GetInputStreamAt` (vtable slot 8).
+/// Returns an input stream at a specified location in a stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.getinputstreamat>
 pub fn IRandomAccessStream::get_input_stream_at(self : IRandomAccessStream, position : UInt64) -> IInputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1434,6 +1603,8 @@ pub fn IRandomAccessStream::get_input_stream_at(self : IRandomAccessStream, posi
 
 ///|
 /// `IRandomAccessStream::GetOutputStreamAt` (vtable slot 9).
+/// Returns an output stream at a specified location in a stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.getoutputstreamat>
 pub fn IRandomAccessStream::get_output_stream_at(self : IRandomAccessStream, position : UInt64) -> IOutputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(9, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1443,6 +1614,8 @@ pub fn IRandomAccessStream::get_output_stream_at(self : IRandomAccessStream, pos
 
 ///|
 /// `IRandomAccessStream::get_Position` [propget] (vtable slot 10).
+/// Gets the byte offset of the stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.position>
 pub fn IRandomAccessStream::position(self : IRandomAccessStream) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1452,6 +1625,8 @@ pub fn IRandomAccessStream::position(self : IRandomAccessStream) -> UInt64 raise
 
 ///|
 /// `IRandomAccessStream::Seek` (vtable slot 11).
+/// Sets the position of the stream to the specified value.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.seek>
 pub fn IRandomAccessStream::seek(self : IRandomAccessStream, position : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(11, position)
   @Win32Runtime.check_hresult(w_hr)
@@ -1459,6 +1634,8 @@ pub fn IRandomAccessStream::seek(self : IRandomAccessStream, position : UInt64) 
 
 ///|
 /// `IRandomAccessStream::CloneStream` (vtable slot 12).
+/// Creates a new instance of a IRandomAccessStream over the same resource as the current stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.clonestream>
 pub fn IRandomAccessStream::clone_stream(self : IRandomAccessStream) -> IRandomAccessStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1468,6 +1645,8 @@ pub fn IRandomAccessStream::clone_stream(self : IRandomAccessStream) -> IRandomA
 
 ///|
 /// `IRandomAccessStream::get_CanRead` [propget] (vtable slot 13).
+/// Gets a value that indicates whether the stream can be read from.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.canread>
 pub fn IRandomAccessStream::can_read(self : IRandomAccessStream) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1477,6 +1656,8 @@ pub fn IRandomAccessStream::can_read(self : IRandomAccessStream) -> Bool raise @
 
 ///|
 /// `IRandomAccessStream::get_CanWrite` [propget] (vtable slot 14).
+/// Gets a value that indicates whether the stream can be written to.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.canwrite>
 pub fn IRandomAccessStream::can_write(self : IRandomAccessStream) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1490,6 +1671,8 @@ pub fn IRandomAccessStream::can_write(self : IRandomAccessStream) -> Bool raise 
 
 ///|
 /// `Windows.Storage.Streams.IRandomAccessStreamStatics` {524cedcf-6e29-4ce5-9573-6b753db66c3a}: an owned interface pointer.
+/// Provides random access of data in input and output streams.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics>
 pub struct IRandomAccessStreamStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1498,7 +1681,7 @@ pub struct IRandomAccessStreamStatics {
 ///|
 /// IID of `IRandomAccessStreamStatics`.
 pub fn IRandomAccessStreamStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("524cedcf-6e29-4ce5-9573-6b753db66c3a")
+  winrt_guid(0x524CEDCFU, 0x6E29, 0x4CE5, 0x95736B753DB66C3AUL)
 }
 
 ///|
@@ -1528,30 +1711,36 @@ pub fn IRandomAccessStreamStatics::release(self : IRandomAccessStreamStatics) ->
 
 ///|
 /// `IRandomAccessStreamStatics::CopyAsync` (vtable slot 6).
+/// Copies a source stream to a destination stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics.copyasync>
 fn IRandomAccessStreamStatics::copy_async_slot6(self : IRandomAccessStreamStatics, source : IInputStream, destination : IOutputStream) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(6, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("55690902-0aab-421a-8778-f8ce5026d758"), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
+  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
 
 ///|
 /// `IRandomAccessStreamStatics::CopySizeAsync` (vtable slot 7).
+/// Copies a source stream to a destination stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics.copyasync>
 fn IRandomAccessStreamStatics::copy_async_slot7(self : IRandomAccessStreamStatics, source : IInputStream, destination : IOutputStream, bytes_to_copy : UInt64) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(7, source.as_com().raw(), destination.as_com().raw(), bytes_to_copy, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("55690902-0aab-421a-8778-f8ce5026d758"), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
+  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
 
 ///|
 /// `IRandomAccessStreamStatics::CopyAsync` overloads: `CopyAsync` (slot 6, 2 params), `CopySizeAsync` (slot 7, 3 params).
 /// Optional arguments select the overload; giving only some of one overload's
 /// extra arguments raises `E_INVALIDARG`.
+/// Copies a source stream to a destination stream.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics.copyasync>
 pub fn IRandomAccessStreamStatics::copy_async(self : IRandomAccessStreamStatics, source : IInputStream, destination : IOutputStream, bytes_to_copy? : UInt64) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   match bytes_to_copy {
     Some(bytes_to_copy) => self.copy_async_slot7(source, destination, bytes_to_copy)
@@ -1563,39 +1752,41 @@ pub fn IRandomAccessStreamStatics::copy_async(self : IRandomAccessStreamStatics,
 /// IID of the `Windows.Foundation.IAsyncOperationWithProgress`2` instance returned by `copy_async`
 /// (signature `pinterface({b5d036d7-e297-498f-ba60-0289e76e23dd};u8;u8)`).
 pub fn IRandomAccessStreamStatics::copy_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("b5d036d7-e297-498f-ba60-0289e76e23dd"), ["u8", "u8"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xB5D036D7U, 0xE297, 0x498F, 0xBA600289E76E23DDUL), ["u8", "u8"])
 }
 
 ///|
 /// IID of the completion handler for `copy_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IRandomAccessStreamStatics::copy_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u8", "u8"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"])
 }
 
 ///|
 /// `IRandomAccessStreamStatics::CopyAndCloseAsync` (vtable slot 8).
+/// Copies a source stream to a destination stream and waits for the copy operation to complete.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics.copyandcloseasync>
 pub fn IRandomAccessStreamStatics::copy_and_close_async(self : IRandomAccessStreamStatics, source : IInputStream, destination : IOutputStream) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(8, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("55690902-0aab-421a-8778-f8ce5026d758"), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
+  @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperationWithProgress`2` instance returned by `copy_and_close_async`
 /// (signature `pinterface({b5d036d7-e297-498f-ba60-0289e76e23dd};u8;u8)`).
 pub fn IRandomAccessStreamStatics::copy_and_close_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("b5d036d7-e297-498f-ba60-0289e76e23dd"), ["u8", "u8"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xB5D036D7U, 0xE297, 0x498F, 0xBA600289E76E23DDUL), ["u8", "u8"])
 }
 
 ///|
 /// IID of the completion handler for `copy_and_close_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IRandomAccessStreamStatics::copy_and_close_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"), ["u8", "u8"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1604,6 +1795,8 @@ pub fn IRandomAccessStreamStatics::copy_and_close_async_completed_handler_iid() 
 
 ///|
 /// Runtime class name of `Windows.Storage.Streams.Buffer`.
+/// Provides a default implementation of the IBuffer interface and its related interfaces.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.buffer>
 pub const BUFFER_CLASS : String = "Windows.Storage.Streams.Buffer"
 
@@ -1615,17 +1808,19 @@ pub const BUFFER_SIG : String = "rc(Windows.Storage.Streams.Buffer;{905a0fe0-bc5
 ///|
 /// IID of the default interface `Windows.Storage.Streams.IBuffer`.
 pub fn buffer_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe0-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE0U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|
 /// `Buffer` activation factory (`IBufferFactory`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn buffer_factory() -> IBufferFactory raise @Win32Runtime.Win32Failure {
   IBufferFactory::from_com(@Roapi.ro_get_activation_factory(BUFFER_CLASS, IBufferFactory::iid()))
 }
 
 ///|
 /// `Buffer` statics (`IBufferStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn buffer_statics() -> IBufferStatics raise @Win32Runtime.Win32Failure {
   IBufferStatics::from_com(@Roapi.ro_get_activation_factory(BUFFER_CLASS, IBufferStatics::iid()))
 }
@@ -1636,6 +1831,8 @@ pub fn buffer_statics() -> IBufferStatics raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Storage.Streams.DataReader`.
+/// Reads data from an input stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.datareader>
 pub const DATA_READER_CLASS : String = "Windows.Storage.Streams.DataReader"
 
@@ -1647,17 +1844,19 @@ pub const DATA_READER_SIG : String = "rc(Windows.Storage.Streams.DataReader;{e2b
 ///|
 /// IID of the default interface `Windows.Storage.Streams.IDataReader`.
 pub fn data_reader_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("e2b50029-b4c1-4314-a4b8-fb813a2f275e")
+  winrt_guid(0xE2B50029U, 0xB4C1, 0x4314, 0xA4B8FB813A2F275EUL)
 }
 
 ///|
 /// `DataReader` activation factory (`IDataReaderFactory`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn data_reader_factory() -> IDataReaderFactory raise @Win32Runtime.Win32Failure {
   IDataReaderFactory::from_com(@Roapi.ro_get_activation_factory(DATA_READER_CLASS, IDataReaderFactory::iid()))
 }
 
 ///|
 /// `DataReader` statics (`IDataReaderStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn data_reader_statics() -> IDataReaderStatics raise @Win32Runtime.Win32Failure {
   IDataReaderStatics::from_com(@Roapi.ro_get_activation_factory(DATA_READER_CLASS, IDataReaderStatics::iid()))
 }
@@ -1668,6 +1867,8 @@ pub fn data_reader_statics() -> IDataReaderStatics raise @Win32Runtime.Win32Fail
 
 ///|
 /// Runtime class name of `Windows.Storage.Streams.DataWriter`.
+/// Writes data to an output stream.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.datawriter>
 pub const DATA_WRITER_CLASS : String = "Windows.Storage.Streams.DataWriter"
 
@@ -1679,11 +1880,12 @@ pub const DATA_WRITER_SIG : String = "rc(Windows.Storage.Streams.DataWriter;{64b
 ///|
 /// IID of the default interface `Windows.Storage.Streams.IDataWriter`.
 pub fn data_writer_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("64b89265-d341-4922-b38a-dd4af8808c4e")
+  winrt_guid(0x64B89265U, 0xD341, 0x4922, 0xB38ADD4AF8808C4EUL)
 }
 
 ///|
 /// `DataWriter` activation factory (`IDataWriterFactory`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn data_writer_factory() -> IDataWriterFactory raise @Win32Runtime.Win32Failure {
   IDataWriterFactory::from_com(@Roapi.ro_get_activation_factory(DATA_WRITER_CLASS, IDataWriterFactory::iid()))
 }
@@ -1702,6 +1904,8 @@ pub fn data_writer_new() -> IDataWriter raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Storage.Streams.RandomAccessStream`.
+/// Provides random access of data in input and output streams.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.randomaccessstream>
 pub const RANDOM_ACCESS_STREAM_CLASS : String = "Windows.Storage.Streams.RandomAccessStream"
 
@@ -1712,6 +1916,7 @@ pub const RANDOM_ACCESS_STREAM_SIG : String = "rc(Windows.Storage.Streams.Random
 
 ///|
 /// `RandomAccessStream` statics (`IRandomAccessStreamStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn random_access_stream_statics() -> IRandomAccessStreamStatics raise @Win32Runtime.Win32Failure {
   IRandomAccessStreamStatics::from_com(@Roapi.ro_get_activation_factory(RANDOM_ACCESS_STREAM_CLASS, IRandomAccessStreamStatics::iid()))
 }
@@ -1722,6 +1927,8 @@ pub fn random_access_stream_statics() -> IRandomAccessStreamStatics raise @Win32
 
 ///|
 /// Runtime class name of `Windows.Storage.Streams.InMemoryRandomAccessStream`.
+/// Provides random access of data in input and output streams that are stored in memory instead of on disk.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.inmemoryrandomaccessstream>
 pub const IN_MEMORY_RANDOM_ACCESS_STREAM_CLASS : String = "Windows.Storage.Streams.InMemoryRandomAccessStream"
 
@@ -1733,7 +1940,7 @@ pub const IN_MEMORY_RANDOM_ACCESS_STREAM_SIG : String = "rc(Windows.Storage.Stre
 ///|
 /// IID of the default interface `Windows.Storage.Streams.IRandomAccessStream`.
 pub fn in_memory_random_access_stream_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("905a0fe1-bc53-11df-8c49-001e4fc686da")
+  winrt_guid(0x905A0FE1U, 0xBC53, 0x11DF, 0x8C49001E4FC686DAUL)
 }
 
 ///|

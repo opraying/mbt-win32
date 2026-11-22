@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Slpublic"
 
 ///|
 /// `sizeof(SL_ACTIVATION_INFO_HEADER)` (x64 bytes).
+/// Specifies the product activation information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/ns-slpublic-sl_activation_info_header>
 pub const SIZEOF_SL_ACTIVATION_INFO_HEADER : Int = 8
 ///|
 /// `sizeof(SL_LICENSING_STATUS)` (x64 bytes).
+/// Represents the licensing status. (SL_LICENSING_STATUS)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/ns-slpublic-sl_licensing_status>
 pub const SIZEOF_SL_LICENSING_STATUS : Int = 40
 ///|
 /// `sizeof(SL_NONGENUINE_UI_OPTIONS)` (x64 bytes).
+/// Specifies an application that displays a dialog box when the SLIsGenuineLocal function indicates that an installation is not genuine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/ns-slpublic-sl_nongenuine_ui_options>
 pub const SIZEOF_SL_NONGENUINE_UI_OPTIONS : Int = 24
 
@@ -54,11 +57,13 @@ pub const OFF_SL_NONGENUINE_UI_OPTIONS_hResultUI : Int = 16
 
 ///|
 /// Win32 API `SLAcquireGenuineTicket` (`slcext.dll`).
+/// Gets a XrML genuine ticket acquired from the Software Licensing Server (SLS).
 /// - `pp_ticket_blob`: ptr (buffer)
 /// - `pcb_ticket_blob`: ptr (buffer)
 /// - `pwsz_template_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_server_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_client_token`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slacquiregenuineticket>
 #cfg(platform="windows")
 #borrow(pp_ticket_blob, pcb_ticket_blob)
@@ -66,11 +71,13 @@ pub extern "C" fn sl_acquire_genuine_ticket(pp_ticket_blob : Bytes, pcb_ticket_b
 
 ///|
 /// Win32 API `SLActivateProduct` (`slcext.dll`).
+/// Acquires a use license from the Software License Server (SLS).
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `pv_app_specific_data`: ptr (addr; optional, 0=NULL)
 /// - `p_activation_info`: `*SL_ACTIVATION_INFO_HEADER` (addr; optional, 0=NULL)
 /// - `pwsz_proxy_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slactivateproduct>
 #cfg(platform="windows")
 #borrow(p_product_sku_id)
@@ -78,18 +85,22 @@ pub extern "C" fn sl_activate_product(h_slc : UInt64, p_product_sku_id : Bytes, 
 
 ///|
 /// Win32 API `SLClose` (`SLC.dll`).
+/// Closes the Software Licensing Client (SLC) context handle.
 /// - `h_slc`: ptr (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slclose>
 #cfg(platform="windows")
 pub extern "C" fn sl_close(h_slc : UInt64) -> Int32 = "SLClose"
 
 ///|
 /// Win32 API `SLConsumeRight` (`SLC.dll`).
+/// Let an application to exercise rights on a locally-stored licenses.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_app_id`: `*Guid` (buffer)
 /// - `p_product_sku_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `pwsz_right_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slconsumeright>
 #cfg(platform="windows")
 #borrow(p_app_id)
@@ -97,10 +108,12 @@ pub extern "C" fn sl_consume_right(h_slc : UInt64, p_app_id : Bytes, p_product_s
 
 ///|
 /// Win32 API `SLDepositOfflineConfirmationId` (`SLC.dll`).
+/// Deposits Installation ID (IID) and Confirmation ID (CID) for offline activation. (SLDepositOfflineConfirmationId)
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `pwsz_installation_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_confirmation_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-sldepositofflineconfirmationid>
 #cfg(platform="windows")
 #borrow(p_product_sku_id)
@@ -108,20 +121,24 @@ pub extern "C" fn sl_deposit_offline_confirmation_id(h_slc : UInt64, p_product_s
 
 ///|
 /// Win32 API `SLDepositOfflineConfirmationIdEx` (`SLC.dll`).
+/// Deposits Installation ID (IID) and Confirmation ID (CID) for offline activation. (SLDepositOfflineConfirmationIdEx)
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_activation_info`: `*SL_ACTIVATION_INFO_HEADER` (addr; optional, 0=NULL)
 /// - `pwsz_installation_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_confirmation_id`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-sldepositofflineconfirmationidex>
 #cfg(platform="windows")
 pub extern "C" fn sl_deposit_offline_confirmation_id_ex(h_slc : UInt64, p_product_sku_id : UInt64, p_activation_info : UInt64, pwsz_installation_id : UInt64, pwsz_confirmation_id : UInt64) -> Int32 = "SLDepositOfflineConfirmationIdEx"
 
 ///|
 /// Win32 API `SLFireEvent` (`SLC.dll`).
+/// Sends a specified event to a registered listener.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_event_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_application_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slfireevent>
 #cfg(platform="windows")
 #borrow(p_application_id)
@@ -129,9 +146,11 @@ pub extern "C" fn sl_fire_event(h_slc : UInt64, pwsz_event_id : UInt64, p_applic
 
 ///|
 /// Win32 API `SLGenerateOfflineInstallationId` (`SLC.dll`).
+/// Generates the Installation ID (IID).
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `ppwsz_installation_id`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgenerateofflineinstallationid>
 #cfg(platform="windows")
 #borrow(p_product_sku_id, ppwsz_installation_id)
@@ -139,10 +158,12 @@ pub extern "C" fn sl_generate_offline_installation_id(h_slc : UInt64, p_product_
 
 ///|
 /// Win32 API `SLGenerateOfflineInstallationIdEx` (`SLC.dll`).
+/// Generates Installation ID (IID).
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_activation_info`: `*SL_ACTIVATION_INFO_HEADER` (addr; optional, 0=NULL)
 /// - `ppwsz_installation_id`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgenerateofflineinstallationidex>
 #cfg(platform="windows")
 #borrow(ppwsz_installation_id)
@@ -150,12 +171,14 @@ pub extern "C" fn sl_generate_offline_installation_id_ex(h_slc : UInt64, p_produ
 
 ///|
 /// Win32 API `SLGetApplicationInformation` (`SLC.dll`).
+/// Gets information about the specified application.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_application_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetapplicationinformation>
 #cfg(platform="windows")
 #borrow(p_application_id, pcb_value, ppb_value)
@@ -163,11 +186,13 @@ pub extern "C" fn sl_get_application_information(h_slc : UInt64, p_application_i
 
 ///|
 /// Win32 API `SLGetGenuineInformation` (`SLC.dll`).
+/// Gets information about the genuine state of a Windows computer.
 /// - `p_query_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetgenuineinformation>
 #cfg(platform="windows")
 #borrow(p_query_id, pcb_value, ppb_value)
@@ -175,10 +200,12 @@ pub extern "C" fn sl_get_genuine_information(p_query_id : Bytes, pwsz_value_name
 
 ///|
 /// Win32 API `SLGetInstalledProductKeyIds` (`SLC.dll`).
+/// This function returns a list of product key IDs associated with the specified Product SKU ID.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `pn_product_key_ids`: ptr (buffer)
 /// - `pp_product_key_ids`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetinstalledproductkeyids>
 #cfg(platform="windows")
 #borrow(p_product_sku_id, pn_product_key_ids, pp_product_key_ids)
@@ -186,10 +213,12 @@ pub extern "C" fn sl_get_installed_product_key_ids(h_slc : UInt64, p_product_sku
 
 ///|
 /// Win32 API `SLGetLicense` (`SLC.dll`).
+/// Returns the license file BLOB.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_license_file_id`: `*Guid` (buffer)
 /// - `pcb_license_file`: ptr (buffer)
 /// - `ppb_license_file`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetlicense>
 #cfg(platform="windows")
 #borrow(p_license_file_id, pcb_license_file, ppb_license_file)
@@ -197,9 +226,11 @@ pub extern "C" fn sl_get_license(h_slc : UInt64, p_license_file_id : Bytes, pcb_
 
 ///|
 /// Win32 API `SLGetLicenseFileId` (`SLC.dll`).
+/// Checks if the license BLOB has been installed already.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pb_license_blob`: ptr (addr; 0=NULL)
 /// - `p_license_file_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetlicensefileid>
 #cfg(platform="windows")
 #borrow(p_license_file_id)
@@ -207,12 +238,14 @@ pub extern "C" fn sl_get_license_file_id(h_slc : UInt64, cb_license_blob : UInt3
 
 ///|
 /// Win32 API `SLGetLicenseInformation` (`SLC.dll`).
+/// Gets the specified license information.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_sl_license_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetlicenseinformation>
 #cfg(platform="windows")
 #borrow(p_sl_license_id, pcb_value, ppb_value)
@@ -220,12 +253,14 @@ pub extern "C" fn sl_get_license_information(h_slc : UInt64, p_sl_license_id : B
 
 ///|
 /// Win32 API `SLGetLicensingStatusInformation` (`SLC.dll`).
+/// Gets the licensing status of the specified application or SKU.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_app_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `pwsz_right_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pn_status_count`: ptr (buffer)
 /// - `pp_licensing_status`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetlicensingstatusinformation>
 #cfg(platform="windows")
 #borrow(pn_status_count, pp_licensing_status)
@@ -233,11 +268,13 @@ pub extern "C" fn sl_get_licensing_status_information(h_slc : UInt64, p_app_id :
 
 ///|
 /// Win32 API `SLGetPKeyId` (`SLC.dll`).
+/// Gets the registered product key ID associated with the product.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_p_key_algorithm`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_p_key_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_p_key_specific_data`: ptr (addr; optional, 0=NULL)
 /// - `p_p_key_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetpkeyid>
 #cfg(platform="windows")
 #borrow(p_p_key_id)
@@ -245,12 +282,14 @@ pub extern "C" fn sl_get_p_key_id(h_slc : UInt64, pwsz_p_key_algorithm : UInt64,
 
 ///|
 /// Win32 API `SLGetPKeyInformation` (`SLC.dll`).
+/// Gets the information of the specified product key.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_p_key_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetpkeyinformation>
 #cfg(platform="windows")
 #borrow(p_p_key_id, pcb_value, ppb_value)
@@ -258,11 +297,13 @@ pub extern "C" fn sl_get_p_key_information(h_slc : UInt64, p_p_key_id : Bytes, p
 
 ///|
 /// Win32 API `SLGetPolicyInformation` (`SLC.dll`).
+/// Gets the policy information after right has been consumed successfully. (SLGetPolicyInformation)
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetpolicyinformation>
 #cfg(platform="windows")
 #borrow(pcb_value, ppb_value)
@@ -270,9 +311,11 @@ pub extern "C" fn sl_get_policy_information(h_slc : UInt64, pwsz_value_name : UI
 
 ///|
 /// Win32 API `SLGetPolicyInformationDWORD` (`SLC.dll`).
+/// Gets the policy information after right has been consumed successfully. (SLGetPolicyInformationDWORD)
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pdw_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetpolicyinformationdword>
 #cfg(platform="windows")
 #borrow(pdw_value)
@@ -280,12 +323,14 @@ pub extern "C" fn sl_get_policy_information_dword(h_slc : UInt64, pwsz_value_nam
 
 ///|
 /// Win32 API `SLGetProductSkuInformation` (`SLC.dll`).
+/// Gets information about the specified product SKU.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetproductskuinformation>
 #cfg(platform="windows")
 #borrow(p_product_sku_id, pcb_value, ppb_value)
@@ -293,10 +338,12 @@ pub extern "C" fn sl_get_product_sku_information(h_slc : UInt64, p_product_sku_i
 
 ///|
 /// Win32 API `SLGetReferralInformation` (`slcext.dll`).
+/// Gets referral information for the specified product.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_sku_or_app_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppwsz_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetreferralinformation>
 #cfg(platform="windows")
 #borrow(p_sku_or_app_id, ppwsz_value)
@@ -304,10 +351,12 @@ pub extern "C" fn sl_get_referral_information(h_slc : UInt64, e_referral_type : 
 
 ///|
 /// Win32 API `SLGetSLIDList` (`SLC.dll`).
+/// Gets a list of SLIDs according to the input query ID type and the ID value.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_query_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `pn_return_ids`: ptr (buffer)
 /// - `pp_return_ids`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetslidlist>
 #cfg(platform="windows")
 #borrow(pn_return_ids, pp_return_ids)
@@ -315,10 +364,12 @@ pub extern "C" fn sl_get_slid_list(h_slc : UInt64, e_query_id_type : Int32, p_qu
 
 ///|
 /// Win32 API `SLGetServerStatus` (`slcext.dll`).
+/// Checks the server status according to the specified URL and RequestType.
 /// - `pwsz_server_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_acquisition_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_proxy_server`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `phr_status`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetserverstatus>
 #cfg(platform="windows")
 #borrow(phr_status)
@@ -326,11 +377,13 @@ pub extern "C" fn sl_get_server_status(pwsz_server_url : UInt64, pwsz_acquisitio
 
 ///|
 /// Win32 API `SLGetServiceInformation` (`SLC.dll`).
+/// Gets global data information.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetserviceinformation>
 #cfg(platform="windows")
 #borrow(pcb_value, ppb_value)
@@ -338,10 +391,12 @@ pub extern "C" fn sl_get_service_information(h_slc : UInt64, pwsz_value_name : U
 
 ///|
 /// Win32 API `SLGetWindowsInformation` (`SLC.dll`).
+/// Retrieves the value portion of a name-value pair from the licensing policy of a software component.
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pe_data_type`: ptr (addr; optional, 0=NULL)
 /// - `pcb_value`: ptr (buffer)
 /// - `ppb_value`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetwindowsinformation>
 #cfg(platform="windows")
 #borrow(pcb_value, ppb_value)
@@ -349,8 +404,10 @@ pub extern "C" fn sl_get_windows_information(pwsz_value_name : UInt64, pe_data_t
 
 ///|
 /// Win32 API `SLGetWindowsInformationDWORD` (`SLC.dll`).
+/// Retrieves the DWORD value portion of a name-value pair from the licensing policy of a software component.
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pdw_value`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slgetwindowsinformationdword>
 #cfg(platform="windows")
 #borrow(pdw_value)
@@ -358,9 +415,11 @@ pub extern "C" fn sl_get_windows_information_dword(pwsz_value_name : UInt64, pdw
 
 ///|
 /// Win32 API `SLInstallLicense` (`SLC.dll`).
+/// Stores the specified license and returns a license file ID.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pb_license_blob`: ptr (addr; 0=NULL)
 /// - `p_license_file_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slinstalllicense>
 #cfg(platform="windows")
 #borrow(p_license_file_id)
@@ -368,11 +427,13 @@ pub extern "C" fn sl_install_license(h_slc : UInt64, cb_license_blob : UInt32, p
 
 ///|
 /// Win32 API `SLInstallProofOfPurchase` (`SLC.dll`).
+/// Registers the product key with SL.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `pwsz_p_key_algorithm`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_p_key_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_p_key_specific_data`: ptr (addr; optional, 0=NULL)
 /// - `p_pkey_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slinstallproofofpurchase>
 #cfg(platform="windows")
 #borrow(p_pkey_id)
@@ -380,9 +441,11 @@ pub extern "C" fn sl_install_proof_of_purchase(h_slc : UInt64, pwsz_p_key_algori
 
 ///|
 /// Win32 API `SLIsGenuineLocal` (`SLWGA.dll`).
+/// Checks whether the specified application is a genuine Windows installation.
 /// - `p_app_id`: `*Guid` (buffer)
 /// - `p_genuine_state`: ptr (buffer)
 /// - `p_ui_options`: `*SL_NONGENUINE_UI_OPTIONS` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slisgenuinelocal>
 #cfg(platform="windows")
 #borrow(p_app_id, p_genuine_state)
@@ -390,7 +453,9 @@ pub extern "C" fn sl_is_genuine_local(p_app_id : Bytes, p_genuine_state : Bytes,
 
 ///|
 /// Win32 API `SLOpen` (`SLC.dll`).
+/// Initializes the Software Licensing Client (SLC) and connects SLC to the Software Licensing Service (SLS).
 /// - `ph_slc`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slopen>
 #cfg(platform="windows")
 #borrow(ph_slc)
@@ -398,10 +463,12 @@ pub extern "C" fn sl_open(ph_slc : Bytes) -> Int32 = "SLOpen"
 
 ///|
 /// Win32 API `SLQueryLicenseValueFromApp` (`api-ms-win-core-slapi-l1-1-0.dll`).
+/// Gets the value for the specified component policy.
 /// - `value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `value_type`: ptr (addr; optional, 0=NULL)
 /// - `data_buffer`: ptr (addr; optional, 0=NULL)
 /// - `result_data_size`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slquerylicensevaluefromapp>
 #cfg(platform="windows")
 #borrow(result_data_size)
@@ -409,9 +476,11 @@ pub extern "C" fn sl_query_license_value_from_app(value_name : UInt64, value_typ
 
 ///|
 /// Win32 API `SLRegisterEvent` (`SLC.dll`).
+/// Registers an event in the SL service.
 /// - `h_slc`: ptr (addr; optional, 0=NULL)
 /// - `pwsz_event_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_application_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slregisterevent>
 #cfg(platform="windows")
 #borrow(p_application_id)
@@ -419,9 +488,11 @@ pub extern "C" fn sl_register_event(h_slc : UInt64, pwsz_event_id : UInt64, p_ap
 
 ///|
 /// Win32 API `SLSetCurrentProductKey` (`SLC.dll`).
+/// Sets the current product key to the previously installed product key.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_product_sku_id`: `*Guid` (buffer)
 /// - `p_product_key_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slsetcurrentproductkey>
 #cfg(platform="windows")
 #borrow(p_product_sku_id, p_product_key_id)
@@ -429,9 +500,11 @@ pub extern "C" fn sl_set_current_product_key(h_slc : UInt64, p_product_sku_id : 
 
 ///|
 /// Win32 API `SLSetGenuineInformation` (`SLC.dll`).
+/// Specifies information about the genuine status of a Windows computer. (SLSetGenuineInformation)
 /// - `p_query_id`: `*Guid` (buffer)
 /// - `pwsz_value_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_value`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slsetgenuineinformation>
 #cfg(platform="windows")
 #borrow(p_query_id)
@@ -439,8 +512,10 @@ pub extern "C" fn sl_set_genuine_information(p_query_id : Bytes, pwsz_value_name
 
 ///|
 /// Win32 API `SLUninstallLicense` (`SLC.dll`).
+/// Uninstalls the license specified by the license file ID and target user option.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_license_file_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-sluninstalllicense>
 #cfg(platform="windows")
 #borrow(p_license_file_id)
@@ -448,8 +523,10 @@ pub extern "C" fn sl_uninstall_license(h_slc : UInt64, p_license_file_id : Bytes
 
 ///|
 /// Win32 API `SLUninstallProofOfPurchase` (`SLC.dll`).
+/// Unregisters the product key information.
 /// - `h_slc`: ptr (addr; 0=NULL)
 /// - `p_p_key_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-sluninstallproofofpurchase>
 #cfg(platform="windows")
 #borrow(p_p_key_id)
@@ -457,9 +534,11 @@ pub extern "C" fn sl_uninstall_proof_of_purchase(h_slc : UInt64, p_p_key_id : By
 
 ///|
 /// Win32 API `SLUnregisterEvent` (`SLC.dll`).
+/// Unregisters a registered event in the SL service.
 /// - `h_slc`: ptr (addr; optional, 0=NULL)
 /// - `pwsz_event_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_application_id`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/slpublic/nf-slpublic-slunregisterevent>
 #cfg(platform="windows")
 #borrow(p_application_id)

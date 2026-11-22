@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Consoleapi"
 
 ///|
 /// `sizeof(CONSOLE_READCONSOLE_CONTROL)` (x64 bytes).
+/// See reference information about the CONSOLE_READCONSOLE_CONTROL structure, which contains information for a console read operation.
 /// Docs: <https://learn.microsoft.com/windows/console/console-readconsole-control>
 pub const SIZEOF_CONSOLE_READCONSOLE_CONTROL : Int = 16
 ///|
 /// `sizeof(INPUT_RECORD)` (x64 bytes).
+/// See reference information about the INPUT_RECORD structure, which describes an input event in the console input buffer.
 /// Docs: <https://learn.microsoft.com/windows/console/input-record-str>
 pub const SIZEOF_INPUT_RECORD : Int = 20
 
@@ -35,30 +37,35 @@ pub const OFF_INPUT_RECORD_Event : Int = 4
 
 ///|
 /// Win32 API `AllocConsole` (`KERNEL32.dll`).
+/// See reference information about the AllocConsole function, which allocates a new console for the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/allocconsole>
 #cfg(platform="windows")
 pub extern "C" fn alloc_console_sys() -> Int32 = "AllocConsole"
 
 ///|
 /// Win32 API `AttachConsole` (`KERNEL32.dll`).
+/// See reference information about the AttachConsole function, which attaches the calling process to the console of the specified process.
 /// - Docs: <https://learn.microsoft.com/windows/console/attachconsole>
 #cfg(platform="windows")
 pub extern "C" fn attach_console_sys(dw_process_id : UInt32) -> Int32 = "AttachConsole"
 
 ///|
 /// Win32 API `FreeConsole` (`KERNEL32.dll`).
+/// See reference information about the FreeConsole function, which detaches the calling process from its console.
 /// - Docs: <https://learn.microsoft.com/windows/console/freeconsole>
 #cfg(platform="windows")
 pub extern "C" fn free_console_sys() -> Int32 = "FreeConsole"
 
 ///|
 /// Win32 API `GetConsoleCP` (`KERNEL32.dll`).
+/// Retrieves the input code page used by the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolecp>
 #cfg(platform="windows")
 pub extern "C" fn get_console_cp() -> UInt32 = "GetConsoleCP"
 
 ///|
 /// Win32 API `GetConsoleMode` (`KERNEL32.dll`).
+/// Retrieves the current input mode of a console's input buffer or the current output mode of a console screen buffer.
 /// - `lp_mode`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolemode>
 #cfg(platform="windows")
@@ -67,12 +74,14 @@ pub extern "C" fn get_console_mode_sys(h_console_handle : UInt64, lp_mode : Byte
 
 ///|
 /// Win32 API `GetConsoleOutputCP` (`KERNEL32.dll`).
+/// Retrieves the output code page used by the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleoutputcp>
 #cfg(platform="windows")
 pub extern "C" fn get_console_output_cp() -> UInt32 = "GetConsoleOutputCP"
 
 ///|
 /// Win32 API `GetNumberOfConsoleInputEvents` (`KERNEL32.dll`).
+/// Retrieves the number of unread input records in the console's input buffer.
 /// - `lp_number_of_events`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getnumberofconsoleinputevents>
 #cfg(platform="windows")
@@ -81,6 +90,7 @@ pub extern "C" fn get_number_of_console_input_events(h_console_input : UInt64, l
 
 ///|
 /// Win32 API `PeekConsoleInputA` (`KERNEL32.dll`).
+/// Reads data from the specified console input buffer without removing it from the buffer.
 /// - `lp_buffer`: `*INPUT_RECORD` (buffer)
 /// - `lp_number_of_events_read`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/peekconsoleinput>
@@ -90,6 +100,7 @@ pub extern "C" fn peek_console_input_a(h_console_input : UInt64, lp_buffer : Byt
 
 ///|
 /// Win32 API `PeekConsoleInputW` (`KERNEL32.dll`).
+/// Reads data from the specified console input buffer without removing it from the buffer.
 /// - `lp_buffer`: `*INPUT_RECORD` (buffer)
 /// - `lp_number_of_events_read`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/peekconsoleinput>
@@ -99,6 +110,7 @@ pub extern "C" fn peek_console_input_w(h_console_input : UInt64, lp_buffer : Byt
 
 ///|
 /// Win32 API `ReadConsoleA` (`KERNEL32.dll`).
+/// Reads character input from the console input buffer and removes it from the buffer.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_number_of_chars_read`: ptr (buffer)
 /// - `p_input_control`: `*CONSOLE_READCONSOLE_CONTROL` (addr; optional, 0=NULL)
@@ -109,6 +121,7 @@ pub extern "C" fn read_console_a(h_console_input : UInt64, lp_buffer : UInt64, n
 
 ///|
 /// Win32 API `ReadConsoleInputA` (`KERNEL32.dll`).
+/// Reads data from a console input buffer and removes it from the buffer.
 /// - `lp_buffer`: `*INPUT_RECORD` (buffer)
 /// - `lp_number_of_events_read`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/readconsoleinput>
@@ -118,6 +131,7 @@ pub extern "C" fn read_console_input_a(h_console_input : UInt64, lp_buffer : Byt
 
 ///|
 /// Win32 API `ReadConsoleInputW` (`KERNEL32.dll`).
+/// Reads data from a console input buffer and removes it from the buffer.
 /// - `lp_buffer`: `*INPUT_RECORD` (buffer)
 /// - `lp_number_of_events_read`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/readconsoleinput>
@@ -127,6 +141,7 @@ pub extern "C" fn read_console_input_w(h_console_input : UInt64, lp_buffer : Byt
 
 ///|
 /// Win32 API `ReadConsoleW` (`KERNEL32.dll`).
+/// Reads character input from the console input buffer and removes it from the buffer.
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_number_of_chars_read`: ptr (buffer)
 /// - `p_input_control`: `*CONSOLE_READCONSOLE_CONTROL` (addr; optional, 0=NULL)
@@ -137,6 +152,7 @@ pub extern "C" fn read_console_w(h_console_input : UInt64, lp_buffer : UInt64, n
 
 ///|
 /// Win32 API `SetConsoleCtrlHandler` (`KERNEL32.dll`).
+/// Adds or removes an application-defined HandlerRoutine function from the list of handler functions for the calling process.
 /// - `handler_routine`: callback `PHANDLER_ROUTINE` (code address)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolectrlhandler>
 #cfg(platform="windows")
@@ -144,12 +160,14 @@ pub extern "C" fn set_console_ctrl_handler_sys(handler_routine : UInt64, add : I
 
 ///|
 /// Win32 API `SetConsoleMode` (`KERNEL32.dll`).
+/// Sets the input mode of a console's input buffer or the output mode of a console screen buffer.
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
 #cfg(platform="windows")
 pub extern "C" fn set_console_mode_sys(h_console_handle : UInt64, dw_mode : UInt32) -> Int32 = "SetConsoleMode"
 
 ///|
 /// Win32 API `WriteConsoleA` (`KERNEL32.dll`).
+/// Writes a character string to a console screen buffer beginning at the current cursor location.
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_number_of_chars_written`: ptr (addr; optional, 0=NULL)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
@@ -159,6 +177,7 @@ pub extern "C" fn write_console_a(h_console_output : UInt64, lp_buffer : UInt64,
 
 ///|
 /// Win32 API `WriteConsoleW` (`KERNEL32.dll`).
+/// Writes a character string to a console screen buffer beginning at the current cursor location.
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_number_of_chars_written`: ptr (addr; optional, 0=NULL)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
@@ -168,6 +187,7 @@ pub extern "C" fn write_console_w(h_console_output : UInt64, lp_buffer : UInt64,
 
 ///|
 /// `AllocConsole` (`KERNEL32.dll`), idiomatic form of the raw `alloc_console_sys`.
+/// See reference information about the AllocConsole function, which allocates a new console for the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/allocconsole>
@@ -184,6 +204,7 @@ pub fn alloc_console() -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `AttachConsole` (`KERNEL32.dll`), idiomatic form of the raw `attach_console_sys`.
+/// See reference information about the AttachConsole function, which attaches the calling process to the console of the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/attachconsole>
@@ -201,6 +222,7 @@ pub fn attach_console(process_id : UInt32) -> Unit raise @Win32Runtime.Win32Fail
 
 ///|
 /// `FreeConsole` (`KERNEL32.dll`), idiomatic form of the raw `free_console_sys`.
+/// See reference information about the FreeConsole function, which detaches the calling process from its console.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/freeconsole>
@@ -217,6 +239,7 @@ pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `GetConsoleMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_mode_sys`.
+/// Retrieves the current input mode of a console's input buffer or the current output mode of a console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -237,6 +260,7 @@ pub fn get_console_mode(console_handle : UInt64) -> UInt32 raise @Win32Runtime.W
 
 ///|
 /// `ReadConsoleW` (`KERNEL32.dll`), idiomatic form of the raw `read_console_w`.
+/// Reads character input from the console input buffer and removes it from the buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -260,6 +284,7 @@ pub fn read_console(console_input : UInt64, buffer : UInt64, number_of_chars_to_
 
 ///|
 /// `SetConsoleCtrlHandler` (`KERNEL32.dll`), idiomatic form of the raw `set_console_ctrl_handler_sys`.
+/// Adds or removes an application-defined HandlerRoutine function from the list of handler functions for the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolectrlhandler>
@@ -278,6 +303,7 @@ pub fn set_console_ctrl_handler(handler_routine : UInt64, add : Bool) -> Unit ra
 
 ///|
 /// `SetConsoleMode` (`KERNEL32.dll`), idiomatic form of the raw `set_console_mode_sys`.
+/// Sets the input mode of a console's input buffer or the output mode of a console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolemode>
@@ -296,6 +322,7 @@ pub fn set_console_mode(console_handle : UInt64, mode : UInt32) -> Unit raise @W
 
 ///|
 /// `WriteConsoleW` (`KERNEL32.dll`), idiomatic form of the raw `write_console_w`.
+/// Writes a character string to a console screen buffer beginning at the current cursor location.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

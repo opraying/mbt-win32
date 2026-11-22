@@ -7,25 +7,32 @@ pub const WIN32_PACKAGE : String = "Sysinfoapi"
 
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
+/// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 ///|
 /// `sizeof(MEMORYSTATUSEX)` (x64 bytes).
+/// Contains information about the current state of both physical and virtual memory, including extended memory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-memorystatusex>
 pub const SIZEOF_MEMORYSTATUSEX : Int = 64
 ///|
 /// `sizeof(OSVERSIONINFOEXW)` (x64 bytes).
+/// Contains operating system version information. The information includes major and minor version numbers, a build number, a platform identifier, and information about product suites and the latest Service Pack installed on the system. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfoexw>
 pub const SIZEOF_OSVERSIONINFOEXW : Int = 284
 ///|
 /// `sizeof(OSVERSIONINFOW)` (x64 bytes).
+/// Contains operating system version information. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfow>
 pub const SIZEOF_OSVERSIONINFOW : Int = 276
 ///|
 /// `sizeof(SYSTEMTIME)` (x64 bytes).
+/// Specifies a date and time, using individual members for the month, day, year, weekday, hour, minute, second, and millisecond. The time is either in coordinated universal time (UTC) or local time, depending on the function that is being called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-systemtime>
 pub const SIZEOF_SYSTEMTIME : Int = 16
 ///|
 /// `sizeof(SYSTEM_INFO)` (x64 bytes).
+/// Contains information about the current computer system. This includes the architecture and type of the processor, the number of processors in the system, the page size, and other such information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-system_info>
 pub const SIZEOF_SYSTEM_INFO : Int = 48
 
@@ -137,8 +144,10 @@ pub const OFF_SYSTEM_INFO_wProcessorRevision : Int = 46
 
 ///|
 /// Win32 API `GetComputerNameExW` (`KERNEL32.dll`).
+/// Retrieves a NetBIOS or DNS name associated with the local computer. The names are established at system startup, when the system reads them from the registry. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -146,7 +155,9 @@ pub extern "C" fn get_computer_name_ex_w(name_type : Int32, lp_buffer : UInt64, 
 
 ///|
 /// Win32 API `GetLocalTime` (`KERNEL32.dll`).
+/// Retrieves the current local date and time.
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlocaltime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
@@ -154,7 +165,9 @@ pub extern "C" fn get_local_time(lp_system_time : Bytes) -> Unit = "GetLocalTime
 
 ///|
 /// Win32 API `GetNativeSystemInfo` (`KERNEL32.dll`).
+/// Retrieves information about the current system to an application running under WOW64.
 /// - `lp_system_info`: `*SYSTEM_INFO` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getnativesysteminfo>
 #cfg(platform="windows")
 #borrow(lp_system_info)
@@ -162,7 +175,9 @@ pub extern "C" fn get_native_system_info(lp_system_info : Bytes) -> Unit = "GetN
 
 ///|
 /// Win32 API `GetPhysicallyInstalledSystemMemory` (`KERNEL32.dll`).
+/// Retrieves the amount of RAM that is physically installed on the computer.
 /// - `total_memory_in_kilobytes`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getphysicallyinstalledsystemmemory>
 #cfg(platform="windows")
 #borrow(total_memory_in_kilobytes)
@@ -170,7 +185,9 @@ pub extern "C" fn get_physically_installed_system_memory(total_memory_in_kilobyt
 
 ///|
 /// Win32 API `GetProductInfo` (`KERNEL32.dll`).
+/// Retrieves the product type for the operating system on the local computer, and maps the type to the product types supported by the specified operating system.
 /// - `pdw_returned_product_type`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo>
 #cfg(platform="windows")
 #borrow(pdw_returned_product_type)
@@ -178,14 +195,18 @@ pub extern "C" fn get_product_info(dw_os_major_version : UInt32, dw_os_minor_ver
 
 ///|
 /// Win32 API `GetSystemDirectoryW` (`KERNEL32.dll`).
+/// Retrieves the path of the system directory. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemDirectoryW"
 
 ///|
 /// Win32 API `GetSystemInfo` (`KERNEL32.dll`).
+/// Retrieves information about the current system.
 /// - `lp_system_info`: `*SYSTEM_INFO` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsysteminfo>
 #cfg(platform="windows")
 #borrow(lp_system_info)
@@ -193,7 +214,9 @@ pub extern "C" fn get_system_info(lp_system_info : Bytes) -> Unit = "GetSystemIn
 
 ///|
 /// Win32 API `GetSystemTime` (`KERNEL32.dll`).
+/// Retrieves the current system date and time in Coordinated Universal Time (UTC) format.
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
@@ -201,7 +224,9 @@ pub extern "C" fn get_system_time(lp_system_time : Bytes) -> Unit = "GetSystemTi
 
 ///|
 /// Win32 API `GetSystemTimeAsFileTime` (`KERNEL32.dll`).
+/// Retrieves the current system date and time. The information is in Coordinated Universal Time (UTC) format.
 /// - `lp_system_time_as_file_time`: `*FILETIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
@@ -209,7 +234,9 @@ pub extern "C" fn get_system_time_as_file_time(lp_system_time_as_file_time : Byt
 
 ///|
 /// Win32 API `GetSystemTimePreciseAsFileTime` (`KERNEL32.dll`).
+/// GetSystemTimePreciseAsFileTime function retrieves the current system date and time with the highest possible level of precision (<1us). The retrieved information is in Coordinated Universal Time (UTC) format.
 /// - `lp_system_time_as_file_time`: `*FILETIME` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimepreciseasfiletime>
 #cfg(platform="windows")
 #borrow(lp_system_time_as_file_time)
@@ -217,26 +244,34 @@ pub extern "C" fn get_system_time_precise_as_file_time(lp_system_time_as_file_ti
 
 ///|
 /// Win32 API `GetSystemWindowsDirectoryW` (`KERNEL32.dll`).
+/// Retrieves the path of the shared Windows directory on a multi-user system. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWindowsDirectoryW"
 
 ///|
 /// Win32 API `GetTickCount` (`KERNEL32.dll`).
+/// Retrieves the number of milliseconds that have elapsed since the system was started, up to 49.7 days.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count() -> UInt32 = "GetTickCount"
 
 ///|
 /// Win32 API `GetTickCount64` (`KERNEL32.dll`).
+/// Retrieves the number of milliseconds that have elapsed since the system was started.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count64() -> UInt64 = "GetTickCount64"
 
 ///|
 /// Win32 API `GetVersionExW` (`KERNEL32.dll`).
+/// With the release of Windows 8.1, the behavior of the GetVersionEx API has changed in the value it will return for the operating system version. The value returned by the GetVersionEx function now depends on how the application is manifested. (Unicode)
 /// - `lp_version_information`: `*OSVERSIONINFOW` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getversionexw>
 #cfg(platform="windows")
 #borrow(lp_version_information)
@@ -244,14 +279,18 @@ pub extern "C" fn get_version_ex_w(lp_version_information : Bytes) -> Int32 = "G
 
 ///|
 /// Win32 API `GetWindowsDirectoryW` (`KERNEL32.dll`).
+/// Retrieves the path of the Windows directory. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_windows_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetWindowsDirectoryW"
 
 ///|
 /// Win32 API `GlobalMemoryStatusEx` (`KERNEL32.dll`).
+/// Retrieves information about the system's current usage of both physical and virtual memory. (GlobalMemoryStatusEx)
 /// - `lp_buffer`: `*MEMORYSTATUSEX` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-globalmemorystatusex>
 #cfg(platform="windows")
 #borrow(lp_buffer)
@@ -259,7 +298,9 @@ pub extern "C" fn global_memory_status_ex(lp_buffer : Bytes) -> Int32 = "GlobalM
 
 ///|
 /// Win32 API `SetLocalTime` (`KERNEL32.dll`).
+/// Sets the current local time and date.
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
@@ -267,7 +308,9 @@ pub extern "C" fn set_local_time_sys(lp_system_time : Bytes) -> Int32 = "SetLoca
 
 ///|
 /// Win32 API `SetSystemTime` (`KERNEL32.dll`).
+/// Sets the current system time and date. The system time is expressed in Coordinated Universal Time (UTC).
 /// - `lp_system_time`: `*SYSTEMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>
 #cfg(platform="windows")
 #borrow(lp_system_time)
@@ -275,6 +318,7 @@ pub extern "C" fn set_system_time_sys(lp_system_time : Bytes) -> Int32 = "SetSys
 
 ///|
 /// `SetLocalTime` (`KERNEL32.dll`), idiomatic form of the raw `set_local_time_sys`.
+/// Sets the current local time and date.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime>
@@ -292,6 +336,7 @@ pub fn set_local_time(system_time : Bytes) -> Unit raise @Win32Runtime.Win32Fail
 
 ///|
 /// `SetSystemTime` (`KERNEL32.dll`), idiomatic form of the raw `set_system_time_sys`.
+/// Sets the current system time and date. The system time is expressed in Coordinated Universal Time (UTC).
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime>

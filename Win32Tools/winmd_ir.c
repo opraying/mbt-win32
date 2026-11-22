@@ -2368,6 +2368,8 @@ typedef struct {
   uint32_t *method_by_name;  /* [method_rows]: 0-based MethodDef indices sorted by (name, !has_dll, row) */
   uint32_t *method_doc_blob; /* [method_rows + 1]: DocumentationAttribute blob idx */
   uint32_t *typedef_doc_blob;/* [ntdef + 1]: DocumentationAttribute blob idx */
+  uint32_t *method_os_blob;  /* [method_rows + 1]: SupportedOSPlatformAttribute blob idx */
+  uint32_t *typedef_os_blob; /* [ntdef + 1]: SupportedOSPlatformAttribute blob idx */
   StructSizeCtx cx;
   int has_cx;
   int ready;
@@ -2449,6 +2451,8 @@ static void winmd_cache_clear(void) {
   if (!g_winmd_cache.ready) return;
   if (g_winmd_cache.has_cx) struct_size_ctx_free(&g_winmd_cache.cx);
   free(g_winmd_cache.typedef_doc_blob);
+  free(g_winmd_cache.method_os_blob);
+  free(g_winmd_cache.typedef_os_blob);
   free(g_winmd_cache.method_doc_blob);
   free(g_winmd_cache.method_by_name);
   free(g_winmd_cache.dll_of);
@@ -2489,9 +2493,12 @@ static WinmdCache *winmd_cache_get(const char *path) {
   g_winmd_cache.method_by_name = (uint32_t *)malloc((method_rows ? method_rows : 1u) * sizeof(uint32_t));
   g_winmd_cache.method_doc_blob = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.typedef_doc_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
+  g_winmd_cache.method_os_blob = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.typedef_os_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
   if (!g_winmd_cache.path || !g_winmd_cache.dll_of || !g_winmd_cache.sle_of ||
       !g_winmd_cache.method_by_name ||
-      !g_winmd_cache.method_doc_blob || !g_winmd_cache.typedef_doc_blob) {
+      !g_winmd_cache.method_doc_blob || !g_winmd_cache.typedef_doc_blob ||
+      !g_winmd_cache.method_os_blob || !g_winmd_cache.typedef_os_blob) {
     g_winmd_cache.ready = 1;
     winmd_cache_clear();
     return NULL;
@@ -2522,13 +2529,14 @@ static WinmdCache *winmd_cache_get(const char *path) {
   g_sort_dll_of = g_winmd_cache.dll_of;
   g_sort_S = S;
   qsort(g_winmd_cache.method_by_name, method_rows, sizeof(uint32_t), cmp_method_def_row);
-  /* 3. Single-pass DocumentationAttribute scan for MethodDef (ptag=0) and TypeDef (ptag=3). */
+  /* 3. Single-pass DocumentationAttribute / SupportedOSPlatformAttribute scan
+   *    for MethodDef (ptag=0) and TypeDef (ptag=3). */
   {
     const Winmd *w = &g_winmd_cache.w;
     uint32_t nca = rows(w, T_CustomAttribute);
     uint32_t hca_max = max3(method_rows, rows(w, T_Field), rows(w, T_TypeRef));
     uint32_t has_ca, ca_type, mrp_sz;
-    uint32_t doc_attr_ms = 0, doc_attr_me = 0;
+    uint32_t doc_attr_ms = 0, doc_attr_me = 0, os_attr_ms = 0, os_attr_me = 0;
     hca_max = max3(hca_max, ntdef, rows(w, T_Param));
     hca_max = max3(hca_max, rows(w, T_Module), rows(w, T_ModuleRef));
     hca_max = max3(hca_max, rows(w, T_Assembly), rows(w, T_AssemblyRef));
@@ -2541,10 +2549,11 @@ static WinmdCache *winmd_cache_get(const char *path) {
              max2(rows(w, T_ModuleRef), method_rows), 0),
         3);
     for (i = 1; i <= ntdef; i++) {
-      if (strcmp(typedef_name_at(w, i), "DocumentationAttribute") == 0) {
+      const char *tn = typedef_name_at(w, i);
+      if (doc_attr_ms == 0u && strcmp(tn, "DocumentationAttribute") == 0)
         typedef_method_range(w, i, &doc_attr_ms, &doc_attr_me);
-        break;
-      }
+      else if (os_attr_ms == 0u && strcmp(tn, "SupportedOSPlatformAttribute") == 0)
+        typedef_method_range(w, i, &os_attr_ms, &os_attr_me);
     }
     for (i = 0; i < nca; i++) {
       const uint8_t *row = w->tdata[T_CustomAttribute] + (size_t)i * w->rsz[T_CustomAttribute];
@@ -2552,7 +2561,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
       uint32_t ptag = parent & 0x1fu;
       uint32_t pidx = parent >> 5;
       uint32_t catype, ctag, cidx, val_idx;
-      int is_doc = 0;
+      int kind = 0; /* 1 = Documentation, 2 = SupportedOSPlatform */
       if (ptag != 0u && ptag != 3u) continue;
       if (ptag == 0u && (pidx < 1u || pidx > method_rows)) continue;
       if (ptag == 3u && (pidx < 1u || pidx > ntdef)) continue;
@@ -2564,22 +2573,25 @@ static WinmdCache *winmd_cache_get(const char *path) {
         uint32_t mcls = ridx(mr, mrp_sz);
         uint32_t mtag = mcls & 7u;
         uint32_t midx = mcls >> 3;
-        if (mtag == 0u && midx >= 1u && midx <= ntdef &&
-            strcmp(typedef_name_at(w, midx), "DocumentationAttribute") == 0)
-          is_doc = 1;
-        else if (mtag == 1u && midx >= 1u && midx <= rows(w, T_TypeRef) &&
-                 strcmp(typeref_name_at(w, midx), "DocumentationAttribute") == 0)
-          is_doc = 1;
+        const char *an = NULL;
+        if (mtag == 0u && midx >= 1u && midx <= ntdef) an = typedef_name_at(w, midx);
+        else if (mtag == 1u && midx >= 1u && midx <= rows(w, T_TypeRef)) an = typeref_name_at(w, midx);
+        if (an && strcmp(an, "DocumentationAttribute") == 0) kind = 1;
+        else if (an && strcmp(an, "SupportedOSPlatformAttribute") == 0) kind = 2;
       } else if (ctag == 2u && doc_attr_ms != 0u &&
                  cidx >= doc_attr_ms && cidx < doc_attr_me) {
-        is_doc = 1;
+        kind = 1;
+      } else if (ctag == 2u && os_attr_ms != 0u &&
+                 cidx >= os_attr_ms && cidx < os_attr_me) {
+        kind = 2;
       }
-      if (!is_doc) continue;
+      if (kind == 0) continue;
       val_idx = ridx(row + has_ca + ca_type, B);
-      if (ptag == 0u && g_winmd_cache.method_doc_blob[pidx] == 0u) {
-        g_winmd_cache.method_doc_blob[pidx] = val_idx;
-      } else if (ptag == 3u && g_winmd_cache.typedef_doc_blob[pidx] == 0u) {
-        g_winmd_cache.typedef_doc_blob[pidx] = val_idx;
+      {
+        uint32_t *mslot = kind == 1 ? g_winmd_cache.method_doc_blob : g_winmd_cache.method_os_blob;
+        uint32_t *tslot = kind == 1 ? g_winmd_cache.typedef_doc_blob : g_winmd_cache.typedef_os_blob;
+        if (ptag == 0u && mslot[pidx] == 0u) mslot[pidx] = val_idx;
+        else if (ptag == 3u && tslot[pidx] == 0u) tslot[pidx] = val_idx;
       }
     }
   }
@@ -2845,7 +2857,38 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       }
     }
   }
-  bputs(&b, "],\"missing\":[]}");
+  bputs(&b, "],\"min_os\":{");
+  {
+    int ofirst = 1;
+    uint32_t nsel = scan_methods ? (nf > 0 ? (uint32_t)nf : by_name_len) : 0u;
+    for (i = 0; i < nsel; i++) {
+      MethodBest *slot = nf > 0 ? &best[i] : &by_name[i];
+      const char *pl = NULL;
+      uint32_t plen = 0;
+      if (slot->row < 0) continue;
+      if (decode_doc_url(&w, wc->method_os_blob[slot->row + 1], &pl, &plen)) {
+        const uint8_t *row = w.tdata[T_MethodDef] + (size_t)slot->row * w.rsz[T_MethodDef] + 8;
+        if (!ofirst) bputc(&b, ',');
+        ofirst = 0;
+        bputj(&b, str_at(&w, ridx(row, S)));
+        bputc(&b, ':');
+        bputj_n(&b, pl, plen);
+      }
+    }
+    for (i = 1; i <= ntdef; i++) {
+      const char *pl = NULL;
+      uint32_t plen = 0;
+      if (ni == 0 || wanted_idx(typedef_name_at(&w, i), ifilt, ni) < 0) continue;
+      if (decode_doc_url(&w, wc->typedef_os_blob[i], &pl, &plen)) {
+        if (!ofirst) bputc(&b, ',');
+        ofirst = 0;
+        bputj(&b, typedef_name_at(&w, i));
+        bputc(&b, ':');
+        bputj_n(&b, pl, plen);
+      }
+    }
+  }
+  bputs(&b, "},\"missing\":[]}");
   free(ref_td);
   free(best);
   free(by_name);
@@ -3119,6 +3162,40 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       b.data[sle_count_pos + 2] = (char)((nsle >> 16) & 0xff);
       b.data[sle_count_pos + 3] = (char)((nsle >> 24) & 0xff);
     }
+    /* Trailing min_os: [SupportedOSPlatform("windowsX.Y.Z")] of selected
+     * methods and requested COM interfaces (WIR10). */
+    {
+      size_t os_count_pos = b.len;
+      uint32_t nos = 0;
+      uint32_t nsel = scan_methods ? (nf > 0 ? (uint32_t)nf : by_name_len) : 0u;
+      wir_u32(&b, 0); /* placeholder */
+      for (i = 0; i < nsel; i++) {
+        MethodBest *slot = nf > 0 ? &best[i] : &by_name[i];
+        const char *pl = NULL;
+        uint32_t plen = 0;
+        if (slot->row < 0) continue;
+        if (decode_doc_url(&w, wc->method_os_blob[slot->row + 1], &pl, &plen)) {
+          const uint8_t *row = w.tdata[T_MethodDef] + (size_t)slot->row * w.rsz[T_MethodDef] + 8;
+          wir_str(&b, str_at(&w, ridx(row, S)));
+          wir_str_n(&b, pl, plen);
+          nos++;
+        }
+      }
+      for (i = 1; i <= ntdef; i++) {
+        const char *pl = NULL;
+        uint32_t plen = 0;
+        if (ni == 0 || wanted_idx(typedef_name_at(&w, i), ifilt, ni) < 0) continue;
+        if (decode_doc_url(&w, wc->typedef_os_blob[i], &pl, &plen)) {
+          wir_str(&b, typedef_name_at(&w, i));
+          wir_str_n(&b, pl, plen);
+          nos++;
+        }
+      }
+      b.data[os_count_pos] = (char)(nos & 0xff);
+      b.data[os_count_pos + 1] = (char)((nos >> 8) & 0xff);
+      b.data[os_count_pos + 2] = (char)((nos >> 16) & 0xff);
+      b.data[os_count_pos + 3] = (char)((nos >> 24) & 0xff);
+    }
   }
 
   free(ref_td);
@@ -3206,6 +3283,130 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
   out = utf8_to_mbt_string(json, strlen(json));
   free(json);
   return out;
+}
+
+/* "Name\tDLL\tplatform\n" for every P/Invoke MethodDef (ImplMap DLL) that
+ * carries [SupportedOSPlatform]; sorted by name (check-min-os.sh). */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_winmd_os_table(moonbit_string_t path) {
+  char *p = mbt_string_to_utf8(path, NULL);
+  WinmdCache *wc;
+  Buf b = {0};
+  uint32_t i, S;
+  moonbit_string_t out;
+  if (!p) return utf8_to_mbt_string("", 0);
+  wc = winmd_cache_get(p);
+  free(p);
+  if (!wc) return utf8_to_mbt_string("", 0);
+  S = ssz(&wc->w);
+  for (i = 0; i < wc->method_rows; i++) {
+    uint32_t r = wc->method_by_name[i];
+    const char *pl = NULL, *dll;
+    uint32_t plen = 0;
+    const uint8_t *row;
+    if (wc->dll_of[r + 1] == 0u) continue;
+    if (!decode_doc_url(&wc->w, wc->method_os_blob[r + 1], &pl, &plen)) continue;
+    row = wc->w.tdata[T_MethodDef] + (size_t)r * wc->w.rsz[T_MethodDef] + 8;
+    dll = moduleref_dll(&wc->w, wc->dll_of[r + 1], S);
+    bputs(&b, str_at(&wc->w, ridx(row, S)));
+    bputc(&b, '\t');
+    bputs(&b, dll);
+    bputc(&b, '\t');
+    {
+      uint32_t k;
+      for (k = 0; k < plen; k++) bputc(&b, pl[k]);
+    }
+    bputc(&b, '\n');
+  }
+  if (!b.data) return utf8_to_mbt_string("", 0);
+  out = utf8_to_mbt_string(b.data, b.len);
+  free(b.data);
+  return out;
+}
+
+/* Sorted "key\tvalue..." TSV docs tables (_cache/win32-docs.tsv,
+ * _cache/winrt-docs.tsv from scripts/fetch-api-docs.sh): read once per
+ * process and path, binary-searched over byte offsets (no line index). */
+typedef struct { char *path; char *data; size_t len; } DocsTsv;
+static DocsTsv g_docs_tsv[4];
+
+static DocsTsv *docs_tsv_get(const char *path) {
+  int k, slot = -1;
+  size_t n = 0;
+  DocsTsv *d;
+  for (k = 0; k < 4; k++) {
+    if (g_docs_tsv[k].path && strcmp(g_docs_tsv[k].path, path) == 0) return &g_docs_tsv[k];
+    if (slot < 0 && !g_docs_tsv[k].path) slot = k;
+  }
+  if (slot < 0) return NULL;
+  d = &g_docs_tsv[slot];
+  d->data = read_file(path, &n);
+  d->path = strdup(path);
+  d->len = d->data ? n : 0;
+  return d;
+}
+
+/* 1 when the docs table exists and is non-empty. */
+MOONBIT_FFI_EXPORT
+int32_t win32_docs_available(moonbit_string_t path) {
+  char *p = mbt_string_to_utf8(path, NULL);
+  DocsTsv *d;
+  if (!p) return 0;
+  d = docs_tsv_get(p);
+  free(p);
+  return d && d->len > 0 ? 1 : 0;
+}
+
+/* Compare the key of the line at `ln` (up to '\t' / '\n' / end) with kz:
+ * <0, 0, >0 like strcmp (bytewise). */
+static int docs_cmp_line(const char *ln, size_t rem, const char *kz, size_t klen) {
+  size_t j = 0;
+  while (j < rem && ln[j] != '\t' && ln[j] != '\n') {
+    if (j >= klen) return 1; /* key is a proper prefix of the line key */
+    if ((unsigned char)ln[j] != (unsigned char)kz[j])
+      return (unsigned char)ln[j] < (unsigned char)kz[j] ? -1 : 1;
+    j++;
+  }
+  return j == klen ? 0 : -1; /* line key is a proper prefix of key */
+}
+
+/* The rest of the line after "key\t" ("" when absent). */
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_docs_lookup(moonbit_string_t path, moonbit_string_t key) {
+  char *p = mbt_string_to_utf8(path, NULL);
+  char *kz = mbt_string_to_utf8(key, NULL);
+  DocsTsv *d;
+  size_t lo = 0, hi, klen;
+  moonbit_string_t out = NULL;
+  if (!p || !kz) { free(p); free(kz); return utf8_to_mbt_string("", 0); }
+  d = docs_tsv_get(p);
+  free(p);
+  klen = strlen(kz);
+  hi = d ? d->len : 0;
+  /* Invariant: lo and hi are line starts (or len); the key, if present, is
+   * on a line starting in [lo, hi). */
+  while (lo < hi) {
+    size_t mid = lo + (hi - lo) / 2u, e;
+    int c;
+    while (mid > lo && d->data[mid - 1] != '\n') mid--;
+    c = docs_cmp_line(d->data + mid, d->len - mid, kz, klen);
+    if (c == 0) {
+      size_t s = mid + klen + 1;
+      e = s;
+      while (e < d->len && d->data[e] != '\n') e++;
+      out = s <= d->len ? utf8_to_mbt_string(d->data + s, e > s ? e - s : 0) : NULL;
+      break;
+    }
+    if (c < 0) {
+      e = mid;
+      while (e < d->len && d->data[e] != '\n') e++;
+      lo = e < d->len ? e + 1 : d->len;
+    } else {
+      hi = mid;
+    }
+  }
+  free(kz);
+  return out ? out : utf8_to_mbt_string("", 0);
 }
 
 MOONBIT_FFI_EXPORT

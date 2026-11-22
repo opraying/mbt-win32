@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Newdev"
 
 ///|
 /// `sizeof(SP_DEVINFO_DATA)` (x64 bytes).
+/// An SP_DEVINFO_DATA structure defines a device instance that is a member of a device information set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data>
 pub const SIZEOF_SP_DEVINFO_DATA : Int = 32
 ///|
 /// `sizeof(SP_DRVINFO_DATA_V2_W)` (x64 bytes).
+/// An SP_DRVINFO_DATA structure contains information about a driver. This structure is a member of a driver information list that can be associated with a particular device instance or globally with a device information set. (sp_drvinfo_data_v2_w)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/setupapi/ns-setupapi-sp_drvinfo_data_v2_w>
 pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int = 1568
 
@@ -53,10 +55,12 @@ pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int = 1560
 
 ///|
 /// Win32 API `DiInstallDevice` (`newdev.dll`).
+/// The DiInstallDevice function installs a specified driver that is preinstalled in the driver store on a specified device that is present in the system.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `driver_info_data`: `*SP_DRVINFO_DATA_V2_W` (addr; optional, 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -64,18 +68,22 @@ pub extern "C" fn di_install_device_sys(hwnd_parent : UInt64, device_info_set : 
 
 ///|
 /// Win32 API `DiInstallDriverW` (`newdev.dll`).
+/// The DiInstallDriver function preinstalls a driver in the driver store and then installs the driver on devices present in the system that the driver supports. (Unicode)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDriverW"
 
 ///|
 /// Win32 API `DiRollbackDriver` (`newdev.dll`).
+/// The DiRollbackDriver function rolls back the driver that is installed on a specified device.
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dirollbackdriver>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -83,9 +91,11 @@ pub extern "C" fn di_rollback_driver_sys(device_info_set : UInt64, device_info_d
 
 ///|
 /// Win32 API `DiShowUpdateDevice` (`newdev.dll`).
+/// The DiShowUpdateDevice function displays the Hardware Update wizard for a specified device.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dishowupdatedevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -93,8 +103,10 @@ pub extern "C" fn di_show_update_device_sys(hwnd_parent : UInt64, device_info_se
 
 ///|
 /// Win32 API `DiUninstallDevice` (`newdev.dll`).
+/// The DiUninstallDevice function uninstalls a device and removes its device node (devnode) from the system.
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -102,25 +114,30 @@ pub extern "C" fn di_uninstall_device_sys(hwnd_parent : UInt64, device_info_set 
 
 ///|
 /// Win32 API `DiUninstallDriverW` (`newdev.dll`).
+/// The DiUninstallDriver function removes a driver package from any devices it is installed on by installing those devices with another matching driver package, if available, or the null driver if no other matching driver package is available.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDriverW"
 
 ///|
 /// Win32 API `UpdateDriverForPlugAndPlayDevicesW` (`newdev.dll`).
+/// Given an INF file and a hardware ID, the UpdateDriverForPlugAndPlayDevices function installs updated drivers for devices that match the hardware ID. (Unicode)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `hardware_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `full_inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `b_reboot_required`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-updatedriverforplugandplaydevicesw>
 #cfg(platform="windows")
 pub extern "C" fn update_driver_for_plug_and_play_devices_w(hwnd_parent : UInt64, hardware_id : UInt64, full_inf_path : UInt64, install_flags : UInt32, b_reboot_required : UInt64) -> Int32 = "UpdateDriverForPlugAndPlayDevicesW"
 
 ///|
 /// `DiInstallDevice` (`newdev.dll`), idiomatic form of the raw `di_install_device_sys`.
+/// The DiInstallDevice function installs a specified driver that is preinstalled in the driver store on a specified device that is present in the system.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -146,6 +163,7 @@ pub fn di_install_device(device_info_set : UInt64, device_info_data : Bytes, hwn
 
 ///|
 /// `DiInstallDriverW` (`newdev.dll`), idiomatic form of the raw `di_install_driver_w`.
+/// The DiInstallDriver function preinstalls a driver in the driver store and then installs the driver on devices present in the system that the driver supports. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -171,6 +189,7 @@ pub fn di_install_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags? 
 
 ///|
 /// `DiRollbackDriver` (`newdev.dll`), idiomatic form of the raw `di_rollback_driver_sys`.
+/// The DiRollbackDriver function rolls back the driver that is installed on a specified device.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -195,6 +214,7 @@ pub fn di_rollback_driver(device_info_set : UInt64, device_info_data : Bytes, hw
 
 ///|
 /// `DiShowUpdateDevice` (`newdev.dll`), idiomatic form of the raw `di_show_update_device_sys`.
+/// The DiShowUpdateDevice function displays the Hardware Update wizard for a specified device.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -219,6 +239,7 @@ pub fn di_show_update_device(device_info_set : UInt64, device_info_data : Bytes,
 
 ///|
 /// `DiUninstallDevice` (`newdev.dll`), idiomatic form of the raw `di_uninstall_device_sys`.
+/// The DiUninstallDevice function uninstalls a device and removes its device node (devnode) from the system.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -243,6 +264,7 @@ pub fn di_uninstall_device(hwnd_parent : UInt64, device_info_set : UInt64, devic
 
 ///|
 /// `DiUninstallDriverW` (`newdev.dll`), idiomatic form of the raw `di_uninstall_driver_w`.
+/// The DiUninstallDriver function removes a driver package from any devices it is installed on by installing those devices with another matching driver package, if available, or the null driver if no other matching driver package is available.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -268,6 +290,7 @@ pub fn di_uninstall_driver(inf_path : String, hwnd_parent? : UInt64 = 0UL, flags
 
 ///|
 /// `UpdateDriverForPlugAndPlayDevicesW` (`newdev.dll`), idiomatic form of the raw `update_driver_for_plug_and_play_devices_w`.
+/// Given an INF file and a hardware ID, the UpdateDriverForPlugAndPlayDevices function installs updated drivers for devices that match the hardware ID. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

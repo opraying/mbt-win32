@@ -7,143 +7,188 @@ pub const WIN32_PACKAGE : String = "Imm"
 
 ///|
 /// Win32 API `ImmAssociateContext` (`IMM32.dll`).
+/// The ImmAssociateContext function (immdev.h) associates the specified input context with the specified window.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_associate_context(param0 : UInt64, param1 : UInt64) -> UInt64 = "ImmAssociateContext"
 
 ///|
 /// Win32 API `ImmAssociateContextEx` (`IMM32.dll`).
+/// The ImmAssociateContextEx function (immdev.h) changes the association between the input method context and the specified window or its children.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immassociatecontextex>
 #cfg(platform="windows")
 pub extern "C" fn imm_associate_context_ex(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> Int32 = "ImmAssociateContextEx"
 
 ///|
 /// Win32 API `ImmCreateContext` (`IMM32.dll`).
+/// The ImmCreateContext function (immdev.h) creates a new input context, allocating memory for the context and initializing it.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immcreatecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_create_context() -> UInt64 = "ImmCreateContext"
 
 ///|
 /// Win32 API `ImmDestroyContext` (`IMM32.dll`).
+/// The ImmDestroyContext function (immdev.h) releases the input context and frees associated memory.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdestroycontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_destroy_context(param0 : UInt64) -> Int32 = "ImmDestroyContext"
 
 ///|
 /// Win32 API `ImmDisableIME` (`IMM32.dll`).
+/// The ImmDisableIME function (immdev.h) disables the IME for a thread or for all threads in a process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisableime>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_ime(param0 : UInt32) -> Int32 = "ImmDisableIME"
 
 ///|
 /// Win32 API `ImmDisableLegacyIME` (`IMM32.dll`).
+/// The ImmDisableLegacyIME function (immdev.h) indicates that this thread is a Windows Store app UI thread.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisablelegacyime>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_legacy_ime() -> Int32 = "ImmDisableLegacyIME"
 
 ///|
 /// Win32 API `ImmDisableTextFrameService` (`IMM32.dll`).
+/// The ImmDisableTextFrameService function (immdev.h) is no longer available for use as of Windows Vista.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immdisabletextframeservice>
 #cfg(platform="windows")
 pub extern "C" fn imm_disable_text_frame_service(id_thread : UInt32) -> Int32 = "ImmDisableTextFrameService"
 
 ///|
 /// Win32 API `ImmGetCompositionStringW` (`IMM32.dll`).
+/// The ImmGetCompositionStringW (Unicode) function (immdev.h) retrieves information about the composition string.
 /// - `lp_buf`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetcompositionstringw>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_composition_string_w(param0 : UInt64, param1 : UInt32, lp_buf : UInt64, dw_buf_len : UInt32) -> Int32 = "ImmGetCompositionStringW"
 
 ///|
 /// Win32 API `ImmGetContext` (`IMM32.dll`).
+/// The ImmGetContext function (immdev.h) returns the input context associated with the specified window.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetcontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_context(param0 : UInt64) -> UInt64 = "ImmGetContext"
 
 ///|
 /// Win32 API `ImmGetConversionStatus` (`IMM32.dll`).
+/// The ImmGetConversionStatus function (immdev.h) retrieves the current conversion status.
 /// - `lpfdw_conversion`: ptr (addr; optional, 0=NULL)
 /// - `lpfdw_sentence`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_conversion_status_sys(param0 : UInt64, lpfdw_conversion : UInt64, lpfdw_sentence : UInt64) -> Int32 = "ImmGetConversionStatus"
 
 ///|
 /// Win32 API `ImmGetDefaultIMEWnd` (`IMM32.dll`).
+/// The ImmGetDefaultIMEWnd function (immdev.h) retrieves the default window handle to the IME class.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetdefaultimewnd>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_default_ime_wnd(param0 : UInt64) -> UInt64 = "ImmGetDefaultIMEWnd"
 
 ///|
 /// Win32 API `ImmGetDescriptionW` (`IMM32.dll`).
+/// The ImmGetDescriptionW (Unicode) function (immdev.h) copies the description of the IME to the specified buffer.
 /// - `lpsz_description`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetdescriptionw>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_description_w(param0 : UInt64, lpsz_description : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetDescriptionW"
 
 ///|
 /// Win32 API `ImmGetIMEFileNameW` (`IMM32.dll`).
+/// The ImmGetIMEFileNameW (Unicode) function (immdev.h) retrieves the file name of the IME associated with the specified input locale.
 /// - `lpsz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetimefilenamew>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_ime_file_name_w(param0 : UInt64, lpsz_file_name : UInt64, u_buf_len : UInt32) -> UInt32 = "ImmGetIMEFileNameW"
 
 ///|
 /// Win32 API `ImmGetOpenStatus` (`IMM32.dll`).
+/// The ImmGetOpenStatus function (immdev.h) determines whether the IME is open or closed.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetopenstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_open_status(param0 : UInt64) -> Int32 = "ImmGetOpenStatus"
 
 ///|
 /// Win32 API `ImmGetProperty` (`IMM32.dll`).
+/// The ImmGetProperty function (immdev.h) retrieves the property and capabilities of the IME associated with the specified input locale.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetproperty>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_property(param0 : UInt64, param1 : UInt32) -> UInt32 = "ImmGetProperty"
 
 ///|
 /// Win32 API `ImmGetVirtualKey` (`IMM32.dll`).
+/// The ImmGetVirtualKey function (immdev.h) retrieves the original virtual key value associated with a key input message that the IME has already processed.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetvirtualkey>
 #cfg(platform="windows")
 pub extern "C" fn imm_get_virtual_key(param0 : UInt64) -> UInt32 = "ImmGetVirtualKey"
 
 ///|
 /// Win32 API `ImmIsIME` (`IMM32.dll`).
+/// The ImmIsIME function (immdev.h) determines if the specified input locale has an IME.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immisime>
 #cfg(platform="windows")
 pub extern "C" fn imm_is_ime(param0 : UInt64) -> Int32 = "ImmIsIME"
 
 ///|
 /// Win32 API `ImmNotifyIME` (`IMM32.dll`).
+/// The ImmNotifyIME function (immdev.h) notifies the IME about changes to the status of the input context.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immnotifyime>
 #cfg(platform="windows")
 pub extern "C" fn imm_notify_ime(param0 : UInt64, dw_action : UInt32, dw_index : UInt32, dw_value : UInt32) -> Int32 = "ImmNotifyIME"
 
 ///|
 /// Win32 API `ImmReleaseContext` (`IMM32.dll`).
+/// The ImmReleaseContext function (immdev.h) releases the input context and unlocks the memory associated in the input context.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_release_context(param0 : UInt64, param1 : UInt64) -> Int32 = "ImmReleaseContext"
 
 ///|
 /// Win32 API `ImmSetConversionStatus` (`IMM32.dll`).
+/// The ImmSetConversionStatus function (immdev.h) sets the current conversion status.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetconversionstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_set_conversion_status(param0 : UInt64, param1 : UInt32, param2 : UInt32) -> Int32 = "ImmSetConversionStatus"
 
 ///|
 /// Win32 API `ImmSetOpenStatus` (`IMM32.dll`).
+/// The ImmSetOpenStatus function (immdev.h) opens or closes the IME.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetopenstatus>
 #cfg(platform="windows")
 pub extern "C" fn imm_set_open_status(param0 : UInt64, param1 : Int32) -> Int32 = "ImmSetOpenStatus"
 
 ///|
 /// Win32 API `ImmSimulateHotKey` (`IMM32.dll`).
+/// The ImmSimulateHotKey function (immdev.h) simulates the specified IME hot key, causing the same response as if the user presses the hot key in the specified window.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsimulatehotkey>
 #cfg(platform="windows")
 pub extern "C" fn imm_simulate_hot_key(param0 : UInt64, param1 : UInt32) -> Int32 = "ImmSimulateHotKey"
 
 ///|
 /// `ImmGetConversionStatus` (`IMM32.dll`), idiomatic form of the raw `imm_get_conversion_status_sys`.
+/// The ImmGetConversionStatus function (immdev.h) retrieves the current conversion status.
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immgetconversionstatus>

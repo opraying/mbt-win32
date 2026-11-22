@@ -398,7 +398,7 @@ fn method_sig(
   if is_mbt_keyword(fn_name) {
     fn_name = fn_name + "_"
   }
-  let mut notes = "///|\n/// Win32 API `\{m.name}` (`\{m.dll}`).\n"
+  let mut notes = "///|\n/// Win32 API `\{m.name}` (`\{m.dll}`).\n" + doc_line(win32_summary(m.name))
   let mut borrow_args = ""
   let seen_params : Map[String, Bool] = Map([])
   // By-value struct return (MSVC x64): sizes 1/2/4/8 come back in RAX; any
@@ -504,6 +504,7 @@ fn emit_method(
   nogil_group? : String = "",
   raw? : RawPtrConfig = RawPtrConfig::new(),
   doc_url? : String = "",
+  since? : String = "",
 ) -> String {
   let sig = method_sig(m, sizes, renames, raw)
   let mut params_s = ""
@@ -514,6 +515,9 @@ fn emit_method(
     params_s = params_s + "\{p.0} : \{p.1}"
   }
   let mut notes = sig.notes
+  if !since.is_empty() {
+    notes = notes + "/// - Since: \{since}\n"
+  }
   if !doc_url.is_empty() {
     notes = notes + "/// - Docs: <\{doc_url}>\n"
   }
@@ -529,6 +533,224 @@ fn emit_method(
     attrs = attrs + "#borrow(\{sig.borrow_args})\n"
   }
   "\{notes}\{attrs}pub extern \"C\" fn \{sig.fn_name}(\{params_s}) -> \{sig.ret} = \"\{symbol}\"\n"
+}
+
+///|
+/// C symbol prefix of the deferred (`GetProcAddress`) binding of `name` in `group`.
+pub fn lazy_symbol(group : String, name : String) -> String {
+  "win32_lazy_\{group}_\{name}"
+}
+
+///|
+/// API name → (first Windows build, `Since` label) from `[since]` overrides
+/// or winmd `[SupportedOSPlatform]`; build 0 = before Windows 10.
+pub fn method_since(
+  ir : UnitIr,
+  overrides : Map[String, Int],
+  name : String,
+) -> (Int, String)? {
+  match overrides.get(name) {
+    Some(b) => Some((b, "\{windows_release_name(b)} (build \{b}; `[since]`)"))
+    None =>
+      match ir.min_os.get(name) {
+        Some(pl) => Some((os_platform_build(pl), os_platform_label(pl)))
+        None => None
+      }
+  }
+}
+
+///|
+/// APIs of `ir` newer than `min_build` (sorted): bound lazily.
+pub fn lazy_methods(
+  ir : UnitIr,
+  min_build : Int,
+  overrides : Map[String, Int],
+) -> Array[String] {
+  let out : Array[String] = []
+  if min_build <= 0 {
+    return out
+  }
+  for m in sorted_methods(ir.methods) {
+    match method_since(ir, overrides, m.name) {
+      Some((b, _)) if b > min_build => out.push(m.name)
+      _ => ()
+    }
+  }
+  out
+}
+
+///|
+/// A Sys binding for an export newer than the floor: a `pub fn` with the
+/// extern's name and parameters that resolves the export with
+/// `GetProcAddress` on first use (`lazy.generated.c`; never a static
+/// import, so the EXE still loads on the floor) and raises
+/// `RequiresWindows` where it is missing.
+fn emit_lazy_method(
+  m : MethodIr,
+  group : String,
+  build : Int,
+  since : String,
+  min_build : Int,
+  sizes? : Map[String, Int] = Map([]),
+  renames? : Map[String, String] = Map([]),
+  raw? : RawPtrConfig = RawPtrConfig::new(),
+  doc_url? : String = "",
+  nogil? : Bool = false,
+) -> String {
+  let sig = method_sig(m, sizes, renames, raw)
+  let mut params_s = ""
+  let mut args_s = ""
+  for p in sig.params {
+    if !params_s.is_empty() {
+      params_s = params_s + ", "
+      args_s = args_s + ", "
+    }
+    params_s = params_s + "\{p.0} : \{p.1}"
+    args_s = args_s + p.0
+  }
+  let mut notes = sig.notes
+  notes = notes +
+    "/// - Since: \{since}. Newer than the floor (build \{min_build}): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing\n"
+  if !doc_url.is_empty() {
+    notes = notes + "/// - Docs: <\{doc_url}>\n"
+  }
+  if nogil {
+    notes = notes +
+      "/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved)\n"
+  }
+  let sym = lazy_symbol(group, m.name)
+  let raw_fn = "lazy_\{sig.fn_name}"
+  let ready_fn = "lazy_\{sig.fn_name}_ready"
+  let borrow = if sig.borrow_args.is_empty() {
+    ""
+  } else {
+    "#borrow(\{sig.borrow_args})\n"
+  }
+  let buf = StringBuilder()
+  buf.write_string(notes)
+  buf.write_string("#cfg(platform=\"windows\")\n")
+  buf.write_string(
+    "pub fn \{sig.fn_name}(\{params_s}) -> \{sig.ret} raise @Win32Runtime.Win32Failure {\n",
+  )
+  buf.write_string("  if \{ready_fn}() == 0 {\n")
+  buf.write_string(
+    "    raise @Win32Runtime.requires_windows(\"\{m.name}\", \{build})\n",
+  )
+  buf.write_string("  }\n")
+  buf.write_string("  \{raw_fn}(\{args_s})\n}\n\n")
+  buf.write_string("///|\n#cfg(platform=\"windows\")\n")
+  buf.write_string(
+    "extern \"C\" fn \{ready_fn}() -> Int = \"\{sym}_ready\"\n\n",
+  )
+  buf.write_string("///|\n#cfg(platform=\"windows\")\n\{borrow}")
+  buf.write_string(
+    "extern \"C\" fn \{raw_fn}(\{params_s}) -> \{sig.ret} = \"\{sym}\"\n",
+  )
+  buf.to_string()
+}
+
+///|
+/// `generated/<Pkg>/lazy.generated.c`: per API newer than the floor, a
+/// cached `GetProcAddress` slot (`win32_lazy_resolve`, System32 only), a
+/// `_ready` probe and a trampoline through the slot (GIL released around
+/// the call for `[nogil]` APIs). Prototypes mirror the MoonBit extern
+/// exactly, as in `nogil.generated.c`; no SDK headers.
+pub fn emit_lazy_c(
+  ir : UnitIr,
+  group : String,
+  deferred : Array[String],
+  builds : Map[String, Int],
+  renames? : Map[String, String] = Map([]),
+  raw? : RawPtrConfig = RawPtrConfig::new(),
+  nogil? : Array[String] = [],
+) -> String {
+  let want : Map[String, Bool] = Map([])
+  for n in deferred {
+    want.set(n, true)
+  }
+  let nogil_set : Map[String, Bool] = Map([])
+  for n in nogil {
+    nogil_set.set(n, true)
+  }
+  let buf = StringBuilder()
+  buf.write_string(
+    "// Generated by Win32Tools. Do not edit.\n// Lazy (GetProcAddress) bindings for opraying/win32/\{group} exports newer than\n// the windows-target.toml floor: never imported statically (see Win32Tools/TRANSLATOR.md).\n",
+  )
+  buf.write_string(
+    "#include <moonbit.h>\n#include <stdint.h>\n#include <stddef.h>\n\n#ifdef _WIN32\n",
+  )
+  buf.write_string(
+    "// Win32Runtime/availability.c, runtime.c\nvoid *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *name);\n",
+  )
+  if nogil.length() > 0 {
+    buf.write_string(
+      "int32_t win32_gil_release(void);\nvoid win32_gil_restore(int32_t token);\n__declspec(dllimport) unsigned long __stdcall GetLastError(void);\n__declspec(dllimport) void __stdcall SetLastError(unsigned long code);\n",
+    )
+  }
+  for m in sorted_methods(ir.methods) {
+    if !want.contains(m.name) {
+      continue
+    }
+    let sig = method_sig(m, ir.struct_sizes, renames, raw)
+    let cret = moon_to_c_type(sig.ret)
+    let mut decl_params = ""
+    let mut def_params = ""
+    let mut call_args = ""
+    let mut i = 0
+    for p in sig.params {
+      let ct = moon_to_c_type(p.1)
+      if i > 0 {
+        decl_params = decl_params + ", "
+        def_params = def_params + ", "
+        call_args = call_args + ", "
+      }
+      decl_params = decl_params + ct
+      def_params = def_params + "\{ct} a\{i}"
+      call_args = call_args + "a\{i}"
+      i = i + 1
+    }
+    if i == 0 {
+      decl_params = "void"
+      def_params = "void"
+    }
+    let sym = lazy_symbol(group, m.name)
+    let build = builds.get(m.name).unwrap_or(0)
+    buf.write_string("\n// \{m.name} (dll: \{m.dll}; since build \{build})\n")
+    buf.write_string(
+      "typedef \{cret} (__stdcall *\{sym}_fn)(\{decl_params});\n",
+    )
+    buf.write_string("static void *volatile \{sym}_slot;\n")
+    buf.write_string("MOONBIT_FFI_EXPORT int32_t \{sym}_ready(void) {\n")
+    buf.write_string("  void *p = \{sym}_slot;\n")
+    buf.write_string(
+      "  if (p == NULL) return win32_lazy_resolve(&\{sym}_slot, L\"\{m.dll}\", \"\{m.name}\") != NULL;\n",
+    )
+    buf.write_string("  return p != (void *)(uintptr_t)1;\n}\n")
+    buf.write_string("MOONBIT_FFI_EXPORT \{cret} \{sym}(\{def_params}) {\n")
+    let call = "((\{sym}_fn)\{sym}_slot)(\{call_args})"
+    if nogil_set.contains(m.name) {
+      buf.write_string("  int32_t tok = win32_gil_release();\n")
+      if cret == "void" {
+        buf.write_string("  \{call};\n")
+      } else {
+        buf.write_string("  \{cret} r = \{call};\n")
+      }
+      buf.write_string("  unsigned long err = GetLastError();\n")
+      buf.write_string("  win32_gil_restore(tok);\n  SetLastError(err);\n")
+      if cret != "void" {
+        buf.write_string("  return r;\n")
+      }
+    } else if cret == "void" {
+      buf.write_string("  \{call};\n")
+    } else {
+      buf.write_string("  return \{call};\n")
+    }
+    buf.write_string("}\n")
+  }
+  buf.write_string(
+    "\n#else\ntypedef int win32_lazy_\{group}_host_empty_unit;\n#endif\n",
+  )
+  buf.to_string()
 }
 
 ///|
@@ -736,11 +958,17 @@ pub fn emit_mbt(
   layouts? : Array[String] = [],
   offset_scope? : Bool = false,
   typed? : Map[String, String] = Map([]),
+  min_build? : Int = 0,
+  since? : Map[String, Int] = Map([]),
 ) -> String {
   let renames = typed_renames(ir, typed, renames)
   let nogil_set : Map[String, Bool] = Map([])
   for n in nogil {
     nogil_set.set(n, true)
+  }
+  let deferred_set : Map[String, Bool] = Map([])
+  for n in lazy_methods(ir, min_build, since) {
+    deferred_set.set(n, true)
   }
   let mut out = "// Generated by Win32Tools. Do not edit.\n"
   out = out + "// schema=\{ir.schema} group=\{group}\n"
@@ -771,10 +999,11 @@ pub fn emit_mbt(
   for k in sorted_keys {
     match ir.struct_sizes.get(k) {
       Some(sz) => {
-        out = out + "///|\n/// `sizeof(\{k})` (x64 bytes).\n"
+        let (ssum, slink) = win32_doc(k)
+        out = out + "///|\n/// `sizeof(\{k})` (x64 bytes).\n" + doc_line(ssum)
         match ir.doc_urls.get(k) {
           Some(url) => out = out + "/// Docs: <\{url}>\n"
-          None => ()
+          None => if !slink.is_empty() { out = out + "/// Docs: <\{slink}>\n" }
         }
         out = out + "pub const SIZEOF_\{k} : Int = \{sz}\n"
       }
@@ -829,18 +1058,52 @@ pub fn emit_mbt(
     let nogil_group = if nogil_set.contains(m.name) { group } else { "" }
     let doc_url = match ir.doc_urls.get(m.name) {
       Some(u) => u
-      None => ""
+      None => win32_doc(m.name).1
     }
-    out = out +
-      emit_method(m, sizes=ir.struct_sizes, renames~, nogil_group~, raw~, doc_url~) +
-      "\n"
+    match method_since(ir, since, m.name) {
+      Some((b, label)) if min_build > 0 && b > min_build =>
+        out = out +
+          emit_lazy_method(
+            m,
+            group,
+            b,
+            label,
+            min_build,
+            sizes=ir.struct_sizes,
+            renames~,
+            raw~,
+            doc_url~,
+            nogil=nogil_set.contains(m.name),
+          ) +
+          "\n"
+      found => {
+        let since_s = match found {
+          Some((_, label)) => label
+          None => ""
+        }
+        out = out +
+          emit_method(
+            m,
+            sizes=ir.struct_sizes,
+            renames~,
+            nogil_group~,
+            raw~,
+            doc_url~,
+            since=since_s,
+          ) +
+          "\n"
+      }
+    }
   }
   // Idiomatic wrappers ([typed]), derived from the same metadata.
   for m in sorted_methods(ir.methods) {
     guard typed.get(m.name) is Some(explicit) else { continue }
     let name = typed_name(ir, m.name, explicit)
     let sys_name = method_sig(m, ir.struct_sizes, renames, raw).fn_name
-    let doc_url = ir.doc_urls.get(m.name).unwrap_or("")
+    let doc_url = match ir.doc_urls.get(m.name) {
+      Some(u) => u
+      None => win32_doc(m.name).1
+    }
     match
       emit_typed_wrapper(
         m,
@@ -851,6 +1114,7 @@ pub fn emit_mbt(
         raw~,
         doc_url~,
         narrow_strings=!has_wide_twin(ir, m.name),
+        sys_raises=deferred_set.contains(m.name),
       ) {
       Ok(s) => out = out + s + "\n"
       Err(_) => () // reported by typed_problems before emitting
@@ -861,7 +1125,7 @@ pub fn emit_mbt(
     for iface in sorted_interfaces(ir.interfaces) {
       let doc_url = match ir.doc_urls.get(iface.name) {
         Some(u) => u
-        None => ""
+        None => win32_doc(iface.name).1
       }
       out = out + emit_interface(iface, sizes=ir.struct_sizes, doc_url~) + "\n"
     }
@@ -1245,7 +1509,9 @@ fn emit_com_method(
   for d in docs {
     doc = doc + d
   }
-  "///|\n/// vtable[\{m.slot}]: `\{iface_name}::\{m.name}`\n\{doc}pub fn \{iface_name}::\{fn_name}(\{sig_params}) -> \{ret_ty} {\n  \{body}\n}\n"
+  let (msum, mlink) = win32_doc("\{iface_name}.\{m.name}")
+  let mdocs = doc_line(msum) + (if mlink.is_empty() { "" } else { "/// Docs: <\{mlink}>\n" })
+  "///|\n/// vtable[\{m.slot}]: `\{iface_name}::\{m.name}`\n\{mdocs}\{doc}pub fn \{iface_name}::\{fn_name}(\{sig_params}) -> \{ret_ty} {\n  \{body}\n}\n"
 }
 
 ///|
@@ -1290,7 +1556,7 @@ fn emit_interface(
     " (inherits `\{iface.base}`)"
   }
   out = out + "///|\n"
-  out = out + "/// COM interface `\{iface.name}`\{inherits}.\n"
+  out = out + "/// COM interface `\{iface.name}`\{inherits}.\n" + doc_line(win32_summary(iface.name))
   if !doc_url.is_empty() {
     out = out + "/// Docs: <\{doc_url}>\n"
   }

@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Psapi"
 
 ///|
 /// `sizeof(MODULEINFO)` (x64 bytes).
+/// Contains the module load address, size, and entry point.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-moduleinfo>
 pub const SIZEOF_MODULEINFO : Int = 24
 ///|
 /// `sizeof(PERFORMANCE_INFORMATION)` (x64 bytes).
+/// Contains performance information. (PERFORMANCE_INFORMATION)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-performance_information>
 pub const SIZEOF_PERFORMANCE_INFORMATION : Int = 104
 ///|
 /// `sizeof(PROCESS_MEMORY_COUNTERS)` (x64 bytes).
+/// Contains the memory statistics for a process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/ns-psapi-process_memory_counters>
 pub const SIZEOF_PROCESS_MEMORY_COUNTERS : Int = 72
 
@@ -102,12 +105,14 @@ pub const OFF_PROCESS_MEMORY_COUNTERS_PeakPagefileUsage : Int = 64
 
 ///|
 /// Win32 API `K32EmptyWorkingSet` (`KERNEL32.dll`).
+/// Removes as many pages as possible from the working set of the specified process.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-emptyworkingset>
 #cfg(platform="windows")
 pub extern "C" fn k32_empty_working_set(h_process : UInt64) -> Int32 = "K32EmptyWorkingSet"
 
 ///|
 /// Win32 API `K32EnumProcessModules` (`KERNEL32.dll`).
+/// Retrieves a handle for each module in the specified process.
 /// - `lph_module`: ptr (buffer)
 /// - `lpcb_needed`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
@@ -117,6 +122,7 @@ pub extern "C" fn k32_enum_process_modules_sys(h_process : UInt64, lph_module : 
 
 ///|
 /// Win32 API `K32EnumProcessModulesEx` (`KERNEL32.dll`).
+/// Retrieves a handle for each module in the specified process that meets the specified filter criteria.
 /// - `lph_module`: ptr (buffer)
 /// - `lpcb_needed`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodulesex>
@@ -126,6 +132,7 @@ pub extern "C" fn k32_enum_process_modules_ex(h_process : UInt64, lph_module : B
 
 ///|
 /// Win32 API `K32EnumProcesses` (`KERNEL32.dll`).
+/// Retrieves the process identifier for each process object in the system.
 /// - `lpid_process`: ptr (buffer)
 /// - `lpcb_needed`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>
@@ -135,6 +142,7 @@ pub extern "C" fn k32_enum_processes_sys(lpid_process : Bytes, cb : UInt32, lpcb
 
 ///|
 /// Win32 API `K32GetModuleBaseNameA` (`KERNEL32.dll`).
+/// Retrieves the base name of the specified module. (Unicode)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_base_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulebasenamew>
@@ -143,6 +151,7 @@ pub extern "C" fn k32_get_module_base_name_a(h_process : UInt64, h_module : UInt
 
 ///|
 /// Win32 API `K32GetModuleBaseNameW` (`KERNEL32.dll`).
+/// Retrieves the base name of the specified module. (Unicode)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_base_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmodulebasenamew>
@@ -151,6 +160,7 @@ pub extern "C" fn k32_get_module_base_name_w(h_process : UInt64, h_module : UInt
 
 ///|
 /// Win32 API `K32GetModuleFileNameExA` (`KERNEL32.dll`).
+/// Retrieves the fully qualified path for the file containing the specified module. (Unicode)
 /// - `h_process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PSTR` (addr; 0=NULL)
@@ -160,6 +170,7 @@ pub extern "C" fn k32_get_module_file_name_ex_a(h_process : UInt64, h_module : U
 
 ///|
 /// Win32 API `K32GetModuleFileNameExW` (`KERNEL32.dll`).
+/// Retrieves the fully qualified path for the file containing the specified module. (Unicode)
 /// - `h_process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -169,6 +180,7 @@ pub extern "C" fn k32_get_module_file_name_ex_w(h_process : UInt64, h_module : U
 
 ///|
 /// Win32 API `K32GetModuleInformation` (`KERNEL32.dll`).
+/// Retrieves information about the specified module in the MODULEINFO structure.
 /// - `lpmodinfo`: `*MODULEINFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getmoduleinformation>
 #cfg(platform="windows")
@@ -177,6 +189,7 @@ pub extern "C" fn k32_get_module_information(h_process : UInt64, h_module : UInt
 
 ///|
 /// Win32 API `K32GetPerformanceInfo` (`KERNEL32.dll`).
+/// Retrieves the performance values contained in the PERFORMANCE_INFORMATION structure.
 /// - `p_performance_information`: `*PERFORMANCE_INFORMATION` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getperformanceinfo>
 #cfg(platform="windows")
@@ -197,6 +210,7 @@ pub extern "C" fn k32_get_process_image_file_name_w(h_process : UInt64, lp_image
 
 ///|
 /// Win32 API `K32GetProcessMemoryInfo` (`KERNEL32.dll`).
+/// Retrieves information about the memory usage of the specified process.
 /// - `ppsmem_counters`: `*PROCESS_MEMORY_COUNTERS` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo>
 #cfg(platform="windows")
@@ -205,12 +219,14 @@ pub extern "C" fn k32_get_process_memory_info(process : UInt64, ppsmem_counters 
 
 ///|
 /// Win32 API `K32InitializeProcessForWsWatch` (`KERNEL32.dll`).
+/// Initiates monitoring of the working set of the specified process.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-initializeprocessforwswatch>
 #cfg(platform="windows")
 pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int32 = "K32InitializeProcessForWsWatch"
 
 ///|
 /// `K32EnumProcessModules` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_process_modules_sys`.
+/// Retrieves a handle for each module in the specified process.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
@@ -232,6 +248,7 @@ pub fn k32_enum_process_modules(process : UInt64, lph_module : Bytes, cb : UInt3
 
 ///|
 /// `K32EnumProcesses` (`KERNEL32.dll`), idiomatic form of the raw `k32_enum_processes_sys`.
+/// Retrieves the process identifier for each process object in the system.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocesses>

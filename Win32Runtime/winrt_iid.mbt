@@ -290,9 +290,26 @@ pub const WINRT_SIG_GUID : String = "g16"
 pub const WINRT_SIG_OBJECT : String = "cinterface(IInspectable)"
 
 ///|
+let signature_iid_cache : Map[String, Guid] = Map([])
+
+///|
 /// IID of the parameterized instance described by `signature` (UUIDv5 over the
-/// WinRT pinterface namespace).
+/// WinRT pinterface namespace). Memoized per signature for the process (the
+/// SHA-1 costs ~4.5 µs; generated async wrappers ask for the same
+/// parameterized handler IIDs on every call); `Guid` is immutable.
 pub fn winrt_signature_iid(signature : String) -> Guid {
+  match signature_iid_cache.get(signature) {
+    Some(g) => g
+    None => {
+      let g = winrt_signature_iid_uncached(signature)
+      signature_iid_cache.set(signature, g)
+      g
+    }
+  }
+}
+
+///|
+fn winrt_signature_iid_uncached(signature : String) -> Guid {
   let ns : FixedArray[Byte] = [
     b'\x11', b'\xf4', b'\x7a', b'\xd5', b'\x7b', b'\x73', b'\x42', b'\xc0',
     b'\xab', b'\xae', b'\x87', b'\x8b', b'\x1e', b'\x16', b'\xad', b'\xee',
@@ -315,6 +332,29 @@ pub fn winrt_signature_iid(signature : String) -> Guid {
 ///|
 /// IID of `generic<args...>`, e.g.
 /// `winrt_parameterized_iid(IAsyncOperation\`1, [WINRT_SIG_STRING])`.
+let parameterized_iid_cache : Map[UInt, Array[(Guid, Array[String], Guid)]] = Map(
+  [],
+)
+
+///|
 pub fn winrt_parameterized_iid(generic_iid : Guid, args : Array[String]) -> Guid {
-  winrt_signature_iid(winrt_sig_pinterface(generic_iid, args))
+  // Memoized without building the signature string (formatting the generic
+  // GUID dominates once the SHA-1 is cached): bucket by `data1`, compare
+  // the GUID and the argument signatures.
+  let bucket = match parameterized_iid_cache.get(generic_iid.data1) {
+    Some(b) => b
+    None => {
+      let b = []
+      parameterized_iid_cache.set(generic_iid.data1, b)
+      b
+    }
+  }
+  for e in bucket {
+    if e.0 == generic_iid && e.1 == args {
+      return e.2
+    }
+  }
+  let g = winrt_signature_iid(winrt_sig_pinterface(generic_iid, args))
+  bucket.push((generic_iid, args.copy(), g))
+  g
 }

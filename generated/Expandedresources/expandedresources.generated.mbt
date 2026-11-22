@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Expandedresources"
 
 ///|
 /// Win32 API `GetExpandedResourceExclusiveCpuCount` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
+/// Gets the expected number of exclusive CPU sets that are available to the app when in Game Mode.
 /// - `exclusive_cpu_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-getexpandedresourceexclusivecpucount>
 #cfg(platform="windows")
@@ -15,6 +16,7 @@ pub extern "C" fn get_expanded_resource_exclusive_cpu_count(exclusive_cpu_count 
 
 ///|
 /// Win32 API `HasExpandedResources` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
+/// Gets the current resource state (that is, whether the app is running in Game Mode or shared mode).
 /// - `has_expanded_resources`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-hasexpandedresources>
 #cfg(platform="windows")
@@ -23,6 +25,7 @@ pub extern "C" fn has_expanded_resources(has_expanded_resources : Bytes) -> Int3
 
 ///|
 /// Win32 API `ReleaseExclusiveCpuSets` (`api-ms-win-gaming-expandedresources-l1-1-0.dll`).
+/// Opts out of CPU exclusivity, giving the app access to all cores, but at the cost of having to share them with other processes.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/expandedresources/nf-expandedresources-releaseexclusivecpusets>
 #cfg(platform="windows")
 pub extern "C" fn release_exclusive_cpu_sets() -> Int32 = "ReleaseExclusiveCpuSets"

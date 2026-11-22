@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "17"
+pub const WINRT_EMIT_SCHEMA : String = "20"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -113,6 +113,10 @@ pub struct RtTypeDef {
   values : Array[(String, Int64)]
   /// generic async interface: completion handler (generic) IID
   handler_guid : String
+  /// `[ContractVersion]`: API contract (`Windows.Foundation.UniversalApiContract`)
+  /// and version (`major << 16 | minor`); `""` / 0 when absent.
+  contract : String
+  contract_ver : Int
 }
 
 ///|
@@ -291,6 +295,8 @@ pub fn RtUnit::from_json_text(text : String) -> Result[RtUnit, String] {
       u: rt_str(t, "u"),
       values,
       handler_guid: rt_str(t, "handler_guid"),
+      contract: rt_str(t, "contract"),
+      contract_ver: rt_num(t, "contract_ver").to_int(),
     })
   }
   let refs : Map[String, RtType] = Map([])
@@ -660,6 +666,8 @@ priv struct RtEmitter {
   type_names : Map[String, Bool] // MoonBit type names already taken
   externals : Map[String, String] // full name -> package of a [winrt] dep
   implement : Map[String, Bool] // wrappers that get IFoo::implement
+  contracts : Map[String, (String, Int)] // full name -> ([ContractVersion] contract, major)
+  min_build : Int // windows-target.toml floor (0 = no guards)
   mut out : StringBuilder
   mut use_guid : Bool
   mut use_out : Bool
@@ -1192,8 +1200,21 @@ priv struct RtOut {
 }
 
 ///|
+/// A GUID literal as `winrt_guid(d1, d2, d3, d4)` integer arguments (no
+/// string parsing at run time: parsing cost ~1.4 µs per call on every
+/// `iid()` / QueryInterface / factory lookup).
 fn rt_guid_lit(g : String) -> String {
-  "winrt_guid(\"\{g}\")"
+  let parts = g.trim(char_set="{}").split("-").map(p => p.to_owned()).collect()
+  guard parts.length() == 5 &&
+    parts[0].length() == 8 &&
+    parts[1].length() == 4 &&
+    parts[2].length() == 4 &&
+    parts[3].length() == 4 &&
+    parts[4].length() == 12 else {
+    abort("WinRT: malformed GUID \{g}")
+  }
+  let up = fn(s : String) { s.to_upper() }
+  "winrt_guid(0x\{up(parts[0])}U, 0x\{up(parts[1])}, 0x\{up(parts[2])}, 0x\{up(parts[3])}\{up(parts[4])}UL)"
 }
 
 ///|
@@ -1515,6 +1536,8 @@ fn RtEmitter::emit_method(
   self.line("")
   self.line("///|")
   self.line("/// `\{td.name}::\{m.name}`\{kind} (vtable slot \{m.slot}).")
+  self.out.write_string(doc_line(winrt_member_summary(td.ns, td.name, m.abi)))
+  self.out.write_string(winrt_member_link(td.full_name(), m.abi))
   let params_s = if sig_params.length() == 0 {
     ""
   } else {
@@ -1671,6 +1694,30 @@ fn RtEmitter::recv_out(
 }
 
 ///|
+/// `/// - Since: …` for a type with `[ContractVersion]` (nothing otherwise).
+fn RtEmitter::since_doc(self : RtEmitter, full : String) -> Unit {
+  guard self.contracts.get(full) is Some((c, major)) else { return }
+  if contract_above_floor(c, major, self.min_build) {
+    self.line(
+      "/// - Since: \{contract_label(c, major)}. Newer than the floor (build \{self.min_build}): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.",
+    )
+  } else {
+    self.line("/// - Since: \{contract_label(c, major)}.")
+  }
+}
+
+///|
+/// The runtime guard line for `full` (a type newer than the floor), or "".
+fn RtEmitter::contract_guard(self : RtEmitter, full : String, indent : String) -> String {
+  guard self.contracts.get(full) is Some((c, major)) else { return "" }
+  if !contract_above_floor(c, major, self.min_build) {
+    return ""
+  }
+  let build = contract_build(c, major).unwrap_or(0)
+  "\{indent}@Win32Runtime.require_api_contract(\"\{c}\", \{major}, \{build}, api=\"\{full}\")\n"
+}
+
+///|
 /// Emit an interface wrapper (struct + iid + helpers + one fn per method).
 fn RtEmitter::emit_wrapper(
   self : RtEmitter,
@@ -1694,6 +1741,8 @@ fn RtEmitter::emit_wrapper(
   self.line("")
   self.line("///|")
   self.line("/// \{doc}: an owned interface pointer.")
+  self.out.write_string(doc_line(winrt_type_summary(td.ns, td.name)))
+  self.since_doc(td.full_name())
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("pub struct \{wrapper} {")
   self.line("  priv ptr : @Win32Runtime.ComPtr")
@@ -1735,6 +1784,10 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::query(obj : @Win32Runtime.ComPtr) -> \{wrapper} raise @Win32Runtime.Win32Failure {",
   )
+  let guard_q = if targs.is_empty() { self.contract_guard(td.full_name(), "  ") } else { "" }
+  if !guard_q.is_empty() {
+    self.out.write_string(guard_q)
+  }
   self.line("  \{wrapper}::{ ptr: obj.query_interface(\{wrapper}::iid()) }")
   self.line("}")
   self.line("")
@@ -2163,6 +2216,8 @@ fn RtEmitter::emit_family(
     "/// Optional arguments select the overload; giving only some of one overload's",
   )
   self.line("/// extra arguments raises `E_INVALIDARG`.")
+  self.out.write_string(doc_line(winrt_member_summary(td.ns, td.name, longest.abi)))
+  self.out.write_string(winrt_member_link(td.full_name(), longest.abi))
   let params_s = if sig_s.is_empty() { "" } else { ", " + sig_s.join(", ") }
   self.line(
     "pub fn \{wrapper}::\{public}(self : \{wrapper}\{params_s}) -> \{ret} raise @Win32Runtime.Win32Failure {",
@@ -2291,6 +2346,7 @@ fn RtEmitter::emit_enum(self : RtEmitter, td : RtTypeDef) -> Unit {
     self.line("")
     self.line("///|")
     self.line("/// `\{td.full_name()}::\{name}` = `\{lit}`.")
+    self.out.write_string(doc_line(winrt_summary("F:\{td.full_name()}.\{name}")))
     self.line("pub const \{prefix}_\{winrt_screaming(name)} : \{ty} = \{lit}")
   }
   match self.enums.get(td.full_name()) {
@@ -2328,6 +2384,8 @@ fn RtEmitter::emit_enum_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> 
   self.line("/// `\{td.full_name()}` (WinRT enum, Int32). `\{other}(v)` carries values")
   self.line("/// newer than this projection; `to_int` / `from_int` give the ABI value")
   self.line("/// (the `\{prefix_of(td)}_*` constants stay for `Int` interop).")
+  self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
+  self.since_doc(td.full_name())
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("#derive(Eq, Hash, Debug)")
   self.line("pub(all) enum \{mbt} {")
@@ -2414,6 +2472,8 @@ fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) ->
   self.line("/// `\{td.full_name()}` (WinRT `[Flags]` enum, UInt32): the raw bits, combined")
   self.line("/// with `|` (e.g. `\{mbt}::\{fns[fns.length() - 1]}() | ...`); the")
   self.line("/// `\{prefix_of(td)}_*` constants stay for `UInt` interop.")
+  self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
+  self.since_doc(td.full_name())
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("#derive(Eq, Hash, Debug)")
   self.line("pub(all) struct \{mbt}(UInt)")
@@ -2522,6 +2582,7 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
   self.line(
     "/// `\{s.full}` (WinRT struct; \{s.size} bytes, align \{s.align}).",
   )
+  self.out.write_string(doc_line(winrt_summary("T:\{s.full}")))
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{s.full.to_lower()}>")
   // Debug for assert_eq / debug(); Hash only when every field is hashable
   // (core has no `Hash for Float`).
@@ -2590,6 +2651,8 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
   self.line("")
   self.line("///|")
   self.line("/// Runtime class name of `\{td.full_name()}`.")
+  self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
+  self.since_doc(td.full_name())
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
   self.line("pub const \{cls_const} : String = \"\{td.full_name()}\"")
   if !td.sig.is_empty() && !td.sig.contains("?") {
@@ -2623,6 +2686,7 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           self.line(
             "pub fn \{snake}_new() -> \{w} raise @Win32Runtime.Win32Failure {",
           )
+          self.out.write_string(self.contract_guard(td.full_name(), "  "))
           self.line("  let obj = @Roapi.ro_activate_instance(\{cls_const})")
           self.line("  defer ignore(obj.release())")
           self.line("  \{w}::query(obj)")
@@ -2632,6 +2696,7 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           self.line(
             "pub fn \{snake}_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {",
           )
+          self.out.write_string(self.contract_guard(td.full_name(), "  "))
           self.line("  @Roapi.ro_activate_instance(\{cls_const})")
           self.line("}")
         }
@@ -2661,7 +2726,10 @@ fn RtEmitter::emit_factory(
       self.line(
         "/// `\{td.name}` \{what} (`\{rt_short(iface)}`, via RoGetActivationFactory).",
       )
+      self.since_doc(iface)
       self.line("pub fn \{acc}() -> \{w} raise @Win32Runtime.Win32Failure {")
+      self.out.write_string(self.contract_guard(td.full_name(), "  "))
+      self.out.write_string(self.contract_guard(iface, "  "))
       self.line(
         "  \{w}::from_com(@Roapi.ro_get_activation_factory(\{cls_const}, \{w}::iid()))",
       )
@@ -2689,7 +2757,14 @@ pub fn emit_winrt_mbt(
   generics? : Array[String] = [],
   externals? : Map[String, String] = Map([]),
   implement? : Array[String] = [],
+  min_build? : Int = 0,
 ) -> String {
+  let contracts : Map[String, (String, Int)] = Map([])
+  for t in unit.types {
+    if !t.contract.is_empty() {
+      contracts.set(t.full_name(), (t.contract, t.contract_ver >> 16))
+    }
+  }
   let ifaces : Map[String, String] = Map([])
   let type_names : Map[String, Bool] = Map([])
   let defs : Map[String, RtTypeDef] = Map([])
@@ -2761,6 +2836,8 @@ pub fn emit_winrt_mbt(
     type_names,
     externals,
     implement: Map(implement.map(n => (n, true))),
+    contracts,
+    min_build,
     out: StringBuilder(),
     use_guid: false,
     use_out: false,
@@ -2832,7 +2909,7 @@ pub fn emit_winrt_mbt(
   head.write_string("pub const WINRT_NAMESPACE : String = \"\{ns}\"\n")
   if body.use_guid {
     head.write_string(
-      "\n///|\nfn winrt_guid(s : String) -> @Win32Runtime.Guid {\n  match @Win32Runtime.Guid::parse(s) {\n    Some(g) => g\n    None => abort(\"WinRT: malformed GUID literal \" + s)\n  }\n}\n",
+      "\n///|\nfn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {\n  let b = fn(s : Int) { (d4 >> s).to_byte() }\n  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))\n}\n",
     )
   }
   if body.use_out {

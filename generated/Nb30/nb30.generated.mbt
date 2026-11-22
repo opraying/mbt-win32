@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Nb30"
 
 ///|
 /// `sizeof(NCB)` (x64 bytes).
+/// The NCB structure represents a network control block.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-ncb>
 pub const SIZEOF_NCB : Int = 96
 
@@ -58,7 +59,9 @@ pub const OFF_NCB_ncb_event : Int = 88
 
 ///|
 /// Win32 API `Netbios` (`NETAPI32.dll`).
+/// The Netbios function interprets and executes the specified network control block (NCB).
 /// - `pncb`: `*NCB` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nb30/nf-nb30-netbios>
 #cfg(platform="windows")
 #borrow(pncb)

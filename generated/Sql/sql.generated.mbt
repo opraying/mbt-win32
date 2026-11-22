@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Sql"
 
 ///|
 /// Win32 API `SQLAllocConnect` (`ODBC32.dll`).
+/// SQLAllocConnect Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `connection_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlallocconnect-function>
@@ -16,6 +17,7 @@ pub extern "C" fn sql_alloc_connect(environment_handle : UInt64, connection_hand
 
 ///|
 /// Win32 API `SQLAllocEnv` (`ODBC32.dll`).
+/// SQLAllocEnv Function
 /// - `environment_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlallocenv-function>
 #cfg(platform="windows")
@@ -24,6 +26,7 @@ pub extern "C" fn sql_alloc_env(environment_handle : Bytes) -> Int16 = "SQLAlloc
 
 ///|
 /// Win32 API `SQLAllocHandle` (`ODBC32.dll`).
+/// SQLAllocHandle Function
 /// - `input_handle`: ptr (addr; 0=NULL)
 /// - `output_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlallochandle-function>
@@ -33,6 +36,7 @@ pub extern "C" fn sql_alloc_handle(handle_type : Int16, input_handle : UInt64, o
 
 ///|
 /// Win32 API `SQLAllocStmt` (`ODBC32.dll`).
+/// SQLAllocStmt Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `statement_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlallocstmt-function>
@@ -42,6 +46,7 @@ pub extern "C" fn sql_alloc_stmt(connection_handle : UInt64, statement_handle : 
 
 ///|
 /// Win32 API `SQLBindCol` (`ODBC32.dll`).
+/// SQLBindCol Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `target_value`: ptr (addr; optional, 0=NULL)
 /// - `str_len_or_ind`: ptr (addr; optional, 0=NULL)
@@ -60,6 +65,7 @@ pub extern "C" fn sql_bind_param(statement_handle : UInt64, parameter_number : U
 
 ///|
 /// Win32 API `SQLCancel` (`ODBC32.dll`).
+/// SQLCancel Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcancel-function>
 #cfg(platform="windows")
@@ -67,6 +73,7 @@ pub extern "C" fn sql_cancel(statement_handle : UInt64) -> Int16 = "SQLCancel"
 
 ///|
 /// Win32 API `SQLCancelHandle` (`ODBC32.dll`).
+/// SQLCancelHandle Function
 /// - `input_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcancelhandle-function>
 #cfg(platform="windows")
@@ -74,6 +81,7 @@ pub extern "C" fn sql_cancel_handle(handle_type : Int16, input_handle : UInt64) 
 
 ///|
 /// Win32 API `SQLCloseCursor` (`ODBC32.dll`).
+/// SQLCloseCursor Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlclosecursor-function>
 #cfg(platform="windows")
@@ -81,6 +89,7 @@ pub extern "C" fn sql_close_cursor(statement_handle : UInt64) -> Int16 = "SQLClo
 
 ///|
 /// Win32 API `SQLColAttribute` (`ODBC32.dll`).
+/// SQLColAttribute Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `character_attribute`: ptr (addr; optional, 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -91,6 +100,7 @@ pub extern "C" fn sql_col_attribute(statement_handle : UInt64, column_number : U
 
 ///|
 /// Win32 API `SQLColumns` (`ODBC32.dll`).
+/// SQLColumns Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `catalog_name`: ptr (addr; optional, 0=NULL)
 /// - `schema_name`: ptr (addr; optional, 0=NULL)
@@ -102,6 +112,7 @@ pub extern "C" fn sql_columns(statement_handle : UInt64, catalog_name : UInt64, 
 
 ///|
 /// Win32 API `SQLCompleteAsync` (`ODBC32.dll`).
+/// SQLCompleteAsync Function
 /// - `handle`: ptr (addr; 0=NULL)
 /// - `async_ret_code_ptr`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcompleteasync-function>
@@ -111,6 +122,7 @@ pub extern "C" fn sql_complete_async(handle_type : Int16, handle : UInt64, async
 
 ///|
 /// Win32 API `SQLConnect` (`ODBC32.dll`).
+/// SQLConnect Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `server_name`: ptr (addr; 0=NULL)
 /// - `user_name`: ptr (addr; 0=NULL)
@@ -121,6 +133,7 @@ pub extern "C" fn sql_connect(connection_handle : UInt64, server_name : UInt64, 
 
 ///|
 /// Win32 API `SQLCopyDesc` (`ODBC32.dll`).
+/// SQLCopyDesc Function
 /// - `source_desc_handle`: ptr (addr; 0=NULL)
 /// - `target_desc_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlcopydesc-function>
@@ -129,6 +142,7 @@ pub extern "C" fn sql_copy_desc(source_desc_handle : UInt64, target_desc_handle 
 
 ///|
 /// Win32 API `SQLDataSources` (`ODBC32.dll`).
+/// SQLDataSources Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `server_name`: ptr (addr; optional, 0=NULL)
 /// - `name_length1ptr`: ptr (addr; optional, 0=NULL)
@@ -140,6 +154,7 @@ pub extern "C" fn sql_data_sources(environment_handle : UInt64, direction : UInt
 
 ///|
 /// Win32 API `SQLDescribeCol` (`ODBC32.dll`).
+/// SQLDescribeCol Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `column_name`: ptr (addr; optional, 0=NULL)
 /// - `name_length`: ptr (addr; optional, 0=NULL)
@@ -153,6 +168,7 @@ pub extern "C" fn sql_describe_col(statement_handle : UInt64, column_number : UI
 
 ///|
 /// Win32 API `SQLDisconnect` (`ODBC32.dll`).
+/// SQLDisconnect Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqldisconnect-function>
 #cfg(platform="windows")
@@ -160,6 +176,7 @@ pub extern "C" fn sql_disconnect(connection_handle : UInt64) -> Int16 = "SQLDisc
 
 ///|
 /// Win32 API `SQLEndTran` (`ODBC32.dll`).
+/// SQLEndTran Function
 /// - `handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlendtran-function>
 #cfg(platform="windows")
@@ -167,6 +184,7 @@ pub extern "C" fn sql_end_tran(handle_type : Int16, handle : UInt64, completion_
 
 ///|
 /// Win32 API `SQLError` (`ODBC32.dll`).
+/// SQLError Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `statement_handle`: ptr (addr; 0=NULL)
@@ -180,6 +198,7 @@ pub extern "C" fn sql_error(environment_handle : UInt64, connection_handle : UIn
 
 ///|
 /// Win32 API `SQLExecDirect` (`ODBC32.dll`).
+/// SQLExecDirect Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `statement_text`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlexecdirect-function>
@@ -188,6 +207,7 @@ pub extern "C" fn sql_exec_direct(statement_handle : UInt64, statement_text : UI
 
 ///|
 /// Win32 API `SQLExecute` (`ODBC32.dll`).
+/// SQLExecute Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlexecute-function>
 #cfg(platform="windows")
@@ -195,6 +215,7 @@ pub extern "C" fn sql_execute(statement_handle : UInt64) -> Int16 = "SQLExecute"
 
 ///|
 /// Win32 API `SQLFetch` (`ODBC32.dll`).
+/// SQLFetch Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfetch-function>
 #cfg(platform="windows")
@@ -202,6 +223,7 @@ pub extern "C" fn sql_fetch(statement_handle : UInt64) -> Int16 = "SQLFetch"
 
 ///|
 /// Win32 API `SQLFetchScroll` (`ODBC32.dll`).
+/// SQLFetchScroll Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfetchscroll-function>
 #cfg(platform="windows")
@@ -209,6 +231,7 @@ pub extern "C" fn sql_fetch_scroll(statement_handle : UInt64, fetch_orientation 
 
 ///|
 /// Win32 API `SQLFreeConnect` (`ODBC32.dll`).
+/// SQLFreeConnect Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfreeconnect-function>
 #cfg(platform="windows")
@@ -216,6 +239,7 @@ pub extern "C" fn sql_free_connect(connection_handle : UInt64) -> Int16 = "SQLFr
 
 ///|
 /// Win32 API `SQLFreeEnv` (`ODBC32.dll`).
+/// SQLFreeEnv Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfreeenv-function>
 #cfg(platform="windows")
@@ -223,6 +247,7 @@ pub extern "C" fn sql_free_env(environment_handle : UInt64) -> Int16 = "SQLFreeE
 
 ///|
 /// Win32 API `SQLFreeHandle` (`ODBC32.dll`).
+/// SQLFreeHandle Function
 /// - `handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfreehandle-function>
 #cfg(platform="windows")
@@ -230,6 +255,7 @@ pub extern "C" fn sql_free_handle(handle_type : Int16, handle : UInt64) -> Int16
 
 ///|
 /// Win32 API `SQLFreeStmt` (`ODBC32.dll`).
+/// SQLFreeStmt Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlfreestmt-function>
 #cfg(platform="windows")
@@ -237,6 +263,7 @@ pub extern "C" fn sql_free_stmt(statement_handle : UInt64, option : UInt16) -> I
 
 ///|
 /// Win32 API `SQLGetConnectAttr` (`ODBC32.dll`).
+/// SQLGetConnectAttr Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - `string_length_ptr`: ptr (addr; optional, 0=NULL)
@@ -246,6 +273,7 @@ pub extern "C" fn sql_get_connect_attr(connection_handle : UInt64, attribute : I
 
 ///|
 /// Win32 API `SQLGetConnectOption` (`ODBC32.dll`).
+/// SQLGetConnectOption Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlgetconnectoption-function>
@@ -254,6 +282,7 @@ pub extern "C" fn sql_get_connect_option(connection_handle : UInt64, option : UI
 
 ///|
 /// Win32 API `SQLGetCursorName` (`ODBC32.dll`).
+/// SQLGetCursorName Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `cursor_name`: ptr (addr; optional, 0=NULL)
 /// - `name_length_ptr`: ptr (addr; optional, 0=NULL)
@@ -263,6 +292,7 @@ pub extern "C" fn sql_get_cursor_name(statement_handle : UInt64, cursor_name : U
 
 ///|
 /// Win32 API `SQLGetData` (`ODBC32.dll`).
+/// SQLGetData Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `target_value`: ptr (addr; optional, 0=NULL)
 /// - `str_len_or_ind_ptr`: ptr (addr; optional, 0=NULL)
@@ -272,6 +302,7 @@ pub extern "C" fn sql_get_data(statement_handle : UInt64, column_number : UInt16
 
 ///|
 /// Win32 API `SQLGetDescField` (`ODBC32.dll`).
+/// SQLGetDescField Function
 /// - `descriptor_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -281,6 +312,7 @@ pub extern "C" fn sql_get_desc_field(descriptor_handle : UInt64, rec_number : In
 
 ///|
 /// Win32 API `SQLGetDescRec` (`ODBC32.dll`).
+/// SQLGetDescRec Function
 /// - `descriptor_handle`: ptr (addr; 0=NULL)
 /// - `name`: ptr (addr; optional, 0=NULL)
 /// - `string_length_ptr`: ptr (addr; optional, 0=NULL)
@@ -296,6 +328,7 @@ pub extern "C" fn sql_get_desc_rec(descriptor_handle : UInt64, rec_number : Int1
 
 ///|
 /// Win32 API `SQLGetDiagField` (`ODBC32.dll`).
+/// SQLGetDiagField Function
 /// - `handle`: ptr (addr; 0=NULL)
 /// - `diag_info`: ptr (addr; optional, 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -305,6 +338,7 @@ pub extern "C" fn sql_get_diag_field(handle_type : Int16, handle : UInt64, rec_n
 
 ///|
 /// Win32 API `SQLGetDiagRec` (`ODBC32.dll`).
+/// SQLGetDiagRec Function
 /// - `handle`: ptr (addr; 0=NULL)
 /// - `sqlstate`: ptr (addr; optional, 0=NULL)
 /// - `native_error`: ptr (buffer)
@@ -317,6 +351,7 @@ pub extern "C" fn sql_get_diag_rec(handle_type : Int16, handle : UInt64, rec_num
 
 ///|
 /// Win32 API `SQLGetEnvAttr` (`ODBC32.dll`).
+/// SQLGetEnvAttr Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -326,6 +361,7 @@ pub extern "C" fn sql_get_env_attr(environment_handle : UInt64, attribute : Int3
 
 ///|
 /// Win32 API `SQLGetFunctions` (`ODBC32.dll`).
+/// SQLGetFunctions Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `supported`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlgetfunctions-function>
@@ -334,6 +370,7 @@ pub extern "C" fn sql_get_functions(connection_handle : UInt64, function_id : UI
 
 ///|
 /// Win32 API `SQLGetInfo` (`ODBC32.dll`).
+/// SQLGetInfo Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `info_value`: ptr (addr; optional, 0=NULL)
 /// - `string_length_ptr`: ptr (addr; optional, 0=NULL)
@@ -343,6 +380,7 @@ pub extern "C" fn sql_get_info(connection_handle : UInt64, info_type : UInt16, i
 
 ///|
 /// Win32 API `SQLGetStmtAttr` (`ODBC32.dll`).
+/// SQLGetStmtAttr Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -352,6 +390,7 @@ pub extern "C" fn sql_get_stmt_attr(statement_handle : UInt64, attribute : Int32
 
 ///|
 /// Win32 API `SQLGetStmtOption` (`ODBC32.dll`).
+/// SQLGetStmtOption Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlgetstmtoption-function>
@@ -360,6 +399,7 @@ pub extern "C" fn sql_get_stmt_option(statement_handle : UInt64, option : UInt16
 
 ///|
 /// Win32 API `SQLGetTypeInfo` (`ODBC32.dll`).
+/// SQLGetTypeInfo Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlgettypeinfo-function>
 #cfg(platform="windows")
@@ -367,6 +407,7 @@ pub extern "C" fn sql_get_type_info(statement_handle : UInt64, data_type : Int16
 
 ///|
 /// Win32 API `SQLNumResultCols` (`ODBC32.dll`).
+/// SQLNumResultCols Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `column_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlnumresultcols-function>
@@ -376,6 +417,7 @@ pub extern "C" fn sql_num_result_cols(statement_handle : UInt64, column_count : 
 
 ///|
 /// Win32 API `SQLParamData` (`ODBC32.dll`).
+/// SQLParamData Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlparamdata-function>
@@ -384,6 +426,7 @@ pub extern "C" fn sql_param_data(statement_handle : UInt64, value : UInt64) -> I
 
 ///|
 /// Win32 API `SQLPrepare` (`ODBC32.dll`).
+/// SQLPrepare Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `statement_text`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlprepare-function>
@@ -392,6 +435,7 @@ pub extern "C" fn sql_prepare(statement_handle : UInt64, statement_text : UInt64
 
 ///|
 /// Win32 API `SQLPutData` (`ODBC32.dll`).
+/// SQLPutData Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `data`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlputdata-function>
@@ -400,6 +444,7 @@ pub extern "C" fn sql_put_data(statement_handle : UInt64, data : UInt64, str_len
 
 ///|
 /// Win32 API `SQLRowCount` (`ODBC32.dll`).
+/// SQLRowCount Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `row_count`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlrowcount-function>
@@ -409,6 +454,7 @@ pub extern "C" fn sql_row_count(statement_handle : UInt64, row_count : Bytes) ->
 
 ///|
 /// Win32 API `SQLSetConnectAttr` (`ODBC32.dll`).
+/// SQLSetConnectAttr Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetconnectattr-function>
@@ -417,6 +463,7 @@ pub extern "C" fn sql_set_connect_attr(connection_handle : UInt64, attribute : I
 
 ///|
 /// Win32 API `SQLSetConnectOption` (`ODBC32.dll`).
+/// SQLSetConnectOption Function
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetconnectoption-function>
 #cfg(platform="windows")
@@ -424,6 +471,7 @@ pub extern "C" fn sql_set_connect_option(connection_handle : UInt64, option : UI
 
 ///|
 /// Win32 API `SQLSetCursorName` (`ODBC32.dll`).
+/// SQLSetCursorName Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `cursor_name`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetcursorname-function>
@@ -432,6 +480,7 @@ pub extern "C" fn sql_set_cursor_name(statement_handle : UInt64, cursor_name : U
 
 ///|
 /// Win32 API `SQLSetDescField` (`ODBC32.dll`).
+/// SQLSetDescField Function
 /// - `descriptor_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetdescfield-function>
@@ -440,6 +489,7 @@ pub extern "C" fn sql_set_desc_field(descriptor_handle : UInt64, rec_number : In
 
 ///|
 /// Win32 API `SQLSetDescRec` (`ODBC32.dll`).
+/// SQLSetDescRec Function
 /// - `descriptor_handle`: ptr (addr; 0=NULL)
 /// - `data`: ptr (addr; optional, 0=NULL)
 /// - `string_length`: ptr (addr; optional, 0=NULL)
@@ -450,6 +500,7 @@ pub extern "C" fn sql_set_desc_rec(descriptor_handle : UInt64, rec_number : Int1
 
 ///|
 /// Win32 API `SQLSetEnvAttr` (`ODBC32.dll`).
+/// SQLSetEnvAttr Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetenvattr-function>
@@ -458,6 +509,7 @@ pub extern "C" fn sql_set_env_attr(environment_handle : UInt64, attribute : Int3
 
 ///|
 /// Win32 API `SQLSetParam` (`ODBC32.dll`).
+/// SQLSetParam Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `parameter_value`: ptr (addr; 0=NULL)
 /// - `str_len_or_ind`: ptr (buffer)
@@ -468,6 +520,7 @@ pub extern "C" fn sql_set_param(statement_handle : UInt64, parameter_number : UI
 
 ///|
 /// Win32 API `SQLSetStmtAttr` (`ODBC32.dll`).
+/// SQLSetStmtAttr Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetstmtattr-function>
@@ -476,6 +529,7 @@ pub extern "C" fn sql_set_stmt_attr(statement_handle : UInt64, attribute : Int32
 
 ///|
 /// Win32 API `SQLSetStmtOption` (`ODBC32.dll`).
+/// SQLSetStmtOption Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqlsetstmtoption-function>
 #cfg(platform="windows")
@@ -483,6 +537,7 @@ pub extern "C" fn sql_set_stmt_option(statement_handle : UInt64, option : UInt16
 
 ///|
 /// Win32 API `SQLSpecialColumns` (`ODBC32.dll`).
+/// SQLSpecialColumns Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `catalog_name`: ptr (addr; optional, 0=NULL)
 /// - `schema_name`: ptr (addr; optional, 0=NULL)
@@ -493,6 +548,7 @@ pub extern "C" fn sql_special_columns(statement_handle : UInt64, identifier_type
 
 ///|
 /// Win32 API `SQLStatistics` (`ODBC32.dll`).
+/// SQLStatistics Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `catalog_name`: ptr (addr; optional, 0=NULL)
 /// - `schema_name`: ptr (addr; optional, 0=NULL)
@@ -503,6 +559,7 @@ pub extern "C" fn sql_statistics(statement_handle : UInt64, catalog_name : UInt6
 
 ///|
 /// Win32 API `SQLTables` (`ODBC32.dll`).
+/// SQLTables Function
 /// - `statement_handle`: ptr (addr; 0=NULL)
 /// - `catalog_name`: ptr (addr; optional, 0=NULL)
 /// - `schema_name`: ptr (addr; optional, 0=NULL)
@@ -514,6 +571,7 @@ pub extern "C" fn sql_tables(statement_handle : UInt64, catalog_name : UInt64, n
 
 ///|
 /// Win32 API `SQLTransact` (`ODBC32.dll`).
+/// SQLTransact Function
 /// - `environment_handle`: ptr (addr; 0=NULL)
 /// - `connection_handle`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/sql/odbc/reference/syntax/sqltransact-function>

@@ -3,3 +3,9 @@ supported_targets = "native"
 import {
   "opraying/win32/Win32Runtime",
 }
+
+// lazy.generated.c: GetProcAddress bindings for exports newer than the
+// windows-target.toml floor (Win32Tools checks this wiring).
+options(
+  "native-stub": [ "lazy.generated.c" ],
+)

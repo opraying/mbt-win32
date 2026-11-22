@@ -6,6 +6,8 @@
 #   3. Whole-module 0-warning moon check (./scripts/win32-build.sh check)
 #   4. Host type-check with #cfg(platform="windows") branches enabled
 #      (./scripts/check-windows-cfg.sh)
+#   5. Minimum-OS target: no static import newer than windows-target.toml
+#      (./scripts/check-min-os.sh)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -23,5 +25,8 @@ echo "==> 3. whole-module moon check"
 
 echo "==> 4. moon check with Windows branches enabled (host type-check)"
 ./scripts/check-windows-cfg.sh || fail=1
+
+echo "==> 5. minimum OS target (no static import above windows-target.toml)"
+./scripts/check-min-os.sh || fail=1
 
 exit "${fail}"

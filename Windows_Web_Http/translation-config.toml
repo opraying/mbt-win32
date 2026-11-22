@@ -1,0 +1,21 @@
+# WinRT projection (Win32Tools WinRT path; see Win32Tools/TRANSLATOR.md).
+# Metadata: _cache/Windows.winmd (scripts/fetch-winrt-winmd.sh).
+# Local HTTP content only (no HttpClient): HttpStreamContent.BufferAllAsync /
+# ReadAsBufferAsync are in-box WinRT operations that raise real progress
+# events (bytes buffered), used by examples/winrt_await_smoke.
+[unit]
+framework = "Windows_Web_Http"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Windows.Web.Http"
+# Runtime classes pull in their default / factory / statics interfaces;
+# interfaces pull in the same-namespace enums they use.
+types = [
+  "HttpStreamContent",
+  "HttpBufferContent",
+  "HttpStringContent",
+  "IHttpContent",
+]
+# Types listed by these packages' configs are referenced as @Pkg.Type.
+deps = ["Windows_Foundation", "Windows_Storage_Streams"]

@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Errors"
 
 ///|
 /// Win32 API `AMGetErrorTextW` (`QUARTZ.dll`).
+/// The AMGetErrorText function retrieves the error message for a given return code, using the current language setting. (Unicode)
 /// - `pbuffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errors/nf-errors-amgeterrortextw>
 #cfg(platform="windows")

@@ -7,42 +7,52 @@ pub const WIN32_PACKAGE : String = "Cryptxml"
 
 ///|
 /// `sizeof(CRYPT_XML_ALGORITHM)` (x64 bytes).
+/// Specifies the algorithm used to sign or transform the message.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_algorithm>
 pub const SIZEOF_CRYPT_XML_ALGORITHM : Int = 32
 ///|
 /// `sizeof(CRYPT_XML_BLOB)` (x64 bytes).
+/// Contains an arbitrary array of bytes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_blob>
 pub const SIZEOF_CRYPT_XML_BLOB : Int = 16
 ///|
 /// `sizeof(CRYPT_XML_DATA_PROVIDER)` (x64 bytes).
+/// Specifies the interface to the XML data provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_data_provider>
 pub const SIZEOF_CRYPT_XML_DATA_PROVIDER : Int = 32
 ///|
 /// `sizeof(CRYPT_XML_DOC_CTXT)` (x64 bytes).
+/// Defines document context information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_doc_ctxt>
 pub const SIZEOF_CRYPT_XML_DOC_CTXT : Int = 40
 ///|
 /// `sizeof(CRYPT_XML_KEY_VALUE)` (x64 bytes).
+/// Contains a single public key that may be useful in validating the signature.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_key_value>
 pub const SIZEOF_CRYPT_XML_KEY_VALUE : Int = 120
 ///|
 /// `sizeof(CRYPT_XML_OBJECT)` (x64 bytes).
+/// Describes an Object element in the signature.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_object>
 pub const SIZEOF_CRYPT_XML_OBJECT : Int = 72
 ///|
 /// `sizeof(CRYPT_XML_PROPERTY)` (x64 bytes).
+/// Contains information about a CryptXML property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_property>
 pub const SIZEOF_CRYPT_XML_PROPERTY : Int = 24
 ///|
 /// `sizeof(CRYPT_XML_SIGNATURE)` (x64 bytes).
+/// Contains information used to populate the Signature element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_signature>
 pub const SIZEOF_CRYPT_XML_SIGNATURE : Int = 176
 ///|
 /// `sizeof(CRYPT_XML_STATUS)` (x64 bytes).
+/// Returns information about the signature validation status, summary status information about a SignedInfo element, or summary status information about an array of Reference elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_status>
 pub const SIZEOF_CRYPT_XML_STATUS : Int = 12
 ///|
 /// `sizeof(CRYPT_XML_TRANSFORM_CHAIN_CONFIG)` (x64 bytes).
+/// Contains application defined transforms that are allowed for use in the XML digital signature.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/ns-cryptxml-crypt_xml_transform_chain_config>
 pub const SIZEOF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG : Int = 16
 
@@ -172,10 +182,12 @@ pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_rgpTransformInfo : Int = 8
 
 ///|
 /// Win32 API `CryptXmlAddObject` (`CRYPTXML.dll`).
+/// Adds the Object element to the Signature in the Document Context opened for encoding.
 /// - `h_signature_or_object`: ptr (addr; 0=NULL)
 /// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
 /// - `p_encoded`: `*CRYPT_XML_BLOB` (buffer)
 /// - `pp_object`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmladdobject>
 #cfg(platform="windows")
 #borrow(p_encoded, pp_object)
@@ -183,13 +195,16 @@ pub extern "C" fn crypt_xml_add_object_sys(h_signature_or_object : UInt64, dw_fl
 
 ///|
 /// Win32 API `CryptXmlClose` (`CRYPTXML.dll`).
+/// Closes a cryptographic XML object handle.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlclose>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_close_sys(h_crypt_xml : UInt64) -> Int32 = "CryptXmlClose"
 
 ///|
 /// Win32 API `CryptXmlCreateReference` (`CRYPTXML.dll`).
+/// Creates a reference to an XML signature.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - `wsz_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `wsz_uri`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -197,6 +212,7 @@ pub extern "C" fn crypt_xml_close_sys(h_crypt_xml : UInt64) -> Int32 = "CryptXml
 /// - `p_digest_method`: `*CRYPT_XML_ALGORITHM` (buffer)
 /// - `rg_transform`: `*CRYPT_XML_ALGORITHM` (addr; optional, 0=NULL)
 /// - `ph_reference`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlcreatereference>
 #cfg(platform="windows")
 #borrow(p_digest_method, ph_reference)
@@ -204,8 +220,10 @@ pub extern "C" fn crypt_xml_create_reference_sys(h_crypt_xml : UInt64, dw_flags 
 
 ///|
 /// Win32 API `CryptXmlDigestReference` (`CRYPTXML.dll`).
+/// Is used by an application to digest the resolved reference. This function applies transforms before updating the digest.
 /// - `h_reference`: ptr (addr; 0=NULL)
 /// - `p_data_provider_in`: `*CRYPT_XML_DATA_PROVIDER` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmldigestreference>
 #cfg(platform="windows")
 #borrow(p_data_provider_in)
@@ -213,18 +231,22 @@ pub extern "C" fn crypt_xml_digest_reference_sys(h_reference : UInt64, dw_flags 
 
 ///|
 /// Win32 API `CryptXmlEncode` (`CRYPTXML.dll`).
+/// Encodes signature data by using the supplied XML writer callback function.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
 /// - `pv_callback_state`: ptr (addr; 0=NULL)
 /// - `pfn_write`: callback `PFN_CRYPT_XML_WRITE_CALLBACK` (code address)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlencode>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_encode_sys(h_crypt_xml : UInt64, dw_charset : Int32, rg_property : UInt64, c_property : UInt32, pv_callback_state : UInt64, pfn_write : UInt64) -> Int32 = "CryptXmlEncode"
 
 ///|
 /// Win32 API `CryptXmlGetDocContext` (`CRYPTXML.dll`).
+/// Returns the document context specified by the supplied handle.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - `pp_struct`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetdoccontext>
 #cfg(platform="windows")
 #borrow(pp_struct)
@@ -232,8 +254,10 @@ pub extern "C" fn crypt_xml_get_doc_context_sys(h_crypt_xml : UInt64, pp_struct 
 
 ///|
 /// Win32 API `CryptXmlGetSignature` (`CRYPTXML.dll`).
+/// Returns an XML Signature element.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - `pp_struct`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetsignature>
 #cfg(platform="windows")
 #borrow(pp_struct)
@@ -241,8 +265,10 @@ pub extern "C" fn crypt_xml_get_signature_sys(h_crypt_xml : UInt64, pp_struct : 
 
 ///|
 /// Win32 API `CryptXmlGetStatus` (`CRYPTXML.dll`).
+/// Returns a CRYPT_XML_STATUS structure that contains status information about the object specified by the supplied handle.
 /// - `h_crypt_xml`: ptr (addr; 0=NULL)
 /// - `p_status`: `*CRYPT_XML_STATUS` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetstatus>
 #cfg(platform="windows")
 #borrow(p_status)
@@ -250,8 +276,10 @@ pub extern "C" fn crypt_xml_get_status_sys(h_crypt_xml : UInt64, p_status : Byte
 
 ///|
 /// Win32 API `CryptXmlImportPublicKey` (`CRYPTXML.dll`).
+/// Imports the public key specified by the supplied handle.
 /// - `p_key_value`: `*CRYPT_XML_KEY_VALUE` (buffer)
 /// - `ph_key`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlimportpublickey>
 #cfg(platform="windows")
 #borrow(p_key_value, ph_key)
@@ -259,10 +287,12 @@ pub extern "C" fn crypt_xml_import_public_key_sys(dw_flags : UInt32, p_key_value
 
 ///|
 /// Win32 API `CryptXmlOpenToDecode` (`CRYPTXML.dll`).
+/// Opens an XML digital signature to decode and returns the handle of the document context that encapsulates a CRYPT_XML_SIGNATURE structure. The document context can include one or more Signature elements.
 /// - `p_config`: `*CRYPT_XML_TRANSFORM_CHAIN_CONFIG` (addr; optional, 0=NULL)
 /// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
 /// - `p_encoded`: `*CRYPT_XML_BLOB` (buffer)
 /// - `ph_crypt_xml`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentodecode>
 #cfg(platform="windows")
 #borrow(p_encoded, ph_crypt_xml)
@@ -270,11 +300,13 @@ pub extern "C" fn crypt_xml_open_to_decode_sys(p_config : UInt64, dw_flags : UIn
 
 ///|
 /// Win32 API `CryptXmlOpenToEncode` (`CRYPTXML.dll`).
+/// Opens an XML digital signature to encode and returns a handle of the opened Signature element. The handle encapsulates a document context with a single CRYPT_XML_SIGNATURE structure and remains open until the CryptXmlClose function is called.
 /// - `p_config`: `*CRYPT_XML_TRANSFORM_CHAIN_CONFIG` (addr; optional, 0=NULL)
 /// - `wsz_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `rg_property`: `*CRYPT_XML_PROPERTY` (addr; optional, 0=NULL)
 /// - `p_encoded`: `*CRYPT_XML_BLOB` (addr; optional, 0=NULL)
 /// - `ph_signature`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlopentoencode>
 #cfg(platform="windows")
 #borrow(ph_signature)
@@ -282,18 +314,22 @@ pub extern "C" fn crypt_xml_open_to_encode_sys(p_config : UInt64, dw_flags : UIn
 
 ///|
 /// Win32 API `CryptXmlSetHMACSecret` (`CRYPTXML.dll`).
+/// Sets the HMAC secret on the handle before calling the CryptXmlSign or CryptXmlVerify function.
 /// - `h_signature`: ptr (addr; 0=NULL)
 /// - `pb_secret`: ptr (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsethmacsecret>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_set_hmac_secret_sys(h_signature : UInt64, pb_secret : UInt64, cb_secret : UInt32) -> Int32 = "CryptXmlSetHMACSecret"
 
 ///|
 /// Win32 API `CryptXmlSign` (`CRYPTXML.dll`).
+/// Creates a cryptographic signature of a SignedInfo element.
 /// - `h_signature`: ptr (addr; 0=NULL)
 /// - `pv_key_info_spec`: ptr (addr; optional, 0=NULL)
 /// - `p_signature_method`: `*CRYPT_XML_ALGORITHM` (buffer)
 /// - `p_canonicalization`: `*CRYPT_XML_ALGORITHM` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsign>
 #cfg(platform="windows")
 #borrow(p_signature_method, p_canonicalization)
@@ -301,14 +337,17 @@ pub extern "C" fn crypt_xml_sign_sys(h_signature : UInt64, h_key : UInt64, dw_ke
 
 ///|
 /// Win32 API `CryptXmlVerifySignature` (`CRYPTXML.dll`).
+/// Performs a cryptographic signature validation of a SignedInfo element.
 /// - `h_signature`: ptr (addr; 0=NULL)
 /// - `h_key`: pointer typedef `BCRYPT_KEY_HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlverifysignature>
 #cfg(platform="windows")
 pub extern "C" fn crypt_xml_verify_signature_sys(h_signature : UInt64, h_key : UInt64, dw_flags : UInt32) -> Int32 = "CryptXmlVerifySignature"
 
 ///|
 /// `CryptXmlAddObject` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_add_object_sys`.
+/// Adds the Object element to the Signature in the Document Context opened for encoding.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -333,6 +372,7 @@ pub fn crypt_xml_add_object(signature_or_object : UInt64, c_property : UInt32, e
 
 ///|
 /// `CryptXmlClose` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_close_sys`.
+/// Closes a cryptographic XML object handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlclose>
@@ -350,6 +390,7 @@ pub fn crypt_xml_close(crypt_xml : UInt64) -> Unit raise @Win32Runtime.Win32Fail
 
 ///|
 /// `CryptXmlCreateReference` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_create_reference_sys`.
+/// Creates a reference to an XML signature.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -383,6 +424,7 @@ pub fn crypt_xml_create_reference(crypt_xml : UInt64, digest_method : Bytes, c_t
 
 ///|
 /// `CryptXmlDigestReference` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_digest_reference_sys`.
+/// Is used by an application to digest the resolved reference. This function applies transforms before updating the digest.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmldigestreference>
@@ -402,6 +444,7 @@ pub fn crypt_xml_digest_reference(reference : UInt64, data_provider_in : Bytes, 
 
 ///|
 /// `CryptXmlEncode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_encode_sys`.
+/// Encodes signature data by using the supplied XML writer callback function.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlencode>
@@ -424,6 +467,7 @@ pub fn crypt_xml_encode(crypt_xml : UInt64, charset : Int32, c_property : UInt32
 
 ///|
 /// `CryptXmlGetDocContext` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_doc_context_sys`.
+/// Returns the document context specified by the supplied handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -444,6 +488,7 @@ pub fn crypt_xml_get_doc_context(crypt_xml : UInt64) -> UInt64 raise @Win32Runti
 
 ///|
 /// `CryptXmlGetSignature` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_signature_sys`.
+/// Returns an XML Signature element.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -464,6 +509,7 @@ pub fn crypt_xml_get_signature(crypt_xml : UInt64) -> UInt64 raise @Win32Runtime
 
 ///|
 /// `CryptXmlGetStatus` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_get_status_sys`.
+/// Returns a CRYPT_XML_STATUS structure that contains status information about the object specified by the supplied handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlgetstatus>
@@ -482,6 +528,7 @@ pub fn crypt_xml_get_status(crypt_xml : UInt64, status : Bytes) -> Unit raise @W
 
 ///|
 /// `CryptXmlImportPublicKey` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_import_public_key_sys`.
+/// Imports the public key specified by the supplied handle.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -503,6 +550,7 @@ pub fn crypt_xml_import_public_key(key_value : Bytes, flags? : UInt32 = 0U) -> U
 
 ///|
 /// `CryptXmlOpenToDecode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_decode_sys`.
+/// Opens an XML digital signature to decode and returns the handle of the document context that encapsulates a CRYPT_XML_SIGNATURE structure. The document context can include one or more Signature elements.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -527,6 +575,7 @@ pub fn crypt_xml_open_to_decode(c_property : UInt32, encoded : Bytes, config? : 
 
 ///|
 /// `CryptXmlOpenToEncode` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_open_to_encode_sys`.
+/// Opens an XML digital signature to encode and returns a handle of the opened Signature element. The handle encapsulates a document context with a single CRYPT_XML_SIGNATURE structure and remains open until the CryptXmlClose function is called.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -554,6 +603,7 @@ pub fn crypt_xml_open_to_encode(c_property : UInt32, config? : UInt64 = 0UL, fla
 
 ///|
 /// `CryptXmlSetHMACSecret` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_set_hmac_secret_sys`.
+/// Sets the HMAC secret on the handle before calling the CryptXmlSign or CryptXmlVerify function.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsethmacsecret>
@@ -573,6 +623,7 @@ pub fn crypt_xml_set_hmac_secret(signature : UInt64, pb_secret : UInt64, cb_secr
 
 ///|
 /// `CryptXmlSign` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_sign_sys`.
+/// Creates a cryptographic signature of a SignedInfo element.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlsign>
@@ -597,6 +648,7 @@ pub fn crypt_xml_sign(signature : UInt64, key : UInt64, key_spec : UInt32, key_i
 
 ///|
 /// `CryptXmlVerifySignature` (`CRYPTXML.dll`), idiomatic form of the raw `crypt_xml_verify_signature_sys`.
+/// Performs a cryptographic signature validation of a SignedInfo element.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/cryptxml/nf-cryptxml-cryptxmlverifysignature>

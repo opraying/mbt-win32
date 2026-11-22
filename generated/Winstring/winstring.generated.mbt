@@ -7,9 +7,11 @@ pub const WIN32_PACKAGE : String = "Winstring"
 
 ///|
 /// Win32 API `WindowsCompareStringOrdinal` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Compares two specified HSTRING objects and returns an integer that indicates their relative position in a sort order.
 /// - `string1`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `string2`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `result`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscomparestringordinal>
 #cfg(platform="windows")
 #borrow(result)
@@ -17,9 +19,11 @@ pub extern "C" fn windows_compare_string_ordinal(string1 : UInt64, string2 : UIn
 
 ///|
 /// Win32 API `WindowsConcatString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Concatenates two specified strings.
 /// - `string1`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `string2`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsconcatstring>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -27,8 +31,10 @@ pub extern "C" fn windows_concat_string(string1 : UInt64, string2 : UInt64, new_
 
 ///|
 /// Win32 API `WindowsCreateString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Creates a new HSTRING based on the specified source string.
 /// - `source_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscreatestring>
 #cfg(platform="windows")
 #borrow(string)
@@ -36,22 +42,28 @@ pub extern "C" fn windows_create_string(source_string : UInt64, length : UInt32,
 
 ///|
 /// Win32 API `WindowsDeleteString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Decrements the reference count of a string buffer.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsdeletestring>
 #cfg(platform="windows")
 pub extern "C" fn windows_delete_string(string : UInt64) -> Int32 = "WindowsDeleteString"
 
 ///|
 /// Win32 API `WindowsDeleteStringBuffer` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Discards a preallocated string buffer if it was not promoted to an HSTRING.
 /// - `buffer_handle`: pointer typedef `HSTRING_BUFFER` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsdeletestringbuffer>
 #cfg(platform="windows")
 pub extern "C" fn windows_delete_string_buffer(buffer_handle : UInt64) -> Int32 = "WindowsDeleteStringBuffer"
 
 ///|
 /// Win32 API `WindowsDuplicateString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Creates a copy of the specified string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsduplicatestring>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -59,32 +71,40 @@ pub extern "C" fn windows_duplicate_string(string : UInt64, new_string : Bytes) 
 
 ///|
 /// Win32 API `WindowsGetStringLen` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Gets the length, in Unicode characters, of the specified string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsgetstringlen>
 #cfg(platform="windows")
 pub extern "C" fn windows_get_string_len(string : UInt64) -> UInt32 = "WindowsGetStringLen"
 
 ///|
 /// Win32 API `WindowsGetStringRawBuffer` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Retrieves the backing buffer for the specified string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `length`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsgetstringrawbuffer>
 #cfg(platform="windows")
 pub extern "C" fn windows_get_string_raw_buffer(string : UInt64, length : UInt64) -> UInt64 = "WindowsGetStringRawBuffer"
 
 ///|
 /// Win32 API `WindowsIsStringEmpty` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Indicates whether the specified string is the empty string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsisstringempty>
 #cfg(platform="windows")
 pub extern "C" fn windows_is_string_empty(string : UInt64) -> Int32 = "WindowsIsStringEmpty"
 
 ///|
 /// Win32 API `WindowsReplaceString` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Replaces all occurrences of a set of characters in the specified string with another set of characters to create a new string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `string_replaced`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `string_replace_with`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsreplacestring>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -92,8 +112,10 @@ pub extern "C" fn windows_replace_string(string : UInt64, string_replaced : UInt
 
 ///|
 /// Win32 API `WindowsStringHasEmbeddedNull` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Indicates whether the specified string has embedded null characters.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `has_embed_null`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsstringhasembeddednull>
 #cfg(platform="windows")
 #borrow(has_embed_null)
@@ -101,8 +123,10 @@ pub extern "C" fn windows_string_has_embedded_null(string : UInt64, has_embed_nu
 
 ///|
 /// Win32 API `WindowsSubstring` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Retrieves a substring from the specified string. The substring starts at the specified character position.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstring>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -110,8 +134,10 @@ pub extern "C" fn windows_substring(string : UInt64, start_index : UInt32, new_s
 
 ///|
 /// Win32 API `WindowsSubstringWithSpecifiedLength` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Retrieves a substring from the specified string. The substring starts at a specified character position and has a specified length.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstringwithspecifiedlength>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -119,9 +145,11 @@ pub extern "C" fn windows_substring_with_specified_length(string : UInt64, start
 
 ///|
 /// Win32 API `WindowsTrimStringEnd` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Removes all trailing occurrences of a specified set of characters from the source string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `trim_string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringend>
 #cfg(platform="windows")
 #borrow(new_string)
@@ -129,9 +157,11 @@ pub extern "C" fn windows_trim_string_end(string : UInt64, trim_string : UInt64,
 
 ///|
 /// Win32 API `WindowsTrimStringStart` (`api-ms-win-core-winrt-string-l1-1-0.dll`).
+/// Removes all leading occurrences of a specified set of characters from the source string.
 /// - `string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `trim_string`: pointer typedef `HSTRING` (addr; optional, 0=NULL)
 /// - `new_string`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringstart>
 #cfg(platform="windows")
 #borrow(new_string)

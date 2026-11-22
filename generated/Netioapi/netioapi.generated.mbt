@@ -7,13 +7,17 @@ pub const WIN32_PACKAGE : String = "Netioapi"
 
 ///|
 /// `sizeof(GUID)` (x64 bytes).
+/// Describes a globally unique identifier (GUID). Message store and address book providers generate a GUID to use in their MAPIUID structure.
+/// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/guid>
 pub const SIZEOF_GUID : Int = 16
 ///|
 /// `sizeof(MIB_IF_ROW2)` (x64 bytes).
+/// Stores information about a particular interface. (MIB_IF_ROW2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/ns-netioapi-mib_if_row2>
 pub const SIZEOF_MIB_IF_ROW2 : Int = 1352
 ///|
 /// `sizeof(MIB_IF_TABLE2)` (x64 bytes).
+/// Contains a table of logical and physical interface entries.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/ns-netioapi-mib_if_table2>
 pub const SIZEOF_MIB_IF_TABLE2 : Int = 1360
 ///|
@@ -21,10 +25,12 @@ pub const SIZEOF_MIB_IF_TABLE2 : Int = 1360
 pub const SIZEOF_NET_LUID : Int = 8
 ///|
 /// `sizeof(NET_LUID_LH)` (x64 bytes).
+/// The locally unique identifier (LUID) for a network interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ifdef/ns-ifdef-net_luid_lh>
 pub const SIZEOF_NET_LUID_LH : Int = 8
 ///|
 /// `sizeof(NL_NETWORK_CONNECTIVITY_HINT)` (x64 bytes).
+/// Describes a level of network connectivity, the usage charge for a network connection, and other members reflecting cost factors.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nldef/ns-nldef-nl_network_connectivity_hint>
 pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int = 8
 
@@ -181,14 +187,18 @@ pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
 
 ///|
 /// Win32 API `CancelMibChangeNotify2` (`IPHLPAPI.dll`).
+/// Deregisters for change notifications for IP interface changes, IP address changes, IP route changes, Teredo port changes, and when the unicast IP address table is stable and can be retrieved.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
 #cfg(platform="windows")
 pub extern "C" fn cancel_mib_change_notify2_sys(notification_handle : UInt64) -> UInt32 = "CancelMibChangeNotify2"
 
 ///|
 /// Win32 API `ConvertInterfaceAliasToLuid` (`IPHLPAPI.dll`).
+/// Converts an interface alias name for a network interface to the locally unique identifier (LUID) for the interface.
 /// - `interface_alias`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
@@ -196,7 +206,9 @@ pub extern "C" fn convert_interface_alias_to_luid_sys(interface_alias : UInt64, 
 
 ///|
 /// Win32 API `ConvertInterfaceIndexToLuid` (`IPHLPAPI.dll`).
+/// Converts a local index for a network interface to the locally unique identifier (LUID) for the interface.
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
 #cfg(platform="windows")
 #borrow(interface_luid)
@@ -204,8 +216,10 @@ pub extern "C" fn convert_interface_index_to_luid_sys(interface_index : UInt32, 
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`).
+/// Converts a locally unique identifier (LUID) for a network interface to an interface alias.
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
 /// - `interface_alias`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
 #cfg(platform="windows")
 #borrow(interface_luid)
@@ -213,8 +227,10 @@ pub extern "C" fn convert_interface_luid_to_alias_sys(interface_luid : Bytes, in
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`).
+/// Converts a locally unique identifier (LUID) for a network interface to the local index for the interface.
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
 /// - `interface_index`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoindex>
 #cfg(platform="windows")
 #borrow(interface_luid, interface_index)
@@ -222,8 +238,10 @@ pub extern "C" fn convert_interface_luid_to_index_sys(interface_luid : Bytes, in
 
 ///|
 /// Win32 API `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`).
+/// Converts a locally unique identifier (LUID) for a network interface to the Unicode interface name.
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
 /// - `interface_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
 #cfg(platform="windows")
 #borrow(interface_luid)
@@ -231,8 +249,10 @@ pub extern "C" fn convert_interface_luid_to_name_w(interface_luid : Bytes, inter
 
 ///|
 /// Win32 API `ConvertInterfaceNameToLuidW` (`IPHLPAPI.dll`).
+/// Converts a Unicode network interface name to the locally unique identifier (LUID) for the interface.
 /// - `interface_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `interface_luid`: `*NET_LUID_LH` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacenametoluidw>
 #cfg(platform="windows")
 #borrow(interface_luid)
@@ -240,14 +260,18 @@ pub extern "C" fn convert_interface_name_to_luid_w(interface_name : UInt64, inte
 
 ///|
 /// Win32 API `ConvertIpv4MaskToLength` (`IPHLPAPI.dll`).
+/// Converts an IPv4 subnet mask to an IPv4 prefix length.
 /// - `mask_length`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
 #cfg(platform="windows")
 pub extern "C" fn convert_ipv4_mask_to_length_sys(mask : UInt32, mask_length : UInt64) -> UInt32 = "ConvertIpv4MaskToLength"
 
 ///|
 /// Win32 API `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`).
+/// Converts an IPv4 prefix length to an IPv4 subnet mask.
 /// - `mask`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertlengthtoipv4mask>
 #cfg(platform="windows")
 #borrow(mask)
@@ -255,26 +279,33 @@ pub extern "C" fn convert_length_to_ipv4_mask_sys(mask_length : UInt32, mask : B
 
 ///|
 /// Win32 API `FreeMibTable` (`IPHLPAPI.dll`).
+/// Frees the buffer allocated by the functions that return tables of network interfaces, addresses, and routes (GetIfTable2 and GetAnycastIpAddressTable, for example).
 /// - `memory`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-freemibtable>
 #cfg(platform="windows")
 pub extern "C" fn free_mib_table(memory : UInt64) -> Unit = "FreeMibTable"
 
 ///|
 /// Win32 API `GetCurrentThreadCompartmentId` (`IPHLPAPI.dll`).
+/// Reserved for future use. Do not use this function. (GetCurrentThreadCompartmentId)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getcurrentthreadcompartmentid>
 #cfg(platform="windows")
 pub extern "C" fn get_current_thread_compartment_id() -> UInt32 = "GetCurrentThreadCompartmentId"
 
 ///|
 /// Win32 API `GetDefaultCompartmentId` (`IPHLPAPI.dll`).
+/// The GetDefaultCompartmentId function retrieves the default network routing compartment identifier for the local computer.
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getdefaultcompartmentid>
 #cfg(platform="windows")
 pub extern "C" fn get_default_compartment_id() -> UInt32 = "GetDefaultCompartmentId"
 
 ///|
 /// Win32 API `GetIfEntry2` (`IPHLPAPI.dll`).
+/// Retrieves information for the specified interface on the local computer.
 /// - `row`: `*MIB_IF_ROW2` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getifentry2>
 #cfg(platform="windows")
 #borrow(row)
@@ -282,7 +313,9 @@ pub extern "C" fn get_if_entry2_sys(row : Bytes) -> UInt32 = "GetIfEntry2"
 
 ///|
 /// Win32 API `GetIfTable2` (`IPHLPAPI.dll`).
+/// Retrieves the MIB-II interface table. (GetIfTable2)
 /// - `table`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getiftable2>
 #cfg(platform="windows")
 #borrow(table)
@@ -290,34 +323,55 @@ pub extern "C" fn get_if_table2_sys(table : Bytes) -> UInt32 = "GetIfTable2"
 
 ///|
 /// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
+/// Retrieves the aggregate level and cost of network connectivity that an application or service is likely to experience.
 /// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)
+/// - Since: Windows 10 2004 (build 19041). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
+pub fn get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
+  if lazy_get_network_connectivity_hint_sys_ready() == 0 {
+    raise @Win32Runtime.requires_windows("GetNetworkConnectivityHint", 19041)
+  }
+  lazy_get_network_connectivity_hint_sys(connectivity_hint)
+}
+
+///|
+#cfg(platform="windows")
+extern "C" fn lazy_get_network_connectivity_hint_sys_ready() -> Int = "win32_lazy_Netioapi_GetNetworkConnectivityHint_ready"
+
+///|
+#cfg(platform="windows")
 #borrow(connectivity_hint)
-pub extern "C" fn get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 = "GetNetworkConnectivityHint"
+extern "C" fn lazy_get_network_connectivity_hint_sys(connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Netioapi_GetNetworkConnectivityHint"
 
 ///|
 /// Win32 API `SetCurrentThreadCompartmentId` (`IPHLPAPI.dll`).
+/// Reserved for future use. Do not use this function. (SetCurrentThreadCompartmentId)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>
 #cfg(platform="windows")
 pub extern "C" fn set_current_thread_compartment_id_sys(compartment_id : UInt32) -> UInt32 = "SetCurrentThreadCompartmentId"
 
 ///|
 /// Win32 API `if_indextoname` (`IPHLPAPI.dll`).
+/// Converts the local index for a network interface to the ANSI interface name.
 /// - `interface_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-if_indextoname>
 #cfg(platform="windows")
 pub extern "C" fn if_indextoname(interface_index : UInt32, interface_name : UInt64) -> UInt64 = "if_indextoname"
 
 ///|
 /// Win32 API `if_nametoindex` (`IPHLPAPI.dll`).
+/// Converts the ANSI interface name for a network interface to the local index for the interface.
 /// - `interface_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-if_nametoindex>
 #cfg(platform="windows")
 pub extern "C" fn if_nametoindex(interface_name : UInt64) -> UInt32 = "if_nametoindex"
 
 ///|
 /// `CancelMibChangeNotify2` (`IPHLPAPI.dll`), idiomatic form of the raw `cancel_mib_change_notify2_sys`.
+/// Deregisters for change notifications for IP interface changes, IP address changes, IP route changes, Teredo port changes, and when the unicast IP address table is stable and can be retrieved.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-cancelmibchangenotify2>
@@ -335,6 +389,7 @@ pub fn cancel_mib_change_notify2(notification_handle : UInt64) -> Unit raise @Wi
 
 ///|
 /// `ConvertInterfaceAliasToLuid` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_alias_to_luid_sys`.
+/// Converts an interface alias name for a network interface to the locally unique identifier (LUID) for the interface.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacealiastoluid>
@@ -355,6 +410,7 @@ pub fn convert_interface_alias_to_luid(interface_alias : String, interface_luid 
 
 ///|
 /// `ConvertInterfaceIndexToLuid` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_index_to_luid_sys`.
+/// Converts a local index for a network interface to the locally unique identifier (LUID) for the interface.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceindextoluid>
@@ -373,6 +429,7 @@ pub fn convert_interface_index_to_luid(interface_index : UInt32, interface_luid 
 
 ///|
 /// `ConvertInterfaceLuidToAlias` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_alias_sys`.
+/// Converts a locally unique identifier (LUID) for a network interface to an interface alias.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtoalias>
@@ -393,6 +450,7 @@ pub fn convert_interface_luid_to_alias(interface_luid : Bytes, interface_alias :
 
 ///|
 /// `ConvertInterfaceLuidToIndex` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_index_sys`.
+/// Converts a locally unique identifier (LUID) for a network interface to the local index for the interface.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -413,6 +471,7 @@ pub fn convert_interface_luid_to_index(interface_luid : Bytes) -> UInt32 raise @
 
 ///|
 /// `ConvertInterfaceLuidToNameW` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_luid_to_name_w`.
+/// Converts a locally unique identifier (LUID) for a network interface to the Unicode interface name.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfaceluidtonamew>
@@ -433,6 +492,7 @@ pub fn convert_interface_luid_to_name(interface_luid : Bytes, interface_name : F
 
 ///|
 /// `ConvertInterfaceNameToLuidW` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_interface_name_to_luid_w`.
+/// Converts a Unicode network interface name to the locally unique identifier (LUID) for the interface.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertinterfacenametoluidw>
@@ -453,6 +513,7 @@ pub fn convert_interface_name_to_luid(interface_name : String, interface_luid : 
 
 ///|
 /// `ConvertIpv4MaskToLength` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_ipv4_mask_to_length_sys`.
+/// Converts an IPv4 subnet mask to an IPv4 prefix length.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-convertipv4masktolength>
@@ -471,6 +532,7 @@ pub fn convert_ipv4_mask_to_length(mask : UInt32, mask_length : UInt64) -> Unit 
 
 ///|
 /// `ConvertLengthToIpv4Mask` (`IPHLPAPI.dll`), idiomatic form of the raw `convert_length_to_ipv4_mask_sys`.
+/// Converts an IPv4 prefix length to an IPv4 subnet mask.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -491,6 +553,7 @@ pub fn convert_length_to_ipv4_mask(mask_length : UInt32) -> UInt32 raise @Win32R
 
 ///|
 /// `GetIfEntry2` (`IPHLPAPI.dll`), idiomatic form of the raw `get_if_entry2_sys`.
+/// Retrieves information for the specified interface on the local computer.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getifentry2>
@@ -508,6 +571,7 @@ pub fn get_if_entry2(row : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `GetIfTable2` (`IPHLPAPI.dll`), idiomatic form of the raw `get_if_table2_sys`.
+/// Retrieves the MIB-II interface table. (GetIfTable2)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -527,6 +591,7 @@ pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `GetNetworkConnectivityHint` (`IPHLPAPI.dll`), idiomatic form of the raw `get_network_connectivity_hint_sys`.
+/// Retrieves the aggregate level and cost of network connectivity that an application or service is likely to experience.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
@@ -544,6 +609,7 @@ pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> Unit raise @W
 
 ///|
 /// `SetCurrentThreadCompartmentId` (`IPHLPAPI.dll`), idiomatic form of the raw `set_current_thread_compartment_id_sys`.
+/// Reserved for future use. Do not use this function. (SetCurrentThreadCompartmentId)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setcurrentthreadcompartmentid>

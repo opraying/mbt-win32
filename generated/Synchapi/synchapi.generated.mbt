@@ -10,6 +10,7 @@ pub const WIN32_PACKAGE : String = "Synchapi"
 pub const SIZEOF_CRITICAL_SECTION : Int = 40
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -43,47 +44,59 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `CreateEventA` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed event object. (ANSI)
 /// - `lp_event_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventa>
 #cfg(platform="windows")
 pub extern "C" fn create_event_a(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventA"
 
 ///|
 /// Win32 API `CreateEventW` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed event object. (Unicode)
 /// - `lp_event_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
 #cfg(platform="windows")
 pub extern "C" fn create_event_w(lp_event_attributes : UInt64, b_manual_reset : Int32, b_initial_state : Int32, lp_name : UInt64) -> UInt64 = "CreateEventW"
 
 ///|
 /// Win32 API `CreateMutexA` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed mutex object. (ANSI)
 /// - `lp_mutex_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexa>
 #cfg(platform="windows")
 pub extern "C" fn create_mutex_a(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexA"
 
 ///|
 /// Win32 API `CreateMutexW` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed mutex object. (Unicode)
 /// - `lp_mutex_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
 #cfg(platform="windows")
 pub extern "C" fn create_mutex_w(lp_mutex_attributes : UInt64, b_initial_owner : Int32, lp_name : UInt64) -> UInt64 = "CreateMutexW"
 
 ///|
 /// Win32 API `CreateSemaphoreW` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed semaphore object. (CreateSemaphoreW)
 /// - `lp_semaphore_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createsemaphorew>
 #cfg(platform="windows")
 pub extern "C" fn create_semaphore_w(lp_semaphore_attributes : UInt64, l_initial_count : Int32, l_maximum_count : Int32, lp_name : UInt64) -> UInt64 = "CreateSemaphoreW"
 
 ///|
 /// Win32 API `DeleteCriticalSection` (`KERNEL32.dll`).
+/// Releases all resources used by an unowned critical section object.
 /// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-deletecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
@@ -91,7 +104,9 @@ pub extern "C" fn delete_critical_section(lp_critical_section : Bytes) -> Unit =
 
 ///|
 /// Win32 API `EnterCriticalSection` (`KERNEL32.dll`).
+/// Waits for ownership of the specified critical section object. The function returns when the calling thread is granted ownership.
 /// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-entercriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
@@ -99,7 +114,9 @@ pub extern "C" fn enter_critical_section(lp_critical_section : Bytes) -> Unit = 
 
 ///|
 /// Win32 API `InitializeCriticalSection` (`KERNEL32.dll`).
+/// Initializes a critical section object.
 /// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-initializecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
@@ -107,7 +124,9 @@ pub extern "C" fn initialize_critical_section(lp_critical_section : Bytes) -> Un
 
 ///|
 /// Win32 API `LeaveCriticalSection` (`KERNEL32.dll`).
+/// Releases ownership of the specified critical section object.
 /// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-leavecriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
@@ -115,38 +134,50 @@ pub extern "C" fn leave_critical_section(lp_critical_section : Bytes) -> Unit = 
 
 ///|
 /// Win32 API `OpenEventW` (`KERNEL32.dll`).
+/// Opens an existing named event object. (Unicode)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-openeventw>
 #cfg(platform="windows")
 pub extern "C" fn open_event_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenEventW"
 
 ///|
 /// Win32 API `ReleaseMutex` (`KERNEL32.dll`).
+/// Releases ownership of the specified mutex object.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
 #cfg(platform="windows")
 pub extern "C" fn release_mutex_sys(h_mutex : UInt64) -> Int32 = "ReleaseMutex"
 
 ///|
 /// Win32 API `ReleaseSemaphore` (`KERNEL32.dll`).
+/// Increases the count of the specified semaphore object by a specified amount.
 /// - `lp_previous_count`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasesemaphore>
 #cfg(platform="windows")
 pub extern "C" fn release_semaphore(h_semaphore : UInt64, l_release_count : Int32, lp_previous_count : UInt64) -> Int32 = "ReleaseSemaphore"
 
 ///|
 /// Win32 API `ResetEvent` (`KERNEL32.dll`).
+/// Sets the specified event object to the nonsignaled state.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
 #cfg(platform="windows")
 pub extern "C" fn reset_event_sys(h_event : UInt64) -> Int32 = "ResetEvent"
 
 ///|
 /// Win32 API `SetEvent` (`KERNEL32.dll`).
+/// Sets the specified event object to the signaled state.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>
 #cfg(platform="windows")
 pub extern "C" fn set_event_sys(h_event : UInt64) -> Int32 = "SetEvent"
 
 ///|
 /// Win32 API `Sleep` (`KERNEL32.dll`).
+/// Suspends the execution of the current thread until the time-out interval elapses.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-sleep>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -154,6 +185,8 @@ pub extern "C" fn sleep(dw_milliseconds : UInt32) -> Unit = "win32_nogil_Synchap
 
 ///|
 /// Win32 API `SleepEx` (`KERNEL32.dll`).
+/// Suspends the current thread until the specified condition is met.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-sleepex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -161,7 +194,9 @@ pub extern "C" fn sleep_ex(dw_milliseconds : UInt32, b_alertable : Int32) -> UIn
 
 ///|
 /// Win32 API `TryEnterCriticalSection` (`KERNEL32.dll`).
+/// Attempts to enter a critical section without blocking. If the call is successful, the calling thread takes ownership of the critical section.
 /// - `lp_critical_section`: `*CRITICAL_SECTION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-tryentercriticalsection>
 #cfg(platform="windows")
 #borrow(lp_critical_section)
@@ -169,7 +204,9 @@ pub extern "C" fn try_enter_critical_section(lp_critical_section : Bytes) -> Int
 
 ///|
 /// Win32 API `WaitForMultipleObjects` (`KERNEL32.dll`).
+/// Waits until one or all of the specified objects are in the signaled state or the time-out interval elapses.
 /// - `lp_handles`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitformultipleobjects>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -178,7 +215,9 @@ pub extern "C" fn wait_for_multiple_objects(n_count : UInt32, lp_handles : Bytes
 
 ///|
 /// Win32 API `WaitForMultipleObjectsEx` (`KERNEL32.dll`).
+/// Waits until one or all of the specified objects are in the signaled state, an I/O completion routine or asynchronous procedure call (APC) is queued to the thread, or the time-out interval elapses.
 /// - `lp_handles`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitformultipleobjectsex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -187,6 +226,8 @@ pub extern "C" fn wait_for_multiple_objects_ex(n_count : UInt32, lp_handles : By
 
 ///|
 /// Win32 API `WaitForSingleObject` (`KERNEL32.dll`).
+/// Waits until the specified object is in the signaled state or the time-out interval elapses.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -194,6 +235,8 @@ pub extern "C" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UI
 
 ///|
 /// Win32 API `WaitForSingleObjectEx` (`KERNEL32.dll`).
+/// Waits until the specified object is in the signaled state, an I/O completion routine or asynchronous procedure call (APC) is queued to the thread, or the time-out interval elapses.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobjectex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -201,6 +244,7 @@ pub extern "C" fn wait_for_single_object_ex(h_handle : UInt64, dw_milliseconds :
 
 ///|
 /// `CreateEventW` (`KERNEL32.dll`), idiomatic form of the raw `create_event_w`.
+/// Creates or opens a named or unnamed event object. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createeventw>
@@ -223,6 +267,7 @@ pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes?
 
 ///|
 /// `CreateMutexW` (`KERNEL32.dll`), idiomatic form of the raw `create_mutex_w`.
+/// Creates or opens a named or unnamed mutex object. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createmutexw>
@@ -244,6 +289,7 @@ pub fn create_mutex(initial_owner : Bool, mutex_attributes? : UInt64 = 0UL, name
 
 ///|
 /// `ReleaseMutex` (`KERNEL32.dll`), idiomatic form of the raw `release_mutex_sys`.
+/// Releases ownership of the specified mutex object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-releasemutex>
@@ -261,6 +307,7 @@ pub fn release_mutex(mutex : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `ResetEvent` (`KERNEL32.dll`), idiomatic form of the raw `reset_event_sys`.
+/// Sets the specified event object to the nonsignaled state.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-resetevent>
@@ -278,6 +325,7 @@ pub fn reset_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `SetEvent` (`KERNEL32.dll`), idiomatic form of the raw `set_event_sys`.
+/// Sets the specified event object to the signaled state.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-setevent>

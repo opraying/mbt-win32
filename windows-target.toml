@@ -1,0 +1,14 @@
+# Minimum supported Windows: the ONE setting (BUILD.md "Minimum OS target").
+#
+# Drives, together:
+#  - the C glue: _WIN32_WINNT / WINVER / NTDDI_VERSION in
+#    generated/Win32Runtime/win32_target.generated.h (included before
+#    <windows.h> by every hand-written C file);
+#  - Win32Tools: "/// - Since:" docs, lazy GetProcAddress binding for Win32
+#    exports newer than the floor, ApiInformation guards for WinRT types
+#    newer than the floor;
+#  - scripts/check-min-os.sh (part of scripts/ci.sh): no static import of an
+#    export newer than the floor.
+#
+# 17763 = Windows 10 1809 (NTDDI_WIN10_RS5), the Windows App SDK floor.
+min_build = 17763

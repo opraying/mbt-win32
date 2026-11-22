@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Securityappcontainer"
 
 ///|
 /// Win32 API `GetAppContainerNamedObjectPath` (`KERNEL32.dll`).
+/// Retrieves the named object path for the app container.
 /// - `token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `app_container_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `object_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `return_length`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securityappcontainer/nf-securityappcontainer-getappcontainernamedobjectpath>
 #cfg(platform="windows")
 #borrow(return_length)

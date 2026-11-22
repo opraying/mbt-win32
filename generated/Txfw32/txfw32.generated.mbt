@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Txfw32"
 
 ///|
 /// `sizeof(CLS_LSN)` (x64 bytes).
+/// Represents a valid log address.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clfs/ns-clfs-cls_lsn>
 pub const SIZEOF_CLS_LSN : Int = 8
 ///|
 /// `sizeof(TXF_ID)` (x64 bytes).
+/// Represents a unique identifier within the context of the Resource Manager.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/ns-txfw32-txf_id>
 pub const SIZEOF_TXF_ID : Int = 16
 
@@ -23,6 +25,7 @@ pub const OFF_TXF_ID_Anonymous : Int = 0
 
 ///|
 /// Win32 API `TxfGetThreadMiniVersionForCreate` (`txfw32.dll`).
+/// Returns the MiniVersion a subsequent create is set to open.
 /// - `mini_version`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txfgetthreadminiversionforcreate>
 #cfg(platform="windows")
@@ -30,11 +33,13 @@ pub extern "C" fn txf_get_thread_mini_version_for_create(mini_version : UInt64) 
 
 ///|
 /// Win32 API `TxfLogCreateFileReadContext` (`txfw32.dll`).
+/// Creates a context to be used to read replication records.
 /// - `log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `beginning_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `ending_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `txf_file_id`: `*TXF_ID` (buffer)
 /// - `txf_log_context`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogcreatefilereadcontext>
 #cfg(platform="windows")
 #borrow(txf_file_id, txf_log_context)
@@ -42,6 +47,7 @@ pub extern "C" fn txf_log_create_file_read_context_sys(log_path : UInt64, beginn
 
 ///|
 /// Win32 API `TxfLogCreateRangeReadContext` (`txfw32.dll`).
+/// Creates a context that is required to read any replication records.
 /// - `log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `beginning_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `ending_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
@@ -55,17 +61,21 @@ pub extern "C" fn txf_log_create_range_read_context_sys(log_path : UInt64, begin
 
 ///|
 /// Win32 API `TxfLogDestroyReadContext` (`txfw32.dll`).
+/// Closes a read context created by the TxfLogCreateFileReadContext function.
 /// - `txf_log_context`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogdestroyreadcontext>
 #cfg(platform="windows")
 pub extern "C" fn txf_log_destroy_read_context_sys(txf_log_context : UInt64) -> Int32 = "TxfLogDestroyReadContext"
 
 ///|
 /// Win32 API `TxfLogReadRecords` (`txfw32.dll`).
+/// Reads the redo records from the log.
 /// - `txf_log_context`: ptr (addr; 0=NULL)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `bytes_used`: ptr (buffer)
 /// - `record_count`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogreadrecords>
 #cfg(platform="windows")
 #borrow(bytes_used, record_count)
@@ -102,12 +112,14 @@ pub extern "C" fn txf_read_metadata_info_sys(file_handle : UInt64, txf_file_id :
 
 ///|
 /// Win32 API `TxfSetThreadMiniVersionForCreate` (`txfw32.dll`).
+/// Sets the MiniVersion that a subsequent create should open.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txfsetthreadminiversionforcreate>
 #cfg(platform="windows")
 pub extern "C" fn txf_set_thread_mini_version_for_create(mini_version : UInt16) -> Unit = "TxfSetThreadMiniVersionForCreate"
 
 ///|
 /// `TxfLogCreateFileReadContext` (`txfw32.dll`), idiomatic form of the raw `txf_log_create_file_read_context_sys`.
+/// Creates a context to be used to read replication records.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -133,6 +145,7 @@ pub fn txf_log_create_file_read_context(log_path : String, beginning_lsn : UInt6
 
 ///|
 /// `TxfLogCreateRangeReadContext` (`txfw32.dll`), idiomatic form of the raw `txf_log_create_range_read_context_sys`.
+/// Creates a context that is required to read any replication records.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogcreaterangereadcontext>
@@ -159,6 +172,7 @@ pub fn txf_log_create_range_read_context(log_path : String, beginning_lsn : UInt
 
 ///|
 /// `TxfLogDestroyReadContext` (`txfw32.dll`), idiomatic form of the raw `txf_log_destroy_read_context_sys`.
+/// Closes a read context created by the TxfLogCreateFileReadContext function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogdestroyreadcontext>
@@ -176,6 +190,7 @@ pub fn txf_log_destroy_read_context(txf_log_context : UInt64) -> Unit raise @Win
 
 ///|
 /// `TxfLogReadRecords` (`txfw32.dll`), idiomatic form of the raw `txf_log_read_records_sys`.
+/// Reads the redo records from the log.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

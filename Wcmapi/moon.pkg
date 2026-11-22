@@ -7,3 +7,9 @@ import {
 // Imports used only by #cfg(platform="windows") Typed code look unused on
 // other hosts.
 warnings = "-unused_package"
+
+// lazy.generated.c: GetProcAddress bindings for exports newer than the
+// windows-target.toml floor (Win32Tools checks this wiring).
+options(
+  "native-stub": [ "lazy.generated.c" ],
+)

@@ -327,6 +327,8 @@ typedef struct {
   uint32_t *work; uint32_t nwork, cap_work;
   uint8_t *in_work;
   const char *ns;
+  char **contract;         /* per TypeDef: [ContractVersion] contract name (malloc'd) or NULL */
+  uint32_t *contract_ver;  /* per TypeDef: [ContractVersion] version (major << 16 | minor) */
 } Ctx;
 
 static int full_cmp(const Md *m, uint32_t a, const char *ns, const char *name) {
@@ -776,6 +778,49 @@ static char *ca_first_arg(const Ctx *c, const uint8_t *sig, uint32_t sig_len,
   return found;
 }
 
+/* [ContractVersion(typeof(C) | "C", UInt32 version)]: contract name
+ * (malloc'd, NULL for the (UInt32) form on contract types) + version. */
+static int ca_contract(const Ctx *c, const uint8_t *sig, uint32_t sig_len,
+                       const uint8_t *val, uint32_t val_len, char **name, uint32_t *ver) {
+  const uint8_t *sp = sig, *se = sig + sig_len, *vp = val, *ve = val + val_len;
+  uint32_t n, i;
+  int got_ver = 0;
+  *name = NULL; *ver = 0;
+  if (!sig || !val || val_len < 2 || val[0] != 1 || val[1] != 0) return -1;
+  vp += 2;
+  if (sp >= se) return -1;
+  sp++;
+  if (dcu(&sp, se, &n)) return -1;
+  if (sp >= se) return -1;
+  sp++;
+  for (i = 0; i < n && sp < se; i++) {
+    uint8_t et = *sp++;
+    if (et == 0x12 || et == 0x11) {
+      uint32_t coded; const char *ns, *tn;
+      if (dcu(&sp, se, &coded)) break;
+      resolve_tdor(c, coded, &ns, &tn);
+      if (et == 0x12 && !strcmp(ns, "System") && !strcmp(tn, "Type")) {
+        char *s = ser_string(&vp, ve);
+        if (!*name) *name = s; else free(s);
+      } else {
+        vp += 4;
+      }
+    } else if (et == 0x0e) {
+      char *s = ser_string(&vp, ve);
+      if (!*name) *name = s; else free(s);
+    } else if (et == 0x09 || et == 0x08) {
+      if (vp + 4 > ve) break;
+      if (!got_ver) { *ver = r32(vp); got_ver = 1; }
+      vp += 4;
+    } else if (et == 0x02 || et == 0x04 || et == 0x05) vp += 1;
+    else if (et == 0x06 || et == 0x07) vp += 2;
+    else if (et == 0x0a || et == 0x0b) vp += 8;
+    else break;
+    if (vp > ve) break;
+  }
+  return got_ver ? 0 : -1;
+}
+
 static void attrs_push(Ctx *c, uint32_t td, int kind, char *name) {
   if (!name) return;
   if (c->nattrs == c->cap_attrs) {
@@ -818,6 +863,14 @@ static void scan_attrs(Ctx *c) {
         attrs_push(c, pidx, 0, f ? f : dup_str(""));
       } else if (!strcmp(name, "StaticAttribute")) {
         attrs_push(c, pidx, 1, ca_first_arg(c, sig, slen, val, vlen, 0));
+      } else if (!strcmp(name, "ContractVersionAttribute") && !c->contract[pidx]) {
+        char *cn = NULL; uint32_t cv = 0;
+        if (ca_contract(c, sig, slen, val, vlen, &cn, &cv) == 0 && cn) {
+          c->contract[pidx] = cn;
+          c->contract_ver[pidx] = cv;
+        } else {
+          free(cn);
+        }
       }
     } else if (ptag == 5 && pidx >= 1 && pidx <= nrows(&c->m, RT_InterfaceImpl)) {
       if (!strcmp(name, "DefaultAttribute")) c->impl_default[pidx] = 1;
@@ -902,6 +955,10 @@ static void emit_type(Ctx *c, uint32_t td, RtBuf *o) {
   rb_puts(o, ",\"guid\":\"");
   if (c->has_guid[td]) put_guid(o, c->guid[td]);
   rb_putc(o, '"');
+  if (c->contract[td]) {
+    rb_puts(o, ",\"contract\":"); rb_putj(o, c->contract[td]);
+    rb_puts(o, ",\"contract_ver\":"); rb_putu(o, c->contract_ver[td]);
+  }
   if (k == K_IFACE || k == K_DELEGATE) {
     uint32_t htd = k == K_IFACE ? async_handler_td(c, ns, name) : 0;
     rb_puts(o, ",\"generic\":"); rb_puts(o, strchr(name, '\x60') ? "1" : "0");
@@ -996,6 +1053,10 @@ static void rt_cache_clear(void) {
   for (i = 0; i < g_rt_cache.c.nattrs; i++) free(g_rt_cache.c.attrs[i].name);
   if (g_rt_cache.c.overload)
     for (i = 0; i <= g_rt_cache.nm; i++) free(g_rt_cache.c.overload[i]);
+  if (g_rt_cache.c.contract)
+    for (i = 0; i <= g_rt_cache.c.ntd; i++) free(g_rt_cache.c.contract[i]);
+  free(g_rt_cache.c.contract);
+  free(g_rt_cache.c.contract_ver);
   free(g_rt_cache.c.attrs);
   free(g_rt_cache.c.overload);
   free(g_rt_cache.c.method_owner);
@@ -1042,9 +1103,11 @@ static Ctx *rt_cache_get(const char *path) {
   g_rt_cache.c.impl_default = (uint8_t *)calloc(nrows(&g_rt_cache.c.m, RT_InterfaceImpl) + 1, 1);
   g_rt_cache.c.overload = (char **)calloc(nm + 1, sizeof(char *));
   g_rt_cache.c.method_owner = (uint32_t *)calloc(nm + 1, sizeof(uint32_t));
+  g_rt_cache.c.contract = (char **)calloc(g_rt_cache.c.ntd + 1, sizeof(char *));
+  g_rt_cache.c.contract_ver = (uint32_t *)calloc(g_rt_cache.c.ntd + 1, sizeof(uint32_t));
   if (!g_rt_cache.path || !g_rt_cache.c.by_name || !g_rt_cache.c.guid || !g_rt_cache.c.has_guid ||
       !g_rt_cache.c.in_work || !g_rt_cache.c.impl_default || !g_rt_cache.c.overload ||
-      !g_rt_cache.c.method_owner) {
+      !g_rt_cache.c.method_owner || !g_rt_cache.c.contract || !g_rt_cache.c.contract_ver) {
     g_rt_cache.ready = 1;
     rt_cache_clear();
     return NULL;

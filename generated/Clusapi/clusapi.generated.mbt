@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Clusapi"
 
 ///|
 /// `sizeof(CLUSTERVERSIONINFO)` (x64 bytes).
+/// Describes information about the version of the Cluster service installed locally on a node.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/ns-clusapi-clusterversioninfo>
 pub const SIZEOF_CLUSTERVERSIONINFO : Int = 284
 
@@ -43,41 +44,53 @@ pub const OFF_CLUSTERVERSIONINFO_dwReserved : Int = 280
 
 ///|
 /// Win32 API `CloseCluster` (`CLUSAPI.dll`).
+/// Closes a cluster handle.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closecluster>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster(h_cluster : UInt64) -> Int32 = "CloseCluster"
 
 ///|
 /// Win32 API `CloseClusterGroup` (`CLUSAPI.dll`).
+/// Closes a group handle.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_group_sys(h_group : UInt64) -> Int32 = "CloseClusterGroup"
 
 ///|
 /// Win32 API `CloseClusterNode` (`CLUSAPI.dll`).
+/// Closes a node handle.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusternode>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_node_sys(h_node : UInt64) -> Int32 = "CloseClusterNode"
 
 ///|
 /// Win32 API `CloseClusterResource` (`CLUSAPI.dll`).
+/// Closes a resource handle.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn close_cluster_resource_sys(h_resource : UInt64) -> Int32 = "CloseClusterResource"
 
 ///|
 /// Win32 API `GetClusterGroupState` (`CLUSAPI.dll`).
+/// Returns the current state of a group.
 /// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_node_name`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclustergroupstate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_group_state(h_group : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64) -> Int32 = "GetClusterGroupState"
 
 ///|
 /// Win32 API `GetClusterInformation` (`CLUSAPI.dll`).
+/// Retrieves a cluster's name and version.
 /// - `lpsz_cluster_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpcch_cluster_name`: ptr (buffer)
 /// - `lp_cluster_info`: `*CLUSTERVERSIONINFO` (addr; optional, 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterinformation>
 #cfg(platform="windows")
 #borrow(lpcch_cluster_name)
@@ -85,24 +98,30 @@ pub extern "C" fn get_cluster_information(h_cluster : UInt64, lpsz_cluster_name 
 
 ///|
 /// Win32 API `GetClusterNodeState` (`CLUSAPI.dll`).
+/// Returns the current state of a node.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusternodestate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_node_state(h_node : UInt64) -> Int32 = "GetClusterNodeState"
 
 ///|
 /// Win32 API `GetClusterResourceState` (`CLUSAPI.dll`).
+/// Returns the current state of a resource.
 /// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_node_name`: ptr (addr; optional, 0=NULL)
 /// - `lpsz_group_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_group_name`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getclusterresourcestate>
 #cfg(platform="windows")
 pub extern "C" fn get_cluster_resource_state(h_resource : UInt64, lpsz_node_name : UInt64, lpcch_node_name : UInt64, lpsz_group_name : UInt64, lpcch_group_name : UInt64) -> Int32 = "GetClusterResourceState"
 
 ///|
 /// Win32 API `GetNodeClusterState` (`CLUSAPI.dll`).
+/// Determines whether the Cluster service is installed and running on a node.
 /// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pdw_cluster_state`: ptr (buffer)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getnodeclusterstate>
 #cfg(platform="windows")
 #borrow(pdw_cluster_state)
@@ -110,58 +129,75 @@ pub extern "C" fn get_node_cluster_state_sys(lpsz_node_name : UInt64, pdw_cluste
 
 ///|
 /// Win32 API `OfflineClusterGroup` (`CLUSAPI.dll`).
+/// Takes a group offline.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-offlineclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn offline_cluster_group(h_group : UInt64) -> UInt32 = "OfflineClusterGroup"
 
 ///|
 /// Win32 API `OfflineClusterResource` (`CLUSAPI.dll`).
+/// Takes a resource offline.
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-offlineclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn offline_cluster_resource(h_resource : UInt64) -> UInt32 = "OfflineClusterResource"
 
 ///|
 /// Win32 API `OnlineClusterGroup` (`CLUSAPI.dll`).
+/// Brings a group online. (OnlineClusterGroup)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-onlineclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn online_cluster_group(h_group : UInt64, h_destination_node : UInt64) -> UInt32 = "OnlineClusterGroup"
 
 ///|
 /// Win32 API `OnlineClusterResource` (`CLUSAPI.dll`).
+/// Brings an offline or failed resource online. (OnlineClusterResource)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-onlineclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn online_cluster_resource(h_resource : UInt64) -> UInt32 = "OnlineClusterResource"
 
 ///|
 /// Win32 API `OpenCluster` (`CLUSAPI.dll`).
+/// Opens a connection to a cluster and returns a handle to it. (OpenCluster)
 /// - `lpsz_cluster_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-opencluster>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_sys(lpsz_cluster_name : UInt64) -> UInt64 = "OpenCluster"
 
 ///|
 /// Win32 API `OpenClusterGroup` (`CLUSAPI.dll`).
+/// Opens a failover cluster group and returns a handle to it. (OpenClusterGroup)
 /// - `lpsz_group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_group_sys(h_cluster : UInt64, lpsz_group_name : UInt64) -> UInt64 = "OpenClusterGroup"
 
 ///|
 /// Win32 API `OpenClusterNode` (`CLUSAPI.dll`).
+/// Opens a node and returns a handle to it. (OpenClusterNode)
 /// - `lpsz_node_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_node_sys(h_cluster : UInt64, lpsz_node_name : UInt64) -> UInt64 = "OpenClusterNode"
 
 ///|
 /// Win32 API `OpenClusterResource` (`CLUSAPI.dll`).
+/// Opens a resource and returns a handle to it. (OpenClusterResource)
 /// - `lpsz_resource_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>
 #cfg(platform="windows")
 pub extern "C" fn open_cluster_resource_sys(h_cluster : UInt64, lpsz_resource_name : UInt64) -> UInt64 = "OpenClusterResource"
 
 ///|
 /// `CloseClusterGroup` (`CLUSAPI.dll`), idiomatic form of the raw `close_cluster_group_sys`.
+/// Closes a group handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclustergroup>
@@ -179,6 +215,7 @@ pub fn close_cluster_group(group : UInt64) -> Unit raise @Win32Runtime.Win32Fail
 
 ///|
 /// `CloseClusterNode` (`CLUSAPI.dll`), idiomatic form of the raw `close_cluster_node_sys`.
+/// Closes a node handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusternode>
@@ -196,6 +233,7 @@ pub fn close_cluster_node(node : UInt64) -> Unit raise @Win32Runtime.Win32Failur
 
 ///|
 /// `CloseClusterResource` (`CLUSAPI.dll`), idiomatic form of the raw `close_cluster_resource_sys`.
+/// Closes a resource handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-closeclusterresource>
@@ -213,6 +251,7 @@ pub fn close_cluster_resource(resource : UInt64) -> Unit raise @Win32Runtime.Win
 
 ///|
 /// `GetNodeClusterState` (`CLUSAPI.dll`), idiomatic form of the raw `get_node_cluster_state_sys`.
+/// Determines whether the Cluster service is installed and running on a node.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-getnodeclusterstate>
@@ -234,6 +273,7 @@ pub fn get_node_cluster_state(node_name? : String) -> (UInt32, UInt32) {
 
 ///|
 /// `OpenCluster` (`CLUSAPI.dll`), idiomatic form of the raw `open_cluster_sys`.
+/// Opens a connection to a cluster and returns a handle to it. (OpenCluster)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-opencluster>
@@ -253,6 +293,7 @@ pub fn open_cluster(cluster_name? : String) -> UInt64 raise @Win32Runtime.Win32F
 
 ///|
 /// `OpenClusterGroup` (`CLUSAPI.dll`), idiomatic form of the raw `open_cluster_group_sys`.
+/// Opens a failover cluster group and returns a handle to it. (OpenClusterGroup)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclustergroup>
@@ -273,6 +314,7 @@ pub fn open_cluster_group(cluster : UInt64, group_name : String) -> UInt64 raise
 
 ///|
 /// `OpenClusterNode` (`CLUSAPI.dll`), idiomatic form of the raw `open_cluster_node_sys`.
+/// Opens a node and returns a handle to it. (OpenClusterNode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusternode>
@@ -293,6 +335,7 @@ pub fn open_cluster_node(cluster : UInt64, node_name : String) -> UInt64 raise @
 
 ///|
 /// `OpenClusterResource` (`CLUSAPI.dll`), idiomatic form of the raw `open_cluster_resource_sys`.
+/// Opens a resource and returns a handle to it. (OpenClusterResource)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/clusapi/nf-clusapi-openclusterresource>

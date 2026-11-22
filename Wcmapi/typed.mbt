@@ -131,7 +131,11 @@ pub fn try_on_demand_un_register_notification(registration_handle : UInt64) -> R
 }
 #cfg(platform="windows")
 pub fn try_get_network_connectivity_hint(connectivity_hint : Bytes) -> Result[Unit, UInt32] {
-  let st = get_network_connectivity_hint(connectivity_hint)
+  // Lazy binding (newer than the floor): a missing export is
+  // ERROR_OLD_WIN_VERSION (1150).
+  let st = get_network_connectivity_hint(connectivity_hint) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U { Ok(()) } else { Err(st) }
 }
 
@@ -143,7 +147,9 @@ pub fn try_get_network_connectivity_hint(connectivity_hint : Bytes) -> Result[Un
 
 #cfg(platform="windows")
 pub fn try_get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> Result[Unit, UInt32] {
-  let st = get_network_connectivity_hint_for_interface(interface_index, connectivity_hint)
+  let st = get_network_connectivity_hint_for_interface(interface_index, connectivity_hint) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U { Ok(()) } else { Err(st) }
 }
 
@@ -156,7 +162,9 @@ pub fn try_get_network_connectivity_hint_for_interface(interface_index : UInt32,
 
 #cfg(platform="windows")
 pub fn try_notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> Result[Unit, UInt32] {
-  let st = notify_network_connectivity_hint_change(callback, caller_context, initial_notification, notification_handle)
+  let st = notify_network_connectivity_hint_change(callback, caller_context, initial_notification, notification_handle) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U { Ok(()) } else { Err(st) }
 }
 

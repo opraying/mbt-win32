@@ -6,6 +6,7 @@ import {
   "opraying/win32/Windows_Storage",
   "opraying/win32/Windows_Storage_Streams",
   "opraying/win32/Windows_System",
+  "opraying/win32/Windows_Web_Http",
   "moonbitlang/core/async",
 }
 

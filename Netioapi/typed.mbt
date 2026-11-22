@@ -245,7 +245,11 @@ pub fn try_get_if_table2(table : Bytes) -> Result[Unit, UInt32] {
 #cfg(platform="windows")
 #deprecated("use `get_network_connectivity_hint`")
 pub fn try_get_network_connectivity_hint(connectivity_hint : Bytes) -> Result[Unit, UInt32] {
-  let st = get_network_connectivity_hint_sys(connectivity_hint)
+  // Lazy binding (newer than the floor): a missing export is
+  // ERROR_OLD_WIN_VERSION (1150).
+  let st = get_network_connectivity_hint_sys(connectivity_hint) catch {
+    _ => return Err(1150U)
+  }
   if st == 0U {
     Ok(())
   } else {

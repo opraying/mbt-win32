@@ -170,34 +170,44 @@ pub const EvtVarTypeUInt64 : Int32 = 10
 
 ///|
 /// Win32 API `EvtCancel` (`wevtapi.dll`).
+/// Cancels all pending operations on a handle.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcancel>
 #cfg(platform="windows")
 pub extern "C" fn evt_cancel_sys(object : UInt64) -> Int32 = "EvtCancel"
 
 ///|
 /// Win32 API `EvtClose` (`wevtapi.dll`).
+/// Closes an open handle.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtclose>
 #cfg(platform="windows")
 pub extern "C" fn evt_close_sys(object : UInt64) -> Int32 = "EvtClose"
 
 ///|
 /// Win32 API `EvtCreateBookmark` (`wevtapi.dll`).
+/// Creates a bookmark that identifies an event in a channel.
 /// - `bookmark_xml`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcreatebookmark>
 #cfg(platform="windows")
 pub extern "C" fn evt_create_bookmark(bookmark_xml : UInt64) -> UInt64 = "EvtCreateBookmark"
 
 ///|
 /// Win32 API `EvtCreateRenderContext` (`wevtapi.dll`).
+/// Creates a context that specifies the information in the event that you want to render.
 /// - `value_paths`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcreaterendercontext>
 #cfg(platform="windows")
 pub extern "C" fn evt_create_render_context(value_paths_count : UInt32, value_paths : UInt64, flags : UInt32) -> UInt64 = "EvtCreateRenderContext"
 
 ///|
 /// Win32 API `EvtGetExtendedStatus` (`wevtapi.dll`).
+/// Gets a text message that contains the extended error information for the current error.
 /// - `buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer_used`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetextendedstatus>
 #cfg(platform="windows")
 #borrow(buffer_used)
@@ -205,8 +215,10 @@ pub extern "C" fn evt_get_extended_status(buffer_size : UInt32, buffer : UInt64,
 
 ///|
 /// Win32 API `EvtNext` (`wevtapi.dll`).
+/// Gets the next event from the query or subscription results.
 /// - `events`: ptr (buffer)
 /// - `returned`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnext>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -215,8 +227,10 @@ pub extern "C" fn evt_next_sys(result_set : UInt64, events_size : UInt32, events
 
 ///|
 /// Win32 API `EvtNextChannelPath` (`wevtapi.dll`).
+/// Gets a channel name from the enumerator.
 /// - `channel_path_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `channel_path_buffer_used`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextchannelpath>
 #cfg(platform="windows")
 #borrow(channel_path_buffer_used)
@@ -224,28 +238,36 @@ pub extern "C" fn evt_next_channel_path_sys(channel_enum : UInt64, channel_path_
 
 ///|
 /// Win32 API `EvtOpenChannelEnum` (`wevtapi.dll`).
+/// Gets a handle that you use to enumerate the list of channels that are registered on the computer.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenchannelenum>
 #cfg(platform="windows")
 pub extern "C" fn evt_open_channel_enum(session : UInt64, flags : UInt32) -> UInt64 = "EvtOpenChannelEnum"
 
 ///|
 /// Win32 API `EvtOpenLog` (`wevtapi.dll`).
+/// Gets a handle to a channel or log file that you can then use to get information about the channel or log file.
 /// - `path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenlog>
 #cfg(platform="windows")
 pub extern "C" fn evt_open_log(session : UInt64, path : UInt64, flags : UInt32) -> UInt64 = "EvtOpenLog"
 
 ///|
 /// Win32 API `EvtOpenSession` (`wevtapi.dll`).
+/// Establishes a connection to a remote computer that you can use when calling the other Windows Event Log functions.
 /// - `login`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopensession>
 #cfg(platform="windows")
 pub extern "C" fn evt_open_session(login_class : Int32, login : UInt64, timeout : UInt32, flags : UInt32) -> UInt64 = "EvtOpenSession"
 
 ///|
 /// Win32 API `EvtQuery` (`wevtapi.dll`).
+/// Runs a query to retrieve events from a channel or log file that match the specified query criteria.
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `query`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtquery>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -253,9 +275,11 @@ pub extern "C" fn evt_query(session : UInt64, path : UInt64, query : UInt64, fla
 
 ///|
 /// Win32 API `EvtRender` (`wevtapi.dll`).
+/// Renders an XML fragment based on the rendering context that you specify.
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_used`: ptr (buffer)
 /// - `property_count`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtrender>
 #cfg(platform="windows")
 #borrow(buffer_used, property_count)
@@ -263,18 +287,23 @@ pub extern "C" fn evt_render_sys(context : UInt64, fragment : UInt64, flags : UI
 
 ///|
 /// Win32 API `EvtSeek` (`wevtapi.dll`).
+/// Seeks to a specific event in a query result set.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtseek>
 #cfg(platform="windows")
 pub extern "C" fn evt_seek_sys(result_set : UInt64, position : Int64, bookmark : UInt64, timeout : UInt32, flags : UInt32) -> Int32 = "EvtSeek"
 
 ///|
 /// Win32 API `EvtUpdateBookmark` (`wevtapi.dll`).
+/// Updates the bookmark with information that identifies the specified event.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtupdatebookmark>
 #cfg(platform="windows")
 pub extern "C" fn evt_update_bookmark_sys(bookmark : UInt64, event : UInt64) -> Int32 = "EvtUpdateBookmark"
 
 ///|
 /// `EvtCancel` (`wevtapi.dll`), idiomatic form of the raw `evt_cancel_sys`.
+/// Cancels all pending operations on a handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcancel>
@@ -292,6 +321,7 @@ pub fn evt_cancel(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `EvtClose` (`wevtapi.dll`), idiomatic form of the raw `evt_close_sys`.
+/// Closes an open handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtclose>
@@ -309,6 +339,7 @@ pub fn evt_close(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `EvtNext` (`wevtapi.dll`), idiomatic form of the raw `evt_next_sys`.
+/// Gets the next event from the query or subscription results.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnext>
@@ -331,6 +362,7 @@ pub fn evt_next(result_set : UInt64, events_size : UInt32, events : Bytes, timeo
 
 ///|
 /// `EvtNextChannelPath` (`wevtapi.dll`), idiomatic form of the raw `evt_next_channel_path_sys`.
+/// Gets a channel name from the enumerator.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -354,6 +386,7 @@ pub fn evt_next_channel_path(channel_enum : UInt64, channel_path_buffer_size : U
 
 ///|
 /// `EvtRender` (`wevtapi.dll`), idiomatic form of the raw `evt_render_sys`.
+/// Renders an XML fragment based on the rendering context that you specify.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -380,6 +413,7 @@ pub fn evt_render(context : UInt64, fragment : UInt64, buffer_size : UInt32, fla
 
 ///|
 /// `EvtSeek` (`wevtapi.dll`), idiomatic form of the raw `evt_seek_sys`.
+/// Seeks to a specific event in a query result set.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtseek>
@@ -400,6 +434,7 @@ pub fn evt_seek(result_set : UInt64, position : Int64, bookmark : UInt64, flags?
 
 ///|
 /// `EvtUpdateBookmark` (`wevtapi.dll`), idiomatic form of the raw `evt_update_bookmark_sys`.
+/// Updates the bookmark with information that identifies the specified event.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtupdatebookmark>

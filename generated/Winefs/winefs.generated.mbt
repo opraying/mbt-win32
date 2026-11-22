@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Winefs"
 
 ///|
 /// `sizeof(ENCRYPTION_CERTIFICATE)` (x64 bytes).
+/// Contains a certificate and the SID of its owner.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE : Int = 24
 ///|
 /// `sizeof(ENCRYPTION_CERTIFICATE_HASH)` (x64 bytes).
+/// Contains a certificate hash and display information for the certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_hash>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_HASH : Int = 32
 ///|
 /// `sizeof(ENCRYPTION_CERTIFICATE_HASH_LIST)` (x64 bytes).
+/// Contains a list of certificate hashes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_hash_list>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_HASH_LIST : Int = 16
 ///|
 /// `sizeof(ENCRYPTION_CERTIFICATE_LIST)` (x64 bytes).
+/// Contains a list of certificates.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/ns-winefs-encryption_certificate_list>
 pub const SIZEOF_ENCRYPTION_CERTIFICATE_LIST : Int = 16
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -71,8 +76,10 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `AddUsersToEncryptedFile` (`ADVAPI32.dll`).
+/// Adds user keys to the specified encrypted file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_encryption_certificates`: `*ENCRYPTION_CERTIFICATE_LIST` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
 #borrow(p_encryption_certificates)
@@ -80,16 +87,20 @@ pub extern "C" fn add_users_to_encrypted_file_sys(lp_file_name : UInt64, p_encry
 
 ///|
 /// Win32 API `DuplicateEncryptionInfoFile` (`ADVAPI32.dll`).
+/// Copies the EFS metadata from one file or directory to another.
 /// - `src_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `dst_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
 #cfg(platform="windows")
 pub extern "C" fn duplicate_encryption_info_file_sys(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> UInt32 = "DuplicateEncryptionInfoFile"
 
 ///|
 /// Win32 API `EncryptionDisable` (`ADVAPI32.dll`).
+/// Disables or enables encryption of the specified directory and the files in it.
 /// - `dir_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
 #cfg(platform="windows")
 pub extern "C" fn encryption_disable_sys(dir_path : UInt64, disable : Int32) -> Int32 = "EncryptionDisable"
@@ -102,7 +113,9 @@ pub extern "C" fn free_encrypted_file_metadata(pb_metadata : UInt64) -> Unit = "
 
 ///|
 /// Win32 API `FreeEncryptionCertificateHashList` (`ADVAPI32.dll`).
+/// Frees a certificate hash list.
 /// - `p_users`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-freeencryptioncertificatehashlist>
 #cfg(platform="windows")
 #borrow(p_users)
@@ -119,8 +132,10 @@ pub extern "C" fn get_encrypted_file_metadata_sys(lp_file_name : UInt64, pcb_met
 
 ///|
 /// Win32 API `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`).
+/// Retrieves a list of recovery agents for the specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_recovery_agents`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_recovery_agents)
@@ -128,8 +143,10 @@ pub extern "C" fn query_recovery_agents_on_encrypted_file_sys(lp_file_name : UIn
 
 ///|
 /// Win32 API `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`).
+/// Retrieves a list of users for the specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_users`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_users)
@@ -137,8 +154,10 @@ pub extern "C" fn query_users_on_encrypted_file_sys(lp_file_name : UInt64, p_use
 
 ///|
 /// Win32 API `RemoveUsersFromEncryptedFile` (`ADVAPI32.dll`).
+/// Removes specified certificate hashes from a specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_hashes`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")
 #borrow(p_hashes)
@@ -157,7 +176,9 @@ pub extern "C" fn set_encrypted_file_metadata_sys(lp_file_name : UInt64, pb_old_
 
 ///|
 /// Win32 API `SetUserFileEncryptionKey` (`ADVAPI32.dll`).
+/// Sets the user's current key to the specified certificate.
 /// - `p_encryption_certificate`: `*ENCRYPTION_CERTIFICATE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-setuserfileencryptionkey>
 #cfg(platform="windows")
 pub extern "C" fn set_user_file_encryption_key(p_encryption_certificate : UInt64) -> UInt32 = "SetUserFileEncryptionKey"
@@ -171,6 +192,7 @@ pub extern "C" fn set_user_file_encryption_key_ex(p_encryption_certificate : UIn
 
 ///|
 /// `AddUsersToEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `add_users_to_encrypted_file_sys`.
+/// Adds user keys to the specified encrypted file.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
@@ -190,6 +212,7 @@ pub fn add_users_to_encrypted_file(file_name : String, encryption_certificates :
 
 ///|
 /// `DuplicateEncryptionInfoFile` (`ADVAPI32.dll`), idiomatic form of the raw `duplicate_encryption_info_file_sys`.
+/// Copies the EFS metadata from one file or directory to another.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
 #cfg(platform="windows")
@@ -214,6 +237,7 @@ pub fn duplicate_encryption_info_file(src_file_name : String, dst_file_name : St
 
 ///|
 /// `EncryptionDisable` (`ADVAPI32.dll`), idiomatic form of the raw `encryption_disable_sys`.
+/// Disables or enables encryption of the specified directory and the files in it.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
@@ -255,6 +279,7 @@ pub fn get_encrypted_file_metadata(file_name : String) -> (UInt32, UInt32, UInt6
 
 ///|
 /// `QueryRecoveryAgentsOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_recovery_agents_on_encrypted_file_sys`.
+/// Retrieves a list of recovery agents for the specified file.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
@@ -276,6 +301,7 @@ pub fn query_recovery_agents_on_encrypted_file(file_name : String) -> (UInt32, U
 
 ///|
 /// `QueryUsersOnEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `query_users_on_encrypted_file_sys`.
+/// Retrieves a list of users for the specified file.
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
@@ -297,6 +323,7 @@ pub fn query_users_on_encrypted_file(file_name : String) -> (UInt32, UInt64) {
 
 ///|
 /// `RemoveUsersFromEncryptedFile` (`ADVAPI32.dll`), idiomatic form of the raw `remove_users_from_encrypted_file_sys`.
+/// Removes specified certificate hashes from a specified file.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")

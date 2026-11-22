@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Minidumpapiset"
 
 ///|
 /// `sizeof(MINIDUMP_CALLBACK_INFORMATION)` (x64 bytes).
+/// Contains a pointer to an optional callback function that can be used by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_callback_information>
 pub const SIZEOF_MINIDUMP_CALLBACK_INFORMATION : Int = 16
 ///|
 /// `sizeof(MINIDUMP_DIRECTORY)` (x64 bytes).
+/// Contains the information needed to access a specific data stream in a minidump file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_directory>
 pub const SIZEOF_MINIDUMP_DIRECTORY : Int = 12
 ///|
 /// `sizeof(MINIDUMP_EXCEPTION_INFORMATION)` (x64 bytes).
+/// Contains the exception information written to the minidump file by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_exception_information>
 pub const SIZEOF_MINIDUMP_EXCEPTION_INFORMATION : Int = 16
 ///|
 /// `sizeof(MINIDUMP_USER_STREAM_INFORMATION)` (x64 bytes).
+/// Contains a list of user data streams used by the MiniDumpWriteDump function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/ns-minidumpapiset-minidump_user_stream_information>
 pub const SIZEOF_MINIDUMP_USER_STREAM_INFORMATION : Int = 12
 
@@ -52,6 +56,7 @@ pub const OFF_MINIDUMP_USER_STREAM_INFORMATION_UserStreamArray : Int = 4
 
 ///|
 /// Win32 API `MiniDumpReadDumpStream` (`dbghelp.dll`).
+/// Reads a stream from a user-mode minidump file.
 /// - `base_of_dump`: ptr (addr; 0=NULL)
 /// - `dir`: ptr (buffer)
 /// - `stream_pointer`: ptr (buffer)
@@ -63,6 +68,7 @@ pub extern "C" fn mini_dump_read_dump_stream_sys(base_of_dump : UInt64, stream_n
 
 ///|
 /// Win32 API `MiniDumpWriteDump` (`dbghelp.dll`).
+/// Writes user-mode minidump information to the specified file.
 /// - `exception_param`: `*MINIDUMP_EXCEPTION_INFORMATION` (addr; optional, 0=NULL)
 /// - `user_stream_param`: `*MINIDUMP_USER_STREAM_INFORMATION` (addr; optional, 0=NULL)
 /// - `callback_param`: `*MINIDUMP_CALLBACK_INFORMATION` (addr; optional, 0=NULL)
@@ -72,6 +78,7 @@ pub extern "C" fn mini_dump_write_dump_sys(h_process : UInt64, process_id : UInt
 
 ///|
 /// `MiniDumpReadDumpStream` (`dbghelp.dll`), idiomatic form of the raw `mini_dump_read_dump_stream_sys`.
+/// Reads a stream from a user-mode minidump file.
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream>
@@ -95,6 +102,7 @@ pub fn mini_dump_read_dump_stream(base_of_dump : UInt64, stream_number : UInt32)
 
 ///|
 /// `MiniDumpWriteDump` (`dbghelp.dll`), idiomatic form of the raw `mini_dump_write_dump_sys`.
+/// Writes user-mode minidump information to the specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump>

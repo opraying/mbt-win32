@@ -54,6 +54,18 @@ extern "C" fn win32_winmd_ir_wir(
 ) -> Bytes = "win32_winmd_ir_wir"
 
 ///|
+/// `Name\tDLL\tplatform` lines for every winmd P/Invoke with
+/// `[SupportedOSPlatform]` (`--os-table` / `scripts/check-min-os.sh`).
+#borrow(path)
+extern "C" fn win32_winmd_os_table(path : String) -> String = "win32_winmd_os_table"
+
+///|
+/// Rest of the `key` line of a sorted docs TSV (`""` when absent); the
+/// table is loaded once per process (`scripts/fetch-api-docs.sh`).
+#borrow(path, key)
+extern "C" fn win32_docs_lookup(path : String, key : String) -> String = "win32_docs_lookup"
+
+///|
 /// Monotonic µs clock (`timing.c`). Used by `WIN32_GEN_TIMING=1`.
 extern "C" fn win32_now_us() -> Int64 = "win32_now_us"
 

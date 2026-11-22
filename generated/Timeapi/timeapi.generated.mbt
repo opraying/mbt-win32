@@ -7,12 +7,15 @@ pub const WIN32_PACKAGE : String = "Timeapi"
 
 ///|
 /// `sizeof(LARGE_INTEGER)` (x64 bytes).
+/// The LARGE_INTEGER structure represents a 64-bit signed integer value. (LARGE_INTEGER union (winnt.h))
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-large_integer~r1>
 pub const SIZEOF_LARGE_INTEGER : Int = 8
 ///|
 /// `sizeof(MMTIME)` (x64 bytes).
 pub const SIZEOF_MMTIME : Int = 12
 ///|
 /// `sizeof(TIMECAPS)` (x64 bytes).
+/// The TIMECAPS structure contains information about the resolution of the timer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/ns-timeapi-timecaps>
 pub const SIZEOF_TIMECAPS : Int = 8
 
@@ -31,19 +34,25 @@ pub const OFF_TIMECAPS_wPeriodMax : Int = 4
 
 ///|
 /// Win32 API `GetTickCount` (`KERNEL32.dll`).
+/// Retrieves the number of milliseconds that have elapsed since the system was started, up to 49.7 days.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count() -> UInt32 = "GetTickCount"
 
 ///|
 /// Win32 API `GetTickCount64` (`KERNEL32.dll`).
+/// Retrieves the number of milliseconds that have elapsed since the system was started.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64>
 #cfg(platform="windows")
 pub extern "C" fn get_tick_count64() -> UInt64 = "GetTickCount64"
 
 ///|
 /// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
+/// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// - `lp_performance_count`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
@@ -51,7 +60,9 @@ pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) ->
 
 ///|
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
+/// Retrieves the frequency of the performance counter.
 /// - `lp_frequency`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)
@@ -59,19 +70,25 @@ pub extern "C" fn query_performance_frequency_sys(lp_frequency : Bytes) -> Int32
 
 ///|
 /// Win32 API `timeBeginPeriod` (`WINMM.dll`).
+/// The timeBeginPeriod function requests a minimum resolution for periodic timers.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timebeginperiod>
 #cfg(platform="windows")
 pub extern "C" fn time_begin_period(u_period : UInt32) -> UInt32 = "timeBeginPeriod"
 
 ///|
 /// Win32 API `timeEndPeriod` (`WINMM.dll`).
+/// The timeEndPeriod function clears a previously set minimum timer resolution.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timeendperiod>
 #cfg(platform="windows")
 pub extern "C" fn time_end_period(u_period : UInt32) -> UInt32 = "timeEndPeriod"
 
 ///|
 /// Win32 API `timeGetDevCaps` (`WINMM.dll`).
+/// The timeGetDevCaps function queries the timer device to determine its resolution.
 /// - `ptc`: `*TIMECAPS` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetdevcaps>
 #cfg(platform="windows")
 #borrow(ptc)
@@ -79,7 +96,9 @@ pub extern "C" fn time_get_dev_caps(ptc : Bytes, cbtc : UInt32) -> UInt32 = "tim
 
 ///|
 /// Win32 API `timeGetSystemTime` (`WINMM.dll`).
+/// The timeGetSystemTime function retrieves the system time, in milliseconds.
 /// - `pmmt`: `*MMTIME` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetsystemtime>
 #cfg(platform="windows")
 #borrow(pmmt)
@@ -87,6 +106,8 @@ pub extern "C" fn time_get_system_time(pmmt : Bytes, cbmmt : UInt32) -> UInt32 =
 
 ///|
 /// Win32 API `timeGetTime` (`WINMM.dll`).
+/// The timeGetTime function retrieves the system time, in milliseconds. The system time is the time elapsed since Windows was started.
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegettime>
 #cfg(platform="windows")
 pub extern "C" fn time_get_time() -> UInt32 = "timeGetTime"
@@ -104,6 +125,7 @@ pub extern "C" fn time_set_event(u_delay : UInt32, u_resolution : UInt32, fptc :
 
 ///|
 /// `QueryPerformanceCounter` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_counter_sys`.
+/// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -123,6 +145,7 @@ pub fn query_performance_counter() -> Int64 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `QueryPerformanceFrequency` (`KERNEL32.dll`), idiomatic form of the raw `query_performance_frequency_sys`.
+/// Retrieves the frequency of the performance counter.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

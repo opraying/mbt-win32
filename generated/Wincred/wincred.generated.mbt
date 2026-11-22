@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Wincred"
 
 ///|
 /// `sizeof(CREDENTIALW)` (x64 bytes).
+/// The CREDENTIAL structure contains an individual credential. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/ns-wincred-credentialw>
 pub const SIZEOF_CREDENTIALW : Int = 80
 
@@ -65,16 +66,20 @@ pub const CRED_TYPE_GENERIC : UInt32 = 1U
 
 ///|
 /// Win32 API `CredDeleteW` (`ADVAPI32.dll`).
+/// Deletes a credential from the user's credential set. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
 #cfg(platform="windows")
 pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UInt32) -> Int32 = "CredDeleteW"
 
 ///|
 /// Win32 API `CredEnumerateW` (`ADVAPI32.dll`).
+/// Enumerates the credentials from the user's credential set. (Unicode)
 /// - `filter`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `count`: ptr (buffer)
 /// - `credential`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credenumeratew>
 #cfg(platform="windows")
 #borrow(count, credential)
@@ -82,8 +87,10 @@ pub extern "C" fn cred_enumerate_w(filter : UInt64, flags : UInt32, count : Byte
 
 ///|
 /// Win32 API `CredFindBestCredentialW` (`ADVAPI32.dll`).
+/// Searches the Credentials Management (CredMan) database for the set of generic credentials that are associated with the current logon session and that best match the specified target resource. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `credential`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfindbestcredentialw>
 #cfg(platform="windows")
 #borrow(credential)
@@ -91,14 +98,18 @@ pub extern "C" fn cred_find_best_credential_w(target_name : UInt64, type_ : UInt
 
 ///|
 /// Win32 API `CredFree` (`ADVAPI32.dll`).
+/// The CredFree function frees a buffer returned by any of the credentials management functions.
 /// - `buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfree>
 #cfg(platform="windows")
 pub extern "C" fn cred_free(buffer : UInt64) -> Unit = "CredFree"
 
 ///|
 /// Win32 API `CredGetSessionTypes` (`ADVAPI32.dll`).
+/// The CredGetSessionTypes function returns the maximum persistence supported by the current logon session. A separate maximum persistence is returned for each credential type.
 /// - `maximum_persist`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
 #borrow(maximum_persist)
@@ -106,15 +117,19 @@ pub extern "C" fn cred_get_session_types_sys(maximum_persist_count : UInt32, max
 
 ///|
 /// Win32 API `CredIsMarshaledCredentialW` (`ADVAPI32.dll`).
+/// Determines whether a specified user name string is a marshaled credential previously marshaled by CredMarshalCredential. (Unicode)
 /// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credismarshaledcredentialw>
 #cfg(platform="windows")
 pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) -> Int32 = "CredIsMarshaledCredentialW"
 
 ///|
 /// Win32 API `CredIsProtectedW` (`ADVAPI32.dll`).
+/// Specifies whether the specified credentials are encrypted by a previous call to the CredProtect function. (Unicode)
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_protection_type`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credisprotectedw>
 #cfg(platform="windows")
 #borrow(p_protection_type)
@@ -122,8 +137,10 @@ pub extern "C" fn cred_is_protected_w(psz_protected_credentials : UInt64, p_prot
 
 ///|
 /// Win32 API `CredMarshalCredentialW` (`ADVAPI32.dll`).
+/// The CredMarshalCredential function transforms a credential into a text string. (Unicode)
 /// - `credential`: ptr (addr; 0=NULL)
 /// - `marshaled_credential`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(marshaled_credential)
@@ -131,10 +148,12 @@ pub extern "C" fn cred_marshal_credential_w(cred_type : Int32, credential : UInt
 
 ///|
 /// Win32 API `CredProtectW` (`ADVAPI32.dll`).
+/// Encrypts the specified credentials so that only the current security context can decrypt them. (Unicode)
 /// - `psz_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pcch_max_chars`: ptr (buffer)
 /// - `protection_type`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
@@ -142,8 +161,10 @@ pub extern "C" fn cred_protect_w(f_as_self : Int32, psz_credentials : UInt64, cc
 
 ///|
 /// Win32 API `CredReadW` (`ADVAPI32.dll`).
+/// Reads a credential from the user's credential set. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `credential`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credreadw>
 #cfg(platform="windows")
 #borrow(credential)
@@ -151,9 +172,11 @@ pub extern "C" fn cred_read_w(target_name : UInt64, type_ : UInt32, flags : UInt
 
 ///|
 /// Win32 API `CredUnmarshalCredentialW` (`ADVAPI32.dll`).
+/// The CredUnmarshalCredential function transforms a marshaled credential back into its original form. (Unicode)
 /// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `cred_type`: ptr (buffer)
 /// - `credential`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(cred_type, credential)
@@ -161,9 +184,11 @@ pub extern "C" fn cred_unmarshal_credential_w(marshaled_credential : UInt64, cre
 
 ///|
 /// Win32 API `CredUnprotectW` (`ADVAPI32.dll`).
+/// Decrypts credentials that were previously encrypted by using the CredProtect function. (Unicode)
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_credentials`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_max_chars`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
@@ -171,7 +196,9 @@ pub extern "C" fn cred_unprotect_w(f_as_self : Int32, psz_protected_credentials 
 
 ///|
 /// Win32 API `CredWriteW` (`ADVAPI32.dll`).
+/// Creates a new credential or modifies an existing credential in the user's credential set. (Unicode)
 /// - `credential`: `*CREDENTIALW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credwritew>
 #cfg(platform="windows")
 #borrow(credential)
@@ -179,6 +206,7 @@ pub extern "C" fn cred_write_w(credential : Bytes, flags : UInt32) -> Int32 = "C
 
 ///|
 /// `CredDeleteW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_delete_w`.
+/// Deletes a credential from the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
@@ -199,6 +227,7 @@ pub fn cred_delete(target_name : String, type_ : UInt32) -> Unit raise @Win32Run
 
 ///|
 /// `CredEnumerateW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_enumerate_w`.
+/// Enumerates the credentials from the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -222,6 +251,7 @@ pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.
 
 ///|
 /// `CredFindBestCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_find_best_credential_w`.
+/// Searches the Credentials Management (CredMan) database for the set of generic credentials that are associated with the current logon session and that best match the specified target resource. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -246,6 +276,7 @@ pub fn cred_find_best_credential(target_name : String, type_ : UInt32, flags? : 
 
 ///|
 /// `CredGetSessionTypes` (`ADVAPI32.dll`), idiomatic form of the raw `cred_get_session_types_sys`.
+/// The CredGetSessionTypes function returns the maximum persistence supported by the current logon session. A separate maximum persistence is returned for each credential type.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
@@ -264,6 +295,7 @@ pub fn cred_get_session_types(maximum_persist_count : UInt32, maximum_persist : 
 
 ///|
 /// `CredIsProtectedW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_is_protected_w`.
+/// Specifies whether the specified credentials are encrypted by a previous call to the CredProtect function. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -286,6 +318,7 @@ pub fn cred_is_protected(protected_credentials : String) -> Int32 raise @Win32Ru
 
 ///|
 /// `CredMarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_marshal_credential_w`.
+/// The CredMarshalCredential function transforms a credential into a text string. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -307,6 +340,7 @@ pub fn cred_marshal_credential(cred_type : Int32, credential : UInt64) -> UInt64
 
 ///|
 /// `CredProtectW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_protect_w`.
+/// Encrypts the specified credentials so that only the current security context can decrypt them. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -335,6 +369,7 @@ pub fn cred_protect(as_self : Bool, credentials : String, cch_credentials : UInt
 
 ///|
 /// `CredReadW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_read_w`.
+/// Reads a credential from the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -358,6 +393,7 @@ pub fn cred_read(target_name : String, type_ : UInt32) -> UInt64 raise @Win32Run
 
 ///|
 /// `CredUnmarshalCredentialW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_unmarshal_credential_w`.
+/// The CredUnmarshalCredential function transforms a marshaled credential back into its original form. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -381,6 +417,7 @@ pub fn cred_unmarshal_credential(marshaled_credential : String) -> (Int32, UInt6
 
 ///|
 /// `CredUnprotectW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_unprotect_w`.
+/// Decrypts credentials that were previously encrypted by using the CredProtect function. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
@@ -405,6 +442,7 @@ pub fn cred_unprotect(as_self : Bool, protected_credentials : String, cch_protec
 
 ///|
 /// `CredWriteW` (`ADVAPI32.dll`), idiomatic form of the raw `cred_write_w`.
+/// Creates a new credential or modifies an existing credential in the user's credential set. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credwritew>

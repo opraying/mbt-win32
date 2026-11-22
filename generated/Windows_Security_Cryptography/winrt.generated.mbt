@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Security.Cryptography"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -63,20 +61,25 @@ fn winrt_recv_bytes(n_buf : FixedArray[Byte], p_buf : FixedArray[Byte]) -> Bytes
 
 ///|
 /// `Windows.Security.Cryptography.BinaryStringEncoding::Utf8` = `0`.
+/// Eight bit Unicode Transformation Format. The process encodes each Unicode code point into one to four 8-bit bytes. Code points represented by lower numerical values are encoded using fewer bytes.
 pub const BINARY_STRING_ENCODING_UTF8 : Int = 0
 
 ///|
 /// `Windows.Security.Cryptography.BinaryStringEncoding::Utf16LE` = `1`.
+/// Sixteen bit Unicode Transformation Format in little-endian byte order. The encoding process creates a variable length result of one or two 8-bit bytes per Unicode code point.
 pub const BINARY_STRING_ENCODING_UTF16_LE : Int = 1
 
 ///|
 /// `Windows.Security.Cryptography.BinaryStringEncoding::Utf16BE` = `2`.
+/// Sixteen bit Unicode Transformation Format in big-endian byte order.
 pub const BINARY_STRING_ENCODING_UTF16_BE : Int = 2
 
 ///|
 /// `Windows.Security.Cryptography.BinaryStringEncoding` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `BINARY_STRING_ENCODING_*` constants stay for `Int` interop).
+/// Contains encoding formats that can be used in the ConvertStringToBinary and ConvertBinaryToString methods.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.binarystringencoding>
 #derive(Eq, Hash, Debug)
 pub(all) enum BinaryStringEncoding {
@@ -142,6 +145,8 @@ pub extend BinaryStringEncoding with Show::{output, to_string}
 
 ///|
 /// `Windows.Security.Cryptography.ICryptographicBufferStatics` {320b7e22-3cb0-4cdf-8663-1d28910065eb}: an owned interface pointer.
+/// Contains static methods that implement data management functionality common to cryptographic operations.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics>
 pub struct ICryptographicBufferStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -150,7 +155,7 @@ pub struct ICryptographicBufferStatics {
 ///|
 /// IID of `ICryptographicBufferStatics`.
 pub fn ICryptographicBufferStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("320b7e22-3cb0-4cdf-8663-1d28910065eb")
+  winrt_guid(0x320B7E22U, 0x3CB0, 0x4CDF, 0x86631D28910065EBUL)
 }
 
 ///|
@@ -180,6 +185,8 @@ pub fn ICryptographicBufferStatics::release(self : ICryptographicBufferStatics) 
 
 ///|
 /// `ICryptographicBufferStatics::Compare` (vtable slot 6).
+/// Compares two IBuffer objects.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.compare>
 pub fn ICryptographicBufferStatics::compare(self : ICryptographicBufferStatics, object1 : @Windows_Storage_Streams.IBuffer, object2 : @Windows_Storage_Streams.IBuffer) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(object1.as_com())
   defer @Win32Runtime.keep_alive_com(object2.as_com())
@@ -191,6 +198,8 @@ pub fn ICryptographicBufferStatics::compare(self : ICryptographicBufferStatics, 
 
 ///|
 /// `ICryptographicBufferStatics::GenerateRandom` (vtable slot 7).
+/// Creates a buffer that contains random data.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.generaterandom>
 pub fn ICryptographicBufferStatics::generate_random(self : ICryptographicBufferStatics, length : UInt) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(7, length.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -200,6 +209,8 @@ pub fn ICryptographicBufferStatics::generate_random(self : ICryptographicBufferS
 
 ///|
 /// `ICryptographicBufferStatics::GenerateRandomNumber` (vtable slot 8).
+/// Creates a random number.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.generaterandomnumber>
 pub fn ICryptographicBufferStatics::generate_random_number(self : ICryptographicBufferStatics) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -209,6 +220,8 @@ pub fn ICryptographicBufferStatics::generate_random_number(self : ICryptographic
 
 ///|
 /// `ICryptographicBufferStatics::CreateFromByteArray` (vtable slot 9).
+/// Creates a buffer from an input byte array.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.createfrombytearray>
 pub fn ICryptographicBufferStatics::create_from_byte_array(self : ICryptographicBufferStatics, value : Bytes) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive(value)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -219,6 +232,8 @@ pub fn ICryptographicBufferStatics::create_from_byte_array(self : ICryptographic
 
 ///|
 /// `ICryptographicBufferStatics::CopyToByteArray` (vtable slot 10).
+/// Copies a buffer to an array of bytes.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.copytobytearray>
 pub fn ICryptographicBufferStatics::copy_to_byte_array(self : ICryptographicBufferStatics, buffer : @Windows_Storage_Streams.IBuffer) -> Bytes raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_n0 = FixedArray::make(8, b'\x00')
@@ -230,6 +245,8 @@ pub fn ICryptographicBufferStatics::copy_to_byte_array(self : ICryptographicBuff
 
 ///|
 /// `ICryptographicBufferStatics::DecodeFromHexString` (vtable slot 11).
+/// Decodes a string that has been hexadecimal encoded.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.decodefromhexstring>
 pub fn ICryptographicBufferStatics::decode_from_hex_string(self : ICryptographicBufferStatics, value : String) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -241,6 +258,8 @@ pub fn ICryptographicBufferStatics::decode_from_hex_string(self : ICryptographic
 
 ///|
 /// `ICryptographicBufferStatics::EncodeToHexString` (vtable slot 12).
+/// Encodes a buffer to a hexadecimal string.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.encodetohexstring>
 pub fn ICryptographicBufferStatics::encode_to_hex_string(self : ICryptographicBufferStatics, buffer : @Windows_Storage_Streams.IBuffer) -> String raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -251,6 +270,8 @@ pub fn ICryptographicBufferStatics::encode_to_hex_string(self : ICryptographicBu
 
 ///|
 /// `ICryptographicBufferStatics::DecodeFromBase64String` (vtable slot 13).
+/// Decodes a string that has been base64 encoded.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.decodefrombase64string>
 pub fn ICryptographicBufferStatics::decode_from_base64_string(self : ICryptographicBufferStatics, value : String) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -262,6 +283,8 @@ pub fn ICryptographicBufferStatics::decode_from_base64_string(self : ICryptograp
 
 ///|
 /// `ICryptographicBufferStatics::EncodeToBase64String` (vtable slot 14).
+/// Encodes a buffer to a base64 string.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.encodetobase64string>
 pub fn ICryptographicBufferStatics::encode_to_base64_string(self : ICryptographicBufferStatics, buffer : @Windows_Storage_Streams.IBuffer) -> String raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -272,6 +295,8 @@ pub fn ICryptographicBufferStatics::encode_to_base64_string(self : ICryptographi
 
 ///|
 /// `ICryptographicBufferStatics::ConvertStringToBinary` (vtable slot 15).
+/// Converts a string to an encoded buffer.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.convertstringtobinary>
 pub fn ICryptographicBufferStatics::convert_string_to_binary(self : ICryptographicBufferStatics, value : String, encoding : BinaryStringEncoding) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -283,6 +308,8 @@ pub fn ICryptographicBufferStatics::convert_string_to_binary(self : ICryptograph
 
 ///|
 /// `ICryptographicBufferStatics::ConvertBinaryToString` (vtable slot 16).
+/// Converts a buffer to an encoded string.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics.convertbinarytostring>
 pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptographicBufferStatics, encoding : BinaryStringEncoding, buffer : @Windows_Storage_Streams.IBuffer) -> String raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -297,6 +324,8 @@ pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptograph
 
 ///|
 /// Runtime class name of `Windows.Security.Cryptography.CryptographicBuffer`.
+/// Contains static methods that implement data management functionality common to cryptographic operations.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.cryptographicbuffer>
 pub const CRYPTOGRAPHIC_BUFFER_CLASS : String = "Windows.Security.Cryptography.CryptographicBuffer"
 
@@ -307,6 +336,7 @@ pub const CRYPTOGRAPHIC_BUFFER_SIG : String = "rc(Windows.Security.Cryptography.
 
 ///|
 /// `CryptographicBuffer` statics (`ICryptographicBufferStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn cryptographic_buffer_statics() -> ICryptographicBufferStatics raise @Win32Runtime.Win32Failure {
   ICryptographicBufferStatics::from_com(@Roapi.ro_get_activation_factory(CRYPTOGRAPHIC_BUFFER_CLASS, ICryptographicBufferStatics::iid()))
 }

@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Wct"
 
 ///|
 /// `sizeof(WAITCHAIN_NODE_INFO)` (x64 bytes).
+/// Represents a node in a wait chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wct/ns-wct-waitchain_node_info>
 pub const SIZEOF_WAITCHAIN_NODE_INFO : Int = 280
 
@@ -22,17 +23,21 @@ pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int = 8
 
 ///|
 /// Win32 API `CloseThreadWaitChainSession` (`ADVAPI32.dll`).
+/// Closes the specified WCT session and cancels any outstanding asynchronous operations.
 /// - `wct_handle`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-closethreadwaitchainsession>
 #cfg(platform="windows")
 pub extern "C" fn close_thread_wait_chain_session(wct_handle : UInt64) -> Unit = "CloseThreadWaitChainSession"
 
 ///|
 /// Win32 API `GetThreadWaitChain` (`ADVAPI32.dll`).
+/// Retrieves the wait chain for the specified thread.
 /// - `wct_handle`: ptr (addr; 0=NULL)
 /// - `node_count`: ptr (buffer)
 /// - `node_info_array`: `*WAITCHAIN_NODE_INFO` (buffer)
 /// - `is_cycle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-getthreadwaitchain>
 #cfg(platform="windows")
 #borrow(node_count, node_info_array, is_cycle)
@@ -40,15 +45,19 @@ pub extern "C" fn get_thread_wait_chain(wct_handle : UInt64, context : UInt64, f
 
 ///|
 /// Win32 API `OpenThreadWaitChainSession` (`ADVAPI32.dll`).
+/// Creates a new WCT session.
 /// - `callback`: callback `PWAITCHAINCALLBACK` (code address)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-openthreadwaitchainsession>
 #cfg(platform="windows")
 pub extern "C" fn open_thread_wait_chain_session(flags : UInt32, callback : UInt64) -> UInt64 = "OpenThreadWaitChainSession"
 
 ///|
 /// Win32 API `RegisterWaitChainCOMCallback` (`ADVAPI32.dll`).
+/// Register COM callback functions for WCT.
 /// - `call_state_callback`: callback `PCOGETCALLSTATE` (code address)
 /// - `activation_state_callback`: callback `PCOGETACTIVATIONSTATE` (code address)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-registerwaitchaincomcallback>
 #cfg(platform="windows")
 pub extern "C" fn register_wait_chain_com_callback(call_state_callback : UInt64, activation_state_callback : UInt64) -> Unit = "RegisterWaitChainCOMCallback"

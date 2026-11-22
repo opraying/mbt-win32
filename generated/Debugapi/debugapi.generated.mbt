@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Debugapi"
 
 ///|
 /// `sizeof(DEBUG_EVENT)` (x64 bytes).
+/// Describes a debugging event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-debug_event>
 pub const SIZEOF_DEBUG_EVENT : Int = 176
 
@@ -25,7 +26,9 @@ pub const OFF_DEBUG_EVENT_u : Int = 16
 
 ///|
 /// Win32 API `CheckRemoteDebuggerPresent` (`KERNEL32.dll`).
+/// Determines whether the specified process is being debugged.
 /// - `pb_debugger_present`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-checkremotedebuggerpresent>
 #cfg(platform="windows")
 #borrow(pb_debugger_present)
@@ -33,70 +36,92 @@ pub extern "C" fn check_remote_debugger_present_sys(h_process : UInt64, pb_debug
 
 ///|
 /// Win32 API `ContinueDebugEvent` (`KERNEL32.dll`).
+/// Enables a debugger to continue a thread that previously reported a debugging event.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-continuedebugevent>
 #cfg(platform="windows")
 pub extern "C" fn continue_debug_event_sys(dw_process_id : UInt32, dw_thread_id : UInt32, dw_continue_status : Int32) -> Int32 = "ContinueDebugEvent"
 
 ///|
 /// Win32 API `DebugActiveProcess` (`KERNEL32.dll`).
+/// Enables a debugger to attach to an active process and debug it.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocess>
 #cfg(platform="windows")
 pub extern "C" fn debug_active_process_sys(dw_process_id : UInt32) -> Int32 = "DebugActiveProcess"
 
 ///|
 /// Win32 API `DebugActiveProcessStop` (`KERNEL32.dll`).
+/// Stops the debugger from debugging the specified process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocessstop>
 #cfg(platform="windows")
 pub extern "C" fn debug_active_process_stop_sys(dw_process_id : UInt32) -> Int32 = "DebugActiveProcessStop"
 
 ///|
 /// Win32 API `DebugBreak` (`KERNEL32.dll`).
+/// Causes a breakpoint exception to occur in the current process. This allows the calling thread to signal the debugger to handle the exception.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugbreak>
 #cfg(platform="windows")
 pub extern "C" fn debug_break() -> Unit = "DebugBreak"
 
 ///|
 /// Win32 API `DebugBreakProcess` (`KERNEL32.dll`).
+/// Causes a breakpoint exception to occur in the specified process. This allows the calling thread to signal the debugger to handle the exception.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugbreakprocess>
 #cfg(platform="windows")
 pub extern "C" fn debug_break_process_sys(process : UInt64) -> Int32 = "DebugBreakProcess"
 
 ///|
 /// Win32 API `DebugSetProcessKillOnExit` (`KERNEL32.dll`).
+/// Sets the action to be performed when the calling thread exits.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit>
 #cfg(platform="windows")
 pub extern "C" fn debug_set_process_kill_on_exit_sys(kill_on_exit : Int32) -> Int32 = "DebugSetProcessKillOnExit"
 
 ///|
 /// Win32 API `FlushInstructionCache` (`KERNEL32.dll`).
+/// Flushes the instruction cache for the specified process.
 /// - `lp_base_address`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
 #cfg(platform="windows")
 pub extern "C" fn flush_instruction_cache_sys(h_process : UInt64, lp_base_address : UInt64, dw_size : UInt64) -> Int32 = "FlushInstructionCache"
 
 ///|
 /// Win32 API `IsDebuggerPresent` (`KERNEL32.dll`).
+/// Determines whether the calling process is being debugged by a user-mode debugger.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-isdebuggerpresent>
 #cfg(platform="windows")
 pub extern "C" fn is_debugger_present() -> Int32 = "IsDebuggerPresent"
 
 ///|
 /// Win32 API `OutputDebugStringA` (`KERNEL32.dll`).
+/// Sends a string to the debugger for display. (ANSI)
 /// - `lp_output_string`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringa>
 #cfg(platform="windows")
 pub extern "C" fn output_debug_string_a(lp_output_string : UInt64) -> Unit = "OutputDebugStringA"
 
 ///|
 /// Win32 API `OutputDebugStringW` (`KERNEL32.dll`).
+/// Sends a string to the debugger for display. (Unicode)
 /// - `lp_output_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringw>
 #cfg(platform="windows")
 pub extern "C" fn output_debug_string_w(lp_output_string : UInt64) -> Unit = "OutputDebugStringW"
 
 ///|
 /// Win32 API `WaitForDebugEvent` (`KERNEL32.dll`).
+/// Waits for a debugging event to occur in a process being debugged. (WaitForDebugEvent)
 /// - `lp_debug_event`: `*DEBUG_EVENT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugevent>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
@@ -104,7 +129,9 @@ pub extern "C" fn wait_for_debug_event_sys(lp_debug_event : Bytes, dw_millisecon
 
 ///|
 /// Win32 API `WaitForDebugEventEx` (`KERNEL32.dll`).
+/// Waits for a debugging event to occur in a process being debugged. (WaitForDebugEventEx)
 /// - `lp_debug_event`: `*DEBUG_EVENT` (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugeventex>
 #cfg(platform="windows")
 #borrow(lp_debug_event)
@@ -112,6 +139,7 @@ pub extern "C" fn wait_for_debug_event_ex_sys(lp_debug_event : Bytes, dw_millise
 
 ///|
 /// `CheckRemoteDebuggerPresent` (`KERNEL32.dll`), idiomatic form of the raw `check_remote_debugger_present_sys`.
+/// Determines whether the specified process is being debugged.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -132,6 +160,7 @@ pub fn check_remote_debugger_present(process : UInt64) -> Bool raise @Win32Runti
 
 ///|
 /// `ContinueDebugEvent` (`KERNEL32.dll`), idiomatic form of the raw `continue_debug_event_sys`.
+/// Enables a debugger to continue a thread that previously reported a debugging event.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-continuedebugevent>
@@ -151,6 +180,7 @@ pub fn continue_debug_event(process_id : UInt32, thread_id : UInt32, continue_st
 
 ///|
 /// `DebugActiveProcess` (`KERNEL32.dll`), idiomatic form of the raw `debug_active_process_sys`.
+/// Enables a debugger to attach to an active process and debug it.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocess>
@@ -168,6 +198,7 @@ pub fn debug_active_process(process_id : UInt32) -> Unit raise @Win32Runtime.Win
 
 ///|
 /// `DebugActiveProcessStop` (`KERNEL32.dll`), idiomatic form of the raw `debug_active_process_stop_sys`.
+/// Stops the debugger from debugging the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-debugactiveprocessstop>
@@ -185,6 +216,7 @@ pub fn debug_active_process_stop(process_id : UInt32) -> Unit raise @Win32Runtim
 
 ///|
 /// `DebugBreakProcess` (`KERNEL32.dll`), idiomatic form of the raw `debug_break_process_sys`.
+/// Causes a breakpoint exception to occur in the specified process. This allows the calling thread to signal the debugger to handle the exception.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugbreakprocess>
@@ -202,6 +234,7 @@ pub fn debug_break_process(process : UInt64) -> Unit raise @Win32Runtime.Win32Fa
 
 ///|
 /// `DebugSetProcessKillOnExit` (`KERNEL32.dll`), idiomatic form of the raw `debug_set_process_kill_on_exit_sys`.
+/// Sets the action to be performed when the calling thread exits.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit>
@@ -219,6 +252,7 @@ pub fn debug_set_process_kill_on_exit(kill_on_exit : Bool) -> Unit raise @Win32R
 
 ///|
 /// `FlushInstructionCache` (`KERNEL32.dll`), idiomatic form of the raw `flush_instruction_cache_sys`.
+/// Flushes the instruction cache for the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-flushinstructioncache>
@@ -238,6 +272,7 @@ pub fn flush_instruction_cache(process : UInt64, size : UInt64, base_address? : 
 
 ///|
 /// `OutputDebugStringW` (`KERNEL32.dll`), idiomatic form of the raw `output_debug_string_w`.
+/// Sends a string to the debugger for display. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-outputdebugstringw>
 #cfg(platform="windows")
@@ -256,6 +291,7 @@ pub fn output_debug_string(output_string? : String) -> Unit {
 
 ///|
 /// `WaitForDebugEvent` (`KERNEL32.dll`), idiomatic form of the raw `wait_for_debug_event_sys`.
+/// Waits for a debugging event to occur in a process being debugged. (WaitForDebugEvent)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugevent>
@@ -274,6 +310,7 @@ pub fn wait_for_debug_event(debug_event : Bytes, milliseconds : UInt32) -> Unit 
 
 ///|
 /// `WaitForDebugEventEx` (`KERNEL32.dll`), idiomatic form of the raw `wait_for_debug_event_ex_sys`.
+/// Waits for a debugging event to occur in a process being debugged. (WaitForDebugEventEx)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/debugapi/nf-debugapi-waitfordebugeventex>

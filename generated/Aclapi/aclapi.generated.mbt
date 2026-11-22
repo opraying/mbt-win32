@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Aclapi"
 
 ///|
 /// `sizeof(ACL)` (x64 bytes).
+/// Header of an access control list (ACL).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl>
 pub const SIZEOF_ACL : Int = 8
 ///|
 /// `sizeof(EXPLICIT_ACCESS_A)` (x64 bytes).
+/// Defines access control information for a specified trustee. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-explicit_access_a>
 pub const SIZEOF_EXPLICIT_ACCESS_A : Int = 48
 ///|
 /// `sizeof(EXPLICIT_ACCESS_W)` (x64 bytes).
+/// Defines access control information for a specified trustee. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-explicit_access_w>
 pub const SIZEOF_EXPLICIT_ACCESS_W : Int = 48
 ///|
@@ -22,18 +25,22 @@ pub const SIZEOF_EXPLICIT_ACCESS_W : Int = 48
 pub const SIZEOF_FN_OBJECT_MGR_FUNCTS : Int = 4
 ///|
 /// `sizeof(GENERIC_MAPPING)` (x64 bytes).
+/// Defines the mapping of generic access rights to specific and standard access rights for an object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping>
 pub const SIZEOF_GENERIC_MAPPING : Int = 16
 ///|
 /// `sizeof(INHERITED_FROMW)` (x64 bytes).
+/// Provides information about an object's inherited access control entry (ACE). (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-inherited_fromw>
 pub const SIZEOF_INHERITED_FROMW : Int = 16
 ///|
 /// `sizeof(TRUSTEE_A)` (x64 bytes).
+/// Identifies the user account, group account, or logon session to which an access control entry (ACE) applies. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-trustee_a>
 pub const SIZEOF_TRUSTEE_A : Int = 32
 ///|
 /// `sizeof(TRUSTEE_W)` (x64 bytes).
+/// Identifies the user account, group account, or logon session to which an access control entry (ACE) applies. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/accctrl/ns-accctrl-trustee_w>
 pub const SIZEOF_TRUSTEE_W : Int = 32
 
@@ -130,8 +137,10 @@ pub const OFF_TRUSTEE_W_ptstrName : Int = 24
 
 ///|
 /// Win32 API `BuildExplicitAccessWithNameA` (`ADVAPI32.dll`).
+/// Initializes an EXPLICIT_ACCESS structure with data specified by the caller. The trustee is identified by a name string. (ANSI)
 /// - `p_explicit_access`: `*EXPLICIT_ACCESS_A` (buffer)
 /// - `p_trustee_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamea>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
@@ -139,8 +148,10 @@ pub extern "C" fn build_explicit_access_with_name_a(p_explicit_access : Bytes, p
 
 ///|
 /// Win32 API `BuildExplicitAccessWithNameW` (`ADVAPI32.dll`).
+/// Initializes an EXPLICIT_ACCESS structure with data specified by the caller. The trustee is identified by a name string. (Unicode)
 /// - `p_explicit_access`: `*EXPLICIT_ACCESS_W` (buffer)
 /// - `p_trustee_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamew>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
@@ -148,6 +159,7 @@ pub extern "C" fn build_explicit_access_with_name_w(p_explicit_access : Bytes, p
 
 ///|
 /// Win32 API `BuildSecurityDescriptorW` (`ADVAPI32.dll`).
+/// Allocates and initializes a new security descriptor. (Unicode)
 /// - `p_owner`: `*TRUSTEE_W` (addr; optional, 0=NULL)
 /// - `p_group`: `*TRUSTEE_W` (addr; optional, 0=NULL)
 /// - `p_list_of_access_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
@@ -155,6 +167,7 @@ pub extern "C" fn build_explicit_access_with_name_w(p_explicit_access : Bytes, p
 /// - `p_old_sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
 /// - `p_size_new_sd`: ptr (buffer)
 /// - `p_new_sd`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(p_size_new_sd, p_new_sd)
@@ -162,8 +175,10 @@ pub extern "C" fn build_security_descriptor_w(p_owner : UInt64, p_group : UInt64
 
 ///|
 /// Win32 API `BuildTrusteeWithNameA` (`ADVAPI32.dll`).
+/// Initializes a TRUSTEE structure. The caller specifies the trustee name. The function sets other members of the structure to default values. (ANSI)
 /// - `p_trustee`: `*TRUSTEE_A` (buffer)
 /// - `p_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamea>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -171,8 +186,10 @@ pub extern "C" fn build_trustee_with_name_a(p_trustee : Bytes, p_name : UInt64) 
 
 ///|
 /// Win32 API `BuildTrusteeWithNameW` (`ADVAPI32.dll`).
+/// Initializes a TRUSTEE structure. The caller specifies the trustee name. The function sets other members of the structure to default values. (Unicode)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamew>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -180,8 +197,10 @@ pub extern "C" fn build_trustee_with_name_w(p_trustee : Bytes, p_name : UInt64) 
 
 ///|
 /// Win32 API `BuildTrusteeWithSidA` (`ADVAPI32.dll`).
+/// Initializes a TRUSTEE structure. The caller specifies the security identifier (SID) of the trustee. The function sets other members of the structure to default values and does not look up the name associated with the SID. (ANSI)
 /// - `p_trustee`: `*TRUSTEE_A` (buffer)
 /// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsida>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -189,8 +208,10 @@ pub extern "C" fn build_trustee_with_sid_a(p_trustee : Bytes, p_sid : UInt64) ->
 
 ///|
 /// Win32 API `BuildTrusteeWithSidW` (`ADVAPI32.dll`).
+/// Initializes a TRUSTEE structure. The caller specifies the security identifier (SID) of the trustee. The function sets other members of the structure to default values and does not look up the name associated with the SID. (Unicode)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsidw>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -198,8 +219,10 @@ pub extern "C" fn build_trustee_with_sid_w(p_trustee : Bytes, p_sid : UInt64) ->
 
 ///|
 /// Win32 API `FreeInheritedFromArray` (`ADVAPI32.dll`).
+/// Frees memory allocated by the GetInheritanceSource function.
 /// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
 /// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-freeinheritedfromarray>
 #cfg(platform="windows")
 #borrow(p_inherit_array)
@@ -207,10 +230,12 @@ pub extern "C" fn free_inherited_from_array_sys(p_inherit_array : Bytes, ace_cnt
 
 ///|
 /// Win32 API `GetAuditedPermissionsFromAclW` (`ADVAPI32.dll`).
+/// Retrieves the audited access rights for a specified trustee. (Unicode)
 /// - `pacl`: `*ACL` (buffer)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_successful_audited_rights`: ptr (buffer)
 /// - `p_failed_audit_rights`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getauditedpermissionsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_successful_audited_rights, p_failed_audit_rights)
@@ -218,9 +243,11 @@ pub extern "C" fn get_audited_permissions_from_acl_w(pacl : Bytes, p_trustee : B
 
 ///|
 /// Win32 API `GetEffectiveRightsFromAclW` (`ADVAPI32.dll`).
+/// Retrieves the effective access rights that an ACL structure grants to a specified trustee. The trustee's effective access rights are the access rights that the ACL grants to the trustee or to any groups of which the trustee is a member. (Unicode)
 /// - `pacl`: `*ACL` (buffer)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_access_rights`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-geteffectiverightsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_access_rights)
@@ -228,9 +255,11 @@ pub extern "C" fn get_effective_rights_from_acl_w(pacl : Bytes, p_trustee : Byte
 
 ///|
 /// Win32 API `GetExplicitEntriesFromAclA` (`ADVAPI32.dll`).
+/// Retrieves an array of structures that describe the access control entries (ACEs) in an access control list (ACL). (ANSI)
 /// - `pacl`: `*ACL` (buffer)
 /// - `pc_count_of_explicit_entries`: ptr (buffer)
 /// - `p_list_of_explicit_entries`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromacla>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
@@ -238,9 +267,11 @@ pub extern "C" fn get_explicit_entries_from_acl_a(pacl : Bytes, pc_count_of_expl
 
 ///|
 /// Win32 API `GetExplicitEntriesFromAclW` (`ADVAPI32.dll`).
+/// Retrieves an array of structures that describe the access control entries (ACEs) in an access control list (ACL). (Unicode)
 /// - `pacl`: `*ACL` (buffer)
 /// - `pc_count_of_explicit_entries`: ptr (buffer)
 /// - `p_list_of_explicit_entries`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
@@ -248,12 +279,14 @@ pub extern "C" fn get_explicit_entries_from_acl_w(pacl : Bytes, pc_count_of_expl
 
 ///|
 /// Win32 API `GetInheritanceSourceW` (`ADVAPI32.dll`).
+/// Returns information about the source of inherited access control entries (ACEs) in an access control list (ACL). (Unicode)
 /// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_object_class_guids`: ptr (addr; optional, 0=NULL)
 /// - `p_acl`: `*ACL` (buffer)
 /// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
 /// - `p_generic_mapping`: `*GENERIC_MAPPING` (buffer)
 /// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getinheritancesourcew>
 #cfg(platform="windows")
 #borrow(p_acl, p_generic_mapping, p_inherit_array)
@@ -261,12 +294,14 @@ pub extern "C" fn get_inheritance_source_w(p_object_name : UInt64, object_type :
 
 ///|
 /// Win32 API `GetNamedSecurityInfoA` (`ADVAPI32.dll`).
+/// Retrieves a copy of the security descriptor for an object specified by name. (ANSI)
 /// - `p_object_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
 /// - `ppsid_group`: ptr (addr; optional, 0=NULL)
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfoa>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
@@ -274,12 +309,14 @@ pub extern "C" fn get_named_security_info_a(p_object_name : UInt64, object_type 
 
 ///|
 /// Win32 API `GetNamedSecurityInfoW` (`ADVAPI32.dll`).
+/// Retrieves a copy of the security descriptor for an object specified by name. (Unicode)
 /// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
 /// - `ppsid_group`: ptr (addr; optional, 0=NULL)
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfow>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
@@ -287,23 +324,27 @@ pub extern "C" fn get_named_security_info_w(p_object_name : UInt64, object_type 
 
 ///|
 /// Win32 API `GetSecurityInfo` (`ADVAPI32.dll`).
+/// Retrieves a copy of the security descriptor for an object specified by a handle.
 /// - `ppsid_owner`: ptr (addr; optional, 0=NULL)
 /// - `ppsid_group`: ptr (addr; optional, 0=NULL)
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn get_security_info_sys(handle : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : UInt64) -> UInt32 = "GetSecurityInfo"
 
 ///|
 /// Win32 API `LookupSecurityDescriptorPartsW` (`ADVAPI32.dll`).
+/// Retrieves security information from a self-relative security descriptor. (Unicode)
 /// - `pp_owner`: ptr (addr; optional, 0=NULL)
 /// - `pp_group`: ptr (addr; optional, 0=NULL)
 /// - `pc_count_of_access_entries`: ptr (addr; optional, 0=NULL)
 /// - `pp_list_of_access_entries`: ptr (buffer)
 /// - `pc_count_of_audit_entries`: ptr (addr; optional, 0=NULL)
 /// - `pp_list_of_audit_entries`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-lookupsecuritydescriptorpartsw>
 #cfg(platform="windows")
 #borrow(pp_list_of_access_entries, pp_list_of_audit_entries)
@@ -311,9 +352,11 @@ pub extern "C" fn lookup_security_descriptor_parts_w(pp_owner : UInt64, pp_group
 
 ///|
 /// Win32 API `SetEntriesInAclA` (`ADVAPI32.dll`).
+/// Creates a new access control list (ACL) by merging new access control or audit control information into an existing ACL structure. (ANSI)
 /// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_A` (addr; optional, 0=NULL)
 /// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
 /// - `new_acl`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinacla>
 #cfg(platform="windows")
 #borrow(new_acl)
@@ -321,9 +364,11 @@ pub extern "C" fn set_entries_in_acl_a(c_count_of_explicit_entries : UInt32, p_l
 
 ///|
 /// Win32 API `SetEntriesInAclW` (`ADVAPI32.dll`).
+/// Creates a new access control list (ACL) by merging new access control or audit control information into an existing ACL structure. (Unicode)
 /// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
 /// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
 /// - `new_acl`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinaclw>
 #cfg(platform="windows")
 #borrow(new_acl)
@@ -331,38 +376,45 @@ pub extern "C" fn set_entries_in_acl_w(c_count_of_explicit_entries : UInt32, p_l
 
 ///|
 /// Win32 API `SetNamedSecurityInfoA` (`ADVAPI32.dll`).
+/// Sets specified security information in the security descriptor of a specified object. (ANSI)
 /// - `p_object_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfoa>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_a(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoA"
 
 ///|
 /// Win32 API `SetNamedSecurityInfoW` (`ADVAPI32.dll`).
+/// Sets specified security information in the security descriptor of a specified object. (Unicode)
 /// - `p_object_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_w(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoW"
 
 ///|
 /// Win32 API `SetSecurityInfo` (`ADVAPI32.dll`).
+/// Sets specified security information in the security descriptor of a specified object. The caller identifies the object by a handle.
 /// - `psid_owner`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn set_security_info_sys(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetSecurityInfo"
 
 ///|
 /// `BuildExplicitAccessWithNameW` (`ADVAPI32.dll`), idiomatic form of the raw `build_explicit_access_with_name_w`.
+/// Initializes an EXPLICIT_ACCESS structure with data specified by the caller. The trustee is identified by a name string. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamew>
 #cfg(platform="windows")
@@ -385,6 +437,7 @@ pub fn build_explicit_access_with_name(explicit_access : Bytes, access_permissio
 
 ///|
 /// `BuildSecurityDescriptorW` (`ADVAPI32.dll`), idiomatic form of the raw `build_security_descriptor_w`.
+/// Allocates and initializes a new security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -412,6 +465,7 @@ pub fn build_security_descriptor(c_count_of_access_entries : UInt32, c_count_of_
 
 ///|
 /// `BuildTrusteeWithNameW` (`ADVAPI32.dll`), idiomatic form of the raw `build_trustee_with_name_w`.
+/// Initializes a TRUSTEE structure. The caller specifies the trustee name. The function sets other members of the structure to default values. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamew>
 #cfg(platform="windows")
@@ -431,6 +485,7 @@ pub fn build_trustee_with_name(trustee : Bytes, name? : String) -> Unit {
 
 ///|
 /// `FreeInheritedFromArray` (`ADVAPI32.dll`), idiomatic form of the raw `free_inherited_from_array_sys`.
+/// Frees memory allocated by the GetInheritanceSource function.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-freeinheritedfromarray>
@@ -450,6 +505,7 @@ pub fn free_inherited_from_array(inherit_array : Bytes, ace_cnt : UInt16, pfn_ar
 
 ///|
 /// `GetAuditedPermissionsFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_audited_permissions_from_acl_w`.
+/// Retrieves the audited access rights for a specified trustee. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -472,6 +528,7 @@ pub fn get_audited_permissions_from_acl(pacl : Bytes, trustee : Bytes) -> (UInt3
 
 ///|
 /// `GetEffectiveRightsFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_effective_rights_from_acl_w`.
+/// Retrieves the effective access rights that an ACL structure grants to a specified trustee. The trustee's effective access rights are the access rights that the ACL grants to the trustee or to any groups of which the trustee is a member. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -493,6 +550,7 @@ pub fn get_effective_rights_from_acl(pacl : Bytes, trustee : Bytes) -> UInt32 ra
 
 ///|
 /// `GetExplicitEntriesFromAclW` (`ADVAPI32.dll`), idiomatic form of the raw `get_explicit_entries_from_acl_w`.
+/// Retrieves an array of structures that describe the access control entries (ACEs) in an access control list (ACL). (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -514,6 +572,7 @@ pub fn get_explicit_entries_from_acl(pacl : Bytes) -> (UInt32, UInt64) raise @Wi
 
 ///|
 /// `GetInheritanceSourceW` (`ADVAPI32.dll`), idiomatic form of the raw `get_inheritance_source_w`.
+/// Returns information about the source of inherited access control entries (ACEs) in an access control list (ACL). (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getinheritancesourcew>
@@ -542,6 +601,7 @@ pub fn get_inheritance_source(object_name : String, object_type : Int32, securit
 
 ///|
 /// `GetNamedSecurityInfoW` (`ADVAPI32.dll`), idiomatic form of the raw `get_named_security_info_w`.
+/// Retrieves a copy of the security descriptor for an object specified by name. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -574,6 +634,7 @@ pub fn get_named_security_info(object_name : String, object_type : Int32, securi
 
 ///|
 /// `GetSecurityInfo` (`ADVAPI32.dll`), idiomatic form of the raw `get_security_info_sys`.
+/// Retrieves a copy of the security descriptor for an object specified by a handle.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -605,6 +666,7 @@ pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : U
 
 ///|
 /// `LookupSecurityDescriptorPartsW` (`ADVAPI32.dll`), idiomatic form of the raw `lookup_security_descriptor_parts_w`.
+/// Retrieves security information from a self-relative security descriptor. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -634,6 +696,7 @@ pub fn lookup_security_descriptor_parts(sd : UInt64) -> (UInt64, UInt64, UInt32,
 
 ///|
 /// `SetEntriesInAclW` (`ADVAPI32.dll`), idiomatic form of the raw `set_entries_in_acl_w`.
+/// Creates a new access control list (ACL) by merging new access control or audit control information into an existing ACL structure. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -656,6 +719,7 @@ pub fn set_entries_in_acl(c_count_of_explicit_entries : UInt32, list_of_explicit
 
 ///|
 /// `SetNamedSecurityInfoW` (`ADVAPI32.dll`), idiomatic form of the raw `set_named_security_info_w`.
+/// Sets specified security information in the security descriptor of a specified object. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow>
@@ -681,6 +745,7 @@ pub fn set_named_security_info(object_name : String, object_type : Int32, securi
 
 ///|
 /// `SetSecurityInfo` (`ADVAPI32.dll`), idiomatic form of the raw `set_security_info_sys`.
+/// Sets specified security information in the security descriptor of a specified object. The caller identifies the object by a handle.
 /// Raises `Win32Failure::Win32ErrorCode(code)` unless it returns `ERROR_SUCCESS`.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>

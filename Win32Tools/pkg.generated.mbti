@@ -2,9 +2,11 @@
 package "opraying/win32/Win32Tools"
 
 // Values
-pub const EMIT_SCHEMA : String = "24"
+pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const IR_CACHE_SCHEMA : String = "wir9"
+pub const EMIT_SCHEMA : String = "25"
+
+pub const IR_CACHE_SCHEMA : String = "wir10"
 
 pub const PARAM_FLAG_ARRAY : Int32 = 0x20000
 
@@ -14,7 +16,13 @@ pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
-pub const WINRT_EMIT_SCHEMA : String = "17"
+pub const TARGET_CONFIG_PATH : String = "windows-target.toml"
+
+pub const WIN32_DOCS_PATH : String = "_cache/win32-docs.tsv"
+
+pub const WINRT_DOCS_PATH : String = "_cache/winrt-docs.tsv"
+
+pub const WINRT_EMIT_SCHEMA : String = "20"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 
@@ -22,13 +30,29 @@ pub fn collect_ptr_struct_names(UnitIr) -> Array[String]
 
 pub fn collect_referenced_struct_names(UnitIr) -> Map[String, Bool]
 
+pub fn contract_above_floor(String, Int32, Int32) -> Bool
+
+pub fn contract_build(String, Int32) -> Int32?
+
+pub fn contract_label(String, Int32) -> String
+
 pub fn copy_struct_sizes(Map[String, Int32]) -> Map[String, Int32]
+
+pub fn doc_line(String) -> String
+
+pub fn docs_fingerprint(String) -> String
+
+pub fn docs_on() -> Bool
+
+pub fn docs_table_present(String) -> Bool
 
 pub fn elapsed_us(Int64) -> Int32
 
+pub fn emit_lazy_c(UnitIr, String, Array[String], Map[String, Int32], renames? : Map[String, String], raw? : RawPtrConfig, nogil? : Array[String]) -> String
+
 pub fn emit_link_json(UnitIr, String, Array[String]) -> String
 
-pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool, typed? : Map[String, String]) -> String
+pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool, typed? : Map[String, String], min_build? : Int32, since? : Map[String, Int32]) -> String
 
 pub fn emit_nogil_c(UnitIr, String, Array[String], renames? : Map[String, String], raw? : RawPtrConfig) -> String
 
@@ -46,13 +70,19 @@ pub fn emit_stamp_store(String, String, Array[String], String) -> Unit
 
 pub fn emit_stamp_try_skip(String, String, String, String, Array[String], String) -> Bool
 
-pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, Int32], raw? : RawPtrConfig, doc_url? : String, narrow_strings? : Bool) -> Result[String, String]
+pub fn emit_target_header(Int32) -> String
+
+pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, Int32], raw? : RawPtrConfig, doc_url? : String, narrow_strings? : Bool, sys_raises? : Bool) -> Result[String, String]
 
 pub fn emit_winrt_link_json(String) -> String
 
-pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String], externals? : Map[String, String], implement? : Array[String]) -> String
+pub fn emit_winrt_mbt(RtUnit, String, String, String, generics? : Array[String], externals? : Map[String, String], implement? : Array[String], min_build? : Int32) -> String
+
+pub fn enable_docs() -> Unit
 
 pub fn ensure_struct_sizes(UnitIr) -> UnitIr
+
+pub fn ensure_target_header(Int32) -> Unit
 
 pub fn fmt_ms(Int32) -> String
 
@@ -82,11 +112,21 @@ pub fn is_ansi_api(String) -> Bool
 
 pub fn is_wide_api(String) -> Bool
 
+pub fn lazy_methods(UnitIr, Int32, Map[String, Int32]) -> Array[String]
+
+pub fn lazy_moon_pkg_problems(String) -> Array[String]
+
+pub fn lazy_symbol(String, String) -> String
+
 pub fn list_translation_configs() -> Array[String]
 
 pub fn load_config_file(String) -> Result[TranslationConfig, String]
 
+pub fn load_min_build() -> Int32
+
 pub fn make_param(String, TypeIr, flags? : Int32) -> ParamIr
+
+pub fn method_since(UnitIr, Map[String, Int32], String) -> (Int32, String)?
 
 pub fn mkdir_p(String) -> Unit
 
@@ -98,6 +138,14 @@ pub fn nogil_unknown(UnitIr, Array[String]) -> Array[String]
 
 pub fn now_us() -> Int64
 
+pub fn ntddi_for_build(Int32) -> (UInt32, String)
+
+pub fn os_platform_build(String) -> Int32
+
+pub fn os_platform_label(String) -> String
+
+pub fn os_table_above(String, Int32) -> Array[String]
+
 pub fn package_blurb(String, String, String) -> String
 
 pub fn package_readme(String, String) -> String
@@ -105,6 +153,8 @@ pub fn package_readme(String, String) -> String
 pub fn param_arg_name(ParamIr, Int32) -> String
 
 pub fn parse_config(String) -> TranslationConfig
+
+pub fn parse_min_build(String) -> Result[Int32, String]
 
 pub fn parse_rdl(String, String, Array[String], Map[String, Int32]) -> UnitIr
 
@@ -148,17 +198,29 @@ pub fn typed_problems(UnitIr, Map[String, String], Map[String, String], raw? : R
 
 pub fn typed_renames(UnitIr, Map[String, String], Map[String, String]) -> Map[String, String]
 
+pub fn win32_doc(String) -> (String, String)
+
+pub fn win32_summary(String) -> String
+
+pub fn windows_release_name(Int32) -> String
+
 pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
 
 pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> Bytes
 
 pub fn winrt_class_accessor(String, String) -> String
 
+pub fn winrt_class_of_iface(String) -> String
+
 pub fn winrt_generic_inputs(Array[String]) -> Result[Array[String], String]
 
 pub fn winrt_generic_wrapper_name(RtGenSpec) -> String
 
 pub fn winrt_ir_json(String, String, Array[String]) -> String
+
+pub fn winrt_member_link(String, String) -> String
+
+pub fn winrt_member_summary(String, String, String) -> String
 
 pub fn winrt_method_name(String, Bool) -> String
 
@@ -167,6 +229,10 @@ pub fn winrt_package_name(String) -> String
 pub fn winrt_screaming(String) -> String
 
 pub fn winrt_snake(String) -> String
+
+pub fn winrt_summary(String) -> String
+
+pub fn winrt_type_summary(String, String) -> String
 
 pub fn write_bytes_file(String, Bytes) -> Result[Unit, String]
 
@@ -295,6 +361,8 @@ pub struct RtTypeDef {
   u : String
   values : Array[(String, Int64)]
   handler_guid : String
+  contract : String
+  contract_ver : Int32
 }
 pub fn RtTypeDef::full_name(Self) -> String
 
@@ -329,6 +397,7 @@ pub struct TranslationConfig {
   struct_layouts : Array[String]
   mut struct_closure_depth : Int32
   typed : Map[String, String]
+  since : Map[String, Int32]
 }
 
 pub struct TypeIr {
@@ -347,6 +416,7 @@ pub struct UnitIr {
   interfaces : Array[InterfaceIr]
   doc_urls : Map[String, String]
   last_error : Map[String, Bool]
+  min_os : Map[String, String]
 }
 pub fn UnitIr::from_hir_bytes(Bytes) -> Result[Self, String]
 pub fn UnitIr::from_json_text(String, Map[String, Int32]) -> Result[Self, String]

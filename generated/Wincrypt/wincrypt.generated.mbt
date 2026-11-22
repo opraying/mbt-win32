@@ -7,42 +7,52 @@ pub const WIN32_PACKAGE : String = "Wincrypt"
 
 ///|
 /// `sizeof(CERT_CHAIN_CONTEXT)` (x64 bytes).
+/// Contains an array of simple certificate chains and a trust status structure that indicates summary validity data on all of the connected simple chains.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_chain_context>
 pub const SIZEOF_CERT_CHAIN_CONTEXT : Int = 72
 ///|
 /// `sizeof(CERT_CONTEXT)` (x64 bytes).
+/// Contains both the encoded and decoded representations of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_context>
 pub const SIZEOF_CERT_CONTEXT : Int = 40
 ///|
 /// `sizeof(CERT_INFO)` (x64 bytes).
+/// Contains the information of a certificate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_info>
 pub const SIZEOF_CERT_INFO : Int = 208
 ///|
 /// `sizeof(CERT_SIMPLE_CHAIN)` (x64 bytes).
+/// The CERT_SIMPLE_CHAIN structure contains an array of chain elements and a summary trust status for the chain that the array represents.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_simple_chain>
 pub const SIZEOF_CERT_SIMPLE_CHAIN : Int = 40
 ///|
 /// `sizeof(CERT_TRUST_STATUS)` (x64 bytes).
+/// Contains trust information about a certificate in a certificate chain, summary trust information about a simple chain of certificates, or summary information about an array of simple chains.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-cert_trust_status>
 pub const SIZEOF_CERT_TRUST_STATUS : Int = 8
 ///|
 /// `sizeof(CRL_CONTEXT)` (x64 bytes).
+/// The CRL_CONTEXT structure contains both the encoded and decoded representations of a certificate revocation list (CRL). CRL contexts returned by any CryptoAPI function must be freed by calling the CertFreeCRLContext function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-crl_context>
 pub const SIZEOF_CRL_CONTEXT : Int = 40
 ///|
 /// `sizeof(CRL_INFO)` (x64 bytes).
+/// Contains the information of a certificate revocation list (CRL).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-crl_info>
 pub const SIZEOF_CRL_INFO : Int = 96
 ///|
 /// `sizeof(CRYPT_INTEGER_BLOB)` (x64 bytes).
+/// The CryptoAPI CRYPT_INTEGER_BLOB (dpapi.h) structure is used for an arbitrary array of bytes. It is declared in Wincrypt.h and provides flexibility for objects that can contain various data types. (CRYPT_INTEGER_BLOB)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/ns-dpapi-crypt_integer_blob>
 pub const SIZEOF_CRYPT_INTEGER_BLOB : Int = 16
 ///|
 /// `sizeof(CTL_CONTEXT)` (x64 bytes).
+/// The CTL_CONTEXT structure contains both the encoded and decoded representations of a CTL.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-ctl_context>
 pub const SIZEOF_CTL_CONTEXT : Int = 64
 ///|
 /// `sizeof(CTL_INFO)` (x64 bytes).
+/// Contains the information stored in a Certificate Trust List (CTL).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/ns-wincrypt-ctl_info>
 pub const SIZEOF_CTL_INFO : Int = 128
 
@@ -293,70 +303,90 @@ pub const X509_ASN_ENCODING : UInt32 = 1U
 
 ///|
 /// Win32 API `CertAlgIdToOID` (`CRYPT32.dll`).
+/// Converts a CryptoAPI algorithm identifier (ALG_ID) to an Abstract Syntax Notation One (ASN.1) object identifier (OID) string.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certalgidtooid>
 #cfg(platform="windows")
 pub extern "C" fn cert_alg_id_to_oid(dw_alg_id : UInt32) -> UInt64 = "CertAlgIdToOID"
 
 ///|
 /// Win32 API `CertCloseStore` (`CRYPT32.dll`).
+/// Closes a certificate store handle and reduces the reference count on the store.
 /// - `h_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
 #cfg(platform="windows")
 pub extern "C" fn cert_close_store_sys(h_cert_store : UInt64, dw_flags : UInt32) -> Int32 = "CertCloseStore"
 
 ///|
 /// Win32 API `CertDuplicateCertificateContext` (`CRYPT32.dll`).
+/// Duplicates a certificate context by incrementing its reference count.
 /// - `p_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certduplicatecertificatecontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_duplicate_certificate_context(p_cert_context : UInt64) -> UInt64 = "CertDuplicateCertificateContext"
 
 ///|
 /// Win32 API `CertDuplicateStore` (`CRYPT32.dll`).
+/// Duplicates a store handle by incrementing the store's reference count.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certduplicatestore>
 #cfg(platform="windows")
 pub extern "C" fn cert_duplicate_store(h_cert_store : UInt64) -> UInt64 = "CertDuplicateStore"
 
 ///|
 /// Win32 API `CertEnumCertificatesInStore` (`CRYPT32.dll`).
+/// Retrieves the first or next certificate in a certificate store. Used in a loop, this function can retrieve in sequence all certificates in a certificate store.
 /// - `p_prev_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certenumcertificatesinstore>
 #cfg(platform="windows")
 pub extern "C" fn cert_enum_certificates_in_store(h_cert_store : UInt64, p_prev_cert_context : UInt64) -> UInt64 = "CertEnumCertificatesInStore"
 
 ///|
 /// Win32 API `CertFreeCRLContext` (`CRYPT32.dll`).
+/// Frees a certificate revocation list (CRL) context by decrementing its reference count.
 /// - `p_crl_context`: `*CRL_CONTEXT` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecrlcontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_crl_context(p_crl_context : UInt64) -> Int32 = "CertFreeCRLContext"
 
 ///|
 /// Win32 API `CertFreeCTLContext` (`CRYPT32.dll`).
+/// Frees a certificate trust list (CTL) context by decrementing its reference count.
 /// - `p_ctl_context`: `*CTL_CONTEXT` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreectlcontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_ctl_context(p_ctl_context : UInt64) -> Int32 = "CertFreeCTLContext"
 
 ///|
 /// Win32 API `CertFreeCertificateChain` (`CRYPT32.dll`).
+/// The CertFreeCertificateChain function frees a certificate chain by reducing its reference count. If the reference count becomes zero, memory allocated for the chain is released.
 /// - `p_chain_context`: `*CERT_CHAIN_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecertificatechain>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_certificate_chain(p_chain_context : UInt64) -> Unit = "CertFreeCertificateChain"
 
 ///|
 /// Win32 API `CertFreeCertificateContext` (`CRYPT32.dll`).
+/// Frees a certificate context by decrementing its reference count. When the reference count goes to zero, CertFreeCertificateContext frees the memory used by a certificate context.
 /// - `p_cert_context`: `*CERT_CONTEXT` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certfreecertificatecontext>
 #cfg(platform="windows")
 pub extern "C" fn cert_free_certificate_context(p_cert_context : UInt64) -> Int32 = "CertFreeCertificateContext"
 
 ///|
 /// Win32 API `CertGetCertificateContextProperty` (`CRYPT32.dll`).
+/// Retrieves the information contained in an extended property of a certificate context.
 /// - `p_cert_context`: `*CERT_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
 /// - `pv_data`: ptr (addr; optional, 0=NULL)
 /// - `pcb_data`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certgetcertificatecontextproperty>
 #cfg(platform="windows")
 #borrow(pcb_data)
@@ -364,51 +394,65 @@ pub extern "C" fn cert_get_certificate_context_property(p_cert_context : UInt64,
 
 ///|
 /// Win32 API `CertGetNameStringW` (`CRYPT32.dll`).
+/// Obtains the subject or issuer name from a certificate CERT_CONTEXT structure and converts it to a null-terminated character string. (Unicode)
 /// - `p_cert_context`: `*CERT_CONTEXT` (raw addr; [raw_ptr]: pass the original pointer, pin buffers)
 /// - `pv_type_para`: ptr (addr; optional, 0=NULL)
 /// - `psz_name_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certgetnamestringw>
 #cfg(platform="windows")
 pub extern "C" fn cert_get_name_string_w(p_cert_context : UInt64, dw_type : UInt32, dw_flags : UInt32, pv_type_para : UInt64, psz_name_string : UInt64, cch_name_string : UInt32) -> UInt32 = "CertGetNameStringW"
 
 ///|
 /// Win32 API `CertOIDToAlgId` (`CRYPT32.dll`).
+/// Use the CryptFindOIDInfo function instead of this function because ALG_ID identifiers are no longer supported in CNG.
 /// - `psz_obj_id`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certoidtoalgid>
 #cfg(platform="windows")
 pub extern "C" fn cert_oid_to_alg_id_sys(psz_obj_id : UInt64) -> UInt32 = "CertOIDToAlgId"
 
 ///|
 /// Win32 API `CertOpenStore` (`CRYPT32.dll`).
+/// Opens a certificate store by using a specified store provider type.
 /// - `lpsz_store_provider`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pv_para`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certopenstore>
 #cfg(platform="windows")
 pub extern "C" fn cert_open_store(lpsz_store_provider : UInt64, dw_encoding_type : UInt32, h_crypt_prov : UInt64, dw_flags : UInt32, pv_para : UInt64) -> UInt64 = "CertOpenStore"
 
 ///|
 /// Win32 API `CertOpenSystemStoreW` (`CRYPT32.dll`).
+/// Opens the most common system certificate store. To open certificate stores with more complex requirements, such as file-based or memory-based stores, use CertOpenStore. (Unicode)
 /// - `sz_subsystem_protocol`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certopensystemstorew>
 #cfg(platform="windows")
 pub extern "C" fn cert_open_system_store_w(h_prov : UInt64, sz_subsystem_protocol : UInt64) -> UInt64 = "CertOpenSystemStoreW"
 
 ///|
 /// Win32 API `CryptMemAlloc` (`CRYPT32.dll`).
+/// The CryptMemAlloc function allocates memory for a buffer. It is used by all Crypt32.lib functions that return allocated buffers.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-cryptmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn crypt_mem_alloc(cb_size : UInt32) -> UInt64 = "CryptMemAlloc"
 
 ///|
 /// Win32 API `CryptMemFree` (`CRYPT32.dll`).
+/// The CryptMemFree function frees memory allocated by CryptMemAlloc or CryptMemRealloc.
 /// - `pv`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-cryptmemfree>
 #cfg(platform="windows")
 pub extern "C" fn crypt_mem_free(pv : UInt64) -> Unit = "CryptMemFree"
 
 ///|
 /// Win32 API `PFXIsPFXBlob` (`CRYPT32.dll`).
+/// The PFXIsPFXBlob function attempts to decode the outer layer of a BLOB as a PFX packet.
 /// - `p_pfx`: `*CRYPT_INTEGER_BLOB` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-pfxispfxblob>
 #cfg(platform="windows")
 #borrow(p_pfx)
@@ -416,6 +460,7 @@ pub extern "C" fn pfx_is_pfx_blob(p_pfx : Bytes) -> Int32 = "PFXIsPFXBlob"
 
 ///|
 /// `CertCloseStore` (`CRYPT32.dll`), idiomatic form of the raw `cert_close_store_sys`.
+/// Closes a certificate store handle and reduces the reference count on the store.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certclosestore>
@@ -434,6 +479,7 @@ pub fn cert_close_store(cert_store? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Uni
 
 ///|
 /// `CertOIDToAlgId` (`CRYPT32.dll`), idiomatic form of the raw `cert_oid_to_alg_id_sys`.
+/// Use the CryptFindOIDInfo function instead of this function because ALG_ID identifiers are no longer supported in CNG.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-certoidtoalgid>
 #cfg(platform="windows")

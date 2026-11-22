@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Wow64apiset"
 
 ///|
 /// `sizeof(WOW64_CONTEXT)` (x64 bytes).
+/// Represents a context frame on WOW64.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-wow64_context>
 pub const SIZEOF_WOW64_CONTEXT : Int = 716
 
@@ -88,35 +89,45 @@ pub const OFF_WOW64_CONTEXT_ExtendedRegisters : Int = 204
 
 ///|
 /// Win32 API `GetSystemWow64Directory2A` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// Retrieves the path of the system directory used by WOW64, using the specified image file machine type. (ANSI)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 10 1511 (build 10586)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2a>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory2a(lp_buffer : UInt64, u_size : UInt32, image_file_machine_type : UInt16) -> UInt32 = "GetSystemWow64Directory2A"
 
 ///|
 /// Win32 API `GetSystemWow64Directory2W` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// Retrieves the path of the system directory used by WOW64, using the specified image file machine type. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 10 1511 (build 10586)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2w>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory2w(lp_buffer : UInt64, u_size : UInt32, image_file_machine_type : UInt16) -> UInt32 = "GetSystemWow64Directory2W"
 
 ///|
 /// Win32 API `GetSystemWow64DirectoryA` (`KERNEL32.dll`).
+/// Retrieves the path of the system directory used by WOW64. (ANSI)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directorya>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory_a(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWow64DirectoryA"
 
 ///|
 /// Win32 API `GetSystemWow64DirectoryW` (`KERNEL32.dll`).
+/// Retrieves the path of the system directory used by WOW64. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directoryw>
 #cfg(platform="windows")
 pub extern "C" fn get_system_wow64_directory_w(lp_buffer : UInt64, u_size : UInt32) -> UInt32 = "GetSystemWow64DirectoryW"
 
 ///|
 /// Win32 API `IsWow64GuestMachineSupported` (`KERNEL32.dll`).
+/// Determines which architectures are supported (under WOW64) on the given machine architecture.
 /// - `machine_is_supported`: ptr (buffer)
+/// - Since: Windows 10 1709 (build 16299)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64guestmachinesupported>
 #cfg(platform="windows")
 #borrow(machine_is_supported)
@@ -124,7 +135,9 @@ pub extern "C" fn is_wow64_guest_machine_supported_sys(wow_guest_machine : UInt1
 
 ///|
 /// Win32 API `IsWow64Process` (`KERNEL32.dll`).
+/// Determines whether the specified process is running under WOW64 or an Intel64 of x64 processor.
 /// - `wow64process`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process>
 #cfg(platform="windows")
 #borrow(wow64process)
@@ -132,15 +145,19 @@ pub extern "C" fn is_wow64_process_sys(h_process : UInt64, wow64process : Bytes)
 
 ///|
 /// Win32 API `IsWow64Process2` (`KERNEL32.dll`).
+/// Determines whether the specified process is running under WOW64; also returns additional machine process and architecture information.
 /// - `p_process_machine`: ptr (addr; 0=NULL)
 /// - `p_native_machine`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1511 (build 10586)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2>
 #cfg(platform="windows")
 pub extern "C" fn is_wow64_process2_sys(h_process : UInt64, p_process_machine : UInt64, p_native_machine : UInt64) -> Int32 = "IsWow64Process2"
 
 ///|
 /// Win32 API `Wow64DisableWow64FsRedirection` (`KERNEL32.dll`).
+/// Disables file system redirection for the calling thread. File system redirection is enabled by default.
 /// - `old_value`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64disablewow64fsredirection>
 #cfg(platform="windows")
 #borrow(old_value)
@@ -148,13 +165,17 @@ pub extern "C" fn wow64_disable_wow64_fs_redirection_sys(old_value : Bytes) -> I
 
 ///|
 /// Win32 API `Wow64EnableWow64FsRedirection` (`KERNEL32.dll`).
+/// Enables or disables file system redirection for the calling thread.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64enablewow64fsredirection>
 #cfg(platform="windows")
 pub extern "C" fn wow64_enable_wow64_fs_redirection(wow64fs_enable_redirection : Byte) -> Byte = "Wow64EnableWow64FsRedirection"
 
 ///|
 /// Win32 API `Wow64GetThreadContext` (`KERNEL32.dll`).
+/// Retrieves the context of the specified WOW64 thread.
 /// - `lp_context`: `*WOW64_CONTEXT` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64getthreadcontext>
 #cfg(platform="windows")
 #borrow(lp_context)
@@ -162,14 +183,18 @@ pub extern "C" fn wow64_get_thread_context_sys(h_thread : UInt64, lp_context : B
 
 ///|
 /// Win32 API `Wow64RevertWow64FsRedirection` (`KERNEL32.dll`).
+/// Restores file system redirection for the calling thread.
 /// - `ol_value`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64revertwow64fsredirection>
 #cfg(platform="windows")
 pub extern "C" fn wow64_revert_wow64_fs_redirection_sys(ol_value : UInt64) -> Int32 = "Wow64RevertWow64FsRedirection"
 
 ///|
 /// Win32 API `Wow64SetThreadContext` (`KERNEL32.dll`).
+/// Sets the context of the specified WOW64 thread.
 /// - `lp_context`: `*WOW64_CONTEXT` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64setthreadcontext>
 #cfg(platform="windows")
 #borrow(lp_context)
@@ -177,18 +202,22 @@ pub extern "C" fn wow64_set_thread_context_sys(h_thread : UInt64, lp_context : B
 
 ///|
 /// Win32 API `Wow64SetThreadDefaultGuestMachine` (`api-ms-win-core-wow64-l1-1-1.dll`).
+/// Sets the thread to the given machine architecture.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64setthreaddefaultguestmachine>
 #cfg(platform="windows")
 pub extern "C" fn wow64_set_thread_default_guest_machine(machine : UInt16) -> UInt16 = "Wow64SetThreadDefaultGuestMachine"
 
 ///|
 /// Win32 API `Wow64SuspendThread` (`KERNEL32.dll`).
+/// Suspends the specified WOW64 thread.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64suspendthread>
 #cfg(platform="windows")
 pub extern "C" fn wow64_suspend_thread(h_thread : UInt64) -> UInt32 = "Wow64SuspendThread"
 
 ///|
 /// `IsWow64GuestMachineSupported` (`KERNEL32.dll`), idiomatic form of the raw `is_wow64_guest_machine_supported_sys`.
+/// Determines which architectures are supported (under WOW64) on the given machine architecture.
 /// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -209,6 +238,7 @@ pub fn is_wow64_guest_machine_supported(wow_guest_machine : UInt16) -> Bool rais
 
 ///|
 /// `IsWow64Process` (`KERNEL32.dll`), idiomatic form of the raw `is_wow64_process_sys`.
+/// Determines whether the specified process is running under WOW64 or an Intel64 of x64 processor.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -229,6 +259,7 @@ pub fn is_wow64_process(process : UInt64) -> Bool raise @Win32Runtime.Win32Failu
 
 ///|
 /// `IsWow64Process2` (`KERNEL32.dll`), idiomatic form of the raw `is_wow64_process2_sys`.
+/// Determines whether the specified process is running under WOW64; also returns additional machine process and architecture information.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -252,6 +283,7 @@ pub fn is_wow64_process2(process : UInt64) -> (UInt16, UInt16) raise @Win32Runti
 
 ///|
 /// `Wow64DisableWow64FsRedirection` (`KERNEL32.dll`), idiomatic form of the raw `wow64_disable_wow64_fs_redirection_sys`.
+/// Disables file system redirection for the calling thread. File system redirection is enabled by default.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -271,6 +303,7 @@ pub fn wow64_disable_wow64_fs_redirection() -> UInt64 raise @Win32Runtime.Win32F
 
 ///|
 /// `Wow64GetThreadContext` (`KERNEL32.dll`), idiomatic form of the raw `wow64_get_thread_context_sys`.
+/// Retrieves the context of the specified WOW64 thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64getthreadcontext>
@@ -289,6 +322,7 @@ pub fn wow64_get_thread_context(thread : UInt64, context : Bytes) -> Unit raise 
 
 ///|
 /// `Wow64RevertWow64FsRedirection` (`KERNEL32.dll`), idiomatic form of the raw `wow64_revert_wow64_fs_redirection_sys`.
+/// Restores file system redirection for the calling thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-wow64revertwow64fsredirection>
@@ -306,6 +340,7 @@ pub fn wow64_revert_wow64_fs_redirection(ol_value : UInt64) -> Unit raise @Win32
 
 ///|
 /// `Wow64SetThreadContext` (`KERNEL32.dll`), idiomatic form of the raw `wow64_set_thread_context_sys`.
+/// Sets the context of the specified WOW64 thread.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wow64setthreadcontext>

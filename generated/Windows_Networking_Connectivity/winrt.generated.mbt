@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Networking.Connectivity"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -49,20 +47,25 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `Windows.Networking.Connectivity.RoamingStates::None` = `0U`.
+/// No roaming information.
 pub const ROAMING_STATES_NONE : UInt = 0U
 
 ///|
 /// `Windows.Networking.Connectivity.RoamingStates::NotRoaming` = `1U`.
+/// The connection is not currently roaming.
 pub const ROAMING_STATES_NOT_ROAMING : UInt = 1U
 
 ///|
 /// `Windows.Networking.Connectivity.RoamingStates::Roaming` = `2U`.
+/// The connection is currently roaming.
 pub const ROAMING_STATES_ROAMING : UInt = 2U
 
 ///|
 /// `Windows.Networking.Connectivity.RoamingStates` (WinRT `[Flags]` enum, UInt32): the raw bits, combined
 /// with `|` (e.g. `RoamingStates::roaming() | ...`); the
 /// `ROAMING_STATES_*` constants stay for `UInt` interop.
+/// Defines the roaming states.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.roamingstates>
 #derive(Eq, Hash, Debug)
 pub(all) struct RoamingStates(UInt)
@@ -174,24 +177,30 @@ pub extend RoamingStates with Show::{output, to_string}
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkCostType::Unknown` = `0`.
+/// Cost information is not available.
 pub const NETWORK_COST_TYPE_UNKNOWN : Int = 0
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkCostType::Unrestricted` = `1`.
+/// The connection is unlimited and has unrestricted usage charges and capacity constraints.
 pub const NETWORK_COST_TYPE_UNRESTRICTED : Int = 1
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkCostType::Fixed` = `2`.
+/// The use of this connection is unrestricted up to a specific limit.
 pub const NETWORK_COST_TYPE_FIXED : Int = 2
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkCostType::Variable` = `3`.
+/// The connection is costed on a per-byte basis.
 pub const NETWORK_COST_TYPE_VARIABLE : Int = 3
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkCostType` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NETWORK_COST_TYPE_*` constants stay for `Int` interop).
+/// Defines the network cost types.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkcosttype>
 #derive(Eq, Hash, Debug)
 pub(all) enum NetworkCostType {
@@ -259,24 +268,30 @@ pub extend NetworkCostType with Show::{output, to_string}
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkConnectivityLevel::None` = `0`.
+/// No connectivity.
 pub const NETWORK_CONNECTIVITY_LEVEL_NONE : Int = 0
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkConnectivityLevel::LocalAccess` = `1`.
+/// Local network access only.
 pub const NETWORK_CONNECTIVITY_LEVEL_LOCAL_ACCESS : Int = 1
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkConnectivityLevel::ConstrainedInternetAccess` = `2`.
+/// Limited internet access.
 pub const NETWORK_CONNECTIVITY_LEVEL_CONSTRAINED_INTERNET_ACCESS : Int = 2
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkConnectivityLevel::InternetAccess` = `3`.
+/// Local and Internet access.
 pub const NETWORK_CONNECTIVITY_LEVEL_INTERNET_ACCESS : Int = 3
 
 ///|
 /// `Windows.Networking.Connectivity.NetworkConnectivityLevel` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NETWORK_CONNECTIVITY_LEVEL_*` constants stay for `Int` interop).
+/// Defines the level of connectivity currently available.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkconnectivitylevel>
 #derive(Eq, Hash, Debug)
 pub(all) enum NetworkConnectivityLevel {
@@ -349,6 +364,8 @@ pub extend NetworkConnectivityLevel with Show::{output, to_string}
 
 ///|
 /// `Windows.Networking.Connectivity.IConnectionCost` {bad7d829-3416-4b10-a202-bac0b075bdae}: an owned interface pointer.
+/// Provides access to property values that indicate the current cost of a network connection.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost>
 pub struct IConnectionCost {
   priv ptr : @Win32Runtime.ComPtr
@@ -357,7 +374,7 @@ pub struct IConnectionCost {
 ///|
 /// IID of `IConnectionCost`.
 pub fn IConnectionCost::iid() -> @Win32Runtime.Guid {
-  winrt_guid("bad7d829-3416-4b10-a202-bac0b075bdae")
+  winrt_guid(0xBAD7D829U, 0x3416, 0x4B10, 0xA202BAC0B075BDAEUL)
 }
 
 ///|
@@ -387,6 +404,8 @@ pub fn IConnectionCost::release(self : IConnectionCost) -> Unit {
 
 ///|
 /// `IConnectionCost::get_NetworkCostType` [propget] (vtable slot 6).
+/// Gets a value that indicates the current network cost for a connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.networkcosttype>
 pub fn IConnectionCost::network_cost_type(self : IConnectionCost) -> NetworkCostType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -396,6 +415,8 @@ pub fn IConnectionCost::network_cost_type(self : IConnectionCost) -> NetworkCost
 
 ///|
 /// `IConnectionCost::get_Roaming` [propget] (vtable slot 7).
+/// Gets a value that indicates whether the connection is connected to a network outside of the home provider.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.roaming>
 pub fn IConnectionCost::roaming(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -405,6 +426,8 @@ pub fn IConnectionCost::roaming(self : IConnectionCost) -> Bool raise @Win32Runt
 
 ///|
 /// `IConnectionCost::get_OverDataLimit` [propget] (vtable slot 8).
+/// Gets a value that indicates if the connection has exceeded the data usage allowance specified by the data plan.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.overdatalimit>
 pub fn IConnectionCost::over_data_limit(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -414,6 +437,8 @@ pub fn IConnectionCost::over_data_limit(self : IConnectionCost) -> Bool raise @W
 
 ///|
 /// `IConnectionCost::get_ApproachingDataLimit` [propget] (vtable slot 9).
+/// Gets a value that indicates if a connection is approaching the data usage allowance specified by the data plan.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.approachingdatalimit>
 pub fn IConnectionCost::approaching_data_limit(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -427,6 +452,8 @@ pub fn IConnectionCost::approaching_data_limit(self : IConnectionCost) -> Bool r
 
 ///|
 /// `Windows.Networking.Connectivity.IConnectionProfile` {71ba143c-598e-49d0-84eb-8febaedcc195}: an owned interface pointer.
+/// Represents a network connection, which includes either the currently connected network or prior network connections. Provides information about the connection status and connectivity statistics.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile>
 pub struct IConnectionProfile {
   priv ptr : @Win32Runtime.ComPtr
@@ -435,7 +462,7 @@ pub struct IConnectionProfile {
 ///|
 /// IID of `IConnectionProfile`.
 pub fn IConnectionProfile::iid() -> @Win32Runtime.Guid {
-  winrt_guid("71ba143c-598e-49d0-84eb-8febaedcc195")
+  winrt_guid(0x71BA143CU, 0x598E, 0x49D0, 0x84EB8FEBAEDCC195UL)
 }
 
 ///|
@@ -465,6 +492,8 @@ pub fn IConnectionProfile::release(self : IConnectionProfile) -> Unit {
 
 ///|
 /// `IConnectionProfile::get_ProfileName` [propget] (vtable slot 6).
+/// Gets the name of the connection profile.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.profilename>
 pub fn IConnectionProfile::profile_name(self : IConnectionProfile) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -474,6 +503,8 @@ pub fn IConnectionProfile::profile_name(self : IConnectionProfile) -> String rai
 
 ///|
 /// `IConnectionProfile::GetNetworkConnectivityLevel` (vtable slot 7).
+/// Gets the network connectivity level for this connection. This value indicates what network resources, if any, are currently available.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getnetworkconnectivitylevel>
 pub fn IConnectionProfile::get_network_connectivity_level(self : IConnectionProfile) -> NetworkConnectivityLevel raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -483,6 +514,8 @@ pub fn IConnectionProfile::get_network_connectivity_level(self : IConnectionProf
 
 ///|
 /// `IConnectionProfile::GetNetworkNames` (vtable slot 8).
+/// Retrieves names associated with the network with which the connection is currently established.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getnetworknames>
 pub fn IConnectionProfile::get_network_names(self : IConnectionProfile) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -494,11 +527,13 @@ pub fn IConnectionProfile::get_network_names(self : IConnectionProfile) -> @Win3
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_network_names`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`).
 pub fn IConnectionProfile::get_network_names_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
 }
 
 ///|
 /// `IConnectionProfile::GetConnectionCost` (vtable slot 9).
+/// Gets the cost information for the connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getconnectioncost>
 pub fn IConnectionProfile::get_connection_cost(self : IConnectionProfile) -> IConnectionCost raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -508,6 +543,8 @@ pub fn IConnectionProfile::get_connection_cost(self : IConnectionProfile) -> ICo
 
 ///|
 /// `IConnectionProfile::GetDataPlanStatus` (vtable slot 10).
+/// Gets the current status of the data plan associated with the connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getdataplanstatus>
 pub fn IConnectionProfile::get_data_plan_status(self : IConnectionProfile) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -517,6 +554,8 @@ pub fn IConnectionProfile::get_data_plan_status(self : IConnectionProfile) -> @W
 
 ///|
 /// `IConnectionProfile::get_NetworkAdapter` [propget] (vtable slot 11).
+/// Gets the object representing the network adapter providing connectivity for the connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.networkadapter>
 pub fn IConnectionProfile::network_adapter(self : IConnectionProfile) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -526,6 +565,8 @@ pub fn IConnectionProfile::network_adapter(self : IConnectionProfile) -> @Win32R
 
 ///|
 /// `IConnectionProfile::GetLocalUsage` (vtable slot 12).
+/// Gets the estimated data usage for a connection during over a specific period of time.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getlocalusage>
 fn IConnectionProfile::get_local_usage_slot12(self : IConnectionProfile, start_time : Int64, end_time : Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call3(12, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -535,6 +576,8 @@ fn IConnectionProfile::get_local_usage_slot12(self : IConnectionProfile, start_t
 
 ///|
 /// `IConnectionProfile::GetLocalUsagePerRoamingStates` (vtable slot 13).
+/// Gets the estimated data usage for a connection during over a specific period of time.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getlocalusage>
 fn IConnectionProfile::get_local_usage_slot13(self : IConnectionProfile, start_time : Int64, end_time : Int64, states : RoamingStates) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call4(13, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), states.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -546,6 +589,8 @@ fn IConnectionProfile::get_local_usage_slot13(self : IConnectionProfile, start_t
 /// `IConnectionProfile::GetLocalUsage` overloads: `GetLocalUsage` (slot 12, 2 params), `GetLocalUsagePerRoamingStates` (slot 13, 3 params).
 /// Optional arguments select the overload; giving only some of one overload's
 /// extra arguments raises `E_INVALIDARG`.
+/// Gets the estimated data usage for a connection during over a specific period of time.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getlocalusage>
 pub fn IConnectionProfile::get_local_usage(self : IConnectionProfile, start_time : Int64, end_time : Int64, states? : RoamingStates) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   match states {
     Some(states) => self.get_local_usage_slot13(start_time, end_time, states)
@@ -555,6 +600,8 @@ pub fn IConnectionProfile::get_local_usage(self : IConnectionProfile, start_time
 
 ///|
 /// `IConnectionProfile::get_NetworkSecuritySettings` [propget] (vtable slot 14).
+/// Retrieves the security settings for the network.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.networksecuritysettings>
 pub fn IConnectionProfile::network_security_settings(self : IConnectionProfile) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -568,6 +615,8 @@ pub fn IConnectionProfile::network_security_settings(self : IConnectionProfile) 
 
 ///|
 /// `Windows.Networking.Connectivity.INetworkInformationStatics` {5074f851-950d-4165-9c15-365619481eea}: an owned interface pointer.
+/// Provides access to network connection information for the local machine.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics>
 pub struct INetworkInformationStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -576,7 +625,7 @@ pub struct INetworkInformationStatics {
 ///|
 /// IID of `INetworkInformationStatics`.
 pub fn INetworkInformationStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("5074f851-950d-4165-9c15-365619481eea")
+  winrt_guid(0x5074F851U, 0x950D, 0x4165, 0x9C15365619481EEAUL)
 }
 
 ///|
@@ -606,6 +655,8 @@ pub fn INetworkInformationStatics::release(self : INetworkInformationStatics) ->
 
 ///|
 /// `INetworkInformationStatics::GetConnectionProfiles` (vtable slot 6).
+/// Gets a list of profiles for connections, active or otherwise, on the local machine.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getconnectionprofiles>
 pub fn INetworkInformationStatics::get_connection_profiles(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -617,11 +668,13 @@ pub fn INetworkInformationStatics::get_connection_profiles(self : INetworkInform
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_connection_profiles`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))`).
 pub fn INetworkInformationStatics::get_connection_profiles_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195})"])
 }
 
 ///|
 /// `INetworkInformationStatics::GetInternetConnectionProfile` (vtable slot 7).
+/// Gets the connection profile associated with the internet connection currently used by the local machine.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getinternetconnectionprofile>
 pub fn INetworkInformationStatics::get_internet_connection_profile(self : INetworkInformationStatics) -> IConnectionProfile raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -631,6 +684,8 @@ pub fn INetworkInformationStatics::get_internet_connection_profile(self : INetwo
 
 ///|
 /// `INetworkInformationStatics::GetLanIdentifiers` (vtable slot 8).
+/// Gets an array of LanIdentifier objects that contain locality information for each NetworkAdapter object that currently connected to a network.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getlanidentifiers>
 pub fn INetworkInformationStatics::get_lan_identifiers(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -642,11 +697,13 @@ pub fn INetworkInformationStatics::get_lan_identifiers(self : INetworkInformatio
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_lan_identifiers`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.LanIdentifier;{48aa53aa-1108-4546-a6cb-9a74da4b7ba0}))`).
 pub fn INetworkInformationStatics::get_lan_identifiers_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["rc(Windows.Networking.Connectivity.LanIdentifier;{48aa53aa-1108-4546-a6cb-9a74da4b7ba0})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Networking.Connectivity.LanIdentifier;{48aa53aa-1108-4546-a6cb-9a74da4b7ba0})"])
 }
 
 ///|
 /// `INetworkInformationStatics::GetHostNames` (vtable slot 9).
+/// Gets a list of host names associated with the local machine.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.gethostnames>
 pub fn INetworkInformationStatics::get_host_names(self : INetworkInformationStatics) -> IVectorView_HostName raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -658,35 +715,39 @@ pub fn INetworkInformationStatics::get_host_names(self : INetworkInformationStat
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_host_names`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb}))`).
 pub fn INetworkInformationStatics::get_host_names_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb})"])
 }
 
 ///|
 /// `INetworkInformationStatics::GetProxyConfigurationAsync` (vtable slot 10).
+/// Gets proxy configuration for a connection using the specified URI.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getproxyconfigurationasync>
 pub fn INetworkInformationStatics::get_proxy_configuration_async(self : INetworkInformationStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(10, uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_proxy_configuration_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0}))`).
 pub fn INetworkInformationStatics::get_proxy_configuration_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9fc2b0bb-e446-44e2-aa61-9cab8f636af2"), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"])
 }
 
 ///|
 /// IID of the completion handler for `get_proxy_configuration_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn INetworkInformationStatics::get_proxy_configuration_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"])
 }
 
 ///|
 /// `INetworkInformationStatics::GetSortedEndpointPairs` (vtable slot 11).
+/// Gets a sorted list of EndpointPair objects.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getsortedendpointpairs>
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs(self : INetworkInformationStatics, destination_list : @Win32Runtime.ComPtr, sort_options : UInt) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_list)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -699,11 +760,13 @@ pub fn INetworkInformationStatics::get_sorted_endpoint_pairs(self : INetworkInfo
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_sorted_endpoint_pairs`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.EndpointPair;{33a0aa36-f8fa-4b30-b856-76517c3bd06d}))`).
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["rc(Windows.Networking.EndpointPair;{33a0aa36-f8fa-4b30-b856-76517c3bd06d})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Networking.EndpointPair;{33a0aa36-f8fa-4b30-b856-76517c3bd06d})"])
 }
 
 ///|
 /// `INetworkInformationStatics::add_NetworkStatusChanged` [event] (vtable slot 12).
+/// Occurs when the network status changes for a connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.networkstatuschanged>
 pub fn INetworkInformationStatics::add_network_status_changed(self : INetworkInformationStatics, network_status_handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(network_status_handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -714,6 +777,8 @@ pub fn INetworkInformationStatics::add_network_status_changed(self : INetworkInf
 
 ///|
 /// `INetworkInformationStatics::remove_NetworkStatusChanged` [event] (vtable slot 13).
+/// Occurs when the network status changes for a connection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.networkstatuschanged>
 pub fn INetworkInformationStatics::remove_network_status_changed(self : INetworkInformationStatics, event_cookie : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(13, event_cookie.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -725,6 +790,8 @@ pub fn INetworkInformationStatics::remove_network_status_changed(self : INetwork
 
 ///|
 /// `Windows.Networking.Connectivity.INetworkInformationStatics2` {459ced14-2832-49b6-ba6e-e265f04786a8}: an owned interface pointer.
+/// Provides access to network connection information for the local machine.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2>
 pub struct INetworkInformationStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -733,7 +800,7 @@ pub struct INetworkInformationStatics2 {
 ///|
 /// IID of `INetworkInformationStatics2`.
 pub fn INetworkInformationStatics2::iid() -> @Win32Runtime.Guid {
-  winrt_guid("459ced14-2832-49b6-ba6e-e265f04786a8")
+  winrt_guid(0x459CED14U, 0x2832, 0x49B6, 0xBA6EE265F04786A8UL)
 }
 
 ///|
@@ -763,26 +830,28 @@ pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) 
 
 ///|
 /// `INetworkInformationStatics2::FindConnectionProfilesAsync` (vtable slot 6).
+/// Returns an array of ConnectionProfile objects that match the filtering criteria defined by ConnectionProfileFilter.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2.findconnectionprofilesasync>
 pub fn INetworkInformationStatics2::find_connection_profiles_async(self : INetworkInformationStatics2, p_profile_filter : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_profile_filter)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, p_profile_filter.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `find_connection_profiles_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195})))`).
 pub fn INetworkInformationStatics2::find_connection_profiles_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9fc2b0bb-e446-44e2-aa61-9cab8f636af2"), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"])
 }
 
 ///|
 /// IID of the completion handler for `find_connection_profiles_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"])
 }
 
 // ---------------------------------------------------------------------------
@@ -791,6 +860,8 @@ pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_han
 
 ///|
 /// `Windows.Foundation.Collections.IVectorView`1<Windows.Networking.HostName>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb}))`): an owned interface pointer.
+/// Represents an immutable view into a vector.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_HostName {
   priv ptr : @Win32Runtime.ComPtr
@@ -799,7 +870,7 @@ pub struct IVectorView_HostName {
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_HostName::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb})"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb})"])
 }
 
 ///|
@@ -829,6 +900,8 @@ pub fn IVectorView_HostName::release(self : IVectorView_HostName) -> Unit {
 
 ///|
 /// `IVectorView`1::GetAt` (vtable slot 6).
+/// Returns the item at the specified index in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 pub fn IVectorView_HostName::get_at(self : IVectorView_HostName, index : UInt) -> @Windows_Networking.IHostName raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -838,6 +911,8 @@ pub fn IVectorView_HostName::get_at(self : IVectorView_HostName, index : UInt) -
 
 ///|
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
 pub fn IVectorView_HostName::size(self : IVectorView_HostName) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -847,6 +922,8 @@ pub fn IVectorView_HostName::size(self : IVectorView_HostName) -> UInt raise @Wi
 
 ///|
 /// `IVectorView`1::IndexOf` (vtable slot 8).
+/// Retrieves the index of a specified item in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
 pub fn IVectorView_HostName::index_of(self : IVectorView_HostName, value : @Windows_Networking.IHostName) -> UInt? raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -859,6 +936,8 @@ pub fn IVectorView_HostName::index_of(self : IVectorView_HostName, value : @Wind
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
+/// Gets a collection of items from the vector view beginning at the given index.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
 pub fn IVectorView_HostName::get_many(self : IVectorView_HostName, start_index : UInt, items : Array[@Windows_Networking.IHostName?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -893,6 +972,8 @@ pub fn IVectorView_HostName::iter(self : IVectorView_HostName) -> Iter[@Windows_
 
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.ConnectionCost`.
+/// Provides access to property values that indicate the current cost of a network connection.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.connectioncost>
 pub const CONNECTION_COST_CLASS : String = "Windows.Networking.Connectivity.ConnectionCost"
 
@@ -904,7 +985,7 @@ pub const CONNECTION_COST_SIG : String = "rc(Windows.Networking.Connectivity.Con
 ///|
 /// IID of the default interface `Windows.Networking.Connectivity.IConnectionCost`.
 pub fn connection_cost_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("bad7d829-3416-4b10-a202-bac0b075bdae")
+  winrt_guid(0xBAD7D829U, 0x3416, 0x4B10, 0xA202BAC0B075BDAEUL)
 }
 
 // ---------------------------------------------------------------------------
@@ -913,6 +994,8 @@ pub fn connection_cost_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.ConnectionProfile`.
+/// Represents a network connection, which includes either the currently connected network or prior network connections. Provides information about the connection status and connectivity statistics.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.connectionprofile>
 pub const CONNECTION_PROFILE_CLASS : String = "Windows.Networking.Connectivity.ConnectionProfile"
 
@@ -924,7 +1007,7 @@ pub const CONNECTION_PROFILE_SIG : String = "rc(Windows.Networking.Connectivity.
 ///|
 /// IID of the default interface `Windows.Networking.Connectivity.IConnectionProfile`.
 pub fn connection_profile_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("71ba143c-598e-49d0-84eb-8febaedcc195")
+  winrt_guid(0x71BA143CU, 0x598E, 0x49D0, 0x84EB8FEBAEDCC195UL)
 }
 
 // ---------------------------------------------------------------------------
@@ -933,6 +1016,8 @@ pub fn connection_profile_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.NetworkInformation`.
+/// Provides access to network connection information for the local machine.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkinformation>
 pub const NETWORK_INFORMATION_CLASS : String = "Windows.Networking.Connectivity.NetworkInformation"
 
@@ -943,12 +1028,14 @@ pub const NETWORK_INFORMATION_SIG : String = "rc(Windows.Networking.Connectivity
 
 ///|
 /// `NetworkInformation` statics (`INetworkInformationStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn network_information_statics() -> INetworkInformationStatics raise @Win32Runtime.Win32Failure {
   INetworkInformationStatics::from_com(@Roapi.ro_get_activation_factory(NETWORK_INFORMATION_CLASS, INetworkInformationStatics::iid()))
 }
 
 ///|
 /// `NetworkInformation` statics (`INetworkInformationStatics2`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn network_information_statics2() -> INetworkInformationStatics2 raise @Win32Runtime.Win32Failure {
   INetworkInformationStatics2::from_com(@Roapi.ro_get_activation_factory(NETWORK_INFORMATION_CLASS, INetworkInformationStatics2::iid()))
 }

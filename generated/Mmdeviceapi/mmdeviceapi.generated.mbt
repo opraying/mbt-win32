@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Mmdeviceapi"
 
 ///|
 /// `sizeof(PROPERTYKEY)` (x64 bytes).
+/// Specifies the FMTID/PID identifier that programmatically identifies a property. Replaces SHCOLUMNID.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-propertykey>
 pub const SIZEOF_PROPERTYKEY : Int = 20
 ///|
 /// `sizeof(PROPVARIANT)` (x64 bytes).
+/// The PROPVARIANT structure is used in the ReadMultiple and WriteMultiple methods of IPropertyStorage to define the type tag and the value of a property in a property set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant>
 pub const SIZEOF_PROPVARIANT : Int = 24
 
@@ -66,7 +68,9 @@ pub const ERender : Int32 = 0
 
 ///|
 /// Win32 API `PropVariantClear` (`OLE32.dll`).
+/// Frees all elements that can be freed in a given PROPVARIANT structure.
 /// - `pvar`: `*PROPVARIANT` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-propvariantclear>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -92,6 +96,7 @@ pub fn iid_imm_device() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDevice` (inherits `IUnknown`).
+/// The IMMDevice interface encapsulates the generic features of a multimedia device resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevice>
 pub struct IMMDevice {
   priv ptr : @Win32Runtime.ComPtr
@@ -146,24 +151,32 @@ pub fn IMMDevice::add_ref(self : IMMDevice) -> UInt32 {
 
 ///|
 /// vtable[3]: `IMMDevice::Activate`
+/// The Activate method creates a COM object with the specified interface.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-activate>
 pub fn IMMDevice::activate(self : IMMDevice, iid : UInt64, dw_cls_ctx : UInt32, p_activation_params : UInt64, pp_interface : UInt64) -> Int32 {
   self.ptr.call4(3, iid, dw_cls_ctx.to_uint64(), p_activation_params, pp_interface)
 }
 
 ///|
 /// vtable[4]: `IMMDevice::OpenPropertyStore`
+/// The OpenPropertyStore method retrieves an interface to the device's property store.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-openpropertystore>
 pub fn IMMDevice::open_property_store(self : IMMDevice, stgm_access : UInt32, pp_properties : UInt64) -> Int32 {
   self.ptr.call2(4, stgm_access.to_uint64(), pp_properties)
 }
 
 ///|
 /// vtable[5]: `IMMDevice::GetId`
+/// The GetId method retrieves an endpoint ID string that identifies the audio endpoint device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getid>
 pub fn IMMDevice::get_id(self : IMMDevice, ppstr_id : UInt64) -> Int32 {
   self.ptr.call1(5, ppstr_id)
 }
 
 ///|
 /// vtable[6]: `IMMDevice::GetState`
+/// The GetState method retrieves the current device state.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getstate>
 pub fn IMMDevice::get_state(self : IMMDevice, pdw_state : UInt64) -> Int32 {
   self.ptr.call1(6, pdw_state)
 }
@@ -188,6 +201,7 @@ pub fn iid_imm_device_collection() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDeviceCollection` (inherits `IUnknown`).
+/// The IMMDeviceCollection interface represents a collection of multimedia device resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevicecollection>
 pub struct IMMDeviceCollection {
   priv ptr : @Win32Runtime.ComPtr
@@ -242,12 +256,16 @@ pub fn IMMDeviceCollection::add_ref(self : IMMDeviceCollection) -> UInt32 {
 
 ///|
 /// vtable[3]: `IMMDeviceCollection::GetCount`
+/// The GetCount method retrieves a count of the devices in the device collection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-getcount>
 pub fn IMMDeviceCollection::get_count(self : IMMDeviceCollection, pc_devices : UInt64) -> Int32 {
   self.ptr.call1(3, pc_devices)
 }
 
 ///|
 /// vtable[4]: `IMMDeviceCollection::Item`
+/// The Item method retrieves a pointer to the specified item in the device collection.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-item>
 pub fn IMMDeviceCollection::item(self : IMMDeviceCollection, n_device : UInt32, pp_device : UInt64) -> Int32 {
   self.ptr.call2(4, n_device.to_uint64(), pp_device)
 }
@@ -272,6 +290,7 @@ pub fn iid_imm_device_enumerator() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMDeviceEnumerator` (inherits `IUnknown`).
+/// The IMMDeviceEnumerator interface provides methods for enumerating multimedia device resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdeviceenumerator>
 pub struct IMMDeviceEnumerator {
   priv ptr : @Win32Runtime.ComPtr
@@ -326,30 +345,40 @@ pub fn IMMDeviceEnumerator::add_ref(self : IMMDeviceEnumerator) -> UInt32 {
 
 ///|
 /// vtable[3]: `IMMDeviceEnumerator::EnumAudioEndpoints`
+/// The EnumAudioEndpoints method generates a collection of audio endpoint devices that meet the specified criteria.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-enumaudioendpoints>
 pub fn IMMDeviceEnumerator::enum_audio_endpoints(self : IMMDeviceEnumerator, data_flow : Int32, dw_state_mask : UInt32, pp_devices : UInt64) -> Int32 {
   self.ptr.call3(3, data_flow.to_int64().reinterpret_as_uint64(), dw_state_mask.to_uint64(), pp_devices)
 }
 
 ///|
 /// vtable[4]: `IMMDeviceEnumerator::GetDefaultAudioEndpoint`
+/// The GetDefaultAudioEndpoint method retrieves the default audio endpoint for the specified data-flow direction and role.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdefaultaudioendpoint>
 pub fn IMMDeviceEnumerator::get_default_audio_endpoint(self : IMMDeviceEnumerator, data_flow : Int32, role : Int32, pp_endpoint : UInt64) -> Int32 {
   self.ptr.call3(4, data_flow.to_int64().reinterpret_as_uint64(), role.to_int64().reinterpret_as_uint64(), pp_endpoint)
 }
 
 ///|
 /// vtable[5]: `IMMDeviceEnumerator::GetDevice`
+/// The GetDevice method retrieves an audio endpoint device that is identified by an endpoint ID string.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdevice>
 pub fn IMMDeviceEnumerator::get_device(self : IMMDeviceEnumerator, pwstr_id : UInt64, pp_device : UInt64) -> Int32 {
   self.ptr.call2(5, pwstr_id, pp_device)
 }
 
 ///|
 /// vtable[6]: `IMMDeviceEnumerator::RegisterEndpointNotificationCallback`
+/// The RegisterEndpointNotificationCallback method registers a client's notification callback interface.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-registerendpointnotificationcallback>
 pub fn IMMDeviceEnumerator::register_endpoint_notification_callback(self : IMMDeviceEnumerator, p_client : UInt64) -> Int32 {
   self.ptr.call1(6, p_client)
 }
 
 ///|
 /// vtable[7]: `IMMDeviceEnumerator::UnregisterEndpointNotificationCallback`
+/// The UnregisterEndpointNotificationCallback method deletes the registration of a notification interface that the client registered in a previous call to the IMMDeviceEnumerator::RegisterEndpointNotificationCallback method.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-unregisterendpointnotificationcallback>
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(self : IMMDeviceEnumerator, p_client : UInt64) -> Int32 {
   self.ptr.call1(7, p_client)
 }
@@ -374,6 +403,7 @@ pub fn iid_imm_endpoint() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IMMEndpoint` (inherits `IUnknown`).
+/// The IMMEndpoint interface represents an audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immendpoint>
 pub struct IMMEndpoint {
   priv ptr : @Win32Runtime.ComPtr
@@ -428,6 +458,8 @@ pub fn IMMEndpoint::add_ref(self : IMMEndpoint) -> UInt32 {
 
 ///|
 /// vtable[3]: `IMMEndpoint::GetDataFlow`
+/// The GetDataFlow method indicates whether the audio endpoint device is a rendering device or a capture device.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immendpoint-getdataflow>
 pub fn IMMEndpoint::get_data_flow(self : IMMEndpoint, p_data_flow : UInt64) -> Int32 {
   self.ptr.call1(3, p_data_flow)
 }
@@ -452,6 +484,7 @@ pub fn iid_i_property_store() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IPropertyStore` (inherits `IUnknown`).
+/// This interface exposes methods used to enumerate and manipulate property values.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystore>
 pub struct IPropertyStore {
   priv ptr : @Win32Runtime.ComPtr
@@ -506,30 +539,40 @@ pub fn IPropertyStore::add_ref(self : IPropertyStore) -> UInt32 {
 
 ///|
 /// vtable[3]: `IPropertyStore::GetCount`
+/// This method returns a count of the number of properties that are attached to the file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getcount>
 pub fn IPropertyStore::get_count(self : IPropertyStore, c_props : UInt64) -> Int32 {
   self.ptr.call1(3, c_props)
 }
 
 ///|
 /// vtable[4]: `IPropertyStore::GetAt`
+/// Gets a property key from the property array of an item.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getat>
 pub fn IPropertyStore::get_at(self : IPropertyStore, i_prop : UInt32, pkey : UInt64) -> Int32 {
   self.ptr.call2(4, i_prop.to_uint64(), pkey)
 }
 
 ///|
 /// vtable[5]: `IPropertyStore::GetValue`
+/// This method retrieves the data for a specific property.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getvalue>
 pub fn IPropertyStore::get_value(self : IPropertyStore, key : UInt64, pv : UInt64) -> Int32 {
   self.ptr.call2(5, key, pv)
 }
 
 ///|
 /// vtable[6]: `IPropertyStore::SetValue`
+/// This method sets a property value or replaces or removes an existing value.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-setvalue>
 pub fn IPropertyStore::set_value(self : IPropertyStore, key : UInt64, propvar : UInt64) -> Int32 {
   self.ptr.call2(6, key, propvar)
 }
 
 ///|
 /// vtable[7]: `IPropertyStore::Commit`
+/// After a change has been made, this method saves the changes.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-commit>
 pub fn IPropertyStore::commit(self : IPropertyStore) -> Int32 {
   self.ptr.call0(7)
 }

@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Jobapi2"
 
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -22,56 +23,71 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `AssignProcessToJobObject` (`KERNEL32.dll`).
+/// Assigns a process to an existing job object.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject>
 #cfg(platform="windows")
 pub extern "C" fn assign_process_to_job_object_sys(h_job : UInt64, h_process : UInt64) -> Int32 = "AssignProcessToJobObject"
 
 ///|
 /// Win32 API `CreateJobObjectW` (`KERNEL32.dll`).
+/// Creates or opens a job object. (CreateJobObjectW)
 /// - `lp_job_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw>
 #cfg(platform="windows")
 pub extern "C" fn create_job_object_w(lp_job_attributes : UInt64, lp_name : UInt64) -> UInt64 = "CreateJobObjectW"
 
 ///|
 /// Win32 API `FreeMemoryJobObject` (`KERNEL32.dll`).
+/// Frees memory that a function related to job objects allocated. Functions related to job objects that allocate memory include QueryIoRateControlInformationJobObject.
 /// - `buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-freememoryjobobject>
 #cfg(platform="windows")
 pub extern "C" fn free_memory_job_object(buffer : UInt64) -> Unit = "FreeMemoryJobObject"
 
 ///|
 /// Win32 API `OpenJobObjectW` (`KERNEL32.dll`).
+/// Opens an existing job object. (OpenJobObjectW)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-openjobobjectw>
 #cfg(platform="windows")
 pub extern "C" fn open_job_object_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenJobObjectW"
 
 ///|
 /// Win32 API `QueryInformationJobObject` (`KERNEL32.dll`).
+/// Retrieves limit and job state information from the job object.
 /// - `h_job`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `lp_job_object_information`: ptr (addr; 0=NULL)
 /// - `lp_return_length`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject>
 #cfg(platform="windows")
 pub extern "C" fn query_information_job_object_sys(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32, lp_return_length : UInt64) -> Int32 = "QueryInformationJobObject"
 
 ///|
 /// Win32 API `SetInformationJobObject` (`KERNEL32.dll`).
+/// Sets limits for a job object.
 /// - `lp_job_object_information`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject>
 #cfg(platform="windows")
 pub extern "C" fn set_information_job_object_sys(h_job : UInt64, job_object_information_class : Int32, lp_job_object_information : UInt64, cb_job_object_information_length : UInt32) -> Int32 = "SetInformationJobObject"
 
 ///|
 /// Win32 API `TerminateJobObject` (`KERNEL32.dll`).
+/// Terminates all processes currently associated with the job.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject>
 #cfg(platform="windows")
 pub extern "C" fn terminate_job_object_sys(h_job : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateJobObject"
 
 ///|
 /// `AssignProcessToJobObject` (`KERNEL32.dll`), idiomatic form of the raw `assign_process_to_job_object_sys`.
+/// Assigns a process to an existing job object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject>
@@ -90,6 +106,7 @@ pub fn assign_process_to_job_object(job : UInt64, process : UInt64) -> Unit rais
 
 ///|
 /// `CreateJobObjectW` (`KERNEL32.dll`), idiomatic form of the raw `create_job_object_w`.
+/// Creates or opens a job object. (CreateJobObjectW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw>
@@ -110,6 +127,7 @@ pub fn create_job_object(job_attributes? : UInt64 = 0UL, name? : String) -> UInt
 
 ///|
 /// `OpenJobObjectW` (`KERNEL32.dll`), idiomatic form of the raw `open_job_object_w`.
+/// Opens an existing job object. (OpenJobObjectW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-openjobobjectw>
@@ -131,6 +149,7 @@ pub fn open_job_object(desired_access : UInt32, inherit_handle : Bool, name : St
 
 ///|
 /// `QueryInformationJobObject` (`KERNEL32.dll`), idiomatic form of the raw `query_information_job_object_sys`.
+/// Retrieves limit and job state information from the job object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -156,6 +175,7 @@ pub fn query_information_job_object(job_object_information_class : Int32, job_ob
 
 ///|
 /// `SetInformationJobObject` (`KERNEL32.dll`), idiomatic form of the raw `set_information_job_object_sys`.
+/// Sets limits for a job object.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject>
@@ -176,6 +196,7 @@ pub fn set_information_job_object(job : UInt64, job_object_information_class : I
 
 ///|
 /// `TerminateJobObject` (`KERNEL32.dll`), idiomatic form of the raw `terminate_job_object_sys`.
+/// Terminates all processes currently associated with the job.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject>

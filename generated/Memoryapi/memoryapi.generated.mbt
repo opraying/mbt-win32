@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Memoryapi"
 
 ///|
 /// `sizeof(MEMORY_BASIC_INFORMATION)` (x64 bytes).
+/// Contains information about a range of pages in the virtual address space of a process.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-memory_basic_information>
 pub const SIZEOF_MEMORY_BASIC_INFORMATION : Int = 48
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -50,28 +52,36 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `CreateFileMappingW` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed file mapping object for a specified file. (CreateFileMappingW)
 /// - `lp_file_mapping_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingw>
 #cfg(platform="windows")
 pub extern "C" fn create_file_mapping_w(h_file : UInt64, lp_file_mapping_attributes : UInt64, fl_protect : UInt32, dw_maximum_size_high : UInt32, dw_maximum_size_low : UInt32, lp_name : UInt64) -> UInt64 = "CreateFileMappingW"
 
 ///|
 /// Win32 API `FlushViewOfFile` (`KERNEL32.dll`).
+/// Writes to the disk a byte range within a mapped view of a file.
 /// - `lp_base_address`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-flushviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn flush_view_of_file(lp_base_address : UInt64, dw_number_of_bytes_to_flush : UInt64) -> Int32 = "FlushViewOfFile"
 
 ///|
 /// Win32 API `GetLargePageMinimum` (`KERNEL32.dll`).
+/// Retrieves the minimum size of a large page.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getlargepageminimum>
 #cfg(platform="windows")
 pub extern "C" fn get_large_page_minimum() -> UInt64 = "GetLargePageMinimum"
 
 ///|
 /// Win32 API `GetMemoryErrorHandlingCapabilities` (`KERNEL32.dll`).
+/// Gets the memory error handling capabilities of the system.
 /// - `capabilities`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getmemoryerrorhandlingcapabilities>
 #cfg(platform="windows")
 #borrow(capabilities)
@@ -79,8 +89,10 @@ pub extern "C" fn get_memory_error_handling_capabilities(capabilities : Bytes) -
 
 ///|
 /// Win32 API `GetProcessWorkingSetSize` (`KERNEL32.dll`).
+/// Retrieves the minimum and maximum working set sizes of the specified process. (GetProcessWorkingSetSize)
 /// - `lp_minimum_working_set_size`: ptr (buffer)
 /// - `lp_maximum_working_set_size`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsize>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size)
@@ -88,9 +100,11 @@ pub extern "C" fn get_process_working_set_size(h_process : UInt64, lp_minimum_wo
 
 ///|
 /// Win32 API `GetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
+/// Retrieves the minimum and maximum working set sizes of the specified process. (GetProcessWorkingSetSizeEx)
 /// - `lp_minimum_working_set_size`: ptr (buffer)
 /// - `lp_maximum_working_set_size`: ptr (buffer)
 /// - `flags`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsizeex>
 #cfg(platform="windows")
 #borrow(lp_minimum_working_set_size, lp_maximum_working_set_size, flags)
@@ -98,9 +112,11 @@ pub extern "C" fn get_process_working_set_size_ex(h_process : UInt64, lp_minimum
 
 ///|
 /// Win32 API `GetSystemFileCacheSize` (`KERNEL32.dll`).
+/// Retrieves the current size limits for the working set of the system cache.
 /// - `lp_minimum_file_cache_size`: ptr (buffer)
 /// - `lp_maximum_file_cache_size`: ptr (buffer)
 /// - `lp_flags`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getsystemfilecachesize>
 #cfg(platform="windows")
 #borrow(lp_minimum_file_cache_size, lp_maximum_file_cache_size, lp_flags)
@@ -108,75 +124,97 @@ pub extern "C" fn get_system_file_cache_size(lp_minimum_file_cache_size : Bytes,
 
 ///|
 /// Win32 API `MapViewOfFile` (`KERNEL32.dll`).
+/// Maps a view of a file mapping into the address space of a calling process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file(h_file_mapping_object : UInt64, dw_desired_access : UInt32, dw_file_offset_high : UInt32, dw_file_offset_low : UInt32, dw_number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFile"
 
 ///|
 /// Win32 API `OpenFileMappingW` (`KERNEL32.dll`).
+/// Opens a named file mapping object. (OpenFileMappingW)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingw>
 #cfg(platform="windows")
 pub extern "C" fn open_file_mapping_w(dw_desired_access : UInt32, b_inherit_handle : Int32, lp_name : UInt64) -> UInt64 = "OpenFileMappingW"
 
 ///|
 /// Win32 API `ReadProcessMemory` (`KERNEL32.dll`).
+/// Reads data from an area of memory in a specified process. The entire area to be read must be accessible or the operation fails.
 /// - `lp_base_address`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_number_of_bytes_read`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory>
 #cfg(platform="windows")
 pub extern "C" fn read_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_read : UInt64) -> Int32 = "ReadProcessMemory"
 
 ///|
 /// Win32 API `SetProcessWorkingSetSize` (`KERNEL32.dll`).
+/// Sets the minimum and maximum working set sizes for the specified process. (SetProcessWorkingSetSize)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
 #cfg(platform="windows")
 pub extern "C" fn set_process_working_set_size_sys(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64) -> Int32 = "SetProcessWorkingSetSize"
 
 ///|
 /// Win32 API `SetProcessWorkingSetSizeEx` (`KERNEL32.dll`).
+/// Sets the minimum and maximum working set sizes for the specified process. (SetProcessWorkingSetSizeEx)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsizeex>
 #cfg(platform="windows")
 pub extern "C" fn set_process_working_set_size_ex(h_process : UInt64, dw_minimum_working_set_size : UInt64, dw_maximum_working_set_size : UInt64, flags : UInt32) -> Int32 = "SetProcessWorkingSetSizeEx"
 
 ///|
 /// Win32 API `SetSystemFileCacheSize` (`KERNEL32.dll`).
+/// Limits the size of the working set for the file system cache.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setsystemfilecachesize>
 #cfg(platform="windows")
 pub extern "C" fn set_system_file_cache_size(minimum_file_cache_size : UInt64, maximum_file_cache_size : UInt64, flags : UInt32) -> Int32 = "SetSystemFileCacheSize"
 
 ///|
 /// Win32 API `UnmapViewOfFile` (`KERNEL32.dll`).
+/// Unmaps a mapped view of a file from the calling process's address space.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unmapviewoffile>
 #cfg(platform="windows")
 pub extern "C" fn unmap_view_of_file(lp_base_address : UInt64) -> Int32 = "UnmapViewOfFile"
 
 ///|
 /// Win32 API `VirtualAlloc` (`KERNEL32.dll`).
+/// Reserves, commits, or changes the state of a region of pages in the virtual address space of the calling process. (VirtualAlloc)
 /// - `lp_address`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc(lp_address : UInt64, dw_size : UInt64, fl_allocation_type : UInt32, fl_protect : UInt32) -> UInt64 = "VirtualAlloc"
 
 ///|
 /// Win32 API `VirtualFree` (`KERNEL32.dll`).
+/// Releases, decommits, or releases and decommits a region of pages within the virtual address space of the calling process.
 /// - `lp_address`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
 #cfg(platform="windows")
 pub extern "C" fn virtual_free_sys(lp_address : UInt64, dw_size : UInt64, dw_free_type : UInt32) -> Int32 = "VirtualFree"
 
 ///|
 /// Win32 API `VirtualLock` (`KERNEL32.dll`).
+/// Locks the specified region of the process's virtual address space into physical memory, ensuring that subsequent access to the region will not incur a page fault.
 /// - `lp_address`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>
 #cfg(platform="windows")
 pub extern "C" fn virtual_lock_sys(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualLock"
 
 ///|
 /// Win32 API `VirtualProtect` (`KERNEL32.dll`).
+/// Changes the protection on a region of committed pages in the virtual address space of the calling process. (VirtualProtect)
 /// - `lp_address`: ptr (addr; 0=NULL)
 /// - `lpfl_old_protect`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect>
 #cfg(platform="windows")
 #borrow(lpfl_old_protect)
@@ -184,8 +222,10 @@ pub extern "C" fn virtual_protect(lp_address : UInt64, dw_size : UInt64, fl_new_
 
 ///|
 /// Win32 API `VirtualQuery` (`KERNEL32.dll`).
+/// Retrieves information about a range of pages in the virtual address space of the calling process.
 /// - `lp_address`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: `*MEMORY_BASIC_INFORMATION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualquery>
 #cfg(platform="windows")
 #borrow(lp_buffer)
@@ -193,8 +233,10 @@ pub extern "C" fn virtual_query(lp_address : UInt64, lp_buffer : Bytes, dw_lengt
 
 ///|
 /// Win32 API `VirtualQueryEx` (`KERNEL32.dll`).
+/// Retrieves information about a range of pages within the virtual address space of a specified process.
 /// - `lp_address`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: `*MEMORY_BASIC_INFORMATION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex>
 #cfg(platform="windows")
 #borrow(lp_buffer)
@@ -202,22 +244,27 @@ pub extern "C" fn virtual_query_ex(h_process : UInt64, lp_address : UInt64, lp_b
 
 ///|
 /// Win32 API `VirtualUnlock` (`KERNEL32.dll`).
+/// Unlocks a specified range of pages in the virtual address space of a process, enabling the system to swap the pages out to the paging file if necessary.
 /// - `lp_address`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualunlock>
 #cfg(platform="windows")
 pub extern "C" fn virtual_unlock(lp_address : UInt64, dw_size : UInt64) -> Int32 = "VirtualUnlock"
 
 ///|
 /// Win32 API `WriteProcessMemory` (`KERNEL32.dll`).
+/// Writes data to an area of memory in a specified process. The entire area to be written to must be accessible or the operation fails.
 /// - `lp_base_address`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lp_number_of_bytes_written`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory>
 #cfg(platform="windows")
 pub extern "C" fn write_process_memory(h_process : UInt64, lp_base_address : UInt64, lp_buffer : UInt64, n_size : UInt64, lp_number_of_bytes_written : UInt64) -> Int32 = "WriteProcessMemory"
 
 ///|
 /// `SetProcessWorkingSetSize` (`KERNEL32.dll`), idiomatic form of the raw `set_process_working_set_size_sys`.
+/// Sets the minimum and maximum working set sizes for the specified process. (SetProcessWorkingSetSize)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsize>
@@ -237,6 +284,7 @@ pub fn set_process_working_set_size(process : UInt64, minimum_working_set_size :
 
 ///|
 /// `VirtualFree` (`KERNEL32.dll`), idiomatic form of the raw `virtual_free_sys`.
+/// Releases, decommits, or releases and decommits a region of pages within the virtual address space of the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree>
@@ -256,6 +304,7 @@ pub fn virtual_free(address : UInt64, size : UInt64, free_type : UInt32) -> Unit
 
 ///|
 /// `VirtualLock` (`KERNEL32.dll`), idiomatic form of the raw `virtual_lock_sys`.
+/// Locks the specified region of the process's virtual address space into physical memory, ensuring that subsequent access to the region will not incur a page fault.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock>

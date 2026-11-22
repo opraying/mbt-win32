@@ -7,26 +7,33 @@ pub const WIN32_PACKAGE : String = "Consoleapi3"
 
 ///|
 /// `sizeof(CONSOLE_FONT_INFO)` (x64 bytes).
+/// See reference information about the CONSOLE_FONT_INFO structure, which contains the index and size for a console font.
 /// Docs: <https://learn.microsoft.com/windows/console/console-font-info-str>
 pub const SIZEOF_CONSOLE_FONT_INFO : Int = 8
 ///|
 /// `sizeof(CONSOLE_FONT_INFOEX)` (x64 bytes).
+/// See reference information about the CONSOLE_FONT_INFOEX structure, which contains extended information for a console font.
 /// Docs: <https://learn.microsoft.com/windows/console/console-font-infoex>
 pub const SIZEOF_CONSOLE_FONT_INFOEX : Int = 84
 ///|
 /// `sizeof(CONSOLE_HISTORY_INFO)` (x64 bytes).
+/// See reference information about the CONSOLE_HISTORY_INFO structure, which contains information about the console history.
 /// Docs: <https://learn.microsoft.com/windows/console/console-history-info>
 pub const SIZEOF_CONSOLE_HISTORY_INFO : Int = 16
 ///|
 /// `sizeof(CONSOLE_SELECTION_INFO)` (x64 bytes).
+/// See reference information about the CONSOLE_SELECTION_INFO structure, which contains information for a console selection.
 /// Docs: <https://learn.microsoft.com/windows/console/console-selection-info-str>
 pub const SIZEOF_CONSOLE_SELECTION_INFO : Int = 16
 ///|
 /// `sizeof(COORD)` (x64 bytes).
+/// Defines the coordinates of a character cell in a console screen buffer.
 /// Docs: <https://learn.microsoft.com/windows/console/coord-str>
 pub const SIZEOF_COORD : Int = 4
 ///|
 /// `sizeof(SMALL_RECT)` (x64 bytes).
+/// Defines the coordinates of the upper left and lower right corners of a rectangle.
+/// Docs: <https://learn.microsoft.com/windows/console/small-rect-str>
 pub const SIZEOF_SMALL_RECT : Int = 8
 
 ///|
@@ -83,6 +90,7 @@ pub const OFF_COORD_Y : Int = 2
 
 ///|
 /// Win32 API `AddConsoleAliasW` (`KERNEL32.dll`).
+/// See reference information about the AddConsoleAlias function, which defines a console alias for the specified executable.
 /// - `source`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `target`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -98,12 +106,14 @@ pub extern "C" fn expunge_console_command_history_w(exe_name : UInt64) -> Unit =
 
 ///|
 /// Win32 API `GetConsoleAliasExesLengthW` (`KERNEL32.dll`).
+/// Retrieves the required size for the buffer used by the GetConsoleAliasExes function.
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolealiasexeslength>
 #cfg(platform="windows")
 pub extern "C" fn get_console_alias_exes_length_w() -> UInt32 = "GetConsoleAliasExesLengthW"
 
 ///|
 /// Win32 API `GetConsoleAliasW` (`KERNEL32.dll`).
+/// Retrieves the text for the specified console alias and the name of the executable.
 /// - `source`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `target_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -113,6 +123,7 @@ pub extern "C" fn get_console_alias_w(source : UInt64, target_buffer : UInt64, t
 
 ///|
 /// Win32 API `GetConsoleAliasesLengthW` (`KERNEL32.dll`).
+/// Retrieves the required size for the buffer used by the GetConsoleAliases function.
 /// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolealiaseslength>
 #cfg(platform="windows")
@@ -120,6 +131,7 @@ pub extern "C" fn get_console_aliases_length_w(exe_name : UInt64) -> UInt32 = "G
 
 ///|
 /// Win32 API `GetConsoleDisplayMode` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleDisplayMode function, which retrieves the display mode of the current console.
 /// - `lp_mode_flags`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoledisplaymode>
 #cfg(platform="windows")
@@ -128,6 +140,7 @@ pub extern "C" fn get_console_display_mode_sys(lp_mode_flags : Bytes) -> Int32 =
 
 ///|
 /// Win32 API `GetConsoleFontSize` (`KERNEL32.dll`).
+/// Retrieves the size of the font used by the specified console screen buffer.
 /// - returns: COORD by-value (Int32; low16=X high16=Y; @Win32Runtime.coord_pack)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolefontsize>
 #cfg(platform="windows")
@@ -135,6 +148,7 @@ pub extern "C" fn get_console_font_size(h_console_output : UInt64, n_font : UInt
 
 ///|
 /// Win32 API `GetConsoleHistoryInfo` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleHistoryInfo function, which retrieves the history settings for the console of the calling process.
 /// - `lp_console_history_info`: `*CONSOLE_HISTORY_INFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolehistoryinfo>
 #cfg(platform="windows")
@@ -143,6 +157,7 @@ pub extern "C" fn get_console_history_info_sys(lp_console_history_info : Bytes) 
 
 ///|
 /// Win32 API `GetConsoleProcessList` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleProcessList function, which retrieves a list of the processes attached to the current console.
 /// - `lpdw_process_list`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleprocesslist>
 #cfg(platform="windows")
@@ -151,6 +166,7 @@ pub extern "C" fn get_console_process_list(lpdw_process_list : Bytes, dw_process
 
 ///|
 /// Win32 API `GetConsoleSelectionInfo` (`KERNEL32.dll`).
+/// See reference information about the GetConsoleSelectionInfo function, which retrieves information about the current console selection.
 /// - `lp_console_selection_info`: `*CONSOLE_SELECTION_INFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsoleselectioninfo>
 #cfg(platform="windows")
@@ -159,12 +175,14 @@ pub extern "C" fn get_console_selection_info_sys(lp_console_selection_info : Byt
 
 ///|
 /// Win32 API `GetConsoleWindow` (`KERNEL32.dll`).
+/// Retrieves the window handle used by the console associated with the calling process.
 /// - Docs: <https://learn.microsoft.com/windows/console/getconsolewindow>
 #cfg(platform="windows")
 pub extern "C" fn get_console_window() -> UInt64 = "GetConsoleWindow"
 
 ///|
 /// Win32 API `GetCurrentConsoleFont` (`KERNEL32.dll`).
+/// Retrieves information about the current console font for a specified console screen buffer.
 /// - `lp_console_current_font`: `*CONSOLE_FONT_INFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
 #cfg(platform="windows")
@@ -173,6 +191,7 @@ pub extern "C" fn get_current_console_font_sys(h_console_output : UInt64, b_maxi
 
 ///|
 /// Win32 API `GetCurrentConsoleFontEx` (`KERNEL32.dll`).
+/// See reference information about the GetCurrentConsoleFontEx function, which retrieves extended information about the currently used console font.
 /// - `lp_console_current_font_ex`: `*CONSOLE_FONT_INFOEX` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
 #cfg(platform="windows")
@@ -181,6 +200,7 @@ pub extern "C" fn get_current_console_font_ex_sys(h_console_output : UInt64, b_m
 
 ///|
 /// Win32 API `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`).
+/// Retrieves the number of buttons on the mouse used by the current console.
 /// - `lp_number_of_mouse_buttons`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons>
 #cfg(platform="windows")
@@ -189,6 +209,7 @@ pub extern "C" fn get_number_of_console_mouse_buttons_sys(lp_number_of_mouse_but
 
 ///|
 /// Win32 API `SetConsoleDisplayMode` (`KERNEL32.dll`).
+/// See reference information about the SetConsoleDisplayMode function, which sets the display mode of the specified console screen buffer.
 /// - `lp_new_screen_buffer_dimensions`: `*COORD` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
 #cfg(platform="windows")
@@ -196,6 +217,7 @@ pub extern "C" fn set_console_display_mode_sys(h_console_output : UInt64, dw_fla
 
 ///|
 /// Win32 API `SetConsoleHistoryInfo` (`KERNEL32.dll`).
+/// Sets the history settings for the Windows Console of the calling process.
 /// - `lp_console_history_info`: `*CONSOLE_HISTORY_INFO` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/setconsolehistoryinfo>
 #cfg(platform="windows")
@@ -210,6 +232,7 @@ pub extern "C" fn set_console_number_of_commands_w(number : UInt32, exe_name : U
 
 ///|
 /// Win32 API `SetCurrentConsoleFontEx` (`KERNEL32.dll`).
+/// See reference information about the SetCurrentConsoleFontEx function, which sets extended information about the current console font.
 /// - `lp_console_current_font_ex`: `*CONSOLE_FONT_INFOEX` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>
 #cfg(platform="windows")
@@ -218,6 +241,7 @@ pub extern "C" fn set_current_console_font_ex_sys(h_console_output : UInt64, b_m
 
 ///|
 /// `AddConsoleAliasW` (`KERNEL32.dll`), idiomatic form of the raw `add_console_alias_w`.
+/// See reference information about the AddConsoleAlias function, which defines a console alias for the specified executable.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/addconsolealias>
@@ -260,6 +284,7 @@ pub fn expunge_console_command_history(exe_name : String) -> Unit {
 
 ///|
 /// `GetConsoleAliasW` (`KERNEL32.dll`), idiomatic form of the raw `get_console_alias_w`.
+/// Retrieves the text for the specified console alias and the name of the executable.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolealias>
 #cfg(platform="windows")
@@ -284,6 +309,7 @@ pub fn get_console_alias(source : String, target_buffer : FixedArray[Byte], targ
 
 ///|
 /// `GetConsoleAliasesLengthW` (`KERNEL32.dll`), idiomatic form of the raw `get_console_aliases_length_w`.
+/// Retrieves the required size for the buffer used by the GetConsoleAliases function.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolealiaseslength>
 #cfg(platform="windows")
@@ -302,6 +328,7 @@ pub fn get_console_aliases_length(exe_name : String) -> UInt32 {
 
 ///|
 /// `GetConsoleDisplayMode` (`KERNEL32.dll`), idiomatic form of the raw `get_console_display_mode_sys`.
+/// See reference information about the GetConsoleDisplayMode function, which retrieves the display mode of the current console.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -321,6 +348,7 @@ pub fn get_console_display_mode() -> UInt32 raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `GetConsoleHistoryInfo` (`KERNEL32.dll`), idiomatic form of the raw `get_console_history_info_sys`.
+/// See reference information about the GetConsoleHistoryInfo function, which retrieves the history settings for the console of the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsolehistoryinfo>
@@ -338,6 +366,7 @@ pub fn get_console_history_info(console_history_info : Bytes) -> Unit raise @Win
 
 ///|
 /// `GetConsoleSelectionInfo` (`KERNEL32.dll`), idiomatic form of the raw `get_console_selection_info_sys`.
+/// See reference information about the GetConsoleSelectionInfo function, which retrieves information about the current console selection.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getconsoleselectioninfo>
@@ -355,6 +384,7 @@ pub fn get_console_selection_info(console_selection_info : Bytes) -> Unit raise 
 
 ///|
 /// `GetCurrentConsoleFont` (`KERNEL32.dll`), idiomatic form of the raw `get_current_console_font_sys`.
+/// Retrieves information about the current console font for a specified console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefont>
@@ -374,6 +404,7 @@ pub fn get_current_console_font(console_output : UInt64, maximum_window : Bool, 
 
 ///|
 /// `GetCurrentConsoleFontEx` (`KERNEL32.dll`), idiomatic form of the raw `get_current_console_font_ex_sys`.
+/// See reference information about the GetCurrentConsoleFontEx function, which retrieves extended information about the currently used console font.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/getcurrentconsolefontex>
@@ -393,6 +424,7 @@ pub fn get_current_console_font_ex(console_output : UInt64, maximum_window : Boo
 
 ///|
 /// `GetNumberOfConsoleMouseButtons` (`KERNEL32.dll`), idiomatic form of the raw `get_number_of_console_mouse_buttons_sys`.
+/// Retrieves the number of buttons on the mouse used by the current console.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -412,6 +444,7 @@ pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32
 
 ///|
 /// `SetConsoleDisplayMode` (`KERNEL32.dll`), idiomatic form of the raw `set_console_display_mode_sys`.
+/// See reference information about the SetConsoleDisplayMode function, which sets the display mode of the specified console screen buffer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoledisplaymode>
@@ -431,6 +464,7 @@ pub fn set_console_display_mode(console_output : UInt64, flags? : UInt32 = 0U, n
 
 ///|
 /// `SetConsoleHistoryInfo` (`KERNEL32.dll`), idiomatic form of the raw `set_console_history_info_sys`.
+/// Sets the history settings for the Windows Console of the calling process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolehistoryinfo>
@@ -466,6 +500,7 @@ pub fn set_console_number_of_commands(number : UInt32, exe_name : String) -> Boo
 
 ///|
 /// `SetCurrentConsoleFontEx` (`KERNEL32.dll`), idiomatic form of the raw `set_current_console_font_ex_sys`.
+/// See reference information about the SetCurrentConsoleFontEx function, which sets extended information about the current console font.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setcurrentconsolefontex>

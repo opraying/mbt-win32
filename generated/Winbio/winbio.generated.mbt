@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Winbio"
 
 ///|
 /// `sizeof(WINBIO_BSP_SCHEMA)` (x64 bytes).
+/// Describes the capabilities of a biometric service provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-bsp-schema>
 pub const SIZEOF_WINBIO_BSP_SCHEMA : Int = 1052
 ///|
 /// `sizeof(WINBIO_STORAGE_SCHEMA)` (x64 bytes).
+/// Describes the capabilities of a biometric storage adapter.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-storage-schema>
 pub const SIZEOF_WINBIO_STORAGE_SCHEMA : Int = 1064
 ///|
 /// `sizeof(WINBIO_UNIT_SCHEMA)` (x64 bytes).
+/// Describes the capabilities of a biometric unit.
 /// Docs: <https://learn.microsoft.com/windows/win32/SecBioMet/winbio-unit-schema>
 pub const SIZEOF_WINBIO_UNIT_SCHEMA : Int = 2588
 
@@ -87,44 +90,58 @@ pub const OFF_WINBIO_UNIT_SCHEMA_FirmwareVersion : Int = 2580
 
 ///|
 /// Win32 API `WinBioAcquireFocus` (`winbio.dll`).
+/// Acquires window focus.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioacquirefocus>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_acquire_focus() -> Int32 = "WinBioAcquireFocus"
 
 ///|
 /// Win32 API `WinBioCancel` (`winbio.dll`).
+/// Cancels all pending biometric operations for a specified session. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiocancel>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_cancel(session_handle : UInt32) -> Int32 = "WinBioCancel"
 
 ///|
 /// Win32 API `WinBioCloseFramework` (`winbio.dll`).
+/// Closes a framework handle previously opened with WinBioAsyncOpenFramework. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiocloseframework>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_close_framework(framework_handle : UInt32) -> Int32 = "WinBioCloseFramework"
 
 ///|
 /// Win32 API `WinBioCloseSession` (`winbio.dll`).
+/// Closes a biometric session and releases associated resources. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioclosesession>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_close_session(session_handle : UInt32) -> Int32 = "WinBioCloseSession"
 
 ///|
 /// Win32 API `WinBioEnrollBegin` (`winbio.dll`).
+/// Initiates a biometric enrollment sequence and creates an empty biometric template. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenrollbegin>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_enroll_begin(session_handle : UInt32, sub_factor : Byte, unit_id : UInt32) -> Int32 = "WinBioEnrollBegin"
 
 ///|
 /// Win32 API `WinBioEnrollDiscard` (`winbio.dll`).
+/// Ends the enrollment sequence and discards a pending biometric template. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenrolldiscard>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_enroll_discard(session_handle : UInt32) -> Int32 = "WinBioEnrollDiscard"
 
 ///|
 /// Win32 API `WinBioEnumBiometricUnits` (`winbio.dll`).
+/// Enumerates all attached biometric units that match the input type.
 /// - `unit_schema_array`: ptr (buffer)
 /// - `unit_count`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumbiometricunits>
 #cfg(platform="windows")
 #borrow(unit_schema_array, unit_count)
@@ -132,8 +149,10 @@ pub extern "C" fn win_bio_enum_biometric_units(factor : UInt32, unit_schema_arra
 
 ///|
 /// Win32 API `WinBioEnumDatabases` (`winbio.dll`).
+/// Enumerates all registered databases that match a specified type.
 /// - `storage_schema_array`: ptr (buffer)
 /// - `storage_count`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumdatabases>
 #cfg(platform="windows")
 #borrow(storage_schema_array, storage_count)
@@ -141,8 +160,10 @@ pub extern "C" fn win_bio_enum_databases(factor : UInt32, storage_schema_array :
 
 ///|
 /// Win32 API `WinBioEnumServiceProviders` (`winbio.dll`).
+/// Retrieves information about installed biometric service providers. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
 /// - `bsp_schema_array`: ptr (buffer)
 /// - `bsp_count`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioenumserviceproviders>
 #cfg(platform="windows")
 #borrow(bsp_schema_array, bsp_count)
@@ -150,7 +171,9 @@ pub extern "C" fn win_bio_enum_service_providers(factor : UInt32, bsp_schema_arr
 
 ///|
 /// Win32 API `WinBioFree` (`winbio.dll`).
+/// Releases memory allocated for the client application by an earlier call to a Windows Biometric Framework API function. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
 /// - `address`: ptr (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiofree>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_free(address : UInt64) -> Int32 = "WinBioFree"
@@ -173,34 +196,44 @@ pub extern "C" fn win_bio_is_ess_capable(value : UInt64) -> Int32 = "WinBioIsESS
 
 ///|
 /// Win32 API `WinBioLocateSensor` (`winbio.dll`).
+/// Retrieves the ID number of a biometric unit selected interactively by a user.
 /// - `unit_id`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiolocatesensor>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_locate_sensor(session_handle : UInt32, unit_id : UInt64) -> Int32 = "WinBioLocateSensor"
 
 ///|
 /// Win32 API `WinBioLockUnit` (`winbio.dll`).
+/// Locks a biometric unit for exclusive use by a single session. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiolockunit>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_lock_unit(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioLockUnit"
 
 ///|
 /// Win32 API `WinBioLogonIdentifiedUser` (`winbio.dll`).
+/// Causes a fast user switch to the account associated with the last successful identification operation performed by the biometric session.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiologonidentifieduser>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_logon_identified_user(session_handle : UInt32) -> Int32 = "WinBioLogonIdentifiedUser"
 
 ///|
 /// Win32 API `WinBioMonitorPresence` (`winbio.dll`).
+/// Turns on the face-recognition or iris-monitoring mechanism for the specified biometric unit. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiomonitorpresence>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_monitor_presence(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioMonitorPresence"
 
 ///|
 /// Win32 API `WinBioOpenSession` (`winbio.dll`).
+/// Connects to a biometric service provider and one or more biometric units.
 /// - `unit_array`: ptr (addr; optional, 0=NULL)
 /// - `database_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `session_handle`: ptr (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioopensession>
 #cfg(platform="windows")
 #borrow(session_handle)
@@ -208,24 +241,32 @@ pub extern "C" fn win_bio_open_session(factor : UInt32, pool_type : UInt32, flag
 
 ///|
 /// Win32 API `WinBioReleaseFocus` (`winbio.dll`).
+/// Releases window focus.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbioreleasefocus>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_release_focus() -> Int32 = "WinBioReleaseFocus"
 
 ///|
 /// Win32 API `WinBioUnlockUnit` (`winbio.dll`).
+/// Releases the session lock on the specified biometric unit.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiounlockunit>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_unlock_unit(session_handle : UInt32, unit_id : UInt32) -> Int32 = "WinBioUnlockUnit"
 
 ///|
 /// Win32 API `WinBioUnregisterEventMonitor` (`winbio.dll`).
+/// Cancels event notifications from the service provider associated with an open biometric session.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiounregistereventmonitor>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_unregister_event_monitor(session_handle : UInt32) -> Int32 = "WinBioUnregisterEventMonitor"
 
 ///|
 /// Win32 API `WinBioWait` (`winbio.dll`).
+/// Blocks caller execution until all pending biometric operations for a session have been completed or canceled. Starting with Windows 10, build 1607, this function is available to use with a mobile image.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbio/nf-winbio-winbiowait>
 #cfg(platform="windows")
 pub extern "C" fn win_bio_wait(session_handle : UInt32) -> Int32 = "WinBioWait"

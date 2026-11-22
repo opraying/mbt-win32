@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Lmsvc"
 
 ///|
 /// Win32 API `NetServiceControl` (`NETAPI32.dll`).
+/// The NetServiceControl function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the service functions.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `service`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
@@ -17,6 +18,7 @@ pub extern "C" fn net_service_control(servername : UInt64, service : UInt64, opc
 
 ///|
 /// Win32 API `NetServiceEnum` (`NETAPI32.dll`).
+/// The NetServiceEnum function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the service functions.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `bufptr`: ptr (buffer)
 /// - `entriesread`: ptr (buffer)
@@ -29,6 +31,7 @@ pub extern "C" fn net_service_enum(servername : UInt64, level : UInt32, bufptr :
 
 ///|
 /// Win32 API `NetServiceGetInfo` (`NETAPI32.dll`).
+/// The NetServiceGetInfo function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the service functions.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `service`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
@@ -39,6 +42,7 @@ pub extern "C" fn net_service_get_info(servername : UInt64, service : UInt64, le
 
 ///|
 /// Win32 API `NetServiceInstall` (`NETAPI32.dll`).
+/// The NetServiceInstall function is obsolete. It is included for compatibility with 16-bit versions of Windows. Other applications should use the service functions.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `service`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `argv`: ptr (buffer)

@@ -7,40 +7,50 @@ pub const WIN32_PACKAGE : String = "Winver"
 
 ///|
 /// Win32 API `GetFileVersionInfoA` (`VERSION.dll`).
+/// Retrieves version information for the specified file. (GetFileVersionInfoA)
 /// - `lptstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoA"
 
 ///|
 /// Win32 API `GetFileVersionInfoExA` (`VERSION.dll`).
+/// Retrieves version information for the specified file. (GetFileVersionInfoExA)
 /// - `lpwstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_ex_a(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExA"
 
 ///|
 /// Win32 API `GetFileVersionInfoExW` (`VERSION.dll`).
+/// Retrieves version information for the specified file. (GetFileVersionInfoExW)
 /// - `lpwstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_ex_w(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExW"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeA` (`VERSION.dll`).
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSize returns the size, in bytes, of that information. (ANSI)
 /// - `lptstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizea>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_size_a(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeA"
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeExA` (`VERSION.dll`).
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (ANSI)
 /// - `lpwstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexa>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
@@ -48,8 +58,10 @@ pub extern "C" fn get_file_version_info_size_ex_a(dw_flags : UInt32, lpwstr_file
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeExW` (`VERSION.dll`).
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (Unicode)
 /// - `lpwstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexw>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
@@ -57,22 +69,27 @@ pub extern "C" fn get_file_version_info_size_ex_w(dw_flags : UInt32, lpwstr_file
 
 ///|
 /// Win32 API `GetFileVersionInfoSizeW` (`VERSION.dll`).
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSize returns the size, in bytes, of that information. (Unicode)
 /// - `lptstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizew>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeW"
 
 ///|
 /// Win32 API `GetFileVersionInfoW` (`VERSION.dll`).
+/// Retrieves version information for the specified file. (GetFileVersionInfoW)
 /// - `lptstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoW"
 
 ///|
 /// Win32 API `VerFindFileA` (`VERSION.dll`).
+/// Determines where to install a file based on whether it locates another version of the file in the system. The values VerFindFile returns in the specified buffers are used in a subsequent call to the VerInstallFile function. (ANSI)
 /// - `sz_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sz_win_dir`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `sz_app_dir`: pointer typedef `PSTR` (addr; 0=NULL)
@@ -80,6 +97,7 @@ pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : 
 /// - `pu_cur_dir_len`: ptr (buffer)
 /// - `sz_dest_dir`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pu_dest_dir_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilea>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
@@ -87,6 +105,7 @@ pub extern "C" fn ver_find_file_a(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 
 ///|
 /// Win32 API `VerFindFileW` (`VERSION.dll`).
+/// Determines where to install a file based on whether it locates another version of the file in the system. The values VerFindFile returns in the specified buffers are used in a subsequent call to the VerInstallFile function. (Unicode)
 /// - `sz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_win_dir`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `sz_app_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -94,6 +113,7 @@ pub extern "C" fn ver_find_file_a(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - `pu_cur_dir_len`: ptr (buffer)
 /// - `sz_dest_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pu_dest_dir_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilew>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
@@ -101,6 +121,7 @@ pub extern "C" fn ver_find_file_w(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 
 ///|
 /// Win32 API `VerInstallFileA` (`VERSION.dll`).
+/// Installs the specified file based on information returned from the VerFindFile function. VerInstallFile decompresses the file, if necessary, assigns a unique filename, and checks for errors, such as outdated files. (ANSI)
 /// - `sz_src_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sz_dest_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sz_src_dir`: pointer typedef `PSTR` (addr; 0=NULL)
@@ -108,6 +129,7 @@ pub extern "C" fn ver_find_file_w(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - `sz_cur_dir`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sz_tmp_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pu_tmp_file_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilea>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
@@ -115,6 +137,7 @@ pub extern "C" fn ver_install_file_a(u_flags : UInt32, sz_src_file_name : UInt64
 
 ///|
 /// Win32 API `VerInstallFileW` (`VERSION.dll`).
+/// Installs the specified file based on information returned from the VerFindFile function. VerInstallFile decompresses the file, if necessary, assigns a unique filename, and checks for errors, such as outdated files. (Unicode)
 /// - `sz_src_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_dest_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_src_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
@@ -122,6 +145,7 @@ pub extern "C" fn ver_install_file_a(u_flags : UInt32, sz_src_file_name : UInt64
 /// - `sz_cur_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_tmp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pu_tmp_file_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilew>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
@@ -129,24 +153,30 @@ pub extern "C" fn ver_install_file_w(u_flags : UInt32, sz_src_file_name : UInt64
 
 ///|
 /// Win32 API `VerLanguageNameA` (`KERNEL32.dll`).
+/// Retrieves a description string for the language associated with a specified binary Microsoft language identifier. (ANSI)
 /// - `sz_lang`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamea>
 #cfg(platform="windows")
 pub extern "C" fn ver_language_name_a(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameA"
 
 ///|
 /// Win32 API `VerLanguageNameW` (`KERNEL32.dll`).
+/// Retrieves a description string for the language associated with a specified binary Microsoft language identifier. (Unicode)
 /// - `sz_lang`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamew>
 #cfg(platform="windows")
 pub extern "C" fn ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameW"
 
 ///|
 /// Win32 API `VerQueryValueA` (`VERSION.dll`).
+/// Retrieves specified version information from the specified version-information resource. (ANSI)
 /// - `p_block`: ptr (addr; 0=NULL)
 /// - `lp_sub_block`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lplp_buffer`: ptr (buffer)
 /// - `pu_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluea>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
@@ -154,10 +184,12 @@ pub extern "C" fn ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lpl
 
 ///|
 /// Win32 API `VerQueryValueW` (`VERSION.dll`).
+/// Retrieves specified version information from the specified version-information resource. (Unicode)
 /// - `p_block`: ptr (addr; 0=NULL)
 /// - `lp_sub_block`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lplp_buffer`: ptr (buffer)
 /// - `pu_len`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluew>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
@@ -165,6 +197,7 @@ pub extern "C" fn ver_query_value_w(p_block : UInt64, lp_sub_block : UInt64, lpl
 
 ///|
 /// `GetFileVersionInfoExW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_ex_w`.
+/// Retrieves version information for the specified file. (GetFileVersionInfoExW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
@@ -188,6 +221,7 @@ pub fn get_file_version_info_ex(filename : String, len : UInt32, data : FixedArr
 
 ///|
 /// `GetFileVersionInfoSizeExW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_size_ex_w`.
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexw>
@@ -210,6 +244,7 @@ pub fn get_file_version_info_size_ex(filename : String, flags? : UInt32 = 0U) ->
 
 ///|
 /// `GetFileVersionInfoSizeW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_size_w`.
+/// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSize returns the size, in bytes, of that information. (Unicode)
 /// Returns `(return value, [Out] values…)`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizew>
@@ -232,6 +267,7 @@ pub fn get_file_version_info_size(lptstr_filename : String) -> (UInt32, UInt32) 
 
 ///|
 /// `GetFileVersionInfoW` (`VERSION.dll`), idiomatic form of the raw `get_file_version_info_w`.
+/// Retrieves version information for the specified file. (GetFileVersionInfoW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
@@ -254,6 +290,7 @@ pub fn get_file_version_info(lptstr_filename : String, len : UInt32, data : Fixe
 
 ///|
 /// `VerQueryValueW` (`VERSION.dll`), idiomatic form of the raw `ver_query_value_w`.
+/// Retrieves specified version information from the specified version-information resource. (Unicode)
 /// Returns the `[Out]` values when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluew>

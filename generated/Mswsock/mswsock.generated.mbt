@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Mswsock"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
@@ -14,18 +15,22 @@ pub const SIZEOF_OVERLAPPED : Int = 32
 pub const SIZEOF_SERVICE_ASYNC_INFO : Int = 24
 ///|
 /// `sizeof(SERVICE_INFOA)` (x64 bytes).
+/// Contains information about a network service or a network service type. (ANSI)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/ns-nspapi-service_infoa>
 pub const SIZEOF_SERVICE_INFOA : Int = 80
 ///|
 /// `sizeof(SERVICE_INFOW)` (x64 bytes).
+/// Contains information about a network service or a network service type. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/ns-nspapi-service_infow>
 pub const SIZEOF_SERVICE_INFOW : Int = 80
 ///|
 /// `sizeof(SOCKADDR)` (x64 bytes).
+/// The sockaddr structure varies depending on the protocol selected. (sockaddr)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr>
 pub const SIZEOF_SOCKADDR : Int = 16
 ///|
 /// `sizeof(TRANSMIT_FILE_BUFFERS)` (x64 bytes).
+/// The TRANSMIT_FILE_BUFFERS structure (mswsock.h) specifies data to be transmitted before and after file data during a TransmitFile function file transfer operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/ns-mswsock-transmit_file_buffers>
 pub const SIZEOF_TRANSMIT_FILE_BUFFERS : Int = 32
 
@@ -131,9 +136,11 @@ pub const OFF_TRANSMIT_FILE_BUFFERS_TailLength : Int = 24
 
 ///|
 /// Win32 API `AcceptEx` (`MSWSOCK.dll`).
+/// The AcceptEx function (mswsock.h) accepts a new connection, returns the local and remote address, and receives the first block of data sent by the client application.
 /// - `lp_output_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_bytes_received`: ptr (buffer)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
 #cfg(platform="windows")
 #borrow(lpdw_bytes_received)
@@ -141,9 +148,11 @@ pub extern "C" fn accept_ex_sys(s_listen_socket : UInt64, s_accept_socket : UInt
 
 ///|
 /// Win32 API `EnumProtocolsA` (`MSWSOCK.dll`).
+/// The EnumProtocols function retrieves information about a specified set of network protocols that are active on a local host. (ANSI)
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
 /// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -151,9 +160,11 @@ pub extern "C" fn enum_protocols_a(lpi_protocols : UInt64, lp_protocol_buffer : 
 
 ///|
 /// Win32 API `EnumProtocolsW` (`MSWSOCK.dll`).
+/// The EnumProtocols function retrieves information about a specified set of network protocols that are active on a local host. (Unicode)
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
 /// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -161,11 +172,13 @@ pub extern "C" fn enum_protocols_w(lpi_protocols : UInt64, lp_protocol_buffer : 
 
 ///|
 /// Win32 API `GetAcceptExSockaddrs` (`MSWSOCK.dll`).
+/// The GetAcceptExSockaddrs function (mswsock.h) parses data obtained from a call to the AcceptEx function and passes local and remote addresses to a sockaddr structure.
 /// - `lp_output_buffer`: ptr (addr; 0=NULL)
 /// - `local_sockaddr`: ptr (buffer)
 /// - `local_sockaddr_length`: ptr (buffer)
 /// - `remote_sockaddr`: ptr (buffer)
 /// - `remote_sockaddr_length`: ptr (buffer)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-getacceptexsockaddrs>
 #cfg(platform="windows")
 #borrow(local_sockaddr, local_sockaddr_length, remote_sockaddr, remote_sockaddr_length)
@@ -173,6 +186,7 @@ pub extern "C" fn get_accept_ex_sockaddrs(lp_output_buffer : UInt64, dw_receive_
 
 ///|
 /// Win32 API `GetAddressByNameA` (`MSWSOCK.dll`).
+/// GetAddressByName is no longer available for use as of Windows Sockets 2. (ANSI)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
@@ -181,6 +195,7 @@ pub extern "C" fn get_accept_ex_sockaddrs(lp_output_buffer : UInt64, dw_receive_
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lp_alias_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpdw_alias_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
@@ -188,6 +203,7 @@ pub extern "C" fn get_address_by_name_a(dw_name_space : UInt32, lp_service_type 
 
 ///|
 /// Win32 API `GetAddressByNameW` (`MSWSOCK.dll`).
+/// GetAddressByName is no longer available for use as of Windows Sockets 2. (Unicode)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
@@ -196,6 +212,7 @@ pub extern "C" fn get_address_by_name_a(dw_name_space : UInt32, lp_service_type 
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lp_alias_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpdw_alias_buffer_length`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
@@ -203,8 +220,10 @@ pub extern "C" fn get_address_by_name_w(dw_name_space : UInt32, lp_service_type 
 
 ///|
 /// Win32 API `GetNameByTypeA` (`MSWSOCK.dll`).
+/// The GetNameByType function retrieves the name of a network service for the specified service type. (ANSI)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -212,8 +231,10 @@ pub extern "C" fn get_name_by_type_a(lp_service_type : Bytes, lp_service_name : 
 
 ///|
 /// Win32 API `GetNameByTypeW` (`MSWSOCK.dll`).
+/// The GetNameByType function retrieves the name of a network service for the specified service type. (Unicode)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -221,11 +242,13 @@ pub extern "C" fn get_name_by_type_w(lp_service_type : Bytes, lp_service_name : 
 
 ///|
 /// Win32 API `GetServiceA` (`MSWSOCK.dll`).
+/// The GetService function retrieves information about a network service in the context of a set of default namespaces or a specified namespace. (ANSI)
 /// - `lp_guid`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_size`: ptr (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicea>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
@@ -233,11 +256,13 @@ pub extern "C" fn get_service_a(dw_name_space : UInt32, lp_guid : Bytes, lp_serv
 
 ///|
 /// Win32 API `GetServiceW` (`MSWSOCK.dll`).
+/// The GetService function retrieves information about a network service in the context of a set of default namespaces or a specified namespace. (Unicode)
 /// - `lp_guid`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_size`: ptr (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
@@ -245,8 +270,10 @@ pub extern "C" fn get_service_w(dw_name_space : UInt32, lp_guid : Bytes, lp_serv
 
 ///|
 /// Win32 API `GetTypeByNameA` (`MSWSOCK.dll`).
+/// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (ANSI)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_service_type`: `*Guid` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -254,8 +281,10 @@ pub extern "C" fn get_type_by_name_a(lp_service_name : UInt64, lp_service_type :
 
 ///|
 /// Win32 API `GetTypeByNameW` (`MSWSOCK.dll`).
+/// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (Unicode)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_service_type`: `*Guid` (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -263,9 +292,11 @@ pub extern "C" fn get_type_by_name_w(lp_service_name : UInt64, lp_service_type :
 
 ///|
 /// Win32 API `SetServiceA` (`MSWSOCK.dll`).
+/// The SetService function registers or removes from the registry a network service within one or more namespaces. (ANSI)
 /// - `lp_service_info`: `*SERVICE_INFOA` (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_status_flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicea>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
@@ -273,9 +304,11 @@ pub extern "C" fn set_service_a(dw_name_space : UInt32, dw_operation : UInt32, d
 
 ///|
 /// Win32 API `SetServiceW` (`MSWSOCK.dll`).
+/// The SetService function registers or removes from the registry a network service within one or more namespaces. (Unicode)
 /// - `lp_service_info`: `*SERVICE_INFOW` (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_status_flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicew>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
@@ -283,16 +316,20 @@ pub extern "C" fn set_service_w(dw_name_space : UInt32, dw_operation : UInt32, d
 
 ///|
 /// Win32 API `TransmitFile` (`MSWSOCK.dll`).
+/// The TransmitFile function (mswsock.h) transmits file data over a connected socket handle.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `lp_transmit_buffers`: `*TRANSMIT_FILE_BUFFERS` (addr; optional, 0=NULL)
+/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-transmitfile>
 #cfg(platform="windows")
 pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_bytes_to_write : UInt32, n_number_of_bytes_per_send : UInt32, lp_overlapped : UInt64, lp_transmit_buffers : UInt64, dw_reserved : UInt32) -> Int32 = "TransmitFile"
 
 ///|
 /// Win32 API `WSARecvEx` (`MSWSOCK.dll`).
+/// The WSARecvEx function (mswsock.h) receives data from a connected socket or a bound connectionless socket.
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `flags`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-wsarecvex>
 #cfg(platform="windows")
 #borrow(flags)
@@ -300,6 +337,7 @@ pub extern "C" fn wsa_recv_ex(s : UInt64, buf : UInt64, len : Int32, flags : Byt
 
 ///|
 /// `AcceptEx` (`MSWSOCK.dll`), idiomatic form of the raw `accept_ex_sys`.
+/// The AcceptEx function (mswsock.h) accepts a new connection, returns the local and remote address, and receives the first block of data sent by the client application.
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
@@ -325,6 +363,7 @@ pub fn accept_ex(s_listen_socket : UInt64, s_accept_socket : UInt64, output_buff
 
 ///|
 /// `GetAddressByNameW` (`MSWSOCK.dll`), idiomatic form of the raw `get_address_by_name_w`.
+/// GetAddressByName is no longer available for use as of Windows Sockets 2. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
@@ -354,6 +393,7 @@ pub fn get_address_by_name(name_space : UInt32, service_type : Bytes, resolution
 
 ///|
 /// `GetServiceW` (`MSWSOCK.dll`), idiomatic form of the raw `get_service_w`.
+/// The GetService function retrieves information about a network service in the context of a set of default namespaces or a specified namespace. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
@@ -379,6 +419,7 @@ pub fn get_service(name_space : UInt32, guid : Bytes, service_name : String, pro
 
 ///|
 /// `GetTypeByNameW` (`MSWSOCK.dll`), idiomatic form of the raw `get_type_by_name_w`.
+/// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")

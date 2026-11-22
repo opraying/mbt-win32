@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.UI.Notifications"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -41,40 +39,50 @@ fn winrt_adopt_opt(raw : UInt64) -> @Win32Runtime.ComPtr? {
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastImageAndText01` = `0`.
+/// A large image and a single string wrapped across three lines of text.
 pub const TOAST_TEMPLATE_TYPE_TOAST_IMAGE_AND_TEXT01 : Int = 0
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastImageAndText02` = `1`.
+/// A large image, one string of bold text on the first line, one string of regular text wrapped across the second and third lines.
 pub const TOAST_TEMPLATE_TYPE_TOAST_IMAGE_AND_TEXT02 : Int = 1
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastImageAndText03` = `2`.
+/// A large image, one string of bold text wrapped across the first two lines, one string of regular text on the third line.
 pub const TOAST_TEMPLATE_TYPE_TOAST_IMAGE_AND_TEXT03 : Int = 2
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastImageAndText04` = `3`.
+/// A large image, one string of bold text on the first line, one string of regular text on the second line, one string of regular text on the third line.
 pub const TOAST_TEMPLATE_TYPE_TOAST_IMAGE_AND_TEXT04 : Int = 3
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastText01` = `4`.
+/// A single string wrapped across three lines of text.
 pub const TOAST_TEMPLATE_TYPE_TOAST_TEXT01 : Int = 4
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastText02` = `5`.
+/// One string of bold text on the first line, one string of regular text wrapped across the second and third lines.
 pub const TOAST_TEMPLATE_TYPE_TOAST_TEXT02 : Int = 5
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastText03` = `6`.
+/// One string of bold text wrapped across the first and second lines, one string of regular text on the third line.
 pub const TOAST_TEMPLATE_TYPE_TOAST_TEXT03 : Int = 6
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType::ToastText04` = `7`.
+/// One string of bold text on the first line, one string of regular text on the second line, one string of regular text on the third line.
 pub const TOAST_TEMPLATE_TYPE_TOAST_TEXT04 : Int = 7
 
 ///|
 /// `Windows.UI.Notifications.ToastTemplateType` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `TOAST_TEMPLATE_TYPE_*` constants stay for `Int` interop).
+/// Specifies the template to use in a toast notification.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toasttemplatetype>
 #derive(Eq, Hash, Debug)
 pub(all) enum ToastTemplateType {
@@ -158,28 +166,35 @@ pub extend ToastTemplateType with Show::{output, to_string}
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting::Enabled` = `0`.
+/// All notifications raised by this app can be displayed.
 pub const NOTIFICATION_SETTING_ENABLED : Int = 0
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting::DisabledForApplication` = `1`.
+/// The user has disabled notifications for this app.
 pub const NOTIFICATION_SETTING_DISABLED_FOR_APPLICATION : Int = 1
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting::DisabledForUser` = `2`.
+/// The user or administrator has disabled all notifications for this user on this computer.
 pub const NOTIFICATION_SETTING_DISABLED_FOR_USER : Int = 2
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting::DisabledByGroupPolicy` = `3`.
+/// An administrator has disabled all notifications on this computer through group policy. The group policy setting overrides the user's setting.
 pub const NOTIFICATION_SETTING_DISABLED_BY_GROUP_POLICY : Int = 3
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting::DisabledByManifest` = `4`.
+/// This app has not declared itself toast capable in its package.appxmanifest file. This setting is found on the manifest's Application UI page, under the Notification section. For an app to send toast, the **Toast Capable** option must be set to "Yes".
 pub const NOTIFICATION_SETTING_DISABLED_BY_MANIFEST : Int = 4
 
 ///|
 /// `Windows.UI.Notifications.NotificationSetting` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NOTIFICATION_SETTING_*` constants stay for `Int` interop).
+/// Specifies the limitations on tile or toast notification display.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.notificationsetting>
 #derive(Eq, Hash, Debug)
 pub(all) enum NotificationSetting {
@@ -251,16 +266,20 @@ pub extend NotificationSetting with Show::{output, to_string}
 
 ///|
 /// `Windows.UI.Notifications.NotificationMirroring::Allowed` = `0`.
+/// Notification mirroring is allowed.
 pub const NOTIFICATION_MIRRORING_ALLOWED : Int = 0
 
 ///|
 /// `Windows.UI.Notifications.NotificationMirroring::Disabled` = `1`.
+/// Notification mirroring is disabled.
 pub const NOTIFICATION_MIRRORING_DISABLED : Int = 1
 
 ///|
 /// `Windows.UI.Notifications.NotificationMirroring` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NOTIFICATION_MIRRORING_*` constants stay for `Int` interop).
+/// Specifies whether notification mirroring is allowed. Mirroring enables a notification to be displayed on multiple devices.
+/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.notificationmirroring>
 #derive(Eq, Hash, Debug)
 pub(all) enum NotificationMirroring {
@@ -322,6 +341,8 @@ pub extend NotificationMirroring with Show::{output, to_string}
 
 ///|
 /// `Windows.UI.Notifications.IToastNotification` {997e2675-059e-4e60-8b06-1760917c8b80}: an owned interface pointer.
+/// Defines the content, associated metadata and events, and expiration time of a toast notification.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification>
 pub struct IToastNotification {
   priv ptr : @Win32Runtime.ComPtr
@@ -330,7 +351,7 @@ pub struct IToastNotification {
 ///|
 /// IID of `IToastNotification`.
 pub fn IToastNotification::iid() -> @Win32Runtime.Guid {
-  winrt_guid("997e2675-059e-4e60-8b06-1760917c8b80")
+  winrt_guid(0x997E2675U, 0x059E, 0x4E60, 0x8B061760917C8B80UL)
 }
 
 ///|
@@ -360,6 +381,8 @@ pub fn IToastNotification::release(self : IToastNotification) -> Unit {
 
 ///|
 /// `IToastNotification::get_Content` [propget] (vtable slot 6).
+/// Gets the XML that defines the current toast notification.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.content>
 pub fn IToastNotification::content(self : IToastNotification) -> @Windows_Data_Xml_Dom.IXmlDocument? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -369,6 +392,8 @@ pub fn IToastNotification::content(self : IToastNotification) -> @Windows_Data_X
 
 ///|
 /// `IToastNotification::put_ExpirationTime` [propput] (vtable slot 7).
+/// Gets or sets the time after which a toast notification should not be displayed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.expirationtime>
 pub fn IToastNotification::set_expiration_time(self : IToastNotification, value : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value)
   let w_hr = self.ptr.call1(7, value.raw())
@@ -377,6 +402,8 @@ pub fn IToastNotification::set_expiration_time(self : IToastNotification, value 
 
 ///|
 /// `IToastNotification::get_ExpirationTime` [propget] (vtable slot 8).
+/// Gets or sets the time after which a toast notification should not be displayed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.expirationtime>
 pub fn IToastNotification::expiration_time(self : IToastNotification) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -388,11 +415,13 @@ pub fn IToastNotification::expiration_time(self : IToastNotification) -> @Win32R
 /// IID of the `Windows.Foundation.IReference`1` instance returned by `expiration_time`
 /// (signature `pinterface({61c17706-2d65-11e0-9ae8-d48564015472};struct(Windows.Foundation.DateTime;i8))`).
 pub fn IToastNotification::expiration_time_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("61c17706-2d65-11e0-9ae8-d48564015472"), ["struct(Windows.Foundation.DateTime;i8)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x61C17706U, 0x2D65, 0x11E0, 0x9AE8D48564015472UL), ["struct(Windows.Foundation.DateTime;i8)"])
 }
 
 ///|
 /// `IToastNotification::add_Dismissed` [event] (vtable slot 9).
+/// Occurs when a toast notification leaves the screen, either by expiring or being explicitly dismissed by the user. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.dismissed>
 pub fn IToastNotification::add_dismissed(self : IToastNotification, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -403,6 +432,8 @@ pub fn IToastNotification::add_dismissed(self : IToastNotification, handler : @W
 
 ///|
 /// `IToastNotification::remove_Dismissed` [event] (vtable slot 10).
+/// Occurs when a toast notification leaves the screen, either by expiring or being explicitly dismissed by the user. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.dismissed>
 pub fn IToastNotification::remove_dismissed(self : IToastNotification, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(10, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -410,6 +441,8 @@ pub fn IToastNotification::remove_dismissed(self : IToastNotification, token : I
 
 ///|
 /// `IToastNotification::add_Activated` [event] (vtable slot 11).
+/// Occurs when user activates a toast notification through a click or touch. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.activated>
 pub fn IToastNotification::add_activated(self : IToastNotification, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -420,6 +453,8 @@ pub fn IToastNotification::add_activated(self : IToastNotification, handler : @W
 
 ///|
 /// `IToastNotification::remove_Activated` [event] (vtable slot 12).
+/// Occurs when user activates a toast notification through a click or touch. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.activated>
 pub fn IToastNotification::remove_activated(self : IToastNotification, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -427,6 +462,8 @@ pub fn IToastNotification::remove_activated(self : IToastNotification, token : I
 
 ///|
 /// `IToastNotification::add_Failed` [event] (vtable slot 13).
+/// Occurs when an error is caused when Windows attempts to raise a toast notification. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.failed>
 pub fn IToastNotification::add_failed(self : IToastNotification, handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -437,6 +474,8 @@ pub fn IToastNotification::add_failed(self : IToastNotification, handler : @Win3
 
 ///|
 /// `IToastNotification::remove_Failed` [event] (vtable slot 14).
+/// Occurs when an error is caused when Windows attempts to raise a toast notification. Apps that are running subscribe to this event.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification.failed>
 pub fn IToastNotification::remove_failed(self : IToastNotification, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(14, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -448,6 +487,8 @@ pub fn IToastNotification::remove_failed(self : IToastNotification, token : Int6
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationFactory` {04124b20-82c6-4229-b109-fd9ed4662b53}: an owned interface pointer.
+/// Defines the content, associated metadata and events, and expiration time of a toast notification.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationfactory>
 pub struct IToastNotificationFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -456,7 +497,7 @@ pub struct IToastNotificationFactory {
 ///|
 /// IID of `IToastNotificationFactory`.
 pub fn IToastNotificationFactory::iid() -> @Win32Runtime.Guid {
-  winrt_guid("04124b20-82c6-4229-b109-fd9ed4662b53")
+  winrt_guid(0x04124B20U, 0x82C6, 0x4229, 0xB109FD9ED4662B53UL)
 }
 
 ///|
@@ -486,6 +527,7 @@ pub fn IToastNotificationFactory::release(self : IToastNotificationFactory) -> U
 
 ///|
 /// `IToastNotificationFactory::CreateToastNotification` (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationfactory.createtoastnotification>
 pub fn IToastNotificationFactory::create_toast_notification(self : IToastNotificationFactory, content : @Windows_Data_Xml_Dom.IXmlDocument) -> IToastNotification raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(content.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -500,6 +542,8 @@ pub fn IToastNotificationFactory::create_toast_notification(self : IToastNotific
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationStatics` {2aa8f213-d8c9-48fe-b641-4a63d69ce079}: an owned interface pointer.
+/// Defines the content, associated metadata and events, and expiration time of a toast notification.
+/// - Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationstatics>
 pub struct IToastNotificationStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -508,7 +552,7 @@ pub struct IToastNotificationStatics {
 ///|
 /// IID of `IToastNotificationStatics`.
 pub fn IToastNotificationStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("2aa8f213-d8c9-48fe-b641-4a63d69ce079")
+  winrt_guid(0x2AA8F213U, 0xD8C9, 0x48FE, 0xB6414A63D69CE079UL)
 }
 
 ///|
@@ -521,6 +565,7 @@ pub fn IToastNotificationStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IToast
 /// `QueryInterface` `obj` for `IToastNotificationStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationStatics::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationStatics raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 19, 26100, api="Windows.UI.Notifications.IToastNotificationStatics")
   IToastNotificationStatics::{ ptr: obj.query_interface(IToastNotificationStatics::iid()) }
 }
 
@@ -538,6 +583,7 @@ pub fn IToastNotificationStatics::release(self : IToastNotificationStatics) -> U
 
 ///|
 /// `IToastNotificationStatics::get_IsExpandableContentSupported` [propget] (vtable slot 6).
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationstatics.isexpandablecontentsupported>
 pub fn IToastNotificationStatics::is_expandable_content_supported(self : IToastNotificationStatics) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -551,6 +597,8 @@ pub fn IToastNotificationStatics::is_expandable_content_supported(self : IToastN
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics` {50ac103f-d235-4598-bbef-98fe4d1a3ad4}: an owned interface pointer.
+/// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics>
 pub struct IToastNotificationManagerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -559,7 +607,7 @@ pub struct IToastNotificationManagerStatics {
 ///|
 /// IID of `IToastNotificationManagerStatics`.
 pub fn IToastNotificationManagerStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("50ac103f-d235-4598-bbef-98fe4d1a3ad4")
+  winrt_guid(0x50AC103FU, 0xD235, 0x4598, 0xBBEF98FE4D1A3AD4UL)
 }
 
 ///|
@@ -589,6 +637,8 @@ pub fn IToastNotificationManagerStatics::release(self : IToastNotificationManage
 
 ///|
 /// `IToastNotificationManagerStatics::CreateToastNotifier` (vtable slot 6).
+/// Creates and initializes a new instance of the ToastNotification, bound to the calling application, that lets you raise a toast notification to that app.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics.createtoastnotifier>
 fn IToastNotificationManagerStatics::create_toast_notifier_slot6(self : IToastNotificationManagerStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -598,6 +648,8 @@ fn IToastNotificationManagerStatics::create_toast_notifier_slot6(self : IToastNo
 
 ///|
 /// `IToastNotificationManagerStatics::CreateToastNotifierWithId` (vtable slot 7).
+/// Creates and initializes a new instance of the ToastNotification, bound to the calling application, that lets you raise a toast notification to that app.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics.createtoastnotifier>
 fn IToastNotificationManagerStatics::create_toast_notifier_slot7(self : IToastNotificationManagerStatics, application_id : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(application_id)
   defer w_h0.delete()
@@ -611,6 +663,8 @@ fn IToastNotificationManagerStatics::create_toast_notifier_slot7(self : IToastNo
 /// `IToastNotificationManagerStatics::CreateToastNotifier` overloads: `CreateToastNotifier` (slot 6, 0 params), `CreateToastNotifierWithId` (slot 7, 1 params).
 /// Optional arguments select the overload; giving only some of one overload's
 /// extra arguments raises `E_INVALIDARG`.
+/// Creates and initializes a new instance of the ToastNotification, bound to the calling application, that lets you raise a toast notification to that app.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics.createtoastnotifier>
 pub fn IToastNotificationManagerStatics::create_toast_notifier(self : IToastNotificationManagerStatics, application_id? : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   match application_id {
     Some(application_id) => self.create_toast_notifier_slot7(application_id)
@@ -620,6 +674,8 @@ pub fn IToastNotificationManagerStatics::create_toast_notifier(self : IToastNoti
 
 ///|
 /// `IToastNotificationManagerStatics::GetTemplateContent` (vtable slot 8).
+/// Gets the XML content of one of the predefined toast templates so that you can customize it for use in your notification.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics.gettemplatecontent>
 pub fn IToastNotificationManagerStatics::get_template_content(self : IToastNotificationManagerStatics, type_ : ToastTemplateType) -> @Windows_Data_Xml_Dom.IXmlDocument raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, type_.to_int().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -633,6 +689,8 @@ pub fn IToastNotificationManagerStatics::get_template_content(self : IToastNotif
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics2` {7ab93c52-0e48-4750-ba9d-1a4113981847}: an owned interface pointer.
+/// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics2>
 pub struct IToastNotificationManagerStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -641,7 +699,7 @@ pub struct IToastNotificationManagerStatics2 {
 ///|
 /// IID of `IToastNotificationManagerStatics2`.
 pub fn IToastNotificationManagerStatics2::iid() -> @Win32Runtime.Guid {
-  winrt_guid("7ab93c52-0e48-4750-ba9d-1a4113981847")
+  winrt_guid(0x7AB93C52U, 0x0E48, 0x4750, 0xBA9D1A4113981847UL)
 }
 
 ///|
@@ -671,6 +729,8 @@ pub fn IToastNotificationManagerStatics2::release(self : IToastNotificationManag
 
 ///|
 /// `IToastNotificationManagerStatics2::get_History` [propget] (vtable slot 6).
+/// Gets the ToastNotificationHistory object.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics2.history>
 pub fn IToastNotificationManagerStatics2::history(self : IToastNotificationManagerStatics2) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -684,6 +744,8 @@ pub fn IToastNotificationManagerStatics2::history(self : IToastNotificationManag
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics4` {8f993fd3-e516-45fb-8130-398e93fa52c3}: an owned interface pointer.
+/// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
+/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics4>
 pub struct IToastNotificationManagerStatics4 {
   priv ptr : @Win32Runtime.ComPtr
@@ -692,7 +754,7 @@ pub struct IToastNotificationManagerStatics4 {
 ///|
 /// IID of `IToastNotificationManagerStatics4`.
 pub fn IToastNotificationManagerStatics4::iid() -> @Win32Runtime.Guid {
-  winrt_guid("8f993fd3-e516-45fb-8130-398e93fa52c3")
+  winrt_guid(0x8F993FD3U, 0xE516, 0x45FB, 0x8130398E93FA52C3UL)
 }
 
 ///|
@@ -722,6 +784,8 @@ pub fn IToastNotificationManagerStatics4::release(self : IToastNotificationManag
 
 ///|
 /// `IToastNotificationManagerStatics4::GetForUser` (vtable slot 6).
+/// Gets a toast notification manager for the specified user.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics4.getforuser>
 pub fn IToastNotificationManagerStatics4::get_for_user(self : IToastNotificationManagerStatics4, user : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(user)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -732,6 +796,8 @@ pub fn IToastNotificationManagerStatics4::get_for_user(self : IToastNotification
 
 ///|
 /// `IToastNotificationManagerStatics4::ConfigureNotificationMirroring` (vtable slot 7).
+/// Specifies whether notification mirroring is allowed. Notification mirroring enables a notification to be broadcast on multiple devices.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics4.configurenotificationmirroring>
 pub fn IToastNotificationManagerStatics4::configure_notification_mirroring(self : IToastNotificationManagerStatics4, value : NotificationMirroring) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(7, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -743,6 +809,8 @@ pub fn IToastNotificationManagerStatics4::configure_notification_mirroring(self 
 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics5` {d6f5f569-d40d-407c-8989-88cab42cfd14}: an owned interface pointer.
+/// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
+/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics5>
 pub struct IToastNotificationManagerStatics5 {
   priv ptr : @Win32Runtime.ComPtr
@@ -751,7 +819,7 @@ pub struct IToastNotificationManagerStatics5 {
 ///|
 /// IID of `IToastNotificationManagerStatics5`.
 pub fn IToastNotificationManagerStatics5::iid() -> @Win32Runtime.Guid {
-  winrt_guid("d6f5f569-d40d-407c-8989-88cab42cfd14")
+  winrt_guid(0xD6F5F569U, 0xD40D, 0x407C, 0x898988CAB42CFD14UL)
 }
 
 ///|
@@ -781,6 +849,8 @@ pub fn IToastNotificationManagerStatics5::release(self : IToastNotificationManag
 
 ///|
 /// `IToastNotificationManagerStatics5::GetDefault` (vtable slot 6).
+/// Gets a toast notification manager for the current user.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics5.getdefault>
 pub fn IToastNotificationManagerStatics5::get_default(self : IToastNotificationManagerStatics5) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -794,6 +864,8 @@ pub fn IToastNotificationManagerStatics5::get_default(self : IToastNotificationM
 
 ///|
 /// Runtime class name of `Windows.UI.Notifications.ToastNotification`.
+/// Defines the content, associated metadata and events, and expiration time of a toast notification.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toastnotification>
 pub const TOAST_NOTIFICATION_CLASS : String = "Windows.UI.Notifications.ToastNotification"
 
@@ -805,18 +877,21 @@ pub const TOAST_NOTIFICATION_SIG : String = "rc(Windows.UI.Notifications.ToastNo
 ///|
 /// IID of the default interface `Windows.UI.Notifications.IToastNotification`.
 pub fn toast_notification_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("997e2675-059e-4e60-8b06-1760917c8b80")
+  winrt_guid(0x997E2675U, 0x059E, 0x4E60, 0x8B061760917C8B80UL)
 }
 
 ///|
 /// `ToastNotification` activation factory (`IToastNotificationFactory`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_factory() -> IToastNotificationFactory raise @Win32Runtime.Win32Failure {
   IToastNotificationFactory::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_CLASS, IToastNotificationFactory::iid()))
 }
 
 ///|
 /// `ToastNotification` statics (`IToastNotificationStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
 pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 19, 26100, api="Windows.UI.Notifications.IToastNotificationStatics")
   IToastNotificationStatics::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_CLASS, IToastNotificationStatics::iid()))
 }
 
@@ -826,6 +901,8 @@ pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Run
 
 ///|
 /// Runtime class name of `Windows.UI.Notifications.ToastNotificationManager`.
+/// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toastnotificationmanager>
 pub const TOAST_NOTIFICATION_MANAGER_CLASS : String = "Windows.UI.Notifications.ToastNotificationManager"
 
@@ -836,24 +913,28 @@ pub const TOAST_NOTIFICATION_MANAGER_SIG : String = "rc(Windows.UI.Notifications
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics4`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 pub fn toast_notification_manager_statics4() -> IToastNotificationManagerStatics4 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics4::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics4::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics2`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_manager_statics2() -> IToastNotificationManagerStatics2 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics2::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics2::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics5`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 pub fn toast_notification_manager_statics5() -> IToastNotificationManagerStatics5 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics5::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics5::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_manager_statics() -> IToastNotificationManagerStatics raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics::iid()))
 }

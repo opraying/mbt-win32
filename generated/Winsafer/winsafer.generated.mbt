@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Winsafer"
 
 ///|
 /// `sizeof(SAFER_CODE_PROPERTIES_V2)` (x64 bytes).
+/// Contains code image information and criteria to be checked on the code image.S
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_code_properties_v2>
 pub const SIZEOF_SAFER_CODE_PROPERTIES_V2 : Int = 176
 
@@ -64,15 +65,19 @@ pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int = 168
 
 ///|
 /// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
+/// Closes a SAFER_LEVEL_HANDLE that was opened by using the SaferIdentifyLevel function or the SaferCreateLevel function.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
 #cfg(platform="windows")
 pub extern "C" fn safer_close_level_sys(h_level_handle : UInt64) -> Int32 = "SaferCloseLevel"
 
 ///|
 /// Win32 API `SaferComputeTokenFromLevel` (`ADVAPI32.dll`).
+/// Restricts a token using restrictions specified by a SAFER_LEVEL_HANDLE.
 /// - `in_access_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `out_access_token`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
 #borrow(out_access_token)
@@ -80,8 +85,10 @@ pub extern "C" fn safer_compute_token_from_level_sys(level_handle : UInt64, in_a
 
 ///|
 /// Win32 API `SaferCreateLevel` (`ADVAPI32.dll`).
+/// Opens a SAFER_LEVEL_HANDLE.
 /// - `p_level_handle`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
@@ -89,9 +96,11 @@ pub extern "C" fn safer_create_level_sys(dw_scope_id : UInt32, dw_level_id : UIn
 
 ///|
 /// Win32 API `SaferIdentifyLevel` (`ADVAPI32.dll`).
+/// Retrieves information about a level.
 /// - `p_code_properties`: `*SAFER_CODE_PROPERTIES_V2` (addr; optional, 0=NULL)
 /// - `p_level_handle`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
@@ -99,21 +108,26 @@ pub extern "C" fn safer_identify_level_sys(dw_num_properties : UInt32, p_code_pr
 
 ///|
 /// Win32 API `SaferRecordEventLogEntry` (`ADVAPI32.dll`).
+/// Saves messages to an event log.
 /// - `sz_target_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
 pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
 
 ///|
 /// Win32 API `SaferiIsExecutableFileType` (`ADVAPI32.dll`).
+/// Determines whether a specified file is an executable file.
 /// - `sz_full_pathname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype>
 #cfg(platform="windows")
 pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_from_shell_execute : Byte) -> Int32 = "SaferiIsExecutableFileType"
 
 ///|
 /// `SaferCloseLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_close_level_sys`.
+/// Closes a SAFER_LEVEL_HANDLE that was opened by using the SaferIdentifyLevel function or the SaferCreateLevel function.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
@@ -131,6 +145,7 @@ pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win3
 
 ///|
 /// `SaferComputeTokenFromLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_compute_token_from_level_sys`.
+/// Restricts a token using restrictions specified by a SAFER_LEVEL_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -154,6 +169,7 @@ pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : 
 
 ///|
 /// `SaferCreateLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_create_level_sys`.
+/// Opens a SAFER_LEVEL_HANDLE.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -176,6 +192,7 @@ pub fn safer_create_level(scope_id : UInt32, level_id : UInt32, open_flags? : UI
 
 ///|
 /// `SaferIdentifyLevel` (`ADVAPI32.dll`), idiomatic form of the raw `safer_identify_level_sys`.
+/// Retrieves information about a level.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -198,6 +215,7 @@ pub fn safer_identify_level(num_properties : UInt32, code_properties? : UInt64 =
 
 ///|
 /// `SaferRecordEventLogEntry` (`ADVAPI32.dll`), idiomatic form of the raw `safer_record_event_log_entry_sys`.
+/// Saves messages to an event log.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>

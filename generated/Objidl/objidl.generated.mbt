@@ -25,6 +25,7 @@ pub fn iid_i_persist_file() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IPersistFile` (inherits `IPersist`).
+/// Enables an object to be loaded from or saved to a disk file, rather than a storage object or stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersistfile>
 pub struct IPersistFile {
   priv ptr : @Win32Runtime.ComPtr
@@ -85,30 +86,40 @@ pub fn IPersistFile::get_class_id(self : IPersistFile, p_class_id : UInt64) -> I
 
 ///|
 /// vtable[4]: `IPersistFile::IsDirty`
+/// Determines whether an object has changed since it was last saved to its current file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-isdirty>
 pub fn IPersistFile::is_dirty(self : IPersistFile) -> Int32 {
   self.ptr.call0(4)
 }
 
 ///|
 /// vtable[5]: `IPersistFile::Load`
+/// Opens the specified file and initializes an object from the file contents.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-load>
 pub fn IPersistFile::load(self : IPersistFile, psz_file_name : UInt64, dw_mode : UInt32) -> Int32 {
   self.ptr.call2(5, psz_file_name, dw_mode.to_uint64())
 }
 
 ///|
 /// vtable[6]: `IPersistFile::Save`
+/// Saves a copy of the object to the specified file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-save>
 pub fn IPersistFile::save(self : IPersistFile, psz_file_name : UInt64, f_remember : Int32) -> Int32 {
   self.ptr.call2(6, psz_file_name, f_remember.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[7]: `IPersistFile::SaveCompleted`
+/// Notifies the object that it can write to its file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-savecompleted>
 pub fn IPersistFile::save_completed(self : IPersistFile, psz_file_name : UInt64) -> Int32 {
   self.ptr.call1(7, psz_file_name)
 }
 
 ///|
 /// vtable[8]: `IPersistFile::GetCurFile`
+/// Retrieves the current name of the file associated with the object. If there is no current working file, this method retrieves the default save prompt for the object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-getcurfile>
 pub fn IPersistFile::get_cur_file(self : IPersistFile, ppsz_file_name : UInt64) -> Int32 {
   self.ptr.call1(8, ppsz_file_name)
 }

@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Sspi"
 
 ///|
 /// `sizeof(SecBufferDesc)` (x64 bytes).
+/// The SecBufferDesc structure describes an array of SecBuffer structures to pass from a transport application to a security package.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-secbufferdesc>
 pub const SIZEOF_SecBufferDesc : Int = 16
 ///|
 /// `sizeof(SecHandle)` (x64 bytes).
+/// Represents a security handle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-sechandle>
 pub const SIZEOF_SecHandle : Int = 16
 ///|
 /// `sizeof(SecPkgInfoW)` (x64 bytes).
+/// The SecPkgInfo structure provides general information about a security package, such as its name and capabilities. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/sspi/ns-sspi-secpkginfow>
 pub const SIZEOF_SecPkgInfoW : Int = 32
 
@@ -54,6 +57,7 @@ pub const OFF_SecPkgInfoW_Comment : Int = 24
 
 ///|
 /// Win32 API `AcceptSecurityContext` (`SECUR32.dll`).
+/// Lets the server component of a transport application establish a security context between the server and a remote client.
 /// - `ph_credential`: `*SecHandle` (addr; optional, 0=NULL)
 /// - `ph_context`: `*SecHandle` (addr; optional, 0=NULL)
 /// - `p_input`: `*SecBufferDesc` (addr; optional, 0=NULL)
@@ -61,6 +65,7 @@ pub const OFF_SecPkgInfoW_Comment : Int = 24
 /// - `p_output`: `*SecBufferDesc` (addr; optional, 0=NULL)
 /// - `pf_context_attr`: ptr (buffer)
 /// - `pts_expiry`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-acceptsecuritycontext>
 #cfg(platform="windows")
 #borrow(pf_context_attr)
@@ -68,6 +73,7 @@ pub extern "C" fn accept_security_context(ph_credential : UInt64, ph_context : U
 
 ///|
 /// Win32 API `AcquireCredentialsHandleW` (`SECUR32.dll`).
+/// The AcquireCredentialsHandle (CredSSP) function acquires a handle to preexisting credentials of a security principal. (Unicode)
 /// - `psz_principal`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_package`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pv_logon_id`: ptr (addr; optional, 0=NULL)
@@ -76,6 +82,7 @@ pub extern "C" fn accept_security_context(ph_credential : UInt64, ph_context : U
 /// - `pv_get_key_argument`: ptr (addr; optional, 0=NULL)
 /// - `ph_credential`: `*SecHandle` (buffer)
 /// - `pts_expiry`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-acquirecredentialshandlew>
 #cfg(platform="windows")
 #borrow(ph_credential)
@@ -83,8 +90,10 @@ pub extern "C" fn acquire_credentials_handle_w(psz_principal : UInt64, psz_packa
 
 ///|
 /// Win32 API `CompleteAuthToken` (`SECUR32.dll`).
+/// Completes an authentication token. (CompleteAuthToken)
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_token`: `*SecBufferDesc` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-completeauthtoken>
 #cfg(platform="windows")
 #borrow(ph_context, p_token)
@@ -92,9 +101,11 @@ pub extern "C" fn complete_auth_token(ph_context : Bytes, p_token : Bytes) -> In
 
 ///|
 /// Win32 API `DecryptMessage` (`SECUR32.dll`).
+/// Decrypts a message by using Digest.
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_message`: `*SecBufferDesc` (buffer)
 /// - `pf_qop`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-decryptmessage>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
@@ -102,7 +113,9 @@ pub extern "C" fn decrypt_message(ph_context : Bytes, p_message : Bytes, message
 
 ///|
 /// Win32 API `DeleteSecurityContext` (`SECUR32.dll`).
+/// Deletes the local data structures associated with the specified security context initiated by a previous call to the InitializeSecurityContext (General) function or the AcceptSecurityContext (General) function.
 /// - `ph_context`: `*SecHandle` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-deletesecuritycontext>
 #cfg(platform="windows")
 #borrow(ph_context)
@@ -110,8 +123,10 @@ pub extern "C" fn delete_security_context(ph_context : Bytes) -> Int32 = "Delete
 
 ///|
 /// Win32 API `EncryptMessage` (`SECUR32.dll`).
+/// Encrypts a message to provide privacy by using Digest.
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_message`: `*SecBufferDesc` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-encryptmessage>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
@@ -119,8 +134,10 @@ pub extern "C" fn encrypt_message(ph_context : Bytes, f_qop : UInt32, p_message 
 
 ///|
 /// Win32 API `EnumerateSecurityPackagesW` (`SECUR32.dll`).
+/// Returns an array of SecPkgInfo structures that provide information about the security packages available to the client. (Unicode)
 /// - `pc_packages`: ptr (buffer)
 /// - `pp_package_info`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-enumeratesecuritypackagesw>
 #cfg(platform="windows")
 #borrow(pc_packages, pp_package_info)
@@ -128,14 +145,18 @@ pub extern "C" fn enumerate_security_packages_w(pc_packages : Bytes, pp_package_
 
 ///|
 /// Win32 API `FreeContextBuffer` (`SECUR32.dll`).
+/// Enables callers of security package functions to free memory buffers allocated by the security package.
 /// - `pv_context_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-freecontextbuffer>
 #cfg(platform="windows")
 pub extern "C" fn free_context_buffer(pv_context_buffer : UInt64) -> Int32 = "FreeContextBuffer"
 
 ///|
 /// Win32 API `FreeCredentialsHandle` (`SECUR32.dll`).
+/// Notifies the security system that the credentials are no longer needed.
 /// - `ph_credential`: `*SecHandle` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-freecredentialshandle>
 #cfg(platform="windows")
 #borrow(ph_credential)
@@ -143,7 +164,9 @@ pub extern "C" fn free_credentials_handle(ph_credential : Bytes) -> Int32 = "Fre
 
 ///|
 /// Win32 API `ImpersonateSecurityContext` (`SECUR32.dll`).
+/// Allows a server to impersonate a client by using a token previously obtained by a call to AcceptSecurityContext (General) or QuerySecurityContextToken.
 /// - `ph_context`: `*SecHandle` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-impersonatesecuritycontext>
 #cfg(platform="windows")
 #borrow(ph_context)
@@ -151,6 +174,7 @@ pub extern "C" fn impersonate_security_context(ph_context : Bytes) -> Int32 = "I
 
 ///|
 /// Win32 API `InitializeSecurityContextW` (`SECUR32.dll`).
+/// Initiates the client side, outbound security context from a credential handle. (Unicode)
 /// - `ph_credential`: `*SecHandle` (addr; optional, 0=NULL)
 /// - `ph_context`: `*SecHandle` (addr; optional, 0=NULL)
 /// - `psz_target_name`: ptr (addr; optional, 0=NULL)
@@ -159,6 +183,7 @@ pub extern "C" fn impersonate_security_context(ph_context : Bytes) -> Int32 = "I
 /// - `p_output`: `*SecBufferDesc` (addr; optional, 0=NULL)
 /// - `pf_context_attr`: ptr (buffer)
 /// - `pts_expiry`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-initializesecuritycontextw>
 #cfg(platform="windows")
 #borrow(pf_context_attr)
@@ -166,8 +191,10 @@ pub extern "C" fn initialize_security_context_w(ph_credential : UInt64, ph_conte
 
 ///|
 /// Win32 API `MakeSignature` (`SECUR32.dll`).
+/// Generates a cryptographic checksum of the message, and also includes sequencing information to prevent message loss or insertion.
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_message`: `*SecBufferDesc` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-makesignature>
 #cfg(platform="windows")
 #borrow(ph_context, p_message)
@@ -175,8 +202,10 @@ pub extern "C" fn make_signature(ph_context : Bytes, f_qop : UInt32, p_message :
 
 ///|
 /// Win32 API `QueryContextAttributesW` (`SECUR32.dll`).
+/// Lets a transport application query the Credential Security Support Provider (CredSSP) security package for certain attributes of a security context. (Unicode)
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querycontextattributesw>
 #cfg(platform="windows")
 #borrow(ph_context)
@@ -184,8 +213,10 @@ pub extern "C" fn query_context_attributes_w(ph_context : Bytes, ul_attribute : 
 
 ///|
 /// Win32 API `QueryCredentialsAttributesW` (`SECUR32.dll`).
+/// Retrieves the attributes of a credential, such as the name associated with the credential. (Unicode)
 /// - `ph_credential`: `*SecHandle` (buffer)
 /// - `p_buffer`: ptr (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querycredentialsattributesw>
 #cfg(platform="windows")
 #borrow(ph_credential)
@@ -193,8 +224,10 @@ pub extern "C" fn query_credentials_attributes_w(ph_credential : Bytes, ul_attri
 
 ///|
 /// Win32 API `QuerySecurityPackageInfoW` (`SECUR32.dll`).
+/// Retrieves information about a specified security package. This information includes the bounds on sizes of authentication information, credentials, and contexts. (Unicode)
 /// - `psz_package_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_package_info`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-querysecuritypackageinfow>
 #cfg(platform="windows")
 #borrow(pp_package_info)
@@ -202,7 +235,9 @@ pub extern "C" fn query_security_package_info_w(psz_package_name : UInt64, pp_pa
 
 ///|
 /// Win32 API `RevertSecurityContext` (`SECUR32.dll`).
+/// Allows a security package to discontinue the impersonation of the caller and restore its own security context.
 /// - `ph_context`: `*SecHandle` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-revertsecuritycontext>
 #cfg(platform="windows")
 #borrow(ph_context)
@@ -210,9 +245,11 @@ pub extern "C" fn revert_security_context(ph_context : Bytes) -> Int32 = "Revert
 
 ///|
 /// Win32 API `VerifySignature` (`SECUR32.dll`).
+/// Verifies that a message signed by using the MakeSignature function was received in the correct sequence and has not been modified.
 /// - `ph_context`: `*SecHandle` (buffer)
 /// - `p_message`: `*SecBufferDesc` (buffer)
 /// - `pf_qop`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sspi/nf-sspi-verifysignature>
 #cfg(platform="windows")
 #borrow(ph_context, p_message, pf_qop)

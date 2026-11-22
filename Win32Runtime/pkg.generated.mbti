@@ -43,6 +43,8 @@ pub const WINRT_SIG_U64 : String = "u8"
 
 pub const WNDPROC_DEFAULT : Int64 = -9223372036854775808
 
+pub fn api_contract_present(String, Int32) -> Bool
+
 pub fn async_action_from_com(ComPtr) -> AsyncOperation[Unit]
 
 pub fn bool_from_win32(Int32) -> Bool
@@ -88,6 +90,8 @@ pub fn cstr_ptr_opt(Bytes?) -> UInt64
 pub fn enum_proc_addr() -> UInt64
 
 pub fn expect_bool(Int32, String) -> Bool
+
+pub fn export_available(String, String) -> Bool
 
 pub fn f32_arg(Float) -> UInt64
 
@@ -179,9 +183,13 @@ pub fn live_winrt_delegate_handlers() -> Int32
 
 pub fn live_winrt_delegates() -> Int64
 
+pub fn min_os_build() -> Int32
+
 pub fn monotonic_now_ns() -> Int64
 
 pub fn null_ptr() -> UInt64
+
+pub fn os_build() -> Int32
 
 pub fn point_pack(Int32, Int32) -> Int64
 
@@ -262,6 +270,12 @@ pub fn register_wndproc(UInt64, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Un
 pub fn registered_enum_proc_count() -> Int32
 
 pub fn registered_wndproc_count() -> Int32
+
+pub fn require_api_contract(String, Int32, Int32, api~ : String) -> Unit raise Win32Failure
+
+pub fn require_os_build(Int32, api~ : String) -> Unit raise Win32Failure
+
+pub fn requires_windows(String, Int32) -> Win32Failure
 
 pub fn result_from_bool(Int32) -> Result[Unit, UInt32]
 
@@ -368,6 +382,7 @@ pub fn write_u64_le(FixedArray[Byte], Int32, UInt64) -> Unit
 pub suberror Win32Failure {
   Win32ErrorCode(UInt32)
   HResultError(Int32)
+  RequiresWindows(String, Int32, Int32)
 }
 pub fn Win32Failure::code(Self) -> UInt32
 pub fn Win32Failure::equal(Self, Self) -> Bool

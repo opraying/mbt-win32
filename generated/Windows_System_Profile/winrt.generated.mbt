@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.System.Profile"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -51,6 +49,8 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `Windows.System.Profile.IAnalyticsInfoStatics` {1d5ee066-188d-5ba9-4387-acaeb0e7e305}: an owned interface pointer.
+/// Provides information about the device for profiling purposes.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics>
 pub struct IAnalyticsInfoStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -59,7 +59,7 @@ pub struct IAnalyticsInfoStatics {
 ///|
 /// IID of `IAnalyticsInfoStatics`.
 pub fn IAnalyticsInfoStatics::iid() -> @Win32Runtime.Guid {
-  winrt_guid("1d5ee066-188d-5ba9-4387-acaeb0e7e305")
+  winrt_guid(0x1D5EE066U, 0x188D, 0x5BA9, 0x4387ACAEB0E7E305UL)
 }
 
 ///|
@@ -89,6 +89,8 @@ pub fn IAnalyticsInfoStatics::release(self : IAnalyticsInfoStatics) -> Unit {
 
 ///|
 /// `IAnalyticsInfoStatics::get_VersionInfo` [propget] (vtable slot 6).
+/// Gets version info about the device family.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics.versioninfo>
 pub fn IAnalyticsInfoStatics::version_info(self : IAnalyticsInfoStatics) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -98,6 +100,8 @@ pub fn IAnalyticsInfoStatics::version_info(self : IAnalyticsInfoStatics) -> IAna
 
 ///|
 /// `IAnalyticsInfoStatics::get_DeviceForm` [propget] (vtable slot 7).
+/// Gets the device form factor running Windows 10. For example, the app could be running on a phone, tablet, desktop, and so on.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics.deviceform>
 pub fn IAnalyticsInfoStatics::device_form(self : IAnalyticsInfoStatics) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -111,6 +115,8 @@ pub fn IAnalyticsInfoStatics::device_form(self : IAnalyticsInfoStatics) -> Strin
 
 ///|
 /// `Windows.System.Profile.IAnalyticsVersionInfo` {926130b8-9955-4c74-bdc1-7cd0decf9b03}: an owned interface pointer.
+/// Provides version information about the device family.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo>
 pub struct IAnalyticsVersionInfo {
   priv ptr : @Win32Runtime.ComPtr
@@ -119,7 +125,7 @@ pub struct IAnalyticsVersionInfo {
 ///|
 /// IID of `IAnalyticsVersionInfo`.
 pub fn IAnalyticsVersionInfo::iid() -> @Win32Runtime.Guid {
-  winrt_guid("926130b8-9955-4c74-bdc1-7cd0decf9b03")
+  winrt_guid(0x926130B8U, 0x9955, 0x4C74, 0xBDC17CD0DECF9B03UL)
 }
 
 ///|
@@ -149,6 +155,8 @@ pub fn IAnalyticsVersionInfo::release(self : IAnalyticsVersionInfo) -> Unit {
 
 ///|
 /// `IAnalyticsVersionInfo::get_DeviceFamily` [propget] (vtable slot 6).
+/// Gets a string that represents the type of device the application is running on.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo.devicefamily>
 pub fn IAnalyticsVersionInfo::device_family(self : IAnalyticsVersionInfo) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -158,6 +166,8 @@ pub fn IAnalyticsVersionInfo::device_family(self : IAnalyticsVersionInfo) -> Str
 
 ///|
 /// `IAnalyticsVersionInfo::get_DeviceFamilyVersion` [propget] (vtable slot 7).
+/// Gets the version within the device family.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo.devicefamilyversion>
 pub fn IAnalyticsVersionInfo::device_family_version(self : IAnalyticsVersionInfo) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -171,6 +181,8 @@ pub fn IAnalyticsVersionInfo::device_family_version(self : IAnalyticsVersionInfo
 
 ///|
 /// `Windows.System.Profile.IAnalyticsInfoStatics2` {101704ea-a7f9-46d2-ab94-016865afdb25}: an owned interface pointer.
+/// Provides information about the device for profiling purposes.
+/// - Since: `Windows.Foundation.UniversalApiContract` v6 (Windows 10 1803, build 17134).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics2>
 pub struct IAnalyticsInfoStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -179,7 +191,7 @@ pub struct IAnalyticsInfoStatics2 {
 ///|
 /// IID of `IAnalyticsInfoStatics2`.
 pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid {
-  winrt_guid("101704ea-a7f9-46d2-ab94-016865afdb25")
+  winrt_guid(0x101704EAU, 0xA7F9, 0x46D2, 0xAB94016865AFDB25UL)
 }
 
 ///|
@@ -209,26 +221,28 @@ pub fn IAnalyticsInfoStatics2::release(self : IAnalyticsInfoStatics2) -> Unit {
 
 ///|
 /// `IAnalyticsInfoStatics2::GetSystemPropertiesAsync` (vtable slot 6).
+/// Asynchronously retrieves the requested system attributes.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics2.getsystempropertiesasync>
 pub fn IAnalyticsInfoStatics2::get_system_properties_async(self : IAnalyticsInfoStatics2, attribute_names : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(attribute_names)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, attribute_names.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
-  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
+  @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
 
 ///|
 /// IID of the `Windows.Foundation.IAsyncOperation`1` instance returned by `get_system_properties_async`
 /// (signature `pinterface({9fc2b0bb-e446-44e2-aa61-9cab8f636af2};pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string))`).
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9fc2b0bb-e446-44e2-aa61-9cab8f636af2"), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
 }
 
 ///|
 /// IID of the completion handler for `get_system_properties_async`'s async result (pass to
 /// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
 }
 
 // ---------------------------------------------------------------------------
@@ -237,6 +251,8 @@ pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid
 
 ///|
 /// Runtime class name of `Windows.System.Profile.AnalyticsInfo`.
+/// Provides information about the device for profiling purposes.
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.analyticsinfo>
 pub const ANALYTICS_INFO_CLASS : String = "Windows.System.Profile.AnalyticsInfo"
 
@@ -247,12 +263,14 @@ pub const ANALYTICS_INFO_SIG : String = "rc(Windows.System.Profile.AnalyticsInfo
 
 ///|
 /// `AnalyticsInfo` statics (`IAnalyticsInfoStatics`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn analytics_info_statics() -> IAnalyticsInfoStatics raise @Win32Runtime.Win32Failure {
   IAnalyticsInfoStatics::from_com(@Roapi.ro_get_activation_factory(ANALYTICS_INFO_CLASS, IAnalyticsInfoStatics::iid()))
 }
 
 ///|
 /// `AnalyticsInfo` statics (`IAnalyticsInfoStatics2`, via RoGetActivationFactory).
+/// - Since: `Windows.Foundation.UniversalApiContract` v6 (Windows 10 1803, build 17134).
 pub fn analytics_info_statics2() -> IAnalyticsInfoStatics2 raise @Win32Runtime.Win32Failure {
   IAnalyticsInfoStatics2::from_com(@Roapi.ro_get_activation_factory(ANALYTICS_INFO_CLASS, IAnalyticsInfoStatics2::iid()))
 }

@@ -7,8 +7,10 @@ pub const WIN32_PACKAGE : String = "Lmremutl"
 
 ///|
 /// Win32 API `NetRemoteComputerSupports` (`NETAPI32.dll`).
+/// The NetRemoteComputerSupports function queries the redirector to retrieve the optional features the remote system supports.
 /// - `unc_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `options_supported`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotecomputersupports>
 #cfg(platform="windows")
 #borrow(options_supported)
@@ -16,8 +18,10 @@ pub extern "C" fn net_remote_computer_supports(unc_server_name : UInt64, options
 
 ///|
 /// Win32 API `NetRemoteTOD` (`NETAPI32.dll`).
+/// The NetRemoteTOD function returns the time of day information from a specified server.
 /// - `unc_server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer_ptr`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmremutl/nf-lmremutl-netremotetod>
 #cfg(platform="windows")
 #borrow(buffer_ptr)

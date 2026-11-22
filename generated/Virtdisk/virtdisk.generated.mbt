@@ -7,30 +7,37 @@ pub const WIN32_PACKAGE : String = "Virtdisk"
 
 ///|
 /// `sizeof(COMPACT_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
+/// Contains virtual hard disk (VHD) compacting parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-compact_virtual_disk_parameters>
 pub const SIZEOF_COMPACT_VIRTUAL_DISK_PARAMETERS : Int = 8
 ///|
 /// `sizeof(EXPAND_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
+/// Contains virtual disk expansion request parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-expand_virtual_disk_parameters>
 pub const SIZEOF_EXPAND_VIRTUAL_DISK_PARAMETERS : Int = 16
 ///|
 /// `sizeof(GET_VIRTUAL_DISK_INFO)` (x64 bytes).
+/// Contains virtual hard disk (VHD) information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-get_virtual_disk_info>
 pub const SIZEOF_GET_VIRTUAL_DISK_INFO : Int = 32
 ///|
 /// `sizeof(MERGE_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
+/// Contains virtual hard disk (VHD) merge request parameters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-merge_virtual_disk_parameters>
 pub const SIZEOF_MERGE_VIRTUAL_DISK_PARAMETERS : Int = 12
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(RESIZE_VIRTUAL_DISK_PARAMETERS)` (x64 bytes).
+/// Contains the parameters for a ResizeVirtualDisk function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-resize_virtual_disk_parameters>
 pub const SIZEOF_RESIZE_VIRTUAL_DISK_PARAMETERS : Int = 16
 ///|
 /// `sizeof(VIRTUAL_DISK_PROGRESS)` (x64 bytes).
+/// Contains the progress and result data for the current virtual hard disk (VHD) operation, used by the GetVirtualDiskOperationProgress function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-virtual_disk_progress>
 pub const SIZEOF_VIRTUAL_DISK_PROGRESS : Int = 24
 
@@ -88,21 +95,27 @@ pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int = 16
 
 ///|
 /// Win32 API `AddVirtualDiskParent` (`VirtDisk.dll`).
+/// Attaches a parent to a virtual disk opened with the OPEN_VIRTUAL_DISK_FLAG_CUSTOM_DIFF_CHAIN flag.
 /// - `parent_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-addvirtualdiskparent>
 #cfg(platform="windows")
 pub extern "C" fn add_virtual_disk_parent(virtual_disk_handle : UInt64, parent_path : UInt64) -> UInt32 = "AddVirtualDiskParent"
 
 ///|
 /// Win32 API `BreakMirrorVirtualDisk` (`VirtDisk.dll`).
+/// Breaks a previously initiated mirror operation and sets the mirror to be the active virtual disk.
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-breakmirrorvirtualdisk>
 #cfg(platform="windows")
 pub extern "C" fn break_mirror_virtual_disk(virtual_disk_handle : UInt64) -> UInt32 = "BreakMirrorVirtualDisk"
 
 ///|
 /// Win32 API `CompactVirtualDisk` (`VirtDisk.dll`).
+/// Reduces the size of a virtual hard disk (VHD) backing store file.
 /// - `parameters`: `*COMPACT_VIRTUAL_DISK_PARAMETERS` (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-compactvirtualdisk>
 #cfg(platform="windows")
 pub extern "C" fn compact_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, parameters : UInt64, overlapped : UInt64) -> UInt32 = "CompactVirtualDisk"
@@ -114,7 +127,9 @@ pub extern "C" fn complete_fork_virtual_disk(virtual_disk_handle : UInt64) -> UI
 
 ///|
 /// Win32 API `DeleteVirtualDiskMetadata` (`VirtDisk.dll`).
+/// Deletes metadata from a virtual disk.
 /// - `item`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-deletevirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item)
@@ -122,14 +137,18 @@ pub extern "C" fn delete_virtual_disk_metadata(virtual_disk_handle : UInt64, ite
 
 ///|
 /// Win32 API `DetachVirtualDisk` (`VirtDisk.dll`).
+/// Detaches a virtual hard disk (VHD) or CD or DVD image file (ISO) by locating an appropriate virtual disk provider to accomplish the operation.
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-detachvirtualdisk>
 #cfg(platform="windows")
 pub extern "C" fn detach_virtual_disk(virtual_disk_handle : UInt64, flags : Int32, provider_specific_flags : UInt32) -> UInt32 = "DetachVirtualDisk"
 
 ///|
 /// Win32 API `EnumerateVirtualDiskMetadata` (`VirtDisk.dll`).
+/// Enumerates the metadata associated with a virtual disk.
 /// - `number_of_items`: ptr (buffer)
 /// - `items`: `*Guid` (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(number_of_items, items)
@@ -137,8 +156,10 @@ pub extern "C" fn enumerate_virtual_disk_metadata(virtual_disk_handle : UInt64, 
 
 ///|
 /// Win32 API `ExpandVirtualDisk` (`VirtDisk.dll`).
+/// Increases the size of a fixed or dynamically expandable virtual hard disk (VHD).
 /// - `parameters`: `*EXPAND_VIRTUAL_DISK_PARAMETERS` (buffer)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-expandvirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
@@ -154,9 +175,11 @@ pub extern "C" fn get_all_attached_virtual_disk_physical_paths(paths_buffer_size
 
 ///|
 /// Win32 API `GetVirtualDiskInformation` (`VirtDisk.dll`).
+/// Retrieves information about a VHD.
 /// - `virtual_disk_info_size`: ptr (buffer)
 /// - `virtual_disk_info`: `*GET_VIRTUAL_DISK_INFO` (buffer)
 /// - `size_used`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskinformation>
 #cfg(platform="windows")
 #borrow(virtual_disk_info_size, virtual_disk_info)
@@ -164,9 +187,11 @@ pub extern "C" fn get_virtual_disk_information(virtual_disk_handle : UInt64, vir
 
 ///|
 /// Win32 API `GetVirtualDiskMetadata` (`VirtDisk.dll`).
+/// Retrieves the specified metadata from the virtual disk.
 /// - `item`: `*Guid` (buffer)
 /// - `meta_data_size`: ptr (buffer)
 /// - `meta_data`: ptr (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item, meta_data_size)
@@ -174,8 +199,10 @@ pub extern "C" fn get_virtual_disk_metadata(virtual_disk_handle : UInt64, item :
 
 ///|
 /// Win32 API `GetVirtualDiskOperationProgress` (`VirtDisk.dll`).
+/// Checks the progress of an asynchronous virtual hard disk (VHD) operation.
 /// - `overlapped`: `*OVERLAPPED` (addr; 0=NULL)
 /// - `progress`: `*VIRTUAL_DISK_PROGRESS` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress>
 #cfg(platform="windows")
 #borrow(progress)
@@ -183,8 +210,10 @@ pub extern "C" fn get_virtual_disk_operation_progress(virtual_disk_handle : UInt
 
 ///|
 /// Win32 API `GetVirtualDiskPhysicalPath` (`VirtDisk.dll`).
+/// Retrieves the path to the physical device object that contains a virtual hard disk (VHD) or CD or DVD image file (ISO).
 /// - `disk_path_size_in_bytes`: ptr (buffer)
 /// - `disk_path`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath>
 #cfg(platform="windows")
 #borrow(disk_path_size_in_bytes)
@@ -192,8 +221,10 @@ pub extern "C" fn get_virtual_disk_physical_path(virtual_disk_handle : UInt64, d
 
 ///|
 /// Win32 API `MergeVirtualDisk` (`VirtDisk.dll`).
+/// Merges a child virtual hard disk (VHD) in a differencing chain with one or more parent virtual disks in the chain.
 /// - `parameters`: `*MERGE_VIRTUAL_DISK_PARAMETERS` (buffer)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-mergevirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
@@ -201,8 +232,10 @@ pub extern "C" fn merge_virtual_disk(virtual_disk_handle : UInt64, flags : Int32
 
 ///|
 /// Win32 API `ResizeVirtualDisk` (`VirtDisk.dll`).
+/// Resizes a virtual disk.
 /// - `parameters`: `*RESIZE_VIRTUAL_DISK_PARAMETERS` (buffer)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-resizevirtualdisk>
 #cfg(platform="windows")
 #borrow(parameters)
@@ -210,8 +243,10 @@ pub extern "C" fn resize_virtual_disk(virtual_disk_handle : UInt64, flags : Int3
 
 ///|
 /// Win32 API `SetVirtualDiskMetadata` (`VirtDisk.dll`).
+/// Sets a metadata item for a virtual disk.
 /// - `item`: `*Guid` (buffer)
 /// - `meta_data`: ptr (addr; 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskmetadata>
 #cfg(platform="windows")
 #borrow(item)

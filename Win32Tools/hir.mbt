@@ -202,6 +202,12 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
   for k in sle {
     w.put_str(k)
   }
+  let os_keys = sort_strings(self.min_os.keys().collect())
+  w.put_u32(os_keys.length())
+  for k in os_keys {
+    w.put_str(k)
+    w.put_str(self.min_os.get(k).unwrap_or(""))
+  }
   Bytes::from_array(w.bytes[:])
 }
 
@@ -561,6 +567,26 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       i = i + 1
     }
   }
+  let min_os : Map[String, String] = Map([])
+  if r.i < data.length() {
+    let n_os = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < n_os {
+      let k = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let pl = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      min_os.set(k, pl)
+      i = i + 1
+    }
+  }
   Ok(
     {
       schema: schema,
@@ -572,6 +598,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       interfaces: interfaces,
       doc_urls: doc_urls,
       last_error: last_error,
+      min_os: min_os,
     },
   )
 }

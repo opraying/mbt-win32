@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Prsht"
 
 ///|
 /// `sizeof(PROPSHEETHEADERA_V2)` (x64 bytes).
+/// The PROPSHEETHEADERA_V2 (ANSI) structure defines the frame and pages of a property sheet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/prsht/ns-prsht-propsheetheadera_v2>
 pub const SIZEOF_PROPSHEETHEADERA_V2 : Int = 96
 ///|
 /// `sizeof(PROPSHEETHEADERW_V2)` (x64 bytes).
+/// The PROPSHEETHEADERW_V2 (Unicode) structure defines the frame and pages of a property sheet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/prsht/ns-prsht-propsheetheaderw_v2>
 pub const SIZEOF_PROPSHEETHEADERW_V2 : Int = 96
 ///|
@@ -238,7 +240,9 @@ pub extern "C" fn create_browser_prop_sheet_ext_sys(riid : Bytes, ppv : Bytes) -
 
 ///|
 /// Win32 API `CreatePropertySheetPageA` (`COMCTL32.dll`).
+/// Creates a new page for a property sheet. (ANSI)
 /// - `const_prop_sheet_page_pointer`: `*PROPSHEETPAGEA` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-createpropertysheetpagea>
 #cfg(platform="windows")
 #borrow(const_prop_sheet_page_pointer)
@@ -246,7 +250,9 @@ pub extern "C" fn create_property_sheet_page_a(const_prop_sheet_page_pointer : B
 
 ///|
 /// Win32 API `CreatePropertySheetPageW` (`COMCTL32.dll`).
+/// Creates a new page for a property sheet. (Unicode)
 /// - `const_prop_sheet_page_pointer`: `*PROPSHEETPAGEW` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-createpropertysheetpagew>
 #cfg(platform="windows")
 #borrow(const_prop_sheet_page_pointer)
@@ -260,6 +266,8 @@ pub extern "C" fn create_property_sheet_pages(pi_data : UInt64, pi_callback : UI
 
 ///|
 /// Win32 API `DestroyPropertySheetPage` (`COMCTL32.dll`).
+/// Destroys a property sheet page. An application must call this function for pages that have not been passed to the PropertySheet function.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-destroypropertysheetpage>
 #cfg(platform="windows")
 pub extern "C" fn destroy_property_sheet_page(param0 : UInt64) -> Int32 = "DestroyPropertySheetPage"
@@ -280,7 +288,9 @@ pub extern "C" fn document_property_sheets(p_psui_info : Bytes, l_param : Int64)
 
 ///|
 /// Win32 API `PropertySheetA` (`COMCTL32.dll`).
+/// Creates a property sheet and adds the pages defined in the specified property sheet header structure. (ANSI)
 /// - `param0`: `*PROPSHEETHEADERA_V2` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-propertysheeta>
 #cfg(platform="windows")
 #borrow(param0)
@@ -288,7 +298,9 @@ pub extern "C" fn property_sheet_a(param0 : Bytes) -> Int64 = "PropertySheetA"
 
 ///|
 /// Win32 API `PropertySheetW` (`COMCTL32.dll`).
+/// Creates a property sheet and adds the pages defined in the specified property sheet header structure. (Unicode)
 /// - `param0`: `*PROPSHEETHEADERW_V2` (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prsht/nf-prsht-propertysheetw>
 #cfg(platform="windows")
 #borrow(param0)
@@ -296,37 +308,47 @@ pub extern "C" fn property_sheet_w(param0 : Bytes) -> Int64 = "PropertySheetW"
 
 ///|
 /// Win32 API `SHAddFromPropSheetExtArray` (`SHELL32.dll`).
+/// Adds pages to a property sheet extension array created by SHCreatePropSheetExtArray.
 /// - `lpfn_add_page`: callback `LPFNSVADDPROPSHEETPAGE` (code address)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shaddfrompropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_add_from_prop_sheet_ext_array(hpsxa : UInt64, lpfn_add_page : UInt64, l_param : Int64) -> UInt32 = "SHAddFromPropSheetExtArray"
 
 ///|
 /// Win32 API `SHCreatePropSheetExtArray` (`SHELL32.dll`).
+/// SHCreatePropSheetExtArray may be altered or unavailable.
 /// - `psz_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shcreatepropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_create_prop_sheet_ext_array(h_key : UInt64, psz_sub_key : UInt64, max_iface : UInt32) -> UInt64 = "SHCreatePropSheetExtArray"
 
 ///|
 /// Win32 API `SHDestroyPropSheetExtArray` (`SHELL32.dll`).
+/// Frees property sheet handlers that are pointed to an array created by SHCreatePropSheetExtArray.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shdestroypropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_destroy_prop_sheet_ext_array(hpsxa : UInt64) -> Unit = "SHDestroyPropSheetExtArray"
 
 ///|
 /// Win32 API `SHOpenPropSheetW` (`SHELL32.dll`).
+/// SHOpenPropSheet may be altered or unavailable. (Unicode)
 /// - `psz_caption`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ahkeys`: ptr (addr; optional, 0=NULL)
 /// - `pclsid_default`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_start_page`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj/nf-shlobj-shopenpropsheetw>
 #cfg(platform="windows")
 pub extern "C" fn sh_open_prop_sheet_w(psz_caption : UInt64, ahkeys : UInt64, ckeys : UInt32, pclsid_default : UInt64, pdtobj : UInt64, psb : UInt64, p_start_page : UInt64) -> Int32 = "SHOpenPropSheetW"
 
 ///|
 /// Win32 API `SHReplaceFromPropSheetExtArray` (`SHELL32.dll`).
+/// Requests each property sheet in a property sheet extension array to replace pages. Each page is allowed up to one replacement.
 /// - `lpfn_replace_with`: callback `LPFNSVADDPROPSHEETPAGE` (code address)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shreplacefrompropsheetextarray>
 #cfg(platform="windows")
 pub extern "C" fn sh_replace_from_prop_sheet_ext_array(hpsxa : UInt64, u_page_id : UInt32, lpfn_replace_with : UInt64, l_param : Int64) -> UInt32 = "SHReplaceFromPropSheetExtArray"

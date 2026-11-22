@@ -10,6 +10,7 @@
 // source is released only after the final wait, so no callback can enter
 // MoonBit once ownership has been given back.
 
+#include "../Win32Runtime/win32_target.generated.h" /* windows-target.toml floor */
 #include <moonbit.h>
 #include <stdint.h>
 

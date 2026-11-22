@@ -41,6 +41,9 @@ Twin of the Apple bindings repo (`opraying/objc2`): same packaging habits, diffe
 | `scripts/new-app.sh` | scaffold a new `examples/<name>/` app importing `opraying/win32/...` |
 | `scripts/prebuild.mjs` | Extra `.lib` flags via Node.js on Windows |
 | `scripts/check-windows-cfg.sh` | Host type-check of `#cfg(platform="windows")` code (persistent `_build/win32-cfgswap` mirror via `scripts/sync-windows-cfg.py`); part of `scripts/ci.sh` |
+| `windows-target.toml` | The one minimum-OS setting (`min_build`, default 17763); BUILD.md § Minimum OS target |
+| `scripts/check-min-os.sh` | No static import above the floor (host; part of `scripts/ci.sh`); `--windows` adds the SDK header probe |
+| `scripts/fetch-api-docs.sh` | `_cache/win32-docs.tsv` / `_cache/winrt-docs.tsv` doc summaries for generated `///` docs |
 
 MoonBit never links DLLs by name from `moon.pkg` for the common case: MSVC already pulls `kernel32.lib`. Extra libs go through prebuild `link_configs` (objc2 `-framework` pattern).
 

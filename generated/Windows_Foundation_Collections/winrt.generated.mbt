@@ -7,11 +7,9 @@
 pub const WINRT_NAMESPACE : String = "Windows.Foundation.Collections"
 
 ///|
-fn winrt_guid(s : String) -> @Win32Runtime.Guid {
-  match @Win32Runtime.Guid::parse(s) {
-    Some(g) => g
-    None => abort("WinRT: malformed GUID literal " + s)
-  }
+fn winrt_guid(d1 : UInt, d2 : UInt16, d3 : UInt16, d4 : UInt64) -> @Win32Runtime.Guid {
+  let b = fn(s : Int) { (d4 >> s).to_byte() }
+  @Win32Runtime.Guid::new(d1, d2, d3, b(56), b(48), b(40), b(32), b(24), b(16), b(8), b(0))
 }
 
 ///|
@@ -49,24 +47,30 @@ fn winrt_take_string(raw : UInt64) -> String {
 
 ///|
 /// `Windows.Foundation.Collections.CollectionChange::Reset` = `0`.
+/// The collection is changed.
 pub const COLLECTION_CHANGE_RESET : Int = 0
 
 ///|
 /// `Windows.Foundation.Collections.CollectionChange::ItemInserted` = `1`.
+/// An item is added to the collection.
 pub const COLLECTION_CHANGE_ITEM_INSERTED : Int = 1
 
 ///|
 /// `Windows.Foundation.Collections.CollectionChange::ItemRemoved` = `2`.
+/// An item is removed from the collection.
 pub const COLLECTION_CHANGE_ITEM_REMOVED : Int = 2
 
 ///|
 /// `Windows.Foundation.Collections.CollectionChange::ItemChanged` = `3`.
+/// An item is changed in the collection.
 pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 
 ///|
 /// `Windows.Foundation.Collections.CollectionChange` (WinRT enum, Int32). `Unrecognized(v)` carries values
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `COLLECTION_CHANGE_*` constants stay for `Int` interop).
+/// Describes the action that causes a change to a collection.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.collectionchange>
 #derive(Eq, Hash, Debug)
 pub(all) enum CollectionChange {
@@ -151,6 +155,8 @@ pub extend CollectionChange with Show::{output, to_string}
 
 ///|
 /// `Windows.Foundation.Collections.IPropertySet` {8a43ed9f-f4e6-4421-acf9-1dab2986820c}: an owned interface pointer.
+/// Represents a collection of key-value pairs, correlating several other collection interfaces.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ipropertyset>
 pub struct IPropertySet {
   priv ptr : @Win32Runtime.ComPtr
@@ -159,7 +165,7 @@ pub struct IPropertySet {
 ///|
 /// IID of `IPropertySet`.
 pub fn IPropertySet::iid() -> @Win32Runtime.Guid {
-  winrt_guid("8a43ed9f-f4e6-4421-acf9-1dab2986820c")
+  winrt_guid(0x8A43ED9FU, 0xF4E6, 0x4421, 0xACF91DAB2986820CUL)
 }
 
 ///|
@@ -205,6 +211,8 @@ pub fn IPropertySet::release(self : IPropertySet) -> Unit {
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<String>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};string)`): an owned interface pointer.
+/// Exposes an iterator that supports simple iteration over a collection of a specified type.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -213,7 +221,7 @@ pub struct IIterable_String {
 ///|
 /// IID of `IIterable`1`.
 pub fn IIterable_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("faa585ea-6214-4217-afda-7f46de5869b3"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFAA585EAU, 0x6214, 0x4217, 0xAFDA7F46DE5869B3UL), ["string"])
 }
 
 ///|
@@ -243,6 +251,8 @@ pub fn IIterable_String::release(self : IIterable_String) -> Unit {
 
 ///|
 /// `IIterable`1::First` (vtable slot 6).
+/// Returns an iterator for the items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_String::first(self : IIterable_String) -> IIterator_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -254,7 +264,7 @@ pub fn IIterable_String::first(self : IIterable_String) -> IIterator_String rais
 /// IID of the `Windows.Foundation.Collections.IIterator`1` instance returned by `first`
 /// (signature `pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`).
 pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["string"])
 }
 
 ///|
@@ -289,6 +299,8 @@ pub fn IIterable_String::implement(impl_ : IIterable_StringImpl) -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<String>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`): an owned interface pointer.
+/// Supports simple iteration over a collection.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -297,7 +309,7 @@ pub struct IIterator_String {
 ///|
 /// IID of `IIterator`1`.
 pub fn IIterator_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["string"])
 }
 
 ///|
@@ -327,6 +339,8 @@ pub fn IIterator_String::release(self : IIterator_String) -> Unit {
 
 ///|
 /// `IIterator`1::get_Current` [propget] (vtable slot 6).
+/// Gets the current item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_String::current(self : IIterator_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -336,6 +350,8 @@ pub fn IIterator_String::current(self : IIterator_String) -> String raise @Win32
 
 ///|
 /// `IIterator`1::get_HasCurrent` [propget] (vtable slot 7).
+/// Gets a value that indicates whether the iterator refers to a current item or is at the end of the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_String::has_current(self : IIterator_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -345,6 +361,8 @@ pub fn IIterator_String::has_current(self : IIterator_String) -> Bool raise @Win
 
 ///|
 /// `IIterator`1::MoveNext` (vtable slot 8).
+/// Advances the iterator to the next item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_String::move_next(self : IIterator_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -354,6 +372,8 @@ pub fn IIterator_String::move_next(self : IIterator_String) -> Bool raise @Win32
 
 ///|
 /// `IIterator`1::GetMany` (vtable slot 9).
+/// Retrieves all items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.getmany>
 pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -408,6 +428,8 @@ pub fn IIterator_String::implement(impl_ : IIterator_StringImpl) -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
+/// Represents a random-access collection of elements.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -416,7 +438,7 @@ pub struct IVector_String {
 ///|
 /// IID of `IVector`1`.
 pub fn IVector_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("913337e9-11a1-4345-a3a2-4e7f956e222d"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["string"])
 }
 
 ///|
@@ -446,6 +468,8 @@ pub fn IVector_String::release(self : IVector_String) -> Unit {
 
 ///|
 /// `IVector`1::GetAt` (vtable slot 6).
+/// Returns the item at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
 pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -455,6 +479,8 @@ pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String rai
 
 ///|
 /// `IVector`1::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>
 pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -464,6 +490,8 @@ pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.W
 
 ///|
 /// `IVector`1::GetView` (vtable slot 8).
+/// Returns an immutable view of the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview>
 pub fn IVector_String::get_view(self : IVector_String) -> IVectorView_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -475,11 +503,13 @@ pub fn IVector_String::get_view(self : IVector_String) -> IVectorView_String rai
 /// IID of the `Windows.Foundation.Collections.IVectorView`1` instance returned by `get_view`
 /// (signature `pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`).
 pub fn IVector_String::get_view_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
 }
 
 ///|
 /// `IVector`1::IndexOf` (vtable slot 9).
+/// Retrieves the index of a specified item in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.indexof>
 pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -493,6 +523,8 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
 
 ///|
 /// `IVector`1::SetAt` (vtable slot 10).
+/// Sets the value at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
 pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
@@ -502,6 +534,8 @@ pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : Strin
 
 ///|
 /// `IVector`1::InsertAt` (vtable slot 11).
+/// Inserts an item at a specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.insertat>
 pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
@@ -511,6 +545,8 @@ pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : St
 
 ///|
 /// `IVector`1::RemoveAt` (vtable slot 12).
+/// Removes the item at the specified index in the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat>
 pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(12, index.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -518,6 +554,8 @@ pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit ra
 
 ///|
 /// `IVector`1::Append` (vtable slot 13).
+/// Appends an item to the end of the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.append>
 pub fn IVector_String::append(self : IVector_String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -527,6 +565,8 @@ pub fn IVector_String::append(self : IVector_String, value : String) -> Unit rai
 
 ///|
 /// `IVector`1::RemoveAtEnd` (vtable slot 14).
+/// Removes the last item from the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend>
 pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(14)
   @Win32Runtime.check_hresult(w_hr)
@@ -534,6 +574,8 @@ pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32
 
 ///|
 /// `IVector`1::Clear` (vtable slot 15).
+/// Removes all items from the vector.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear>
 pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(15)
   @Win32Runtime.check_hresult(w_hr)
@@ -541,6 +583,8 @@ pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.
 
 ///|
 /// `IVector`1::GetMany` (vtable slot 16).
+/// Gets a collection of items from the vector beginning at the given index.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getmany>
 pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -554,6 +598,8 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
 
 ///|
 /// `IVector`1::ReplaceAll` (vtable slot 17).
+/// Replaces all the items in the vector with the specified items.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall>
 pub fn IVector_String::replace_all(self : IVector_String, items : Array[String]) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hs0 : Array[@Win32Runtime.HString] = []
   defer w_hs0.each(h => h.delete())
@@ -591,6 +637,8 @@ pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32R
 
 ///|
 /// `Windows.Foundation.Collections.IVectorView`1<String>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`): an owned interface pointer.
+/// Represents an immutable view into a vector.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -599,7 +647,7 @@ pub struct IVectorView_String {
 ///|
 /// IID of `IVectorView`1`.
 pub fn IVectorView_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("bbe1fa4c-b0e3-4583-baef-1f1b2e483e56"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
 }
 
 ///|
@@ -629,6 +677,8 @@ pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
 
 ///|
 /// `IVectorView`1::GetAt` (vtable slot 6).
+/// Returns the item at the specified index in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
 pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -638,6 +688,8 @@ pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> St
 
 ///|
 /// `IVectorView`1::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
 pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -647,6 +699,8 @@ pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32R
 
 ///|
 /// `IVectorView`1::IndexOf` (vtable slot 8).
+/// Retrieves the index of a specified item in the vector view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.indexof>
 pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -> UInt? raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
@@ -660,6 +714,8 @@ pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -
 
 ///|
 /// `IVectorView`1::GetMany` (vtable slot 9).
+/// Gets a collection of items from the vector view beginning at the given index.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getmany>
 pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -694,6 +750,8 @@ pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise
 
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, String>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string)`): an owned interface pointer.
+/// Represents an associative collection, also known as a map or a dictionary.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -702,7 +760,7 @@ pub struct IMap_String_String {
 ///|
 /// IID of `IMap`2`.
 pub fn IMap_String_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("3c2925fe-8519-45c1-aa79-197b6718c1c1"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x3C2925FEU, 0x8519, 0x45C1, 0xAA79197B6718C1C1UL), ["string", "string"])
 }
 
 ///|
@@ -732,6 +790,8 @@ pub fn IMap_String_String::release(self : IMap_String_String) -> Unit {
 
 ///|
 /// `IMap`2::Lookup` (vtable slot 6).
+/// Returns the item at the specified key in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.lookup>
 pub fn IMap_String_String::lookup(self : IMap_String_String, key : String) -> String raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -743,6 +803,8 @@ pub fn IMap_String_String::lookup(self : IMap_String_String, key : String) -> St
 
 ///|
 /// `IMap`2::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.size>
 pub fn IMap_String_String::size(self : IMap_String_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -752,6 +814,8 @@ pub fn IMap_String_String::size(self : IMap_String_String) -> UInt raise @Win32R
 
 ///|
 /// `IMap`2::HasKey` (vtable slot 8).
+/// Determines whether the map contains the specified key.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.haskey>
 pub fn IMap_String_String::has_key(self : IMap_String_String, key : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -763,6 +827,8 @@ pub fn IMap_String_String::has_key(self : IMap_String_String, key : String) -> B
 
 ///|
 /// `IMap`2::GetView` (vtable slot 9).
+/// Returns an immutable view of the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.getview>
 pub fn IMap_String_String::get_view(self : IMap_String_String) -> IMapView_String_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -774,11 +840,13 @@ pub fn IMap_String_String::get_view(self : IMap_String_String) -> IMapView_Strin
 /// IID of the `Windows.Foundation.Collections.IMapView`2` instance returned by `get_view`
 /// (signature `pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`).
 pub fn IMap_String_String::get_view_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "string"])
 }
 
 ///|
 /// `IMap`2::Insert` (vtable slot 10).
+/// Inserts or replaces an item in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.insert>
 pub fn IMap_String_String::insert(self : IMap_String_String, key : String, value : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -792,6 +860,8 @@ pub fn IMap_String_String::insert(self : IMap_String_String, key : String, value
 
 ///|
 /// `IMap`2::Remove` (vtable slot 11).
+/// Removes an item from the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.remove>
 pub fn IMap_String_String::remove(self : IMap_String_String, key : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -801,6 +871,8 @@ pub fn IMap_String_String::remove(self : IMap_String_String, key : String) -> Un
 
 ///|
 /// `IMap`2::Clear` (vtable slot 12).
+/// Removes all items from the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.clear>
 pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(12)
   @Win32Runtime.check_hresult(w_hr)
@@ -812,6 +884,8 @@ pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32
 
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, String>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`): an owned interface pointer.
+/// Represents an immutable view into a map.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -820,7 +894,7 @@ pub struct IMapView_String_String {
 ///|
 /// IID of `IMapView`2`.
 pub fn IMapView_String_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "string"])
 }
 
 ///|
@@ -850,6 +924,8 @@ pub fn IMapView_String_String::release(self : IMapView_String_String) -> Unit {
 
 ///|
 /// `IMapView`2::Lookup` (vtable slot 6).
+/// Returns the item at the specified key in the map view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.lookup>
 pub fn IMapView_String_String::lookup(self : IMapView_String_String, key : String) -> String raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -861,6 +937,8 @@ pub fn IMapView_String_String::lookup(self : IMapView_String_String, key : Strin
 
 ///|
 /// `IMapView`2::get_Size` [propget] (vtable slot 7).
+/// Gets the number of elements in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.size>
 pub fn IMapView_String_String::size(self : IMapView_String_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -870,6 +948,8 @@ pub fn IMapView_String_String::size(self : IMapView_String_String) -> UInt raise
 
 ///|
 /// `IMapView`2::HasKey` (vtable slot 8).
+/// Determines whether the map view contains the specified key.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.haskey>
 pub fn IMapView_String_String::has_key(self : IMapView_String_String, key : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -881,6 +961,8 @@ pub fn IMapView_String_String::has_key(self : IMapView_String_String, key : Stri
 
 ///|
 /// `IMapView`2::Split` (vtable slot 9).
+/// Splits the map view into two views.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.split>
 pub fn IMapView_String_String::split(self : IMapView_String_String) -> (IMapView_String_String?, IMapView_String_String?) raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
@@ -893,7 +975,7 @@ pub fn IMapView_String_String::split(self : IMapView_String_String) -> (IMapView
 /// IID of the `Windows.Foundation.Collections.IMapView`2` instance returned by `split`
 /// (signature `pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`).
 pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "string"])
 }
 
 // ---------------------------------------------------------------------------
@@ -902,6 +984,8 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, String>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`): an owned interface pointer.
+/// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -910,7 +994,7 @@ pub struct IKeyValuePair_String_String {
 ///|
 /// IID of `IKeyValuePair`2`.
 pub fn IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("02b51929-c1c4-4a7e-8940-0312b5c18500"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x02B51929U, 0xC1C4, 0x4A7E, 0x89400312B5C18500UL), ["string", "string"])
 }
 
 ///|
@@ -940,6 +1024,8 @@ pub fn IKeyValuePair_String_String::release(self : IKeyValuePair_String_String) 
 
 ///|
 /// `IKeyValuePair`2::get_Key` [propget] (vtable slot 6).
+/// Gets the key of the key-value pair.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.key>
 pub fn IKeyValuePair_String_String::key(self : IKeyValuePair_String_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -949,6 +1035,8 @@ pub fn IKeyValuePair_String_String::key(self : IKeyValuePair_String_String) -> S
 
 ///|
 /// `IKeyValuePair`2::get_Value` [propget] (vtable slot 7).
+/// Gets the value of the key-value pair.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.value>
 pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -962,6 +1050,8 @@ pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) ->
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
+/// Exposes an iterator that supports simple iteration over a collection of a specified type.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -970,7 +1060,7 @@ pub struct IIterable_IKeyValuePair_String_String {
 ///|
 /// IID of `IIterable`1`.
 pub fn IIterable_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("faa585ea-6214-4217-afda-7f46de5869b3"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFAA585EAU, 0x6214, 0x4217, 0xAFDA7F46DE5869B3UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
 }
 
 ///|
@@ -1000,6 +1090,8 @@ pub fn IIterable_IKeyValuePair_String_String::release(self : IIterable_IKeyValue
 
 ///|
 /// `IIterable`1::First` (vtable slot 6).
+/// Returns an iterator for the items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_IKeyValuePair_String_String::first(self : IIterable_IKeyValuePair_String_String) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1011,7 +1103,7 @@ pub fn IIterable_IKeyValuePair_String_String::first(self : IIterable_IKeyValuePa
 /// IID of the `Windows.Foundation.Collections.IIterator`1` instance returned by `first`
 /// (signature `pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`).
 pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1020,6 +1112,8 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
+/// Supports simple iteration over a collection.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1028,7 +1122,7 @@ pub struct IIterator_IKeyValuePair_String_String {
 ///|
 /// IID of `IIterator`1`.
 pub fn IIterator_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
 }
 
 ///|
@@ -1058,6 +1152,8 @@ pub fn IIterator_IKeyValuePair_String_String::release(self : IIterator_IKeyValue
 
 ///|
 /// `IIterator`1::get_Current` [propget] (vtable slot 6).
+/// Gets the current item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_IKeyValuePair_String_String::current(self : IIterator_IKeyValuePair_String_String) -> IKeyValuePair_String_String? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1069,11 +1165,13 @@ pub fn IIterator_IKeyValuePair_String_String::current(self : IIterator_IKeyValue
 /// IID of the `Windows.Foundation.Collections.IKeyValuePair`2` instance returned by `current`
 /// (signature `pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`).
 pub fn IIterator_IKeyValuePair_String_String::current_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("02b51929-c1c4-4a7e-8940-0312b5c18500"), ["string", "string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x02B51929U, 0xC1C4, 0x4A7E, 0x89400312B5C18500UL), ["string", "string"])
 }
 
 ///|
 /// `IIterator`1::get_HasCurrent` [propget] (vtable slot 7).
+/// Gets a value that indicates whether the iterator refers to a current item or is at the end of the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_IKeyValuePair_String_String::has_current(self : IIterator_IKeyValuePair_String_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1083,6 +1181,8 @@ pub fn IIterator_IKeyValuePair_String_String::has_current(self : IIterator_IKeyV
 
 ///|
 /// `IIterator`1::MoveNext` (vtable slot 8).
+/// Advances the iterator to the next item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_IKeyValuePair_String_String::move_next(self : IIterator_IKeyValuePair_String_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1092,6 +1192,8 @@ pub fn IIterator_IKeyValuePair_String_String::move_next(self : IIterator_IKeyVal
 
 ///|
 /// `IIterator`1::GetMany` (vtable slot 9).
+/// Retrieves all items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.getmany>
 pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValuePair_String_String, items : Array[IKeyValuePair_String_String?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1109,6 +1211,8 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
 
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, Object>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Represents an associative collection, also known as a map or a dictionary.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1117,7 +1221,7 @@ pub struct IMap_String_Object {
 ///|
 /// IID of `IMap`2`.
 pub fn IMap_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("3c2925fe-8519-45c1-aa79-197b6718c1c1"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x3C2925FEU, 0x8519, 0x45C1, 0xAA79197B6718C1C1UL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
@@ -1147,6 +1251,8 @@ pub fn IMap_String_Object::release(self : IMap_String_Object) -> Unit {
 
 ///|
 /// `IMap`2::Lookup` (vtable slot 6).
+/// Returns the item at the specified key in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.lookup>
 pub fn IMap_String_Object::lookup(self : IMap_String_Object, key : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1158,6 +1264,8 @@ pub fn IMap_String_Object::lookup(self : IMap_String_Object, key : String) -> @W
 
 ///|
 /// `IMap`2::get_Size` [propget] (vtable slot 7).
+/// Gets the number of items in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.size>
 pub fn IMap_String_Object::size(self : IMap_String_Object) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1167,6 +1275,8 @@ pub fn IMap_String_Object::size(self : IMap_String_Object) -> UInt raise @Win32R
 
 ///|
 /// `IMap`2::HasKey` (vtable slot 8).
+/// Determines whether the map contains the specified key.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.haskey>
 pub fn IMap_String_Object::has_key(self : IMap_String_Object, key : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1178,6 +1288,8 @@ pub fn IMap_String_Object::has_key(self : IMap_String_Object, key : String) -> B
 
 ///|
 /// `IMap`2::GetView` (vtable slot 9).
+/// Returns an immutable view of the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.getview>
 pub fn IMap_String_Object::get_view(self : IMap_String_Object) -> IMapView_String_Object raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1189,11 +1301,13 @@ pub fn IMap_String_Object::get_view(self : IMap_String_Object) -> IMapView_Strin
 /// IID of the `Windows.Foundation.Collections.IMapView`2` instance returned by `get_view`
 /// (signature `pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`).
 pub fn IMap_String_Object::get_view_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
 /// `IMap`2::Insert` (vtable slot 10).
+/// Inserts or replaces an item in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.insert>
 pub fn IMap_String_Object::insert(self : IMap_String_Object, key : String, value : @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1206,6 +1320,8 @@ pub fn IMap_String_Object::insert(self : IMap_String_Object, key : String, value
 
 ///|
 /// `IMap`2::Remove` (vtable slot 11).
+/// Removes an item from the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.remove>
 pub fn IMap_String_Object::remove(self : IMap_String_Object, key : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1215,6 +1331,8 @@ pub fn IMap_String_Object::remove(self : IMap_String_Object, key : String) -> Un
 
 ///|
 /// `IMap`2::Clear` (vtable slot 12).
+/// Removes all items from the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.clear>
 pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call0(12)
   @Win32Runtime.check_hresult(w_hr)
@@ -1226,6 +1344,8 @@ pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32
 
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, Object>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Represents an immutable view into a map.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1234,7 +1354,7 @@ pub struct IMapView_String_Object {
 ///|
 /// IID of `IMapView`2`.
 pub fn IMapView_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
@@ -1264,6 +1384,8 @@ pub fn IMapView_String_Object::release(self : IMapView_String_Object) -> Unit {
 
 ///|
 /// `IMapView`2::Lookup` (vtable slot 6).
+/// Returns the item at the specified key in the map view.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.lookup>
 pub fn IMapView_String_Object::lookup(self : IMapView_String_Object, key : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1275,6 +1397,8 @@ pub fn IMapView_String_Object::lookup(self : IMapView_String_Object, key : Strin
 
 ///|
 /// `IMapView`2::get_Size` [propget] (vtable slot 7).
+/// Gets the number of elements in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.size>
 pub fn IMapView_String_Object::size(self : IMapView_String_Object) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1284,6 +1408,8 @@ pub fn IMapView_String_Object::size(self : IMapView_String_Object) -> UInt raise
 
 ///|
 /// `IMapView`2::HasKey` (vtable slot 8).
+/// Determines whether the map view contains the specified key.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.haskey>
 pub fn IMapView_String_Object::has_key(self : IMapView_String_Object, key : String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
@@ -1295,6 +1421,8 @@ pub fn IMapView_String_Object::has_key(self : IMapView_String_Object, key : Stri
 
 ///|
 /// `IMapView`2::Split` (vtable slot 9).
+/// Splits the map view into two views.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.split>
 pub fn IMapView_String_Object::split(self : IMapView_String_Object) -> (IMapView_String_Object?, IMapView_String_Object?) raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
@@ -1307,7 +1435,7 @@ pub fn IMapView_String_Object::split(self : IMapView_String_Object) -> (IMapView
 /// IID of the `Windows.Foundation.Collections.IMapView`2` instance returned by `split`
 /// (signature `pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`).
 pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("e480ce40-a338-4ada-adcf-272272e48cb9"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "cinterface(IInspectable)"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1316,6 +1444,8 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Windows.Foundation.Collections.IObservableMap`2<String, Object>` (`pinterface({65df2bf5-bf39-41b5-aebc-5a9d865e472b};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Notifies listeners of dynamic changes to a map, such as when items are added or removed.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap`2>
 pub struct IObservableMap_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1324,7 +1454,7 @@ pub struct IObservableMap_String_Object {
 ///|
 /// IID of `IObservableMap`2`.
 pub fn IObservableMap_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("65df2bf5-bf39-41b5-aebc-5a9d865e472b"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x65DF2BF5U, 0xBF39, 0x41B5, 0xAEBC5A9D865E472BUL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
@@ -1354,6 +1484,8 @@ pub fn IObservableMap_String_Object::release(self : IObservableMap_String_Object
 
 ///|
 /// `IObservableMap`2::add_MapChanged` [event] (vtable slot 6).
+/// Occurs when the map changes.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap-2.mapchanged>
 pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_String_Object, vhnd : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(vhnd)
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1364,6 +1496,8 @@ pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_Strin
 
 ///|
 /// `IObservableMap`2::remove_MapChanged` [event] (vtable slot 7).
+/// Occurs when the map changes.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap-2.mapchanged>
 pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_String_Object, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hr = self.ptr.call1(7, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
@@ -1375,6 +1509,8 @@ pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_St
 
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, Object>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`): an owned interface pointer.
+/// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1383,7 +1519,7 @@ pub struct IKeyValuePair_String_Object {
 ///|
 /// IID of `IKeyValuePair`2`.
 pub fn IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("02b51929-c1c4-4a7e-8940-0312b5c18500"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x02B51929U, 0xC1C4, 0x4A7E, 0x89400312B5C18500UL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
@@ -1413,6 +1549,8 @@ pub fn IKeyValuePair_String_Object::release(self : IKeyValuePair_String_Object) 
 
 ///|
 /// `IKeyValuePair`2::get_Key` [propget] (vtable slot 6).
+/// Gets the key of the key-value pair.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.key>
 pub fn IKeyValuePair_String_Object::key(self : IKeyValuePair_String_Object) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1422,6 +1560,8 @@ pub fn IKeyValuePair_String_Object::key(self : IKeyValuePair_String_Object) -> S
 
 ///|
 /// `IKeyValuePair`2::get_Value` [propget] (vtable slot 7).
+/// Gets the value of the key-value pair.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.value>
 pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1435,6 +1575,8 @@ pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) ->
 
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
+/// Exposes an iterator that supports simple iteration over a collection of a specified type.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1443,7 +1585,7 @@ pub struct IIterable_IKeyValuePair_String_Object {
 ///|
 /// IID of `IIterable`1`.
 pub fn IIterable_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("faa585ea-6214-4217-afda-7f46de5869b3"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFAA585EAU, 0x6214, 0x4217, 0xAFDA7F46DE5869B3UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
 }
 
 ///|
@@ -1473,6 +1615,8 @@ pub fn IIterable_IKeyValuePair_String_Object::release(self : IIterable_IKeyValue
 
 ///|
 /// `IIterable`1::First` (vtable slot 6).
+/// Returns an iterator for the items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_IKeyValuePair_String_Object::first(self : IIterable_IKeyValuePair_String_Object) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1484,7 +1628,7 @@ pub fn IIterable_IKeyValuePair_String_Object::first(self : IIterable_IKeyValuePa
 /// IID of the `Windows.Foundation.Collections.IIterator`1` instance returned by `first`
 /// (signature `pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`).
 pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
 }
 
 // ---------------------------------------------------------------------------
@@ -1493,6 +1637,8 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
 
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
+/// Supports simple iteration over a collection.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1501,7 +1647,7 @@ pub struct IIterator_IKeyValuePair_String_Object {
 ///|
 /// IID of `IIterator`1`.
 pub fn IIterator_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("6a79e863-4300-459a-9966-cbb660963ee1"), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
 }
 
 ///|
@@ -1531,6 +1677,8 @@ pub fn IIterator_IKeyValuePair_String_Object::release(self : IIterator_IKeyValue
 
 ///|
 /// `IIterator`1::get_Current` [propget] (vtable slot 6).
+/// Gets the current item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_IKeyValuePair_String_Object::current(self : IIterator_IKeyValuePair_String_Object) -> IKeyValuePair_String_Object? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1542,11 +1690,13 @@ pub fn IIterator_IKeyValuePair_String_Object::current(self : IIterator_IKeyValue
 /// IID of the `Windows.Foundation.Collections.IKeyValuePair`2` instance returned by `current`
 /// (signature `pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`).
 pub fn IIterator_IKeyValuePair_String_Object::current_result_iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("02b51929-c1c4-4a7e-8940-0312b5c18500"), ["string", "cinterface(IInspectable)"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x02B51929U, 0xC1C4, 0x4A7E, 0x89400312B5C18500UL), ["string", "cinterface(IInspectable)"])
 }
 
 ///|
 /// `IIterator`1::get_HasCurrent` [propget] (vtable slot 7).
+/// Gets a value that indicates whether the iterator refers to a current item or is at the end of the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_IKeyValuePair_String_Object::has_current(self : IIterator_IKeyValuePair_String_Object) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1556,6 +1706,8 @@ pub fn IIterator_IKeyValuePair_String_Object::has_current(self : IIterator_IKeyV
 
 ///|
 /// `IIterator`1::MoveNext` (vtable slot 8).
+/// Advances the iterator to the next item in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_IKeyValuePair_String_Object::move_next(self : IIterator_IKeyValuePair_String_Object) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1565,6 +1717,8 @@ pub fn IIterator_IKeyValuePair_String_Object::move_next(self : IIterator_IKeyVal
 
 ///|
 /// `IIterator`1::GetMany` (vtable slot 9).
+/// Retrieves all items in the collection.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.getmany>
 pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValuePair_String_Object, items : Array[IKeyValuePair_String_Object?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
@@ -1582,6 +1736,8 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
 
 ///|
 /// `Windows.Foundation.Collections.IMapChangedEventArgs`1<String>` (`pinterface({9939f4df-050a-4c0f-aa60-77075f9c4777};string)`): an owned interface pointer.
+/// Provides data for the changed event of a map collection.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs`1>
 pub struct IMapChangedEventArgs_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1590,7 +1746,7 @@ pub struct IMapChangedEventArgs_String {
 ///|
 /// IID of `IMapChangedEventArgs`1`.
 pub fn IMapChangedEventArgs_String::iid() -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(winrt_guid("9939f4df-050a-4c0f-aa60-77075f9c4777"), ["string"])
+  @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9939F4DFU, 0x050A, 0x4C0F, 0xAA6077075F9C4777UL), ["string"])
 }
 
 ///|
@@ -1620,6 +1776,8 @@ pub fn IMapChangedEventArgs_String::release(self : IMapChangedEventArgs_String) 
 
 ///|
 /// `IMapChangedEventArgs`1::get_CollectionChange` [propget] (vtable slot 6).
+/// Gets the type of change that occurred in the map.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs-1.collectionchange>
 pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArgs_String) -> CollectionChange raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1629,6 +1787,8 @@ pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArg
 
 ///|
 /// `IMapChangedEventArgs`1::get_Key` [propget] (vtable slot 7).
+/// Gets the key of the item that changed.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs-1.key>
 pub fn IMapChangedEventArgs_String::key(self : IMapChangedEventArgs_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1642,6 +1802,8 @@ pub fn IMapChangedEventArgs_String::key(self : IMapChangedEventArgs_String) -> S
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.ValueSet`.
+/// Implements a map with keys of type **String** and values of type Object. This class prevents non-serializable types from being put into the map.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.valueset>
 pub const VALUE_SET_CLASS : String = "Windows.Foundation.Collections.ValueSet"
 
@@ -1653,7 +1815,7 @@ pub const VALUE_SET_SIG : String = "rc(Windows.Foundation.Collections.ValueSet;{
 ///|
 /// IID of the default interface `Windows.Foundation.Collections.IPropertySet`.
 pub fn value_set_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("8a43ed9f-f4e6-4421-acf9-1dab2986820c")
+  winrt_guid(0x8A43ED9FU, 0xF4E6, 0x4421, 0xACF91DAB2986820CUL)
 }
 
 ///|
@@ -1670,6 +1832,8 @@ pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure {
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.StringMap`.
+/// An associative collection, also known as a map or a dictionary.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.stringmap>
 pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
 
@@ -1690,6 +1854,8 @@ pub fn string_map_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.PropertySet`.
+/// Represents a property set, which is a set of PropertyValue objects with string keys.
+/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.propertyset>
 pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
 
@@ -1701,7 +1867,7 @@ pub const PROPERTY_SET_SIG : String = "rc(Windows.Foundation.Collections.Propert
 ///|
 /// IID of the default interface `Windows.Foundation.Collections.IPropertySet`.
 pub fn property_set_default_iid() -> @Win32Runtime.Guid {
-  winrt_guid("8a43ed9f-f4e6-4421-acf9-1dab2986820c")
+  winrt_guid(0x8A43ED9FU, 0xF4E6, 0x4421, 0xACF91DAB2986820CUL)
 }
 
 ///|

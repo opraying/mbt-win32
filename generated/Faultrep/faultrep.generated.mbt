@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Faultrep"
 
 ///|
 /// `sizeof(EXCEPTION_POINTERS)` (x64 bytes).
+/// Contains an exception record with a machine-independent description of an exception and a context record with a machine-dependent description of the processor context at the time of the exception.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-exception_pointers>
 pub const SIZEOF_EXCEPTION_POINTERS : Int = 16
 
@@ -19,7 +20,9 @@ pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 
 ///|
 /// Win32 API `ReportFault` (`faultrep.dll`).
+/// Enables an application that performs its own exception handling to report faults to Microsoft.
 /// - `pep`: `*EXCEPTION_POINTERS` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault>
 #cfg(platform="windows")
 #borrow(pep)

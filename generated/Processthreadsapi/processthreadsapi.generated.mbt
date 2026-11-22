@@ -7,18 +7,22 @@ pub const WIN32_PACKAGE : String = "Processthreadsapi"
 
 ///|
 /// `sizeof(FILETIME)` (x64 bytes).
+/// Describes FILETIME and provides syntax, members, and additional remarks.
 /// Docs: <https://learn.microsoft.com/office/client-developer/outlook/mapi/filetime>
 pub const SIZEOF_FILETIME : Int = 8
 ///|
 /// `sizeof(PROCESS_INFORMATION)` (x64 bytes).
+/// Contains information about a newly created process and its primary thread. It is used with the CreateProcess, CreateProcessAsUser, CreateProcessWithLogonW, or CreateProcessWithTokenW function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-process_information>
 pub const SIZEOF_PROCESS_INFORMATION : Int = 24
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 ///|
 /// `sizeof(STARTUPINFOW)` (x64 bytes).
+/// Specifies the window station, desktop, standard handles, and appearance of the main window for a process at creation time. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/ns-processthreadsapi-startupinfow>
 pub const SIZEOF_STARTUPINFOW : Int = 104
 
@@ -113,6 +117,7 @@ pub const STARTF_USESTDHANDLES : UInt32 = 256U
 
 ///|
 /// Win32 API `CreateProcessW` (`KERNEL32.dll`).
+/// Creates a new process and its primary thread. The new process runs in the security context of the calling process. (Unicode)
 /// - `lp_application_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_process_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
@@ -121,6 +126,7 @@ pub const STARTF_USESTDHANDLES : UInt32 = 256U
 /// - `lp_current_directory`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_startup_info`: `*STARTUPINFOW` (buffer)
 /// - `lp_process_information`: `*PROCESS_INFORMATION` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw>
 #cfg(platform="windows")
 #borrow(lp_startup_info, lp_process_information)
@@ -128,31 +134,41 @@ pub extern "C" fn create_process_w(lp_application_name : UInt64, lp_command_line
 
 ///|
 /// Win32 API `GetCurrentProcess` (`KERNEL32.dll`).
+/// Retrieves a pseudo handle for the current process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocess>
 #cfg(platform="windows")
 pub extern "C" fn get_current_process() -> UInt64 = "GetCurrentProcess"
 
 ///|
 /// Win32 API `GetCurrentProcessId` (`KERNEL32.dll`).
+/// Retrieves the process identifier of the calling process.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocessid>
 #cfg(platform="windows")
 pub extern "C" fn get_current_process_id() -> UInt32 = "GetCurrentProcessId"
 
 ///|
 /// Win32 API `GetCurrentThread` (`KERNEL32.dll`).
+/// Retrieves a pseudo handle for the calling thread.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthread>
 #cfg(platform="windows")
 pub extern "C" fn get_current_thread() -> UInt64 = "GetCurrentThread"
 
 ///|
 /// Win32 API `GetCurrentThreadId` (`KERNEL32.dll`).
+/// Retrieves the thread identifier of the calling thread.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentthreadid>
 #cfg(platform="windows")
 pub extern "C" fn get_current_thread_id() -> UInt32 = "GetCurrentThreadId"
 
 ///|
 /// Win32 API `GetExitCodeProcess` (`KERNEL32.dll`).
+/// Retrieves the termination status of the specified process.
 /// - `lp_exit_code`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
@@ -160,7 +176,9 @@ pub extern "C" fn get_exit_code_process_sys(h_process : UInt64, lp_exit_code : B
 
 ///|
 /// Win32 API `GetExitCodeThread` (`KERNEL32.dll`).
+/// Retrieves the termination status of the specified thread.
 /// - `lp_exit_code`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodethread>
 #cfg(platform="windows")
 #borrow(lp_exit_code)
@@ -168,40 +186,52 @@ pub extern "C" fn get_exit_code_thread(h_thread : UInt64, lp_exit_code : Bytes) 
 
 ///|
 /// Win32 API `GetPriorityClass` (`KERNEL32.dll`).
+/// Retrieves the priority class for the specified process. This value, together with the priority value of each thread of the process, determines each thread's base priority level.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getpriorityclass>
 #cfg(platform="windows")
 pub extern "C" fn get_priority_class(h_process : UInt64) -> UInt32 = "GetPriorityClass"
 
 ///|
 /// Win32 API `GetProcessId` (`KERNEL32.dll`).
+/// Retrieves the process identifier of the specified process.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessid>
 #cfg(platform="windows")
 pub extern "C" fn get_process_id(process : UInt64) -> UInt32 = "GetProcessId"
 
 ///|
 /// Win32 API `GetSystemTimes` (`KERNEL32.dll`).
+/// Retrieves system timing information. On a multiprocessor system, the values returned are the sum of the designated times across all processors.
 /// - `lp_idle_time`: `*FILETIME` (addr; optional, 0=NULL)
 /// - `lp_kernel_time`: `*FILETIME` (addr; optional, 0=NULL)
 /// - `lp_user_time`: `*FILETIME` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemtimes>
 #cfg(platform="windows")
 pub extern "C" fn get_system_times(lp_idle_time : UInt64, lp_kernel_time : UInt64, lp_user_time : UInt64) -> Int32 = "GetSystemTimes"
 
 ///|
 /// Win32 API `GetThreadPriority` (`KERNEL32.dll`).
+/// Retrieves the priority value for the specified thread. This value, together with the priority class of the thread's process, determines the thread's base-priority level.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_priority(h_thread : UInt64) -> Int32 = "GetThreadPriority"
 
 ///|
 /// Win32 API `OpenProcess` (`KERNEL32.dll`).
+/// Opens an existing local process object.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess>
 #cfg(platform="windows")
 pub extern "C" fn open_process(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_process_id : UInt32) -> UInt64 = "OpenProcess"
 
 ///|
 /// Win32 API `OpenProcessToken` (`ADVAPI32.dll`).
+/// Opens the access token associated with a process.
 /// - `token_handle`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocesstoken>
 #cfg(platform="windows")
 #borrow(token_handle)
@@ -209,79 +239,104 @@ pub extern "C" fn open_process_token(process_handle : UInt64, desired_access : U
 
 ///|
 /// Win32 API `OpenThread` (`KERNEL32.dll`).
+/// Opens an existing thread object.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-openthread>
 #cfg(platform="windows")
 pub extern "C" fn open_thread(dw_desired_access : UInt32, b_inherit_handle : Int32, dw_thread_id : UInt32) -> UInt64 = "OpenThread"
 
 ///|
 /// Win32 API `ResumeThread` (`KERNEL32.dll`).
+/// Decrements a thread's suspend count. When the suspend count is decremented to zero, the execution of the thread is resumed.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-resumethread>
 #cfg(platform="windows")
 pub extern "C" fn resume_thread(h_thread : UInt64) -> UInt32 = "ResumeThread"
 
 ///|
 /// Win32 API `SetPriorityClass` (`KERNEL32.dll`).
+/// Sets the priority class for the specified process. This value together with the priority value of each thread of the process determines each thread's base priority level.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setpriorityclass>
 #cfg(platform="windows")
 pub extern "C" fn set_priority_class(h_process : UInt64, dw_priority_class : UInt32) -> Int32 = "SetPriorityClass"
 
 ///|
 /// Win32 API `SetThreadPriority` (`KERNEL32.dll`).
+/// Sets the priority value for the specified thread. This value, together with the priority class of the thread's process, determines the thread's base priority level.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_priority(h_thread : UInt64, n_priority : Int32) -> Int32 = "SetThreadPriority"
 
 ///|
 /// Win32 API `SuspendThread` (`KERNEL32.dll`).
+/// Suspends the specified thread.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-suspendthread>
 #cfg(platform="windows")
 pub extern "C" fn suspend_thread(h_thread : UInt64) -> UInt32 = "SuspendThread"
 
 ///|
 /// Win32 API `SwitchToThread` (`KERNEL32.dll`).
+/// Causes the calling thread to yield execution to another thread that is ready to run on the current processor. The operating system selects the next thread to be executed.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-switchtothread>
 #cfg(platform="windows")
 pub extern "C" fn switch_to_thread() -> Int32 = "SwitchToThread"
 
 ///|
 /// Win32 API `TerminateProcess` (`KERNEL32.dll`).
+/// Terminates the specified process and all of its threads.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
 #cfg(platform="windows")
 pub extern "C" fn terminate_process_sys(h_process : UInt64, u_exit_code : UInt32) -> Int32 = "TerminateProcess"
 
 ///|
 /// Win32 API `TerminateThread` (`KERNEL32.dll`).
+/// Terminates a thread.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminatethread>
 #cfg(platform="windows")
 pub extern "C" fn terminate_thread(h_thread : UInt64, dw_exit_code : UInt32) -> Int32 = "TerminateThread"
 
 ///|
 /// Win32 API `TlsAlloc` (`KERNEL32.dll`).
+/// Allocates a thread local storage (TLS) index. Any thread of the process can subsequently use this index to store and retrieve values that are local to the thread, because each thread receives its own slot for the index.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsalloc>
 #cfg(platform="windows")
 pub extern "C" fn tls_alloc() -> UInt32 = "TlsAlloc"
 
 ///|
 /// Win32 API `TlsFree` (`KERNEL32.dll`).
+/// Releases a thread local storage (TLS) index, making it available for reuse.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsfree>
 #cfg(platform="windows")
 pub extern "C" fn tls_free_sys(dw_tls_index : UInt32) -> Int32 = "TlsFree"
 
 ///|
 /// Win32 API `TlsGetValue` (`KERNEL32.dll`).
+/// Retrieves the value in the calling thread's thread local storage (TLS) slot for the specified TLS index. Each thread of a process has its own slot for each TLS index.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsgetvalue>
 #cfg(platform="windows")
 pub extern "C" fn tls_get_value(dw_tls_index : UInt32) -> UInt64 = "TlsGetValue"
 
 ///|
 /// Win32 API `TlsSetValue` (`KERNEL32.dll`).
+/// Stores a value in the calling thread's thread local storage (TLS) slot for the specified TLS index. Each thread of a process has its own slot for each TLS index.
 /// - `lp_tls_value`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>
 #cfg(platform="windows")
 pub extern "C" fn tls_set_value_sys(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Int32 = "TlsSetValue"
 
 ///|
 /// `GetExitCodeProcess` (`KERNEL32.dll`), idiomatic form of the raw `get_exit_code_process_sys`.
+/// Retrieves the termination status of the specified process.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -302,6 +357,7 @@ pub fn get_exit_code_process(process : UInt64) -> UInt32 raise @Win32Runtime.Win
 
 ///|
 /// `TerminateProcess` (`KERNEL32.dll`), idiomatic form of the raw `terminate_process_sys`.
+/// Terminates the specified process and all of its threads.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess>
@@ -320,6 +376,7 @@ pub fn terminate_process(process : UInt64, exit_code : UInt32) -> Unit raise @Wi
 
 ///|
 /// `TlsFree` (`KERNEL32.dll`), idiomatic form of the raw `tls_free_sys`.
+/// Releases a thread local storage (TLS) index, making it available for reuse.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsfree>
@@ -337,6 +394,7 @@ pub fn tls_free(tls_index : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `TlsSetValue` (`KERNEL32.dll`), idiomatic form of the raw `tls_set_value_sys`.
+/// Stores a value in the calling thread's thread local storage (TLS) slot for the specified TLS index. Each thread of a process has its own slot for each TLS index.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlssetvalue>

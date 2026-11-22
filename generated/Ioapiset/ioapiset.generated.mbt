@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Ioapiset"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(OVERLAPPED_ENTRY)` (x64 bytes).
+/// Contains the information returned by a call to the GetQueuedCompletionStatusEx function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped_entry>
 pub const SIZEOF_OVERLAPPED_ENTRY : Int = 32
 
@@ -41,44 +43,56 @@ pub const OFF_OVERLAPPED_ENTRY_dwNumberOfBytesTransferred : Int = 24
 
 ///|
 /// Win32 API `CancelIo` (`KERNEL32.dll`).
+/// Cancels all pending input and output (I/O) operations that are issued by the calling thread for the specified file.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_io_sys(h_file : UInt64) -> Int32 = "CancelIo"
 
 ///|
 /// Win32 API `CancelIoEx` (`KERNEL32.dll`).
+/// Marks any outstanding I/O operations for the specified file handle. The function only cancels I/O operations in the current process, regardless of which thread created the I/O operation.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelioex>
 #cfg(platform="windows")
 pub extern "C" fn cancel_io_ex_sys(h_file : UInt64, lp_overlapped : UInt64) -> Int32 = "CancelIoEx"
 
 ///|
 /// Win32 API `CancelSynchronousIo` (`KERNEL32.dll`).
+/// Marks pending synchronous I/O operations that are issued by the specified thread as canceled.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelsynchronousio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_synchronous_io_sys(h_thread : UInt64) -> Int32 = "CancelSynchronousIo"
 
 ///|
 /// Win32 API `CreateIoCompletionPort` (`KERNEL32.dll`).
+/// Creates an input/output (I/O) completion port and associates it with a specified file handle, or creates an I/O completion port that is not yet associated with a file handle, allowing association at a later time.
 /// - `existing_completion_port`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-createiocompletionport>
 #cfg(platform="windows")
 pub extern "C" fn create_io_completion_port_sys(file_handle : UInt64, existing_completion_port : UInt64, completion_key : UInt64, number_of_concurrent_threads : UInt32) -> UInt64 = "CreateIoCompletionPort"
 
 ///|
 /// Win32 API `DeviceIoControl` (`KERNEL32.dll`).
+/// Sends a control code directly to a specified device driver, causing the corresponding device to perform the corresponding operation.
 /// - `lp_in_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_out_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_bytes_returned`: ptr (addr; optional, 0=NULL)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-deviceiocontrol>
 #cfg(platform="windows")
 pub extern "C" fn device_io_control_sys(h_device : UInt64, dw_io_control_code : UInt32, lp_in_buffer : UInt64, n_in_buffer_size : UInt32, lp_out_buffer : UInt64, n_out_buffer_size : UInt32, lp_bytes_returned : UInt64, lp_overlapped : UInt64) -> Int32 = "DeviceIoControl"
 
 ///|
 /// Win32 API `GetOverlappedResult` (`KERNEL32.dll`).
+/// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
 /// - `lp_number_of_bytes_transferred`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresult>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_transferred)
@@ -86,8 +100,10 @@ pub extern "C" fn get_overlapped_result_sys(h_file : UInt64, lp_overlapped : UIn
 
 ///|
 /// Win32 API `GetOverlappedResultEx` (`KERNEL32.dll`).
+/// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device within the specified time-out interval. The calling thread can perform an alertable wait.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
 /// - `lp_number_of_bytes_transferred`: ptr (buffer)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresultex>
 #cfg(platform="windows")
 #borrow(lp_number_of_bytes_transferred)
@@ -95,9 +111,11 @@ pub extern "C" fn get_overlapped_result_ex_sys(h_file : UInt64, lp_overlapped : 
 
 ///|
 /// Win32 API `GetQueuedCompletionStatus` (`KERNEL32.dll`).
+/// Attempts to dequeue an I/O completion packet from the specified I/O completion port.
 /// - `lp_number_of_bytes_transferred`: ptr (buffer)
 /// - `lp_completion_key`: ptr (buffer)
 /// - `lp_overlapped`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatus>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -106,8 +124,10 @@ pub extern "C" fn get_queued_completion_status_sys(completion_port : UInt64, lp_
 
 ///|
 /// Win32 API `GetQueuedCompletionStatusEx` (`KERNEL32.dll`).
+/// Retrieves multiple completion port entries simultaneously.
 /// - `lp_completion_port_entries`: `*OVERLAPPED_ENTRY` (buffer)
 /// - `ul_num_entries_removed`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatusex>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -116,13 +136,16 @@ pub extern "C" fn get_queued_completion_status_ex_sys(completion_port : UInt64, 
 
 ///|
 /// Win32 API `PostQueuedCompletionStatus` (`KERNEL32.dll`).
+/// Posts an I/O completion packet to an I/O completion port.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus>
 #cfg(platform="windows")
 pub extern "C" fn post_queued_completion_status_sys(completion_port : UInt64, dw_number_of_bytes_transferred : UInt32, dw_completion_key : UInt64, lp_overlapped : UInt64) -> Int32 = "PostQueuedCompletionStatus"
 
 ///|
 /// `CancelIo` (`KERNEL32.dll`), idiomatic form of the raw `cancel_io_sys`.
+/// Cancels all pending input and output (I/O) operations that are issued by the calling thread for the specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelio>
@@ -140,6 +163,7 @@ pub fn cancel_io(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `CancelIoEx` (`KERNEL32.dll`), idiomatic form of the raw `cancel_io_ex_sys`.
+/// Marks any outstanding I/O operations for the specified file handle. The function only cancels I/O operations in the current process, regardless of which thread created the I/O operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelioex>
@@ -158,6 +182,7 @@ pub fn cancel_io_ex(file : UInt64, overlapped? : UInt64 = 0UL) -> Unit raise @Wi
 
 ///|
 /// `CancelSynchronousIo` (`KERNEL32.dll`), idiomatic form of the raw `cancel_synchronous_io_sys`.
+/// Marks pending synchronous I/O operations that are issued by the specified thread as canceled.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelsynchronousio>
@@ -175,6 +200,7 @@ pub fn cancel_synchronous_io(thread : UInt64) -> Unit raise @Win32Runtime.Win32F
 
 ///|
 /// `CreateIoCompletionPort` (`KERNEL32.dll`), idiomatic form of the raw `create_io_completion_port_sys`.
+/// Creates an input/output (I/O) completion port and associates it with a specified file handle, or creates an I/O completion port that is not yet associated with a file handle, allowing association at a later time.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-createiocompletionport>
@@ -195,6 +221,7 @@ pub fn create_io_completion_port(file_handle : UInt64, completion_key : UInt64, 
 
 ///|
 /// `DeviceIoControl` (`KERNEL32.dll`), idiomatic form of the raw `device_io_control_sys`.
+/// Sends a control code directly to a specified device driver, causing the corresponding device to perform the corresponding operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -223,6 +250,7 @@ pub fn device_io_control(device : UInt64, io_control_code : UInt32, in_buffer_si
 
 ///|
 /// `GetOverlappedResult` (`KERNEL32.dll`), idiomatic form of the raw `get_overlapped_result_sys`.
+/// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -245,6 +273,7 @@ pub fn get_overlapped_result(file : UInt64, overlapped : UInt64, wait : Bool) ->
 
 ///|
 /// `GetOverlappedResultEx` (`KERNEL32.dll`), idiomatic form of the raw `get_overlapped_result_ex_sys`.
+/// Retrieves the results of an overlapped operation on the specified file, named pipe, or communications device within the specified time-out interval. The calling thread can perform an alertable wait.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -268,6 +297,7 @@ pub fn get_overlapped_result_ex(file : UInt64, overlapped : UInt64, milliseconds
 
 ///|
 /// `GetQueuedCompletionStatus` (`KERNEL32.dll`), idiomatic form of the raw `get_queued_completion_status_sys`.
+/// Attempts to dequeue an I/O completion packet from the specified I/O completion port.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -291,6 +321,7 @@ pub fn get_queued_completion_status(completion_port : UInt64, milliseconds : UIn
 
 ///|
 /// `GetQueuedCompletionStatusEx` (`KERNEL32.dll`), idiomatic form of the raw `get_queued_completion_status_ex_sys`.
+/// Retrieves multiple completion port entries simultaneously.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -315,6 +346,7 @@ pub fn get_queued_completion_status_ex(completion_port : UInt64, completion_port
 
 ///|
 /// `PostQueuedCompletionStatus` (`KERNEL32.dll`), idiomatic form of the raw `post_queued_completion_status_sys`.
+/// Posts an I/O completion packet to an I/O completion port.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus>

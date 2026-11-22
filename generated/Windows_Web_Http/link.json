@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Windows_Web_Http",
+  "dlls": [],
+  "msvc_libs": ["runtimeobject.lib", "ole32.lib"]
+}

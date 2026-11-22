@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Fileapi"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 ///|
 /// `sizeof(WIN32_FIND_DATAW)` (x64 bytes).
+/// Contains information about the file that is found by the FindFirstFile, FindFirstFileEx, or FindNextFile function. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-win32_find_dataw>
 pub const SIZEOF_WIN32_FIND_DATAW : Int = 592
 
@@ -72,60 +75,76 @@ pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int = 564
 
 ///|
 /// Win32 API `AreFileApisANSI` (`KERNEL32.dll`).
+/// Determines whether the file I/O functions are using the ANSI or OEM character set code page.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-arefileapisansi>
 #cfg(platform="windows")
 pub extern "C" fn are_file_apis_ansi() -> Int32 = "AreFileApisANSI"
 
 ///|
 /// Win32 API `CreateDirectoryW` (`KERNEL32.dll`).
+/// Creates a new directory. (CreateDirectoryW)
 /// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createdirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn create_directory_w(lp_path_name : UInt64, lp_security_attributes : UInt64) -> Int32 = "CreateDirectoryW"
 
 ///|
 /// Win32 API `CreateFileA` (`KERNEL32.dll`).
+/// Creates or opens a file or I/O device. The most commonly used I/O devices are as follows:_file, file stream, directory, physical disk, volume, console buffer, tape drive, communications resource, mailslot, and pipe. (ANSI)
 /// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilea>
 #cfg(platform="windows")
 pub extern "C" fn create_file_a(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> UInt64 = "CreateFileA"
 
 ///|
 /// Win32 API `CreateFileW` (`KERNEL32.dll`).
+/// Creates or opens a file or I/O device. The most commonly used I/O devices are as follows:_file, file stream, directory, physical disk, volume, console buffer, tape drive, communications resource, mailslot, and pipe. (Unicode)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilew>
 #cfg(platform="windows")
 pub extern "C" fn create_file_w(lp_file_name : UInt64, dw_desired_access : UInt32, dw_share_mode : UInt32, lp_security_attributes : UInt64, dw_creation_disposition : UInt32, dw_flags_and_attributes : UInt32, h_template_file : UInt64) -> UInt64 = "CreateFileW"
 
 ///|
 /// Win32 API `DeleteFileA` (`KERNEL32.dll`).
+/// Deletes an existing file. (DeleteFileA)
 /// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilea>
 #cfg(platform="windows")
 pub extern "C" fn delete_file_a(lp_file_name : UInt64) -> Int32 = "DeleteFileA"
 
 ///|
 /// Win32 API `DeleteFileW` (`KERNEL32.dll`).
+/// Deletes an existing file. (DeleteFileW)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilew>
 #cfg(platform="windows")
 pub extern "C" fn delete_file_w(lp_file_name : UInt64) -> Int32 = "DeleteFileW"
 
 ///|
 /// Win32 API `FindClose` (`KERNEL32.dll`).
+/// Closes a file search handle opened by the FindFirstFile, FindFirstFileEx, FindFirstFileNameW, FindFirstFileNameTransactedW, FindFirstFileTransacted, FindFirstStreamTransactedW, or FindFirstStreamW functions.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
 #cfg(platform="windows")
 pub extern "C" fn find_close_sys(h_find_file : UInt64) -> Int32 = "FindClose"
 
 ///|
 /// Win32 API `FindFirstFileW` (`KERNEL32.dll`).
+/// Searches a directory for a file or subdirectory with a name that matches a specific name (or partial name if wildcards are used). (Unicode)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_find_file_data`: `*WIN32_FIND_DATAW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findfirstfilew>
 #cfg(platform="windows")
 #borrow(lp_find_file_data)
@@ -133,7 +152,9 @@ pub extern "C" fn find_first_file_w(lp_file_name : UInt64, lp_find_file_data : B
 
 ///|
 /// Win32 API `FindNextFileW` (`KERNEL32.dll`).
+/// Continues a file search from a previous call to the FindFirstFile, FindFirstFileEx, or FindFirstFileTransacted functions. (Unicode)
 /// - `lp_find_file_data`: `*WIN32_FIND_DATAW` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findnextfilew>
 #cfg(platform="windows")
 #borrow(lp_find_file_data)
@@ -141,44 +162,56 @@ pub extern "C" fn find_next_file_w(h_find_file : UInt64, lp_find_file_data : Byt
 
 ///|
 /// Win32 API `FlushFileBuffers` (`KERNEL32.dll`).
+/// Flushes the buffers of a specified file and causes all buffered data to be written to a file.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
 #cfg(platform="windows")
 pub extern "C" fn flush_file_buffers_sys(h_file : UInt64) -> Int32 = "FlushFileBuffers"
 
 ///|
 /// Win32 API `GetDiskFreeSpaceExW` (`KERNEL32.dll`).
+/// Retrieves information about the amount of space that is available on a disk volume, which is the total amount of space, the total amount of free space, and the total amount of free space available to the user that is associated with the calling thread. (Unicode)
 /// - `lp_directory_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_free_bytes_available_to_caller`: ptr (addr; optional, 0=NULL)
 /// - `lp_total_number_of_bytes`: ptr (addr; optional, 0=NULL)
 /// - `lp_total_number_of_free_bytes`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getdiskfreespaceexw>
 #cfg(platform="windows")
 pub extern "C" fn get_disk_free_space_ex_w(lp_directory_name : UInt64, lp_free_bytes_available_to_caller : UInt64, lp_total_number_of_bytes : UInt64, lp_total_number_of_free_bytes : UInt64) -> Int32 = "GetDiskFreeSpaceExW"
 
 ///|
 /// Win32 API `GetFileAttributesA` (`KERNEL32.dll`).
+/// Retrieves file system attributes for a specified file or directory. (ANSI)
 /// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_attributes_a(lp_file_name : UInt64) -> UInt32 = "GetFileAttributesA"
 
 ///|
 /// Win32 API `GetFileAttributesW` (`KERNEL32.dll`).
+/// Retrieves file system attributes for a specified file or directory. (Unicode)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesw>
 #cfg(platform="windows")
 pub extern "C" fn get_file_attributes_w(lp_file_name : UInt64) -> UInt32 = "GetFileAttributesW"
 
 ///|
 /// Win32 API `GetFileSize` (`KERNEL32.dll`).
+/// Retrieves the size of the specified file, in bytes.
 /// - `lp_file_size_high`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesize>
 #cfg(platform="windows")
 pub extern "C" fn get_file_size(h_file : UInt64, lp_file_size_high : UInt64) -> UInt32 = "GetFileSize"
 
 ///|
 /// Win32 API `GetFileSizeEx` (`KERNEL32.dll`).
+/// Retrieves the size of the specified file.
 /// - `lp_file_size`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfilesizeex>
 #cfg(platform="windows")
 #borrow(lp_file_size)
@@ -186,51 +219,65 @@ pub extern "C" fn get_file_size_ex_sys(h_file : UInt64, lp_file_size : Bytes) ->
 
 ///|
 /// Win32 API `GetFileType` (`KERNEL32.dll`).
+/// Retrieves the file type of the specified file.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfiletype>
 #cfg(platform="windows")
 pub extern "C" fn get_file_type(h_file : UInt64) -> UInt32 = "GetFileType"
 
 ///|
 /// Win32 API `GetFullPathNameW` (`KERNEL32.dll`).
+/// Retrieves the full path and file name of the specified file. (Unicode)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_file_part`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfullpathnamew>
 #cfg(platform="windows")
 pub extern "C" fn get_full_path_name_w(lp_file_name : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "GetFullPathNameW"
 
 ///|
 /// Win32 API `GetLogicalDriveStringsW` (`KERNEL32.dll`).
+/// Fills a buffer with strings that specify valid drives in the system. (GetLogicalDriveStringsW)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getlogicaldrivestringsw>
 #cfg(platform="windows")
 pub extern "C" fn get_logical_drive_strings_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetLogicalDriveStringsW"
 
 ///|
 /// Win32 API `GetLogicalDrives` (`KERNEL32.dll`).
+/// Retrieves a bitmask representing the currently available disk drives.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getlogicaldrives>
 #cfg(platform="windows")
 pub extern "C" fn get_logical_drives() -> UInt32 = "GetLogicalDrives"
 
 ///|
 /// Win32 API `GetTempPathA` (`KERNEL32.dll`).
+/// Retrieves the path of the directory designated for temporary files. (ANSI)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-gettemppatha>
 #cfg(platform="windows")
 pub extern "C" fn get_temp_path_a(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetTempPathA"
 
 ///|
 /// Win32 API `GetTempPathW` (`KERNEL32.dll`).
+/// Retrieves the path of the directory designated for temporary files. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-gettemppathw>
 #cfg(platform="windows")
 pub extern "C" fn get_temp_path_w(n_buffer_length : UInt32, lp_buffer : UInt64) -> UInt32 = "GetTempPathW"
 
 ///|
 /// Win32 API `ReadFile` (`KERNEL32.dll`).
+/// Reads data from the specified file or input/output (I/O) device. Reads occur at the position specified by the file pointer if supported by the device.
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_number_of_bytes_read`: ptr (addr; optional, 0=NULL)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-readfile>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -238,29 +285,37 @@ pub extern "C" fn read_file(h_file : UInt64, lp_buffer : UInt64, n_number_of_byt
 
 ///|
 /// Win32 API `RemoveDirectoryW` (`KERNEL32.dll`).
+/// Deletes an existing empty directory. (Unicode)
 /// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-removedirectoryw>
 #cfg(platform="windows")
 pub extern "C" fn remove_directory_w(lp_path_name : UInt64) -> Int32 = "RemoveDirectoryW"
 
 ///|
 /// Win32 API `SetEndOfFile` (`KERNEL32.dll`).
+/// Sets the physical file size for the specified file to the current position of the file pointer.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
 #cfg(platform="windows")
 pub extern "C" fn set_end_of_file_sys(h_file : UInt64) -> Int32 = "SetEndOfFile"
 
 ///|
 /// Win32 API `SetFilePointerEx` (`KERNEL32.dll`).
+/// Moves the file pointer of the specified file. (SetFilePointerEx)
 /// - `lp_new_file_pointer`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>
 #cfg(platform="windows")
 pub extern "C" fn set_file_pointer_ex_sys(h_file : UInt64, li_distance_to_move : Int64, lp_new_file_pointer : UInt64, dw_move_method : UInt32) -> Int32 = "SetFilePointerEx"
 
 ///|
 /// Win32 API `WriteFile` (`KERNEL32.dll`).
+/// Writes data to the specified file or input/output (I/O) device.
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lp_number_of_bytes_written`: ptr (addr; optional, 0=NULL)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-writefile>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -268,6 +323,7 @@ pub extern "C" fn write_file(h_file : UInt64, lp_buffer : UInt64, n_number_of_by
 
 ///|
 /// `CreateDirectoryW` (`KERNEL32.dll`), idiomatic form of the raw `create_directory_w`.
+/// Creates a new directory. (CreateDirectoryW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createdirectoryw>
@@ -288,6 +344,7 @@ pub fn create_directory(path_name : String, security_attributes? : UInt64 = 0UL)
 
 ///|
 /// `CreateFileW` (`KERNEL32.dll`), idiomatic form of the raw `create_file_w`.
+/// Creates or opens a file or I/O device. The most commonly used I/O devices are as follows:_file, file stream, directory, physical disk, volume, console buffer, tape drive, communications resource, mailslot, and pipe. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilew>
@@ -313,6 +370,7 @@ pub fn create_file(file_name : String, desired_access : UInt32, share_mode : UIn
 
 ///|
 /// `DeleteFileW` (`KERNEL32.dll`), idiomatic form of the raw `delete_file_w`.
+/// Deletes an existing file. (DeleteFileW)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-deletefilew>
@@ -332,6 +390,7 @@ pub fn delete_file(file_name : String) -> Unit raise @Win32Runtime.Win32Failure 
 
 ///|
 /// `FindClose` (`KERNEL32.dll`), idiomatic form of the raw `find_close_sys`.
+/// Closes a file search handle opened by the FindFirstFile, FindFirstFileEx, FindFirstFileNameW, FindFirstFileNameTransactedW, FindFirstFileTransacted, FindFirstStreamTransactedW, or FindFirstStreamW functions.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-findclose>
@@ -349,6 +408,7 @@ pub fn find_close(find_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `FlushFileBuffers` (`KERNEL32.dll`), idiomatic form of the raw `flush_file_buffers_sys`.
+/// Flushes the buffers of a specified file and causes all buffered data to be written to a file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers>
@@ -366,6 +426,7 @@ pub fn flush_file_buffers(file : UInt64) -> Unit raise @Win32Runtime.Win32Failur
 
 ///|
 /// `GetDiskFreeSpaceExW` (`KERNEL32.dll`), idiomatic form of the raw `get_disk_free_space_ex_w`.
+/// Retrieves information about the amount of space that is available on a disk volume, which is the total amount of space, the total amount of free space, and the total amount of free space available to the user that is associated with the calling thread. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` values.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -393,6 +454,7 @@ pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt
 
 ///|
 /// `GetFileAttributesW` (`KERNEL32.dll`), idiomatic form of the raw `get_file_attributes_w`.
+/// Retrieves file system attributes for a specified file or directory. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getfileattributesw>
 #cfg(platform="windows")
@@ -411,6 +473,7 @@ pub fn get_file_attributes(file_name : String) -> UInt32 {
 
 ///|
 /// `GetFileSizeEx` (`KERNEL32.dll`), idiomatic form of the raw `get_file_size_ex_sys`.
+/// Retrieves the size of the specified file.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -431,6 +494,7 @@ pub fn get_file_size_ex(file : UInt64) -> Int64 raise @Win32Runtime.Win32Failure
 
 ///|
 /// `RemoveDirectoryW` (`KERNEL32.dll`), idiomatic form of the raw `remove_directory_w`.
+/// Deletes an existing empty directory. (Unicode)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-removedirectoryw>
@@ -450,6 +514,7 @@ pub fn remove_directory(path_name : String) -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 /// `SetEndOfFile` (`KERNEL32.dll`), idiomatic form of the raw `set_end_of_file_sys`.
+/// Sets the physical file size for the specified file to the current position of the file pointer.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-setendoffile>
@@ -467,6 +532,7 @@ pub fn set_end_of_file(file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `SetFilePointerEx` (`KERNEL32.dll`), idiomatic form of the raw `set_file_pointer_ex_sys`.
+/// Moves the file pointer of the specified file. (SetFilePointerEx)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

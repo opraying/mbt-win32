@@ -7,34 +7,42 @@ pub const WIN32_PACKAGE : String = "Http"
 
 ///|
 /// `sizeof(HTTPAPI_VERSION)` (x64 bytes).
+/// Defines the version of the HTTP Server API.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-httpapi_version>
 pub const SIZEOF_HTTPAPI_VERSION : Int = 4
 ///|
 /// `sizeof(HTTP_CACHE_POLICY)` (x64 bytes).
+/// Used to define a cache policy associated with a cached response fragment.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_cache_policy>
 pub const SIZEOF_HTTP_CACHE_POLICY : Int = 8
 ///|
 /// `sizeof(HTTP_DATA_CHUNK)` (x64 bytes).
+/// Represents an individual block of data either in memory, in a file, or in the HTTP Server API response-fragment cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_data_chunk>
 pub const SIZEOF_HTTP_DATA_CHUNK : Int = 32
 ///|
 /// `sizeof(HTTP_LOG_DATA)` (x64 bytes).
+/// Contains a value that specifies the type of the log data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_log_data>
 pub const SIZEOF_HTTP_LOG_DATA : Int = 4
 ///|
 /// `sizeof(HTTP_REQUEST_V2)` (x64 bytes).
+/// Extends the HTTP_REQUEST_V1 request structure with more information about the request.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_v2>
 pub const SIZEOF_HTTP_REQUEST_V2 : Int = 864
 ///|
 /// `sizeof(HTTP_RESPONSE_V2)` (x64 bytes).
+/// Extends the HTTP version 1.0 response structure with more information for the response.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_v2>
 pub const SIZEOF_HTTP_RESPONSE_V2 : Int = 568
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -101,35 +109,45 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `HttpAddUrlToUrlGroup` (`HTTPAPI.dll`).
+/// Adds the specified URL to the URL Group identified by the URL Group ID.
 /// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddurltourlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_add_url_to_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, url_context : UInt64, reserved : UInt32) -> UInt32 = "HttpAddUrlToUrlGroup"
 
 ///|
 /// Win32 API `HttpCloseRequestQueue` (`HTTPAPI.dll`).
+/// Closes the handle to the specified request queue created by HttpCreateRequestQueue.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloserequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_close_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpCloseRequestQueue"
 
 ///|
 /// Win32 API `HttpCloseServerSession` (`HTTPAPI.dll`).
+/// Deletes the server session identified by the server session ID.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseserversession>
 #cfg(platform="windows")
 pub extern "C" fn http_close_server_session(server_session_id : UInt64) -> UInt32 = "HttpCloseServerSession"
 
 ///|
 /// Win32 API `HttpCloseUrlGroup` (`HTTPAPI.dll`).
+/// Closes the URL Group identified by the URL Group ID.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_close_url_group(url_group_id : UInt64) -> UInt32 = "HttpCloseUrlGroup"
 
 ///|
 /// Win32 API `HttpCreateRequestQueue` (`HTTPAPI.dll`).
+/// Creates a new request queue or opens an existing request queue.
 /// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `request_queue_handle`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreaterequestqueue>
 #cfg(platform="windows")
 #borrow(request_queue_handle)
@@ -137,8 +155,10 @@ pub extern "C" fn http_create_request_queue(version : UInt32, name : UInt64, sec
 
 ///|
 /// Win32 API `HttpCreateServerSession` (`HTTPAPI.dll`).
+/// Creates a server session for the specified version.
 /// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
 /// - `server_session_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateserversession>
 #cfg(platform="windows")
 #borrow(server_session_id)
@@ -146,7 +166,9 @@ pub extern "C" fn http_create_server_session(version : UInt32, server_session_id
 
 ///|
 /// Win32 API `HttpCreateUrlGroup` (`HTTPAPI.dll`).
+/// Creates a URL Group under the specified server session.
 /// - `p_url_group_id`: ptr (buffer)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateurlgroup>
 #cfg(platform="windows")
 #borrow(p_url_group_id)
@@ -154,23 +176,28 @@ pub extern "C" fn http_create_url_group(server_session_id : UInt64, p_url_group_
 
 ///|
 /// Win32 API `HttpInitialize` (`HTTPAPI.dll`).
+/// The HttpInitialize function initializes the HTTP Server API driver, starts it, if it has not already been started, and allocates data structures for the calling application to support response-queue creation and other operations.
 /// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpinitialize>
 #cfg(platform="windows")
 pub extern "C" fn http_initialize(version : UInt32, flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpInitialize"
 
 ///|
 /// Win32 API `HttpIsFeatureSupported` (`HTTPAPI.dll`).
+/// Checks whether a particular feature is supported.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpisfeaturesupported>
 #cfg(platform="windows")
 pub extern "C" fn http_is_feature_supported(feature_id : Int32) -> Int32 = "HttpIsFeatureSupported"
 
 ///|
 /// Win32 API `HttpReceiveHttpRequest` (`HTTPAPI.dll`).
+/// Retrieves the next available HTTP request from the specified request queue either synchronously or asynchronously.
 /// - `request_buffer`: `*HTTP_REQUEST_V2` (buffer)
 /// - `bytes_returned`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceivehttprequest>
 #cfg(platform="windows")
 #borrow(request_buffer)
@@ -178,28 +205,34 @@ pub extern "C" fn http_receive_http_request(request_queue_handle : UInt64, reque
 
 ///|
 /// Win32 API `HttpReceiveRequestEntityBody` (`HTTPAPI.dll`).
+/// Receives additional entity body data for a specified HTTP request.
 /// - `entity_buffer`: ptr (addr; 0=NULL)
 /// - `bytes_returned`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceiverequestentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_receive_request_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_buffer : UInt64, entity_buffer_length : UInt32, bytes_returned : UInt64, overlapped : UInt64) -> UInt32 = "HttpReceiveRequestEntityBody"
 
 ///|
 /// Win32 API `HttpRemoveUrlFromUrlGroup` (`HTTPAPI.dll`).
+/// Removes the specified URL from the group identified by the URL Group ID.
 /// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpremoveurlfromurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_remove_url_from_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, flags : UInt32) -> UInt32 = "HttpRemoveUrlFromUrlGroup"
 
 ///|
 /// Win32 API `HttpSendHttpResponse` (`HTTPAPI.dll`).
+/// Sends an HTTP response to the specified HTTP request.
 /// - `http_response`: `*HTTP_RESPONSE_V2` (buffer)
 /// - `cache_policy`: `*HTTP_CACHE_POLICY` (addr; optional, 0=NULL)
 /// - `bytes_sent`: ptr (addr; optional, 0=NULL)
 /// - `reserved1`: ptr (addr; reserved, pass 0)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendhttpresponse>
 #cfg(platform="windows")
 #borrow(http_response)
@@ -207,24 +240,30 @@ pub extern "C" fn http_send_http_response(request_queue_handle : UInt64, request
 
 ///|
 /// Win32 API `HttpSendResponseEntityBody` (`HTTPAPI.dll`).
+/// Sends entity-body data associated with an HTTP response.
 /// - `entity_chunks`: `*HTTP_DATA_CHUNK` (addr; optional, 0=NULL)
 /// - `bytes_sent`: ptr (addr; optional, 0=NULL)
 /// - `reserved1`: ptr (addr; reserved, pass 0)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendresponseentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_send_response_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_chunk_count : UInt16, entity_chunks : UInt64, bytes_sent : UInt64, reserved1 : UInt64, reserved2 : UInt32, overlapped : UInt64, log_data : UInt64) -> UInt32 = "HttpSendResponseEntityBody"
 
 ///|
 /// Win32 API `HttpShutdownRequestQueue` (`HTTPAPI.dll`).
+/// Stops queuing requests for the specified request queue process.
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpshutdownrequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_shutdown_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpShutdownRequestQueue"
 
 ///|
 /// Win32 API `HttpTerminate` (`HTTPAPI.dll`).
+/// Cleans up resources used by the HTTP Server API to process calls by an application.
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
+/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpterminate>
 #cfg(platform="windows")
 pub extern "C" fn http_terminate(flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpTerminate"

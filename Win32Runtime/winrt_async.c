@@ -18,6 +18,7 @@
 // On non-Windows hosts the event is replaced by the status flag alone (no
 // blocking wait), which is enough for host unit tests of the COM lifecycle.
 
+#include "win32_target.generated.h" /* windows-target.toml floor; before <windows.h> */
 #include <moonbit.h>
 #include <stdint.h>
 #include <stdlib.h>

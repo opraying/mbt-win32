@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Winusb"
 
 ///|
 /// `sizeof(OVERLAPPED)` (x64 bytes).
+/// Contains information used in asynchronous (or overlapped) input and output (I/O).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped>
 pub const SIZEOF_OVERLAPPED : Int = 32
 ///|
@@ -14,10 +15,12 @@ pub const SIZEOF_OVERLAPPED : Int = 32
 pub const SIZEOF_USB_INTERFACE_DESCRIPTOR : Int = 9
 ///|
 /// `sizeof(WINUSB_PIPE_INFORMATION)` (x64 bytes).
+/// The WINUSB_PIPE_INFORMATION structure contains pipe information that the WinUsb_QueryPipe routine retrieves.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusbio/ns-winusbio-winusb_pipe_information>
 pub const SIZEOF_WINUSB_PIPE_INFORMATION : Int = 12
 ///|
 /// `sizeof(WINUSB_SETUP_PACKET)` (x64 bytes).
+/// The WINUSB_SETUP_PACKET structure describes a USB setup packet.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/ns-winusb-winusb_setup_packet>
 pub const SIZEOF_WINUSB_SETUP_PACKET : Int = 8
 
@@ -90,12 +93,14 @@ pub const OFF_WINUSB_SETUP_PACKET_Length : Int = 6
 
 ///|
 /// Win32 API `WinUsb_AbortPipe` (`WINUSB.dll`).
+/// The WinUsb_AbortPipe function aborts all of the pending transfers for a pipe. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_abortpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__abort_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_AbortPipe"
 
 ///|
 /// Win32 API `WinUsb_ControlTransfer` (`WINUSB.dll`).
+/// The WinUsb_ControlTransfer function transmits control data over a default control endpoint.
 /// - `setup_packet`: `WINUSB_SETUP_PACKET` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `length_transferred`: ptr (addr; optional, 0=NULL)
@@ -106,18 +111,21 @@ pub extern "C" fn win_usb__control_transfer_sys(interface_handle : UInt64, setup
 
 ///|
 /// Win32 API `WinUsb_FlushPipe` (`WINUSB.dll`).
+/// The WinUsb_FlushPipe function discards any data that is cached in a pipe. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_flushpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__flush_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_FlushPipe"
 
 ///|
 /// Win32 API `WinUsb_Free` (`WINUSB.dll`).
+/// The WinUsb_Free function releases all of the resources that WinUsb_Initialize allocated. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_free>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__free(interface_handle : UInt64) -> Int32 = "WinUsb_Free"
 
 ///|
 /// Win32 API `WinUsb_GetAssociatedInterface` (`WINUSB.dll`).
+/// The WinUsb_GetAssociatedInterface function retrieves a handle for an associated interface. This is a synchronous operation.
 /// - `associated_interface_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getassociatedinterface>
 #cfg(platform="windows")
@@ -126,6 +134,7 @@ pub extern "C" fn win_usb__get_associated_interface_sys(interface_handle : UInt6
 
 ///|
 /// Win32 API `WinUsb_GetDescriptor` (`WINUSB.dll`).
+/// The WinUsb_GetDescriptor function returns the requested descriptor. This is a synchronous operation.
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `length_transferred`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getdescriptor>
@@ -135,6 +144,7 @@ pub extern "C" fn win_usb__get_descriptor_sys(interface_handle : UInt64, descrip
 
 ///|
 /// Win32 API `WinUsb_GetPipePolicy` (`WINUSB.dll`).
+/// The WinUsb_GetPipePolicy function retrieves the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// - `value_length`: ptr (buffer)
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getpipepolicy>
@@ -144,6 +154,7 @@ pub extern "C" fn win_usb__get_pipe_policy_sys(interface_handle : UInt64, pipe_i
 
 ///|
 /// Win32 API `WinUsb_Initialize` (`WINUSB.dll`).
+/// The WinUsb_Initialize function creates a WinUSB handle for the device specified by a file handle.
 /// - `interface_handle`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_initialize>
 #cfg(platform="windows")
@@ -152,6 +163,7 @@ pub extern "C" fn win_usb__initialize_sys(device_handle : UInt64, interface_hand
 
 ///|
 /// Win32 API `WinUsb_QueryDeviceInformation` (`WINUSB.dll`).
+/// The WinUsb_QueryDeviceInformation function gets information about the physical device that is associated with a WinUSB interface handle.
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querydeviceinformation>
@@ -161,6 +173,7 @@ pub extern "C" fn win_usb__query_device_information_sys(interface_handle : UInt6
 
 ///|
 /// Win32 API `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`).
+/// The WinUsb_QueryInterfaceSettings function retrieves the interface descriptor for the specified alternate interface settings for a particular interface handle.
 /// - `usb_alt_interface_descriptor`: `*USB_INTERFACE_DESCRIPTOR` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings>
 #cfg(platform="windows")
@@ -169,6 +182,7 @@ pub extern "C" fn win_usb__query_interface_settings_sys(interface_handle : UInt6
 
 ///|
 /// Win32 API `WinUsb_QueryPipe` (`WINUSB.dll`).
+/// The WinUsb_QueryPipe function retrieves information about the specified endpoint and the associated pipe for an interface.
 /// - `pipe_information`: `*WINUSB_PIPE_INFORMATION` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querypipe>
 #cfg(platform="windows")
@@ -177,6 +191,7 @@ pub extern "C" fn win_usb__query_pipe_sys(interface_handle : UInt64, alternate_i
 
 ///|
 /// Win32 API `WinUsb_ReadPipe` (`WINUSB.dll`).
+/// The WinUsb_ReadPipe function reads data from the specified pipe.
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `length_transferred`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
@@ -186,18 +201,21 @@ pub extern "C" fn win_usb__read_pipe_sys(interface_handle : UInt64, pipe_id : By
 
 ///|
 /// Win32 API `WinUsb_ResetPipe` (`WINUSB.dll`).
+/// The WinUsb_ResetPipe function resets the data toggle and clears the stall condition on a pipe.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_resetpipe>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__reset_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_ResetPipe"
 
 ///|
 /// Win32 API `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`).
+/// The WinUsb_SetCurrentAlternateSetting function sets the alternate setting of an interface.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setcurrentalternatesetting>
 #cfg(platform="windows")
 pub extern "C" fn win_usb__set_current_alternate_setting_sys(interface_handle : UInt64, setting_number : Byte) -> Int32 = "WinUsb_SetCurrentAlternateSetting"
 
 ///|
 /// Win32 API `WinUsb_SetPipePolicy` (`WINUSB.dll`).
+/// The WinUsb_SetPipePolicy function sets the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setpipepolicy>
 #cfg(platform="windows")
@@ -205,6 +223,7 @@ pub extern "C" fn win_usb__set_pipe_policy_sys(interface_handle : UInt64, pipe_i
 
 ///|
 /// Win32 API `WinUsb_WritePipe` (`WINUSB.dll`).
+/// The WinUsb_WritePipe function writes data to a pipe.
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `length_transferred`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
@@ -214,6 +233,7 @@ pub extern "C" fn win_usb__write_pipe_sys(interface_handle : UInt64, pipe_id : B
 
 ///|
 /// `WinUsb_AbortPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__abort_pipe_sys`.
+/// The WinUsb_AbortPipe function aborts all of the pending transfers for a pipe. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_abortpipe>
@@ -232,6 +252,7 @@ pub fn win_usb__abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit ra
 
 ///|
 /// `WinUsb_ControlTransfer` (`WINUSB.dll`), idiomatic form of the raw `win_usb__control_transfer_sys`.
+/// The WinUsb_ControlTransfer function transmits control data over a default control endpoint.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -258,6 +279,7 @@ pub fn win_usb__control_transfer(interface_handle : UInt64, setup_packet : UInt6
 
 ///|
 /// `WinUsb_FlushPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__flush_pipe_sys`.
+/// The WinUsb_FlushPipe function discards any data that is cached in a pipe. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_flushpipe>
@@ -276,6 +298,7 @@ pub fn win_usb__flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit ra
 
 ///|
 /// `WinUsb_GetAssociatedInterface` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_associated_interface_sys`.
+/// The WinUsb_GetAssociatedInterface function retrieves a handle for an associated interface. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -297,6 +320,7 @@ pub fn win_usb__get_associated_interface(interface_handle : UInt64, associated_i
 
 ///|
 /// `WinUsb_GetDescriptor` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_descriptor_sys`.
+/// The WinUsb_GetDescriptor function returns the requested descriptor. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -323,6 +347,7 @@ pub fn win_usb__get_descriptor(interface_handle : UInt64, descriptor_type : Byte
 
 ///|
 /// `WinUsb_GetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_pipe_policy_sys`.
+/// The WinUsb_GetPipePolicy function retrieves the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getpipepolicy>
@@ -345,6 +370,7 @@ pub fn win_usb__get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, polic
 
 ///|
 /// `WinUsb_Initialize` (`WINUSB.dll`), idiomatic form of the raw `win_usb__initialize_sys`.
+/// The WinUsb_Initialize function creates a WinUSB handle for the device specified by a file handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -365,6 +391,7 @@ pub fn win_usb__initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime
 
 ///|
 /// `WinUsb_QueryDeviceInformation` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_device_information_sys`.
+/// The WinUsb_QueryDeviceInformation function gets information about the physical device that is associated with a WinUSB interface handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querydeviceinformation>
@@ -386,6 +413,7 @@ pub fn win_usb__query_device_information(interface_handle : UInt64, information_
 
 ///|
 /// `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_interface_settings_sys`.
+/// The WinUsb_QueryInterfaceSettings function retrieves the interface descriptor for the specified alternate interface settings for a particular interface handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings>
@@ -405,6 +433,7 @@ pub fn win_usb__query_interface_settings(interface_handle : UInt64, alternate_in
 
 ///|
 /// `WinUsb_QueryPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_pipe_sys`.
+/// The WinUsb_QueryPipe function retrieves information about the specified endpoint and the associated pipe for an interface.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querypipe>
@@ -425,6 +454,7 @@ pub fn win_usb__query_pipe(interface_handle : UInt64, alternate_interface_number
 
 ///|
 /// `WinUsb_ReadPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__read_pipe_sys`.
+/// The WinUsb_ReadPipe function reads data from the specified pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
@@ -451,6 +481,7 @@ pub fn win_usb__read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_leng
 
 ///|
 /// `WinUsb_ResetPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__reset_pipe_sys`.
+/// The WinUsb_ResetPipe function resets the data toggle and clears the stall condition on a pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_resetpipe>
@@ -469,6 +500,7 @@ pub fn win_usb__reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit ra
 
 ///|
 /// `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`), idiomatic form of the raw `win_usb__set_current_alternate_setting_sys`.
+/// The WinUsb_SetCurrentAlternateSetting function sets the alternate setting of an interface.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setcurrentalternatesetting>
@@ -487,6 +519,7 @@ pub fn win_usb__set_current_alternate_setting(interface_handle : UInt64, setting
 
 ///|
 /// `WinUsb_SetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb__set_pipe_policy_sys`.
+/// The WinUsb_SetPipePolicy function sets the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setpipepolicy>
@@ -508,6 +541,7 @@ pub fn win_usb__set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, polic
 
 ///|
 /// `WinUsb_WritePipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__write_pipe_sys`.
+/// The WinUsb_WritePipe function writes data to a pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

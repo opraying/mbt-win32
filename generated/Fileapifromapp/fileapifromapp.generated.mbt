@@ -7,14 +7,17 @@ pub const WIN32_PACKAGE : String = "Fileapifromapp"
 
 ///|
 /// `sizeof(CREATEFILE2_EXTENDED_PARAMETERS)` (x64 bytes).
+/// Contains optional extended parameters for CreateFile2.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapi/ns-fileapi-createfile2_extended_parameters>
 pub const SIZEOF_CREATEFILE2_EXTENDED_PARAMETERS : Int = 32
 ///|
 /// `sizeof(MEM_EXTENDED_PARAMETER)` (x64 bytes).
+/// Represents an extended parameter for a function that manages virtual memory.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-mem_extended_parameter>
 pub const SIZEOF_MEM_EXTENDED_PARAMETER : Int = 16
 ///|
 /// `sizeof(SECURITY_ATTRIBUTES)` (x64 bytes).
+/// The SECURITY_ATTRIBUTES structure contains the security descriptor for an object and specifies whether the handle retrieved by specifying this structure is inheritable.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes>
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int = 24
 
@@ -54,6 +57,7 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 
 ///|
 /// Win32 API `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Copies an existing file to a new file. The behavior of this function is identical to CopyFile, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_existing_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-copyfilefromappw>
@@ -62,6 +66,7 @@ pub extern "C" fn copy_file_from_app_w(lp_existing_file_name : UInt64, lp_new_fi
 
 ///|
 /// Win32 API `CreateDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Creates a new directory. The behavior of this function is identical to CreateDirector, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createdirectoryfromappw>
@@ -70,6 +75,7 @@ pub extern "C" fn create_directory_from_app_w(lp_path_name : UInt64, lp_security
 
 ///|
 /// Win32 API `CreateFile2FromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Creates or opens a file or I/O device. The behavior of this function is identical to CreateFile2, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_create_ex_params`: `*CREATEFILE2_EXTENDED_PARAMETERS` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
@@ -78,6 +84,7 @@ pub extern "C" fn create_file2_from_app_w(lp_file_name : UInt64, dw_desired_acce
 
 ///|
 /// Win32 API `CreateFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Creates or opens a file or I/O device. The behavior of this function is identical to CreateFile, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `h_template_file`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
@@ -87,14 +94,17 @@ pub extern "C" fn create_file_from_app_w(lp_file_name : UInt64, dw_desired_acces
 
 ///|
 /// Win32 API `CreateFileMappingFromApp` (`KERNEL32.dll`).
+/// Creates or opens a named or unnamed file mapping object for a specified file from a Windows Store app.
 /// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
 pub extern "C" fn create_file_mapping_from_app_sys(h_file : UInt64, security_attributes : UInt64, page_protection : UInt32, maximum_size : UInt64, name : UInt64) -> UInt64 = "CreateFileMappingFromApp"
 
 ///|
 /// Win32 API `DeleteFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Deletes an existing file. The behavior of this function is identical to DeleteFile, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-deletefilefromappw>
 #cfg(platform="windows")
@@ -102,6 +112,7 @@ pub extern "C" fn delete_file_from_app_w(lp_file_name : UInt64) -> Int32 = "Dele
 
 ///|
 /// Win32 API `FindFirstFileExFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Searches a directory for a file or subdirectory with a name and attributes that match those specified.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_find_file_data`: ptr (addr; 0=NULL)
 /// - `lp_search_filter`: ptr (addr; reserved, pass 0)
@@ -111,6 +122,7 @@ pub extern "C" fn find_first_file_ex_from_app_w(lp_file_name : UInt64, f_info_le
 
 ///|
 /// Win32 API `GetFileAttributesExFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Retrieves attributes for a specified file or directory. The behavior of this function is identical to GetFileAttributesEx, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_file_information`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
@@ -119,21 +131,26 @@ pub extern "C" fn get_file_attributes_ex_from_app_w(lp_file_name : UInt64, f_inf
 
 ///|
 /// Win32 API `MapViewOfFile3FromApp` (`api-ms-win-core-memory-l1-1-6.dll`).
+/// Maps a view of a file mapping into the address space of a calling Windows Store app. (MapViewOfFile3FromApp)
 /// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3fromapp>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file3_from_app(file_mapping : UInt64, process : UInt64, base_address : UInt64, offset : UInt64, view_size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "MapViewOfFile3FromApp"
 
 ///|
 /// Win32 API `MapViewOfFileFromApp` (`KERNEL32.dll`).
+/// Maps a view of a file mapping into the address space of a calling Windows Store app. (MapViewOfFileFromApp)
+/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffilefromapp>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file_from_app(h_file_mapping_object : UInt64, desired_access : UInt32, file_offset : UInt64, number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFileFromApp"
 
 ///|
 /// Win32 API `MoveFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Moves an existing file or a directory, including its children. The behavior of this function is identical to MoveFile, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_existing_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-movefilefromappw>
@@ -142,13 +159,16 @@ pub extern "C" fn move_file_from_app_w(lp_existing_file_name : UInt64, lp_new_fi
 
 ///|
 /// Win32 API `OpenFileMappingFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
+/// Opens a named file mapping object. (OpenFileMappingFromApp)
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingfromapp>
 #cfg(platform="windows")
 pub extern "C" fn open_file_mapping_from_app(desired_access : UInt32, inherit_handle : Int32, name : UInt64) -> UInt64 = "OpenFileMappingFromApp"
 
 ///|
 /// Win32 API `RemoveDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Deletes an existing empty directory. The behavior of this function is identical to RemoveDirectory, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-removedirectoryfromappw>
 #cfg(platform="windows")
@@ -156,6 +176,7 @@ pub extern "C" fn remove_directory_from_app_w(lp_path_name : UInt64) -> Int32 = 
 
 ///|
 /// Win32 API `ReplaceFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Replaces one file with another file, with the option of creating a backup copy of the original file. The behavior of this function is identical to ReplaceFile, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_replaced_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_replacement_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_backup_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -167,6 +188,7 @@ pub extern "C" fn replace_file_from_app_w(lp_replaced_file_name : UInt64, lp_rep
 
 ///|
 /// Win32 API `SetFileAttributesFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).
+/// Sets the attributes for a file or directory. The behavior of this function is identical to SetFileAttributes, except that this function adheres to the Universal Windows Platform app security model.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-setfileattributesfromappw>
 #cfg(platform="windows")
@@ -174,24 +196,30 @@ pub extern "C" fn set_file_attributes_from_app_w(lp_file_name : UInt64, dw_file_
 
 ///|
 /// Win32 API `VirtualAlloc2FromApp` (`api-ms-win-core-memory-l1-1-6.dll`).
+/// Reserves, commits, or changes the state of a region of pages in the virtual address space of the calling process. (VirtualAlloc2FromApp)
 /// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2fromapp>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc2_from_app(process : UInt64, base_address : UInt64, size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "VirtualAlloc2FromApp"
 
 ///|
 /// Win32 API `VirtualAllocFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
+/// Reserves, commits, or changes the state of a region of pages in the virtual address space of the calling process. (VirtualAllocFromApp)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocfromapp>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, allocation_type : UInt32, protection : UInt32) -> UInt64 = "VirtualAllocFromApp"
 
 ///|
 /// Win32 API `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
+/// Changes the protection on a region of committed pages in the virtual address space of the calling process. (VirtualProtectFromApp)
 /// - `address`: ptr (addr; 0=NULL)
 /// - `old_protection`: ptr (buffer)
+/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
 #borrow(old_protection)
@@ -199,6 +227,7 @@ pub extern "C" fn virtual_protect_from_app_sys(address : UInt64, size : UInt64, 
 
 ///|
 /// `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `copy_file_from_app_w`.
+/// Copies an existing file to a new file. The behavior of this function is identical to CopyFile, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-copyfilefromappw>
 #cfg(platform="windows")
@@ -221,6 +250,7 @@ pub fn copy_file_from_app(existing_file_name : String, new_file_name : String, f
 
 ///|
 /// `CreateDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_directory_from_app_w`.
+/// Creates a new directory. The behavior of this function is identical to CreateDirector, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createdirectoryfromappw>
 #cfg(platform="windows")
@@ -240,6 +270,7 @@ pub fn create_directory_from_app(path_name : String, security_attributes? : UInt
 
 ///|
 /// `CreateFile2FromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_file2_from_app_w`.
+/// Creates or opens a file or I/O device. The behavior of this function is identical to CreateFile2, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfile2fromappw>
 #cfg(platform="windows")
@@ -262,6 +293,7 @@ pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_
 
 ///|
 /// `CreateFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `create_file_from_app_w`.
+/// Creates or opens a file or I/O device. The behavior of this function is identical to CreateFile, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
 #cfg(platform="windows")
@@ -286,6 +318,7 @@ pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_m
 
 ///|
 /// `CreateFileMappingFromApp` (`KERNEL32.dll`), idiomatic form of the raw `create_file_mapping_from_app_sys`.
+/// Creates or opens a named or unnamed file mapping object for a specified file from a Windows Store app.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
@@ -309,6 +342,7 @@ pub fn create_file_mapping_from_app(file : UInt64, page_protection : UInt32, max
 
 ///|
 /// `DeleteFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `delete_file_from_app_w`.
+/// Deletes an existing file. The behavior of this function is identical to DeleteFile, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-deletefilefromappw>
 #cfg(platform="windows")
@@ -327,6 +361,7 @@ pub fn delete_file_from_app(file_name : String) -> Bool {
 
 ///|
 /// `GetFileAttributesExFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `get_file_attributes_ex_from_app_w`.
+/// Retrieves attributes for a specified file or directory. The behavior of this function is identical to GetFileAttributesEx, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-getfileattributesexfromappw>
 #cfg(platform="windows")
@@ -347,6 +382,7 @@ pub fn get_file_attributes_ex_from_app(file_name : String, info_level_id : Int32
 
 ///|
 /// `MoveFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `move_file_from_app_w`.
+/// Moves an existing file or a directory, including its children. The behavior of this function is identical to MoveFile, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-movefilefromappw>
 #cfg(platform="windows")
@@ -368,6 +404,7 @@ pub fn move_file_from_app(existing_file_name : String, new_file_name : String) -
 
 ///|
 /// `RemoveDirectoryFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `remove_directory_from_app_w`.
+/// Deletes an existing empty directory. The behavior of this function is identical to RemoveDirectory, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-removedirectoryfromappw>
 #cfg(platform="windows")
@@ -386,6 +423,7 @@ pub fn remove_directory_from_app(path_name : String) -> Bool {
 
 ///|
 /// `ReplaceFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `replace_file_from_app_w`.
+/// Replaces one file with another file, with the option of creating a backup copy of the original file. The behavior of this function is identical to ReplaceFile, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-replacefilefromappw>
 #cfg(platform="windows")
@@ -411,6 +449,7 @@ pub fn replace_file_from_app(replaced_file_name : String, replacement_file_name 
 
 ///|
 /// `SetFileAttributesFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`), idiomatic form of the raw `set_file_attributes_from_app_w`.
+/// Sets the attributes for a file or directory. The behavior of this function is identical to SetFileAttributes, except that this function adheres to the Universal Windows Platform app security model.
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-setfileattributesfromappw>
 #cfg(platform="windows")
@@ -430,6 +469,7 @@ pub fn set_file_attributes_from_app(file_name : String, file_attributes : UInt32
 
 ///|
 /// `VirtualProtectFromApp` (`api-ms-win-core-memory-l1-1-3.dll`), idiomatic form of the raw `virtual_protect_from_app_sys`.
+/// Changes the protection on a region of committed pages in the virtual address space of the calling process. (VirtualProtectFromApp)
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.

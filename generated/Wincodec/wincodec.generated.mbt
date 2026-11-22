@@ -7,10 +7,12 @@ pub const WIN32_PACKAGE : String = "Wincodec"
 
 ///|
 /// `sizeof(STATSTG)` (x64 bytes).
+/// Contains statistical data about an open storage, stream, or byte-array object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-statstg>
 pub const SIZEOF_STATSTG : Int = 80
 ///|
 /// `sizeof(WICRect)` (x64 bytes).
+/// Represents a rectangle for Windows Imaging Component (WIC) API.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/ns-wincodec-wicrect>
 pub const SIZEOF_WICRect : Int = 16
 
@@ -165,8 +167,10 @@ pub const WICDecodeMetadataCacheOnLoad : Int32 = 1
 
 ///|
 /// Win32 API `WICConvertBitmapSource` (`WindowsCodecs.dll`).
+/// Obtains a IWICBitmapSource in the desired pixel format from a given IWICBitmapSource.
 /// - `dst_format`: `*Guid` (buffer)
 /// - `pp_i_dst`: `*IWICBitmapSource` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicconvertbitmapsource>
 #cfg(platform="windows")
 #borrow(dst_format, pp_i_dst)
@@ -174,8 +178,10 @@ pub extern "C" fn wic_convert_bitmap_source(dst_format : Bytes, p_i_src : UInt64
 
 ///|
 /// Win32 API `WICCreateBitmapFromSection` (`WindowsCodecs.dll`).
+/// Returns a IWICBitmapSource that is backed by the pixels of a Windows Graphics Device Interface (GDI) section handle. (WICCreateBitmapFromSection)
 /// - `pixel_format`: `*Guid` (buffer)
 /// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsection>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
@@ -183,8 +189,10 @@ pub extern "C" fn wic_create_bitmap_from_section(width : UInt32, height : UInt32
 
 ///|
 /// Win32 API `WICCreateBitmapFromSectionEx` (`WindowsCodecs.dll`).
+/// Returns a IWICBitmapSource that is backed by the pixels of a Windows Graphics Device Interface (GDI) section handle. (WICCreateBitmapFromSectionEx)
 /// - `pixel_format`: `*Guid` (buffer)
 /// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
+/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsectionex>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
@@ -192,8 +200,10 @@ pub extern "C" fn wic_create_bitmap_from_section_ex(width : UInt32, height : UIn
 
 ///|
 /// Win32 API `WICGetMetadataContentSize` (`WindowsCodecs.dll`).
+/// Returns the size of the metadata content contained by the specified IWICMetadataWriter. The returned size accounts for the header and the length of the metadata.
 /// - `guid_container_format`: `*Guid` (buffer)
 /// - `pcb_size`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicgetmetadatacontentsize>
 #cfg(platform="windows")
 #borrow(guid_container_format, pcb_size)
@@ -201,9 +211,11 @@ pub extern "C" fn wic_get_metadata_content_size(guid_container_format : Bytes, p
 
 ///|
 /// Win32 API `WICMapGuidToShortName` (`WindowsCodecs.dll`).
+/// Obtains the short name associated with a given GUID.
 /// - `guid`: `*Guid` (buffer)
 /// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_actual`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapguidtoshortname>
 #cfg(platform="windows")
 #borrow(guid, pcch_actual)
@@ -211,10 +223,12 @@ pub extern "C" fn wic_map_guid_to_short_name(guid : Bytes, cch_name : UInt32, wz
 
 ///|
 /// Win32 API `WICMapSchemaToName` (`WindowsCodecs.dll`).
+/// Obtains the name associated with a given schema.
 /// - `guid_metadata_format`: `*Guid` (buffer)
 /// - `pwz_schema`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_actual`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapschematoname>
 #cfg(platform="windows")
 #borrow(guid_metadata_format, pcch_actual)
@@ -222,8 +236,10 @@ pub extern "C" fn wic_map_schema_to_name(guid_metadata_format : Bytes, pwz_schem
 
 ///|
 /// Win32 API `WICMapShortNameToGuid` (`WindowsCodecs.dll`).
+/// Obtains the GUID associated with the given short name.
 /// - `wz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pguid`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapshortnametoguid>
 #cfg(platform="windows")
 #borrow(pguid)
@@ -231,7 +247,9 @@ pub extern "C" fn wic_map_short_name_to_guid(wz_name : UInt64, pguid : Bytes) ->
 
 ///|
 /// Win32 API `WICSerializeMetadataContent` (`WindowsCodecs.dll`).
+/// Writes metadata into a given stream.
 /// - `guid_container_format`: `*Guid` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicserializemetadatacontent>
 #cfg(platform="windows")
 #borrow(guid_container_format)
@@ -257,6 +275,7 @@ pub fn iid_iwic_bitmap() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmap` (inherits `IWICBitmapSource`).
+/// Defines methods that add the concept of writeability and static in-memory representations of bitmaps to IWICBitmapSource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmap>
 pub struct IWICBitmap {
   priv ptr : @Win32Runtime.ComPtr
@@ -341,18 +360,24 @@ pub fn IWICBitmap::copy_pixels(self : IWICBitmap, prc : UInt64, cb_stride : UInt
 
 ///|
 /// vtable[8]: `IWICBitmap::Lock`
+/// Provides access to a rectangular area of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmap-lock>
 pub fn IWICBitmap::lock(self : IWICBitmap, prc_lock : UInt64, flags : UInt32, pp_i_lock : UInt64) -> Int32 {
   self.ptr.call3(8, prc_lock, flags.to_uint64(), pp_i_lock)
 }
 
 ///|
 /// vtable[9]: `IWICBitmap::SetPalette`
+/// Provides access for palette modifications.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmap-setpalette>
 pub fn IWICBitmap::set_palette(self : IWICBitmap, p_i_palette : UInt64) -> Int32 {
   self.ptr.call1(9, p_i_palette)
 }
 
 ///|
 /// vtable[10]: `IWICBitmap::SetResolution`
+/// Changes the physical resolution of the image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmap-setresolution>
 pub fn IWICBitmap::set_resolution(self : IWICBitmap, dpi_x : Double, dpi_y : Double) -> Int32 {
   self.ptr.callf_i64(10, @Win32Runtime.f64_arg(dpi_x), @Win32Runtime.f64_arg(dpi_y), 0UL, 0UL, 0UL, 0UL, 3).to_int()
 }
@@ -377,6 +402,7 @@ pub fn iid_iwic_bitmap_encoder() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapEncoder` (inherits `IUnknown`).
+/// Defines methods for setting an encoder's properties such as thumbnails, frames, and palettes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapencoder>
 pub struct IWICBitmapEncoder {
   priv ptr : @Win32Runtime.ComPtr
@@ -431,60 +457,80 @@ pub fn IWICBitmapEncoder::add_ref(self : IWICBitmapEncoder) -> UInt32 {
 
 ///|
 /// vtable[3]: `IWICBitmapEncoder::Initialize`
+/// Initializes the encoder with an IStream which tells the encoder where to encode the bits.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-initialize>
 pub fn IWICBitmapEncoder::initialize(self : IWICBitmapEncoder, p_i_stream : UInt64, cache_option : Int32) -> Int32 {
   self.ptr.call2(3, p_i_stream, cache_option.to_int64().reinterpret_as_uint64())
 }
 
 ///|
 /// vtable[4]: `IWICBitmapEncoder::GetContainerFormat`
+/// Retrieves the encoder's container format.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-getcontainerformat>
 pub fn IWICBitmapEncoder::get_container_format(self : IWICBitmapEncoder, pguid_container_format : UInt64) -> Int32 {
   self.ptr.call1(4, pguid_container_format)
 }
 
 ///|
 /// vtable[5]: `IWICBitmapEncoder::GetEncoderInfo`
+/// Retrieves an IWICBitmapEncoderInfo for the encoder.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-getencoderinfo>
 pub fn IWICBitmapEncoder::get_encoder_info(self : IWICBitmapEncoder, pp_i_encoder_info : UInt64) -> Int32 {
   self.ptr.call1(5, pp_i_encoder_info)
 }
 
 ///|
 /// vtable[6]: `IWICBitmapEncoder::SetColorContexts`
+/// Sets the IWICColorContext objects for the encoder.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-setcolorcontexts>
 pub fn IWICBitmapEncoder::set_color_contexts(self : IWICBitmapEncoder, c_count : UInt32, pp_i_color_context : UInt64) -> Int32 {
   self.ptr.call2(6, c_count.to_uint64(), pp_i_color_context)
 }
 
 ///|
 /// vtable[7]: `IWICBitmapEncoder::SetPalette`
+/// Sets the global palette for the image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-setpalette>
 pub fn IWICBitmapEncoder::set_palette(self : IWICBitmapEncoder, p_i_palette : UInt64) -> Int32 {
   self.ptr.call1(7, p_i_palette)
 }
 
 ///|
 /// vtable[8]: `IWICBitmapEncoder::SetThumbnail`
+/// Sets the global thumbnail for the image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-setthumbnail>
 pub fn IWICBitmapEncoder::set_thumbnail(self : IWICBitmapEncoder, p_i_thumbnail : UInt64) -> Int32 {
   self.ptr.call1(8, p_i_thumbnail)
 }
 
 ///|
 /// vtable[9]: `IWICBitmapEncoder::SetPreview`
+/// Sets the global preview for the image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-setpreview>
 pub fn IWICBitmapEncoder::set_preview(self : IWICBitmapEncoder, p_i_preview : UInt64) -> Int32 {
   self.ptr.call1(9, p_i_preview)
 }
 
 ///|
 /// vtable[10]: `IWICBitmapEncoder::CreateNewFrame`
+/// Creates a new IWICBitmapFrameEncode instance.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-createnewframe>
 pub fn IWICBitmapEncoder::create_new_frame(self : IWICBitmapEncoder, pp_i_frame_encode : UInt64, pp_i_encoder_options : UInt64) -> Int32 {
   self.ptr.call2(10, pp_i_frame_encode, pp_i_encoder_options)
 }
 
 ///|
 /// vtable[11]: `IWICBitmapEncoder::Commit`
+/// Commits all changes for the image and closes the stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-commit>
 pub fn IWICBitmapEncoder::commit(self : IWICBitmapEncoder) -> Int32 {
   self.ptr.call0(11)
 }
 
 ///|
 /// vtable[12]: `IWICBitmapEncoder::GetMetadataQueryWriter`
+/// Retrieves a metadata query writer for the encoder.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapencoder-getmetadataquerywriter>
 pub fn IWICBitmapEncoder::get_metadata_query_writer(self : IWICBitmapEncoder, pp_i_metadata_query_writer : UInt64) -> Int32 {
   self.ptr.call1(12, pp_i_metadata_query_writer)
 }
@@ -509,6 +555,7 @@ pub fn iid_iwic_bitmap_frame_encode() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapFrameEncode` (inherits `IUnknown`).
+/// Represents an encoder's individual image frames.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapframeencode>
 pub struct IWICBitmapFrameEncode {
   priv ptr : @Win32Runtime.ComPtr
@@ -563,66 +610,88 @@ pub fn IWICBitmapFrameEncode::add_ref(self : IWICBitmapFrameEncode) -> UInt32 {
 
 ///|
 /// vtable[3]: `IWICBitmapFrameEncode::Initialize`
+/// Initializes the frame encoder using the given properties.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-initialize>
 pub fn IWICBitmapFrameEncode::initialize(self : IWICBitmapFrameEncode, p_i_encoder_options : UInt64) -> Int32 {
   self.ptr.call1(3, p_i_encoder_options)
 }
 
 ///|
 /// vtable[4]: `IWICBitmapFrameEncode::SetSize`
+/// Sets the output image dimensions for the frame.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setsize>
 pub fn IWICBitmapFrameEncode::set_size(self : IWICBitmapFrameEncode, ui_width : UInt32, ui_height : UInt32) -> Int32 {
   self.ptr.call2(4, ui_width.to_uint64(), ui_height.to_uint64())
 }
 
 ///|
 /// vtable[5]: `IWICBitmapFrameEncode::SetResolution`
+/// Sets the physical resolution of the output image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setresolution>
 pub fn IWICBitmapFrameEncode::set_resolution(self : IWICBitmapFrameEncode, dpi_x : Double, dpi_y : Double) -> Int32 {
   self.ptr.callf_i64(5, @Win32Runtime.f64_arg(dpi_x), @Win32Runtime.f64_arg(dpi_y), 0UL, 0UL, 0UL, 0UL, 3).to_int()
 }
 
 ///|
 /// vtable[6]: `IWICBitmapFrameEncode::SetPixelFormat`
+/// Requests that the encoder use the specified pixel format.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setpixelformat>
 pub fn IWICBitmapFrameEncode::set_pixel_format(self : IWICBitmapFrameEncode, p_pixel_format : UInt64) -> Int32 {
   self.ptr.call1(6, p_pixel_format)
 }
 
 ///|
 /// vtable[7]: `IWICBitmapFrameEncode::SetColorContexts`
+/// Sets a given number IWICColorContext profiles to the frame.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setcolorcontexts>
 pub fn IWICBitmapFrameEncode::set_color_contexts(self : IWICBitmapFrameEncode, c_count : UInt32, pp_i_color_context : UInt64) -> Int32 {
   self.ptr.call2(7, c_count.to_uint64(), pp_i_color_context)
 }
 
 ///|
 /// vtable[8]: `IWICBitmapFrameEncode::SetPalette`
+/// Sets the IWICPalette for indexed pixel formats.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setpalette>
 pub fn IWICBitmapFrameEncode::set_palette(self : IWICBitmapFrameEncode, p_i_palette : UInt64) -> Int32 {
   self.ptr.call1(8, p_i_palette)
 }
 
 ///|
 /// vtable[9]: `IWICBitmapFrameEncode::SetThumbnail`
+/// Sets the frame thumbnail if supported by the codec.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-setthumbnail>
 pub fn IWICBitmapFrameEncode::set_thumbnail(self : IWICBitmapFrameEncode, p_i_thumbnail : UInt64) -> Int32 {
   self.ptr.call1(9, p_i_thumbnail)
 }
 
 ///|
 /// vtable[10]: `IWICBitmapFrameEncode::WritePixels`
+/// Copies scan-line data from a caller-supplied buffer to the IWICBitmapFrameEncode object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-writepixels>
 pub fn IWICBitmapFrameEncode::write_pixels(self : IWICBitmapFrameEncode, line_count : UInt32, cb_stride : UInt32, cb_buffer_size : UInt32, pb_pixels : UInt64) -> Int32 {
   self.ptr.call4(10, line_count.to_uint64(), cb_stride.to_uint64(), cb_buffer_size.to_uint64(), pb_pixels)
 }
 
 ///|
 /// vtable[11]: `IWICBitmapFrameEncode::WriteSource`
+/// Encodes a bitmap source.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-writesource>
 pub fn IWICBitmapFrameEncode::write_source(self : IWICBitmapFrameEncode, p_i_bitmap_source : UInt64, prc : UInt64) -> Int32 {
   self.ptr.call2(11, p_i_bitmap_source, prc)
 }
 
 ///|
 /// vtable[12]: `IWICBitmapFrameEncode::Commit`
+/// Commits the frame to the image.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-commit>
 pub fn IWICBitmapFrameEncode::commit(self : IWICBitmapFrameEncode) -> Int32 {
   self.ptr.call0(12)
 }
 
 ///|
 /// vtable[13]: `IWICBitmapFrameEncode::GetMetadataQueryWriter`
+/// Gets the metadata query writer for the encoder frame.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapframeencode-getmetadataquerywriter>
 pub fn IWICBitmapFrameEncode::get_metadata_query_writer(self : IWICBitmapFrameEncode, pp_i_metadata_query_writer : UInt64) -> Int32 {
   self.ptr.call1(13, pp_i_metadata_query_writer)
 }
@@ -647,6 +716,7 @@ pub fn iid_iwic_bitmap_lock() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapLock` (inherits `IUnknown`).
+/// Exposes methods that support the Lock method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmaplock>
 pub struct IWICBitmapLock {
   priv ptr : @Win32Runtime.ComPtr
@@ -701,24 +771,32 @@ pub fn IWICBitmapLock::add_ref(self : IWICBitmapLock) -> UInt32 {
 
 ///|
 /// vtable[3]: `IWICBitmapLock::GetSize`
+/// Retrieves the width and height, in pixels, of the locked rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmaplock-getsize>
 pub fn IWICBitmapLock::get_size(self : IWICBitmapLock, pui_width : UInt64, pui_height : UInt64) -> Int32 {
   self.ptr.call2(3, pui_width, pui_height)
 }
 
 ///|
 /// vtable[4]: `IWICBitmapLock::GetStride`
+/// Provides access to the stride value for the memory.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmaplock-getstride>
 pub fn IWICBitmapLock::get_stride(self : IWICBitmapLock, pcb_stride : UInt64) -> Int32 {
   self.ptr.call1(4, pcb_stride)
 }
 
 ///|
 /// vtable[5]: `IWICBitmapLock::GetDataPointer`
+/// Gets the pointer to the top left pixel in the locked rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmaplock-getdatapointer>
 pub fn IWICBitmapLock::get_data_pointer(self : IWICBitmapLock, pcb_buffer_size : UInt64, ppb_data : UInt64) -> Int32 {
   self.ptr.call2(5, pcb_buffer_size, ppb_data)
 }
 
 ///|
 /// vtable[6]: `IWICBitmapLock::GetPixelFormat`
+/// Gets the pixel format of for the locked area of pixels. This can be used to compute the number of bytes-per-pixel in the locked area.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmaplock-getpixelformat>
 pub fn IWICBitmapLock::get_pixel_format(self : IWICBitmapLock, p_pixel_format : UInt64) -> Int32 {
   self.ptr.call1(6, p_pixel_format)
 }
@@ -743,6 +821,7 @@ pub fn iid_iwic_bitmap_source() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICBitmapSource` (inherits `IUnknown`).
+/// Exposes methods that refers to a source from which pixels are retrieved, but cannot be written back to.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicbitmapsource>
 pub struct IWICBitmapSource {
   priv ptr : @Win32Runtime.ComPtr
@@ -797,30 +876,40 @@ pub fn IWICBitmapSource::add_ref(self : IWICBitmapSource) -> UInt32 {
 
 ///|
 /// vtable[3]: `IWICBitmapSource::GetSize`
+/// Retrieves the pixel width and height of the bitmap.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapsource-getsize>
 pub fn IWICBitmapSource::get_size(self : IWICBitmapSource, pui_width : UInt64, pui_height : UInt64) -> Int32 {
   self.ptr.call2(3, pui_width, pui_height)
 }
 
 ///|
 /// vtable[4]: `IWICBitmapSource::GetPixelFormat`
+/// Retrieves the pixel format of the bitmap source..
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapsource-getpixelformat>
 pub fn IWICBitmapSource::get_pixel_format(self : IWICBitmapSource, p_pixel_format : UInt64) -> Int32 {
   self.ptr.call1(4, p_pixel_format)
 }
 
 ///|
 /// vtable[5]: `IWICBitmapSource::GetResolution`
+/// Retrieves the sampling rate between pixels and physical world measurements.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapsource-getresolution>
 pub fn IWICBitmapSource::get_resolution(self : IWICBitmapSource, p_dpi_x : UInt64, p_dpi_y : UInt64) -> Int32 {
   self.ptr.call2(5, p_dpi_x, p_dpi_y)
 }
 
 ///|
 /// vtable[6]: `IWICBitmapSource::CopyPalette`
+/// Retrieves the color table for indexed pixel formats.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapsource-copypalette>
 pub fn IWICBitmapSource::copy_palette(self : IWICBitmapSource, p_i_palette : UInt64) -> Int32 {
   self.ptr.call1(6, p_i_palette)
 }
 
 ///|
 /// vtable[7]: `IWICBitmapSource::CopyPixels`
+/// Instructs the object to produce pixels.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicbitmapsource-copypixels>
 pub fn IWICBitmapSource::copy_pixels(self : IWICBitmapSource, prc : UInt64, cb_stride : UInt32, cb_buffer_size : UInt32, pb_buffer : UInt64) -> Int32 {
   self.ptr.call4(7, prc, cb_stride.to_uint64(), cb_buffer_size.to_uint64(), pb_buffer)
 }
@@ -845,6 +934,7 @@ pub fn iid_iwic_imaging_factory() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICImagingFactory` (inherits `IUnknown`).
+/// Exposes methods used to create components for the Windows Imaging Component (WIC) such as decoders, encoders and pixel format converters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicimagingfactory>
 pub struct IWICImagingFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -899,150 +989,200 @@ pub fn IWICImagingFactory::add_ref(self : IWICImagingFactory) -> UInt32 {
 
 ///|
 /// vtable[3]: `IWICImagingFactory::CreateDecoderFromFilename`
+/// Creates a new instance of the IWICBitmapDecoder class based on the given file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createdecoderfromfilename>
 pub fn IWICImagingFactory::create_decoder_from_filename(self : IWICImagingFactory, wz_filename : UInt64, pguid_vendor : UInt64, dw_desired_access : UInt32, metadata_options : Int32, pp_i_decoder : UInt64) -> Int32 {
   self.ptr.call5(3, wz_filename, pguid_vendor, dw_desired_access.to_uint64(), metadata_options.to_int64().reinterpret_as_uint64(), pp_i_decoder)
 }
 
 ///|
 /// vtable[4]: `IWICImagingFactory::CreateDecoderFromStream`
+/// Creates a new instance of the IWICBitmapDecoder class based on the given IStream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createdecoderfromstream>
 pub fn IWICImagingFactory::create_decoder_from_stream(self : IWICImagingFactory, p_i_stream : UInt64, pguid_vendor : UInt64, metadata_options : Int32, pp_i_decoder : UInt64) -> Int32 {
   self.ptr.call4(4, p_i_stream, pguid_vendor, metadata_options.to_int64().reinterpret_as_uint64(), pp_i_decoder)
 }
 
 ///|
 /// vtable[5]: `IWICImagingFactory::CreateDecoderFromFileHandle`
+/// Creates a new instance of the IWICBitmapDecoder based on the given file handle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createdecoderfromfilehandle>
 pub fn IWICImagingFactory::create_decoder_from_file_handle(self : IWICImagingFactory, h_file : UInt64, pguid_vendor : UInt64, metadata_options : Int32, pp_i_decoder : UInt64) -> Int32 {
   self.ptr.call4(5, h_file, pguid_vendor, metadata_options.to_int64().reinterpret_as_uint64(), pp_i_decoder)
 }
 
 ///|
 /// vtable[6]: `IWICImagingFactory::CreateComponentInfo`
+/// Creates a new instance of the IWICComponentInfo class for the given component class identifier (CLSID).
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createcomponentinfo>
 pub fn IWICImagingFactory::create_component_info(self : IWICImagingFactory, clsid_component : UInt64, pp_i_info : UInt64) -> Int32 {
   self.ptr.call2(6, clsid_component, pp_i_info)
 }
 
 ///|
 /// vtable[7]: `IWICImagingFactory::CreateDecoder`
+/// Creates a new instance of IWICBitmapDecoder.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createdecoder>
 pub fn IWICImagingFactory::create_decoder(self : IWICImagingFactory, guid_container_format : UInt64, pguid_vendor : UInt64, pp_i_decoder : UInt64) -> Int32 {
   self.ptr.call3(7, guid_container_format, pguid_vendor, pp_i_decoder)
 }
 
 ///|
 /// vtable[8]: `IWICImagingFactory::CreateEncoder`
+/// Creates a new instance of the IWICBitmapEncoder class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createencoder>
 pub fn IWICImagingFactory::create_encoder(self : IWICImagingFactory, guid_container_format : UInt64, pguid_vendor : UInt64, pp_i_encoder : UInt64) -> Int32 {
   self.ptr.call3(8, guid_container_format, pguid_vendor, pp_i_encoder)
 }
 
 ///|
 /// vtable[9]: `IWICImagingFactory::CreatePalette`
+/// Creates a new instance of the IWICPalette class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createpalette>
 pub fn IWICImagingFactory::create_palette(self : IWICImagingFactory, pp_i_palette : UInt64) -> Int32 {
   self.ptr.call1(9, pp_i_palette)
 }
 
 ///|
 /// vtable[10]: `IWICImagingFactory::CreateFormatConverter`
+/// Creates a new instance of the IWICFormatConverter class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createformatconverter>
 pub fn IWICImagingFactory::create_format_converter(self : IWICImagingFactory, pp_i_format_converter : UInt64) -> Int32 {
   self.ptr.call1(10, pp_i_format_converter)
 }
 
 ///|
 /// vtable[11]: `IWICImagingFactory::CreateBitmapScaler`
+/// Creates a new instance of an IWICBitmapScaler.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapscaler>
 pub fn IWICImagingFactory::create_bitmap_scaler(self : IWICImagingFactory, pp_i_bitmap_scaler : UInt64) -> Int32 {
   self.ptr.call1(11, pp_i_bitmap_scaler)
 }
 
 ///|
 /// vtable[12]: `IWICImagingFactory::CreateBitmapClipper`
+/// Creates a new instance of an IWICBitmapClipper object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapclipper>
 pub fn IWICImagingFactory::create_bitmap_clipper(self : IWICImagingFactory, pp_i_bitmap_clipper : UInt64) -> Int32 {
   self.ptr.call1(12, pp_i_bitmap_clipper)
 }
 
 ///|
 /// vtable[13]: `IWICImagingFactory::CreateBitmapFlipRotator`
+/// Creates a new instance of an IWICBitmapFlipRotator object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfliprotator>
 pub fn IWICImagingFactory::create_bitmap_flip_rotator(self : IWICImagingFactory, pp_i_bitmap_flip_rotator : UInt64) -> Int32 {
   self.ptr.call1(13, pp_i_bitmap_flip_rotator)
 }
 
 ///|
 /// vtable[14]: `IWICImagingFactory::CreateStream`
+/// Creates a new instance of the IWICStream class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createstream>
 pub fn IWICImagingFactory::create_stream(self : IWICImagingFactory, pp_iwic_stream : UInt64) -> Int32 {
   self.ptr.call1(14, pp_iwic_stream)
 }
 
 ///|
 /// vtable[15]: `IWICImagingFactory::CreateColorContext`
+/// Creates a new instance of the IWICColorContext class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createcolorcontext>
 pub fn IWICImagingFactory::create_color_context(self : IWICImagingFactory, pp_iwic_color_context : UInt64) -> Int32 {
   self.ptr.call1(15, pp_iwic_color_context)
 }
 
 ///|
 /// vtable[16]: `IWICImagingFactory::CreateColorTransformer`
+/// Creates a new instance of the IWICColorTransform class.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createcolortransformer>
 pub fn IWICImagingFactory::create_color_transformer(self : IWICImagingFactory, pp_iwic_color_transform : UInt64) -> Int32 {
   self.ptr.call1(16, pp_iwic_color_transform)
 }
 
 ///|
 /// vtable[17]: `IWICImagingFactory::CreateBitmap`
+/// Creates an IWICBitmap object.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmap>
 pub fn IWICImagingFactory::create_bitmap(self : IWICImagingFactory, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, option : Int32, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call5(17, ui_width.to_uint64(), ui_height.to_uint64(), pixel_format, option.to_int64().reinterpret_as_uint64(), pp_i_bitmap)
 }
 
 ///|
 /// vtable[18]: `IWICImagingFactory::CreateBitmapFromSource`
+/// Creates a IWICBitmap from a IWICBitmapSource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfromsource>
 pub fn IWICImagingFactory::create_bitmap_from_source(self : IWICImagingFactory, p_i_bitmap_source : UInt64, option : Int32, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call3(18, p_i_bitmap_source, option.to_int64().reinterpret_as_uint64(), pp_i_bitmap)
 }
 
 ///|
 /// vtable[19]: `IWICImagingFactory::CreateBitmapFromSourceRect`
+/// Creates an IWICBitmap from a specified rectangle of an IWICBitmapSource.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfromsourcerect>
 pub fn IWICImagingFactory::create_bitmap_from_source_rect(self : IWICImagingFactory, p_i_bitmap_source : UInt64, x : UInt32, y : UInt32, width : UInt32, height : UInt32, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call6(19, p_i_bitmap_source, x.to_uint64(), y.to_uint64(), width.to_uint64(), height.to_uint64(), pp_i_bitmap)
 }
 
 ///|
 /// vtable[20]: `IWICImagingFactory::CreateBitmapFromMemory`
+/// Creates an IWICBitmap from a memory block.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfrommemory>
 pub fn IWICImagingFactory::create_bitmap_from_memory(self : IWICImagingFactory, ui_width : UInt32, ui_height : UInt32, pixel_format : UInt64, cb_stride : UInt32, cb_buffer_size : UInt32, pb_buffer : UInt64, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call7(20, ui_width.to_uint64(), ui_height.to_uint64(), pixel_format, cb_stride.to_uint64(), cb_buffer_size.to_uint64(), pb_buffer, pp_i_bitmap)
 }
 
 ///|
 /// vtable[21]: `IWICImagingFactory::CreateBitmapFromHBITMAP`
+/// Creates an IWICBitmap from a bitmap handle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfromhbitmap>
 pub fn IWICImagingFactory::create_bitmap_from_hbitmap(self : IWICImagingFactory, h_bitmap : UInt64, h_palette : UInt64, options : Int32, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call4(21, h_bitmap, h_palette, options.to_int64().reinterpret_as_uint64(), pp_i_bitmap)
 }
 
 ///|
 /// vtable[22]: `IWICImagingFactory::CreateBitmapFromHICON`
+/// Creates an IWICBitmap from an icon handle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createbitmapfromhicon>
 pub fn IWICImagingFactory::create_bitmap_from_hicon(self : IWICImagingFactory, h_icon : UInt64, pp_i_bitmap : UInt64) -> Int32 {
   self.ptr.call2(22, h_icon, pp_i_bitmap)
 }
 
 ///|
 /// vtable[23]: `IWICImagingFactory::CreateComponentEnumerator`
+/// Creates an IEnumUnknown object of the specified component types.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createcomponentenumerator>
 pub fn IWICImagingFactory::create_component_enumerator(self : IWICImagingFactory, component_types : UInt32, options : UInt32, pp_i_enum_unknown : UInt64) -> Int32 {
   self.ptr.call3(23, component_types.to_uint64(), options.to_uint64(), pp_i_enum_unknown)
 }
 
 ///|
 /// vtable[24]: `IWICImagingFactory::CreateFastMetadataEncoderFromDecoder`
+/// Creates a new instance of the fast metadata encoder based on the given IWICBitmapDecoder.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createfastmetadataencoderfromdecoder>
 pub fn IWICImagingFactory::create_fast_metadata_encoder_from_decoder(self : IWICImagingFactory, p_i_decoder : UInt64, pp_i_fast_encoder : UInt64) -> Int32 {
   self.ptr.call2(24, p_i_decoder, pp_i_fast_encoder)
 }
 
 ///|
 /// vtable[25]: `IWICImagingFactory::CreateFastMetadataEncoderFromFrameDecode`
+/// Creates a new instance of the fast metadata encoder based on the given image frame.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createfastmetadataencoderfromframedecode>
 pub fn IWICImagingFactory::create_fast_metadata_encoder_from_frame_decode(self : IWICImagingFactory, p_i_frame_decoder : UInt64, pp_i_fast_encoder : UInt64) -> Int32 {
   self.ptr.call2(25, p_i_frame_decoder, pp_i_fast_encoder)
 }
 
 ///|
 /// vtable[26]: `IWICImagingFactory::CreateQueryWriter`
+/// Creates a new instance of a query writer.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createquerywriter>
 pub fn IWICImagingFactory::create_query_writer(self : IWICImagingFactory, guid_metadata_format : UInt64, pguid_vendor : UInt64, pp_i_query_writer : UInt64) -> Int32 {
   self.ptr.call3(26, guid_metadata_format, pguid_vendor, pp_i_query_writer)
 }
 
 ///|
 /// vtable[27]: `IWICImagingFactory::CreateQueryWriterFromReader`
+/// Creates a new instance of a query writer based on the given query reader. The query writer will be pre-populated with metadata from the query reader.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicimagingfactory-createquerywriterfromreader>
 pub fn IWICImagingFactory::create_query_writer_from_reader(self : IWICImagingFactory, p_i_query_reader : UInt64, pguid_vendor : UInt64, pp_i_query_writer : UInt64) -> Int32 {
   self.ptr.call3(27, p_i_query_reader, pguid_vendor, pp_i_query_writer)
 }
@@ -1067,6 +1207,7 @@ pub fn iid_iwic_stream() -> @Win32Runtime.Guid {
 
 ///|
 /// COM interface `IWICStream` (inherits `IStream`).
+/// Represents a Windows Imaging Component (WIC) stream for referencing imaging and metadata content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicstream>
 pub struct IWICStream {
   priv ptr : @Win32Runtime.ComPtr
@@ -1187,24 +1328,32 @@ pub fn IWICStream::clone(self : IWICStream, ppstm : UInt64) -> Int32 {
 
 ///|
 /// vtable[14]: `IWICStream::InitializeFromIStream`
+/// Initializes a stream from another stream. Access rights are inherited from the underlying stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicstream-initializefromistream>
 pub fn IWICStream::initialize_from_i_stream(self : IWICStream, p_i_stream : UInt64) -> Int32 {
   self.ptr.call1(14, p_i_stream)
 }
 
 ///|
 /// vtable[15]: `IWICStream::InitializeFromFilename`
+/// Initializes a stream from a particular file.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicstream-initializefromfilename>
 pub fn IWICStream::initialize_from_filename(self : IWICStream, wz_file_name : UInt64, dw_desired_access : UInt32) -> Int32 {
   self.ptr.call2(15, wz_file_name, dw_desired_access.to_uint64())
 }
 
 ///|
 /// vtable[16]: `IWICStream::InitializeFromMemory`
+/// Initializes a stream to treat a block of memory as a stream. The stream cannot grow beyond the buffer size.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicstream-initializefrommemory>
 pub fn IWICStream::initialize_from_memory(self : IWICStream, pb_buffer : UInt64, cb_buffer_size : UInt32) -> Int32 {
   self.ptr.call2(16, pb_buffer, cb_buffer_size.to_uint64())
 }
 
 ///|
 /// vtable[17]: `IWICStream::InitializeFromIStreamRegion`
+/// Initializes the stream as a substream of another stream.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-iwicstream-initializefromistreamregion>
 pub fn IWICStream::initialize_from_i_stream_region(self : IWICStream, p_i_stream : UInt64, ul_offset : UInt64, ul_max_size : UInt64) -> Int32 {
   self.ptr.call3(17, p_i_stream, ul_offset, ul_max_size)
 }

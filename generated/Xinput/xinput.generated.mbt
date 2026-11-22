@@ -7,22 +7,27 @@ pub const WIN32_PACKAGE : String = "Xinput"
 
 ///|
 /// `sizeof(XINPUT_BATTERY_INFORMATION)` (x64 bytes).
+/// Contains information on battery type and charge state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_battery_information>
 pub const SIZEOF_XINPUT_BATTERY_INFORMATION : Int = 2
 ///|
 /// `sizeof(XINPUT_CAPABILITIES)` (x64 bytes).
+/// Describes the capabilities of a connected controller. The XInputGetCapabilities function returns XINPUT_CAPABILITIES.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_capabilities>
 pub const SIZEOF_XINPUT_CAPABILITIES : Int = 20
 ///|
 /// `sizeof(XINPUT_KEYSTROKE)` (x64 bytes).
+/// Specifies keystroke data returned by XInputGetKeystroke.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_keystroke>
 pub const SIZEOF_XINPUT_KEYSTROKE : Int = 8
 ///|
 /// `sizeof(XINPUT_STATE)` (x64 bytes).
+/// Represents the state of a controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_state>
 pub const SIZEOF_XINPUT_STATE : Int = 16
 ///|
 /// `sizeof(XINPUT_VIBRATION)` (x64 bytes).
+/// Specifies motor speed levels for the vibration function of a controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_vibration>
 pub const SIZEOF_XINPUT_VIBRATION : Int = 4
 
@@ -77,12 +82,14 @@ pub const OFF_XINPUT_VIBRATION_wRightMotorSpeed : Int = 2
 
 ///|
 /// Win32 API `XInputEnable` (`xinput1_4.dll`).
+/// Sets the reporting state of XInput.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputenable>
 #cfg(platform="windows")
 pub extern "C" fn x_input_enable(enable : Int32) -> Unit = "XInputEnable"
 
 ///|
 /// Win32 API `XInputGetAudioDeviceIds` (`xinput1_4.dll`).
+/// Retrieves the sound rendering and sound capture audio device IDs that are associated with the headset connected to the specified controller.
 /// - `p_render_device_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_render_count`: ptr (addr; optional, 0=NULL)
 /// - `p_capture_device_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
@@ -93,6 +100,7 @@ pub extern "C" fn x_input_get_audio_device_ids(dw_user_index : UInt32, p_render_
 
 ///|
 /// Win32 API `XInputGetBatteryInformation` (`xinput1_4.dll`).
+/// Retrieves the battery type and charge status of a wireless controller.
 /// - `p_battery_information`: `*XINPUT_BATTERY_INFORMATION` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetbatteryinformation>
 #cfg(platform="windows")
@@ -101,6 +109,7 @@ pub extern "C" fn x_input_get_battery_information(dw_user_index : UInt32, dev_ty
 
 ///|
 /// Win32 API `XInputGetCapabilities` (`xinput1_4.dll`).
+/// Retrieves the capabilities and features of a connected controller.
 /// - `p_capabilities`: `*XINPUT_CAPABILITIES` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetcapabilities>
 #cfg(platform="windows")
@@ -109,6 +118,7 @@ pub extern "C" fn x_input_get_capabilities(dw_user_index : UInt32, dw_flags : UI
 
 ///|
 /// Win32 API `XInputGetKeystroke` (`xinput1_4.dll`).
+/// Retrieves a gamepad input event.
 /// - `p_keystroke`: `*XINPUT_KEYSTROKE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetkeystroke>
 #cfg(platform="windows")
@@ -117,6 +127,7 @@ pub extern "C" fn x_input_get_keystroke(dw_user_index : UInt32, dw_reserved : UI
 
 ///|
 /// Win32 API `XInputGetState` (`xinput1_4.dll`).
+/// Retrieves the current state of the specified controller.
 /// - `p_state`: `*XINPUT_STATE` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetstate>
 #cfg(platform="windows")
@@ -125,6 +136,7 @@ pub extern "C" fn x_input_get_state(dw_user_index : UInt32, p_state : Bytes) -> 
 
 ///|
 /// Win32 API `XInputSetState` (`xinput1_4.dll`).
+/// Sends data to a connected controller. This function is used to activate the vibration function of a controller.
 /// - `p_vibration`: `*XINPUT_VIBRATION` (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputsetstate>
 #cfg(platform="windows")

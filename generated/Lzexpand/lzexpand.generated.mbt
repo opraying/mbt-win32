@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Lzexpand"
 
 ///|
 /// `sizeof(OFSTRUCT)` (x64 bytes).
+/// Contains information about a file that the OpenFile function opened or attempted to open.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-ofstruct>
 pub const SIZEOF_OFSTRUCT : Int = 136
 
@@ -36,28 +37,36 @@ pub extern "C" fn copy_lz_file(hf_source : Int32, hf_dest : Int32) -> Int32 = "C
 
 ///|
 /// Win32 API `GetExpandedNameA` (`KERNEL32.dll`).
+/// Retrieves the original name of a compressed file, if the file was compressed by the Lempel-Ziv algorithm. (ANSI)
 /// - `lpsz_source`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpsz_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-getexpandednamea>
 #cfg(platform="windows")
 pub extern "C" fn get_expanded_name_a(lpsz_source : UInt64, lpsz_buffer : UInt64) -> Int32 = "GetExpandedNameA"
 
 ///|
 /// Win32 API `GetExpandedNameW` (`KERNEL32.dll`).
+/// Retrieves the original name of a compressed file, if the file was compressed by the Lempel-Ziv algorithm. (Unicode)
 /// - `lpsz_source`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-getexpandednamew>
 #cfg(platform="windows")
 pub extern "C" fn get_expanded_name_w(lpsz_source : UInt64, lpsz_buffer : UInt64) -> Int32 = "GetExpandedNameW"
 
 ///|
 /// Win32 API `LZClose` (`KERNEL32.dll`).
+/// Closes a file that was opened by using the LZOpenFile function.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzclose>
 #cfg(platform="windows")
 pub extern "C" fn lz_close(h_file : Int32) -> Unit = "LZClose"
 
 ///|
 /// Win32 API `LZCopy` (`KERNEL32.dll`).
+/// Copies a source file to a destination file.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzcopy>
 #cfg(platform="windows")
 pub extern "C" fn lz_copy(hf_source : Int32, hf_dest : Int32) -> Int32 = "LZCopy"
@@ -69,14 +78,18 @@ pub extern "C" fn lz_done() -> Unit = "LZDone"
 
 ///|
 /// Win32 API `LZInit` (`KERNEL32.dll`).
+/// Allocates memory for the internal data structures required to decompress files, and then creates and initializes them.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzinit>
 #cfg(platform="windows")
 pub extern "C" fn lz_init(hf_source : Int32) -> Int32 = "LZInit"
 
 ///|
 /// Win32 API `LZOpenFileA` (`KERNEL32.dll`).
+/// Creates, opens, reopens, or deletes the specified file. (ANSI)
 /// - `lp_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_re_open_buf`: `*OFSTRUCT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzopenfilea>
 #cfg(platform="windows")
 #borrow(lp_re_open_buf)
@@ -84,8 +97,10 @@ pub extern "C" fn lz_open_file_a(lp_file_name : UInt64, lp_re_open_buf : Bytes, 
 
 ///|
 /// Win32 API `LZOpenFileW` (`KERNEL32.dll`).
+/// Creates, opens, reopens, or deletes the specified file. (Unicode)
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_re_open_buf`: `*OFSTRUCT` (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzopenfilew>
 #cfg(platform="windows")
 #borrow(lp_re_open_buf)
@@ -93,13 +108,17 @@ pub extern "C" fn lz_open_file_w(lp_file_name : UInt64, lp_re_open_buf : Bytes, 
 
 ///|
 /// Win32 API `LZRead` (`KERNEL32.dll`).
+/// Reads (at most) the specified number of bytes from a file and copies them into a buffer.
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; 0=NULL)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzread>
 #cfg(platform="windows")
 pub extern "C" fn lz_read(h_file : Int32, lp_buffer : UInt64, cb_read : Int32) -> Int32 = "LZRead"
 
 ///|
 /// Win32 API `LZSeek` (`KERNEL32.dll`).
+/// Moves a file pointer the specified number of bytes from a starting position.
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lzexpand/nf-lzexpand-lzseek>
 #cfg(platform="windows")
 pub extern "C" fn lz_seek(h_file : Int32, l_offset : Int32, i_origin : Int32) -> Int32 = "LZSeek"

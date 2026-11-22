@@ -7,6 +7,7 @@ pub const WIN32_PACKAGE : String = "Htmlhelp"
 
 ///|
 /// Win32 API `HtmlHelpW` (`hhctrl.ocx`).
+/// Displays a help window. (Unicode)
 /// - `hwnd_caller`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw>
@@ -15,6 +16,7 @@ pub extern "C" fn html_help_w(hwnd_caller : UInt64, psz_file : UInt64, u_command
 
 ///|
 /// `HtmlHelpW` (`hhctrl.ocx`), idiomatic form of the raw `html_help_w`.
+/// Displays a help window. (Unicode)
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw>
 #cfg(platform="windows")

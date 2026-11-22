@@ -7,9 +7,11 @@ pub const WIN32_PACKAGE : String = "Lmaccess"
 
 ///|
 /// Win32 API `NetGetAnyDCName` (`NETAPI32.dll`).
+/// The NetGetAnyDCName function returns the name of any domain controller (DC) for a domain that is directly trusted by the specified server.
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgetanydcname>
 #cfg(platform="windows")
 #borrow(buffer)
@@ -17,9 +19,11 @@ pub extern "C" fn net_get_any_dc_name(server_name : UInt64, domain_name : UInt64
 
 ///|
 /// Win32 API `NetGetDCName` (`NETAPI32.dll`).
+/// The NetGetDCName function returns the name of the primary domain controller (PDC). It does not return the name of the backup domain controller (BDC) for the specified domain. Also, you cannot remote this function to a non-PDC server.
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (buffer)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgetdcname>
 #cfg(platform="windows")
 #borrow(buffer)
@@ -27,108 +31,132 @@ pub extern "C" fn net_get_dc_name(server_name : UInt64, domain_name : UInt64, bu
 
 ///|
 /// Win32 API `NetGroupAdd` (`NETAPI32.dll`).
+/// The NetGroupAdd function creates a global group in the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupadd>
 #cfg(platform="windows")
 pub extern "C" fn net_group_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetGroupAdd"
 
 ///|
 /// Win32 API `NetGroupAddUser` (`NETAPI32.dll`).
+/// The NetGroupAddUser function gives an existing user account membership in an existing global group in the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupadduser>
 #cfg(platform="windows")
 pub extern "C" fn net_group_add_user(servername : UInt64, group_name : UInt64, username : UInt64) -> UInt32 = "NetGroupAddUser"
 
 ///|
 /// Win32 API `NetGroupDel` (`NETAPI32.dll`).
+/// The NetGroupDel function deletes a global group from the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupdel>
 #cfg(platform="windows")
 pub extern "C" fn net_group_del(servername : UInt64, groupname : UInt64) -> UInt32 = "NetGroupDel"
 
 ///|
 /// Win32 API `NetGroupDelUser` (`NETAPI32.dll`).
+/// The NetGroupDelUser function removes a user from a particular global group in the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupdeluser>
 #cfg(platform="windows")
 pub extern "C" fn net_group_del_user(servername : UInt64, group_name : UInt64, username : UInt64) -> UInt32 = "NetGroupDelUser"
 
 ///|
 /// Win32 API `NetLocalGroupAdd` (`NETAPI32.dll`).
+/// The NetLocalGroupAdd function creates a local group in the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupadd>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetLocalGroupAdd"
 
 ///|
 /// Win32 API `NetLocalGroupAddMembers` (`NETAPI32.dll`).
+/// The NetLocalGroupAddMembers function adds membership of one or more existing user accounts or global group accounts to an existing local group.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupaddmembers>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_add_members(servername : UInt64, groupname : UInt64, level : UInt32, buf : UInt64, totalentries : UInt32) -> UInt32 = "NetLocalGroupAddMembers"
 
 ///|
 /// Win32 API `NetLocalGroupDel` (`NETAPI32.dll`).
+/// The NetLocalGroupDel function deletes a local group account and all its members from the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupdel>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_del(servername : UInt64, groupname : UInt64) -> UInt32 = "NetLocalGroupDel"
 
 ///|
 /// Win32 API `NetLocalGroupDelMembers` (`NETAPI32.dll`).
+/// The NetLocalGroupDelMembers function removes one or more members from an existing local group. Local group members can be users or global groups.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupdelmembers>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_del_members(servername : UInt64, groupname : UInt64, level : UInt32, buf : UInt64, totalentries : UInt32) -> UInt32 = "NetLocalGroupDelMembers"
 
 ///|
 /// Win32 API `NetUserAdd` (`NETAPI32.dll`).
+/// The NetUserAdd function adds a user account and assigns a password and privilege level.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuseradd>
 #cfg(platform="windows")
 pub extern "C" fn net_user_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUserAdd"
 
 ///|
 /// Win32 API `NetUserChangePassword` (`NETAPI32.dll`).
+/// The NetUserChangePassword function changes a user's password for a specified network server or domain.
 /// - `domainname`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `oldpassword`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `newpassword`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserchangepassword>
 #cfg(platform="windows")
 pub extern "C" fn net_user_change_password(domainname : UInt64, username : UInt64, oldpassword : UInt64, newpassword : UInt64) -> UInt32 = "NetUserChangePassword"
 
 ///|
 /// Win32 API `NetUserDel` (`NETAPI32.dll`).
+/// The NetUserDel function deletes a user account from a server.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserdel>
 #cfg(platform="windows")
 pub extern "C" fn net_user_del(servername : UInt64, username : UInt64) -> UInt32 = "NetUserDel"
 
 ///|
 /// Win32 API `NetUserEnum` (`NETAPI32.dll`).
+/// The NetUserEnum function retrieves information about all user accounts on a server.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `bufptr`: ptr (buffer)
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -136,9 +164,11 @@ pub extern "C" fn net_user_enum(servername : UInt64, level : UInt32, filter : UI
 
 ///|
 /// Win32 API `NetUserGetInfo` (`NETAPI32.dll`).
+/// The NetUserGetInfo function retrieves information about a particular user account on a server.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
+/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netusergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -146,10 +176,12 @@ pub extern "C" fn net_user_get_info(servername : UInt64, username : UInt64, leve
 
 ///|
 /// Win32 API `NetUserSetInfo` (`NETAPI32.dll`).
+/// The NetUserSetInfo function sets the parameters of a user account.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netusersetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_user_set_info(servername : UInt64, username : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUserSetInfo"

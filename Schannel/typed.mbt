@@ -7,12 +7,14 @@ pub fn deserialize_certificate_store(
   serialized_certificate_store : Bytes,
   pp_cert_context : Bytes,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(
-    ssl_deserialize_certificate_store(
-      serialized_certificate_store,
-      pp_cert_context,
-    ),
-  )
+  // Windows 10 1903+ (bound lazily): HRESULT_FROM_WIN32(ERROR_OLD_WIN_VERSION) below that.
+  let hr = ssl_deserialize_certificate_store(
+    serialized_certificate_store,
+    pp_cert_context,
+  ) catch {
+    _ => return Err(@Win32Runtime.hresult_from_win32(1150U))
+  }
+  @Win32Runtime.result_from_hresult(hr)
 }
 
 #cfg(not(platform="windows"))
@@ -34,16 +36,17 @@ pub fn get_extensions(
   bytes_to_read : Bytes,
   flags : Int32,
 ) -> Result[Unit, Int32] {
-  @Win32Runtime.result_from_hresult(
-    ssl_get_extensions(
-      client_hello,
-      client_hello_byte_size,
-      generic_extensions,
-      generic_extensions_count,
-      bytes_to_read,
-      flags,
-    ),
-  )
+  let hr = ssl_get_extensions(
+    client_hello,
+    client_hello_byte_size,
+    generic_extensions,
+    generic_extensions_count,
+    bytes_to_read,
+    flags,
+  ) catch {
+    _ => return Err(@Win32Runtime.hresult_from_win32(1150U))
+  }
+  @Win32Runtime.result_from_hresult(hr)
 }
 
 #cfg(not(platform="windows"))
