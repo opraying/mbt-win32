@@ -79,6 +79,20 @@ pub fn close_find(h_find_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error
   Ok(())
 }
 
+///|
+/// Flush file buffers (`FlushFileBuffers`), raising `Win32Failure` on error.
+pub fn flush_checked(h_file : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.unwrap_win32(flush(h_file))
+}
+
+///|
+/// Close a find handle (`FindClose`), raising `Win32Failure` on error.
+pub fn close_find_checked(
+  h_find_file : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.unwrap_win32(close_find(h_find_file))
+}
+
 #cfg(platform="windows")
 pub fn file_type(h_file : UInt64) -> UInt {
   get_file_type(h_file)

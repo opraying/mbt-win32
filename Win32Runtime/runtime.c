@@ -48,6 +48,59 @@ static int64_t atomic_load_i64(volatile int64_t *p) {
 #endif
 }
 
+static int32_t atomic_load_i32(volatile int32_t *p) {
+#ifdef _WIN32
+  return (int32_t)InterlockedCompareExchange((volatile LONG *)p, 0, 0);
+#else
+  return __atomic_load_n(p, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static void atomic_store_i32(volatile int32_t *p, int32_t v) {
+#ifdef _WIN32
+  InterlockedExchange((volatile LONG *)p, (LONG)v);
+#else
+  __atomic_store_n(p, v, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static int32_t atomic_exchange_i32(volatile int32_t *p, int32_t v) {
+#ifdef _WIN32
+  return (int32_t)InterlockedExchange((volatile LONG *)p, (LONG)v);
+#else
+  return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static int32_t atomic_cas_i32(
+    volatile int32_t *p, int32_t expected, int32_t desired) {
+#ifdef _WIN32
+  return (int32_t)InterlockedCompareExchange(
+      (volatile LONG *)p, (LONG)desired, (LONG)expected);
+#else
+  int32_t exp = expected;
+  __atomic_compare_exchange_n(
+      p, &exp, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+  return exp;
+#endif
+}
+
+static void *atomic_load_ptr(void *volatile *p) {
+#ifdef _WIN32
+  return InterlockedCompareExchangePointer((PVOID volatile *)p, NULL, NULL);
+#else
+  return __atomic_load_n(p, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static void *atomic_exchange_ptr(void *volatile *p, void *v) {
+#ifdef _WIN32
+  return InterlockedExchangePointer((PVOID volatile *)p, v);
+#else
+  return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST);
+#endif
+}
+
 /* ============================================================================
  * MoonBit GIL (single-threaded RC protection across Win32/COM calls)
  * ============================================================================ */
@@ -2566,3 +2619,523 @@ int32_t win32_is_main_thread(void) {
   return ok;
 }
 #endif
+
+/* ============================================================================
+ * Lightweight timer trampoline (on_timeout)
+ * ============================================================================ */
+
+static win32_timer_dispatch_fn g_timer_dispatch = NULL;
+
+MOONBIT_FFI_EXPORT
+void win32_timer_bind_dispatch(win32_timer_dispatch_fn fn) {
+  g_timer_dispatch = fn;
+}
+
+#ifdef _WIN32
+typedef UINT_PTR(WINAPI *win32_set_timer_fn)(HWND, UINT_PTR, UINT, TIMERPROC);
+typedef BOOL(WINAPI *win32_kill_timer_fn)(HWND, UINT_PTR);
+static win32_set_timer_fn g_set_timer = NULL;
+static win32_kill_timer_fn g_kill_timer = NULL;
+
+static void ensure_timer_procs(void) {
+  if (g_set_timer != NULL && g_kill_timer != NULL) {
+    return;
+  }
+  HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
+  if (h_user32 == NULL) {
+    h_user32 = LoadLibraryW(L"user32.dll");
+  }
+  if (h_user32 != NULL) {
+    if (g_set_timer == NULL) {
+      g_set_timer = (win32_set_timer_fn)GetProcAddress(h_user32, "SetTimer");
+    }
+    if (g_kill_timer == NULL) {
+      g_kill_timer = (win32_kill_timer_fn)GetProcAddress(h_user32, "KillTimer");
+    }
+  }
+}
+
+static VOID CALLBACK win32_timer_proc_trampoline(
+    HWND hwnd, UINT msg, UINT_PTR id_event, DWORD dw_time) {
+  (void)hwnd;
+  (void)msg;
+  (void)dw_time;
+  win32_timer_dispatch_fn dispatch = g_timer_dispatch;
+  if (dispatch != NULL) {
+    int32_t acquired = win32_gil_enter();
+    dispatch((uint64_t)id_event);
+    win32_gil_exit(acquired);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_timer_set(uint32_t elapse_ms) {
+  ensure_timer_procs();
+  if (g_set_timer == NULL) {
+    SetLastError(ERROR_PROC_NOT_FOUND);
+    return 0;
+  }
+  return (uint64_t)g_set_timer(
+      NULL, 0, (UINT)elapse_ms, win32_timer_proc_trampoline);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_timer_kill(uint64_t timer_id) {
+  if (timer_id == 0) {
+    return 1;
+  }
+  ensure_timer_procs();
+  if (g_kill_timer == NULL) {
+    SetLastError(ERROR_PROC_NOT_FOUND);
+    return 0;
+  }
+  return g_kill_timer(NULL, (UINT_PTR)timer_id) ? 1 : 0;
+}
+#else
+static volatile int64_t g_host_timer_seq = 0x10000;
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_timer_set(uint32_t elapse_ms) {
+  (void)elapse_ms;
+  return (uint64_t)atomic_inc_i64(&g_host_timer_seq);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_timer_kill(uint64_t timer_id) {
+  (void)timer_id;
+  return 1;
+}
+#endif
+
+MOONBIT_FFI_EXPORT
+void win32_test_invoke_timer(uint64_t timer_id) {
+  win32_timer_dispatch_fn dispatch = g_timer_dispatch;
+  if (dispatch != NULL) {
+    int32_t acquired = win32_gil_enter();
+    dispatch(timer_id);
+    win32_gil_exit(acquired);
+  }
+}
+
+/* ============================================================================
+ * Locale & system dark mode helpers (NSH system.rs)
+ * ============================================================================ */
+
+MOONBIT_FFI_EXPORT
+int32_t win32_user_default_locale_name(uint16_t *buf, int32_t buf_units) {
+#ifdef _WIN32
+  if (buf == NULL || buf_units <= 0) {
+    SetLastError(ERROR_INVALID_PARAMETER);
+    return 0;
+  }
+  return (int32_t)GetUserDefaultLocaleName((LPWSTR)buf, (int)buf_units);
+#else
+  (void)buf;
+  (void)buf_units;
+  return -1;
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_system_is_dark_mode(void) {
+#ifdef _WIN32
+  DWORD val = 1;
+  DWORD sz = sizeof(val);
+  LSTATUS st = RegGetValueW(
+      HKEY_CURRENT_USER,
+      L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+      L"AppsUseLightTheme",
+      RRF_RT_REG_DWORD,
+      NULL,
+      &val,
+      &sz);
+  if (st == ERROR_SUCCESS && val == 0) {
+    return 1;
+  }
+  return 0;
+#else
+  return 0;
+#endif
+}
+
+#ifdef _WIN32
+typedef BOOL(WINAPI *win32_system_parameters_info_w_fn)(UINT, UINT, PVOID, UINT);
+static win32_system_parameters_info_w_fn g_system_parameters_info_w = NULL;
+#endif
+
+MOONBIT_FFI_EXPORT
+int32_t win32_is_reduce_motion_enabled(void) {
+#ifdef _WIN32
+  win32_system_parameters_info_w_fn fn = g_system_parameters_info_w;
+  if (fn == NULL) {
+    HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
+    if (h_user32 == NULL) {
+      h_user32 = LoadLibraryW(L"user32.dll");
+    }
+    if (h_user32 != NULL) {
+      fn = (win32_system_parameters_info_w_fn)GetProcAddress(
+          h_user32, "SystemParametersInfoW");
+      g_system_parameters_info_w = fn;
+    }
+  }
+  if (fn != NULL) {
+    BOOL anim = TRUE;
+    if (fn(0x1042u /* SPI_GETCLIENTAREAANIMATION */, 0u, &anim, 0u)) {
+      return anim == FALSE ? 1 : 0;
+    }
+  }
+  return 0;
+#else
+  return 0;
+#endif
+}
+
+/* ============================================================================
+ * Lock-free coalescing MainLoopWaker + multi-runtime dispatcher isolation
+ * ============================================================================ */
+
+#define WIN32_WM_APP_WAKER (0x8000u + 0x151u)
+
+typedef struct win32_waker_state {
+  volatile int64_t refcount;
+  volatile int32_t active;
+  volatile int32_t pending;
+  volatile int32_t source_released;
+  uint64_t waker_id;
+  void *volatile box;
+  win32_waker_invoke_fn invoke;
+  struct win32_waker_state *next;
+} win32_waker_state_t;
+
+typedef struct {
+  win32_waker_state_t *state;
+} win32_waker_obj_t;
+
+static volatile int64_t g_waker_next_id = 0;
+static win32_waker_state_t *g_waker_list = NULL;
+
+#ifdef _WIN32
+static INIT_ONCE g_waker_mu_once = INIT_ONCE_STATIC_INIT;
+static CRITICAL_SECTION g_waker_cs;
+static void *volatile g_waker_hwnd = NULL;
+
+typedef ATOM(WINAPI *win32_register_class_ex_w_fn)(const WNDCLASSEXW *);
+typedef HWND(WINAPI *win32_create_window_ex_w_fn)(
+    DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
+typedef BOOL(WINAPI *win32_post_message_w_fn)(HWND, UINT, WPARAM, LPARAM);
+static win32_post_message_w_fn g_waker_post_message_w = NULL;
+
+static BOOL CALLBACK win32_waker_mu_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  InitializeCriticalSection(&g_waker_cs);
+  return TRUE;
+}
+
+static void win32_waker_lock(void) {
+  InitOnceExecuteOnce(&g_waker_mu_once, win32_waker_mu_init_cb, NULL, NULL);
+  EnterCriticalSection(&g_waker_cs);
+}
+
+static void win32_waker_unlock(void) {
+  LeaveCriticalSection(&g_waker_cs);
+}
+#else
+static pthread_mutex_t g_waker_mu = PTHREAD_MUTEX_INITIALIZER;
+
+static void win32_waker_lock(void) {
+  pthread_mutex_lock(&g_waker_mu);
+}
+
+static void win32_waker_unlock(void) {
+  pthread_mutex_unlock(&g_waker_mu);
+}
+#endif
+
+static void win32_waker_state_retain(win32_waker_state_t *st) {
+  atomic_inc_i64(&st->refcount);
+}
+
+static void win32_waker_state_release(win32_waker_state_t *st) {
+  if (st != NULL && atomic_dec_i64(&st->refcount) == 0) {
+    free(st);
+  }
+}
+
+static void win32_waker_dispatch_state(win32_waker_state_t *st) {
+  if (st == NULL || atomic_load_i32(&st->active) == 0) {
+    return;
+  }
+  if (atomic_cas_i32(&st->pending, 1, 0) != 1) {
+    return;
+  }
+  int32_t acquired = win32_gil_enter();
+  if (atomic_load_i32(&st->active) != 0) {
+    void *b = atomic_load_ptr(&st->box);
+    win32_waker_invoke_fn inv = st->invoke;
+    if (b != NULL && inv != NULL) {
+      moonbit_incref(b);
+      inv(b);
+      moonbit_decref(b);
+    }
+  }
+  win32_gil_exit(acquired);
+}
+
+static void win32_waker_dispatch_id(uint64_t waker_id) {
+  win32_waker_state_t *found = NULL;
+  win32_waker_lock();
+  win32_waker_state_t *cur = g_waker_list;
+  while (cur != NULL) {
+    if (cur->waker_id == waker_id) {
+      found = cur;
+      win32_waker_state_retain(found);
+      break;
+    }
+    cur = cur->next;
+  }
+  win32_waker_unlock();
+  if (found != NULL) {
+    win32_waker_dispatch_state(found);
+    win32_waker_state_release(found);
+  }
+}
+
+#ifdef _WIN32
+static void win32_format_waker_class_name(WCHAR *dst, size_t cap) {
+  static const char prefix[] = "MbtWin32Waker_";
+  static const char hex[] = "0123456789abcdef";
+  size_t i = 0;
+  for (; prefix[i] != '\0' && i + 1 < cap; i++) {
+    dst[i] = (WCHAR)prefix[i];
+  }
+  uintptr_t v = (uintptr_t)(const void *)&win32_gil_enter;
+  int started = 0;
+  for (int shift = (int)(sizeof(uintptr_t) * 8 - 4); shift >= 0; shift -= 4) {
+    unsigned nib = (unsigned)((v >> shift) & 0xFu);
+    if (nib != 0 || started || shift == 0) {
+      started = 1;
+      if (i + 1 < cap) {
+        dst[i++] = (WCHAR)hex[nib];
+      }
+    }
+  }
+  dst[i] = 0;
+}
+
+static LRESULT CALLBACK win32_waker_wndproc(
+    HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
+  if (msg == WIN32_WM_APP_WAKER) {
+    win32_waker_dispatch_id((uint64_t)wparam);
+    return 0;
+  }
+  return call_def_window_proc_w(hwnd, msg, wparam, lparam);
+}
+
+static void win32_ensure_waker_hwnd(void) {
+  if (atomic_load_ptr(&g_waker_hwnd) != NULL) {
+    return;
+  }
+  HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
+  if (h_user32 == NULL) {
+    h_user32 = LoadLibraryW(L"user32.dll");
+  }
+  if (h_user32 == NULL) {
+    return;
+  }
+  win32_register_class_ex_w_fn reg_cls =
+      (win32_register_class_ex_w_fn)GetProcAddress(h_user32, "RegisterClassExW");
+  win32_create_window_ex_w_fn create_win =
+      (win32_create_window_ex_w_fn)GetProcAddress(h_user32, "CreateWindowExW");
+  win32_post_message_w_fn post_msg =
+      (win32_post_message_w_fn)GetProcAddress(h_user32, "PostMessageW");
+  if (post_msg != NULL) {
+    g_waker_post_message_w = post_msg;
+  }
+  if (reg_cls == NULL || create_win == NULL) {
+    return;
+  }
+  win32_waker_lock();
+  if (atomic_load_ptr(&g_waker_hwnd) == NULL) {
+    WCHAR cls_name[64];
+    win32_format_waker_class_name(cls_name, 64);
+    HINSTANCE h_inst = GetModuleHandleW(NULL);
+    WNDCLASSEXW wc;
+    memset(&wc, 0, sizeof(wc));
+    wc.cbSize = (UINT)sizeof(wc);
+    wc.lpfnWndProc = win32_waker_wndproc;
+    wc.hInstance = h_inst;
+    wc.lpszClassName = cls_name;
+    (void)reg_cls(&wc);
+    HWND hwnd = create_win(
+        0, cls_name, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, h_inst, NULL);
+    if (hwnd != NULL) {
+      (void)atomic_exchange_ptr(&g_waker_hwnd, (void *)hwnd);
+    }
+  }
+  win32_waker_unlock();
+}
+#endif
+
+static void win32_waker_close_state(win32_waker_state_t *st) {
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_exchange_i32(&st->active, 0) == 0) {
+    return;
+  }
+  atomic_store_i32(&st->pending, 0);
+  int removed = 0;
+  win32_waker_lock();
+  win32_waker_state_t **pp = &g_waker_list;
+  while (*pp != NULL) {
+    if (*pp == st) {
+      *pp = st->next;
+      st->next = NULL;
+      removed = 1;
+      break;
+    }
+    pp = &(*pp)->next;
+  }
+  win32_waker_unlock();
+  void *b = atomic_exchange_ptr(&st->box, NULL);
+  if (b != NULL) {
+    moonbit_decref(b);
+  }
+  if (atomic_cas_i32(&st->source_released, 0, 1) == 0) {
+    win32_gil_source_release();
+  }
+  if (removed) {
+    win32_waker_state_release(st);
+  }
+}
+
+static void win32_waker_finalize(void *p) {
+  if (p == NULL) {
+    return;
+  }
+  win32_waker_obj_t *obj = (win32_waker_obj_t *)p;
+  win32_waker_state_t *st = obj->state;
+  obj->state = NULL;
+  if (st != NULL) {
+    win32_waker_close_state(st);
+    win32_waker_state_release(st);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
+  win32_waker_obj_t *obj = (win32_waker_obj_t *)moonbit_make_external_object(
+      win32_waker_finalize, sizeof(win32_waker_obj_t));
+  obj->state = NULL;
+  if (box == NULL || invoke == NULL) {
+    return obj;
+  }
+  win32_waker_state_t *st =
+      (win32_waker_state_t *)calloc(1, sizeof(win32_waker_state_t));
+  if (st == NULL) {
+    return obj;
+  }
+  moonbit_incref(box);
+  st->refcount = 2; /* 1 for MoonBit external obj, 1 for g_waker_list */
+  st->active = 1;
+  st->pending = 0;
+  st->source_released = 0;
+  st->waker_id = (uint64_t)atomic_inc_i64(&g_waker_next_id);
+  st->box = box;
+  st->invoke = invoke;
+  win32_gil_source_acquire();
+#ifdef _WIN32
+  win32_ensure_waker_hwnd();
+#endif
+  win32_waker_lock();
+  st->next = g_waker_list;
+  g_waker_list = st;
+  win32_waker_unlock();
+  obj->state = st;
+  return obj;
+}
+
+MOONBIT_FFI_EXPORT
+void win32_waker_wake(void *obj_p) {
+  if (obj_p == NULL) {
+    return;
+  }
+  win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
+  if (st == NULL || atomic_load_i32(&st->active) == 0) {
+    return;
+  }
+  if (atomic_cas_i32(&st->pending, 0, 1) == 0) {
+#ifdef _WIN32
+    HWND hwnd = (HWND)atomic_load_ptr(&g_waker_hwnd);
+    win32_post_message_w_fn pm = g_waker_post_message_w;
+    if (hwnd != NULL && pm != NULL) {
+      pm(hwnd, WIN32_WM_APP_WAKER, (WPARAM)st->waker_id, 0);
+    }
+#endif
+  }
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_waker_is_active(void *obj_p) {
+  if (obj_p == NULL) {
+    return 0;
+  }
+  win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
+  return (st != NULL && atomic_load_i32(&st->active) != 0) ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+void win32_waker_close(void *obj_p) {
+  if (obj_p == NULL) {
+    return;
+  }
+  win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
+  if (st != NULL) {
+    win32_waker_close_state(st);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_waker_drain_pending(void) {
+  int32_t dispatched = 0;
+  while (1) {
+    win32_waker_state_t *batch[64];
+    int32_t n = 0;
+    win32_waker_lock();
+    win32_waker_state_t *cur = g_waker_list;
+    while (cur != NULL && n < 64) {
+      if (atomic_load_i32(&cur->active) != 0 &&
+          atomic_load_i32(&cur->pending) != 0) {
+        win32_waker_state_retain(cur);
+        batch[n++] = cur;
+      }
+      cur = cur->next;
+    }
+    win32_waker_unlock();
+    if (n == 0) {
+      break;
+    }
+    int32_t any = 0;
+    for (int32_t i = 0; i < n; i++) {
+      if (atomic_load_i32(&batch[i]->active) != 0 &&
+          atomic_load_i32(&batch[i]->pending) != 0) {
+        win32_waker_dispatch_state(batch[i]);
+        dispatched += 1;
+        any = 1;
+      }
+      win32_waker_state_release(batch[i]);
+    }
+    if (!any) {
+      break;
+    }
+  }
+  return dispatched;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_runtime_instance_id(void) {
+  return (uint64_t)(uintptr_t)(const void *)&win32_gil_enter;
+}

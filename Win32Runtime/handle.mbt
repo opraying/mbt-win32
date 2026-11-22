@@ -170,6 +170,15 @@ pub fn OwnedHandle::close(self : OwnedHandle) -> Result[Unit, Win32Error] {
 }
 
 ///|
+/// Deterministically close the handle, raising `Win32Failure` on error.
+/// Idempotent: subsequent calls are no-ops.
+pub fn OwnedHandle::close_checked(
+  self : OwnedHandle,
+) -> Unit raise Win32Failure {
+  unwrap_win32(self.close())
+}
+
+///|
 /// `close()` passing `flags` to closers that take them (`CertCloseStore`,
 /// e.g. `CERT_CLOSE_STORE_CHECK_FLAG`); ignored for other kinds. Idempotent.
 pub fn OwnedHandle::close_with_flags(

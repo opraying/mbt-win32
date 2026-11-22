@@ -109,3 +109,17 @@ test "OwnedHandle finalizer dispatches on kind (WinHttp, CertStore, Kernel)" {
   assert_eq(live_handles_of(CertStore), store_before)
   assert_eq(live_handles(), total)
 }
+
+///|
+test "OwnedHandle::close_checked succeeds and is idempotent" {
+  let before = live_handles()
+  let raw = win32_test_create_dummy_handle()
+  let h = OwnedHandle::from_raw(raw).unwrap()
+  assert_eq(live_handles(), before + 1L)
+  h.close_checked()
+  assert_true(!h.is_valid())
+  assert_eq(live_handles(), before)
+  // Idempotent second checked close.
+  h.close_checked()
+  assert_eq(live_handles(), before)
+}

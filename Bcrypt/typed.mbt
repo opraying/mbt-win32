@@ -389,9 +389,27 @@ pub fn hash_bytes(
 }
 
 ///|
+/// SHA-1 digest (20 bytes) via CNG.
+pub fn sha1(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  hash_bytes("SHA1", data, 20)
+}
+
+///|
 /// SHA-256 digest (32 bytes) via CNG.
 pub fn sha256(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
   hash_bytes("SHA256", data, 32)
+}
+
+///|
+/// SHA-384 digest (48 bytes) via CNG.
+pub fn sha384(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  hash_bytes("SHA384", data, 48)
+}
+
+///|
+/// SHA-512 digest (64 bytes) via CNG.
+pub fn sha512(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  hash_bytes("SHA512", data, 64)
 }
 
 ///| HMAC + AES-CBC (wave 10)
@@ -462,6 +480,15 @@ pub fn hmac_bytes(
 }
 
 ///|
+/// HMAC-SHA1 (20 bytes) via CNG.
+pub fn hmac_sha1(
+  key : Bytes,
+  data : Bytes,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hmac_bytes("SHA1", key, data, 20)
+}
+
+///|
 /// HMAC-SHA256 (32 bytes) via CNG.
 pub fn hmac_sha256(
   key : Bytes,
@@ -471,11 +498,89 @@ pub fn hmac_sha256(
 }
 
 ///|
-/// Run `f(h_key)` with an AES-CBC key (`BCryptGenerateSymmetricKey`, CNG-owned
-/// key object), then destroy the key and close the provider.
-#cfg(platform="windows")
-fn with_aes_cbc_key(
+/// HMAC-SHA384 (48 bytes) via CNG.
+pub fn hmac_sha384(
   key : Bytes,
+  data : Bytes,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hmac_bytes("SHA384", key, data, 48)
+}
+
+///|
+/// HMAC-SHA512 (64 bytes) via CNG.
+pub fn hmac_sha512(
+  key : Bytes,
+  data : Bytes,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hmac_bytes("SHA512", key, data, 64)
+}
+
+///|
+/// PBKDF2-HMAC-SHA256 (`BCryptDeriveKeyPBKDF2`).
+#cfg(platform="windows")
+pub fn pbkdf2_hmac_sha256(
+  password : Bytes,
+  salt : Bytes,
+  iterations : UInt64,
+  key_len : Int,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  if key_len < 0 {
+    check_ntstatus(0xC000000DU)
+  }
+  if key_len == 0 {
+    return Bytes::make(0, 0)
+  }
+  let h_alg = open_alg_raising("SHA256", BCRYPT_ALG_HANDLE_HMAC_FLAG)
+  defer {
+    let _ = b_crypt_close_algorithm_provider_sys(h_alg, 0U)
+  }
+  let out = FixedArray::make(key_len, b'\x00')
+  defer @Win32Runtime.keep_alive(password)
+  defer @Win32Runtime.keep_alive(salt)
+  b_crypt_derive_key_pbkdf2(
+    h_alg,
+    password.length().reinterpret_as_uint(),
+    salt.length().reinterpret_as_uint(),
+    iterations,
+    out,
+    key_len.reinterpret_as_uint(),
+    pb_password=if password.length() == 0 {
+      0UL
+    } else {
+      @Win32Runtime.bytes_ptr(password)
+    },
+    pb_salt=if salt.length() == 0 {
+      0UL
+    } else {
+      @Win32Runtime.bytes_ptr(salt)
+    },
+  )
+  Bytes::from_array(out)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn pbkdf2_hmac_sha256(
+  password : Bytes,
+  salt : Bytes,
+  iterations : UInt64,
+  key_len : Int,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  ignore(password)
+  ignore(salt)
+  ignore(iterations)
+  ignore(key_len)
+  check_ntstatus(0xC00000BBU)
+  Bytes::make(0, 0)
+}
+
+///|
+/// Run `f(h_key)` with an AES key configured for `chaining_mode`
+/// (`"ChainingModeCBC"` or `"ChainingModeGCM"`).
+#cfg(platform="windows")
+fn with_aes_mode_key(
+  key : Bytes,
+  chaining_mode : String,
   f : (UInt64) -> Bytes raise @Win32Runtime.Win32Failure,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let n = key.length()
@@ -486,8 +591,7 @@ fn with_aes_cbc_key(
   defer {
     let _ = b_crypt_close_algorithm_provider_sys(h_alg, 0U)
   }
-  // BCRYPT_CHAINING_MODE = BCRYPT_CHAIN_MODE_CBC (cbInput includes the NUL).
-  let mode = @Win32Runtime.to_wide_cstr("ChainingModeCBC")
+  let mode = @Win32Runtime.to_wide_cstr(chaining_mode)
   defer @Win32Runtime.keep_alive(mode)
   let st = @Win32Runtime.with_wide_cstr("ChainingMode", p => {
     b_crypt_set_property_sys(
@@ -518,6 +622,17 @@ fn with_aes_cbc_key(
     let _ = b_crypt_destroy_key(h_key)
   }
   f(h_key)
+}
+
+///|
+/// Run `f(h_key)` with an AES-CBC key (`BCryptGenerateSymmetricKey`, CNG-owned
+/// key object), then destroy the key and close the provider.
+#cfg(platform="windows")
+fn with_aes_cbc_key(
+  key : Bytes,
+  f : (UInt64) -> Bytes raise @Win32Runtime.Win32Failure,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  with_aes_mode_key(key, "ChainingModeCBC", f)
 }
 
 ///|
@@ -651,6 +766,178 @@ pub fn aes_cbc_decrypt(
   ignore(iv)
   ignore(ciphertext)
   ignore(padding)
+  check_ntstatus(0xC00000BBU)
+  Bytes::make(0, 0)
+}
+
+///|
+/// Build an 88-byte `BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO` struct
+/// (`cbSize=88`, `dwInfoVersion=1`) for one-shot AES-GCM.
+#cfg(platform="windows")
+fn build_gcm_auth_info(
+  iv : Bytes,
+  aad : Bytes,
+  tag : Bytes,
+) -> FixedArray[Byte] {
+  let info = FixedArray::make(88, b'\x00')
+  @Win32Runtime.write_u32_le(info, 0, 88U) // cbSize
+  @Win32Runtime.write_u32_le(info, 4, 1U) // dwInfoVersion
+  if iv.length() > 0 {
+    @Win32Runtime.write_u64_le(info, 8, @Win32Runtime.bytes_ptr(iv))
+    @Win32Runtime.write_u32_le(info, 16, iv.length().reinterpret_as_uint())
+  }
+  if aad.length() > 0 {
+    @Win32Runtime.write_u64_le(info, 24, @Win32Runtime.bytes_ptr(aad))
+    @Win32Runtime.write_u32_le(info, 32, aad.length().reinterpret_as_uint())
+  }
+  if tag.length() > 0 {
+    @Win32Runtime.write_u64_le(info, 40, @Win32Runtime.bytes_ptr(tag))
+    @Win32Runtime.write_u32_le(info, 48, tag.length().reinterpret_as_uint())
+  }
+  info
+}
+
+///|
+/// AES-GCM authenticated encryption (`key` 16/24/32 bytes, `iv` typically 12 bytes).
+/// Returns `ciphertext || tag`.
+#cfg(platform="windows")
+pub fn aes_gcm_encrypt(
+  key : Bytes,
+  iv : Bytes,
+  plaintext : Bytes,
+  aad? : Bytes = b"",
+  tag_len? : Int = 16,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  if tag_len <= 0 || tag_len > 16 || iv.length() == 0 {
+    check_ntstatus(0xC000000DU)
+  }
+  with_aes_mode_key(key, "ChainingModeGCM", h_key => {
+    let ct = Bytes::make(plaintext.length(), 0)
+    let tag = Bytes::make(tag_len, 0)
+    let pcb = Bytes::make(4, 0)
+    let info = build_gcm_auth_info(iv, aad, tag)
+    defer @Win32Runtime.keep_alive(iv)
+    defer @Win32Runtime.keep_alive(aad)
+    defer @Win32Runtime.keep_alive(plaintext)
+    defer @Win32Runtime.keep_alive(ct)
+    defer @Win32Runtime.keep_alive(tag)
+    defer @Win32Runtime.keep_alive(pcb)
+    defer @Win32Runtime.keep_alive_fixed(info)
+    let in_ptr = if plaintext.length() == 0 {
+      0UL
+    } else {
+      @Win32Runtime.bytes_ptr(plaintext)
+    }
+    let ct_ptr = if ct.length() == 0 {
+      0UL
+    } else {
+      @Win32Runtime.bytes_ptr(ct)
+    }
+    check_ntstatus(
+      b_crypt_encrypt_sys(
+        h_key,
+        in_ptr,
+        plaintext.length().reinterpret_as_uint(),
+        @Win32Runtime.fixed_bytes_ptr(info),
+        0UL,
+        0U,
+        ct_ptr,
+        ct.length().reinterpret_as_uint(),
+        pcb,
+        0U,
+      ).reinterpret_as_uint(),
+    )
+    Bytes::makei(ct.length() + tag.length(), i => {
+      if i < ct.length() {
+        ct[i]
+      } else {
+        tag[i - ct.length()]
+      }
+    })
+  })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn aes_gcm_encrypt(
+  key : Bytes,
+  iv : Bytes,
+  plaintext : Bytes,
+  aad? : Bytes = b"",
+  tag_len? : Int = 16,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  ignore(key)
+  ignore(iv)
+  ignore(plaintext)
+  ignore(aad)
+  ignore(tag_len)
+  check_ntstatus(0xC00000BBU)
+  Bytes::make(0, 0)
+}
+
+///|
+/// AES-GCM authenticated decryption; `ciphertext_and_tag` ends with `tag_len`
+/// tag bytes. Raises `Win32Failure` (`STATUS_AUTH_TAG_MISMATCH`) if verification fails.
+#cfg(platform="windows")
+pub fn aes_gcm_decrypt(
+  key : Bytes,
+  iv : Bytes,
+  ciphertext_and_tag : Bytes,
+  aad? : Bytes = b"",
+  tag_len? : Int = 16,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  if tag_len <= 0 || tag_len > 16 || iv.length() == 0 ||
+    ciphertext_and_tag.length() < tag_len {
+    check_ntstatus(0xC000000DU)
+  }
+  let ct_len = ciphertext_and_tag.length() - tag_len
+  let ct = Bytes::makei(ct_len, i => ciphertext_and_tag[i])
+  let tag = Bytes::makei(tag_len, i => ciphertext_and_tag[ct_len + i])
+  with_aes_mode_key(key, "ChainingModeGCM", h_key => {
+    let pt = Bytes::make(ct_len, 0)
+    let pcb = Bytes::make(4, 0)
+    let info = build_gcm_auth_info(iv, aad, tag)
+    defer @Win32Runtime.keep_alive(iv)
+    defer @Win32Runtime.keep_alive(aad)
+    defer @Win32Runtime.keep_alive(ct)
+    defer @Win32Runtime.keep_alive(tag)
+    defer @Win32Runtime.keep_alive(pt)
+    defer @Win32Runtime.keep_alive(pcb)
+    defer @Win32Runtime.keep_alive_fixed(info)
+    let ct_ptr = if ct_len == 0 { 0UL } else { @Win32Runtime.bytes_ptr(ct) }
+    let pt_ptr = if ct_len == 0 { 0UL } else { @Win32Runtime.bytes_ptr(pt) }
+    check_ntstatus(
+      b_crypt_decrypt_sys(
+        h_key,
+        ct_ptr,
+        ct_len.reinterpret_as_uint(),
+        @Win32Runtime.fixed_bytes_ptr(info),
+        0UL,
+        0U,
+        pt_ptr,
+        ct_len.reinterpret_as_uint(),
+        pcb,
+        0U,
+      ).reinterpret_as_uint(),
+    )
+    pt
+  })
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn aes_gcm_decrypt(
+  key : Bytes,
+  iv : Bytes,
+  ciphertext_and_tag : Bytes,
+  aad? : Bytes = b"",
+  tag_len? : Int = 16,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  ignore(key)
+  ignore(iv)
+  ignore(ciphertext_and_tag)
+  ignore(aad)
+  ignore(tag_len)
   check_ntstatus(0xC00000BBU)
   Bytes::make(0, 0)
 }

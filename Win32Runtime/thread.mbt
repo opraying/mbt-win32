@@ -326,10 +326,86 @@ pub fn dispatch_main(f : () -> Unit) -> Unit {
 }
 
 ///|
-/// Run all queued `dispatch_main` callbacks on the main / UI thread and return
-/// the number of callbacks executed. Called by `@Winuser`'s message loop.
+extern "C" fn win32_waker_drain_pending_ffi() -> Int32 = "win32_waker_drain_pending"
+
+///|
+extern "C" fn win32_runtime_instance_id_ffi() -> UInt64 = "win32_runtime_instance_id"
+
+///|
+/// Unique per-module runtime instance address (`&win32_gil_enter`), used to
+/// isolate `RegisterClassExW` names when a host `.exe` and `.node` DLL co-load.
+pub fn runtime_instance_id() -> UInt64 {
+  win32_runtime_instance_id_ffi()
+}
+
+///|
+priv struct WakerBox {
+  mut handler : () -> Unit
+}
+
+///|
+/// Lock-free coalescing main-loop wake handle safe to signal from any foreign
+/// thread (`wake()` never acquires the MoonBit GIL or allocates on the heap).
+pub type MainLoopWaker
+
+///|
+#borrow(box)
+extern "C" fn win32_waker_create_ffi(
+  box : WakerBox,
+  invoke : FuncRef[(WakerBox) -> Unit],
+) -> MainLoopWaker = "win32_waker_create"
+
+///|
+#borrow(w)
+extern "C" fn win32_waker_wake_ffi(w : MainLoopWaker) -> Unit = "win32_waker_wake"
+
+///|
+#borrow(w)
+extern "C" fn win32_waker_is_active_ffi(w : MainLoopWaker) -> Int32 = "win32_waker_is_active"
+
+///|
+#borrow(w)
+extern "C" fn win32_waker_close_ffi(w : MainLoopWaker) -> Unit = "win32_waker_close"
+
+///|
+/// Create an active `MainLoopWaker` that runs `on_wake` on the main loop when
+/// woken. Acquires a GIL source until `close()` or GC finalization.
+pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
+  let box : WakerBox = { handler: on_wake }
+  win32_waker_create_ffi(box, fn(b) { (b.handler)() })
+}
+
+///|
+/// Coalescing, lock-free wake signal safe from any OS/foreign thread.
+/// Never acquires the MoonBit GIL or allocates on the MoonBit heap.
+pub fn MainLoopWaker::wake(self : MainLoopWaker) -> Unit {
+  win32_waker_wake_ffi(self)
+}
+
+///|
+/// `true` until `close()` is called.
+pub fn MainLoopWaker::is_active(self : MainLoopWaker) -> Bool {
+  win32_waker_is_active_ffi(self) != 0
+}
+
+///|
+/// Deactivate and release the `MainLoopWaker` (idempotent).
+pub fn MainLoopWaker::close(self : MainLoopWaker) -> Unit {
+  win32_waker_close_ffi(self)
+}
+
+///|
+/// Wrap this `MainLoopWaker` as a `Subscription` (`cancel()` calls `close()`).
+pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
+  Subscription::with_active(fn() { self.close() }, fn() { self.is_active() })
+}
+
+///|
+/// Run all queued `dispatch_main` callbacks and pending `MainLoopWaker`s on
+/// the main / UI thread and return the number executed. Called by `@Winuser`'s
+/// message loop.
 pub fn drain_main_dispatches() -> Int {
-  let mut count = 0
+  let mut count = win32_waker_drain_pending_ffi()
   while !main_dispatch_queue.is_empty() {
     let batch = main_dispatch_queue.copy()
     main_dispatch_queue.clear()
@@ -337,6 +413,7 @@ pub fn drain_main_dispatches() -> Int {
       cb()
       count = count + 1
     }
+    count = count + win32_waker_drain_pending_ffi()
   }
   count
 }

@@ -64,7 +64,7 @@ try {
 const gen = path.join(root, "generated");
 const link_configs = [];
 
-const runtimeLibs = ["ole32.lib", "oleaut32.lib", "user32.lib", "gdi32.lib"].map(formatLib);
+const runtimeLibs = ["ole32.lib", "oleaut32.lib", "user32.lib", "gdi32.lib", "advapi32.lib"].map(formatLib);
 link_configs.push({
   package: `${modName}/Win32Runtime`,
   link_flags: runtimeLibs.join(" "),

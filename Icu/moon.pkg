@@ -1,1 +1,11 @@
 supported_targets = "native"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+options(
+  "native-stub": [ "icu_shim.c" ],
+)
+
+warnings = "-unused_package"

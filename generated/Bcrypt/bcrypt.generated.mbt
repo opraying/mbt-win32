@@ -47,6 +47,16 @@ pub extern "C" fn b_crypt_create_hash(h_algorithm : UInt64, ph_hash : Bytes, pb_
 pub extern "C" fn b_crypt_decrypt_sys(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt32) -> Int32 = "BCryptDecrypt"
 
 ///|
+/// Win32 API `BCryptDeriveKeyPBKDF2` (`bcrypt.dll`).
+/// Derives a key from a hash value by using the PBKDF2 key derivation algorithm as defined by RFC 2898.
+/// - `pb_password`: ptr (addr; optional, 0=NULL)
+/// - `pb_salt`: ptr (addr; optional, 0=NULL)
+/// - `pb_derived_key`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeypbkdf2>
+#cfg(platform="windows")
+pub extern "C" fn b_crypt_derive_key_pbkdf2_sys(h_prf : UInt64, pb_password : UInt64, cb_password : UInt32, pb_salt : UInt64, cb_salt : UInt32, c_iterations : UInt64, pb_derived_key : UInt64, cb_derived_key : UInt32, dw_flags : UInt32) -> Int32 = "BCryptDeriveKeyPBKDF2"
+
+///|
 /// Win32 API `BCryptDestroyHash` (`bcrypt.dll`).
 /// Destroys a hash or Message Authentication Code (MAC) object.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroyhash>
@@ -253,6 +263,33 @@ pub fn b_crypt_decrypt(key : UInt64, cb_input : UInt32, cb_iv : UInt32, cb_outpu
   ignore(cb_iv)
   ignore(pb_output)
   ignore(cb_output)
+  ignore(flags)
+  @Win32Runtime.raise_not_implemented()
+}
+
+///|
+/// `BCryptDeriveKeyPBKDF2` (`bcrypt.dll`), idiomatic form of the raw `b_crypt_derive_key_pbkdf2_sys`.
+/// Derives a key from a hash value by using the PBKDF2 key derivation algorithm as defined by RFC 2898.
+/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.
+/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeypbkdf2>
+#cfg(platform="windows")
+pub fn b_crypt_derive_key_pbkdf2(prf : UInt64, cb_password : UInt32, cb_salt : UInt32, c_iterations : UInt64, pb_derived_key : FixedArray[Byte], cb_derived_key : UInt32, pb_password? : UInt64 = 0UL, pb_salt? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_fixed(pb_derived_key)
+  @Win32Runtime.check_ntstatus(b_crypt_derive_key_pbkdf2_sys(prf, pb_password, cb_password, pb_salt, cb_salt, c_iterations, @Win32Runtime.fixed_bytes_ptr(pb_derived_key), cb_derived_key, flags))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn b_crypt_derive_key_pbkdf2(prf : UInt64, cb_password : UInt32, cb_salt : UInt32, c_iterations : UInt64, pb_derived_key : FixedArray[Byte], cb_derived_key : UInt32, pb_password? : UInt64 = 0UL, pb_salt? : UInt64 = 0UL, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(prf)
+  ignore(pb_password)
+  ignore(cb_password)
+  ignore(pb_salt)
+  ignore(cb_salt)
+  ignore(c_iterations)
+  ignore(pb_derived_key)
+  ignore(cb_derived_key)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()
 }

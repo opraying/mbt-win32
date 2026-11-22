@@ -25,6 +25,7 @@ BCryptDuplicateHash = true
 BCryptDuplicateKey = true
 BCryptSecretAgreement = true
 BCryptImportKey = true
+BCryptDeriveKeyPBKDF2 = true
 
 [constants]
 BCRYPT_USE_SYSTEM_PREFERRED_RNG = true
@@ -41,6 +42,7 @@ msvc_libs = "bcrypt.lib"
 # params, raise Win32Failure, [Out] scalars returned, optional args labelled.
 BCryptCloseAlgorithmProvider = true
 BCryptDecrypt = true
+BCryptDeriveKeyPBKDF2 = true
 BCryptDuplicateHash = true
 BCryptDuplicateKey = true
 BCryptEncrypt = true

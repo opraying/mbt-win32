@@ -66,6 +66,8 @@ pub fn are_ansi() -> Bool
 
 pub fn close_find(UInt64) -> Result[Unit, UInt32]
 
+pub fn close_find_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn create_directory(String, security_attributes? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn create_file(String, UInt32, UInt32, UInt32, UInt32, security_attributes? : UInt64, template_file? : @Win32Runtime.OwnedHandle) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
@@ -85,6 +87,8 @@ pub fn file_type(UInt64) -> UInt32
 pub fn find_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn flush(UInt64) -> Result[Unit, UInt32]
+
+pub fn flush_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn flush_file_buffers(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 

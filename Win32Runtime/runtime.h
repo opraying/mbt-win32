@@ -182,6 +182,35 @@ MOONBIT_FFI_EXPORT int64_t win32_test_invoke_subclassproc(
     uint64_t u_id_subclass, uint64_t dw_ref_data);
 
 /*
+ * Lightweight timer callback (`on_timeout`): SetTimer(NULL, 0, ms, ...) on Windows,
+ * synthetic cancellable timer id on host. Re-enters the GIL around dispatch.
+ */
+typedef void (*win32_timer_dispatch_fn)(uint64_t timer_id);
+MOONBIT_FFI_EXPORT void win32_timer_bind_dispatch(win32_timer_dispatch_fn fn);
+MOONBIT_FFI_EXPORT uint64_t win32_timer_set(uint32_t elapse_ms);
+MOONBIT_FFI_EXPORT int32_t win32_timer_kill(uint64_t timer_id);
+MOONBIT_FFI_EXPORT void win32_test_invoke_timer(uint64_t timer_id);
+
+/*
+ * Locale & system theme helpers (NSH system.rs).
+ */
+MOONBIT_FFI_EXPORT int32_t win32_user_default_locale_name(
+    uint16_t *buf, int32_t buf_units);
+MOONBIT_FFI_EXPORT int32_t win32_system_is_dark_mode(void);
+MOONBIT_FFI_EXPORT int32_t win32_is_reduce_motion_enabled(void);
+
+/*
+ * Lock-free coalescing MainLoopWaker + multi-runtime dispatcher isolation.
+ */
+typedef void (*win32_waker_invoke_fn)(void *box);
+MOONBIT_FFI_EXPORT void *win32_waker_create(void *box, win32_waker_invoke_fn invoke);
+MOONBIT_FFI_EXPORT void win32_waker_wake(void *obj);
+MOONBIT_FFI_EXPORT int32_t win32_waker_is_active(void *obj);
+MOONBIT_FFI_EXPORT void win32_waker_close(void *obj);
+MOONBIT_FFI_EXPORT int32_t win32_waker_drain_pending(void);
+MOONBIT_FFI_EXPORT uint64_t win32_runtime_instance_id(void);
+
+/*
  * WNDENUMPROC trampoline (EnumWindows / EnumChildWindows / EnumThreadWindows).
  * LPARAM is a MoonBit registry slot id. Re-enters the GIL around dispatch.
  */

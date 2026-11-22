@@ -68,6 +68,7 @@ fn ensure_wndproc_bound() -> Unit {
 fn init {
   ensure_wndproc_bound()
   ensure_subclassproc_bound()
+  ensure_timer_bound()
 }
 
 ///|
@@ -227,12 +228,44 @@ pub fn get_message_nogil(
 /// (idempotent).
 pub struct Subscription {
   priv mut cancel_fn : (() -> Unit)?
+  priv active_fn : () -> Bool
 }
 
 ///|
 /// Create a `Subscription` backed by `on_cancel`.
 pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
-  { cancel_fn: Some(on_cancel) }
+  { cancel_fn: Some(on_cancel), active_fn: fn() { true } }
+}
+
+///|
+/// Create a `Subscription` with an explicit `is_active` probe (e.g. a timer or
+/// window listener that can also deactivate externally).
+pub fn Subscription::with_active(
+  cancel : () -> Unit,
+  is_active : () -> Bool,
+) -> Subscription {
+  { cancel_fn: Some(cancel), active_fn: is_active }
+}
+
+///|
+/// Inert `Subscription` that is already inactive (`is_active() == false`).
+pub fn Subscription::empty() -> Subscription {
+  { cancel_fn: None, active_fn: fn() { false } }
+}
+
+///|
+/// Combine multiple `Subscription`s into one; `cancel()` cancels every child
+/// and `is_active()` is `true` while any child remains active.
+pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
+  let items = subs.copy()
+  Subscription::with_active(
+    fn() {
+      for s in items {
+        s.cancel()
+      }
+    },
+    fn() { items.iter().any(fn(s) { s.is_active() }) },
+  )
 }
 
 ///|
@@ -248,7 +281,94 @@ pub fn Subscription::cancel(self : Subscription) -> Unit {
 }
 
 ///|
-/// True until `cancel()` has run.
+/// True until `cancel()` has run (and the underlying registration is active).
 pub fn Subscription::is_active(self : Subscription) -> Bool {
-  self.cancel_fn is Some(_)
+  self.cancel_fn is Some(_) && (self.active_fn)()
+}
+
+///|
+priv struct TimerEntry {
+  f : () -> Unit
+  once : Bool
+  mut active : Bool
+}
+
+///|
+let timer_entries : Map[UInt64, TimerEntry] = Map([])
+
+///|
+let timer_bound : Ref[Bool] = { val: false }
+
+///|
+extern "C" fn win32_timer_bind_dispatch(
+  cb : FuncRef[(UInt64) -> Unit],
+) -> Unit = "win32_timer_bind_dispatch"
+
+///|
+extern "C" fn win32_timer_set_ffi(elapse_ms : UInt32) -> UInt64 = "win32_timer_set"
+
+///|
+extern "C" fn win32_timer_kill_ffi(timer_id : UInt64) -> Int32 = "win32_timer_kill"
+
+///|
+fn timer_dispatch(timer_id : UInt64) -> Unit {
+  match timer_entries.get(timer_id) {
+    None => ()
+    Some(entry) => {
+      if !entry.active {
+        return
+      }
+      if entry.once {
+        entry.active = false
+        timer_entries.remove(timer_id)
+        ignore(win32_timer_kill_ffi(timer_id))
+      }
+      (entry.f)()
+    }
+  }
+}
+
+///|
+fn ensure_timer_bound() -> Unit {
+  if !timer_bound.val {
+    timer_bound.val = true
+    win32_timer_bind_dispatch(fn(timer_id) { timer_dispatch(timer_id) })
+  }
+}
+
+///|
+/// Number of currently active `on_timeout` timers (useful for leak checks).
+pub fn registered_timer_count() -> Int {
+  timer_entries.length()
+}
+
+///|
+/// Schedule `f` to run after `ms` milliseconds (`once=true` fires once and kills
+/// the timer; `once=false` repeats until `cancel()`). On Windows uses
+/// `SetTimer(NULL, 0, ms, win32_timer_proc_trampoline)` (dispatched by the
+/// calling thread's message loop under the GIL); on non-Windows hosts creates
+/// a cancellable host timer registration.
+pub fn on_timeout(
+  ms : Int,
+  f : () -> Unit,
+  once? : Bool = true,
+) -> Subscription {
+  ensure_timer_bound()
+  let elapse = if ms < 0 { 0U } else { ms.reinterpret_as_uint() }
+  let timer_id = win32_timer_set_ffi(elapse)
+  if timer_id == 0UL {
+    return Subscription::empty()
+  }
+  let entry : TimerEntry = { f, once, active: true }
+  timer_entries[timer_id] = entry
+  Subscription::with_active(
+    fn() {
+      if entry.active {
+        entry.active = false
+        timer_entries.remove(timer_id)
+        ignore(win32_timer_kill_ffi(timer_id))
+      }
+    },
+    fn() { entry.active },
+  )
 }

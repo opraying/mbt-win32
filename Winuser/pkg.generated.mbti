@@ -721,7 +721,11 @@ pub fn client_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failur
 
 pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure
 
+pub fn clipboard_has_text() -> Bool
+
 pub fn clipboard_set_text(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_text() -> String? raise @Win32Runtime.Win32Failure
 
 pub fn create_message_window(String, String, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> (UInt64, UInt16) raise @Win32Runtime.Win32Failure
 
@@ -751,6 +755,8 @@ pub fn gdi_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn get_window_text(UInt64) -> String
 
 pub fn gui_resources(UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn is_reduce_motion_enabled() -> Bool
 
 pub fn is_window(UInt64) -> Bool
 
@@ -790,6 +796,8 @@ pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool
 pub fn set_window_text(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn show(UInt64, Int32) -> Bool
+
+pub fn system_is_dark_mode() -> Bool
 
 pub fn system_metrics(Int32) -> Int32
 
@@ -936,6 +944,7 @@ pub struct Window {
   // private fields
 }
 pub fn Window::add_button(Self, String, on_click~ : () -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::add_edit(Self, text? : String, on_change? : (String) -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::add_label(Self, String, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::bounds(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 pub fn Window::class_name(Self) -> String
@@ -951,7 +960,16 @@ pub fn Window::invalidate(Self, erase? : Bool) -> Unit raise @Win32Runtime.Win32
 pub fn Window::is_alive(Self) -> Bool
 pub fn Window::kill_timer(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::new(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::on_clipboard_update(Self, () -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_close(Self, () -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_display_frame(Self, (Double) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_dpi_changed(Self, (Int32, @Win32Runtime.Rect) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_key_down(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_key_up(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_message(Self, UInt32, (UInt64, UInt64) -> Int64?) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_wheel(Self, (Int32, Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription
 pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure

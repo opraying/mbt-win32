@@ -277,6 +277,40 @@ pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure {
 }
 
 ///|
+/// Read UTF-16LE Unicode text (`CF_UNICODETEXT`) from the system clipboard.
+/// Delegates to `clipboard_get_text()`.
+pub fn clipboard_text() -> String? raise @Win32Runtime.Win32Failure {
+  clipboard_get_text()
+}
+
+///|
+/// `true` when `CF_UNICODETEXT` is currently available on the clipboard.
+#cfg(platform="windows")
+pub fn clipboard_has_text() -> Bool {
+  is_clipboard_format_available(CF_UNICODETEXT) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_has_text() -> Bool {
+  false
+}
+
+///|
+/// Whether Windows app dark mode is enabled (`HKCU\...\Personalize\AppsUseLightTheme == 0`).
+/// Returns `false` if the registry key is absent or off Windows.
+pub fn system_is_dark_mode() -> Bool {
+  @Win32Runtime.system_is_dark_mode()
+}
+
+///|
+/// Whether reduced motion is enabled (`SPI_GETCLIENTAREAANIMATION == FALSE`).
+/// Returns `false` off Windows.
+pub fn is_reduce_motion_enabled() -> Bool {
+  @Win32Runtime.is_reduce_motion_enabled()
+}
+
+///|
 /// Opt the current process into Per-Monitor V2 DPI awareness.
 #cfg(platform="windows")
 pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool {
@@ -1000,7 +1034,7 @@ fn[T] tk_with_main_dispatcher(
 ) -> T raise @Win32Runtime.Win32Failure {
   @Win32Runtime.mark_main_thread()
   let h_instance = tk_module_handle()
-  let cname = "MbtWin32MainDispatchClass"
+  let cname = "MbtWin32MainDispatchClass_\{@Win32Runtime.runtime_instance_id().to_string(radix=16)}"
   let name_w = @Win32Runtime.to_wide_cstr(cname)
   defer @Win32Runtime.keep_alive(name_w)
   let wc_arr = FixedArray::make(SIZEOF_WNDCLASSEXW, b'\x00')
@@ -1276,6 +1310,7 @@ pub struct Window {
   priv timers : Map[UInt64, () -> Unit]
   priv msg_hooks : Map[UInt32, Array[(Int, (UInt64, UInt64) -> Int64?)]]
   priv commands : Map[Int, () -> Unit]
+  priv edit_changes : Map[Int, () -> Unit]
   priv mut next_hook_id : Int
   priv mut next_cmd_id : Int
   priv mut next_child_y : Int32
@@ -1311,6 +1346,7 @@ pub fn Window::new(
     timers: Map([]),
     msg_hooks: Map([]),
     commands: Map([]),
+    edit_changes: Map([]),
     next_hook_id: 1,
     next_cmd_id: 1001,
     next_child_y: 16,
@@ -1381,11 +1417,19 @@ fn Window::dispatch(
   }
   if msg == WM_COMMAND {
     let notif = ((wp >> 16) & 0xFFFFUL).to_int()
+    let cmd_id = (wp & 0xFFFFUL).to_int()
     if notif == 0 {
-      let cmd_id = (wp & 0xFFFFUL).to_int()
       match self.commands.get(cmd_id) {
         Some(on_click) => {
           on_click()
+          return 0L
+        }
+        None => ()
+      }
+    } else if notif == TK_EN_CHANGE {
+      match self.edit_changes.get(cmd_id) {
+        Some(on_change) => {
+          on_change()
           return 0L
         }
         None => ()
@@ -1417,6 +1461,7 @@ fn Window::mark_destroyed(self : Window) -> Unit {
   self.timers.clear()
   self.msg_hooks.clear()
   self.commands.clear()
+  self.edit_changes.clear()
   self.children.clear()
   if self.alive {
     self.alive = false
@@ -2023,6 +2068,43 @@ pub fn desktop_is_interactive() -> Bool raise @Win32Runtime.Win32Failure {
 const TK_BS_PUSHBUTTON : UInt32 = 0x0000U
 
 ///|
+const TK_ES_AUTOHSCROLL : UInt32 = 0x0080U
+
+///|
+const TK_EN_CHANGE : Int = 0x0300
+
+///|
+const TK_WM_SETTINGCHANGE : UInt32 = 0x001AU
+
+///|
+const TK_WM_THEMECHANGED : UInt32 = 0x031AU
+
+///|
+#cfg(platform="windows")
+fn tk_add_clipboard_format_listener(hwnd : UInt64) -> Bool {
+  add_clipboard_format_listener(hwnd) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_add_clipboard_format_listener(hwnd : UInt64) -> Bool {
+  ignore(hwnd)
+  false
+}
+
+///|
+#cfg(platform="windows")
+fn tk_remove_clipboard_format_listener(hwnd : UInt64) -> Unit {
+  ignore(remove_clipboard_format_listener(hwnd))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_remove_clipboard_format_listener(hwnd : UInt64) -> Unit {
+  ignore(hwnd)
+}
+
+///|
 /// Child Win32 control (`STATIC` label or `BUTTON` control) created via
 /// `Window::add_label` / `Window::add_button`.
 pub struct Control {
@@ -2160,6 +2242,218 @@ pub fn Window::add_button(
   self.commands.set(cmd_id, on_click)
   let hwnd = self.add_child("BUTTON", text, TK_BS_PUSHBUTTON, rect, cmd_id)
   { hwnd, parent: self, cmd_id }
+}
+
+///|
+/// Add an `EDIT` single-line text control to `self`, routing `WM_COMMAND`
+/// (`EN_CHANGE`) to `on_change` with the updated text.
+pub fn Window::add_edit(
+  self : Window,
+  text? : String = "",
+  on_change? : (String) -> Unit,
+  rect? : @Win32Runtime.Rect,
+) -> Control raise @Win32Runtime.Win32Failure {
+  let cmd_id = self.next_cmd_id
+  self.next_cmd_id = cmd_id + 1
+  let hwnd = self.add_child(
+    "EDIT",
+    text,
+    WS_BORDER | WS_TABSTOP | TK_ES_AUTOHSCROLL,
+    rect,
+    cmd_id,
+  )
+  let ctrl : Control = { hwnd, parent: self, cmd_id }
+  match on_change {
+    Some(cb) =>
+      self.edit_changes.set(cmd_id, fn() {
+        let s = ctrl.text() catch { _ => "" }
+        cb(s)
+      })
+    None => ()
+  }
+  ctrl
+}
+
+///|
+/// Subscribe to `WM_CLOSE`. Returning `true` from `handler` keeps the window
+/// open (handles `WM_CLOSE` with `0`); returning `false` lets default close
+/// proceed.
+pub fn Window::on_close(
+  self : Window,
+  handler : () -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_CLOSE, fn(_wp, _lp) {
+    if handler() {
+      Some(0L)
+    } else {
+      None
+    }
+  })
+}
+
+///|
+/// Subscribe to `WM_SIZE` with `(width, height)` of the client area.
+pub fn Window::on_resize(
+  self : Window,
+  handler : (Int, Int) -> Unit,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_SIZE, fn(_wp, lp) {
+    let w = (lp & 0xFFFFUL).to_int()
+    let h = ((lp >> 16) & 0xFFFFUL).to_int()
+    handler(w, h)
+    None
+  })
+}
+
+///|
+/// Subscribe to `WM_DPICHANGED` with `(new_dpi, suggested_rect)`.
+pub fn Window::on_dpi_changed(
+  self : Window,
+  handler : (Int, @Win32Runtime.Rect) -> Unit,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_DPICHANGED, fn(wp, lp) {
+    let dpi = (wp & 0xFFFFUL).to_int()
+    let rect = if lp == 0UL {
+      @Win32Runtime.Rect::new(0, 0, 0, 0)
+    } else {
+      match @Win32Runtime.Rect::from_bytes(@Win32Runtime.ptr_read_bytes(lp, 16)) {
+        Some(r) => r
+        None => @Win32Runtime.Rect::new(0, 0, 0, 0)
+      }
+    }
+    handler(dpi, rect)
+    None
+  })
+}
+
+///|
+/// Subscribe to `WM_KEYDOWN` with `(virtual_key, lparam_flags)`. Return `true`
+/// if handled (`Some(0L)`), `false` to pass to subsequent handlers.
+pub fn Window::on_key_down(
+  self : Window,
+  handler : (UInt32, UInt64) -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_KEYDOWN, fn(wp, lp) {
+    let vk = (wp & 0xFFFFFFFFUL).to_uint()
+    if handler(vk, lp) {
+      Some(0L)
+    } else {
+      None
+    }
+  })
+}
+
+///|
+/// Subscribe to `WM_KEYUP` with `(virtual_key, lparam_flags)`. Return `true`
+/// if handled (`Some(0L)`), `false` to pass to subsequent handlers.
+pub fn Window::on_key_up(
+  self : Window,
+  handler : (UInt32, UInt64) -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_KEYUP, fn(wp, lp) {
+    let vk = (wp & 0xFFFFFFFFUL).to_uint()
+    if handler(vk, lp) {
+      Some(0L)
+    } else {
+      None
+    }
+  })
+}
+
+///|
+/// Subscribe to `WM_MOUSEWHEEL` with `(wheel_delta, screen_x, screen_y)`.
+pub fn Window::on_mouse_wheel(
+  self : Window,
+  handler : (Int, Int, Int) -> Unit,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_MOUSEWHEEL, fn(wp, lp) {
+    let raw_delta = ((wp >> 16) & 0xFFFFUL).to_int()
+    let delta = (raw_delta << 16) >> 16
+    let raw_x = (lp & 0xFFFFUL).to_int()
+    let x = (raw_x << 16) >> 16
+    let raw_y = ((lp >> 16) & 0xFFFFUL).to_int()
+    let y = (raw_y << 16) >> 16
+    handler(delta, x, y)
+    None
+  })
+}
+
+///|
+/// Subscribe to system clipboard updates (`AddClipboardFormatListener` +
+/// `WM_CLIPBOARDUPDATE`); `cancel()` detaches the hook and calls
+/// `RemoveClipboardFormatListener`.
+pub fn Window::on_clipboard_update(
+  self : Window,
+  handler : () -> Unit,
+) -> @Win32Runtime.Subscription {
+  let registered = if self.alive {
+    tk_add_clipboard_format_listener(self.hwnd)
+  } else {
+    false
+  }
+  let msg_sub = self.on_message(WM_CLIPBOARDUPDATE, fn(_wp, _lp) {
+    handler()
+    Some(0L)
+  })
+  @Win32Runtime.Subscription::with_active(
+    fn() {
+      msg_sub.cancel()
+      if registered && self.alive {
+        tk_remove_clipboard_format_listener(self.hwnd)
+      }
+    },
+    fn() { msg_sub.is_active() && self.alive },
+  )
+}
+
+///|
+/// Subscribe to system setting / theme changes (`WM_SETTINGCHANGE` and
+/// `WM_THEMECHANGED`).
+pub fn Window::on_setting_change(
+  self : Window,
+  handler : () -> Unit,
+) -> @Win32Runtime.Subscription {
+  let s1 = self.on_message(TK_WM_SETTINGCHANGE, fn(_wp, _lp) {
+    handler()
+    None
+  })
+  let s2 = self.on_message(TK_WM_THEMECHANGED, fn(_wp, _lp) {
+    handler()
+    None
+  })
+  @Win32Runtime.Subscription::combine([s1, s2])
+}
+
+///|
+/// Subscribe to ~60 Hz display frame ticks (`on_timeout(16, ..., once=false)`),
+/// delivering monotonic timestamps in milliseconds. Automatically becomes
+/// inactive and cancels when the window is destroyed.
+pub fn Window::on_display_frame(
+  self : Window,
+  handler : (Double) -> Unit,
+) -> @Win32Runtime.Subscription {
+  if !self.alive {
+    return @Win32Runtime.Subscription::empty()
+  }
+  let timer_sub : Ref[@Win32Runtime.Subscription] = {
+    val: @Win32Runtime.Subscription::empty(),
+  }
+  let sub = @Win32Runtime.on_timeout(
+    16,
+    fn() {
+      if !self.alive {
+        timer_sub.val.cancel()
+        return
+      }
+      handler(@Win32Runtime.monotonic_ms())
+    },
+    once=false,
+  )
+  timer_sub.val = sub
+  @Win32Runtime.Subscription::with_active(
+    fn() { sub.cancel() },
+    fn() { sub.is_active() && self.alive },
+  )
 }
 
 ///|

@@ -219,6 +219,8 @@ pub fn is_arm64() -> Bool
 
 pub fn is_main_thread() -> Bool
 
+pub fn is_reduce_motion_enabled() -> Bool
+
 pub fn join_thread(OwnedHandle) -> UInt32 raise Win32Failure
 
 pub fn keep_alive(Bytes) -> Unit
@@ -269,9 +271,13 @@ pub fn mark_main_thread() -> Unit
 
 pub fn min_os_build() -> Int32
 
+pub fn monotonic_ms() -> Double
+
 pub fn monotonic_now_ns() -> Int64
 
 pub fn null_ptr() -> UInt64
+
+pub fn on_timeout(Int32, () -> Unit, once? : Bool) -> Subscription
 
 pub fn os_build() -> Int32
 
@@ -359,6 +365,8 @@ pub fn registered_enum_proc_count() -> Int32
 
 pub fn registered_subclassproc_count() -> Int32
 
+pub fn registered_timer_count() -> Int32
+
 pub fn registered_wndproc_count() -> Int32
 
 pub fn require_api_contract(String, Int32, Int32, api~ : String) -> Unit raise Win32Failure
@@ -374,6 +382,8 @@ pub fn result_from_handle(UInt64) -> Result[UInt64, UInt32]
 pub fn result_from_hresult(Int32) -> Result[Unit, Int32]
 
 pub fn run_async(async () -> Unit) -> Unit
+
+pub fn runtime_instance_id() -> UInt64
 
 pub fn set_default_subclassproc(((UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64)?) -> Unit
 
@@ -407,6 +417,8 @@ pub fn subclassproc_addr() -> UInt64
 
 pub fn succeeded(Int32) -> Bool
 
+pub fn system_is_dark_mode() -> Bool
+
 pub fn thread_exit_code(OwnedHandle) -> UInt32 raise Win32Failure
 
 pub fn to_cstr(String) -> Bytes
@@ -420,6 +432,8 @@ pub fn unregister_wndproc(UInt64) -> Unit
 pub fn[T] unwrap_hresult(Result[T, Int32]) -> T raise Win32Failure
 
 pub fn[T] unwrap_win32(Result[T, UInt32]) -> T raise Win32Failure
+
+pub fn user_default_locale_name() -> String raise Win32Failure
 
 pub async fn[T] wait_async(AsyncOperation[T]) -> T
 
@@ -450,6 +464,8 @@ pub fn winrt_sig_pinterface(Guid, Array[String]) -> String
 pub fn winrt_sig_rc(String, Guid) -> String
 
 pub fn winrt_signature_iid(String) -> Guid
+
+pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
 
 pub fn[T] with_cstr(String, (UInt64) -> T raise?) -> T raise?
 
@@ -549,6 +565,29 @@ pub struct AsyncProgressProbe[P] {
 }
 pub fn[P] AsyncProgressProbe::poll(Self[P]) -> P?
 
+pub struct AsyncQueue[X] {
+  // private fields
+}
+pub fn[X] AsyncQueue::bounded(Int32) -> Self[X]
+pub fn[X] AsyncQueue::close(Self[X], clear? : Bool) -> Unit
+pub fn[X] AsyncQueue::discard_latest(Int32) -> Self[X]
+pub fn[X] AsyncQueue::discard_oldest(Int32) -> Self[X]
+pub async fn[X] AsyncQueue::get(Self[X]) -> X
+pub async fn[X] AsyncQueue::put(Self[X], X) -> Unit
+pub fn[X] AsyncQueue::try_get(Self[X]) -> X? raise
+pub fn[X] AsyncQueue::try_put(Self[X], X) -> Bool raise
+pub fn[X] AsyncQueue::unbounded() -> Self[X]
+
+pub struct AsyncScope {
+  // private fields
+}
+pub fn AsyncScope::add_defer(Self, async () -> Unit nocancel) -> Unit
+pub async fn AsyncScope::return_immediately(Self) -> Unit noraise
+#callsite(autofill(loc))
+pub fn[X] AsyncScope::spawn(Self, async () -> X, no_wait? : Bool, allow_failure? : Bool, loc~ : SourceLoc) -> AsyncTask[X]
+#callsite(autofill(loc))
+pub fn AsyncScope::spawn_bg(Self, async () -> Unit, no_wait? : Bool, allow_failure? : Bool, loc~ : SourceLoc) -> Unit
+
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum AsyncStatus {
   Started
@@ -567,6 +606,13 @@ pub fn AsyncStatus::to_int(Self) -> Int32
 pub fn AsyncStatus::to_repr(Self) -> @debug.Repr
 pub fn AsyncStatus::to_string(Self) -> String
 pub impl Show for AsyncStatus
+
+pub struct AsyncTask[X] {
+  // private fields
+}
+pub fn[X] AsyncTask::cancel(Self[X]) -> Unit
+pub fn[X] AsyncTask::try_wait(Self[X]) -> X? raise
+pub async fn[X] AsyncTask::wait(Self[X]) -> X
 
 pub struct AsyncWaker {
   // private fields
@@ -746,6 +792,13 @@ pub fn Luid::to_repr(Self) -> @debug.Repr
 pub fn Luid::to_string(Self) -> String
 pub impl Show for Luid
 
+pub type MainLoopWaker
+pub fn MainLoopWaker::close(Self) -> Unit
+pub fn MainLoopWaker::is_active(Self) -> Bool
+pub fn MainLoopWaker::new(() -> Unit) -> Self
+pub fn MainLoopWaker::to_subscription(Self) -> Subscription
+pub fn MainLoopWaker::wake(Self) -> Unit
+
 pub struct MainThreadMarker {
   // private fields
 }
@@ -756,6 +809,7 @@ pub async fn[X] MainThreadMarker::run_on_main_async((Self) -> X raise) -> X
 
 pub type OwnedHandle
 pub fn OwnedHandle::close(Self) -> Result[Unit, UInt32]
+pub fn OwnedHandle::close_checked(Self) -> Unit raise Win32Failure
 pub fn OwnedHandle::close_with_flags(Self, UInt32) -> Result[Unit, UInt32]
 pub fn OwnedHandle::equal(Self, Self) -> Bool
 pub fn OwnedHandle::from_raw(UInt64) -> Self?
@@ -893,8 +947,11 @@ pub struct Subscription {
   // private fields
 }
 pub fn Subscription::cancel(Self) -> Unit
+pub fn Subscription::combine(Array[Self]) -> Self
+pub fn Subscription::empty() -> Self
 pub fn Subscription::is_active(Self) -> Bool
 pub fn Subscription::new(() -> Unit) -> Self
+pub fn Subscription::with_active(() -> Unit, () -> Bool) -> Self
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) struct SystemTime {

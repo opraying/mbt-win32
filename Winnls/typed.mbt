@@ -122,3 +122,10 @@ pub fn try_is_valid_code_page(code_page : UInt32) -> Bool {
   ignore(code_page)
   false
 }
+
+///|
+/// Query the current user's default locale name (`GetUserDefaultLocaleName`,
+/// e.g. `"en-US"`). Raises `Win32Failure` on error or off Windows.
+pub fn user_default_locale_name() -> String raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.user_default_locale_name()
+}

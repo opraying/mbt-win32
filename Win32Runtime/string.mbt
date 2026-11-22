@@ -218,3 +218,56 @@ pub fn ptr_read_cstr(addr : UInt64, max_bytes? : Int = 65536) -> String {
   let raw = ptr_read_bytes(addr, len)
   from_cstr_slice(raw, len)
 }
+
+///|
+#borrow(buf)
+extern "C" fn win32_user_default_locale_name_ffi(
+  buf : FixedArray[Byte],
+  buf_units : Int32,
+) -> Int32 = "win32_user_default_locale_name"
+
+///|
+extern "C" fn win32_system_is_dark_mode_ffi() -> Int32 = "win32_system_is_dark_mode"
+
+///|
+extern "C" fn win32_is_reduce_motion_enabled_ffi() -> Int32 = "win32_is_reduce_motion_enabled"
+
+///|
+extern "C" fn win32_now_ns_ffi() -> Int64 = "win32_test_now_ns"
+
+///|
+/// Query the current user's default locale name (`GetUserDefaultLocaleName`,
+/// e.g. `"en-US"`). Raises `Win32Failure` on error or off Windows.
+pub fn user_default_locale_name() -> String raise Win32Failure {
+  let cap = 85 // LOCALE_NAME_MAX_LENGTH
+  let buf = FixedArray::make(cap * 2, b'\x00')
+  let n = win32_user_default_locale_name_ffi(buf, cap)
+  if n < 0 {
+    raise_not_implemented()
+  }
+  if n == 0 {
+    raise Win32ErrorCode(get_last_error())
+  }
+  from_wide_fixed(buf)
+}
+
+///|
+/// Whether Windows app dark mode is enabled (`AppsUseLightTheme == 0`).
+/// Returns `false` if the registry value is absent or off Windows.
+pub fn system_is_dark_mode() -> Bool {
+  win32_system_is_dark_mode_ffi() != 0
+}
+
+///|
+/// Whether client-area animations are disabled (`SPI_GETCLIENTAREAANIMATION == FALSE`).
+/// Returns `false` off Windows.
+pub fn is_reduce_motion_enabled() -> Bool {
+  win32_is_reduce_motion_enabled_ffi() != 0
+}
+
+///|
+/// Monotonic clock timestamp in milliseconds (`QueryPerformanceCounter` on Windows,
+/// `CLOCK_MONOTONIC` on POSIX).
+pub fn monotonic_ms() -> Double {
+  win32_now_ns_ffi().to_double() / 1_000_000.0
+}

@@ -54,3 +54,42 @@ test "run_async executes async entrypoint synchronously on host" {
   })
   assert_true(done.val)
 }
+
+///|
+async test "with_async_scope, AsyncTask, and AsyncQueue" {
+  let q : AsyncQueue[Int] = AsyncQueue::unbounded()
+  assert_true(q.try_put(10))
+  assert_eq(q.try_get(), Some(10))
+  assert_eq(q.try_get(), None)
+  let bq : AsyncQueue[String] = AsyncQueue::bounded(2)
+  assert_true(bq.try_put("a"))
+  assert_true(bq.try_put("b"))
+  assert_true(!bq.try_put("c"))
+  assert_eq(bq.get(), "a")
+  assert_eq(bq.get(), "b")
+  bq.close()
+
+  let deferred : Ref[Bool] = { val: false }
+  let sum : Ref[Int] = { val: 0 }
+  with_async_scope(async fn(scope) {
+    scope.add_defer(fn() nocancel { deferred.val = true })
+    let t1 = scope.spawn(async fn() {
+      sleep_ms(1)
+      q.put(7)
+      20
+    })
+    let t2 = scope.spawn(async fn() {
+      let v = q.get()
+      v + 2
+    })
+    scope.spawn_bg(async fn() {
+      sleep_ms(1)
+      sum.val += 1
+    })
+    let r1 = t1.wait()
+    let r2 = t2.wait()
+    sum.val += r1 + r2
+  })
+  assert_true(deferred.val)
+  assert_eq(sum.val, 30)
+}
