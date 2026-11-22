@@ -54,6 +54,50 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winhttp_WinHttpSendRequest(uint64_t a0, u
   return r;
 }
 
+// WinHttpWebSocketClose (dll: WINHTTP.dll)
+__declspec(dllimport) uint32_t __stdcall WinHttpWebSocketClose(uint64_t, uint16_t, uint64_t, uint32_t);
+MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winhttp_WinHttpWebSocketClose(uint64_t a0, uint16_t a1, uint64_t a2, uint32_t a3) {
+  int32_t tok = win32_gil_release();
+  uint32_t r = WinHttpWebSocketClose(a0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// WinHttpWebSocketReceive (dll: WINHTTP.dll)
+__declspec(dllimport) uint32_t __stdcall WinHttpWebSocketReceive(uint64_t, uint64_t, uint32_t, uint8_t *, uint8_t *);
+MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winhttp_WinHttpWebSocketReceive(uint64_t a0, uint64_t a1, uint32_t a2, uint8_t * a3, uint8_t * a4) {
+  int32_t tok = win32_gil_release();
+  uint32_t r = WinHttpWebSocketReceive(a0, a1, a2, a3, a4);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// WinHttpWebSocketSend (dll: WINHTTP.dll)
+__declspec(dllimport) uint32_t __stdcall WinHttpWebSocketSend(uint64_t, int32_t, uint64_t, uint32_t);
+MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winhttp_WinHttpWebSocketSend(uint64_t a0, int32_t a1, uint64_t a2, uint32_t a3) {
+  int32_t tok = win32_gil_release();
+  uint32_t r = WinHttpWebSocketSend(a0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
+// WinHttpWebSocketShutdown (dll: WINHTTP.dll)
+__declspec(dllimport) uint32_t __stdcall WinHttpWebSocketShutdown(uint64_t, uint16_t, uint64_t, uint32_t);
+MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winhttp_WinHttpWebSocketShutdown(uint64_t a0, uint16_t a1, uint64_t a2, uint32_t a3) {
+  int32_t tok = win32_gil_release();
+  uint32_t r = WinHttpWebSocketShutdown(a0, a1, a2, a3);
+  unsigned long err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return r;
+}
+
 #else
 typedef int win32_nogil_Winhttp_host_empty_unit;
 #endif

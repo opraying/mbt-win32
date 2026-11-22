@@ -103,3 +103,106 @@ fn run_http_request_bytes_host_test() -> Unit raise {
 test "http_request_bytes contract" {
   run_http_request_bytes_host_test()
 }
+
+///|
+test "WebSocket URL rewriting, close code 1005->1000, and 123B UTF-8 reason truncation" {
+  assert_eq(rewrite_ws_url("ws://localhost:8080/chat"), "http://localhost:8080/chat")
+  assert_eq(rewrite_ws_url("WSS://example.com/ws?a=1"), "https://example.com/ws?a=1")
+  let bad = try {
+    ignore(rewrite_ws_url("https://example.com/ws"))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(12006U) => true
+    _ => false
+  }
+  assert_true(bad)
+
+  assert_eq(normalize_ws_close_code(1005), 1000U.to_uint16())
+  assert_eq(normalize_ws_close_code(1000), 1000U.to_uint16())
+  assert_eq(normalize_ws_close_code(1001), 1001U.to_uint16())
+  assert_eq(normalize_ws_close_code(4000), 4000U.to_uint16())
+
+  // ASCII truncation at 123 bytes
+  let long_ascii = "a".repeat(200)
+  let trunc_ascii = truncate_utf8_bytes(long_ascii, 123)
+  assert_eq(trunc_ascii.length(), 123)
+
+  // Multi-byte UTF-8 ("€" is 3 bytes): 42 * 3 = 126 > 123 => 41 * 3 = 123 bytes, no split codepoint
+  let euros = "€".repeat(45)
+  let trunc_euros = truncate_utf8_bytes(euros, 123)
+  assert_eq(trunc_euros.length(), 123)
+  // With 1-byte prefix "x" + 41 * "€" => 1 + 40*3 = 121 bytes (not 123 with partial byte)
+  let offset_euros = "x" + "€".repeat(45)
+  let trunc_offset = truncate_utf8_bytes(offset_euros, 123)
+  assert_eq(trunc_offset.length(), 121)
+
+  // Subprotocol header preparation & negotiation validation
+  let (h1, exp1) = prepare_ws_headers(
+    [" chat ", "", "superchat"],
+    [("X-Custom", "1"), ("Sec-WebSocket-Protocol", "ignored")],
+  )
+  assert_eq(exp1, ["chat", "superchat"])
+  assert_eq(
+    h1,
+    [("X-Custom", "1"), ("Sec-WebSocket-Protocol", "chat, superchat")],
+  )
+  assert_eq(validate_negotiated_protocol(exp1, Some("superchat")), Some("superchat"))
+  let missing_proto = try {
+    ignore(validate_negotiated_protocol(exp1, None))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(12152U) => true
+    _ => false
+  }
+  assert_true(missing_proto)
+  let mismatch_proto = try {
+    ignore(validate_negotiated_protocol(exp1, Some("other")))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(12152U) => true
+    _ => false
+  }
+  assert_true(mismatch_proto)
+  assert_eq(validate_negotiated_protocol([], None), None)
+}
+
+///|
+#cfg(not(platform="windows"))
+test "Winhttp streaming HTTP & WebSocket host stubs raise RequiresWindows" {
+  let check_req = fn(f : () -> Unit raise @Win32Runtime.Win32Failure) raise {
+    let ok = try {
+      f()
+      false
+    } catch {
+      @Win32Runtime.RequiresWindows(_, _, _) as e =>
+        e.is_unavailable() && e.domain() == "requires-windows"
+      _ => false
+    }
+    assert_true(ok)
+  }
+  check_req(() => ignore(open_http_stream("https://example.com/events", receive_timeout_ms=0)))
+  check_req(() => ignore(open_http_stream("https://example.com/events", receive_timeout_ms=86400000)))
+  check_req(() => ignore(connect_websocket("wss://example.com/ws", protocols=["v1"])))
+}
+
+///|
+#cfg(platform="windows")
+test "Winhttp streaming & WebSocket error contracts on Windows" {
+  let bad_http = try {
+    ignore(open_http_stream("ftp://127.0.0.1/events"))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(12006U) => true
+    _ => false
+  }
+  assert_true(bad_http)
+  let bad_ws = try {
+    ignore(connect_websocket("http://127.0.0.1/ws"))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(12006U) => true
+    _ => false
+  }
+  assert_true(bad_ws)
+  assert_eq(live_internet_handles(), 0L)
+}

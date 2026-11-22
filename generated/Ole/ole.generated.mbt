@@ -300,9 +300,10 @@ pub extern "C" fn create_stream_on_h_global(h_global : UInt64, f_delete_on_relea
 /// Carries out an OLE drag and drop operation.
 /// - `pdw_effect`: ptr (buffer)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-dodragdrop>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
 #borrow(pdw_effect)
-pub extern "C" fn do_drag_drop(p_data_obj : UInt64, p_drop_source : UInt64, dw_ok_effects : UInt32, pdw_effect : Bytes) -> Int32 = "DoDragDrop"
+pub extern "C" fn do_drag_drop_sys(p_data_obj : UInt64, p_drop_source : UInt64, dw_ok_effects : UInt32, pdw_effect : Bytes) -> Int32 = "win32_nogil_Ole_DoDragDrop"
 
 ///|
 /// Win32 API `GetHGlobalFromStream` (`OLE32.dll`).
@@ -319,21 +320,21 @@ pub extern "C" fn get_h_global_from_stream(pstm : UInt64, phglobal : Bytes) -> I
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleinitialize>
 #cfg(platform="windows")
-pub extern "C" fn ole_initialize(pv_reserved : UInt64) -> Int32 = "OleInitialize"
+pub extern "C" fn ole_initialize_sys(pv_reserved : UInt64) -> Int32 = "OleInitialize"
 
 ///|
 /// Win32 API `OleUninitialize` (`OLE32.dll`).
 /// Closes the COM library on the apartment, releases any class factories, other COM objects, or servers held by the apartment, disables RPC on the apartment, and frees any resources the apartment maintains.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleuninitialize>
 #cfg(platform="windows")
-pub extern "C" fn ole_uninitialize() -> Unit = "OleUninitialize"
+pub extern "C" fn ole_uninitialize_sys() -> Unit = "OleUninitialize"
 
 ///|
 /// Win32 API `RegisterDragDrop` (`OLE32.dll`).
 /// Registers the specified window as one that can be the target of an OLE drag-and-drop operation and specifies the IDropTarget instance to use for drop operations.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-registerdragdrop>
 #cfg(platform="windows")
-pub extern "C" fn register_drag_drop(hwnd : UInt64, p_drop_target : UInt64) -> Int32 = "RegisterDragDrop"
+pub extern "C" fn register_drag_drop_sys(hwnd : UInt64, p_drop_target : UInt64) -> Int32 = "RegisterDragDrop"
 
 ///|
 /// Win32 API `ReleaseStgMedium` (`OLE32.dll`).
@@ -342,14 +343,14 @@ pub extern "C" fn register_drag_drop(hwnd : UInt64, p_drop_target : UInt64) -> I
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-releasestgmedium>
 #cfg(platform="windows")
 #borrow(param0)
-pub extern "C" fn release_stg_medium(param0 : Bytes) -> Unit = "ReleaseStgMedium"
+pub extern "C" fn release_stg_medium_sys(param0 : Bytes) -> Unit = "ReleaseStgMedium"
 
 ///|
 /// Win32 API `RevokeDragDrop` (`OLE32.dll`).
 /// Revokes the registration of the specified application window as a potential target for OLE drag-and-drop operations.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-revokedragdrop>
 #cfg(platform="windows")
-pub extern "C" fn revoke_drag_drop(hwnd : UInt64) -> Int32 = "RevokeDragDrop"
+pub extern "C" fn revoke_drag_drop_sys(hwnd : UInt64) -> Int32 = "RevokeDragDrop"
 
 ///|
 /// `IID_IDataObject` = `{0000010e-0000-0000-c000-000000000046}`.

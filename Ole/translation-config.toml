@@ -45,5 +45,16 @@ IDropSource = true
 IDataObject = true
 IStream = true
 
+[nogil]
+DoDragDrop = true
+
+[rename]
+OleInitialize = "ole_initialize_sys"
+OleUninitialize = "ole_uninitialize_sys"
+RegisterDragDrop = "register_drag_drop_sys"
+RevokeDragDrop = "revoke_drag_drop_sys"
+DoDragDrop = "do_drag_drop_sys"
+ReleaseStgMedium = "release_stg_medium_sys"
+
 [link]
 msvc_libs = "ole32.lib"

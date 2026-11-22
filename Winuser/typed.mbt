@@ -184,6 +184,10 @@ extern "C" fn global_free_raw(h_mem : UInt64) -> UInt64 = "GlobalFree"
 
 ///|
 #cfg(platform="windows")
+extern "C" fn global_size_raw(h_mem : UInt64) -> UInt64 = "GlobalSize"
+
+///|
+#cfg(platform="windows")
 extern "C" fn get_module_handle_w_raw(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleW"
 
 ///|
@@ -336,6 +340,321 @@ pub fn clipboard_has_text() -> Bool {
 ///|
 #cfg(not(platform="windows"))
 pub fn clipboard_has_text() -> Bool {
+  false
+}
+
+///|
+/// Clipboard format `CF_DIBV5` (`17`).
+pub const CF_DIBV5 : UInt32 = 17U
+
+///|
+const BITMAPV5HEADER_SIZE : Int = 124
+
+///|
+const BI_RGB_RAW : UInt32 = 0U
+
+///|
+const BI_BITFIELDS_RAW : UInt32 = 3U
+
+///|
+const LCS_SRGB_RAW : UInt32 = 0x73524742U
+
+///|
+const LCS_GM_IMAGES_RAW : UInt32 = 4U
+
+///|
+fn encode_dibv5_from_rgba(
+  rgba : Bytes,
+  width : Int,
+  height : Int,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  if width <= 0 || height <= 0 {
+    @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
+  }
+  let pixel_bytes_64 = width.to_int64() * height.to_int64() * 4L
+  if pixel_bytes_64 <= 0L ||
+    pixel_bytes_64 > 0x7FFF_FF00L ||
+    rgba.length().to_int64() != pixel_bytes_64 {
+    @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
+  }
+  let pixel_bytes = pixel_bytes_64.to_int()
+  let total = BITMAPV5HEADER_SIZE + pixel_bytes
+  let buf = FixedArray::make(total, b'\x00')
+  @Win32Runtime.write_u32_le(
+    buf,
+    0,
+    BITMAPV5HEADER_SIZE.reinterpret_as_uint(),
+  )
+  @Win32Runtime.write_i32_le(buf, 4, width)
+  // Bottom-up DIB (positive height) for maximum Windows clipboard compatibility.
+  @Win32Runtime.write_i32_le(buf, 8, height)
+  @Win32Runtime.write_u16_le(buf, 12, 1U.to_uint16()) // bV5Planes
+  @Win32Runtime.write_u16_le(buf, 14, 32U.to_uint16()) // bV5BitCount
+  @Win32Runtime.write_u32_le(buf, 16, BI_BITFIELDS_RAW) // bV5Compression
+  @Win32Runtime.write_u32_le(buf, 20, pixel_bytes.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 40, 0x00FF0000U) // bV5RedMask
+  @Win32Runtime.write_u32_le(buf, 44, 0x0000FF00U) // bV5GreenMask
+  @Win32Runtime.write_u32_le(buf, 48, 0x000000FFU) // bV5BlueMask
+  @Win32Runtime.write_u32_le(buf, 52, 0xFF000000U) // bV5AlphaMask
+  @Win32Runtime.write_u32_le(buf, 56, LCS_SRGB_RAW) // bV5CSType
+  @Win32Runtime.write_u32_le(buf, 108, LCS_GM_IMAGES_RAW) // bV5Intent
+  let row_bytes = width * 4
+  for dst_y in 0..<height {
+    let src_y = height - 1 - dst_y
+    let src_row = src_y * row_bytes
+    let dst_row = BITMAPV5HEADER_SIZE + dst_y * row_bytes
+    for x in 0..<width {
+      let s = src_row + x * 4
+      let d = dst_row + x * 4
+      // RGBA -> BGRA (matches masks R=0x00FF0000 G=0x0000FF00 B=0x000000FF A=0xFF000000)
+      buf[d] = rgba[s + 2]
+      buf[d + 1] = rgba[s + 1]
+      buf[d + 2] = rgba[s]
+      buf[d + 3] = rgba[s + 3]
+    }
+  }
+  Bytes::from_array(buf)
+}
+
+///|
+fn extract_masked_channel(pixel : UInt32, mask : UInt32) -> Byte {
+  if mask == 0U {
+    return b'\x00'
+  }
+  let mut m = mask
+  let mut shift = 0
+  while (m & 1U) == 0U {
+    m = m >> 1
+    shift += 1
+  }
+  let mut bits = 0
+  let mut m2 = m
+  while (m2 & 1U) != 0U {
+    m2 = m2 >> 1
+    bits += 1
+  }
+  let raw = (pixel >> shift) & m
+  if bits == 8 {
+    raw.reinterpret_as_int().to_byte()
+  } else if bits > 8 {
+    (raw >> (bits - 8)).reinterpret_as_int().to_byte()
+  } else if bits > 0 {
+    let max_v = (1U << bits) - 1U
+    ((raw * 255U) / max_v).reinterpret_as_int().to_byte()
+  } else {
+    b'\x00'
+  }
+}
+
+///|
+fn decode_dibv5_to_rgba(dib : Bytes) -> (Int, Int, Bytes)? {
+  if dib.length() < 40 {
+    return None
+  }
+  let header_size = @Win32Runtime.read_u32_le(dib, 0).reinterpret_as_int()
+  if header_size < 40 || header_size > dib.length() {
+    return None
+  }
+  let width = @Win32Runtime.read_i32_le(dib, 4)
+  let raw_height = @Win32Runtime.read_i32_le(dib, 8)
+  if width <= 0 || raw_height == 0 || raw_height == -2147483648 {
+    return None
+  }
+  let top_down = raw_height < 0
+  let height = if top_down { -raw_height } else { raw_height }
+  let planes = @Win32Runtime.read_u16_le(dib, 12).to_int()
+  let bpp = @Win32Runtime.read_u16_le(dib, 14).to_int()
+  let comp = @Win32Runtime.read_u32_le(dib, 16)
+  if planes != 1 || (bpp != 32 && bpp != 24) {
+    return None
+  }
+  if comp != BI_RGB_RAW && !(bpp == 32 && comp == BI_BITFIELDS_RAW) {
+    return None
+  }
+  let clr_used = @Win32Runtime.read_u32_le(dib, 32).reinterpret_as_int()
+  if clr_used < 0 || clr_used > 65536 {
+    return None
+  }
+  let (extra_masks, r_mask, g_mask, b_mask, a_mask) = if bpp == 32 &&
+    comp == BI_BITFIELDS_RAW {
+    if header_size == 40 {
+      if dib.length() < 52 {
+        return None
+      }
+      (
+        12,
+        @Win32Runtime.read_u32_le(dib, 40),
+        @Win32Runtime.read_u32_le(dib, 44),
+        @Win32Runtime.read_u32_le(dib, 48),
+        0U,
+      )
+    } else if header_size >= 56 {
+      (
+        0,
+        @Win32Runtime.read_u32_le(dib, 40),
+        @Win32Runtime.read_u32_le(dib, 44),
+        @Win32Runtime.read_u32_le(dib, 48),
+        @Win32Runtime.read_u32_le(dib, 52),
+      )
+    } else if header_size >= 52 {
+      (
+        0,
+        @Win32Runtime.read_u32_le(dib, 40),
+        @Win32Runtime.read_u32_le(dib, 44),
+        @Win32Runtime.read_u32_le(dib, 48),
+        0U,
+      )
+    } else {
+      return None
+    }
+  } else {
+    (0, 0x00FF0000U, 0x0000FF00U, 0x000000FFU, 0U)
+  }
+  let pixel_off = header_size + extra_masks + clr_used * 4
+  let src_stride = ((width.to_int64() * bpp.to_int64() + 31L) / 32L) * 4L
+  let need = pixel_off.to_int64() + src_stride * height.to_int64()
+  let out_len_64 = width.to_int64() * height.to_int64() * 4L
+  if need > dib.length().to_int64() || out_len_64 > 0x7FFF_FF00L {
+    return None
+  }
+  let out = FixedArray::make(out_len_64.to_int(), b'\x00')
+  let stride = src_stride.to_int()
+  for y in 0..<height {
+    let src_y = if top_down { y } else { height - 1 - y }
+    let src_row = pixel_off + src_y * stride
+    let dst_row = y * width * 4
+    for x in 0..<width {
+      let d = dst_row + x * 4
+      if bpp == 24 {
+        let s = src_row + x * 3
+        out[d] = dib[s + 2]
+        out[d + 1] = dib[s + 1]
+        out[d + 2] = dib[s]
+        out[d + 3] = b'\xFF'
+      } else {
+        let s = src_row + x * 4
+        let px = @Win32Runtime.read_u32_le(dib, s)
+        out[d] = extract_masked_channel(px, r_mask)
+        out[d + 1] = extract_masked_channel(px, g_mask)
+        out[d + 2] = extract_masked_channel(px, b_mask)
+        out[d + 3] = if a_mask == 0U {
+          b'\xFF'
+        } else {
+          extract_masked_channel(px, a_mask)
+        }
+      }
+    }
+  }
+  Some((width, height, Bytes::from_array(out)))
+}
+
+///|
+/// Set the system clipboard to an RGBA image (`CF_DIBV5` with `BI_BITFIELDS`
+/// BGRA layout). `rgba` must contain `width * height * 4` bytes (top-down).
+#cfg(platform="windows")
+pub fn clipboard_set_rgba(
+  rgba : Bytes,
+  width : Int,
+  height : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let dib = encode_dibv5_from_rgba(rgba, width, height)
+  let byte_len = dib.length().reinterpret_as_uint().to_uint64()
+  @Win32Runtime.check_win32_bool(open_clipboard(0UL))
+  if empty_clipboard() == 0 {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let hmem = global_alloc_raw(GMEM_MOVEABLE, byte_len)
+  if hmem == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let ptr = global_lock_raw(hmem)
+  if ptr == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = global_free_raw(hmem)
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  @Win32Runtime.ptr_write_bytes(ptr, dib)
+  let _ = global_unlock_raw(hmem)
+  let res = set_clipboard_data(CF_DIBV5, hmem)
+  if res == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = global_free_raw(hmem)
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return
+  }
+  let _ = close_clipboard()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_set_rgba(
+  rgba : Bytes,
+  width : Int,
+  height : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(rgba)
+  ignore(width)
+  ignore(height)
+  let _ = encode_dibv5_from_rgba
+  raise @Win32Runtime.requires_windows("Winuser.clipboard_set_rgba", 17763)
+}
+
+///|
+/// Read an RGBA image (`CF_DIBV5`) from the system clipboard.
+/// Returns `Some((width, height, rgba_bytes))` (top-down RGBA) or `None` if no
+/// compatible `CF_DIBV5` image is present.
+#cfg(platform="windows")
+pub fn clipboard_get_rgba() -> (Int, Int, Bytes)? raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(open_clipboard(0UL))
+  let hmem = get_clipboard_data(CF_DIBV5)
+  if hmem == 0UL {
+    let _ = close_clipboard()
+    return None
+  }
+  let sz = global_size_raw(hmem)
+  if sz < 40UL || sz > 0x7FFF_FF00UL {
+    let _ = close_clipboard()
+    return None
+  }
+  let ptr = global_lock_raw(hmem)
+  if ptr == 0UL {
+    let err = @Win32Runtime.get_last_error()
+    let _ = close_clipboard()
+    fail_win32_code(err)
+    return None
+  }
+  let dib = @Win32Runtime.ptr_read_bytes(ptr, sz.to_int())
+  let _ = global_unlock_raw(hmem)
+  let _ = close_clipboard()
+  decode_dibv5_to_rgba(dib)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_get_rgba() -> (Int, Int, Bytes)? raise @Win32Runtime.Win32Failure {
+  let _ = decode_dibv5_to_rgba
+  raise @Win32Runtime.requires_windows("Winuser.clipboard_get_rgba", 17763)
+}
+
+///|
+/// `true` when `CF_DIBV5` is currently available on the clipboard.
+#cfg(platform="windows")
+pub fn clipboard_has_rgba() -> Bool {
+  is_clipboard_format_available(CF_DIBV5) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn clipboard_has_rgba() -> Bool {
   false
 }
 
@@ -1359,7 +1678,9 @@ pub struct Window {
   priv mut next_child_y : Int32
   priv children : Array[UInt64]
   priv mut current_cursor : UInt64
+  priv mut hide_cursor : Bool
   priv mut drop_listeners : Int
+  priv hotkeys : Map[Int, (Int, () -> Unit)]
 }
 
 ///|
@@ -1397,7 +1718,9 @@ pub fn Window::new(
     next_child_y: 16,
     children: [],
     current_cursor: 0UL,
+    hide_cursor: false,
     drop_listeners: 0,
+    hotkeys: Map([]),
   }
   let proc : @Win32Runtime.WndProc = fn(h, msg, wp, lp) {
     win.dispatch(user, h, msg, wp, lp)
@@ -1483,6 +1806,16 @@ fn Window::dispatch(
       }
     }
   }
+  if msg == WM_HOTKEY {
+    let hotkey_id = (wp & 0xFFFFFFFFUL).to_uint().reinterpret_as_int()
+    match self.hotkeys.get(hotkey_id) {
+      Some(pair) => {
+        (pair.1)()
+        return 0L
+      }
+      None => ()
+    }
+  }
   match self.msg_hooks.get(msg) {
     Some(hooks) =>
       for pair in hooks.copy() {
@@ -1493,11 +1826,15 @@ fn Window::dispatch(
       }
     None => ()
   }
-  if msg == WM_SETCURSOR &&
-    self.current_cursor != 0UL &&
-    (lp & 0xFFFFUL) == TK_HTCLIENT {
-    tk_set_cursor_handle(self.current_cursor)
-    return 1L
+  if msg == WM_SETCURSOR && (lp & 0xFFFFUL) == TK_HTCLIENT {
+    if self.hide_cursor {
+      tk_set_cursor_handle(0UL)
+      return 1L
+    }
+    if self.current_cursor != 0UL {
+      tk_set_cursor_handle(self.current_cursor)
+      return 1L
+    }
   }
   let r = user(h, msg, wp, lp)
   if msg == TK_WM_NCDESTROY {
@@ -1517,7 +1854,12 @@ fn Window::mark_destroyed(self : Window) -> Unit {
   self.edit_changes.clear()
   self.children.clear()
   self.current_cursor = 0UL
+  self.hide_cursor = false
   self.drop_listeners = 0
+  for id, _ in self.hotkeys {
+    tk_unregister_hot_key(self.hwnd, id)
+  }
+  self.hotkeys.clear()
   if self.alive {
     self.alive = false
     live_window_count.val -= 1
@@ -2160,6 +2502,45 @@ fn tk_remove_clipboard_format_listener(hwnd : UInt64) -> Unit {
 }
 
 ///|
+#cfg(platform="windows")
+fn tk_register_hot_key(
+  hwnd : UInt64,
+  id : Int,
+  modifiers : UInt,
+  vk : UInt,
+) -> Bool {
+  register_hot_key(hwnd, id, modifiers, vk) != 0
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_register_hot_key(
+  hwnd : UInt64,
+  id : Int,
+  modifiers : UInt,
+  vk : UInt,
+) -> Bool {
+  ignore(hwnd)
+  ignore(id)
+  ignore(modifiers)
+  ignore(vk)
+  false
+}
+
+///|
+#cfg(platform="windows")
+fn tk_unregister_hot_key(hwnd : UInt64, id : Int) -> Unit {
+  ignore(unregister_hot_key(hwnd, id))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_unregister_hot_key(hwnd : UInt64, id : Int) -> Unit {
+  ignore(hwnd)
+  ignore(id)
+}
+
+///|
 /// Child Win32 control (`STATIC` label or `BUTTON` control) created via
 /// `Window::add_label` / `Window::add_button`.
 pub struct Control {
@@ -2571,6 +2952,45 @@ const TK_MF_SEPARATOR : UInt32 = 0x0800U
 
 ///|
 #cfg(platform="windows")
+const TK_MF_POPUP : UInt32 = 0x0010U
+
+///|
+#cfg(platform="windows")
+const TK_MF_GRAYED : UInt32 = 0x0001U
+
+///|
+#cfg(platform="windows")
+const TK_MF_DISABLED : UInt32 = 0x0002U
+
+///|
+#cfg(platform="windows")
+const TK_MF_CHECKED : UInt32 = 0x0008U
+
+///|
+const MAX_POPUP_MENU_DEPTH : Int = 8
+
+///|
+/// `RegisterHotKey` modifier: Alt (`MOD_ALT`).
+pub const MOD_ALT : UInt = 0x0001U
+
+///|
+/// `RegisterHotKey` modifier: Control (`MOD_CONTROL`).
+pub const MOD_CONTROL : UInt = 0x0002U
+
+///|
+/// `RegisterHotKey` modifier: Shift (`MOD_SHIFT`).
+pub const MOD_SHIFT : UInt = 0x0004U
+
+///|
+/// `RegisterHotKey` modifier: Windows key (`MOD_WIN`).
+pub const MOD_WIN : UInt = 0x0008U
+
+///|
+/// `RegisterHotKey` modifier: do not repeat while held (`MOD_NOREPEAT`).
+pub const MOD_NOREPEAT : UInt = 0x4000U
+
+///|
+#cfg(platform="windows")
 const TK_TPM_LEFTALIGN : UInt32 = 0x0000U
 
 ///|
@@ -2596,13 +3016,21 @@ fn tk_set_cursor_handle(hcursor : UInt64) -> Unit {
 ///|
 fn standard_cursor_idc(name : String) -> UInt64? {
   match name {
-    "default" => Some(32512UL) // IDC_ARROW
+    "auto" | "default" => Some(32512UL) // IDC_ARROW
+    "move" => Some(32646UL) // IDC_SIZEALL
+    "wait" => Some(32514UL) // IDC_WAIT
+    "progress" => Some(32650UL) // IDC_APPSTARTING
+    "help" => Some(32651UL) // IDC_HELP
     "pointer" => Some(32649UL) // IDC_HAND
     "text" => Some(32513UL) // IDC_IBEAM
-    "crosshair" => Some(32515UL) // IDC_CROSS
-    "ew-resize" => Some(32644UL) // IDC_SIZEWE
-    "ns-resize" => Some(32645UL) // IDC_SIZENS
     "not-allowed" => Some(32648UL) // IDC_NO
+    "grab" => Some(32649UL) // IDC_HAND
+    "grabbing" => Some(32646UL) // IDC_SIZEALL
+    "ew-resize" | "col-resize" => Some(32644UL) // IDC_SIZEWE
+    "ns-resize" | "row-resize" => Some(32645UL) // IDC_SIZENS
+    "crosshair" | "zoom-in" | "zoom-out" => Some(32515UL) // IDC_CROSS
+    "nesw-resize" => Some(32643UL) // IDC_SIZENESW
+    "nwse-resize" => Some(32642UL) // IDC_SIZENWSE
     _ => None
   }
 }
@@ -2675,20 +3103,30 @@ pub fn Window::on_file_drop(
 
 ///|
 /// Set the active cursor for this window's client area (`LoadCursorW` +
-/// `SetCursor` + `WM_SETCURSOR` handling). Supported names: `"default"`,
-/// `"pointer"`, `"text"`, `"crosshair"`, `"ew-resize"`, `"ns-resize"`,
-/// `"not-allowed"`. Raises `ERROR_INVALID_PARAMETER` (87) for unknown names.
+/// `SetCursor` + `WM_SETCURSOR` handling). Supports all 21 Holt/CSS cursor
+/// names: `"auto"`, `"default"`, `"move"`, `"wait"`, `"progress"`, `"help"`,
+/// `"pointer"`, `"text"`, `"not-allowed"`, `"grab"`, `"grabbing"`,
+/// `"ew-resize"`, `"col-resize"`, `"ns-resize"`, `"row-resize"`,
+/// `"crosshair"`, `"zoom-in"`, `"zoom-out"`, `"nesw-resize"`, `"nwse-resize"`,
+/// and `"none"`. Raises `ERROR_INVALID_PARAMETER` (87) for unknown names.
 #cfg(platform="windows")
 pub fn Window::set_standard_cursor(
   self : Window,
   name : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(self.live_hwnd())
+  if name == "none" {
+    self.hide_cursor = true
+    self.current_cursor = 0UL
+    tk_set_cursor_handle(0UL)
+    return
+  }
   let idc = match standard_cursor_idc(name) {
     Some(id) => id
     None => @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
   }
   let hcursor = @Win32Runtime.check_win32_handle(load_cursor_w(0UL, idc))
+  self.hide_cursor = false
   self.current_cursor = hcursor
   tk_set_cursor_handle(hcursor)
 }
@@ -2775,4 +3213,215 @@ pub fn Window::popup_context_menu(
   ignore(x)
   ignore(y)
   raise @Win32Runtime.requires_windows("Winuser.Window::popup_context_menu", 17763)
+}
+
+///|
+/// Rich menu item for `Window::popup_menu_tree`.
+#derive(Eq)
+pub(all) enum PopupMenuItem {
+  Item(
+    label~ : String,
+    id~ : String,
+    enabled~ : Bool,
+    checked~ : Bool,
+    shortcut~ : String,
+  )
+  Separator
+  Submenu(
+    label~ : String,
+    items~ : Array[PopupMenuItem],
+    enabled~ : Bool,
+  )
+}
+
+///|
+pub extend PopupMenuItem with Eq::{equal, not_equal}
+
+///|
+/// Construct a `PopupMenuItem::Item` with default `enabled=true`,
+/// `checked=false`, and `shortcut=""`.
+pub fn PopupMenuItem::item(
+  label : String,
+  id : String,
+  enabled? : Bool = true,
+  checked? : Bool = false,
+  shortcut? : String = "",
+) -> PopupMenuItem {
+  Item(label~, id~, enabled~, checked~, shortcut~)
+}
+
+///|
+/// Construct a `PopupMenuItem::Submenu` with default `enabled=true`.
+pub fn PopupMenuItem::submenu(
+  label : String,
+  items : Array[PopupMenuItem],
+  enabled? : Bool = true,
+) -> PopupMenuItem {
+  Submenu(label~, items~, enabled~)
+}
+
+///|
+fn format_menu_item_text(label : String, shortcut : String) -> String {
+  if shortcut.is_empty() {
+    label
+  } else {
+    "\{label}\t\{shortcut}"
+  }
+}
+
+///|
+#cfg(platform="windows")
+fn populate_popup_menu(
+  hmenu : UInt64,
+  items : Array[PopupMenuItem],
+  depth : Int,
+  next_id : Ref[Int],
+  id_map : Map[Int, String],
+) -> Unit raise @Win32Runtime.Win32Failure {
+  for item in items {
+    match item {
+      Separator =>
+        @Win32Runtime.check_win32_bool(
+          append_menu_w(hmenu, TK_MF_SEPARATOR, 0UL, 0UL),
+        )
+      Item(label~, id~, enabled~, checked~, shortcut~) => {
+        let cmd_id = next_id.val
+        next_id.val = cmd_id + 1
+        id_map.set(cmd_id, id)
+        let mut flags = TK_MF_STRING
+        if !enabled {
+          flags = flags | TK_MF_GRAYED | TK_MF_DISABLED
+        }
+        if checked {
+          flags = flags | TK_MF_CHECKED
+        }
+        let text = format_menu_item_text(label, shortcut)
+        @Win32Runtime.with_wide_cstr(text, fn(p) raise @Win32Runtime.Win32Failure {
+          @Win32Runtime.check_win32_bool(
+            append_menu_w(hmenu, flags, cmd_id.to_uint64(), p),
+          )
+        })
+      }
+      Submenu(label~, items=sub_items, enabled~) =>
+        if depth < MAX_POPUP_MENU_DEPTH {
+          let sub_hmenu = @Win32Runtime.check_win32_handle(create_popup_menu())
+          errdefer ignore(destroy_menu(sub_hmenu))
+          populate_popup_menu(sub_hmenu, sub_items, depth + 1, next_id, id_map)
+          let mut flags = TK_MF_POPUP | TK_MF_STRING
+          if !enabled {
+            flags = flags | TK_MF_GRAYED | TK_MF_DISABLED
+          }
+          @Win32Runtime.with_wide_cstr(label, fn(p) raise @Win32Runtime.Win32Failure {
+            @Win32Runtime.check_win32_bool(
+              append_menu_w(hmenu, flags, sub_hmenu, p),
+            )
+          })
+        }
+    }
+  }
+}
+
+///|
+/// Show a rich hierarchical popup context menu (`CreatePopupMenu` +
+/// `AppendMenuW` + `TrackPopupMenuEx`) at client-area coordinates `(x, y)`
+/// (converted via `ClientToScreen`). Supports nested submenus up to depth 8,
+/// separators, disabled/checked states, and keyboard shortcut labels.
+/// Returns `Some(id)` for the chosen leaf `Item`, or `None` if dismissed.
+#cfg(platform="windows")
+pub fn Window::popup_menu_tree(
+  self : Window,
+  items : Array[PopupMenuItem],
+  x : Int,
+  y : Int,
+) -> String? raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  let hmenu = @Win32Runtime.check_win32_handle(create_popup_menu())
+  defer ignore(destroy_menu(hmenu))
+  let id_map : Map[Int, String] = Map([])
+  let next_id : Ref[Int] = { val: 1 }
+  populate_popup_menu(hmenu, items, 0, next_id, id_map)
+  let pt = FixedArray::make(8, b'\x00')
+  @Win32Runtime.write_i32_le(pt, 0, x)
+  @Win32Runtime.write_i32_le(pt, 4, y)
+  @Win32Runtime.check_win32_bool(client_to_screen_raw(hwnd, pt))
+  let sx = @Win32Runtime.read_i32_le_fixed(pt, 0)
+  let sy = @Win32Runtime.read_i32_le_fixed(pt, 4)
+  ignore(set_foreground_window_sys(hwnd))
+  let chosen = track_popup_menu_ex(
+    hmenu,
+    TK_TPM_LEFTALIGN | TK_TPM_RIGHTBUTTON | TK_TPM_RETURNCMD,
+    sx,
+    sy,
+    hwnd,
+    0UL,
+  )
+  if chosen <= 0 {
+    None
+  } else {
+    id_map.get(chosen)
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn Window::popup_menu_tree(
+  self : Window,
+  items : Array[PopupMenuItem],
+  x : Int,
+  y : Int,
+) -> String? raise @Win32Runtime.Win32Failure {
+  ignore(self)
+  ignore(items)
+  ignore(x)
+  ignore(y)
+  let _ = MAX_POPUP_MENU_DEPTH
+  let _ = format_menu_item_text
+  raise @Win32Runtime.requires_windows("Winuser.Window::popup_menu_tree", 17763)
+}
+
+///|
+/// Register a system-wide global hotkey (`RegisterHotKey`) routed to `handler`
+/// on `WM_HOTKEY` (`wparam == id`). Cancelling the returned `Subscription`
+/// unregisters the hotkey (`UnregisterHotKey`) and removes the route.
+pub fn Window::register_hotkey(
+  self : Window,
+  id : Int,
+  modifiers : UInt,
+  vk : UInt,
+  handler : () -> Unit,
+) -> @Win32Runtime.Subscription {
+  if !self.alive {
+    return @Win32Runtime.Subscription::empty()
+  }
+  let sub_id = self.next_hook_id
+  self.next_hook_id = sub_id + 1
+  let registered = tk_register_hot_key(self.hwnd, id, modifiers, vk)
+  self.hotkeys.set(id, (sub_id, handler))
+  let cleaned : Ref[Bool] = { val: false }
+  @Win32Runtime.Subscription::with_active(
+    fn() {
+      if cleaned.val {
+        return
+      }
+      cleaned.val = true
+      match self.hotkeys.get(id) {
+        Some(pair) if pair.0 == sub_id => {
+          self.hotkeys.remove(id)
+          if registered && self.alive {
+            tk_unregister_hot_key(self.hwnd, id)
+          }
+        }
+        _ => ()
+      }
+    },
+    fn() {
+      if cleaned.val || !self.alive {
+        return false
+      }
+      match self.hotkeys.get(id) {
+        Some(pair) => pair.0 == sub_id
+        None => false
+      }
+    },
+  )
 }

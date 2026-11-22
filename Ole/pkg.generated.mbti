@@ -10,6 +10,12 @@ pub const DATADIR_GET : Int32 = 1
 
 pub const DATADIR_SET : Int32 = 2
 
+pub const DRAGDROP_S_CANCEL : Int32 = 0x00040101
+
+pub const DRAGDROP_S_DROP : Int32 = 0x00040100
+
+pub const DRAGDROP_S_USEDEFAULTCURSORS : Int32 = 0x00040102
+
 pub const DROPEFFECT_COPY : UInt32 = 1
 
 pub const DROPEFFECT_LINK : UInt32 = 4
@@ -118,6 +124,8 @@ pub const TYMED_NULL : Int32 = 0
 
 pub const WIN32_PACKAGE : String = "Ole"
 
+pub fn do_drag_drop(@Win32Runtime.ComPtr, @Win32Runtime.ComPtr, UInt32) -> (Int32, UInt32) raise @Win32Runtime.Win32Failure
+
 pub fn iid_i_data_object() -> @Win32Runtime.Guid
 
 pub fn iid_i_drop_source() -> @Win32Runtime.Guid
@@ -129,6 +137,16 @@ pub fn iid_i_enum_formatetc() -> @Win32Runtime.Guid
 pub fn iid_i_sequential_stream() -> @Win32Runtime.Guid
 
 pub fn iid_i_stream() -> @Win32Runtime.Guid
+
+pub fn ole_initialize() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ole_uninitialize() -> Unit
+
+pub fn register_drag_drop(UInt64, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn release_stg_medium(Bytes) -> Unit
+
+pub fn revoke_drag_drop(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

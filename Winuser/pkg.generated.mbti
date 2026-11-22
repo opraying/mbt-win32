@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub const CF_DIBV5 : UInt32 = 17
+
 pub const CF_UNICODETEXT : UInt32 = 13
 
 pub const CW_USEDEFAULT : Int32 = -2147483648
@@ -155,6 +157,16 @@ pub const MB_USERICON : UInt32 = 128
 pub const MB_YESNO : UInt32 = 4
 
 pub const MB_YESNOCANCEL : UInt32 = 3
+
+pub const MOD_ALT : UInt32 = 0x0001
+
+pub const MOD_CONTROL : UInt32 = 0x0002
+
+pub const MOD_NOREPEAT : UInt32 = 0x4000
+
+pub const MOD_SHIFT : UInt32 = 0x0004
+
+pub const MOD_WIN : UInt32 = 0x0008
 
 pub const OFF_MINMAXINFO_ptMaxPosition : Int32 = 16
 
@@ -719,9 +731,15 @@ pub fn child_windows(UInt64) -> Array[UInt64] raise @Win32Runtime.Win32Failure
 
 pub fn client_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 
+pub fn clipboard_get_rgba() -> (Int32, Int32, Bytes)? raise @Win32Runtime.Win32Failure
+
 pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure
 
+pub fn clipboard_has_rgba() -> Bool
+
 pub fn clipboard_has_text() -> Bool
+
+pub fn clipboard_set_rgba(Bytes, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn clipboard_set_text(String) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -903,6 +921,17 @@ pub fn POINTER_INFO::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn POINTER_INFO::to_bytes(Self) -> Bytes
 pub fn POINTER_INFO::zero() -> Self
 
+#derive(Eq)
+pub(all) enum PopupMenuItem {
+  Item(label~ : String, id~ : String, enabled~ : Bool, checked~ : Bool, shortcut~ : String)
+  Separator
+  Submenu(label~ : String, items~ : Array[PopupMenuItem], enabled~ : Bool)
+}
+pub fn PopupMenuItem::equal(Self, Self) -> Bool
+pub fn PopupMenuItem::item(String, String, enabled? : Bool, checked? : Bool, shortcut? : String) -> Self
+pub fn PopupMenuItem::not_equal(Self, Self) -> Bool
+pub fn PopupMenuItem::submenu(String, Array[Self], enabled? : Bool) -> Self
+
 pub(all) struct RECT {
   left : Int32
   top : Int32
@@ -973,7 +1002,9 @@ pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscrip
 pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription
 pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 pub fn Window::popup_context_menu(Self, Array[(String, () -> Unit)], Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::popup_menu_tree(Self, Array[PopupMenuItem], Int32, Int32) -> String? raise @Win32Runtime.Win32Failure
 pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::register_hotkey(Self, Int32, UInt32, UInt32, () -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn Window::set_bounds(Self, @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_standard_cursor(Self, String) -> Unit raise @Win32Runtime.Win32Failure

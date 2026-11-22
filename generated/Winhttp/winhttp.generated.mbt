@@ -61,8 +61,17 @@ pub const OFF_URL_COMPONENTS_dwExtraInfoLength : Int = 96
 /// Win32 constant `ERROR_WINHTTP_CANNOT_CONNECT`.
 pub const ERROR_WINHTTP_CANNOT_CONNECT : UInt32 = 12029U
 ///|
+/// Win32 constant `ERROR_WINHTTP_HEADER_NOT_FOUND`.
+pub const ERROR_WINHTTP_HEADER_NOT_FOUND : UInt32 = 12150U
+///|
+/// Win32 constant `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`.
+pub const ERROR_WINHTTP_INVALID_SERVER_RESPONSE : UInt32 = 12152U
+///|
 /// Win32 constant `ERROR_WINHTTP_INVALID_URL`.
 pub const ERROR_WINHTTP_INVALID_URL : UInt32 = 12005U
+///|
+/// Win32 constant `ERROR_WINHTTP_OPERATION_CANCELLED`.
+pub const ERROR_WINHTTP_OPERATION_CANCELLED : UInt32 = 12017U
 ///|
 /// Win32 constant `ERROR_WINHTTP_TIMEOUT`.
 pub const ERROR_WINHTTP_TIMEOUT : UInt32 = 12002U
@@ -94,17 +103,35 @@ pub const WINHTTP_ADDREQ_FLAG_ADD : UInt32 = 536870912U
 /// Win32 constant `WINHTTP_ADDREQ_FLAG_REPLACE`.
 pub const WINHTTP_ADDREQ_FLAG_REPLACE : UInt32 = 2147483648U
 ///|
+/// Win32 constant `WINHTTP_DISABLE_COOKIES`.
+pub const WINHTTP_DISABLE_COOKIES : UInt32 = 1U
+///|
 /// Win32 constant `WINHTTP_FLAG_REFRESH`.
 pub const WINHTTP_FLAG_REFRESH : UInt32 = 256U
 ///|
 /// Win32 constant `WINHTTP_FLAG_SECURE`.
 pub const WINHTTP_FLAG_SECURE : UInt32 = 8388608U
 ///|
+/// Win32 constant `WINHTTP_OPTION_DISABLE_FEATURE`.
+pub const WINHTTP_OPTION_DISABLE_FEATURE : UInt32 = 63U
+///|
+/// Win32 constant `WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET`.
+pub const WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET : UInt32 = 114U
+///|
+/// Win32 constant `WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT`.
+pub const WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT : UInt32 = 115U
+///|
+/// Win32 constant `WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL`.
+pub const WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL : UInt32 = 116U
+///|
 /// Win32 constant `WINHTTP_QUERY_CONTENT_LENGTH`.
 pub const WINHTTP_QUERY_CONTENT_LENGTH : UInt32 = 5U
 ///|
 /// Win32 constant `WINHTTP_QUERY_CONTENT_TYPE`.
 pub const WINHTTP_QUERY_CONTENT_TYPE : UInt32 = 1U
+///|
+/// Win32 constant `WINHTTP_QUERY_CUSTOM`.
+pub const WINHTTP_QUERY_CUSTOM : UInt32 = 65535U
 ///|
 /// Win32 constant `WINHTTP_QUERY_FLAG_NUMBER`.
 pub const WINHTTP_QUERY_FLAG_NUMBER : UInt32 = 536870912U
@@ -129,6 +156,60 @@ pub const WINHTTP_QUERY_STATUS_CODE : UInt32 = 19U
 ///|
 /// Win32 constant `WINHTTP_QUERY_STATUS_TEXT`.
 pub const WINHTTP_QUERY_STATUS_TEXT : UInt32 = 20U
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS : Int32 = 1006
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE`.
+pub const WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE : Int32 = 1
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE`.
+pub const WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE : Int32 = 0
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE`.
+pub const WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE : Int32 = 4
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS : Int32 = 1005
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS : Int32 = 1001
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS : Int32 = 1003
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS : Int32 = 1007
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH`.
+pub const WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH : UInt32 = 123U
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS : Int32 = 1009
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS : Int32 = 1008
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS : Int32 = 1002
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS : Int32 = 1015
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS : Int32 = 1011
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS : Int32 = 1000
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS`.
+pub const WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS : Int32 = 1010
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE`.
+pub const WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE : Int32 = 3
+///|
+/// Win32 constant `WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE`.
+pub const WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE : Int32 = 2
 
 ///|
 /// Win32 API `WinHttpAddRequestHeaders` (`WINHTTP.dll`).
@@ -281,4 +362,67 @@ pub extern "C" fn win_http_set_option(h_internet : UInt64, dw_option : UInt32, l
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsettimeouts>
 #cfg(platform="windows")
 pub extern "C" fn win_http_set_timeouts(h_internet : UInt64, n_resolve_timeout : Int32, n_connect_timeout : Int32, n_send_timeout : Int32, n_receive_timeout : Int32) -> Int32 = "WinHttpSetTimeouts"
+
+///|
+/// Win32 API `WinHttpWebSocketClose` (`WINHTTP.dll`).
+/// Closes a WebSocket connection.
+/// - `h_web_socket`: ptr (addr; 0=NULL)
+/// - `pv_reason`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketclose>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
+#cfg(platform="windows")
+pub extern "C" fn win_http_web_socket_close(h_web_socket : UInt64, us_status : UInt16, pv_reason : UInt64, dw_reason_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketClose"
+
+///|
+/// Win32 API `WinHttpWebSocketCompleteUpgrade` (`WINHTTP.dll`).
+/// Completes a WebSocket handshake started by WinHttpSendRequest.
+/// - `h_request`: ptr (addr; 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketcompleteupgrade>
+#cfg(platform="windows")
+pub extern "C" fn win_http_web_socket_complete_upgrade(h_request : UInt64, p_context : UInt64) -> UInt64 = "WinHttpWebSocketCompleteUpgrade"
+
+///|
+/// Win32 API `WinHttpWebSocketQueryCloseStatus` (`WINHTTP.dll`).
+/// Retrieves the close status sent by a server.
+/// - `h_web_socket`: ptr (addr; 0=NULL)
+/// - `pus_status`: ptr (addr; 0=NULL)
+/// - `pv_reason`: ptr (addr; optional, 0=NULL)
+/// - `pdw_reason_length_consumed`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketqueryclosestatus>
+#cfg(platform="windows")
+#borrow(pdw_reason_length_consumed)
+pub extern "C" fn win_http_web_socket_query_close_status(h_web_socket : UInt64, pus_status : UInt64, pv_reason : UInt64, dw_reason_length : UInt32, pdw_reason_length_consumed : Bytes) -> UInt32 = "WinHttpWebSocketQueryCloseStatus"
+
+///|
+/// Win32 API `WinHttpWebSocketReceive` (`WINHTTP.dll`).
+/// Receives data from a WebSocket connection.
+/// - `h_web_socket`: ptr (addr; 0=NULL)
+/// - `pv_buffer`: ptr (addr; 0=NULL)
+/// - `pdw_bytes_read`: ptr (buffer)
+/// - `pe_buffer_type`: ptr (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketreceive>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
+#cfg(platform="windows")
+#borrow(pdw_bytes_read, pe_buffer_type)
+pub extern "C" fn win_http_web_socket_receive(h_web_socket : UInt64, pv_buffer : UInt64, dw_buffer_length : UInt32, pdw_bytes_read : Bytes, pe_buffer_type : Bytes) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketReceive"
+
+///|
+/// Win32 API `WinHttpWebSocketSend` (`WINHTTP.dll`).
+/// Sends data over a WebSocket connection.
+/// - `h_web_socket`: ptr (addr; 0=NULL)
+/// - `pv_buffer`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketsend>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
+#cfg(platform="windows")
+pub extern "C" fn win_http_web_socket_send(h_web_socket : UInt64, e_buffer_type : Int32, pv_buffer : UInt64, dw_buffer_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketSend"
+
+///|
+/// Win32 API `WinHttpWebSocketShutdown` (`WINHTTP.dll`).
+/// Sends a close frame to a WebSocket server to close the send channel, but leaves the receive channel open.
+/// - `h_web_socket`: ptr (addr; 0=NULL)
+/// - `pv_reason`: ptr (addr; optional, 0=NULL)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketshutdown>
+/// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
+#cfg(platform="windows")
+pub extern "C" fn win_http_web_socket_shutdown(h_web_socket : UInt64, us_status : UInt16, pv_reason : UInt64, dw_reason_length : UInt32) -> UInt32 = "win32_nogil_Winhttp_WinHttpWebSocketShutdown"
 

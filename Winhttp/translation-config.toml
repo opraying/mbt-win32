@@ -20,6 +20,12 @@ WinHttpQueryOption = true
 WinHttpSetOption = true
 WinHttpCrackUrl = true
 WinHttpAddRequestHeaders = true
+WinHttpWebSocketCompleteUpgrade = true
+WinHttpWebSocketSend = true
+WinHttpWebSocketReceive = true
+WinHttpWebSocketClose = true
+WinHttpWebSocketShutdown = true
+WinHttpWebSocketQueryCloseStatus = true
 
 [constants]
 WINHTTP_ACCESS_TYPE_DEFAULT_PROXY = true
@@ -46,6 +52,20 @@ ERROR_WINHTTP_UNRECOGNIZED_SCHEME = true
 ERROR_WINHTTP_CANNOT_CONNECT = true
 INTERNET_DEFAULT_HTTP_PORT = true
 INTERNET_DEFAULT_HTTPS_PORT = true
+WINHTTP_DISABLE_COOKIES = true
+WINHTTP_OPTION_DISABLE_FEATURE = true
+WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET = true
+WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT = true
+WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL = true
+WINHTTP_QUERY_CUSTOM = true
+WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH = true
+ERROR_WINHTTP_HEADER_NOT_FOUND = true
+ERROR_WINHTTP_INVALID_SERVER_RESPONSE = true
+ERROR_WINHTTP_OPERATION_CANCELLED = true
+
+[enums]
+WINHTTP_WEB_SOCKET_BUFFER_TYPE = true
+WINHTTP_WEB_SOCKET_CLOSE_STATUS = true
 
 [nogil]
 # Blocking APIs: the Sys extern binds a generated trampoline that releases the
@@ -54,6 +74,10 @@ WinHttpSendRequest = true
 WinHttpReceiveResponse = true
 WinHttpReadData = true
 WinHttpQueryDataAvailable = true
+WinHttpWebSocketSend = true
+WinHttpWebSocketReceive = true
+WinHttpWebSocketClose = true
+WinHttpWebSocketShutdown = true
 
 [link]
 msvc_libs = "winhttp.lib"

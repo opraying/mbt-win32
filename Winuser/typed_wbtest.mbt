@@ -27,7 +27,9 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
     next_child_y: 16,
     children: [],
     current_cursor: 0UL,
+    hide_cursor: false,
     drop_listeners: 0,
+    hotkeys: Map([]),
   }
   let default_proc : @Win32Runtime.WndProc = fn(_h, _msg, _wp, _lp) {
     @Win32Runtime.WNDPROC_DEFAULT
@@ -166,17 +168,31 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_true(!drop_sub.is_active())
   assert_eq(win.drop_listeners, 0)
 
-  // standard_cursor_idc mapping
+  // standard_cursor_idc mapping (all 21 Holt/CSS cursor names)
+  assert_eq(standard_cursor_idc("auto"), Some(32512UL))
   assert_eq(standard_cursor_idc("default"), Some(32512UL))
+  assert_eq(standard_cursor_idc("move"), Some(32646UL))
+  assert_eq(standard_cursor_idc("wait"), Some(32514UL))
+  assert_eq(standard_cursor_idc("progress"), Some(32650UL))
+  assert_eq(standard_cursor_idc("help"), Some(32651UL))
   assert_eq(standard_cursor_idc("pointer"), Some(32649UL))
   assert_eq(standard_cursor_idc("text"), Some(32513UL))
-  assert_eq(standard_cursor_idc("crosshair"), Some(32515UL))
-  assert_eq(standard_cursor_idc("ew-resize"), Some(32644UL))
-  assert_eq(standard_cursor_idc("ns-resize"), Some(32645UL))
   assert_eq(standard_cursor_idc("not-allowed"), Some(32648UL))
+  assert_eq(standard_cursor_idc("grab"), Some(32649UL))
+  assert_eq(standard_cursor_idc("grabbing"), Some(32646UL))
+  assert_eq(standard_cursor_idc("ew-resize"), Some(32644UL))
+  assert_eq(standard_cursor_idc("col-resize"), Some(32644UL))
+  assert_eq(standard_cursor_idc("ns-resize"), Some(32645UL))
+  assert_eq(standard_cursor_idc("row-resize"), Some(32645UL))
+  assert_eq(standard_cursor_idc("crosshair"), Some(32515UL))
+  assert_eq(standard_cursor_idc("zoom-in"), Some(32515UL))
+  assert_eq(standard_cursor_idc("zoom-out"), Some(32515UL))
+  assert_eq(standard_cursor_idc("nesw-resize"), Some(32643UL))
+  assert_eq(standard_cursor_idc("nwse-resize"), Some(32642UL))
+  assert_eq(standard_cursor_idc("none"), None)
   assert_eq(standard_cursor_idc("unknown"), None)
 
-  // WM_SETCURSOR client-area intercept when current_cursor is set
+  // WM_SETCURSOR client-area intercept when current_cursor or hide_cursor is set
   win.current_cursor = 0xABCDUL
   assert_eq(
     win.dispatch(default_proc, win.hwnd, WM_SETCURSOR, win.hwnd, TK_HTCLIENT),
@@ -186,7 +202,74 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
     win.dispatch(default_proc, win.hwnd, WM_SETCURSOR, win.hwnd, 2UL),
     @Win32Runtime.WNDPROC_DEFAULT,
   )
+  win.current_cursor = 0UL
+  win.hide_cursor = true
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_SETCURSOR, win.hwnd, TK_HTCLIENT),
+    1L,
+  )
+  win.hide_cursor = false
+
+  // register_hotkey + WM_HOTKEY routing
+  let hk_hits : Ref[Int] = { val: 0 }
+  let hk_sub = win.register_hotkey(7, MOD_CONTROL | MOD_NOREPEAT, 0x4BU, fn() {
+    hk_hits.val += 1
+  })
+  assert_true(hk_sub.is_active())
+  assert_eq(win.dispatch(default_proc, win.hwnd, WM_HOTKEY, 7UL, 0UL), 0L)
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_HOTKEY, 99UL, 0UL),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(hk_hits.val, 1)
+  hk_sub.cancel()
+  hk_sub.cancel() // idempotent
+  assert_true(!hk_sub.is_active())
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_HOTKEY, 7UL, 0UL),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(hk_hits.val, 1)
+
   run_winuser_wave12_platform_checks(win)
+}
+
+///|
+test "Winuser CF_DIBV5 RGBA encode/decode roundtrip & PopupMenuItem formatting" {
+  // 2x2 RGBA pixels (top-down): red, green, blue, semi-transparent white
+  let rgba = Bytes::from_array([
+    b'\xFF', b'\x00', b'\x00', b'\xFF',
+    b'\x00', b'\xFF', b'\x00', b'\xFF',
+    b'\x00', b'\x00', b'\xFF', b'\x80',
+    b'\xFF', b'\xFF', b'\xFF', b'\x40',
+  ])
+  let dib = encode_dibv5_from_rgba(rgba, 2, 2)
+  assert_eq(dib.length(), BITMAPV5HEADER_SIZE + 16)
+  assert_eq(@Win32Runtime.read_u32_le(dib, 0), 124U)
+  assert_eq(@Win32Runtime.read_i32_le(dib, 4), 2)
+  assert_eq(@Win32Runtime.read_i32_le(dib, 8), 2)
+  assert_eq(decode_dibv5_to_rgba(dib), Some((2, 2, rgba)))
+
+  // Invalid dimensions fail with ERROR_INVALID_PARAMETER (87)
+  let bad_dim = try {
+    ignore(encode_dibv5_from_rgba(rgba, 3, 2))
+    false
+  } catch {
+    @Win32Runtime.Win32ErrorCode(87U) => true
+    _ => false
+  }
+  assert_true(bad_dim)
+
+  // PopupMenuItem shortcut formatting & nested tree construction up to depth 8
+  assert_eq(format_menu_item_text("Copy", ""), "Copy")
+  assert_eq(format_menu_item_text("Copy", "Ctrl+C"), "Copy\tCtrl+C")
+  let mut deep : Array[PopupMenuItem] = [
+    PopupMenuItem::item("Leaf", "leaf", shortcut="Ctrl+L", checked=true),
+  ]
+  for i in 0..<8 {
+    deep = [PopupMenuItem::submenu("Level \{i}", deep)]
+  }
+  assert_eq(deep.length(), 1)
 }
 
 ///|
@@ -205,6 +288,25 @@ fn run_winuser_wave12_platform_checks(win : Window) -> Unit raise {
   }
   check_req(() => win.set_standard_cursor("pointer"))
   check_req(() => win.popup_context_menu([("Open", fn() { () })], 10, 20))
+  check_req(() => {
+    ignore(
+      win.popup_menu_tree(
+        [
+          PopupMenuItem::item("Copy", "copy", shortcut="Ctrl+C"),
+          Separator,
+          PopupMenuItem::submenu(
+            "More",
+            [PopupMenuItem::item("About", "about", enabled=false)],
+          ),
+        ],
+        10,
+        20,
+      ),
+    )
+  })
+  check_req(() => clipboard_set_rgba(b"\xFF\x00\x00\xFF", 1, 1))
+  check_req(() => ignore(clipboard_get_rgba()))
+  assert_true(!clipboard_has_rgba())
 }
 
 ///|
