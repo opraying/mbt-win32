@@ -393,3 +393,74 @@ pub fn cred_delete_generic(
   let _ = CRED_TYPE_GENERIC
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
+
+// ---------------------------------------------------------------------------
+// Wave 12: Credential Manager byte KV helpers
+// ---------------------------------------------------------------------------
+
+///|
+/// Store or replace a generic credential `target` with `user` and raw `secret`
+/// bytes (`CredWriteW`, `CRED_PERSIST_LOCAL_MACHINE`).
+#cfg(platform="windows")
+pub fn cred_set_bytes(
+  target : String,
+  user : String,
+  secret : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  cred_write_generic(target, user, secret)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cred_set_bytes(
+  target : String,
+  user : String,
+  secret : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(target)
+  ignore(user)
+  ignore(secret)
+  raise @Win32Runtime.requires_windows("Wincred.cred_set_bytes", 17763)
+}
+
+///|
+/// Read the raw secret bytes of generic credential `target` (`CredReadW`), or
+/// `None` if it does not exist (`ERROR_NOT_FOUND`).
+#cfg(platform="windows")
+pub fn cred_get_bytes(
+  target : String,
+) -> Bytes? raise @Win32Runtime.Win32Failure {
+  match cred_read_generic(target) {
+    Some(c) => Some(c.secret)
+    None => None
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cred_get_bytes(
+  target : String,
+) -> Bytes? raise @Win32Runtime.Win32Failure {
+  ignore(target)
+  raise @Win32Runtime.requires_windows("Wincred.cred_get_bytes", 17763)
+}
+
+///|
+/// Delete generic credential `target` (`CredDeleteW`). Returns `false` when it
+/// did not exist (`ERROR_NOT_FOUND`).
+/// Note: `cred_delete(target, type_)` is the generated raw-typed wrapper.
+#cfg(platform="windows")
+pub fn cred_delete_bytes(
+  target : String,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  cred_delete_generic(target)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn cred_delete_bytes(
+  target : String,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(target)
+  raise @Win32Runtime.requires_windows("Wincred.cred_delete_bytes", 17763)
+}

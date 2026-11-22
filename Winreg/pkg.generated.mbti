@@ -56,6 +56,16 @@ pub fn close_key(UInt64) -> Result[Unit, UInt32]
 #deprecated
 pub fn flush_key(UInt64) -> Result[Unit, UInt32]
 
+pub fn hkcu_delete_value(String, String) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn hkcu_get_int(String, String) -> Int32? raise @Win32Runtime.Win32Failure
+
+pub fn hkcu_get_string(String, String) -> String? raise @Win32Runtime.Win32Failure
+
+pub fn hkcu_set_int(String, String, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn hkcu_set_string(String, String, String) -> Unit raise @Win32Runtime.Win32Failure
+
 #deprecated
 pub fn open_key_a(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
 

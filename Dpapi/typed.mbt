@@ -154,3 +154,31 @@ pub fn unprotect(
   ignore(entropy)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
+
+///|
+/// Encrypt `data` for the current user via DPAPI (`CryptProtectData`).
+#cfg(platform="windows")
+pub fn dpapi_protect(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  protect(data)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dpapi_protect(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  ignore(data)
+  raise @Win32Runtime.requires_windows("Dpapi.dpapi_protect", 17763)
+}
+
+///|
+/// Decrypt a DPAPI blob produced by `dpapi_protect` (`CryptUnprotectData`).
+#cfg(platform="windows")
+pub fn dpapi_unprotect(blob : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  unprotect(blob)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn dpapi_unprotect(blob : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
+  ignore(blob)
+  raise @Win32Runtime.requires_windows("Dpapi.dpapi_unprotect", 17763)
+}

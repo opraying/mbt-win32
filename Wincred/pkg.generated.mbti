@@ -48,11 +48,15 @@ pub const WIN32_PACKAGE : String = "Wincred"
 
 pub fn cred_delete(String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+pub fn cred_delete_bytes(String) -> Bool raise @Win32Runtime.Win32Failure
+
 pub fn cred_delete_generic(String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn cred_enumerate(filter? : String) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
 
 pub fn cred_find_best_credential(String, UInt32, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn cred_get_bytes(String) -> Bytes? raise @Win32Runtime.Win32Failure
 
 pub fn cred_get_session_types(UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -65,6 +69,8 @@ pub fn cred_protect(Bool, String, UInt32, FixedArray[Byte], Bytes) -> Int32 rais
 pub fn cred_read(String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn cred_read_generic(String) -> Credential? raise @Win32Runtime.Win32Failure
+
+pub fn cred_set_bytes(String, String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn cred_unmarshal_credential(String) -> (Int32, UInt64) raise @Win32Runtime.Win32Failure
 

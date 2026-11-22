@@ -30,6 +30,10 @@ pub const SIZEOF_CRYPT_INTEGER_BLOB : Int32 = 16
 
 pub const WIN32_PACKAGE : String = "Dpapi"
 
+pub fn dpapi_protect(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn dpapi_unprotect(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
 pub fn protect(Bytes, entropy? : Bytes, description? : String) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn unprotect(Bytes, entropy? : Bytes) -> Bytes raise @Win32Runtime.Win32Failure

@@ -271,29 +271,32 @@ pub fn reg_set_string(
 }
 
 ///|
-/// `RegGetValueW(key, NULL, name, RRF_RT_REG_SZ)`; grows the buffer on `ERROR_MORE_DATA`.
+/// `RegGetValueW(key, NULL, name, RRF_RT_REG_SZ)`; returns `None` on
+/// `ERROR_FILE_NOT_FOUND`, grows the buffer on `ERROR_MORE_DATA`.
 #cfg(platform="windows")
-pub fn reg_get_string(
+fn reg_get_string_opt(
   key : RegKey,
   name : String,
-) -> String raise @Win32Runtime.Win32Failure {
+) -> String? raise @Win32Runtime.Win32Failure {
   @Win32Runtime.with_wide_cstr(name, fn(p) raise @Win32Runtime.Win32Failure {
     let ty = Bytes::make(4, 0)
     defer @Win32Runtime.keep_alive(ty)
     let mut cb = Bytes::make(4, 0)
     defer @Win32Runtime.keep_alive(cb)
     // Size query.
-    check_lstatus(
-      reg_get_value_w(
-        key.hkey,
-        @Win32Runtime.null_ptr(),
-        p,
-        RRF_RT_REG_SZ,
-        @Win32Runtime.bytes_ptr(ty),
-        @Win32Runtime.null_ptr(),
-        @Win32Runtime.bytes_ptr(cb),
-      ),
+    let st0 = reg_get_value_w(
+      key.hkey,
+      @Win32Runtime.null_ptr(),
+      p,
+      RRF_RT_REG_SZ,
+      @Win32Runtime.bytes_ptr(ty),
+      @Win32Runtime.null_ptr(),
+      @Win32Runtime.bytes_ptr(cb),
     )
+    if st0 == ERROR_FILE_NOT_FOUND {
+      return None
+    }
+    check_lstatus(st0)
     // Value may grow between calls: retry a few times on ERROR_MORE_DATA.
     for _attempt in 0..<4 {
       let need = @Win32Runtime.read_u32_le(cb, 0).reinterpret_as_int()
@@ -314,12 +317,31 @@ pub fn reg_get_string(
         cb = cb2
         continue
       }
+      if st == ERROR_FILE_NOT_FOUND {
+        return None
+      }
       check_lstatus(st)
-      return @Win32Runtime.from_wide_cstr(buf)
+      return Some(@Win32Runtime.from_wide_cstr(buf))
     }
     check_lstatus(ERROR_MORE_DATA_LS)
-    ""
+    None
   })
+}
+
+///|
+/// `RegGetValueW(key, NULL, name, RRF_RT_REG_SZ)`; grows the buffer on `ERROR_MORE_DATA`.
+#cfg(platform="windows")
+pub fn reg_get_string(
+  key : RegKey,
+  name : String,
+) -> String raise @Win32Runtime.Win32Failure {
+  match reg_get_string_opt(key, name) {
+    Some(v) => v
+    None => {
+      check_lstatus(ERROR_FILE_NOT_FOUND)
+      ""
+    }
+  }
 }
 
 ///|
@@ -374,12 +396,11 @@ pub fn reg_set_dword(
 }
 
 ///|
-/// `RegGetValueW(key, NULL, name, RRF_RT_REG_DWORD)`.
 #cfg(platform="windows")
-pub fn reg_get_dword(
+fn reg_get_dword_opt(
   key : RegKey,
   name : String,
-) -> UInt32 raise @Win32Runtime.Win32Failure {
+) -> UInt32? raise @Win32Runtime.Win32Failure {
   let ty = Bytes::make(4, 0)
   defer @Win32Runtime.keep_alive(ty)
   let cb = u32_le_bytes(4U)
@@ -397,8 +418,27 @@ pub fn reg_get_dword(
       @Win32Runtime.bytes_ptr(cb),
     )
   })
+  if st == ERROR_FILE_NOT_FOUND {
+    return None
+  }
   check_lstatus(st)
-  @Win32Runtime.read_u32_le(data, 0)
+  Some(@Win32Runtime.read_u32_le(data, 0))
+}
+
+///|
+/// `RegGetValueW(key, NULL, name, RRF_RT_REG_DWORD)`.
+#cfg(platform="windows")
+pub fn reg_get_dword(
+  key : RegKey,
+  name : String,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
+  match reg_get_dword_opt(key, name) {
+    Some(v) => v
+    None => {
+      check_lstatus(ERROR_FILE_NOT_FOUND)
+      0U
+    }
+  }
 }
 
 ///|
@@ -556,4 +596,173 @@ pub fn reg_delete_tree(
   ignore(sub_key)
   let _ = KEY_WRITE
   reg_unsupported()
+}
+
+// ---------------------------------------------------------------------------
+// Wave 12: HKCU AppPrefs KV helpers (NSUserDefaults / GSettings parity)
+// ---------------------------------------------------------------------------
+
+///|
+#cfg(platform="windows")
+const ERROR_PATH_NOT_FOUND_LS : UInt32 = 3U
+
+///|
+#cfg(platform="windows")
+fn[T] with_hkcu_open_opt(
+  subkey : String,
+  access : UInt32,
+  f : (RegKey) -> T raise @Win32Runtime.Win32Failure,
+) -> T? raise @Win32Runtime.Win32Failure {
+  let out = Bytes::make(8, 0)
+  let st = @Win32Runtime.with_wide_cstr(subkey, p => {
+    reg_open_key_ex_w(HKEY_CURRENT_USER, p, 0U, access, out)
+  })
+  if st == ERROR_FILE_NOT_FOUND || st == ERROR_PATH_NOT_FOUND_LS {
+    return None
+  }
+  check_lstatus(st)
+  let key : RegKey = { hkey: @Win32Runtime.read_u64_le(out, 0) }
+  errdefer (key.close() catch { _ => () })
+  let res = f(key)
+  key.close()
+  Some(res)
+}
+
+///|
+/// Read a `REG_SZ` string from `HKEY_CURRENT_USER\<subkey>\<name>`.
+/// Returns `None` when either `subkey` or `name` does not exist.
+#cfg(platform="windows")
+pub fn hkcu_get_string(
+  subkey : String,
+  name : String,
+) -> String? raise @Win32Runtime.Win32Failure {
+  match with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_string_opt(key, name)) {
+    Some(v) => v
+    None => None
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hkcu_get_string(
+  subkey : String,
+  name : String,
+) -> String? raise @Win32Runtime.Win32Failure {
+  ignore(subkey)
+  ignore(name)
+  raise @Win32Runtime.requires_windows("Winreg.hkcu_get_string", 17763)
+}
+
+///|
+/// Write a `REG_SZ` string to `HKEY_CURRENT_USER\<subkey>\<name>`, creating
+/// `subkey` if it does not yet exist.
+#cfg(platform="windows")
+pub fn hkcu_set_string(
+  subkey : String,
+  name : String,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let key = reg_create_key(HKEY_CURRENT_USER, subkey, access=KEY_WRITE)
+  errdefer (key.close() catch { _ => () })
+  reg_set_string(key, name, value)
+  key.close()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hkcu_set_string(
+  subkey : String,
+  name : String,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(subkey)
+  ignore(name)
+  ignore(value)
+  raise @Win32Runtime.requires_windows("Winreg.hkcu_set_string", 17763)
+}
+
+///|
+/// Read a `REG_DWORD` 32-bit integer from `HKEY_CURRENT_USER\<subkey>\<name>`.
+/// Returns `None` when either `subkey` or `name` does not exist.
+#cfg(platform="windows")
+pub fn hkcu_get_int(
+  subkey : String,
+  name : String,
+) -> Int? raise @Win32Runtime.Win32Failure {
+  match with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_dword_opt(key, name)) {
+    Some(Some(v)) => Some(v.reinterpret_as_int())
+    _ => None
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hkcu_get_int(
+  subkey : String,
+  name : String,
+) -> Int? raise @Win32Runtime.Win32Failure {
+  ignore(subkey)
+  ignore(name)
+  raise @Win32Runtime.requires_windows("Winreg.hkcu_get_int", 17763)
+}
+
+///|
+/// Write a `REG_DWORD` 32-bit integer to `HKEY_CURRENT_USER\<subkey>\<name>`,
+/// creating `subkey` if it does not yet exist.
+#cfg(platform="windows")
+pub fn hkcu_set_int(
+  subkey : String,
+  name : String,
+  value : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let key = reg_create_key(HKEY_CURRENT_USER, subkey, access=KEY_WRITE)
+  errdefer (key.close() catch { _ => () })
+  reg_set_dword(key, name, value.reinterpret_as_uint())
+  key.close()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hkcu_set_int(
+  subkey : String,
+  name : String,
+  value : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(subkey)
+  ignore(name)
+  ignore(value)
+  raise @Win32Runtime.requires_windows("Winreg.hkcu_set_int", 17763)
+}
+
+///|
+/// Delete value `name` under `HKEY_CURRENT_USER\<subkey>`. Returns `false` if
+/// either `subkey` or `name` did not exist (`ERROR_FILE_NOT_FOUND`).
+#cfg(platform="windows")
+pub fn hkcu_delete_value(
+  subkey : String,
+  name : String,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  let deleted = with_hkcu_open_opt(subkey, KEY_WRITE, fn(key) raise @Win32Runtime.Win32Failure {
+    let st = @Win32Runtime.with_wide_cstr(name, p => {
+      reg_delete_value_w(key.hkey, p)
+    })
+    if st == ERROR_FILE_NOT_FOUND {
+      false
+    } else {
+      check_lstatus(st)
+      true
+    }
+  })
+  deleted.unwrap_or(false)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn hkcu_delete_value(
+  subkey : String,
+  name : String,
+) -> Bool raise @Win32Runtime.Win32Failure {
+  ignore(subkey)
+  ignore(name)
+  raise @Win32Runtime.requires_windows("Winreg.hkcu_delete_value", 17763)
 }

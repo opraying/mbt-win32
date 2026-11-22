@@ -26,6 +26,8 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
     next_cmd_id: 1001,
     next_child_y: 16,
     children: [],
+    current_cursor: 0UL,
+    drop_listeners: 0,
   }
   let default_proc : @Win32Runtime.WndProc = fn(_h, _msg, _wp, _lp) {
     @Win32Runtime.WNDPROC_DEFAULT
@@ -148,4 +150,69 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_true(frame_sub.is_active())
   frame_sub.cancel()
   assert_true(!frame_sub.is_active())
+
+  // on_file_drop
+  let drops : Array[(Array[String], Int, Int)] = []
+  let drop_sub = win.on_file_drop(fn(paths, x, y) { drops.push((paths, x, y)) })
+  assert_true(drop_sub.is_active())
+  assert_eq(win.drop_listeners, 1)
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, TK_WM_DROPFILES, 0UL, 0UL),
+    0L,
+  )
+  assert_eq(drops, [([], 0, 0)])
+  drop_sub.cancel()
+  drop_sub.cancel() // idempotent
+  assert_true(!drop_sub.is_active())
+  assert_eq(win.drop_listeners, 0)
+
+  // standard_cursor_idc mapping
+  assert_eq(standard_cursor_idc("default"), Some(32512UL))
+  assert_eq(standard_cursor_idc("pointer"), Some(32649UL))
+  assert_eq(standard_cursor_idc("text"), Some(32513UL))
+  assert_eq(standard_cursor_idc("crosshair"), Some(32515UL))
+  assert_eq(standard_cursor_idc("ew-resize"), Some(32644UL))
+  assert_eq(standard_cursor_idc("ns-resize"), Some(32645UL))
+  assert_eq(standard_cursor_idc("not-allowed"), Some(32648UL))
+  assert_eq(standard_cursor_idc("unknown"), None)
+
+  // WM_SETCURSOR client-area intercept when current_cursor is set
+  win.current_cursor = 0xABCDUL
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_SETCURSOR, win.hwnd, TK_HTCLIENT),
+    1L,
+  )
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_SETCURSOR, win.hwnd, 2UL),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  run_winuser_wave12_platform_checks(win)
+}
+
+///|
+#cfg(not(platform="windows"))
+fn run_winuser_wave12_platform_checks(win : Window) -> Unit raise {
+  let check_req = fn(f : () -> Unit raise @Win32Runtime.Win32Failure) raise {
+    let ok = try {
+      f()
+      false
+    } catch {
+      @Win32Runtime.RequiresWindows(_, _, _) as e =>
+        e.is_unavailable() && e.domain() == "requires-windows"
+      _ => false
+    }
+    assert_true(ok)
+  }
+  check_req(() => win.set_standard_cursor("pointer"))
+  check_req(() => win.popup_context_menu([("Open", fn() { () })], 10, 20))
+}
+
+///|
+#cfg(platform="windows")
+fn run_winuser_wave12_platform_checks(win : Window) -> Unit raise {
+  // Fake hwnd 0x4321UL is not a real HWND, so just verify invalid cursor name
+  // fails with ERROR_INVALID_PARAMETER (87) on a dead/invalid check or test
+  // standard_cursor_idc directly.
+  ignore(win)
+  assert_eq(standard_cursor_idc("pointer"), Some(32649UL))
 }

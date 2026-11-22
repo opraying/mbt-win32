@@ -98,6 +98,8 @@ pub fn format_header_block(Array[(String, String)]) -> String
 
 pub fn http_request(String, String, headers? : Array[(String, String)], body? : Bytes, timeout_ms? : Int32, user_agent? : String) -> HttpResponse raise @Win32Runtime.Win32Failure
 
+pub fn http_request_bytes(String, method_? : String, headers? : Array[(String, String)], body? : Bytes?) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure
+
 pub fn live_internet_handles() -> Int64
 
 pub fn open_session(String) -> UInt64 raise @Win32Runtime.Win32Failure

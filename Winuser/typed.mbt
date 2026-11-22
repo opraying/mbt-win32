@@ -188,6 +188,49 @@ extern "C" fn get_module_handle_w_raw(lp_module_name : UInt64) -> UInt64 = "GetM
 
 ///|
 #cfg(platform="windows")
+extern "C" fn set_cursor_raw(h_cursor : UInt64) -> UInt64 = "SetCursor"
+
+///|
+#cfg(platform="windows")
+#borrow(lp_point)
+extern "C" fn client_to_screen_raw(hwnd : UInt64, lp_point : FixedArray[Byte]) -> Int32 = "ClientToScreen"
+
+///|
+extern "C" fn win32_winuser_drag_accept_files_ffi(
+  hwnd : UInt64,
+  accept : Int32,
+) -> Int32 = "win32_winuser_drag_accept_files"
+
+///|
+extern "C" fn win32_winuser_drag_query_count_ffi(hdrop : UInt64) -> UInt32 = "win32_winuser_drag_query_count"
+
+///|
+extern "C" fn win32_winuser_drag_query_file_len_ffi(
+  hdrop : UInt64,
+  index : UInt32,
+) -> UInt32 = "win32_winuser_drag_query_file_len"
+
+///|
+#borrow(buf)
+extern "C" fn win32_winuser_drag_query_file_copy_ffi(
+  hdrop : UInt64,
+  index : UInt32,
+  buf : FixedArray[Byte],
+  cch : UInt32,
+) -> UInt32 = "win32_winuser_drag_query_file_copy"
+
+///|
+#borrow(out_xy)
+extern "C" fn win32_winuser_drag_query_point_ffi(
+  hdrop : UInt64,
+  out_xy : FixedArray[Byte],
+) -> Int32 = "win32_winuser_drag_query_point"
+
+///|
+extern "C" fn win32_winuser_drag_finish_ffi(hdrop : UInt64) -> Unit = "win32_winuser_drag_finish"
+
+///|
+#cfg(platform="windows")
 fn fail_win32_code(err : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.set_last_error(err)
   @Win32Runtime.check_win32_bool(0)
@@ -1315,6 +1358,8 @@ pub struct Window {
   priv mut next_cmd_id : Int
   priv mut next_child_y : Int32
   priv children : Array[UInt64]
+  priv mut current_cursor : UInt64
+  priv mut drop_listeners : Int
 }
 
 ///|
@@ -1351,6 +1396,8 @@ pub fn Window::new(
     next_cmd_id: 1001,
     next_child_y: 16,
     children: [],
+    current_cursor: 0UL,
+    drop_listeners: 0,
   }
   let proc : @Win32Runtime.WndProc = fn(h, msg, wp, lp) {
     win.dispatch(user, h, msg, wp, lp)
@@ -1446,6 +1493,12 @@ fn Window::dispatch(
       }
     None => ()
   }
+  if msg == WM_SETCURSOR &&
+    self.current_cursor != 0UL &&
+    (lp & 0xFFFFUL) == TK_HTCLIENT {
+    tk_set_cursor_handle(self.current_cursor)
+    return 1L
+  }
   let r = user(h, msg, wp, lp)
   if msg == TK_WM_NCDESTROY {
     self.mark_destroyed()
@@ -1463,6 +1516,8 @@ fn Window::mark_destroyed(self : Window) -> Unit {
   self.commands.clear()
   self.edit_changes.clear()
   self.children.clear()
+  self.current_cursor = 0UL
+  self.drop_listeners = 0
   if self.alive {
     self.alive = false
     live_window_count.val -= 1
@@ -2494,4 +2549,230 @@ pub fn run_app(
     on_create(win)
     ignore(run_message_loop())
   })
+}
+
+// ---------------------------------------------------------------------------
+// Wave 12: Desktop Shell (file drop, standard cursors, popup context menus)
+// ---------------------------------------------------------------------------
+
+///|
+const TK_WM_DROPFILES : UInt32 = 0x0233U
+
+///|
+const TK_HTCLIENT : UInt64 = 1UL
+
+///|
+#cfg(platform="windows")
+const TK_MF_STRING : UInt32 = 0x0000U
+
+///|
+#cfg(platform="windows")
+const TK_MF_SEPARATOR : UInt32 = 0x0800U
+
+///|
+#cfg(platform="windows")
+const TK_TPM_LEFTALIGN : UInt32 = 0x0000U
+
+///|
+#cfg(platform="windows")
+const TK_TPM_RIGHTBUTTON : UInt32 = 0x0002U
+
+///|
+#cfg(platform="windows")
+const TK_TPM_RETURNCMD : UInt32 = 0x0100U
+
+///|
+#cfg(platform="windows")
+fn tk_set_cursor_handle(hcursor : UInt64) -> Unit {
+  ignore(set_cursor_raw(hcursor))
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_set_cursor_handle(hcursor : UInt64) -> Unit {
+  ignore(hcursor)
+}
+
+///|
+fn standard_cursor_idc(name : String) -> UInt64? {
+  match name {
+    "default" => Some(32512UL) // IDC_ARROW
+    "pointer" => Some(32649UL) // IDC_HAND
+    "text" => Some(32513UL) // IDC_IBEAM
+    "crosshair" => Some(32515UL) // IDC_CROSS
+    "ew-resize" => Some(32644UL) // IDC_SIZEWE
+    "ns-resize" => Some(32645UL) // IDC_SIZENS
+    "not-allowed" => Some(32648UL) // IDC_NO
+    _ => None
+  }
+}
+
+///|
+/// Subscribe to Explorer file drops on this window (`DragAcceptFiles` +
+/// `WM_DROPFILES` + `DragQueryFileW` + `DragQueryPoint` + `DragFinish` via
+/// dynamic `shell32.dll` lookup). Delivers `(paths, client_x, client_y)`.
+/// Cancelling the returned `Subscription` detaches the hook and disables
+/// `DragAcceptFiles` once no drop listeners remain.
+pub fn Window::on_file_drop(
+  self : Window,
+  handler : (Array[String], Int, Int) -> Unit,
+) -> @Win32Runtime.Subscription {
+  if self.alive {
+    if self.drop_listeners == 0 {
+      ignore(win32_winuser_drag_accept_files_ffi(self.hwnd, 1))
+    }
+    self.drop_listeners += 1
+  }
+  let msg_sub = self.on_message(TK_WM_DROPFILES, fn(wp, _lp) {
+    if wp != 0UL {
+      defer win32_winuser_drag_finish_ffi(wp)
+      let count = win32_winuser_drag_query_count_ffi(wp).reinterpret_as_int()
+      let paths : Array[String] = []
+      for i in 0..<count {
+        let idx = i.reinterpret_as_uint()
+        let cch = win32_winuser_drag_query_file_len_ffi(wp, idx).reinterpret_as_int()
+        if cch > 0 {
+          let buf = FixedArray::make((cch + 1) * 2, b'\x00')
+          let got = win32_winuser_drag_query_file_copy_ffi(
+            wp,
+            idx,
+            buf,
+            (cch + 1).reinterpret_as_uint(),
+          )
+          if got > 0U {
+            paths.push(@Win32Runtime.from_wide_fixed(buf))
+          }
+        }
+      }
+      let pt = FixedArray::make(8, b'\x00')
+      ignore(win32_winuser_drag_query_point_ffi(wp, pt))
+      let x = @Win32Runtime.read_i32_le_fixed(pt, 0)
+      let y = @Win32Runtime.read_i32_le_fixed(pt, 4)
+      handler(paths, x, y)
+    } else {
+      handler([], 0, 0)
+    }
+    Some(0L)
+  })
+  let cleaned : Ref[Bool] = { val: false }
+  @Win32Runtime.Subscription::with_active(
+    fn() {
+      if cleaned.val {
+        return
+      }
+      cleaned.val = true
+      msg_sub.cancel()
+      if self.drop_listeners > 0 {
+        self.drop_listeners -= 1
+      }
+      if self.drop_listeners == 0 && self.alive {
+        ignore(win32_winuser_drag_accept_files_ffi(self.hwnd, 0))
+      }
+    },
+    fn() { msg_sub.is_active() && self.alive },
+  )
+}
+
+///|
+/// Set the active cursor for this window's client area (`LoadCursorW` +
+/// `SetCursor` + `WM_SETCURSOR` handling). Supported names: `"default"`,
+/// `"pointer"`, `"text"`, `"crosshair"`, `"ew-resize"`, `"ns-resize"`,
+/// `"not-allowed"`. Raises `ERROR_INVALID_PARAMETER` (87) for unknown names.
+#cfg(platform="windows")
+pub fn Window::set_standard_cursor(
+  self : Window,
+  name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(self.live_hwnd())
+  let idc = match standard_cursor_idc(name) {
+    Some(id) => id
+    None => @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
+  }
+  let hcursor = @Win32Runtime.check_win32_handle(load_cursor_w(0UL, idc))
+  self.current_cursor = hcursor
+  tk_set_cursor_handle(hcursor)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn Window::set_standard_cursor(
+  self : Window,
+  name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(self)
+  ignore(name)
+  let _ = standard_cursor_idc
+  raise @Win32Runtime.requires_windows("Winuser.Window::set_standard_cursor", 17763)
+}
+
+///|
+/// Show a synchronous popup context menu (`CreatePopupMenu` + `AppendMenuW` +
+/// `TrackPopupMenuEx`) at client-area coordinates `(x, y)` (converted via
+/// `ClientToScreen`), invoking the selected item's callback. A label of `"-"`
+/// inserts a menu separator (`MF_SEPARATOR`).
+#cfg(platform="windows")
+pub fn Window::popup_context_menu(
+  self : Window,
+  items : Array[(String, () -> Unit)],
+  x : Int,
+  y : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let hwnd = self.live_hwnd()
+  let hmenu = @Win32Runtime.check_win32_handle(create_popup_menu())
+  defer ignore(destroy_menu(hmenu))
+  let callbacks : Array[(Int, () -> Unit)] = []
+  let mut next_id = 1
+  for item in items {
+    let (label, cb) = item
+    if label == "-" {
+      @Win32Runtime.check_win32_bool(
+        append_menu_w(hmenu, TK_MF_SEPARATOR, 0UL, 0UL),
+      )
+    } else {
+      let id = next_id
+      next_id += 1
+      @Win32Runtime.with_wide_cstr(label, fn(p) raise @Win32Runtime.Win32Failure {
+        @Win32Runtime.check_win32_bool(
+          append_menu_w(hmenu, TK_MF_STRING, id.to_uint64(), p),
+        )
+      })
+      callbacks.push((id, cb))
+    }
+  }
+  let pt = FixedArray::make(8, b'\x00')
+  @Win32Runtime.write_i32_le(pt, 0, x)
+  @Win32Runtime.write_i32_le(pt, 4, y)
+  @Win32Runtime.check_win32_bool(client_to_screen_raw(hwnd, pt))
+  let sx = @Win32Runtime.read_i32_le_fixed(pt, 0)
+  let sy = @Win32Runtime.read_i32_le_fixed(pt, 4)
+  ignore(set_foreground_window_sys(hwnd))
+  let chosen = track_popup_menu_ex(
+    hmenu,
+    TK_TPM_LEFTALIGN | TK_TPM_RIGHTBUTTON | TK_TPM_RETURNCMD,
+    sx,
+    sy,
+    hwnd,
+    0UL,
+  )
+  for pair in callbacks {
+    if pair.0 == chosen {
+      (pair.1)()
+      break
+    }
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn Window::popup_context_menu(
+  self : Window,
+  items : Array[(String, () -> Unit)],
+  x : Int,
+  y : Int,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(self)
+  ignore(items)
+  ignore(x)
+  ignore(y)
+  raise @Win32Runtime.requires_windows("Winuser.Window::popup_context_menu", 17763)
 }

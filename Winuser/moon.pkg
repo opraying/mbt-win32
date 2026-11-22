@@ -5,5 +5,5 @@ import {
 }
 
 options(
-  "native-stub": [ "nogil.generated.c" ],
+  "native-stub": [ "shell_drop.c", "nogil.generated.c" ],
 )

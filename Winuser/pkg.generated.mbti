@@ -964,6 +964,7 @@ pub fn Window::on_clipboard_update(Self, () -> Unit) -> @Win32Runtime.Subscripti
 pub fn Window::on_close(Self, () -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_display_frame(Self, (Double) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_dpi_changed(Self, (Int32, @Win32Runtime.Rect) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_file_drop(Self, (Array[String], Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_key_down(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_key_up(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_message(Self, UInt32, (UInt64, UInt64) -> Int64?) -> @Win32Runtime.Subscription
@@ -971,9 +972,11 @@ pub fn Window::on_mouse_wheel(Self, (Int32, Int32, Int32) -> Unit) -> @Win32Runt
 pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription
 pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+pub fn Window::popup_context_menu(Self, Array[(String, () -> Unit)], Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn Window::set_bounds(Self, @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::set_standard_cursor(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_timer(Self, UInt64, UInt32, on_tick? : () -> Unit) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::show(Self, cmd? : Int32) -> Bool raise @Win32Runtime.Win32Failure

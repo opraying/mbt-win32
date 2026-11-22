@@ -458,19 +458,20 @@ fn send_on_request(
 /// `Win32ErrorCode(ERROR_WINHTTP_TIMEOUT)` (12002). Loopback hosts bypass
 /// any configured proxy. Non-2xx statuses are returned, not raised.
 #cfg(platform="windows")
-pub fn http_request(
+fn http_request_with_proxy(
   verb : String,
   url : String,
-  headers? : Array[(String, String)] = [],
-  body? : Bytes = b"",
-  timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-win32/1.0",
+  headers : Array[(String, String)],
+  body : Bytes,
+  timeout_ms : Int,
+  user_agent : String,
+  proxy_access : UInt32,
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   let parts = crack_url(url)
   let access = if is_loopback_host(parts.host) {
     WINHTTP_ACCESS_TYPE_NO_PROXY
   } else {
-    WINHTTP_ACCESS_TYPE_DEFAULT_PROXY
+    proxy_access
   }
   let session_raw = @Win32Runtime.with_wide_cstr(user_agent, fn(agent) {
     win_http_open(
@@ -519,6 +520,27 @@ pub fn http_request(
 }
 
 ///|
+/// One synchronous HTTP(S) request over WinHTTP. Every `HINTERNET`
+/// (session, connection, request) is closed before returning, also on error.
+/// `timeout_ms` applies to resolve / connect / send / receive
+/// (`WinHttpSetTimeouts`); an expired timeout raises
+/// `Win32ErrorCode(ERROR_WINHTTP_TIMEOUT)` (12002). Loopback hosts bypass
+/// any configured proxy. Non-2xx statuses are returned, not raised.
+#cfg(platform="windows")
+pub fn http_request(
+  verb : String,
+  url : String,
+  headers? : Array[(String, String)] = [],
+  body? : Bytes = b"",
+  timeout_ms? : Int = 30000,
+  user_agent? : String = "mbt-win32/1.0",
+) -> HttpResponse raise @Win32Runtime.Win32Failure {
+  http_request_with_proxy(
+    verb, url, headers, body, timeout_ms, user_agent, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+  )
+}
+
+///|
 #cfg(not(platform="windows"))
 pub fn http_request(
   verb : String,
@@ -537,4 +559,47 @@ pub fn http_request(
   let _ = is_loopback_host
   let _ = ERROR_INSUFFICIENT_BUFFER_RAW
   unsupported_platform()
+}
+
+///|
+/// Ergonomic synchronous OS-TLS HTTP(S) request over WinHTTP using
+/// `WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY` (bypassing proxy on loopback) and
+/// `WINHTTP_FLAG_SECURE` for `https://`. Returns `(status, headers, body)`.
+#cfg(platform="windows")
+pub fn http_request_bytes(
+  url : String,
+  method_? : String = "GET",
+  headers? : Array[(String, String)] = [],
+  body? : Bytes? = None,
+) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
+  let payload = match body {
+    Some(b) => b
+    None => b""
+  }
+  let resp = http_request_with_proxy(
+    method_,
+    url,
+    headers,
+    payload,
+    30000,
+    "mbt-win32/1.0",
+    WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+  )
+  (resp.status, resp.headers, resp.body)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn http_request_bytes(
+  url : String,
+  method_? : String = "GET",
+  headers? : Array[(String, String)] = [],
+  body? : Bytes? = None,
+) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
+  ignore(url)
+  ignore(method_)
+  ignore(headers)
+  ignore(body)
+  let _ = WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
+  raise @Win32Runtime.requires_windows("Winhttp.http_request_bytes", 17763)
 }
