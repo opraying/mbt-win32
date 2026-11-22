@@ -2,6 +2,10 @@
 package "opraying/win32/Msi"
 
 // Values
+pub const ELEM_SIZE_MSIFILEHASHINFO_dwData : Int32 = 4
+
+pub const LEN_MSIFILEHASHINFO_dwData : Int32 = 4
+
 pub const OFF_MSIFILEHASHINFO_dwData : Int32 = 4
 
 pub const OFF_MSIFILEHASHINFO_dwFileHashInfoSize : Int32 = 0

@@ -68,6 +68,12 @@ pub const OFF_FWPM_FILTER0_action : Int = 128
 /// `offsetof(FWPM_FILTER0, Anonymous)` (x64 bytes).
 pub const OFF_FWPM_FILTER0_Anonymous : Int = 152
 ///|
+/// `offsetof(FWPM_FILTER0, providerContextKey)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_providerContextKey : Int = 152
+///|
+/// `offsetof(FWPM_FILTER0, rawContext)` (x64 bytes).
+pub const OFF_FWPM_FILTER0_rawContext : Int = 152
+///|
 /// `offsetof(FWPM_FILTER0, reserved)` (x64 bytes).
 pub const OFF_FWPM_FILTER0_reserved : Int = 168
 ///|

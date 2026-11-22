@@ -61,6 +61,57 @@ pub const OFF_HIDP_BUTTON_CAPS_Reserved : Int = 20
 /// `offsetof(HIDP_BUTTON_CAPS, Anonymous)` (x64 bytes).
 pub const OFF_HIDP_BUTTON_CAPS_Anonymous : Int = 56
 ///|
+/// `offsetof(HIDP_BUTTON_CAPS, NotRange)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_NotRange : Int = 56
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, Range)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_Range : Int = 56
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, Usage)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_Usage : Int = 56
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, UsageMin)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_UsageMin : Int = 56
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, Reserved1)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_Reserved1 : Int = 58
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, UsageMax)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_UsageMax : Int = 58
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, StringIndex)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_StringIndex : Int = 60
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, StringMin)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_StringMin : Int = 60
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, StringMax)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_StringMax : Int = 62
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DesignatorIndex)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DesignatorIndex : Int = 64
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DesignatorMin)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DesignatorMin : Int = 64
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DesignatorMax)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DesignatorMax : Int = 66
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, Reserved3)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_Reserved3 : Int = 66
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DataIndex)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DataIndex : Int = 68
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DataIndexMin)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DataIndexMin : Int = 68
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, DataIndexMax)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_DataIndexMax : Int = 70
+///|
+/// `offsetof(HIDP_BUTTON_CAPS, Reserved4)` (x64 bytes).
+pub const OFF_HIDP_BUTTON_CAPS_Reserved4 : Int = 70
+///|
 /// `offsetof(HIDP_CAPS, Usage)` (x64 bytes).
 pub const OFF_HIDP_CAPS_Usage : Int = 0
 ///|
@@ -177,6 +228,76 @@ pub const OFF_HIDP_VALUE_CAPS_PhysicalMax : Int = 52
 ///|
 /// `offsetof(HIDP_VALUE_CAPS, Anonymous)` (x64 bytes).
 pub const OFF_HIDP_VALUE_CAPS_Anonymous : Int = 56
+///|
+/// `offsetof(HIDP_VALUE_CAPS, NotRange)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_NotRange : Int = 56
+///|
+/// `offsetof(HIDP_VALUE_CAPS, Range)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_Range : Int = 56
+///|
+/// `offsetof(HIDP_VALUE_CAPS, Usage)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_Usage : Int = 56
+///|
+/// `offsetof(HIDP_VALUE_CAPS, UsageMin)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_UsageMin : Int = 56
+///|
+/// `offsetof(HIDP_VALUE_CAPS, Reserved1)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_Reserved1 : Int = 58
+///|
+/// `offsetof(HIDP_VALUE_CAPS, UsageMax)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_UsageMax : Int = 58
+///|
+/// `offsetof(HIDP_VALUE_CAPS, StringIndex)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_StringIndex : Int = 60
+///|
+/// `offsetof(HIDP_VALUE_CAPS, StringMin)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_StringMin : Int = 60
+///|
+/// `offsetof(HIDP_VALUE_CAPS, StringMax)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_StringMax : Int = 62
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DesignatorIndex)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DesignatorIndex : Int = 64
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DesignatorMin)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DesignatorMin : Int = 64
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DesignatorMax)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DesignatorMax : Int = 66
+///|
+/// `offsetof(HIDP_VALUE_CAPS, Reserved3)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_Reserved3 : Int = 66
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DataIndex)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DataIndex : Int = 68
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DataIndexMin)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DataIndexMin : Int = 68
+///|
+/// `offsetof(HIDP_VALUE_CAPS, DataIndexMax)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_DataIndexMax : Int = 70
+///|
+/// `offsetof(HIDP_VALUE_CAPS, Reserved4)` (x64 bytes).
+pub const OFF_HIDP_VALUE_CAPS_Reserved4 : Int = 70
+
+///|
+/// Fixed inline array length of `HIDP_BUTTON_CAPS.Reserved`.
+pub const LEN_HIDP_BUTTON_CAPS_Reserved : Int = 9
+///|
+/// Element byte size of `HIDP_BUTTON_CAPS.Reserved`.
+pub const ELEM_SIZE_HIDP_BUTTON_CAPS_Reserved : Int = 4
+///|
+/// Fixed inline array length of `HIDP_CAPS.Reserved`.
+pub const LEN_HIDP_CAPS_Reserved : Int = 17
+///|
+/// Element byte size of `HIDP_CAPS.Reserved`.
+pub const ELEM_SIZE_HIDP_CAPS_Reserved : Int = 2
+///|
+/// Fixed inline array length of `HIDP_VALUE_CAPS.Reserved2`.
+pub const LEN_HIDP_VALUE_CAPS_Reserved2 : Int = 5
+///|
+/// Element byte size of `HIDP_VALUE_CAPS.Reserved2`.
+pub const ELEM_SIZE_HIDP_VALUE_CAPS_Reserved2 : Int = 2
 
 ///|
 /// Win32 API `HidP_GetButtonCaps` (`HID.dll`).
@@ -184,14 +305,14 @@ pub const OFF_HIDP_VALUE_CAPS_Anonymous : Int = 56
 /// - `button_caps_length`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(button_caps)
-pub extern "C" fn hid_p__get_button_caps(report_type : Int32, button_caps : Bytes, button_caps_length : UInt64, preparsed_data : UInt64) -> Int32 = "HidP_GetButtonCaps"
+pub extern "C" fn hid_p_get_button_caps(report_type : Int32, button_caps : Bytes, button_caps_length : UInt64, preparsed_data : UInt64) -> Int32 = "HidP_GetButtonCaps"
 
 ///|
 /// Win32 API `HidP_GetCaps` (`HID.dll`).
 /// - `capabilities`: `*HIDP_CAPS` (buffer)
 #cfg(platform="windows")
 #borrow(capabilities)
-pub extern "C" fn hid_p__get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Int32 = "HidP_GetCaps"
+pub extern "C" fn hid_p_get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Int32 = "HidP_GetCaps"
 
 ///|
 /// Win32 API `HidP_GetUsageValue` (`HID.dll`).
@@ -199,7 +320,7 @@ pub extern "C" fn hid_p__get_caps(preparsed_data : UInt64, capabilities : Bytes)
 /// - `report`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(usage_value)
-pub extern "C" fn hid_p__get_usage_value(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage : UInt16, usage_value : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_GetUsageValue"
+pub extern "C" fn hid_p_get_usage_value(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage : UInt16, usage_value : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_GetUsageValue"
 
 ///|
 /// Win32 API `HidP_GetUsages` (`HID.dll`).
@@ -208,7 +329,7 @@ pub extern "C" fn hid_p__get_usage_value(report_type : Int32, usage_page : UInt1
 /// - `report`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(usage_length)
-pub extern "C" fn hid_p__get_usages(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage_list : UInt64, usage_length : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_GetUsages"
+pub extern "C" fn hid_p_get_usages(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage_list : UInt64, usage_length : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_GetUsages"
 
 ///|
 /// Win32 API `HidP_GetValueCaps` (`HID.dll`).
@@ -216,29 +337,29 @@ pub extern "C" fn hid_p__get_usages(report_type : Int32, usage_page : UInt16, li
 /// - `value_caps_length`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(value_caps)
-pub extern "C" fn hid_p__get_value_caps(report_type : Int32, value_caps : Bytes, value_caps_length : UInt64, preparsed_data : UInt64) -> Int32 = "HidP_GetValueCaps"
+pub extern "C" fn hid_p_get_value_caps(report_type : Int32, value_caps : Bytes, value_caps_length : UInt64, preparsed_data : UInt64) -> Int32 = "HidP_GetValueCaps"
 
 ///|
 /// Win32 API `HidP_InitializeReportForID` (`HID.dll`).
 /// - `report`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_p__initialize_report_for_id(report_type : Int32, report_id : Byte, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_InitializeReportForID"
+pub extern "C" fn hid_p_initialize_report_for_id(report_type : Int32, report_id : Byte, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_InitializeReportForID"
 
 ///|
 /// Win32 API `HidP_MaxDataListLength` (`HID.dll`).
 #cfg(platform="windows")
-pub extern "C" fn hid_p__max_data_list_length(report_type : Int32, preparsed_data : UInt64) -> UInt32 = "HidP_MaxDataListLength"
+pub extern "C" fn hid_p_max_data_list_length(report_type : Int32, preparsed_data : UInt64) -> UInt32 = "HidP_MaxDataListLength"
 
 ///|
 /// Win32 API `HidP_MaxUsageListLength` (`HID.dll`).
 #cfg(platform="windows")
-pub extern "C" fn hid_p__max_usage_list_length(report_type : Int32, usage_page : UInt16, preparsed_data : UInt64) -> UInt32 = "HidP_MaxUsageListLength"
+pub extern "C" fn hid_p_max_usage_list_length(report_type : Int32, usage_page : UInt16, preparsed_data : UInt64) -> UInt32 = "HidP_MaxUsageListLength"
 
 ///|
 /// Win32 API `HidP_SetUsageValue` (`HID.dll`).
 /// - `report`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_p__set_usage_value(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage : UInt16, usage_value : UInt32, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_SetUsageValue"
+pub extern "C" fn hid_p_set_usage_value(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage : UInt16, usage_value : UInt32, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_SetUsageValue"
 
 ///|
 /// Win32 API `HidP_SetUsages` (`HID.dll`).
@@ -247,7 +368,7 @@ pub extern "C" fn hid_p__set_usage_value(report_type : Int32, usage_page : UInt1
 /// - `report`: pointer typedef `PSTR` (addr; 0=NULL)
 #cfg(platform="windows")
 #borrow(usage_length)
-pub extern "C" fn hid_p__set_usages(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage_list : UInt64, usage_length : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_SetUsages"
+pub extern "C" fn hid_p_set_usages(report_type : Int32, usage_page : UInt16, link_collection : UInt16, usage_list : UInt64, usage_length : Bytes, preparsed_data : UInt64, report : UInt64, report_length : UInt32) -> Int32 = "HidP_SetUsages"
 
 ///|
 /// Win32 API `HidP_UsageListDifference` (`HID.dll`).
@@ -256,5 +377,5 @@ pub extern "C" fn hid_p__set_usages(report_type : Int32, usage_page : UInt16, li
 /// - `break_usage_list`: ptr (addr; 0=NULL)
 /// - `make_usage_list`: ptr (addr; 0=NULL)
 #cfg(platform="windows")
-pub extern "C" fn hid_p__usage_list_difference(previous_usage_list : UInt64, current_usage_list : UInt64, break_usage_list : UInt64, make_usage_list : UInt64, usage_list_length : UInt32) -> Int32 = "HidP_UsageListDifference"
+pub extern "C" fn hid_p_usage_list_difference(previous_usage_list : UInt64, current_usage_list : UInt64, break_usage_list : UInt64, make_usage_list : UInt64, usage_list_length : UInt32) -> Int32 = "HidP_UsageListDifference"
 

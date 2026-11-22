@@ -49,6 +49,37 @@ pub const OFF_PROCESS_HEAP_ENTRY_wFlags : Int = 14
 ///|
 /// `offsetof(PROCESS_HEAP_ENTRY, Anonymous)` (x64 bytes).
 pub const OFF_PROCESS_HEAP_ENTRY_Anonymous : Int = 16
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, Block)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_Block : Int = 16
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, Region)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_Region : Int = 16
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, dwCommittedSize)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_dwCommittedSize : Int = 16
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, hMem)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_hMem : Int = 16
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, dwUnCommittedSize)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_dwUnCommittedSize : Int = 20
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, dwReserved)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_dwReserved : Int = 24
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, lpFirstBlock)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_lpFirstBlock : Int = 24
+///|
+/// `offsetof(PROCESS_HEAP_ENTRY, lpLastBlock)` (x64 bytes).
+pub const OFF_PROCESS_HEAP_ENTRY_lpLastBlock : Int = 32
+
+///|
+/// Fixed inline array length of `PROCESS_HEAP_ENTRY.dwReserved`.
+pub const LEN_PROCESS_HEAP_ENTRY_dwReserved : Int = 3
+///|
+/// Element byte size of `PROCESS_HEAP_ENTRY.dwReserved`.
+pub const ELEM_SIZE_PROCESS_HEAP_ENTRY_dwReserved : Int = 4
 
 ///|
 /// Win32 API `GetProcessHeap` (`KERNEL32.dll`).

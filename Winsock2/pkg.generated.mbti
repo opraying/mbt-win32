@@ -8,9 +8,25 @@ import {
 // Values
 pub const AF_INET : UInt32 = 2
 
+pub const ELEM_SIZE_FD_SET_fd_array : Int32 = 8
+
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int32 = 1
+
+pub const ELEM_SIZE_WSADATA_szDescription : Int32 = 1
+
+pub const ELEM_SIZE_WSADATA_szSystemStatus : Int32 = 1
+
 pub const INVALID_SOCKET : UInt64 = 0xFFFF_FFFF_FFFF_FFFF
 
 pub const IPPROTO_TCP : Int32 = 6
+
+pub const LEN_FD_SET_fd_array : Int32 = 64
+
+pub const LEN_SOCKADDR_sa_data : Int32 = 14
+
+pub const LEN_WSADATA_szDescription : Int32 = 257
+
+pub const LEN_WSADATA_szSystemStatus : Int32 = 129
 
 pub const OFF_FD_SET_fd_array : Int32 = 8
 

@@ -463,6 +463,102 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           }
         _ => ()
       }
+      let struct_fields : Array[StructFieldIr] = []
+      match obj.get("struct_fields") {
+        Some(Array(arr)) =>
+          for sfj in arr {
+            match json_object(sfj) {
+              Ok(sobj) => {
+                let sname = match req_string(sobj, "struct") {
+                  Ok(s) => s
+                  Err(_) => ""
+                }
+                let fname = match req_string(sobj, "field") {
+                  Ok(s) => s
+                  Err(_) => ""
+                }
+                let off = match sobj.get("offset") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let size = match sobj.get("size") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let array_len = match sobj.get("array_len") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let elem_size = match sobj.get("elem_size") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let fty = match sobj.get("ty") {
+                  Some(tj) =>
+                    match type_from_json(tj) {
+                      Ok(t) => t
+                      Err(_) => { kind: "unk", name: "", inner: None }
+                    }
+                  None => { kind: "unk", name: "", inner: None }
+                }
+                if !sname.is_empty() && !fname.is_empty() {
+                  struct_fields.push({
+                    struct_name: sname,
+                    field_name: fname,
+                    offset: off,
+                    size,
+                    ty: fty,
+                    array_len,
+                    elem_size,
+                  })
+                }
+              }
+              Err(_) => ()
+            }
+          }
+        _ => ()
+      }
+      let bitfields : Array[BitfieldIr] = []
+      match obj.get("bitfields") {
+        Some(Array(arr)) =>
+          for bfj in arr {
+            match json_object(bfj) {
+              Ok(bobj) => {
+                let sname = match req_string(bobj, "struct") {
+                  Ok(s) => s
+                  Err(_) => ""
+                }
+                let fname = match req_string(bobj, "field") {
+                  Ok(s) => s
+                  Err(_) => ""
+                }
+                let byte_offset = match bobj.get("byte_offset") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let bit_offset = match bobj.get("bit_offset") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                let bit_length = match bobj.get("bit_length") {
+                  Some(Number(n, ..)) => n.to_int()
+                  _ => 0
+                }
+                if !sname.is_empty() && !fname.is_empty() {
+                  bitfields.push({
+                    struct_name: sname,
+                    field_name: fname,
+                    byte_offset,
+                    bit_offset,
+                    bit_length,
+                  })
+                }
+              }
+              Err(_) => ()
+            }
+          }
+        _ => ()
+      }
       Ok(
         {
           schema: "mbtwin-ir5",
@@ -475,6 +571,10 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           doc_urls: doc_urls,
           last_error: last_error,
           min_os: min_os,
+          guids: [],
+          property_keys: [],
+          struct_fields: struct_fields,
+          bitfields: bitfields,
         },
       )
     }

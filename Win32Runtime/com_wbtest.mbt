@@ -191,6 +191,16 @@ test "ComPtr by-value struct ABI: hidden return pointer and struct args" {
   // the callee scribbled on the copy, not on the caller's value
   assert_eq(read_i32_le(copy, 0), -1)
   assert_eq(read_i32_le(rect_b, 0), 1)
+  // slot 12: HFA {float x, float y} passed via f32_arg+fp_mask on ARM64, packed bits on x64
+  let hfa_res = if is_arm64() {
+    p.callf_f64(12, f32_arg(3.5), f32_arg(7.25), 0UL, 0UL, 0UL, 0UL, 0b11)
+  } else {
+    let hfa_b = FixedArray::make(8, b'\x00')
+    write_f32_le(hfa_b, 0, 3.5)
+    write_f32_le(hfa_b, 4, 7.25)
+    p.callf_f64(12, struct_arg_fixed(hfa_b, 8), 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  }
+  assert_eq(hfa_res, 357.25)
   assert_eq(p.release(), 0U)
   assert_eq(win32_test_mock_com_live(), base_mock)
 }

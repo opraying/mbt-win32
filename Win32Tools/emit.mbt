@@ -14,7 +14,7 @@ fn to_snake(name : String) -> String {
       let prev = chars[i - 1]
       let prev_lower = prev >= 'a' && prev <= 'z'
       let next_lower = i + 1 < n && chars[i + 1] >= 'a' && chars[i + 1] <= 'z'
-      if prev_lower || next_lower {
+      if prev != '_' && (prev_lower || next_lower) {
         out = out + "_"
       }
     }
@@ -881,6 +881,27 @@ fn sanitize_const_name(raw : String) -> String {
 }
 
 ///|
+fn escape_mbt_str(s : String) -> String {
+  let sb = StringBuilder()
+  for ch in s {
+    if ch == '\\' {
+      sb.write_string("\\\\")
+    } else if ch == '"' {
+      sb.write_string("\\\"")
+    } else if ch == '\n' {
+      sb.write_string("\\n")
+    } else if ch == '\r' {
+      sb.write_string("\\r")
+    } else if ch == '\t' {
+      sb.write_string("\\t")
+    } else {
+      sb.write_char(ch)
+    }
+  }
+  sb.to_string()
+}
+
+///|
 fn emit_const_decl(c : ConstIr) -> String? {
   let cname = sanitize_const_name(c.name)
   if cname.is_empty() || c.value.is_empty() {
@@ -892,6 +913,9 @@ fn emit_const_decl(c : ConstIr) -> String? {
     "u32" => Some("\{doc}pub const \{cname} : UInt32 = \{c.value}U\n")
     "i64" => Some("\{doc}pub const \{cname} : Int64 = \{c.value}L\n")
     "u64" => Some("\{doc}pub const \{cname} : UInt64 = \{c.value}UL\n")
+    "f32" => Some("\{doc}pub const \{cname} : Float = (\{c.value} : Float)\n")
+    "f64" => Some("\{doc}pub const \{cname} : Double = \{c.value}\n")
+    "str" => Some("\{doc}pub const \{cname} : String = \"\{escape_mbt_str(c.value)}\"\n")
     _ => None
   }
 }
@@ -960,6 +984,8 @@ pub fn emit_mbt(
   typed? : Map[String, String] = Map([]),
   min_build? : Int = 0,
   since? : Map[String, Int] = Map([]),
+  typed_structs? : Array[String] = [],
+  implement? : Array[String] = [],
 ) -> String {
   let renames = typed_renames(ir, typed, renames)
   let nogil_set : Map[String, Bool] = Map([])
@@ -1034,6 +1060,19 @@ pub fn emit_mbt(
   if scoped_offsets.length() > 0 {
     out = out + "\n"
   }
+  out = out + emit_array_and_bitfield_consts(ir, referenced, explicit_sizes, seen_offsets)
+  let iface_names : Map[String, Bool] = Map([])
+  for iface in ir.interfaces {
+    iface_names.set(iface.name, true)
+  }
+  let (typed_structs_code, emitted_structs) = emit_win32_typed_structs(
+    ir,
+    typed_structs,
+    referenced,
+    explicit_sizes,
+    iface_names,
+  )
+  out = out + typed_structs_code
   // Emit allowlisted constants & enum values (sorted lexically, deduplicated).
   let seen_consts : Map[String, Bool] = Map([])
   let mut emitted_consts = 0
@@ -1120,6 +1159,9 @@ pub fn emit_mbt(
       Err(_) => () // reported by typed_problems before emitting
     }
   }
+  let seen_guid_fns : Map[String, Bool] = Map([])
+  out = out + emit_guid_consts_section(ir.guids, seen_guid_fns)
+  out = out + emit_property_keys_section(ir.property_keys, seen_guid_fns)
   // Optional COM interface projections (only emitted when [interfaces] is configured).
   if ir.interfaces.length() > 0 {
     for iface in sorted_interfaces(ir.interfaces) {
@@ -1127,8 +1169,17 @@ pub fn emit_mbt(
         Some(u) => u
         None => win32_doc(iface.name).1
       }
-      out = out + emit_interface(iface, sizes=ir.struct_sizes, doc_url~) + "\n"
+      out = out +
+        emit_interface(
+          iface,
+          sizes=ir.struct_sizes,
+          doc_url~,
+          iface_names~,
+          emitted_structs~,
+        ) +
+        "\n"
     }
+    out = out + emit_win32_com_implement(ir, implement, emitted_structs)
   }
   out
 }
@@ -1519,6 +1570,8 @@ fn emit_interface(
   iface : InterfaceIr,
   sizes? : Map[String, Int] = Map([]),
   doc_url? : String = "",
+  iface_names? : Map[String, Bool] = Map([]),
+  emitted_structs? : Map[String, Int] = Map([]),
 ) -> String {
   let mut out = ""
   let snake = to_snake(iface.name)
@@ -1597,9 +1650,56 @@ fn emit_interface(
     ("as_com_ptr", true),
     ("raw_ptr", true),
     ("release", true),
+    ("query_interface", true),
+    ("cast", true),
   ])
+  if iface.guid is Some(_) {
+    seen_names.set("iid", true)
+    seen_names.set("query", true)
+    out = out + "\n///|\n/// IID of `\{iface.name}`.\n"
+    out = out + "pub fn \{iface.name}::iid() -> @Win32Runtime.Guid {\n  iid_\{snake}()\n}\n"
+    out = out + "\n///|\n/// `QueryInterface` `obj` for `\{iface.name}`.\n"
+    out = out + "pub fn \{iface.name}::query(obj : @Win32Runtime.ComPtr) -> \{iface.name} raise @Win32Runtime.Win32Failure {\n  { ptr: obj.query_interface(\{iface.name}::iid()) }\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
+    out = out + "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
+  }
+  out = out + "\n///|\n/// `IUnknown::QueryInterface` for an arbitrary IID.\n"
+  out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface(iid)\n}\n"
+  out = out + "\n///|\n/// Query this COM object for another typed COM interface `T`.\n"
+  out = out + "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.ptr.query_as()\n}\n"
+  if !iface.base.is_empty() && iface_names.contains(iface.base) {
+    let base_fn = "to_" + to_snake(iface.base)
+    seen_names.set(base_fn, true)
+    out = out + "\n///|\n/// Upcast `\{iface.name}` to its base interface `\{iface.base}` (increments refcount).\n"
+    out = out + "pub fn \{iface.name}::\{base_fn}(self : \{iface.name}) -> \{iface.base} {\n  \{iface.base}::from_com_ptr(self.ptr.clone())\n}\n"
+  }
   for m in iface.methods {
-    out = out + "\n" + emit_com_method(iface.name, m, seen_names, sizes~)
+    let before_names = seen_names.keys().collect()
+    let raw_emitted = emit_com_method(iface.name, m, seen_names, sizes~)
+    out = out + "\n" + raw_emitted
+    if m.slot >= 3 && !raw_emitted.has_prefix("// skipped") {
+      // Find the newly added raw method name in seen_names.
+      let mut raw_fn = ""
+      for k, _ in seen_names {
+        if !before_names.contains(k) {
+          raw_fn = k
+          break
+        }
+      }
+      if !raw_fn.is_empty() {
+        out = out +
+          emit_com_checked_method(
+            iface.name,
+            m,
+            raw_fn,
+            seen_names,
+            sizes,
+            iface_names,
+            emitted_structs,
+          )
+      }
+    }
   }
   out
 }

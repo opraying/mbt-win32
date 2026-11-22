@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Ole",
+  "dlls": ["ole32.dll"],
+  "msvc_libs": ["ole32.lib"]
+}

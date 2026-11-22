@@ -6,6 +6,70 @@ import {
 }
 
 // Values
+pub const BITLEN_MIB_IF_ROW2_ConnectorPresent : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_EndPointInterface : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_FilterInterface : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_HardwareInterface : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_LowPower : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_NotAuthenticated : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_NotMediaConnected : Int32 = 1
+
+pub const BITLEN_MIB_IF_ROW2_Paused : Int32 = 1
+
+pub const BITLEN_NET_LUID_LH_IfType : Int32 = 16
+
+pub const BITLEN_NET_LUID_LH_NetLuidIndex : Int32 = 24
+
+pub const BITLEN_NET_LUID_LH_Reserved : Int32 = 24
+
+pub const BITOFF_MIB_IF_ROW2_ConnectorPresent : Int32 = 2
+
+pub const BITOFF_MIB_IF_ROW2_EndPointInterface : Int32 = 7
+
+pub const BITOFF_MIB_IF_ROW2_FilterInterface : Int32 = 1
+
+pub const BITOFF_MIB_IF_ROW2_HardwareInterface : Int32 = 0
+
+pub const BITOFF_MIB_IF_ROW2_LowPower : Int32 = 6
+
+pub const BITOFF_MIB_IF_ROW2_NotAuthenticated : Int32 = 3
+
+pub const BITOFF_MIB_IF_ROW2_NotMediaConnected : Int32 = 4
+
+pub const BITOFF_MIB_IF_ROW2_Paused : Int32 = 5
+
+pub const BITOFF_NET_LUID_LH_IfType : Int32 = 48
+
+pub const BITOFF_NET_LUID_LH_NetLuidIndex : Int32 = 24
+
+pub const BITOFF_NET_LUID_LH_Reserved : Int32 = 0
+
+pub const ELEM_SIZE_MIB_IF_ROW2_Alias : Int32 = 2
+
+pub const ELEM_SIZE_MIB_IF_ROW2_Description : Int32 = 2
+
+pub const ELEM_SIZE_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 1
+
+pub const ELEM_SIZE_MIB_IF_ROW2_PhysicalAddress : Int32 = 1
+
+pub const ELEM_SIZE_MIB_IF_TABLE2_Table : Int32 = 1352
+
+pub const LEN_MIB_IF_ROW2_Alias : Int32 = 257
+
+pub const LEN_MIB_IF_ROW2_Description : Int32 = 257
+
+pub const LEN_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 32
+
+pub const LEN_MIB_IF_ROW2_PhysicalAddress : Int32 = 32
+
+pub const LEN_MIB_IF_TABLE2_Table : Int32 = 1
+
 pub const OFF_MIB_IF_ROW2_AccessType : Int32 = 1144
 
 pub const OFF_MIB_IF_ROW2_AdminStatus : Int32 = 1160
@@ -14,9 +78,17 @@ pub const OFF_MIB_IF_ROW2_Alias : Int32 = 28
 
 pub const OFF_MIB_IF_ROW2_ConnectionType : Int32 = 1184
 
+pub const OFF_MIB_IF_ROW2_ConnectorPresent : Int32 = 1152
+
 pub const OFF_MIB_IF_ROW2_Description : Int32 = 542
 
 pub const OFF_MIB_IF_ROW2_DirectionType : Int32 = 1148
+
+pub const OFF_MIB_IF_ROW2_EndPointInterface : Int32 = 1152
+
+pub const OFF_MIB_IF_ROW2_FilterInterface : Int32 = 1152
+
+pub const OFF_MIB_IF_ROW2_HardwareInterface : Int32 = 1152
 
 pub const OFF_MIB_IF_ROW2_InBroadcastOctets : Int32 = 1272
 
@@ -44,6 +116,8 @@ pub const OFF_MIB_IF_ROW2_InterfaceIndex : Int32 = 8
 
 pub const OFF_MIB_IF_ROW2_InterfaceLuid : Int32 = 0
 
+pub const OFF_MIB_IF_ROW2_LowPower : Int32 = 1152
+
 pub const OFF_MIB_IF_ROW2_MediaConnectState : Int32 = 1164
 
 pub const OFF_MIB_IF_ROW2_MediaType : Int32 = 1136
@@ -51,6 +125,10 @@ pub const OFF_MIB_IF_ROW2_MediaType : Int32 = 1136
 pub const OFF_MIB_IF_ROW2_Mtu : Int32 = 1124
 
 pub const OFF_MIB_IF_ROW2_NetworkGuid : Int32 = 1168
+
+pub const OFF_MIB_IF_ROW2_NotAuthenticated : Int32 = 1152
+
+pub const OFF_MIB_IF_ROW2_NotMediaConnected : Int32 = 1152
 
 pub const OFF_MIB_IF_ROW2_OperStatus : Int32 = 1156
 
@@ -72,6 +150,8 @@ pub const OFF_MIB_IF_ROW2_OutUcastOctets : Int32 = 1320
 
 pub const OFF_MIB_IF_ROW2_OutUcastPkts : Int32 = 1288
 
+pub const OFF_MIB_IF_ROW2_Paused : Int32 = 1152
+
 pub const OFF_MIB_IF_ROW2_PermanentPhysicalAddress : Int32 = 1092
 
 pub const OFF_MIB_IF_ROW2_PhysicalAddress : Int32 = 1060
@@ -92,7 +172,13 @@ pub const OFF_MIB_IF_TABLE2_NumEntries : Int32 = 0
 
 pub const OFF_MIB_IF_TABLE2_Table : Int32 = 8
 
+pub const OFF_NET_LUID_LH_IfType : Int32 = 0
+
 pub const OFF_NET_LUID_LH_Info : Int32 = 0
+
+pub const OFF_NET_LUID_LH_NetLuidIndex : Int32 = 0
+
+pub const OFF_NET_LUID_LH_Reserved : Int32 = 0
 
 pub const OFF_NET_LUID_LH_Value : Int32 = 0
 

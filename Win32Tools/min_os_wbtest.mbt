@@ -75,6 +75,10 @@ fn min_os_test_ir() -> UnitIr {
       ("GetNetworkConnectivityHint", "windows10.0.19041"),
       ("GetTickCount64", "windows6.0.6000"),
     ]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
 }
 

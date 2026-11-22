@@ -18,11 +18,54 @@ pub const SIZEOF_SLIST_HEADER : Int = 16
 /// `offsetof(SLIST_ENTRY, Next)` (x64 bytes).
 pub const OFF_SLIST_ENTRY_Next : Int = 0
 ///|
+/// `offsetof(SLIST_HEADER, Alignment)` (x64 bytes).
+pub const OFF_SLIST_HEADER_Alignment : Int = 0
+///|
 /// `offsetof(SLIST_HEADER, Anonymous)` (x64 bytes).
 pub const OFF_SLIST_HEADER_Anonymous : Int = 0
 ///|
 /// `offsetof(SLIST_HEADER, HeaderArm64)` (x64 bytes).
 pub const OFF_SLIST_HEADER_HeaderArm64 : Int = 0
+///|
+/// `offsetof(SLIST_HEADER, Region)` (x64 bytes).
+pub const OFF_SLIST_HEADER_Region : Int = 8
+
+///|
+/// `offsetof(SLIST_HEADER, Depth)` backing field (x64 bytes).
+pub const OFF_SLIST_HEADER_Depth : Int = 0
+///|
+/// Bit offset of `SLIST_HEADER.Depth`.
+pub const BITOFF_SLIST_HEADER_Depth : Int = 0
+///|
+/// Bit length of `SLIST_HEADER.Depth`.
+pub const BITLEN_SLIST_HEADER_Depth : Int = 16
+///|
+/// `offsetof(SLIST_HEADER, Sequence)` backing field (x64 bytes).
+pub const OFF_SLIST_HEADER_Sequence : Int = 0
+///|
+/// Bit offset of `SLIST_HEADER.Sequence`.
+pub const BITOFF_SLIST_HEADER_Sequence : Int = 16
+///|
+/// Bit length of `SLIST_HEADER.Sequence`.
+pub const BITLEN_SLIST_HEADER_Sequence : Int = 48
+///|
+/// `offsetof(SLIST_HEADER, Reserved)` backing field (x64 bytes).
+pub const OFF_SLIST_HEADER_Reserved : Int = 8
+///|
+/// Bit offset of `SLIST_HEADER.Reserved`.
+pub const BITOFF_SLIST_HEADER_Reserved : Int = 0
+///|
+/// Bit length of `SLIST_HEADER.Reserved`.
+pub const BITLEN_SLIST_HEADER_Reserved : Int = 4
+///|
+/// `offsetof(SLIST_HEADER, NextEntry)` backing field (x64 bytes).
+pub const OFF_SLIST_HEADER_NextEntry : Int = 8
+///|
+/// Bit offset of `SLIST_HEADER.NextEntry`.
+pub const BITOFF_SLIST_HEADER_NextEntry : Int = 4
+///|
+/// Bit length of `SLIST_HEADER.NextEntry`.
+pub const BITLEN_SLIST_HEADER_NextEntry : Int = 60
 
 ///|
 /// Win32 API `InitializeSListHead` (`KERNEL32.dll`).

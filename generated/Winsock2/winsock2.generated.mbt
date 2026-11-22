@@ -67,6 +67,31 @@ pub const OFF_WSADATA_szDescription : Int = 16
 pub const OFF_WSADATA_szSystemStatus : Int = 273
 
 ///|
+/// Fixed inline array length of `FD_SET.fd_array`.
+pub const LEN_FD_SET_fd_array : Int = 64
+///|
+/// Element byte size of `FD_SET.fd_array`.
+pub const ELEM_SIZE_FD_SET_fd_array : Int = 8
+///|
+/// Fixed inline array length of `SOCKADDR.sa_data`.
+pub const LEN_SOCKADDR_sa_data : Int = 14
+///|
+/// Element byte size of `SOCKADDR.sa_data`.
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
+///|
+/// Fixed inline array length of `WSADATA.szDescription`.
+pub const LEN_WSADATA_szDescription : Int = 257
+///|
+/// Element byte size of `WSADATA.szDescription`.
+pub const ELEM_SIZE_WSADATA_szDescription : Int = 1
+///|
+/// Fixed inline array length of `WSADATA.szSystemStatus`.
+pub const LEN_WSADATA_szSystemStatus : Int = 129
+///|
+/// Element byte size of `WSADATA.szSystemStatus`.
+pub const ELEM_SIZE_WSADATA_szSystemStatus : Int = 1
+
+///|
 /// Win32 constant `AF_INET`.
 pub const AF_INET : UInt32 = 2U
 ///|

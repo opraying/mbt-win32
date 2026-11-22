@@ -28,6 +28,8 @@ pub const OFF_EVENT_INSTANCE_INFO_InstanceId : Int32 = 8
 
 pub const OFF_EVENT_INSTANCE_INFO_RegHandle : Int32 = 0
 
+pub const OFF_EVENT_TRACE_PROPERTIES_AgeLimit : Int32 = 76
+
 pub const OFF_EVENT_TRACE_PROPERTIES_Anonymous : Int32 = 76
 
 pub const OFF_EVENT_TRACE_PROPERTIES_BufferSize : Int32 = 48
@@ -37,6 +39,8 @@ pub const OFF_EVENT_TRACE_PROPERTIES_BuffersWritten : Int32 = 92
 pub const OFF_EVENT_TRACE_PROPERTIES_EnableFlags : Int32 = 72
 
 pub const OFF_EVENT_TRACE_PROPERTIES_EventsLost : Int32 = 88
+
+pub const OFF_EVENT_TRACE_PROPERTIES_FlushThreshold : Int32 = 76
 
 pub const OFF_EVENT_TRACE_PROPERTIES_FlushTimer : Int32 = 68
 

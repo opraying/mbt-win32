@@ -218,6 +218,24 @@ pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Flags : Int = 8
 /// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Anonymous : Int = 12
 ///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture1D)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture1D : Int = 12
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture1DArray)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture1DArray : Int = 12
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture2D)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture2D : Int = 12
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture2DArray)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture2DArray : Int = 12
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture2DMS)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture2DMS : Int = 12
+///|
+/// `offsetof(D3D11_DEPTH_STENCIL_VIEW_DESC, Texture2DMSArray)` (x64 bytes).
+pub const OFF_D3D11_DEPTH_STENCIL_VIEW_DESC_Texture2DMSArray : Int = 12
+///|
 /// `offsetof(D3D11_INPUT_ELEMENT_DESC, SemanticName)` (x64 bytes).
 pub const OFF_D3D11_INPUT_ELEMENT_DESC_SemanticName : Int = 0
 ///|
@@ -293,6 +311,30 @@ pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_ViewDimension : Int = 4
 /// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Anonymous : Int = 8
 ///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Buffer)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Buffer : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture1D)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture1D : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture1DArray)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture1DArray : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture2D)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture2D : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture2DArray)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture2DArray : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture2DMS)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture2DMS : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture2DMSArray)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture2DMSArray : Int = 8
+///|
+/// `offsetof(D3D11_RENDER_TARGET_VIEW_DESC, Texture3D)` (x64 bytes).
+pub const OFF_D3D11_RENDER_TARGET_VIEW_DESC_Texture3D : Int = 8
+///|
 /// `offsetof(D3D11_SAMPLER_DESC, Filter)` (x64 bytes).
 pub const OFF_D3D11_SAMPLER_DESC_Filter : Int = 0
 ///|
@@ -331,6 +373,39 @@ pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_ViewDimension : Int = 4
 ///|
 /// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Anonymous : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Buffer)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Buffer : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, BufferEx)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_BufferEx : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture1D)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture1D : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture1DArray)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture1DArray : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture2D)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture2D : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture2DArray)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture2DArray : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture2DMS)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture2DMS : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture2DMSArray)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture2DMSArray : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, Texture3D)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_Texture3D : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, TextureCube)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_TextureCube : Int = 8
+///|
+/// `offsetof(D3D11_SHADER_RESOURCE_VIEW_DESC, TextureCubeArray)` (x64 bytes).
+pub const OFF_D3D11_SHADER_RESOURCE_VIEW_DESC_TextureCubeArray : Int = 8
 ///|
 /// `offsetof(D3D11_SO_DECLARATION_ENTRY, Stream)` (x64 bytes).
 pub const OFF_D3D11_SO_DECLARATION_ENTRY_Stream : Int = 0
@@ -449,6 +524,24 @@ pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_ViewDimension : Int = 4
 /// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Anonymous)` (x64 bytes).
 pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Anonymous : Int = 8
 ///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Buffer)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Buffer : Int = 8
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Texture1D)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Texture1D : Int = 8
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Texture1DArray)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Texture1DArray : Int = 8
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Texture2D)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Texture2D : Int = 8
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Texture2DArray)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Texture2DArray : Int = 8
+///|
+/// `offsetof(D3D11_UNORDERED_ACCESS_VIEW_DESC, Texture3D)` (x64 bytes).
+pub const OFF_D3D11_UNORDERED_ACCESS_VIEW_DESC_Texture3D : Int = 8
+///|
 /// `offsetof(D3D11_VIEWPORT, TopLeftX)` (x64 bytes).
 pub const OFF_D3D11_VIEWPORT_TopLeftX : Int = 0
 ///|
@@ -504,6 +597,295 @@ pub const OFF_RECT_right : Int = 8
 pub const OFF_RECT_bottom : Int = 12
 
 ///|
+/// Fixed inline array length of `D3D11_BLEND_DESC.RenderTarget`.
+pub const LEN_D3D11_BLEND_DESC_RenderTarget : Int = 8
+///|
+/// Element byte size of `D3D11_BLEND_DESC.RenderTarget`.
+pub const ELEM_SIZE_D3D11_BLEND_DESC_RenderTarget : Int = 32
+///|
+/// Fixed inline array length of `D3D11_SAMPLER_DESC.BorderColor`.
+pub const LEN_D3D11_SAMPLER_DESC_BorderColor : Int = 4
+///|
+/// Element byte size of `D3D11_SAMPLER_DESC.BorderColor`.
+pub const ELEM_SIZE_D3D11_SAMPLER_DESC_BorderColor : Int = 4
+
+///|
+/// Typed Win32 struct `D3D11_BOX` (24 bytes, x64 layout).
+pub(all) struct D3D11_BOX {
+  left : UInt32
+  top : UInt32
+  front : UInt32
+  right : UInt32
+  bottom : UInt32
+  back : UInt32
+}
+
+///|
+pub fn D3D11_BOX::size() -> Int {
+  24
+}
+
+///|
+pub fn D3D11_BOX::zero() -> D3D11_BOX {
+  {
+    left: 0U,
+    top: 0U,
+    front: 0U,
+    right: 0U,
+    bottom: 0U,
+    back: 0U,
+  }
+}
+
+///|
+pub fn D3D11_BOX::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> D3D11_BOX {
+  {
+    left: @Win32Runtime.read_u32_le_fixed(b, off),
+    top: @Win32Runtime.read_u32_le_fixed(b, off + 4),
+    front: @Win32Runtime.read_u32_le_fixed(b, off + 8),
+    right: @Win32Runtime.read_u32_le_fixed(b, off + 12),
+    bottom: @Win32Runtime.read_u32_le_fixed(b, off + 16),
+    back: @Win32Runtime.read_u32_le_fixed(b, off + 20),
+  }
+}
+
+///|
+pub fn D3D11_BOX::from_buf(b : Bytes, off? : Int = 0) -> D3D11_BOX {
+  let tmp = FixedArray::makei(24, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  D3D11_BOX::from_fixed(tmp)
+}
+
+///|
+pub fn D3D11_BOX::to_buf(self : D3D11_BOX, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u32_le(buf, off, self.left)
+  @Win32Runtime.write_u32_le(buf, off + 4, self.top)
+  @Win32Runtime.write_u32_le(buf, off + 8, self.front)
+  @Win32Runtime.write_u32_le(buf, off + 12, self.right)
+  @Win32Runtime.write_u32_le(buf, off + 16, self.bottom)
+  @Win32Runtime.write_u32_le(buf, off + 20, self.back)
+}
+
+///|
+pub fn D3D11_BOX::to_bytes(self : D3D11_BOX) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `D3D11_BUFFER_DESC` (24 bytes, x64 layout).
+pub(all) struct D3D11_BUFFER_DESC {
+  byte_width : UInt32
+  usage : Int32
+  bind_flags : UInt32
+  cpu_access_flags : UInt32
+  misc_flags : UInt32
+  structure_byte_stride : UInt32
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::size() -> Int {
+  24
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::zero() -> D3D11_BUFFER_DESC {
+  {
+    byte_width: 0U,
+    usage: 0,
+    bind_flags: 0U,
+    cpu_access_flags: 0U,
+    misc_flags: 0U,
+    structure_byte_stride: 0U,
+  }
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> D3D11_BUFFER_DESC {
+  {
+    byte_width: @Win32Runtime.read_u32_le_fixed(b, off),
+    usage: @Win32Runtime.read_i32_le_fixed(b, off + 4),
+    bind_flags: @Win32Runtime.read_u32_le_fixed(b, off + 8),
+    cpu_access_flags: @Win32Runtime.read_u32_le_fixed(b, off + 12),
+    misc_flags: @Win32Runtime.read_u32_le_fixed(b, off + 16),
+    structure_byte_stride: @Win32Runtime.read_u32_le_fixed(b, off + 20),
+  }
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::from_buf(b : Bytes, off? : Int = 0) -> D3D11_BUFFER_DESC {
+  let tmp = FixedArray::makei(24, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  D3D11_BUFFER_DESC::from_fixed(tmp)
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::to_buf(self : D3D11_BUFFER_DESC, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u32_le(buf, off, self.byte_width)
+  @Win32Runtime.write_i32_le(buf, off + 4, self.usage)
+  @Win32Runtime.write_u32_le(buf, off + 8, self.bind_flags)
+  @Win32Runtime.write_u32_le(buf, off + 12, self.cpu_access_flags)
+  @Win32Runtime.write_u32_le(buf, off + 16, self.misc_flags)
+  @Win32Runtime.write_u32_le(buf, off + 20, self.structure_byte_stride)
+}
+
+///|
+pub fn D3D11_BUFFER_DESC::to_bytes(self : D3D11_BUFFER_DESC) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `D3D11_SUBRESOURCE_DATA` (16 bytes, x64 layout).
+pub(all) struct D3D11_SUBRESOURCE_DATA {
+  p_sys_mem : UInt64
+  sys_mem_pitch : UInt32
+  sys_mem_slice_pitch : UInt32
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::size() -> Int {
+  16
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::zero() -> D3D11_SUBRESOURCE_DATA {
+  {
+    p_sys_mem: 0UL,
+    sys_mem_pitch: 0U,
+    sys_mem_slice_pitch: 0U,
+  }
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> D3D11_SUBRESOURCE_DATA {
+  {
+    p_sys_mem: @Win32Runtime.read_u64_le_fixed(b, off),
+    sys_mem_pitch: @Win32Runtime.read_u32_le_fixed(b, off + 8),
+    sys_mem_slice_pitch: @Win32Runtime.read_u32_le_fixed(b, off + 12),
+  }
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::from_buf(b : Bytes, off? : Int = 0) -> D3D11_SUBRESOURCE_DATA {
+  let tmp = FixedArray::makei(16, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  D3D11_SUBRESOURCE_DATA::from_fixed(tmp)
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::to_buf(self : D3D11_SUBRESOURCE_DATA, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u64_le(buf, off, self.p_sys_mem)
+  @Win32Runtime.write_u32_le(buf, off + 8, self.sys_mem_pitch)
+  @Win32Runtime.write_u32_le(buf, off + 12, self.sys_mem_slice_pitch)
+}
+
+///|
+pub fn D3D11_SUBRESOURCE_DATA::to_bytes(self : D3D11_SUBRESOURCE_DATA) -> Bytes {
+  let buf = FixedArray::make(16, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `D3D11_VIEWPORT` (24 bytes, x64 layout).
+pub(all) struct D3D11_VIEWPORT {
+  top_left_x : Float
+  top_left_y : Float
+  width : Float
+  height : Float
+  min_depth : Float
+  max_depth : Float
+}
+
+///|
+pub fn D3D11_VIEWPORT::size() -> Int {
+  24
+}
+
+///|
+pub fn D3D11_VIEWPORT::zero() -> D3D11_VIEWPORT {
+  {
+    top_left_x: (0.0 : Float),
+    top_left_y: (0.0 : Float),
+    width: (0.0 : Float),
+    height: (0.0 : Float),
+    min_depth: (0.0 : Float),
+    max_depth: (0.0 : Float),
+  }
+}
+
+///|
+pub fn D3D11_VIEWPORT::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> D3D11_VIEWPORT {
+  {
+    top_left_x: @Win32Runtime.read_f32_le_fixed(b, off),
+    top_left_y: @Win32Runtime.read_f32_le_fixed(b, off + 4),
+    width: @Win32Runtime.read_f32_le_fixed(b, off + 8),
+    height: @Win32Runtime.read_f32_le_fixed(b, off + 12),
+    min_depth: @Win32Runtime.read_f32_le_fixed(b, off + 16),
+    max_depth: @Win32Runtime.read_f32_le_fixed(b, off + 20),
+  }
+}
+
+///|
+pub fn D3D11_VIEWPORT::from_buf(b : Bytes, off? : Int = 0) -> D3D11_VIEWPORT {
+  let tmp = FixedArray::makei(24, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  D3D11_VIEWPORT::from_fixed(tmp)
+}
+
+///|
+pub fn D3D11_VIEWPORT::to_buf(self : D3D11_VIEWPORT, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_f32_le(buf, off, self.top_left_x)
+  @Win32Runtime.write_f32_le(buf, off + 4, self.top_left_y)
+  @Win32Runtime.write_f32_le(buf, off + 8, self.width)
+  @Win32Runtime.write_f32_le(buf, off + 12, self.height)
+  @Win32Runtime.write_f32_le(buf, off + 16, self.min_depth)
+  @Win32Runtime.write_f32_le(buf, off + 20, self.max_depth)
+}
+
+///|
+pub fn D3D11_VIEWPORT::to_bytes(self : D3D11_VIEWPORT) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Win32 constant `D3D11_BIND_CONSTANT_BUFFER`.
+pub const D3D11_BIND_CONSTANT_BUFFER : Int32 = 4
+///|
+/// Win32 constant `D3D11_BIND_DECODER`.
+pub const D3D11_BIND_DECODER : Int32 = 512
+///|
+/// Win32 constant `D3D11_BIND_DEPTH_STENCIL`.
+pub const D3D11_BIND_DEPTH_STENCIL : Int32 = 64
+///|
+/// Win32 constant `D3D11_BIND_INDEX_BUFFER`.
+pub const D3D11_BIND_INDEX_BUFFER : Int32 = 2
+///|
+/// Win32 constant `D3D11_BIND_RENDER_TARGET`.
+pub const D3D11_BIND_RENDER_TARGET : Int32 = 32
+///|
+/// Win32 constant `D3D11_BIND_SHADER_RESOURCE`.
+pub const D3D11_BIND_SHADER_RESOURCE : Int32 = 8
+///|
+/// Win32 constant `D3D11_BIND_STREAM_OUTPUT`.
+pub const D3D11_BIND_STREAM_OUTPUT : Int32 = 16
+///|
+/// Win32 constant `D3D11_BIND_UNORDERED_ACCESS`.
+pub const D3D11_BIND_UNORDERED_ACCESS : Int32 = 128
+///|
+/// Win32 constant `D3D11_BIND_VERTEX_BUFFER`.
+pub const D3D11_BIND_VERTEX_BUFFER : Int32 = 1
+///|
+/// Win32 constant `D3D11_BIND_VIDEO_ENCODER`.
+pub const D3D11_BIND_VIDEO_ENCODER : Int32 = 1024
+///|
+/// Win32 constant `D3D11_CPU_ACCESS_READ`.
+pub const D3D11_CPU_ACCESS_READ : Int32 = 131072
+///|
+/// Win32 constant `D3D11_CPU_ACCESS_WRITE`.
+pub const D3D11_CPU_ACCESS_WRITE : Int32 = 65536
+///|
 /// Win32 constant `D3D11_CREATE_DEVICE_BGRA_SUPPORT`.
 pub const D3D11_CREATE_DEVICE_BGRA_SUPPORT : UInt32 = 32U
 ///|
@@ -533,6 +915,18 @@ pub const D3D11_CREATE_DEVICE_VIDEO_SUPPORT : UInt32 = 2048U
 ///|
 /// Win32 constant `D3D11_SDK_VERSION`.
 pub const D3D11_SDK_VERSION : UInt32 = 7U
+///|
+/// Win32 constant `D3D11_USAGE_DEFAULT`.
+pub const D3D11_USAGE_DEFAULT : Int32 = 0
+///|
+/// Win32 constant `D3D11_USAGE_DYNAMIC`.
+pub const D3D11_USAGE_DYNAMIC : Int32 = 2
+///|
+/// Win32 constant `D3D11_USAGE_IMMUTABLE`.
+pub const D3D11_USAGE_IMMUTABLE : Int32 = 1
+///|
+/// Win32 constant `D3D11_USAGE_STAGING`.
+pub const D3D11_USAGE_STAGING : Int32 = 3
 ///|
 /// Win32 constant `D3D_DRIVER_TYPE_HARDWARE`.
 pub const D3D_DRIVER_TYPE_HARDWARE : Int32 = 1
@@ -614,6 +1008,191 @@ pub extern "C" fn d3d11_create_device(p_adapter : UInt64, driver_type : Int32, s
 pub extern "C" fn d3d11_create_device_and_swap_chain(p_adapter : UInt64, driver_type : Int32, software : UInt64, flags : UInt32, p_feature_levels : UInt64, feature_levels : UInt32, sdk_version : UInt32, p_swap_chain_desc : UInt64, pp_swap_chain : UInt64, pp_device : UInt64, p_feature_level : UInt64, pp_immediate_context : UInt64) -> Int32 = "D3D11CreateDeviceAndSwapChain"
 
 ///|
+/// `IID_ID3D11Buffer` = `{48570b85-d1ee-4fcd-a250-eb350722b037}`.
+pub fn iid_id3d11_buffer() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x48570B85U,
+    0xD1EE,
+    0x4FCD,
+    b'\xA2',
+    b'\x50',
+    b'\xEB',
+    b'\x35',
+    b'\x07',
+    b'\x22',
+    b'\xB0',
+    b'\x37',
+  )
+}
+
+///|
+/// COM interface `ID3D11Buffer` (inherits `ID3D11Resource`).
+/// A buffer interface accesses a buffer resource, which is unstructured memory. Buffers typically store vertex or index data. (ID3D11Buffer)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11buffer>
+pub struct ID3D11Buffer {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11Buffer` (no QueryInterface).
+pub fn ID3D11Buffer::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11Buffer {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11Buffer::from_raw(raw : UInt64) -> ID3D11Buffer? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11Buffer::as_com_ptr(self : ID3D11Buffer) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11Buffer::raw_ptr(self : ID3D11Buffer) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11Buffer::release(self : ID3D11Buffer) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11Buffer`.
+pub fn ID3D11Buffer::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_buffer()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11Buffer`.
+pub fn ID3D11Buffer::query(obj : @Win32Runtime.ComPtr) -> ID3D11Buffer raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11Buffer::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Buffer with com_iid(_) {
+  ID3D11Buffer::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Buffer with com_from_ptr(p) {
+  ID3D11Buffer::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11Buffer::iid / ID3D11Buffer::from_com_ptr")
+pub extend ID3D11Buffer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11Buffer::query_interface(self : ID3D11Buffer, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11Buffer::cast(self : ID3D11Buffer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// Upcast `ID3D11Buffer` to its base interface `ID3D11Resource` (increments refcount).
+pub fn ID3D11Buffer::to_id3d11_resource(self : ID3D11Buffer) -> ID3D11Resource {
+  ID3D11Resource::from_com_ptr(self.ptr.clone())
+}
+
+///|
+/// vtable[0]: `ID3D11Buffer::QueryInterface`
+pub fn ID3D11Buffer::query_interface_v0(self : ID3D11Buffer, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11Buffer::AddRef`
+pub fn ID3D11Buffer::add_ref(self : ID3D11Buffer) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11Buffer::release()
+
+///|
+/// vtable[3]: `ID3D11Buffer::GetDevice`
+pub fn ID3D11Buffer::get_device(self : ID3D11Buffer, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11Buffer::GetPrivateData`
+pub fn ID3D11Buffer::get_private_data(self : ID3D11Buffer, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Buffer::GetPrivateData`.
+pub fn ID3D11Buffer::get_private_data_checked(self : ID3D11Buffer, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11Buffer::SetPrivateData`
+pub fn ID3D11Buffer::set_private_data(self : ID3D11Buffer, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Buffer::SetPrivateData`.
+pub fn ID3D11Buffer::set_private_data_checked(self : ID3D11Buffer, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11Buffer::SetPrivateDataInterface`
+pub fn ID3D11Buffer::set_private_data_interface(self : ID3D11Buffer, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Buffer::SetPrivateDataInterface`.
+pub fn ID3D11Buffer::set_private_data_interface_checked(self : ID3D11Buffer, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11Buffer::GetType`
+pub fn ID3D11Buffer::get_type(self : ID3D11Buffer, p_resource_dimension : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, p_resource_dimension))
+}
+
+///|
+/// vtable[8]: `ID3D11Buffer::SetEvictionPriority`
+pub fn ID3D11Buffer::set_eviction_priority(self : ID3D11Buffer, eviction_priority : UInt32) -> Unit {
+  ignore(self.ptr.call1(8, eviction_priority.to_uint64()))
+}
+
+///|
+/// vtable[9]: `ID3D11Buffer::GetEvictionPriority`
+pub fn ID3D11Buffer::get_eviction_priority(self : ID3D11Buffer) -> UInt32 {
+  self.ptr.call0(9).reinterpret_as_uint()
+}
+
+///|
+/// vtable[10]: `ID3D11Buffer::GetDesc`
+/// Get the properties of a buffer resource. (ID3D11Buffer.GetDesc)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11buffer-getdesc>
+pub fn ID3D11Buffer::get_desc(self : ID3D11Buffer, p_desc : UInt64) -> Unit {
+  ignore(self.ptr.call1(10, p_desc))
+}
+
+///|
 /// `IID_ID3D11Device` = `{db6f6ddb-ac77-4e88-8253-819df9bbf140}`.
 pub fn iid_id3d11_device() -> @Win32Runtime.Guid {
   @Win32Runtime.Guid::new(
@@ -673,8 +1252,46 @@ pub fn ID3D11Device::release(self : ID3D11Device) -> UInt32 {
 }
 
 ///|
+/// IID of `ID3D11Device`.
+pub fn ID3D11Device::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_device()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11Device`.
+pub fn ID3D11Device::query(obj : @Win32Runtime.ComPtr) -> ID3D11Device raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11Device::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Device with com_iid(_) {
+  ID3D11Device::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Device with com_from_ptr(p) {
+  ID3D11Device::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11Device::iid / ID3D11Device::from_com_ptr")
+pub extend ID3D11Device with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11Device::query_interface(self : ID3D11Device, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11Device::cast(self : ID3D11Device) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `ID3D11Device::QueryInterface`
-pub fn ID3D11Device::query_interface(self : ID3D11Device, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn ID3D11Device::query_interface_v0(self : ID3D11Device, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -695,11 +1312,35 @@ pub fn ID3D11Device::create_buffer(self : ID3D11Device, p_desc : UInt64, p_initi
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateBuffer`.
+pub fn ID3D11Device::create_buffer_checked(self : ID3D11Device, p_desc : D3D11_BUFFER_DESC, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> ID3D11Buffer raise @Win32Runtime.Win32Failure {
+  let w_in_0 = p_desc.to_bytes()
+  defer @Win32Runtime.keep_alive(w_in_0)
+  let w_in_1 = p_initial_data.map(v => v.to_bytes())
+  defer @Win32Runtime.keep_alive_opt(w_in_1)
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_buffer(@Win32Runtime.bytes_ptr(w_in_0), match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11Buffer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[4]: `ID3D11Device::CreateTexture1D`
 /// Creates an array of 1D textures.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createtexture1d>
 pub fn ID3D11Device::create_texture1d(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_texture1d : UInt64) -> Int32 {
   self.ptr.call3(4, p_desc, p_initial_data, pp_texture1d)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateTexture1D`.
+pub fn ID3D11Device::create_texture1d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_in_1 = p_initial_data.map(v => v.to_bytes())
+  defer @Win32Runtime.keep_alive_opt(w_in_1)
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture1d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -711,11 +1352,33 @@ pub fn ID3D11Device::create_texture2d(self : ID3D11Device, p_desc : UInt64, p_in
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateTexture2D`.
+pub fn ID3D11Device::create_texture2d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> ID3D11Texture2D raise @Win32Runtime.Win32Failure {
+  let w_in_1 = p_initial_data.map(v => v.to_bytes())
+  defer @Win32Runtime.keep_alive_opt(w_in_1)
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture2d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11Texture2D::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[6]: `ID3D11Device::CreateTexture3D`
 /// Create a single 3D texture.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createtexture3d>
 pub fn ID3D11Device::create_texture3d(self : ID3D11Device, p_desc : UInt64, p_initial_data : UInt64, pp_texture3d : UInt64) -> Int32 {
   self.ptr.call3(6, p_desc, p_initial_data, pp_texture3d)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateTexture3D`.
+pub fn ID3D11Device::create_texture3d_checked(self : ID3D11Device, p_desc : UInt64, p_initial_data? : D3D11_SUBRESOURCE_DATA) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_in_1 = p_initial_data.map(v => v.to_bytes())
+  defer @Win32Runtime.keep_alive_opt(w_in_1)
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_texture3d(p_desc, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -727,11 +1390,31 @@ pub fn ID3D11Device::create_shader_resource_view(self : ID3D11Device, p_resource
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateShaderResourceView`.
+pub fn ID3D11Device::create_shader_resource_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> ID3D11ShaderResourceView raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_shader_resource_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11ShaderResourceView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[8]: `ID3D11Device::CreateUnorderedAccessView`
 /// Creates a view for accessing an unordered access resource. (ID3D11Device.CreateUnorderedAccessView)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createunorderedaccessview>
 pub fn ID3D11Device::create_unordered_access_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_ua_view : UInt64) -> Int32 {
   self.ptr.call3(8, p_resource, p_desc, pp_ua_view)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateUnorderedAccessView`.
+pub fn ID3D11Device::create_unordered_access_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_unordered_access_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -743,11 +1426,31 @@ pub fn ID3D11Device::create_render_target_view(self : ID3D11Device, p_resource :
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateRenderTargetView`.
+pub fn ID3D11Device::create_render_target_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> ID3D11RenderTargetView raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_render_target_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11RenderTargetView::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[10]: `ID3D11Device::CreateDepthStencilView`
 /// Create a depth-stencil view for accessing resource data. (ID3D11Device.CreateDepthStencilView)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createdepthstencilview>
 pub fn ID3D11Device::create_depth_stencil_view(self : ID3D11Device, p_resource : UInt64, p_desc : UInt64, pp_depth_stencil_view : UInt64) -> Int32 {
   self.ptr.call3(10, p_resource, p_desc, pp_depth_stencil_view)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateDepthStencilView`.
+pub fn ID3D11Device::create_depth_stencil_view_checked(self : ID3D11Device, p_resource : ID3D11Resource, p_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_depth_stencil_view(p_resource.raw_ptr(), p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -759,11 +1462,29 @@ pub fn ID3D11Device::create_input_layout(self : ID3D11Device, p_input_element_de
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateInputLayout`.
+pub fn ID3D11Device::create_input_layout_checked(self : ID3D11Device, p_input_element_descs : UInt64, num_elements : UInt32, p_shader_bytecode_with_input_signature : UInt64, bytecode_length : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_input_layout(p_input_element_descs, num_elements, p_shader_bytecode_with_input_signature, bytecode_length, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[12]: `ID3D11Device::CreateVertexShader`
 /// Create a vertex-shader object from a compiled shader. (ID3D11Device.CreateVertexShader)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createvertexshader>
 pub fn ID3D11Device::create_vertex_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_vertex_shader : UInt64) -> Int32 {
   self.ptr.call4(12, p_shader_bytecode, bytecode_length, p_class_linkage, pp_vertex_shader)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateVertexShader`.
+pub fn ID3D11Device::create_vertex_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_vertex_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -775,11 +1496,29 @@ pub fn ID3D11Device::create_geometry_shader(self : ID3D11Device, p_shader_byteco
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateGeometryShader`.
+pub fn ID3D11Device::create_geometry_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[14]: `ID3D11Device::CreateGeometryShaderWithStreamOutput`
 /// Creates a geometry shader that can write to streaming output buffers. (ID3D11Device.CreateGeometryShaderWithStreamOutput)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-creategeometryshaderwithstreamoutput>
 pub fn ID3D11Device::create_geometry_shader_with_stream_output(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_so_declaration : UInt64, num_entries : UInt32, p_buffer_strides : UInt64, num_strides : UInt32, rasterized_stream : UInt32, p_class_linkage : UInt64, pp_geometry_shader : UInt64) -> Int32 {
   self.ptr.call9(14, p_shader_bytecode, bytecode_length, p_so_declaration, num_entries.to_uint64(), p_buffer_strides, num_strides.to_uint64(), rasterized_stream.to_uint64(), p_class_linkage, pp_geometry_shader)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateGeometryShaderWithStreamOutput`.
+pub fn ID3D11Device::create_geometry_shader_with_stream_output_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_so_declaration : UInt64, num_entries : UInt32, p_buffer_strides : UInt64, num_strides : UInt32, rasterized_stream : UInt32, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_shader_with_stream_output(p_shader_bytecode, bytecode_length, p_so_declaration, num_entries, p_buffer_strides, num_strides, rasterized_stream, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -791,11 +1530,29 @@ pub fn ID3D11Device::create_pixel_shader(self : ID3D11Device, p_shader_bytecode 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreatePixelShader`.
+pub fn ID3D11Device::create_pixel_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_pixel_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[16]: `ID3D11Device::CreateHullShader`
 /// Create a hull shader.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createhullshader>
 pub fn ID3D11Device::create_hull_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_hull_shader : UInt64) -> Int32 {
   self.ptr.call4(16, p_shader_bytecode, bytecode_length, p_class_linkage, pp_hull_shader)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateHullShader`.
+pub fn ID3D11Device::create_hull_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_hull_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -807,11 +1564,29 @@ pub fn ID3D11Device::create_domain_shader(self : ID3D11Device, p_shader_bytecode
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateDomainShader`.
+pub fn ID3D11Device::create_domain_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_domain_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[18]: `ID3D11Device::CreateComputeShader`
 /// Create a compute shader.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createcomputeshader>
 pub fn ID3D11Device::create_compute_shader(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64, pp_compute_shader : UInt64) -> Int32 {
   self.ptr.call4(18, p_shader_bytecode, bytecode_length, p_class_linkage, pp_compute_shader)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateComputeShader`.
+pub fn ID3D11Device::create_compute_shader_checked(self : ID3D11Device, p_shader_bytecode : UInt64, bytecode_length : UInt64, p_class_linkage : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_compute_shader(p_shader_bytecode, bytecode_length, p_class_linkage, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -823,11 +1598,29 @@ pub fn ID3D11Device::create_class_linkage(self : ID3D11Device, pp_linkage : UInt
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateClassLinkage`.
+pub fn ID3D11Device::create_class_linkage_checked(self : ID3D11Device) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_class_linkage(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[20]: `ID3D11Device::CreateBlendState`
 /// Create a blend-state object that encapsulates blend state for the output-merger stage. (ID3D11Device.CreateBlendState)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createblendstate>
 pub fn ID3D11Device::create_blend_state(self : ID3D11Device, p_blend_state_desc : UInt64, pp_blend_state : UInt64) -> Int32 {
   self.ptr.call2(20, p_blend_state_desc, pp_blend_state)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateBlendState`.
+pub fn ID3D11Device::create_blend_state_checked(self : ID3D11Device, p_blend_state_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_blend_state(p_blend_state_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -839,11 +1632,29 @@ pub fn ID3D11Device::create_depth_stencil_state(self : ID3D11Device, p_depth_ste
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateDepthStencilState`.
+pub fn ID3D11Device::create_depth_stencil_state_checked(self : ID3D11Device, p_depth_stencil_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_depth_stencil_state(p_depth_stencil_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[22]: `ID3D11Device::CreateRasterizerState`
 /// Create a rasterizer state object that tells the rasterizer stage how to behave. (ID3D11Device.CreateRasterizerState)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createrasterizerstate>
 pub fn ID3D11Device::create_rasterizer_state(self : ID3D11Device, p_rasterizer_desc : UInt64, pp_rasterizer_state : UInt64) -> Int32 {
   self.ptr.call2(22, p_rasterizer_desc, pp_rasterizer_state)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateRasterizerState`.
+pub fn ID3D11Device::create_rasterizer_state_checked(self : ID3D11Device, p_rasterizer_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rasterizer_state(p_rasterizer_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -855,11 +1666,29 @@ pub fn ID3D11Device::create_sampler_state(self : ID3D11Device, p_sampler_desc : 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateSamplerState`.
+pub fn ID3D11Device::create_sampler_state_checked(self : ID3D11Device, p_sampler_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_sampler_state(p_sampler_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[24]: `ID3D11Device::CreateQuery`
 /// This interface encapsulates methods for querying information from the GPU. (ID3D11Device.CreateQuery)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createquery>
 pub fn ID3D11Device::create_query(self : ID3D11Device, p_query_desc : UInt64, pp_query : UInt64) -> Int32 {
   self.ptr.call2(24, p_query_desc, pp_query)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateQuery`.
+pub fn ID3D11Device::create_query_checked(self : ID3D11Device, p_query_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_query(p_query_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -871,11 +1700,29 @@ pub fn ID3D11Device::create_predicate(self : ID3D11Device, p_predicate_desc : UI
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreatePredicate`.
+pub fn ID3D11Device::create_predicate_checked(self : ID3D11Device, p_predicate_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_predicate(p_predicate_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[26]: `ID3D11Device::CreateCounter`
 /// Create a counter object for measuring GPU performance. (ID3D11Device.CreateCounter)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-createcounter>
 pub fn ID3D11Device::create_counter(self : ID3D11Device, p_counter_desc : UInt64, pp_counter : UInt64) -> Int32 {
   self.ptr.call2(26, p_counter_desc, pp_counter)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateCounter`.
+pub fn ID3D11Device::create_counter_checked(self : ID3D11Device, p_counter_desc : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_counter(p_counter_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -887,11 +1734,29 @@ pub fn ID3D11Device::create_deferred_context(self : ID3D11Device, context_flags 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CreateDeferredContext`.
+pub fn ID3D11Device::create_deferred_context_checked(self : ID3D11Device, context_flags : UInt32) -> ID3D11DeviceContext raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.create_deferred_context(context_flags, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID3D11DeviceContext::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
 /// vtable[28]: `ID3D11Device::OpenSharedResource`
 /// Give a device access to a shared resource created on a different device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-opensharedresource>
 pub fn ID3D11Device::open_shared_resource(self : ID3D11Device, h_resource : UInt64, returned_interface : UInt64, pp_resource : UInt64) -> Int32 {
   self.ptr.call3(28, h_resource, returned_interface, pp_resource)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::OpenSharedResource`.
+pub fn ID3D11Device::open_shared_resource_checked(self : ID3D11Device, h_resource : UInt64, returned_interface : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.open_shared_resource(h_resource, returned_interface, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -903,11 +1768,29 @@ pub fn ID3D11Device::check_format_support(self : ID3D11Device, format : Int32, p
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CheckFormatSupport`.
+pub fn ID3D11Device::check_format_support_checked(self : ID3D11Device, format : Int32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.check_format_support(format, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+}
+
+///|
 /// vtable[30]: `ID3D11Device::CheckMultisampleQualityLevels`
 /// Get the number of quality levels available during multisampling. (ID3D11Device.CheckMultisampleQualityLevels)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkmultisamplequalitylevels>
 pub fn ID3D11Device::check_multisample_quality_levels(self : ID3D11Device, format : Int32, sample_count : UInt32, p_num_quality_levels : UInt64) -> Int32 {
   self.ptr.call3(30, format.to_int64().reinterpret_as_uint64(), sample_count.to_uint64(), p_num_quality_levels)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CheckMultisampleQualityLevels`.
+pub fn ID3D11Device::check_multisample_quality_levels_checked(self : ID3D11Device, format : Int32, sample_count : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.check_multisample_quality_levels(format, sample_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -927,11 +1810,28 @@ pub fn ID3D11Device::check_counter(self : ID3D11Device, p_desc : UInt64, p_type 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CheckCounter`.
+pub fn ID3D11Device::check_counter_checked(self : ID3D11Device, p_desc : UInt64, sz_name? : UInt64 = 0UL, p_name_length? : UInt64 = 0UL, sz_units? : UInt64 = 0UL, p_units_length? : UInt64 = 0UL, sz_description? : UInt64 = 0UL, p_description_length? : UInt64 = 0UL) -> (Int32, UInt32) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_1 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  @Win32Runtime.check_hresult(self.check_counter(p_desc, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), sz_name, p_name_length, sz_units, p_units_length, sz_description, p_description_length))
+  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+}
+
+///|
 /// vtable[33]: `ID3D11Device::CheckFeatureSupport`
 /// Gets information about the features that are supported by the current graphics driver. (ID3D11Device.CheckFeatureSupport)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkfeaturesupport>
 pub fn ID3D11Device::check_feature_support(self : ID3D11Device, feature : Int32, p_feature_support_data : UInt64, feature_support_data_size : UInt32) -> Int32 {
   self.ptr.call3(33, feature.to_int64().reinterpret_as_uint64(), p_feature_support_data, feature_support_data_size.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::CheckFeatureSupport`.
+pub fn ID3D11Device::check_feature_support_checked(self : ID3D11Device, feature : Int32, p_feature_support_data : UInt64, feature_support_data_size : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.check_feature_support(feature, p_feature_support_data, feature_support_data_size))
 }
 
 ///|
@@ -943,6 +1843,12 @@ pub fn ID3D11Device::get_private_data(self : ID3D11Device, guid : UInt64, p_data
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::GetPrivateData`.
+pub fn ID3D11Device::get_private_data_checked(self : ID3D11Device, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
 /// vtable[35]: `ID3D11Device::SetPrivateData`
 /// Set data to a device and associate that data with a guid. (ID3D11Device.SetPrivateData)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setprivatedata>
@@ -951,11 +1857,23 @@ pub fn ID3D11Device::set_private_data(self : ID3D11Device, guid : UInt64, data_s
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::SetPrivateData`.
+pub fn ID3D11Device::set_private_data_checked(self : ID3D11Device, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
 /// vtable[36]: `ID3D11Device::SetPrivateDataInterface`
 /// Associate an IUnknown-derived interface with this device child and associate that interface with an application-defined guid. (ID3D11Device.SetPrivateDataInterface)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setprivatedatainterface>
 pub fn ID3D11Device::set_private_data_interface(self : ID3D11Device, guid : UInt64, p_data : UInt64) -> Int32 {
   self.ptr.call2(36, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::SetPrivateDataInterface`.
+pub fn ID3D11Device::set_private_data_interface_checked(self : ID3D11Device, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
 }
 
 ///|
@@ -983,6 +1901,12 @@ pub fn ID3D11Device::get_device_removed_reason(self : ID3D11Device) -> Int32 {
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::GetDeviceRemovedReason`.
+pub fn ID3D11Device::get_device_removed_reason_checked(self : ID3D11Device) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_device_removed_reason())
+}
+
+///|
 /// vtable[40]: `ID3D11Device::GetImmediateContext`
 /// Gets an immediate context, which can play back command lists. (ID3D11Device.GetImmediateContext)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-getimmediatecontext>
@@ -996,6 +1920,12 @@ pub fn ID3D11Device::get_immediate_context(self : ID3D11Device, pp_immediate_con
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11device-setexceptionmode>
 pub fn ID3D11Device::set_exception_mode(self : ID3D11Device, raise_flags : UInt32) -> Int32 {
   self.ptr.call1(41, raise_flags.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Device::SetExceptionMode`.
+pub fn ID3D11Device::set_exception_mode_checked(self : ID3D11Device, raise_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_exception_mode(raise_flags))
 }
 
 ///|
@@ -1066,8 +1996,46 @@ pub fn ID3D11DeviceContext::release(self : ID3D11DeviceContext) -> UInt32 {
 }
 
 ///|
+/// IID of `ID3D11DeviceContext`.
+pub fn ID3D11DeviceContext::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_device_context()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11DeviceContext`.
+pub fn ID3D11DeviceContext::query(obj : @Win32Runtime.ComPtr) -> ID3D11DeviceContext raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11DeviceContext::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11DeviceContext with com_iid(_) {
+  ID3D11DeviceContext::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11DeviceContext with com_from_ptr(p) {
+  ID3D11DeviceContext::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11DeviceContext::iid / ID3D11DeviceContext::from_com_ptr")
+pub extend ID3D11DeviceContext with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11DeviceContext::query_interface(self : ID3D11DeviceContext, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11DeviceContext::cast(self : ID3D11DeviceContext) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `ID3D11DeviceContext::QueryInterface`
-pub fn ID3D11DeviceContext::query_interface(self : ID3D11DeviceContext, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn ID3D11DeviceContext::query_interface_v0(self : ID3D11DeviceContext, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -1092,15 +2060,33 @@ pub fn ID3D11DeviceContext::get_private_data(self : ID3D11DeviceContext, guid : 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::GetPrivateData`.
+pub fn ID3D11DeviceContext::get_private_data_checked(self : ID3D11DeviceContext, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
 /// vtable[5]: `ID3D11DeviceContext::SetPrivateData`
 pub fn ID3D11DeviceContext::set_private_data(self : ID3D11DeviceContext, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
   self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::SetPrivateData`.
+pub fn ID3D11DeviceContext::set_private_data_checked(self : ID3D11DeviceContext, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
 /// vtable[6]: `ID3D11DeviceContext::SetPrivateDataInterface`
 pub fn ID3D11DeviceContext::set_private_data_interface(self : ID3D11DeviceContext, guid : UInt64, p_data : UInt64) -> Int32 {
   self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::SetPrivateDataInterface`.
+pub fn ID3D11DeviceContext::set_private_data_interface_checked(self : ID3D11DeviceContext, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
 }
 
 ///|
@@ -1165,6 +2151,13 @@ pub fn ID3D11DeviceContext::draw(self : ID3D11DeviceContext, vertex_count : UInt
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-map>
 pub fn ID3D11DeviceContext::map(self : ID3D11DeviceContext, p_resource : UInt64, subresource : UInt32, map_type : Int32, map_flags : UInt32, p_mapped_resource : UInt64) -> Int32 {
   self.ptr.call5(14, p_resource, subresource.to_uint64(), map_type.to_int64().reinterpret_as_uint64(), map_flags.to_uint64(), p_mapped_resource)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::Map`.
+pub fn ID3D11DeviceContext::map_checked(self : ID3D11DeviceContext, p_resource : ID3D11Resource, subresource : UInt32, map_type : Int32, map_flags : UInt32, p_mapped_resource? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(p_resource.as_com_ptr())
+  @Win32Runtime.check_hresult(self.map(p_resource.raw_ptr(), subresource, map_type, map_flags, p_mapped_resource))
 }
 
 ///|
@@ -1285,6 +2278,12 @@ pub fn ID3D11DeviceContext::end(self : ID3D11DeviceContext, p_async : UInt64) ->
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-getdata>
 pub fn ID3D11DeviceContext::get_data(self : ID3D11DeviceContext, p_async : UInt64, p_data : UInt64, data_size : UInt32, get_data_flags : UInt32) -> Int32 {
   self.ptr.call4(29, p_async, p_data, data_size.to_uint64(), get_data_flags.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::GetData`.
+pub fn ID3D11DeviceContext::get_data_checked(self : ID3D11DeviceContext, p_async : UInt64, data_size : UInt32, get_data_flags : UInt32, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_data(p_async, p_data, data_size, get_data_flags))
 }
 
 ///|
@@ -1965,5 +2964,1026 @@ pub fn ID3D11DeviceContext::get_context_flags(self : ID3D11DeviceContext) -> UIn
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-finishcommandlist>
 pub fn ID3D11DeviceContext::finish_command_list(self : ID3D11DeviceContext, restore_deferred_context_state : Int32, pp_command_list : UInt64) -> Int32 {
   self.ptr.call2(114, restore_deferred_context_state.to_int64().reinterpret_as_uint64(), pp_command_list)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11DeviceContext::FinishCommandList`.
+pub fn ID3D11DeviceContext::finish_command_list_checked(self : ID3D11DeviceContext, restore_deferred_context_state : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.finish_command_list(if restore_deferred_context_state { 1 } else { 0 }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+}
+
+///|
+/// `IID_ID3D11Multithread` = `{9b7e4e00-342c-4106-a19f-4f2704f689f0}`.
+pub fn iid_id3d11_multithread() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x9B7E4E00U,
+    0x342C,
+    0x4106,
+    b'\xA1',
+    b'\x9F',
+    b'\x4F',
+    b'\x27',
+    b'\x04',
+    b'\xF6',
+    b'\x89',
+    b'\xF0',
+  )
+}
+
+///|
+/// COM interface `ID3D11Multithread` (inherits `IUnknown`).
+/// Provides threading protection for critical sections of a multi-threaded application.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11_4/nn-d3d11_4-id3d11multithread>
+pub struct ID3D11Multithread {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11Multithread` (no QueryInterface).
+pub fn ID3D11Multithread::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11Multithread {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11Multithread::from_raw(raw : UInt64) -> ID3D11Multithread? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11Multithread::as_com_ptr(self : ID3D11Multithread) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11Multithread::raw_ptr(self : ID3D11Multithread) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11Multithread::release(self : ID3D11Multithread) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11Multithread`.
+pub fn ID3D11Multithread::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_multithread()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11Multithread`.
+pub fn ID3D11Multithread::query(obj : @Win32Runtime.ComPtr) -> ID3D11Multithread raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11Multithread::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Multithread with com_iid(_) {
+  ID3D11Multithread::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Multithread with com_from_ptr(p) {
+  ID3D11Multithread::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11Multithread::iid / ID3D11Multithread::from_com_ptr")
+pub extend ID3D11Multithread with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11Multithread::query_interface(self : ID3D11Multithread, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11Multithread::cast(self : ID3D11Multithread) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// vtable[0]: `ID3D11Multithread::QueryInterface`
+pub fn ID3D11Multithread::query_interface_v0(self : ID3D11Multithread, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11Multithread::AddRef`
+pub fn ID3D11Multithread::add_ref(self : ID3D11Multithread) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11Multithread::release()
+
+///|
+/// vtable[3]: `ID3D11Multithread::Enter`
+/// Enter a device's critical section. (ID3D11Multithread.Enter)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11_4/nf-d3d11_4-id3d11multithread-enter>
+pub fn ID3D11Multithread::enter(self : ID3D11Multithread) -> Unit {
+  ignore(self.ptr.call0(3))
+}
+
+///|
+/// vtable[4]: `ID3D11Multithread::Leave`
+/// Leave a device's critical section. (ID3D11Multithread.Leave)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11_4/nf-d3d11_4-id3d11multithread-leave>
+pub fn ID3D11Multithread::leave(self : ID3D11Multithread) -> Unit {
+  ignore(self.ptr.call0(4))
+}
+
+///|
+/// vtable[5]: `ID3D11Multithread::SetMultithreadProtected`
+/// Turns multithread protection on or off.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11_4/nf-d3d11_4-id3d11multithread-setmultithreadprotected>
+pub fn ID3D11Multithread::set_multithread_protected(self : ID3D11Multithread, b_mt_protect : Int32) -> Int32 {
+  self.ptr.call1(5, b_mt_protect.to_int64().reinterpret_as_uint64())
+}
+
+///|
+/// vtable[6]: `ID3D11Multithread::GetMultithreadProtected`
+/// Find out if multithread protection is turned on or not.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11_4/nf-d3d11_4-id3d11multithread-getmultithreadprotected>
+pub fn ID3D11Multithread::get_multithread_protected(self : ID3D11Multithread) -> Int32 {
+  self.ptr.call0(6)
+}
+
+///|
+/// `IID_ID3D11RenderTargetView` = `{dfdba067-0b8d-4865-875b-d7b4516cc164}`.
+pub fn iid_id3d11_render_target_view() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xDFDBA067U,
+    0x0B8D,
+    0x4865,
+    b'\x87',
+    b'\x5B',
+    b'\xD7',
+    b'\xB4',
+    b'\x51',
+    b'\x6C',
+    b'\xC1',
+    b'\x64',
+  )
+}
+
+///|
+/// COM interface `ID3D11RenderTargetView` (inherits `ID3D11View`).
+/// A render-target-view interface identifies the render-target subresources that can be accessed during rendering. (ID3D11RenderTargetView)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11rendertargetview>
+pub struct ID3D11RenderTargetView {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11RenderTargetView` (no QueryInterface).
+pub fn ID3D11RenderTargetView::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11RenderTargetView {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11RenderTargetView::from_raw(raw : UInt64) -> ID3D11RenderTargetView? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11RenderTargetView::as_com_ptr(self : ID3D11RenderTargetView) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11RenderTargetView::raw_ptr(self : ID3D11RenderTargetView) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11RenderTargetView::release(self : ID3D11RenderTargetView) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11RenderTargetView`.
+pub fn ID3D11RenderTargetView::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_render_target_view()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11RenderTargetView`.
+pub fn ID3D11RenderTargetView::query(obj : @Win32Runtime.ComPtr) -> ID3D11RenderTargetView raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11RenderTargetView::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11RenderTargetView with com_iid(_) {
+  ID3D11RenderTargetView::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11RenderTargetView with com_from_ptr(p) {
+  ID3D11RenderTargetView::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11RenderTargetView::iid / ID3D11RenderTargetView::from_com_ptr")
+pub extend ID3D11RenderTargetView with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11RenderTargetView::query_interface(self : ID3D11RenderTargetView, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11RenderTargetView::cast(self : ID3D11RenderTargetView) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// Upcast `ID3D11RenderTargetView` to its base interface `ID3D11View` (increments refcount).
+pub fn ID3D11RenderTargetView::to_id3d11_view(self : ID3D11RenderTargetView) -> ID3D11View {
+  ID3D11View::from_com_ptr(self.ptr.clone())
+}
+
+///|
+/// vtable[0]: `ID3D11RenderTargetView::QueryInterface`
+pub fn ID3D11RenderTargetView::query_interface_v0(self : ID3D11RenderTargetView, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11RenderTargetView::AddRef`
+pub fn ID3D11RenderTargetView::add_ref(self : ID3D11RenderTargetView) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11RenderTargetView::release()
+
+///|
+/// vtable[3]: `ID3D11RenderTargetView::GetDevice`
+pub fn ID3D11RenderTargetView::get_device(self : ID3D11RenderTargetView, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11RenderTargetView::GetPrivateData`
+pub fn ID3D11RenderTargetView::get_private_data(self : ID3D11RenderTargetView, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11RenderTargetView::GetPrivateData`.
+pub fn ID3D11RenderTargetView::get_private_data_checked(self : ID3D11RenderTargetView, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11RenderTargetView::SetPrivateData`
+pub fn ID3D11RenderTargetView::set_private_data(self : ID3D11RenderTargetView, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11RenderTargetView::SetPrivateData`.
+pub fn ID3D11RenderTargetView::set_private_data_checked(self : ID3D11RenderTargetView, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11RenderTargetView::SetPrivateDataInterface`
+pub fn ID3D11RenderTargetView::set_private_data_interface(self : ID3D11RenderTargetView, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11RenderTargetView::SetPrivateDataInterface`.
+pub fn ID3D11RenderTargetView::set_private_data_interface_checked(self : ID3D11RenderTargetView, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11RenderTargetView::GetResource`
+pub fn ID3D11RenderTargetView::get_resource(self : ID3D11RenderTargetView, pp_resource : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, pp_resource))
+}
+
+///|
+/// vtable[8]: `ID3D11RenderTargetView::GetDesc`
+/// Get the properties of a render target view. (ID3D11RenderTargetView.GetDesc)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11rendertargetview-getdesc>
+pub fn ID3D11RenderTargetView::get_desc(self : ID3D11RenderTargetView, p_desc : UInt64) -> Unit {
+  ignore(self.ptr.call1(8, p_desc))
+}
+
+///|
+/// `IID_ID3D11Resource` = `{dc8e63f3-d12b-4952-b47b-5e45026a862d}`.
+pub fn iid_id3d11_resource() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xDC8E63F3U,
+    0xD12B,
+    0x4952,
+    b'\xB4',
+    b'\x7B',
+    b'\x5E',
+    b'\x45',
+    b'\x02',
+    b'\x6A',
+    b'\x86',
+    b'\x2D',
+  )
+}
+
+///|
+/// COM interface `ID3D11Resource` (inherits `ID3D11DeviceChild`).
+/// A resource interface provides common actions on all resources. (ID3D11Resource)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11resource>
+pub struct ID3D11Resource {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11Resource` (no QueryInterface).
+pub fn ID3D11Resource::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11Resource {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11Resource::from_raw(raw : UInt64) -> ID3D11Resource? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11Resource::as_com_ptr(self : ID3D11Resource) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11Resource::raw_ptr(self : ID3D11Resource) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11Resource::release(self : ID3D11Resource) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11Resource`.
+pub fn ID3D11Resource::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_resource()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11Resource`.
+pub fn ID3D11Resource::query(obj : @Win32Runtime.ComPtr) -> ID3D11Resource raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11Resource::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Resource with com_iid(_) {
+  ID3D11Resource::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Resource with com_from_ptr(p) {
+  ID3D11Resource::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11Resource::iid / ID3D11Resource::from_com_ptr")
+pub extend ID3D11Resource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11Resource::query_interface(self : ID3D11Resource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11Resource::cast(self : ID3D11Resource) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// vtable[0]: `ID3D11Resource::QueryInterface`
+pub fn ID3D11Resource::query_interface_v0(self : ID3D11Resource, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11Resource::AddRef`
+pub fn ID3D11Resource::add_ref(self : ID3D11Resource) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11Resource::release()
+
+///|
+/// vtable[3]: `ID3D11Resource::GetDevice`
+pub fn ID3D11Resource::get_device(self : ID3D11Resource, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11Resource::GetPrivateData`
+pub fn ID3D11Resource::get_private_data(self : ID3D11Resource, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Resource::GetPrivateData`.
+pub fn ID3D11Resource::get_private_data_checked(self : ID3D11Resource, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11Resource::SetPrivateData`
+pub fn ID3D11Resource::set_private_data(self : ID3D11Resource, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Resource::SetPrivateData`.
+pub fn ID3D11Resource::set_private_data_checked(self : ID3D11Resource, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11Resource::SetPrivateDataInterface`
+pub fn ID3D11Resource::set_private_data_interface(self : ID3D11Resource, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Resource::SetPrivateDataInterface`.
+pub fn ID3D11Resource::set_private_data_interface_checked(self : ID3D11Resource, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11Resource::GetType`
+/// Get the type of the resource. (ID3D11Resource.GetType)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11resource-gettype>
+pub fn ID3D11Resource::get_type(self : ID3D11Resource, p_resource_dimension : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, p_resource_dimension))
+}
+
+///|
+/// vtable[8]: `ID3D11Resource::SetEvictionPriority`
+/// Set the eviction priority of a resource. (ID3D11Resource.SetEvictionPriority)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11resource-setevictionpriority>
+pub fn ID3D11Resource::set_eviction_priority(self : ID3D11Resource, eviction_priority : UInt32) -> Unit {
+  ignore(self.ptr.call1(8, eviction_priority.to_uint64()))
+}
+
+///|
+/// vtable[9]: `ID3D11Resource::GetEvictionPriority`
+/// Get the eviction priority of a resource. (ID3D11Resource.GetEvictionPriority)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11resource-getevictionpriority>
+pub fn ID3D11Resource::get_eviction_priority(self : ID3D11Resource) -> UInt32 {
+  self.ptr.call0(9).reinterpret_as_uint()
+}
+
+///|
+/// `IID_ID3D11ShaderResourceView` = `{b0e06fe0-8192-4e1a-b1ca-36d7414710b2}`.
+pub fn iid_id3d11_shader_resource_view() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0xB0E06FE0U,
+    0x8192,
+    0x4E1A,
+    b'\xB1',
+    b'\xCA',
+    b'\x36',
+    b'\xD7',
+    b'\x41',
+    b'\x47',
+    b'\x10',
+    b'\xB2',
+  )
+}
+
+///|
+/// COM interface `ID3D11ShaderResourceView` (inherits `ID3D11View`).
+/// A shader-resource-view interface specifies the subresources a shader can access during rendering. Examples of shader resources include a constant buffer, a texture buffer, and a texture.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11shaderresourceview>
+pub struct ID3D11ShaderResourceView {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11ShaderResourceView` (no QueryInterface).
+pub fn ID3D11ShaderResourceView::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11ShaderResourceView {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11ShaderResourceView::from_raw(raw : UInt64) -> ID3D11ShaderResourceView? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11ShaderResourceView::as_com_ptr(self : ID3D11ShaderResourceView) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11ShaderResourceView::raw_ptr(self : ID3D11ShaderResourceView) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11ShaderResourceView::release(self : ID3D11ShaderResourceView) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11ShaderResourceView`.
+pub fn ID3D11ShaderResourceView::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_shader_resource_view()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11ShaderResourceView`.
+pub fn ID3D11ShaderResourceView::query(obj : @Win32Runtime.ComPtr) -> ID3D11ShaderResourceView raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11ShaderResourceView::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11ShaderResourceView with com_iid(_) {
+  ID3D11ShaderResourceView::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11ShaderResourceView with com_from_ptr(p) {
+  ID3D11ShaderResourceView::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11ShaderResourceView::iid / ID3D11ShaderResourceView::from_com_ptr")
+pub extend ID3D11ShaderResourceView with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11ShaderResourceView::query_interface(self : ID3D11ShaderResourceView, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11ShaderResourceView::cast(self : ID3D11ShaderResourceView) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// Upcast `ID3D11ShaderResourceView` to its base interface `ID3D11View` (increments refcount).
+pub fn ID3D11ShaderResourceView::to_id3d11_view(self : ID3D11ShaderResourceView) -> ID3D11View {
+  ID3D11View::from_com_ptr(self.ptr.clone())
+}
+
+///|
+/// vtable[0]: `ID3D11ShaderResourceView::QueryInterface`
+pub fn ID3D11ShaderResourceView::query_interface_v0(self : ID3D11ShaderResourceView, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11ShaderResourceView::AddRef`
+pub fn ID3D11ShaderResourceView::add_ref(self : ID3D11ShaderResourceView) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11ShaderResourceView::release()
+
+///|
+/// vtable[3]: `ID3D11ShaderResourceView::GetDevice`
+pub fn ID3D11ShaderResourceView::get_device(self : ID3D11ShaderResourceView, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11ShaderResourceView::GetPrivateData`
+pub fn ID3D11ShaderResourceView::get_private_data(self : ID3D11ShaderResourceView, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11ShaderResourceView::GetPrivateData`.
+pub fn ID3D11ShaderResourceView::get_private_data_checked(self : ID3D11ShaderResourceView, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11ShaderResourceView::SetPrivateData`
+pub fn ID3D11ShaderResourceView::set_private_data(self : ID3D11ShaderResourceView, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11ShaderResourceView::SetPrivateData`.
+pub fn ID3D11ShaderResourceView::set_private_data_checked(self : ID3D11ShaderResourceView, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11ShaderResourceView::SetPrivateDataInterface`
+pub fn ID3D11ShaderResourceView::set_private_data_interface(self : ID3D11ShaderResourceView, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11ShaderResourceView::SetPrivateDataInterface`.
+pub fn ID3D11ShaderResourceView::set_private_data_interface_checked(self : ID3D11ShaderResourceView, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11ShaderResourceView::GetResource`
+pub fn ID3D11ShaderResourceView::get_resource(self : ID3D11ShaderResourceView, pp_resource : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, pp_resource))
+}
+
+///|
+/// vtable[8]: `ID3D11ShaderResourceView::GetDesc`
+/// Get the shader resource view's description. (ID3D11ShaderResourceView.GetDesc)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11shaderresourceview-getdesc>
+pub fn ID3D11ShaderResourceView::get_desc(self : ID3D11ShaderResourceView, p_desc : UInt64) -> Unit {
+  ignore(self.ptr.call1(8, p_desc))
+}
+
+///|
+/// `IID_ID3D11Texture2D` = `{6f15aaf2-d208-4e89-9ab4-489535d34f9c}`.
+pub fn iid_id3d11_texture2d() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x6F15AAF2U,
+    0xD208,
+    0x4E89,
+    b'\x9A',
+    b'\xB4',
+    b'\x48',
+    b'\x95',
+    b'\x35',
+    b'\xD3',
+    b'\x4F',
+    b'\x9C',
+  )
+}
+
+///|
+/// COM interface `ID3D11Texture2D` (inherits `ID3D11Resource`).
+/// A 2D texture interface manages texel data, which is structured memory. (ID3D11Texture2D)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11texture2d>
+pub struct ID3D11Texture2D {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11Texture2D` (no QueryInterface).
+pub fn ID3D11Texture2D::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11Texture2D {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11Texture2D::from_raw(raw : UInt64) -> ID3D11Texture2D? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11Texture2D::as_com_ptr(self : ID3D11Texture2D) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11Texture2D::raw_ptr(self : ID3D11Texture2D) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11Texture2D::release(self : ID3D11Texture2D) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11Texture2D`.
+pub fn ID3D11Texture2D::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_texture2d()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11Texture2D`.
+pub fn ID3D11Texture2D::query(obj : @Win32Runtime.ComPtr) -> ID3D11Texture2D raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11Texture2D::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Texture2D with com_iid(_) {
+  ID3D11Texture2D::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11Texture2D with com_from_ptr(p) {
+  ID3D11Texture2D::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11Texture2D::iid / ID3D11Texture2D::from_com_ptr")
+pub extend ID3D11Texture2D with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11Texture2D::query_interface(self : ID3D11Texture2D, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11Texture2D::cast(self : ID3D11Texture2D) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// Upcast `ID3D11Texture2D` to its base interface `ID3D11Resource` (increments refcount).
+pub fn ID3D11Texture2D::to_id3d11_resource(self : ID3D11Texture2D) -> ID3D11Resource {
+  ID3D11Resource::from_com_ptr(self.ptr.clone())
+}
+
+///|
+/// vtable[0]: `ID3D11Texture2D::QueryInterface`
+pub fn ID3D11Texture2D::query_interface_v0(self : ID3D11Texture2D, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11Texture2D::AddRef`
+pub fn ID3D11Texture2D::add_ref(self : ID3D11Texture2D) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11Texture2D::release()
+
+///|
+/// vtable[3]: `ID3D11Texture2D::GetDevice`
+pub fn ID3D11Texture2D::get_device(self : ID3D11Texture2D, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11Texture2D::GetPrivateData`
+pub fn ID3D11Texture2D::get_private_data(self : ID3D11Texture2D, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Texture2D::GetPrivateData`.
+pub fn ID3D11Texture2D::get_private_data_checked(self : ID3D11Texture2D, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11Texture2D::SetPrivateData`
+pub fn ID3D11Texture2D::set_private_data(self : ID3D11Texture2D, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Texture2D::SetPrivateData`.
+pub fn ID3D11Texture2D::set_private_data_checked(self : ID3D11Texture2D, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11Texture2D::SetPrivateDataInterface`
+pub fn ID3D11Texture2D::set_private_data_interface(self : ID3D11Texture2D, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11Texture2D::SetPrivateDataInterface`.
+pub fn ID3D11Texture2D::set_private_data_interface_checked(self : ID3D11Texture2D, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11Texture2D::GetType`
+pub fn ID3D11Texture2D::get_type(self : ID3D11Texture2D, p_resource_dimension : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, p_resource_dimension))
+}
+
+///|
+/// vtable[8]: `ID3D11Texture2D::SetEvictionPriority`
+pub fn ID3D11Texture2D::set_eviction_priority(self : ID3D11Texture2D, eviction_priority : UInt32) -> Unit {
+  ignore(self.ptr.call1(8, eviction_priority.to_uint64()))
+}
+
+///|
+/// vtable[9]: `ID3D11Texture2D::GetEvictionPriority`
+pub fn ID3D11Texture2D::get_eviction_priority(self : ID3D11Texture2D) -> UInt32 {
+  self.ptr.call0(9).reinterpret_as_uint()
+}
+
+///|
+/// vtable[10]: `ID3D11Texture2D::GetDesc`
+/// Get the properties of the texture resource. (ID3D11Texture2D.GetDesc)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11texture2d-getdesc>
+pub fn ID3D11Texture2D::get_desc(self : ID3D11Texture2D, p_desc : UInt64) -> Unit {
+  ignore(self.ptr.call1(10, p_desc))
+}
+
+///|
+/// `IID_ID3D11View` = `{839d1216-bb2e-412b-b7f4-a9dbebe08ed1}`.
+pub fn iid_id3d11_view() -> @Win32Runtime.Guid {
+  @Win32Runtime.Guid::new(
+    0x839D1216U,
+    0xBB2E,
+    0x412B,
+    b'\xB7',
+    b'\xF4',
+    b'\xA9',
+    b'\xDB',
+    b'\xEB',
+    b'\xE0',
+    b'\x8E',
+    b'\xD1',
+  )
+}
+
+///|
+/// COM interface `ID3D11View` (inherits `ID3D11DeviceChild`).
+/// A view interface specifies the parts of a resource the pipeline can access during rendering. (ID3D11View)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nn-d3d11-id3d11view>
+pub struct ID3D11View {
+  priv ptr : @Win32Runtime.ComPtr
+}
+
+///|
+/// Adopt an owned `ComPtr` that already is a `ID3D11View` (no QueryInterface).
+pub fn ID3D11View::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ID3D11View {
+  { ptr, }
+}
+
+///|
+/// Adopt a raw `+1` interface pointer (`None` for NULL).
+pub fn ID3D11View::from_raw(raw : UInt64) -> ID3D11View? {
+  match @Win32Runtime.ComPtr::from_raw(raw) {
+    Some(ptr) => Some({ ptr, })
+    None => None
+  }
+}
+
+///|
+/// The underlying `ComPtr` (still owned by `self`).
+pub fn ID3D11View::as_com_ptr(self : ID3D11View) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+/// Raw interface address (`0` once released); keep `self` alive while it is used.
+pub fn ID3D11View::raw_ptr(self : ID3D11View) -> UInt64 {
+  self.ptr.raw()
+}
+
+///|
+/// `IUnknown::Release` (idempotent; returns the new reference count).
+pub fn ID3D11View::release(self : ID3D11View) -> UInt32 {
+  self.ptr.release()
+}
+
+///|
+/// IID of `ID3D11View`.
+pub fn ID3D11View::iid() -> @Win32Runtime.Guid {
+  iid_id3d11_view()
+}
+
+///|
+/// `QueryInterface` `obj` for `ID3D11View`.
+pub fn ID3D11View::query(obj : @Win32Runtime.ComPtr) -> ID3D11View raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ID3D11View::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11View with com_iid(_) {
+  ID3D11View::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ID3D11View with com_from_ptr(p) {
+  ID3D11View::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ID3D11View::iid / ID3D11View::from_com_ptr")
+pub extend ID3D11View with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ID3D11View::query_interface(self : ID3D11View, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ID3D11View::cast(self : ID3D11View) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
+/// vtable[0]: `ID3D11View::QueryInterface`
+pub fn ID3D11View::query_interface_v0(self : ID3D11View, riid : UInt64, ppv_object : UInt64) -> Int32 {
+  self.ptr.call2(0, riid, ppv_object)
+}
+
+///|
+/// vtable[1]: `ID3D11View::AddRef`
+pub fn ID3D11View::add_ref(self : ID3D11View) -> UInt32 {
+  self.ptr.call0(1).reinterpret_as_uint()
+}
+
+// vtable[2]: Release -> see ID3D11View::release()
+
+///|
+/// vtable[3]: `ID3D11View::GetDevice`
+pub fn ID3D11View::get_device(self : ID3D11View, pp_device : UInt64) -> Unit {
+  ignore(self.ptr.call1(3, pp_device))
+}
+
+///|
+/// vtable[4]: `ID3D11View::GetPrivateData`
+pub fn ID3D11View::get_private_data(self : ID3D11View, guid : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call3(4, guid, p_data_size, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11View::GetPrivateData`.
+pub fn ID3D11View::get_private_data_checked(self : ID3D11View, guid : UInt64, p_data_size : UInt64, p_data? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_private_data(guid, p_data_size, p_data))
+}
+
+///|
+/// vtable[5]: `ID3D11View::SetPrivateData`
+pub fn ID3D11View::set_private_data(self : ID3D11View, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
+  self.ptr.call3(5, guid, data_size.to_uint64(), p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11View::SetPrivateData`.
+pub fn ID3D11View::set_private_data_checked(self : ID3D11View, guid : UInt64, data_size : UInt32, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data(guid, data_size, p_data))
+}
+
+///|
+/// vtable[6]: `ID3D11View::SetPrivateDataInterface`
+pub fn ID3D11View::set_private_data_interface(self : ID3D11View, guid : UInt64, p_data : UInt64) -> Int32 {
+  self.ptr.call2(6, guid, p_data)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ID3D11View::SetPrivateDataInterface`.
+pub fn ID3D11View::set_private_data_interface_checked(self : ID3D11View, guid : UInt64, p_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_private_data_interface(guid, p_data))
+}
+
+///|
+/// vtable[7]: `ID3D11View::GetResource`
+/// Get the resource that is accessed through this view. (ID3D11View.GetResource)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d3d11/nf-d3d11-id3d11view-getresource>
+pub fn ID3D11View::get_resource(self : ID3D11View, pp_resource : UInt64) -> Unit {
+  ignore(self.ptr.call1(7, pp_resource))
 }
 

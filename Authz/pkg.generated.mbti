@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int32 = 16
+
+pub const LEN_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int32 = 1
+
 pub const OFF_AUTHZ_INIT_INFO_pfnComputeDynamicGroups : Int32 = 24
 
 pub const OFF_AUTHZ_INIT_INFO_pfnDynamicAccessCheck : Int32 = 16
@@ -41,6 +45,10 @@ pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int32 = 64
 pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_dwFlags : Int32 = 0
 
 pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_dwObjectTypeNameCount : Int32 = 56
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_pProviderGuid : Int32 = 48
+
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_pReserved : Int32 = 48
 
 pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szEventAccessStringsFile : Int32 = 32
 

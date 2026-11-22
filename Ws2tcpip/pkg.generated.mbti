@@ -2,6 +2,10 @@
 package "opraying/win32/Ws2tcpip"
 
 // Values
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int32 = 1
+
+pub const LEN_SOCKADDR_sa_data : Int32 = 14
+
 pub const OFF_ADDRINFOA_ai_addr : Int32 = 32
 
 pub const OFF_ADDRINFOA_ai_addrlen : Int32 = 16

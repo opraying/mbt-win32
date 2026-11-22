@@ -79,6 +79,13 @@ pub const OFF_MMIOINFO_dwReserved2 : Int = 88
 pub const OFF_MMIOINFO_hmmio : Int = 92
 
 ///|
+/// Fixed inline array length of `MMIOINFO.adwInfo`.
+pub const LEN_MMIOINFO_adwInfo : Int = 3
+///|
+/// Element byte size of `MMIOINFO.adwInfo`.
+pub const ELEM_SIZE_MMIOINFO_adwInfo : Int = 4
+
+///|
 /// Win32 API `mmioAscend` (`WINMM.dll`).
 /// The mmioAscend function ascends out of a chunk in a RIFF file descended into with the mmioDescend function or created with the mmioCreateChunk function.
 /// - `pmmcki`: `*MMCKINFO` (buffer)

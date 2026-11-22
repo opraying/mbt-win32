@@ -1,0 +1,5 @@
+{
+  "package": "opraying/win32/Xps",
+  "dlls": ["gdi32.dll", "user32.dll", "winspool.drv"],
+  "msvc_libs": ["gdi32.lib", "user32.lib", "winspool.lib"]
+}

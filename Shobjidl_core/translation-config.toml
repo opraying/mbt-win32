@@ -9,13 +9,28 @@ stub = "shobjidl_core.generated"
 [allowlist]
 # shobjidl_core.rdl: Shell COM interfaces + SHCreateItem* entry points.
 SHCreateItemFromParsingName = true
+SHOpenFolderAndSelectItems = true
 
 [enums]
 SIGDN = true
 FILEOPENDIALOGOPTIONS = true
 
 [interfaces]
-names = ["IShellItem", "IShellLinkW", "IModalWindow", "IFileDialog", "IFileOpenDialog"]
+names = [
+  "IShellItem",
+  "IShellItem2",
+  "IShellItemArray",
+  "IShellLinkW",
+  "IModalWindow",
+  "IFileDialog",
+  "IFileOpenDialog",
+  "IFileSaveDialog",
+  "IFileOperation",
+]
+
+[guids]
+CLSID_FileSaveDialog = true
+CLSID_FileOperation = true
 
 [link]
 msvc_libs = "shell32.lib"

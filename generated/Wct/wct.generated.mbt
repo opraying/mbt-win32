@@ -20,6 +20,40 @@ pub const OFF_WAITCHAIN_NODE_INFO_ObjectStatus : Int = 4
 ///|
 /// `offsetof(WAITCHAIN_NODE_INFO, Anonymous)` (x64 bytes).
 pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int = 8
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, LockObject)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_LockObject : Int = 8
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, ObjectName)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectName : Int = 8
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, ProcessId)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_ProcessId : Int = 8
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, ThreadObject)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadObject : Int = 8
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, ThreadId)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadId : Int = 12
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, WaitTime)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_WaitTime : Int = 16
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, ContextSwitches)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_ContextSwitches : Int = 20
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, Timeout)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_Timeout : Int = 264
+///|
+/// `offsetof(WAITCHAIN_NODE_INFO, Alertable)` (x64 bytes).
+pub const OFF_WAITCHAIN_NODE_INFO_Alertable : Int = 272
+
+///|
+/// Fixed inline array length of `WAITCHAIN_NODE_INFO.ObjectName`.
+pub const LEN_WAITCHAIN_NODE_INFO_ObjectName : Int = 128
+///|
+/// Element byte size of `WAITCHAIN_NODE_INFO.ObjectName`.
+pub const ELEM_SIZE_WAITCHAIN_NODE_INFO_ObjectName : Int = 2
 
 ///|
 /// Win32 API `CloseThreadWaitChainSession` (`ADVAPI32.dll`).

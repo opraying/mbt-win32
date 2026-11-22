@@ -139,6 +139,10 @@ test "wir5 roundtrip preserves COM interfaces, GUIDs, and vtable slots" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let bytes = ir.to_hir_bytes()
   let back = match UnitIr::from_hir_bytes(bytes) {
@@ -174,6 +178,10 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let no_iface_mbt = emit_mbt(no_iface_ir, "Sysinfoapi")
   assert_true(!no_iface_mbt.contains("@Win32Runtime"))
@@ -218,6 +226,10 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(edge_ir, "Edge")
   assert_true(
@@ -429,6 +441,10 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Overload")
   // Regular method duplicate param + keyword escaping

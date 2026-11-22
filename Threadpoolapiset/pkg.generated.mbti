@@ -7,6 +7,18 @@ import {
 }
 
 // Values
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 1
+
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 30
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 0
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 2
+
 pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
 
 pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
@@ -21,13 +33,23 @@ pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroupCancelCallback : Int32 = 24
 
 pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int32 = 48
 
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Flags : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 56
+
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Pool : Int32 = 8
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 56
 
 pub const OFF_TP_CALLBACK_ENVIRON_V3_RaceDll : Int32 = 32
 
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int32 = 64
 
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Version : Int32 = 0
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_s : Int32 = 56
 
 pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int32 = 56
 

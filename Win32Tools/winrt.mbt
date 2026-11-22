@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "20"
+pub const WINRT_EMIT_SCHEMA : String = "21"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1327,10 +1327,14 @@ fn RtEmitter::emit_method(
 ) -> (String, Array[String])? {
   let sig_params : Array[String] = []
   let prelude : Array[String] = []
+  let x64_prelude : Array[String] = []
   let post : Array[String] = []
   let args : Array[String] = []
+  let arm64_args : Array[String] = []
   let outs : Array[RtOut] = []
   let mut fp_mask = 0
+  let mut arm64_fp_mask = 0
+  let mut has_hfa = false
   let mut unsupported = ""
   let used : Map[String, Bool] = Map([])
   let propget = m.special && m.abi.has_prefix("get_")
@@ -1339,7 +1343,9 @@ fn RtEmitter::emit_method(
     let buf = "w_out\{outs.length()}"
     let n = if mp.size < 8 { 8 } else { mp.size }
     prelude.push("let \{buf} = FixedArray::make(\{n}, b'\\x00')")
-    args.push("@Win32Runtime.fixed_bytes_ptr(\{buf})")
+    let ptr = "@Win32Runtime.fixed_bytes_ptr(\{buf})"
+    args.push(ptr)
+    arm64_args.push(ptr)
     let o = opt && rt_is_iface(mp)
     ({ mbt: if o { mp.mbt + "?" } else { mp.mbt }, expr: "", ty }, buf)
   }
@@ -1364,7 +1370,7 @@ fn RtEmitter::emit_method(
         unsupported = "out " + p.name + ": " + rt_describe(arr)
         break
       }
-      outs.push(self.recv_out(em, arr, outs.length(), prelude, args))
+      outs.push(self.recv_out(em, arr, outs.length(), prelude, args, arm64_args~))
       continue
     }
     if t.k == "byref" || p.is_out {
@@ -1385,8 +1391,12 @@ fn RtEmitter::emit_method(
         prelude.push(
           "let \{fb} = FixedArray::make(\{pn}.length() * \{em.size}, b'\\x00')",
         )
-        args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
-        args.push("@Win32Runtime.fixed_bytes_ptr(\{fb})")
+        let fb_ptr = "@Win32Runtime.fixed_bytes_ptr(\{fb})"
+        let fb_len = "\{pn}.length().reinterpret_as_uint().to_uint64()"
+        args.push(fb_len)
+        args.push(fb_ptr)
+        arm64_args.push(fb_len)
+        arm64_args.push(fb_ptr)
         post.push(
           "for w_i = 0; w_i < \{pn}.length(); w_i = w_i + 1 {",
         )
@@ -1411,7 +1421,9 @@ fn RtEmitter::emit_method(
         }
         used.set(pn, true)
         sig_params.push("\{pn} : \{mp.mbt}")
-        args.push(self.pinned_copy(mp, pn, i, prelude))
+        let e = self.pinned_copy(mp, pn, i, prelude)
+        args.push(e)
+        arm64_args.push(e)
         continue
       }
       let (o, buf) = value_out(mp, inner, true)
@@ -1425,7 +1437,7 @@ fn RtEmitter::emit_method(
         break
       }
       used.set(pn, true)
-      self.pass_array(em, pn, i, sig_params, prelude, args)
+      self.pass_array(em, pn, i, sig_params, prelude, args, arm64_args~)
       continue
     }
     guard self.map_type(t) is Some(mp) else {
@@ -1440,30 +1452,55 @@ fn RtEmitter::emit_method(
         prelude.push("let \{h} = @Win32Runtime.HString::from_string(\{pn})")
         prelude.push("defer \{h}.delete()")
         args.push("\{h}.raw_ptr()")
+        arm64_args.push("\{h}.raw_ptr()")
       }
-      "guid" => args.push(self.pinned_copy(mp, pn, i, prelude))
-      "struct" =>
+      "guid" => {
+        let e = self.pinned_copy(mp, pn, i, prelude)
+        args.push(e)
+        arm64_args.push(e)
+      }
+      "struct" => {
+        let mut x64_arg = ""
         if mp.size == 1 || mp.size == 2 || mp.size == 4 || mp.size == 8 {
           let v = "w_v\{i}"
-          prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
-          prelude.push(self.write_stmt(mp, v, "0", pn))
-          args.push("@Win32Runtime.struct_arg_fixed(\{v}, \{mp.size})")
+          x64_prelude.push("let \{v} = FixedArray::make(\{mp.size}, b'\\x00')")
+          x64_prelude.push(self.write_stmt(mp, v, "0", pn))
+          x64_arg = "@Win32Runtime.struct_arg_fixed(\{v}, \{mp.size})"
         } else {
-          args.push(self.pinned_copy(mp, pn, i, prelude))
+          x64_arg = self.pinned_copy(mp, pn, i, x64_prelude)
         }
+        args.push(x64_arg)
+        match self.hfa_scalars(mp, pn) {
+          Some((_kind, items)) => {
+            has_hfa = true
+            for item in items {
+              arm64_fp_mask = arm64_fp_mask | (1 << arm64_args.length())
+              arm64_args.push("@Win32Runtime.\{item.1}(\{item.0})")
+            }
+          }
+          None => arm64_args.push(x64_arg)
+        }
+      }
       "com" => {
         prelude.push("defer @Win32Runtime.keep_alive_com(\{pn})")
-        args.push(rt_arg_expr(mp, pn))
+        let e = rt_arg_expr(mp, pn)
+        args.push(e)
+        arm64_args.push(e)
       }
       "wrap" => {
         prelude.push("defer @Win32Runtime.keep_alive_com(\{pn}.as_com())")
-        args.push(rt_arg_expr(mp, pn))
+        let e = rt_arg_expr(mp, pn)
+        args.push(e)
+        arm64_args.push(e)
       }
       _ => {
         if mp.code == "f4" || mp.code == "f8" {
           fp_mask = fp_mask | (1 << args.length())
+          arm64_fp_mask = arm64_fp_mask | (1 << arm64_args.length())
         }
-        args.push(rt_arg_expr(mp, pn))
+        let e = rt_arg_expr(mp, pn)
+        args.push(e)
+        arm64_args.push(e)
       }
     }
   }
@@ -1475,7 +1512,7 @@ fn RtEmitter::emit_method(
         None => None
       }
       match em {
-        Some(em) => outs.push(self.recv_out(em, rt, outs.length(), prelude, args))
+        Some(em) => outs.push(self.recv_out(em, rt, outs.length(), prelude, args, arm64_args~))
         None => unsupported = "return " + rt_describe(rt)
       }
     } else {
@@ -1549,20 +1586,36 @@ fn RtEmitter::emit_method(
   for s in prelude {
     self.line("  " + s)
   }
-  let call = if fp_mask != 0 {
-    let padded = args.copy()
-    let width = if args.length() <= 6 { 6 } else { 12 }
-    while padded.length() < width {
-      padded.push("0UL")
+  fn fmt_call(a : Array[String], msk : Int) -> String {
+    if msk != 0 {
+      let padded = a.copy()
+      let width = if a.length() <= 6 { 6 } else { 12 }
+      while padded.length() < width {
+        padded.push("0UL")
+      }
+      let f = if width == 6 { "callf_i64" } else { "callf12_i64" }
+      "self.ptr.\{f}(\{m.slot}, \{padded.join(", ")}, \{msk}).to_int()"
+    } else if a.length() == 0 {
+      "self.ptr.call0(\{m.slot})"
+    } else {
+      "self.ptr.call\{a.length()}(\{m.slot}, \{a.join(", ")})"
     }
-    let f = if width == 6 { "callf_i64" } else { "callf12_i64" }
-    "self.ptr.\{f}(\{m.slot}, \{padded.join(", ")}, \{fp_mask}).to_int()"
-  } else if args.length() == 0 {
-    "self.ptr.call0(\{m.slot})"
-  } else {
-    "self.ptr.call\{args.length()}(\{m.slot}, \{args.join(", ")})"
   }
-  self.line("  let w_hr = \{call}")
+  if has_hfa && arm64_args.length() <= 12 {
+    self.line("  let w_hr = if @Win32Runtime.is_arm64() {")
+    self.line("    " + fmt_call(arm64_args, arm64_fp_mask))
+    self.line("  } else {")
+    for s in x64_prelude {
+      self.line("    " + s)
+    }
+    self.line("    " + fmt_call(args, fp_mask))
+    self.line("  }")
+  } else {
+    for s in x64_prelude {
+      self.line("  " + s)
+    }
+    self.line("  let w_hr = \{fmt_call(args, fp_mask)}")
+  }
   self.line("  @Win32Runtime.check_hresult(w_hr)")
   for s in post {
     self.line("  " + s)
@@ -1588,6 +1641,56 @@ fn RtEmitter::emit_method(
     self.emit_result_iids(wrapper, mname, outs[outs.length() - 1].ty)
   }
   Some((ret_ty, sig_params))
+}
+
+///|
+/// Flatten a WinRT value type if it is an ARM64 HFA (`float[2..4]` or
+/// `double[2..4]`), returning `(scalar_kind, [(field_expr, arg_helper)])`.
+fn RtEmitter::hfa_scalars(
+  self : RtEmitter,
+  mp : RtMap,
+  expr : String,
+) -> (String, Array[(String, String)])? {
+  if mp.code != "struct" {
+    return None
+  }
+  fn collect(
+    m : RtMap,
+    ex : String,
+    out : Array[(String, String)],
+  ) -> String? {
+    if m.code == "f4" {
+      out.push((ex, "f32_arg"))
+      return Some("f4")
+    }
+    if m.code == "f8" {
+      out.push((ex, "f64_arg"))
+      return Some("f8")
+    }
+    if m.code != "struct" {
+      return None
+    }
+    for _, s in self.structs {
+      if s.snake == m.wrap {
+        let mut kind = ""
+        for f in s.fields {
+          guard collect(f.1, "\{ex}.\{f.0}", out) is Some(fk) else { return None }
+          if kind.is_empty() {
+            kind = fk
+          } else if kind != fk {
+            return None
+          }
+        }
+        return if kind.is_empty() { None } else { Some(kind) }
+      }
+    }
+    None
+  }
+  let out : Array[(String, String)] = []
+  match collect(mp, expr, out) {
+    Some(kind) if out.length() >= 2 && out.length() <= 4 => Some((kind, out))
+    _ => None
+  }
 }
 
 ///|
@@ -1622,12 +1725,17 @@ fn RtEmitter::pass_array(
   sig_params : Array[String],
   prelude : Array[String],
   args : Array[String],
+  arm64_args? : Array[String] = [],
 ) -> Unit {
   if em.code == "u1" {
     sig_params.push("\{pn} : Bytes")
     prelude.push("defer @Win32Runtime.keep_alive(\{pn})")
-    args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
-    args.push("@Win32Runtime.bytes_ptr(\{pn})")
+    let l = "\{pn}.length().reinterpret_as_uint().to_uint64()"
+    let p = "@Win32Runtime.bytes_ptr(\{pn})"
+    args.push(l)
+    args.push(p)
+    arm64_args.push(l)
+    arm64_args.push(p)
     return
   }
   sig_params.push("\{pn} : Array[\{em.mbt}]")
@@ -1658,8 +1766,12 @@ fn RtEmitter::pass_array(
     prelude.push("}")
   }
   prelude.push("defer @Win32Runtime.keep_alive_fixed(\{a})")
-  args.push("\{pn}.length().reinterpret_as_uint().to_uint64()")
-  args.push("@Win32Runtime.fixed_bytes_ptr(\{a})")
+  let al = "\{pn}.length().reinterpret_as_uint().to_uint64()"
+  let ap = "@Win32Runtime.fixed_bytes_ptr(\{a})"
+  args.push(al)
+  args.push(ap)
+  arm64_args.push(al)
+  arm64_args.push(ap)
 }
 
 ///|
@@ -1671,6 +1783,7 @@ fn RtEmitter::recv_out(
   k : Int,
   prelude : Array[String],
   args : Array[String],
+  arm64_args? : Array[String] = [],
 ) -> RtOut {
   let nb = "w_n\{k}"
   let pb = "w_p\{k}"
@@ -1678,6 +1791,8 @@ fn RtEmitter::recv_out(
   prelude.push("let \{pb} = FixedArray::make(8, b'\\x00')")
   args.push("@Win32Runtime.fixed_bytes_ptr(\{nb})")
   args.push("@Win32Runtime.fixed_bytes_ptr(\{pb})")
+  arm64_args.push("@Win32Runtime.fixed_bytes_ptr(\{nb})")
+  arm64_args.push("@Win32Runtime.fixed_bytes_ptr(\{pb})")
   self.use_out = true
   if em.code == "u1" {
     self.use_recv_bytes = true

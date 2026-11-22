@@ -8,9 +8,167 @@ import {
 // Values
 pub const OFF_ADSVALUE_Anonymous : Int32 = 8
 
+pub const OFF_ADSVALUE_BackLink : Int32 = 8
+
+pub const OFF_ADSVALUE_Boolean : Int32 = 8
+
+pub const OFF_ADSVALUE_CaseExactString : Int32 = 8
+
+pub const OFF_ADSVALUE_CaseIgnoreString : Int32 = 8
+
+pub const OFF_ADSVALUE_ClassName : Int32 = 8
+
+pub const OFF_ADSVALUE_DNString : Int32 = 8
+
+pub const OFF_ADSVALUE_Email : Int32 = 8
+
+pub const OFF_ADSVALUE_Hold : Int32 = 8
+
+pub const OFF_ADSVALUE_Integer : Int32 = 8
+
+pub const OFF_ADSVALUE_LargeInteger : Int32 = 8
+
+pub const OFF_ADSVALUE_NumericString : Int32 = 8
+
+pub const OFF_ADSVALUE_OctetString : Int32 = 8
+
+pub const OFF_ADSVALUE_PrintableString : Int32 = 8
+
+pub const OFF_ADSVALUE_ProviderSpecific : Int32 = 8
+
+pub const OFF_ADSVALUE_SecurityDescriptor : Int32 = 8
+
+pub const OFF_ADSVALUE_Timestamp : Int32 = 8
+
+pub const OFF_ADSVALUE_UTCTime : Int32 = 8
+
 pub const OFF_ADSVALUE_dwType : Int32 = 0
 
+pub const OFF_ADSVALUE_pCaseIgnoreList : Int32 = 8
+
+pub const OFF_ADSVALUE_pDNWithBinary : Int32 = 8
+
+pub const OFF_ADSVALUE_pDNWithString : Int32 = 8
+
+pub const OFF_ADSVALUE_pFaxNumber : Int32 = 8
+
+pub const OFF_ADSVALUE_pNetAddress : Int32 = 8
+
+pub const OFF_ADSVALUE_pOctetList : Int32 = 8
+
+pub const OFF_ADSVALUE_pPath : Int32 = 8
+
+pub const OFF_ADSVALUE_pPostalAddress : Int32 = 8
+
+pub const OFF_ADSVALUE_pReplicaPointer : Int32 = 8
+
+pub const OFF_ADSVALUE_pTypedName : Int32 = 8
+
 pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
+pub const OFF_VARIANT_bVal : Int32 = 8
+
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
+pub const OFF_VARIANT_byref : Int32 = 8
+
+pub const OFF_VARIANT_cVal : Int32 = 8
+
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
+pub const OFF_VARIANT_date : Int32 = 8
+
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
+pub const OFF_VARIANT_decVal : Int32 = 0
+
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
+pub const OFF_VARIANT_iVal : Int32 = 8
+
+pub const OFF_VARIANT_intVal : Int32 = 8
+
+pub const OFF_VARIANT_lVal : Int32 = 8
+
+pub const OFF_VARIANT_llVal : Int32 = 8
+
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
+
+pub const OFF_VARIANT_parray : Int32 = 8
+
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
+pub const OFF_VARIANT_pdate : Int32 = 8
+
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
+pub const OFF_VARIANT_piVal : Int32 = 8
+
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
+pub const OFF_VARIANT_plVal : Int32 = 8
+
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
+pub const OFF_VARIANT_pparray : Int32 = 8
+
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_VARIANT_pscode : Int32 = 8
+
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
+pub const OFF_VARIANT_scode : Int32 = 8
+
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
+pub const OFF_VARIANT_vt : Int32 = 0
+
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
 
 pub const SIZEOF_ADSVALUE : Int32 = 24
 

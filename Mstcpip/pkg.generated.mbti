@@ -2,9 +2,39 @@
 package "opraying/win32/Mstcpip"
 
 // Values
+pub const ELEM_SIZE_IN6_ADDR_Byte : Int32 = 1
+
+pub const ELEM_SIZE_IN6_ADDR_Word : Int32 = 2
+
+pub const LEN_IN6_ADDR_Byte : Int32 = 16
+
+pub const LEN_IN6_ADDR_Word : Int32 = 8
+
+pub const OFF_IN6_ADDR_Byte : Int32 = 0
+
+pub const OFF_IN6_ADDR_Word : Int32 = 0
+
 pub const OFF_IN6_ADDR_u : Int32 = 0
 
+pub const OFF_IN_ADDR_S_addr : Int32 = 0
+
 pub const OFF_IN_ADDR_S_un : Int32 = 0
+
+pub const OFF_IN_ADDR_S_un_b : Int32 = 0
+
+pub const OFF_IN_ADDR_S_un_w : Int32 = 0
+
+pub const OFF_IN_ADDR_s_b1 : Int32 = 0
+
+pub const OFF_IN_ADDR_s_b2 : Int32 = 1
+
+pub const OFF_IN_ADDR_s_b3 : Int32 = 2
+
+pub const OFF_IN_ADDR_s_b4 : Int32 = 3
+
+pub const OFF_IN_ADDR_s_w1 : Int32 = 0
+
+pub const OFF_IN_ADDR_s_w2 : Int32 = 2
 
 pub const SIZEOF_IN6_ADDR : Int32 = 16
 

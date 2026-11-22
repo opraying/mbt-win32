@@ -2,6 +2,14 @@
 package "opraying/win32/Httpext"
 
 // Values
+pub const ELEM_SIZE_EXTENSION_CONTROL_BLOCK_lpszLogData : Int32 = 1
+
+pub const ELEM_SIZE_HSE_VERSION_INFO_lpszExtensionDesc : Int32 = 1
+
+pub const LEN_EXTENSION_CONTROL_BLOCK_lpszLogData : Int32 = 80
+
+pub const LEN_HSE_VERSION_INFO_lpszExtensionDesc : Int32 = 256
+
 pub const OFF_EXTENSION_CONTROL_BLOCK_ConnID : Int32 = 8
 
 pub const OFF_EXTENSION_CONTROL_BLOCK_GetServerVariable : Int32 = 160

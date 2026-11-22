@@ -2,6 +2,10 @@
 package "opraying/win32/Httpfilt"
 
 // Values
+pub const ELEM_SIZE_HTTP_FILTER_VERSION_lpszFilterDesc : Int32 = 1
+
+pub const LEN_HTTP_FILTER_VERSION_lpszFilterDesc : Int32 = 257
+
 pub const OFF_HTTP_FILTER_CONTEXT_AddResponseHeaders : Int32 = 40
 
 pub const OFF_HTTP_FILTER_CONTEXT_AllocMem : Int32 = 56

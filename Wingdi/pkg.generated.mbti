@@ -86,6 +86,14 @@ pub const DSTINVERT : UInt32 = 5570569
 
 pub const EASTEUROPE_CHARSET : UInt32 = 238
 
+pub const ELEM_SIZE_BITMAPINFO_bmiColors : Int32 = 4
+
+pub const ELEM_SIZE_DEVMODEW_dmDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_DEVMODEW_dmFormName : Int32 = 2
+
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
+
 pub const GB2312_CHARSET : UInt32 = 134
 
 pub const GRAY_BRUSH : Int32 = 2
@@ -101,6 +109,14 @@ pub const HEBREW_CHARSET : UInt32 = 177
 pub const HOLLOW_BRUSH : Int32 = 5
 
 pub const JOHAB_CHARSET : UInt32 = 130
+
+pub const LEN_BITMAPINFO_bmiColors : Int32 = 1
+
+pub const LEN_DEVMODEW_dmDeviceName : Int32 = 32
+
+pub const LEN_DEVMODEW_dmFormName : Int32 = 32
+
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
 
 pub const LTGRAY_BRUSH : Int32 = 1
 
@@ -140,9 +156,19 @@ pub const OFF_DEVMODEW_dmCollate : Int32 = 100
 
 pub const OFF_DEVMODEW_dmColor : Int32 = 92
 
+pub const OFF_DEVMODEW_dmCopies : Int32 = 86
+
+pub const OFF_DEVMODEW_dmDefaultSource : Int32 = 88
+
 pub const OFF_DEVMODEW_dmDeviceName : Int32 = 0
 
+pub const OFF_DEVMODEW_dmDisplayFixedOutput : Int32 = 88
+
+pub const OFF_DEVMODEW_dmDisplayFlags : Int32 = 180
+
 pub const OFF_DEVMODEW_dmDisplayFrequency : Int32 = 184
+
+pub const OFF_DEVMODEW_dmDisplayOrientation : Int32 = 84
 
 pub const OFF_DEVMODEW_dmDitherType : Int32 = 200
 
@@ -164,17 +190,33 @@ pub const OFF_DEVMODEW_dmLogPixels : Int32 = 166
 
 pub const OFF_DEVMODEW_dmMediaType : Int32 = 196
 
+pub const OFF_DEVMODEW_dmNup : Int32 = 180
+
+pub const OFF_DEVMODEW_dmOrientation : Int32 = 76
+
 pub const OFF_DEVMODEW_dmPanningHeight : Int32 = 216
 
 pub const OFF_DEVMODEW_dmPanningWidth : Int32 = 212
+
+pub const OFF_DEVMODEW_dmPaperLength : Int32 = 80
+
+pub const OFF_DEVMODEW_dmPaperSize : Int32 = 78
+
+pub const OFF_DEVMODEW_dmPaperWidth : Int32 = 82
 
 pub const OFF_DEVMODEW_dmPelsHeight : Int32 = 176
 
 pub const OFF_DEVMODEW_dmPelsWidth : Int32 = 172
 
+pub const OFF_DEVMODEW_dmPosition : Int32 = 76
+
+pub const OFF_DEVMODEW_dmPrintQuality : Int32 = 90
+
 pub const OFF_DEVMODEW_dmReserved1 : Int32 = 204
 
 pub const OFF_DEVMODEW_dmReserved2 : Int32 = 208
+
+pub const OFF_DEVMODEW_dmScale : Int32 = 84
 
 pub const OFF_DEVMODEW_dmSize : Int32 = 68
 
@@ -183,6 +225,16 @@ pub const OFF_DEVMODEW_dmSpecVersion : Int32 = 64
 pub const OFF_DEVMODEW_dmTTOption : Int32 = 98
 
 pub const OFF_DEVMODEW_dmYResolution : Int32 = 96
+
+pub const OFF_DOCINFOW_cbSize : Int32 = 0
+
+pub const OFF_DOCINFOW_fwType : Int32 = 32
+
+pub const OFF_DOCINFOW_lpszDatatype : Int32 = 24
+
+pub const OFF_DOCINFOW_lpszDocName : Int32 = 8
+
+pub const OFF_DOCINFOW_lpszOutput : Int32 = 16
 
 pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
 
@@ -301,6 +353,8 @@ pub const SHIFTJIS_CHARSET : UInt32 = 128
 pub const SIZEOF_BITMAPINFO : Int32 = 44
 
 pub const SIZEOF_DEVMODEW : Int32 = 220
+
+pub const SIZEOF_DOCINFOW : Int32 = 40
 
 pub const SIZEOF_LOGFONTW : Int32 = 92
 

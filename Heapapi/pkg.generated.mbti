@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 4
+
+pub const LEN_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 3
+
 pub const OFF_HEAP_SUMMARY_cb : Int32 = 0
 
 pub const OFF_HEAP_SUMMARY_cbAllocated : Int32 = 8
@@ -18,13 +22,29 @@ pub const OFF_HEAP_SUMMARY_cbReserved : Int32 = 24
 
 pub const OFF_PROCESS_HEAP_ENTRY_Anonymous : Int32 = 16
 
+pub const OFF_PROCESS_HEAP_ENTRY_Block : Int32 = 16
+
+pub const OFF_PROCESS_HEAP_ENTRY_Region : Int32 = 16
+
 pub const OFF_PROCESS_HEAP_ENTRY_cbData : Int32 = 8
 
 pub const OFF_PROCESS_HEAP_ENTRY_cbOverhead : Int32 = 12
 
+pub const OFF_PROCESS_HEAP_ENTRY_dwCommittedSize : Int32 = 16
+
+pub const OFF_PROCESS_HEAP_ENTRY_dwReserved : Int32 = 24
+
+pub const OFF_PROCESS_HEAP_ENTRY_dwUnCommittedSize : Int32 = 20
+
+pub const OFF_PROCESS_HEAP_ENTRY_hMem : Int32 = 16
+
 pub const OFF_PROCESS_HEAP_ENTRY_iRegionIndex : Int32 = 13
 
 pub const OFF_PROCESS_HEAP_ENTRY_lpData : Int32 = 0
+
+pub const OFF_PROCESS_HEAP_ENTRY_lpFirstBlock : Int32 = 24
+
+pub const OFF_PROCESS_HEAP_ENTRY_lpLastBlock : Int32 = 32
 
 pub const OFF_PROCESS_HEAP_ENTRY_wFlags : Int32 = 14
 

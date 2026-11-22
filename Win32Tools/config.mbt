@@ -57,6 +57,16 @@ pub struct TranslationConfig {
   /// whose winmd `[SupportedOSPlatform]` is missing or too old
   /// (`GetMachineTypeAttributes = 22000`). Overrides the metadata.
   since : Map[String, Int]
+  /// `[guids]`: static `GuidAttribute` fields (`CLSID_*`, `FOLDERID_*`, `GUID_*`, ...).
+  guids : Array[String]
+  /// `[property_keys]`: static `PKEY_*` / `DEVPKEY_*` fields (`PropertyKey`).
+  property_keys : Array[String]
+  /// `[typed_structs]`: struct names (`StructName = true`, `names = [...]`,
+  /// or `closure = true`) emitted as `pub(all) struct` + `from_buf`/`to_buf`/`size`.
+  typed_structs : Array[String]
+  /// `[implement]`: Win32 COM interfaces (`IFoo = true` or `names = [...]`) that
+  /// get `<IFoo>Impl` + `<IFoo>::vtable_spec` + `<IFoo>::implement`.
+  implement : Array[String]
 }
 
 ///|
@@ -86,6 +96,10 @@ fn empty_config() -> TranslationConfig {
     struct_closure_depth: 0,
     typed: Map([]),
     since: Map([]),
+    guids: [],
+    property_keys: [],
+    typed_structs: [],
+    implement: [],
   }
 }
 
@@ -163,10 +177,24 @@ pub fn parse_config(text : String) -> TranslationConfig {
   let mut in_iface_array = false
   let mut in_winrt_types = false
   let mut in_winrt_generics = false
+  let mut in_array_target : Array[String]? = None
   for raw in text.split("\n") {
     let line = strip_comment(raw.to_owned()).trim().to_owned()
     if line.is_empty() {
       continue
+    }
+    match in_array_target {
+      Some(target) => {
+        match line.split_once("]") {
+          Some((before, _)) => {
+            parse_string_list_items(before.to_owned(), target)
+            in_array_target = None
+          }
+          None => parse_string_list_items(line, target)
+        }
+        continue
+      }
+      None => ()
     }
     if in_winrt_generics {
       match line.split_once("]") {
@@ -325,6 +353,33 @@ pub fn parse_config(text : String) -> TranslationConfig {
           match parse_int(unquote(v)) {
             Some(n) => cfg.since.set(unquote(k), n)
             None => ()
+          }
+        } else if section == "guids" ||
+          section == "property_keys" ||
+          section == "typed_structs" ||
+          section == "implement" {
+          let target = if section == "guids" {
+            cfg.guids
+          } else if section == "property_keys" {
+            cfg.property_keys
+          } else if section == "typed_structs" {
+            cfg.typed_structs
+          } else {
+            cfg.implement
+          }
+          if k == "names" && v.has_prefix("[") {
+            let after_open = v[1:].to_owned()
+            match after_open.split_once("]") {
+              Some((inner, _)) => parse_string_list_items(inner.to_owned(), target)
+              None => {
+                parse_string_list_items(after_open, target)
+                in_array_target = Some(target)
+              }
+            }
+          } else if section == "typed_structs" && k == "closure" && (v == "true" || v == "True") {
+            target.push("*")
+          } else if v == "true" || v == "True" {
+            target.push(unquote(k))
           }
         } else if section == "rename" {
           let to = unquote(v)

@@ -80,6 +80,86 @@ pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcDestination : Int32 = 4
 
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_rcSource : Int32 = 20
 
+pub const OFF_DWM_TIMING_INFO_cBuffersEmpty : Int32 = 284
+
+pub const OFF_DWM_TIMING_INFO_cDXPresent : Int32 = 64
+
+pub const OFF_DWM_TIMING_INFO_cDXPresentConfirmed : Int32 = 96
+
+pub const OFF_DWM_TIMING_INFO_cDXPresentSubmitted : Int32 = 84
+
+pub const OFF_DWM_TIMING_INFO_cDXRefresh : Int32 = 44
+
+pub const OFF_DWM_TIMING_INFO_cDXRefreshConfirmed : Int32 = 108
+
+pub const OFF_DWM_TIMING_INFO_cFrame : Int32 = 56
+
+pub const OFF_DWM_TIMING_INFO_cFrameComplete : Int32 = 148
+
+pub const OFF_DWM_TIMING_INFO_cFrameConfirmed : Int32 = 88
+
+pub const OFF_DWM_TIMING_INFO_cFrameDisplayed : Int32 = 124
+
+pub const OFF_DWM_TIMING_INFO_cFramePending : Int32 = 164
+
+pub const OFF_DWM_TIMING_INFO_cFrameSubmitted : Int32 = 76
+
+pub const OFF_DWM_TIMING_INFO_cFramesAvailable : Int32 = 204
+
+pub const OFF_DWM_TIMING_INFO_cFramesComplete : Int32 = 188
+
+pub const OFF_DWM_TIMING_INFO_cFramesDisplayed : Int32 = 180
+
+pub const OFF_DWM_TIMING_INFO_cFramesDropped : Int32 = 212
+
+pub const OFF_DWM_TIMING_INFO_cFramesLate : Int32 = 112
+
+pub const OFF_DWM_TIMING_INFO_cFramesMissed : Int32 = 220
+
+pub const OFF_DWM_TIMING_INFO_cFramesOutstanding : Int32 = 120
+
+pub const OFF_DWM_TIMING_INFO_cFramesPending : Int32 = 196
+
+pub const OFF_DWM_TIMING_INFO_cPixelsDrawn : Int32 = 276
+
+pub const OFF_DWM_TIMING_INFO_cPixelsReceived : Int32 = 268
+
+pub const OFF_DWM_TIMING_INFO_cRefresh : Int32 = 36
+
+pub const OFF_DWM_TIMING_INFO_cRefreshConfirmed : Int32 = 100
+
+pub const OFF_DWM_TIMING_INFO_cRefreshFrame : Int32 = 68
+
+pub const OFF_DWM_TIMING_INFO_cRefreshFrameDisplayed : Int32 = 140
+
+pub const OFF_DWM_TIMING_INFO_cRefreshNextDisplayed : Int32 = 228
+
+pub const OFF_DWM_TIMING_INFO_cRefreshNextPresented : Int32 = 236
+
+pub const OFF_DWM_TIMING_INFO_cRefreshStarted : Int32 = 260
+
+pub const OFF_DWM_TIMING_INFO_cRefreshesDisplayed : Int32 = 244
+
+pub const OFF_DWM_TIMING_INFO_cRefreshesPresented : Int32 = 252
+
+pub const OFF_DWM_TIMING_INFO_cbSize : Int32 = 0
+
+pub const OFF_DWM_TIMING_INFO_qpcCompose : Int32 = 48
+
+pub const OFF_DWM_TIMING_INFO_qpcFrameComplete : Int32 = 156
+
+pub const OFF_DWM_TIMING_INFO_qpcFrameDisplayed : Int32 = 132
+
+pub const OFF_DWM_TIMING_INFO_qpcFramePending : Int32 = 172
+
+pub const OFF_DWM_TIMING_INFO_qpcRefreshPeriod : Int32 = 12
+
+pub const OFF_DWM_TIMING_INFO_qpcVBlank : Int32 = 28
+
+pub const OFF_DWM_TIMING_INFO_rateCompose : Int32 = 20
+
+pub const OFF_DWM_TIMING_INFO_rateRefresh : Int32 = 4
+
 pub const OFF_MARGINS_cxLeftWidth : Int32 = 0
 
 pub const OFF_MARGINS_cxRightWidth : Int32 = 4
@@ -99,6 +179,8 @@ pub const OFF_SIZE_cy : Int32 = 4
 pub const SIZEOF_DWM_BLURBEHIND : Int32 = 20
 
 pub const SIZEOF_DWM_THUMBNAIL_PROPERTIES : Int32 = 45
+
+pub const SIZEOF_DWM_TIMING_INFO : Int32 = 292
 
 pub const SIZEOF_MARGINS : Int32 = 16
 
@@ -157,6 +239,18 @@ pub fn update_thumbnail_properties(Int64, Bytes) -> Result[Unit, Int32]
 // Errors
 
 // Types and methods
+pub(all) struct MARGINS {
+  cx_left_width : Int32
+  cx_right_width : Int32
+  cy_top_height : Int32
+  cy_bottom_height : Int32
+}
+pub fn MARGINS::from_buf(Bytes, off? : Int32) -> Self
+pub fn MARGINS::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn MARGINS::size() -> Int32
+pub fn MARGINS::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn MARGINS::to_bytes(Self) -> Bytes
+pub fn MARGINS::zero() -> Self
 
 // Type aliases
 

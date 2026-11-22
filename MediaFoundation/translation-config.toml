@@ -1,0 +1,59 @@
+[unit]
+framework = "MediaFoundation"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "mediafoundation.generated"
+
+[allowlist]
+MFStartup = true
+MFShutdown = true
+MFCreateAttributes = true
+MFCreateDXGIDeviceManager = true
+MFCreateMediaType = true
+MFCreateMemoryBuffer = true
+MFCreateSample = true
+MFCreateSourceReaderFromURL = true
+MFCreateSourceReaderFromByteStream = true
+
+[constants]
+MF_VERSION = true
+
+[enums]
+MF_ATTRIBUTE_TYPE = true
+MF_MEDIA_ENGINE_CREATEFLAGS = true
+MF_MEDIA_ENGINE_EVENT = true
+MF_MEDIA_ENGINE_ERR = true
+
+[interfaces]
+names = [
+  "IMFAttributes",
+  "IMFMediaType",
+  "IMFMediaBuffer",
+  "IMFSample",
+  "IMFMediaSource",
+  "IMFSourceReader",
+  "IMFDXGIDeviceManager",
+  "IMFMediaEngine",
+  "IMFMediaEngineEx",
+  "IMFMediaEngineClassFactory",
+  "IMFMediaEngineNotify",
+]
+
+[guids]
+CLSID_MFMediaEngineClassFactory = true
+MF_MT_MAJOR_TYPE = true
+MF_MT_SUBTYPE = true
+MFMediaType_Video = true
+MFMediaType_Audio = true
+MFVideoFormat_H264 = true
+MFVideoFormat_NV12 = true
+MFVideoFormat_RGB32 = true
+MFAudioFormat_AAC = true
+MFAudioFormat_PCM = true
+MF_MEDIA_ENGINE_CALLBACK = true
+MF_MEDIA_ENGINE_DXGI_MANAGER = true
+
+[implement]
+IMFMediaEngineNotify = true
+
+[link]
+msvc_libs = "mfplat.lib;mfreadwrite.lib;mfuuid.lib"

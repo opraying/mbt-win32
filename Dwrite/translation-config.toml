@@ -8,9 +8,53 @@ DWriteCreateFactory = true
 
 [enums]
 DWRITE_FACTORY_TYPE = true
+DWRITE_FONT_WEIGHT = true
+DWRITE_FONT_STYLE = true
+DWRITE_FONT_STRETCH = true
+DWRITE_TEXT_ALIGNMENT = true
+DWRITE_PARAGRAPH_ALIGNMENT = true
+DWRITE_WORD_WRAPPING = true
+DWRITE_MEASURING_MODE = true
 
 [interfaces]
-names = ["IDWriteFactory", "IDWriteTextFormat", "IDWriteFontCollection"]
+names = [
+  "IDWriteFactory",
+  "IDWriteFactory1",
+  "IDWriteFactory2",
+  "IDWriteFactory3",
+  "IDWriteFactory4",
+  "IDWriteFactory5",
+  "IDWriteTextFormat",
+  "IDWriteTextLayout",
+  "IDWriteTextLayout1",
+  "IDWritePixelSnapping",
+  "IDWriteTextRenderer",
+  "IDWriteInlineObject",
+  "IDWriteFontCollection",
+  "IDWriteInMemoryFontFileLoader",
+  "IDWriteFontFallback",
+  "IDWriteFontFace",
+  "IDWriteFontFace3",
+  "IDWriteLocalizedStrings",
+]
+
+[struct_layouts]
+DWRITE_TEXT_METRICS = true
+DWRITE_LINE_METRICS = true
+DWRITE_HIT_TEST_METRICS = true
+DWRITE_FONT_METRICS = true
+DWRITE_TEXT_RANGE = true
+
+[typed_structs]
+DWRITE_TEXT_METRICS = true
+DWRITE_LINE_METRICS = true
+DWRITE_HIT_TEST_METRICS = true
+DWRITE_FONT_METRICS = true
+DWRITE_TEXT_RANGE = true
+
+[implement]
+IDWriteTextRenderer = true
+IDWriteInlineObject = true
 
 [link]
 msvc_libs = "dwrite.lib"

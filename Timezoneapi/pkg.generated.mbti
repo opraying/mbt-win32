@@ -6,6 +6,26 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int32 = 2
+
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int32 = 2
+
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int32 = 2
+
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_DaylightName : Int32 = 2
+
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_StandardName : Int32 = 2
+
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int32 = 32
+
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int32 = 32
+
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int32 = 128
+
+pub const LEN_TIME_ZONE_INFORMATION_DaylightName : Int32 = 32
+
+pub const LEN_TIME_ZONE_INFORMATION_StandardName : Int32 = 32
+
 pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_Bias : Int32 = 0
 
 pub const OFF_DYNAMIC_TIME_ZONE_INFORMATION_DaylightBias : Int32 = 168

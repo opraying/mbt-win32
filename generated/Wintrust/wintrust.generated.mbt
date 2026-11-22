@@ -194,6 +194,9 @@ pub const OFF_CRYPT_PROVIDER_DATA_dwSubjectChoice : Int = 152
 /// `offsetof(CRYPT_PROVIDER_DATA, Anonymous)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_Anonymous : Int = 160
 ///|
+/// `offsetof(CRYPT_PROVIDER_DATA, pPDSip)` (x64 bytes).
+pub const OFF_CRYPT_PROVIDER_DATA_pPDSip : Int = 160
+///|
 /// `offsetof(CRYPT_PROVIDER_DATA, pszUsageOID)` (x64 bytes).
 pub const OFF_CRYPT_PROVIDER_DATA_pszUsageOID : Int = 168
 ///|
@@ -331,6 +334,24 @@ pub const OFF_WINTRUST_DATA_dwUnionChoice : Int = 32
 ///|
 /// `offsetof(WINTRUST_DATA, Anonymous)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_Anonymous : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pBlob)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pBlob : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pCatalog)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pCatalog : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pCert)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pCert : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pDetachedSig)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pDetachedSig : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pFile)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pFile : Int = 40
+///|
+/// `offsetof(WINTRUST_DATA, pSgnr)` (x64 bytes).
+pub const OFF_WINTRUST_DATA_pSgnr : Int = 40
 ///|
 /// `offsetof(WINTRUST_DATA, dwStateAction)` (x64 bytes).
 pub const OFF_WINTRUST_DATA_dwStateAction : Int = 48

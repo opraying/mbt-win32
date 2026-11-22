@@ -15,6 +15,12 @@ TaskDialog = true
 INITCOMMONCONTROLSEX_ICC = true
 TASKDIALOG_COMMON_BUTTON_FLAGS = true
 
+[struct_layouts]
+INITCOMMONCONTROLSEX = true
+
+[typed_structs]
+INITCOMMONCONTROLSEX = true
+
 [link]
 msvc_libs = "comctl32.lib"
 

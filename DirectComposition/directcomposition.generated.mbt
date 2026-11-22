@@ -1,0 +1,1 @@
+../generated/DirectComposition/directcomposition.generated.mbt

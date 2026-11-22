@@ -46,6 +46,21 @@ pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous1 : Int = 0
 /// `offsetof(MEM_EXTENDED_PARAMETER, Anonymous2)` (x64 bytes).
 pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous2 : Int = 8
 ///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, Handle)` (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_Handle : Int = 8
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, Pointer)` (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_Pointer : Int = 8
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, Size)` (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_Size : Int = 8
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, ULong)` (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong : Int = 8
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, ULong64)` (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong64 : Int = 8
+///|
 /// `offsetof(SECURITY_ATTRIBUTES, nLength)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int = 0
 ///|
@@ -54,6 +69,25 @@ pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int = 8
 ///|
 /// `offsetof(SECURITY_ATTRIBUTES, bInheritHandle)` (x64 bytes).
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
+
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, Type)` backing field (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_Type : Int = 0
+///|
+/// Bit offset of `MEM_EXTENDED_PARAMETER.Type`.
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Type : Int = 0
+///|
+/// Bit length of `MEM_EXTENDED_PARAMETER.Type`.
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Type : Int = 8
+///|
+/// `offsetof(MEM_EXTENDED_PARAMETER, Reserved)` backing field (x64 bytes).
+pub const OFF_MEM_EXTENDED_PARAMETER_Reserved : Int = 0
+///|
+/// Bit offset of `MEM_EXTENDED_PARAMETER.Reserved`.
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Reserved : Int = 8
+///|
+/// Bit length of `MEM_EXTENDED_PARAMETER.Reserved`.
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Reserved : Int = 56
 
 ///|
 /// Win32 API `CopyFileFromAppW` (`api-ms-win-core-file-fromapp-l1-1-0.dll`).

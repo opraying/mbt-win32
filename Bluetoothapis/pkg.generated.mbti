@@ -6,7 +6,39 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_BLUETOOTH_ADDRESS_rgBytes : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_DEVICE_INFO_szName : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_C : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_R : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_RADIO_INFO_szName : Int32 = 2
+
+pub const LEN_BLUETOOTH_ADDRESS_rgBytes : Int32 = 6
+
+pub const LEN_BLUETOOTH_DEVICE_INFO_szName : Int32 = 248
+
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int32 = 256
+
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int32 = 256
+
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_C : Int32 = 16
+
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_R : Int32 = 16
+
+pub const LEN_BLUETOOTH_RADIO_INFO_szName : Int32 = 248
+
 pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int32 = 0
+
+pub const OFF_BLUETOOTH_ADDRESS_rgBytes : Int32 = 0
+
+pub const OFF_BLUETOOTH_ADDRESS_ullLong : Int32 = 0
 
 pub const OFF_BLUETOOTH_DEVICE_INFO_Address : Int32 = 8
 

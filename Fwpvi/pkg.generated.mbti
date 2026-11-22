@@ -22,9 +22,13 @@ pub const OFF_FWPM_FILTER0_layerKey : Int32 = 64
 
 pub const OFF_FWPM_FILTER0_numFilterConditions : Int32 = 112
 
+pub const OFF_FWPM_FILTER0_providerContextKey : Int32 = 152
+
 pub const OFF_FWPM_FILTER0_providerData : Int32 = 48
 
 pub const OFF_FWPM_FILTER0_providerKey : Int32 = 40
+
+pub const OFF_FWPM_FILTER0_rawContext : Int32 = 152
 
 pub const OFF_FWPM_FILTER0_reserved : Int32 = 168
 

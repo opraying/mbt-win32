@@ -45,6 +45,12 @@ pub const OFF_NOTIFYICONDATAW_szInfo : Int = 304
 /// `offsetof(NOTIFYICONDATAW, Anonymous)` (x64 bytes).
 pub const OFF_NOTIFYICONDATAW_Anonymous : Int = 816
 ///|
+/// `offsetof(NOTIFYICONDATAW, uTimeout)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_uTimeout : Int = 816
+///|
+/// `offsetof(NOTIFYICONDATAW, uVersion)` (x64 bytes).
+pub const OFF_NOTIFYICONDATAW_uVersion : Int = 816
+///|
 /// `offsetof(NOTIFYICONDATAW, szInfoTitle)` (x64 bytes).
 pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int = 820
 ///|
@@ -56,6 +62,25 @@ pub const OFF_NOTIFYICONDATAW_guidItem : Int = 952
 ///|
 /// `offsetof(NOTIFYICONDATAW, hBalloonIcon)` (x64 bytes).
 pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int = 968
+
+///|
+/// Fixed inline array length of `NOTIFYICONDATAW.szInfo`.
+pub const LEN_NOTIFYICONDATAW_szInfo : Int = 256
+///|
+/// Element byte size of `NOTIFYICONDATAW.szInfo`.
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfo : Int = 2
+///|
+/// Fixed inline array length of `NOTIFYICONDATAW.szInfoTitle`.
+pub const LEN_NOTIFYICONDATAW_szInfoTitle : Int = 64
+///|
+/// Element byte size of `NOTIFYICONDATAW.szInfoTitle`.
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfoTitle : Int = 2
+///|
+/// Fixed inline array length of `NOTIFYICONDATAW.szTip`.
+pub const LEN_NOTIFYICONDATAW_szTip : Int = 128
+///|
+/// Element byte size of `NOTIFYICONDATAW.szTip`.
+pub const ELEM_SIZE_NOTIFYICONDATAW_szTip : Int = 2
 
 ///|
 /// Win32 constant `NIF_GUID`.
@@ -268,7 +293,7 @@ pub extern "C" fn shell_execute_w(hwnd : UInt64, lp_operation : UInt64, lp_file 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shell_notifyiconw>
 #cfg(platform="windows")
 #borrow(lp_data)
-pub extern "C" fn shell__notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"
+pub extern "C" fn shell_notify_icon_w(dw_message : UInt32, lp_data : Bytes) -> Int32 = "Shell_NotifyIconW"
 
 ///|
 /// `CommandLineToArgvW` (`SHELL32.dll`), idiomatic form of the raw `command_line_to_argv_w`.

@@ -2,6 +2,10 @@
 package "opraying/win32/Mscat"
 
 // Values
+pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int32 = 2
+
+pub const LEN_CATALOG_INFO_wszCatalogFile : Int32 = 260
+
 pub const OFF_CATALOG_INFO_cbStruct : Int32 = 0
 
 pub const OFF_CATALOG_INFO_wszCatalogFile : Int32 = 4
@@ -11,6 +15,12 @@ pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int32 = 8
 pub const OFF_CERT_STRONG_SIGN_PARA_cbSize : Int32 = 0
 
 pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int32 = 4
+
+pub const OFF_CERT_STRONG_SIGN_PARA_pSerializedInfo : Int32 = 8
+
+pub const OFF_CERT_STRONG_SIGN_PARA_pszOID : Int32 = 8
+
+pub const OFF_CERT_STRONG_SIGN_PARA_pvInfo : Int32 = 8
 
 pub const OFF_CRYPTCATMEMBER_cbStruct : Int32 = 0
 

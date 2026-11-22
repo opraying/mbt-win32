@@ -2,6 +2,10 @@
 package "opraying/win32/Propapi"
 
 // Values
+pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
+
+pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 1
+
 pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int32 = 0
 
 pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int32 = 4

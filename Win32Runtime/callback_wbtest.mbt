@@ -75,3 +75,34 @@ test "wndproc per-hwnd dispatch, default fallback, and unregister roundtrip" {
   assert_eq(registered_wndproc_count(), before)
   assert_eq(win32_test_invoke_wndproc(hwnd1, 0x8001U, 4UL, 2UL), 0L)
 }
+
+///|
+extern "C" fn win32_test_invoke_subclassproc(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : UInt64,
+  u_id_subclass : UInt64,
+  dw_ref_data : UInt64,
+) -> Int64 = "win32_test_invoke_subclassproc"
+
+///|
+test "subclassproc 6-arg dispatch, default fallback, and unregister" {
+  assert_true(subclassproc_addr() != 0UL)
+  let hwnd : UInt64 = 0x3003UL
+  let sub_id : UInt64 = 42UL
+  let before = registered_subclassproc_count()
+  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0400U, 1UL, 2UL, sub_id, 99UL), 0L)
+  register_subclassproc(hwnd, sub_id, fn(h, msg, wp, lp, uid, ref_data) {
+    if h == hwnd && uid == sub_id && msg == 0x0401U {
+      (wp + lp + ref_data).reinterpret_as_int64()
+    } else {
+      SUBCLASSPROC_DEFAULT
+    }
+  })
+  assert_eq(registered_subclassproc_count(), before + 1)
+  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0401U, 10UL, 20UL, sub_id, 70UL), 100L)
+  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0402U, 10UL, 20UL, sub_id, 70UL), 0L)
+  unregister_subclassproc(hwnd, sub_id)
+  assert_eq(registered_subclassproc_count(), before)
+}

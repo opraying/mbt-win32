@@ -92,8 +92,38 @@ pub const OFF_QUERYCONTEXT_dwVersionLo : Int = 28
 /// `offsetof(uCLSSPEC, tyspec)` (x64 bytes).
 pub const OFF_uCLSSPEC_tyspec : Int = 0
 ///|
+/// `offsetof(uCLSSPEC, ByName)` (x64 bytes).
+pub const OFF_uCLSSPEC_ByName : Int = 8
+///|
+/// `offsetof(uCLSSPEC, ByObjectId)` (x64 bytes).
+pub const OFF_uCLSSPEC_ByObjectId : Int = 8
+///|
+/// `offsetof(uCLSSPEC, ObjectId)` (x64 bytes).
+pub const OFF_uCLSSPEC_ObjectId : Int = 8
+///|
+/// `offsetof(uCLSSPEC, clsid)` (x64 bytes).
+pub const OFF_uCLSSPEC_clsid : Int = 8
+///|
+/// `offsetof(uCLSSPEC, pFileExt)` (x64 bytes).
+pub const OFF_uCLSSPEC_pFileExt : Int = 8
+///|
+/// `offsetof(uCLSSPEC, pFileName)` (x64 bytes).
+pub const OFF_uCLSSPEC_pFileName : Int = 8
+///|
+/// `offsetof(uCLSSPEC, pMimeType)` (x64 bytes).
+pub const OFF_uCLSSPEC_pMimeType : Int = 8
+///|
+/// `offsetof(uCLSSPEC, pPackageName)` (x64 bytes).
+pub const OFF_uCLSSPEC_pPackageName : Int = 8
+///|
+/// `offsetof(uCLSSPEC, pProgId)` (x64 bytes).
+pub const OFF_uCLSSPEC_pProgId : Int = 8
+///|
 /// `offsetof(uCLSSPEC, tagged_union)` (x64 bytes).
 pub const OFF_uCLSSPEC_tagged_union : Int = 8
+///|
+/// `offsetof(uCLSSPEC, PolicyId)` (x64 bytes).
+pub const OFF_uCLSSPEC_PolicyId : Int = 16
 
 ///|
 /// Win32 API `BindMoniker` (`OLE32.dll`).

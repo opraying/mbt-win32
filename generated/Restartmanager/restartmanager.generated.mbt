@@ -45,6 +45,19 @@ pub const OFF_RM_UNIQUE_PROCESS_dwProcessId : Int = 0
 pub const OFF_RM_UNIQUE_PROCESS_ProcessStartTime : Int = 4
 
 ///|
+/// Fixed inline array length of `RM_PROCESS_INFO.strAppName`.
+pub const LEN_RM_PROCESS_INFO_strAppName : Int = 256
+///|
+/// Element byte size of `RM_PROCESS_INFO.strAppName`.
+pub const ELEM_SIZE_RM_PROCESS_INFO_strAppName : Int = 2
+///|
+/// Fixed inline array length of `RM_PROCESS_INFO.strServiceShortName`.
+pub const LEN_RM_PROCESS_INFO_strServiceShortName : Int = 64
+///|
+/// Element byte size of `RM_PROCESS_INFO.strServiceShortName`.
+pub const ELEM_SIZE_RM_PROCESS_INFO_strServiceShortName : Int = 2
+
+///|
 /// Win32 API `RmAddFilter` (`RstrtMgr.dll`).
 /// Modifies the shutdown or restart actions that are applied to an application or service.
 /// - `str_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)

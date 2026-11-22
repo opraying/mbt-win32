@@ -18,6 +18,16 @@ pub const OFF_INPUT_RECORD_Event : Int32 = 4
 
 pub const OFF_INPUT_RECORD_EventType : Int32 = 0
 
+pub const OFF_INPUT_RECORD_FocusEvent : Int32 = 4
+
+pub const OFF_INPUT_RECORD_KeyEvent : Int32 = 4
+
+pub const OFF_INPUT_RECORD_MenuEvent : Int32 = 4
+
+pub const OFF_INPUT_RECORD_MouseEvent : Int32 = 4
+
+pub const OFF_INPUT_RECORD_WindowBufferSizeEvent : Int32 = 4
+
 pub const SIZEOF_CONSOLE_READCONSOLE_CONTROL : Int32 = 16
 
 pub const SIZEOF_INPUT_RECORD : Int32 = 20

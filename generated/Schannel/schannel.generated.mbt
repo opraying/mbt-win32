@@ -80,6 +80,13 @@ pub const OFF_X509Certificate_pszSubject : Int = 48
 pub const OFF_X509Certificate_pPublicKey : Int = 56
 
 ///|
+/// Fixed inline array length of `X509Certificate.SerialNumber`.
+pub const LEN_X509Certificate_SerialNumber : Int = 4
+///|
+/// Element byte size of `X509Certificate.SerialNumber`.
+pub const ELEM_SIZE_X509Certificate_SerialNumber : Int = 4
+
+///|
 /// Win32 API `SslCrackCertificate` (`SCHANNEL.dll`).
 /// Returns an X509Certificate structure with the information contained in the specified certificate BLOB.
 /// - `pb_certificate`: ptr (addr; 0=NULL)

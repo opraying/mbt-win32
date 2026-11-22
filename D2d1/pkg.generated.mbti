@@ -36,11 +36,51 @@ pub const D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE : Int32 = 2
 
 pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
 
+pub const ELEM_SIZE_D2D_MATRIX_3X2_F_m : Int32 = 4
+
+pub const ELEM_SIZE_D2D_MATRIX_4X4_F_m : Int32 = 4
+
+pub const LEN_D2D_MATRIX_3X2_F_m : Int32 = 6
+
+pub const LEN_D2D_MATRIX_4X4_F_m : Int32 = 16
+
+pub const OFF_D2D1_ARC_SEGMENT_arcSize : Int32 = 24
+
+pub const OFF_D2D1_ARC_SEGMENT_point : Int32 = 0
+
+pub const OFF_D2D1_ARC_SEGMENT_rotationAngle : Int32 = 16
+
+pub const OFF_D2D1_ARC_SEGMENT_size : Int32 = 8
+
+pub const OFF_D2D1_ARC_SEGMENT_sweepDirection : Int32 = 20
+
+pub const OFF_D2D1_BEZIER_SEGMENT_point1 : Int32 = 0
+
+pub const OFF_D2D1_BEZIER_SEGMENT_point2 : Int32 = 8
+
+pub const OFF_D2D1_BEZIER_SEGMENT_point3 : Int32 = 16
+
+pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES1_extendModeX : Int32 = 0
+
+pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES1_extendModeY : Int32 = 4
+
+pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES1_interpolationMode : Int32 = 8
+
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_extendModeX : Int32 = 0
 
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_extendModeY : Int32 = 4
 
 pub const OFF_D2D1_BITMAP_BRUSH_PROPERTIES_interpolationMode : Int32 = 8
+
+pub const OFF_D2D1_BITMAP_PROPERTIES1_bitmapOptions : Int32 = 16
+
+pub const OFF_D2D1_BITMAP_PROPERTIES1_colorContext : Int32 = 24
+
+pub const OFF_D2D1_BITMAP_PROPERTIES1_dpiX : Int32 = 8
+
+pub const OFF_D2D1_BITMAP_PROPERTIES1_dpiY : Int32 = 12
+
+pub const OFF_D2D1_BITMAP_PROPERTIES1_pixelFormat : Int32 = 0
 
 pub const OFF_D2D1_BITMAP_PROPERTIES_dpiX : Int32 = 8
 
@@ -60,6 +100,20 @@ pub const OFF_D2D1_COLOR_F_g : Int32 = 4
 
 pub const OFF_D2D1_COLOR_F_r : Int32 = 0
 
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_antialiasMode : Int32 = 0
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_primitiveBlend : Int32 = 48
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_tag1 : Int32 = 8
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_tag2 : Int32 = 16
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_textAntialiasMode : Int32 = 4
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_transform : Int32 = 24
+
+pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_unitMode : Int32 = 52
+
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_antialiasMode : Int32 = 0
 
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_tag1 : Int32 = 8
@@ -69,6 +123,12 @@ pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_tag2 : Int32 = 16
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_textAntialiasMode : Int32 = 4
 
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_transform : Int32 = 24
+
+pub const OFF_D2D1_EFFECT_INPUT_DESCRIPTION_effect : Int32 = 0
+
+pub const OFF_D2D1_EFFECT_INPUT_DESCRIPTION_inputIndex : Int32 = 8
+
+pub const OFF_D2D1_EFFECT_INPUT_DESCRIPTION_inputRectangle : Int32 = 12
 
 pub const OFF_D2D1_ELLIPSE_point : Int32 = 0
 
@@ -88,6 +148,28 @@ pub const OFF_D2D1_HWND_RENDER_TARGET_PROPERTIES_pixelSize : Int32 = 8
 
 pub const OFF_D2D1_HWND_RENDER_TARGET_PROPERTIES_presentOptions : Int32 = 16
 
+pub const OFF_D2D1_IMAGE_BRUSH_PROPERTIES_extendModeX : Int32 = 16
+
+pub const OFF_D2D1_IMAGE_BRUSH_PROPERTIES_extendModeY : Int32 = 20
+
+pub const OFF_D2D1_IMAGE_BRUSH_PROPERTIES_interpolationMode : Int32 = 24
+
+pub const OFF_D2D1_IMAGE_BRUSH_PROPERTIES_sourceRectangle : Int32 = 0
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_contentBounds : Int32 = 0
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_geometricMask : Int32 = 16
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_layerOptions : Int32 = 64
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_maskAntialiasMode : Int32 = 24
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_maskTransform : Int32 = 28
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_opacity : Int32 = 52
+
+pub const OFF_D2D1_LAYER_PARAMETERS1_opacityBrush : Int32 = 56
+
 pub const OFF_D2D1_LAYER_PARAMETERS_contentBounds : Int32 = 0
 
 pub const OFF_D2D1_LAYER_PARAMETERS_geometricMask : Int32 = 16
@@ -106,9 +188,29 @@ pub const OFF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES_endPoint : Int32 = 8
 
 pub const OFF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES_startPoint : Int32 = 0
 
+pub const OFF_D2D1_MAPPED_RECT_bits : Int32 = 8
+
+pub const OFF_D2D1_MAPPED_RECT_pitch : Int32 = 0
+
 pub const OFF_D2D1_PIXEL_FORMAT_alphaMode : Int32 = 4
 
 pub const OFF_D2D1_PIXEL_FORMAT_format : Int32 = 0
+
+pub const OFF_D2D1_PRINT_CONTROL_PROPERTIES_colorSpace : Int32 = 8
+
+pub const OFF_D2D1_PRINT_CONTROL_PROPERTIES_fontSubset : Int32 = 0
+
+pub const OFF_D2D1_PRINT_CONTROL_PROPERTIES_rasterDPI : Int32 = 4
+
+pub const OFF_D2D1_PROPERTY_BINDING_getFunction : Int32 = 16
+
+pub const OFF_D2D1_PROPERTY_BINDING_propertyName : Int32 = 0
+
+pub const OFF_D2D1_PROPERTY_BINDING_setFunction : Int32 = 8
+
+pub const OFF_D2D1_QUADRATIC_BEZIER_SEGMENT_point1 : Int32 = 0
+
+pub const OFF_D2D1_QUADRATIC_BEZIER_SEGMENT_point2 : Int32 = 8
 
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_center : Int32 = 0
 
@@ -117,6 +219,10 @@ pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_gradientOriginOffset : Int32
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_radiusX : Int32 = 16
 
 pub const OFF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES_radiusY : Int32 = 20
+
+pub const OFF_D2D1_RENDERING_CONTROLS_bufferPrecision : Int32 = 0
+
+pub const OFF_D2D1_RENDERING_CONTROLS_tileSize : Int32 = 4
 
 pub const OFF_D2D1_RENDER_TARGET_PROPERTIES_dpiX : Int32 = 12
 
@@ -136,6 +242,22 @@ pub const OFF_D2D1_ROUNDED_RECT_radiusY : Int32 = 20
 
 pub const OFF_D2D1_ROUNDED_RECT_rect : Int32 = 0
 
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_dashCap : Int32 = 8
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_dashOffset : Int32 = 24
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_dashStyle : Int32 = 20
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_endCap : Int32 = 4
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_lineJoin : Int32 = 12
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_miterLimit : Int32 = 16
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_startCap : Int32 = 0
+
+pub const OFF_D2D1_STROKE_STYLE_PROPERTIES1_transformType : Int32 = 28
+
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_dashCap : Int32 = 8
 
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_dashOffset : Int32 = 24
@@ -150,7 +272,77 @@ pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_miterLimit : Int32 = 16
 
 pub const OFF_D2D1_STROKE_STYLE_PROPERTIES_startCap : Int32 = 0
 
+pub const OFF_D2D_COLOR_F_a : Int32 = 12
+
+pub const OFF_D2D_COLOR_F_b : Int32 = 8
+
+pub const OFF_D2D_COLOR_F_g : Int32 = 4
+
+pub const OFF_D2D_COLOR_F_r : Int32 = 0
+
 pub const OFF_D2D_MATRIX_3X2_F_Anonymous : Int32 = 0
+
+pub const OFF_D2D_MATRIX_3X2_F__11 : Int32 = 0
+
+pub const OFF_D2D_MATRIX_3X2_F__12 : Int32 = 4
+
+pub const OFF_D2D_MATRIX_3X2_F__21 : Int32 = 8
+
+pub const OFF_D2D_MATRIX_3X2_F__22 : Int32 = 12
+
+pub const OFF_D2D_MATRIX_3X2_F__31 : Int32 = 16
+
+pub const OFF_D2D_MATRIX_3X2_F__32 : Int32 = 20
+
+pub const OFF_D2D_MATRIX_3X2_F_dx : Int32 = 16
+
+pub const OFF_D2D_MATRIX_3X2_F_dy : Int32 = 20
+
+pub const OFF_D2D_MATRIX_3X2_F_m : Int32 = 0
+
+pub const OFF_D2D_MATRIX_3X2_F_m11 : Int32 = 0
+
+pub const OFF_D2D_MATRIX_3X2_F_m12 : Int32 = 4
+
+pub const OFF_D2D_MATRIX_3X2_F_m21 : Int32 = 8
+
+pub const OFF_D2D_MATRIX_3X2_F_m22 : Int32 = 12
+
+pub const OFF_D2D_MATRIX_4X4_F_Anonymous : Int32 = 0
+
+pub const OFF_D2D_MATRIX_4X4_F__11 : Int32 = 0
+
+pub const OFF_D2D_MATRIX_4X4_F__12 : Int32 = 4
+
+pub const OFF_D2D_MATRIX_4X4_F__13 : Int32 = 8
+
+pub const OFF_D2D_MATRIX_4X4_F__14 : Int32 = 12
+
+pub const OFF_D2D_MATRIX_4X4_F__21 : Int32 = 16
+
+pub const OFF_D2D_MATRIX_4X4_F__22 : Int32 = 20
+
+pub const OFF_D2D_MATRIX_4X4_F__23 : Int32 = 24
+
+pub const OFF_D2D_MATRIX_4X4_F__24 : Int32 = 28
+
+pub const OFF_D2D_MATRIX_4X4_F__31 : Int32 = 32
+
+pub const OFF_D2D_MATRIX_4X4_F__32 : Int32 = 36
+
+pub const OFF_D2D_MATRIX_4X4_F__33 : Int32 = 40
+
+pub const OFF_D2D_MATRIX_4X4_F__34 : Int32 = 44
+
+pub const OFF_D2D_MATRIX_4X4_F__41 : Int32 = 48
+
+pub const OFF_D2D_MATRIX_4X4_F__42 : Int32 = 52
+
+pub const OFF_D2D_MATRIX_4X4_F__43 : Int32 = 56
+
+pub const OFF_D2D_MATRIX_4X4_F__44 : Int32 = 60
+
+pub const OFF_D2D_MATRIX_4X4_F_m : Int32 = 0
 
 pub const OFF_D2D_POINT_2F_x : Int32 = 0
 
@@ -184,6 +376,16 @@ pub const OFF_D2D_SIZE_U_height : Int32 = 4
 
 pub const OFF_D2D_SIZE_U_width : Int32 = 0
 
+pub const OFF_DWRITE_GLYPH_RUN_DESCRIPTION_clusterMap : Int32 = 24
+
+pub const OFF_DWRITE_GLYPH_RUN_DESCRIPTION_localeName : Int32 = 0
+
+pub const OFF_DWRITE_GLYPH_RUN_DESCRIPTION_string : Int32 = 8
+
+pub const OFF_DWRITE_GLYPH_RUN_DESCRIPTION_stringLength : Int32 = 16
+
+pub const OFF_DWRITE_GLYPH_RUN_DESCRIPTION_textPosition : Int32 = 32
+
 pub const OFF_DWRITE_GLYPH_RUN_bidiLevel : Int32 = 44
 
 pub const OFF_DWRITE_GLYPH_RUN_fontEmSize : Int32 = 8
@@ -200,15 +402,27 @@ pub const OFF_DWRITE_GLYPH_RUN_glyphOffsets : Int32 = 32
 
 pub const OFF_DWRITE_GLYPH_RUN_isSideways : Int32 = 40
 
+pub const SIZEOF_D2D1_ARC_SEGMENT : Int32 = 28
+
+pub const SIZEOF_D2D1_BEZIER_SEGMENT : Int32 = 24
+
 pub const SIZEOF_D2D1_BITMAP_BRUSH_PROPERTIES : Int32 = 12
 
+pub const SIZEOF_D2D1_BITMAP_BRUSH_PROPERTIES1 : Int32 = 12
+
 pub const SIZEOF_D2D1_BITMAP_PROPERTIES : Int32 = 16
+
+pub const SIZEOF_D2D1_BITMAP_PROPERTIES1 : Int32 = 32
 
 pub const SIZEOF_D2D1_BRUSH_PROPERTIES : Int32 = 28
 
 pub const SIZEOF_D2D1_COLOR_F : Int32 = 16
 
 pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION : Int32 = 48
+
+pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION1 : Int32 = 56
+
+pub const SIZEOF_D2D1_EFFECT_INPUT_DESCRIPTION : Int32 = 32
 
 pub const SIZEOF_D2D1_ELLIPSE : Int32 = 16
 
@@ -218,13 +432,27 @@ pub const SIZEOF_D2D1_GRADIENT_STOP : Int32 = 20
 
 pub const SIZEOF_D2D1_HWND_RENDER_TARGET_PROPERTIES : Int32 = 24
 
+pub const SIZEOF_D2D1_IMAGE_BRUSH_PROPERTIES : Int32 = 28
+
 pub const SIZEOF_D2D1_LAYER_PARAMETERS : Int32 = 72
+
+pub const SIZEOF_D2D1_LAYER_PARAMETERS1 : Int32 = 72
 
 pub const SIZEOF_D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES : Int32 = 16
 
+pub const SIZEOF_D2D1_MAPPED_RECT : Int32 = 16
+
 pub const SIZEOF_D2D1_PIXEL_FORMAT : Int32 = 8
 
+pub const SIZEOF_D2D1_PRINT_CONTROL_PROPERTIES : Int32 = 12
+
+pub const SIZEOF_D2D1_PROPERTY_BINDING : Int32 = 24
+
+pub const SIZEOF_D2D1_QUADRATIC_BEZIER_SEGMENT : Int32 = 16
+
 pub const SIZEOF_D2D1_RADIAL_GRADIENT_BRUSH_PROPERTIES : Int32 = 24
+
+pub const SIZEOF_D2D1_RENDERING_CONTROLS : Int32 = 12
 
 pub const SIZEOF_D2D1_RENDER_TARGET_PROPERTIES : Int32 = 28
 
@@ -232,7 +460,13 @@ pub const SIZEOF_D2D1_ROUNDED_RECT : Int32 = 24
 
 pub const SIZEOF_D2D1_STROKE_STYLE_PROPERTIES : Int32 = 28
 
+pub const SIZEOF_D2D1_STROKE_STYLE_PROPERTIES1 : Int32 = 32
+
+pub const SIZEOF_D2D_COLOR_F : Int32 = 16
+
 pub const SIZEOF_D2D_MATRIX_3X2_F : Int32 = 24
+
+pub const SIZEOF_D2D_MATRIX_4X4_F : Int32 = 64
 
 pub const SIZEOF_D2D_POINT_2F : Int32 = 8
 
@@ -248,27 +482,147 @@ pub const SIZEOF_D2D_SIZE_U : Int32 = 8
 
 pub const SIZEOF_DWRITE_GLYPH_RUN : Int32 = 48
 
+pub const SIZEOF_DWRITE_GLYPH_RUN_DESCRIPTION : Int32 = 40
+
 pub const WIN32_PACKAGE : String = "D2d1"
+
+pub fn clsid_d2d12d_affine_transform() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_blend() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_color_matrix() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_composite() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_crop() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_gaussian_blur() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_scale() -> @Win32Runtime.Guid
+
+pub fn clsid_d2d1_shadow() -> @Win32Runtime.Guid
 
 pub fn create_factory(Int32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
 pub fn iid_id2d1_bitmap() -> @Win32Runtime.Guid
 
+pub fn iid_id2d1_bitmap1() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_command_list() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_device() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_device_context() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_effect() -> @Win32Runtime.Guid
+
 pub fn iid_id2d1_factory() -> @Win32Runtime.Guid
 
+pub fn iid_id2d1_factory1() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_geometry() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_geometry_sink() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_gradient_stop_collection() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_gradient_stop_collection1() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_hwnd_render_target() -> @Win32Runtime.Guid
+
 pub fn iid_id2d1_image() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_layer() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_path_geometry() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_render_target() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_resource() -> @Win32Runtime.Guid
 
+pub fn iid_id2d1_simplified_geometry_sink() -> @Win32Runtime.Guid
+
 pub fn iid_id2d1_solid_color_brush() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_stroke_style() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_stroke_style1() -> @Win32Runtime.Guid
 
 pub fn render_target_properties_default() -> Bytes
 
 // Errors
 
 // Types and methods
+pub(all) struct D2D1_PIXEL_FORMAT {
+  format : Int32
+  alpha_mode : Int32
+}
+pub fn D2D1_PIXEL_FORMAT::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D1_PIXEL_FORMAT::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D1_PIXEL_FORMAT::size() -> Int32
+pub fn D2D1_PIXEL_FORMAT::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D1_PIXEL_FORMAT::to_bytes(Self) -> Bytes
+pub fn D2D1_PIXEL_FORMAT::zero() -> Self
+
+pub(all) struct D2D_COLOR_F {
+  r : Float
+  g : Float
+  b : Float
+  a : Float
+}
+pub fn D2D_COLOR_F::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D_COLOR_F::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D_COLOR_F::size() -> Int32
+pub fn D2D_COLOR_F::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D_COLOR_F::to_bytes(Self) -> Bytes
+pub fn D2D_COLOR_F::zero() -> Self
+
+pub(all) struct D2D_POINT_2F {
+  x : Float
+  y : Float
+}
+pub fn D2D_POINT_2F::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D_POINT_2F::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D_POINT_2F::size() -> Int32
+pub fn D2D_POINT_2F::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D_POINT_2F::to_bytes(Self) -> Bytes
+pub fn D2D_POINT_2F::zero() -> Self
+
+pub(all) struct D2D_RECT_F {
+  left : Float
+  top : Float
+  right : Float
+  bottom : Float
+}
+pub fn D2D_RECT_F::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D_RECT_F::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D_RECT_F::size() -> Int32
+pub fn D2D_RECT_F::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D_RECT_F::to_bytes(Self) -> Bytes
+pub fn D2D_RECT_F::zero() -> Self
+
+pub(all) struct D2D_SIZE_F {
+  width : Float
+  height : Float
+}
+pub fn D2D_SIZE_F::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D_SIZE_F::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D_SIZE_F::size() -> Int32
+pub fn D2D_SIZE_F::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D_SIZE_F::to_bytes(Self) -> Bytes
+pub fn D2D_SIZE_F::zero() -> Self
+
+pub(all) struct D2D_SIZE_U {
+  width : UInt32
+  height : UInt32
+}
+pub fn D2D_SIZE_U::from_buf(Bytes, off? : Int32) -> Self
+pub fn D2D_SIZE_U::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn D2D_SIZE_U::size() -> Int32
+pub fn D2D_SIZE_U::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn D2D_SIZE_U::to_bytes(Self) -> Bytes
+pub fn D2D_SIZE_U::zero() -> Self
+
 pub struct D2d1ColorF {
   r : Float
   g : Float
@@ -292,9 +646,17 @@ pub struct ID2D1Bitmap {
 }
 pub fn ID2D1Bitmap::add_ref(Self) -> UInt32
 pub fn ID2D1Bitmap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Bitmap::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Bitmap::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1Bitmap::copy_from_bitmap(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap::copy_from_bitmap_checked(Self, UInt64, Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap::copy_from_memory(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn ID2D1Bitmap::copy_from_memory_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap::copy_from_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap::copy_from_render_target_checked(Self, UInt64, ID2D1RenderTarget, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1Bitmap::from_raw(UInt64) -> Self?
 pub fn ID2D1Bitmap::get_dpi(Self, UInt64, UInt64) -> Unit
@@ -302,47 +664,741 @@ pub fn ID2D1Bitmap::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1Bitmap::get_pixel_format(Self) -> Bytes
 pub fn ID2D1Bitmap::get_pixel_size(Self) -> Bytes
 pub fn ID2D1Bitmap::get_size(Self) -> Bytes
-pub fn ID2D1Bitmap::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Bitmap::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Bitmap::raw_ptr(Self) -> UInt64
 pub fn ID2D1Bitmap::release(Self) -> UInt32
+pub fn ID2D1Bitmap::to_id2d1_image(Self) -> ID2D1Image
+pub impl @Win32Runtime.ComInterface for ID2D1Bitmap
+
+pub struct ID2D1Bitmap1 {
+  // private fields
+}
+pub fn ID2D1Bitmap1::add_ref(Self) -> UInt32
+pub fn ID2D1Bitmap1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Bitmap1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Bitmap1::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Bitmap1::copy_from_bitmap(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap1::copy_from_bitmap_checked(Self, UInt64, ID2D1Bitmap, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::copy_from_memory(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn ID2D1Bitmap1::copy_from_memory_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::copy_from_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap1::copy_from_render_target_checked(Self, UInt64, ID2D1RenderTarget, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Bitmap1::from_raw(UInt64) -> Self?
+pub fn ID2D1Bitmap1::get_color_context(Self, UInt64) -> Unit
+pub fn ID2D1Bitmap1::get_dpi(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1Bitmap1::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1Bitmap1::get_options(Self) -> Int32
+pub fn ID2D1Bitmap1::get_pixel_format(Self) -> Bytes
+pub fn ID2D1Bitmap1::get_pixel_size(Self) -> Bytes
+pub fn ID2D1Bitmap1::get_size(Self) -> Bytes
+pub fn ID2D1Bitmap1::get_surface(Self, UInt64) -> Int32
+pub fn ID2D1Bitmap1::get_surface_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Bitmap1::map(Self, Int32, UInt64) -> Int32
+pub fn ID2D1Bitmap1::map_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Bitmap1::raw_ptr(Self) -> UInt64
+pub fn ID2D1Bitmap1::release(Self) -> UInt32
+pub fn ID2D1Bitmap1::to_id2d1_bitmap(Self) -> ID2D1Bitmap
+pub fn ID2D1Bitmap1::unmap(Self) -> Int32
+pub fn ID2D1Bitmap1::unmap_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1
+
+pub struct ID2D1CommandList {
+  // private fields
+}
+pub fn ID2D1CommandList::add_ref(Self) -> UInt32
+pub fn ID2D1CommandList::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1CommandList::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1CommandList::close(Self) -> Int32
+pub fn ID2D1CommandList::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1CommandList::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1CommandList::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1CommandList::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1CommandList::from_raw(UInt64) -> Self?
+pub fn ID2D1CommandList::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1CommandList::iid() -> @Win32Runtime.Guid
+pub fn ID2D1CommandList::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1CommandList::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1CommandList::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1CommandList::raw_ptr(Self) -> UInt64
+pub fn ID2D1CommandList::release(Self) -> UInt32
+pub fn ID2D1CommandList::stream(Self, UInt64) -> Int32
+pub fn ID2D1CommandList::stream_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1CommandList::to_id2d1_image(Self) -> ID2D1Image
+pub impl @Win32Runtime.ComInterface for ID2D1CommandList
+
+pub struct ID2D1Device {
+  // private fields
+}
+pub fn ID2D1Device::add_ref(Self) -> UInt32
+pub fn ID2D1Device::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Device::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1Device::clear_resources(Self, UInt32) -> Unit
+#deprecated
+pub fn ID2D1Device::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Device::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Device::create_device_context(Self, Int32, UInt64) -> Int32
+pub fn ID2D1Device::create_device_context_checked(Self, Int32) -> ID2D1DeviceContext raise @Win32Runtime.Win32Failure
+pub fn ID2D1Device::create_print_control(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Device::create_print_control_checked(Self, UInt64, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Device::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Device::from_raw(UInt64) -> Self?
+pub fn ID2D1Device::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1Device::get_maximum_texture_memory(Self) -> UInt64
+pub fn ID2D1Device::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Device::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Device::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Device::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Device::raw_ptr(Self) -> UInt64
+pub fn ID2D1Device::release(Self) -> UInt32
+pub fn ID2D1Device::set_maximum_texture_memory(Self, UInt64) -> Unit
+pub fn ID2D1Device::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1Device
+
+pub struct ID2D1DeviceContext {
+  // private fields
+}
+pub fn ID2D1DeviceContext::add_ref(Self) -> UInt32
+pub fn ID2D1DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ID2D1DeviceContext::begin_draw(Self) -> Unit
+pub fn[T : @Win32Runtime.ComInterface] ID2D1DeviceContext::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::clear(Self, UInt64) -> Unit
+#deprecated
+pub fn ID2D1DeviceContext::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1DeviceContext::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1DeviceContext::create_bitmap(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_brush_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_brush_v66(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_brush_v66_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_checked(Self, D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_from_dxgi_surface(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_from_dxgi_surface_checked(Self, UInt64, UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_checked(Self, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_v58(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_v58_checked(Self, UInt64, UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_bitmap_v57(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_v57_checked(Self, D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_color_context(Self, Int32, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_color_context_checked(Self, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_color_context_from_filename(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_color_context_from_filename_checked(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_color_context_from_wic_color_context(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_color_context_from_wic_color_context_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_command_list(Self, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_command_list_checked(Self) -> ID2D1CommandList raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_compatible_render_target(Self, UInt64, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_compatible_render_target_checked(Self, Int32, desired_size? : D2D_SIZE_F, desired_pixel_size? : D2D_SIZE_U, desired_format? : D2D1_PIXEL_FORMAT) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_effect(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_effect_checked(Self, UInt64) -> ID2D1Effect raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_gradient_stop_collection(Self, UInt64, UInt32, Int32, Int32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_gradient_stop_collection_checked(Self, UInt64, UInt32, Int32, Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_gradient_stop_collection_v64(Self, UInt64, UInt32, Int32, Int32, Int32, Int32, Int32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_gradient_stop_collection_v64_checked(Self, UInt64, UInt32, Int32, Int32, Int32, Int32, Int32) -> ID2D1GradientStopCollection1 raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_image_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_image_brush_checked(Self, ID2D1Image, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_layer(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_layer_checked(Self, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_linear_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_linear_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_mesh(Self, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_mesh_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_radial_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_radial_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_bitmap_v85(Self, UInt64, UInt64, Float, Int32, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_gdi_metafile(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_geometry(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_glyph_run(Self, Bytes, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1DeviceContext::draw_glyph_run_v82(Self, Bytes, UInt64, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1DeviceContext::draw_image(Self, UInt64, UInt64, UInt64, Int32, Int32) -> Unit
+pub fn ID2D1DeviceContext::draw_line(Self, Bytes, Bytes, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_rectangle(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_rounded_rectangle(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_text(Self, UInt64, UInt32, UInt64, UInt64, UInt64, Int32, Int32) -> Unit
+pub fn ID2D1DeviceContext::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1DeviceContext::end_draw(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::fill_ellipse(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_geometry(Self, UInt64, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_mesh(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_opacity_mask(Self, UInt64, UInt64, Int32, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_opacity_mask_v91(Self, UInt64, UInt64, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_rounded_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::flush(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::flush_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1DeviceContext::from_raw(UInt64) -> Self?
+pub fn ID2D1DeviceContext::get_antialias_mode(Self) -> Int32
+pub fn ID2D1DeviceContext::get_device(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_dpi(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_effect_invalid_rectangle_count(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::get_effect_invalid_rectangle_count_checked(Self, ID2D1Effect) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_effect_invalid_rectangles(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn ID2D1DeviceContext::get_effect_invalid_rectangles_checked(Self, ID2D1Effect, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_effect_required_input_rectangles(Self, UInt64, UInt64, UInt64, UInt64, UInt32) -> Int32
+pub fn ID2D1DeviceContext::get_effect_required_input_rectangles_checked(Self, ID2D1Effect, UInt64, UInt64, UInt32, render_image_rectangle? : D2D_RECT_F) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_glyph_run_world_bounds(Self, Bytes, UInt64, Int32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::get_glyph_run_world_bounds_checked(Self, D2D_POINT_2F, UInt64, Int32) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_image_local_bounds(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::get_image_local_bounds_checked(Self, ID2D1Image) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_image_world_bounds(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::get_image_world_bounds_checked(Self, ID2D1Image) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::get_maximum_bitmap_size(Self) -> UInt32
+pub fn ID2D1DeviceContext::get_pixel_format(Self) -> Bytes
+pub fn ID2D1DeviceContext::get_pixel_size(Self) -> Bytes
+pub fn ID2D1DeviceContext::get_primitive_blend(Self) -> Int32
+pub fn ID2D1DeviceContext::get_rendering_controls(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_size(Self) -> Bytes
+pub fn ID2D1DeviceContext::get_tags(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_target(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_text_antialias_mode(Self) -> Int32
+pub fn ID2D1DeviceContext::get_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_transform(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::get_unit_mode(Self) -> Int32
+pub fn ID2D1DeviceContext::iid() -> @Win32Runtime.Guid
+pub fn ID2D1DeviceContext::invalidate_effect_input_rectangle(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1DeviceContext::invalidate_effect_input_rectangle_checked(Self, ID2D1Effect, UInt32, D2D_RECT_F) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::is_buffer_precision_supported(Self, Int32) -> Int32
+pub fn ID2D1DeviceContext::is_dxgi_format_supported(Self, Int32) -> Int32
+pub fn ID2D1DeviceContext::is_supported(Self, UInt64) -> Int32
+pub fn ID2D1DeviceContext::pop_axis_aligned_clip(Self) -> Unit
+pub fn ID2D1DeviceContext::pop_layer(Self) -> Unit
+pub fn ID2D1DeviceContext::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
+pub fn ID2D1DeviceContext::push_layer(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::push_layer_v86(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::raw_ptr(Self) -> UInt64
+pub fn ID2D1DeviceContext::release(Self) -> UInt32
+pub fn ID2D1DeviceContext::restore_drawing_state(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::save_drawing_state(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_antialias_mode(Self, Int32) -> Unit
+pub fn ID2D1DeviceContext::set_dpi(Self, Float, Float) -> Unit
+pub fn ID2D1DeviceContext::set_primitive_blend(Self, Int32) -> Unit
+pub fn ID2D1DeviceContext::set_rendering_controls(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_tags(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_target(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_text_antialias_mode(Self, Int32) -> Unit
+pub fn ID2D1DeviceContext::set_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_transform(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_unit_mode(Self, Int32) -> Unit
+pub fn ID2D1DeviceContext::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
+
+pub struct ID2D1Effect {
+  // private fields
+}
+pub fn ID2D1Effect::add_ref(Self) -> UInt32
+pub fn ID2D1Effect::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Effect::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Effect::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Effect::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Effect::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Effect::from_raw(UInt64) -> Self?
+pub fn ID2D1Effect::get_input(Self, UInt32, UInt64) -> Unit
+pub fn ID2D1Effect::get_input_count(Self) -> UInt32
+pub fn ID2D1Effect::get_output(Self, UInt64) -> Unit
+pub fn ID2D1Effect::get_property_count(Self) -> UInt32
+pub fn ID2D1Effect::get_property_index(Self, UInt64) -> UInt32
+pub fn ID2D1Effect::get_property_name(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn ID2D1Effect::get_property_name_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::get_property_name_length(Self, UInt32) -> UInt32
+pub fn ID2D1Effect::get_sub_properties(Self, UInt32, UInt64) -> Int32
+pub fn ID2D1Effect::get_sub_properties_checked(Self, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::get_type(Self, UInt32) -> Int32
+pub fn ID2D1Effect::get_value(Self, UInt32, Int32, UInt64, UInt32) -> Int32
+pub fn ID2D1Effect::get_value_by_name(Self, UInt64, Int32, UInt64, UInt32) -> Int32
+pub fn ID2D1Effect::get_value_by_name_checked(Self, String, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::get_value_checked(Self, UInt32, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::get_value_size(Self, UInt32) -> UInt32
+pub fn ID2D1Effect::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Effect::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Effect::raw_ptr(Self) -> UInt64
+pub fn ID2D1Effect::release(Self) -> UInt32
+pub fn ID2D1Effect::set_input(Self, UInt32, UInt64, Int32) -> Unit
+pub fn ID2D1Effect::set_input_count(Self, UInt32) -> Int32
+pub fn ID2D1Effect::set_input_count_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::set_value(Self, UInt32, Int32, UInt64, UInt32) -> Int32
+pub fn ID2D1Effect::set_value_by_name(Self, UInt64, Int32, UInt64, UInt32) -> Int32
+pub fn ID2D1Effect::set_value_by_name_checked(Self, String, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Effect::set_value_checked(Self, UInt32, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1Effect
 
 pub struct ID2D1Factory {
   // private fields
 }
 pub fn ID2D1Factory::add_ref(Self) -> UInt32
 pub fn ID2D1Factory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Factory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Factory::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1Factory::create_dc_render_target(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_dc_render_target_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_drawing_state_block(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_drawing_state_block_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_dxgi_surface_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_dxgi_surface_render_target_checked(Self, UInt64, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_ellipse_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_ellipse_geometry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_geometry_group(Self, Int32, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_hwnd_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_hwnd_render_target_checked(Self, UInt64, UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_path_geometry(Self, UInt64) -> Int32
+pub fn ID2D1Factory::create_path_geometry_checked(Self) -> ID2D1PathGeometry raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_rectangle_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_rectangle_geometry_checked(Self, D2D_RECT_F) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_rounded_rectangle_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_rounded_rectangle_geometry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_stroke_style(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory::create_stroke_style_checked(Self, UInt64, UInt64, UInt32) -> ID2D1StrokeStyle raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_transformed_geometry(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_transformed_geometry_checked(Self, ID2D1Geometry, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_wic_bitmap_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::create_wic_bitmap_render_target_checked(Self, UInt64, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1Factory::from_raw(UInt64) -> Self?
 pub fn ID2D1Factory::get_desktop_dpi(Self, UInt64, UInt64) -> Unit
-pub fn ID2D1Factory::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Factory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::raw_ptr(Self) -> UInt64
 pub fn ID2D1Factory::release(Self) -> UInt32
 pub fn ID2D1Factory::reload_system_metrics(Self) -> Int32
+pub fn ID2D1Factory::reload_system_metrics_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::wic_render_target(Self, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1Factory
+
+pub struct ID2D1Factory1 {
+  // private fields
+}
+pub fn ID2D1Factory1::add_ref(Self) -> UInt32
+pub fn ID2D1Factory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Factory1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Factory1::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Factory1::create_dc_render_target(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_dc_render_target_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_device(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_device_checked(Self, UInt64) -> ID2D1Device raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_drawing_state_block(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_drawing_state_block_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_drawing_state_block_v20(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_drawing_state_block_v20_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_dxgi_surface_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_dxgi_surface_render_target_checked(Self, UInt64, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_ellipse_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_ellipse_geometry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_gdi_metafile(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_gdi_metafile_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_geometry_group(Self, Int32, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory1::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_hwnd_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_hwnd_render_target_checked(Self, UInt64, UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_path_geometry(Self, UInt64) -> Int32
+pub fn ID2D1Factory1::create_path_geometry_checked(Self) -> ID2D1PathGeometry raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_path_geometry_v19(Self, UInt64) -> Int32
+pub fn ID2D1Factory1::create_path_geometry_v19_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_rectangle_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_rectangle_geometry_checked(Self, D2D_RECT_F) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_rounded_rectangle_geometry(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_rounded_rectangle_geometry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_stroke_style(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory1::create_stroke_style_checked(Self, UInt64, UInt64, UInt32) -> ID2D1StrokeStyle raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_stroke_style_v18(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory1::create_stroke_style_v18_checked(Self, UInt64, UInt64, UInt32) -> ID2D1StrokeStyle1 raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_transformed_geometry(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_transformed_geometry_checked(Self, ID2D1Geometry, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_wic_bitmap_render_target(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::create_wic_bitmap_render_target_checked(Self, UInt64, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Factory1::from_raw(UInt64) -> Self?
+pub fn ID2D1Factory1::get_desktop_dpi(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1Factory1::get_effect_properties(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::get_effect_properties_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::get_registered_effects(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::get_registered_effects_checked(Self, UInt32, effects? : UInt64, effects_returned? : UInt64, effects_registered? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Factory1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Factory1::raw_ptr(Self) -> UInt64
+pub fn ID2D1Factory1::register_effect_from_stream(Self, UInt64, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory1::register_effect_from_stream_checked(Self, UInt64, UInt64, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::register_effect_from_string(Self, UInt64, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn ID2D1Factory1::register_effect_from_string_checked(Self, UInt64, String, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::release(Self) -> UInt32
+pub fn ID2D1Factory1::reload_system_metrics(Self) -> Int32
+pub fn ID2D1Factory1::reload_system_metrics_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::to_id2d1_factory(Self) -> ID2D1Factory
+pub fn ID2D1Factory1::unregister_effect(Self, UInt64) -> Int32
+pub fn ID2D1Factory1::unregister_effect_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1Factory1
+
+pub struct ID2D1Geometry {
+  // private fields
+}
+pub fn ID2D1Geometry::add_ref(Self) -> UInt32
+pub fn ID2D1Geometry::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Geometry::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Geometry::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Geometry::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Geometry::combine_with_geometry(Self, UInt64, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::combine_with_geometry_checked(Self, Self, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::compare_with_geometry(Self, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::compare_with_geometry_checked(Self, Self, UInt64, Float) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::compute_area(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::compute_area_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::compute_length(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::compute_length_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::compute_point_at_length(Self, Float, UInt64, Float, UInt64, UInt64) -> Int32
+pub fn ID2D1Geometry::compute_point_at_length_checked(Self, Float, UInt64, Float) -> (D2D_POINT_2F, D2D_POINT_2F) raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::fill_contains_point(Self, Bytes, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::fill_contains_point_checked(Self, D2D_POINT_2F, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Geometry::from_raw(UInt64) -> Self?
+pub fn ID2D1Geometry::get_bounds(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Geometry::get_bounds_checked(Self, UInt64) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1Geometry::get_widened_bounds(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::get_widened_bounds_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Geometry::outline(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::outline_checked(Self, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Geometry::raw_ptr(Self) -> UInt64
+pub fn ID2D1Geometry::release(Self) -> UInt32
+pub fn ID2D1Geometry::simplify(Self, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::simplify_checked(Self, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::stroke_contains_point(Self, Bytes, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::stroke_contains_point_checked(Self, D2D_POINT_2F, Float, ID2D1StrokeStyle, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::tessellate(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::tessellate_checked(Self, UInt64, Float, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Geometry::to_id2d1_resource(Self) -> ID2D1Resource
+pub fn ID2D1Geometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1Geometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1Geometry
+
+pub struct ID2D1GeometrySink {
+  // private fields
+}
+pub fn ID2D1GeometrySink::add_arc(Self, UInt64) -> Unit
+pub fn ID2D1GeometrySink::add_bezier(Self, UInt64) -> Unit
+pub fn ID2D1GeometrySink::add_beziers(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GeometrySink::add_line(Self, Bytes) -> Unit
+pub fn ID2D1GeometrySink::add_lines(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GeometrySink::add_quadratic_bezier(Self, UInt64) -> Unit
+pub fn ID2D1GeometrySink::add_quadratic_beziers(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GeometrySink::add_ref(Self) -> UInt32
+pub fn ID2D1GeometrySink::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ID2D1GeometrySink::begin_figure(Self, Bytes, Int32) -> Unit
+pub fn[T : @Win32Runtime.ComInterface] ID2D1GeometrySink::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometrySink::close(Self) -> Int32
+pub fn ID2D1GeometrySink::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1GeometrySink::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1GeometrySink::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1GeometrySink::end_figure(Self, Int32) -> Unit
+pub fn ID2D1GeometrySink::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1GeometrySink::from_raw(UInt64) -> Self?
+pub fn ID2D1GeometrySink::iid() -> @Win32Runtime.Guid
+pub fn ID2D1GeometrySink::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometrySink::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometrySink::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1GeometrySink::raw_ptr(Self) -> UInt64
+pub fn ID2D1GeometrySink::release(Self) -> UInt32
+pub fn ID2D1GeometrySink::set_fill_mode(Self, Int32) -> Unit
+pub fn ID2D1GeometrySink::set_segment_flags(Self, Int32) -> Unit
+pub fn ID2D1GeometrySink::to_id2d1_simplified_geometry_sink(Self) -> ID2D1SimplifiedGeometrySink
+pub impl @Win32Runtime.ComInterface for ID2D1GeometrySink
+
+pub struct ID2D1GradientStopCollection {
+  // private fields
+}
+pub fn ID2D1GradientStopCollection::add_ref(Self) -> UInt32
+pub fn ID2D1GradientStopCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1GradientStopCollection::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1GradientStopCollection::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1GradientStopCollection::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1GradientStopCollection::from_raw(UInt64) -> Self?
+pub fn ID2D1GradientStopCollection::get_color_interpolation_gamma(Self) -> Int32
+pub fn ID2D1GradientStopCollection::get_extend_mode(Self) -> Int32
+pub fn ID2D1GradientStopCollection::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1GradientStopCollection::get_gradient_stop_count(Self) -> UInt32
+pub fn ID2D1GradientStopCollection::get_gradient_stops(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GradientStopCollection::iid() -> @Win32Runtime.Guid
+pub fn ID2D1GradientStopCollection::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1GradientStopCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1GradientStopCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1GradientStopCollection::raw_ptr(Self) -> UInt64
+pub fn ID2D1GradientStopCollection::release(Self) -> UInt32
+pub fn ID2D1GradientStopCollection::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection
+
+pub struct ID2D1GradientStopCollection1 {
+  // private fields
+}
+pub fn ID2D1GradientStopCollection1::add_ref(Self) -> UInt32
+pub fn ID2D1GradientStopCollection1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1GradientStopCollection1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1GradientStopCollection1::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1GradientStopCollection1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1GradientStopCollection1::from_raw(UInt64) -> Self?
+pub fn ID2D1GradientStopCollection1::get_buffer_precision(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::get_color_interpolation_gamma(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::get_color_interpolation_mode(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::get_extend_mode(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1GradientStopCollection1::get_gradient_stop_count(Self) -> UInt32
+pub fn ID2D1GradientStopCollection1::get_gradient_stops(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GradientStopCollection1::get_gradient_stops1(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GradientStopCollection1::get_post_interpolation_space(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::get_pre_interpolation_space(Self) -> Int32
+pub fn ID2D1GradientStopCollection1::iid() -> @Win32Runtime.Guid
+pub fn ID2D1GradientStopCollection1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1GradientStopCollection1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1GradientStopCollection1::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1GradientStopCollection1::raw_ptr(Self) -> UInt64
+pub fn ID2D1GradientStopCollection1::release(Self) -> UInt32
+pub fn ID2D1GradientStopCollection1::to_id2d1_gradient_stop_collection(Self) -> ID2D1GradientStopCollection
+pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection1
+
+pub struct ID2D1HwndRenderTarget {
+  // private fields
+}
+pub fn ID2D1HwndRenderTarget::add_ref(Self) -> UInt32
+pub fn ID2D1HwndRenderTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ID2D1HwndRenderTarget::begin_draw(Self) -> Unit
+pub fn[T : @Win32Runtime.ComInterface] ID2D1HwndRenderTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::check_window_state(Self) -> Int32
+pub fn ID2D1HwndRenderTarget::clear(Self, UInt64) -> Unit
+#deprecated
+pub fn ID2D1HwndRenderTarget::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1HwndRenderTarget::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1HwndRenderTarget::create_bitmap(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_bitmap_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_bitmap_brush_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_bitmap_checked(Self, D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_bitmap_from_wic_bitmap(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_bitmap_from_wic_bitmap_checked(Self, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_compatible_render_target(Self, UInt64, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_compatible_render_target_checked(Self, Int32, desired_size? : D2D_SIZE_F, desired_pixel_size? : D2D_SIZE_U, desired_format? : D2D1_PIXEL_FORMAT) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_gradient_stop_collection(Self, UInt64, UInt32, Int32, Int32, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_gradient_stop_collection_checked(Self, UInt64, UInt32, Int32, Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_layer(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_layer_checked(Self, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_linear_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_linear_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_mesh(Self, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_mesh_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_radial_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_radial_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_geometry(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_glyph_run(Self, Bytes, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_line(Self, Bytes, Bytes, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_rectangle(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_rounded_rectangle(Self, UInt64, UInt64, Float, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_text(Self, UInt64, UInt32, UInt64, UInt64, UInt64, Int32, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::end_draw(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::fill_ellipse(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::fill_geometry(Self, UInt64, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::fill_mesh(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::fill_opacity_mask(Self, UInt64, UInt64, Int32, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::fill_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::fill_rounded_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::flush(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::flush_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1HwndRenderTarget::from_raw(UInt64) -> Self?
+pub fn ID2D1HwndRenderTarget::get_antialias_mode(Self) -> Int32
+pub fn ID2D1HwndRenderTarget::get_dpi(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::get_hwnd(Self) -> UInt64
+pub fn ID2D1HwndRenderTarget::get_maximum_bitmap_size(Self) -> UInt32
+pub fn ID2D1HwndRenderTarget::get_pixel_format(Self) -> Bytes
+pub fn ID2D1HwndRenderTarget::get_pixel_size(Self) -> Bytes
+pub fn ID2D1HwndRenderTarget::get_size(Self) -> Bytes
+pub fn ID2D1HwndRenderTarget::get_tags(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::get_text_antialias_mode(Self) -> Int32
+pub fn ID2D1HwndRenderTarget::get_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::get_transform(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::iid() -> @Win32Runtime.Guid
+pub fn ID2D1HwndRenderTarget::is_supported(Self, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::pop_axis_aligned_clip(Self) -> Unit
+pub fn ID2D1HwndRenderTarget::pop_layer(Self) -> Unit
+pub fn ID2D1HwndRenderTarget::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::push_layer(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::raw_ptr(Self) -> UInt64
+pub fn ID2D1HwndRenderTarget::release(Self) -> UInt32
+pub fn ID2D1HwndRenderTarget::resize(Self, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::resize_checked(Self, D2D_SIZE_U) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1HwndRenderTarget::restore_drawing_state(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::save_drawing_state(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::set_antialias_mode(Self, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::set_dpi(Self, Float, Float) -> Unit
+pub fn ID2D1HwndRenderTarget::set_tags(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::set_text_antialias_mode(Self, Int32) -> Unit
+pub fn ID2D1HwndRenderTarget::set_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::set_transform(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget
 
 pub struct ID2D1Image {
   // private fields
 }
 pub fn ID2D1Image::add_ref(Self) -> UInt32
 pub fn ID2D1Image::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Image::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Image::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Image::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1Image::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1Image::from_raw(UInt64) -> Self?
 pub fn ID2D1Image::get_factory(Self, UInt64) -> Unit
-pub fn ID2D1Image::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Image::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Image::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Image::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Image::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Image::raw_ptr(Self) -> UInt64
 pub fn ID2D1Image::release(Self) -> UInt32
+pub fn ID2D1Image::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1Image
+
+pub struct ID2D1Layer {
+  // private fields
+}
+pub fn ID2D1Layer::add_ref(Self) -> UInt32
+pub fn ID2D1Layer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Layer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Layer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Layer::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1Layer::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1Layer::from_raw(UInt64) -> Self?
+pub fn ID2D1Layer::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1Layer::get_size(Self) -> Bytes
+pub fn ID2D1Layer::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Layer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Layer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Layer::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Layer::raw_ptr(Self) -> UInt64
+pub fn ID2D1Layer::release(Self) -> UInt32
+pub fn ID2D1Layer::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1Layer
+
+pub struct ID2D1PathGeometry {
+  // private fields
+}
+pub fn ID2D1PathGeometry::add_ref(Self) -> UInt32
+pub fn ID2D1PathGeometry::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1PathGeometry::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1PathGeometry::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1PathGeometry::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1PathGeometry::combine_with_geometry(Self, UInt64, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::combine_with_geometry_checked(Self, ID2D1Geometry, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::compare_with_geometry(Self, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::compare_with_geometry_checked(Self, ID2D1Geometry, UInt64, Float) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::compute_area(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::compute_area_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::compute_length(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::compute_length_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::compute_point_at_length(Self, Float, UInt64, Float, UInt64, UInt64) -> Int32
+pub fn ID2D1PathGeometry::compute_point_at_length_checked(Self, Float, UInt64, Float) -> (D2D_POINT_2F, D2D_POINT_2F) raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::fill_contains_point(Self, Bytes, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::fill_contains_point_checked(Self, D2D_POINT_2F, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1PathGeometry::from_raw(UInt64) -> Self?
+pub fn ID2D1PathGeometry::get_bounds(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1PathGeometry::get_bounds_checked(Self, UInt64) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1PathGeometry::get_figure_count(Self, UInt64) -> Int32
+pub fn ID2D1PathGeometry::get_figure_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::get_segment_count(Self, UInt64) -> Int32
+pub fn ID2D1PathGeometry::get_segment_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::get_widened_bounds(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::get_widened_bounds_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::iid() -> @Win32Runtime.Guid
+pub fn ID2D1PathGeometry::open(Self, UInt64) -> Int32
+pub fn ID2D1PathGeometry::open_checked(Self) -> ID2D1GeometrySink raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::outline(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::outline_checked(Self, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1PathGeometry::raw_ptr(Self) -> UInt64
+pub fn ID2D1PathGeometry::release(Self) -> UInt32
+pub fn ID2D1PathGeometry::simplify(Self, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::simplify_checked(Self, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::stream(Self, UInt64) -> Int32
+pub fn ID2D1PathGeometry::stream_checked(Self, ID2D1GeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::stroke_contains_point(Self, Bytes, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::stroke_contains_point_checked(Self, D2D_POINT_2F, Float, ID2D1StrokeStyle, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::tessellate(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::tessellate_checked(Self, UInt64, Float, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1PathGeometry::to_id2d1_geometry(Self) -> ID2D1Geometry
+pub fn ID2D1PathGeometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1PathGeometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ID2D1PathGeometry
 
 pub struct ID2D1RenderTarget {
   // private fields
@@ -350,19 +1406,35 @@ pub struct ID2D1RenderTarget {
 pub fn ID2D1RenderTarget::add_ref(Self) -> UInt32
 pub fn ID2D1RenderTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1RenderTarget::begin_draw(Self) -> Unit
+pub fn[T : @Win32Runtime.ComInterface] ID2D1RenderTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::clear(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::clear_color(Self, D2d1ColorF) -> Unit
+#deprecated
+pub fn ID2D1RenderTarget::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1RenderTarget::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1RenderTarget::create_bitmap(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::create_bitmap_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_bitmap_brush_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::create_bitmap_checked(Self, D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_bitmap_from_wic_bitmap(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_bitmap_from_wic_bitmap_checked(Self, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_compatible_render_target(Self, UInt64, UInt64, UInt64, Int32, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_compatible_render_target_checked(Self, Int32, desired_size? : D2D_SIZE_F, desired_pixel_size? : D2D_SIZE_U, desired_format? : D2D1_PIXEL_FORMAT) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_gradient_stop_collection(Self, UInt64, UInt32, Int32, Int32, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_gradient_stop_collection_checked(Self, UInt64, UInt32, Int32, Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_layer(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_layer_checked(Self, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_linear_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_linear_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_mesh(Self, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_mesh_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_radial_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_radial_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
 pub fn ID2D1RenderTarget::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
 pub fn ID2D1RenderTarget::draw_geometry(Self, UInt64, UInt64, Float, UInt64) -> Unit
@@ -373,7 +1445,7 @@ pub fn ID2D1RenderTarget::draw_rounded_rectangle(Self, UInt64, UInt64, Float, UI
 pub fn ID2D1RenderTarget::draw_text(Self, UInt64, UInt32, UInt64, UInt64, UInt64, Int32, Int32) -> Unit
 pub fn ID2D1RenderTarget::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) -> Unit
 pub fn ID2D1RenderTarget::end_draw(Self, UInt64, UInt64) -> Int32
-pub fn ID2D1RenderTarget::end_draw_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::fill_ellipse(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_geometry(Self, UInt64, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_mesh(Self, UInt64, UInt64) -> Unit
@@ -382,6 +1454,7 @@ pub fn ID2D1RenderTarget::fill_rect(Self, D2d1RectF, ID2D1SolidColorBrush) -> Un
 pub fn ID2D1RenderTarget::fill_rectangle(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_rounded_rectangle(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::flush(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::flush_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1RenderTarget::from_raw(UInt64) -> Self?
 pub fn ID2D1RenderTarget::get_antialias_mode(Self) -> Int32
@@ -395,12 +1468,15 @@ pub fn ID2D1RenderTarget::get_tags(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::get_text_antialias_mode(Self) -> Int32
 pub fn ID2D1RenderTarget::get_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::get_transform(Self, UInt64) -> Unit
+pub fn ID2D1RenderTarget::iid() -> @Win32Runtime.Guid
 pub fn ID2D1RenderTarget::is_supported(Self, UInt64) -> Int32
 pub fn ID2D1RenderTarget::pop_axis_aligned_clip(Self) -> Unit
 pub fn ID2D1RenderTarget::pop_layer(Self) -> Unit
 pub fn ID2D1RenderTarget::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
 pub fn ID2D1RenderTarget::push_layer(Self, UInt64, UInt64) -> Unit
-pub fn ID2D1RenderTarget::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1RenderTarget::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::raw_ptr(Self) -> UInt64
 pub fn ID2D1RenderTarget::release(Self) -> UInt32
 pub fn ID2D1RenderTarget::restore_drawing_state(Self, UInt64) -> Unit
@@ -413,36 +1489,160 @@ pub fn ID2D1RenderTarget::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::solid_brush(Self, D2d1ColorF) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::stroke_rect(Self, D2d1RectF, ID2D1SolidColorBrush, Float) -> Unit
+pub fn ID2D1RenderTarget::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget
 
 pub struct ID2D1Resource {
   // private fields
 }
 pub fn ID2D1Resource::add_ref(Self) -> UInt32
 pub fn ID2D1Resource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1Resource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1Resource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1Resource::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1Resource::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1Resource::from_raw(UInt64) -> Self?
 pub fn ID2D1Resource::get_factory(Self, UInt64) -> Unit
-pub fn ID2D1Resource::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1Resource::iid() -> @Win32Runtime.Guid
+pub fn ID2D1Resource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1Resource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Resource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Resource::raw_ptr(Self) -> UInt64
 pub fn ID2D1Resource::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for ID2D1Resource
+
+pub struct ID2D1SimplifiedGeometrySink {
+  // private fields
+}
+pub fn ID2D1SimplifiedGeometrySink::add_beziers(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1SimplifiedGeometrySink::add_lines(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1SimplifiedGeometrySink::add_ref(Self) -> UInt32
+pub fn ID2D1SimplifiedGeometrySink::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ID2D1SimplifiedGeometrySink::begin_figure(Self, Bytes, Int32) -> Unit
+pub fn[T : @Win32Runtime.ComInterface] ID2D1SimplifiedGeometrySink::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1SimplifiedGeometrySink::close(Self) -> Int32
+pub fn ID2D1SimplifiedGeometrySink::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1SimplifiedGeometrySink::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1SimplifiedGeometrySink::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1SimplifiedGeometrySink::end_figure(Self, Int32) -> Unit
+pub fn ID2D1SimplifiedGeometrySink::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1SimplifiedGeometrySink::from_raw(UInt64) -> Self?
+pub fn ID2D1SimplifiedGeometrySink::iid() -> @Win32Runtime.Guid
+pub fn ID2D1SimplifiedGeometrySink::implement(ID2D1SimplifiedGeometrySinkImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn ID2D1SimplifiedGeometrySink::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1SimplifiedGeometrySink::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1SimplifiedGeometrySink::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1SimplifiedGeometrySink::raw_ptr(Self) -> UInt64
+pub fn ID2D1SimplifiedGeometrySink::release(Self) -> UInt32
+pub fn ID2D1SimplifiedGeometrySink::set_fill_mode(Self, Int32) -> Unit
+pub fn ID2D1SimplifiedGeometrySink::set_segment_flags(Self, Int32) -> Unit
+pub fn ID2D1SimplifiedGeometrySink::vtable_spec(ID2D1SimplifiedGeometrySinkImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for ID2D1SimplifiedGeometrySink
+
+pub(all) struct ID2D1SimplifiedGeometrySinkImpl {
+  set_fill_mode : (Int32) -> Unit raise @Win32Runtime.Win32Failure
+  set_segment_flags : (Int32) -> Unit raise @Win32Runtime.Win32Failure
+  begin_figure : (D2D_POINT_2F, Int32) -> Unit raise @Win32Runtime.Win32Failure
+  add_lines : (UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+  add_beziers : (UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+  end_figure : (Int32) -> Unit raise @Win32Runtime.Win32Failure
+  close : () -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn ID2D1SimplifiedGeometrySinkImpl::default() -> Self
 
 pub struct ID2D1SolidColorBrush {
   // private fields
 }
 pub fn ID2D1SolidColorBrush::add_ref(Self) -> UInt32
 pub fn ID2D1SolidColorBrush::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1SolidColorBrush::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1SolidColorBrush::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1SolidColorBrush::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1SolidColorBrush::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1SolidColorBrush::from_raw(UInt64) -> Self?
 pub fn ID2D1SolidColorBrush::get_color(Self) -> Bytes
 pub fn ID2D1SolidColorBrush::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1SolidColorBrush::get_opacity(Self) -> Float
 pub fn ID2D1SolidColorBrush::get_transform(Self, UInt64) -> Unit
-pub fn ID2D1SolidColorBrush::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1SolidColorBrush::iid() -> @Win32Runtime.Guid
+pub fn ID2D1SolidColorBrush::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1SolidColorBrush::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1SolidColorBrush::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1SolidColorBrush::raw_ptr(Self) -> UInt64
 pub fn ID2D1SolidColorBrush::release(Self) -> UInt32
 pub fn ID2D1SolidColorBrush::set_color(Self, UInt64) -> Unit
 pub fn ID2D1SolidColorBrush::set_opacity(Self, Float) -> Unit
 pub fn ID2D1SolidColorBrush::set_transform(Self, UInt64) -> Unit
+pub impl @Win32Runtime.ComInterface for ID2D1SolidColorBrush
+
+pub struct ID2D1StrokeStyle {
+  // private fields
+}
+pub fn ID2D1StrokeStyle::add_ref(Self) -> UInt32
+pub fn ID2D1StrokeStyle::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1StrokeStyle::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1StrokeStyle::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1StrokeStyle::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1StrokeStyle::from_raw(UInt64) -> Self?
+pub fn ID2D1StrokeStyle::get_dash_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle::get_dash_offset(Self) -> Float
+pub fn ID2D1StrokeStyle::get_dash_style(Self) -> Int32
+pub fn ID2D1StrokeStyle::get_dashes(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1StrokeStyle::get_dashes_count(Self) -> UInt32
+pub fn ID2D1StrokeStyle::get_end_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1StrokeStyle::get_line_join(Self) -> Int32
+pub fn ID2D1StrokeStyle::get_miter_limit(Self) -> Float
+pub fn ID2D1StrokeStyle::get_start_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle::iid() -> @Win32Runtime.Guid
+pub fn ID2D1StrokeStyle::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1StrokeStyle::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1StrokeStyle::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1StrokeStyle::raw_ptr(Self) -> UInt64
+pub fn ID2D1StrokeStyle::release(Self) -> UInt32
+pub fn ID2D1StrokeStyle::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle
+
+pub struct ID2D1StrokeStyle1 {
+  // private fields
+}
+pub fn ID2D1StrokeStyle1::add_ref(Self) -> UInt32
+pub fn ID2D1StrokeStyle1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ID2D1StrokeStyle1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1StrokeStyle1::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1StrokeStyle1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1StrokeStyle1::from_raw(UInt64) -> Self?
+pub fn ID2D1StrokeStyle1::get_dash_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle1::get_dash_offset(Self) -> Float
+pub fn ID2D1StrokeStyle1::get_dash_style(Self) -> Int32
+pub fn ID2D1StrokeStyle1::get_dashes(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1StrokeStyle1::get_dashes_count(Self) -> UInt32
+pub fn ID2D1StrokeStyle1::get_end_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle1::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1StrokeStyle1::get_line_join(Self) -> Int32
+pub fn ID2D1StrokeStyle1::get_miter_limit(Self) -> Float
+pub fn ID2D1StrokeStyle1::get_start_cap(Self) -> Int32
+pub fn ID2D1StrokeStyle1::get_stroke_transform_type(Self) -> Int32
+pub fn ID2D1StrokeStyle1::iid() -> @Win32Runtime.Guid
+pub fn ID2D1StrokeStyle1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ID2D1StrokeStyle1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1StrokeStyle1::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1StrokeStyle1::raw_ptr(Self) -> UInt64
+pub fn ID2D1StrokeStyle1::release(Self) -> UInt32
+pub fn ID2D1StrokeStyle1::to_id2d1_stroke_style(Self) -> ID2D1StrokeStyle
+pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle1
 
 // Type aliases
 

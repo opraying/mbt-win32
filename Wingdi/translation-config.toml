@@ -36,6 +36,14 @@ CreateDIBSection = true
 CreateFontIndirectW = true
 GdiFlush = true
 GetObjectW = true
+AddFontMemResourceEx = true
+RemoveFontMemResourceEx = true
+CreateRoundRectRgn = true
+StartDocW = true
+EndDoc = true
+StartPage = true
+EndPage = true
+AbortDoc = true
 
 [enums]
 DIB_USAGE = true

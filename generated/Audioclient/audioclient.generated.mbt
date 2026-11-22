@@ -136,8 +136,46 @@ pub fn IAudioCaptureClient::release(self : IAudioCaptureClient) -> UInt32 {
 }
 
 ///|
+/// IID of `IAudioCaptureClient`.
+pub fn IAudioCaptureClient::iid() -> @Win32Runtime.Guid {
+  iid_i_audio_capture_client()
+}
+
+///|
+/// `QueryInterface` `obj` for `IAudioCaptureClient`.
+pub fn IAudioCaptureClient::query(obj : @Win32Runtime.ComPtr) -> IAudioCaptureClient raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(IAudioCaptureClient::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioCaptureClient with com_iid(_) {
+  IAudioCaptureClient::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioCaptureClient with com_from_ptr(p) {
+  IAudioCaptureClient::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IAudioCaptureClient::iid / IAudioCaptureClient::from_com_ptr")
+pub extend IAudioCaptureClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IAudioCaptureClient::query_interface(self : IAudioCaptureClient, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IAudioCaptureClient::cast(self : IAudioCaptureClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `IAudioCaptureClient::QueryInterface`
-pub fn IAudioCaptureClient::query_interface(self : IAudioCaptureClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IAudioCaptureClient::query_interface_v0(self : IAudioCaptureClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -158,6 +196,17 @@ pub fn IAudioCaptureClient::get_buffer(self : IAudioCaptureClient, pp_data : UIn
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioCaptureClient::GetBuffer`.
+pub fn IAudioCaptureClient::get_buffer_checked(self : IAudioCaptureClient, pp_data : UInt64, pu64device_position? : UInt64 = 0UL, pu64qpc_position? : UInt64 = 0UL) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  let w_out_1 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_1)
+  @Win32Runtime.check_hresult(self.get_buffer(pp_data, @Win32Runtime.fixed_bytes_ptr(w_out_0), @Win32Runtime.fixed_bytes_ptr(w_out_1), pu64device_position, pu64qpc_position))
+  (@Win32Runtime.read_u32_le_fixed(w_out_0, 0), @Win32Runtime.read_u32_le_fixed(w_out_1, 0))
+}
+
+///|
 /// vtable[4]: `IAudioCaptureClient::ReleaseBuffer`
 /// The ReleaseBuffer method releases the buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-releasebuffer>
@@ -166,11 +215,26 @@ pub fn IAudioCaptureClient::release_buffer(self : IAudioCaptureClient, num_frame
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioCaptureClient::ReleaseBuffer`.
+pub fn IAudioCaptureClient::release_buffer_checked(self : IAudioCaptureClient, num_frames_read : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.release_buffer(num_frames_read))
+}
+
+///|
 /// vtable[5]: `IAudioCaptureClient::GetNextPacketSize`
 /// The GetNextPacketSize method retrieves the number of frames in the next data packet in the capture endpoint buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getnextpacketsize>
 pub fn IAudioCaptureClient::get_next_packet_size(self : IAudioCaptureClient, p_num_frames_in_next_packet : UInt64) -> Int32 {
   self.ptr.call1(5, p_num_frames_in_next_packet)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioCaptureClient::GetNextPacketSize`.
+pub fn IAudioCaptureClient::get_next_packet_size_checked(self : IAudioCaptureClient) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_next_packet_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -233,8 +297,46 @@ pub fn IAudioClient::release(self : IAudioClient) -> UInt32 {
 }
 
 ///|
+/// IID of `IAudioClient`.
+pub fn IAudioClient::iid() -> @Win32Runtime.Guid {
+  iid_i_audio_client()
+}
+
+///|
+/// `QueryInterface` `obj` for `IAudioClient`.
+pub fn IAudioClient::query(obj : @Win32Runtime.ComPtr) -> IAudioClient raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(IAudioClient::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioClient with com_iid(_) {
+  IAudioClient::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioClient with com_from_ptr(p) {
+  IAudioClient::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IAudioClient::iid / IAudioClient::from_com_ptr")
+pub extend IAudioClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IAudioClient::query_interface(self : IAudioClient, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IAudioClient::cast(self : IAudioClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `IAudioClient::QueryInterface`
-pub fn IAudioClient::query_interface(self : IAudioClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IAudioClient::query_interface_v0(self : IAudioClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -255,11 +357,26 @@ pub fn IAudioClient::initialize(self : IAudioClient, share_mode : Int32, stream_
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::Initialize`.
+pub fn IAudioClient::initialize_checked(self : IAudioClient, share_mode : Int32, stream_flags : UInt32, hns_buffer_duration : Int64, hns_periodicity : Int64, p_format : UInt64, audio_session_guid : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.initialize(share_mode, stream_flags, hns_buffer_duration, hns_periodicity, p_format, audio_session_guid))
+}
+
+///|
 /// vtable[4]: `IAudioClient::GetBufferSize`
 /// The GetBufferSize method retrieves the size (maximum capacity) of the endpoint buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getbuffersize>
 pub fn IAudioClient::get_buffer_size(self : IAudioClient, p_num_buffer_frames : UInt64) -> Int32 {
   self.ptr.call1(4, p_num_buffer_frames)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetBufferSize`.
+pub fn IAudioClient::get_buffer_size_checked(self : IAudioClient) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_buffer_size(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -271,11 +388,29 @@ pub fn IAudioClient::get_stream_latency(self : IAudioClient, phns_latency : UInt
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetStreamLatency`.
+pub fn IAudioClient::get_stream_latency_checked(self : IAudioClient) -> Int64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_stream_latency(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
+}
+
+///|
 /// vtable[6]: `IAudioClient::GetCurrentPadding`
 /// The GetCurrentPadding method retrieves the number of frames of padding in the endpoint buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getcurrentpadding>
 pub fn IAudioClient::get_current_padding(self : IAudioClient, p_num_padding_frames : UInt64) -> Int32 {
   self.ptr.call1(6, p_num_padding_frames)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetCurrentPadding`.
+pub fn IAudioClient::get_current_padding_checked(self : IAudioClient) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_current_padding(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -287,11 +422,23 @@ pub fn IAudioClient::is_format_supported(self : IAudioClient, share_mode : Int32
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::IsFormatSupported`.
+pub fn IAudioClient::is_format_supported_checked(self : IAudioClient, share_mode : Int32, p_format : UInt64, pp_closest_match? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.is_format_supported(share_mode, p_format, pp_closest_match))
+}
+
+///|
 /// vtable[8]: `IAudioClient::GetMixFormat`
 /// The GetMixFormat method retrieves the stream format that the audio engine uses for its internal processing of shared-mode streams.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getmixformat>
 pub fn IAudioClient::get_mix_format(self : IAudioClient, pp_device_format : UInt64) -> Int32 {
   self.ptr.call1(8, pp_device_format)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetMixFormat`.
+pub fn IAudioClient::get_mix_format_checked(self : IAudioClient, pp_device_format : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_mix_format(pp_device_format))
 }
 
 ///|
@@ -303,11 +450,23 @@ pub fn IAudioClient::get_device_period(self : IAudioClient, phns_default_device_
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetDevicePeriod`.
+pub fn IAudioClient::get_device_period_checked(self : IAudioClient, phns_default_device_period? : UInt64 = 0UL, phns_minimum_device_period? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_device_period(phns_default_device_period, phns_minimum_device_period))
+}
+
+///|
 /// vtable[10]: `IAudioClient::Start`
 /// The Start method starts the audio stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-start>
 pub fn IAudioClient::start(self : IAudioClient) -> Int32 {
   self.ptr.call0(10)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::Start`.
+pub fn IAudioClient::start_checked(self : IAudioClient) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.start())
 }
 
 ///|
@@ -319,11 +478,23 @@ pub fn IAudioClient::stop(self : IAudioClient) -> Int32 {
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::Stop`.
+pub fn IAudioClient::stop_checked(self : IAudioClient) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.stop())
+}
+
+///|
 /// vtable[12]: `IAudioClient::Reset`
 /// The Reset method resets the audio stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-reset>
 pub fn IAudioClient::reset(self : IAudioClient) -> Int32 {
   self.ptr.call0(12)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::Reset`.
+pub fn IAudioClient::reset_checked(self : IAudioClient) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.reset())
 }
 
 ///|
@@ -335,11 +506,26 @@ pub fn IAudioClient::set_event_handle(self : IAudioClient, event_handle : UInt64
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClient::SetEventHandle`.
+pub fn IAudioClient::set_event_handle_checked(self : IAudioClient, event_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_event_handle(event_handle))
+}
+
+///|
 /// vtable[14]: `IAudioClient::GetService`
 /// The GetService method accesses additional services from the audio client object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getservice>
 pub fn IAudioClient::get_service(self : IAudioClient, riid : UInt64, ppv : UInt64) -> Int32 {
   self.ptr.call2(14, riid, ppv)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClient::GetService`.
+pub fn IAudioClient::get_service_checked(self : IAudioClient, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_service(riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -402,8 +588,46 @@ pub fn IAudioClock::release(self : IAudioClock) -> UInt32 {
 }
 
 ///|
+/// IID of `IAudioClock`.
+pub fn IAudioClock::iid() -> @Win32Runtime.Guid {
+  iid_i_audio_clock()
+}
+
+///|
+/// `QueryInterface` `obj` for `IAudioClock`.
+pub fn IAudioClock::query(obj : @Win32Runtime.ComPtr) -> IAudioClock raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(IAudioClock::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioClock with com_iid(_) {
+  IAudioClock::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioClock with com_from_ptr(p) {
+  IAudioClock::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IAudioClock::iid / IAudioClock::from_com_ptr")
+pub extend IAudioClock with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IAudioClock::query_interface(self : IAudioClock, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IAudioClock::cast(self : IAudioClock) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `IAudioClock::QueryInterface`
-pub fn IAudioClock::query_interface(self : IAudioClock, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IAudioClock::query_interface_v0(self : IAudioClock, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -424,6 +648,15 @@ pub fn IAudioClock::get_frequency(self : IAudioClock, pu64frequency : UInt64) ->
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClock::GetFrequency`.
+pub fn IAudioClock::get_frequency_checked(self : IAudioClock) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_frequency(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+}
+
+///|
 /// vtable[4]: `IAudioClock::GetPosition`
 /// The GetPosition method gets the current device position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getposition>
@@ -432,11 +665,29 @@ pub fn IAudioClock::get_position(self : IAudioClock, pu64position : UInt64, pu64
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioClock::GetPosition`.
+pub fn IAudioClock::get_position_checked(self : IAudioClock, pu64qpc_position? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_position(@Win32Runtime.fixed_bytes_ptr(w_out_0), pu64qpc_position))
+  @Win32Runtime.read_u64_le_fixed(w_out_0, 0)
+}
+
+///|
 /// vtable[5]: `IAudioClock::GetCharacteristics`
 /// The GetCharacteristics method is reserved for future use.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getcharacteristics>
 pub fn IAudioClock::get_characteristics(self : IAudioClock, pdw_characteristics : UInt64) -> Int32 {
   self.ptr.call1(5, pdw_characteristics)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioClock::GetCharacteristics`.
+pub fn IAudioClock::get_characteristics_checked(self : IAudioClock) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_characteristics(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -499,8 +750,46 @@ pub fn IAudioRenderClient::release(self : IAudioRenderClient) -> UInt32 {
 }
 
 ///|
+/// IID of `IAudioRenderClient`.
+pub fn IAudioRenderClient::iid() -> @Win32Runtime.Guid {
+  iid_i_audio_render_client()
+}
+
+///|
+/// `QueryInterface` `obj` for `IAudioRenderClient`.
+pub fn IAudioRenderClient::query(obj : @Win32Runtime.ComPtr) -> IAudioRenderClient raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(IAudioRenderClient::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioRenderClient with com_iid(_) {
+  IAudioRenderClient::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAudioRenderClient with com_from_ptr(p) {
+  IAudioRenderClient::from_com_ptr(p)
+}
+
+///|
+#deprecated("use IAudioRenderClient::iid / IAudioRenderClient::from_com_ptr")
+pub extend IAudioRenderClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn IAudioRenderClient::query_interface(self : IAudioRenderClient, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] IAudioRenderClient::cast(self : IAudioRenderClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `IAudioRenderClient::QueryInterface`
-pub fn IAudioRenderClient::query_interface(self : IAudioRenderClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn IAudioRenderClient::query_interface_v0(self : IAudioRenderClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -521,11 +810,23 @@ pub fn IAudioRenderClient::get_buffer(self : IAudioRenderClient, num_frames_requ
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `IAudioRenderClient::GetBuffer`.
+pub fn IAudioRenderClient::get_buffer_checked(self : IAudioRenderClient, num_frames_requested : UInt32, pp_data : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.get_buffer(num_frames_requested, pp_data))
+}
+
+///|
 /// vtable[4]: `IAudioRenderClient::ReleaseBuffer`
 /// The ReleaseBuffer method releases the buffer space acquired in the previous call to the IAudioRenderClient::GetBuffer method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-releasebuffer>
 pub fn IAudioRenderClient::release_buffer(self : IAudioRenderClient, num_frames_written : UInt32, dw_flags : UInt32) -> Int32 {
   self.ptr.call2(4, num_frames_written.to_uint64(), dw_flags.to_uint64())
+}
+
+///|
+/// Checked `HRESULT` wrapper for `IAudioRenderClient::ReleaseBuffer`.
+pub fn IAudioRenderClient::release_buffer_checked(self : IAudioRenderClient, num_frames_written : UInt32, dw_flags : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.release_buffer(num_frames_written, dw_flags))
 }
 
 ///|
@@ -588,8 +889,46 @@ pub fn ISimpleAudioVolume::release(self : ISimpleAudioVolume) -> UInt32 {
 }
 
 ///|
+/// IID of `ISimpleAudioVolume`.
+pub fn ISimpleAudioVolume::iid() -> @Win32Runtime.Guid {
+  iid_i_simple_audio_volume()
+}
+
+///|
+/// `QueryInterface` `obj` for `ISimpleAudioVolume`.
+pub fn ISimpleAudioVolume::query(obj : @Win32Runtime.ComPtr) -> ISimpleAudioVolume raise @Win32Runtime.Win32Failure {
+  { ptr: obj.query_interface(ISimpleAudioVolume::iid()) }
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ISimpleAudioVolume with com_iid(_) {
+  ISimpleAudioVolume::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ISimpleAudioVolume with com_from_ptr(p) {
+  ISimpleAudioVolume::from_com_ptr(p)
+}
+
+///|
+#deprecated("use ISimpleAudioVolume::iid / ISimpleAudioVolume::from_com_ptr")
+pub extend ISimpleAudioVolume with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+/// `IUnknown::QueryInterface` for an arbitrary IID.
+pub fn ISimpleAudioVolume::query_interface(self : ISimpleAudioVolume, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface(iid)
+}
+
+///|
+/// Query this COM object for another typed COM interface `T`.
+pub fn[T : @Win32Runtime.ComInterface] ISimpleAudioVolume::cast(self : ISimpleAudioVolume) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_as()
+}
+
+///|
 /// vtable[0]: `ISimpleAudioVolume::QueryInterface`
-pub fn ISimpleAudioVolume::query_interface(self : ISimpleAudioVolume, riid : UInt64, ppv_object : UInt64) -> Int32 {
+pub fn ISimpleAudioVolume::query_interface_v0(self : ISimpleAudioVolume, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
 }
 
@@ -610,11 +949,26 @@ pub fn ISimpleAudioVolume::set_master_volume(self : ISimpleAudioVolume, f_level 
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ISimpleAudioVolume::SetMasterVolume`.
+pub fn ISimpleAudioVolume::set_master_volume_checked(self : ISimpleAudioVolume, f_level : Float, event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_master_volume(f_level, event_context))
+}
+
+///|
 /// vtable[4]: `ISimpleAudioVolume::GetMasterVolume`
 /// The GetMasterVolume method retrieves the client volume level for the audio session.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmastervolume>
 pub fn ISimpleAudioVolume::get_master_volume(self : ISimpleAudioVolume, pf_level : UInt64) -> Int32 {
   self.ptr.call1(4, pf_level)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ISimpleAudioVolume::GetMasterVolume`.
+pub fn ISimpleAudioVolume::get_master_volume_checked(self : ISimpleAudioVolume) -> Float raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_master_volume(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
 }
 
 ///|
@@ -626,10 +980,25 @@ pub fn ISimpleAudioVolume::set_mute(self : ISimpleAudioVolume, b_mute : Int32, e
 }
 
 ///|
+/// Checked `HRESULT` wrapper for `ISimpleAudioVolume::SetMute`.
+pub fn ISimpleAudioVolume::set_mute_checked(self : ISimpleAudioVolume, b_mute : Bool, event_context : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(self.set_mute(if b_mute { 1 } else { 0 }, event_context))
+}
+
+///|
 /// vtable[6]: `ISimpleAudioVolume::GetMute`
 /// The GetMute method retrieves the current muting state for the audio session.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmute>
 pub fn ISimpleAudioVolume::get_mute(self : ISimpleAudioVolume, pb_mute : UInt64) -> Int32 {
   self.ptr.call1(6, pb_mute)
+}
+
+///|
+/// Checked `HRESULT` wrapper for `ISimpleAudioVolume::GetMute`.
+pub fn ISimpleAudioVolume::get_mute_checked(self : ISimpleAudioVolume) -> Bool raise @Win32Runtime.Win32Failure {
+  let w_out_0 = FixedArray::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(w_out_0)
+  @Win32Runtime.check_hresult(self.get_mute(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
+  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
 

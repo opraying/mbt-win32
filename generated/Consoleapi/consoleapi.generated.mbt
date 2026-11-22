@@ -34,6 +34,21 @@ pub const OFF_INPUT_RECORD_EventType : Int = 0
 ///|
 /// `offsetof(INPUT_RECORD, Event)` (x64 bytes).
 pub const OFF_INPUT_RECORD_Event : Int = 4
+///|
+/// `offsetof(INPUT_RECORD, FocusEvent)` (x64 bytes).
+pub const OFF_INPUT_RECORD_FocusEvent : Int = 4
+///|
+/// `offsetof(INPUT_RECORD, KeyEvent)` (x64 bytes).
+pub const OFF_INPUT_RECORD_KeyEvent : Int = 4
+///|
+/// `offsetof(INPUT_RECORD, MenuEvent)` (x64 bytes).
+pub const OFF_INPUT_RECORD_MenuEvent : Int = 4
+///|
+/// `offsetof(INPUT_RECORD, MouseEvent)` (x64 bytes).
+pub const OFF_INPUT_RECORD_MouseEvent : Int = 4
+///|
+/// `offsetof(INPUT_RECORD, WindowBufferSizeEvent)` (x64 bytes).
+pub const OFF_INPUT_RECORD_WindowBufferSizeEvent : Int = 4
 
 ///|
 /// Win32 API `AllocConsole` (`KERNEL32.dll`).

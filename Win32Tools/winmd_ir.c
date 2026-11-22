@@ -624,8 +624,45 @@ typedef struct {
 typedef struct {
   const char *name;
   const char *ty;
-  char value[32];
+  char *value;
 } ConstEnt;
+
+typedef struct {
+  const char *name;
+  uint32_t data1;
+  uint16_t data2;
+  uint16_t data3;
+  uint8_t data4[8];
+} GuidConstEnt;
+
+typedef struct {
+  const char *name;
+  uint32_t data1;
+  uint16_t data2;
+  uint16_t data3;
+  uint8_t data4[8];
+  uint32_t pid;
+} PropertyKeyEnt;
+
+typedef struct {
+  const char *struct_name;
+  const char *field_name;
+  uint32_t offset;
+  uint32_t size;
+  const uint8_t *sig;
+  uint32_t sig_len;
+  uint32_t parent_td;
+  uint32_t array_len;
+  uint32_t elem_size;
+} StructFieldEnt;
+
+typedef struct {
+  const char *struct_name;
+  const char *field_name;
+  uint32_t byte_offset;
+  uint32_t bit_offset;
+  uint32_t bit_length;
+} BitfieldEnt;
 
 static int struct_size_is_whitelist(const char *name) {
   static const char *const wl[] = {
@@ -1206,24 +1243,130 @@ static int field_name_ok(const char *name) {
   return 1;
 }
 
+static int closure_is_anon(const char *name);
+
+static int field_offset_push(FieldOffsetEnt **out, uint32_t *len, uint32_t *cap,
+                             const char *sname, const char *fname, uint32_t foff) {
+  uint32_t j;
+  if (!field_name_ok(fname)) return 0;
+  for (j = 0; j < *len; j++) {
+    if (strcmp((*out)[j].struct_name, sname) == 0 &&
+        strcmp((*out)[j].field_name, fname) == 0) {
+      return 0;
+    }
+  }
+  if (*len == *cap) {
+    uint32_t ncap = *cap ? (*cap) * 2u : 64u;
+    FieldOffsetEnt *nb =
+        (FieldOffsetEnt *)realloc(*out, (size_t)ncap * sizeof(FieldOffsetEnt));
+    if (!nb) return -1;
+    *out = nb;
+    *cap = ncap;
+  }
+  (*out)[*len].struct_name = sname;
+  (*out)[*len].field_name = fname;
+  (*out)[*len].offset = foff;
+  (*len)++;
+  return 0;
+}
+
+/* Resolve VALUETYPE TypeDef from a field signature (0x06 VALUETYPE coded), or 0. */
+static uint32_t field_valuetype_td(StructSizeCtx *cx, const uint8_t *sig,
+                                   uint32_t sig_len, uint32_t parent_td) {
+  const uint8_t *p = sig, *end = sig + sig_len;
+  uint32_t coded, tag, tidx;
+  if (p >= end || *p++ != 0x06u) return 0;
+  while (p < end && (*p == 0x1fu || *p == 0x20u)) {
+    uint32_t dummy;
+    p++;
+    if (dec_u(&p, end, &dummy)) return 0;
+  }
+  if (p >= end || *p++ != 0x11u) return 0;
+  if (dec_u(&p, end, &coded)) return 0;
+  tag = coded & 3u;
+  tidx = coded >> 2;
+  if (tag == 0u && tidx >= 1u && tidx <= rows(cx->w, T_TypeDef)) return tidx;
+  if (tag == 1u && tidx >= 1u && tidx <= rows(cx->w, T_TypeRef)) {
+    const uint8_t *tr = cx->w->tdata[T_TypeRef] + (size_t)(tidx - 1u) * cx->w->rsz[T_TypeRef];
+    const char *rname = str_at(cx->w, ridx(tr + cx->resolution_scope_sz, ssz(cx->w)));
+    uint32_t ni, n_nested = rows(cx->w, T_NestedClass);
+    for (ni = 0; ni < n_nested; ni++) {
+      const uint8_t *nrow = cx->w->tdata[T_NestedClass] + (size_t)ni * cx->w->rsz[T_NestedClass];
+      uint32_t nested = ridx(nrow, cx->nested_idx_sz);
+      uint32_t encl = ridx(nrow + cx->nested_idx_sz, cx->nested_idx_sz);
+      if (encl == parent_td && strcmp(typedef_name_at(cx->w, nested), rname) == 0)
+        return nested;
+    }
+    return resolve_typeref_to_typedef(cx->w, tidx);
+  }
+  return 0;
+}
+
+static void collect_struct_offsets_rec(StructSizeCtx *cx, const char *root_name,
+                                       uint32_t ti, uint32_t base_off, int depth,
+                                       FieldOffsetEnt **out, uint32_t *len,
+                                       uint32_t *cap) {
+  const Winmd *w = cx->w;
+  uint32_t S = ssz(w), B = bsz(w);
+  const uint8_t *td = w->tdata[T_TypeDef] + (size_t)(ti - 1u) * w->rsz[T_TypeDef];
+  uint32_t flags = ru32(td);
+  const char *tname = typedef_name_at(w, ti);
+  int is_union = ((flags & 0x18u) == 0x10u) || (strstr(tname, "Union") != NULL);
+  uint32_t pack = cx->pack_of[ti] ? cx->pack_of[ti] : 8u;
+  uint32_t fs, fe, fi, offset = 0;
+  if (depth > 8) return;
+  typedef_field_range(cx, ti, &fs, &fe);
+  for (fi = fs; fi < fe; fi++) {
+    const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1u) * w->rsz[T_Field];
+    uint32_t fflags = ru16(fr);
+    const char *fname;
+    uint32_t sig_idx, sig_len = 0, fsz = 0, fal = 1, foff = 0, sub_td;
+    const uint8_t *sig;
+    if (fflags & 0x10u) continue;
+    fname = str_at(w, ridx(fr + 2, S));
+    sig_idx = ridx(fr + 2 + S, B);
+    sig = blob_at(w, sig_idx, &sig_len);
+    if (!sig || sizeof_field_sig(cx, sig, sig_len, ti, 0, &fsz, &fal) != 0)
+      break;
+    if (fal > pack) fal = pack;
+    if (cx->field_layout_off && cx->field_layout_off[fi] >= 0) {
+      foff = (uint32_t)cx->field_layout_off[fi];
+    } else if (is_union) {
+      foff = 0;
+    } else {
+      offset = align_up_u32(offset, fal);
+      foff = offset;
+      offset += fsz;
+    }
+    if (depth == 0 || (strncmp(fname, "Anonymous", 9) != 0 && strncmp(fname, "_bitfield", 9) != 0)) {
+      if (field_offset_push(out, len, cap, root_name, fname, base_off + foff) < 0)
+        return;
+    }
+    sub_td = field_valuetype_td(cx, sig, sig_len, ti);
+    if (sub_td != 0u && sub_td != ti && closure_is_anon(typedef_name_at(w, sub_td))) {
+      collect_struct_offsets_rec(cx, root_name, sub_td, base_off + foff, depth + 1,
+                                 out, len, cap);
+    }
+  }
+}
+
 /* Extract x64 field offsets for structs marked in ref_td[1..ntdef].
- * Skips [NativeTypedef] single-field `Value` handle/primitive wrappers. */
+ * Skips [NativeTypedef] single-field `Value` handle/primitive wrappers.
+ * Recursively flattens anonymous nested unions/structs (`_e__Union`/`_e__Struct`). */
 static FieldOffsetEnt *extract_struct_offsets(StructSizeCtx *cx,
                                               const uint8_t *ref_td,
                                               uint32_t *out_n) {
   const Winmd *w = cx->w;
   uint32_t ntdef = rows(w, T_TypeDef);
-  uint32_t S = ssz(w), B = bsz(w);
+  uint32_t S = ssz(w);
   uint32_t ti, cap = 0, len = 0;
   FieldOffsetEnt *out = NULL;
   *out_n = 0;
   if (!ref_td) return NULL;
   for (ti = 1; ti <= ntdef; ti++) {
-    const uint8_t *td;
-    uint32_t flags, pack, fs, fe, fi;
-    uint32_t offset = 0;
+    uint32_t fs, fe, fi;
     const char *tname, *ename;
-    int is_union, sz;
+    int sz;
     uint32_t n_inst = 0;
     const char *first_fname = NULL;
     if (!ref_td[ti]) continue;
@@ -1235,70 +1378,17 @@ static FieldOffsetEnt *extract_struct_offsets(StructSizeCtx *cx,
     if (!struct_size_is_whitelist(tname) &&
         !struct_size_name_ok(tname, (uint32_t)sz))
       continue;
-    td = w->tdata[T_TypeDef] + (size_t)(ti - 1) * w->rsz[T_TypeDef];
-    flags = ru32(td);
-    is_union = ((flags & 0x18u) == 0x10u) || (strstr(tname, "Union") != NULL);
-    pack = cx->pack_of[ti] ? cx->pack_of[ti] : 8u;
     typedef_field_range(cx, ti, &fs, &fe);
     for (fi = fs; fi < fe; fi++) {
       const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1) * w->rsz[T_Field];
-      uint32_t fflags = ru16(fr);
-      if (fflags & 0x10u) continue; /* static */
+      if (ru16(fr) & 0x10u) continue;
       if (n_inst == 0) first_fname = str_at(w, ridx(fr + 2, S));
       n_inst++;
     }
     if (n_inst == 0) continue;
     /* Skip [NativeTypedef] single-field Value wrappers (HWND, HANDLE, BOOL, ...). */
     if (n_inst == 1 && first_fname && strcmp(first_fname, "Value") == 0) continue;
-    for (fi = fs; fi < fe; fi++) {
-      const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1) * w->rsz[T_Field];
-      uint32_t fflags = ru16(fr);
-      const char *fname;
-      uint32_t sig_idx, sig_len = 0, fsz = 0, fal = 1, foff = 0;
-      const uint8_t *sig;
-      uint32_t j;
-      int dup = 0;
-      if (fflags & 0x10u) continue;
-      fname = str_at(w, ridx(fr + 2, S));
-      sig_idx = ridx(fr + 2 + S, B);
-      sig = blob_at(w, sig_idx, &sig_len);
-      if (!sig || sizeof_field_sig(cx, sig, sig_len, ti, 0, &fsz, &fal) != 0)
-        break;
-      if (fal > pack) fal = pack;
-      if (cx->field_layout_off && cx->field_layout_off[fi] >= 0) {
-        foff = (uint32_t)cx->field_layout_off[fi];
-      } else if (is_union) {
-        foff = 0;
-      } else {
-        offset = align_up_u32(offset, fal);
-        foff = offset;
-        offset += fsz;
-      }
-      if (!field_name_ok(fname)) continue;
-      for (j = 0; j < len; j++) {
-        if (strcmp(out[j].struct_name, tname) == 0 &&
-            strcmp(out[j].field_name, fname) == 0) {
-          dup = 1;
-          break;
-        }
-      }
-      if (dup) continue;
-      if (len == cap) {
-        uint32_t ncap = cap ? cap * 2u : 64u;
-        FieldOffsetEnt *nb =
-            (FieldOffsetEnt *)realloc(out, (size_t)ncap * sizeof(FieldOffsetEnt));
-        if (!nb) {
-          free(out);
-          return NULL;
-        }
-        out = nb;
-        cap = ncap;
-      }
-      out[len].struct_name = tname;
-      out[len].field_name = fname;
-      out[len].offset = foff;
-      len++;
-    }
+    collect_struct_offsets_rec(cx, tname, ti, 0u, 0, &out, &len, &cap);
   }
   if (len == 0) {
     free(out);
@@ -1445,45 +1535,52 @@ static int cmp_const_ent(const void *a, const void *b) {
 }
 
 static int decode_constant_row(const Winmd *w, uint32_t ci, uint32_t has_const_sz,
-                               const char **ty_out, char val_out[32]) {
+                               const char **ty_out, char **val_out) {
   const uint8_t *row = w->tdata[T_Constant] + (size_t)(ci - 1) * w->rsz[T_Constant];
   uint8_t ctype = row[0];
   uint32_t B = bsz(w);
   uint32_t val_idx = ridx(row + 2 + has_const_sz, B);
   uint32_t blen = 0;
   const uint8_t *blob = blob_at(w, val_idx, &blen);
+  char buf[64];
   if (!blob) return -1;
   switch (ctype) {
     case 4: /* I1 */
       if (blen < 1) return -1;
       *ty_out = "i32";
-      snprintf(val_out, 32, "%d", (int)(int8_t)blob[0]);
-      return 0;
+      snprintf(buf, sizeof buf, "%d", (int)(int8_t)blob[0]);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 5: /* U1 */
       if (blen < 1) return -1;
       *ty_out = "u32";
-      snprintf(val_out, 32, "%u", (unsigned)blob[0]);
-      return 0;
+      snprintf(buf, sizeof buf, "%u", (unsigned)blob[0]);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 6: /* I2 */
       if (blen < 2) return -1;
       *ty_out = "i32";
-      snprintf(val_out, 32, "%d", (int)(int16_t)ru16(blob));
-      return 0;
+      snprintf(buf, sizeof buf, "%d", (int)(int16_t)ru16(blob));
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 7: /* U2 */
       if (blen < 2) return -1;
       *ty_out = "u32";
-      snprintf(val_out, 32, "%u", (unsigned)ru16(blob));
-      return 0;
+      snprintf(buf, sizeof buf, "%u", (unsigned)ru16(blob));
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 8: /* I4 */
       if (blen < 4) return -1;
       *ty_out = "i32";
-      snprintf(val_out, 32, "%d", (int)(int32_t)ru32(blob));
-      return 0;
+      snprintf(buf, sizeof buf, "%d", (int)(int32_t)ru32(blob));
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 9: /* U4 */
       if (blen < 4) return -1;
       *ty_out = "u32";
-      snprintf(val_out, 32, "%u", (unsigned)ru32(blob));
-      return 0;
+      snprintf(buf, sizeof buf, "%u", (unsigned)ru32(blob));
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     case 10: { /* I8 */
       uint64_t u;
       int64_t v;
@@ -1491,15 +1588,62 @@ static int decode_constant_row(const Winmd *w, uint32_t ci, uint32_t has_const_s
       u = (uint64_t)ru32(blob) | ((uint64_t)ru32(blob + 4) << 32);
       v = (int64_t)u;
       *ty_out = "i64";
-      snprintf(val_out, 32, "%lld", (long long)v);
-      return 0;
+      snprintf(buf, sizeof buf, "%lld", (long long)v);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
     }
     case 11: { /* U8 */
       uint64_t u;
       if (blen < 8) return -1;
       u = (uint64_t)ru32(blob) | ((uint64_t)ru32(blob + 4) << 32);
       *ty_out = "u64";
-      snprintf(val_out, 32, "%llu", (unsigned long long)u);
+      snprintf(buf, sizeof buf, "%llu", (unsigned long long)u);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
+    }
+    case 12: { /* R4 */
+      float f;
+      uint32_t u;
+      if (blen < 4) return -1;
+      u = ru32(blob);
+      memcpy(&f, &u, 4);
+      *ty_out = "f32";
+      snprintf(buf, sizeof buf, "%.9g", (double)f);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
+    }
+    case 13: { /* R8 */
+      double d;
+      uint64_t u;
+      if (blen < 8) return -1;
+      u = (uint64_t)ru32(blob) | ((uint64_t)ru32(blob + 4) << 32);
+      memcpy(&d, &u, 8);
+      *ty_out = "f64";
+      snprintf(buf, sizeof buf, "%.17g", d);
+      *val_out = strdup(buf);
+      return *val_out ? 0 : -1;
+    }
+    case 14: { /* STRING (UTF-16LE -> UTF-8) */
+      uint32_t nu = blen / 2u, k;
+      char *s = (char *)malloc((size_t)nu * 3u + 1u);
+      size_t o = 0;
+      if (!s) return -1;
+      for (k = 0; k < nu; k++) {
+        uint16_t u = (uint16_t)ru16(blob + (size_t)k * 2u);
+        if (u < 0x80u) {
+          s[o++] = (char)u;
+        } else if (u < 0x800u) {
+          s[o++] = (char)(0xc0u | (u >> 6));
+          s[o++] = (char)(0x80u | (u & 0x3fu));
+        } else {
+          s[o++] = (char)(0xe0u | (u >> 12));
+          s[o++] = (char)(0x80u | ((u >> 6) & 0x3fu));
+          s[o++] = (char)(0x80u | (u & 0x3fu));
+        }
+      }
+      s[o] = 0;
+      *ty_out = "str";
+      *val_out = s;
       return 0;
     }
     default:
@@ -1509,23 +1653,33 @@ static int decode_constant_row(const Winmd *w, uint32_t ci, uint32_t has_const_s
 
 static int const_ent_push_unique(ConstEnt **arr, uint32_t *len, uint32_t *cap,
                                  const char *name, const char *ty,
-                                 const char val[32]) {
+                                 char *val) {
   uint32_t j;
   for (j = 0; j < *len; j++) {
-    if (strcmp((*arr)[j].name, name) == 0) return 0;
+    if (strcmp((*arr)[j].name, name) == 0) {
+      free(val);
+      return 0;
+    }
   }
   if (*len == *cap) {
     uint32_t ncap = *cap ? (*cap) * 2u : 32u;
     ConstEnt *nb = (ConstEnt *)realloc(*arr, (size_t)ncap * sizeof(ConstEnt));
-    if (!nb) return -1;
+    if (!nb) { free(val); return -1; }
     *arr = nb;
     *cap = ncap;
   }
   (*arr)[*len].name = name;
   (*arr)[*len].ty = ty;
-  memcpy((*arr)[*len].value, val, 32);
+  (*arr)[*len].value = val;
   (*len)++;
   return 1;
+}
+
+static void free_const_ents(ConstEnt *arr, uint32_t n) {
+  uint32_t i;
+  if (!arr) return;
+  for (i = 0; i < n; i++) free(arr[i].value);
+  free(arr);
 }
 
 static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
@@ -1574,14 +1728,14 @@ static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
         uint32_t fflags = ru16(fr);
         uint32_t crow = const_of_field[fi];
         const char *fname, *ty = NULL;
-        char val[32];
+        char *val = NULL;
         if (!(fflags & 0x40u) || crow == 0) continue; /* not Literal / no Constant */
         fname = str_at(w, ridx(fr + 2, S));
         if (!fname || !fname[0]) continue;
-        if (decode_constant_row(w, crow, has_const_sz, &ty, val) != 0) continue;
+        if (decode_constant_row(w, crow, has_const_sz, &ty, &val) != 0) continue;
         if (const_ent_push_unique(&out, &len, &cap, fname, ty, val) < 0) {
           free(const_of_field);
-          free(out);
+          free_const_ents(out, len);
           return NULL;
         }
       }
@@ -1594,7 +1748,7 @@ static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
       const uint8_t *fr;
       uint32_t fflags, crow = const_of_field[i];
       const char *fname, *ty = NULL;
-      char val[32];
+      char *val = NULL;
       int r;
       if (crow == 0) continue;
       fr = w->tdata[T_Field] + (size_t)(i - 1) * w->rsz[T_Field];
@@ -1602,11 +1756,11 @@ static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
       if (!(fflags & 0x40u)) continue; /* Literal */
       fname = str_at(w, ridx(fr + 2, S));
       if (wanted_idx(fname, cfilt, nc) < 0) continue;
-      if (decode_constant_row(w, crow, has_const_sz, &ty, val) != 0) continue;
+      if (decode_constant_row(w, crow, has_const_sz, &ty, &val) != 0) continue;
       r = const_ent_push_unique(&out, &len, &cap, fname, ty, val);
       if (r < 0) {
         free(const_of_field);
-        free(out);
+        free_const_ents(out, len);
         return NULL;
       }
       if (r > 0) {
@@ -2357,11 +2511,17 @@ static char **split_csv(char *s, int *out_n) {
 /* ---------- Persistent in-process WinMD index cache ---------- */
 
 typedef struct {
+  uint32_t blob_idx;
+  uint32_t next;
+} BfBlobNode;
+
+typedef struct {
   char *path;
   char *raw;
   size_t raw_len;
   Winmd w;
   uint32_t method_rows;
+  uint32_t field_rows;
   uint32_t ntdef;
   uint32_t *dll_of;          /* [method_rows + 1]: ModuleRef row for MethodDef */
   uint8_t *sle_of;           /* [method_rows + 1]: ImplMap SupportsLastError (0x40) */
@@ -2370,6 +2530,19 @@ typedef struct {
   uint32_t *typedef_doc_blob;/* [ntdef + 1]: DocumentationAttribute blob idx */
   uint32_t *method_os_blob;  /* [method_rows + 1]: SupportedOSPlatformAttribute blob idx */
   uint32_t *typedef_os_blob; /* [ntdef + 1]: SupportedOSPlatformAttribute blob idx */
+  uint32_t *field_guid_blob; /* [field_rows + 1]: GuidAttribute blob idx */
+  uint32_t *field_const_blob;/* [field_rows + 1]: ConstantAttribute blob idx */
+  uint32_t *field_bf_head;   /* [field_rows + 1]: 1-based head index into bf_nodes */
+  BfBlobNode *bf_nodes;
+  uint32_t bf_len;
+  uint32_t bf_cap;
+  uint32_t *guid_fields;     /* 1-based Field indices with GuidAttribute */
+  uint32_t n_guid_fields;
+  uint32_t *guid_typedefs;   /* 1-based non-interface TypeDef indices with GuidAttribute */
+  uint32_t n_guid_typedefs;
+  uint32_t *typedef_guid_blob;/* [ntdef + 1]: GuidAttribute blob idx */
+  uint32_t *const_fields;    /* 1-based Field indices with ConstantAttribute */
+  uint32_t n_const_fields;
   StructSizeCtx cx;
   int has_cx;
   int ready;
@@ -2454,6 +2627,14 @@ static void winmd_cache_clear(void) {
   free(g_winmd_cache.method_os_blob);
   free(g_winmd_cache.typedef_os_blob);
   free(g_winmd_cache.method_doc_blob);
+  free(g_winmd_cache.field_guid_blob);
+  free(g_winmd_cache.field_const_blob);
+  free(g_winmd_cache.field_bf_head);
+  free(g_winmd_cache.bf_nodes);
+  free(g_winmd_cache.guid_fields);
+  free(g_winmd_cache.guid_typedefs);
+  free(g_winmd_cache.typedef_guid_blob);
+  free(g_winmd_cache.const_fields);
   free(g_winmd_cache.method_by_name);
   free(g_winmd_cache.dll_of);
   free(g_winmd_cache.sle_of);
@@ -2487,6 +2668,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
   method_rows = rows(&g_winmd_cache.w, T_MethodDef);
   ntdef = rows(&g_winmd_cache.w, T_TypeDef);
   g_winmd_cache.method_rows = method_rows;
+  g_winmd_cache.field_rows = rows(&g_winmd_cache.w, T_Field);
   g_winmd_cache.ntdef = ntdef;
   g_winmd_cache.dll_of = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.sle_of = (uint8_t *)calloc(method_rows + 1u, 1u);
@@ -2495,10 +2677,16 @@ static WinmdCache *winmd_cache_get(const char *path) {
   g_winmd_cache.typedef_doc_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
   g_winmd_cache.method_os_blob = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.typedef_os_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
+  g_winmd_cache.field_guid_blob = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.field_const_blob = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.field_bf_head = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.typedef_guid_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
   if (!g_winmd_cache.path || !g_winmd_cache.dll_of || !g_winmd_cache.sle_of ||
       !g_winmd_cache.method_by_name ||
       !g_winmd_cache.method_doc_blob || !g_winmd_cache.typedef_doc_blob ||
-      !g_winmd_cache.method_os_blob || !g_winmd_cache.typedef_os_blob) {
+      !g_winmd_cache.method_os_blob || !g_winmd_cache.typedef_os_blob ||
+      !g_winmd_cache.field_guid_blob || !g_winmd_cache.field_const_blob ||
+      !g_winmd_cache.field_bf_head || !g_winmd_cache.typedef_guid_blob) {
     g_winmd_cache.ready = 1;
     winmd_cache_clear();
     return NULL;
@@ -2537,6 +2725,9 @@ static WinmdCache *winmd_cache_get(const char *path) {
     uint32_t hca_max = max3(method_rows, rows(w, T_Field), rows(w, T_TypeRef));
     uint32_t has_ca, ca_type, mrp_sz;
     uint32_t doc_attr_ms = 0, doc_attr_me = 0, os_attr_ms = 0, os_attr_me = 0;
+    uint32_t guid_attr_ms = 0, guid_attr_me = 0, const_attr_ms = 0, const_attr_me = 0;
+    uint32_t bf_attr_ms = 0, bf_attr_me = 0;
+    uint32_t gf_cap = 0, gt_cap = 0, cf_cap = 0;
     hca_max = max3(hca_max, ntdef, rows(w, T_Param));
     hca_max = max3(hca_max, rows(w, T_Module), rows(w, T_ModuleRef));
     hca_max = max3(hca_max, rows(w, T_Assembly), rows(w, T_AssemblyRef));
@@ -2554,6 +2745,12 @@ static WinmdCache *winmd_cache_get(const char *path) {
         typedef_method_range(w, i, &doc_attr_ms, &doc_attr_me);
       else if (os_attr_ms == 0u && strcmp(tn, "SupportedOSPlatformAttribute") == 0)
         typedef_method_range(w, i, &os_attr_ms, &os_attr_me);
+      else if (guid_attr_ms == 0u && strcmp(tn, "GuidAttribute") == 0)
+        typedef_method_range(w, i, &guid_attr_ms, &guid_attr_me);
+      else if (const_attr_ms == 0u && strcmp(tn, "ConstantAttribute") == 0)
+        typedef_method_range(w, i, &const_attr_ms, &const_attr_me);
+      else if (bf_attr_ms == 0u && strcmp(tn, "NativeBitfieldAttribute") == 0)
+        typedef_method_range(w, i, &bf_attr_ms, &bf_attr_me);
     }
     for (i = 0; i < nca; i++) {
       const uint8_t *row = w->tdata[T_CustomAttribute] + (size_t)i * w->rsz[T_CustomAttribute];
@@ -2561,9 +2758,10 @@ static WinmdCache *winmd_cache_get(const char *path) {
       uint32_t ptag = parent & 0x1fu;
       uint32_t pidx = parent >> 5;
       uint32_t catype, ctag, cidx, val_idx;
-      int kind = 0; /* 1 = Documentation, 2 = SupportedOSPlatform */
-      if (ptag != 0u && ptag != 3u) continue;
+      int kind = 0; /* 1=Doc, 2=OS, 3=Guid, 4=Constant, 5=NativeBitfield */
+      if (ptag != 0u && ptag != 1u && ptag != 3u) continue;
       if (ptag == 0u && (pidx < 1u || pidx > method_rows)) continue;
+      if (ptag == 1u && (pidx < 1u || pidx > g_winmd_cache.field_rows)) continue;
       if (ptag == 3u && (pidx < 1u || pidx > ntdef)) continue;
       catype = ridx(row + has_ca, ca_type);
       ctag = catype & 7u;
@@ -2576,18 +2774,66 @@ static WinmdCache *winmd_cache_get(const char *path) {
         const char *an = NULL;
         if (mtag == 0u && midx >= 1u && midx <= ntdef) an = typedef_name_at(w, midx);
         else if (mtag == 1u && midx >= 1u && midx <= rows(w, T_TypeRef)) an = typeref_name_at(w, midx);
-        if (an && strcmp(an, "DocumentationAttribute") == 0) kind = 1;
-        else if (an && strcmp(an, "SupportedOSPlatformAttribute") == 0) kind = 2;
-      } else if (ctag == 2u && doc_attr_ms != 0u &&
-                 cidx >= doc_attr_ms && cidx < doc_attr_me) {
-        kind = 1;
-      } else if (ctag == 2u && os_attr_ms != 0u &&
-                 cidx >= os_attr_ms && cidx < os_attr_me) {
-        kind = 2;
+        if (an) {
+          if (strcmp(an, "DocumentationAttribute") == 0) kind = 1;
+          else if (strcmp(an, "SupportedOSPlatformAttribute") == 0) kind = 2;
+          else if (strcmp(an, "GuidAttribute") == 0) kind = 3;
+          else if (strcmp(an, "ConstantAttribute") == 0) kind = 4;
+          else if (strcmp(an, "NativeBitfieldAttribute") == 0) kind = 5;
+        }
+      } else if (ctag == 2u) {
+        if (doc_attr_ms != 0u && cidx >= doc_attr_ms && cidx < doc_attr_me) kind = 1;
+        else if (os_attr_ms != 0u && cidx >= os_attr_ms && cidx < os_attr_me) kind = 2;
+        else if (guid_attr_ms != 0u && cidx >= guid_attr_ms && cidx < guid_attr_me) kind = 3;
+        else if (const_attr_ms != 0u && cidx >= const_attr_ms && cidx < const_attr_me) kind = 4;
+        else if (bf_attr_ms != 0u && cidx >= bf_attr_ms && cidx < bf_attr_me) kind = 5;
       }
       if (kind == 0) continue;
       val_idx = ridx(row + has_ca + ca_type, B);
-      {
+      if (ptag == 1u) {
+        if (kind == 3 && g_winmd_cache.field_guid_blob[pidx] == 0u) {
+          g_winmd_cache.field_guid_blob[pidx] = val_idx;
+          if (g_winmd_cache.n_guid_fields == gf_cap) {
+            uint32_t nc = gf_cap ? gf_cap * 2u : 256u;
+            uint32_t *nb = (uint32_t *)realloc(g_winmd_cache.guid_fields, (size_t)nc * sizeof(uint32_t));
+            if (nb) { g_winmd_cache.guid_fields = nb; gf_cap = nc; }
+          }
+          if (g_winmd_cache.n_guid_fields < gf_cap)
+            g_winmd_cache.guid_fields[g_winmd_cache.n_guid_fields++] = pidx;
+        } else if (kind == 4 && g_winmd_cache.field_const_blob[pidx] == 0u) {
+          g_winmd_cache.field_const_blob[pidx] = val_idx;
+          if (g_winmd_cache.n_const_fields == cf_cap) {
+            uint32_t nc = cf_cap ? cf_cap * 2u : 256u;
+            uint32_t *nb = (uint32_t *)realloc(g_winmd_cache.const_fields, (size_t)nc * sizeof(uint32_t));
+            if (nb) { g_winmd_cache.const_fields = nb; cf_cap = nc; }
+          }
+          if (g_winmd_cache.n_const_fields < cf_cap)
+            g_winmd_cache.const_fields[g_winmd_cache.n_const_fields++] = pidx;
+        } else if (kind == 5) {
+          if (g_winmd_cache.bf_len == g_winmd_cache.bf_cap) {
+            uint32_t nc = g_winmd_cache.bf_cap ? g_winmd_cache.bf_cap * 2u : 256u;
+            BfBlobNode *nb = (BfBlobNode *)realloc(g_winmd_cache.bf_nodes, (size_t)nc * sizeof(BfBlobNode));
+            if (nb) { g_winmd_cache.bf_nodes = nb; g_winmd_cache.bf_cap = nc; }
+          }
+          if (g_winmd_cache.bf_len < g_winmd_cache.bf_cap) {
+            uint32_t ni = g_winmd_cache.bf_len++;
+            g_winmd_cache.bf_nodes[ni].blob_idx = val_idx;
+            g_winmd_cache.bf_nodes[ni].next = g_winmd_cache.field_bf_head[pidx];
+            g_winmd_cache.field_bf_head[pidx] = ni + 1u; /* 1-based */
+          }
+        }
+      } else if (kind == 3 && ptag == 3u) {
+        if (g_winmd_cache.typedef_guid_blob[pidx] == 0u) {
+          g_winmd_cache.typedef_guid_blob[pidx] = val_idx;
+          if (g_winmd_cache.n_guid_typedefs == gt_cap) {
+            uint32_t nc = gt_cap ? gt_cap * 2u : 256u;
+            uint32_t *nb = (uint32_t *)realloc(g_winmd_cache.guid_typedefs, (size_t)nc * sizeof(uint32_t));
+            if (nb) { g_winmd_cache.guid_typedefs = nb; gt_cap = nc; }
+          }
+          if (g_winmd_cache.n_guid_typedefs < gt_cap)
+            g_winmd_cache.guid_typedefs[g_winmd_cache.n_guid_typedefs++] = pidx;
+        }
+      } else if (kind == 1 || kind == 2) {
         uint32_t *mslot = kind == 1 ? g_winmd_cache.method_doc_blob : g_winmd_cache.method_os_blob;
         uint32_t *tslot = kind == 1 ? g_winmd_cache.typedef_doc_blob : g_winmd_cache.typedef_os_blob;
         if (ptag == 0u && mslot[pidx] == 0u) mslot[pidx] = val_idx;
@@ -2603,10 +2849,358 @@ static WinmdCache *winmd_cache_get(const char *path) {
   return &g_winmd_cache;
 }
 
+static int cmp_guid_const(const void *a, const void *b) {
+  return strcmp(((const GuidConstEnt *)a)->name, ((const GuidConstEnt *)b)->name);
+}
+
+static int cmp_pkey(const void *a, const void *b) {
+  return strcmp(((const PropertyKeyEnt *)a)->name, ((const PropertyKeyEnt *)b)->name);
+}
+
+static void free_guid_consts(GuidConstEnt *ents, uint32_t n) {
+  uint32_t i;
+  if (!ents) return;
+  for (i = 0; i < n; i++) free((void *)ents[i].name);
+  free(ents);
+}
+
+static GuidConstEnt *extract_guid_consts(WinmdCache *wc, char **gfilt, int ng,
+                                         uint32_t *out_n) {
+  const Winmd *w = &wc->w;
+  uint32_t S = ssz(w), i, len = 0, cap = 0;
+  GuidConstEnt *out = NULL;
+  *out_n = 0;
+  if (ng <= 0 || (wc->n_guid_fields == 0 && wc->n_guid_typedefs == 0)) return NULL;
+  for (i = 0; i < wc->n_guid_fields; i++) {
+    uint32_t fi = wc->guid_fields[i];
+    const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1u) * w->rsz[T_Field];
+    const char *fname;
+    uint32_t blen = 0, j;
+    const uint8_t *blob;
+    int dup = 0;
+    if (!(ru16(fr) & 0x10u)) continue; /* static only */
+    fname = str_at(w, ridx(fr + 2, S));
+    if (!fname || !fname[0] || wanted_idx(fname, gfilt, ng) < 0) continue;
+    blob = blob_at(w, wc->field_guid_blob[fi], &blen);
+    if (!blob || blen < 18u || blob[0] != 0x01u || blob[1] != 0x00u) continue;
+    for (j = 0; j < len; j++) {
+      if (strcmp(out[j].name, fname) == 0) { dup = 1; break; }
+    }
+    if (dup) continue;
+    if (len == cap) {
+      uint32_t ncap = cap ? cap * 2u : 32u;
+      GuidConstEnt *nb = (GuidConstEnt *)realloc(out, (size_t)ncap * sizeof(GuidConstEnt));
+      if (!nb) { free_guid_consts(out, len); return NULL; }
+      out = nb; cap = ncap;
+    }
+    out[len].name = strdup(fname);
+    out[len].data1 = ru32(blob + 2);
+    out[len].data2 = (uint16_t)ru16(blob + 6);
+    out[len].data3 = (uint16_t)ru16(blob + 8);
+    memcpy(out[len].data4, blob + 10, 8);
+    len++;
+  }
+  for (i = 0; i < wc->n_guid_typedefs; i++) {
+    uint32_t ti = wc->guid_typedefs[i];
+    const uint8_t *td = w->tdata[T_TypeDef] + (size_t)(ti - 1u) * w->rsz[T_TypeDef];
+    uint32_t tdflags = ru32(td);
+    const char *tname;
+    char clsid_buf[256];
+    const char *emit_name = NULL;
+    uint32_t blen = 0, j;
+    const uint8_t *blob;
+    int dup = 0;
+    if (tdflags & 0x20u) continue; /* skip Interface TypeDefs; handle coclasses/classes */
+    tname = typedef_name_at(w, ti);
+    if (!tname || !tname[0]) continue;
+    if (wanted_idx(tname, gfilt, ng) >= 0) {
+      emit_name = tname;
+    } else if (strlen(tname) + 6 < sizeof(clsid_buf)) {
+      snprintf(clsid_buf, sizeof(clsid_buf), "CLSID_%s", tname);
+      if (wanted_idx(clsid_buf, gfilt, ng) >= 0) emit_name = clsid_buf;
+    }
+    if (!emit_name) continue;
+    blob = blob_at(w, wc->typedef_guid_blob[ti], &blen);
+    if (!blob || blen < 18u || blob[0] != 0x01u || blob[1] != 0x00u) continue;
+    for (j = 0; j < len; j++) {
+      if (strcmp(out[j].name, emit_name) == 0) { dup = 1; break; }
+    }
+    if (dup) continue;
+    if (len == cap) {
+      uint32_t ncap = cap ? cap * 2u : 32u;
+      GuidConstEnt *nb = (GuidConstEnt *)realloc(out, (size_t)ncap * sizeof(GuidConstEnt));
+      if (!nb) { free_guid_consts(out, len); return NULL; }
+      out = nb; cap = ncap;
+    }
+    out[len].name = strdup(emit_name);
+    out[len].data1 = ru32(blob + 2);
+    out[len].data2 = (uint16_t)ru16(blob + 6);
+    out[len].data3 = (uint16_t)ru16(blob + 8);
+    memcpy(out[len].data4, blob + 10, 8);
+    len++;
+  }
+  if (len == 0) { free(out); return NULL; }
+  qsort(out, len, sizeof(GuidConstEnt), cmp_guid_const);
+  *out_n = len;
+  return out;
+}
+
+static int parse_pkey_constant_str(const char *s, uint32_t slen,
+                                   uint32_t *d1, uint16_t *d2, uint16_t *d3,
+                                   uint8_t d4[8], uint32_t *pid) {
+  char buf[128];
+  const char *p;
+  unsigned long vals[12];
+  int k;
+  if (!s || slen == 0 || slen >= sizeof(buf)) return -1;
+  memcpy(buf, s, slen);
+  buf[slen] = 0;
+  p = buf;
+  while (*p && *p != '{') p++;
+  if (*p != '{') return -1;
+  p++;
+  for (k = 0; k < 12; k++) {
+    char *endp = NULL;
+    while (*p == ' ' || *p == '\t' || *p == ',' || *p == '}') p++;
+    if (!(*p >= '0' && *p <= '9')) return -1;
+    vals[k] = strtoul(p, &endp, 10);
+    if (endp == p) return -1;
+    p = endp;
+  }
+  *d1 = (uint32_t)vals[0];
+  *d2 = (uint16_t)vals[1];
+  *d3 = (uint16_t)vals[2];
+  for (k = 0; k < 8; k++) d4[k] = (uint8_t)vals[3 + k];
+  *pid = (uint32_t)vals[11];
+  return 0;
+}
+
+static PropertyKeyEnt *extract_property_keys(WinmdCache *wc, char **pkfilt, int npk,
+                                             uint32_t *out_n) {
+  const Winmd *w = &wc->w;
+  uint32_t S = ssz(w), i, len = 0, cap = 0;
+  PropertyKeyEnt *out = NULL;
+  *out_n = 0;
+  if (npk <= 0 || wc->n_const_fields == 0) return NULL;
+  for (i = 0; i < wc->n_const_fields; i++) {
+    uint32_t fi = wc->const_fields[i];
+    const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1u) * w->rsz[T_Field];
+    const char *fname, *cstr = NULL;
+    uint32_t clen = 0, j, d1 = 0, pid = 0;
+    uint16_t d2 = 0, d3 = 0;
+    uint8_t d4[8];
+    int dup = 0;
+    if (!(ru16(fr) & 0x10u)) continue;
+    fname = str_at(w, ridx(fr + 2, S));
+    if (!fname || !fname[0] || wanted_idx(fname, pkfilt, npk) < 0) continue;
+    if (!decode_doc_url(w, wc->field_const_blob[fi], &cstr, &clen)) continue;
+    if (parse_pkey_constant_str(cstr, clen, &d1, &d2, &d3, d4, &pid) != 0) continue;
+    for (j = 0; j < len; j++) {
+      if (strcmp(out[j].name, fname) == 0) { dup = 1; break; }
+    }
+    if (dup) continue;
+    if (len == cap) {
+      uint32_t ncap = cap ? cap * 2u : 32u;
+      PropertyKeyEnt *nb = (PropertyKeyEnt *)realloc(out, (size_t)ncap * sizeof(PropertyKeyEnt));
+      if (!nb) { free(out); return NULL; }
+      out = nb; cap = ncap;
+    }
+    out[len].name = fname;
+    out[len].data1 = d1;
+    out[len].data2 = d2;
+    out[len].data3 = d3;
+    memcpy(out[len].data4, d4, 8);
+    out[len].pid = pid;
+    len++;
+  }
+  if (len == 0) { free(out); return NULL; }
+  qsort(out, len, sizeof(PropertyKeyEnt), cmp_pkey);
+  *out_n = len;
+  return out;
+}
+
+static int parse_array_field_info(StructSizeCtx *cx, const uint8_t *sig, uint32_t sig_len,
+                                  uint32_t parent_td, const uint8_t **elem_sig_out,
+                                  uint32_t *elem_sig_len_out, uint32_t *elem_sz_out,
+                                  uint32_t *total_len_out) {
+  const uint8_t *p = sig, *end = sig + sig_len;
+  uint32_t esz = 0, eal = 1, rank = 0, nsizes = 0, total = 1, k;
+  const uint8_t *esig;
+  if (p >= end || *p++ != 0x06u) return -1;
+  while (p < end && (*p == 0x1fu || *p == 0x20u)) {
+    uint32_t dummy;
+    p++;
+    if (dec_u(&p, end, &dummy)) return -1;
+  }
+  if (p >= end || *p++ != 0x14u) return -1;
+  esig = p;
+  if (sizeof_type_sig(cx, &p, end, parent_td, 0, &esz, &eal) != 0) return -1;
+  *elem_sig_len_out = (uint32_t)(p - esig);
+  if (dec_u(&p, end, &rank) || dec_u(&p, end, &nsizes) || rank == 0 || nsizes == 0) return -1;
+  for (k = 0; k < nsizes; k++) {
+    uint32_t dim = 0;
+    if (dec_u(&p, end, &dim) || dim == 0 || total > STRUCT_SIZE_MAX / dim) return -1;
+    total *= dim;
+  }
+  *elem_sig_out = esig;
+  *elem_sz_out = esz;
+  *total_len_out = total;
+  return 0;
+}
+
+static void collect_struct_meta_rec(WinmdCache *wc, const char *root_name, uint32_t ti,
+                                    uint32_t base_off, int depth,
+                                    StructFieldEnt **sf_out, uint32_t *sf_len, uint32_t *sf_cap,
+                                    BitfieldEnt **bf_out, uint32_t *bf_len, uint32_t *bf_cap) {
+  StructSizeCtx *cx = &wc->cx;
+  const Winmd *w = &wc->w;
+  uint32_t S = ssz(w), B = bsz(w);
+  const uint8_t *td = w->tdata[T_TypeDef] + (size_t)(ti - 1u) * w->rsz[T_TypeDef];
+  uint32_t flags = ru32(td);
+  const char *tname = typedef_name_at(w, ti);
+  int is_union = ((flags & 0x18u) == 0x10u) || (strstr(tname, "Union") != NULL);
+  uint32_t pack = cx->pack_of[ti] ? cx->pack_of[ti] : 8u;
+  uint32_t fs, fe, fi, offset = 0;
+  if (depth > 8) return;
+  typedef_field_range(cx, ti, &fs, &fe);
+  for (fi = fs; fi < fe; fi++) {
+    const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1u) * w->rsz[T_Field];
+    uint32_t fflags = ru16(fr);
+    const char *fname;
+    uint32_t sig_idx, sig_len = 0, fsz = 0, fal = 1, foff = 0, sub_td;
+    const uint8_t *sig;
+    const uint8_t *esig = NULL;
+    uint32_t esig_len = 0, esz = 0, alen = 0;
+    uint32_t node_idx;
+    if (fflags & 0x10u) continue;
+    fname = str_at(w, ridx(fr + 2, S));
+    sig_idx = ridx(fr + 2 + S, B);
+    sig = blob_at(w, sig_idx, &sig_len);
+    if (!sig || sizeof_field_sig(cx, sig, sig_len, ti, 0, &fsz, &fal) != 0)
+      break;
+    if (fal > pack) fal = pack;
+    if (cx->field_layout_off && cx->field_layout_off[fi] >= 0) {
+      foff = (uint32_t)cx->field_layout_off[fi];
+    } else if (is_union) {
+      foff = 0;
+    } else {
+      offset = align_up_u32(offset, fal);
+      foff = offset;
+      offset += fsz;
+    }
+    if (parse_array_field_info(cx, sig, sig_len, ti, &esig, &esig_len, &esz, &alen) != 0) {
+      esig = sig + 1;
+      esig_len = sig_len > 1 ? sig_len - 1 : 0;
+      esz = fsz;
+      alen = 0;
+    }
+    /* Emit StructFieldEnt for top-level fields OR fixed inline arrays inside anon structs. */
+    if ((depth == 0 || alen > 0) && field_name_ok(fname) && esig_len > 0) {
+      if (*sf_len == *sf_cap) {
+        uint32_t nc = *sf_cap ? (*sf_cap) * 2u : 64u;
+        StructFieldEnt *nb = (StructFieldEnt *)realloc(*sf_out, (size_t)nc * sizeof(StructFieldEnt));
+        if (!nb) return;
+        *sf_out = nb; *sf_cap = nc;
+      }
+      (*sf_out)[*sf_len].struct_name = root_name;
+      (*sf_out)[*sf_len].field_name = fname;
+      (*sf_out)[*sf_len].offset = base_off + foff;
+      (*sf_out)[*sf_len].size = fsz;
+      (*sf_out)[*sf_len].sig = esig;
+      (*sf_out)[*sf_len].sig_len = esig_len;
+      (*sf_out)[*sf_len].parent_td = ti;
+      (*sf_out)[*sf_len].array_len = alen;
+      (*sf_out)[*sf_len].elem_size = esz;
+      (*sf_len)++;
+    }
+    /* Extract [NativeBitfield(name, offset, length)] attributes on this field. */
+    node_idx = (fi <= wc->field_rows && wc->field_bf_head) ? wc->field_bf_head[fi] : 0u;
+    while (node_idx != 0u) {
+      BfBlobNode *node = &wc->bf_nodes[node_idx - 1u];
+      uint32_t blen = 0, nlen = 0;
+      const uint8_t *blob = blob_at(w, node->blob_idx, &blen), *bp, *bend;
+      if (blob && blen >= 20u && blob[0] == 0x01u && blob[1] == 0x00u) {
+        bp = blob + 2; bend = blob + blen;
+        if (dec_u(&bp, bend, &nlen) == 0 && nlen > 0 && nlen < 64 && bp + nlen + 16 <= bend) {
+          char *bfname = (char *)malloc(nlen + 1u);
+          if (bfname) {
+            uint64_t bit_off = 0, bit_len = 0;
+            memcpy(bfname, bp, nlen);
+            bfname[nlen] = 0;
+            bp += nlen;
+            bit_off = (uint64_t)ru32(bp) | ((uint64_t)ru32(bp + 4) << 32);
+            bit_len = (uint64_t)ru32(bp + 8) | ((uint64_t)ru32(bp + 12) << 32);
+            if (*bf_len == *bf_cap) {
+              uint32_t nc = *bf_cap ? (*bf_cap) * 2u : 32u;
+              BitfieldEnt *nb = (BitfieldEnt *)realloc(*bf_out, (size_t)nc * sizeof(BitfieldEnt));
+              if (nb) { *bf_out = nb; *bf_cap = nc; }
+              else { free(bfname); bfname = NULL; }
+            }
+            if (bfname && *bf_len < *bf_cap) {
+              (*bf_out)[*bf_len].struct_name = root_name;
+              (*bf_out)[*bf_len].field_name = bfname;
+              (*bf_out)[*bf_len].byte_offset = base_off + foff;
+              (*bf_out)[*bf_len].bit_offset = (uint32_t)bit_off;
+              (*bf_out)[*bf_len].bit_length = (uint32_t)bit_len;
+              (*bf_len)++;
+            }
+          }
+        }
+      }
+      node_idx = node->next;
+    }
+    sub_td = field_valuetype_td(cx, sig, sig_len, ti);
+    if (sub_td != 0u && sub_td != ti && closure_is_anon(typedef_name_at(w, sub_td))) {
+      collect_struct_meta_rec(wc, root_name, sub_td, base_off + foff, depth + 1,
+                              sf_out, sf_len, sf_cap, bf_out, bf_len, bf_cap);
+    }
+  }
+}
+
+static void extract_struct_fields_and_bitfields(WinmdCache *wc, const uint8_t *ref_td,
+                                                StructFieldEnt **out_sf, uint32_t *out_nsf,
+                                                BitfieldEnt **out_bf, uint32_t *out_nbf) {
+  const Winmd *w = &wc->w;
+  uint32_t ntdef = rows(w, T_TypeDef), S = ssz(w), ti;
+  StructFieldEnt *sf = NULL;
+  BitfieldEnt *bf = NULL;
+  uint32_t nsf = 0, sf_cap = 0, nbf = 0, bf_cap = 0;
+  *out_sf = NULL; *out_nsf = 0;
+  *out_bf = NULL; *out_nbf = 0;
+  if (!ref_td || !wc->has_cx) return;
+  for (ti = 1; ti <= ntdef; ti++) {
+    uint32_t fs, fe, fi, n_inst = 0;
+    const char *tname, *ename, *first_fname = NULL;
+    int sz;
+    if (!ref_td[ti]) continue;
+    tname = typedef_name_at(w, ti);
+    ename = typedef_extends_name(&wc->cx, ti);
+    if (strcmp(ename, "ValueType") != 0) continue;
+    sz = sizeof_typedef_x64(&wc->cx, ti, 0);
+    if (sz <= 0) continue;
+    if (!struct_size_is_whitelist(tname) && !struct_size_name_ok(tname, (uint32_t)sz))
+      continue;
+    typedef_field_range(&wc->cx, ti, &fs, &fe);
+    for (fi = fs; fi < fe; fi++) {
+      const uint8_t *fr = w->tdata[T_Field] + (size_t)(fi - 1u) * w->rsz[T_Field];
+      if (ru16(fr) & 0x10u) continue;
+      if (n_inst == 0) first_fname = str_at(w, ridx(fr + 2, S));
+      n_inst++;
+    }
+    if (n_inst == 0) continue;
+    if (n_inst == 1 && first_fname && strcmp(first_fname, "Value") == 0) continue;
+    collect_struct_meta_rec(wc, tname, ti, 0u, 0, &sf, &nsf, &sf_cap, &bf, &nbf, &bf_cap);
+  }
+  *out_sf = sf; *out_nsf = nsf;
+  *out_bf = bf; *out_nbf = nbf;
+}
+
 static char *extract_winmd_json(const char *path, char **filt, int nf,
                                 char **cfilt, int nc, char **efilt, int ne,
                                 char **ifilt, int ni, char **lfilt, int nl,
-                                int depth) {
+                                int depth, char **gfilt, int ng,
+                                char **pkfilt, int npk) {
+  (void)gfilt; (void)ng; (void)pkfilt; (void)npk;
   WinmdCache *wc = winmd_cache_get(path);
   Buf b = {0};
   uint32_t i, S, B, method_rows, ntdef;
@@ -2616,7 +3210,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
   MethodBest *by_name = NULL;
   uint32_t by_name_cap = 0, by_name_len = 0;
   int first = 1;
-  int scan_methods = (nf > 0) || (nc == 0 && ne == 0 && ni == 0);
+  int scan_methods = (nf > 0) || (nc == 0 && ne == 0 && ni == 0 && ng == 0 && npk == 0);
   if (!wc) return NULL;
   Winmd w = wc->w;
   S = ssz(&w); B = bsz(&w);
@@ -2754,7 +3348,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
         bputs(&b, ",\"value\":"); bputj(&b, cents[j].value);
         bputc(&b, '}');
       }
-      free(cents);
+      free_const_ents(cents, nconst);
     }
     bputs(&b, "],\"struct_offsets\":[");
     for (j = 0; j < noff; j++) {
@@ -2888,18 +3482,56 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       }
     }
   }
-  bputs(&b, "},\"missing\":[]}");
+  bputs(&b, "},\"struct_fields\":[");
+  {
+    StructFieldEnt *sfs = NULL;
+    BitfieldEnt *bfs = NULL;
+    uint32_t nsf = 0, nbf = 0, j;
+    extract_struct_fields_and_bitfields(wc, ref_td, &sfs, &nsf, &bfs, &nbf);
+    for (j = 0; j < nsf; j++) {
+      const uint8_t *sp = sfs[j].sig;
+      const uint8_t *send = sfs[j].sig + sfs[j].sig_len;
+      char num[64];
+      if (j) bputc(&b, ',');
+      bputs(&b, "{\"struct\":"); bputj(&b, sfs[j].struct_name);
+      bputs(&b, ",\"field\":"); bputj(&b, sfs[j].field_name);
+      snprintf(num, sizeof num, ",\"offset\":%u,\"size\":%u,\"ty\":",
+               sfs[j].offset, sfs[j].size);
+      bputs(&b, num);
+      if (tw_type(&w, &sp, send, &b, 0, NULL, 0) != 0)
+        bputs(&b, "{\"kind\":\"unk\"}");
+      snprintf(num, sizeof num, ",\"array_len\":%u,\"elem_size\":%u}",
+               sfs[j].array_len, sfs[j].elem_size);
+      bputs(&b, num);
+    }
+    free(sfs);
+    bputs(&b, "],\"bitfields\":[");
+    for (j = 0; j < nbf; j++) {
+      char num[96];
+      if (j) bputc(&b, ',');
+      bputs(&b, "{\"struct\":"); bputj(&b, bfs[j].struct_name);
+      bputs(&b, ",\"field\":"); bputj(&b, bfs[j].field_name);
+      snprintf(num, sizeof num,
+               ",\"byte_offset\":%u,\"bit_offset\":%u,\"bit_length\":%u}",
+               bfs[j].byte_offset, bfs[j].bit_offset, bfs[j].bit_length);
+      bputs(&b, num);
+      free((void *)bfs[j].field_name);
+    }
+    free(bfs);
+  }
+  bputs(&b, "],\"missing\":[]}");
   free(ref_td);
   free(best);
   free(by_name);
   return b.data;
 }
 
-/* Same selection as extract_winmd_json; emit WIR5 bytes (+ trailing doc_urls). Caller frees Buf.data. */
+/* Same selection as extract_winmd_json; emit WIR5 bytes (+ trailing sections). Caller frees Buf.data. */
 static char *extract_winmd_wir(const char *path, char **filt, int nf,
                                char **cfilt, int nc, char **efilt, int ne,
                                char **ifilt, int ni, char **lfilt, int nl,
-                               int depth, size_t *out_len) {
+                               int depth, char **gfilt, int ng,
+                               char **pkfilt, int npk, size_t *out_len) {
   WinmdCache *wc = winmd_cache_get(path);
   Buf b = {0};
   uint32_t i, S, B, method_rows, ntdef;
@@ -2908,7 +3540,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
   MethodBest *best = NULL;
   MethodBest *by_name = NULL;
   uint32_t by_name_cap = 0, by_name_len = 0;
-  int scan_methods = (nf > 0) || (nc == 0 && ne == 0 && ni == 0);
+  int scan_methods = (nf > 0) || (nc == 0 && ne == 0 && ni == 0 && ng == 0 && npk == 0);
   uint32_t size_count = 0;
   if (out_len) *out_len = 0;
   if (!wc) return NULL;
@@ -3061,7 +3693,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       wir_str(&b, cents[j].ty);
       wir_str(&b, cents[j].value);
     }
-    free(cents);
+    free_const_ents(cents, nconst);
 
     wir_u32(&b, noff);
     for (j = 0; j < noff; j++) {
@@ -3196,6 +3828,67 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       b.data[os_count_pos + 2] = (char)((nos >> 16) & 0xff);
       b.data[os_count_pos + 3] = (char)((nos >> 24) & 0xff);
     }
+    /* Trailing guids (WIN-05). */
+    {
+      uint32_t nguid = 0, k;
+      GuidConstEnt *gents = extract_guid_consts(wc, gfilt, ng, &nguid);
+      wir_u32(&b, nguid);
+      for (j = 0; j < nguid; j++) {
+        wir_str(&b, gents[j].name);
+        wir_u32(&b, gents[j].data1);
+        wir_u16(&b, gents[j].data2);
+        wir_u16(&b, gents[j].data3);
+        for (k = 0; k < 8; k++) wir_u8(&b, gents[j].data4[k]);
+      }
+      free_guid_consts(gents, nguid);
+    }
+    /* Trailing property_keys (WIN-05). */
+    {
+      uint32_t npk_out = 0, k;
+      PropertyKeyEnt *pkents = extract_property_keys(wc, pkfilt, npk, &npk_out);
+      wir_u32(&b, npk_out);
+      for (j = 0; j < npk_out; j++) {
+        wir_str(&b, pkents[j].name);
+        wir_u32(&b, pkents[j].data1);
+        wir_u16(&b, pkents[j].data2);
+        wir_u16(&b, pkents[j].data3);
+        for (k = 0; k < 8; k++) wir_u8(&b, pkents[j].data4[k]);
+        wir_u32(&b, pkents[j].pid);
+      }
+      free(pkents);
+    }
+    /* Trailing struct_fields + bitfields (WIN-08 / WIN-04). */
+    {
+      StructFieldEnt *sfs = NULL;
+      BitfieldEnt *bfs = NULL;
+      uint32_t nsf = 0, nbf = 0;
+      extract_struct_fields_and_bitfields(wc, ref_td, &sfs, &nsf, &bfs, &nbf);
+      wir_u32(&b, nsf);
+      for (j = 0; j < nsf; j++) {
+        const uint8_t *sp = sfs[j].sig;
+        const uint8_t *send = sfs[j].sig + sfs[j].sig_len;
+        wir_str(&b, sfs[j].struct_name);
+        wir_str(&b, sfs[j].field_name);
+        wir_u32(&b, sfs[j].offset);
+        wir_u32(&b, sfs[j].size);
+        if (tw_type(&w, &sp, send, &b, 1, NULL, 0) != 0) {
+          wir_str(&b, "unk"); wir_str(&b, ""); wir_u8(&b, 0);
+        }
+        wir_u32(&b, sfs[j].array_len);
+        wir_u32(&b, sfs[j].elem_size);
+      }
+      free(sfs);
+      wir_u32(&b, nbf);
+      for (j = 0; j < nbf; j++) {
+        wir_str(&b, bfs[j].struct_name);
+        wir_str(&b, bfs[j].field_name);
+        wir_u32(&b, bfs[j].byte_offset);
+        wir_u32(&b, bfs[j].bit_offset);
+        wir_u32(&b, bfs[j].bit_length);
+        free((void *)bfs[j].field_name);
+      }
+      free(bfs);
+    }
   }
 
   free(ref_td);
@@ -3212,21 +3905,26 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
                                    moonbit_string_t enum_csv,
                                    moonbit_string_t iface_csv,
                                    moonbit_string_t layout_csv,
-                                   int32_t closure_depth) {
+                                   int32_t closure_depth,
+                                   moonbit_string_t guid_csv,
+                                   moonbit_string_t pkey_csv) {
   char *p = mbt_string_to_utf8(path, NULL);
   char *f = mbt_string_to_utf8(filter_csv, NULL);
   char *c = mbt_string_to_utf8(const_csv, NULL);
   char *e = mbt_string_to_utf8(enum_csv, NULL);
   char *iv = mbt_string_to_utf8(iface_csv, NULL);
   char *lv = mbt_string_to_utf8(layout_csv, NULL);
+  char *gv = mbt_string_to_utf8(guid_csv, NULL);
+  char *pv = mbt_string_to_utf8(pkey_csv, NULL);
   char **filt = NULL, **cfilt = NULL, **efilt = NULL, **ifilt = NULL, **lfilt = NULL;
-  int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0;
+  char **gfilt = NULL, **pkfilt = NULL;
+  int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0, ng = 0, npk = 0;
   size_t n = 0;
   char *wir;
   moonbit_bytes_t out;
   int32_t i;
   if (!p) {
-    free(f); free(c); free(e); free(iv); free(lv);
+    free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
     return moonbit_make_bytes(0, 0);
   }
   filt = split_csv(f, &nf);
@@ -3234,10 +3932,12 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   efilt = split_csv(e, &ne);
   ifilt = split_csv(iv, &ni);
   lfilt = split_csv(lv, &nl);
+  gfilt = split_csv(gv, &ng);
+  pkfilt = split_csv(pv, &npk);
   wir = extract_winmd_wir(p, filt, nf, cfilt, nc, efilt, ne, ifilt, ni, lfilt, nl,
-                          (int)closure_depth, &n);
-  free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt);
-  free(p); free(f); free(c); free(e); free(iv); free(lv);
+                          (int)closure_depth, gfilt, ng, pkfilt, npk, &n);
+  free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt); free(gfilt); free(pkfilt);
+  free(p); free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
   if (!wir || n == 0) {
     free(wir);
     return moonbit_make_bytes(0, 0);
@@ -3254,20 +3954,25 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
                                      moonbit_string_t const_csv,
                                      moonbit_string_t enum_csv,
                                      moonbit_string_t iface_csv,
-                                   moonbit_string_t layout_csv,
-                                   int32_t closure_depth) {
+                                     moonbit_string_t layout_csv,
+                                     int32_t closure_depth,
+                                     moonbit_string_t guid_csv,
+                                     moonbit_string_t pkey_csv) {
   char *p = mbt_string_to_utf8(path, NULL);
   char *f = mbt_string_to_utf8(filter_csv, NULL);
   char *c = mbt_string_to_utf8(const_csv, NULL);
   char *e = mbt_string_to_utf8(enum_csv, NULL);
   char *iv = mbt_string_to_utf8(iface_csv, NULL);
   char *lv = mbt_string_to_utf8(layout_csv, NULL);
+  char *gv = mbt_string_to_utf8(guid_csv, NULL);
+  char *pv = mbt_string_to_utf8(pkey_csv, NULL);
   char **filt = NULL, **cfilt = NULL, **efilt = NULL, **ifilt = NULL, **lfilt = NULL;
-  int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0;
+  char **gfilt = NULL, **pkfilt = NULL;
+  int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0, ng = 0, npk = 0;
   char *json;
   moonbit_string_t out;
   if (!p) {
-    free(f); free(c); free(e); free(iv); free(lv);
+    free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
     return utf8_to_mbt_string("{\"error\":\"bad path\"}", 20);
   }
   filt = split_csv(f, &nf);
@@ -3275,10 +3980,12 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
   efilt = split_csv(e, &ne);
   ifilt = split_csv(iv, &ni);
   lfilt = split_csv(lv, &nl);
+  gfilt = split_csv(gv, &ng);
+  pkfilt = split_csv(pv, &npk);
   json = extract_winmd_json(p, filt, nf, cfilt, nc, efilt, ne, ifilt, ni, lfilt, nl,
-                            (int)closure_depth);
-  free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt);
-  free(p); free(f); free(c); free(e); free(iv); free(lv);
+                            (int)closure_depth, gfilt, ng, pkfilt, npk);
+  free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt); free(gfilt); free(pkfilt);
+  free(p); free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
   if (!json) return utf8_to_mbt_string("{\"error\":\"parse failed\"}", 24);
   out = utf8_to_mbt_string(json, strlen(json));
   free(json);

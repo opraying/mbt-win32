@@ -12,7 +12,37 @@ pub const OFF_HTTP_CACHE_POLICY_SecondsToLive : Int32 = 4
 
 pub const OFF_HTTP_DATA_CHUNK_Anonymous : Int32 = 8
 
+pub const OFF_HTTP_DATA_CHUNK_BufferLength : Int32 = 16
+
+pub const OFF_HTTP_DATA_CHUNK_ByteRange : Int32 = 8
+
 pub const OFF_HTTP_DATA_CHUNK_DataChunkType : Int32 = 0
+
+pub const OFF_HTTP_DATA_CHUNK_FileHandle : Int32 = 24
+
+pub const OFF_HTTP_DATA_CHUNK_FragmentNameLength : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_FromFileHandle : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_FromFragmentCache : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_FromFragmentCacheEx : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_FromMemory : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_FromWinHttpFastForwarding : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_TrailerCount : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_Trailers : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_WhFastForwardingData : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_pBuffer : Int32 = 8
+
+pub const OFF_HTTP_DATA_CHUNK_pFragmentName : Int32 = 16
+
+pub const OFF_HTTP_DATA_CHUNK_pTrailers : Int32 = 16
 
 pub const OFF_HTTP_LOG_DATA_Type : Int32 = 0
 
@@ -33,6 +63,12 @@ pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
 pub const OFF_OVERLAPPED_Internal : Int32 = 0
 
 pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
 
 pub const OFF_OVERLAPPED_hEvent : Int32 = 24
 

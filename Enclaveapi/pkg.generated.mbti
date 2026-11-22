@@ -6,6 +6,26 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_AuthorId : Int32 = 1
+
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_FamilyId : Int32 = 1
+
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_ImageId : Int32 = 1
+
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_OwnerId : Int32 = 1
+
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_UniqueId : Int32 = 1
+
+pub const LEN_ENCLAVE_IDENTITY_AuthorId : Int32 = 32
+
+pub const LEN_ENCLAVE_IDENTITY_FamilyId : Int32 = 16
+
+pub const LEN_ENCLAVE_IDENTITY_ImageId : Int32 = 16
+
+pub const LEN_ENCLAVE_IDENTITY_OwnerId : Int32 = 32
+
+pub const LEN_ENCLAVE_IDENTITY_UniqueId : Int32 = 32
+
 pub const OFF_ENCLAVE_IDENTITY_AuthorId : Int32 = 64
 
 pub const OFF_ENCLAVE_IDENTITY_EnclaveSvn : Int32 = 128

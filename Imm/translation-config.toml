@@ -31,6 +31,17 @@ ImmGetCompositionStringW = true
 ImmGetProperty = true
 ImmSimulateHotKey = true
 ImmDisableTextFrameService = true
+ImmSetCompositionWindow = true
+ImmSetCandidateWindow = true
+ImmSetCompositionFontW = true
+
+[struct_layouts]
+COMPOSITIONFORM = true
+CANDIDATEFORM = true
+
+[typed_structs]
+COMPOSITIONFORM = true
+CANDIDATEFORM = true
 
 [link]
 msvc_libs = "imm32.lib"

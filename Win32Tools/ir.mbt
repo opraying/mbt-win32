@@ -119,7 +119,7 @@ fn is_mbt_keyword(s : String) -> Bool {
     "package" | "module" | "readonly" | "where" | "lexmatch" | "ref" |
     "super" | "local" | "yield" | "await" | "move" | "dyn" | "macro" | "use" |
     "static" | "virtual" | "override" | "final" | "abstract" | "sealed" |
-    "namespace" | "export" | "do" | "typeof" | "void" |
+    "namespace" | "export" | "do" | "typeof" | "void" | "var" |
     "true" | "false" | "self" | "_" | "Unit" | "Bytes" => true
     _ => false
   }
@@ -174,6 +174,44 @@ pub struct FieldOffsetIr {
 }
 
 ///|
+/// Static GUID / CLSID / FOLDERID / MF_* field extracted from `[Guid(...)]`.
+pub struct GuidConstIr {
+  name : String
+  guid : GuidIr
+}
+
+///|
+/// Static `PROPERTYKEY` / `DEVPROPKEY` extracted from `[Constant("{...}, pid")]`.
+pub struct PropertyKeyIr {
+  name : String
+  guid : GuidIr
+  pid : UInt32
+}
+
+///|
+/// Full field metadata for a Win32 struct (used for fixed-array constants and
+/// typed struct codecs).
+pub struct StructFieldIr {
+  struct_name : String
+  field_name : String
+  offset : Int
+  size : Int
+  ty : TypeIr
+  array_len : Int
+  elem_size : Int
+}
+
+///|
+/// Bitfield metadata extracted from `[NativeBitfield(name, offset, length)]`.
+pub struct BitfieldIr {
+  struct_name : String
+  field_name : String
+  byte_offset : Int
+  bit_offset : Int
+  bit_length : Int
+}
+
+///|
 /// 128-bit COM interface GUID extracted from `[Guid(...)]` in winmd.
 pub struct GuidIr {
   data1 : UInt32
@@ -217,6 +255,10 @@ pub struct UnitIr {
   /// `[SupportedOSPlatform("windows10.0.N")]` of methods and requested COM
   /// interfaces (WIR10 trailing section): API name → platform string.
   min_os : Map[String, String]
+  guids : Array[GuidConstIr]
+  property_keys : Array[PropertyKeyIr]
+  struct_fields : Array[StructFieldIr]
+  bitfields : Array[BitfieldIr]
 }
 
 ///|

@@ -36,6 +36,13 @@ pub const OFF_PROCESSOR_NUMBER_Number : Int = 2
 pub const OFF_PROCESSOR_NUMBER_Reserved : Int = 3
 
 ///|
+/// Fixed inline array length of `GROUP_AFFINITY.Reserved`.
+pub const LEN_GROUP_AFFINITY_Reserved : Int = 3
+///|
+/// Element byte size of `GROUP_AFFINITY.Reserved`.
+pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
+
+///|
 /// Win32 API `GetNumaAvailableMemoryNode` (`KERNEL32.dll`).
 /// Retrieves the amount of memory available in the specified node.
 /// - `available_bytes`: ptr (buffer)

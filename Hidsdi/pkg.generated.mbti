@@ -38,9 +38,9 @@ pub fn get_product_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn get_serial_number_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
-pub fn hid_d__get_num_input_buffers(UInt64) -> UInt32?
+pub fn hid_d_get_num_input_buffers(UInt64) -> UInt32?
 
-pub fn hid_d__get_preparsed_data(UInt64) -> UInt64?
+pub fn hid_d_get_preparsed_data(UInt64) -> UInt64?
 
 pub fn set_feature(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 

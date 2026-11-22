@@ -58,6 +58,25 @@ pub const OFF_NCB_ncb_reserve : Int = 66
 pub const OFF_NCB_ncb_event : Int = 88
 
 ///|
+/// Fixed inline array length of `NCB.ncb_callname`.
+pub const LEN_NCB_ncb_callname : Int = 16
+///|
+/// Element byte size of `NCB.ncb_callname`.
+pub const ELEM_SIZE_NCB_ncb_callname : Int = 1
+///|
+/// Fixed inline array length of `NCB.ncb_name`.
+pub const LEN_NCB_ncb_name : Int = 16
+///|
+/// Element byte size of `NCB.ncb_name`.
+pub const ELEM_SIZE_NCB_ncb_name : Int = 1
+///|
+/// Fixed inline array length of `NCB.ncb_reserve`.
+pub const LEN_NCB_ncb_reserve : Int = 18
+///|
+/// Element byte size of `NCB.ncb_reserve`.
+pub const ELEM_SIZE_NCB_ncb_reserve : Int = 1
+
+///|
 /// Win32 API `Netbios` (`NETAPI32.dll`).
 /// The Netbios function interprets and executes the specified network control block (NCB).
 /// - `pncb`: `*NCB` (buffer)

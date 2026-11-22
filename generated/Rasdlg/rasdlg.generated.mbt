@@ -164,6 +164,19 @@ pub const OFF_RASPBDLGW_reserved : Int = 44
 pub const OFF_RASPBDLGW_reserved2 : Int = 52
 
 ///|
+/// Fixed inline array length of `RASENTRYDLGA.szEntry`.
+pub const LEN_RASENTRYDLGA_szEntry : Int = 257
+///|
+/// Element byte size of `RASENTRYDLGA.szEntry`.
+pub const ELEM_SIZE_RASENTRYDLGA_szEntry : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYDLGW.szEntry`.
+pub const LEN_RASENTRYDLGW_szEntry : Int = 257
+///|
+/// Element byte size of `RASENTRYDLGW.szEntry`.
+pub const ELEM_SIZE_RASENTRYDLGW_szEntry : Int = 2
+
+///|
 /// Win32 API `RasDialDlgA` (`RASDLG.dll`).
 /// The RasDialDlg function establishes a RAS connection using a specified phone-book entry and the credentials of the logged-on user. The function displays a stream of dialog boxes that indicate the state of the connection operation. (ANSI)
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)

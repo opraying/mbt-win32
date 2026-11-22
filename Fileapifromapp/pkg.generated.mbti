@@ -6,6 +6,14 @@ import {
 }
 
 // Values
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 56
+
+pub const BITLEN_MEM_EXTENDED_PARAMETER_Type : Int32 = 8
+
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 8
+
+pub const BITOFF_MEM_EXTENDED_PARAMETER_Type : Int32 = 0
+
 pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileAttributes : Int32 = 4
 
 pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_dwFileFlags : Int32 = 8
@@ -21,6 +29,20 @@ pub const OFF_CREATEFILE2_EXTENDED_PARAMETERS_lpSecurityAttributes : Int32 = 16
 pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous1 : Int32 = 0
 
 pub const OFF_MEM_EXTENDED_PARAMETER_Anonymous2 : Int32 = 8
+
+pub const OFF_MEM_EXTENDED_PARAMETER_Handle : Int32 = 8
+
+pub const OFF_MEM_EXTENDED_PARAMETER_Pointer : Int32 = 8
+
+pub const OFF_MEM_EXTENDED_PARAMETER_Reserved : Int32 = 0
+
+pub const OFF_MEM_EXTENDED_PARAMETER_Size : Int32 = 8
+
+pub const OFF_MEM_EXTENDED_PARAMETER_Type : Int32 = 0
+
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong : Int32 = 8
+
+pub const OFF_MEM_EXTENDED_PARAMETER_ULong64 : Int32 = 8
 
 pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 

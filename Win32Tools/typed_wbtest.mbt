@@ -145,6 +145,10 @@ test "typed: renames, collisions and the W fallback name" {
     doc_urls: Map([]),
     last_error: Map([("FlushFileBuffers", true)]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   assert_true(ir.sets_last_error("FlushFileBuffers"))
   assert_true(!ir.sets_last_error("Module32First"))

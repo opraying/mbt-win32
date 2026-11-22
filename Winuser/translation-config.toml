@@ -71,6 +71,28 @@ DrawTextW = true
 GetGuiResources = true
 GetProcessWindowStation = true
 GetUserObjectInformationW = true
+TrackPopupMenuEx = true
+SetLayeredWindowAttributes = true
+MonitorFromWindow = true
+GetMonitorInfoW = true
+GetSystemMetricsForDpi = true
+AdjustWindowRectExForDpi = true
+SystemParametersInfoForDpi = true
+GetPointerInfo = true
+GetPointerTouchInfo = true
+GetPointerPenInfo = true
+SetCapture = true
+ReleaseCapture = true
+TrackMouseEvent = true
+GetKeyState = true
+ToUnicode = true
+RegisterClipboardFormatW = true
+IsClipboardFormatAvailable = true
+AddClipboardFormatListener = true
+RemoveClipboardFormatListener = true
+RegisterHotKey = true
+UnregisterHotKey = true
+PrintWindow = true
 
 # Sys extern names that would clash with Typed wrappers in typed.mbt.
 [rename]
@@ -79,6 +101,16 @@ EnumChildWindows = "enum_child_windows_sys"
 
 [constants]
 WM_NULL = true
+WM_NCCREATE = true
+WM_NCDESTROY = true
+WM_NCCALCSIZE = true
+WM_NCPAINT = true
+WM_NCHITTEST = true
+WM_POINTERDOWN = true
+WM_POINTERUPDATE = true
+WM_POINTERUP = true
+WM_CLIPBOARDUPDATE = true
+WM_HOTKEY = true
 WM_CREATE = true
 WM_DESTROY = true
 WM_MOVE = true
@@ -150,3 +182,24 @@ msvc_libs = "user32.lib"
 MessageBeep = true
 SetCursorPos = true
 SetForegroundWindow = true
+
+[struct_layouts]
+POINT = true
+RECT = true
+SIZE = true
+MSG = true
+MONITORINFO = true
+TRACKMOUSEEVENT = true
+POINTER_INFO = true
+MINMAXINFO = true
+PAINTSTRUCT = true
+
+[typed_structs]
+POINT = true
+RECT = true
+SIZE = true
+MSG = true
+MONITORINFO = true
+TRACKMOUSEEVENT = true
+POINTER_INFO = true
+MINMAXINFO = true

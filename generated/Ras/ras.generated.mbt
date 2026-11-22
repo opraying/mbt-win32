@@ -668,6 +668,12 @@ pub const OFF_RAS_PROJECTION_INFO_type : Int = 4
 /// `offsetof(RAS_PROJECTION_INFO, Anonymous)` (x64 bytes).
 pub const OFF_RAS_PROJECTION_INFO_Anonymous : Int = 8
 ///|
+/// `offsetof(RAS_PROJECTION_INFO, ikev2)` (x64 bytes).
+pub const OFF_RAS_PROJECTION_INFO_ikev2 : Int = 8
+///|
+/// `offsetof(RAS_PROJECTION_INFO, ppp)` (x64 bytes).
+pub const OFF_RAS_PROJECTION_INFO_ppp : Int = 8
+///|
 /// `offsetof(RAS_STATS, dwSize)` (x64 bytes).
 pub const OFF_RAS_STATS_dwSize : Int = 0
 ///|
@@ -712,6 +718,421 @@ pub const OFF_RAS_STATS_dwBps : Int = 52
 ///|
 /// `offsetof(RAS_STATS, dwConnectDuration)` (x64 bytes).
 pub const OFF_RAS_STATS_dwConnectDuration : Int = 56
+
+///|
+/// Fixed inline array length of `RASAUTODIALENTRYA.szEntry`.
+pub const LEN_RASAUTODIALENTRYA_szEntry : Int = 257
+///|
+/// Element byte size of `RASAUTODIALENTRYA.szEntry`.
+pub const ELEM_SIZE_RASAUTODIALENTRYA_szEntry : Int = 1
+///|
+/// Fixed inline array length of `RASAUTODIALENTRYW.szEntry`.
+pub const LEN_RASAUTODIALENTRYW_szEntry : Int = 257
+///|
+/// Element byte size of `RASAUTODIALENTRYW.szEntry`.
+pub const ELEM_SIZE_RASAUTODIALENTRYW_szEntry : Int = 2
+///|
+/// Fixed inline array length of `RASCONNA.szDeviceName`.
+pub const LEN_RASCONNA_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASCONNA.szDeviceName`.
+pub const ELEM_SIZE_RASCONNA_szDeviceName : Int = 1
+///|
+/// Fixed inline array length of `RASCONNA.szDeviceType`.
+pub const LEN_RASCONNA_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASCONNA.szDeviceType`.
+pub const ELEM_SIZE_RASCONNA_szDeviceType : Int = 1
+///|
+/// Fixed inline array length of `RASCONNA.szEntryName`.
+pub const LEN_RASCONNA_szEntryName : Int = 257
+///|
+/// Element byte size of `RASCONNA.szEntryName`.
+pub const ELEM_SIZE_RASCONNA_szEntryName : Int = 1
+///|
+/// Fixed inline array length of `RASCONNA.szPhonebook`.
+pub const LEN_RASCONNA_szPhonebook : Int = 260
+///|
+/// Element byte size of `RASCONNA.szPhonebook`.
+pub const ELEM_SIZE_RASCONNA_szPhonebook : Int = 1
+///|
+/// Fixed inline array length of `RASCONNSTATUSA.szDeviceName`.
+pub const LEN_RASCONNSTATUSA_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASCONNSTATUSA.szDeviceName`.
+pub const ELEM_SIZE_RASCONNSTATUSA_szDeviceName : Int = 1
+///|
+/// Fixed inline array length of `RASCONNSTATUSA.szDeviceType`.
+pub const LEN_RASCONNSTATUSA_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASCONNSTATUSA.szDeviceType`.
+pub const ELEM_SIZE_RASCONNSTATUSA_szDeviceType : Int = 1
+///|
+/// Fixed inline array length of `RASCONNSTATUSA.szPhoneNumber`.
+pub const LEN_RASCONNSTATUSA_szPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASCONNSTATUSA.szPhoneNumber`.
+pub const ELEM_SIZE_RASCONNSTATUSA_szPhoneNumber : Int = 1
+///|
+/// Fixed inline array length of `RASCONNSTATUSW.szDeviceName`.
+pub const LEN_RASCONNSTATUSW_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASCONNSTATUSW.szDeviceName`.
+pub const ELEM_SIZE_RASCONNSTATUSW_szDeviceName : Int = 2
+///|
+/// Fixed inline array length of `RASCONNSTATUSW.szDeviceType`.
+pub const LEN_RASCONNSTATUSW_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASCONNSTATUSW.szDeviceType`.
+pub const ELEM_SIZE_RASCONNSTATUSW_szDeviceType : Int = 2
+///|
+/// Fixed inline array length of `RASCONNSTATUSW.szPhoneNumber`.
+pub const LEN_RASCONNSTATUSW_szPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASCONNSTATUSW.szPhoneNumber`.
+pub const ELEM_SIZE_RASCONNSTATUSW_szPhoneNumber : Int = 2
+///|
+/// Fixed inline array length of `RASCONNW.szDeviceName`.
+pub const LEN_RASCONNW_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASCONNW.szDeviceName`.
+pub const ELEM_SIZE_RASCONNW_szDeviceName : Int = 2
+///|
+/// Fixed inline array length of `RASCONNW.szDeviceType`.
+pub const LEN_RASCONNW_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASCONNW.szDeviceType`.
+pub const ELEM_SIZE_RASCONNW_szDeviceType : Int = 2
+///|
+/// Fixed inline array length of `RASCONNW.szEntryName`.
+pub const LEN_RASCONNW_szEntryName : Int = 257
+///|
+/// Element byte size of `RASCONNW.szEntryName`.
+pub const ELEM_SIZE_RASCONNW_szEntryName : Int = 2
+///|
+/// Fixed inline array length of `RASCONNW.szPhonebook`.
+pub const LEN_RASCONNW_szPhonebook : Int = 260
+///|
+/// Element byte size of `RASCONNW.szPhonebook`.
+pub const ELEM_SIZE_RASCONNW_szPhonebook : Int = 2
+///|
+/// Fixed inline array length of `RASCREDENTIALSA.szDomain`.
+pub const LEN_RASCREDENTIALSA_szDomain : Int = 16
+///|
+/// Element byte size of `RASCREDENTIALSA.szDomain`.
+pub const ELEM_SIZE_RASCREDENTIALSA_szDomain : Int = 1
+///|
+/// Fixed inline array length of `RASCREDENTIALSA.szPassword`.
+pub const LEN_RASCREDENTIALSA_szPassword : Int = 257
+///|
+/// Element byte size of `RASCREDENTIALSA.szPassword`.
+pub const ELEM_SIZE_RASCREDENTIALSA_szPassword : Int = 1
+///|
+/// Fixed inline array length of `RASCREDENTIALSA.szUserName`.
+pub const LEN_RASCREDENTIALSA_szUserName : Int = 257
+///|
+/// Element byte size of `RASCREDENTIALSA.szUserName`.
+pub const ELEM_SIZE_RASCREDENTIALSA_szUserName : Int = 1
+///|
+/// Fixed inline array length of `RASCREDENTIALSW.szDomain`.
+pub const LEN_RASCREDENTIALSW_szDomain : Int = 16
+///|
+/// Element byte size of `RASCREDENTIALSW.szDomain`.
+pub const ELEM_SIZE_RASCREDENTIALSW_szDomain : Int = 2
+///|
+/// Fixed inline array length of `RASCREDENTIALSW.szPassword`.
+pub const LEN_RASCREDENTIALSW_szPassword : Int = 257
+///|
+/// Element byte size of `RASCREDENTIALSW.szPassword`.
+pub const ELEM_SIZE_RASCREDENTIALSW_szPassword : Int = 2
+///|
+/// Fixed inline array length of `RASCREDENTIALSW.szUserName`.
+pub const LEN_RASCREDENTIALSW_szUserName : Int = 257
+///|
+/// Element byte size of `RASCREDENTIALSW.szUserName`.
+pub const ELEM_SIZE_RASCREDENTIALSW_szUserName : Int = 2
+///|
+/// Fixed inline array length of `RASDEVINFOA.szDeviceName`.
+pub const LEN_RASDEVINFOA_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASDEVINFOA.szDeviceName`.
+pub const ELEM_SIZE_RASDEVINFOA_szDeviceName : Int = 1
+///|
+/// Fixed inline array length of `RASDEVINFOA.szDeviceType`.
+pub const LEN_RASDEVINFOA_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASDEVINFOA.szDeviceType`.
+pub const ELEM_SIZE_RASDEVINFOA_szDeviceType : Int = 1
+///|
+/// Fixed inline array length of `RASDEVINFOW.szDeviceName`.
+pub const LEN_RASDEVINFOW_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASDEVINFOW.szDeviceName`.
+pub const ELEM_SIZE_RASDEVINFOW_szDeviceName : Int = 2
+///|
+/// Fixed inline array length of `RASDEVINFOW.szDeviceType`.
+pub const LEN_RASDEVINFOW_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASDEVINFOW.szDeviceType`.
+pub const ELEM_SIZE_RASDEVINFOW_szDeviceType : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szCallbackNumber`.
+pub const LEN_RASDIALPARAMSA_szCallbackNumber : Int = 129
+///|
+/// Element byte size of `RASDIALPARAMSA.szCallbackNumber`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szCallbackNumber : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szDomain`.
+pub const LEN_RASDIALPARAMSA_szDomain : Int = 16
+///|
+/// Element byte size of `RASDIALPARAMSA.szDomain`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szDomain : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szEntryName`.
+pub const LEN_RASDIALPARAMSA_szEntryName : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSA.szEntryName`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szEntryName : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szPassword`.
+pub const LEN_RASDIALPARAMSA_szPassword : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSA.szPassword`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szPassword : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szPhoneNumber`.
+pub const LEN_RASDIALPARAMSA_szPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASDIALPARAMSA.szPhoneNumber`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szPhoneNumber : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSA.szUserName`.
+pub const LEN_RASDIALPARAMSA_szUserName : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSA.szUserName`.
+pub const ELEM_SIZE_RASDIALPARAMSA_szUserName : Int = 1
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szCallbackNumber`.
+pub const LEN_RASDIALPARAMSW_szCallbackNumber : Int = 129
+///|
+/// Element byte size of `RASDIALPARAMSW.szCallbackNumber`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szCallbackNumber : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szDomain`.
+pub const LEN_RASDIALPARAMSW_szDomain : Int = 16
+///|
+/// Element byte size of `RASDIALPARAMSW.szDomain`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szDomain : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szEntryName`.
+pub const LEN_RASDIALPARAMSW_szEntryName : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSW.szEntryName`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szEntryName : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szPassword`.
+pub const LEN_RASDIALPARAMSW_szPassword : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSW.szPassword`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szPassword : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szPhoneNumber`.
+pub const LEN_RASDIALPARAMSW_szPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASDIALPARAMSW.szPhoneNumber`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szPhoneNumber : Int = 2
+///|
+/// Fixed inline array length of `RASDIALPARAMSW.szUserName`.
+pub const LEN_RASDIALPARAMSW_szUserName : Int = 257
+///|
+/// Element byte size of `RASDIALPARAMSW.szUserName`.
+pub const ELEM_SIZE_RASDIALPARAMSW_szUserName : Int = 2
+///|
+/// Fixed inline array length of `RASEAPUSERIDENTITYA.pbEapInfo`.
+pub const LEN_RASEAPUSERIDENTITYA_pbEapInfo : Int = 1
+///|
+/// Element byte size of `RASEAPUSERIDENTITYA.pbEapInfo`.
+pub const ELEM_SIZE_RASEAPUSERIDENTITYA_pbEapInfo : Int = 1
+///|
+/// Fixed inline array length of `RASEAPUSERIDENTITYA.szUserName`.
+pub const LEN_RASEAPUSERIDENTITYA_szUserName : Int = 257
+///|
+/// Element byte size of `RASEAPUSERIDENTITYA.szUserName`.
+pub const ELEM_SIZE_RASEAPUSERIDENTITYA_szUserName : Int = 1
+///|
+/// Fixed inline array length of `RASEAPUSERIDENTITYW.pbEapInfo`.
+pub const LEN_RASEAPUSERIDENTITYW_pbEapInfo : Int = 1
+///|
+/// Element byte size of `RASEAPUSERIDENTITYW.pbEapInfo`.
+pub const ELEM_SIZE_RASEAPUSERIDENTITYW_pbEapInfo : Int = 1
+///|
+/// Fixed inline array length of `RASEAPUSERIDENTITYW.szUserName`.
+pub const LEN_RASEAPUSERIDENTITYW_szUserName : Int = 257
+///|
+/// Element byte size of `RASEAPUSERIDENTITYW.szUserName`.
+pub const ELEM_SIZE_RASEAPUSERIDENTITYW_szUserName : Int = 2
+///|
+/// Fixed inline array length of `RASENTRYA.szAreaCode`.
+pub const LEN_RASENTRYA_szAreaCode : Int = 11
+///|
+/// Element byte size of `RASENTRYA.szAreaCode`.
+pub const ELEM_SIZE_RASENTRYA_szAreaCode : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szAutodialDll`.
+pub const LEN_RASENTRYA_szAutodialDll : Int = 260
+///|
+/// Element byte size of `RASENTRYA.szAutodialDll`.
+pub const ELEM_SIZE_RASENTRYA_szAutodialDll : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szAutodialFunc`.
+pub const LEN_RASENTRYA_szAutodialFunc : Int = 260
+///|
+/// Element byte size of `RASENTRYA.szAutodialFunc`.
+pub const ELEM_SIZE_RASENTRYA_szAutodialFunc : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szCustomDialDll`.
+pub const LEN_RASENTRYA_szCustomDialDll : Int = 260
+///|
+/// Element byte size of `RASENTRYA.szCustomDialDll`.
+pub const ELEM_SIZE_RASENTRYA_szCustomDialDll : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szDeviceName`.
+pub const LEN_RASENTRYA_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASENTRYA.szDeviceName`.
+pub const ELEM_SIZE_RASENTRYA_szDeviceName : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szDeviceType`.
+pub const LEN_RASENTRYA_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASENTRYA.szDeviceType`.
+pub const ELEM_SIZE_RASENTRYA_szDeviceType : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szDnsSuffix`.
+pub const LEN_RASENTRYA_szDnsSuffix : Int = 256
+///|
+/// Element byte size of `RASENTRYA.szDnsSuffix`.
+pub const ELEM_SIZE_RASENTRYA_szDnsSuffix : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szIDi`.
+pub const LEN_RASENTRYA_szIDi : Int = 257
+///|
+/// Element byte size of `RASENTRYA.szIDi`.
+pub const ELEM_SIZE_RASENTRYA_szIDi : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szIDr`.
+pub const LEN_RASENTRYA_szIDr : Int = 257
+///|
+/// Element byte size of `RASENTRYA.szIDr`.
+pub const ELEM_SIZE_RASENTRYA_szIDr : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szLocalPhoneNumber`.
+pub const LEN_RASENTRYA_szLocalPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASENTRYA.szLocalPhoneNumber`.
+pub const ELEM_SIZE_RASENTRYA_szLocalPhoneNumber : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szPrerequisiteEntry`.
+pub const LEN_RASENTRYA_szPrerequisiteEntry : Int = 257
+///|
+/// Element byte size of `RASENTRYA.szPrerequisiteEntry`.
+pub const ELEM_SIZE_RASENTRYA_szPrerequisiteEntry : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szPrerequisitePbk`.
+pub const LEN_RASENTRYA_szPrerequisitePbk : Int = 260
+///|
+/// Element byte size of `RASENTRYA.szPrerequisitePbk`.
+pub const ELEM_SIZE_RASENTRYA_szPrerequisitePbk : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szScript`.
+pub const LEN_RASENTRYA_szScript : Int = 260
+///|
+/// Element byte size of `RASENTRYA.szScript`.
+pub const ELEM_SIZE_RASENTRYA_szScript : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szX25Address`.
+pub const LEN_RASENTRYA_szX25Address : Int = 201
+///|
+/// Element byte size of `RASENTRYA.szX25Address`.
+pub const ELEM_SIZE_RASENTRYA_szX25Address : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szX25Facilities`.
+pub const LEN_RASENTRYA_szX25Facilities : Int = 201
+///|
+/// Element byte size of `RASENTRYA.szX25Facilities`.
+pub const ELEM_SIZE_RASENTRYA_szX25Facilities : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szX25PadType`.
+pub const LEN_RASENTRYA_szX25PadType : Int = 33
+///|
+/// Element byte size of `RASENTRYA.szX25PadType`.
+pub const ELEM_SIZE_RASENTRYA_szX25PadType : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYA.szX25UserData`.
+pub const LEN_RASENTRYA_szX25UserData : Int = 201
+///|
+/// Element byte size of `RASENTRYA.szX25UserData`.
+pub const ELEM_SIZE_RASENTRYA_szX25UserData : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYNAMEA.szEntryName`.
+pub const LEN_RASENTRYNAMEA_szEntryName : Int = 257
+///|
+/// Element byte size of `RASENTRYNAMEA.szEntryName`.
+pub const ELEM_SIZE_RASENTRYNAMEA_szEntryName : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYNAMEA.szPhonebookPath`.
+pub const LEN_RASENTRYNAMEA_szPhonebookPath : Int = 261
+///|
+/// Element byte size of `RASENTRYNAMEA.szPhonebookPath`.
+pub const ELEM_SIZE_RASENTRYNAMEA_szPhonebookPath : Int = 1
+///|
+/// Fixed inline array length of `RASENTRYNAMEW.szEntryName`.
+pub const LEN_RASENTRYNAMEW_szEntryName : Int = 257
+///|
+/// Element byte size of `RASENTRYNAMEW.szEntryName`.
+pub const ELEM_SIZE_RASENTRYNAMEW_szEntryName : Int = 2
+///|
+/// Fixed inline array length of `RASENTRYNAMEW.szPhonebookPath`.
+pub const LEN_RASENTRYNAMEW_szPhonebookPath : Int = 261
+///|
+/// Element byte size of `RASENTRYNAMEW.szPhonebookPath`.
+pub const ELEM_SIZE_RASENTRYNAMEW_szPhonebookPath : Int = 2
+///|
+/// Fixed inline array length of `RASSUBENTRYA.szDeviceName`.
+pub const LEN_RASSUBENTRYA_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASSUBENTRYA.szDeviceName`.
+pub const ELEM_SIZE_RASSUBENTRYA_szDeviceName : Int = 1
+///|
+/// Fixed inline array length of `RASSUBENTRYA.szDeviceType`.
+pub const LEN_RASSUBENTRYA_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASSUBENTRYA.szDeviceType`.
+pub const ELEM_SIZE_RASSUBENTRYA_szDeviceType : Int = 1
+///|
+/// Fixed inline array length of `RASSUBENTRYA.szLocalPhoneNumber`.
+pub const LEN_RASSUBENTRYA_szLocalPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASSUBENTRYA.szLocalPhoneNumber`.
+pub const ELEM_SIZE_RASSUBENTRYA_szLocalPhoneNumber : Int = 1
+///|
+/// Fixed inline array length of `RASSUBENTRYW.szDeviceName`.
+pub const LEN_RASSUBENTRYW_szDeviceName : Int = 129
+///|
+/// Element byte size of `RASSUBENTRYW.szDeviceName`.
+pub const ELEM_SIZE_RASSUBENTRYW_szDeviceName : Int = 2
+///|
+/// Fixed inline array length of `RASSUBENTRYW.szDeviceType`.
+pub const LEN_RASSUBENTRYW_szDeviceType : Int = 17
+///|
+/// Element byte size of `RASSUBENTRYW.szDeviceType`.
+pub const ELEM_SIZE_RASSUBENTRYW_szDeviceType : Int = 2
+///|
+/// Fixed inline array length of `RASSUBENTRYW.szLocalPhoneNumber`.
+pub const LEN_RASSUBENTRYW_szLocalPhoneNumber : Int = 129
+///|
+/// Element byte size of `RASSUBENTRYW.szLocalPhoneNumber`.
+pub const ELEM_SIZE_RASSUBENTRYW_szLocalPhoneNumber : Int = 2
 
 ///|
 /// Win32 API `RasClearConnectionStatistics` (`RASAPI32.dll`).

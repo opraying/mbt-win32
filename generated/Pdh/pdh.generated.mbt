@@ -17,6 +17,21 @@ pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int = 0
 ///|
 /// `offsetof(PDH_FMT_COUNTERVALUE, Anonymous)` (x64 bytes).
 pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int = 8
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, AnsiStringValue)` (x64 bytes).
+pub const OFF_PDH_FMT_COUNTERVALUE_AnsiStringValue : Int = 8
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, WideStringValue)` (x64 bytes).
+pub const OFF_PDH_FMT_COUNTERVALUE_WideStringValue : Int = 8
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, doubleValue)` (x64 bytes).
+pub const OFF_PDH_FMT_COUNTERVALUE_doubleValue : Int = 8
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, largeValue)` (x64 bytes).
+pub const OFF_PDH_FMT_COUNTERVALUE_largeValue : Int = 8
+///|
+/// `offsetof(PDH_FMT_COUNTERVALUE, longValue)` (x64 bytes).
+pub const OFF_PDH_FMT_COUNTERVALUE_longValue : Int = 8
 
 ///|
 /// Win32 constant `PDH_CSTATUS_NEW_DATA`.

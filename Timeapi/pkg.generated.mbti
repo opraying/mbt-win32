@@ -6,6 +6,38 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_MMTIME_pad : Int32 = 1
+
+pub const LEN_MMTIME_pad : Int32 = 2
+
+pub const OFF_MMTIME_cb : Int32 = 4
+
+pub const OFF_MMTIME_dummy : Int32 = 9
+
+pub const OFF_MMTIME_fps : Int32 = 8
+
+pub const OFF_MMTIME_frame : Int32 = 7
+
+pub const OFF_MMTIME_hour : Int32 = 4
+
+pub const OFF_MMTIME_midi : Int32 = 4
+
+pub const OFF_MMTIME_min : Int32 = 5
+
+pub const OFF_MMTIME_ms : Int32 = 4
+
+pub const OFF_MMTIME_pad : Int32 = 10
+
+pub const OFF_MMTIME_sample : Int32 = 4
+
+pub const OFF_MMTIME_sec : Int32 = 6
+
+pub const OFF_MMTIME_smpte : Int32 = 4
+
+pub const OFF_MMTIME_songptrpos : Int32 = 4
+
+pub const OFF_MMTIME_ticks : Int32 = 4
+
 pub const OFF_MMTIME_u : Int32 = 4
 
 pub const OFF_MMTIME_wType : Int32 = 0

@@ -59,6 +59,13 @@ pub const OFF_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 8
 pub const OFF_HTTP_FILTER_VERSION_dwFlags : Int = 268
 
 ///|
+/// Fixed inline array length of `HTTP_FILTER_VERSION.lpszFilterDesc`.
+pub const LEN_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 257
+///|
+/// Element byte size of `HTTP_FILTER_VERSION.lpszFilterDesc`.
+pub const ELEM_SIZE_HTTP_FILTER_VERSION_lpszFilterDesc : Int = 1
+
+///|
 /// Win32 API `GetFilterVersion` (`RpcProxy.dll`).
 /// - `p_ver`: `*HTTP_FILTER_VERSION` (buffer)
 #cfg(platform="windows")

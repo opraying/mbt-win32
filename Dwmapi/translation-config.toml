@@ -31,9 +31,18 @@ DwmTransitionOwnedWindow = true
 DwmGetUnmetTabRequirements = true
 DwmSetIconicThumbnail = true
 DwmSetIconicLivePreviewBitmap = true
+DwmGetCompositionTimingInfo = true
 
 [enums]
 DWMWINDOWATTRIBUTE = true
+
+[struct_layouts]
+DWM_TIMING_INFO = true
+MARGINS = true
+
+[typed_structs]
+DWM_TIMING_INFO = true
+MARGINS = true
 
 [link]
 msvc_libs = "dwmapi.lib"

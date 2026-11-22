@@ -208,6 +208,47 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
     w.put_str(k)
     w.put_str(self.min_os.get(k).unwrap_or(""))
   }
+  w.put_u32(self.guids.length())
+  for g in self.guids {
+    w.put_str(g.name)
+    w.put_u32(g.guid.data1.reinterpret_as_int())
+    w.put_u16(g.guid.data2.to_int())
+    w.put_u16(g.guid.data3.to_int())
+    for k in 0..<8 {
+      let b = if k < g.guid.data4.length() { g.guid.data4[k].to_int() } else { 0 }
+      w.put_u8(b)
+    }
+  }
+  w.put_u32(self.property_keys.length())
+  for pk in self.property_keys {
+    w.put_str(pk.name)
+    w.put_u32(pk.guid.data1.reinterpret_as_int())
+    w.put_u16(pk.guid.data2.to_int())
+    w.put_u16(pk.guid.data3.to_int())
+    for k in 0..<8 {
+      let b = if k < pk.guid.data4.length() { pk.guid.data4[k].to_int() } else { 0 }
+      w.put_u8(b)
+    }
+    w.put_u32(pk.pid.reinterpret_as_int())
+  }
+  w.put_u32(self.struct_fields.length())
+  for sf in self.struct_fields {
+    w.put_str(sf.struct_name)
+    w.put_str(sf.field_name)
+    w.put_u32(sf.offset)
+    w.put_u32(sf.size)
+    w.put_type(sf.ty)
+    w.put_u32(sf.array_len)
+    w.put_u32(sf.elem_size)
+  }
+  w.put_u32(self.bitfields.length())
+  for bf in self.bitfields {
+    w.put_str(bf.struct_name)
+    w.put_str(bf.field_name)
+    w.put_u32(bf.byte_offset)
+    w.put_u32(bf.bit_offset)
+    w.put_u32(bf.bit_length)
+  }
   Bytes::from_array(w.bytes[:])
 }
 
@@ -587,6 +628,170 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       i = i + 1
     }
   }
+  let guids : Array[GuidConstIr] = []
+  if r.i < data.length() {
+    let ng = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < ng {
+      let gname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let d1 = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(v) => v.reinterpret_as_uint()
+      }
+      let d2 = match r.u16() {
+        Err(e) => return Err(e)
+        Ok(v) => v.to_uint16()
+      }
+      let d3 = match r.u16() {
+        Err(e) => return Err(e)
+        Ok(v) => v.to_uint16()
+      }
+      let d4 : Array[Byte] = []
+      for _ in 0..<8 {
+        match r.u8() {
+          Err(e) => return Err(e)
+          Ok(b) => d4.push(b.to_byte())
+        }
+      }
+      guids.push({ name: gname, guid: { data1: d1, data2: d2, data3: d3, data4: d4 } })
+      i = i + 1
+    }
+  }
+  let property_keys : Array[PropertyKeyIr] = []
+  if r.i < data.length() {
+    let npk = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < npk {
+      let pname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let d1 = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(v) => v.reinterpret_as_uint()
+      }
+      let d2 = match r.u16() {
+        Err(e) => return Err(e)
+        Ok(v) => v.to_uint16()
+      }
+      let d3 = match r.u16() {
+        Err(e) => return Err(e)
+        Ok(v) => v.to_uint16()
+      }
+      let d4 : Array[Byte] = []
+      for _ in 0..<8 {
+        match r.u8() {
+          Err(e) => return Err(e)
+          Ok(b) => d4.push(b.to_byte())
+        }
+      }
+      let pid = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(v) => v.reinterpret_as_uint()
+      }
+      property_keys.push({
+        name: pname,
+        guid: { data1: d1, data2: d2, data3: d3, data4: d4 },
+        pid,
+      })
+      i = i + 1
+    }
+  }
+  let struct_fields : Array[StructFieldIr] = []
+  if r.i < data.length() {
+    let nsf = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < nsf {
+      let sname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let fname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let off = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      let fsz = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      let fty = match r.ty() {
+        Err(e) => return Err(e)
+        Ok(t) => t
+      }
+      let alen = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      let esz = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      struct_fields.push({
+        struct_name: sname,
+        field_name: fname,
+        offset: off,
+        size: fsz,
+        ty: fty,
+        array_len: alen,
+        elem_size: esz,
+      })
+      i = i + 1
+    }
+  }
+  let bitfields : Array[BitfieldIr] = []
+  if r.i < data.length() {
+    let nbf = match r.u32() {
+      Err(e) => return Err(e)
+      Ok(n) => n
+    }
+    i = 0
+    while i < nbf {
+      let sname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let fname = match r.str() {
+        Err(e) => return Err(e)
+        Ok(s) => s
+      }
+      let boff = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      let bitoff = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      let bitlen = match r.u32() {
+        Err(e) => return Err(e)
+        Ok(n) => n
+      }
+      bitfields.push({
+        struct_name: sname,
+        field_name: fname,
+        byte_offset: boff,
+        bit_offset: bitoff,
+        bit_length: bitlen,
+      })
+      i = i + 1
+    }
+  }
   Ok(
     {
       schema: schema,
@@ -599,6 +804,10 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       doc_urls: doc_urls,
       last_error: last_error,
       min_os: min_os,
+      guids: guids,
+      property_keys: property_keys,
+      struct_fields: struct_fields,
+      bitfields: bitfields,
     },
   )
 }

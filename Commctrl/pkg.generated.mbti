@@ -71,6 +71,16 @@ pub fn init_common_controls(UInt32) -> Result[Unit, UInt32]
 // Errors
 
 // Types and methods
+pub(all) struct INITCOMMONCONTROLSEX {
+  dw_size : UInt32
+  dw_icc : UInt32
+}
+pub fn INITCOMMONCONTROLSEX::from_buf(Bytes, off? : Int32) -> Self
+pub fn INITCOMMONCONTROLSEX::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn INITCOMMONCONTROLSEX::size() -> Int32
+pub fn INITCOMMONCONTROLSEX::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn INITCOMMONCONTROLSEX::to_bytes(Self) -> Bytes
+pub fn INITCOMMONCONTROLSEX::zero() -> Self
 
 // Type aliases
 

@@ -48,6 +48,8 @@ pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fCounterSigner : Int32 = 76
 
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int32 = 64
 
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hWVTStateData : Int32 = 56
+
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hwndParent : Int32 = 8
 
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxCert : Int32 = 72
@@ -59,6 +61,8 @@ pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_idxSigner : Int32 = 68
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_nStartPage : Int32 = 112
 
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCertContext : Int32 = 32
+
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCryptProviderData : Int32 = 56
 
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_rgPropSheetPages : Int32 = 104
 
@@ -86,7 +90,17 @@ pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSize : Int32 = 0
 
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int32 = 4
 
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignBlobInfo : Int32 = 8
+
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignExtInfo : Int32 = 48
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertContext : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertPvkInfo : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertStore : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszFileName : Int32 = 8
 
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int32 = 32
 
@@ -97,6 +111,14 @@ pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int32 = 32
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSize : Int32 = 0
 
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int32 = 16
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_hCertStore : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCRLContext : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCTLContext : Int32 = 24
+
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCertContext : Int32 = 24
 
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pwszExportFileName : Int32 = 8
 
@@ -109,6 +131,16 @@ pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int32 = 16
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSize : Int32 = 0
 
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int32 = 4
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_hCertStore : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCRLContext : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCTLContext : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCertContext : Int32 = 8
+
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszFileName : Int32 = 8
 
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int32 = 24
 

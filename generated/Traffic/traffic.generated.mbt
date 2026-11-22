@@ -102,6 +102,25 @@ pub const OFF_TC_IFC_DESCRIPTOR_pInterfaceID : Int = 16
 pub const OFF_TC_IFC_DESCRIPTOR_AddressListDesc : Int = 24
 
 ///|
+/// Fixed inline array length of `ENUMERATION_BUFFER.FlowName`.
+pub const LEN_ENUMERATION_BUFFER_FlowName : Int = 256
+///|
+/// Element byte size of `ENUMERATION_BUFFER.FlowName`.
+pub const ELEM_SIZE_ENUMERATION_BUFFER_FlowName : Int = 2
+///|
+/// Fixed inline array length of `ENUMERATION_BUFFER.GenericFilter`.
+pub const LEN_ENUMERATION_BUFFER_GenericFilter : Int = 1
+///|
+/// Element byte size of `ENUMERATION_BUFFER.GenericFilter`.
+pub const ELEM_SIZE_ENUMERATION_BUFFER_GenericFilter : Int = 24
+///|
+/// Fixed inline array length of `TC_GEN_FLOW.TcObjects`.
+pub const LEN_TC_GEN_FLOW_TcObjects : Int = 1
+///|
+/// Element byte size of `TC_GEN_FLOW.TcObjects`.
+pub const ELEM_SIZE_TC_GEN_FLOW_TcObjects : Int = 8
+
+///|
 /// Win32 API `TcAddFilter` (`TRAFFIC.dll`).
 /// The TcAddFilter function associates a new filter with an existing flow that allows packets matching the filter to be directed to the associated flow.
 /// - `p_generic_filter`: `*TC_GEN_FILTER` (buffer)

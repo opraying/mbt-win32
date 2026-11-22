@@ -33,6 +33,39 @@ pub const OFF_DEVMODEA_dmFields : Int = 40
 /// `offsetof(DEVMODEA, Anonymous1)` (x64 bytes).
 pub const OFF_DEVMODEA_Anonymous1 : Int = 44
 ///|
+/// `offsetof(DEVMODEA, dmOrientation)` (x64 bytes).
+pub const OFF_DEVMODEA_dmOrientation : Int = 44
+///|
+/// `offsetof(DEVMODEA, dmPosition)` (x64 bytes).
+pub const OFF_DEVMODEA_dmPosition : Int = 44
+///|
+/// `offsetof(DEVMODEA, dmPaperSize)` (x64 bytes).
+pub const OFF_DEVMODEA_dmPaperSize : Int = 46
+///|
+/// `offsetof(DEVMODEA, dmPaperLength)` (x64 bytes).
+pub const OFF_DEVMODEA_dmPaperLength : Int = 48
+///|
+/// `offsetof(DEVMODEA, dmPaperWidth)` (x64 bytes).
+pub const OFF_DEVMODEA_dmPaperWidth : Int = 50
+///|
+/// `offsetof(DEVMODEA, dmDisplayOrientation)` (x64 bytes).
+pub const OFF_DEVMODEA_dmDisplayOrientation : Int = 52
+///|
+/// `offsetof(DEVMODEA, dmScale)` (x64 bytes).
+pub const OFF_DEVMODEA_dmScale : Int = 52
+///|
+/// `offsetof(DEVMODEA, dmCopies)` (x64 bytes).
+pub const OFF_DEVMODEA_dmCopies : Int = 54
+///|
+/// `offsetof(DEVMODEA, dmDefaultSource)` (x64 bytes).
+pub const OFF_DEVMODEA_dmDefaultSource : Int = 56
+///|
+/// `offsetof(DEVMODEA, dmDisplayFixedOutput)` (x64 bytes).
+pub const OFF_DEVMODEA_dmDisplayFixedOutput : Int = 56
+///|
+/// `offsetof(DEVMODEA, dmPrintQuality)` (x64 bytes).
+pub const OFF_DEVMODEA_dmPrintQuality : Int = 58
+///|
 /// `offsetof(DEVMODEA, dmColor)` (x64 bytes).
 pub const OFF_DEVMODEA_dmColor : Int = 60
 ///|
@@ -66,6 +99,12 @@ pub const OFF_DEVMODEA_dmPelsHeight : Int = 112
 /// `offsetof(DEVMODEA, Anonymous2)` (x64 bytes).
 pub const OFF_DEVMODEA_Anonymous2 : Int = 116
 ///|
+/// `offsetof(DEVMODEA, dmDisplayFlags)` (x64 bytes).
+pub const OFF_DEVMODEA_dmDisplayFlags : Int = 116
+///|
+/// `offsetof(DEVMODEA, dmNup)` (x64 bytes).
+pub const OFF_DEVMODEA_dmNup : Int = 116
+///|
 /// `offsetof(DEVMODEA, dmDisplayFrequency)` (x64 bytes).
 pub const OFF_DEVMODEA_dmDisplayFrequency : Int = 120
 ///|
@@ -92,6 +131,19 @@ pub const OFF_DEVMODEA_dmPanningWidth : Int = 148
 ///|
 /// `offsetof(DEVMODEA, dmPanningHeight)` (x64 bytes).
 pub const OFF_DEVMODEA_dmPanningHeight : Int = 152
+
+///|
+/// Fixed inline array length of `DEVMODEA.dmDeviceName`.
+pub const LEN_DEVMODEA_dmDeviceName : Int = 32
+///|
+/// Element byte size of `DEVMODEA.dmDeviceName`.
+pub const ELEM_SIZE_DEVMODEA_dmDeviceName : Int = 1
+///|
+/// Fixed inline array length of `DEVMODEA.dmFormName`.
+pub const LEN_DEVMODEA_dmFormName : Int = 32
+///|
+/// Element byte size of `DEVMODEA.dmFormName`.
+pub const ELEM_SIZE_DEVMODEA_dmFormName : Int = 1
 
 ///|
 /// Win32 API `PTCloseProvider` (`prntvpt.dll`).

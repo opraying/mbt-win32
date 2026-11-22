@@ -1968,10 +1968,14 @@ pub fn IPropertyValueStatics::create_time_span(self : IPropertyValueStatics, val
 /// Creates a property value from a point structure.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createpoint>
 pub fn IPropertyValueStatics::create_point(self : IPropertyValueStatics, value : Point) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_v0 = FixedArray::make(8, b'\x00')
-  winrt_write_point(w_v0, 0, value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(23, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = if @Win32Runtime.is_arm64() {
+    self.ptr.callf_i64(23, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
+  } else {
+    let w_v0 = FixedArray::make(8, b'\x00')
+    winrt_write_point(w_v0, 0, value)
+    self.ptr.call2(23, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1981,10 +1985,14 @@ pub fn IPropertyValueStatics::create_point(self : IPropertyValueStatics, value :
 /// Creates a property value from a size structure.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createsize>
 pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : Size) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_v0 = FixedArray::make(8, b'\x00')
-  winrt_write_size(w_v0, 0, value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(24, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = if @Win32Runtime.is_arm64() {
+    self.ptr.callf_i64(24, @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
+  } else {
+    let w_v0 = FixedArray::make(8, b'\x00')
+    winrt_write_size(w_v0, 0, value)
+    self.ptr.call2(24, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1994,11 +2002,15 @@ pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : 
 /// Creates a property value from a rectangle structure.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createrect>
 pub fn IPropertyValueStatics::create_rect(self : IPropertyValueStatics, value : Rect) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_v0 = FixedArray::make(16, b'\x00')
-  winrt_write_rect(w_v0, 0, value)
-  defer @Win32Runtime.keep_alive_fixed(w_v0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(25, @Win32Runtime.fixed_bytes_ptr(w_v0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = if @Win32Runtime.is_arm64() {
+    self.ptr.callf_i64(25, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 15).to_int()
+  } else {
+    let w_v0 = FixedArray::make(16, b'\x00')
+    winrt_write_rect(w_v0, 0, value)
+    defer @Win32Runtime.keep_alive_fixed(w_v0)
+    self.ptr.call2(25, @Win32Runtime.fixed_bytes_ptr(w_v0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }

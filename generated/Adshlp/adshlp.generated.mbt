@@ -23,8 +23,245 @@ pub const OFF_ADSVALUE_dwType : Int = 0
 /// `offsetof(ADSVALUE, Anonymous)` (x64 bytes).
 pub const OFF_ADSVALUE_Anonymous : Int = 8
 ///|
+/// `offsetof(ADSVALUE, BackLink)` (x64 bytes).
+pub const OFF_ADSVALUE_BackLink : Int = 8
+///|
+/// `offsetof(ADSVALUE, Boolean)` (x64 bytes).
+pub const OFF_ADSVALUE_Boolean : Int = 8
+///|
+/// `offsetof(ADSVALUE, CaseExactString)` (x64 bytes).
+pub const OFF_ADSVALUE_CaseExactString : Int = 8
+///|
+/// `offsetof(ADSVALUE, CaseIgnoreString)` (x64 bytes).
+pub const OFF_ADSVALUE_CaseIgnoreString : Int = 8
+///|
+/// `offsetof(ADSVALUE, ClassName)` (x64 bytes).
+pub const OFF_ADSVALUE_ClassName : Int = 8
+///|
+/// `offsetof(ADSVALUE, DNString)` (x64 bytes).
+pub const OFF_ADSVALUE_DNString : Int = 8
+///|
+/// `offsetof(ADSVALUE, Email)` (x64 bytes).
+pub const OFF_ADSVALUE_Email : Int = 8
+///|
+/// `offsetof(ADSVALUE, Hold)` (x64 bytes).
+pub const OFF_ADSVALUE_Hold : Int = 8
+///|
+/// `offsetof(ADSVALUE, Integer)` (x64 bytes).
+pub const OFF_ADSVALUE_Integer : Int = 8
+///|
+/// `offsetof(ADSVALUE, LargeInteger)` (x64 bytes).
+pub const OFF_ADSVALUE_LargeInteger : Int = 8
+///|
+/// `offsetof(ADSVALUE, NumericString)` (x64 bytes).
+pub const OFF_ADSVALUE_NumericString : Int = 8
+///|
+/// `offsetof(ADSVALUE, OctetString)` (x64 bytes).
+pub const OFF_ADSVALUE_OctetString : Int = 8
+///|
+/// `offsetof(ADSVALUE, PrintableString)` (x64 bytes).
+pub const OFF_ADSVALUE_PrintableString : Int = 8
+///|
+/// `offsetof(ADSVALUE, ProviderSpecific)` (x64 bytes).
+pub const OFF_ADSVALUE_ProviderSpecific : Int = 8
+///|
+/// `offsetof(ADSVALUE, SecurityDescriptor)` (x64 bytes).
+pub const OFF_ADSVALUE_SecurityDescriptor : Int = 8
+///|
+/// `offsetof(ADSVALUE, Timestamp)` (x64 bytes).
+pub const OFF_ADSVALUE_Timestamp : Int = 8
+///|
+/// `offsetof(ADSVALUE, UTCTime)` (x64 bytes).
+pub const OFF_ADSVALUE_UTCTime : Int = 8
+///|
+/// `offsetof(ADSVALUE, pCaseIgnoreList)` (x64 bytes).
+pub const OFF_ADSVALUE_pCaseIgnoreList : Int = 8
+///|
+/// `offsetof(ADSVALUE, pDNWithBinary)` (x64 bytes).
+pub const OFF_ADSVALUE_pDNWithBinary : Int = 8
+///|
+/// `offsetof(ADSVALUE, pDNWithString)` (x64 bytes).
+pub const OFF_ADSVALUE_pDNWithString : Int = 8
+///|
+/// `offsetof(ADSVALUE, pFaxNumber)` (x64 bytes).
+pub const OFF_ADSVALUE_pFaxNumber : Int = 8
+///|
+/// `offsetof(ADSVALUE, pNetAddress)` (x64 bytes).
+pub const OFF_ADSVALUE_pNetAddress : Int = 8
+///|
+/// `offsetof(ADSVALUE, pOctetList)` (x64 bytes).
+pub const OFF_ADSVALUE_pOctetList : Int = 8
+///|
+/// `offsetof(ADSVALUE, pPath)` (x64 bytes).
+pub const OFF_ADSVALUE_pPath : Int = 8
+///|
+/// `offsetof(ADSVALUE, pPostalAddress)` (x64 bytes).
+pub const OFF_ADSVALUE_pPostalAddress : Int = 8
+///|
+/// `offsetof(ADSVALUE, pReplicaPointer)` (x64 bytes).
+pub const OFF_ADSVALUE_pReplicaPointer : Int = 8
+///|
+/// `offsetof(ADSVALUE, pTypedName)` (x64 bytes).
+pub const OFF_ADSVALUE_pTypedName : Int = 8
+///|
 /// `offsetof(VARIANT, Anonymous)` (x64 bytes).
 pub const OFF_VARIANT_Anonymous : Int = 0
+///|
+/// `offsetof(VARIANT, decVal)` (x64 bytes).
+pub const OFF_VARIANT_decVal : Int = 0
+///|
+/// `offsetof(VARIANT, vt)` (x64 bytes).
+pub const OFF_VARIANT_vt : Int = 0
+///|
+/// `offsetof(VARIANT, wReserved1)` (x64 bytes).
+pub const OFF_VARIANT_wReserved1 : Int = 2
+///|
+/// `offsetof(VARIANT, wReserved2)` (x64 bytes).
+pub const OFF_VARIANT_wReserved2 : Int = 4
+///|
+/// `offsetof(VARIANT, wReserved3)` (x64 bytes).
+pub const OFF_VARIANT_wReserved3 : Int = 6
+///|
+/// `offsetof(VARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+///|
+/// `offsetof(VARIANT, __OBSOLETE__VARIANT_PBOOL)` (x64 bytes).
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int = 8
+///|
+/// `offsetof(VARIANT, bVal)` (x64 bytes).
+pub const OFF_VARIANT_bVal : Int = 8
+///|
+/// `offsetof(VARIANT, boolVal)` (x64 bytes).
+pub const OFF_VARIANT_boolVal : Int = 8
+///|
+/// `offsetof(VARIANT, bstrVal)` (x64 bytes).
+pub const OFF_VARIANT_bstrVal : Int = 8
+///|
+/// `offsetof(VARIANT, byref)` (x64 bytes).
+pub const OFF_VARIANT_byref : Int = 8
+///|
+/// `offsetof(VARIANT, cVal)` (x64 bytes).
+pub const OFF_VARIANT_cVal : Int = 8
+///|
+/// `offsetof(VARIANT, cyVal)` (x64 bytes).
+pub const OFF_VARIANT_cyVal : Int = 8
+///|
+/// `offsetof(VARIANT, date)` (x64 bytes).
+pub const OFF_VARIANT_date : Int = 8
+///|
+/// `offsetof(VARIANT, dblVal)` (x64 bytes).
+pub const OFF_VARIANT_dblVal : Int = 8
+///|
+/// `offsetof(VARIANT, fltVal)` (x64 bytes).
+pub const OFF_VARIANT_fltVal : Int = 8
+///|
+/// `offsetof(VARIANT, iVal)` (x64 bytes).
+pub const OFF_VARIANT_iVal : Int = 8
+///|
+/// `offsetof(VARIANT, intVal)` (x64 bytes).
+pub const OFF_VARIANT_intVal : Int = 8
+///|
+/// `offsetof(VARIANT, lVal)` (x64 bytes).
+pub const OFF_VARIANT_lVal : Int = 8
+///|
+/// `offsetof(VARIANT, llVal)` (x64 bytes).
+pub const OFF_VARIANT_llVal : Int = 8
+///|
+/// `offsetof(VARIANT, parray)` (x64 bytes).
+pub const OFF_VARIANT_parray : Int = 8
+///|
+/// `offsetof(VARIANT, pbVal)` (x64 bytes).
+pub const OFF_VARIANT_pbVal : Int = 8
+///|
+/// `offsetof(VARIANT, pboolVal)` (x64 bytes).
+pub const OFF_VARIANT_pboolVal : Int = 8
+///|
+/// `offsetof(VARIANT, pbstrVal)` (x64 bytes).
+pub const OFF_VARIANT_pbstrVal : Int = 8
+///|
+/// `offsetof(VARIANT, pcVal)` (x64 bytes).
+pub const OFF_VARIANT_pcVal : Int = 8
+///|
+/// `offsetof(VARIANT, pcyVal)` (x64 bytes).
+pub const OFF_VARIANT_pcyVal : Int = 8
+///|
+/// `offsetof(VARIANT, pdate)` (x64 bytes).
+pub const OFF_VARIANT_pdate : Int = 8
+///|
+/// `offsetof(VARIANT, pdblVal)` (x64 bytes).
+pub const OFF_VARIANT_pdblVal : Int = 8
+///|
+/// `offsetof(VARIANT, pdecVal)` (x64 bytes).
+pub const OFF_VARIANT_pdecVal : Int = 8
+///|
+/// `offsetof(VARIANT, pdispVal)` (x64 bytes).
+pub const OFF_VARIANT_pdispVal : Int = 8
+///|
+/// `offsetof(VARIANT, pfltVal)` (x64 bytes).
+pub const OFF_VARIANT_pfltVal : Int = 8
+///|
+/// `offsetof(VARIANT, piVal)` (x64 bytes).
+pub const OFF_VARIANT_piVal : Int = 8
+///|
+/// `offsetof(VARIANT, pintVal)` (x64 bytes).
+pub const OFF_VARIANT_pintVal : Int = 8
+///|
+/// `offsetof(VARIANT, plVal)` (x64 bytes).
+pub const OFF_VARIANT_plVal : Int = 8
+///|
+/// `offsetof(VARIANT, pllVal)` (x64 bytes).
+pub const OFF_VARIANT_pllVal : Int = 8
+///|
+/// `offsetof(VARIANT, pparray)` (x64 bytes).
+pub const OFF_VARIANT_pparray : Int = 8
+///|
+/// `offsetof(VARIANT, ppdispVal)` (x64 bytes).
+pub const OFF_VARIANT_ppdispVal : Int = 8
+///|
+/// `offsetof(VARIANT, ppunkVal)` (x64 bytes).
+pub const OFF_VARIANT_ppunkVal : Int = 8
+///|
+/// `offsetof(VARIANT, pscode)` (x64 bytes).
+pub const OFF_VARIANT_pscode : Int = 8
+///|
+/// `offsetof(VARIANT, puiVal)` (x64 bytes).
+pub const OFF_VARIANT_puiVal : Int = 8
+///|
+/// `offsetof(VARIANT, puintVal)` (x64 bytes).
+pub const OFF_VARIANT_puintVal : Int = 8
+///|
+/// `offsetof(VARIANT, pulVal)` (x64 bytes).
+pub const OFF_VARIANT_pulVal : Int = 8
+///|
+/// `offsetof(VARIANT, pullVal)` (x64 bytes).
+pub const OFF_VARIANT_pullVal : Int = 8
+///|
+/// `offsetof(VARIANT, punkVal)` (x64 bytes).
+pub const OFF_VARIANT_punkVal : Int = 8
+///|
+/// `offsetof(VARIANT, pvRecord)` (x64 bytes).
+pub const OFF_VARIANT_pvRecord : Int = 8
+///|
+/// `offsetof(VARIANT, pvarVal)` (x64 bytes).
+pub const OFF_VARIANT_pvarVal : Int = 8
+///|
+/// `offsetof(VARIANT, scode)` (x64 bytes).
+pub const OFF_VARIANT_scode : Int = 8
+///|
+/// `offsetof(VARIANT, uiVal)` (x64 bytes).
+pub const OFF_VARIANT_uiVal : Int = 8
+///|
+/// `offsetof(VARIANT, uintVal)` (x64 bytes).
+pub const OFF_VARIANT_uintVal : Int = 8
+///|
+/// `offsetof(VARIANT, ulVal)` (x64 bytes).
+pub const OFF_VARIANT_ulVal : Int = 8
+///|
+/// `offsetof(VARIANT, ullVal)` (x64 bytes).
+pub const OFF_VARIANT_ullVal : Int = 8
+///|
+/// `offsetof(VARIANT, pRecInfo)` (x64 bytes).
+pub const OFF_VARIANT_pRecInfo : Int = 16
 
 ///|
 /// Win32 API `ADsBuildVarArrayInt` (`ACTIVEDS.dll`).

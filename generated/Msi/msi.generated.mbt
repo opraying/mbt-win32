@@ -19,6 +19,13 @@ pub const OFF_MSIFILEHASHINFO_dwFileHashInfoSize : Int = 0
 pub const OFF_MSIFILEHASHINFO_dwData : Int = 4
 
 ///|
+/// Fixed inline array length of `MSIFILEHASHINFO.dwData`.
+pub const LEN_MSIFILEHASHINFO_dwData : Int = 4
+///|
+/// Element byte size of `MSIFILEHASHINFO.dwData`.
+pub const ELEM_SIZE_MSIFILEHASHINFO_dwData : Int = 4
+
+///|
 /// Win32 API `MsiCloseAllHandles` (`msi.dll`).
 /// The MsiCloseAllHandles function closes all open installation handles allocated by the current thread. This is a diagnostic function and should not be used for cleanup.
 /// - Since: Windows 8

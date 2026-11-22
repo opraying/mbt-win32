@@ -41,6 +41,12 @@ pub const OFF_PROPSHEETHEADERA_V2_hInstance : Int = 16
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous1)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous1 : Int = 24
 ///|
+/// `offsetof(PROPSHEETHEADERA_V2, hIcon)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_hIcon : Int = 24
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, pszIcon)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_pszIcon : Int = 24
+///|
 /// `offsetof(PROPSHEETHEADERA_V2, pszCaption)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_pszCaption : Int = 32
 ///|
@@ -50,8 +56,20 @@ pub const OFF_PROPSHEETHEADERA_V2_nPages : Int = 40
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous2)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous2 : Int = 48
 ///|
+/// `offsetof(PROPSHEETHEADERA_V2, nStartPage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_nStartPage : Int = 48
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, pStartPage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_pStartPage : Int = 48
+///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous3)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous3 : Int = 56
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, phpage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_phpage : Int = 56
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, ppsp)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_ppsp : Int = 56
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, pfnCallback)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_pfnCallback : Int = 64
@@ -59,11 +77,23 @@ pub const OFF_PROPSHEETHEADERA_V2_pfnCallback : Int = 64
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous4)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous4 : Int = 72
 ///|
+/// `offsetof(PROPSHEETHEADERA_V2, hbmWatermark)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_hbmWatermark : Int = 72
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, pszbmWatermark)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_pszbmWatermark : Int = 72
+///|
 /// `offsetof(PROPSHEETHEADERA_V2, hplWatermark)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_hplWatermark : Int = 80
 ///|
 /// `offsetof(PROPSHEETHEADERA_V2, Anonymous5)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERA_V2_Anonymous5 : Int = 88
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, hbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_hbmHeader : Int = 88
+///|
+/// `offsetof(PROPSHEETHEADERA_V2, pszbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERA_V2_pszbmHeader : Int = 88
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, dwSize)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_dwSize : Int = 0
@@ -80,6 +110,12 @@ pub const OFF_PROPSHEETHEADERW_V2_hInstance : Int = 16
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous1)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_Anonymous1 : Int = 24
 ///|
+/// `offsetof(PROPSHEETHEADERW_V2, hIcon)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_hIcon : Int = 24
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, pszIcon)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_pszIcon : Int = 24
+///|
 /// `offsetof(PROPSHEETHEADERW_V2, pszCaption)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_pszCaption : Int = 32
 ///|
@@ -89,8 +125,20 @@ pub const OFF_PROPSHEETHEADERW_V2_nPages : Int = 40
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous2)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_Anonymous2 : Int = 48
 ///|
+/// `offsetof(PROPSHEETHEADERW_V2, nStartPage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_nStartPage : Int = 48
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, pStartPage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_pStartPage : Int = 48
+///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous3)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_Anonymous3 : Int = 56
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, phpage)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_phpage : Int = 56
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, ppsp)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_ppsp : Int = 56
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, pfnCallback)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_pfnCallback : Int = 64
@@ -98,11 +146,23 @@ pub const OFF_PROPSHEETHEADERW_V2_pfnCallback : Int = 64
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous4)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_Anonymous4 : Int = 72
 ///|
+/// `offsetof(PROPSHEETHEADERW_V2, hbmWatermark)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_hbmWatermark : Int = 72
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, pszbmWatermark)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_pszbmWatermark : Int = 72
+///|
 /// `offsetof(PROPSHEETHEADERW_V2, hplWatermark)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_hplWatermark : Int = 80
 ///|
 /// `offsetof(PROPSHEETHEADERW_V2, Anonymous5)` (x64 bytes).
 pub const OFF_PROPSHEETHEADERW_V2_Anonymous5 : Int = 88
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, hbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_hbmHeader : Int = 88
+///|
+/// `offsetof(PROPSHEETHEADERW_V2, pszbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETHEADERW_V2_pszbmHeader : Int = 88
 ///|
 /// `offsetof(PROPSHEETPAGEA, dwSize)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEA_dwSize : Int = 0
@@ -116,8 +176,20 @@ pub const OFF_PROPSHEETPAGEA_hInstance : Int = 8
 /// `offsetof(PROPSHEETPAGEA, Anonymous1)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEA_Anonymous1 : Int = 16
 ///|
+/// `offsetof(PROPSHEETPAGEA, pResource)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_pResource : Int = 16
+///|
+/// `offsetof(PROPSHEETPAGEA, pszTemplate)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_pszTemplate : Int = 16
+///|
 /// `offsetof(PROPSHEETPAGEA, Anonymous2)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEA_Anonymous2 : Int = 24
+///|
+/// `offsetof(PROPSHEETPAGEA, hIcon)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_hIcon : Int = 24
+///|
+/// `offsetof(PROPSHEETPAGEA, pszIcon)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_pszIcon : Int = 24
 ///|
 /// `offsetof(PROPSHEETPAGEA, pszTitle)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEA_pszTitle : Int = 32
@@ -146,6 +218,12 @@ pub const OFF_PROPSHEETPAGEA_hActCtx : Int = 88
 /// `offsetof(PROPSHEETPAGEA, Anonymous3)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEA_Anonymous3 : Int = 96
 ///|
+/// `offsetof(PROPSHEETPAGEA, hbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_hbmHeader : Int = 96
+///|
+/// `offsetof(PROPSHEETPAGEA, pszbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEA_pszbmHeader : Int = 96
+///|
 /// `offsetof(PROPSHEETPAGEW, dwSize)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEW_dwSize : Int = 0
 ///|
@@ -158,8 +236,20 @@ pub const OFF_PROPSHEETPAGEW_hInstance : Int = 8
 /// `offsetof(PROPSHEETPAGEW, Anonymous1)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEW_Anonymous1 : Int = 16
 ///|
+/// `offsetof(PROPSHEETPAGEW, pResource)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_pResource : Int = 16
+///|
+/// `offsetof(PROPSHEETPAGEW, pszTemplate)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_pszTemplate : Int = 16
+///|
 /// `offsetof(PROPSHEETPAGEW, Anonymous2)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEW_Anonymous2 : Int = 24
+///|
+/// `offsetof(PROPSHEETPAGEW, hIcon)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_hIcon : Int = 24
+///|
+/// `offsetof(PROPSHEETPAGEW, pszIcon)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_pszIcon : Int = 24
 ///|
 /// `offsetof(PROPSHEETPAGEW, pszTitle)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEW_pszTitle : Int = 32
@@ -187,6 +277,12 @@ pub const OFF_PROPSHEETPAGEW_hActCtx : Int = 88
 ///|
 /// `offsetof(PROPSHEETPAGEW, Anonymous3)` (x64 bytes).
 pub const OFF_PROPSHEETPAGEW_Anonymous3 : Int = 96
+///|
+/// `offsetof(PROPSHEETPAGEW, hbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_hbmHeader : Int = 96
+///|
+/// `offsetof(PROPSHEETPAGEW, pszbmHeader)` (x64 bytes).
+pub const OFF_PROPSHEETPAGEW_pszbmHeader : Int = 96
 ///|
 /// `offsetof(PROPSHEETUI_INFO, cbSize)` (x64 bytes).
 pub const OFF_PROPSHEETUI_INFO_cbSize : Int = 0

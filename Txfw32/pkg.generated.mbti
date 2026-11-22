@@ -10,6 +10,10 @@ pub const OFF_CLS_LSN_Internal : Int32 = 0
 
 pub const OFF_TXF_ID_Anonymous : Int32 = 0
 
+pub const OFF_TXF_ID_HighPart : Int32 = 8
+
+pub const OFF_TXF_ID_LowPart : Int32 = 0
+
 pub const SIZEOF_CLS_LSN : Int32 = 8
 
 pub const SIZEOF_TXF_ID : Int32 = 16

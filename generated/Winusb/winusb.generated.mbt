@@ -34,6 +34,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
@@ -96,7 +105,7 @@ pub const OFF_WINUSB_SETUP_PACKET_Length : Int = 6
 /// The WinUsb_AbortPipe function aborts all of the pending transfers for a pipe. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_abortpipe>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__abort_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_AbortPipe"
+pub extern "C" fn win_usb_abort_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_AbortPipe"
 
 ///|
 /// Win32 API `WinUsb_ControlTransfer` (`WINUSB.dll`).
@@ -107,21 +116,21 @@ pub extern "C" fn win_usb__abort_pipe_sys(interface_handle : UInt64, pipe_id : B
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_controltransfer>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__control_transfer_sys(interface_handle : UInt64, setup_packet : UInt64, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ControlTransfer"
+pub extern "C" fn win_usb_control_transfer_sys(interface_handle : UInt64, setup_packet : UInt64, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ControlTransfer"
 
 ///|
 /// Win32 API `WinUsb_FlushPipe` (`WINUSB.dll`).
 /// The WinUsb_FlushPipe function discards any data that is cached in a pipe. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_flushpipe>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__flush_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_FlushPipe"
+pub extern "C" fn win_usb_flush_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_FlushPipe"
 
 ///|
 /// Win32 API `WinUsb_Free` (`WINUSB.dll`).
 /// The WinUsb_Free function releases all of the resources that WinUsb_Initialize allocated. This is a synchronous operation.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_free>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__free(interface_handle : UInt64) -> Int32 = "WinUsb_Free"
+pub extern "C" fn win_usb_free(interface_handle : UInt64) -> Int32 = "WinUsb_Free"
 
 ///|
 /// Win32 API `WinUsb_GetAssociatedInterface` (`WINUSB.dll`).
@@ -130,7 +139,7 @@ pub extern "C" fn win_usb__free(interface_handle : UInt64) -> Int32 = "WinUsb_Fr
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getassociatedinterface>
 #cfg(platform="windows")
 #borrow(associated_interface_handle)
-pub extern "C" fn win_usb__get_associated_interface_sys(interface_handle : UInt64, associated_interface_index : Byte, associated_interface_handle : Bytes) -> Int32 = "WinUsb_GetAssociatedInterface"
+pub extern "C" fn win_usb_get_associated_interface_sys(interface_handle : UInt64, associated_interface_index : Byte, associated_interface_handle : Bytes) -> Int32 = "WinUsb_GetAssociatedInterface"
 
 ///|
 /// Win32 API `WinUsb_GetDescriptor` (`WINUSB.dll`).
@@ -140,7 +149,7 @@ pub extern "C" fn win_usb__get_associated_interface_sys(interface_handle : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getdescriptor>
 #cfg(platform="windows")
 #borrow(length_transferred)
-pub extern "C" fn win_usb__get_descriptor_sys(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer : UInt64, buffer_length : UInt32, length_transferred : Bytes) -> Int32 = "WinUsb_GetDescriptor"
+pub extern "C" fn win_usb_get_descriptor_sys(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer : UInt64, buffer_length : UInt32, length_transferred : Bytes) -> Int32 = "WinUsb_GetDescriptor"
 
 ///|
 /// Win32 API `WinUsb_GetPipePolicy` (`WINUSB.dll`).
@@ -150,7 +159,7 @@ pub extern "C" fn win_usb__get_descriptor_sys(interface_handle : UInt64, descrip
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getpipepolicy>
 #cfg(platform="windows")
 #borrow(value_length)
-pub extern "C" fn win_usb__get_pipe_policy_sys(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : UInt64) -> Int32 = "WinUsb_GetPipePolicy"
+pub extern "C" fn win_usb_get_pipe_policy_sys(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : UInt64) -> Int32 = "WinUsb_GetPipePolicy"
 
 ///|
 /// Win32 API `WinUsb_Initialize` (`WINUSB.dll`).
@@ -159,7 +168,7 @@ pub extern "C" fn win_usb__get_pipe_policy_sys(interface_handle : UInt64, pipe_i
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_initialize>
 #cfg(platform="windows")
 #borrow(interface_handle)
-pub extern "C" fn win_usb__initialize_sys(device_handle : UInt64, interface_handle : Bytes) -> Int32 = "WinUsb_Initialize"
+pub extern "C" fn win_usb_initialize_sys(device_handle : UInt64, interface_handle : Bytes) -> Int32 = "WinUsb_Initialize"
 
 ///|
 /// Win32 API `WinUsb_QueryDeviceInformation` (`WINUSB.dll`).
@@ -169,7 +178,7 @@ pub extern "C" fn win_usb__initialize_sys(device_handle : UInt64, interface_hand
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querydeviceinformation>
 #cfg(platform="windows")
 #borrow(buffer_length)
-pub extern "C" fn win_usb__query_device_information_sys(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : UInt64) -> Int32 = "WinUsb_QueryDeviceInformation"
+pub extern "C" fn win_usb_query_device_information_sys(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : UInt64) -> Int32 = "WinUsb_QueryDeviceInformation"
 
 ///|
 /// Win32 API `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`).
@@ -178,7 +187,7 @@ pub extern "C" fn win_usb__query_device_information_sys(interface_handle : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings>
 #cfg(platform="windows")
 #borrow(usb_alt_interface_descriptor)
-pub extern "C" fn win_usb__query_interface_settings_sys(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Int32 = "WinUsb_QueryInterfaceSettings"
+pub extern "C" fn win_usb_query_interface_settings_sys(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Int32 = "WinUsb_QueryInterfaceSettings"
 
 ///|
 /// Win32 API `WinUsb_QueryPipe` (`WINUSB.dll`).
@@ -187,7 +196,7 @@ pub extern "C" fn win_usb__query_interface_settings_sys(interface_handle : UInt6
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querypipe>
 #cfg(platform="windows")
 #borrow(pipe_information)
-pub extern "C" fn win_usb__query_pipe_sys(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Int32 = "WinUsb_QueryPipe"
+pub extern "C" fn win_usb_query_pipe_sys(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Int32 = "WinUsb_QueryPipe"
 
 ///|
 /// Win32 API `WinUsb_ReadPipe` (`WINUSB.dll`).
@@ -197,21 +206,21 @@ pub extern "C" fn win_usb__query_pipe_sys(interface_handle : UInt64, alternate_i
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_readpipe>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__read_pipe_sys(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ReadPipe"
+pub extern "C" fn win_usb_read_pipe_sys(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_ReadPipe"
 
 ///|
 /// Win32 API `WinUsb_ResetPipe` (`WINUSB.dll`).
 /// The WinUsb_ResetPipe function resets the data toggle and clears the stall condition on a pipe.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_resetpipe>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__reset_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_ResetPipe"
+pub extern "C" fn win_usb_reset_pipe_sys(interface_handle : UInt64, pipe_id : Byte) -> Int32 = "WinUsb_ResetPipe"
 
 ///|
 /// Win32 API `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`).
 /// The WinUsb_SetCurrentAlternateSetting function sets the alternate setting of an interface.
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setcurrentalternatesetting>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__set_current_alternate_setting_sys(interface_handle : UInt64, setting_number : Byte) -> Int32 = "WinUsb_SetCurrentAlternateSetting"
+pub extern "C" fn win_usb_set_current_alternate_setting_sys(interface_handle : UInt64, setting_number : Byte) -> Int32 = "WinUsb_SetCurrentAlternateSetting"
 
 ///|
 /// Win32 API `WinUsb_SetPipePolicy` (`WINUSB.dll`).
@@ -219,7 +228,7 @@ pub extern "C" fn win_usb__set_current_alternate_setting_sys(interface_handle : 
 /// - `value`: ptr (addr; 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setpipepolicy>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__set_pipe_policy_sys(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Int32 = "WinUsb_SetPipePolicy"
+pub extern "C" fn win_usb_set_pipe_policy_sys(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Int32 = "WinUsb_SetPipePolicy"
 
 ///|
 /// Win32 API `WinUsb_WritePipe` (`WINUSB.dll`).
@@ -229,46 +238,46 @@ pub extern "C" fn win_usb__set_pipe_policy_sys(interface_handle : UInt64, pipe_i
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_writepipe>
 #cfg(platform="windows")
-pub extern "C" fn win_usb__write_pipe_sys(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_WritePipe"
+pub extern "C" fn win_usb_write_pipe_sys(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, length_transferred : UInt64, overlapped : UInt64) -> Int32 = "WinUsb_WritePipe"
 
 ///|
-/// `WinUsb_AbortPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__abort_pipe_sys`.
+/// `WinUsb_AbortPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_abort_pipe_sys`.
 /// The WinUsb_AbortPipe function aborts all of the pending transfers for a pipe. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_abortpipe>
 #cfg(platform="windows")
-pub fn win_usb__abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__abort_pipe_sys(interface_handle, pipe_id))
+pub fn win_usb_abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_abort_pipe_sys(interface_handle, pipe_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_abort_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_ControlTransfer` (`WINUSB.dll`), idiomatic form of the raw `win_usb__control_transfer_sys`.
+/// `WinUsb_ControlTransfer` (`WINUSB.dll`), idiomatic form of the raw `win_usb_control_transfer_sys`.
 /// The WinUsb_ControlTransfer function transmits control data over a default control endpoint.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_controltransfer>
 #cfg(platform="windows")
-pub fn win_usb__control_transfer(interface_handle : UInt64, setup_packet : UInt64, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_control_transfer(interface_handle : UInt64, setup_packet : UInt64, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
   let length_transferred_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(length_transferred_out)
-  @Win32Runtime.check_win32_bool(win_usb__control_transfer_sys(interface_handle, setup_packet, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
+  @Win32Runtime.check_win32_bool(win_usb_control_transfer_sys(interface_handle, setup_packet, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
   @Win32Runtime.read_u32_le_fixed(length_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__control_transfer(interface_handle : UInt64, setup_packet : UInt64, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_control_transfer(interface_handle : UInt64, setup_packet : UInt64, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(setup_packet)
   ignore(buffer)
@@ -278,64 +287,64 @@ pub fn win_usb__control_transfer(interface_handle : UInt64, setup_packet : UInt6
 }
 
 ///|
-/// `WinUsb_FlushPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__flush_pipe_sys`.
+/// `WinUsb_FlushPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_flush_pipe_sys`.
 /// The WinUsb_FlushPipe function discards any data that is cached in a pipe. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_flushpipe>
 #cfg(platform="windows")
-pub fn win_usb__flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__flush_pipe_sys(interface_handle, pipe_id))
+pub fn win_usb_flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_flush_pipe_sys(interface_handle, pipe_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_flush_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_GetAssociatedInterface` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_associated_interface_sys`.
+/// `WinUsb_GetAssociatedInterface` (`WINUSB.dll`), idiomatic form of the raw `win_usb_get_associated_interface_sys`.
 /// The WinUsb_GetAssociatedInterface function retrieves a handle for an associated interface. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getassociatedinterface>
 #cfg(platform="windows")
-pub fn win_usb__get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte) -> UInt64 raise @Win32Runtime.Win32Failure {
   let associated_interface_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb__get_associated_interface_sys(interface_handle, associated_interface_index, associated_interface_handle_out))
+  @Win32Runtime.check_win32_bool(win_usb_get_associated_interface_sys(interface_handle, associated_interface_index, associated_interface_handle_out))
   @Win32Runtime.read_u64_le(associated_interface_handle_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_associated_interface(interface_handle : UInt64, associated_interface_index : Byte) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(associated_interface_index)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_GetDescriptor` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_descriptor_sys`.
+/// `WinUsb_GetDescriptor` (`WINUSB.dll`), idiomatic form of the raw `win_usb_get_descriptor_sys`.
 /// The WinUsb_GetDescriptor function returns the requested descriptor. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getdescriptor>
 #cfg(platform="windows")
-pub fn win_usb__get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer_length : UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer_length : UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
   let length_transferred_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb__get_descriptor_sys(interface_handle, descriptor_type, index, language_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, length_transferred_out))
+  @Win32Runtime.check_win32_bool(win_usb_get_descriptor_sys(interface_handle, descriptor_type, index, language_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, length_transferred_out))
   @Win32Runtime.read_u32_le(length_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer_length : UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_descriptor(interface_handle : UInt64, descriptor_type : Byte, index : Byte, language_id : UInt16, buffer_length : UInt32, buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(descriptor_type)
   ignore(index)
@@ -346,20 +355,20 @@ pub fn win_usb__get_descriptor(interface_handle : UInt64, descriptor_type : Byte
 }
 
 ///|
-/// `WinUsb_GetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb__get_pipe_policy_sys`.
+/// `WinUsb_GetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb_get_pipe_policy_sys`.
 /// The WinUsb_GetPipePolicy function retrieves the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_getpipepolicy>
 #cfg(platform="windows")
-pub fn win_usb__get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(value)
-  @Win32Runtime.check_win32_bool(win_usb__get_pipe_policy_sys(interface_handle, pipe_id, policy_type, value_length, @Win32Runtime.fixed_bytes_ptr(value)))
+  @Win32Runtime.check_win32_bool(win_usb_get_pipe_policy_sys(interface_handle, pipe_id, policy_type, value_length, @Win32Runtime.fixed_bytes_ptr(value)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : Bytes, value : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   ignore(policy_type)
@@ -369,41 +378,41 @@ pub fn win_usb__get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, polic
 }
 
 ///|
-/// `WinUsb_Initialize` (`WINUSB.dll`), idiomatic form of the raw `win_usb__initialize_sys`.
+/// `WinUsb_Initialize` (`WINUSB.dll`), idiomatic form of the raw `win_usb_initialize_sys`.
 /// The WinUsb_Initialize function creates a WinUSB handle for the device specified by a file handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_initialize>
 #cfg(platform="windows")
-pub fn win_usb__initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
   let interface_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb__initialize_sys(device_handle, interface_handle_out))
+  @Win32Runtime.check_win32_bool(win_usb_initialize_sys(device_handle, interface_handle_out))
   @Win32Runtime.read_u64_le(interface_handle_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(device_handle)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_QueryDeviceInformation` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_device_information_sys`.
+/// `WinUsb_QueryDeviceInformation` (`WINUSB.dll`), idiomatic form of the raw `win_usb_query_device_information_sys`.
 /// The WinUsb_QueryDeviceInformation function gets information about the physical device that is associated with a WinUSB interface handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querydeviceinformation>
 #cfg(platform="windows")
-pub fn win_usb__query_device_information(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_query_device_information(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed(buffer)
-  @Win32Runtime.check_win32_bool(win_usb__query_device_information_sys(interface_handle, information_type, buffer_length, @Win32Runtime.fixed_bytes_ptr(buffer)))
+  @Win32Runtime.check_win32_bool(win_usb_query_device_information_sys(interface_handle, information_type, buffer_length, @Win32Runtime.fixed_bytes_ptr(buffer)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__query_device_information(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_query_device_information(interface_handle : UInt64, information_type : UInt32, buffer_length : Bytes, buffer : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(information_type)
   ignore(buffer_length)
@@ -412,19 +421,19 @@ pub fn win_usb__query_device_information(interface_handle : UInt64, information_
 }
 
 ///|
-/// `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_interface_settings_sys`.
+/// `WinUsb_QueryInterfaceSettings` (`WINUSB.dll`), idiomatic form of the raw `win_usb_query_interface_settings_sys`.
 /// The WinUsb_QueryInterfaceSettings function retrieves the interface descriptor for the specified alternate interface settings for a particular interface handle.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings>
 #cfg(platform="windows")
-pub fn win_usb__query_interface_settings(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__query_interface_settings_sys(interface_handle, alternate_interface_number, usb_alt_interface_descriptor))
+pub fn win_usb_query_interface_settings(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_query_interface_settings_sys(interface_handle, alternate_interface_number, usb_alt_interface_descriptor))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__query_interface_settings(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_query_interface_settings(interface_handle : UInt64, alternate_interface_number : Byte, usb_alt_interface_descriptor : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(alternate_interface_number)
   ignore(usb_alt_interface_descriptor)
@@ -432,19 +441,19 @@ pub fn win_usb__query_interface_settings(interface_handle : UInt64, alternate_in
 }
 
 ///|
-/// `WinUsb_QueryPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__query_pipe_sys`.
+/// `WinUsb_QueryPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_query_pipe_sys`.
 /// The WinUsb_QueryPipe function retrieves information about the specified endpoint and the associated pipe for an interface.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_querypipe>
 #cfg(platform="windows")
-pub fn win_usb__query_pipe(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__query_pipe_sys(interface_handle, alternate_interface_number, pipe_index, pipe_information))
+pub fn win_usb_query_pipe(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_query_pipe_sys(interface_handle, alternate_interface_number, pipe_index, pipe_information))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__query_pipe(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_query_pipe(interface_handle : UInt64, alternate_interface_number : Byte, pipe_index : Byte, pipe_information : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(alternate_interface_number)
   ignore(pipe_index)
@@ -453,24 +462,24 @@ pub fn win_usb__query_pipe(interface_handle : UInt64, alternate_interface_number
 }
 
 ///|
-/// `WinUsb_ReadPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__read_pipe_sys`.
+/// `WinUsb_ReadPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_read_pipe_sys`.
 /// The WinUsb_ReadPipe function reads data from the specified pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_readpipe>
 #cfg(platform="windows")
-pub fn win_usb__read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_fixed_opt(buffer)
   let length_transferred_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(length_transferred_out)
-  @Win32Runtime.check_win32_bool(win_usb__read_pipe_sys(interface_handle, pipe_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
+  @Win32Runtime.check_win32_bool(win_usb_read_pipe_sys(interface_handle, pipe_id, @Win32Runtime.fixed_bytes_ptr_opt(buffer), buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
   @Win32Runtime.read_u32_le_fixed(length_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_length : UInt32, buffer? : FixedArray[Byte], overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   ignore(buffer)
@@ -480,57 +489,57 @@ pub fn win_usb__read_pipe(interface_handle : UInt64, pipe_id : Byte, buffer_leng
 }
 
 ///|
-/// `WinUsb_ResetPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__reset_pipe_sys`.
+/// `WinUsb_ResetPipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_reset_pipe_sys`.
 /// The WinUsb_ResetPipe function resets the data toggle and clears the stall condition on a pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_resetpipe>
 #cfg(platform="windows")
-pub fn win_usb__reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__reset_pipe_sys(interface_handle, pipe_id))
+pub fn win_usb_reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_reset_pipe_sys(interface_handle, pipe_id))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_reset_pipe(interface_handle : UInt64, pipe_id : Byte) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`), idiomatic form of the raw `win_usb__set_current_alternate_setting_sys`.
+/// `WinUsb_SetCurrentAlternateSetting` (`WINUSB.dll`), idiomatic form of the raw `win_usb_set_current_alternate_setting_sys`.
 /// The WinUsb_SetCurrentAlternateSetting function sets the alternate setting of an interface.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setcurrentalternatesetting>
 #cfg(platform="windows")
-pub fn win_usb__set_current_alternate_setting(interface_handle : UInt64, setting_number : Byte) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__set_current_alternate_setting_sys(interface_handle, setting_number))
+pub fn win_usb_set_current_alternate_setting(interface_handle : UInt64, setting_number : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_set_current_alternate_setting_sys(interface_handle, setting_number))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__set_current_alternate_setting(interface_handle : UInt64, setting_number : Byte) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_set_current_alternate_setting(interface_handle : UInt64, setting_number : Byte) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(setting_number)
   @Win32Runtime.raise_not_implemented()
 }
 
 ///|
-/// `WinUsb_SetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb__set_pipe_policy_sys`.
+/// `WinUsb_SetPipePolicy` (`WINUSB.dll`), idiomatic form of the raw `win_usb_set_pipe_policy_sys`.
 /// The WinUsb_SetPipePolicy function sets the policy for a specific pipe associated with an endpoint on the device. This is a synchronous operation.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_setpipepolicy>
 #cfg(platform="windows")
-pub fn win_usb__set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(win_usb__set_pipe_policy_sys(interface_handle, pipe_id, policy_type, value_length, value))
+pub fn win_usb_set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(win_usb_set_pipe_policy_sys(interface_handle, pipe_id, policy_type, value_length, value))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn win_usb_set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy_type : UInt32, value_length : UInt32, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   ignore(policy_type)
@@ -540,23 +549,23 @@ pub fn win_usb__set_pipe_policy(interface_handle : UInt64, pipe_id : Byte, polic
 }
 
 ///|
-/// `WinUsb_WritePipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb__write_pipe_sys`.
+/// `WinUsb_WritePipe` (`WINUSB.dll`), idiomatic form of the raw `win_usb_write_pipe_sys`.
 /// The WinUsb_WritePipe function writes data to a pipe.
 /// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.
 /// Returns the `[Out]` value.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_writepipe>
 #cfg(platform="windows")
-pub fn win_usb__write_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_write_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   let length_transferred_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(length_transferred_out)
-  @Win32Runtime.check_win32_bool(win_usb__write_pipe_sys(interface_handle, pipe_id, buffer, buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
+  @Win32Runtime.check_win32_bool(win_usb_write_pipe_sys(interface_handle, pipe_id, buffer, buffer_length, @Win32Runtime.fixed_bytes_ptr(length_transferred_out), overlapped))
   @Win32Runtime.read_u32_le_fixed(length_transferred_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb__write_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_write_pipe(interface_handle : UInt64, pipe_id : Byte, buffer : UInt64, buffer_length : UInt32, overlapped? : UInt64 = 0UL) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(interface_handle)
   ignore(pipe_id)
   ignore(buffer)

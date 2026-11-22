@@ -48,11 +48,23 @@ pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
 /// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
 pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 4
 ///|
+/// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Reserved)` (x64 bytes).
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Reserved : Int = 4
+///|
+/// `offsetof(COMPACT_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 4
+///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
 pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
 ///|
 /// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
 pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 8
+///|
+/// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, NewSize)` (x64 bytes).
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_NewSize : Int = 8
+///|
+/// `offsetof(EXPAND_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 8
 ///|
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Version)` (x64 bytes).
 pub const OFF_GET_VIRTUAL_DISK_INFO_Version : Int = 0
@@ -60,11 +72,107 @@ pub const OFF_GET_VIRTUAL_DISK_INFO_Version : Int = 0
 /// `offsetof(GET_VIRTUAL_DISK_INFO, Anonymous)` (x64 bytes).
 pub const OFF_GET_VIRTUAL_DISK_INFO_Anonymous : Int = 8
 ///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ChangeTrackingState)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ChangeTrackingState : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, Enabled)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_Enabled : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, FragmentationPercentage)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_FragmentationPercentage : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, Identifier)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_Identifier : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, Is4kAligned)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_Is4kAligned : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, IsLoaded)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsLoaded : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, LogicalSectorSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_LogicalSectorSize : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ParentIdentifier)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentIdentifier : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ParentLocation)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocation : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ParentResolved)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentResolved : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ParentTimestamp)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentTimestamp : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalDisk)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalDisk : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ProviderSubtype)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ProviderSubtype : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, Size)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_Size : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, SmallestSafeVirtualSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_SmallestSafeVirtualSize : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, VhdPhysicalSectorSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_VhdPhysicalSectorSize : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualDiskId)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualDiskId : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualSize : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, VirtualStorageType)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualStorageType : Int = 8
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, NewerChanges)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_NewerChanges : Int = 12
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, ParentLocationBuffer)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 12
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalSectorSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSectorSize : Int = 12
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, IsRemote)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsRemote : Int = 16
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, MostRecentId)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 16
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, PhysicalSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSize : Int = 16
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, BlockSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_BlockSize : Int = 24
+///|
+/// `offsetof(GET_VIRTUAL_DISK_INFO, SectorSize)` (x64 bytes).
+pub const OFF_GET_VIRTUAL_DISK_INFO_SectorSize : Int = 28
+///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version)` (x64 bytes).
 pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
 ///|
 /// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
 pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 4
+///|
+/// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeDepth)` (x64 bytes).
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeDepth : Int = 4
+///|
+/// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeSourceDepth)` (x64 bytes).
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeSourceDepth : Int = 4
+///|
+/// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 4
+///|
+/// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, Version2)` (x64 bytes).
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version2 : Int = 4
+///|
+/// `offsetof(MERGE_VIRTUAL_DISK_PARAMETERS, MergeTargetDepth)` (x64 bytes).
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeTargetDepth : Int = 8
 ///|
 /// `offsetof(OVERLAPPED, Internal)` (x64 bytes).
 pub const OFF_OVERLAPPED_Internal : Int = 0
@@ -75,6 +183,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
@@ -84,6 +201,12 @@ pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version : Int = 0
 /// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, Anonymous)` (x64 bytes).
 pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int = 8
 ///|
+/// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, NewSize)` (x64 bytes).
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_NewSize : Int = 8
+///|
+/// `offsetof(RESIZE_VIRTUAL_DISK_PARAMETERS, Version1)` (x64 bytes).
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version1 : Int = 8
+///|
 /// `offsetof(VIRTUAL_DISK_PROGRESS, OperationStatus)` (x64 bytes).
 pub const OFF_VIRTUAL_DISK_PROGRESS_OperationStatus : Int = 0
 ///|
@@ -92,6 +215,19 @@ pub const OFF_VIRTUAL_DISK_PROGRESS_CurrentValue : Int = 8
 ///|
 /// `offsetof(VIRTUAL_DISK_PROGRESS, CompletionValue)` (x64 bytes).
 pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int = 16
+
+///|
+/// Fixed inline array length of `GET_VIRTUAL_DISK_INFO.MostRecentId`.
+pub const LEN_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 1
+///|
+/// Element byte size of `GET_VIRTUAL_DISK_INFO.MostRecentId`.
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_MostRecentId : Int = 2
+///|
+/// Fixed inline array length of `GET_VIRTUAL_DISK_INFO.ParentLocationBuffer`.
+pub const LEN_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 1
+///|
+/// Element byte size of `GET_VIRTUAL_DISK_INFO.ParentLocationBuffer`.
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int = 2
 
 ///|
 /// Win32 API `AddVirtualDiskParent` (`VirtDisk.dll`).

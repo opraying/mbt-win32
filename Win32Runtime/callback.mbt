@@ -67,6 +67,98 @@ fn ensure_wndproc_bound() -> Unit {
 ///|
 fn init {
   ensure_wndproc_bound()
+  ensure_subclassproc_bound()
+}
+
+///|
+/// `SUBCLASSPROC` callback type: `(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data) -> LRESULT`.
+/// Return `SUBCLASSPROC_DEFAULT` (`WNDPROC_DEFAULT`) to delegate to `DefSubclassProc`.
+pub type SubclassProc = (UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64
+
+///|
+pub const SUBCLASSPROC_DEFAULT : Int64 = -9223372036854775808L
+
+///|
+let subclassproc_handlers : Map[(UInt64, UInt64), SubclassProc] = Map([])
+
+///|
+let default_subclassproc : Ref[SubclassProc?] = { val: None }
+
+///|
+let subclassproc_bound : Ref[Bool] = { val: false }
+
+///|
+extern "C" fn win32_subclassproc_bind_dispatch(
+  cb : FuncRef[(UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64],
+) -> Unit = "win32_subclassproc_bind_dispatch"
+
+///|
+extern "C" fn win32_subclassproc_trampoline_addr() -> UInt64 = "win32_subclassproc_trampoline_addr"
+
+///|
+pub fn win32_mbt_subclassproc_dispatch(
+  hwnd : UInt64,
+  msg : UInt32,
+  wparam : UInt64,
+  lparam : UInt64,
+  u_id_subclass : UInt64,
+  dw_ref_data : UInt64,
+) -> Int64 {
+  match subclassproc_handlers.get((hwnd, u_id_subclass)) {
+    Some(handler) => handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
+    None =>
+      match default_subclassproc.val {
+        Some(handler) => handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
+        None => SUBCLASSPROC_DEFAULT
+      }
+  }
+}
+
+///|
+fn ensure_subclassproc_bound() -> Unit {
+  if !subclassproc_bound.val {
+    subclassproc_bound.val = true
+    win32_subclassproc_bind_dispatch(fn(hwnd, msg, wparam, lparam, uid, ref_data) {
+      win32_mbt_subclassproc_dispatch(hwnd, msg, wparam, lparam, uid, ref_data)
+    })
+  }
+}
+
+///|
+/// Register a `SUBCLASSPROC` handler keyed by `(hwnd, u_id_subclass)`.
+pub fn register_subclassproc(
+  hwnd : UInt64,
+  u_id_subclass : UInt64,
+  handler : SubclassProc,
+) -> Unit {
+  ensure_subclassproc_bound()
+  subclassproc_handlers[(hwnd, u_id_subclass)] = handler
+}
+
+///|
+/// Unregister a `SUBCLASSPROC` handler keyed by `(hwnd, u_id_subclass)`.
+pub fn unregister_subclassproc(hwnd : UInt64, u_id_subclass : UInt64) -> Unit {
+  subclassproc_handlers.remove((hwnd, u_id_subclass))
+}
+
+///|
+/// Set or clear the fallback `SUBCLASSPROC` handler.
+pub fn set_default_subclassproc(handler : SubclassProc?) -> Unit {
+  ensure_subclassproc_bound()
+  default_subclassproc.val = handler
+}
+
+///|
+/// Address of `win32_subclassproc_trampoline` for `SetWindowSubclass`.
+pub fn subclassproc_addr() -> UInt64 {
+  ensure_subclassproc_bound()
+  win32_subclassproc_trampoline_addr()
+}
+
+///|
+/// Number of currently registered `SUBCLASSPROC` handlers (leak checks).
+pub fn registered_subclassproc_count() -> Int {
+  subclassproc_handlers.length()
 }
 
 ///|

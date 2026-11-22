@@ -19,6 +19,53 @@ pub const OFF_INITCOMMONCONTROLSEX_dwSize : Int = 0
 pub const OFF_INITCOMMONCONTROLSEX_dwICC : Int = 4
 
 ///|
+/// Typed Win32 struct `INITCOMMONCONTROLSEX` (8 bytes, x64 layout).
+pub(all) struct INITCOMMONCONTROLSEX {
+  dw_size : UInt32
+  dw_icc : UInt32
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::size() -> Int {
+  8
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::zero() -> INITCOMMONCONTROLSEX {
+  {
+    dw_size: 0U,
+    dw_icc: 0U,
+  }
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> INITCOMMONCONTROLSEX {
+  {
+    dw_size: @Win32Runtime.read_u32_le_fixed(b, off),
+    dw_icc: @Win32Runtime.read_u32_le_fixed(b, off + 4),
+  }
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::from_buf(b : Bytes, off? : Int = 0) -> INITCOMMONCONTROLSEX {
+  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  INITCOMMONCONTROLSEX::from_fixed(tmp)
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::to_buf(self : INITCOMMONCONTROLSEX, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u32_le(buf, off, self.dw_size)
+  @Win32Runtime.write_u32_le(buf, off + 4, self.dw_icc)
+}
+
+///|
+pub fn INITCOMMONCONTROLSEX::to_bytes(self : INITCOMMONCONTROLSEX) -> Bytes {
+  let buf = FixedArray::make(8, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
 /// Win32 constant `ICC_ANIMATE_CLASS`.
 pub const ICC_ANIMATE_CLASS : UInt32 = 128U
 ///|

@@ -82,6 +82,8 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     ifaces=cfg.interfaces,
     layouts=cfg.struct_layouts,
     closure_depth=cfg.struct_closure_depth,
+    guids=cfg.guids,
+    pkeys=cfg.property_keys,
   )
   if ir_cache_enabled() {
     let t_hir = now_us()
@@ -114,14 +116,20 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mut got = false
   if win32_file_exists(winmd_path) != 0 &&
       (cfg.allowlist.length() != 0 ||
         cfg.constants.length() != 0 ||
         cfg.enums.length() != 0 ||
-        cfg.interfaces.length() != 0) {
-    // Prefer C→WIR4 (no JSON). Fall back to JSON then RDL.
+        cfg.interfaces.length() != 0 ||
+        cfg.guids.length() != 0 ||
+        cfg.property_keys.length() != 0) {
+    // Prefer C→WIR (no JSON). Fall back to JSON then RDL.
     let t_winmd = now_us()
     let wir = winmd_ir_wir(
       winmd_path,
@@ -131,6 +139,8 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
       ifaces=cfg.interfaces,
       layouts=cfg.struct_layouts,
       closure_depth=cfg.struct_closure_depth,
+      guids=cfg.guids,
+      pkeys=cfg.property_keys,
     )
     last_winmd_us[0] = elapsed_us(t_winmd)
     if wir.length() != 0 {
@@ -141,18 +151,20 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
           last_json_us[0] = 0
           if parsed.methods.length() != 0 ||
               parsed.constants.length() != 0 ||
-              parsed.interfaces.length() != 0 {
+              parsed.interfaces.length() != 0 ||
+              parsed.guids.length() != 0 ||
+              parsed.property_keys.length() != 0 {
             ir = merge_sizes(parsed, cfg.struct_sizes)
             got = true
             last_ir_source[0] = "winmd-wir"
             println(
-              "ir source=winmd-wir methods=\{ir.methods.length()} consts=\{ir.constants.length()} offsets=\{ir.struct_offsets.length()} ifaces=\{ir.interfaces.length()} path=\{winmd_path}",
+              "ir source=winmd-wir methods=\{ir.methods.length()} consts=\{ir.constants.length()} offsets=\{ir.struct_offsets.length()} ifaces=\{ir.interfaces.length()} guids=\{ir.guids.length()} pkeys=\{ir.property_keys.length()} path=\{winmd_path}",
             )
           }
         }
         Err(e) => {
           last_hir_us[0] = last_hir_us[0] + elapsed_us(t_hir)
-          println("note: winmd WIR4 decode failed (\{e}); trying JSON")
+          println("note: winmd WIR decode failed (\{e}); trying JSON")
         }
       }
     }
@@ -166,6 +178,8 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
         ifaces=cfg.interfaces,
         layouts=cfg.struct_layouts,
         closure_depth=cfg.struct_closure_depth,
+        guids=cfg.guids,
+        pkeys=cfg.property_keys,
       )
       last_winmd_us[0] = last_winmd_us[0] + elapsed_us(t_winmd2)
       let t_json = now_us()
@@ -174,7 +188,9 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
           last_json_us[0] = elapsed_us(t_json)
           if parsed.methods.length() != 0 ||
               parsed.constants.length() != 0 ||
-              parsed.interfaces.length() != 0 {
+              parsed.interfaces.length() != 0 ||
+              parsed.guids.length() != 0 ||
+              parsed.property_keys.length() != 0 {
             ir = parsed
             got = true
             last_ir_source[0] = "winmd-json"
@@ -423,6 +439,8 @@ fn generate_pkg(pkg : String) -> Unit {
       offset_scope=cfg.struct_closure_depth > 0 || cfg.struct_layouts.length() > 0,
       min_build~,
       since=cfg.since,
+      typed_structs=cfg.typed_structs,
+      implement=cfg.implement,
     ))
   write_out(link_out, emit_link_json(ir, "opraying/win32/\{pkg}", cfg.msvc_libs))
   ensure_pkg_symlink(pkg, stub)
@@ -784,6 +802,18 @@ fn configs_with_inferred(
     }
     for g in cfg.winrt_generics {
       merged.winrt_generics.push(g)
+    }
+    for g in cfg.guids {
+      merged.guids.push(g)
+    }
+    for pk in cfg.property_keys {
+      merged.property_keys.push(pk)
+    }
+    for ts in cfg.typed_structs {
+      merged.typed_structs.push(ts)
+    }
+    for imp in cfg.implement {
+      merged.implement.push(imp)
     }
     let seen : Map[String, Bool] = Map([])
     for d in cfg.required_crates {

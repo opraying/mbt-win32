@@ -22,7 +22,37 @@ WICBitmapPaletteType = true
 WICBitmapEncoderCacheOption = true
 
 [interfaces]
-names = ["IWICImagingFactory", "IWICBitmapSource", "IWICBitmap", "IWICBitmapLock", "IWICStream", "IWICBitmapEncoder", "IWICBitmapFrameEncode"]
+names = [
+  "IWICImagingFactory",
+  "IWICImagingFactory2",
+  "IWICBitmapSource",
+  "IWICBitmap",
+  "IWICBitmapLock",
+  "IWICStream",
+  "IWICBitmapDecoder",
+  "IWICBitmapFrameDecode",
+  "IWICFormatConverter",
+  "IWICBitmapScaler",
+  "IWICMetadataQueryReader",
+  "IWICBitmapEncoder",
+  "IWICBitmapFrameEncode",
+]
+
+[guids]
+CLSID_WICImagingFactory2 = true
+CLSID_WICPngDecoder = true
+CLSID_WICJpegDecoder = true
+CLSID_WICGifDecoder = true
+GUID_WICPixelFormat32bppRGBA = true
+GUID_ContainerFormatJpeg = true
+GUID_ContainerFormatGif = true
+GUID_ContainerFormatWebp = true
+
+[struct_layouts]
+WICRect = true
+
+[typed_structs]
+WICRect = true
 
 [link]
 msvc_libs = "windowscodecs.lib"

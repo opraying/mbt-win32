@@ -34,6 +34,10 @@ fn raw_ptr_test_ir() -> UnitIr {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
 }
 

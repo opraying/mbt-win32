@@ -6,11 +6,25 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 2
+
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cFileName : Int32 = 2
+
+pub const LEN_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 14
+
+pub const LEN_WIN32_FIND_DATAW_cFileName : Int32 = 260
+
 pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
 
 pub const OFF_OVERLAPPED_Internal : Int32 = 0
 
 pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
 
 pub const OFF_OVERLAPPED_hEvent : Int32 = 24
 

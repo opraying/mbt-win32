@@ -128,11 +128,254 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
 /// `offsetof(PROPVARIANT, Anonymous)` (x64 bytes).
 pub const OFF_PROPVARIANT_Anonymous : Int = 0
+///|
+/// `offsetof(PROPVARIANT, decVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_decVal : Int = 0
+///|
+/// `offsetof(PROPVARIANT, vt)` (x64 bytes).
+pub const OFF_PROPVARIANT_vt : Int = 0
+///|
+/// `offsetof(PROPVARIANT, wReserved1)` (x64 bytes).
+pub const OFF_PROPVARIANT_wReserved1 : Int = 2
+///|
+/// `offsetof(PROPVARIANT, wReserved2)` (x64 bytes).
+pub const OFF_PROPVARIANT_wReserved2 : Int = 4
+///|
+/// `offsetof(PROPVARIANT, wReserved3)` (x64 bytes).
+pub const OFF_PROPVARIANT_wReserved3 : Int = 6
+///|
+/// `offsetof(PROPVARIANT, __OBSOLETE__VARIANT_BOOL)` (x64 bytes).
+pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int = 8
+///|
+/// `offsetof(PROPVARIANT, bVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_bVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, blob)` (x64 bytes).
+pub const OFF_PROPVARIANT_blob : Int = 8
+///|
+/// `offsetof(PROPVARIANT, boolVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_boolVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, bstrVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_bstrVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, bstrblobVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_bstrblobVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_cVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cabool)` (x64 bytes).
+pub const OFF_PROPVARIANT_cabool : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cabstr)` (x64 bytes).
+pub const OFF_PROPVARIANT_cabstr : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cabstrblob)` (x64 bytes).
+pub const OFF_PROPVARIANT_cabstrblob : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cac)` (x64 bytes).
+pub const OFF_PROPVARIANT_cac : Int = 8
+///|
+/// `offsetof(PROPVARIANT, caclipdata)` (x64 bytes).
+pub const OFF_PROPVARIANT_caclipdata : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cacy)` (x64 bytes).
+pub const OFF_PROPVARIANT_cacy : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cadate)` (x64 bytes).
+pub const OFF_PROPVARIANT_cadate : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cadbl)` (x64 bytes).
+pub const OFF_PROPVARIANT_cadbl : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cafiletime)` (x64 bytes).
+pub const OFF_PROPVARIANT_cafiletime : Int = 8
+///|
+/// `offsetof(PROPVARIANT, caflt)` (x64 bytes).
+pub const OFF_PROPVARIANT_caflt : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cah)` (x64 bytes).
+pub const OFF_PROPVARIANT_cah : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cai)` (x64 bytes).
+pub const OFF_PROPVARIANT_cai : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cal)` (x64 bytes).
+pub const OFF_PROPVARIANT_cal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, calpstr)` (x64 bytes).
+pub const OFF_PROPVARIANT_calpstr : Int = 8
+///|
+/// `offsetof(PROPVARIANT, calpwstr)` (x64 bytes).
+pub const OFF_PROPVARIANT_calpwstr : Int = 8
+///|
+/// `offsetof(PROPVARIANT, capropvar)` (x64 bytes).
+pub const OFF_PROPVARIANT_capropvar : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cascode)` (x64 bytes).
+pub const OFF_PROPVARIANT_cascode : Int = 8
+///|
+/// `offsetof(PROPVARIANT, caub)` (x64 bytes).
+pub const OFF_PROPVARIANT_caub : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cauh)` (x64 bytes).
+pub const OFF_PROPVARIANT_cauh : Int = 8
+///|
+/// `offsetof(PROPVARIANT, caui)` (x64 bytes).
+pub const OFF_PROPVARIANT_caui : Int = 8
+///|
+/// `offsetof(PROPVARIANT, caul)` (x64 bytes).
+pub const OFF_PROPVARIANT_caul : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cauuid)` (x64 bytes).
+pub const OFF_PROPVARIANT_cauuid : Int = 8
+///|
+/// `offsetof(PROPVARIANT, cyVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_cyVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, date)` (x64 bytes).
+pub const OFF_PROPVARIANT_date : Int = 8
+///|
+/// `offsetof(PROPVARIANT, dblVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_dblVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, filetime)` (x64 bytes).
+pub const OFF_PROPVARIANT_filetime : Int = 8
+///|
+/// `offsetof(PROPVARIANT, fltVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_fltVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, hVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_hVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, iVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_iVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, intVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_intVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, lVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_lVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pStorage)` (x64 bytes).
+pub const OFF_PROPVARIANT_pStorage : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pStream)` (x64 bytes).
+pub const OFF_PROPVARIANT_pStream : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pVersionedStream)` (x64 bytes).
+pub const OFF_PROPVARIANT_pVersionedStream : Int = 8
+///|
+/// `offsetof(PROPVARIANT, parray)` (x64 bytes).
+pub const OFF_PROPVARIANT_parray : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pbVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pbVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pboolVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pboolVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pbstrVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pbstrVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pcVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pcVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pclipdata)` (x64 bytes).
+pub const OFF_PROPVARIANT_pclipdata : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pcyVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pcyVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pdate)` (x64 bytes).
+pub const OFF_PROPVARIANT_pdate : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pdblVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pdblVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pdecVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pdecVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pdispVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pdispVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pfltVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pfltVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, piVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_piVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pintVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pintVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, plVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_plVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pparray)` (x64 bytes).
+pub const OFF_PROPVARIANT_pparray : Int = 8
+///|
+/// `offsetof(PROPVARIANT, ppdispVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_ppdispVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, ppunkVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_ppunkVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pscode)` (x64 bytes).
+pub const OFF_PROPVARIANT_pscode : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pszVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pszVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, puiVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_puiVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, puintVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_puintVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pulVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pulVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, punkVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_punkVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, puuid)` (x64 bytes).
+pub const OFF_PROPVARIANT_puuid : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pvarVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pvarVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, pwszVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_pwszVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, scode)` (x64 bytes).
+pub const OFF_PROPVARIANT_scode : Int = 8
+///|
+/// `offsetof(PROPVARIANT, uhVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_uhVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, uiVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_uiVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, uintVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_uintVal : Int = 8
+///|
+/// `offsetof(PROPVARIANT, ulVal)` (x64 bytes).
+pub const OFF_PROPVARIANT_ulVal : Int = 8
 
 ///|
 /// Win32 API `MQADsPathToFormatName` (`mqrt.dll`).

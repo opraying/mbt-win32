@@ -22,6 +22,12 @@ pub const NOTIFICATION_SETTING_DISABLED_FOR_USER : Int32 = 2
 
 pub const NOTIFICATION_SETTING_ENABLED : Int32 = 0
 
+pub const NOTIFICATION_UPDATE_RESULT_FAILED : Int32 = 1
+
+pub const NOTIFICATION_UPDATE_RESULT_NOTIFICATION_NOT_FOUND : Int32 = 2
+
+pub const NOTIFICATION_UPDATE_RESULT_SUCCEEDED : Int32 = 0
+
 pub const TOAST_NOTIFICATION_CLASS : String = "Windows.UI.Notifications.ToastNotification"
 
 pub const TOAST_NOTIFICATION_MANAGER_CLASS : String = "Windows.UI.Notifications.ToastNotificationManager"
@@ -29,6 +35,10 @@ pub const TOAST_NOTIFICATION_MANAGER_CLASS : String = "Windows.UI.Notifications.
 pub const TOAST_NOTIFICATION_MANAGER_SIG : String = "rc(Windows.UI.Notifications.ToastNotificationManager;)"
 
 pub const TOAST_NOTIFICATION_SIG : String = "rc(Windows.UI.Notifications.ToastNotification;{997e2675-059e-4e60-8b06-1760917c8b80})"
+
+pub const TOAST_NOTIFIER_CLASS : String = "Windows.UI.Notifications.ToastNotifier"
+
+pub const TOAST_NOTIFIER_SIG : String = "rc(Windows.UI.Notifications.ToastNotifier;{75927b93-03f3-41ec-91d3-6e5bac1b38e7})"
 
 pub const TOAST_TEMPLATE_TYPE_TOAST_IMAGE_AND_TEXT01 : Int32 = 0
 
@@ -61,6 +71,8 @@ pub fn toast_notification_manager_statics4() -> IToastNotificationManagerStatics
 pub fn toast_notification_manager_statics5() -> IToastNotificationManagerStatics5 raise @Win32Runtime.Win32Failure
 
 pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Runtime.Win32Failure
+
+pub fn toast_notifier_default_iid() -> @Win32Runtime.Guid
 
 // Errors
 
@@ -98,7 +110,7 @@ pub struct IToastNotificationManagerStatics {
   // private fields
 }
 pub fn IToastNotificationManagerStatics::as_com(Self) -> @Win32Runtime.ComPtr
-pub fn IToastNotificationManagerStatics::create_toast_notifier(Self, application_id? : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IToastNotificationManagerStatics::create_toast_notifier(Self, application_id? : String) -> IToastNotifier raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationManagerStatics::get_template_content(Self, ToastTemplateType) -> @Windows_Data_Xml_Dom.IXmlDocument raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics::iid() -> @Win32Runtime.Guid
@@ -146,6 +158,32 @@ pub fn IToastNotificationStatics::is_expandable_content_supported(Self) -> Bool 
 pub fn IToastNotificationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationStatics::release(Self) -> Unit
 
+pub struct IToastNotifier {
+  // private fields
+}
+pub fn IToastNotifier::add_to_schedule(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotifier::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotifier::get_scheduled_toast_notifications(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::get_scheduled_toast_notifications_result_iid() -> @Win32Runtime.Guid
+pub fn IToastNotifier::hide(Self, IToastNotification) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::iid() -> @Win32Runtime.Guid
+pub fn IToastNotifier::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::release(Self) -> Unit
+pub fn IToastNotifier::remove_from_schedule(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::setting(Self) -> NotificationSetting raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier::show(Self, IToastNotification) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct IToastNotifier2 {
+  // private fields
+}
+pub fn IToastNotifier2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotifier2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotifier2::iid() -> @Win32Runtime.Guid
+pub fn IToastNotifier2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IToastNotifier2::release(Self) -> Unit
+pub fn IToastNotifier2::update(Self, @Win32Runtime.ComPtr, String, group? : String) -> NotificationUpdateResult raise @Win32Runtime.Win32Failure
+
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum NotificationMirroring {
   Allowed
@@ -184,6 +222,25 @@ pub fn NotificationSetting::to_int(Self) -> Int32
 pub fn NotificationSetting::to_repr(Self) -> @debug.Repr
 pub fn NotificationSetting::to_string(Self) -> String
 pub impl Show for NotificationSetting
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum NotificationUpdateResult {
+  Succeeded
+  Failed
+  NotificationNotFound
+  Unrecognized(Int32)
+}
+pub fn NotificationUpdateResult::equal(Self, Self) -> Bool
+pub fn NotificationUpdateResult::from_int(Int32) -> Self
+pub fn NotificationUpdateResult::hash(Self) -> Int32
+pub fn NotificationUpdateResult::hash_combine(Self, Hasher) -> Unit
+pub fn NotificationUpdateResult::name(Self) -> String
+pub fn NotificationUpdateResult::not_equal(Self, Self) -> Bool
+pub fn NotificationUpdateResult::output(Self, &Logger) -> Unit
+pub fn NotificationUpdateResult::to_int(Self) -> Int32
+pub fn NotificationUpdateResult::to_repr(Self) -> @debug.Repr
+pub fn NotificationUpdateResult::to_string(Self) -> String
+pub impl Show for NotificationUpdateResult
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum ToastTemplateType {

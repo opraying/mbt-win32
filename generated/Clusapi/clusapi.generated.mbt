@@ -43,6 +43,19 @@ pub const OFF_CLUSTERVERSIONINFO_dwFlags : Int = 276
 pub const OFF_CLUSTERVERSIONINFO_dwReserved : Int = 280
 
 ///|
+/// Fixed inline array length of `CLUSTERVERSIONINFO.szCSDVersion`.
+pub const LEN_CLUSTERVERSIONINFO_szCSDVersion : Int = 64
+///|
+/// Element byte size of `CLUSTERVERSIONINFO.szCSDVersion`.
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szCSDVersion : Int = 2
+///|
+/// Fixed inline array length of `CLUSTERVERSIONINFO.szVendorId`.
+pub const LEN_CLUSTERVERSIONINFO_szVendorId : Int = 64
+///|
+/// Element byte size of `CLUSTERVERSIONINFO.szVendorId`.
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szVendorId : Int = 2
+
+///|
 /// Win32 API `CloseCluster` (`CLUSAPI.dll`).
 /// Closes a cluster handle.
 /// - Since: Windows server2008

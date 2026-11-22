@@ -223,6 +223,43 @@ pub const OFF_JOYINFOEX_dwReserved1 : Int = 44
 pub const OFF_JOYINFOEX_dwReserved2 : Int = 48
 
 ///|
+/// Fixed inline array length of `JOYCAPSA.szOEMVxD`.
+pub const LEN_JOYCAPSA_szOEMVxD : Int = 260
+///|
+/// Element byte size of `JOYCAPSA.szOEMVxD`.
+pub const ELEM_SIZE_JOYCAPSA_szOEMVxD : Int = 1
+///|
+/// Fixed inline array length of `JOYCAPSA.szPname`.
+pub const LEN_JOYCAPSA_szPname : Int = 32
+///|
+/// Element byte size of `JOYCAPSA.szPname`.
+pub const ELEM_SIZE_JOYCAPSA_szPname : Int = 1
+///|
+/// Fixed inline array length of `JOYCAPSA.szRegKey`.
+pub const LEN_JOYCAPSA_szRegKey : Int = 32
+///|
+/// Element byte size of `JOYCAPSA.szRegKey`.
+pub const ELEM_SIZE_JOYCAPSA_szRegKey : Int = 1
+///|
+/// Fixed inline array length of `JOYCAPSW.szOEMVxD`.
+pub const LEN_JOYCAPSW_szOEMVxD : Int = 260
+///|
+/// Element byte size of `JOYCAPSW.szOEMVxD`.
+pub const ELEM_SIZE_JOYCAPSW_szOEMVxD : Int = 2
+///|
+/// Fixed inline array length of `JOYCAPSW.szPname`.
+pub const LEN_JOYCAPSW_szPname : Int = 32
+///|
+/// Element byte size of `JOYCAPSW.szPname`.
+pub const ELEM_SIZE_JOYCAPSW_szPname : Int = 2
+///|
+/// Fixed inline array length of `JOYCAPSW.szRegKey`.
+pub const LEN_JOYCAPSW_szRegKey : Int = 32
+///|
+/// Element byte size of `JOYCAPSW.szRegKey`.
+pub const ELEM_SIZE_JOYCAPSW_szRegKey : Int = 2
+
+///|
 /// Win32 API `joyGetDevCapsA` (`WINMM.dll`).
 /// The joyGetDevCaps function queries a joystick to determine its capabilities. (joyGetDevCapsA)
 /// - `pjc`: `*JOYCAPSA` (buffer)

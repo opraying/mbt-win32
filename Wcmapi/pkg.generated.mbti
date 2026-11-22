@@ -2,6 +2,10 @@
 package "opraying/win32/Wcmapi"
 
 // Values
+pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 532
+
+pub const LEN_WCM_PROFILE_INFO_LIST_ProfileInfo : Int32 = 1
+
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ApproachingDataLimit : Int32 = 8
 
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_ConnectivityCost : Int32 = 4

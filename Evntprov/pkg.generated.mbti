@@ -6,7 +6,15 @@ pub const OFF_EVENT_DATA_DESCRIPTOR_Anonymous : Int32 = 12
 
 pub const OFF_EVENT_DATA_DESCRIPTOR_Ptr : Int32 = 0
 
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved : Int32 = 12
+
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved1 : Int32 = 13
+
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved2 : Int32 = 14
+
 pub const OFF_EVENT_DATA_DESCRIPTOR_Size : Int32 = 8
+
+pub const OFF_EVENT_DATA_DESCRIPTOR_Type : Int32 = 12
 
 pub const OFF_EVENT_DESCRIPTOR_Channel : Int32 = 3
 

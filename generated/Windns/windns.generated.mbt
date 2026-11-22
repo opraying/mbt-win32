@@ -45,8 +45,17 @@ pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int = 8
 /// `offsetof(DNS_CUSTOM_SERVER, Anonymous1)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int = 16
 ///|
+/// `offsetof(DNS_CUSTOM_SERVER, pwszHostname)` (x64 bytes).
+pub const OFF_DNS_CUSTOM_SERVER_pwszHostname : Int = 16
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, pwszTemplate)` (x64 bytes).
+pub const OFF_DNS_CUSTOM_SERVER_pwszTemplate : Int = 16
+///|
 /// `offsetof(DNS_CUSTOM_SERVER, Anonymous2)` (x64 bytes).
 pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int = 24
+///|
+/// `offsetof(DNS_CUSTOM_SERVER, MaxSa)` (x64 bytes).
+pub const OFF_DNS_CUSTOM_SERVER_MaxSa : Int = 24
 ///|
 /// `offsetof(DNS_MESSAGE_BUFFER, MessageHead)` (x64 bytes).
 pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int = 0
@@ -69,8 +78,14 @@ pub const OFF_DNS_RECORDA_wType : Int = 16
 /// `offsetof(DNS_RECORDA, wDataLength)` (x64 bytes).
 pub const OFF_DNS_RECORDA_wDataLength : Int = 18
 ///|
+/// `offsetof(DNS_RECORDA, DW)` (x64 bytes).
+pub const OFF_DNS_RECORDA_DW : Int = 20
+///|
 /// `offsetof(DNS_RECORDA, Flags)` (x64 bytes).
 pub const OFF_DNS_RECORDA_Flags : Int = 20
+///|
+/// `offsetof(DNS_RECORDA, S)` (x64 bytes).
+pub const OFF_DNS_RECORDA_S : Int = 20
 ///|
 /// `offsetof(DNS_RECORDA, dwTtl)` (x64 bytes).
 pub const OFF_DNS_RECORDA_dwTtl : Int = 24
@@ -78,8 +93,285 @@ pub const OFF_DNS_RECORDA_dwTtl : Int = 24
 /// `offsetof(DNS_RECORDA, dwReserved)` (x64 bytes).
 pub const OFF_DNS_RECORDA_dwReserved : Int = 28
 ///|
+/// `offsetof(DNS_RECORDA, A)` (x64 bytes).
+pub const OFF_DNS_RECORDA_A : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, AAAA)` (x64 bytes).
+pub const OFF_DNS_RECORDA_AAAA : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, AFSDB)` (x64 bytes).
+pub const OFF_DNS_RECORDA_AFSDB : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, ATMA)` (x64 bytes).
+pub const OFF_DNS_RECORDA_ATMA : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Afsdb)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Afsdb : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Atma)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Atma : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, CNAME)` (x64 bytes).
+pub const OFF_DNS_RECORDA_CNAME : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Cname)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Cname : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, DHCID)` (x64 bytes).
+pub const OFF_DNS_RECORDA_DHCID : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, DNAME)` (x64 bytes).
+pub const OFF_DNS_RECORDA_DNAME : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, DNSKEY)` (x64 bytes).
+pub const OFF_DNS_RECORDA_DNSKEY : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, DS)` (x64 bytes).
+pub const OFF_DNS_RECORDA_DS : Int = 32
+///|
 /// `offsetof(DNS_RECORDA, Data)` (x64 bytes).
 pub const OFF_DNS_RECORDA_Data : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Dname)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Dname : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Dnskey)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Dnskey : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Ds)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Ds : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, HINFO)` (x64 bytes).
+pub const OFF_DNS_RECORDA_HINFO : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Hinfo)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Hinfo : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, ISDN)` (x64 bytes).
+pub const OFF_DNS_RECORDA_ISDN : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Isdn)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Isdn : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, KEY)` (x64 bytes).
+pub const OFF_DNS_RECORDA_KEY : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Key)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Key : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MB)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MB : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MD)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MD : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MF)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MF : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MG)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MG : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MINFO)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MINFO : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MR)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MR : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, MX)` (x64 bytes).
+pub const OFF_DNS_RECORDA_MX : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Mb)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Mb : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Md)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Md : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Mf)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Mf : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Mg)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Mg : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Minfo)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Minfo : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Mr)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Mr : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Mx)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Mx : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NAPTR)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NAPTR : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NBSTAT)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NBSTAT : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NS)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NS : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NSEC)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NSEC : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NSEC3)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NSEC3 : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NSEC3PARAM)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NSEC3PARAM : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, NXT)` (x64 bytes).
+pub const OFF_DNS_RECORDA_NXT : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Naptr)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Naptr : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Nbstat)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Nbstat : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Ns)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Ns : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Nsec)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Nsec : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Nsec3)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Nsec3 : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Nsec3Param)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Nsec3Param : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Null)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Null : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Nxt)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Nxt : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, OPT)` (x64 bytes).
+pub const OFF_DNS_RECORDA_OPT : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Opt)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Opt : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, PTR)` (x64 bytes).
+pub const OFF_DNS_RECORDA_PTR : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Ptr)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Ptr : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, RP)` (x64 bytes).
+pub const OFF_DNS_RECORDA_RP : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, RRSIG)` (x64 bytes).
+pub const OFF_DNS_RECORDA_RRSIG : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, RT)` (x64 bytes).
+pub const OFF_DNS_RECORDA_RT : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Rp)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Rp : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Rrsig)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Rrsig : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Rt)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Rt : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, SIG)` (x64 bytes).
+pub const OFF_DNS_RECORDA_SIG : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, SOA)` (x64 bytes).
+pub const OFF_DNS_RECORDA_SOA : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, SRV)` (x64 bytes).
+pub const OFF_DNS_RECORDA_SRV : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, SVCB)` (x64 bytes).
+pub const OFF_DNS_RECORDA_SVCB : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Sig)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Sig : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Soa)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Soa : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Srv)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Srv : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Svcb)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Svcb : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, TKEY)` (x64 bytes).
+pub const OFF_DNS_RECORDA_TKEY : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, TLSA)` (x64 bytes).
+pub const OFF_DNS_RECORDA_TLSA : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, TSIG)` (x64 bytes).
+pub const OFF_DNS_RECORDA_TSIG : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, TXT)` (x64 bytes).
+pub const OFF_DNS_RECORDA_TXT : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Tkey)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Tkey : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Tlsa)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Tlsa : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Tsig)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Tsig : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Txt)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Txt : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, UNKNOWN)` (x64 bytes).
+pub const OFF_DNS_RECORDA_UNKNOWN : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Unknown)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Unknown : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, WINS)` (x64 bytes).
+pub const OFF_DNS_RECORDA_WINS : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, WINSR)` (x64 bytes).
+pub const OFF_DNS_RECORDA_WINSR : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, WKS)` (x64 bytes).
+pub const OFF_DNS_RECORDA_WKS : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Wins)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Wins : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, WinsR)` (x64 bytes).
+pub const OFF_DNS_RECORDA_WinsR : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, Wks)` (x64 bytes).
+pub const OFF_DNS_RECORDA_Wks : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, X25)` (x64 bytes).
+pub const OFF_DNS_RECORDA_X25 : Int = 32
+///|
+/// `offsetof(DNS_RECORDA, pDataPtr)` (x64 bytes).
+pub const OFF_DNS_RECORDA_pDataPtr : Int = 32
+
+///|
+/// Fixed inline array length of `DNS_CUSTOM_SERVER.MaxSa`.
+pub const LEN_DNS_CUSTOM_SERVER_MaxSa : Int = 32
+///|
+/// Element byte size of `DNS_CUSTOM_SERVER.MaxSa`.
+pub const ELEM_SIZE_DNS_CUSTOM_SERVER_MaxSa : Int = 1
+///|
+/// Fixed inline array length of `DNS_MESSAGE_BUFFER.MessageBody`.
+pub const LEN_DNS_MESSAGE_BUFFER_MessageBody : Int = 1
+///|
+/// Element byte size of `DNS_MESSAGE_BUFFER.MessageBody`.
+pub const ELEM_SIZE_DNS_MESSAGE_BUFFER_MessageBody : Int = 1
+///|
+/// Fixed inline array length of `DNS_QUERY_CANCEL.Reserved`.
+pub const LEN_DNS_QUERY_CANCEL_Reserved : Int = 32
+///|
+/// Element byte size of `DNS_QUERY_CANCEL.Reserved`.
+pub const ELEM_SIZE_DNS_QUERY_CANCEL_Reserved : Int = 1
 
 ///|
 /// Win32 API `DnsAcquireContextHandle_A` (`DNSAPI.dll`).

@@ -23,14 +23,63 @@ pub const SIZEOF_TIMECAPS : Int = 8
 /// `offsetof(MMTIME, wType)` (x64 bytes).
 pub const OFF_MMTIME_wType : Int = 0
 ///|
+/// `offsetof(MMTIME, cb)` (x64 bytes).
+pub const OFF_MMTIME_cb : Int = 4
+///|
+/// `offsetof(MMTIME, hour)` (x64 bytes).
+pub const OFF_MMTIME_hour : Int = 4
+///|
+/// `offsetof(MMTIME, midi)` (x64 bytes).
+pub const OFF_MMTIME_midi : Int = 4
+///|
+/// `offsetof(MMTIME, ms)` (x64 bytes).
+pub const OFF_MMTIME_ms : Int = 4
+///|
+/// `offsetof(MMTIME, sample)` (x64 bytes).
+pub const OFF_MMTIME_sample : Int = 4
+///|
+/// `offsetof(MMTIME, smpte)` (x64 bytes).
+pub const OFF_MMTIME_smpte : Int = 4
+///|
+/// `offsetof(MMTIME, songptrpos)` (x64 bytes).
+pub const OFF_MMTIME_songptrpos : Int = 4
+///|
+/// `offsetof(MMTIME, ticks)` (x64 bytes).
+pub const OFF_MMTIME_ticks : Int = 4
+///|
 /// `offsetof(MMTIME, u)` (x64 bytes).
 pub const OFF_MMTIME_u : Int = 4
+///|
+/// `offsetof(MMTIME, min)` (x64 bytes).
+pub const OFF_MMTIME_min : Int = 5
+///|
+/// `offsetof(MMTIME, sec)` (x64 bytes).
+pub const OFF_MMTIME_sec : Int = 6
+///|
+/// `offsetof(MMTIME, frame)` (x64 bytes).
+pub const OFF_MMTIME_frame : Int = 7
+///|
+/// `offsetof(MMTIME, fps)` (x64 bytes).
+pub const OFF_MMTIME_fps : Int = 8
+///|
+/// `offsetof(MMTIME, dummy)` (x64 bytes).
+pub const OFF_MMTIME_dummy : Int = 9
+///|
+/// `offsetof(MMTIME, pad)` (x64 bytes).
+pub const OFF_MMTIME_pad : Int = 10
 ///|
 /// `offsetof(TIMECAPS, wPeriodMin)` (x64 bytes).
 pub const OFF_TIMECAPS_wPeriodMin : Int = 0
 ///|
 /// `offsetof(TIMECAPS, wPeriodMax)` (x64 bytes).
 pub const OFF_TIMECAPS_wPeriodMax : Int = 4
+
+///|
+/// Fixed inline array length of `MMTIME.pad`.
+pub const LEN_MMTIME_pad : Int = 2
+///|
+/// Element byte size of `MMTIME.pad`.
+pub const ELEM_SIZE_MMTIME_pad : Int = 1
 
 ///|
 /// Win32 API `GetTickCount` (`KERNEL32.dll`).

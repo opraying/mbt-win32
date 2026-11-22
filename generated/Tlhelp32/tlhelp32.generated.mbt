@@ -223,6 +223,43 @@ pub const OFF_THREADENTRY32_tpDeltaPri : Int = 20
 pub const OFF_THREADENTRY32_dwFlags : Int = 24
 
 ///|
+/// Fixed inline array length of `MODULEENTRY32.szExePath`.
+pub const LEN_MODULEENTRY32_szExePath : Int = 260
+///|
+/// Element byte size of `MODULEENTRY32.szExePath`.
+pub const ELEM_SIZE_MODULEENTRY32_szExePath : Int = 1
+///|
+/// Fixed inline array length of `MODULEENTRY32.szModule`.
+pub const LEN_MODULEENTRY32_szModule : Int = 256
+///|
+/// Element byte size of `MODULEENTRY32.szModule`.
+pub const ELEM_SIZE_MODULEENTRY32_szModule : Int = 1
+///|
+/// Fixed inline array length of `MODULEENTRY32W.szExePath`.
+pub const LEN_MODULEENTRY32W_szExePath : Int = 260
+///|
+/// Element byte size of `MODULEENTRY32W.szExePath`.
+pub const ELEM_SIZE_MODULEENTRY32W_szExePath : Int = 2
+///|
+/// Fixed inline array length of `MODULEENTRY32W.szModule`.
+pub const LEN_MODULEENTRY32W_szModule : Int = 256
+///|
+/// Element byte size of `MODULEENTRY32W.szModule`.
+pub const ELEM_SIZE_MODULEENTRY32W_szModule : Int = 2
+///|
+/// Fixed inline array length of `PROCESSENTRY32.szExeFile`.
+pub const LEN_PROCESSENTRY32_szExeFile : Int = 260
+///|
+/// Element byte size of `PROCESSENTRY32.szExeFile`.
+pub const ELEM_SIZE_PROCESSENTRY32_szExeFile : Int = 1
+///|
+/// Fixed inline array length of `PROCESSENTRY32W.szExeFile`.
+pub const LEN_PROCESSENTRY32W_szExeFile : Int = 260
+///|
+/// Element byte size of `PROCESSENTRY32W.szExeFile`.
+pub const ELEM_SIZE_PROCESSENTRY32W_szExeFile : Int = 2
+
+///|
 /// Win32 API `CreateToolhelp32Snapshot` (`KERNEL32.dll`).
 /// Takes a snapshot of the specified processes, as well as the heaps, modules, and threads used by these processes.
 /// - Since: Windows XP

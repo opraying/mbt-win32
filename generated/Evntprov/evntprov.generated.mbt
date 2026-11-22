@@ -26,6 +26,18 @@ pub const OFF_EVENT_DATA_DESCRIPTOR_Size : Int = 8
 /// `offsetof(EVENT_DATA_DESCRIPTOR, Anonymous)` (x64 bytes).
 pub const OFF_EVENT_DATA_DESCRIPTOR_Anonymous : Int = 12
 ///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Reserved)` (x64 bytes).
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved : Int = 12
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Type)` (x64 bytes).
+pub const OFF_EVENT_DATA_DESCRIPTOR_Type : Int = 12
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Reserved1)` (x64 bytes).
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved1 : Int = 13
+///|
+/// `offsetof(EVENT_DATA_DESCRIPTOR, Reserved2)` (x64 bytes).
+pub const OFF_EVENT_DATA_DESCRIPTOR_Reserved2 : Int = 14
+///|
 /// `offsetof(EVENT_DESCRIPTOR, Id)` (x64 bytes).
 pub const OFF_EVENT_DESCRIPTOR_Id : Int = 0
 ///|

@@ -29,7 +29,7 @@ extern "C" fn win32_file_exists(path : String) -> Int32 = "win32_file_exists"
 extern "C" fn win32_file_fingerprint(path : String) -> String = "win32_file_fingerprint"
 
 ///|
-#borrow(path, filter_csv, const_csv, enum_csv, iface_csv, layout_csv)
+#borrow(path, filter_csv, const_csv, enum_csv, iface_csv, layout_csv, guid_csv, pkey_csv)
 extern "C" fn win32_winmd_ir_json(
   path : String,
   filter_csv : String,
@@ -38,11 +38,13 @@ extern "C" fn win32_winmd_ir_json(
   iface_csv : String,
   layout_csv : String,
   closure_depth : Int,
+  guid_csv : String,
+  pkey_csv : String,
 ) -> String = "win32_winmd_ir_json"
 
 ///|
-/// Cold-path WIR4 bytes from winmd (no JSON). Empty Bytes = failure.
-#borrow(path, filter_csv, const_csv, enum_csv, iface_csv, layout_csv)
+/// Cold-path WIR bytes from winmd (no JSON). Empty Bytes = failure.
+#borrow(path, filter_csv, const_csv, enum_csv, iface_csv, layout_csv, guid_csv, pkey_csv)
 extern "C" fn win32_winmd_ir_wir(
   path : String,
   filter_csv : String,
@@ -51,6 +53,8 @@ extern "C" fn win32_winmd_ir_wir(
   iface_csv : String,
   layout_csv : String,
   closure_depth : Int,
+  guid_csv : String,
+  pkey_csv : String,
 ) -> Bytes = "win32_winmd_ir_wir"
 
 ///|
@@ -145,6 +149,8 @@ pub fn winmd_ir_json(
   ifaces? : Array[String] = [],
   layouts? : Array[String] = [],
   closure_depth? : Int = 0,
+  guids? : Array[String] = [],
+  pkeys? : Array[String] = [],
 ) -> String {
   win32_winmd_ir_json(
     path,
@@ -154,6 +160,8 @@ pub fn winmd_ir_json(
     allow_csv(ifaces),
     allow_csv(layouts),
     closure_depth,
+    allow_csv(guids),
+    allow_csv(pkeys),
   )
 }
 
@@ -166,6 +174,8 @@ pub fn winmd_ir_wir(
   ifaces? : Array[String] = [],
   layouts? : Array[String] = [],
   closure_depth? : Int = 0,
+  guids? : Array[String] = [],
+  pkeys? : Array[String] = [],
 ) -> Bytes {
   win32_winmd_ir_wir(
     path,
@@ -175,6 +185,8 @@ pub fn winmd_ir_wir(
     allow_csv(ifaces),
     allow_csv(layouts),
     closure_depth,
+    allow_csv(guids),
+    allow_csv(pkeys),
   )
 }
 

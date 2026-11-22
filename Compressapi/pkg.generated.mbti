@@ -6,6 +6,18 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_CCAB_szCab : Int32 = 1
+
+pub const ELEM_SIZE_CCAB_szCabPath : Int32 = 1
+
+pub const ELEM_SIZE_CCAB_szDisk : Int32 = 1
+
+pub const LEN_CCAB_szCab : Int32 = 256
+
+pub const LEN_CCAB_szCabPath : Int32 = 256
+
+pub const LEN_CCAB_szDisk : Int32 = 256
+
 pub const OFF_CCAB_cb : Int32 = 0
 
 pub const OFF_CCAB_cbFolderThresh : Int32 = 4

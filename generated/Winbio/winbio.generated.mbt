@@ -89,6 +89,61 @@ pub const OFF_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 2068
 pub const OFF_WINBIO_UNIT_SCHEMA_FirmwareVersion : Int = 2580
 
 ///|
+/// Fixed inline array length of `WINBIO_BSP_SCHEMA.Description`.
+pub const LEN_WINBIO_BSP_SCHEMA_Description : Int = 256
+///|
+/// Element byte size of `WINBIO_BSP_SCHEMA.Description`.
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Description : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_BSP_SCHEMA.Vendor`.
+pub const LEN_WINBIO_BSP_SCHEMA_Vendor : Int = 256
+///|
+/// Element byte size of `WINBIO_BSP_SCHEMA.Vendor`.
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Vendor : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_STORAGE_SCHEMA.ConnectionString`.
+pub const LEN_WINBIO_STORAGE_SCHEMA_ConnectionString : Int = 256
+///|
+/// Element byte size of `WINBIO_STORAGE_SCHEMA.ConnectionString`.
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_ConnectionString : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_STORAGE_SCHEMA.FilePath`.
+pub const LEN_WINBIO_STORAGE_SCHEMA_FilePath : Int = 256
+///|
+/// Element byte size of `WINBIO_STORAGE_SCHEMA.FilePath`.
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_FilePath : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Description`.
+pub const LEN_WINBIO_UNIT_SCHEMA_Description : Int = 256
+///|
+/// Element byte size of `WINBIO_UNIT_SCHEMA.Description`.
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Description : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_UNIT_SCHEMA.DeviceInstanceId`.
+pub const LEN_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int = 256
+///|
+/// Element byte size of `WINBIO_UNIT_SCHEMA.DeviceInstanceId`.
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Manufacturer`.
+pub const LEN_WINBIO_UNIT_SCHEMA_Manufacturer : Int = 256
+///|
+/// Element byte size of `WINBIO_UNIT_SCHEMA.Manufacturer`.
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Manufacturer : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_UNIT_SCHEMA.Model`.
+pub const LEN_WINBIO_UNIT_SCHEMA_Model : Int = 256
+///|
+/// Element byte size of `WINBIO_UNIT_SCHEMA.Model`.
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Model : Int = 2
+///|
+/// Fixed inline array length of `WINBIO_UNIT_SCHEMA.SerialNumber`.
+pub const LEN_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 256
+///|
+/// Element byte size of `WINBIO_UNIT_SCHEMA.SerialNumber`.
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_SerialNumber : Int = 2
+
+///|
 /// Win32 API `WinBioAcquireFocus` (`winbio.dll`).
 /// Acquires window focus.
 /// - Since: Windows 7

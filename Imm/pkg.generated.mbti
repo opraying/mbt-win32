@@ -2,6 +2,58 @@
 package "opraying/win32/Imm"
 
 // Values
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
+
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
+
+pub const OFF_CANDIDATEFORM_dwIndex : Int32 = 0
+
+pub const OFF_CANDIDATEFORM_dwStyle : Int32 = 4
+
+pub const OFF_CANDIDATEFORM_ptCurrentPos : Int32 = 8
+
+pub const OFF_CANDIDATEFORM_rcArea : Int32 = 16
+
+pub const OFF_COMPOSITIONFORM_dwStyle : Int32 = 0
+
+pub const OFF_COMPOSITIONFORM_ptCurrentPos : Int32 = 4
+
+pub const OFF_COMPOSITIONFORM_rcArea : Int32 = 12
+
+pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
+
+pub const OFF_LOGFONTW_lfClipPrecision : Int32 = 25
+
+pub const OFF_LOGFONTW_lfEscapement : Int32 = 8
+
+pub const OFF_LOGFONTW_lfFaceName : Int32 = 28
+
+pub const OFF_LOGFONTW_lfHeight : Int32 = 0
+
+pub const OFF_LOGFONTW_lfItalic : Int32 = 20
+
+pub const OFF_LOGFONTW_lfOrientation : Int32 = 12
+
+pub const OFF_LOGFONTW_lfOutPrecision : Int32 = 24
+
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int32 = 27
+
+pub const OFF_LOGFONTW_lfQuality : Int32 = 26
+
+pub const OFF_LOGFONTW_lfStrikeOut : Int32 = 22
+
+pub const OFF_LOGFONTW_lfUnderline : Int32 = 21
+
+pub const OFF_LOGFONTW_lfWeight : Int32 = 16
+
+pub const OFF_LOGFONTW_lfWidth : Int32 = 4
+
+pub const SIZEOF_CANDIDATEFORM : Int32 = 32
+
+pub const SIZEOF_COMPOSITIONFORM : Int32 = 28
+
+pub const SIZEOF_LOGFONTW : Int32 = 92
+
 pub const WIN32_PACKAGE : String = "Imm"
 
 pub fn associate_context(UInt64, UInt64) -> UInt64

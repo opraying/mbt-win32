@@ -40,6 +40,162 @@ pub const OFF_PROPERTYKEY_pid : Int32 = 16
 
 pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
 
+pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_PROPVARIANT_bVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_blob : Int32 = 8
+
+pub const OFF_PROPVARIANT_boolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrblobVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabool : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstrblob : Int32 = 8
+
+pub const OFF_PROPVARIANT_cac : Int32 = 8
+
+pub const OFF_PROPVARIANT_caclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_cacy : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadate : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadbl : Int32 = 8
+
+pub const OFF_PROPVARIANT_cafiletime : Int32 = 8
+
+pub const OFF_PROPVARIANT_caflt : Int32 = 8
+
+pub const OFF_PROPVARIANT_cah : Int32 = 8
+
+pub const OFF_PROPVARIANT_cai : Int32 = 8
+
+pub const OFF_PROPVARIANT_cal : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpwstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_capropvar : Int32 = 8
+
+pub const OFF_PROPVARIANT_cascode : Int32 = 8
+
+pub const OFF_PROPVARIANT_caub : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauh : Int32 = 8
+
+pub const OFF_PROPVARIANT_caui : Int32 = 8
+
+pub const OFF_PROPVARIANT_caul : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_cyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_date : Int32 = 8
+
+pub const OFF_PROPVARIANT_dblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_decVal : Int32 = 0
+
+pub const OFF_PROPVARIANT_filetime : Int32 = 8
+
+pub const OFF_PROPVARIANT_fltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_hVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_iVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_intVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_lVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStorage : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_pVersionedStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_parray : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pboolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdate : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdecVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pfltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_piVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_plVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pparray : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pscode : Int32 = 8
+
+pub const OFF_PROPVARIANT_pszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_punkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_pvarVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pwszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_scode : Int32 = 8
+
+pub const OFF_PROPVARIANT_uhVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_vt : Int32 = 0
+
+pub const OFF_PROPVARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_PROPVARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_PROPVARIANT_wReserved3 : Int32 = 6
+
 pub const SIZEOF_PROPERTYKEY : Int32 = 20
 
 pub const SIZEOF_PROPVARIANT : Int32 = 24
@@ -91,21 +247,34 @@ pub struct IMMDevice {
   // private fields
 }
 pub fn IMMDevice::activate(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn IMMDevice::activate_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::activate_interface(Self, @Win32Runtime.Guid, ctx? : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::add_ref(Self) -> UInt32
 pub fn IMMDevice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMMDevice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IMMDevice::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMMDevice::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMMDevice::friendly_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMMDevice::from_raw(UInt64) -> Self?
 pub fn IMMDevice::get_id(Self, UInt64) -> Int32
+pub fn IMMDevice::get_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::get_state(Self, UInt64) -> Int32
+pub fn IMMDevice::get_state_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::id(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::iid() -> @Win32Runtime.Guid
 pub fn IMMDevice::open_property_store(Self, UInt32, UInt64) -> Int32
+pub fn IMMDevice::open_property_store_checked(Self, UInt32) -> IPropertyStore raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::property_store(Self) -> IPropertyStore raise @Win32Runtime.Win32Failure
-pub fn IMMDevice::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDevice::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDevice::raw_ptr(Self) -> UInt64
 pub fn IMMDevice::release(Self) -> UInt32
 pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IMMDevice
 
 pub struct IMMDeviceCollection {
   // private fields
@@ -113,62 +282,111 @@ pub struct IMMDeviceCollection {
 pub fn IMMDeviceCollection::add_ref(Self) -> UInt32
 pub fn IMMDeviceCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IMMDeviceCollection::at(Self, UInt32) -> IMMDevice raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IMMDeviceCollection::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IMMDeviceCollection::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMMDeviceCollection::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMMDeviceCollection::count(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceCollection::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMMDeviceCollection::from_raw(UInt64) -> Self?
 pub fn IMMDeviceCollection::get_count(Self, UInt64) -> Int32
+pub fn IMMDeviceCollection::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::iid() -> @Win32Runtime.Guid
 pub fn IMMDeviceCollection::item(Self, UInt32, UInt64) -> Int32
-pub fn IMMDeviceCollection::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDeviceCollection::item_checked(Self, UInt32) -> IMMDevice raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceCollection::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IMMDeviceCollection
 
 pub struct IMMDeviceEnumerator {
   // private fields
 }
 pub fn IMMDeviceEnumerator::add_ref(Self) -> UInt32
 pub fn IMMDeviceEnumerator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMMDeviceEnumerator::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IMMDeviceEnumerator::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMMDeviceEnumerator::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMMDeviceEnumerator::default_endpoint(Self, Int32, Int32) -> IMMDevice? raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::endpoint_infos(Self, Int32, UInt32) -> Array[AudioEndpointInfo] raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::endpoints(Self, Int32, UInt32) -> IMMDeviceCollection raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::enum_audio_endpoints(Self, Int32, UInt32, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::enum_audio_endpoints_checked(Self, Int32, UInt32) -> IMMDeviceCollection raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMMDeviceEnumerator::from_raw(UInt64) -> Self?
 pub fn IMMDeviceEnumerator::get_default_audio_endpoint(Self, Int32, Int32, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::get_default_audio_endpoint_checked(Self, Int32, Int32) -> IMMDevice raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::get_device(Self, UInt64, UInt64) -> Int32
-pub fn IMMDeviceEnumerator::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::get_device_checked(Self, String) -> IMMDevice raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::iid() -> @Win32Runtime.Guid
+pub fn IMMDeviceEnumerator::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMMDeviceEnumerator::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDeviceEnumerator::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceEnumerator::register_endpoint_notification_callback(Self, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::register_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::release(Self) -> UInt32
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt64) -> Int32
+pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator
 
 pub struct IMMEndpoint {
   // private fields
 }
 pub fn IMMEndpoint::add_ref(Self) -> UInt32
 pub fn IMMEndpoint::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMMEndpoint::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IMMEndpoint::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMMEndpoint::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMMEndpoint::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMMEndpoint::from_raw(UInt64) -> Self?
 pub fn IMMEndpoint::get_data_flow(Self, UInt64) -> Int32
-pub fn IMMEndpoint::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IMMEndpoint::get_data_flow_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMMEndpoint::iid() -> @Win32Runtime.Guid
+pub fn IMMEndpoint::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IMMEndpoint::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMMEndpoint::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
 pub fn IMMEndpoint::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IMMEndpoint
 
 pub struct IPropertyStore {
   // private fields
 }
 pub fn IPropertyStore::add_ref(Self) -> UInt32
 pub fn IPropertyStore::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IPropertyStore::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IPropertyStore::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IPropertyStore::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IPropertyStore::commit(Self) -> Int32
+pub fn IPropertyStore::commit_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IPropertyStore::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertyStore::from_raw(UInt64) -> Self?
 pub fn IPropertyStore::get_at(Self, UInt32, UInt64) -> Int32
+pub fn IPropertyStore::get_at_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IPropertyStore::get_count(Self, UInt64) -> Int32
+pub fn IPropertyStore::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IPropertyStore::get_string(Self, Bytes) -> String? raise @Win32Runtime.Win32Failure
 pub fn IPropertyStore::get_value(Self, UInt64, UInt64) -> Int32
-pub fn IPropertyStore::query_interface(Self, UInt64, UInt64) -> Int32
+pub fn IPropertyStore::get_value_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPropertyStore::iid() -> @Win32Runtime.Guid
+pub fn IPropertyStore::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IPropertyStore::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyStore::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IPropertyStore::raw_ptr(Self) -> UInt64
 pub fn IPropertyStore::release(Self) -> UInt32
 pub fn IPropertyStore::set_value(Self, UInt64, UInt64) -> Int32
+pub fn IPropertyStore::set_value_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IPropertyStore
 
 // Type aliases
 

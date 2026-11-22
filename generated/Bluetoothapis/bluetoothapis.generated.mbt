@@ -44,6 +44,12 @@ pub const SIZEOF_BLUETOOTH_SELECT_DEVICE_PARAMS : Int = 88
 /// `offsetof(BLUETOOTH_ADDRESS, Anonymous)` (x64 bytes).
 pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int = 0
 ///|
+/// `offsetof(BLUETOOTH_ADDRESS, rgBytes)` (x64 bytes).
+pub const OFF_BLUETOOTH_ADDRESS_rgBytes : Int = 0
+///|
+/// `offsetof(BLUETOOTH_ADDRESS, ullLong)` (x64 bytes).
+pub const OFF_BLUETOOTH_ADDRESS_ullLong : Int = 0
+///|
 /// `offsetof(BLUETOOTH_DEVICE_INFO, dwSize)` (x64 bytes).
 pub const OFF_BLUETOOTH_DEVICE_INFO_dwSize : Int = 0
 ///|
@@ -178,6 +184,49 @@ pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_cNumDevices : Int = 72
 ///|
 /// `offsetof(BLUETOOTH_SELECT_DEVICE_PARAMS, pDevices)` (x64 bytes).
 pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pDevices : Int = 80
+
+///|
+/// Fixed inline array length of `BLUETOOTH_ADDRESS.rgBytes`.
+pub const LEN_BLUETOOTH_ADDRESS_rgBytes : Int = 6
+///|
+/// Element byte size of `BLUETOOTH_ADDRESS.rgBytes`.
+pub const ELEM_SIZE_BLUETOOTH_ADDRESS_rgBytes : Int = 1
+///|
+/// Fixed inline array length of `BLUETOOTH_DEVICE_INFO.szName`.
+pub const LEN_BLUETOOTH_DEVICE_INFO_szName : Int = 248
+///|
+/// Element byte size of `BLUETOOTH_DEVICE_INFO.szName`.
+pub const ELEM_SIZE_BLUETOOTH_DEVICE_INFO_szName : Int = 2
+///|
+/// Fixed inline array length of `BLUETOOTH_LOCAL_SERVICE_INFO.szDeviceString`.
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int = 256
+///|
+/// Element byte size of `BLUETOOTH_LOCAL_SERVICE_INFO.szDeviceString`.
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int = 2
+///|
+/// Fixed inline array length of `BLUETOOTH_LOCAL_SERVICE_INFO.szName`.
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int = 256
+///|
+/// Element byte size of `BLUETOOTH_LOCAL_SERVICE_INFO.szName`.
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int = 2
+///|
+/// Fixed inline array length of `BLUETOOTH_OOB_DATA_INFO.C`.
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_C : Int = 16
+///|
+/// Element byte size of `BLUETOOTH_OOB_DATA_INFO.C`.
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_C : Int = 1
+///|
+/// Fixed inline array length of `BLUETOOTH_OOB_DATA_INFO.R`.
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_R : Int = 16
+///|
+/// Element byte size of `BLUETOOTH_OOB_DATA_INFO.R`.
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_R : Int = 1
+///|
+/// Fixed inline array length of `BLUETOOTH_RADIO_INFO.szName`.
+pub const LEN_BLUETOOTH_RADIO_INFO_szName : Int = 248
+///|
+/// Element byte size of `BLUETOOTH_RADIO_INFO.szName`.
+pub const ELEM_SIZE_BLUETOOTH_RADIO_INFO_szName : Int = 2
 
 ///|
 /// Win32 API `BluetoothAuthenticateDeviceEx` (`bthprops.cpl`).

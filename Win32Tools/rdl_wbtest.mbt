@@ -62,6 +62,10 @@ test "emit_create_event_a_null_abi" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Synchapi")
   inspect(
@@ -128,6 +132,10 @@ test "emit_methods_sorted_by_name" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Synchapi")
   let i_create = match mbt.find("fn create_event_a(") {
@@ -180,6 +188,10 @@ test "emit_coord_by_value_abi" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Consoleapi2")
   inspect(
@@ -224,6 +236,10 @@ test "emit_small_rect_and_point_by_value" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Test")
   inspect(mbt.contains("fn fake_small_rect_in(rc : Int64) -> Unit"), content="true")

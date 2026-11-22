@@ -80,6 +80,12 @@ pub const OFF_SIP_CAP_SET_V3_isMultiSign : Int = 8
 /// `offsetof(SIP_CAP_SET_V3, Anonymous)` (x64 bytes).
 pub const OFF_SIP_CAP_SET_V3_Anonymous : Int = 12
 ///|
+/// `offsetof(SIP_CAP_SET_V3, dwFlags)` (x64 bytes).
+pub const OFF_SIP_CAP_SET_V3_dwFlags : Int = 12
+///|
+/// `offsetof(SIP_CAP_SET_V3, dwReserved)` (x64 bytes).
+pub const OFF_SIP_CAP_SET_V3_dwReserved : Int = 12
+///|
 /// `offsetof(SIP_DISPATCH_INFO, cbSize)` (x64 bytes).
 pub const OFF_SIP_DISPATCH_INFO_cbSize : Int = 0
 ///|
@@ -160,6 +166,18 @@ pub const OFF_SIP_SUBJECTINFO_dwUnionChoice : Int = 104
 ///|
 /// `offsetof(SIP_SUBJECTINFO, Anonymous)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_Anonymous : Int = 112
+///|
+/// `offsetof(SIP_SUBJECTINFO, psBlob)` (x64 bytes).
+pub const OFF_SIP_SUBJECTINFO_psBlob : Int = 112
+///|
+/// `offsetof(SIP_SUBJECTINFO, psCatMember)` (x64 bytes).
+pub const OFF_SIP_SUBJECTINFO_psCatMember : Int = 112
+///|
+/// `offsetof(SIP_SUBJECTINFO, psDetachedSig)` (x64 bytes).
+pub const OFF_SIP_SUBJECTINFO_psDetachedSig : Int = 112
+///|
+/// `offsetof(SIP_SUBJECTINFO, psFlat)` (x64 bytes).
+pub const OFF_SIP_SUBJECTINFO_psFlat : Int = 112
 ///|
 /// `offsetof(SIP_SUBJECTINFO, pClientData)` (x64 bytes).
 pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120

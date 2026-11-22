@@ -2,21 +2,101 @@
 package "opraying/win32/Virtdisk"
 
 // Values
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 2
+
+pub const ELEM_SIZE_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 2
+
+pub const LEN_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 1
+
+pub const LEN_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 1
+
 pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
+
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Reserved : Int32 = 4
 
 pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
 
+pub const OFF_COMPACT_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 4
+
 pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
+
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_NewSize : Int32 = 8
 
 pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
 
+pub const OFF_EXPAND_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 8
+
 pub const OFF_GET_VIRTUAL_DISK_INFO_Anonymous : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_BlockSize : Int32 = 24
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ChangeTrackingState : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_Enabled : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_FragmentationPercentage : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_Identifier : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_Is4kAligned : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsLoaded : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_IsRemote : Int32 = 16
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_LogicalSectorSize : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_MostRecentId : Int32 = 16
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_NewerChanges : Int32 = 12
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentIdentifier : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocation : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentLocationBuffer : Int32 = 12
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentResolved : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ParentTimestamp : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalDisk : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSectorSize : Int32 = 12
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_PhysicalSize : Int32 = 16
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_ProviderSubtype : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_SectorSize : Int32 = 28
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_Size : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_SmallestSafeVirtualSize : Int32 = 8
 
 pub const OFF_GET_VIRTUAL_DISK_INFO_Version : Int32 = 0
 
+pub const OFF_GET_VIRTUAL_DISK_INFO_VhdPhysicalSectorSize : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualDiskId : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualSize : Int32 = 8
+
+pub const OFF_GET_VIRTUAL_DISK_INFO_VirtualStorageType : Int32 = 8
+
 pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 4
 
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeDepth : Int32 = 4
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeSourceDepth : Int32 = 4
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_MergeTargetDepth : Int32 = 8
+
 pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 4
+
+pub const OFF_MERGE_VIRTUAL_DISK_PARAMETERS_Version2 : Int32 = 4
 
 pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
 
@@ -24,11 +104,21 @@ pub const OFF_OVERLAPPED_Internal : Int32 = 0
 
 pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
 
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
 pub const OFF_OVERLAPPED_hEvent : Int32 = 24
 
 pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Anonymous : Int32 = 8
 
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_NewSize : Int32 = 8
+
 pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version : Int32 = 0
+
+pub const OFF_RESIZE_VIRTUAL_DISK_PARAMETERS_Version1 : Int32 = 8
 
 pub const OFF_VIRTUAL_DISK_PROGRESS_CompletionValue : Int32 = 16
 

@@ -108,6 +108,18 @@ pub const OFF_CRYPT_XML_KEY_VALUE_dwType : Int = 0
 /// `offsetof(CRYPT_XML_KEY_VALUE, Anonymous)` (x64 bytes).
 pub const OFF_CRYPT_XML_KEY_VALUE_Anonymous : Int = 8
 ///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, Custom)` (x64 bytes).
+pub const OFF_CRYPT_XML_KEY_VALUE_Custom : Int = 8
+///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, DSAKeyValue)` (x64 bytes).
+pub const OFF_CRYPT_XML_KEY_VALUE_DSAKeyValue : Int = 8
+///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, ECDSAKeyValue)` (x64 bytes).
+pub const OFF_CRYPT_XML_KEY_VALUE_ECDSAKeyValue : Int = 8
+///|
+/// `offsetof(CRYPT_XML_KEY_VALUE, RSAKeyValue)` (x64 bytes).
+pub const OFF_CRYPT_XML_KEY_VALUE_RSAKeyValue : Int = 8
+///|
 /// `offsetof(CRYPT_XML_OBJECT, cbSize)` (x64 bytes).
 pub const OFF_CRYPT_XML_OBJECT_cbSize : Int = 0
 ///|

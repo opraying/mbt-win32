@@ -54,6 +54,25 @@ pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int = 1552
 pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int = 1560
 
 ///|
+/// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.Description`.
+pub const LEN_SP_DRVINFO_DATA_V2_W_Description : Int = 256
+///|
+/// Element byte size of `SP_DRVINFO_DATA_V2_W.Description`.
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_Description : Int = 2
+///|
+/// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.MfgName`.
+pub const LEN_SP_DRVINFO_DATA_V2_W_MfgName : Int = 256
+///|
+/// Element byte size of `SP_DRVINFO_DATA_V2_W.MfgName`.
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_MfgName : Int = 2
+///|
+/// Fixed inline array length of `SP_DRVINFO_DATA_V2_W.ProviderName`.
+pub const LEN_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 256
+///|
+/// Element byte size of `SP_DRVINFO_DATA_V2_W.ProviderName`.
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 2
+
+///|
 /// Win32 API `DiInstallDevice` (`newdev.dll`).
 /// The DiInstallDevice function installs a specified driver that is preinstalled in the driver store on a specified device that is present in the system.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)

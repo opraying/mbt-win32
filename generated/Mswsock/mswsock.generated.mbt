@@ -44,6 +44,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
@@ -133,6 +142,13 @@ pub const OFF_TRANSMIT_FILE_BUFFERS_Tail : Int = 16
 ///|
 /// `offsetof(TRANSMIT_FILE_BUFFERS, TailLength)` (x64 bytes).
 pub const OFF_TRANSMIT_FILE_BUFFERS_TailLength : Int = 24
+
+///|
+/// Fixed inline array length of `SOCKADDR.sa_data`.
+pub const LEN_SOCKADDR_sa_data : Int = 14
+///|
+/// Element byte size of `SOCKADDR.sa_data`.
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
 
 ///|
 /// Win32 API `AcceptEx` (`MSWSOCK.dll`).

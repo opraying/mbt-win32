@@ -6,6 +6,16 @@
 pub const WIN32_PACKAGE : String = "Winuser"
 
 ///|
+/// `sizeof(MINMAXINFO)` (x64 bytes).
+/// Contains information about a window's maximized size and position and its minimum and maximum tracking size.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-minmaxinfo>
+pub const SIZEOF_MINMAXINFO : Int = 40
+///|
+/// `sizeof(MONITORINFO)` (x64 bytes).
+/// The MONITORINFO structure contains information about a display monitor.The GetMonitorInfo function stores information in a MONITORINFO structure or a MONITORINFOEX structure.The MONITORINFO structure is a subset of the MONITORINFOEX structure.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-monitorinfo>
+pub const SIZEOF_MONITORINFO : Int = 40
+///|
 /// `sizeof(MSG)` (x64 bytes).
 /// Contains message information from a thread's message queue.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-msg>
@@ -21,16 +31,73 @@ pub const SIZEOF_PAINTSTRUCT : Int = 72
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-point>
 pub const SIZEOF_POINT : Int = 8
 ///|
+/// `sizeof(POINTER_INFO)` (x64 bytes).
+/// Contains basic pointer information common to all pointer types. Applications can retrieve this information using the GetPointerInfo, GetPointerFrameInfo, GetPointerInfoHistory and GetPointerFrameInfoHistory functions.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_info>
+pub const SIZEOF_POINTER_INFO : Int = 96
+///|
+/// `sizeof(POINTER_PEN_INFO)` (x64 bytes).
+/// Defines basic pen information common to all pointer types.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_pen_info>
+pub const SIZEOF_POINTER_PEN_INFO : Int = 120
+///|
+/// `sizeof(POINTER_TOUCH_INFO)` (x64 bytes).
+/// Defines basic touch information common to all pointer types.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_touch_info>
+pub const SIZEOF_POINTER_TOUCH_INFO : Int = 144
+///|
 /// `sizeof(RECT)` (x64 bytes).
 /// The RECT structure defines a rectangle by the coordinates of its upper-left and lower-right corners.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect>
 pub const SIZEOF_RECT : Int = 16
+///|
+/// `sizeof(SIZE)` (x64 bytes).
+/// The SIZE structure defines the width and height of a rectangle.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/windef/ns-windef-size>
+pub const SIZEOF_SIZE : Int = 8
+///|
+/// `sizeof(TPMPARAMS)` (x64 bytes).
+/// Contains extended parameters for the TrackPopupMenuEx function.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-tpmparams>
+pub const SIZEOF_TPMPARAMS : Int = 20
+///|
+/// `sizeof(TRACKMOUSEEVENT)` (x64 bytes).
+/// Used by the TrackMouseEvent function to track when the mouse pointer leaves a window or hovers over a window for a specified amount of time.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-trackmouseevent>
+pub const SIZEOF_TRACKMOUSEEVENT : Int = 24
 ///|
 /// `sizeof(WNDCLASSEXW)` (x64 bytes).
 /// Contains window class information. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-wndclassexw>
 pub const SIZEOF_WNDCLASSEXW : Int = 80
 
+///|
+/// `offsetof(MINMAXINFO, ptReserved)` (x64 bytes).
+pub const OFF_MINMAXINFO_ptReserved : Int = 0
+///|
+/// `offsetof(MINMAXINFO, ptMaxSize)` (x64 bytes).
+pub const OFF_MINMAXINFO_ptMaxSize : Int = 8
+///|
+/// `offsetof(MINMAXINFO, ptMaxPosition)` (x64 bytes).
+pub const OFF_MINMAXINFO_ptMaxPosition : Int = 16
+///|
+/// `offsetof(MINMAXINFO, ptMinTrackSize)` (x64 bytes).
+pub const OFF_MINMAXINFO_ptMinTrackSize : Int = 24
+///|
+/// `offsetof(MINMAXINFO, ptMaxTrackSize)` (x64 bytes).
+pub const OFF_MINMAXINFO_ptMaxTrackSize : Int = 32
+///|
+/// `offsetof(MONITORINFO, cbSize)` (x64 bytes).
+pub const OFF_MONITORINFO_cbSize : Int = 0
+///|
+/// `offsetof(MONITORINFO, rcMonitor)` (x64 bytes).
+pub const OFF_MONITORINFO_rcMonitor : Int = 4
+///|
+/// `offsetof(MONITORINFO, rcWork)` (x64 bytes).
+pub const OFF_MONITORINFO_rcWork : Int = 20
+///|
+/// `offsetof(MONITORINFO, dwFlags)` (x64 bytes).
+pub const OFF_MONITORINFO_dwFlags : Int = 36
 ///|
 /// `offsetof(MSG, hwnd)` (x64 bytes).
 pub const OFF_MSG_hwnd : Int = 0
@@ -74,6 +141,96 @@ pub const OFF_POINT_x : Int = 0
 /// `offsetof(POINT, y)` (x64 bytes).
 pub const OFF_POINT_y : Int = 4
 ///|
+/// `offsetof(POINTER_INFO, pointerType)` (x64 bytes).
+pub const OFF_POINTER_INFO_pointerType : Int = 0
+///|
+/// `offsetof(POINTER_INFO, pointerId)` (x64 bytes).
+pub const OFF_POINTER_INFO_pointerId : Int = 4
+///|
+/// `offsetof(POINTER_INFO, frameId)` (x64 bytes).
+pub const OFF_POINTER_INFO_frameId : Int = 8
+///|
+/// `offsetof(POINTER_INFO, pointerFlags)` (x64 bytes).
+pub const OFF_POINTER_INFO_pointerFlags : Int = 12
+///|
+/// `offsetof(POINTER_INFO, sourceDevice)` (x64 bytes).
+pub const OFF_POINTER_INFO_sourceDevice : Int = 16
+///|
+/// `offsetof(POINTER_INFO, hwndTarget)` (x64 bytes).
+pub const OFF_POINTER_INFO_hwndTarget : Int = 24
+///|
+/// `offsetof(POINTER_INFO, ptPixelLocation)` (x64 bytes).
+pub const OFF_POINTER_INFO_ptPixelLocation : Int = 32
+///|
+/// `offsetof(POINTER_INFO, ptHimetricLocation)` (x64 bytes).
+pub const OFF_POINTER_INFO_ptHimetricLocation : Int = 40
+///|
+/// `offsetof(POINTER_INFO, ptPixelLocationRaw)` (x64 bytes).
+pub const OFF_POINTER_INFO_ptPixelLocationRaw : Int = 48
+///|
+/// `offsetof(POINTER_INFO, ptHimetricLocationRaw)` (x64 bytes).
+pub const OFF_POINTER_INFO_ptHimetricLocationRaw : Int = 56
+///|
+/// `offsetof(POINTER_INFO, dwTime)` (x64 bytes).
+pub const OFF_POINTER_INFO_dwTime : Int = 64
+///|
+/// `offsetof(POINTER_INFO, historyCount)` (x64 bytes).
+pub const OFF_POINTER_INFO_historyCount : Int = 68
+///|
+/// `offsetof(POINTER_INFO, InputData)` (x64 bytes).
+pub const OFF_POINTER_INFO_InputData : Int = 72
+///|
+/// `offsetof(POINTER_INFO, dwKeyStates)` (x64 bytes).
+pub const OFF_POINTER_INFO_dwKeyStates : Int = 76
+///|
+/// `offsetof(POINTER_INFO, PerformanceCount)` (x64 bytes).
+pub const OFF_POINTER_INFO_PerformanceCount : Int = 80
+///|
+/// `offsetof(POINTER_INFO, ButtonChangeType)` (x64 bytes).
+pub const OFF_POINTER_INFO_ButtonChangeType : Int = 88
+///|
+/// `offsetof(POINTER_PEN_INFO, pointerInfo)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_pointerInfo : Int = 0
+///|
+/// `offsetof(POINTER_PEN_INFO, penFlags)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_penFlags : Int = 96
+///|
+/// `offsetof(POINTER_PEN_INFO, penMask)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_penMask : Int = 100
+///|
+/// `offsetof(POINTER_PEN_INFO, pressure)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_pressure : Int = 104
+///|
+/// `offsetof(POINTER_PEN_INFO, rotation)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_rotation : Int = 108
+///|
+/// `offsetof(POINTER_PEN_INFO, tiltX)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_tiltX : Int = 112
+///|
+/// `offsetof(POINTER_PEN_INFO, tiltY)` (x64 bytes).
+pub const OFF_POINTER_PEN_INFO_tiltY : Int = 116
+///|
+/// `offsetof(POINTER_TOUCH_INFO, pointerInfo)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_pointerInfo : Int = 0
+///|
+/// `offsetof(POINTER_TOUCH_INFO, touchFlags)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_touchFlags : Int = 96
+///|
+/// `offsetof(POINTER_TOUCH_INFO, touchMask)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_touchMask : Int = 100
+///|
+/// `offsetof(POINTER_TOUCH_INFO, rcContact)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_rcContact : Int = 104
+///|
+/// `offsetof(POINTER_TOUCH_INFO, rcContactRaw)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_rcContactRaw : Int = 120
+///|
+/// `offsetof(POINTER_TOUCH_INFO, orientation)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_orientation : Int = 136
+///|
+/// `offsetof(POINTER_TOUCH_INFO, pressure)` (x64 bytes).
+pub const OFF_POINTER_TOUCH_INFO_pressure : Int = 140
+///|
 /// `offsetof(RECT, left)` (x64 bytes).
 pub const OFF_RECT_left : Int = 0
 ///|
@@ -85,6 +242,30 @@ pub const OFF_RECT_right : Int = 8
 ///|
 /// `offsetof(RECT, bottom)` (x64 bytes).
 pub const OFF_RECT_bottom : Int = 12
+///|
+/// `offsetof(SIZE, cx)` (x64 bytes).
+pub const OFF_SIZE_cx : Int = 0
+///|
+/// `offsetof(SIZE, cy)` (x64 bytes).
+pub const OFF_SIZE_cy : Int = 4
+///|
+/// `offsetof(TPMPARAMS, cbSize)` (x64 bytes).
+pub const OFF_TPMPARAMS_cbSize : Int = 0
+///|
+/// `offsetof(TPMPARAMS, rcExclude)` (x64 bytes).
+pub const OFF_TPMPARAMS_rcExclude : Int = 4
+///|
+/// `offsetof(TRACKMOUSEEVENT, cbSize)` (x64 bytes).
+pub const OFF_TRACKMOUSEEVENT_cbSize : Int = 0
+///|
+/// `offsetof(TRACKMOUSEEVENT, dwFlags)` (x64 bytes).
+pub const OFF_TRACKMOUSEEVENT_dwFlags : Int = 4
+///|
+/// `offsetof(TRACKMOUSEEVENT, hwndTrack)` (x64 bytes).
+pub const OFF_TRACKMOUSEEVENT_hwndTrack : Int = 8
+///|
+/// `offsetof(TRACKMOUSEEVENT, dwHoverTime)` (x64 bytes).
+pub const OFF_TRACKMOUSEEVENT_dwHoverTime : Int = 16
 ///|
 /// `offsetof(WNDCLASSEXW, cbSize)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_cbSize : Int = 0
@@ -121,6 +302,497 @@ pub const OFF_WNDCLASSEXW_lpszClassName : Int = 64
 ///|
 /// `offsetof(WNDCLASSEXW, hIconSm)` (x64 bytes).
 pub const OFF_WNDCLASSEXW_hIconSm : Int = 72
+
+///|
+/// Fixed inline array length of `PAINTSTRUCT.rgbReserved`.
+pub const LEN_PAINTSTRUCT_rgbReserved : Int = 32
+///|
+/// Element byte size of `PAINTSTRUCT.rgbReserved`.
+pub const ELEM_SIZE_PAINTSTRUCT_rgbReserved : Int = 1
+
+///|
+/// Typed Win32 struct `MINMAXINFO` (40 bytes, x64 layout).
+pub(all) struct MINMAXINFO {
+  pt_reserved : POINT
+  pt_max_size : POINT
+  pt_max_position : POINT
+  pt_min_track_size : POINT
+  pt_max_track_size : POINT
+}
+
+///|
+pub fn MINMAXINFO::size() -> Int {
+  40
+}
+
+///|
+pub fn MINMAXINFO::zero() -> MINMAXINFO {
+  {
+    pt_reserved: POINT::zero(),
+    pt_max_size: POINT::zero(),
+    pt_max_position: POINT::zero(),
+    pt_min_track_size: POINT::zero(),
+    pt_max_track_size: POINT::zero(),
+  }
+}
+
+///|
+pub fn MINMAXINFO::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> MINMAXINFO {
+  {
+    pt_reserved: POINT::from_fixed(b, off=off),
+    pt_max_size: POINT::from_fixed(b, off=off + 8),
+    pt_max_position: POINT::from_fixed(b, off=off + 16),
+    pt_min_track_size: POINT::from_fixed(b, off=off + 24),
+    pt_max_track_size: POINT::from_fixed(b, off=off + 32),
+  }
+}
+
+///|
+pub fn MINMAXINFO::from_buf(b : Bytes, off? : Int = 0) -> MINMAXINFO {
+  let tmp = FixedArray::makei(40, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  MINMAXINFO::from_fixed(tmp)
+}
+
+///|
+pub fn MINMAXINFO::to_buf(self : MINMAXINFO, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  self.pt_reserved.to_buf(buf, off=off)
+  self.pt_max_size.to_buf(buf, off=off + 8)
+  self.pt_max_position.to_buf(buf, off=off + 16)
+  self.pt_min_track_size.to_buf(buf, off=off + 24)
+  self.pt_max_track_size.to_buf(buf, off=off + 32)
+}
+
+///|
+pub fn MINMAXINFO::to_bytes(self : MINMAXINFO) -> Bytes {
+  let buf = FixedArray::make(40, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `MONITORINFO` (40 bytes, x64 layout).
+pub(all) struct MONITORINFO {
+  cb_size : UInt32
+  rc_monitor : RECT
+  rc_work : RECT
+  dw_flags : UInt32
+}
+
+///|
+pub fn MONITORINFO::size() -> Int {
+  40
+}
+
+///|
+pub fn MONITORINFO::zero() -> MONITORINFO {
+  {
+    cb_size: 0U,
+    rc_monitor: RECT::zero(),
+    rc_work: RECT::zero(),
+    dw_flags: 0U,
+  }
+}
+
+///|
+pub fn MONITORINFO::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> MONITORINFO {
+  {
+    cb_size: @Win32Runtime.read_u32_le_fixed(b, off),
+    rc_monitor: RECT::from_fixed(b, off=off + 4),
+    rc_work: RECT::from_fixed(b, off=off + 20),
+    dw_flags: @Win32Runtime.read_u32_le_fixed(b, off + 36),
+  }
+}
+
+///|
+pub fn MONITORINFO::from_buf(b : Bytes, off? : Int = 0) -> MONITORINFO {
+  let tmp = FixedArray::makei(40, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  MONITORINFO::from_fixed(tmp)
+}
+
+///|
+pub fn MONITORINFO::to_buf(self : MONITORINFO, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u32_le(buf, off, self.cb_size)
+  self.rc_monitor.to_buf(buf, off=off + 4)
+  self.rc_work.to_buf(buf, off=off + 20)
+  @Win32Runtime.write_u32_le(buf, off + 36, self.dw_flags)
+}
+
+///|
+pub fn MONITORINFO::to_bytes(self : MONITORINFO) -> Bytes {
+  let buf = FixedArray::make(40, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `MSG` (48 bytes, x64 layout).
+pub(all) struct MSG {
+  hwnd : UInt64
+  message : UInt32
+  w_param : UInt64
+  l_param : Int64
+  time : UInt32
+  pt : POINT
+}
+
+///|
+pub fn MSG::size() -> Int {
+  48
+}
+
+///|
+pub fn MSG::zero() -> MSG {
+  {
+    hwnd: 0UL,
+    message: 0U,
+    w_param: 0UL,
+    l_param: 0L,
+    time: 0U,
+    pt: POINT::zero(),
+  }
+}
+
+///|
+pub fn MSG::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> MSG {
+  {
+    hwnd: @Win32Runtime.read_u64_le_fixed(b, off),
+    message: @Win32Runtime.read_u32_le_fixed(b, off + 8),
+    w_param: @Win32Runtime.read_u64_le_fixed(b, off + 16),
+    l_param: @Win32Runtime.read_i64_le_fixed(b, off + 24),
+    time: @Win32Runtime.read_u32_le_fixed(b, off + 32),
+    pt: POINT::from_fixed(b, off=off + 36),
+  }
+}
+
+///|
+pub fn MSG::from_buf(b : Bytes, off? : Int = 0) -> MSG {
+  let tmp = FixedArray::makei(48, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  MSG::from_fixed(tmp)
+}
+
+///|
+pub fn MSG::to_buf(self : MSG, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u64_le(buf, off, self.hwnd)
+  @Win32Runtime.write_u32_le(buf, off + 8, self.message)
+  @Win32Runtime.write_u64_le(buf, off + 16, self.w_param)
+  @Win32Runtime.write_i64_le(buf, off + 24, self.l_param)
+  @Win32Runtime.write_u32_le(buf, off + 32, self.time)
+  self.pt.to_buf(buf, off=off + 36)
+}
+
+///|
+pub fn MSG::to_bytes(self : MSG) -> Bytes {
+  let buf = FixedArray::make(48, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `POINT` (8 bytes, x64 layout).
+pub(all) struct POINT {
+  x : Int32
+  y : Int32
+}
+
+///|
+pub fn POINT::size() -> Int {
+  8
+}
+
+///|
+pub fn POINT::zero() -> POINT {
+  {
+    x: 0,
+    y: 0,
+  }
+}
+
+///|
+pub fn POINT::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> POINT {
+  {
+    x: @Win32Runtime.read_i32_le_fixed(b, off),
+    y: @Win32Runtime.read_i32_le_fixed(b, off + 4),
+  }
+}
+
+///|
+pub fn POINT::from_buf(b : Bytes, off? : Int = 0) -> POINT {
+  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  POINT::from_fixed(tmp)
+}
+
+///|
+pub fn POINT::to_buf(self : POINT, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_i32_le(buf, off, self.x)
+  @Win32Runtime.write_i32_le(buf, off + 4, self.y)
+}
+
+///|
+pub fn POINT::to_bytes(self : POINT) -> Bytes {
+  let buf = FixedArray::make(8, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `POINTER_INFO` (96 bytes, x64 layout).
+pub(all) struct POINTER_INFO {
+  pointer_type : Int32
+  pointer_id : UInt32
+  frame_id : UInt32
+  pointer_flags : UInt32
+  source_device : UInt64
+  hwnd_target : UInt64
+  pt_pixel_location : POINT
+  pt_himetric_location : POINT
+  pt_pixel_location_raw : POINT
+  pt_himetric_location_raw : POINT
+  dw_time : UInt32
+  history_count : UInt32
+  input_data : Int32
+  dw_key_states : UInt32
+  performance_count : UInt64
+  button_change_type : Int32
+}
+
+///|
+pub fn POINTER_INFO::size() -> Int {
+  96
+}
+
+///|
+pub fn POINTER_INFO::zero() -> POINTER_INFO {
+  {
+    pointer_type: 0,
+    pointer_id: 0U,
+    frame_id: 0U,
+    pointer_flags: 0U,
+    source_device: 0UL,
+    hwnd_target: 0UL,
+    pt_pixel_location: POINT::zero(),
+    pt_himetric_location: POINT::zero(),
+    pt_pixel_location_raw: POINT::zero(),
+    pt_himetric_location_raw: POINT::zero(),
+    dw_time: 0U,
+    history_count: 0U,
+    input_data: 0,
+    dw_key_states: 0U,
+    performance_count: 0UL,
+    button_change_type: 0,
+  }
+}
+
+///|
+pub fn POINTER_INFO::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> POINTER_INFO {
+  {
+    pointer_type: @Win32Runtime.read_i32_le_fixed(b, off),
+    pointer_id: @Win32Runtime.read_u32_le_fixed(b, off + 4),
+    frame_id: @Win32Runtime.read_u32_le_fixed(b, off + 8),
+    pointer_flags: @Win32Runtime.read_u32_le_fixed(b, off + 12),
+    source_device: @Win32Runtime.read_u64_le_fixed(b, off + 16),
+    hwnd_target: @Win32Runtime.read_u64_le_fixed(b, off + 24),
+    pt_pixel_location: POINT::from_fixed(b, off=off + 32),
+    pt_himetric_location: POINT::from_fixed(b, off=off + 40),
+    pt_pixel_location_raw: POINT::from_fixed(b, off=off + 48),
+    pt_himetric_location_raw: POINT::from_fixed(b, off=off + 56),
+    dw_time: @Win32Runtime.read_u32_le_fixed(b, off + 64),
+    history_count: @Win32Runtime.read_u32_le_fixed(b, off + 68),
+    input_data: @Win32Runtime.read_i32_le_fixed(b, off + 72),
+    dw_key_states: @Win32Runtime.read_u32_le_fixed(b, off + 76),
+    performance_count: @Win32Runtime.read_u64_le_fixed(b, off + 80),
+    button_change_type: @Win32Runtime.read_i32_le_fixed(b, off + 88),
+  }
+}
+
+///|
+pub fn POINTER_INFO::from_buf(b : Bytes, off? : Int = 0) -> POINTER_INFO {
+  let tmp = FixedArray::makei(96, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  POINTER_INFO::from_fixed(tmp)
+}
+
+///|
+pub fn POINTER_INFO::to_buf(self : POINTER_INFO, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_i32_le(buf, off, self.pointer_type)
+  @Win32Runtime.write_u32_le(buf, off + 4, self.pointer_id)
+  @Win32Runtime.write_u32_le(buf, off + 8, self.frame_id)
+  @Win32Runtime.write_u32_le(buf, off + 12, self.pointer_flags)
+  @Win32Runtime.write_u64_le(buf, off + 16, self.source_device)
+  @Win32Runtime.write_u64_le(buf, off + 24, self.hwnd_target)
+  self.pt_pixel_location.to_buf(buf, off=off + 32)
+  self.pt_himetric_location.to_buf(buf, off=off + 40)
+  self.pt_pixel_location_raw.to_buf(buf, off=off + 48)
+  self.pt_himetric_location_raw.to_buf(buf, off=off + 56)
+  @Win32Runtime.write_u32_le(buf, off + 64, self.dw_time)
+  @Win32Runtime.write_u32_le(buf, off + 68, self.history_count)
+  @Win32Runtime.write_i32_le(buf, off + 72, self.input_data)
+  @Win32Runtime.write_u32_le(buf, off + 76, self.dw_key_states)
+  @Win32Runtime.write_u64_le(buf, off + 80, self.performance_count)
+  @Win32Runtime.write_i32_le(buf, off + 88, self.button_change_type)
+}
+
+///|
+pub fn POINTER_INFO::to_bytes(self : POINTER_INFO) -> Bytes {
+  let buf = FixedArray::make(96, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `RECT` (16 bytes, x64 layout).
+pub(all) struct RECT {
+  left : Int32
+  top : Int32
+  right : Int32
+  bottom : Int32
+}
+
+///|
+pub fn RECT::size() -> Int {
+  16
+}
+
+///|
+pub fn RECT::zero() -> RECT {
+  {
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+  }
+}
+
+///|
+pub fn RECT::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> RECT {
+  {
+    left: @Win32Runtime.read_i32_le_fixed(b, off),
+    top: @Win32Runtime.read_i32_le_fixed(b, off + 4),
+    right: @Win32Runtime.read_i32_le_fixed(b, off + 8),
+    bottom: @Win32Runtime.read_i32_le_fixed(b, off + 12),
+  }
+}
+
+///|
+pub fn RECT::from_buf(b : Bytes, off? : Int = 0) -> RECT {
+  let tmp = FixedArray::makei(16, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  RECT::from_fixed(tmp)
+}
+
+///|
+pub fn RECT::to_buf(self : RECT, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_i32_le(buf, off, self.left)
+  @Win32Runtime.write_i32_le(buf, off + 4, self.top)
+  @Win32Runtime.write_i32_le(buf, off + 8, self.right)
+  @Win32Runtime.write_i32_le(buf, off + 12, self.bottom)
+}
+
+///|
+pub fn RECT::to_bytes(self : RECT) -> Bytes {
+  let buf = FixedArray::make(16, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `SIZE` (8 bytes, x64 layout).
+pub(all) struct SIZE {
+  cx : Int32
+  cy : Int32
+}
+
+///|
+pub fn SIZE::size() -> Int {
+  8
+}
+
+///|
+pub fn SIZE::zero() -> SIZE {
+  {
+    cx: 0,
+    cy: 0,
+  }
+}
+
+///|
+pub fn SIZE::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> SIZE {
+  {
+    cx: @Win32Runtime.read_i32_le_fixed(b, off),
+    cy: @Win32Runtime.read_i32_le_fixed(b, off + 4),
+  }
+}
+
+///|
+pub fn SIZE::from_buf(b : Bytes, off? : Int = 0) -> SIZE {
+  let tmp = FixedArray::makei(8, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  SIZE::from_fixed(tmp)
+}
+
+///|
+pub fn SIZE::to_buf(self : SIZE, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_i32_le(buf, off, self.cx)
+  @Win32Runtime.write_i32_le(buf, off + 4, self.cy)
+}
+
+///|
+pub fn SIZE::to_bytes(self : SIZE) -> Bytes {
+  let buf = FixedArray::make(8, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed Win32 struct `TRACKMOUSEEVENT` (24 bytes, x64 layout).
+pub(all) struct TRACKMOUSEEVENT {
+  cb_size : UInt32
+  dw_flags : UInt32
+  hwnd_track : UInt64
+  dw_hover_time : UInt32
+}
+
+///|
+pub fn TRACKMOUSEEVENT::size() -> Int {
+  24
+}
+
+///|
+pub fn TRACKMOUSEEVENT::zero() -> TRACKMOUSEEVENT {
+  {
+    cb_size: 0U,
+    dw_flags: 0U,
+    hwnd_track: 0UL,
+    dw_hover_time: 0U,
+  }
+}
+
+///|
+pub fn TRACKMOUSEEVENT::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> TRACKMOUSEEVENT {
+  {
+    cb_size: @Win32Runtime.read_u32_le_fixed(b, off),
+    dw_flags: @Win32Runtime.read_u32_le_fixed(b, off + 4),
+    hwnd_track: @Win32Runtime.read_u64_le_fixed(b, off + 8),
+    dw_hover_time: @Win32Runtime.read_u32_le_fixed(b, off + 16),
+  }
+}
+
+///|
+pub fn TRACKMOUSEEVENT::from_buf(b : Bytes, off? : Int = 0) -> TRACKMOUSEEVENT {
+  let tmp = FixedArray::makei(24, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  TRACKMOUSEEVENT::from_fixed(tmp)
+}
+
+///|
+pub fn TRACKMOUSEEVENT::to_buf(self : TRACKMOUSEEVENT, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_u32_le(buf, off, self.cb_size)
+  @Win32Runtime.write_u32_le(buf, off + 4, self.dw_flags)
+  @Win32Runtime.write_u64_le(buf, off + 8, self.hwnd_track)
+  @Win32Runtime.write_u32_le(buf, off + 16, self.dw_hover_time)
+}
+
+///|
+pub fn TRACKMOUSEEVENT::to_bytes(self : TRACKMOUSEEVENT) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
 
 ///|
 /// Win32 constant `CF_UNICODETEXT`.
@@ -681,6 +1353,9 @@ pub const WM_APP : UInt32 = 32768U
 /// Win32 constant `WM_CHAR`.
 pub const WM_CHAR : UInt32 = 258U
 ///|
+/// Win32 constant `WM_CLIPBOARDUPDATE`.
+pub const WM_CLIPBOARDUPDATE : UInt32 = 797U
+///|
 /// Win32 constant `WM_CLOSE`.
 pub const WM_CLOSE : UInt32 = 16U
 ///|
@@ -707,6 +1382,9 @@ pub const WM_GETMINMAXINFO : UInt32 = 36U
 ///|
 /// Win32 constant `WM_GETTEXT`.
 pub const WM_GETTEXT : UInt32 = 13U
+///|
+/// Win32 constant `WM_HOTKEY`.
+pub const WM_HOTKEY : UInt32 = 786U
 ///|
 /// Win32 constant `WM_HSCROLL`.
 pub const WM_HSCROLL : UInt32 = 276U
@@ -741,11 +1419,35 @@ pub const WM_MOUSEWHEEL : UInt32 = 522U
 /// Win32 constant `WM_MOVE`.
 pub const WM_MOVE : UInt32 = 3U
 ///|
+/// Win32 constant `WM_NCCALCSIZE`.
+pub const WM_NCCALCSIZE : UInt32 = 131U
+///|
+/// Win32 constant `WM_NCCREATE`.
+pub const WM_NCCREATE : UInt32 = 129U
+///|
+/// Win32 constant `WM_NCDESTROY`.
+pub const WM_NCDESTROY : UInt32 = 130U
+///|
+/// Win32 constant `WM_NCHITTEST`.
+pub const WM_NCHITTEST : UInt32 = 132U
+///|
+/// Win32 constant `WM_NCPAINT`.
+pub const WM_NCPAINT : UInt32 = 133U
+///|
 /// Win32 constant `WM_NULL`.
 pub const WM_NULL : UInt32 = 0U
 ///|
 /// Win32 constant `WM_PAINT`.
 pub const WM_PAINT : UInt32 = 15U
+///|
+/// Win32 constant `WM_POINTERDOWN`.
+pub const WM_POINTERDOWN : UInt32 = 582U
+///|
+/// Win32 constant `WM_POINTERUP`.
+pub const WM_POINTERUP : UInt32 = 583U
+///|
+/// Win32 constant `WM_POINTERUPDATE`.
+pub const WM_POINTERUPDATE : UInt32 = 581U
 ///|
 /// Win32 constant `WM_QUIT`.
 pub const WM_QUIT : UInt32 = 18U
@@ -872,6 +1574,24 @@ pub const WS_VISIBLE : UInt32 = 268435456U
 ///|
 /// Win32 constant `WS_VSCROLL`.
 pub const WS_VSCROLL : UInt32 = 2097152U
+
+///|
+/// Win32 API `AddClipboardFormatListener` (`USER32.dll`).
+/// Places the given window in the system-maintained clipboard format listener list.
+/// - Since: Windows Vista
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-addclipboardformatlistener>
+#cfg(platform="windows")
+pub extern "C" fn add_clipboard_format_listener(hwnd : UInt64) -> Int32 = "AddClipboardFormatListener"
+
+///|
+/// Win32 API `AdjustWindowRectExForDpi` (`USER32.dll`).
+/// Calculates the required size of the window rectangle, based on the desired size of the client rectangle and the provided DPI.
+/// - `lp_rect`: `*RECT` (buffer)
+/// - Since: Windows 10 1607 (build 14393)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-adjustwindowrectexfordpi>
+#cfg(platform="windows")
+#borrow(lp_rect)
+pub extern "C" fn adjust_window_rect_ex_for_dpi(lp_rect : Bytes, dw_style : UInt32, b_menu : Int32, dw_ex_style : UInt32, dpi : UInt32) -> Int32 = "AdjustWindowRectExForDpi"
 
 ///|
 /// Win32 API `AppendMenuW` (`USER32.dll`).
@@ -1102,6 +1822,14 @@ pub extern "C" fn get_foreground_window() -> UInt64 = "GetForegroundWindow"
 pub extern "C" fn get_gui_resources(h_process : UInt64, ui_flags : UInt32) -> UInt32 = "GetGuiResources"
 
 ///|
+/// Win32 API `GetKeyState` (`USER32.dll`).
+/// Retrieves the status of the specified virtual key. The status specifies whether the key is up, down, or toggled (on, off�alternating each time the key is pressed).
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeystate>
+#cfg(platform="windows")
+pub extern "C" fn get_key_state(n_virt_key : Int32) -> Int16 = "GetKeyState"
+
+///|
 /// Win32 API `GetMessagePos` (`USER32.dll`).
 /// Retrieves the cursor position for the last message retrieved by the GetMessage function.
 /// - Since: Windows 2000
@@ -1122,6 +1850,46 @@ pub extern "C" fn get_message_pos() -> UInt32 = "GetMessagePos"
 pub extern "C" fn get_message_w(lp_msg : Bytes, h_wnd : UInt64, w_msg_filter_min : UInt32, w_msg_filter_max : UInt32) -> Int32 = "win32_nogil_Winuser_GetMessageW"
 
 ///|
+/// Win32 API `GetMonitorInfoW` (`USER32.dll`).
+/// The GetMonitorInfo function retrieves information about a display monitor. (Unicode)
+/// - `lpmi`: `*MONITORINFO` (buffer)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmonitorinfow>
+#cfg(platform="windows")
+#borrow(lpmi)
+pub extern "C" fn get_monitor_info_w(h_monitor : UInt64, lpmi : Bytes) -> Int32 = "GetMonitorInfoW"
+
+///|
+/// Win32 API `GetPointerInfo` (`USER32.dll`).
+/// Gets the information for the specified pointer associated with the current message.
+/// - `pointer_info`: `*POINTER_INFO` (buffer)
+/// - Since: Windows 8
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerinfo>
+#cfg(platform="windows")
+#borrow(pointer_info)
+pub extern "C" fn get_pointer_info(pointer_id : UInt32, pointer_info : Bytes) -> Int32 = "GetPointerInfo"
+
+///|
+/// Win32 API `GetPointerPenInfo` (`USER32.dll`).
+/// Gets the pen-based information for the specified pointer (of type PT_PEN) associated with the current message.
+/// - `pen_info`: `*POINTER_PEN_INFO` (buffer)
+/// - Since: Windows 8
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerpeninfo>
+#cfg(platform="windows")
+#borrow(pen_info)
+pub extern "C" fn get_pointer_pen_info(pointer_id : UInt32, pen_info : Bytes) -> Int32 = "GetPointerPenInfo"
+
+///|
+/// Win32 API `GetPointerTouchInfo` (`USER32.dll`).
+/// Gets the touch-based information for the specified pointer (of type PT_TOUCH) associated with the current message.
+/// - `touch_info`: `*POINTER_TOUCH_INFO` (buffer)
+/// - Since: Windows 8
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointertouchinfo>
+#cfg(platform="windows")
+#borrow(touch_info)
+pub extern "C" fn get_pointer_touch_info(pointer_id : UInt32, touch_info : Bytes) -> Int32 = "GetPointerTouchInfo"
+
+///|
 /// Win32 API `GetProcessWindowStation` (`USER32.dll`).
 /// Retrieves a handle to the current window station for the calling process.
 /// - Since: Windows 2000
@@ -1136,6 +1904,14 @@ pub extern "C" fn get_process_window_station() -> UInt64 = "GetProcessWindowStat
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetrics>
 #cfg(platform="windows")
 pub extern "C" fn get_system_metrics(n_index : Int32) -> Int32 = "GetSystemMetrics"
+
+///|
+/// Win32 API `GetSystemMetricsForDpi` (`USER32.dll`).
+/// Retrieves the specified system metric or system configuration setting taking into account a provided DPI.
+/// - Since: Windows 10 1607 (build 14393)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetricsfordpi>
+#cfg(platform="windows")
+pub extern "C" fn get_system_metrics_for_dpi(n_index : Int32, dpi : UInt32) -> Int32 = "GetSystemMetricsForDpi"
 
 ///|
 /// Win32 API `GetUserObjectInformationW` (`USER32.dll`).
@@ -1191,6 +1967,14 @@ pub extern "C" fn get_window_text_w(h_wnd : UInt64, lp_string : UInt64, n_max_co
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-invalidaterect>
 #cfg(platform="windows")
 pub extern "C" fn invalidate_rect(h_wnd : UInt64, lp_rect : UInt64, b_erase : Int32) -> Int32 = "InvalidateRect"
+
+///|
+/// Win32 API `IsClipboardFormatAvailable` (`USER32.dll`).
+/// Determines whether the clipboard contains data in the specified format.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-isclipboardformatavailable>
+#cfg(platform="windows")
+pub extern "C" fn is_clipboard_format_available(format : UInt32) -> Int32 = "IsClipboardFormatAvailable"
 
 ///|
 /// Win32 API `IsWindow` (`USER32.dll`).
@@ -1261,6 +2045,14 @@ pub extern "C" fn message_box_a(h_wnd : UInt64, lp_text : UInt64, lp_caption : U
 pub extern "C" fn message_box_w(h_wnd : UInt64, lp_text : UInt64, lp_caption : UInt64, u_type : UInt32) -> Int32 = "MessageBoxW"
 
 ///|
+/// Win32 API `MonitorFromWindow` (`USER32.dll`).
+/// The MonitorFromWindow function retrieves a handle to the display monitor that has the largest area of intersection with the bounding rectangle of a specified window.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-monitorfromwindow>
+#cfg(platform="windows")
+pub extern "C" fn monitor_from_window(hwnd : UInt64, dw_flags : UInt32) -> UInt64 = "MonitorFromWindow"
+
+///|
 /// Win32 API `MoveWindow` (`USER32.dll`).
 /// Changes the position and dimensions of the specified window.
 /// - Since: Windows 2000
@@ -1326,6 +2118,14 @@ pub extern "C" fn post_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64,
 pub extern "C" fn post_quit_message(n_exit_code : Int32) -> Unit = "PostQuitMessage"
 
 ///|
+/// Win32 API `PrintWindow` (`USER32.dll`).
+/// The PrintWindow function copies a visual window into the specified device context (DC), typically a printer DC.
+/// - Since: Windows XP
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-printwindow>
+#cfg(platform="windows")
+pub extern "C" fn print_window(hwnd : UInt64, hdc_blt : UInt64, n_flags : UInt32) -> Int32 = "PrintWindow"
+
+///|
 /// Win32 API `RegisterClassExW` (`USER32.dll`).
 /// Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function. (RegisterClassExW)
 /// - `param0`: `*WNDCLASSEXW` (buffer)
@@ -1334,6 +2134,32 @@ pub extern "C" fn post_quit_message(n_exit_code : Int32) -> Unit = "PostQuitMess
 #cfg(platform="windows")
 #borrow(param0)
 pub extern "C" fn register_class_ex_w(param0 : Bytes) -> UInt16 = "RegisterClassExW"
+
+///|
+/// Win32 API `RegisterClipboardFormatW` (`USER32.dll`).
+/// Registers a new clipboard format. This format can then be used as a valid clipboard format. (Unicode)
+/// - `lpsz_format`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerclipboardformatw>
+#cfg(platform="windows")
+pub extern "C" fn register_clipboard_format_w(lpsz_format : UInt64) -> UInt32 = "RegisterClipboardFormatW"
+
+///|
+/// Win32 API `RegisterHotKey` (`USER32.dll`).
+/// Defines a system-wide hot key.
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows Vista
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerhotkey>
+#cfg(platform="windows")
+pub extern "C" fn register_hot_key(h_wnd : UInt64, id : Int32, fs_modifiers : UInt32, vk : UInt32) -> Int32 = "RegisterHotKey"
+
+///|
+/// Win32 API `ReleaseCapture` (`USER32.dll`).
+/// Releases the mouse capture from a window in the current thread and restores normal mouse input processing.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-releasecapture>
+#cfg(platform="windows")
+pub extern "C" fn release_capture() -> Int32 = "ReleaseCapture"
 
 ///|
 /// Win32 API `ReleaseDC` (`USER32.dll`).
@@ -1345,12 +2171,28 @@ pub extern "C" fn register_class_ex_w(param0 : Bytes) -> UInt16 = "RegisterClass
 pub extern "C" fn release_dc(h_wnd : UInt64, h_dc : UInt64) -> Int32 = "ReleaseDC"
 
 ///|
+/// Win32 API `RemoveClipboardFormatListener` (`USER32.dll`).
+/// Removes the given window from the system-maintained clipboard format listener list.
+/// - Since: Windows Vista
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-removeclipboardformatlistener>
+#cfg(platform="windows")
+pub extern "C" fn remove_clipboard_format_listener(hwnd : UInt64) -> Int32 = "RemoveClipboardFormatListener"
+
+///|
 /// Win32 API `SendMessageW` (`USER32.dll`).
 /// Sends the specified message to a window or windows. The SendMessage function calls the window procedure for the specified window and does not return until the window procedure has processed the message. (SendMessageW)
 /// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendmessagew>
 #cfg(platform="windows")
 pub extern "C" fn send_message_w(h_wnd : UInt64, msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "SendMessageW"
+
+///|
+/// Win32 API `SetCapture` (`USER32.dll`).
+/// Sets the mouse capture to the specified window belonging to the current thread.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcapture>
+#cfg(platform="windows")
+pub extern "C" fn set_capture(h_wnd : UInt64) -> UInt64 = "SetCapture"
 
 ///|
 /// Win32 API `SetClipboardData` (`USER32.dll`).
@@ -1376,6 +2218,14 @@ pub extern "C" fn set_cursor_pos_sys(x : Int32, y : Int32) -> Int32 = "SetCursor
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn set_foreground_window_sys(h_wnd : UInt64) -> Int32 = "SetForegroundWindow"
+
+///|
+/// Win32 API `SetLayeredWindowAttributes` (`USER32.dll`).
+/// Sets the opacity and transparency color key of a layered window.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setlayeredwindowattributes>
+#cfg(platform="windows")
+pub extern "C" fn set_layered_window_attributes(hwnd : UInt64, cr_key : UInt32, b_alpha : Byte, dw_flags : UInt32) -> Int32 = "SetLayeredWindowAttributes"
 
 ///|
 /// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
@@ -1430,6 +2280,35 @@ pub extern "C" fn set_window_text_w(h_wnd : UInt64, lp_string : UInt64) -> Int32
 pub extern "C" fn show_window(h_wnd : UInt64, n_cmd_show : Int32) -> Int32 = "ShowWindow"
 
 ///|
+/// Win32 API `SystemParametersInfoForDpi` (`USER32.dll`).
+/// Retrieves the value of one of the system-wide parameters, taking into account the provided DPI value.
+/// - `pv_param`: ptr (addr; optional, 0=NULL)
+/// - Since: Windows 10 1607 (build 14393)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfofordpi>
+#cfg(platform="windows")
+pub extern "C" fn system_parameters_info_for_dpi(ui_action : UInt32, ui_param : UInt32, pv_param : UInt64, f_win_ini : UInt32, dpi : UInt32) -> Int32 = "SystemParametersInfoForDpi"
+
+///|
+/// Win32 API `ToUnicode` (`USER32.dll`).
+/// Translates the specified virtual-key code and keyboard state to the corresponding Unicode character or characters. (ToUnicode)
+/// - `lp_key_state`: ptr (addr; optional, 0=NULL)
+/// - `pwsz_buff`: pointer typedef `PWSTR` (addr; 0=NULL)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-tounicode>
+#cfg(platform="windows")
+pub extern "C" fn to_unicode(w_virt_key : UInt32, w_scan_code : UInt32, lp_key_state : UInt64, pwsz_buff : UInt64, cch_buff : Int32, w_flags : UInt32) -> Int32 = "ToUnicode"
+
+///|
+/// Win32 API `TrackMouseEvent` (`USER32.dll`).
+/// Posts messages when the mouse pointer leaves a window or hovers over a window for a specified amount of time.
+/// - `lp_event_track`: `*TRACKMOUSEEVENT` (buffer)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackmouseevent>
+#cfg(platform="windows")
+#borrow(lp_event_track)
+pub extern "C" fn track_mouse_event(lp_event_track : Bytes) -> Int32 = "TrackMouseEvent"
+
+///|
 /// Win32 API `TrackPopupMenu` (`USER32.dll`).
 /// Displays a shortcut menu at the specified location and tracks the selection of items on the menu. The shortcut menu can appear anywhere on the screen.
 /// - `prc_rect`: `*RECT` (addr; optional, 0=NULL)
@@ -1437,6 +2316,15 @@ pub extern "C" fn show_window(h_wnd : UInt64, n_cmd_show : Int32) -> Int32 = "Sh
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackpopupmenu>
 #cfg(platform="windows")
 pub extern "C" fn track_popup_menu(h_menu : UInt64, u_flags : UInt32, x : Int32, y : Int32, n_reserved : Int32, h_wnd : UInt64, prc_rect : UInt64) -> Int32 = "TrackPopupMenu"
+
+///|
+/// Win32 API `TrackPopupMenuEx` (`USER32.dll`).
+/// Displays a shortcut menu at the specified location and tracks the selection of items on the shortcut menu. The shortcut menu can appear anywhere on the screen.
+/// - `lptpm`: `*TPMPARAMS` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackpopupmenuex>
+#cfg(platform="windows")
+pub extern "C" fn track_popup_menu_ex(h_menu : UInt64, u_flags : UInt32, x : Int32, y : Int32, hwnd : UInt64, lptpm : UInt64) -> Int32 = "TrackPopupMenuEx"
 
 ///|
 /// Win32 API `TranslateMessage` (`USER32.dll`).
@@ -1457,6 +2345,15 @@ pub extern "C" fn translate_message(lp_msg : Bytes) -> Int32 = "TranslateMessage
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterclassw>
 #cfg(platform="windows")
 pub extern "C" fn unregister_class_w(lp_class_name : UInt64, h_instance : UInt64) -> Int32 = "UnregisterClassW"
+
+///|
+/// Win32 API `UnregisterHotKey` (`USER32.dll`).
+/// Frees a hot key previously registered by the calling thread.
+/// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterhotkey>
+#cfg(platform="windows")
+pub extern "C" fn unregister_hot_key(h_wnd : UInt64, id : Int32) -> Int32 = "UnregisterHotKey"
 
 ///|
 /// Win32 API `UpdateWindow` (`USER32.dll`).

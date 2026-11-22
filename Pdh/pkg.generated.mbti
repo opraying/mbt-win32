@@ -8,7 +8,17 @@ import {
 // Values
 pub const OFF_PDH_FMT_COUNTERVALUE_Anonymous : Int32 = 8
 
+pub const OFF_PDH_FMT_COUNTERVALUE_AnsiStringValue : Int32 = 8
+
 pub const OFF_PDH_FMT_COUNTERVALUE_CStatus : Int32 = 0
+
+pub const OFF_PDH_FMT_COUNTERVALUE_WideStringValue : Int32 = 8
+
+pub const OFF_PDH_FMT_COUNTERVALUE_doubleValue : Int32 = 8
+
+pub const OFF_PDH_FMT_COUNTERVALUE_largeValue : Int32 = 8
+
+pub const OFF_PDH_FMT_COUNTERVALUE_longValue : Int32 = 8
 
 pub const PDH_CSTATUS_NEW_DATA : UInt32 = 1
 

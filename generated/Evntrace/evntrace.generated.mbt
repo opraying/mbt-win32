@@ -89,8 +89,14 @@ pub const OFF_EVENT_TRACE_PROPERTIES_FlushTimer : Int = 68
 /// `offsetof(EVENT_TRACE_PROPERTIES, EnableFlags)` (x64 bytes).
 pub const OFF_EVENT_TRACE_PROPERTIES_EnableFlags : Int = 72
 ///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, AgeLimit)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_AgeLimit : Int = 76
+///|
 /// `offsetof(EVENT_TRACE_PROPERTIES, Anonymous)` (x64 bytes).
 pub const OFF_EVENT_TRACE_PROPERTIES_Anonymous : Int = 76
+///|
+/// `offsetof(EVENT_TRACE_PROPERTIES, FlushThreshold)` (x64 bytes).
+pub const OFF_EVENT_TRACE_PROPERTIES_FlushThreshold : Int = 76
 ///|
 /// `offsetof(EVENT_TRACE_PROPERTIES, NumberOfBuffers)` (x64 bytes).
 pub const OFF_EVENT_TRACE_PROPERTIES_NumberOfBuffers : Int = 80

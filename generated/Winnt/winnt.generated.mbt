@@ -37,6 +37,102 @@ pub const OFF_CONTEXT_Cpsr : Int = 4
 /// `offsetof(CONTEXT, Anonymous)` (x64 bytes).
 pub const OFF_CONTEXT_Anonymous : Int = 8
 ///|
+/// `offsetof(CONTEXT, X)` (x64 bytes).
+pub const OFF_CONTEXT_X : Int = 8
+///|
+/// `offsetof(CONTEXT, X0)` (x64 bytes).
+pub const OFF_CONTEXT_X0 : Int = 8
+///|
+/// `offsetof(CONTEXT, X1)` (x64 bytes).
+pub const OFF_CONTEXT_X1 : Int = 16
+///|
+/// `offsetof(CONTEXT, X2)` (x64 bytes).
+pub const OFF_CONTEXT_X2 : Int = 24
+///|
+/// `offsetof(CONTEXT, X3)` (x64 bytes).
+pub const OFF_CONTEXT_X3 : Int = 32
+///|
+/// `offsetof(CONTEXT, X4)` (x64 bytes).
+pub const OFF_CONTEXT_X4 : Int = 40
+///|
+/// `offsetof(CONTEXT, X5)` (x64 bytes).
+pub const OFF_CONTEXT_X5 : Int = 48
+///|
+/// `offsetof(CONTEXT, X6)` (x64 bytes).
+pub const OFF_CONTEXT_X6 : Int = 56
+///|
+/// `offsetof(CONTEXT, X7)` (x64 bytes).
+pub const OFF_CONTEXT_X7 : Int = 64
+///|
+/// `offsetof(CONTEXT, X8)` (x64 bytes).
+pub const OFF_CONTEXT_X8 : Int = 72
+///|
+/// `offsetof(CONTEXT, X9)` (x64 bytes).
+pub const OFF_CONTEXT_X9 : Int = 80
+///|
+/// `offsetof(CONTEXT, X10)` (x64 bytes).
+pub const OFF_CONTEXT_X10 : Int = 88
+///|
+/// `offsetof(CONTEXT, X11)` (x64 bytes).
+pub const OFF_CONTEXT_X11 : Int = 96
+///|
+/// `offsetof(CONTEXT, X12)` (x64 bytes).
+pub const OFF_CONTEXT_X12 : Int = 104
+///|
+/// `offsetof(CONTEXT, X13)` (x64 bytes).
+pub const OFF_CONTEXT_X13 : Int = 112
+///|
+/// `offsetof(CONTEXT, X14)` (x64 bytes).
+pub const OFF_CONTEXT_X14 : Int = 120
+///|
+/// `offsetof(CONTEXT, X15)` (x64 bytes).
+pub const OFF_CONTEXT_X15 : Int = 128
+///|
+/// `offsetof(CONTEXT, X16)` (x64 bytes).
+pub const OFF_CONTEXT_X16 : Int = 136
+///|
+/// `offsetof(CONTEXT, X17)` (x64 bytes).
+pub const OFF_CONTEXT_X17 : Int = 144
+///|
+/// `offsetof(CONTEXT, X18)` (x64 bytes).
+pub const OFF_CONTEXT_X18 : Int = 152
+///|
+/// `offsetof(CONTEXT, X19)` (x64 bytes).
+pub const OFF_CONTEXT_X19 : Int = 160
+///|
+/// `offsetof(CONTEXT, X20)` (x64 bytes).
+pub const OFF_CONTEXT_X20 : Int = 168
+///|
+/// `offsetof(CONTEXT, X21)` (x64 bytes).
+pub const OFF_CONTEXT_X21 : Int = 176
+///|
+/// `offsetof(CONTEXT, X22)` (x64 bytes).
+pub const OFF_CONTEXT_X22 : Int = 184
+///|
+/// `offsetof(CONTEXT, X23)` (x64 bytes).
+pub const OFF_CONTEXT_X23 : Int = 192
+///|
+/// `offsetof(CONTEXT, X24)` (x64 bytes).
+pub const OFF_CONTEXT_X24 : Int = 200
+///|
+/// `offsetof(CONTEXT, X25)` (x64 bytes).
+pub const OFF_CONTEXT_X25 : Int = 208
+///|
+/// `offsetof(CONTEXT, X26)` (x64 bytes).
+pub const OFF_CONTEXT_X26 : Int = 216
+///|
+/// `offsetof(CONTEXT, X27)` (x64 bytes).
+pub const OFF_CONTEXT_X27 : Int = 224
+///|
+/// `offsetof(CONTEXT, X28)` (x64 bytes).
+pub const OFF_CONTEXT_X28 : Int = 232
+///|
+/// `offsetof(CONTEXT, Fp)` (x64 bytes).
+pub const OFF_CONTEXT_Fp : Int = 240
+///|
+/// `offsetof(CONTEXT, Lr)` (x64 bytes).
+pub const OFF_CONTEXT_Lr : Int = 248
+///|
 /// `offsetof(CONTEXT, Sp)` (x64 bytes).
 pub const OFF_CONTEXT_Sp : Int = 256
 ///|
@@ -88,6 +184,9 @@ pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int = 0
 /// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Anonymous)` (x64 bytes).
 pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int = 4
 ///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, UnwindData)` (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_UnwindData : Int = 4
+///|
 /// `offsetof(UNICODE_STRING, Length)` (x64 bytes).
 pub const OFF_UNICODE_STRING_Length : Int = 0
 ///|
@@ -120,6 +219,118 @@ pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int = 16
 ///|
 /// `offsetof(UNWIND_HISTORY_TABLE, Entry)` (x64 bytes).
 pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int = 24
+
+///|
+/// Fixed inline array length of `CONTEXT.Bcr`.
+pub const LEN_CONTEXT_Bcr : Int = 8
+///|
+/// Element byte size of `CONTEXT.Bcr`.
+pub const ELEM_SIZE_CONTEXT_Bcr : Int = 4
+///|
+/// Fixed inline array length of `CONTEXT.Bvr`.
+pub const LEN_CONTEXT_Bvr : Int = 8
+///|
+/// Element byte size of `CONTEXT.Bvr`.
+pub const ELEM_SIZE_CONTEXT_Bvr : Int = 8
+///|
+/// Fixed inline array length of `CONTEXT.V`.
+pub const LEN_CONTEXT_V : Int = 32
+///|
+/// Element byte size of `CONTEXT.V`.
+pub const ELEM_SIZE_CONTEXT_V : Int = 16
+///|
+/// Fixed inline array length of `CONTEXT.Wcr`.
+pub const LEN_CONTEXT_Wcr : Int = 2
+///|
+/// Element byte size of `CONTEXT.Wcr`.
+pub const ELEM_SIZE_CONTEXT_Wcr : Int = 4
+///|
+/// Fixed inline array length of `CONTEXT.Wvr`.
+pub const LEN_CONTEXT_Wvr : Int = 2
+///|
+/// Element byte size of `CONTEXT.Wvr`.
+pub const ELEM_SIZE_CONTEXT_Wvr : Int = 8
+///|
+/// Fixed inline array length of `CONTEXT.X`.
+pub const LEN_CONTEXT_X : Int = 31
+///|
+/// Element byte size of `CONTEXT.X`.
+pub const ELEM_SIZE_CONTEXT_X : Int = 8
+///|
+/// Fixed inline array length of `EXCEPTION_RECORD.ExceptionInformation`.
+pub const LEN_EXCEPTION_RECORD_ExceptionInformation : Int = 15
+///|
+/// Element byte size of `EXCEPTION_RECORD.ExceptionInformation`.
+pub const ELEM_SIZE_EXCEPTION_RECORD_ExceptionInformation : Int = 8
+///|
+/// Fixed inline array length of `UNWIND_HISTORY_TABLE.Entry`.
+pub const LEN_UNWIND_HISTORY_TABLE_Entry : Int = 12
+///|
+/// Element byte size of `UNWIND_HISTORY_TABLE.Entry`.
+pub const ELEM_SIZE_UNWIND_HISTORY_TABLE_Entry : Int = 16
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, Flag)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.Flag`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 0
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.Flag`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int = 2
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, FunctionLength)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FunctionLength`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 2
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FunctionLength`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int = 11
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, RegF)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegF`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 13
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegF`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int = 3
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, RegI)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegI`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 16
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.RegI`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int = 4
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, H)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.H`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 20
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.H`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int = 1
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, CR)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.CR`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 21
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.CR`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int = 2
+///|
+/// `offsetof(IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY, FrameSize)` backing field (x64 bytes).
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 4
+///|
+/// Bit offset of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FrameSize`.
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 23
+///|
+/// Bit length of `IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY.FrameSize`.
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int = 9
 
 ///|
 /// Win32 API `RtlAddFunctionTable` (`KERNEL32.dll`).

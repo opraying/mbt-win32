@@ -31,6 +31,13 @@ pub const OFF_OFSTRUCT_Reserved2 : Int = 6
 pub const OFF_OFSTRUCT_szPathName : Int = 8
 
 ///|
+/// Fixed inline array length of `OFSTRUCT.szPathName`.
+pub const LEN_OFSTRUCT_szPathName : Int = 128
+///|
+/// Element byte size of `OFSTRUCT.szPathName`.
+pub const ELEM_SIZE_OFSTRUCT_szPathName : Int = 1
+
+///|
 /// Win32 API `CopyLZFile` (`KERNEL32.dll`).
 #cfg(platform="windows")
 pub extern "C" fn copy_lz_file(hf_source : Int32, hf_dest : Int32) -> Int32 = "CopyLZFile"

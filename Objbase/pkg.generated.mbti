@@ -38,6 +38,26 @@ pub const OFF_QUERYCONTEXT_dwVersionHi : Int32 = 24
 
 pub const OFF_QUERYCONTEXT_dwVersionLo : Int32 = 28
 
+pub const OFF_uCLSSPEC_ByName : Int32 = 8
+
+pub const OFF_uCLSSPEC_ByObjectId : Int32 = 8
+
+pub const OFF_uCLSSPEC_ObjectId : Int32 = 8
+
+pub const OFF_uCLSSPEC_PolicyId : Int32 = 16
+
+pub const OFF_uCLSSPEC_clsid : Int32 = 8
+
+pub const OFF_uCLSSPEC_pFileExt : Int32 = 8
+
+pub const OFF_uCLSSPEC_pFileName : Int32 = 8
+
+pub const OFF_uCLSSPEC_pMimeType : Int32 = 8
+
+pub const OFF_uCLSSPEC_pPackageName : Int32 = 8
+
+pub const OFF_uCLSSPEC_pProgId : Int32 = 8
+
 pub const OFF_uCLSSPEC_tagged_union : Int32 = 8
 
 pub const OFF_uCLSSPEC_tyspec : Int32 = 0

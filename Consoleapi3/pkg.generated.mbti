@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_CONSOLE_FONT_INFOEX_FaceName : Int32 = 2
+
+pub const LEN_CONSOLE_FONT_INFOEX_FaceName : Int32 = 32
+
 pub const OFF_CONSOLE_FONT_INFOEX_FaceName : Int32 = 20
 
 pub const OFF_CONSOLE_FONT_INFOEX_FontFamily : Int32 = 12

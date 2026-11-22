@@ -110,6 +110,12 @@ pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_cPurposes : Int = 48
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_Anonymous : Int = 56
 ///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, hWVTStateData)` (x64 bytes).
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_hWVTStateData : Int = 56
+///|
+/// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, pCryptProviderData)` (x64 bytes).
+pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_pCryptProviderData : Int = 56
+///|
 /// `offsetof(CRYPTUI_VIEWCERTIFICATE_STRUCTW, fpCryptProviderDataTrustedUsage)` (x64 bytes).
 pub const OFF_CRYPTUI_VIEWCERTIFICATE_STRUCTW_fpCryptProviderDataTrustedUsage : Int = 64
 ///|
@@ -158,11 +164,26 @@ pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSubjectChoice : Int = 4
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous1)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous1 : Int = 8
 ///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSignBlobInfo)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSignBlobInfo : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszFileName)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszFileName : Int = 8
+///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, dwSigningCertChoice)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_dwSigningCertChoice : Int = 16
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, Anonymous2)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_Anonymous2 : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertContext : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertPvkInfo)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertPvkInfo : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pSigningCertStore)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pSigningCertStore : Int = 24
 ///|
 /// `offsetof(CRYPTUI_WIZ_DIGITAL_SIGN_INFO, pwszTimestampURL)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_DIGITAL_SIGN_INFO_pwszTimestampURL : Int = 32
@@ -185,6 +206,18 @@ pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_dwSubjectChoice : Int = 16
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_Anonymous : Int = 24
 ///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, hCertStore)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_hCertStore : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCRLContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCRLContext : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCTLContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCTLContext : Int = 24
+///|
+/// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, pCertContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_pCertContext : Int = 24
+///|
 /// `offsetof(CRYPTUI_WIZ_EXPORT_INFO, cStores)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_EXPORT_INFO_cStores : Int = 32
 ///|
@@ -199,6 +232,21 @@ pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwSubjectChoice : Int = 4
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, Anonymous)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_Anonymous : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, hCertStore)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_hCertStore : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCRLContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCRLContext : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCTLContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCTLContext : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pCertContext)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pCertContext : Int = 8
+///|
+/// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, pwszFileName)` (x64 bytes).
+pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszFileName : Int = 8
 ///|
 /// `offsetof(CRYPTUI_WIZ_IMPORT_SRC_INFO, dwFlags)` (x64 bytes).
 pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_dwFlags : Int = 16

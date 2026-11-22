@@ -2,6 +2,18 @@
 package "opraying/win32/Winldap"
 
 // Values
+pub const ELEM_SIZE_LDAP_Reserved1 : Int32 = 1
+
+pub const ELEM_SIZE_LDAP_Reserved2 : Int32 = 1
+
+pub const ELEM_SIZE_LDAP_Reserved3 : Int32 = 1
+
+pub const LEN_LDAP_Reserved1 : Int32 = 41
+
+pub const LEN_LDAP_Reserved2 : Int32 = 24
+
+pub const LEN_LDAP_Reserved3 : Int32 = 25
+
 pub const OFF_LDAPMessage_Connection : Int32 = 40
 
 pub const OFF_LDAPMessage_ConnectionReferenced : Int32 = 64
@@ -27,6 +39,10 @@ pub const OFF_LDAPMessage_lm_referral : Int32 = 60
 pub const OFF_LDAPMessage_lm_returncode : Int32 = 56
 
 pub const OFF_LDAPMessage_lm_time : Int32 = 32
+
+pub const OFF_LDAP_Reserved1 : Int32 = 8
+
+pub const OFF_LDAP_Reserved2 : Int32 = 64
 
 pub const OFF_LDAP_Reserved3 : Int32 = 140
 
@@ -61,6 +77,10 @@ pub const OFF_LDAP_ld_sizelimit : Int32 = 112
 pub const OFF_LDAP_ld_timelimit : Int32 = 108
 
 pub const OFF_LDAP_ld_version : Int32 = 96
+
+pub const OFF_LDAP_sb_naddr : Int32 = 56
+
+pub const OFF_LDAP_sb_sd : Int32 = 0
 
 pub const SIZEOF_LDAP : Int32 = 192
 

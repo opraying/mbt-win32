@@ -14,9 +14,36 @@ D3D11_SDK_VERSION = true
 D3D11_CREATE_DEVICE_FLAG = true
 D3D_DRIVER_TYPE = true
 D3D_FEATURE_LEVEL = true
+D3D11_USAGE = true
+D3D11_BIND_FLAG = true
+D3D11_CPU_ACCESS_FLAG = true
 
 [interfaces]
-names = ["ID3D11Device", "ID3D11DeviceContext"]
+names = [
+  "ID3D11Device",
+  "ID3D11DeviceContext",
+  "ID3D11Resource",
+  "ID3D11Texture2D",
+  "ID3D11Buffer",
+  "ID3D11View",
+  "ID3D11RenderTargetView",
+  "ID3D11ShaderResourceView",
+  "ID3D11Multithread",
+]
+
+[struct_layouts]
+D3D11_TEXTURE2D_DESC = true
+D3D11_BUFFER_DESC = true
+D3D11_SUBRESOURCE_DATA = true
+D3D11_VIEWPORT = true
+D3D11_BOX = true
+
+[typed_structs]
+D3D11_TEXTURE2D_DESC = true
+D3D11_BUFFER_DESC = true
+D3D11_SUBRESOURCE_DATA = true
+D3D11_VIEWPORT = true
+D3D11_BOX = true
 
 [link]
 msvc_libs = "d3d11.lib"

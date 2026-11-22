@@ -17,11 +17,57 @@ pub const SIZEOF_IN6_ADDR : Int = 16
 pub const SIZEOF_IN_ADDR : Int = 4
 
 ///|
+/// `offsetof(IN6_ADDR, Byte)` (x64 bytes).
+pub const OFF_IN6_ADDR_Byte : Int = 0
+///|
+/// `offsetof(IN6_ADDR, Word)` (x64 bytes).
+pub const OFF_IN6_ADDR_Word : Int = 0
+///|
 /// `offsetof(IN6_ADDR, u)` (x64 bytes).
 pub const OFF_IN6_ADDR_u : Int = 0
 ///|
+/// `offsetof(IN_ADDR, S_addr)` (x64 bytes).
+pub const OFF_IN_ADDR_S_addr : Int = 0
+///|
 /// `offsetof(IN_ADDR, S_un)` (x64 bytes).
 pub const OFF_IN_ADDR_S_un : Int = 0
+///|
+/// `offsetof(IN_ADDR, S_un_b)` (x64 bytes).
+pub const OFF_IN_ADDR_S_un_b : Int = 0
+///|
+/// `offsetof(IN_ADDR, S_un_w)` (x64 bytes).
+pub const OFF_IN_ADDR_S_un_w : Int = 0
+///|
+/// `offsetof(IN_ADDR, s_b1)` (x64 bytes).
+pub const OFF_IN_ADDR_s_b1 : Int = 0
+///|
+/// `offsetof(IN_ADDR, s_w1)` (x64 bytes).
+pub const OFF_IN_ADDR_s_w1 : Int = 0
+///|
+/// `offsetof(IN_ADDR, s_b2)` (x64 bytes).
+pub const OFF_IN_ADDR_s_b2 : Int = 1
+///|
+/// `offsetof(IN_ADDR, s_b3)` (x64 bytes).
+pub const OFF_IN_ADDR_s_b3 : Int = 2
+///|
+/// `offsetof(IN_ADDR, s_w2)` (x64 bytes).
+pub const OFF_IN_ADDR_s_w2 : Int = 2
+///|
+/// `offsetof(IN_ADDR, s_b4)` (x64 bytes).
+pub const OFF_IN_ADDR_s_b4 : Int = 3
+
+///|
+/// Fixed inline array length of `IN6_ADDR.Byte`.
+pub const LEN_IN6_ADDR_Byte : Int = 16
+///|
+/// Element byte size of `IN6_ADDR.Byte`.
+pub const ELEM_SIZE_IN6_ADDR_Byte : Int = 1
+///|
+/// Fixed inline array length of `IN6_ADDR.Word`.
+pub const LEN_IN6_ADDR_Word : Int = 8
+///|
+/// Element byte size of `IN6_ADDR.Word`.
+pub const ELEM_SIZE_IN6_ADDR_Word : Int = 2
 
 ///|
 /// Win32 API `RtlIpv4AddressToStringA` (`ntdll.dll`).

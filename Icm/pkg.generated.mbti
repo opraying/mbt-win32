@@ -2,6 +2,18 @@
 package "opraying/win32/Icm"
 
 // Values
+pub const ELEM_SIZE_PROFILEHEADER_phAttributes : Int32 = 4
+
+pub const ELEM_SIZE_PROFILEHEADER_phDateTime : Int32 = 4
+
+pub const ELEM_SIZE_PROFILEHEADER_phReserved : Int32 = 1
+
+pub const LEN_PROFILEHEADER_phAttributes : Int32 = 2
+
+pub const LEN_PROFILEHEADER_phDateTime : Int32 = 3
+
+pub const LEN_PROFILEHEADER_phReserved : Int32 = 44
+
 pub const OFF_PROFILEHEADER_phAttributes : Int32 = 56
 
 pub const OFF_PROFILEHEADER_phCMMType : Int32 = 4

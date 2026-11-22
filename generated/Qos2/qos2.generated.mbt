@@ -31,6 +31,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
@@ -45,6 +54,13 @@ pub const OFF_SOCKADDR_sa_family : Int = 0
 ///|
 /// `offsetof(SOCKADDR, sa_data)` (x64 bytes).
 pub const OFF_SOCKADDR_sa_data : Int = 2
+
+///|
+/// Fixed inline array length of `SOCKADDR.sa_data`.
+pub const LEN_SOCKADDR_sa_data : Int = 14
+///|
+/// Element byte size of `SOCKADDR.sa_data`.
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
 
 ///|
 /// Win32 API `QOSAddSocketToFlow` (`qwave.dll`).

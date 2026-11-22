@@ -92,3 +92,136 @@ test "ComObject: into_com unregisters the closures on the final Release" {
   ignore(q.release())
   assert_eq(co_counters(), base)
 }
+
+///|
+test "ComObject: multi-interface tear-off vtables, identity, and shared refcount" {
+  let base = co_counters()
+  let iid_a = Guid::parse("aaaaaaaa-1111-2222-3333-444444444444").unwrap()
+  let iid_b = Guid::parse("bbbbbbbb-1111-2222-3333-444444444444").unwrap()
+  let iid_c = Guid::parse("cccccccc-1111-2222-3333-444444444444").unwrap()
+  let log : Array[String] = []
+  let obj = ComObject::new_multi(
+    [
+      {
+        iids: [iid_a],
+        methods: [args => log.push("A0(\{args[0]})")],
+        fp_masks: [0],
+        inspectable: false,
+      },
+      {
+        iids: [iid_b],
+        methods: [
+          _ => log.push("B0"),
+          args => log.push("B1(\{args[0]},\{args[1]})"),
+        ],
+        fp_masks: [0, 0],
+        inspectable: false,
+      },
+    ],
+    class_name="Test.Multi",
+  )
+  let pa = obj.com().query_interface(iid_a)
+  let pb = obj.com().query_interface(iid_b)
+  // Distinct tear-off pointers for distinct interfaces.
+  assert_true(pa.raw() != pb.raw())
+  // Canonical COM identity: QI for IUnknown from both returns the exact same pointer.
+  let ua = pa.query_interface(iid_iunknown())
+  let ub = pb.query_interface(iid_iunknown())
+  assert_eq(ua.raw(), ub.raw())
+  // Shared atomic refcount: obj(1) + pa + pb + ua + ub = 5.
+  assert_eq(obj.ref_count(), 5)
+  ignore(ua.release())
+  ignore(ub.release())
+  assert_eq(obj.ref_count(), 3)
+  // Cross-QI from pb -> iid_a works and returns pa's tear-off address.
+  let pa2 = pb.query_interface(iid_a)
+  assert_eq(pa2.raw(), pa.raw())
+  ignore(pa2.release())
+  // Unregistered IID fails with E_NOINTERFACE.
+  let no = try {
+    ignore(pb.query_interface(iid_c))
+    0
+  } catch {
+    HResultError(hr) => hr
+    _ => -1
+  }
+  assert_eq(no, 0x80004002)
+  // Each tear-off dispatches its own vtable slot 3+ independently.
+  assert_eq(pa.call1(3, 77UL), 0)
+  assert_eq(pb.call0(3), 0)
+  assert_eq(pb.call2(4, 10UL, 20UL), 0)
+  assert_eq(log, ["A0(77)", "B0", "B1(10,20)"])
+  ignore(pa.release())
+  ignore(pb.release())
+  obj.close()
+  assert_eq(co_counters(), base)
+}
+
+///|
+test "ComObject: up to 12 arguments and f32/f64 fp_masks dispatch" {
+  let base = co_counters()
+  let iid = Guid::parse("dddddddd-1111-2222-3333-444444444444").unwrap()
+  let sum12 : Ref[UInt64] = { val: 0UL }
+  let fp_seen : Ref[Double] = { val: 0.0 }
+  let obj = ComObject::new(
+    [iid],
+    [
+      // Method 0 (slot 3): 12 integer args
+      args => {
+        let mut s = 0UL
+        for i in 0..<12 {
+          s = s + args[i] * (i + 1).to_uint64()
+        }
+        sum12.val = s
+      },
+      // Method 1 (slot 4): (ptr_ctx, f32 x, f32 y, i32 mode, f64 z, ... up to 8 args)
+      // fp_mask: bit 1 (x), bit 2 (y), bit 4 (z) => 0b00010110 = 22
+      args => {
+        let ctx = args[0]
+        let x = arg_f32(args, 1)
+        let y = arg_f32(args, 2)
+        let mode = args[3]
+        let z = arg_f64(args, 4)
+        let tail = args[7]
+        fp_seen.val = ctx.to_double() +
+          x.to_double() * 10.0 +
+          y.to_double() * 100.0 +
+          mode.to_double() +
+          z * 1000.0 +
+          tail.to_double()
+      },
+    ],
+    fp_masks=[0, 22],
+  )
+  let p = obj.com().query_interface(iid)
+  assert_eq(
+    p.call12(3, 1UL, 2UL, 3UL, 4UL, 5UL, 6UL, 7UL, 8UL, 9UL, 10UL, 11UL, 12UL),
+    0,
+  )
+  // sum_{i=1..12} i^2 = 12*13*25/6 = 650
+  assert_eq(sum12.val, 650UL)
+  assert_eq(
+    p.callf12_i64(
+      4,
+      5UL,
+      f32_arg((1.5 : Float)),
+      f32_arg((2.25 : Float)),
+      7UL,
+      f64_arg(3.5),
+      0UL,
+      0UL,
+      9UL,
+      0UL,
+      0UL,
+      0UL,
+      0UL,
+      22,
+    ),
+    0L,
+  )
+  // 5 + 15 + 225 + 7 + 3500 + 9 = 3761
+  assert_eq(fp_seen.val, 3761.0)
+  ignore(p.release())
+  obj.close()
+  assert_eq(co_counters(), base)
+}

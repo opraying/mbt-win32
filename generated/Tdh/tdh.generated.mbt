@@ -36,6 +36,13 @@ pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int = 4
 pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 8
 
 ///|
+/// Fixed inline array length of `PROVIDER_ENUMERATION_INFO.TraceProviderInfoArray`.
+pub const LEN_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 1
+///|
+/// Element byte size of `PROVIDER_ENUMERATION_INFO.TraceProviderInfoArray`.
+pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 24
+
+///|
 /// Win32 API `TdhCleanupPayloadEventFilterDescriptor` (`tdh.dll`).
 /// Frees the aggregated structure of payload filters created using the TdhAggregatePayloadFilters function.
 /// - `event_filter_descriptor`: `*EVENT_FILTER_DESCRIPTOR` (buffer)

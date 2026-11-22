@@ -10,7 +10,7 @@ pub fn get_button_caps(
   button_caps_length : UInt64,
   preparsed_data : UInt64,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__get_button_caps(
+  let st = hid_p_get_button_caps(
       report_type,
       button_caps,
       button_caps_length,
@@ -40,7 +40,7 @@ pub fn get_button_caps(
 
 #cfg(platform="windows")
 pub fn get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Result[Unit, UInt32] {
-  let st = hid_p__get_caps(preparsed_data, capabilities)
+  let st = hid_p_get_caps(preparsed_data, capabilities)
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -67,7 +67,7 @@ pub fn get_usage_value(
   report : UInt64,
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__get_usage_value(
+  let st = hid_p_get_usage_value(
       report_type,
       usage_page,
       link_collection,
@@ -118,7 +118,7 @@ pub fn get_usages(
   report : UInt64,
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__get_usages(
+  let st = hid_p_get_usages(
       report_type,
       usage_page,
       link_collection,
@@ -165,7 +165,7 @@ pub fn get_value_caps(
   value_caps_length : UInt64,
   preparsed_data : UInt64,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__get_value_caps(
+  let st = hid_p_get_value_caps(
       report_type,
       value_caps,
       value_caps_length,
@@ -201,7 +201,7 @@ pub fn initialize_report_for_id(
   report : UInt64,
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__initialize_report_for_id(
+  let st = hid_p_initialize_report_for_id(
       report_type,
       report_id,
       preparsed_data,
@@ -234,7 +234,7 @@ pub fn initialize_report_for_id(
 
 #cfg(platform="windows")
 pub fn max_data_list_length(report_type : Int32, preparsed_data : UInt64) -> UInt32 {
-  hid_p__max_data_list_length(report_type, preparsed_data)
+  hid_p_max_data_list_length(report_type, preparsed_data)
 }
 
 #cfg(not(platform="windows"))
@@ -250,7 +250,7 @@ pub fn max_usage_list_length(
   usage_page : UInt16,
   preparsed_data : UInt64,
 ) -> UInt32 {
-  hid_p__max_usage_list_length(report_type, usage_page, preparsed_data)
+  hid_p_max_usage_list_length(report_type, usage_page, preparsed_data)
 }
 
 #cfg(not(platform="windows"))
@@ -276,7 +276,7 @@ pub fn set_usage_value(
   report : UInt64,
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__set_usage_value(
+  let st = hid_p_set_usage_value(
       report_type,
       usage_page,
       link_collection,
@@ -327,7 +327,7 @@ pub fn set_usages(
   report : UInt64,
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__set_usages(
+  let st = hid_p_set_usages(
       report_type,
       usage_page,
       link_collection,
@@ -375,7 +375,7 @@ pub fn usage_list_difference(
   make_usage_list : UInt64,
   usage_list_length : UInt32,
 ) -> Result[Unit, UInt32] {
-  let st = hid_p__usage_list_difference(
+  let st = hid_p_usage_list_difference(
       previous_usage_list,
       current_usage_list,
       break_usage_list,

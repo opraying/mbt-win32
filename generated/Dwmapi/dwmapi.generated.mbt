@@ -16,6 +16,11 @@ pub const SIZEOF_DWM_BLURBEHIND : Int = 20
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_thumbnail_properties>
 pub const SIZEOF_DWM_THUMBNAIL_PROPERTIES : Int = 45
 ///|
+/// `sizeof(DWM_TIMING_INFO)` (x64 bytes).
+/// Specifies Desktop Window Manager (DWM) composition timing information. Used by the DwmGetCompositionTimingInfo function.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_timing_info>
+pub const SIZEOF_DWM_TIMING_INFO : Int = 292
+///|
 /// `sizeof(MARGINS)` (x64 bytes).
 /// Returned by the GetThemeMargins function to define the margins of windows that have visual styles applied.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/ns-uxtheme-margins>
@@ -62,6 +67,126 @@ pub const OFF_DWM_THUMBNAIL_PROPERTIES_fVisible : Int = 37
 /// `offsetof(DWM_THUMBNAIL_PROPERTIES, fSourceClientAreaOnly)` (x64 bytes).
 pub const OFF_DWM_THUMBNAIL_PROPERTIES_fSourceClientAreaOnly : Int = 41
 ///|
+/// `offsetof(DWM_TIMING_INFO, cbSize)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cbSize : Int = 0
+///|
+/// `offsetof(DWM_TIMING_INFO, rateRefresh)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_rateRefresh : Int = 4
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcRefreshPeriod)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcRefreshPeriod : Int = 12
+///|
+/// `offsetof(DWM_TIMING_INFO, rateCompose)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_rateCompose : Int = 20
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcVBlank)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcVBlank : Int = 28
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefresh)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefresh : Int = 36
+///|
+/// `offsetof(DWM_TIMING_INFO, cDXRefresh)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cDXRefresh : Int = 44
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcCompose)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcCompose : Int = 48
+///|
+/// `offsetof(DWM_TIMING_INFO, cFrame)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFrame : Int = 56
+///|
+/// `offsetof(DWM_TIMING_INFO, cDXPresent)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cDXPresent : Int = 64
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshFrame)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshFrame : Int = 68
+///|
+/// `offsetof(DWM_TIMING_INFO, cFrameSubmitted)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFrameSubmitted : Int = 76
+///|
+/// `offsetof(DWM_TIMING_INFO, cDXPresentSubmitted)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cDXPresentSubmitted : Int = 84
+///|
+/// `offsetof(DWM_TIMING_INFO, cFrameConfirmed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFrameConfirmed : Int = 88
+///|
+/// `offsetof(DWM_TIMING_INFO, cDXPresentConfirmed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cDXPresentConfirmed : Int = 96
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshConfirmed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshConfirmed : Int = 100
+///|
+/// `offsetof(DWM_TIMING_INFO, cDXRefreshConfirmed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cDXRefreshConfirmed : Int = 108
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesLate)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesLate : Int = 112
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesOutstanding)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesOutstanding : Int = 120
+///|
+/// `offsetof(DWM_TIMING_INFO, cFrameDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFrameDisplayed : Int = 124
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcFrameDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcFrameDisplayed : Int = 132
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshFrameDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshFrameDisplayed : Int = 140
+///|
+/// `offsetof(DWM_TIMING_INFO, cFrameComplete)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFrameComplete : Int = 148
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcFrameComplete)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcFrameComplete : Int = 156
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramePending)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramePending : Int = 164
+///|
+/// `offsetof(DWM_TIMING_INFO, qpcFramePending)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_qpcFramePending : Int = 172
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesDisplayed : Int = 180
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesComplete)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesComplete : Int = 188
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesPending)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesPending : Int = 196
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesAvailable)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesAvailable : Int = 204
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesDropped)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesDropped : Int = 212
+///|
+/// `offsetof(DWM_TIMING_INFO, cFramesMissed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cFramesMissed : Int = 220
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshNextDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshNextDisplayed : Int = 228
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshNextPresented)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshNextPresented : Int = 236
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshesDisplayed)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshesDisplayed : Int = 244
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshesPresented)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshesPresented : Int = 252
+///|
+/// `offsetof(DWM_TIMING_INFO, cRefreshStarted)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cRefreshStarted : Int = 260
+///|
+/// `offsetof(DWM_TIMING_INFO, cPixelsReceived)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cPixelsReceived : Int = 268
+///|
+/// `offsetof(DWM_TIMING_INFO, cPixelsDrawn)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cPixelsDrawn : Int = 276
+///|
+/// `offsetof(DWM_TIMING_INFO, cBuffersEmpty)` (x64 bytes).
+pub const OFF_DWM_TIMING_INFO_cBuffersEmpty : Int = 284
+///|
 /// `offsetof(MARGINS, cxLeftWidth)` (x64 bytes).
 pub const OFF_MARGINS_cxLeftWidth : Int = 0
 ///|
@@ -85,6 +210,61 @@ pub const OFF_SIZE_cx : Int = 0
 ///|
 /// `offsetof(SIZE, cy)` (x64 bytes).
 pub const OFF_SIZE_cy : Int = 4
+
+///|
+/// Typed Win32 struct `MARGINS` (16 bytes, x64 layout).
+pub(all) struct MARGINS {
+  cx_left_width : Int32
+  cx_right_width : Int32
+  cy_top_height : Int32
+  cy_bottom_height : Int32
+}
+
+///|
+pub fn MARGINS::size() -> Int {
+  16
+}
+
+///|
+pub fn MARGINS::zero() -> MARGINS {
+  {
+    cx_left_width: 0,
+    cx_right_width: 0,
+    cy_top_height: 0,
+    cy_bottom_height: 0,
+  }
+}
+
+///|
+pub fn MARGINS::from_fixed(b : FixedArray[Byte], off? : Int = 0) -> MARGINS {
+  {
+    cx_left_width: @Win32Runtime.read_i32_le_fixed(b, off),
+    cx_right_width: @Win32Runtime.read_i32_le_fixed(b, off + 4),
+    cy_top_height: @Win32Runtime.read_i32_le_fixed(b, off + 8),
+    cy_bottom_height: @Win32Runtime.read_i32_le_fixed(b, off + 12),
+  }
+}
+
+///|
+pub fn MARGINS::from_buf(b : Bytes, off? : Int = 0) -> MARGINS {
+  let tmp = FixedArray::makei(16, i => if off + i < b.length() { b[off + i] } else { b'\x00' })
+  MARGINS::from_fixed(tmp)
+}
+
+///|
+pub fn MARGINS::to_buf(self : MARGINS, buf : FixedArray[Byte], off? : Int = 0) -> Unit {
+  @Win32Runtime.write_i32_le(buf, off, self.cx_left_width)
+  @Win32Runtime.write_i32_le(buf, off + 4, self.cx_right_width)
+  @Win32Runtime.write_i32_le(buf, off + 8, self.cy_top_height)
+  @Win32Runtime.write_i32_le(buf, off + 12, self.cy_bottom_height)
+}
+
+///|
+pub fn MARGINS::to_bytes(self : MARGINS) -> Bytes {
+  let buf = FixedArray::make(16, b'\x00')
+  self.to_buf(buf)
+  Bytes::from_array(buf)
+}
 
 ///|
 /// Win32 constant `DWMWA_ALLOW_NCPAINT`.
@@ -248,6 +428,16 @@ pub extern "C" fn dwm_flush() -> Int32 = "DwmFlush"
 #cfg(platform="windows")
 #borrow(pcr_colorization, pf_opaque_blend)
 pub extern "C" fn dwm_get_colorization_color(pcr_colorization : Bytes, pf_opaque_blend : Bytes) -> Int32 = "DwmGetColorizationColor"
+
+///|
+/// Win32 API `DwmGetCompositionTimingInfo` (`dwmapi.dll`).
+/// Retrieves the current composition timing information for a specified window.
+/// - `p_timing_info`: `*DWM_TIMING_INFO` (buffer)
+/// - Since: Windows Vista
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcompositiontiminginfo>
+#cfg(platform="windows")
+#borrow(p_timing_info)
+pub extern "C" fn dwm_get_composition_timing_info(hwnd : UInt64, p_timing_info : Bytes) -> Int32 = "DwmGetCompositionTimingInfo"
 
 ///|
 /// Win32 API `DwmGetTransportAttributes` (`dwmapi.dll`).

@@ -21,6 +21,33 @@ pub const OFF_DEBUG_EVENT_dwProcessId : Int = 4
 /// `offsetof(DEBUG_EVENT, dwThreadId)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_dwThreadId : Int = 8
 ///|
+/// `offsetof(DEBUG_EVENT, CreateProcessInfo)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_CreateProcessInfo : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, CreateThread)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_CreateThread : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, DebugString)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_DebugString : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, Exception)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_Exception : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, ExitProcess)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_ExitProcess : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, ExitThread)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_ExitThread : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, LoadDll)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_LoadDll : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, RipInfo)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_RipInfo : Int = 16
+///|
+/// `offsetof(DEBUG_EVENT, UnloadDll)` (x64 bytes).
+pub const OFF_DEBUG_EVENT_UnloadDll : Int = 16
+///|
 /// `offsetof(DEBUG_EVENT, u)` (x64 bytes).
 pub const OFF_DEBUG_EVENT_u : Int = 16
 

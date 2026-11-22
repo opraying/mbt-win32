@@ -71,6 +71,19 @@ pub const OFF_HSE_VERSION_INFO_dwExtensionVersion : Int = 0
 pub const OFF_HSE_VERSION_INFO_lpszExtensionDesc : Int = 4
 
 ///|
+/// Fixed inline array length of `EXTENSION_CONTROL_BLOCK.lpszLogData`.
+pub const LEN_EXTENSION_CONTROL_BLOCK_lpszLogData : Int = 80
+///|
+/// Element byte size of `EXTENSION_CONTROL_BLOCK.lpszLogData`.
+pub const ELEM_SIZE_EXTENSION_CONTROL_BLOCK_lpszLogData : Int = 1
+///|
+/// Fixed inline array length of `HSE_VERSION_INFO.lpszExtensionDesc`.
+pub const LEN_HSE_VERSION_INFO_lpszExtensionDesc : Int = 256
+///|
+/// Element byte size of `HSE_VERSION_INFO.lpszExtensionDesc`.
+pub const ELEM_SIZE_HSE_VERSION_INFO_lpszExtensionDesc : Int = 1
+
+///|
 /// Win32 API `GetExtensionVersion` (`RpcProxy.dll`).
 /// - `p_ver`: `*HSE_VERSION_INFO` (buffer)
 #cfg(platform="windows")

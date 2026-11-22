@@ -2,11 +2,39 @@
 package "opraying/win32/Interlockedapi"
 
 // Values
+pub const BITLEN_SLIST_HEADER_Depth : Int32 = 16
+
+pub const BITLEN_SLIST_HEADER_NextEntry : Int32 = 60
+
+pub const BITLEN_SLIST_HEADER_Reserved : Int32 = 4
+
+pub const BITLEN_SLIST_HEADER_Sequence : Int32 = 48
+
+pub const BITOFF_SLIST_HEADER_Depth : Int32 = 0
+
+pub const BITOFF_SLIST_HEADER_NextEntry : Int32 = 4
+
+pub const BITOFF_SLIST_HEADER_Reserved : Int32 = 0
+
+pub const BITOFF_SLIST_HEADER_Sequence : Int32 = 16
+
 pub const OFF_SLIST_ENTRY_Next : Int32 = 0
+
+pub const OFF_SLIST_HEADER_Alignment : Int32 = 0
 
 pub const OFF_SLIST_HEADER_Anonymous : Int32 = 0
 
+pub const OFF_SLIST_HEADER_Depth : Int32 = 0
+
 pub const OFF_SLIST_HEADER_HeaderArm64 : Int32 = 0
+
+pub const OFF_SLIST_HEADER_NextEntry : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Region : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Reserved : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Sequence : Int32 = 0
 
 pub const SIZEOF_SLIST_ENTRY : Int32 = 8
 

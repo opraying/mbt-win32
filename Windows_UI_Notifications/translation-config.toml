@@ -13,6 +13,9 @@ types = [
   "IToastNotificationManagerStatics",
   "ToastNotification",
   "IToastNotification",
+  "ToastNotifier",
+  "IToastNotifier",
+  "IToastNotifier2",
   "ToastTemplateType",
   "NotificationSetting",
 ]

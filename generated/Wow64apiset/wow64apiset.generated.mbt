@@ -88,6 +88,13 @@ pub const OFF_WOW64_CONTEXT_SegSs : Int = 200
 pub const OFF_WOW64_CONTEXT_ExtendedRegisters : Int = 204
 
 ///|
+/// Fixed inline array length of `WOW64_CONTEXT.ExtendedRegisters`.
+pub const LEN_WOW64_CONTEXT_ExtendedRegisters : Int = 512
+///|
+/// Element byte size of `WOW64_CONTEXT.ExtendedRegisters`.
+pub const ELEM_SIZE_WOW64_CONTEXT_ExtendedRegisters : Int = 1
+
+///|
 /// Win32 API `GetSystemWow64Directory2A` (`api-ms-win-core-wow64-l1-1-1.dll`).
 /// Retrieves the path of the system directory used by WOW64, using the specified image file machine type. (ANSI)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)

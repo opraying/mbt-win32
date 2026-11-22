@@ -1,0 +1,1855 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Uiautomation"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const AutomationElementMode_Full : Int32 = 1
+
+pub const AutomationElementMode_None : Int32 = 0
+
+pub const DockPosition_Bottom : Int32 = 2
+
+pub const DockPosition_Fill : Int32 = 4
+
+pub const DockPosition_Left : Int32 = 1
+
+pub const DockPosition_None : Int32 = 5
+
+pub const DockPosition_Right : Int32 = 3
+
+pub const DockPosition_Top : Int32 = 0
+
+pub const ELEM_SIZE_SAFEARRAY_rgsabound : Int32 = 8
+
+pub const ExpandCollapseState_Collapsed : Int32 = 0
+
+pub const ExpandCollapseState_Expanded : Int32 = 1
+
+pub const ExpandCollapseState_LeafNode : Int32 = 3
+
+pub const ExpandCollapseState_PartiallyExpanded : Int32 = 2
+
+pub const LEN_SAFEARRAY_rgsabound : Int32 = 1
+
+pub const NavigateDirection_FirstChild : Int32 = 3
+
+pub const NavigateDirection_LastChild : Int32 = 4
+
+pub const NavigateDirection_NextSibling : Int32 = 1
+
+pub const NavigateDirection_Parent : Int32 = 0
+
+pub const NavigateDirection_PreviousSibling : Int32 = 2
+
+pub const OFF_POINT_x : Int32 = 0
+
+pub const OFF_POINT_y : Int32 = 4
+
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
+pub const OFF_SAFEARRAY_cDims : Int32 = 0
+
+pub const OFF_SAFEARRAY_cLocks : Int32 = 8
+
+pub const OFF_SAFEARRAY_cbElements : Int32 = 4
+
+pub const OFF_SAFEARRAY_fFeatures : Int32 = 2
+
+pub const OFF_SAFEARRAY_pvData : Int32 = 16
+
+pub const OFF_SAFEARRAY_rgsabound : Int32 = 24
+
+pub const OFF_UiaPoint_x : Int32 = 0
+
+pub const OFF_UiaPoint_y : Int32 = 8
+
+pub const OFF_UiaRect_height : Int32 = 24
+
+pub const OFF_UiaRect_left : Int32 = 0
+
+pub const OFF_UiaRect_top : Int32 = 8
+
+pub const OFF_UiaRect_width : Int32 = 16
+
+pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
+pub const OFF_VARIANT_bVal : Int32 = 8
+
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
+pub const OFF_VARIANT_byref : Int32 = 8
+
+pub const OFF_VARIANT_cVal : Int32 = 8
+
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
+pub const OFF_VARIANT_date : Int32 = 8
+
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
+pub const OFF_VARIANT_decVal : Int32 = 0
+
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
+pub const OFF_VARIANT_iVal : Int32 = 8
+
+pub const OFF_VARIANT_intVal : Int32 = 8
+
+pub const OFF_VARIANT_lVal : Int32 = 8
+
+pub const OFF_VARIANT_llVal : Int32 = 8
+
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
+
+pub const OFF_VARIANT_parray : Int32 = 8
+
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
+pub const OFF_VARIANT_pdate : Int32 = 8
+
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
+pub const OFF_VARIANT_piVal : Int32 = 8
+
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
+pub const OFF_VARIANT_plVal : Int32 = 8
+
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
+pub const OFF_VARIANT_pparray : Int32 = 8
+
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_VARIANT_pscode : Int32 = 8
+
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
+pub const OFF_VARIANT_scode : Int32 = 8
+
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
+pub const OFF_VARIANT_vt : Int32 = 0
+
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
+
+pub const OrientationType_Horizontal : Int32 = 1
+
+pub const OrientationType_None : Int32 = 0
+
+pub const OrientationType_Vertical : Int32 = 2
+
+pub const ProviderOptions_ClientSideProvider : Int32 = 1
+
+pub const ProviderOptions_HasNativeIAccessible : Int32 = 128
+
+pub const ProviderOptions_NonClientAreaProvider : Int32 = 4
+
+pub const ProviderOptions_OverrideProvider : Int32 = 8
+
+pub const ProviderOptions_ProviderOwnsSetFocus : Int32 = 16
+
+pub const ProviderOptions_RefuseNonClientSupport : Int32 = 64
+
+pub const ProviderOptions_ServerSideProvider : Int32 = 2
+
+pub const ProviderOptions_UseClientCoordinates : Int32 = 256
+
+pub const ProviderOptions_UseComThreading : Int32 = 32
+
+pub const SIZEOF_POINT : Int32 = 8
+
+pub const SIZEOF_RECT : Int32 = 16
+
+pub const SIZEOF_SAFEARRAY : Int32 = 32
+
+pub const SIZEOF_UiaPoint : Int32 = 16
+
+pub const SIZEOF_UiaRect : Int32 = 32
+
+pub const SIZEOF_VARIANT : Int32 = 24
+
+pub const ScrollAmount_LargeDecrement : Int32 = 0
+
+pub const ScrollAmount_LargeIncrement : Int32 = 3
+
+pub const ScrollAmount_NoAmount : Int32 = 2
+
+pub const ScrollAmount_SmallDecrement : Int32 = 1
+
+pub const ScrollAmount_SmallIncrement : Int32 = 4
+
+pub const ToggleState_Indeterminate : Int32 = 2
+
+pub const ToggleState_Off : Int32 = 0
+
+pub const ToggleState_On : Int32 = 1
+
+pub const TreeScope_Ancestors : Int32 = 16
+
+pub const TreeScope_Children : Int32 = 2
+
+pub const TreeScope_Descendants : Int32 = 4
+
+pub const TreeScope_Element : Int32 = 1
+
+pub const TreeScope_None : Int32 = 0
+
+pub const TreeScope_Parent : Int32 = 8
+
+pub const TreeScope_Subtree : Int32 = 7
+
+pub const UIA_AcceleratorKeyPropertyId : Int32 = 30006
+
+pub const UIA_AccessKeyPropertyId : Int32 = 30007
+
+pub const UIA_ActiveTextPositionChangedEventId : Int32 = 20036
+
+pub const UIA_AnnotationAnnotationTypeIdPropertyId : Int32 = 30113
+
+pub const UIA_AnnotationAnnotationTypeNamePropertyId : Int32 = 30114
+
+pub const UIA_AnnotationAuthorPropertyId : Int32 = 30115
+
+pub const UIA_AnnotationDateTimePropertyId : Int32 = 30116
+
+pub const UIA_AnnotationObjectsPropertyId : Int32 = 30156
+
+pub const UIA_AnnotationPatternId : Int32 = 10023
+
+pub const UIA_AnnotationTargetPropertyId : Int32 = 30117
+
+pub const UIA_AnnotationTypesPropertyId : Int32 = 30155
+
+pub const UIA_AppBarControlTypeId : Int32 = 50040
+
+pub const UIA_AriaPropertiesPropertyId : Int32 = 30102
+
+pub const UIA_AriaRolePropertyId : Int32 = 30101
+
+pub const UIA_AsyncContentLoadedEventId : Int32 = 20006
+
+pub const UIA_AutomationFocusChangedEventId : Int32 = 20005
+
+pub const UIA_AutomationIdPropertyId : Int32 = 30011
+
+pub const UIA_AutomationPropertyChangedEventId : Int32 = 20004
+
+pub const UIA_BoundingRectanglePropertyId : Int32 = 30001
+
+pub const UIA_ButtonControlTypeId : Int32 = 50000
+
+pub const UIA_CalendarControlTypeId : Int32 = 50001
+
+pub const UIA_CenterPointPropertyId : Int32 = 30165
+
+pub const UIA_ChangesEventId : Int32 = 20034
+
+pub const UIA_CheckBoxControlTypeId : Int32 = 50002
+
+pub const UIA_ClassNamePropertyId : Int32 = 30012
+
+pub const UIA_ClickablePointPropertyId : Int32 = 30014
+
+pub const UIA_ComboBoxControlTypeId : Int32 = 50003
+
+pub const UIA_ControlTypePropertyId : Int32 = 30003
+
+pub const UIA_ControllerForPropertyId : Int32 = 30104
+
+pub const UIA_CulturePropertyId : Int32 = 30015
+
+pub const UIA_CustomControlTypeId : Int32 = 50025
+
+pub const UIA_CustomNavigationPatternId : Int32 = 10033
+
+pub const UIA_DataGridControlTypeId : Int32 = 50028
+
+pub const UIA_DataItemControlTypeId : Int32 = 50029
+
+pub const UIA_DescribedByPropertyId : Int32 = 30105
+
+pub const UIA_DockDockPositionPropertyId : Int32 = 30069
+
+pub const UIA_DockPatternId : Int32 = 10011
+
+pub const UIA_DocumentControlTypeId : Int32 = 50030
+
+pub const UIA_DragDropEffectPropertyId : Int32 = 30139
+
+pub const UIA_DragDropEffectsPropertyId : Int32 = 30140
+
+pub const UIA_DragGrabbedItemsPropertyId : Int32 = 30144
+
+pub const UIA_DragIsGrabbedPropertyId : Int32 = 30138
+
+pub const UIA_DragPatternId : Int32 = 10030
+
+pub const UIA_Drag_DragCancelEventId : Int32 = 20027
+
+pub const UIA_Drag_DragCompleteEventId : Int32 = 20028
+
+pub const UIA_Drag_DragStartEventId : Int32 = 20026
+
+pub const UIA_DropTargetDropTargetEffectPropertyId : Int32 = 30142
+
+pub const UIA_DropTargetDropTargetEffectsPropertyId : Int32 = 30143
+
+pub const UIA_DropTargetPatternId : Int32 = 10031
+
+pub const UIA_DropTarget_DragEnterEventId : Int32 = 20029
+
+pub const UIA_DropTarget_DragLeaveEventId : Int32 = 20030
+
+pub const UIA_DropTarget_DroppedEventId : Int32 = 20031
+
+pub const UIA_EditControlTypeId : Int32 = 50004
+
+pub const UIA_ExpandCollapseExpandCollapseStatePropertyId : Int32 = 30070
+
+pub const UIA_ExpandCollapsePatternId : Int32 = 10005
+
+pub const UIA_FillColorPropertyId : Int32 = 30160
+
+pub const UIA_FillTypePropertyId : Int32 = 30162
+
+pub const UIA_FlowsFromPropertyId : Int32 = 30148
+
+pub const UIA_FlowsToPropertyId : Int32 = 30106
+
+pub const UIA_FrameworkIdPropertyId : Int32 = 30024
+
+pub const UIA_FullDescriptionPropertyId : Int32 = 30159
+
+pub const UIA_GridColumnCountPropertyId : Int32 = 30063
+
+pub const UIA_GridItemColumnPropertyId : Int32 = 30065
+
+pub const UIA_GridItemColumnSpanPropertyId : Int32 = 30067
+
+pub const UIA_GridItemContainingGridPropertyId : Int32 = 30068
+
+pub const UIA_GridItemPatternId : Int32 = 10007
+
+pub const UIA_GridItemRowPropertyId : Int32 = 30064
+
+pub const UIA_GridItemRowSpanPropertyId : Int32 = 30066
+
+pub const UIA_GridPatternId : Int32 = 10006
+
+pub const UIA_GridRowCountPropertyId : Int32 = 30062
+
+pub const UIA_GroupControlTypeId : Int32 = 50026
+
+pub const UIA_HasKeyboardFocusPropertyId : Int32 = 30008
+
+pub const UIA_HeaderControlTypeId : Int32 = 50034
+
+pub const UIA_HeaderItemControlTypeId : Int32 = 50035
+
+pub const UIA_HeadingLevelPropertyId : Int32 = 30173
+
+pub const UIA_HelpTextPropertyId : Int32 = 30013
+
+pub const UIA_HostedFragmentRootsInvalidatedEventId : Int32 = 20025
+
+pub const UIA_HyperlinkControlTypeId : Int32 = 50005
+
+pub const UIA_ImageControlTypeId : Int32 = 50006
+
+pub const UIA_InputDiscardedEventId : Int32 = 20022
+
+pub const UIA_InputReachedOtherElementEventId : Int32 = 20021
+
+pub const UIA_InputReachedTargetEventId : Int32 = 20020
+
+pub const UIA_InvokePatternId : Int32 = 10000
+
+pub const UIA_Invoke_InvokedEventId : Int32 = 20009
+
+pub const UIA_IsAnnotationPatternAvailablePropertyId : Int32 = 30118
+
+pub const UIA_IsContentElementPropertyId : Int32 = 30017
+
+pub const UIA_IsControlElementPropertyId : Int32 = 30016
+
+pub const UIA_IsCustomNavigationPatternAvailablePropertyId : Int32 = 30151
+
+pub const UIA_IsDataValidForFormPropertyId : Int32 = 30103
+
+pub const UIA_IsDialogPropertyId : Int32 = 30174
+
+pub const UIA_IsDockPatternAvailablePropertyId : Int32 = 30027
+
+pub const UIA_IsDragPatternAvailablePropertyId : Int32 = 30137
+
+pub const UIA_IsDropTargetPatternAvailablePropertyId : Int32 = 30141
+
+pub const UIA_IsEnabledPropertyId : Int32 = 30010
+
+pub const UIA_IsExpandCollapsePatternAvailablePropertyId : Int32 = 30028
+
+pub const UIA_IsGridItemPatternAvailablePropertyId : Int32 = 30029
+
+pub const UIA_IsGridPatternAvailablePropertyId : Int32 = 30030
+
+pub const UIA_IsInvokePatternAvailablePropertyId : Int32 = 30031
+
+pub const UIA_IsItemContainerPatternAvailablePropertyId : Int32 = 30108
+
+pub const UIA_IsKeyboardFocusablePropertyId : Int32 = 30009
+
+pub const UIA_IsLegacyIAccessiblePatternAvailablePropertyId : Int32 = 30090
+
+pub const UIA_IsMultipleViewPatternAvailablePropertyId : Int32 = 30032
+
+pub const UIA_IsObjectModelPatternAvailablePropertyId : Int32 = 30112
+
+pub const UIA_IsOffscreenPropertyId : Int32 = 30022
+
+pub const UIA_IsPasswordPropertyId : Int32 = 30019
+
+pub const UIA_IsPeripheralPropertyId : Int32 = 30150
+
+pub const UIA_IsRangeValuePatternAvailablePropertyId : Int32 = 30033
+
+pub const UIA_IsRequiredForFormPropertyId : Int32 = 30025
+
+pub const UIA_IsScrollItemPatternAvailablePropertyId : Int32 = 30035
+
+pub const UIA_IsScrollPatternAvailablePropertyId : Int32 = 30034
+
+pub const UIA_IsSelectionItemPatternAvailablePropertyId : Int32 = 30036
+
+pub const UIA_IsSelectionPattern2AvailablePropertyId : Int32 = 30168
+
+pub const UIA_IsSelectionPatternAvailablePropertyId : Int32 = 30037
+
+pub const UIA_IsSpreadsheetItemPatternAvailablePropertyId : Int32 = 30132
+
+pub const UIA_IsSpreadsheetPatternAvailablePropertyId : Int32 = 30128
+
+pub const UIA_IsStylesPatternAvailablePropertyId : Int32 = 30127
+
+pub const UIA_IsSynchronizedInputPatternAvailablePropertyId : Int32 = 30110
+
+pub const UIA_IsTableItemPatternAvailablePropertyId : Int32 = 30039
+
+pub const UIA_IsTablePatternAvailablePropertyId : Int32 = 30038
+
+pub const UIA_IsTextChildPatternAvailablePropertyId : Int32 = 30136
+
+pub const UIA_IsTextEditPatternAvailablePropertyId : Int32 = 30149
+
+pub const UIA_IsTextPattern2AvailablePropertyId : Int32 = 30119
+
+pub const UIA_IsTextPatternAvailablePropertyId : Int32 = 30040
+
+pub const UIA_IsTogglePatternAvailablePropertyId : Int32 = 30041
+
+pub const UIA_IsTransformPattern2AvailablePropertyId : Int32 = 30134
+
+pub const UIA_IsTransformPatternAvailablePropertyId : Int32 = 30042
+
+pub const UIA_IsValuePatternAvailablePropertyId : Int32 = 30043
+
+pub const UIA_IsVirtualizedItemPatternAvailablePropertyId : Int32 = 30109
+
+pub const UIA_IsWindowPatternAvailablePropertyId : Int32 = 30044
+
+pub const UIA_ItemContainerPatternId : Int32 = 10019
+
+pub const UIA_ItemStatusPropertyId : Int32 = 30026
+
+pub const UIA_ItemTypePropertyId : Int32 = 30021
+
+pub const UIA_LabeledByPropertyId : Int32 = 30018
+
+pub const UIA_LandmarkTypePropertyId : Int32 = 30157
+
+pub const UIA_LayoutInvalidatedEventId : Int32 = 20008
+
+pub const UIA_LegacyIAccessibleChildIdPropertyId : Int32 = 30091
+
+pub const UIA_LegacyIAccessibleDefaultActionPropertyId : Int32 = 30100
+
+pub const UIA_LegacyIAccessibleDescriptionPropertyId : Int32 = 30094
+
+pub const UIA_LegacyIAccessibleHelpPropertyId : Int32 = 30097
+
+pub const UIA_LegacyIAccessibleKeyboardShortcutPropertyId : Int32 = 30098
+
+pub const UIA_LegacyIAccessibleNamePropertyId : Int32 = 30092
+
+pub const UIA_LegacyIAccessiblePatternId : Int32 = 10018
+
+pub const UIA_LegacyIAccessibleRolePropertyId : Int32 = 30095
+
+pub const UIA_LegacyIAccessibleSelectionPropertyId : Int32 = 30099
+
+pub const UIA_LegacyIAccessibleStatePropertyId : Int32 = 30096
+
+pub const UIA_LegacyIAccessibleValuePropertyId : Int32 = 30093
+
+pub const UIA_LevelPropertyId : Int32 = 30154
+
+pub const UIA_ListControlTypeId : Int32 = 50008
+
+pub const UIA_ListItemControlTypeId : Int32 = 50007
+
+pub const UIA_LiveRegionChangedEventId : Int32 = 20024
+
+pub const UIA_LiveSettingPropertyId : Int32 = 30135
+
+pub const UIA_LocalizedControlTypePropertyId : Int32 = 30004
+
+pub const UIA_LocalizedLandmarkTypePropertyId : Int32 = 30158
+
+pub const UIA_MenuBarControlTypeId : Int32 = 50010
+
+pub const UIA_MenuClosedEventId : Int32 = 20007
+
+pub const UIA_MenuControlTypeId : Int32 = 50009
+
+pub const UIA_MenuItemControlTypeId : Int32 = 50011
+
+pub const UIA_MenuModeEndEventId : Int32 = 20019
+
+pub const UIA_MenuModeStartEventId : Int32 = 20018
+
+pub const UIA_MenuOpenedEventId : Int32 = 20003
+
+pub const UIA_MultipleViewCurrentViewPropertyId : Int32 = 30071
+
+pub const UIA_MultipleViewPatternId : Int32 = 10008
+
+pub const UIA_MultipleViewSupportedViewsPropertyId : Int32 = 30072
+
+pub const UIA_NamePropertyId : Int32 = 30005
+
+pub const UIA_NativeWindowHandlePropertyId : Int32 = 30020
+
+pub const UIA_NotificationEventId : Int32 = 20035
+
+pub const UIA_ObjectModelPatternId : Int32 = 10022
+
+pub const UIA_OptimizeForVisualContentPropertyId : Int32 = 30111
+
+pub const UIA_OrientationPropertyId : Int32 = 30023
+
+pub const UIA_OutlineColorPropertyId : Int32 = 30161
+
+pub const UIA_OutlineThicknessPropertyId : Int32 = 30164
+
+pub const UIA_PaneControlTypeId : Int32 = 50033
+
+pub const UIA_PositionInSetPropertyId : Int32 = 30152
+
+pub const UIA_ProcessIdPropertyId : Int32 = 30002
+
+pub const UIA_ProgressBarControlTypeId : Int32 = 50012
+
+pub const UIA_ProviderDescriptionPropertyId : Int32 = 30107
+
+pub const UIA_RadioButtonControlTypeId : Int32 = 50013
+
+pub const UIA_RangeValueIsReadOnlyPropertyId : Int32 = 30048
+
+pub const UIA_RangeValueLargeChangePropertyId : Int32 = 30051
+
+pub const UIA_RangeValueMaximumPropertyId : Int32 = 30050
+
+pub const UIA_RangeValueMinimumPropertyId : Int32 = 30049
+
+pub const UIA_RangeValuePatternId : Int32 = 10003
+
+pub const UIA_RangeValueSmallChangePropertyId : Int32 = 30052
+
+pub const UIA_RangeValueValuePropertyId : Int32 = 30047
+
+pub const UIA_RotationPropertyId : Int32 = 30166
+
+pub const UIA_RuntimeIdPropertyId : Int32 = 30000
+
+pub const UIA_ScrollBarControlTypeId : Int32 = 50014
+
+pub const UIA_ScrollHorizontalScrollPercentPropertyId : Int32 = 30053
+
+pub const UIA_ScrollHorizontalViewSizePropertyId : Int32 = 30054
+
+pub const UIA_ScrollHorizontallyScrollablePropertyId : Int32 = 30057
+
+pub const UIA_ScrollItemPatternId : Int32 = 10017
+
+pub const UIA_ScrollPatternId : Int32 = 10004
+
+pub const UIA_ScrollVerticalScrollPercentPropertyId : Int32 = 30055
+
+pub const UIA_ScrollVerticalViewSizePropertyId : Int32 = 30056
+
+pub const UIA_ScrollVerticallyScrollablePropertyId : Int32 = 30058
+
+pub const UIA_Selection2CurrentSelectedItemPropertyId : Int32 = 30171
+
+pub const UIA_Selection2FirstSelectedItemPropertyId : Int32 = 30169
+
+pub const UIA_Selection2ItemCountPropertyId : Int32 = 30172
+
+pub const UIA_Selection2LastSelectedItemPropertyId : Int32 = 30170
+
+pub const UIA_SelectionCanSelectMultiplePropertyId : Int32 = 30060
+
+pub const UIA_SelectionIsSelectionRequiredPropertyId : Int32 = 30061
+
+pub const UIA_SelectionItemIsSelectedPropertyId : Int32 = 30079
+
+pub const UIA_SelectionItemPatternId : Int32 = 10010
+
+pub const UIA_SelectionItemSelectionContainerPropertyId : Int32 = 30080
+
+pub const UIA_SelectionItem_ElementAddedToSelectionEventId : Int32 = 20010
+
+pub const UIA_SelectionItem_ElementRemovedFromSelectionEventId : Int32 = 20011
+
+pub const UIA_SelectionItem_ElementSelectedEventId : Int32 = 20012
+
+pub const UIA_SelectionPattern2Id : Int32 = 10034
+
+pub const UIA_SelectionPatternId : Int32 = 10001
+
+pub const UIA_SelectionSelectionPropertyId : Int32 = 30059
+
+pub const UIA_Selection_InvalidatedEventId : Int32 = 20013
+
+pub const UIA_SemanticZoomControlTypeId : Int32 = 50039
+
+pub const UIA_SeparatorControlTypeId : Int32 = 50038
+
+pub const UIA_SizeOfSetPropertyId : Int32 = 30153
+
+pub const UIA_SizePropertyId : Int32 = 30167
+
+pub const UIA_SliderControlTypeId : Int32 = 50015
+
+pub const UIA_SpinnerControlTypeId : Int32 = 50016
+
+pub const UIA_SplitButtonControlTypeId : Int32 = 50031
+
+pub const UIA_SpreadsheetItemAnnotationObjectsPropertyId : Int32 = 30130
+
+pub const UIA_SpreadsheetItemAnnotationTypesPropertyId : Int32 = 30131
+
+pub const UIA_SpreadsheetItemFormulaPropertyId : Int32 = 30129
+
+pub const UIA_SpreadsheetItemPatternId : Int32 = 10027
+
+pub const UIA_SpreadsheetPatternId : Int32 = 10026
+
+pub const UIA_StatusBarControlTypeId : Int32 = 50017
+
+pub const UIA_StructureChangedEventId : Int32 = 20002
+
+pub const UIA_StylesExtendedPropertiesPropertyId : Int32 = 30126
+
+pub const UIA_StylesFillColorPropertyId : Int32 = 30122
+
+pub const UIA_StylesFillPatternColorPropertyId : Int32 = 30125
+
+pub const UIA_StylesFillPatternStylePropertyId : Int32 = 30123
+
+pub const UIA_StylesPatternId : Int32 = 10025
+
+pub const UIA_StylesShapePropertyId : Int32 = 30124
+
+pub const UIA_StylesStyleIdPropertyId : Int32 = 30120
+
+pub const UIA_StylesStyleNamePropertyId : Int32 = 30121
+
+pub const UIA_SynchronizedInputPatternId : Int32 = 10021
+
+pub const UIA_SystemAlertEventId : Int32 = 20023
+
+pub const UIA_TabControlTypeId : Int32 = 50018
+
+pub const UIA_TabItemControlTypeId : Int32 = 50019
+
+pub const UIA_TableColumnHeadersPropertyId : Int32 = 30082
+
+pub const UIA_TableControlTypeId : Int32 = 50036
+
+pub const UIA_TableItemColumnHeaderItemsPropertyId : Int32 = 30085
+
+pub const UIA_TableItemPatternId : Int32 = 10013
+
+pub const UIA_TableItemRowHeaderItemsPropertyId : Int32 = 30084
+
+pub const UIA_TablePatternId : Int32 = 10012
+
+pub const UIA_TableRowHeadersPropertyId : Int32 = 30081
+
+pub const UIA_TableRowOrColumnMajorPropertyId : Int32 = 30083
+
+pub const UIA_TextChildPatternId : Int32 = 10029
+
+pub const UIA_TextControlTypeId : Int32 = 50020
+
+pub const UIA_TextEditPatternId : Int32 = 10032
+
+pub const UIA_TextEdit_ConversionTargetChangedEventId : Int32 = 20033
+
+pub const UIA_TextEdit_TextChangedEventId : Int32 = 20032
+
+pub const UIA_TextPattern2Id : Int32 = 10024
+
+pub const UIA_TextPatternId : Int32 = 10014
+
+pub const UIA_Text_TextChangedEventId : Int32 = 20015
+
+pub const UIA_Text_TextSelectionChangedEventId : Int32 = 20014
+
+pub const UIA_ThumbControlTypeId : Int32 = 50027
+
+pub const UIA_TitleBarControlTypeId : Int32 = 50037
+
+pub const UIA_TogglePatternId : Int32 = 10015
+
+pub const UIA_ToggleToggleStatePropertyId : Int32 = 30086
+
+pub const UIA_ToolBarControlTypeId : Int32 = 50021
+
+pub const UIA_ToolTipClosedEventId : Int32 = 20001
+
+pub const UIA_ToolTipControlTypeId : Int32 = 50022
+
+pub const UIA_ToolTipOpenedEventId : Int32 = 20000
+
+pub const UIA_Transform2CanZoomPropertyId : Int32 = 30133
+
+pub const UIA_Transform2ZoomLevelPropertyId : Int32 = 30145
+
+pub const UIA_Transform2ZoomMaximumPropertyId : Int32 = 30147
+
+pub const UIA_Transform2ZoomMinimumPropertyId : Int32 = 30146
+
+pub const UIA_TransformCanMovePropertyId : Int32 = 30087
+
+pub const UIA_TransformCanResizePropertyId : Int32 = 30088
+
+pub const UIA_TransformCanRotatePropertyId : Int32 = 30089
+
+pub const UIA_TransformPattern2Id : Int32 = 10028
+
+pub const UIA_TransformPatternId : Int32 = 10016
+
+pub const UIA_TreeControlTypeId : Int32 = 50023
+
+pub const UIA_TreeItemControlTypeId : Int32 = 50024
+
+pub const UIA_ValueIsReadOnlyPropertyId : Int32 = 30046
+
+pub const UIA_ValuePatternId : Int32 = 10002
+
+pub const UIA_ValueValuePropertyId : Int32 = 30045
+
+pub const UIA_VirtualizedItemPatternId : Int32 = 10020
+
+pub const UIA_VisualEffectsPropertyId : Int32 = 30163
+
+pub const UIA_WindowCanMaximizePropertyId : Int32 = 30073
+
+pub const UIA_WindowCanMinimizePropertyId : Int32 = 30074
+
+pub const UIA_WindowControlTypeId : Int32 = 50032
+
+pub const UIA_WindowIsModalPropertyId : Int32 = 30077
+
+pub const UIA_WindowIsTopmostPropertyId : Int32 = 30078
+
+pub const UIA_WindowPatternId : Int32 = 10009
+
+pub const UIA_WindowWindowInteractionStatePropertyId : Int32 = 30076
+
+pub const UIA_WindowWindowVisualStatePropertyId : Int32 = 30075
+
+pub const UIA_Window_WindowClosedEventId : Int32 = 20017
+
+pub const UIA_Window_WindowOpenedEventId : Int32 = 20016
+
+pub const WIN32_PACKAGE : String = "Uiautomation"
+
+pub fn clsid_cui_automation() -> @Win32Runtime.Guid
+
+pub fn clsid_cui_automation8() -> @Win32Runtime.Guid
+
+pub fn iid_i_expand_collapse_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_grid_item_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_grid_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_invoke_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_range_value_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_raw_element_provider_advise_events() -> @Win32Runtime.Guid
+
+pub fn iid_i_raw_element_provider_fragment() -> @Win32Runtime.Guid
+
+pub fn iid_i_raw_element_provider_fragment_root() -> @Win32Runtime.Guid
+
+pub fn iid_i_raw_element_provider_simple() -> @Win32Runtime.Guid
+
+pub fn iid_i_raw_element_provider_simple2() -> @Win32Runtime.Guid
+
+pub fn iid_i_scroll_item_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_scroll_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_selection_item_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_selection_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_toggle_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_transform_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_value_provider() -> @Win32Runtime.Guid
+
+pub fn iid_i_window_provider() -> @Win32Runtime.Guid
+
+pub fn iid_iui_automation() -> @Win32Runtime.Guid
+
+pub fn iid_iui_automation_condition() -> @Win32Runtime.Guid
+
+pub fn iid_iui_automation_element() -> @Win32Runtime.Guid
+
+pub fn iid_iui_automation_tree_walker() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IExpandCollapseProvider {
+  // private fields
+}
+pub fn IExpandCollapseProvider::add_ref(Self) -> UInt32
+pub fn IExpandCollapseProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IExpandCollapseProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IExpandCollapseProvider::collapse(Self) -> Int32
+pub fn IExpandCollapseProvider::collapse_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IExpandCollapseProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IExpandCollapseProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IExpandCollapseProvider::expand(Self) -> Int32
+pub fn IExpandCollapseProvider::expand_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IExpandCollapseProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IExpandCollapseProvider::from_raw(UInt64) -> Self?
+pub fn IExpandCollapseProvider::get_expand_collapse_state(Self, UInt64) -> Int32
+pub fn IExpandCollapseProvider::get_expand_collapse_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IExpandCollapseProvider::iid() -> @Win32Runtime.Guid
+pub fn IExpandCollapseProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IExpandCollapseProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IExpandCollapseProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IExpandCollapseProvider::raw_ptr(Self) -> UInt64
+pub fn IExpandCollapseProvider::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IExpandCollapseProvider
+
+pub struct IGridItemProvider {
+  // private fields
+}
+pub fn IGridItemProvider::add_ref(Self) -> UInt32
+pub fn IGridItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IGridItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IGridItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IGridItemProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IGridItemProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IGridItemProvider::from_raw(UInt64) -> Self?
+pub fn IGridItemProvider::get_column(Self, UInt64) -> Int32
+pub fn IGridItemProvider::get_column_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::get_column_span(Self, UInt64) -> Int32
+pub fn IGridItemProvider::get_column_span_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::get_containing_grid(Self, UInt64) -> Int32
+pub fn IGridItemProvider::get_containing_grid_checked(Self) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::get_row(Self, UInt64) -> Int32
+pub fn IGridItemProvider::get_row_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::get_row_span(Self, UInt64) -> Int32
+pub fn IGridItemProvider::get_row_span_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::iid() -> @Win32Runtime.Guid
+pub fn IGridItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IGridItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IGridItemProvider::raw_ptr(Self) -> UInt64
+pub fn IGridItemProvider::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IGridItemProvider
+
+pub struct IGridProvider {
+  // private fields
+}
+pub fn IGridProvider::add_ref(Self) -> UInt32
+pub fn IGridProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IGridProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IGridProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IGridProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IGridProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IGridProvider::from_raw(UInt64) -> Self?
+pub fn IGridProvider::get_column_count(Self, UInt64) -> Int32
+pub fn IGridProvider::get_column_count_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridProvider::get_item(Self, Int32, Int32, UInt64) -> Int32
+pub fn IGridProvider::get_item_checked(Self, Int32, Int32) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure
+pub fn IGridProvider::get_row_count(Self, UInt64) -> Int32
+pub fn IGridProvider::get_row_count_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridProvider::iid() -> @Win32Runtime.Guid
+pub fn IGridProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IGridProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IGridProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IGridProvider::raw_ptr(Self) -> UInt64
+pub fn IGridProvider::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IGridProvider
+
+pub struct IInvokeProvider {
+  // private fields
+}
+pub fn IInvokeProvider::add_ref(Self) -> UInt32
+pub fn IInvokeProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IInvokeProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IInvokeProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IInvokeProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IInvokeProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IInvokeProvider::from_raw(UInt64) -> Self?
+pub fn IInvokeProvider::iid() -> @Win32Runtime.Guid
+pub fn IInvokeProvider::implement(IInvokeProviderImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IInvokeProvider::invoke(Self) -> Int32
+pub fn IInvokeProvider::invoke_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IInvokeProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IInvokeProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IInvokeProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IInvokeProvider::raw_ptr(Self) -> UInt64
+pub fn IInvokeProvider::release(Self) -> UInt32
+pub fn IInvokeProvider::vtable_spec(IInvokeProviderImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IInvokeProvider
+
+pub(all) struct IInvokeProviderImpl {
+  invoke : () -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IInvokeProviderImpl::default() -> Self
+
+pub struct IRangeValueProvider {
+  // private fields
+}
+pub fn IRangeValueProvider::add_ref(Self) -> UInt32
+pub fn IRangeValueProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRangeValueProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRangeValueProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRangeValueProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRangeValueProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRangeValueProvider::from_raw(UInt64) -> Self?
+pub fn IRangeValueProvider::get_is_read_only(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_is_read_only_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::get_large_change(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_large_change_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::get_maximum(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_maximum_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::get_minimum(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_minimum_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::get_small_change(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_small_change_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::get_value(Self, UInt64) -> Int32
+pub fn IRangeValueProvider::get_value_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::iid() -> @Win32Runtime.Guid
+pub fn IRangeValueProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRangeValueProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRangeValueProvider::raw_ptr(Self) -> UInt64
+pub fn IRangeValueProvider::release(Self) -> UInt32
+pub fn IRangeValueProvider::set_value(Self, Double) -> Int32
+pub fn IRangeValueProvider::set_value_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IRangeValueProvider
+
+pub struct IRawElementProviderAdviseEvents {
+  // private fields
+}
+pub fn IRawElementProviderAdviseEvents::add_ref(Self) -> UInt32
+pub fn IRawElementProviderAdviseEvents::advise_event_added(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderAdviseEvents::advise_event_added_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderAdviseEvents::advise_event_removed(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderAdviseEvents::advise_event_removed_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderAdviseEvents::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderAdviseEvents::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRawElementProviderAdviseEvents::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRawElementProviderAdviseEvents::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRawElementProviderAdviseEvents::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRawElementProviderAdviseEvents::from_raw(UInt64) -> Self?
+pub fn IRawElementProviderAdviseEvents::iid() -> @Win32Runtime.Guid
+pub fn IRawElementProviderAdviseEvents::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderAdviseEvents::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderAdviseEvents::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRawElementProviderAdviseEvents::raw_ptr(Self) -> UInt64
+pub fn IRawElementProviderAdviseEvents::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IRawElementProviderAdviseEvents
+
+pub struct IRawElementProviderFragment {
+  // private fields
+}
+pub fn IRawElementProviderFragment::add_ref(Self) -> UInt32
+pub fn IRawElementProviderFragment::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragment::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRawElementProviderFragment::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRawElementProviderFragment::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRawElementProviderFragment::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRawElementProviderFragment::from_raw(UInt64) -> Self?
+pub fn IRawElementProviderFragment::get_bounding_rectangle(Self, UInt64) -> Int32
+pub fn IRawElementProviderFragment::get_bounding_rectangle_checked(Self) -> UiaRect raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::get_embedded_fragment_roots(Self, UInt64) -> Int32
+pub fn IRawElementProviderFragment::get_embedded_fragment_roots_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::get_fragment_root(Self, UInt64) -> Int32
+pub fn IRawElementProviderFragment::get_fragment_root_checked(Self) -> IRawElementProviderFragmentRoot raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::get_runtime_id(Self, UInt64) -> Int32
+pub fn IRawElementProviderFragment::get_runtime_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::iid() -> @Win32Runtime.Guid
+pub fn IRawElementProviderFragment::implement(IRawElementProviderFragmentImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::navigate(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderFragment::navigate_checked(Self, Int32) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRawElementProviderFragment::raw_ptr(Self) -> UInt64
+pub fn IRawElementProviderFragment::release(Self) -> UInt32
+pub fn IRawElementProviderFragment::set_focus(Self) -> Int32
+pub fn IRawElementProviderFragment::set_focus_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragment::vtable_spec(IRawElementProviderFragmentImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IRawElementProviderFragment
+
+pub(all) struct IRawElementProviderFragmentImpl {
+  navigate : (Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_runtime_id : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_bounding_rectangle : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_embedded_fragment_roots : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  set_focus : () -> Unit raise @Win32Runtime.Win32Failure
+  get_fragment_root : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IRawElementProviderFragmentImpl::default() -> Self
+
+pub struct IRawElementProviderFragmentRoot {
+  // private fields
+}
+pub fn IRawElementProviderFragmentRoot::add_ref(Self) -> UInt32
+pub fn IRawElementProviderFragmentRoot::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragmentRoot::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRawElementProviderFragmentRoot::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRawElementProviderFragmentRoot::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRawElementProviderFragmentRoot::element_provider_from_point(Self, Double, Double, UInt64) -> Int32
+pub fn IRawElementProviderFragmentRoot::element_provider_from_point_checked(Self, Double, Double) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragmentRoot::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRawElementProviderFragmentRoot::from_raw(UInt64) -> Self?
+pub fn IRawElementProviderFragmentRoot::get_focus(Self, UInt64) -> Int32
+pub fn IRawElementProviderFragmentRoot::get_focus_checked(Self) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragmentRoot::iid() -> @Win32Runtime.Guid
+pub fn IRawElementProviderFragmentRoot::implement(IRawElementProviderFragmentRootImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragmentRoot::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragmentRoot::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderFragmentRoot::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRawElementProviderFragmentRoot::raw_ptr(Self) -> UInt64
+pub fn IRawElementProviderFragmentRoot::release(Self) -> UInt32
+pub fn IRawElementProviderFragmentRoot::vtable_spec(IRawElementProviderFragmentRootImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IRawElementProviderFragmentRoot
+
+pub(all) struct IRawElementProviderFragmentRootImpl {
+  element_provider_from_point : (Double, Double, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_focus : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IRawElementProviderFragmentRootImpl::default() -> Self
+
+pub struct IRawElementProviderSimple {
+  // private fields
+}
+pub fn IRawElementProviderSimple::add_ref(Self) -> UInt32
+pub fn IRawElementProviderSimple::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRawElementProviderSimple::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRawElementProviderSimple::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRawElementProviderSimple::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRawElementProviderSimple::from_raw(UInt64) -> Self?
+pub fn IRawElementProviderSimple::get_host_raw_element_provider(Self, UInt64) -> Int32
+pub fn IRawElementProviderSimple::get_host_raw_element_provider_checked(Self) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::get_pattern_provider(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderSimple::get_pattern_provider_checked(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::get_property_value(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderSimple::get_property_value_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::get_provider_options(Self, UInt64) -> Int32
+pub fn IRawElementProviderSimple::get_provider_options_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::iid() -> @Win32Runtime.Guid
+pub fn IRawElementProviderSimple::implement(IRawElementProviderSimpleImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRawElementProviderSimple::raw_ptr(Self) -> UInt64
+pub fn IRawElementProviderSimple::release(Self) -> UInt32
+pub fn IRawElementProviderSimple::vtable_spec(IRawElementProviderSimpleImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple
+
+pub struct IRawElementProviderSimple2 {
+  // private fields
+}
+pub fn IRawElementProviderSimple2::add_ref(Self) -> UInt32
+pub fn IRawElementProviderSimple2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IRawElementProviderSimple2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRawElementProviderSimple2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRawElementProviderSimple2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRawElementProviderSimple2::from_raw(UInt64) -> Self?
+pub fn IRawElementProviderSimple2::get_host_raw_element_provider(Self, UInt64) -> Int32
+pub fn IRawElementProviderSimple2::get_host_raw_element_provider_checked(Self) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::get_pattern_provider(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderSimple2::get_pattern_provider_checked(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::get_property_value(Self, Int32, UInt64) -> Int32
+pub fn IRawElementProviderSimple2::get_property_value_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::get_provider_options(Self, UInt64) -> Int32
+pub fn IRawElementProviderSimple2::get_provider_options_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::iid() -> @Win32Runtime.Guid
+pub fn IRawElementProviderSimple2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IRawElementProviderSimple2::raw_ptr(Self) -> UInt64
+pub fn IRawElementProviderSimple2::release(Self) -> UInt32
+pub fn IRawElementProviderSimple2::show_context_menu(Self) -> Int32
+pub fn IRawElementProviderSimple2::show_context_menu_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRawElementProviderSimple2::to_i_raw_element_provider_simple(Self) -> IRawElementProviderSimple
+pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple2
+
+pub(all) struct IRawElementProviderSimpleImpl {
+  get_provider_options : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_pattern_provider : (Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_property_value : (Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_host_raw_element_provider : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IRawElementProviderSimpleImpl::default() -> Self
+
+pub struct IScrollItemProvider {
+  // private fields
+}
+pub fn IScrollItemProvider::add_ref(Self) -> UInt32
+pub fn IScrollItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IScrollItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IScrollItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IScrollItemProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IScrollItemProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollItemProvider::from_raw(UInt64) -> Self?
+pub fn IScrollItemProvider::iid() -> @Win32Runtime.Guid
+pub fn IScrollItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IScrollItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IScrollItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IScrollItemProvider::raw_ptr(Self) -> UInt64
+pub fn IScrollItemProvider::release(Self) -> UInt32
+pub fn IScrollItemProvider::scroll_into_view(Self) -> Int32
+pub fn IScrollItemProvider::scroll_into_view_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IScrollItemProvider
+
+pub struct IScrollProvider {
+  // private fields
+}
+pub fn IScrollProvider::add_ref(Self) -> UInt32
+pub fn IScrollProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IScrollProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IScrollProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IScrollProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IScrollProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollProvider::from_raw(UInt64) -> Self?
+pub fn IScrollProvider::get_horizontal_scroll_percent(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_horizontal_scroll_percent_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::get_horizontal_view_size(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_horizontal_view_size_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::get_horizontally_scrollable(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_horizontally_scrollable_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::get_vertical_scroll_percent(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_vertical_scroll_percent_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::get_vertical_view_size(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_vertical_view_size_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::get_vertically_scrollable(Self, UInt64) -> Int32
+pub fn IScrollProvider::get_vertically_scrollable_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::iid() -> @Win32Runtime.Guid
+pub fn IScrollProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IScrollProvider::raw_ptr(Self) -> UInt64
+pub fn IScrollProvider::release(Self) -> UInt32
+pub fn IScrollProvider::scroll(Self, Int32, Int32) -> Int32
+pub fn IScrollProvider::scroll_checked(Self, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollProvider::set_scroll_percent(Self, Double, Double) -> Int32
+pub fn IScrollProvider::set_scroll_percent_checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IScrollProvider
+
+pub struct ISelectionItemProvider {
+  // private fields
+}
+pub fn ISelectionItemProvider::add_ref(Self) -> UInt32
+pub fn ISelectionItemProvider::add_to_selection(Self) -> Int32
+pub fn ISelectionItemProvider::add_to_selection_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ISelectionItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ISelectionItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISelectionItemProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISelectionItemProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISelectionItemProvider::from_raw(UInt64) -> Self?
+pub fn ISelectionItemProvider::get_is_selected(Self, UInt64) -> Int32
+pub fn ISelectionItemProvider::get_is_selected_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::get_selection_container(Self, UInt64) -> Int32
+pub fn ISelectionItemProvider::get_selection_container_checked(Self) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::iid() -> @Win32Runtime.Guid
+pub fn ISelectionItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ISelectionItemProvider::raw_ptr(Self) -> UInt64
+pub fn ISelectionItemProvider::release(Self) -> UInt32
+pub fn ISelectionItemProvider::remove_from_selection(Self) -> Int32
+pub fn ISelectionItemProvider::remove_from_selection_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISelectionItemProvider::select(Self) -> Int32
+pub fn ISelectionItemProvider::select_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ISelectionItemProvider
+
+pub struct ISelectionProvider {
+  // private fields
+}
+pub fn ISelectionProvider::add_ref(Self) -> UInt32
+pub fn ISelectionProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ISelectionProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ISelectionProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISelectionProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISelectionProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISelectionProvider::from_raw(UInt64) -> Self?
+pub fn ISelectionProvider::get_can_select_multiple(Self, UInt64) -> Int32
+pub fn ISelectionProvider::get_can_select_multiple_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ISelectionProvider::get_is_selection_required(Self, UInt64) -> Int32
+pub fn ISelectionProvider::get_is_selection_required_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ISelectionProvider::get_selection(Self, UInt64) -> Int32
+pub fn ISelectionProvider::get_selection_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISelectionProvider::iid() -> @Win32Runtime.Guid
+pub fn ISelectionProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ISelectionProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ISelectionProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ISelectionProvider::raw_ptr(Self) -> UInt64
+pub fn ISelectionProvider::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for ISelectionProvider
+
+pub struct IToggleProvider {
+  // private fields
+}
+pub fn IToggleProvider::add_ref(Self) -> UInt32
+pub fn IToggleProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IToggleProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IToggleProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToggleProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IToggleProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleProvider::from_raw(UInt64) -> Self?
+pub fn IToggleProvider::get_toggle_state(Self, UInt64) -> Int32
+pub fn IToggleProvider::get_toggle_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IToggleProvider::iid() -> @Win32Runtime.Guid
+pub fn IToggleProvider::implement(IToggleProviderImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IToggleProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IToggleProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IToggleProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IToggleProvider::raw_ptr(Self) -> UInt64
+pub fn IToggleProvider::release(Self) -> UInt32
+pub fn IToggleProvider::toggle(Self) -> Int32
+pub fn IToggleProvider::toggle_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleProvider::vtable_spec(IToggleProviderImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IToggleProvider
+
+pub(all) struct IToggleProviderImpl {
+  toggle : () -> Unit raise @Win32Runtime.Win32Failure
+  get_toggle_state : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IToggleProviderImpl::default() -> Self
+
+pub struct ITransformProvider {
+  // private fields
+}
+pub fn ITransformProvider::add_ref(Self) -> UInt32
+pub fn ITransformProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ITransformProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ITransformProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ITransformProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ITransformProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ITransformProvider::from_raw(UInt64) -> Self?
+pub fn ITransformProvider::get_can_move(Self, UInt64) -> Int32
+pub fn ITransformProvider::get_can_move_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::get_can_resize(Self, UInt64) -> Int32
+pub fn ITransformProvider::get_can_resize_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::get_can_rotate(Self, UInt64) -> Int32
+pub fn ITransformProvider::get_can_rotate_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::iid() -> @Win32Runtime.Guid
+pub fn ITransformProvider::move_(Self, Double, Double) -> Int32
+pub fn ITransformProvider::move__checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ITransformProvider::raw_ptr(Self) -> UInt64
+pub fn ITransformProvider::release(Self) -> UInt32
+pub fn ITransformProvider::resize(Self, Double, Double) -> Int32
+pub fn ITransformProvider::resize_checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITransformProvider::rotate(Self, Double) -> Int32
+pub fn ITransformProvider::rotate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for ITransformProvider
+
+pub struct IUIAutomation {
+  // private fields
+}
+pub fn IUIAutomation::add_automation_event_handler(Self, Int32, UInt64, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::add_automation_event_handler_checked(Self, Int32, IUIAutomationElement, Int32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::add_focus_changed_event_handler(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::add_focus_changed_event_handler_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::add_property_changed_event_handler(Self, UInt64, Int32, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::add_property_changed_event_handler_checked(Self, IUIAutomationElement, Int32, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::add_property_changed_event_handler_native_array(Self, UInt64, Int32, UInt64, UInt64, UInt64, Int32) -> Int32
+pub fn IUIAutomation::add_property_changed_event_handler_native_array_checked(Self, IUIAutomationElement, Int32, UInt64, UInt64, UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::add_ref(Self) -> UInt32
+pub fn IUIAutomation::add_structure_changed_event_handler(Self, UInt64, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::add_structure_changed_event_handler_checked(Self, IUIAutomationElement, Int32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IUIAutomation::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::check_not_supported(Self, Bytes, UInt64) -> Int32
+pub fn IUIAutomation::check_not_supported_checked(Self, Bytes) -> Bool raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIAutomation::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIAutomation::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIAutomation::compare_elements(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::compare_elements_checked(Self, IUIAutomationElement, IUIAutomationElement) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::compare_runtime_ids(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::compare_runtime_ids_checked(Self, UInt64, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_and_condition(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_and_condition_checked(Self, IUIAutomationCondition, IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_and_condition_from_array(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_and_condition_from_array_checked(Self, UInt64) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_and_condition_from_native_array(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IUIAutomation::create_and_condition_from_native_array_checked(Self, UInt64, Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_cache_request(Self, UInt64) -> Int32
+pub fn IUIAutomation::create_cache_request_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_false_condition(Self, UInt64) -> Int32
+pub fn IUIAutomation::create_false_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_not_condition(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_not_condition_checked(Self, IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_or_condition(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_or_condition_checked(Self, IUIAutomationCondition, IUIAutomationCondition) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_or_condition_from_array(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_or_condition_from_array_checked(Self, UInt64) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_or_condition_from_native_array(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IUIAutomation::create_or_condition_from_native_array_checked(Self, UInt64, Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_property_condition(Self, Int32, Bytes, UInt64) -> Int32
+pub fn IUIAutomation::create_property_condition_checked(Self, Int32, Bytes) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_property_condition_ex(Self, Int32, Bytes, Int32, UInt64) -> Int32
+pub fn IUIAutomation::create_property_condition_ex_checked(Self, Int32, Bytes, Int32) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_proxy_factory_entry(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_proxy_factory_entry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_tree_walker(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::create_tree_walker_checked(Self, IUIAutomationCondition) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::create_true_condition(Self, UInt64) -> Int32
+pub fn IUIAutomation::create_true_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_handle(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::element_from_handle_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::element_from_handle_build_cache_checked(Self, UInt64, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_handle_checked(Self, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_i_accessible(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IUIAutomation::element_from_i_accessible_build_cache(Self, UInt64, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::element_from_i_accessible_build_cache_checked(Self, UInt64, Int32, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_i_accessible_checked(Self, UInt64, Int32) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_point(Self, Int64, UInt64) -> Int32
+pub fn IUIAutomation::element_from_point_build_cache(Self, Int64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::element_from_point_build_cache_checked(Self, Int64, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::element_from_point_checked(Self, Int64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIAutomation::from_raw(UInt64) -> Self?
+pub fn IUIAutomation::get_content_view_condition(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_content_view_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_content_view_walker(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_content_view_walker_checked(Self) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_control_view_condition(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_control_view_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_control_view_walker(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_control_view_walker_checked(Self) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_focused_element(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_focused_element_build_cache(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::get_focused_element_build_cache_checked(Self, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_focused_element_checked(Self) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_pattern_programmatic_name(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomation::get_pattern_programmatic_name_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_property_programmatic_name(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomation::get_property_programmatic_name_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_proxy_factory_mapping(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_proxy_factory_mapping_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_raw_view_condition(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_raw_view_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_raw_view_walker(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_raw_view_walker_checked(Self) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_reserved_mixed_attribute_value(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_reserved_mixed_attribute_value_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_reserved_not_supported_value(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_reserved_not_supported_value_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_root_element(Self, UInt64) -> Int32
+pub fn IUIAutomation::get_root_element_build_cache(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::get_root_element_build_cache_checked(Self, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::get_root_element_checked(Self) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::iid() -> @Win32Runtime.Guid
+pub fn IUIAutomation::int_native_array_to_safe_array(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IUIAutomation::int_native_array_to_safe_array_checked(Self, UInt64, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::int_safe_array_to_native_array(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::int_safe_array_to_native_array_checked(Self, UInt64, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::poll_for_potential_supported_patterns(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::poll_for_potential_supported_patterns_checked(Self, IUIAutomationElement, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::poll_for_potential_supported_properties(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::poll_for_potential_supported_properties_checked(Self, IUIAutomationElement, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::raw_ptr(Self) -> UInt64
+pub fn IUIAutomation::rect_to_variant(Self, Bytes, UInt64) -> Int32
+pub fn IUIAutomation::rect_to_variant_checked(Self, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::release(Self) -> UInt32
+pub fn IUIAutomation::remove_all_event_handlers(Self) -> Int32
+pub fn IUIAutomation::remove_all_event_handlers_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::remove_automation_event_handler(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::remove_automation_event_handler_checked(Self, Int32, IUIAutomationElement, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::remove_focus_changed_event_handler(Self, UInt64) -> Int32
+pub fn IUIAutomation::remove_focus_changed_event_handler_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::remove_property_changed_event_handler(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::remove_property_changed_event_handler_checked(Self, IUIAutomationElement, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::remove_structure_changed_event_handler(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::remove_structure_changed_event_handler_checked(Self, IUIAutomationElement, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::safe_array_to_rect_native_array(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomation::safe_array_to_rect_native_array_checked(Self, UInt64, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomation::variant_to_rect(Self, Bytes, UInt64) -> Int32
+pub fn IUIAutomation::variant_to_rect_checked(Self, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IUIAutomation
+
+pub struct IUIAutomationCondition {
+  // private fields
+}
+pub fn IUIAutomationCondition::add_ref(Self) -> UInt32
+pub fn IUIAutomationCondition::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IUIAutomationCondition::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIAutomationCondition::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIAutomationCondition::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIAutomationCondition::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIAutomationCondition::from_raw(UInt64) -> Self?
+pub fn IUIAutomationCondition::iid() -> @Win32Runtime.Guid
+pub fn IUIAutomationCondition::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationCondition::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationCondition::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationCondition::raw_ptr(Self) -> UInt64
+pub fn IUIAutomationCondition::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IUIAutomationCondition
+
+pub struct IUIAutomationElement {
+  // private fields
+}
+pub fn IUIAutomationElement::add_ref(Self) -> UInt32
+pub fn IUIAutomationElement::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IUIAutomationElement::build_updated_cache(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::build_updated_cache_checked(Self, UInt64) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IUIAutomationElement::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIAutomationElement::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIAutomationElement::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIAutomationElement::find_all(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::find_all_build_cache(Self, Int32, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::find_all_build_cache_checked(Self, Int32, IUIAutomationCondition, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::find_all_checked(Self, Int32, IUIAutomationCondition) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::find_first(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::find_first_build_cache(Self, Int32, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::find_first_build_cache_checked(Self, Int32, IUIAutomationCondition, UInt64) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::find_first_checked(Self, Int32, IUIAutomationCondition) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIAutomationElement::from_raw(UInt64) -> Self?
+pub fn IUIAutomationElement::get_cached_accelerator_key(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_accelerator_key_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_access_key(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_access_key_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_aria_properties(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_aria_properties_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_aria_role(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_aria_role_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_automation_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_automation_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_bounding_rectangle(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_bounding_rectangle_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_children(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_children_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_class_name(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_class_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_control_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_control_type_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_controller_for(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_controller_for_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_culture(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_culture_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_described_by(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_described_by_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_flows_to(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_flows_to_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_framework_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_framework_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_has_keyboard_focus(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_has_keyboard_focus_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_help_text(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_help_text_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_content_element(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_content_element_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_control_element(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_control_element_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_data_valid_for_form(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_data_valid_for_form_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_enabled(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_enabled_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_keyboard_focusable(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_keyboard_focusable_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_offscreen(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_offscreen_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_password(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_password_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_is_required_for_form(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_is_required_for_form_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_item_status(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_item_status_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_item_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_item_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_labeled_by(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_labeled_by_checked(Self) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_localized_control_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_localized_control_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_name(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_native_window_handle(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_native_window_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_orientation(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_orientation_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_parent(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_parent_checked(Self) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_pattern(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_pattern_as(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_pattern_as_checked(Self, Int32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_pattern_checked(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_process_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_process_id_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_property_value(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_property_value_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_property_value_ex(Self, Int32, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_property_value_ex_checked(Self, Int32, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_provider_description(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_cached_provider_description_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_clickable_point(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::get_clickable_point_checked(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_accelerator_key(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_accelerator_key_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_access_key(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_access_key_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_aria_properties(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_aria_properties_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_aria_role(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_aria_role_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_automation_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_automation_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_bounding_rectangle(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_bounding_rectangle_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_class_name(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_class_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_control_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_control_type_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_controller_for(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_controller_for_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_culture(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_culture_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_described_by(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_described_by_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_flows_to(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_flows_to_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_framework_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_framework_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_has_keyboard_focus(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_has_keyboard_focus_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_help_text(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_help_text_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_content_element(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_content_element_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_control_element(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_control_element_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_data_valid_for_form(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_data_valid_for_form_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_enabled(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_enabled_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_keyboard_focusable(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_keyboard_focusable_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_offscreen(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_offscreen_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_password(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_password_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_is_required_for_form(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_is_required_for_form_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_item_status(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_item_status_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_item_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_item_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_labeled_by(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_labeled_by_checked(Self) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_localized_control_type(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_localized_control_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_name(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_native_window_handle(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_native_window_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_orientation(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_orientation_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_pattern(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_pattern_as(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_pattern_as_checked(Self, Int32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_pattern_checked(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_process_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_process_id_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_property_value(Self, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_property_value_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_property_value_ex(Self, Int32, Int32, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_property_value_ex_checked(Self, Int32, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_provider_description(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_current_provider_description_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_runtime_id(Self, UInt64) -> Int32
+pub fn IUIAutomationElement::get_runtime_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::iid() -> @Win32Runtime.Guid
+pub fn IUIAutomationElement::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationElement::raw_ptr(Self) -> UInt64
+pub fn IUIAutomationElement::release(Self) -> UInt32
+pub fn IUIAutomationElement::set_focus(Self) -> Int32
+pub fn IUIAutomationElement::set_focus_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IUIAutomationElement
+
+pub struct IUIAutomationTreeWalker {
+  // private fields
+}
+pub fn IUIAutomationTreeWalker::add_ref(Self) -> UInt32
+pub fn IUIAutomationTreeWalker::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IUIAutomationTreeWalker::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIAutomationTreeWalker::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIAutomationTreeWalker::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIAutomationTreeWalker::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIAutomationTreeWalker::from_raw(UInt64) -> Self?
+pub fn IUIAutomationTreeWalker::get_condition(Self, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_condition_checked(Self) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_first_child_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_first_child_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_last_child_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_last_child_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_next_sibling_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_next_sibling_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_parent_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_parent_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_parent_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_parent_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_previous_sibling_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::get_previous_sibling_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::iid() -> @Win32Runtime.Guid
+pub fn IUIAutomationTreeWalker::normalize_element(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::normalize_element_build_cache(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::normalize_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::normalize_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationTreeWalker::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IUIAutomationTreeWalker::raw_ptr(Self) -> UInt64
+pub fn IUIAutomationTreeWalker::release(Self) -> UInt32
+pub impl @Win32Runtime.ComInterface for IUIAutomationTreeWalker
+
+pub struct IValueProvider {
+  // private fields
+}
+pub fn IValueProvider::add_ref(Self) -> UInt32
+pub fn IValueProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IValueProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IValueProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IValueProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IValueProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IValueProvider::from_raw(UInt64) -> Self?
+pub fn IValueProvider::get_is_read_only(Self, UInt64) -> Int32
+pub fn IValueProvider::get_is_read_only_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::get_value(Self, UInt64) -> Int32
+pub fn IValueProvider::get_value_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::iid() -> @Win32Runtime.Guid
+pub fn IValueProvider::implement(IValueProviderImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IValueProvider::raw_ptr(Self) -> UInt64
+pub fn IValueProvider::release(Self) -> UInt32
+pub fn IValueProvider::set_value(Self, UInt64) -> Int32
+pub fn IValueProvider::set_value_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IValueProvider::vtable_spec(IValueProviderImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.ComInterface for IValueProvider
+
+pub(all) struct IValueProviderImpl {
+  set_value : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_value : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+  get_is_read_only : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IValueProviderImpl::default() -> Self
+
+pub struct IWindowProvider {
+  // private fields
+}
+pub fn IWindowProvider::add_ref(Self) -> UInt32
+pub fn IWindowProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IWindowProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::close(Self) -> Int32
+pub fn IWindowProvider::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IWindowProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowProvider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowProvider::from_raw(UInt64) -> Self?
+pub fn IWindowProvider::get_can_maximize(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_can_maximize_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::get_can_minimize(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_can_minimize_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::get_is_modal(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_is_modal_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::get_is_topmost(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_is_topmost_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::get_window_interaction_state(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_window_interaction_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::get_window_visual_state(Self, UInt64) -> Int32
+pub fn IWindowProvider::get_window_visual_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::iid() -> @Win32Runtime.Guid
+pub fn IWindowProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IWindowProvider::raw_ptr(Self) -> UInt64
+pub fn IWindowProvider::release(Self) -> UInt32
+pub fn IWindowProvider::set_visual_state(Self, Int32) -> Int32
+pub fn IWindowProvider::set_visual_state_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindowProvider::wait_for_input_idle(Self, Int32, UInt64) -> Int32
+pub fn IWindowProvider::wait_for_input_idle_checked(Self, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.ComInterface for IWindowProvider
+
+pub(all) struct UiaPoint {
+  x : Double
+  y : Double
+}
+pub fn UiaPoint::from_buf(Bytes, off? : Int32) -> Self
+pub fn UiaPoint::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn UiaPoint::size() -> Int32
+pub fn UiaPoint::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn UiaPoint::to_bytes(Self) -> Bytes
+pub fn UiaPoint::zero() -> Self
+
+pub(all) struct UiaRect {
+  left : Double
+  top : Double
+  width : Double
+  height : Double
+}
+pub fn UiaRect::from_buf(Bytes, off? : Int32) -> Self
+pub fn UiaRect::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn UiaRect::size() -> Int32
+pub fn UiaRect::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn UiaRect::to_bytes(Self) -> Bytes
+pub fn UiaRect::zero() -> Self
+
+// Type aliases
+
+// Traits

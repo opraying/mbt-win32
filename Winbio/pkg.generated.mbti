@@ -2,6 +2,42 @@
 package "opraying/win32/Winbio"
 
 // Values
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Description : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_BSP_SCHEMA_Vendor : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Description : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Manufacturer : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_Model : Int32 = 2
+
+pub const ELEM_SIZE_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 2
+
+pub const LEN_WINBIO_BSP_SCHEMA_Description : Int32 = 256
+
+pub const LEN_WINBIO_BSP_SCHEMA_Vendor : Int32 = 256
+
+pub const LEN_WINBIO_STORAGE_SCHEMA_ConnectionString : Int32 = 256
+
+pub const LEN_WINBIO_STORAGE_SCHEMA_FilePath : Int32 = 256
+
+pub const LEN_WINBIO_UNIT_SCHEMA_Description : Int32 = 256
+
+pub const LEN_WINBIO_UNIT_SCHEMA_DeviceInstanceId : Int32 = 256
+
+pub const LEN_WINBIO_UNIT_SCHEMA_Manufacturer : Int32 = 256
+
+pub const LEN_WINBIO_UNIT_SCHEMA_Model : Int32 = 256
+
+pub const LEN_WINBIO_UNIT_SCHEMA_SerialNumber : Int32 = 256
+
 pub const OFF_WINBIO_BSP_SCHEMA_BiometricFactor : Int32 = 0
 
 pub const OFF_WINBIO_BSP_SCHEMA_BspId : Int32 = 4

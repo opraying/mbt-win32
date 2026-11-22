@@ -27,6 +27,10 @@ test "wir2_roundtrip" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let bytes = ir.to_hir_bytes()
   inspect(bytes.length() > 8, content="true")

@@ -77,6 +77,13 @@ pub const OFF_SOCKADDR_sa_family : Int = 0
 pub const OFF_SOCKADDR_sa_data : Int = 2
 
 ///|
+/// Fixed inline array length of `SOCKADDR.sa_data`.
+pub const LEN_SOCKADDR_sa_data : Int = 14
+///|
+/// Element byte size of `SOCKADDR.sa_data`.
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
+
+///|
 /// Win32 API `FreeAddrInfoW` (`WS2_32.dll`).
 /// Frees address information that the GetAddrInfoW function dynamically allocates in addrinfoW structures.
 /// - `p_addr_info`: `*ADDRINFOW` (addr; optional, 0=NULL)

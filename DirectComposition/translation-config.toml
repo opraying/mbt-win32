@@ -1,0 +1,56 @@
+[unit]
+framework = "DirectComposition"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "directcomposition.generated"
+
+[allowlist]
+DCompositionCreateDevice = true
+DCompositionCreateDevice2 = true
+DCompositionCreateDevice3 = true
+DCompositionCreateSurfaceHandle = true
+DCompositionAttachMouseWheelToHwnd = true
+DCompositionAttachMouseDragToHwnd = true
+DCompositionGetFrameId = true
+DCompositionGetStatistics = true
+DCompositionGetTargetStatistics = true
+DCompositionBoostCompositorClock = true
+DCompositionWaitForCompositorClock = true
+
+[enums]
+DCOMPOSITION_BITMAP_INTERPOLATION_MODE = true
+DCOMPOSITION_BORDER_MODE = true
+DCOMPOSITION_COMPOSITE_MODE = true
+DCOMPOSITION_BACKFACE_VISIBILITY = true
+DCOMPOSITION_OPACITY_MODE = true
+DCOMPOSITION_DEPTH_MODE = true
+
+[interfaces]
+names = [
+  "IDCompositionDevice",
+  "IDCompositionDevice2",
+  "IDCompositionDevice3",
+  "IDCompositionDesktopDevice",
+  "IDCompositionTarget",
+  "IDCompositionVisual",
+  "IDCompositionVisual2",
+  "IDCompositionVisual3",
+  "IDCompositionClip",
+  "IDCompositionRectangleClip",
+  "IDCompositionSurface",
+  "IDCompositionVirtualSurface",
+  "IDCompositionSurfaceFactory",
+  "IDCompositionTransform",
+  "IDCompositionTransform3D",
+  "IDCompositionEffect",
+  "IDCompositionEffectGroup",
+  "IDCompositionGaussianBlurEffect",
+]
+
+[struct_layouts]
+DCOMPOSITION_FRAME_STATISTICS = true
+
+[typed_structs]
+DCOMPOSITION_FRAME_STATISTICS = true
+
+[link]
+msvc_libs = "dcomp.lib"

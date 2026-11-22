@@ -1232,7 +1232,7 @@ static double win32_bits_to_double(uint64_t v) {
   return d;
 }
 
-#if defined(_WIN32)
+#if defined(_WIN32) && (defined(_M_X64) || defined(__x86_64__))
 #define WIN32_COMF_DISPATCH(RT, fnp, self, A, D, mask, out)                         \
   do {                                                                           \
     typedef win32_u64_t U_;                                                      \
@@ -1317,7 +1317,7 @@ double win32_com_callf_f64(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
  * 12 integer and 8 FP args into their separate register files (host mock
  * tests only; more than 8 FP args are not supported there).
  * ------------------------------------------------------------------------- */
-#if defined(_WIN32)
+#if defined(_WIN32) && (defined(_M_X64) || defined(__x86_64__))
 #define WIN32_COMF12_DISPATCH(RT, fnp, self, A, D, mask, out) \
   do { \
     typedef win32_u64_t U_; \
@@ -1531,7 +1531,13 @@ static int32_t WIN32_COM_CALL mock_struct_args(void *self, uint64_t size_bits,
   return sum;
 }
 
-static void *g_mock_vtbl[12] = {
+typedef struct { float x; float y; } mock_hfa2_t;
+static double WIN32_COM_CALL mock_hfa(void *self, mock_hfa2_t pt) {
+  (void)self;
+  return (double)pt.x * 100.0 + (double)pt.y;
+}
+
+static void *g_mock_vtbl[13] = {
     (void *)mock_qi,
     (void *)mock_addref,
     (void *)mock_release,
@@ -1544,6 +1550,7 @@ static void *g_mock_vtbl[12] = {
     (void *)mock_sum12,
     (void *)mock_get_size,
     (void *)mock_struct_args,
+    (void *)mock_hfa,
 };
 
 MOONBIT_FFI_EXPORT
@@ -1701,6 +1708,111 @@ int64_t win32_test_invoke_wndproc(
       (LPARAM)lparam);
 #else
   return win32_wndproc_trampoline(hwnd, msg, wparam, lparam);
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_is_arm64(void) {
+#if defined(_M_ARM64) || defined(__aarch64__)
+  return 1;
+#else
+  return 0;
+#endif
+}
+
+/* ============================================================================
+ * SUBCLASSPROC callback trampoline (6 args)
+ * ============================================================================ */
+
+static win32_subclassproc_dispatch_fn g_subclassproc_dispatch = NULL;
+
+MOONBIT_FFI_EXPORT
+void win32_subclassproc_bind_dispatch(win32_subclassproc_dispatch_fn fn) {
+  g_subclassproc_dispatch = fn;
+}
+
+#ifdef _WIN32
+typedef LRESULT(CALLBACK *win32_def_subclass_proc_fn)(HWND, UINT, WPARAM, LPARAM);
+static win32_def_subclass_proc_fn g_def_subclass_proc = NULL;
+
+static LRESULT call_def_subclass_proc(
+    HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
+  win32_def_subclass_proc_fn fn = g_def_subclass_proc;
+  if (fn == NULL) {
+    HMODULE h_comctl = GetModuleHandleW(L"comctl32.dll");
+    if (h_comctl == NULL) {
+      h_comctl = LoadLibraryW(L"comctl32.dll");
+    }
+    if (h_comctl != NULL) {
+      fn = (win32_def_subclass_proc_fn)GetProcAddress(h_comctl, "DefSubclassProc");
+      g_def_subclass_proc = fn;
+    }
+  }
+  if (fn != NULL) {
+    return fn(hwnd, msg, wparam, lparam);
+  }
+  return call_def_window_proc_w(hwnd, msg, wparam, lparam);
+}
+
+MOONBIT_FFI_EXPORT
+LRESULT CALLBACK win32_subclassproc_trampoline(
+    HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam,
+    UINT_PTR uIdSubclass, DWORD_PTR dwRefData) {
+  win32_subclassproc_dispatch_fn dispatch = g_subclassproc_dispatch;
+  if (dispatch != NULL) {
+    int32_t acquired = win32_gil_enter();
+    int64_t res = dispatch(
+        (uint64_t)(uintptr_t)hwnd,
+        (uint32_t)msg,
+        (uint64_t)wparam,
+        (uint64_t)lparam,
+        (uint64_t)uIdSubclass,
+        (uint64_t)dwRefData);
+    win32_gil_exit(acquired);
+    if (res != WIN32_WNDPROC_DEFAULT) {
+      return (LRESULT)res;
+    }
+  }
+  return call_def_subclass_proc(hwnd, msg, wparam, lparam);
+}
+#else
+MOONBIT_FFI_EXPORT
+int64_t win32_subclassproc_trampoline(
+    uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
+    uint64_t u_id_subclass, uint64_t dw_ref_data) {
+  win32_subclassproc_dispatch_fn dispatch = g_subclassproc_dispatch;
+  if (dispatch != NULL) {
+    int32_t acquired = win32_gil_enter();
+    int64_t res = dispatch(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data);
+    win32_gil_exit(acquired);
+    if (res != WIN32_WNDPROC_DEFAULT) {
+      return res;
+    }
+  }
+  return 0;
+}
+#endif
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_subclassproc_trampoline_addr(void) {
+  return (uint64_t)(uintptr_t)&win32_subclassproc_trampoline;
+}
+
+MOONBIT_FFI_EXPORT
+int64_t win32_test_invoke_subclassproc(
+    uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
+    uint64_t u_id_subclass, uint64_t dw_ref_data) {
+#ifdef _WIN32
+  return (int64_t)win32_subclassproc_trampoline(
+      (HWND)(uintptr_t)hwnd,
+      (UINT)msg,
+      (WPARAM)wparam,
+      (LPARAM)lparam,
+      (UINT_PTR)u_id_subclass,
+      (DWORD_PTR)dw_ref_data);
+#else
+  return win32_subclassproc_trampoline(
+      hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data);
 #endif
 }
 

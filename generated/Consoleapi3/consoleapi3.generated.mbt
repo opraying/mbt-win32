@@ -89,6 +89,13 @@ pub const OFF_COORD_X : Int = 0
 pub const OFF_COORD_Y : Int = 2
 
 ///|
+/// Fixed inline array length of `CONSOLE_FONT_INFOEX.FaceName`.
+pub const LEN_CONSOLE_FONT_INFOEX_FaceName : Int = 32
+///|
+/// Element byte size of `CONSOLE_FONT_INFOEX.FaceName`.
+pub const ELEM_SIZE_CONSOLE_FONT_INFOEX_FaceName : Int = 2
+
+///|
 /// Win32 API `AddConsoleAliasW` (`KERNEL32.dll`).
 /// See reference information about the AddConsoleAlias function, which defines a console alias for the specified executable.
 /// - `source`: pointer typedef `PWSTR` (addr; 0=NULL)

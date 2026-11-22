@@ -22,6 +22,12 @@ pub const OFF_CLS_LSN_Internal : Int = 0
 ///|
 /// `offsetof(TXF_ID, Anonymous)` (x64 bytes).
 pub const OFF_TXF_ID_Anonymous : Int = 0
+///|
+/// `offsetof(TXF_ID, LowPart)` (x64 bytes).
+pub const OFF_TXF_ID_LowPart : Int = 0
+///|
+/// `offsetof(TXF_ID, HighPart)` (x64 bytes).
+pub const OFF_TXF_ID_HighPart : Int = 8
 
 ///|
 /// Win32 API `TxfGetThreadMiniVersionForCreate` (`txfw32.dll`).

@@ -2,6 +2,18 @@
 package "opraying/win32/Windns"
 
 // Values
+pub const ELEM_SIZE_DNS_CUSTOM_SERVER_MaxSa : Int32 = 1
+
+pub const ELEM_SIZE_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 1
+
+pub const ELEM_SIZE_DNS_QUERY_CANCEL_Reserved : Int32 = 1
+
+pub const LEN_DNS_CUSTOM_SERVER_MaxSa : Int32 = 32
+
+pub const LEN_DNS_MESSAGE_BUFFER_MessageBody : Int32 = 1
+
+pub const LEN_DNS_QUERY_CANCEL_Reserved : Int32 = 32
+
 pub const OFF_DNS_CONNECTION_NAME_LIST_cNames : Int32 = 0
 
 pub const OFF_DNS_CONNECTION_NAME_LIST_pNames : Int32 = 8
@@ -10,7 +22,13 @@ pub const OFF_DNS_CUSTOM_SERVER_Anonymous1 : Int32 = 16
 
 pub const OFF_DNS_CUSTOM_SERVER_Anonymous2 : Int32 = 24
 
+pub const OFF_DNS_CUSTOM_SERVER_MaxSa : Int32 = 24
+
 pub const OFF_DNS_CUSTOM_SERVER_dwServerType : Int32 = 0
+
+pub const OFF_DNS_CUSTOM_SERVER_pwszHostname : Int32 = 16
+
+pub const OFF_DNS_CUSTOM_SERVER_pwszTemplate : Int32 = 16
 
 pub const OFF_DNS_CUSTOM_SERVER_ullFlags : Int32 = 8
 
@@ -20,13 +38,189 @@ pub const OFF_DNS_MESSAGE_BUFFER_MessageHead : Int32 = 0
 
 pub const OFF_DNS_QUERY_CANCEL_Reserved : Int32 = 0
 
+pub const OFF_DNS_RECORDA_A : Int32 = 32
+
+pub const OFF_DNS_RECORDA_AAAA : Int32 = 32
+
+pub const OFF_DNS_RECORDA_AFSDB : Int32 = 32
+
+pub const OFF_DNS_RECORDA_ATMA : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Afsdb : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Atma : Int32 = 32
+
+pub const OFF_DNS_RECORDA_CNAME : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Cname : Int32 = 32
+
+pub const OFF_DNS_RECORDA_DHCID : Int32 = 32
+
+pub const OFF_DNS_RECORDA_DNAME : Int32 = 32
+
+pub const OFF_DNS_RECORDA_DNSKEY : Int32 = 32
+
+pub const OFF_DNS_RECORDA_DS : Int32 = 32
+
+pub const OFF_DNS_RECORDA_DW : Int32 = 20
+
 pub const OFF_DNS_RECORDA_Data : Int32 = 32
 
+pub const OFF_DNS_RECORDA_Dname : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Dnskey : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Ds : Int32 = 32
+
 pub const OFF_DNS_RECORDA_Flags : Int32 = 20
+
+pub const OFF_DNS_RECORDA_HINFO : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Hinfo : Int32 = 32
+
+pub const OFF_DNS_RECORDA_ISDN : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Isdn : Int32 = 32
+
+pub const OFF_DNS_RECORDA_KEY : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Key : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MB : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MD : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MF : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MG : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MINFO : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MR : Int32 = 32
+
+pub const OFF_DNS_RECORDA_MX : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Mb : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Md : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Mf : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Mg : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Minfo : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Mr : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Mx : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NAPTR : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NBSTAT : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NS : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NSEC : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NSEC3 : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NSEC3PARAM : Int32 = 32
+
+pub const OFF_DNS_RECORDA_NXT : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Naptr : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Nbstat : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Ns : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Nsec : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Nsec3 : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Nsec3Param : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Null : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Nxt : Int32 = 32
+
+pub const OFF_DNS_RECORDA_OPT : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Opt : Int32 = 32
+
+pub const OFF_DNS_RECORDA_PTR : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Ptr : Int32 = 32
+
+pub const OFF_DNS_RECORDA_RP : Int32 = 32
+
+pub const OFF_DNS_RECORDA_RRSIG : Int32 = 32
+
+pub const OFF_DNS_RECORDA_RT : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Rp : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Rrsig : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Rt : Int32 = 32
+
+pub const OFF_DNS_RECORDA_S : Int32 = 20
+
+pub const OFF_DNS_RECORDA_SIG : Int32 = 32
+
+pub const OFF_DNS_RECORDA_SOA : Int32 = 32
+
+pub const OFF_DNS_RECORDA_SRV : Int32 = 32
+
+pub const OFF_DNS_RECORDA_SVCB : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Sig : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Soa : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Srv : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Svcb : Int32 = 32
+
+pub const OFF_DNS_RECORDA_TKEY : Int32 = 32
+
+pub const OFF_DNS_RECORDA_TLSA : Int32 = 32
+
+pub const OFF_DNS_RECORDA_TSIG : Int32 = 32
+
+pub const OFF_DNS_RECORDA_TXT : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Tkey : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Tlsa : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Tsig : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Txt : Int32 = 32
+
+pub const OFF_DNS_RECORDA_UNKNOWN : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Unknown : Int32 = 32
+
+pub const OFF_DNS_RECORDA_WINS : Int32 = 32
+
+pub const OFF_DNS_RECORDA_WINSR : Int32 = 32
+
+pub const OFF_DNS_RECORDA_WKS : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Wins : Int32 = 32
+
+pub const OFF_DNS_RECORDA_WinsR : Int32 = 32
+
+pub const OFF_DNS_RECORDA_Wks : Int32 = 32
+
+pub const OFF_DNS_RECORDA_X25 : Int32 = 32
 
 pub const OFF_DNS_RECORDA_dwReserved : Int32 = 28
 
 pub const OFF_DNS_RECORDA_dwTtl : Int32 = 24
+
+pub const OFF_DNS_RECORDA_pDataPtr : Int32 = 32
 
 pub const OFF_DNS_RECORDA_pName : Int32 = 8
 

@@ -1,0 +1,36 @@
+[unit]
+framework = "XAudio2"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "xaudio2.generated"
+
+[allowlist]
+XAudio2CreateWithVersionInfo = true
+CreateAudioVolumeMeter = true
+CreateAudioReverb = true
+
+[enums]
+XAUDIO2_FILTER_TYPE = true
+
+[interfaces]
+names = [
+  "IXAudio2",
+  "IXAudio2Voice",
+  "IXAudio2SourceVoice",
+  "IXAudio2SubmixVoice",
+  "IXAudio2MasteringVoice",
+  "IXAudio2EngineCallback",
+  "IXAudio2VoiceCallback",
+]
+
+[struct_layouts]
+XAUDIO2_BUFFER = true
+XAUDIO2_VOICE_STATE = true
+XAUDIO2_FILTER_PARAMETERS = true
+
+[typed_structs]
+XAUDIO2_BUFFER = true
+XAUDIO2_VOICE_STATE = true
+XAUDIO2_FILTER_PARAMETERS = true
+
+[link]
+msvc_libs = "xaudio2_8.lib"

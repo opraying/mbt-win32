@@ -6,7 +6,7 @@
 /// Disable: `WIN32_IR_CACHE=0`.
 
 ///|
-pub const IR_CACHE_SCHEMA : String = "wir10"
+pub const IR_CACHE_SCHEMA : String = "wir11"
 
 let ir_cache_hits : Array[Int] = [0]
 let ir_cache_misses : Array[Int] = [0]
@@ -70,6 +70,8 @@ pub fn ir_cache_path(
   ifaces? : Array[String] = [],
   layouts? : Array[String] = [],
   closure_depth? : Int = 0,
+  guids? : Array[String] = [],
+  pkeys? : Array[String] = [],
 ) -> String {
   let fp = win32_file_fingerprint(source)
   let src_key = fnv1a_hex(source + "|" + fp)
@@ -85,6 +87,11 @@ pub fn ir_cache_path(
       "|" +
       allowlist_key(ifaces),
     )
+  }
+  let al_key = if guids.length() == 0 && pkeys.length() == 0 {
+    al_key
+  } else {
+    fnv1a_hex(al_key + "|" + allowlist_key(guids) + "|" + allowlist_key(pkeys))
   }
   // [struct_layouts] / [struct_closure] widen struct_sizes/offsets; only
   // packages that set them get a different key (others keep theirs).

@@ -42,6 +42,12 @@ pub const OFF_TP_CALLBACK_ENVIRON_V3_ActivationContext : Int = 40
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, FinalizationCallback)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int = 48
 ///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Flags)` (x64 bytes).
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Flags : Int = 56
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, s)` (x64 bytes).
+pub const OFF_TP_CALLBACK_ENVIRON_V3_s : Int = 56
+///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, u)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int = 56
 ///|
@@ -50,6 +56,34 @@ pub const OFF_TP_CALLBACK_ENVIRON_V3_CallbackPriority : Int = 60
 ///|
 /// `offsetof(TP_CALLBACK_ENVIRON_V3, Size)` (x64 bytes).
 pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int = 64
+
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, LongFunction)` backing field (x64 bytes).
+pub const OFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 56
+///|
+/// Bit offset of `TP_CALLBACK_ENVIRON_V3.LongFunction`.
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 0
+///|
+/// Bit length of `TP_CALLBACK_ENVIRON_V3.LongFunction`.
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_LongFunction : Int = 1
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Persistent)` backing field (x64 bytes).
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 56
+///|
+/// Bit offset of `TP_CALLBACK_ENVIRON_V3.Persistent`.
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 1
+///|
+/// Bit length of `TP_CALLBACK_ENVIRON_V3.Persistent`.
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Persistent : Int = 1
+///|
+/// `offsetof(TP_CALLBACK_ENVIRON_V3, Private)` backing field (x64 bytes).
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Private : Int = 56
+///|
+/// Bit offset of `TP_CALLBACK_ENVIRON_V3.Private`.
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Private : Int = 2
+///|
+/// Bit length of `TP_CALLBACK_ENVIRON_V3.Private`.
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int = 30
 
 ///|
 /// Win32 API `CancelThreadpoolIo` (`KERNEL32.dll`).

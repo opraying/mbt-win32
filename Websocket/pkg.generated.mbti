@@ -6,6 +6,16 @@ pub const OFF_WEB_SOCKET_BUFFER_CloseStatus : Int32 = 0
 
 pub const OFF_WEB_SOCKET_BUFFER_Data : Int32 = 0
 
+pub const OFF_WEB_SOCKET_BUFFER_pbBuffer : Int32 = 0
+
+pub const OFF_WEB_SOCKET_BUFFER_pbReason : Int32 = 0
+
+pub const OFF_WEB_SOCKET_BUFFER_ulBufferLength : Int32 = 8
+
+pub const OFF_WEB_SOCKET_BUFFER_ulReasonLength : Int32 = 8
+
+pub const OFF_WEB_SOCKET_BUFFER_usStatus : Int32 = 12
+
 pub const OFF_WEB_SOCKET_PROPERTY_Type : Int32 = 0
 
 pub const OFF_WEB_SOCKET_PROPERTY_pvValue : Int32 = 8

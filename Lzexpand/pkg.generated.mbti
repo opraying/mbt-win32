@@ -2,6 +2,10 @@
 package "opraying/win32/Lzexpand"
 
 // Values
+pub const ELEM_SIZE_OFSTRUCT_szPathName : Int32 = 1
+
+pub const LEN_OFSTRUCT_szPathName : Int32 = 128
+
 pub const OFF_OFSTRUCT_Reserved1 : Int32 = 4
 
 pub const OFF_OFSTRUCT_Reserved2 : Int32 = 6

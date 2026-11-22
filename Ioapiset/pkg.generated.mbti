@@ -20,6 +20,12 @@ pub const OFF_OVERLAPPED_Internal : Int32 = 0
 
 pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
 
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
 pub const OFF_OVERLAPPED_hEvent : Int32 = 24
 
 pub const SIZEOF_OVERLAPPED : Int32 = 32

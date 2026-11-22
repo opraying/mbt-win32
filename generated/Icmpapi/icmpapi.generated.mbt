@@ -44,6 +44,12 @@ pub const OFF_SOCKADDR_IN6_sin6_addr : Int = 8
 ///|
 /// `offsetof(SOCKADDR_IN6, Anonymous)` (x64 bytes).
 pub const OFF_SOCKADDR_IN6_Anonymous : Int = 24
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_scope_id)` (x64 bytes).
+pub const OFF_SOCKADDR_IN6_sin6_scope_id : Int = 24
+///|
+/// `offsetof(SOCKADDR_IN6, sin6_scope_struct)` (x64 bytes).
+pub const OFF_SOCKADDR_IN6_sin6_scope_struct : Int = 24
 
 ///|
 /// Win32 API `Icmp6CreateFile` (`IPHLPAPI.dll`).

@@ -106,6 +106,37 @@ pub const OFF_TIME_ZONE_INFORMATION_DaylightDate : Int = 152
 pub const OFF_TIME_ZONE_INFORMATION_DaylightBias : Int = 168
 
 ///|
+/// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.DaylightName`.
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int = 32
+///|
+/// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.DaylightName`.
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_DaylightName : Int = 2
+///|
+/// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.StandardName`.
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int = 32
+///|
+/// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.StandardName`.
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_StandardName : Int = 2
+///|
+/// Fixed inline array length of `DYNAMIC_TIME_ZONE_INFORMATION.TimeZoneKeyName`.
+pub const LEN_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int = 128
+///|
+/// Element byte size of `DYNAMIC_TIME_ZONE_INFORMATION.TimeZoneKeyName`.
+pub const ELEM_SIZE_DYNAMIC_TIME_ZONE_INFORMATION_TimeZoneKeyName : Int = 2
+///|
+/// Fixed inline array length of `TIME_ZONE_INFORMATION.DaylightName`.
+pub const LEN_TIME_ZONE_INFORMATION_DaylightName : Int = 32
+///|
+/// Element byte size of `TIME_ZONE_INFORMATION.DaylightName`.
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_DaylightName : Int = 2
+///|
+/// Fixed inline array length of `TIME_ZONE_INFORMATION.StandardName`.
+pub const LEN_TIME_ZONE_INFORMATION_StandardName : Int = 32
+///|
+/// Element byte size of `TIME_ZONE_INFORMATION.StandardName`.
+pub const ELEM_SIZE_TIME_ZONE_INFORMATION_StandardName : Int = 2
+
+///|
 /// Win32 API `EnumDynamicTimeZoneInformation` (`ADVAPI32.dll`).
 /// Enumerates DYNAMIC_TIME_ZONE_INFORMATION entries stored in the registry.
 /// - `lp_time_zone_information`: `*DYNAMIC_TIME_ZONE_INFORMATION` (buffer)

@@ -2,11 +2,19 @@
 package "opraying/win32/Oleauto"
 
 // Values
+pub const ELEM_SIZE_SAFEARRAY_rgsabound : Int32 = 8
+
+pub const LEN_SAFEARRAY_rgsabound : Int32 = 1
+
 pub const OFF_CUSTDATA_cCustData : Int32 = 0
 
 pub const OFF_CUSTDATA_prgCustData : Int32 = 8
 
 pub const OFF_CY_Anonymous : Int32 = 0
+
+pub const OFF_CY_Hi : Int32 = 4
+
+pub const OFF_CY_Lo : Int32 = 0
 
 pub const OFF_CY_int64 : Int32 = 0
 
@@ -15,6 +23,18 @@ pub const OFF_DECIMAL_Anonymous1 : Int32 = 2
 pub const OFF_DECIMAL_Anonymous2 : Int32 = 8
 
 pub const OFF_DECIMAL_Hi32 : Int32 = 4
+
+pub const OFF_DECIMAL_Lo32 : Int32 = 8
+
+pub const OFF_DECIMAL_Lo64 : Int32 = 8
+
+pub const OFF_DECIMAL_Mid32 : Int32 = 12
+
+pub const OFF_DECIMAL_scale : Int32 = 2
+
+pub const OFF_DECIMAL_sign : Int32 = 3
+
+pub const OFF_DECIMAL_signscale : Int32 = 2
 
 pub const OFF_DECIMAL_wReserved : Int32 = 0
 
@@ -97,6 +117,110 @@ pub const OFF_UDATE_st : Int32 = 0
 pub const OFF_UDATE_wDayOfYear : Int32 = 16
 
 pub const OFF_VARIANT_Anonymous : Int32 = 0
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_VARIANT___OBSOLETE__VARIANT_PBOOL : Int32 = 8
+
+pub const OFF_VARIANT_bVal : Int32 = 8
+
+pub const OFF_VARIANT_boolVal : Int32 = 8
+
+pub const OFF_VARIANT_bstrVal : Int32 = 8
+
+pub const OFF_VARIANT_byref : Int32 = 8
+
+pub const OFF_VARIANT_cVal : Int32 = 8
+
+pub const OFF_VARIANT_cyVal : Int32 = 8
+
+pub const OFF_VARIANT_date : Int32 = 8
+
+pub const OFF_VARIANT_dblVal : Int32 = 8
+
+pub const OFF_VARIANT_decVal : Int32 = 0
+
+pub const OFF_VARIANT_fltVal : Int32 = 8
+
+pub const OFF_VARIANT_iVal : Int32 = 8
+
+pub const OFF_VARIANT_intVal : Int32 = 8
+
+pub const OFF_VARIANT_lVal : Int32 = 8
+
+pub const OFF_VARIANT_llVal : Int32 = 8
+
+pub const OFF_VARIANT_pRecInfo : Int32 = 16
+
+pub const OFF_VARIANT_parray : Int32 = 8
+
+pub const OFF_VARIANT_pbVal : Int32 = 8
+
+pub const OFF_VARIANT_pboolVal : Int32 = 8
+
+pub const OFF_VARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_VARIANT_pcVal : Int32 = 8
+
+pub const OFF_VARIANT_pcyVal : Int32 = 8
+
+pub const OFF_VARIANT_pdate : Int32 = 8
+
+pub const OFF_VARIANT_pdblVal : Int32 = 8
+
+pub const OFF_VARIANT_pdecVal : Int32 = 8
+
+pub const OFF_VARIANT_pdispVal : Int32 = 8
+
+pub const OFF_VARIANT_pfltVal : Int32 = 8
+
+pub const OFF_VARIANT_piVal : Int32 = 8
+
+pub const OFF_VARIANT_pintVal : Int32 = 8
+
+pub const OFF_VARIANT_plVal : Int32 = 8
+
+pub const OFF_VARIANT_pllVal : Int32 = 8
+
+pub const OFF_VARIANT_pparray : Int32 = 8
+
+pub const OFF_VARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_VARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_VARIANT_pscode : Int32 = 8
+
+pub const OFF_VARIANT_puiVal : Int32 = 8
+
+pub const OFF_VARIANT_puintVal : Int32 = 8
+
+pub const OFF_VARIANT_pulVal : Int32 = 8
+
+pub const OFF_VARIANT_pullVal : Int32 = 8
+
+pub const OFF_VARIANT_punkVal : Int32 = 8
+
+pub const OFF_VARIANT_pvRecord : Int32 = 8
+
+pub const OFF_VARIANT_pvarVal : Int32 = 8
+
+pub const OFF_VARIANT_scode : Int32 = 8
+
+pub const OFF_VARIANT_uiVal : Int32 = 8
+
+pub const OFF_VARIANT_uintVal : Int32 = 8
+
+pub const OFF_VARIANT_ulVal : Int32 = 8
+
+pub const OFF_VARIANT_ullVal : Int32 = 8
+
+pub const OFF_VARIANT_vt : Int32 = 0
+
+pub const OFF_VARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_VARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_VARIANT_wReserved3 : Int32 = 6
 
 pub const SIZEOF_CUSTDATA : Int32 = 16
 

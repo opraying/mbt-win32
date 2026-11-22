@@ -26,6 +26,10 @@ pub const OFF_SOCKADDR_IN6_sin6_flowinfo : Int32 = 4
 
 pub const OFF_SOCKADDR_IN6_sin6_port : Int32 = 2
 
+pub const OFF_SOCKADDR_IN6_sin6_scope_id : Int32 = 24
+
+pub const OFF_SOCKADDR_IN6_sin6_scope_struct : Int32 = 24
+
 pub const SIZEOF_IP_OPTION_INFORMATION : Int32 = 16
 
 pub const SIZEOF_SOCKADDR_IN6 : Int32 = 28

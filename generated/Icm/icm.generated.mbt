@@ -78,6 +78,25 @@ pub const OFF_PROFILEHEADER_phCreator : Int = 80
 pub const OFF_PROFILEHEADER_phReserved : Int = 84
 
 ///|
+/// Fixed inline array length of `PROFILEHEADER.phAttributes`.
+pub const LEN_PROFILEHEADER_phAttributes : Int = 2
+///|
+/// Element byte size of `PROFILEHEADER.phAttributes`.
+pub const ELEM_SIZE_PROFILEHEADER_phAttributes : Int = 4
+///|
+/// Fixed inline array length of `PROFILEHEADER.phDateTime`.
+pub const LEN_PROFILEHEADER_phDateTime : Int = 3
+///|
+/// Element byte size of `PROFILEHEADER.phDateTime`.
+pub const ELEM_SIZE_PROFILEHEADER_phDateTime : Int = 4
+///|
+/// Fixed inline array length of `PROFILEHEADER.phReserved`.
+pub const LEN_PROFILEHEADER_phReserved : Int = 44
+///|
+/// Element byte size of `PROFILEHEADER.phReserved`.
+pub const ELEM_SIZE_PROFILEHEADER_phReserved : Int = 1
+
+///|
 /// Win32 API `AssociateColorProfileWithDeviceW` (`mscms.dll`).
 /// Associates a specified color profile with a specified device. (Unicode)
 /// - `p_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)

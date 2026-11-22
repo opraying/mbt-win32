@@ -2,6 +2,282 @@
 package "opraying/win32/Ras"
 
 // Values
+pub const ELEM_SIZE_RASAUTODIALENTRYA_szEntry : Int32 = 1
+
+pub const ELEM_SIZE_RASAUTODIALENTRYW_szEntry : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNA_szDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNA_szDeviceType : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNA_szEntryName : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNA_szPhonebook : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNSTATUSA_szDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNSTATUSA_szDeviceType : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNSTATUSA_szPhoneNumber : Int32 = 1
+
+pub const ELEM_SIZE_RASCONNSTATUSW_szDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNSTATUSW_szDeviceType : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNSTATUSW_szPhoneNumber : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNW_szDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNW_szDeviceType : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNW_szEntryName : Int32 = 2
+
+pub const ELEM_SIZE_RASCONNW_szPhonebook : Int32 = 2
+
+pub const ELEM_SIZE_RASCREDENTIALSA_szDomain : Int32 = 1
+
+pub const ELEM_SIZE_RASCREDENTIALSA_szPassword : Int32 = 1
+
+pub const ELEM_SIZE_RASCREDENTIALSA_szUserName : Int32 = 1
+
+pub const ELEM_SIZE_RASCREDENTIALSW_szDomain : Int32 = 2
+
+pub const ELEM_SIZE_RASCREDENTIALSW_szPassword : Int32 = 2
+
+pub const ELEM_SIZE_RASCREDENTIALSW_szUserName : Int32 = 2
+
+pub const ELEM_SIZE_RASDEVINFOA_szDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_RASDEVINFOA_szDeviceType : Int32 = 1
+
+pub const ELEM_SIZE_RASDEVINFOW_szDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_RASDEVINFOW_szDeviceType : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szCallbackNumber : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szDomain : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szEntryName : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szPassword : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szPhoneNumber : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSA_szUserName : Int32 = 1
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szCallbackNumber : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szDomain : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szEntryName : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szPassword : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szPhoneNumber : Int32 = 2
+
+pub const ELEM_SIZE_RASDIALPARAMSW_szUserName : Int32 = 2
+
+pub const ELEM_SIZE_RASEAPUSERIDENTITYA_pbEapInfo : Int32 = 1
+
+pub const ELEM_SIZE_RASEAPUSERIDENTITYA_szUserName : Int32 = 1
+
+pub const ELEM_SIZE_RASEAPUSERIDENTITYW_pbEapInfo : Int32 = 1
+
+pub const ELEM_SIZE_RASEAPUSERIDENTITYW_szUserName : Int32 = 2
+
+pub const ELEM_SIZE_RASENTRYA_szAreaCode : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szAutodialDll : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szAutodialFunc : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szCustomDialDll : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szDeviceType : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szDnsSuffix : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szIDi : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szIDr : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szLocalPhoneNumber : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szPrerequisiteEntry : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szPrerequisitePbk : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szScript : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szX25Address : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szX25Facilities : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szX25PadType : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYA_szX25UserData : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYNAMEA_szEntryName : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYNAMEA_szPhonebookPath : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYNAMEW_szEntryName : Int32 = 2
+
+pub const ELEM_SIZE_RASENTRYNAMEW_szPhonebookPath : Int32 = 2
+
+pub const ELEM_SIZE_RASSUBENTRYA_szDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_RASSUBENTRYA_szDeviceType : Int32 = 1
+
+pub const ELEM_SIZE_RASSUBENTRYA_szLocalPhoneNumber : Int32 = 1
+
+pub const ELEM_SIZE_RASSUBENTRYW_szDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_RASSUBENTRYW_szDeviceType : Int32 = 2
+
+pub const ELEM_SIZE_RASSUBENTRYW_szLocalPhoneNumber : Int32 = 2
+
+pub const LEN_RASAUTODIALENTRYA_szEntry : Int32 = 257
+
+pub const LEN_RASAUTODIALENTRYW_szEntry : Int32 = 257
+
+pub const LEN_RASCONNA_szDeviceName : Int32 = 129
+
+pub const LEN_RASCONNA_szDeviceType : Int32 = 17
+
+pub const LEN_RASCONNA_szEntryName : Int32 = 257
+
+pub const LEN_RASCONNA_szPhonebook : Int32 = 260
+
+pub const LEN_RASCONNSTATUSA_szDeviceName : Int32 = 129
+
+pub const LEN_RASCONNSTATUSA_szDeviceType : Int32 = 17
+
+pub const LEN_RASCONNSTATUSA_szPhoneNumber : Int32 = 129
+
+pub const LEN_RASCONNSTATUSW_szDeviceName : Int32 = 129
+
+pub const LEN_RASCONNSTATUSW_szDeviceType : Int32 = 17
+
+pub const LEN_RASCONNSTATUSW_szPhoneNumber : Int32 = 129
+
+pub const LEN_RASCONNW_szDeviceName : Int32 = 129
+
+pub const LEN_RASCONNW_szDeviceType : Int32 = 17
+
+pub const LEN_RASCONNW_szEntryName : Int32 = 257
+
+pub const LEN_RASCONNW_szPhonebook : Int32 = 260
+
+pub const LEN_RASCREDENTIALSA_szDomain : Int32 = 16
+
+pub const LEN_RASCREDENTIALSA_szPassword : Int32 = 257
+
+pub const LEN_RASCREDENTIALSA_szUserName : Int32 = 257
+
+pub const LEN_RASCREDENTIALSW_szDomain : Int32 = 16
+
+pub const LEN_RASCREDENTIALSW_szPassword : Int32 = 257
+
+pub const LEN_RASCREDENTIALSW_szUserName : Int32 = 257
+
+pub const LEN_RASDEVINFOA_szDeviceName : Int32 = 129
+
+pub const LEN_RASDEVINFOA_szDeviceType : Int32 = 17
+
+pub const LEN_RASDEVINFOW_szDeviceName : Int32 = 129
+
+pub const LEN_RASDEVINFOW_szDeviceType : Int32 = 17
+
+pub const LEN_RASDIALPARAMSA_szCallbackNumber : Int32 = 129
+
+pub const LEN_RASDIALPARAMSA_szDomain : Int32 = 16
+
+pub const LEN_RASDIALPARAMSA_szEntryName : Int32 = 257
+
+pub const LEN_RASDIALPARAMSA_szPassword : Int32 = 257
+
+pub const LEN_RASDIALPARAMSA_szPhoneNumber : Int32 = 129
+
+pub const LEN_RASDIALPARAMSA_szUserName : Int32 = 257
+
+pub const LEN_RASDIALPARAMSW_szCallbackNumber : Int32 = 129
+
+pub const LEN_RASDIALPARAMSW_szDomain : Int32 = 16
+
+pub const LEN_RASDIALPARAMSW_szEntryName : Int32 = 257
+
+pub const LEN_RASDIALPARAMSW_szPassword : Int32 = 257
+
+pub const LEN_RASDIALPARAMSW_szPhoneNumber : Int32 = 129
+
+pub const LEN_RASDIALPARAMSW_szUserName : Int32 = 257
+
+pub const LEN_RASEAPUSERIDENTITYA_pbEapInfo : Int32 = 1
+
+pub const LEN_RASEAPUSERIDENTITYA_szUserName : Int32 = 257
+
+pub const LEN_RASEAPUSERIDENTITYW_pbEapInfo : Int32 = 1
+
+pub const LEN_RASEAPUSERIDENTITYW_szUserName : Int32 = 257
+
+pub const LEN_RASENTRYA_szAreaCode : Int32 = 11
+
+pub const LEN_RASENTRYA_szAutodialDll : Int32 = 260
+
+pub const LEN_RASENTRYA_szAutodialFunc : Int32 = 260
+
+pub const LEN_RASENTRYA_szCustomDialDll : Int32 = 260
+
+pub const LEN_RASENTRYA_szDeviceName : Int32 = 129
+
+pub const LEN_RASENTRYA_szDeviceType : Int32 = 17
+
+pub const LEN_RASENTRYA_szDnsSuffix : Int32 = 256
+
+pub const LEN_RASENTRYA_szIDi : Int32 = 257
+
+pub const LEN_RASENTRYA_szIDr : Int32 = 257
+
+pub const LEN_RASENTRYA_szLocalPhoneNumber : Int32 = 129
+
+pub const LEN_RASENTRYA_szPrerequisiteEntry : Int32 = 257
+
+pub const LEN_RASENTRYA_szPrerequisitePbk : Int32 = 260
+
+pub const LEN_RASENTRYA_szScript : Int32 = 260
+
+pub const LEN_RASENTRYA_szX25Address : Int32 = 201
+
+pub const LEN_RASENTRYA_szX25Facilities : Int32 = 201
+
+pub const LEN_RASENTRYA_szX25PadType : Int32 = 33
+
+pub const LEN_RASENTRYA_szX25UserData : Int32 = 201
+
+pub const LEN_RASENTRYNAMEA_szEntryName : Int32 = 257
+
+pub const LEN_RASENTRYNAMEA_szPhonebookPath : Int32 = 261
+
+pub const LEN_RASENTRYNAMEW_szEntryName : Int32 = 257
+
+pub const LEN_RASENTRYNAMEW_szPhonebookPath : Int32 = 261
+
+pub const LEN_RASSUBENTRYA_szDeviceName : Int32 = 129
+
+pub const LEN_RASSUBENTRYA_szDeviceType : Int32 = 17
+
+pub const LEN_RASSUBENTRYA_szLocalPhoneNumber : Int32 = 129
+
+pub const LEN_RASSUBENTRYW_szDeviceName : Int32 = 129
+
+pub const LEN_RASSUBENTRYW_szDeviceType : Int32 = 17
+
+pub const LEN_RASSUBENTRYW_szLocalPhoneNumber : Int32 = 129
+
 pub const OFF_RASAUTODIALENTRYA_dwDialingLocation : Int32 = 8
 
 pub const OFF_RASAUTODIALENTRYA_dwFlags : Int32 = 4
@@ -387,6 +663,10 @@ pub const OFF_RASUPDATECONN_remoteEndPoint : Int32 = 36
 pub const OFF_RASUPDATECONN_version : Int32 = 0
 
 pub const OFF_RAS_PROJECTION_INFO_Anonymous : Int32 = 8
+
+pub const OFF_RAS_PROJECTION_INFO_ikev2 : Int32 = 8
+
+pub const OFF_RAS_PROJECTION_INFO_ppp : Int32 = 8
 
 pub const OFF_RAS_PROJECTION_INFO_type : Int32 = 4
 

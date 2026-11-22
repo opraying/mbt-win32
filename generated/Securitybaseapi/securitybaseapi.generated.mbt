@@ -53,6 +53,13 @@ pub const OFF_TOKEN_PRIVILEGES_PrivilegeCount : Int = 0
 pub const OFF_TOKEN_PRIVILEGES_Privileges : Int = 4
 
 ///|
+/// Fixed inline array length of `TOKEN_PRIVILEGES.Privileges`.
+pub const LEN_TOKEN_PRIVILEGES_Privileges : Int = 1
+///|
+/// Element byte size of `TOKEN_PRIVILEGES.Privileges`.
+pub const ELEM_SIZE_TOKEN_PRIVILEGES_Privileges : Int = 12
+
+///|
 /// Win32 API `AddAccessAllowedAce` (`ADVAPI32.dll`).
 /// Adds an access-allowed access control entry (ACE) to an access control list (ACL). The access is granted to a specified security identifier (SID).
 /// - `p_acl`: `*ACL` (buffer)

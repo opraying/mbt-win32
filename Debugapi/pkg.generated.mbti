@@ -6,6 +6,24 @@ import {
 }
 
 // Values
+pub const OFF_DEBUG_EVENT_CreateProcessInfo : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_CreateThread : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_DebugString : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_Exception : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_ExitProcess : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_ExitThread : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_LoadDll : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_RipInfo : Int32 = 16
+
+pub const OFF_DEBUG_EVENT_UnloadDll : Int32 = 16
+
 pub const OFF_DEBUG_EVENT_dwDebugEventCode : Int32 = 0
 
 pub const OFF_DEBUG_EVENT_dwProcessId : Int32 = 4

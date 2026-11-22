@@ -100,6 +100,8 @@ pub const OFF_CRYPT_PROVIDER_DATA_hProv : Int32 = 40
 
 pub const OFF_CRYPT_PROVIDER_DATA_hWndParent : Int32 = 24
 
+pub const OFF_CRYPT_PROVIDER_DATA_pPDSip : Int32 = 160
+
 pub const OFF_CRYPT_PROVIDER_DATA_pRequestUsage : Int32 = 208
 
 pub const OFF_CRYPT_PROVIDER_DATA_pSigSettings : Int32 = 232
@@ -200,9 +202,21 @@ pub const OFF_WINTRUST_DATA_fdwRevocationChecks : Int32 = 28
 
 pub const OFF_WINTRUST_DATA_hWVTStateData : Int32 = 56
 
+pub const OFF_WINTRUST_DATA_pBlob : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pCatalog : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pCert : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pDetachedSig : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pFile : Int32 = 40
+
 pub const OFF_WINTRUST_DATA_pPolicyCallbackData : Int32 = 8
 
 pub const OFF_WINTRUST_DATA_pSIPClientData : Int32 = 16
+
+pub const OFF_WINTRUST_DATA_pSgnr : Int32 = 40
 
 pub const OFF_WINTRUST_DATA_pSignatureSettings : Int32 = 80
 

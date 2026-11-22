@@ -222,6 +222,67 @@ pub const OFF_tACMFORMATDETAILSW_cbwfx : Int = 24
 pub const OFF_tACMFORMATDETAILSW_szFormat : Int = 28
 
 ///|
+/// Fixed inline array length of `ACMDRIVERDETAILSW.szCopyright`.
+pub const LEN_ACMDRIVERDETAILSW_szCopyright : Int = 80
+///|
+/// Element byte size of `ACMDRIVERDETAILSW.szCopyright`.
+pub const ELEM_SIZE_ACMDRIVERDETAILSW_szCopyright : Int = 2
+///|
+/// Fixed inline array length of `ACMDRIVERDETAILSW.szFeatures`.
+pub const LEN_ACMDRIVERDETAILSW_szFeatures : Int = 512
+///|
+/// Element byte size of `ACMDRIVERDETAILSW.szFeatures`.
+pub const ELEM_SIZE_ACMDRIVERDETAILSW_szFeatures : Int = 2
+///|
+/// Fixed inline array length of `ACMDRIVERDETAILSW.szLicensing`.
+pub const LEN_ACMDRIVERDETAILSW_szLicensing : Int = 128
+///|
+/// Element byte size of `ACMDRIVERDETAILSW.szLicensing`.
+pub const ELEM_SIZE_ACMDRIVERDETAILSW_szLicensing : Int = 2
+///|
+/// Fixed inline array length of `ACMDRIVERDETAILSW.szLongName`.
+pub const LEN_ACMDRIVERDETAILSW_szLongName : Int = 128
+///|
+/// Element byte size of `ACMDRIVERDETAILSW.szLongName`.
+pub const ELEM_SIZE_ACMDRIVERDETAILSW_szLongName : Int = 2
+///|
+/// Fixed inline array length of `ACMDRIVERDETAILSW.szShortName`.
+pub const LEN_ACMDRIVERDETAILSW_szShortName : Int = 32
+///|
+/// Element byte size of `ACMDRIVERDETAILSW.szShortName`.
+pub const ELEM_SIZE_ACMDRIVERDETAILSW_szShortName : Int = 2
+///|
+/// Fixed inline array length of `ACMFILTERDETAILSW.szFilter`.
+pub const LEN_ACMFILTERDETAILSW_szFilter : Int = 128
+///|
+/// Element byte size of `ACMFILTERDETAILSW.szFilter`.
+pub const ELEM_SIZE_ACMFILTERDETAILSW_szFilter : Int = 2
+///|
+/// Fixed inline array length of `ACMFILTERTAGDETAILSW.szFilterTag`.
+pub const LEN_ACMFILTERTAGDETAILSW_szFilterTag : Int = 48
+///|
+/// Element byte size of `ACMFILTERTAGDETAILSW.szFilterTag`.
+pub const ELEM_SIZE_ACMFILTERTAGDETAILSW_szFilterTag : Int = 2
+///|
+/// Fixed inline array length of `ACMFORMATTAGDETAILSW.szFormatTag`.
+pub const LEN_ACMFORMATTAGDETAILSW_szFormatTag : Int = 48
+///|
+/// Element byte size of `ACMFORMATTAGDETAILSW.szFormatTag`.
+pub const ELEM_SIZE_ACMFORMATTAGDETAILSW_szFormatTag : Int = 2
+///|
+/// Fixed inline array length of `ACMSTREAMHEADER.dwReservedDriver`.
+pub const LEN_ACMSTREAMHEADER_dwReservedDriver : Int = 15
+///|
+/// Element byte size of `ACMSTREAMHEADER.dwReservedDriver`.
+pub const ELEM_SIZE_ACMSTREAMHEADER_dwReservedDriver : Int = 4
+///|
+/// Fixed inline array length of `tACMFORMATDETAILSW.szFormat`.
+pub const LEN_tACMFORMATDETAILSW_szFormat : Int = 128
+///|
+/// Element byte size of `tACMFORMATDETAILSW.szFormat`.
+pub const ELEM_SIZE_tACMFORMATDETAILSW_szFormat : Int = 2
+
+///|
 /// Win32 API `acmDriverClose` (`MSACM32.dll`).
 /// The acmDriverClose function closes a previously opened ACM driver instance. If the function is successful, the handle is invalidated.
 /// - Since: Windows 2000

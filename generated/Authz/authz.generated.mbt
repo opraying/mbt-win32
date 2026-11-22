@@ -95,6 +95,12 @@ pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_szExecutableImagePath : Int = 40
 /// `offsetof(AUTHZ_SOURCE_SCHEMA_REGISTRATION, Anonymous)` (x64 bytes).
 pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_Anonymous : Int = 48
 ///|
+/// `offsetof(AUTHZ_SOURCE_SCHEMA_REGISTRATION, pProviderGuid)` (x64 bytes).
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_pProviderGuid : Int = 48
+///|
+/// `offsetof(AUTHZ_SOURCE_SCHEMA_REGISTRATION, pReserved)` (x64 bytes).
+pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_pReserved : Int = 48
+///|
 /// `offsetof(AUTHZ_SOURCE_SCHEMA_REGISTRATION, dwObjectTypeNameCount)` (x64 bytes).
 pub const OFF_AUTHZ_SOURCE_SCHEMA_REGISTRATION_dwObjectTypeNameCount : Int = 56
 ///|
@@ -112,6 +118,13 @@ pub const OFF_SID_AND_ATTRIBUTES_Sid : Int = 0
 ///|
 /// `offsetof(SID_AND_ATTRIBUTES, Attributes)` (x64 bytes).
 pub const OFF_SID_AND_ATTRIBUTES_Attributes : Int = 8
+
+///|
+/// Fixed inline array length of `AUTHZ_SOURCE_SCHEMA_REGISTRATION.ObjectTypeNames`.
+pub const LEN_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int = 1
+///|
+/// Element byte size of `AUTHZ_SOURCE_SCHEMA_REGISTRATION.ObjectTypeNames`.
+pub const ELEM_SIZE_AUTHZ_SOURCE_SCHEMA_REGISTRATION_ObjectTypeNames : Int = 16
 
 ///|
 /// Win32 API `AuthzAddSidsToContext` (`AUTHZ.dll`).

@@ -6,6 +6,18 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 1
+
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 2
+
+pub const ELEM_SIZE_PRIVILEGE_SET_Privilege : Int32 = 12
+
+pub const LEN_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 50
+
+pub const LEN_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 50
+
+pub const LEN_PRIVILEGE_SET_Privilege : Int32 = 1
+
 pub const OFF_GENERIC_MAPPING_GenericAll : Int32 = 12
 
 pub const OFF_GENERIC_MAPPING_GenericExecute : Int32 = 8

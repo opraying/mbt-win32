@@ -2,6 +2,10 @@
 package "opraying/win32/Schannel"
 
 // Values
+pub const ELEM_SIZE_X509Certificate_SerialNumber : Int32 = 4
+
+pub const LEN_X509Certificate_SerialNumber : Int32 = 4
+
 pub const OFF_CERT_CONTEXT_cbCertEncoded : Int32 = 16
 
 pub const OFF_CERT_CONTEXT_dwCertEncodingType : Int32 = 0

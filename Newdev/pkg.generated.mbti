@@ -6,6 +6,18 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_Description : Int32 = 2
+
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 2
+
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 2
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_Description : Int32 = 256
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 256
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 256
+
 pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
 
 pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20

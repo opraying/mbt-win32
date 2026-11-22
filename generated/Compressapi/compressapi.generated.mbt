@@ -106,6 +106,25 @@ pub const OFF_FDICABINETINFO_hasprev : Int = 16
 pub const OFF_FDICABINETINFO_hasnext : Int = 20
 
 ///|
+/// Fixed inline array length of `CCAB.szCab`.
+pub const LEN_CCAB_szCab : Int = 256
+///|
+/// Element byte size of `CCAB.szCab`.
+pub const ELEM_SIZE_CCAB_szCab : Int = 1
+///|
+/// Fixed inline array length of `CCAB.szCabPath`.
+pub const LEN_CCAB_szCabPath : Int = 256
+///|
+/// Element byte size of `CCAB.szCabPath`.
+pub const ELEM_SIZE_CCAB_szCabPath : Int = 1
+///|
+/// Fixed inline array length of `CCAB.szDisk`.
+pub const LEN_CCAB_szDisk : Int = 256
+///|
+/// Element byte size of `CCAB.szDisk`.
+pub const ELEM_SIZE_CCAB_szDisk : Int = 1
+
+///|
 /// Win32 API `CloseCompressor` (`Cabinet.dll`).
 /// Call to close an open COMPRESSOR_HANDLE.
 /// - Since: Windows 8

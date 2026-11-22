@@ -65,6 +65,51 @@ pub const OFF_HTTP_DATA_CHUNK_DataChunkType : Int = 0
 /// `offsetof(HTTP_DATA_CHUNK, Anonymous)` (x64 bytes).
 pub const OFF_HTTP_DATA_CHUNK_Anonymous : Int = 8
 ///|
+/// `offsetof(HTTP_DATA_CHUNK, ByteRange)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_ByteRange : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FragmentNameLength)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FragmentNameLength : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FromFileHandle)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FromFileHandle : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FromFragmentCache)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FromFragmentCache : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FromFragmentCacheEx)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FromFragmentCacheEx : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FromMemory)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FromMemory : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FromWinHttpFastForwarding)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FromWinHttpFastForwarding : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, TrailerCount)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_TrailerCount : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, Trailers)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_Trailers : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, WhFastForwardingData)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_WhFastForwardingData : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, pBuffer)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_pBuffer : Int = 8
+///|
+/// `offsetof(HTTP_DATA_CHUNK, BufferLength)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_BufferLength : Int = 16
+///|
+/// `offsetof(HTTP_DATA_CHUNK, pFragmentName)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_pFragmentName : Int = 16
+///|
+/// `offsetof(HTTP_DATA_CHUNK, pTrailers)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_pTrailers : Int = 16
+///|
+/// `offsetof(HTTP_DATA_CHUNK, FileHandle)` (x64 bytes).
+pub const OFF_HTTP_DATA_CHUNK_FileHandle : Int = 24
+///|
 /// `offsetof(HTTP_LOG_DATA, Type)` (x64 bytes).
 pub const OFF_HTTP_LOG_DATA_Type : Int = 0
 ///|
@@ -94,6 +139,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 ///|
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
 ///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24

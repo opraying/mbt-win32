@@ -64,6 +64,13 @@ pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageVersion : Int = 160
 pub const OFF_SAFER_CODE_PROPERTIES_V2_PackageIsFramework : Int = 168
 
 ///|
+/// Fixed inline array length of `SAFER_CODE_PROPERTIES_V2.ImageHash`.
+pub const LEN_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 64
+///|
+/// Element byte size of `SAFER_CODE_PROPERTIES_V2.ImageHash`.
+pub const ELEM_SIZE_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 1
+
+///|
 /// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
 /// Closes a SAFER_LEVEL_HANDLE that was opened by using the SaferIdentifyLevel function or the SaferCreateLevel function.
 /// - Since: Windows XP

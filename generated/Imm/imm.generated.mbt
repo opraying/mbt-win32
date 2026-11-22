@@ -6,6 +6,93 @@
 pub const WIN32_PACKAGE : String = "Imm"
 
 ///|
+/// `sizeof(CANDIDATEFORM)` (x64 bytes).
+/// The CANDIDATEFORM structure (immdev.h) contains position information for the candidate window.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/ns-immdev-candidateform>
+pub const SIZEOF_CANDIDATEFORM : Int = 32
+///|
+/// `sizeof(COMPOSITIONFORM)` (x64 bytes).
+/// The COMPOSITIONFORM structure (immdev.h) contains style and position information for a composition window.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/immdev/ns-immdev-compositionform>
+pub const SIZEOF_COMPOSITIONFORM : Int = 28
+///|
+/// `sizeof(LOGFONTW)` (x64 bytes).
+/// Defines the attributes of a font. (LOGFONTW)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
+pub const SIZEOF_LOGFONTW : Int = 92
+
+///|
+/// `offsetof(CANDIDATEFORM, dwIndex)` (x64 bytes).
+pub const OFF_CANDIDATEFORM_dwIndex : Int = 0
+///|
+/// `offsetof(CANDIDATEFORM, dwStyle)` (x64 bytes).
+pub const OFF_CANDIDATEFORM_dwStyle : Int = 4
+///|
+/// `offsetof(CANDIDATEFORM, ptCurrentPos)` (x64 bytes).
+pub const OFF_CANDIDATEFORM_ptCurrentPos : Int = 8
+///|
+/// `offsetof(CANDIDATEFORM, rcArea)` (x64 bytes).
+pub const OFF_CANDIDATEFORM_rcArea : Int = 16
+///|
+/// `offsetof(COMPOSITIONFORM, dwStyle)` (x64 bytes).
+pub const OFF_COMPOSITIONFORM_dwStyle : Int = 0
+///|
+/// `offsetof(COMPOSITIONFORM, ptCurrentPos)` (x64 bytes).
+pub const OFF_COMPOSITIONFORM_ptCurrentPos : Int = 4
+///|
+/// `offsetof(COMPOSITIONFORM, rcArea)` (x64 bytes).
+pub const OFF_COMPOSITIONFORM_rcArea : Int = 12
+///|
+/// `offsetof(LOGFONTW, lfHeight)` (x64 bytes).
+pub const OFF_LOGFONTW_lfHeight : Int = 0
+///|
+/// `offsetof(LOGFONTW, lfWidth)` (x64 bytes).
+pub const OFF_LOGFONTW_lfWidth : Int = 4
+///|
+/// `offsetof(LOGFONTW, lfEscapement)` (x64 bytes).
+pub const OFF_LOGFONTW_lfEscapement : Int = 8
+///|
+/// `offsetof(LOGFONTW, lfOrientation)` (x64 bytes).
+pub const OFF_LOGFONTW_lfOrientation : Int = 12
+///|
+/// `offsetof(LOGFONTW, lfWeight)` (x64 bytes).
+pub const OFF_LOGFONTW_lfWeight : Int = 16
+///|
+/// `offsetof(LOGFONTW, lfItalic)` (x64 bytes).
+pub const OFF_LOGFONTW_lfItalic : Int = 20
+///|
+/// `offsetof(LOGFONTW, lfUnderline)` (x64 bytes).
+pub const OFF_LOGFONTW_lfUnderline : Int = 21
+///|
+/// `offsetof(LOGFONTW, lfStrikeOut)` (x64 bytes).
+pub const OFF_LOGFONTW_lfStrikeOut : Int = 22
+///|
+/// `offsetof(LOGFONTW, lfCharSet)` (x64 bytes).
+pub const OFF_LOGFONTW_lfCharSet : Int = 23
+///|
+/// `offsetof(LOGFONTW, lfOutPrecision)` (x64 bytes).
+pub const OFF_LOGFONTW_lfOutPrecision : Int = 24
+///|
+/// `offsetof(LOGFONTW, lfClipPrecision)` (x64 bytes).
+pub const OFF_LOGFONTW_lfClipPrecision : Int = 25
+///|
+/// `offsetof(LOGFONTW, lfQuality)` (x64 bytes).
+pub const OFF_LOGFONTW_lfQuality : Int = 26
+///|
+/// `offsetof(LOGFONTW, lfPitchAndFamily)` (x64 bytes).
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int = 27
+///|
+/// `offsetof(LOGFONTW, lfFaceName)` (x64 bytes).
+pub const OFF_LOGFONTW_lfFaceName : Int = 28
+
+///|
+/// Fixed inline array length of `LOGFONTW.lfFaceName`.
+pub const LEN_LOGFONTW_lfFaceName : Int = 32
+///|
+/// Element byte size of `LOGFONTW.lfFaceName`.
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int = 2
+
+///|
 /// Win32 API `ImmAssociateContext` (`IMM32.dll`).
 /// The ImmAssociateContext function (immdev.h) associates the specified input context with the specified window.
 /// - Since: Windows XP
@@ -161,6 +248,36 @@ pub extern "C" fn imm_notify_ime(param0 : UInt64, dw_action : UInt32, dw_index :
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn imm_release_context(param0 : UInt64, param1 : UInt64) -> Int32 = "ImmReleaseContext"
+
+///|
+/// Win32 API `ImmSetCandidateWindow` (`IMM32.dll`).
+/// The ImmSetCandidateWindow function (immdev.h) sets information about the candidates window.
+/// - `lp_candidate`: `*CANDIDATEFORM` (buffer)
+/// - Since: Windows XP
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcandidatewindow>
+#cfg(platform="windows")
+#borrow(lp_candidate)
+pub extern "C" fn imm_set_candidate_window(param0 : UInt64, lp_candidate : Bytes) -> Int32 = "ImmSetCandidateWindow"
+
+///|
+/// Win32 API `ImmSetCompositionFontW` (`IMM32.dll`).
+/// The ImmSetCompositionFontW (Unicode) function (immdev.h) sets the logical font to use to display characters in the composition window.
+/// - `lplf`: `*LOGFONTW` (buffer)
+/// - Since: Windows XP
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcompositionfontw>
+#cfg(platform="windows")
+#borrow(lplf)
+pub extern "C" fn imm_set_composition_font_w(param0 : UInt64, lplf : Bytes) -> Int32 = "ImmSetCompositionFontW"
+
+///|
+/// Win32 API `ImmSetCompositionWindow` (`IMM32.dll`).
+/// The ImmSetCompositionWindow function (immdev.h) sets the position of the composition window.
+/// - `lp_comp_form`: `*COMPOSITIONFORM` (buffer)
+/// - Since: Windows XP
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/immdev/nf-immdev-immsetcompositionwindow>
+#cfg(platform="windows")
+#borrow(lp_comp_form)
+pub extern "C" fn imm_set_composition_window(param0 : UInt64, lp_comp_form : Bytes) -> Int32 = "ImmSetCompositionWindow"
 
 ///|
 /// Win32 API `ImmSetConversionStatus` (`IMM32.dll`).

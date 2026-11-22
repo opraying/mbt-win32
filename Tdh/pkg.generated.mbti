@@ -2,6 +2,10 @@
 package "opraying/win32/Tdh"
 
 // Values
+pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 24
+
+pub const LEN_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 1
+
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0
 
 pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8

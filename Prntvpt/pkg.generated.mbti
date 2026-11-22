@@ -2,6 +2,14 @@
 package "opraying/win32/Prntvpt"
 
 // Values
+pub const ELEM_SIZE_DEVMODEA_dmDeviceName : Int32 = 1
+
+pub const ELEM_SIZE_DEVMODEA_dmFormName : Int32 = 1
+
+pub const LEN_DEVMODEA_dmDeviceName : Int32 = 32
+
+pub const LEN_DEVMODEA_dmFormName : Int32 = 32
+
 pub const OFF_DEVMODEA_Anonymous1 : Int32 = 44
 
 pub const OFF_DEVMODEA_Anonymous2 : Int32 = 116
@@ -12,9 +20,19 @@ pub const OFF_DEVMODEA_dmCollate : Int32 = 68
 
 pub const OFF_DEVMODEA_dmColor : Int32 = 60
 
+pub const OFF_DEVMODEA_dmCopies : Int32 = 54
+
+pub const OFF_DEVMODEA_dmDefaultSource : Int32 = 56
+
 pub const OFF_DEVMODEA_dmDeviceName : Int32 = 0
 
+pub const OFF_DEVMODEA_dmDisplayFixedOutput : Int32 = 56
+
+pub const OFF_DEVMODEA_dmDisplayFlags : Int32 = 116
+
 pub const OFF_DEVMODEA_dmDisplayFrequency : Int32 = 120
+
+pub const OFF_DEVMODEA_dmDisplayOrientation : Int32 = 52
 
 pub const OFF_DEVMODEA_dmDitherType : Int32 = 136
 
@@ -36,17 +54,33 @@ pub const OFF_DEVMODEA_dmLogPixels : Int32 = 102
 
 pub const OFF_DEVMODEA_dmMediaType : Int32 = 132
 
+pub const OFF_DEVMODEA_dmNup : Int32 = 116
+
+pub const OFF_DEVMODEA_dmOrientation : Int32 = 44
+
 pub const OFF_DEVMODEA_dmPanningHeight : Int32 = 152
 
 pub const OFF_DEVMODEA_dmPanningWidth : Int32 = 148
+
+pub const OFF_DEVMODEA_dmPaperLength : Int32 = 48
+
+pub const OFF_DEVMODEA_dmPaperSize : Int32 = 46
+
+pub const OFF_DEVMODEA_dmPaperWidth : Int32 = 50
 
 pub const OFF_DEVMODEA_dmPelsHeight : Int32 = 112
 
 pub const OFF_DEVMODEA_dmPelsWidth : Int32 = 108
 
+pub const OFF_DEVMODEA_dmPosition : Int32 = 44
+
+pub const OFF_DEVMODEA_dmPrintQuality : Int32 = 58
+
 pub const OFF_DEVMODEA_dmReserved1 : Int32 = 140
 
 pub const OFF_DEVMODEA_dmReserved2 : Int32 = 144
+
+pub const OFF_DEVMODEA_dmScale : Int32 = 52
 
 pub const OFF_DEVMODEA_dmSize : Int32 = 36
 

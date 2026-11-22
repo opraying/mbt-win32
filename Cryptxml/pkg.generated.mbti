@@ -38,6 +38,14 @@ pub const OFF_CRYPT_XML_DOC_CTXT_rgpSignature : Int32 = 32
 
 pub const OFF_CRYPT_XML_KEY_VALUE_Anonymous : Int32 = 8
 
+pub const OFF_CRYPT_XML_KEY_VALUE_Custom : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_DSAKeyValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_ECDSAKeyValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_RSAKeyValue : Int32 = 8
+
 pub const OFF_CRYPT_XML_KEY_VALUE_dwType : Int32 = 0
 
 pub const OFF_CRYPT_XML_OBJECT_Encoded : Int32 = 56

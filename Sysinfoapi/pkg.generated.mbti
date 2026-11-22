@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int32 = 2
+
+pub const LEN_OSVERSIONINFOW_szCSDVersion : Int32 = 128
+
 pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
 
 pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
@@ -64,6 +68,8 @@ pub const OFF_SYSTEM_INFO_dwAllocationGranularity : Int32 = 40
 
 pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int32 = 32
 
+pub const OFF_SYSTEM_INFO_dwOemId : Int32 = 0
+
 pub const OFF_SYSTEM_INFO_dwPageSize : Int32 = 4
 
 pub const OFF_SYSTEM_INFO_dwProcessorType : Int32 = 36
@@ -72,9 +78,13 @@ pub const OFF_SYSTEM_INFO_lpMaximumApplicationAddress : Int32 = 16
 
 pub const OFF_SYSTEM_INFO_lpMinimumApplicationAddress : Int32 = 8
 
+pub const OFF_SYSTEM_INFO_wProcessorArchitecture : Int32 = 0
+
 pub const OFF_SYSTEM_INFO_wProcessorLevel : Int32 = 44
 
 pub const OFF_SYSTEM_INFO_wProcessorRevision : Int32 = 46
+
+pub const OFF_SYSTEM_INFO_wReserved : Int32 = 2
 
 pub const SIZEOF_FILETIME : Int32 = 8
 

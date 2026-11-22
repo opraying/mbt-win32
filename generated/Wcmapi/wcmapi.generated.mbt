@@ -39,6 +39,13 @@ pub const OFF_WCM_PROFILE_INFO_LIST_dwNumberOfItems : Int = 0
 pub const OFF_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 4
 
 ///|
+/// Fixed inline array length of `WCM_PROFILE_INFO_LIST.ProfileInfo`.
+pub const LEN_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 1
+///|
+/// Element byte size of `WCM_PROFILE_INFO_LIST.ProfileInfo`.
+pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 532
+
+///|
 /// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
 /// Retrieves the aggregate level and cost of network connectivity that an application or service is likely to experience.
 /// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)

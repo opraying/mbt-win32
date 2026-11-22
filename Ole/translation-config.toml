@@ -1,0 +1,49 @@
+[unit]
+framework = "Ole"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "ole.generated"
+
+[allowlist]
+OleInitialize = true
+OleUninitialize = true
+RegisterDragDrop = true
+RevokeDragDrop = true
+DoDragDrop = true
+ReleaseStgMedium = true
+CreateStreamOnHGlobal = true
+GetHGlobalFromStream = true
+
+[enums]
+DROPEFFECT = true
+TYMED = true
+DATADIR = true
+STGC = true
+STATFLAG = true
+
+[interfaces]
+names = [
+  "IDropTarget",
+  "IDropSource",
+  "IDataObject",
+  "IEnumFORMATETC",
+  "ISequentialStream",
+  "IStream",
+]
+
+[struct_layouts]
+POINTL = true
+FORMATETC = true
+STGMEDIUM = true
+
+[typed_structs]
+POINTL = true
+FORMATETC = true
+
+[implement]
+IDropTarget = true
+IDropSource = true
+IDataObject = true
+IStream = true
+
+[link]
+msvc_libs = "ole32.lib"

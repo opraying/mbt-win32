@@ -2,9 +2,33 @@
 package "opraying/win32/Snmp"
 
 // Values
+pub const OFF_AsnAny_address : Int32 = 4
+
+pub const OFF_AsnAny_arbitrary : Int32 = 4
+
 pub const OFF_AsnAny_asnType : Int32 = 0
 
 pub const OFF_AsnAny_asnValue : Int32 = 4
+
+pub const OFF_AsnAny_bits : Int32 = 4
+
+pub const OFF_AsnAny_counter : Int32 = 4
+
+pub const OFF_AsnAny_counter64 : Int32 = 4
+
+pub const OFF_AsnAny_gauge : Int32 = 4
+
+pub const OFF_AsnAny_number : Int32 = 4
+
+pub const OFF_AsnAny_object : Int32 = 4
+
+pub const OFF_AsnAny_sequence : Int32 = 4
+
+pub const OFF_AsnAny_string : Int32 = 4
+
+pub const OFF_AsnAny_ticks : Int32 = 4
+
+pub const OFF_AsnAny_unsigned32 : Int32 = 4
 
 pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0
 

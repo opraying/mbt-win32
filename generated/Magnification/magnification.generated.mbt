@@ -33,6 +33,13 @@ pub const OFF_RECT_right : Int = 8
 pub const OFF_RECT_bottom : Int = 12
 
 ///|
+/// Fixed inline array length of `MAGCOLOREFFECT.transform`.
+pub const LEN_MAGCOLOREFFECT_transform : Int = 25
+///|
+/// Element byte size of `MAGCOLOREFFECT.transform`.
+pub const ELEM_SIZE_MAGCOLOREFFECT_transform : Int = 4
+
+///|
 /// Win32 API `MagGetColorEffect` (`MAGNIFICATION.dll`).
 /// Gets the color transformation matrix for a magnifier control.
 /// - `p_effect`: `*MAGCOLOREFFECT` (buffer)

@@ -31,6 +31,15 @@ pub const OFF_OVERLAPPED_InternalHigh : Int = 8
 /// `offsetof(OVERLAPPED, Anonymous)` (x64 bytes).
 pub const OFF_OVERLAPPED_Anonymous : Int = 16
 ///|
+/// `offsetof(OVERLAPPED, Offset)` (x64 bytes).
+pub const OFF_OVERLAPPED_Offset : Int = 16
+///|
+/// `offsetof(OVERLAPPED, Pointer)` (x64 bytes).
+pub const OFF_OVERLAPPED_Pointer : Int = 16
+///|
+/// `offsetof(OVERLAPPED, OffsetHigh)` (x64 bytes).
+pub const OFF_OVERLAPPED_OffsetHigh : Int = 20
+///|
 /// `offsetof(OVERLAPPED, hEvent)` (x64 bytes).
 pub const OFF_OVERLAPPED_hEvent : Int = 24
 ///|
@@ -72,6 +81,19 @@ pub const OFF_WIN32_FIND_DATAW_cFileName : Int = 44
 ///|
 /// `offsetof(WIN32_FIND_DATAW, cAlternateFileName)` (x64 bytes).
 pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int = 564
+
+///|
+/// Fixed inline array length of `WIN32_FIND_DATAW.cAlternateFileName`.
+pub const LEN_WIN32_FIND_DATAW_cAlternateFileName : Int = 14
+///|
+/// Element byte size of `WIN32_FIND_DATAW.cAlternateFileName`.
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cAlternateFileName : Int = 2
+///|
+/// Fixed inline array length of `WIN32_FIND_DATAW.cFileName`.
+pub const LEN_WIN32_FIND_DATAW_cFileName : Int = 260
+///|
+/// Element byte size of `WIN32_FIND_DATAW.cFileName`.
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cFileName : Int = 2
 
 ///|
 /// Win32 API `AreFileApisANSI` (`KERNEL32.dll`).

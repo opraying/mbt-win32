@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_WOW64_CONTEXT_ExtendedRegisters : Int32 = 1
+
+pub const LEN_WOW64_CONTEXT_ExtendedRegisters : Int32 = 512
+
 pub const OFF_WOW64_CONTEXT_ContextFlags : Int32 = 0
 
 pub const OFF_WOW64_CONTEXT_Dr0 : Int32 = 4

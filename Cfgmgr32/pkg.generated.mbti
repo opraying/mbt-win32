@@ -8,43 +8,43 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Cfgmgr32"
 
-pub fn cm__disable__dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_disable_dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__disable__dev_node__ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_disable_dev_node_ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__enable__dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_enable_dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__enable__dev_node__ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_enable_dev_node_ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__child(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_child(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__child__ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_child_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__depth(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_depth(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__depth__ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_depth_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__dev_node__status(UInt32, flags? : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+pub fn cm_get_dev_node_status(UInt32, flags? : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__device_id__size(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_device_id_size(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__device_ida(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_get_device_ida(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__device_idw(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cm_get_device_idw(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__parent(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_parent(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__parent__ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_parent_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__sibling(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_sibling(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__get__sibling__ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_get_sibling_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn cm__is__dock__station__present() -> Bool raise @Win32Runtime.Win32Failure
+pub fn cm_is_dock_station_present() -> Bool raise @Win32Runtime.Win32Failure
 
-pub fn cm__is__dock__station__present__ex(Int64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn cm_is_dock_station_present_ex(Int64) -> Bool raise @Win32Runtime.Win32Failure
 
-pub fn cm__locate__dev_node(device_id? : String, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn cm_locate_dev_node(device_id? : String, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn disable_dev_node_ex(UInt32, UInt32, Int64) -> Result[Unit, Int32]

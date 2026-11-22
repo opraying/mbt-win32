@@ -16,6 +16,11 @@ pub const SIZEOF_BITMAPINFO : Int = 44
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-devmodew>
 pub const SIZEOF_DEVMODEW : Int = 220
 ///|
+/// `sizeof(DOCINFOW)` (x64 bytes).
+/// The DOCINFO structure contains the input and output file names and other information used by the StartDoc function. (Unicode)
+/// Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-docinfow>
+pub const SIZEOF_DOCINFOW : Int = 40
+///|
 /// `sizeof(LOGFONTW)` (x64 bytes).
 /// Defines the attributes of a font. (LOGFONTW)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-logfontw>
@@ -59,6 +64,39 @@ pub const OFF_DEVMODEW_dmFields : Int = 72
 /// `offsetof(DEVMODEW, Anonymous1)` (x64 bytes).
 pub const OFF_DEVMODEW_Anonymous1 : Int = 76
 ///|
+/// `offsetof(DEVMODEW, dmOrientation)` (x64 bytes).
+pub const OFF_DEVMODEW_dmOrientation : Int = 76
+///|
+/// `offsetof(DEVMODEW, dmPosition)` (x64 bytes).
+pub const OFF_DEVMODEW_dmPosition : Int = 76
+///|
+/// `offsetof(DEVMODEW, dmPaperSize)` (x64 bytes).
+pub const OFF_DEVMODEW_dmPaperSize : Int = 78
+///|
+/// `offsetof(DEVMODEW, dmPaperLength)` (x64 bytes).
+pub const OFF_DEVMODEW_dmPaperLength : Int = 80
+///|
+/// `offsetof(DEVMODEW, dmPaperWidth)` (x64 bytes).
+pub const OFF_DEVMODEW_dmPaperWidth : Int = 82
+///|
+/// `offsetof(DEVMODEW, dmDisplayOrientation)` (x64 bytes).
+pub const OFF_DEVMODEW_dmDisplayOrientation : Int = 84
+///|
+/// `offsetof(DEVMODEW, dmScale)` (x64 bytes).
+pub const OFF_DEVMODEW_dmScale : Int = 84
+///|
+/// `offsetof(DEVMODEW, dmCopies)` (x64 bytes).
+pub const OFF_DEVMODEW_dmCopies : Int = 86
+///|
+/// `offsetof(DEVMODEW, dmDefaultSource)` (x64 bytes).
+pub const OFF_DEVMODEW_dmDefaultSource : Int = 88
+///|
+/// `offsetof(DEVMODEW, dmDisplayFixedOutput)` (x64 bytes).
+pub const OFF_DEVMODEW_dmDisplayFixedOutput : Int = 88
+///|
+/// `offsetof(DEVMODEW, dmPrintQuality)` (x64 bytes).
+pub const OFF_DEVMODEW_dmPrintQuality : Int = 90
+///|
 /// `offsetof(DEVMODEW, dmColor)` (x64 bytes).
 pub const OFF_DEVMODEW_dmColor : Int = 92
 ///|
@@ -92,6 +130,12 @@ pub const OFF_DEVMODEW_dmPelsHeight : Int = 176
 /// `offsetof(DEVMODEW, Anonymous2)` (x64 bytes).
 pub const OFF_DEVMODEW_Anonymous2 : Int = 180
 ///|
+/// `offsetof(DEVMODEW, dmDisplayFlags)` (x64 bytes).
+pub const OFF_DEVMODEW_dmDisplayFlags : Int = 180
+///|
+/// `offsetof(DEVMODEW, dmNup)` (x64 bytes).
+pub const OFF_DEVMODEW_dmNup : Int = 180
+///|
 /// `offsetof(DEVMODEW, dmDisplayFrequency)` (x64 bytes).
 pub const OFF_DEVMODEW_dmDisplayFrequency : Int = 184
 ///|
@@ -118,6 +162,21 @@ pub const OFF_DEVMODEW_dmPanningWidth : Int = 212
 ///|
 /// `offsetof(DEVMODEW, dmPanningHeight)` (x64 bytes).
 pub const OFF_DEVMODEW_dmPanningHeight : Int = 216
+///|
+/// `offsetof(DOCINFOW, cbSize)` (x64 bytes).
+pub const OFF_DOCINFOW_cbSize : Int = 0
+///|
+/// `offsetof(DOCINFOW, lpszDocName)` (x64 bytes).
+pub const OFF_DOCINFOW_lpszDocName : Int = 8
+///|
+/// `offsetof(DOCINFOW, lpszOutput)` (x64 bytes).
+pub const OFF_DOCINFOW_lpszOutput : Int = 16
+///|
+/// `offsetof(DOCINFOW, lpszDatatype)` (x64 bytes).
+pub const OFF_DOCINFOW_lpszDatatype : Int = 24
+///|
+/// `offsetof(DOCINFOW, fwType)` (x64 bytes).
+pub const OFF_DOCINFOW_fwType : Int = 32
 ///|
 /// `offsetof(LOGFONTW, lfHeight)` (x64 bytes).
 pub const OFF_LOGFONTW_lfHeight : Int = 0
@@ -172,6 +231,31 @@ pub const OFF_SIZE_cx : Int = 0
 ///|
 /// `offsetof(SIZE, cy)` (x64 bytes).
 pub const OFF_SIZE_cy : Int = 4
+
+///|
+/// Fixed inline array length of `BITMAPINFO.bmiColors`.
+pub const LEN_BITMAPINFO_bmiColors : Int = 1
+///|
+/// Element byte size of `BITMAPINFO.bmiColors`.
+pub const ELEM_SIZE_BITMAPINFO_bmiColors : Int = 4
+///|
+/// Fixed inline array length of `DEVMODEW.dmDeviceName`.
+pub const LEN_DEVMODEW_dmDeviceName : Int = 32
+///|
+/// Element byte size of `DEVMODEW.dmDeviceName`.
+pub const ELEM_SIZE_DEVMODEW_dmDeviceName : Int = 2
+///|
+/// Fixed inline array length of `DEVMODEW.dmFormName`.
+pub const LEN_DEVMODEW_dmFormName : Int = 32
+///|
+/// Element byte size of `DEVMODEW.dmFormName`.
+pub const ELEM_SIZE_DEVMODEW_dmFormName : Int = 2
+///|
+/// Fixed inline array length of `LOGFONTW.lfFaceName`.
+pub const LEN_LOGFONTW_lfFaceName : Int = 32
+///|
+/// Element byte size of `LOGFONTW.lfFaceName`.
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int = 2
 
 ///|
 /// Win32 constant `ANSI_CHARSET`.
@@ -517,6 +601,26 @@ pub const WHITE_BRUSH : Int32 = 0
 pub const WHITE_PEN : Int32 = 6
 
 ///|
+/// Win32 API `AbortDoc` (`GDI32.dll`).
+/// The AbortDoc function stops the current print job and erases everything drawn since the last call to the StartDoc function.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-abortdoc>
+#cfg(platform="windows")
+pub extern "C" fn abort_doc(hdc : UInt64) -> Int32 = "AbortDoc"
+
+///|
+/// Win32 API `AddFontMemResourceEx` (`GDI32.dll`).
+/// The AddFontMemResourceEx function adds the font resource from a memory image to the system.
+/// - `p_file_view`: ptr (addr; 0=NULL)
+/// - `pv_resrved`: ptr (addr; reserved, pass 0)
+/// - `p_num_fonts`: ptr (buffer)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-addfontmemresourceex>
+#cfg(platform="windows")
+#borrow(p_num_fonts)
+pub extern "C" fn add_font_mem_resource_ex(p_file_view : UInt64, cj_size : UInt32, pv_resrved : UInt64, p_num_fonts : Bytes) -> UInt64 = "AddFontMemResourceEx"
+
+///|
 /// Win32 API `BitBlt` (`GDI32.dll`).
 /// The BitBlt function performs a bit-block transfer of the color data corresponding to a rectangle of pixels from the specified source device context into a destination device context.
 /// - `hdc_src`: pointer typedef `HDC` (addr; optional, 0=NULL)
@@ -595,6 +699,14 @@ pub extern "C" fn create_font_w(c_height : Int32, c_width : Int32, c_escapement 
 pub extern "C" fn create_pen(i_style : Int32, c_width : Int32, color : UInt32) -> UInt64 = "CreatePen"
 
 ///|
+/// Win32 API `CreateRoundRectRgn` (`GDI32.dll`).
+/// The CreateRoundRectRgn function creates a rectangular region with rounded corners.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-createroundrectrgn>
+#cfg(platform="windows")
+pub extern "C" fn create_round_rect_rgn(x1 : Int32, y1 : Int32, x2 : Int32, y2 : Int32, w : Int32, h : Int32) -> UInt64 = "CreateRoundRectRgn"
+
+///|
 /// Win32 API `CreateSolidBrush` (`GDI32.dll`).
 /// The CreateSolidBrush function creates a logical brush that has the specified solid color.
 /// - Since: Windows 2000
@@ -625,6 +737,22 @@ pub extern "C" fn delete_object(ho : UInt64) -> Int32 = "DeleteObject"
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1helper/nf-d2d1helper-ellipse>
 #cfg(platform="windows")
 pub extern "C" fn ellipse(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Ellipse"
+
+///|
+/// Win32 API `EndDoc` (`GDI32.dll`).
+/// The EndDoc function ends a print job.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-enddoc>
+#cfg(platform="windows")
+pub extern "C" fn end_doc(hdc : UInt64) -> Int32 = "EndDoc"
+
+///|
+/// Win32 API `EndPage` (`GDI32.dll`).
+/// The EndPage function notifies the device that the application has finished writing to a page. This function is typically used to direct the device driver to advance to a new page.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-endpage>
+#cfg(platform="windows")
+pub extern "C" fn end_page(hdc : UInt64) -> Int32 = "EndPage"
 
 ///|
 /// Win32 API `GdiFlush` (`GDI32.dll`).
@@ -713,6 +841,14 @@ pub extern "C" fn pat_blt(hdc : UInt64, x : Int32, y : Int32, w : Int32, h : Int
 pub extern "C" fn rectangle(hdc : UInt64, left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int32 = "Rectangle"
 
 ///|
+/// Win32 API `RemoveFontMemResourceEx` (`GDI32.dll`).
+/// The RemoveFontMemResourceEx function removes the fonts added from a memory image file.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-removefontmemresourceex>
+#cfg(platform="windows")
+pub extern "C" fn remove_font_mem_resource_ex(h : UInt64) -> Int32 = "RemoveFontMemResourceEx"
+
+///|
 /// Win32 API `RestoreDC` (`GDI32.dll`).
 /// The RestoreDC function restores a device context (DC) to the specified state. The DC is restored by popping state information off a stack created by earlier calls to the SaveDC function.
 /// - Since: Windows 2000
@@ -767,6 +903,24 @@ pub extern "C" fn set_pixel(hdc : UInt64, x : Int32, y : Int32, color : UInt32) 
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-settextcolor>
 #cfg(platform="windows")
 pub extern "C" fn set_text_color(hdc : UInt64, color : UInt32) -> UInt32 = "SetTextColor"
+
+///|
+/// Win32 API `StartDocW` (`GDI32.dll`).
+/// The StartDoc function starts a print job. (Unicode)
+/// - `lpdi`: `*DOCINFOW` (buffer)
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-startdocw>
+#cfg(platform="windows")
+#borrow(lpdi)
+pub extern "C" fn start_doc_w(hdc : UInt64, lpdi : Bytes) -> Int32 = "StartDocW"
+
+///|
+/// Win32 API `StartPage` (`GDI32.dll`).
+/// The StartPage function prepares the printer driver to accept data.
+/// - Since: Windows 2000
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-startpage>
+#cfg(platform="windows")
+pub extern "C" fn start_page(hdc : UInt64) -> Int32 = "StartPage"
 
 ///|
 /// Win32 API `StretchBlt` (`GDI32.dll`).

@@ -207,11 +207,4 @@ pub fn ID2D1RenderTarget::stroke_rect(
   )
 }
 
-///|
-/// `ID2D1RenderTarget::EndDraw(NULL, NULL)`; a failing HRESULT (e.g.
-/// `D2DERR_RECREATE_TARGET`) is raised.
-pub fn ID2D1RenderTarget::end_draw_checked(
-  self : ID2D1RenderTarget,
-) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_hresult(self.end_draw(0UL, 0UL))
-}
+// `ID2D1RenderTarget::end_draw_checked(self, tag1?=0UL, tag2?=0UL)` is auto-generated in `d2d1.generated.mbt`.

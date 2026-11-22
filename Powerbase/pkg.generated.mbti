@@ -2,6 +2,14 @@
 package "opraying/win32/Powerbase"
 
 // Values
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int32 = 8
+
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_spare3 : Int32 = 1
+
+pub const LEN_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int32 = 3
+
+pub const LEN_SYSTEM_POWER_CAPABILITIES_spare3 : Int32 = 6
+
 pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSleep : Int32 = 4
 
 pub const OFF_ADMINISTRATOR_POWER_POLICY_MaxSpindownTimeout : Int32 = 20

@@ -1,0 +1,76 @@
+[unit]
+framework = "Uiautomation"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "uiautomation.generated"
+
+[allowlist]
+UiaReturnRawElementProvider = true
+UiaHostProviderFromHwnd = true
+UiaRaiseAutomationEvent = true
+UiaRaiseAutomationPropertyChangedEvent = true
+UiaRaiseStructureChangedEvent = true
+UiaClientsAreListening = true
+
+[enums]
+ProviderOptions = true
+NavigateDirection = true
+TreeScope = true
+AutomationElementMode = true
+UIA_CONTROLTYPE_ID = true
+UIA_PROPERTY_ID = true
+UIA_EVENT_ID = true
+UIA_PATTERN_ID = true
+ExpandCollapseState = true
+ToggleState = true
+ScrollAmount = true
+DockPosition = true
+OrientationType = true
+
+[interfaces]
+names = [
+  "IRawElementProviderSimple",
+  "IRawElementProviderSimple2",
+  "IRawElementProviderFragment",
+  "IRawElementProviderFragmentRoot",
+  "IRawElementProviderAdviseEvents",
+  "IInvokeProvider",
+  "IValueProvider",
+  "IRangeValueProvider",
+  "IToggleProvider",
+  "IExpandCollapseProvider",
+  "ISelectionProvider",
+  "ISelectionItemProvider",
+  "IScrollProvider",
+  "IScrollItemProvider",
+  "IGridProvider",
+  "IGridItemProvider",
+  "IWindowProvider",
+  "ITransformProvider",
+  "IUIAutomation",
+  "IUIAutomationElement",
+  "IUIAutomationCondition",
+  "IUIAutomationTreeWalker",
+]
+
+[guids]
+CLSID_CUIAutomation = true
+CLSID_CUIAutomation8 = true
+
+[struct_layouts]
+UiaRect = true
+UiaPoint = true
+
+[typed_structs]
+UiaRect = true
+UiaPoint = true
+
+[implement]
+IRawElementProviderSimple = true
+IRawElementProviderFragment = true
+IRawElementProviderFragmentRoot = true
+IInvokeProvider = true
+IValueProvider = true
+IToggleProvider = true
+
+[link]
+msvc_libs = "uiautomationcore.lib"

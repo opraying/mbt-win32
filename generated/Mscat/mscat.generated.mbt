@@ -37,6 +37,15 @@ pub const OFF_CERT_STRONG_SIGN_PARA_dwInfoChoice : Int = 4
 /// `offsetof(CERT_STRONG_SIGN_PARA, Anonymous)` (x64 bytes).
 pub const OFF_CERT_STRONG_SIGN_PARA_Anonymous : Int = 8
 ///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, pSerializedInfo)` (x64 bytes).
+pub const OFF_CERT_STRONG_SIGN_PARA_pSerializedInfo : Int = 8
+///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, pszOID)` (x64 bytes).
+pub const OFF_CERT_STRONG_SIGN_PARA_pszOID : Int = 8
+///|
+/// `offsetof(CERT_STRONG_SIGN_PARA, pvInfo)` (x64 bytes).
+pub const OFF_CERT_STRONG_SIGN_PARA_pvInfo : Int = 8
+///|
 /// `offsetof(CRYPTCATMEMBER, cbStruct)` (x64 bytes).
 pub const OFF_CRYPTCATMEMBER_cbStruct : Int = 0
 ///|
@@ -69,6 +78,13 @@ pub const OFF_CRYPTCATMEMBER_sEncodedIndirectData : Int = 72
 ///|
 /// `offsetof(CRYPTCATMEMBER, sEncodedMemberInfo)` (x64 bytes).
 pub const OFF_CRYPTCATMEMBER_sEncodedMemberInfo : Int = 88
+
+///|
+/// Fixed inline array length of `CATALOG_INFO.wszCatalogFile`.
+pub const LEN_CATALOG_INFO_wszCatalogFile : Int = 260
+///|
+/// Element byte size of `CATALOG_INFO.wszCatalogFile`.
+pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int = 2
 
 ///|
 /// Win32 API `CryptCATAdminAcquireContext` (`WINTRUST.dll`).

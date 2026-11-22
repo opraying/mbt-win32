@@ -19,6 +19,13 @@ pub const OFF_SERIALIZEDPROPERTYVALUE_dwType : Int = 0
 pub const OFF_SERIALIZEDPROPERTYVALUE_rgb : Int = 4
 
 ///|
+/// Fixed inline array length of `SERIALIZEDPROPERTYVALUE.rgb`.
+pub const LEN_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+///|
+/// Element byte size of `SERIALIZEDPROPERTYVALUE.rgb`.
+pub const ELEM_SIZE_SERIALIZEDPROPERTYVALUE_rgb : Int = 1
+
+///|
 /// Win32 API `StgPropertyLengthAsVariant` (`ole32.dll`).
 /// The StgPropertyLengthAsVariant function examines a SERIALIZEDPROPERTYVALUE and returns the amount of memory that this property would occupy as a PROPVARIANT.
 /// - `p_prop`: `*SERIALIZEDPROPERTYVALUE` (buffer)

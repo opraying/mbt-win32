@@ -151,6 +151,33 @@ MOONBIT_FFI_EXPORT int64_t win32_wndproc_trampoline(
 #endif
 
 /*
+ * SUBCLASSPROC callback trampoline (6 args: hwnd, msg, wparam, lparam, uid, refdata).
+ * Falls back to `DefSubclassProc` (comctl32.dll) on Windows when unbound or
+ * when the dispatch callback returns `WIN32_WNDPROC_DEFAULT`.
+ */
+typedef int64_t (*win32_subclassproc_dispatch_fn)(
+    uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
+    uint64_t u_id_subclass, uint64_t dw_ref_data);
+
+MOONBIT_FFI_EXPORT void win32_subclassproc_bind_dispatch(win32_subclassproc_dispatch_fn fn);
+MOONBIT_FFI_EXPORT uint64_t win32_subclassproc_trampoline_addr(void);
+MOONBIT_FFI_EXPORT int32_t win32_is_arm64(void);
+
+#ifdef _WIN32
+MOONBIT_FFI_EXPORT LRESULT CALLBACK win32_subclassproc_trampoline(
+    HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam,
+    UINT_PTR uIdSubclass, DWORD_PTR dwRefData);
+#else
+MOONBIT_FFI_EXPORT int64_t win32_subclassproc_trampoline(
+    uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
+    uint64_t u_id_subclass, uint64_t dw_ref_data);
+#endif
+
+MOONBIT_FFI_EXPORT int64_t win32_test_invoke_subclassproc(
+    uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
+    uint64_t u_id_subclass, uint64_t dw_ref_data);
+
+/*
  * WNDENUMPROC trampoline (EnumWindows / EnumChildWindows / EnumThreadWindows).
  * LPARAM is a MoonBit registry slot id. Re-enters the GIL around dispatch.
  */

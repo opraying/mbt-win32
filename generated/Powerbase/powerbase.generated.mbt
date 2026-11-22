@@ -180,6 +180,19 @@ pub const OFF_THERMAL_EVENT_TripPointTemperature : Int = 16
 pub const OFF_THERMAL_EVENT_Initiator : Int = 24
 
 ///|
+/// Fixed inline array length of `SYSTEM_POWER_CAPABILITIES.BatteryScale`.
+pub const LEN_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int = 3
+///|
+/// Element byte size of `SYSTEM_POWER_CAPABILITIES.BatteryScale`.
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_BatteryScale : Int = 8
+///|
+/// Fixed inline array length of `SYSTEM_POWER_CAPABILITIES.spare3`.
+pub const LEN_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 6
+///|
+/// Element byte size of `SYSTEM_POWER_CAPABILITIES.spare3`.
+pub const ELEM_SIZE_SYSTEM_POWER_CAPABILITIES_spare3 : Int = 1
+
+///|
 /// Win32 API `CallNtPowerInformation` (`POWRPROF.dll`).
 /// Sets or retrieves power information.
 /// - `input_buffer`: ptr (addr; optional, 0=NULL)

@@ -2,6 +2,14 @@
 package "opraying/win32/Rasdlg"
 
 // Values
+pub const ELEM_SIZE_RASENTRYDLGA_szEntry : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYDLGW_szEntry : Int32 = 2
+
+pub const LEN_RASENTRYDLGA_szEntry : Int32 = 257
+
+pub const LEN_RASENTRYDLGW_szEntry : Int32 = 257
+
 pub const OFF_RASDIALDLG_dwError : Int32 = 28
 
 pub const OFF_RASDIALDLG_dwFlags : Int32 = 12

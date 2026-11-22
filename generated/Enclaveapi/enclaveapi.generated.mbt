@@ -84,6 +84,37 @@ pub const OFF_TRUSTLET_BINDING_DATA_Reserved1 : Int = 44
 pub const OFF_TRUSTLET_BINDING_DATA_Reserved2 : Int = 48
 
 ///|
+/// Fixed inline array length of `ENCLAVE_IDENTITY.AuthorId`.
+pub const LEN_ENCLAVE_IDENTITY_AuthorId : Int = 32
+///|
+/// Element byte size of `ENCLAVE_IDENTITY.AuthorId`.
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_AuthorId : Int = 1
+///|
+/// Fixed inline array length of `ENCLAVE_IDENTITY.FamilyId`.
+pub const LEN_ENCLAVE_IDENTITY_FamilyId : Int = 16
+///|
+/// Element byte size of `ENCLAVE_IDENTITY.FamilyId`.
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_FamilyId : Int = 1
+///|
+/// Fixed inline array length of `ENCLAVE_IDENTITY.ImageId`.
+pub const LEN_ENCLAVE_IDENTITY_ImageId : Int = 16
+///|
+/// Element byte size of `ENCLAVE_IDENTITY.ImageId`.
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_ImageId : Int = 1
+///|
+/// Fixed inline array length of `ENCLAVE_IDENTITY.OwnerId`.
+pub const LEN_ENCLAVE_IDENTITY_OwnerId : Int = 32
+///|
+/// Element byte size of `ENCLAVE_IDENTITY.OwnerId`.
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_OwnerId : Int = 1
+///|
+/// Fixed inline array length of `ENCLAVE_IDENTITY.UniqueId`.
+pub const LEN_ENCLAVE_IDENTITY_UniqueId : Int = 32
+///|
+/// Element byte size of `ENCLAVE_IDENTITY.UniqueId`.
+pub const ELEM_SIZE_ENCLAVE_IDENTITY_UniqueId : Int = 1
+
+///|
 /// Win32 API `CallEnclave` (`vertdll.dll`).
 /// Calls a function within an enclave.
 /// - `lp_parameter`: ptr (addr; 0=NULL)

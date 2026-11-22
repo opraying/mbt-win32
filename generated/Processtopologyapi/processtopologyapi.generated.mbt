@@ -34,6 +34,94 @@ pub const OFF_SYSTEM_CPU_SET_INFORMATION_Type : Int = 4
 ///|
 /// `offsetof(SYSTEM_CPU_SET_INFORMATION, Anonymous)` (x64 bytes).
 pub const OFF_SYSTEM_CPU_SET_INFORMATION_Anonymous : Int = 8
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, CpuSet)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_CpuSet : Int = 8
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Id)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Id : Int = 8
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Group)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Group : Int = 12
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, LogicalProcessorIndex)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_LogicalProcessorIndex : Int = 14
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, CoreIndex)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_CoreIndex : Int = 15
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, LastLevelCacheIndex)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_LastLevelCacheIndex : Int = 16
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, NumaNodeIndex)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_NumaNodeIndex : Int = 17
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, EfficiencyClass)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_EfficiencyClass : Int = 18
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllFlags)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllFlags : Int = 19
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Reserved)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Reserved : Int = 20
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, SchedulingClass)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_SchedulingClass : Int = 20
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllocationTag)` (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocationTag : Int = 24
+
+///|
+/// Fixed inline array length of `GROUP_AFFINITY.Reserved`.
+pub const LEN_GROUP_AFFINITY_Reserved : Int = 3
+///|
+/// Element byte size of `GROUP_AFFINITY.Reserved`.
+pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Parked)` backing field (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 19
+///|
+/// Bit offset of `SYSTEM_CPU_SET_INFORMATION.Parked`.
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 0
+///|
+/// Bit length of `SYSTEM_CPU_SET_INFORMATION.Parked`.
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Parked : Int = 1
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, Allocated)` backing field (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 19
+///|
+/// Bit offset of `SYSTEM_CPU_SET_INFORMATION.Allocated`.
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 1
+///|
+/// Bit length of `SYSTEM_CPU_SET_INFORMATION.Allocated`.
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_Allocated : Int = 1
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, AllocatedToTargetProcess)` backing field (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 19
+///|
+/// Bit offset of `SYSTEM_CPU_SET_INFORMATION.AllocatedToTargetProcess`.
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 2
+///|
+/// Bit length of `SYSTEM_CPU_SET_INFORMATION.AllocatedToTargetProcess`.
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_AllocatedToTargetProcess : Int = 1
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, RealTime)` backing field (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 19
+///|
+/// Bit offset of `SYSTEM_CPU_SET_INFORMATION.RealTime`.
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 3
+///|
+/// Bit length of `SYSTEM_CPU_SET_INFORMATION.RealTime`.
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_RealTime : Int = 1
+///|
+/// `offsetof(SYSTEM_CPU_SET_INFORMATION, ReservedFlags)` backing field (x64 bytes).
+pub const OFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 19
+///|
+/// Bit offset of `SYSTEM_CPU_SET_INFORMATION.ReservedFlags`.
+pub const BITOFF_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 4
+///|
+/// Bit length of `SYSTEM_CPU_SET_INFORMATION.ReservedFlags`.
+pub const BITLEN_SYSTEM_CPU_SET_INFORMATION_ReservedFlags : Int = 4
 
 ///|
 /// Win32 API `GetProcessDefaultCpuSetMasks` (`KERNEL32.dll`).

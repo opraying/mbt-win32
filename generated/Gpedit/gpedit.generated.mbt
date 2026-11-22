@@ -205,6 +205,25 @@ pub const OFF_PRIVILEGE_SET_Control : Int = 4
 pub const OFF_PRIVILEGE_SET_Privilege : Int = 8
 
 ///|
+/// Fixed inline array length of `GROUP_POLICY_OBJECTA.szGPOName`.
+pub const LEN_GROUP_POLICY_OBJECTA_szGPOName : Int = 50
+///|
+/// Element byte size of `GROUP_POLICY_OBJECTA.szGPOName`.
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTA_szGPOName : Int = 1
+///|
+/// Fixed inline array length of `GROUP_POLICY_OBJECTW.szGPOName`.
+pub const LEN_GROUP_POLICY_OBJECTW_szGPOName : Int = 50
+///|
+/// Element byte size of `GROUP_POLICY_OBJECTW.szGPOName`.
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTW_szGPOName : Int = 2
+///|
+/// Fixed inline array length of `PRIVILEGE_SET.Privilege`.
+pub const LEN_PRIVILEGE_SET_Privilege : Int = 1
+///|
+/// Element byte size of `PRIVILEGE_SET.Privilege`.
+pub const ELEM_SIZE_PRIVILEGE_SET_Privilege : Int = 12
+
+///|
 /// Win32 API `BrowseForGPO` (`GPEDIT.dll`).
 /// The BrowseForGPO function creates a GPO browser dialog box that allows the user to open or create a GPO.
 /// - `lp_browse_info`: `*GPOBROWSEINFO` (buffer)

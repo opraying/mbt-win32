@@ -12,9 +12,40 @@ DXGIDeclareAdapterRemovalSupport = true
 [enums]
 DXGI_CREATE_FACTORY_FLAGS = true
 DXGI_FORMAT = true
+DXGI_SCALING = true
+DXGI_SWAP_EFFECT = true
+DXGI_ALPHA_MODE = true
 
 [interfaces]
-names = ["IDXGIObject", "IDXGIFactory", "IDXGIFactory1", "IDXGIAdapter", "IDXGIAdapter1"]
+names = [
+  "IDXGIObject",
+  "IDXGIFactory",
+  "IDXGIFactory1",
+  "IDXGIFactory2",
+  "IDXGIAdapter",
+  "IDXGIAdapter1",
+  "IDXGIDevice",
+  "IDXGIDevice1",
+  "IDXGISwapChain",
+  "IDXGISwapChain1",
+  "IDXGISwapChain3",
+  "IDXGISurface",
+  "IDXGIOutput",
+]
+
+[struct_layouts]
+DXGI_SAMPLE_DESC = true
+DXGI_RATIONAL = true
+DXGI_MODE_DESC = true
+DXGI_SWAP_CHAIN_DESC = true
+DXGI_SWAP_CHAIN_DESC1 = true
+
+[typed_structs]
+DXGI_SAMPLE_DESC = true
+DXGI_RATIONAL = true
+DXGI_MODE_DESC = true
+DXGI_SWAP_CHAIN_DESC = true
+DXGI_SWAP_CHAIN_DESC1 = true
 
 [link]
 msvc_libs = "dxgi.lib"

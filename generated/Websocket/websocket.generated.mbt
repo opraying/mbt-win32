@@ -23,6 +23,21 @@ pub const OFF_WEB_SOCKET_BUFFER_CloseStatus : Int = 0
 /// `offsetof(WEB_SOCKET_BUFFER, Data)` (x64 bytes).
 pub const OFF_WEB_SOCKET_BUFFER_Data : Int = 0
 ///|
+/// `offsetof(WEB_SOCKET_BUFFER, pbBuffer)` (x64 bytes).
+pub const OFF_WEB_SOCKET_BUFFER_pbBuffer : Int = 0
+///|
+/// `offsetof(WEB_SOCKET_BUFFER, pbReason)` (x64 bytes).
+pub const OFF_WEB_SOCKET_BUFFER_pbReason : Int = 0
+///|
+/// `offsetof(WEB_SOCKET_BUFFER, ulBufferLength)` (x64 bytes).
+pub const OFF_WEB_SOCKET_BUFFER_ulBufferLength : Int = 8
+///|
+/// `offsetof(WEB_SOCKET_BUFFER, ulReasonLength)` (x64 bytes).
+pub const OFF_WEB_SOCKET_BUFFER_ulReasonLength : Int = 8
+///|
+/// `offsetof(WEB_SOCKET_BUFFER, usStatus)` (x64 bytes).
+pub const OFF_WEB_SOCKET_BUFFER_usStatus : Int = 12
+///|
 /// `offsetof(WEB_SOCKET_PROPERTY, Type)` (x64 bytes).
 pub const OFF_WEB_SOCKET_PROPERTY_Type : Int = 0
 ///|

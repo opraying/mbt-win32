@@ -2,6 +2,18 @@
 package "opraying/win32/Nb30"
 
 // Values
+pub const ELEM_SIZE_NCB_ncb_callname : Int32 = 1
+
+pub const ELEM_SIZE_NCB_ncb_name : Int32 = 1
+
+pub const ELEM_SIZE_NCB_ncb_reserve : Int32 = 1
+
+pub const LEN_NCB_ncb_callname : Int32 = 16
+
+pub const LEN_NCB_ncb_name : Int32 = 16
+
+pub const LEN_NCB_ncb_reserve : Int32 = 18
+
 pub const OFF_NCB_ncb_buffer : Int32 = 8
 
 pub const OFF_NCB_ncb_callname : Int32 = 18

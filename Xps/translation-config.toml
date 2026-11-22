@@ -1,0 +1,22 @@
+[unit]
+framework = "Xps"
+winmd = "_cache/Windows.Win32.winmd"
+stub = "xps.generated"
+
+[allowlist]
+StartDocW = true
+EndDoc = true
+StartPage = true
+EndPage = true
+AbortDoc = true
+PrintWindow = true
+DeviceCapabilitiesW = true
+
+[struct_layouts]
+DOCINFOW = true
+
+[typed_structs]
+DOCINFOW = true
+
+[link]
+msvc_libs = "gdi32.lib;user32.lib"

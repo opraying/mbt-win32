@@ -17,6 +17,13 @@ pub const OFF_EncoderParameters_Count : Int = 0
 pub const OFF_EncoderParameters_Parameter : Int = 8
 
 ///|
+/// Fixed inline array length of `EncoderParameters.Parameter`.
+pub const LEN_EncoderParameters_Parameter : Int = 1
+///|
+/// Element byte size of `EncoderParameters.Parameter`.
+pub const ELEM_SIZE_EncoderParameters_Parameter : Int = 32
+
+///|
 /// Win32 API `GdipBitmapGetPixel` (`gdiplus.dll`).
 /// - `bitmap`: `*GpBitmap` (buffer)
 /// - `color`: ptr (buffer)

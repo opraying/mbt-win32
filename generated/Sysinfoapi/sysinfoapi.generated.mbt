@@ -115,6 +115,15 @@ pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
 /// `offsetof(SYSTEM_INFO, Anonymous)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_Anonymous : Int = 0
 ///|
+/// `offsetof(SYSTEM_INFO, dwOemId)` (x64 bytes).
+pub const OFF_SYSTEM_INFO_dwOemId : Int = 0
+///|
+/// `offsetof(SYSTEM_INFO, wProcessorArchitecture)` (x64 bytes).
+pub const OFF_SYSTEM_INFO_wProcessorArchitecture : Int = 0
+///|
+/// `offsetof(SYSTEM_INFO, wReserved)` (x64 bytes).
+pub const OFF_SYSTEM_INFO_wReserved : Int = 2
+///|
 /// `offsetof(SYSTEM_INFO, dwPageSize)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_dwPageSize : Int = 4
 ///|
@@ -141,6 +150,13 @@ pub const OFF_SYSTEM_INFO_wProcessorLevel : Int = 44
 ///|
 /// `offsetof(SYSTEM_INFO, wProcessorRevision)` (x64 bytes).
 pub const OFF_SYSTEM_INFO_wProcessorRevision : Int = 46
+
+///|
+/// Fixed inline array length of `OSVERSIONINFOW.szCSDVersion`.
+pub const LEN_OSVERSIONINFOW_szCSDVersion : Int = 128
+///|
+/// Element byte size of `OSVERSIONINFOW.szCSDVersion`.
+pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int = 2
 
 ///|
 /// Win32 API `GetComputerNameExW` (`KERNEL32.dll`).

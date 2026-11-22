@@ -6,6 +6,18 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfo : Int32 = 2
+
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfoTitle : Int32 = 2
+
+pub const ELEM_SIZE_NOTIFYICONDATAW_szTip : Int32 = 2
+
+pub const LEN_NOTIFYICONDATAW_szInfo : Int32 = 256
+
+pub const LEN_NOTIFYICONDATAW_szInfoTitle : Int32 = 64
+
+pub const LEN_NOTIFYICONDATAW_szTip : Int32 = 128
+
 pub const NIF_GUID : UInt32 = 32
 
 pub const NIF_ICON : UInt32 = 2
@@ -79,6 +91,10 @@ pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int32 = 24
 pub const OFF_NOTIFYICONDATAW_uFlags : Int32 = 20
 
 pub const OFF_NOTIFYICONDATAW_uID : Int32 = 16
+
+pub const OFF_NOTIFYICONDATAW_uTimeout : Int32 = 816
+
+pub const OFF_NOTIFYICONDATAW_uVersion : Int32 = 816
 
 pub const SIZEOF_NOTIFYICONDATAW : Int32 = 976
 

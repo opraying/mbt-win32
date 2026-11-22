@@ -842,6 +842,104 @@ pub fn ComPtr::callf_f32(
   win32_com_callf_f32_ffi(self, slot, a0, a1, a2, a3, a4, a5, fp_mask)
 }
 
+extern "C" fn win32_is_arm64_ffi() -> Int = "win32_is_arm64"
+
+///|
+/// `true` when the native C runtime was compiled for ARM64 (`_M_ARM64` / `__aarch64__`).
+pub fn is_arm64() -> Bool {
+  win32_is_arm64_ffi() != 0
+}
+
+///|
+/// Win32 `PROPERTYKEY` / `DEVPROPKEY` (20 bytes: 16-byte `fmtid` GUID + 4-byte `pid`).
+pub const SIZEOF_PROPERTYKEY : Int = 20
+
+///|
+pub(all) struct PropertyKey {
+  fmtid : Guid
+  pid : UInt32
+}
+
+///|
+pub extend PropertyKey with Eq::{equal, not_equal}
+
+///|
+pub impl Eq for PropertyKey with equal(self, other) {
+  self.fmtid == other.fmtid && self.pid == other.pid
+}
+
+///|
+pub impl Hash for PropertyKey with hash_combine(self, hasher) {
+  hasher.combine(self.fmtid)
+  hasher.combine_uint(self.pid)
+}
+
+///|
+pub extend PropertyKey with Hash::{hash_combine, hash}
+
+///|
+pub impl Show for PropertyKey with output(self, logger) {
+  logger.write_string("PropertyKey(\{self.fmtid}, \{self.pid})")
+}
+
+///|
+pub extend PropertyKey with Show::{output, to_string}
+
+///|
+pub impl @debug.Debug for PropertyKey with to_repr(self) {
+  @debug.Repr::ctor("PropertyKey", [
+    (Some("fmtid"), @debug.Repr::string(self.fmtid.to_string())),
+    (Some("pid"), @debug.Repr::string(self.pid.to_string())),
+  ])
+}
+
+///|
+pub extend PropertyKey with @debug.Debug::{to_repr}
+
+///|
+pub fn PropertyKey::new(fmtid : Guid, pid : UInt32) -> PropertyKey {
+  { fmtid, pid }
+}
+
+///|
+pub fn PropertyKey::to_bytes(self : PropertyKey) -> Bytes {
+  let buf = FixedArray::make(20, b'\x00')
+  let g = self.fmtid.to_bytes()
+  for i in 0..<16 {
+    buf[i] = g[i]
+  }
+  write_u32_le(buf, 16, self.pid)
+  Bytes::from_array(buf)
+}
+
+///|
+pub fn PropertyKey::from_bytes(b : Bytes, off? : Int = 0) -> PropertyKey? {
+  if off < 0 || off + 20 > b.length() {
+    return None
+  }
+  let slice = Bytes::makei(16, i => b[off + i])
+  match Guid::from_bytes(slice) {
+    Some(fmtid) => Some({ fmtid, pid: read_u32_le(b, off + 16) })
+    None => None
+  }
+}
+
+///|
+/// Trait implemented by generated COM interface wrappers to enable generic
+/// `com_cast` / `ComPtr::query_as[T]`.
+pub(open) trait ComInterface {
+  com_iid(Unit) -> Guid
+  com_from_ptr(ComPtr) -> Self
+}
+
+///|
+/// Query a `ComPtr` for typed COM interface `T`.
+pub fn[T : ComInterface] ComPtr::query_as(
+  self : ComPtr,
+) -> T raise Win32Failure {
+  T::com_from_ptr(self.query_interface(T::com_iid(())))
+}
+
 ///|
 /// Like `callf_i64` for methods returning `DOUBLE` (`r8`).
 pub fn ComPtr::callf_f64(

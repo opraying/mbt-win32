@@ -4,9 +4,9 @@ package "opraying/win32/Win32Tools"
 // Values
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const EMIT_SCHEMA : String = "25"
+pub const EMIT_SCHEMA : String = "26"
 
-pub const IR_CACHE_SCHEMA : String = "wir10"
+pub const IR_CACHE_SCHEMA : String = "wir11"
 
 pub const PARAM_FLAG_ARRAY : Int32 = 0x20000
 
@@ -22,7 +22,7 @@ pub const WIN32_DOCS_PATH : String = "_cache/win32-docs.tsv"
 
 pub const WINRT_DOCS_PATH : String = "_cache/winrt-docs.tsv"
 
-pub const WINRT_EMIT_SCHEMA : String = "20"
+pub const WINRT_EMIT_SCHEMA : String = "21"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 
@@ -52,7 +52,7 @@ pub fn emit_lazy_c(UnitIr, String, Array[String], Map[String, Int32], renames? :
 
 pub fn emit_link_json(UnitIr, String, Array[String]) -> String
 
-pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool, typed? : Map[String, String], min_build? : Int32, since? : Map[String, Int32]) -> String
+pub fn emit_mbt(UnitIr, String, explicit_sizes? : Map[String, Int32], renames? : Map[String, String], nogil? : Array[String], raw? : RawPtrConfig, layouts? : Array[String], offset_scope? : Bool, typed? : Map[String, String], min_build? : Int32, since? : Map[String, Int32], typed_structs? : Array[String], implement? : Array[String]) -> String
 
 pub fn emit_nogil_c(UnitIr, String, Array[String], renames? : Map[String, String], raw? : RawPtrConfig) -> String
 
@@ -98,7 +98,7 @@ pub fn infer_required_crates_for_pkg(String, Map[String, TranslationConfig]) -> 
 
 pub fn ir_cache_enabled() -> Bool
 
-pub fn ir_cache_path(String, Array[String], String, consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
+pub fn ir_cache_path(String, Array[String], String, consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> String
 
 pub fn ir_cache_reset_stats() -> Unit
 
@@ -204,9 +204,9 @@ pub fn win32_summary(String) -> String
 
 pub fn windows_release_name(Int32) -> String
 
-pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> String
+pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> String
 
-pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32) -> Bytes
+pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> Bytes
 
 pub fn winrt_class_accessor(String, String) -> String
 
@@ -245,6 +245,14 @@ pub fn write_utf8_file(String, String) -> Result[Unit, String]
 // Errors
 
 // Types and methods
+pub struct BitfieldIr {
+  struct_name : String
+  field_name : String
+  byte_offset : Int32
+  bit_offset : Int32
+  bit_length : Int32
+}
+
 pub struct ComMethodIr {
   slot : Int32
   name : String
@@ -262,6 +270,11 @@ pub struct FieldOffsetIr {
   struct_name : String
   field_name : String
   offset : Int32
+}
+
+pub struct GuidConstIr {
+  name : String
+  guid : GuidIr
 }
 
 pub struct GuidIr {
@@ -296,6 +309,12 @@ pub struct ParamIr {
   flags : Int32
 }
 pub fn ParamIr::nullable(Self) -> Bool
+
+pub struct PropertyKeyIr {
+  name : String
+  guid : GuidIr
+  pid : UInt32
+}
 
 pub struct RawPtrConfig {
   params : Map[String, Array[String]]
@@ -373,6 +392,16 @@ pub struct RtUnit {
 }
 pub fn RtUnit::from_json_text(String) -> Result[Self, String]
 
+pub struct StructFieldIr {
+  struct_name : String
+  field_name : String
+  offset : Int32
+  size : Int32
+  ty : TypeIr
+  array_len : Int32
+  elem_size : Int32
+}
+
 pub struct TranslationConfig {
   mut framework : String
   mut rdl : String
@@ -398,6 +427,10 @@ pub struct TranslationConfig {
   mut struct_closure_depth : Int32
   typed : Map[String, String]
   since : Map[String, Int32]
+  guids : Array[String]
+  property_keys : Array[String]
+  typed_structs : Array[String]
+  implement : Array[String]
 }
 
 pub struct TypeIr {
@@ -417,6 +450,10 @@ pub struct UnitIr {
   doc_urls : Map[String, String]
   last_error : Map[String, Bool]
   min_os : Map[String, String]
+  guids : Array[GuidConstIr]
+  property_keys : Array[PropertyKeyIr]
+  struct_fields : Array[StructFieldIr]
+  bitfields : Array[BitfieldIr]
 }
 pub fn UnitIr::from_hir_bytes(Bytes) -> Result[Self, String]
 pub fn UnitIr::from_json_text(String, Map[String, Int32]) -> Result[Self, String]

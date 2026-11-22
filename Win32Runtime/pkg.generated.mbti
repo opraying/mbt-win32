@@ -19,6 +19,52 @@ pub const E_NOTIMPL : Int32 = 0x80004001
 
 pub const INFINITE_TIMEOUT : UInt32 = 0xFFFFFFFF
 
+pub const SIZEOF_PROPERTYKEY : Int32 = 20
+
+pub const SUBCLASSPROC_DEFAULT : Int64 = -9223372036854775808
+
+pub const VT_ARRAY : Int32 = 0x2000
+
+pub const VT_BOOL : Int32 = 11
+
+pub const VT_BSTR : Int32 = 8
+
+pub const VT_DISPATCH : Int32 = 9
+
+pub const VT_EMPTY : Int32 = 0
+
+pub const VT_I1 : Int32 = 16
+
+pub const VT_I2 : Int32 = 2
+
+pub const VT_I4 : Int32 = 3
+
+pub const VT_I8 : Int32 = 20
+
+pub const VT_INT : Int32 = 22
+
+pub const VT_LPSTR : Int32 = 30
+
+pub const VT_LPWSTR : Int32 = 31
+
+pub const VT_NULL : Int32 = 1
+
+pub const VT_R4 : Int32 = 4
+
+pub const VT_R8 : Int32 = 5
+
+pub const VT_UI1 : Int32 = 17
+
+pub const VT_UI2 : Int32 = 18
+
+pub const VT_UI4 : Int32 = 19
+
+pub const VT_UI8 : Int32 = 21
+
+pub const VT_UINT : Int32 = 23
+
+pub const VT_UNKNOWN : Int32 = 13
+
 pub const WAIT_OBJECT_0_RAW : UInt32 = 0
 
 pub const WAIT_TIMEOUT_RAW : UInt32 = 258
@@ -44,6 +90,10 @@ pub const WINRT_SIG_U64 : String = "u8"
 pub const WNDPROC_DEFAULT : Int64 = -9223372036854775808
 
 pub fn api_contract_present(String, Int32) -> Bool
+
+pub fn arg_f32(FixedArray[UInt64], Int32) -> Float
+
+pub fn arg_f64(FixedArray[UInt64], Int32) -> Double
 
 pub fn async_action_from_com(ComPtr) -> AsyncOperation[Unit]
 
@@ -147,6 +197,8 @@ pub fn iid_async_action_completed_handler_rt() -> Guid
 
 pub fn iid_iunknown() -> Guid
 
+pub fn is_arm64() -> Bool
+
 pub fn join_thread(OwnedHandle) -> UInt32 raise Win32Failure
 
 pub fn keep_alive(Bytes) -> Unit
@@ -161,6 +213,8 @@ pub fn keep_alive_handle(OwnedHandle) -> Unit
 
 pub fn keep_alive_opt(Bytes?) -> Unit
 
+pub fn live_bstrs() -> Int32
+
 pub fn live_com_object_handlers() -> Int32
 
 pub fn live_com_objects() -> Int64
@@ -173,7 +227,13 @@ pub fn live_handles_of(HandleKind) -> Int64
 
 pub fn live_hstrings() -> Int32
 
+pub fn live_propvariants() -> Int32
+
+pub fn live_safearrays() -> Int32
+
 pub fn live_threads() -> Int32
+
+pub fn live_variants() -> Int32
 
 pub fn live_winrt_async_handlers() -> Int64
 
@@ -265,9 +325,13 @@ pub fn read_u64_le(Bytes, Int32) -> UInt64
 
 pub fn read_u64_le_fixed(FixedArray[Byte], Int32) -> UInt64
 
+pub fn register_subclassproc(UInt64, UInt64, (UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64) -> Unit
+
 pub fn register_wndproc(UInt64, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Unit
 
 pub fn registered_enum_proc_count() -> Int32
+
+pub fn registered_subclassproc_count() -> Int32
 
 pub fn registered_wndproc_count() -> Int32
 
@@ -282,6 +346,8 @@ pub fn result_from_bool(Int32) -> Result[Unit, UInt32]
 pub fn result_from_handle(UInt64) -> Result[UInt64, UInt32]
 
 pub fn result_from_hresult(Int32) -> Result[Unit, Int32]
+
+pub fn set_default_subclassproc(((UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64)?) -> Unit
 
 pub fn set_default_wndproc(((UInt64, UInt32, UInt64, UInt64) -> Int64)?) -> Unit
 
@@ -305,6 +371,8 @@ pub fn struct_copy(Bytes, Int32) -> Bytes
 
 pub fn struct_from_bits(UInt64, Int32) -> Bytes
 
+pub fn subclassproc_addr() -> UInt64
+
 pub fn succeeded(Int32) -> Bool
 
 pub fn thread_exit_code(OwnedHandle) -> UInt32 raise Win32Failure
@@ -312,6 +380,8 @@ pub fn thread_exit_code(OwnedHandle) -> UInt32 raise Win32Failure
 pub fn to_cstr(String) -> Bytes
 
 pub fn to_wide_cstr(String) -> Bytes
+
+pub fn unregister_subclassproc(UInt64, UInt64) -> Unit
 
 pub fn unregister_wndproc(UInt64) -> Unit
 
@@ -328,6 +398,8 @@ pub fn wide_cstr_ptr(Bytes) -> UInt64
 pub fn wide_cstr_ptr_opt(Bytes?) -> UInt64
 
 pub fn win32_error_to_failure(UInt32) -> Win32Failure
+
+pub fn win32_mbt_subclassproc_dispatch(UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64
 
 pub fn win32_mbt_wndproc_dispatch(UInt64, UInt32, UInt64, UInt64) -> Int64
 
@@ -457,14 +529,43 @@ pub fn AsyncWaker::close(Self) -> Unit
 pub fn AsyncWaker::new() -> (Self, UInt64) raise Win32Failure
 pub fn AsyncWaker::rearm(Self) -> Unit
 
+pub type Bstr
+pub fn Bstr::equal(Self, Self) -> Bool
+pub fn Bstr::free(Self) -> Unit
+pub fn Bstr::from_raw(UInt64) -> Self
+pub fn Bstr::from_string(String) -> Self raise Win32Failure
+pub fn Bstr::hash(Self) -> Int32
+pub fn Bstr::hash_combine(Self, Hasher) -> Unit
+pub fn Bstr::into_raw(Self) -> UInt64
+pub fn Bstr::is_empty(Self) -> Bool
+pub fn Bstr::len(Self) -> Int32
+pub fn Bstr::not_equal(Self, Self) -> Bool
+pub fn Bstr::output(Self, &Logger) -> Unit
+pub fn Bstr::raw_ptr(Self) -> UInt64
+pub fn Bstr::to_repr(Self) -> @debug.Repr
+pub fn Bstr::to_string(Self) -> String
+pub impl Eq for Bstr
+pub impl Hash for Bstr
+pub impl Show for Bstr
+pub impl @debug.Debug for Bstr
+
+pub(all) struct ComInterfaceSpec {
+  iids : Array[Guid]
+  methods : Array[(FixedArray[UInt64]) -> Unit raise Win32Failure]
+  fp_masks : Array[Int32]
+  inspectable : Bool
+}
+
 pub struct ComObject {
   // private fields
 }
 pub fn ComObject::close(Self) -> Unit
 pub fn ComObject::com(Self) -> ComPtr
+pub fn ComObject::interface_ptr(Self, Int32) -> ComPtr?
 pub fn ComObject::into_com(Self) -> ComPtr raise Win32Failure
 pub fn ComObject::is_closed(Self) -> Bool
-pub fn ComObject::new(Array[Guid], Array[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String) -> Self raise Win32Failure
+pub fn ComObject::new(Array[Guid], Array[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String, fp_masks? : Array[Int32]) -> Self raise Win32Failure
+pub fn ComObject::new_multi(Array[ComInterfaceSpec], class_name? : String) -> Self raise Win32Failure
 pub fn ComObject::ref_count(Self) -> Int32
 
 pub type ComPtr
@@ -495,6 +596,7 @@ pub fn ComPtr::hash_combine(Self, Hasher) -> Unit
 pub fn ComPtr::is_null(Self) -> Bool
 pub fn ComPtr::not_equal(Self, Self) -> Bool
 pub fn ComPtr::output(Self, &Logger) -> Unit
+pub fn[T : ComInterface] ComPtr::query_as(Self) -> T raise Win32Failure
 pub fn ComPtr::query_interface(Self, Guid) -> Self raise Win32Failure
 pub fn ComPtr::raw(Self) -> UInt64
 pub fn ComPtr::release(Self) -> UInt32
@@ -634,6 +736,47 @@ pub fn Point::to_string(Self) -> String
 pub fn Point::unpack(Int64) -> Self
 pub impl Show for Point
 
+pub type PropVariant
+pub fn PropVariant::as_bool(Self) -> Bool?
+pub fn PropVariant::as_f64(Self) -> Double?
+pub fn PropVariant::as_i32(Self) -> Int32?
+pub fn PropVariant::as_i64(Self) -> Int64?
+pub fn PropVariant::as_string(Self) -> String?
+pub fn PropVariant::as_u32(Self) -> UInt32?
+pub fn PropVariant::as_u64(Self) -> UInt64?
+pub fn PropVariant::clear(Self) -> Unit
+pub fn PropVariant::drop(Self) -> Unit
+pub fn PropVariant::empty() -> Self
+pub fn PropVariant::from_bool(Bool) -> Self
+pub fn PropVariant::from_bstr(String) -> Self raise Win32Failure
+pub fn PropVariant::from_f64(Double) -> Self
+pub fn PropVariant::from_i32(Int32) -> Self
+pub fn PropVariant::from_i64(Int64) -> Self
+pub fn PropVariant::from_lpwstr(String) -> Self raise Win32Failure
+pub fn PropVariant::from_u32(UInt32) -> Self
+pub fn PropVariant::from_u64(UInt64) -> Self
+pub fn PropVariant::raw_ptr(Self) -> UInt64
+pub fn PropVariant::vt(Self) -> Int32
+
+pub(all) struct PropertyKey {
+  fmtid : Guid
+  pid : UInt32
+}
+pub fn PropertyKey::equal(Self, Self) -> Bool
+pub fn PropertyKey::from_bytes(Bytes, off? : Int32) -> Self?
+pub fn PropertyKey::hash(Self) -> Int32
+pub fn PropertyKey::hash_combine(Self, Hasher) -> Unit
+pub fn PropertyKey::new(Guid, UInt32) -> Self
+pub fn PropertyKey::not_equal(Self, Self) -> Bool
+pub fn PropertyKey::output(Self, &Logger) -> Unit
+pub fn PropertyKey::to_bytes(Self) -> Bytes
+pub fn PropertyKey::to_repr(Self) -> @debug.Repr
+pub fn PropertyKey::to_string(Self) -> String
+pub impl Eq for PropertyKey
+pub impl Hash for PropertyKey
+pub impl Show for PropertyKey
+pub impl @debug.Debug for PropertyKey
+
 #derive(Eq, Hash, @debug.Debug)
 pub(all) struct Rect {
   left : Int32
@@ -654,6 +797,19 @@ pub fn Rect::to_repr(Self) -> @debug.Repr
 pub fn Rect::to_string(Self) -> String
 pub fn Rect::width(Self) -> Int32
 pub impl Show for Rect
+
+pub type SafeArray
+pub fn SafeArray::create_vector(Int32, Int32) -> Self raise Win32Failure
+pub fn SafeArray::destroy(Self) -> Unit
+pub fn SafeArray::from_i32_array(Array[Int32]) -> Self raise Win32Failure
+pub fn SafeArray::from_raw(UInt64) -> Self
+pub fn SafeArray::from_strings(Array[String]) -> Self raise Win32Failure
+pub fn SafeArray::into_raw(Self) -> UInt64
+pub fn SafeArray::len(Self) -> Int32
+pub fn SafeArray::raw_ptr(Self) -> UInt64
+pub fn SafeArray::to_i32_array(Self) -> Array[Int32] raise Win32Failure
+pub fn SafeArray::to_strings(Self) -> Array[String] raise Win32Failure
+pub fn SafeArray::vartype(Self) -> Int32
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) struct Size {
@@ -703,6 +859,30 @@ pub fn ThreadScope::close(Self) -> Unit
 pub fn ThreadScope::enter() -> Self
 pub fn ThreadScope::is_open(Self) -> Bool
 
+pub type Variant
+pub fn Variant::as_bool(Self) -> Bool?
+pub fn Variant::as_com(Self) -> ComPtr?
+pub fn Variant::as_f64(Self) -> Double?
+pub fn Variant::as_i32(Self) -> Int32?
+pub fn Variant::as_i64(Self) -> Int64?
+pub fn Variant::as_string(Self) -> String?
+pub fn Variant::as_u32(Self) -> UInt32?
+pub fn Variant::as_u64(Self) -> UInt64?
+pub fn Variant::clear(Self) -> Unit
+pub fn Variant::drop(Self) -> Unit
+pub fn Variant::empty() -> Self
+pub fn Variant::from_bool(Bool) -> Self
+pub fn Variant::from_com(ComPtr) -> Self
+pub fn Variant::from_f32(Float) -> Self
+pub fn Variant::from_f64(Double) -> Self
+pub fn Variant::from_i32(Int32) -> Self
+pub fn Variant::from_i64(Int64) -> Self
+pub fn Variant::from_string(String) -> Self raise Win32Failure
+pub fn Variant::from_u32(UInt32) -> Self
+pub fn Variant::from_u64(UInt64) -> Self
+pub fn Variant::raw_ptr(Self) -> UInt64
+pub fn Variant::vt(Self) -> Int32
+
 pub struct WinRtDelegate {
   // private fields
 }
@@ -719,6 +899,8 @@ pub type DelegateHandler = (UInt64, UInt64) -> Int32
 
 pub type EnumProc = (UInt64) -> Bool raise Win32Failure
 
+pub type SubclassProc = (UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64
+
 pub type ThreadProc = () -> UInt32
 
 pub type Win32Error = UInt32
@@ -726,3 +908,7 @@ pub type Win32Error = UInt32
 pub type WndProc = (UInt64, UInt32, UInt64, UInt64) -> Int64
 
 // Traits
+pub(open) trait ComInterface {
+  fn com_iid(Unit) -> Guid
+  fn com_from_ptr(ComPtr) -> Self
+}

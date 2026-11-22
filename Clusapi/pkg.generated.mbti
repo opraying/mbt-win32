@@ -6,6 +6,14 @@ import {
 }
 
 // Values
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szCSDVersion : Int32 = 2
+
+pub const ELEM_SIZE_CLUSTERVERSIONINFO_szVendorId : Int32 = 2
+
+pub const LEN_CLUSTERVERSIONINFO_szCSDVersion : Int32 = 64
+
+pub const LEN_CLUSTERVERSIONINFO_szVendorId : Int32 = 64
+
 pub const OFF_CLUSTERVERSIONINFO_BuildNumber : Int32 = 8
 
 pub const OFF_CLUSTERVERSIONINFO_MajorVersion : Int32 = 4

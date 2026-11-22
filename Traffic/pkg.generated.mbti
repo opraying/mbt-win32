@@ -2,6 +2,18 @@
 package "opraying/win32/Traffic"
 
 // Values
+pub const ELEM_SIZE_ENUMERATION_BUFFER_FlowName : Int32 = 2
+
+pub const ELEM_SIZE_ENUMERATION_BUFFER_GenericFilter : Int32 = 24
+
+pub const ELEM_SIZE_TC_GEN_FLOW_TcObjects : Int32 = 8
+
+pub const LEN_ENUMERATION_BUFFER_FlowName : Int32 = 256
+
+pub const LEN_ENUMERATION_BUFFER_GenericFilter : Int32 = 1
+
+pub const LEN_TC_GEN_FLOW_TcObjects : Int32 = 1
+
 pub const OFF_ENUMERATION_BUFFER_FlowName : Int32 = 10
 
 pub const OFF_ENUMERATION_BUFFER_FlowNameLength : Int32 = 8

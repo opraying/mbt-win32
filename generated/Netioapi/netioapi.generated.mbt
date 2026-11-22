@@ -186,6 +186,136 @@ pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_OverDataLimit : Int = 9
 pub const OFF_NL_NETWORK_CONNECTIVITY_HINT_Roaming : Int = 10
 
 ///|
+/// Fixed inline array length of `MIB_IF_ROW2.Alias`.
+pub const LEN_MIB_IF_ROW2_Alias : Int = 257
+///|
+/// Element byte size of `MIB_IF_ROW2.Alias`.
+pub const ELEM_SIZE_MIB_IF_ROW2_Alias : Int = 2
+///|
+/// Fixed inline array length of `MIB_IF_ROW2.Description`.
+pub const LEN_MIB_IF_ROW2_Description : Int = 257
+///|
+/// Element byte size of `MIB_IF_ROW2.Description`.
+pub const ELEM_SIZE_MIB_IF_ROW2_Description : Int = 2
+///|
+/// Fixed inline array length of `MIB_IF_ROW2.PermanentPhysicalAddress`.
+pub const LEN_MIB_IF_ROW2_PermanentPhysicalAddress : Int = 32
+///|
+/// Element byte size of `MIB_IF_ROW2.PermanentPhysicalAddress`.
+pub const ELEM_SIZE_MIB_IF_ROW2_PermanentPhysicalAddress : Int = 1
+///|
+/// Fixed inline array length of `MIB_IF_ROW2.PhysicalAddress`.
+pub const LEN_MIB_IF_ROW2_PhysicalAddress : Int = 32
+///|
+/// Element byte size of `MIB_IF_ROW2.PhysicalAddress`.
+pub const ELEM_SIZE_MIB_IF_ROW2_PhysicalAddress : Int = 1
+///|
+/// Fixed inline array length of `MIB_IF_TABLE2.Table`.
+pub const LEN_MIB_IF_TABLE2_Table : Int = 1
+///|
+/// Element byte size of `MIB_IF_TABLE2.Table`.
+pub const ELEM_SIZE_MIB_IF_TABLE2_Table : Int = 1352
+///|
+/// `offsetof(MIB_IF_ROW2, HardwareInterface)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_HardwareInterface : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.HardwareInterface`.
+pub const BITOFF_MIB_IF_ROW2_HardwareInterface : Int = 0
+///|
+/// Bit length of `MIB_IF_ROW2.HardwareInterface`.
+pub const BITLEN_MIB_IF_ROW2_HardwareInterface : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, FilterInterface)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_FilterInterface : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.FilterInterface`.
+pub const BITOFF_MIB_IF_ROW2_FilterInterface : Int = 1
+///|
+/// Bit length of `MIB_IF_ROW2.FilterInterface`.
+pub const BITLEN_MIB_IF_ROW2_FilterInterface : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, ConnectorPresent)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_ConnectorPresent : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.ConnectorPresent`.
+pub const BITOFF_MIB_IF_ROW2_ConnectorPresent : Int = 2
+///|
+/// Bit length of `MIB_IF_ROW2.ConnectorPresent`.
+pub const BITLEN_MIB_IF_ROW2_ConnectorPresent : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, NotAuthenticated)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_NotAuthenticated : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.NotAuthenticated`.
+pub const BITOFF_MIB_IF_ROW2_NotAuthenticated : Int = 3
+///|
+/// Bit length of `MIB_IF_ROW2.NotAuthenticated`.
+pub const BITLEN_MIB_IF_ROW2_NotAuthenticated : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, NotMediaConnected)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_NotMediaConnected : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.NotMediaConnected`.
+pub const BITOFF_MIB_IF_ROW2_NotMediaConnected : Int = 4
+///|
+/// Bit length of `MIB_IF_ROW2.NotMediaConnected`.
+pub const BITLEN_MIB_IF_ROW2_NotMediaConnected : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, Paused)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_Paused : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.Paused`.
+pub const BITOFF_MIB_IF_ROW2_Paused : Int = 5
+///|
+/// Bit length of `MIB_IF_ROW2.Paused`.
+pub const BITLEN_MIB_IF_ROW2_Paused : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, LowPower)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_LowPower : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.LowPower`.
+pub const BITOFF_MIB_IF_ROW2_LowPower : Int = 6
+///|
+/// Bit length of `MIB_IF_ROW2.LowPower`.
+pub const BITLEN_MIB_IF_ROW2_LowPower : Int = 1
+///|
+/// `offsetof(MIB_IF_ROW2, EndPointInterface)` backing field (x64 bytes).
+pub const OFF_MIB_IF_ROW2_EndPointInterface : Int = 1152
+///|
+/// Bit offset of `MIB_IF_ROW2.EndPointInterface`.
+pub const BITOFF_MIB_IF_ROW2_EndPointInterface : Int = 7
+///|
+/// Bit length of `MIB_IF_ROW2.EndPointInterface`.
+pub const BITLEN_MIB_IF_ROW2_EndPointInterface : Int = 1
+///|
+/// `offsetof(NET_LUID_LH, Reserved)` backing field (x64 bytes).
+pub const OFF_NET_LUID_LH_Reserved : Int = 0
+///|
+/// Bit offset of `NET_LUID_LH.Reserved`.
+pub const BITOFF_NET_LUID_LH_Reserved : Int = 0
+///|
+/// Bit length of `NET_LUID_LH.Reserved`.
+pub const BITLEN_NET_LUID_LH_Reserved : Int = 24
+///|
+/// `offsetof(NET_LUID_LH, NetLuidIndex)` backing field (x64 bytes).
+pub const OFF_NET_LUID_LH_NetLuidIndex : Int = 0
+///|
+/// Bit offset of `NET_LUID_LH.NetLuidIndex`.
+pub const BITOFF_NET_LUID_LH_NetLuidIndex : Int = 24
+///|
+/// Bit length of `NET_LUID_LH.NetLuidIndex`.
+pub const BITLEN_NET_LUID_LH_NetLuidIndex : Int = 24
+///|
+/// `offsetof(NET_LUID_LH, IfType)` backing field (x64 bytes).
+pub const OFF_NET_LUID_LH_IfType : Int = 0
+///|
+/// Bit offset of `NET_LUID_LH.IfType`.
+pub const BITOFF_NET_LUID_LH_IfType : Int = 48
+///|
+/// Bit length of `NET_LUID_LH.IfType`.
+pub const BITLEN_NET_LUID_LH_IfType : Int = 16
+
+///|
 /// Win32 API `CancelMibChangeNotify2` (`IPHLPAPI.dll`).
 /// Deregisters for change notifications for IP interface changes, IP address changes, IP route changes, Teredo port changes, and when the unicast IP address table is stable and can be retrieved.
 /// - Since: Windows Vista

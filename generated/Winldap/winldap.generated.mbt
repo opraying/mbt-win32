@@ -20,6 +20,18 @@ pub const SIZEOF_LDAPMessage : Int = 72
 /// `offsetof(LDAP, ld_sb)` (x64 bytes).
 pub const OFF_LDAP_ld_sb : Int = 0
 ///|
+/// `offsetof(LDAP, sb_sd)` (x64 bytes).
+pub const OFF_LDAP_sb_sd : Int = 0
+///|
+/// `offsetof(LDAP, Reserved1)` (x64 bytes).
+pub const OFF_LDAP_Reserved1 : Int = 8
+///|
+/// `offsetof(LDAP, sb_naddr)` (x64 bytes).
+pub const OFF_LDAP_sb_naddr : Int = 56
+///|
+/// `offsetof(LDAP, Reserved2)` (x64 bytes).
+pub const OFF_LDAP_Reserved2 : Int = 64
+///|
 /// `offsetof(LDAP, ld_host)` (x64 bytes).
 pub const OFF_LDAP_ld_host : Int = 88
 ///|
@@ -106,6 +118,25 @@ pub const OFF_LDAPMessage_lm_eom : Int = 63
 ///|
 /// `offsetof(LDAPMessage, ConnectionReferenced)` (x64 bytes).
 pub const OFF_LDAPMessage_ConnectionReferenced : Int = 64
+
+///|
+/// Fixed inline array length of `LDAP.Reserved1`.
+pub const LEN_LDAP_Reserved1 : Int = 41
+///|
+/// Element byte size of `LDAP.Reserved1`.
+pub const ELEM_SIZE_LDAP_Reserved1 : Int = 1
+///|
+/// Fixed inline array length of `LDAP.Reserved2`.
+pub const LEN_LDAP_Reserved2 : Int = 24
+///|
+/// Element byte size of `LDAP.Reserved2`.
+pub const ELEM_SIZE_LDAP_Reserved2 : Int = 1
+///|
+/// Fixed inline array length of `LDAP.Reserved3`.
+pub const LEN_LDAP_Reserved3 : Int = 25
+///|
+/// Element byte size of `LDAP.Reserved3`.
+pub const ELEM_SIZE_LDAP_Reserved3 : Int = 1
 
 ///|
 /// Win32 API `LdapGetLastError` (`WLDAP32.dll`).

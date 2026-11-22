@@ -65,6 +65,10 @@ test "wir3 roundtrip preserves constants and struct_offsets" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let bytes = ir.to_hir_bytes()
   let back = match UnitIr::from_hir_bytes(bytes) {
@@ -155,6 +159,10 @@ test "emit_mbt emits sorted constants and scoped struct offsets" {
     doc_urls: Map([]),
     last_error: Map([]),
     min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
   }
   let mbt = emit_mbt(ir, "Winuser")
   assert_true(mbt.contains("pub const SIZEOF_RECT : Int = 16"))

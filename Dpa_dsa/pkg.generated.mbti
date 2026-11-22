@@ -32,7 +32,7 @@ pub fn set_ptr(UInt64, Int32, UInt64) -> Result[Unit, UInt32]
 
 pub fn set_ptr_w(Bytes, UInt64) -> Result[Unit, UInt32]
 
-pub fn str__set_ptr(Bytes, psz? : String) -> Bool
+pub fn str_set_ptr(Bytes, psz? : String) -> Bool
 
 pub fn try_clone(UInt64) -> Result[UInt64, UInt32]
 

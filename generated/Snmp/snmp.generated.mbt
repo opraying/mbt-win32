@@ -35,8 +35,44 @@ pub const SIZEOF_SnmpVarBindList : Int = 12
 /// `offsetof(AsnAny, asnType)` (x64 bytes).
 pub const OFF_AsnAny_asnType : Int = 0
 ///|
+/// `offsetof(AsnAny, address)` (x64 bytes).
+pub const OFF_AsnAny_address : Int = 4
+///|
+/// `offsetof(AsnAny, arbitrary)` (x64 bytes).
+pub const OFF_AsnAny_arbitrary : Int = 4
+///|
 /// `offsetof(AsnAny, asnValue)` (x64 bytes).
 pub const OFF_AsnAny_asnValue : Int = 4
+///|
+/// `offsetof(AsnAny, bits)` (x64 bytes).
+pub const OFF_AsnAny_bits : Int = 4
+///|
+/// `offsetof(AsnAny, counter)` (x64 bytes).
+pub const OFF_AsnAny_counter : Int = 4
+///|
+/// `offsetof(AsnAny, counter64)` (x64 bytes).
+pub const OFF_AsnAny_counter64 : Int = 4
+///|
+/// `offsetof(AsnAny, gauge)` (x64 bytes).
+pub const OFF_AsnAny_gauge : Int = 4
+///|
+/// `offsetof(AsnAny, number)` (x64 bytes).
+pub const OFF_AsnAny_number : Int = 4
+///|
+/// `offsetof(AsnAny, object)` (x64 bytes).
+pub const OFF_AsnAny_object : Int = 4
+///|
+/// `offsetof(AsnAny, sequence)` (x64 bytes).
+pub const OFF_AsnAny_sequence : Int = 4
+///|
+/// `offsetof(AsnAny, string)` (x64 bytes).
+pub const OFF_AsnAny_string : Int = 4
+///|
+/// `offsetof(AsnAny, ticks)` (x64 bytes).
+pub const OFF_AsnAny_ticks : Int = 4
+///|
+/// `offsetof(AsnAny, unsigned32)` (x64 bytes).
+pub const OFF_AsnAny_unsigned32 : Int = 4
 ///|
 /// `offsetof(AsnObjectIdentifier, idLength)` (x64 bytes).
 pub const OFF_AsnObjectIdentifier_idLength : Int = 0

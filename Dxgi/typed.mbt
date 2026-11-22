@@ -5,23 +5,7 @@
 /// `IDXGIObject` / `IDXGIFactory` / `IDXGIFactory1` / `IDXGIAdapter` / `IDXGIAdapter1`
 /// are auto-projected in `dxgi.generated.mbt`.
 
-///|
-/// `IID_IDXGIFactory2` = `{50c83a1c-e072-4c48-87b0-3630fa36a6d0}`.
-pub fn iid_idxgi_factory2() -> @Win32Runtime.Guid {
-  @Win32Runtime.Guid::new(
-    0x50c83a1cU,
-    0xe072,
-    0x4c48,
-    b'\x87',
-    b'\xb0',
-    b'\x36',
-    b'\x30',
-    b'\xfa',
-    b'\x36',
-    b'\xa6',
-    b'\xd0',
-  )
-}
+// `iid_idxgi_factory2()` and `IDXGIFactory2` are auto-generated in `dxgi.generated.mbt`.
 
 ///|
 #cfg(platform="windows")
