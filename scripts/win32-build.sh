@@ -9,19 +9,37 @@ TOOLS_EXE="${ROOT}/_build/native/debug/build/Win32Tools/Win32Tools.exe"
 usage() {
   cat <<'USAGE'
 Usage:
-  ./scripts/win32-build.sh generate [Pkg ...] [--with-deps] [-j N|--jobs N]
-  ./scripts/win32-build.sh build [Pkg]
-  ./scripts/win32-build.sh run [Pkg]
+  ./scripts/win32-build.sh generate [Pkg ...] [--with-deps] [-j N|--jobs N] [--force]
+  ./scripts/win32-build.sh check    [Pkg ...]
+  ./scripts/win32-build.sh test     [Pkg ...]
+  ./scripts/win32-build.sh build    <path>
+  ./scripts/win32-build.sh run      <path>
+  ./scripts/win32-build.sh pack     [--generate] [--check] [-j N]
 
-generate  — moon run Win32Tools -- generate ...
-            With Pkg: only those packages; --with-deps adds [required-crates].
-            With no Pkg: all packages that have translation-config.toml.
-            With -j N (or WIN32_GEN_JOBS): parallelize by required-crates topo waves,
-            reusing one built Win32Tools.exe (≤N batches per wave).
-build/run — moon build/run (on Windows: use vcvars64 first)
+Commands:
+  generate  — Run Win32Tools to emit generated/<Pkg>/*.generated.mbt and symlinks.
+              With Pkg: only those packages; --with-deps adds [required-crates].
+              With no Pkg: all configured packages (defaults to -j 8 waves).
+              With --force: ignore _cache/emit-stamps/ for the selected packages.
+  check     — Run ONE `moon check --deny-warn --warn-list -29 --target native`
+              (whole module when no Pkg given, or named Pkg ... in one process).
+  test      — Run host unit tests (default: Win32Tools Win32Runtime Winsock2
+              WinRT Winhttp Win32Async).
+  build/run — moon build/run --target native (on Windows: use vcvars64 first).
+  pack      — Stage consumer SDK tarball under _release/ via scripts/pack-sdk.sh.
 
 See BUILD.md for timings and caches.
 USAGE
+}
+
+CHECK_FLAGS=(--deny-warn --warn-list -29)
+DEFAULT_TEST_PKGS=(Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async)
+
+strip_pkg_prefix() {
+  local p="$1"
+  p="${p#opraying/win32/}"
+  p="${p#win32/}"
+  echo "${p}"
 }
 
 ensure_winmd() {
@@ -137,8 +155,10 @@ shift
 case "$CMD" in
   generate)
     ensure_winmd
-    JOBS="${WIN32_GEN_JOBS:-0}"
+    JOBS="${WIN32_GEN_JOBS:-}"
     WITH_DEPS=0
+    WITH_INFERRED=0
+    FORCE=0
     PKGS=()
     while [[ $# -gt 0 ]]; do
       case "$1" in
@@ -162,6 +182,14 @@ case "$CMD" in
           WITH_DEPS=1
           shift
           ;;
+        --with-inferred-deps)
+          WITH_INFERRED=1
+          shift
+          ;;
+        --force)
+          FORCE=1
+          shift
+          ;;
         --help|-h)
           usage
           exit 0
@@ -172,14 +200,30 @@ case "$CMD" in
           exit 1
           ;;
         *)
-          PKGS+=("$1")
+          PKGS+=("$(strip_pkg_prefix "$1")")
           shift
           ;;
       esac
     done
+    if [[ -z "${JOBS}" ]]; then
+      if [[ ${#PKGS[@]} -eq 0 ]]; then
+        JOBS=8
+      else
+        JOBS=1
+      fi
+    fi
     if ! [[ "${JOBS}" =~ ^[0-9]+$ ]]; then
       echo "error: jobs must be a non-negative integer (got: ${JOBS})" >&2
       exit 1
+    fi
+    if [[ "${FORCE}" -eq 1 ]]; then
+      if [[ ${#PKGS[@]} -eq 0 || "${WITH_DEPS}" -eq 1 || "${WITH_INFERRED}" -eq 1 ]]; then
+        rm -f _cache/emit-stamps/*.stamp
+      else
+        for p in "${PKGS[@]}"; do
+          rm -f "_cache/emit-stamps/${p}.stamp"
+        done
+      fi
     fi
     if [[ "${JOBS}" -gt 1 ]]; then
       run_generate_parallel "${JOBS}" "${WITH_DEPS}" "${PKGS[@]+"${PKGS[@]}"}"
@@ -191,8 +235,42 @@ case "$CMD" in
       if [[ "${WITH_DEPS}" -eq 1 ]]; then
         args+=(--with-deps)
       fi
+      if [[ "${WITH_INFERRED}" -eq 1 ]]; then
+        args+=(--with-inferred-deps)
+      fi
       moon run Win32Tools --target native -- generate ${args[@]+"${args[@]}"}
     fi
+    ;;
+  check)
+    PKGS=()
+    for a in "$@"; do
+      case "$a" in
+        --help|-h) usage; exit 0 ;;
+        *) PKGS+=("$(strip_pkg_prefix "$a")") ;;
+      esac
+    done
+    if [[ ${#PKGS[@]} -eq 0 ]]; then
+      moon check "${CHECK_FLAGS[@]}" --target native
+    else
+      moon check "${CHECK_FLAGS[@]}" --target native "${PKGS[@]}"
+    fi
+    ;;
+  test)
+    PKGS=()
+    for a in "$@"; do
+      case "$a" in
+        --help|-h) usage; exit 0 ;;
+        *) PKGS+=("$(strip_pkg_prefix "$a")") ;;
+      esac
+    done
+    if [[ ${#PKGS[@]} -eq 0 ]]; then
+      PKGS=("${DEFAULT_TEST_PKGS[@]}")
+    fi
+    test_args=()
+    for p in "${PKGS[@]}"; do
+      test_args+=(-p "opraying/win32/${p}")
+    done
+    moon test --target native "${test_args[@]}"
     ;;
   build)
     PKG="${1:-examples/hello}"
@@ -202,8 +280,16 @@ case "$CMD" in
     PKG="${1:-examples/hello}"
     moon run --target native "${PKG}"
     ;;
-  *)
+  pack)
+    exec ./scripts/pack-sdk.sh "$@"
+    ;;
+  -h|--help|help)
     usage
+    exit 0
+    ;;
+  *)
+    echo "error: unknown command '${CMD}'" >&2
+    usage >&2
     exit 1
     ;;
 esac

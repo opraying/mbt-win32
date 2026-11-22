@@ -37,10 +37,10 @@ Twin of the Apple bindings repo (`opraying/objc2`): same packaging habits, diffe
 | `Sysinfoapi/` `Errhandlingapi/` … | One package per windows-rs `metadata/win32/*.rdl` stem (PascalCase). **Sys** = `*.generated.mbt`; optional Typed = other `*.mbt` |
 | `generated/<Pkg>/` | Single copy of **Sys** stubs; package dirs hold symlinks |
 | `metadata/win32/*.rdl` | Optional / fallback authoring (windows-rs) |
-| `scripts/win32-build.sh` | generate / build / run front end |
+| `scripts/win32-build.sh` | unified generate / check / test / build / run / pack front end |
 | `scripts/new-app.sh` | scaffold a new `examples/<name>/` app importing `opraying/win32/...` |
 | `scripts/prebuild.mjs` | Extra `.lib` flags via Node.js on Windows |
-| `scripts/check-windows-cfg.sh` | Host type-check of `#cfg(platform="windows")` code (cfg-swapped scratch worktree); part of `scripts/ci.sh` |
+| `scripts/check-windows-cfg.sh` | Host type-check of `#cfg(platform="windows")` code (persistent `_build/win32-cfgswap` mirror via `scripts/sync-windows-cfg.py`); part of `scripts/ci.sh` |
 
 MoonBit never links DLLs by name from `moon.pkg` for the common case: MSVC already pulls `kernel32.lib`. Extra libs go through prebuild `link_configs` (objc2 `-framework` pattern).
 
@@ -51,16 +51,33 @@ Build/generate costs: `BUILD.md`.
 
 `/* skip */` / empty allowlist is a **triage list**, not permission to ignore the API forever.
 
-## Build
+## Forced recipes (pick the closest row; do not invent moon loops)
 
-```bash
-# Mac (or any host): generate
-./scripts/win32-build.sh generate Sysinfoapi --with-deps
-./scripts/win32-build.sh generate              # all configured packages
-moon run Win32Tools --target native -- --readmes   # refresh <Pkg>/README.md only
+| # | Situation | Command (run from repo root) | Forbidden substitutes |
+| --- | --- | --- | --- |
+| R1 | Inner loop: one package after a translator / allowlist / `translation-config.toml` edit | `./scripts/win32-build.sh generate <Pkg> --with-deps` then `./scripts/win32-build.sh check` | `for p in …; generate $p`; `ci.sh` |
+| R2 | Emitter schema bump, IR schema bump, or regenerate everything | `./scripts/win32-build.sh generate -j 8` then `./scripts/win32-build.sh check` | serial `generate` with no `-j`; per-package generate; `rm -rf _cache` unless schema changed |
+| R3 | “Did I break types?” after a small MoonBit edit, no generate | `./scripts/win32-build.sh check` | per-package `moon check` loop; whole `ci.sh` |
+| R4 | Host unit tests (`Win32Tools`, `Win32Runtime`, `Winsock2`, `WinRT`, `Winhttp`, `Win32Async`) | `./scripts/win32-build.sh test` | — |
+| R5 | Tree / symlink / import invariants | `./scripts/check-tree.sh` | — |
+| R6 | PR / release gate (**once**, at the end; includes `check-windows-cfg.sh`) | `./scripts/ci.sh` | `ci.sh` after every file save; chaining `ci.sh && test-sdk-consumer.sh` repeatedly |
+| R7 | Consumer SDK tarball | `./scripts/win32-build.sh pack --check` | packing without `--check` when preparing a release |
+| R11 | Windows link/run | `./scripts/win-remote.sh` (needs `WIN32_SSH_HOST` + `WIN32_REMOTE_DIR`) | expecting `moon run` on macOS to link Win32 |
+| R14 | Ignore generate stamps (debug skip logic) | `./scripts/win32-build.sh generate … --force` | deleting `_cache/` as the first move |
+| R15 | README-only refresh | `moon run Win32Tools --target native -- --readmes` | a full generate |
 
-# Windows + vcvars64: compile/run
-moon build examples/hello --target native
-```
+### Loop bans (do not)
+
+- Do **not** loop `for p in …; generate "$p"` or `for p in …; moon check "$p"`. `win32-build.sh check` is ONE `moon check` process, and `win32-build.sh generate` defaults to `-j 8` waves for all packages.
+- Do **not** wrap commands in `direnv exec <repo>` when `.envrc` is already allowed.
+- Do **not** `rm -rf _build` or `_cache` to “make sure”.
+- Do **not** run `ci.sh` in a watch/save loop (run once at the end of a change).
+
+### Emitter & performance guardrails (ongoing development)
+
+- **Write-if-changed & symlink preservation**: `Win32Tools` and `scripts/sync-windows-cfg.py` must only write files when content differs and must check `readlink` before touching symlinks so warm `moon check` (~0.41s) and `check-windows-cfg.sh` (~0.96s) stay incremental.
+- **Prebuilt wave Tools & caches**: `scripts/win32-build.sh generate` (default `-j 8` on full runs) builds `Win32Tools` once (`moon build Win32Tools --target native --quiet`) and runs wave batches directly against the built executable; keep WIR2 + emit-stamp caches intact.
+- **Regression check**: After editing `scripts/{win32-build,ci,pack-sdk,check-windows-cfg}.sh`, `scripts/sync-windows-cfg.py`, or `Win32Tools/` emitters/caches, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only win32 --compare ../../mbt-platforms/.bench/after-opt.json`.
+- **Integration sessions**: Follow R1–R15 strictly; keep `WIN32_SSH_HOST`, `WIN32_SSH_PASS`, and machine-local paths out of this repo.
 
 **Generate on Mac; link/run on Windows.** There is no cross native target.

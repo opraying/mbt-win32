@@ -143,6 +143,15 @@ int32_t win32_write_utf8_file(moonbit_string_t path, moonbit_string_t contents) 
   char *data = mbt_string_to_utf8(contents, &n);
   FILE *f;
   if (!fname || !data) { free(fname); free(data); return 1; }
+  {
+    size_t cur_n = 0;
+    char *cur = read_file(fname, &cur_n);
+    if (cur) {
+      int same = (cur_n == n && (n == 0 || memcmp(cur, data, n) == 0));
+      free(cur);
+      if (same) { free(fname); free(data); return 0; }
+    }
+  }
   f = fopen(fname, "wb");
   if (!f) { free(fname); free(data); return 2; }
   if (n && fwrite(data, 1, n, f) != n) { fclose(f); free(fname); free(data); return 3; }

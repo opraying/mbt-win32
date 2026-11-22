@@ -8,21 +8,26 @@
 # Usage:
 #   ./scripts/pack-sdk.sh                 # pack current tree (requires generated/)
 #   ./scripts/pack-sdk.sh --generate      # generate -j8 first, then pack
+#   ./scripts/pack-sdk.sh --check         # verify tree + 0-warning check before pack
 #   ./scripts/pack-sdk.sh --dereference   # dereference symlinks (Windows-friendly)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 DO_GENERATE=0
+DO_CHECK=0
 DEREFERENCE=0
 JOBS="${WIN32_PACK_JOBS:-8}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --generate) DO_GENERATE=1; shift ;;
+    --check) DO_CHECK=1; shift ;;
     --dereference|-L) DEREFERENCE=1; shift ;;
     -j|--jobs) JOBS="$2"; shift 2 ;;
+    -j*) JOBS="${1#-j}"; shift ;;
+    --jobs=*) JOBS="${1#--jobs=}"; shift ;;
     -h|--help)
-      sed -n '2,13p' "$0"
+      sed -n '2,14p' "$0"
       exit 0
       ;;
     *)
@@ -42,7 +47,8 @@ PY
 NAME="win32-${VERSION}"
 OUT_ROOT="_release"
 TARBALL="${OUT_ROOT}/${NAME}.tar.gz"
-TMP="$(mktemp -d "${TMPDIR:-/tmp}/win32-pack.XXXXXX")"
+mkdir -p "${OUT_ROOT}"
+TMP="$(mktemp -d "${OUT_ROOT}/.pack.XXXXXX")"
 STAGE="${TMP}/${NAME}"
 trap 'rm -rf "${TMP}"' EXIT
 
@@ -56,31 +62,43 @@ if [[ ! -d generated/Sysinfoapi ]]; then
   exit 1
 fi
 
+if [[ "${DO_CHECK}" -eq 1 ]]; then
+  echo "==> check-tree + win32-build.sh check"
+  ./scripts/check-tree.sh
+  ./scripts/win32-build.sh check
+fi
+
 echo "==> staging ${STAGE}"
 mkdir -p "${STAGE}"
 
-# Copy top-level metadata, docs, scripts, runtime, foundation, and all packages
+COPY_LIST=()
 for top_file in moon.mod .moonignore README.md LICENSE* AGENTS.md BUILD.md; do
   if [[ -e "${top_file}" ]]; then
-    cp -a "${top_file}" "${STAGE}/"
+    COPY_LIST+=("${top_file}")
   fi
 done
-cp -a scripts Win32Runtime Foundation generated "${STAGE}/"
-
-# Copy every package directory (preserving symlinks to ../generated/<Pkg>/)
+COPY_LIST+=(scripts Win32Runtime Foundation generated)
 for pkg_file in */moon.pkg; do
   pkg="${pkg_file%%/*}"
   case "${pkg}" in
     Win32Tools|Win32Runtime|Foundation|examples) continue ;;
   esac
-  cp -a "${pkg}" "${STAGE}/"
+  COPY_LIST+=("${pkg}")
 done
+cp -a "${COPY_LIST[@]}" "${STAGE}/"
 
-mkdir -p "${OUT_ROOT}"
 if [[ "${DEREFERENCE}" -eq 1 ]]; then
-  tar -chzf "${TARBALL}" -C "${TMP}" "${NAME}"
+  if command -v pigz >/dev/null 2>&1; then
+    tar -chf - -C "${TMP}" "${NAME}" | pigz -1 > "${TARBALL}"
+  else
+    GZIP=-1 tar -chzf "${TARBALL}" -C "${TMP}" "${NAME}"
+  fi
 else
-  tar -czf "${TARBALL}" -C "${TMP}" "${NAME}"
+  if command -v pigz >/dev/null 2>&1; then
+    tar -cf - -C "${TMP}" "${NAME}" | pigz -1 > "${TARBALL}"
+  else
+    GZIP=-1 tar -czf "${TARBALL}" -C "${TMP}" "${NAME}"
+  fi
 fi
 SIZE="$(du -h "${TARBALL}" | awk '{print $1}')"
 echo "==> packed ${TARBALL} (${SIZE})"

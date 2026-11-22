@@ -34,7 +34,7 @@ A bare `generate` with no args walks every package that has `translation-config.
 # Batch
 ./scripts/win32-build.sh generate Sysinfoapi Errhandlingapi Fileapi
 
-# Full configured set (serial)
+# Full configured set (defaults to -j 8 waves; pass -j 1 for serial)
 ./scripts/win32-build.sh generate
 
 # Full / selected, parallel by required-crates topo waves (objc2 style)
@@ -48,16 +48,18 @@ moon run Win32Tools --target native -- --print-waves
 moon run Win32Tools --target native -- --print-deps Namedpipeapi Winreg
 ```
 
-| Mode | When | Typical wall |
+| Mode | When | Measured wall (this machine) |
 | --- | --- | --- |
-| `generate Pkg` (stamp hit) | Accidental re-run | **~0.2s** |
-| `generate` all (stamp hit) | No emitter change | **~0.3s** |
-| `generate -j N` (WIR2 warm, stamps cold) | Emitter / allowlist change across many pkgs | often faster than serial |
-| `generate Pkg` (WIR2 warm, stamp cold) | Allowlist/emit tweak | ~1–3s |
-| Cold winmd parse (no WIR2) | New allowlist / new machine | seconds–tens of s per pkg (winmd mmap + `@json.parse`) |
-| Full cold after `rm -rf _cache` | Schema bump | tens of s for current pkgs |
+| `./scripts/win32-build.sh check` (warm, 1 moon process) | Inner-loop type-check (R3) | **~0.41s** (named subset: **~0.11s**) |
+| `./scripts/win32-build.sh generate Winuser --force` (WIR warm, stamp cold) | Single-pkg allowlist/emit tweak (R1/R14) | **~0.91s** |
+| `./scripts/win32-build.sh generate -j 8` (all pkgs, stamp hit) | Full generate default (R2) | **~0.59s** (full `--force`: **~1.51s**) |
+| `./scripts/check-windows-cfg.sh` (persistent `_build/win32-cfgswap` mirror via `scripts/sync-windows-cfg.py`) | Host check of Windows branches | **~0.96s** warm (cold: ~14s once) |
+| `./scripts/win32-build.sh test` (host unit tests) | Unit test gate (R4) | **~1.18s** |
+| `./scripts/win32-build.sh pack --check` (stage + tar + check) | Consumer SDK tarball (R7) | **~2.37s** |
+| `./scripts/ci.sh` (tree + 161 tests + 1 check + 1 windows-cfg check) | PR gate once at end (R6) | **~3–4s** warm |
+| Cold winmd parse (no WIR cache) | New allowlist / new machine | seconds–tens of s per pkg |
 
-`--with-deps` is **forward** only (Pkg → `[required-crates]`). It does **not** rebuild dependents. `--print-deps` lists toml + type-inferred deps (`*FOO` → owner pkg) and writes `_cache/deps/<Pkg>.required.txt` (never rewrites toml); `--with-inferred-deps` optionally merges inferred into the generate closure.
+`--with-deps` is **forward** only (Pkg → `[required-crates]`). It does **not** rebuild dependents. Pass `--force` (R14) to ignore `_cache/emit-stamps/` without deleting `_cache/win32-ir/` or `_cache/Windows.Win32.winmd`. When no packages are named, `./scripts/win32-build.sh generate` defaults to `-j 8` waves. `--print-deps` lists toml + type-inferred deps (`*FOO` → owner pkg) and writes `_cache/deps/<Pkg>.required.txt` (never rewrites toml); `--with-inferred-deps` optionally merges inferred into the generate closure.
 
 `-j N` / `WIN32_GEN_JOBS`: build `Win32Tools` once → `--print-waves` (Kahn from `[required-crates]`) → per wave, split packages into ≤N batches and run `_build/.../Win32Tools.exe generate Pkg...` in parallel (one process per batch; avoids repeated `moon run` / `_build` races).
 
@@ -126,19 +128,22 @@ bridges `AsyncOperation[T]` to `moonbitlang/core/async`; it needs
 + `link.json` (stamp-cached like Win32 packages; bump `WINRT_EMIT_SCHEMA` on emitter changes).
 Details: `Win32Tools/TRANSLATOR.md` § WinRT projection.
 
-## Test / check
+## Test / check (forced recipes)
 
-```bash
-# Tools (any host)
-moon test -p opraying/win32/Win32Tools --target native
+| # | Situation | Command |
+| --- | --- | --- |
+| R1 | Inner loop (one package) | `./scripts/win32-build.sh generate <Pkg> --with-deps` then `./scripts/win32-build.sh check` |
+| R2 | Regenerate all | `./scripts/win32-build.sh generate -j 8` then `./scripts/win32-build.sh check` |
+| R3 | Whole-module type-check (1 moon process) | `./scripts/win32-build.sh check` |
+| R4 | Host unit tests (`Win32Tools`, `Win32Runtime`, `Winsock2`, `WinRT`, `Winhttp`, `Win32Async`) | `./scripts/win32-build.sh test` |
+| R5 | Tree invariants | `./scripts/check-tree.sh` |
+| R6 | PR gate (once; includes `check-windows-cfg.sh`) | `./scripts/ci.sh` |
+| R7 | Consumer SDK tarball | `./scripts/win32-build.sh pack --check` |
+| R11 | Windows link/run | `./scripts/win-remote.sh` |
+| R14 | Ignore generate stamps | `./scripts/win32-build.sh generate … --force` |
+| R15 | Refresh package READMEs only | `moon run Win32Tools --target native -- --readmes` |
 
-# Scaffold a new example app
-./scripts/new-app.sh my_app
-
-# Windows + vcvars64
-moon build examples/hello --target native
-moon build examples/file_smoke --target native
-```
+Scaffold a new example app: `./scripts/new-app.sh my_app`. On Windows + vcvars64: `./scripts/win32-build.sh build examples/hello`.
 
 ## Error style (Typed wrappers)
 
