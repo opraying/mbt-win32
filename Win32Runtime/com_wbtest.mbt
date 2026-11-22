@@ -204,3 +204,26 @@ test "ComPtr by-value struct ABI: hidden return pointer and struct args" {
   assert_eq(p.release(), 0U)
   assert_eq(win32_test_mock_com_live(), base_mock)
 }
+
+///|
+test "co_initialize_apartment and co_create_instance host fallback" {
+  assert_eq(CLSCTX_INPROC_SERVER, 0x1U)
+  assert_eq(CLSCTX_ALL, 0x17U)
+  let init_res = try {
+    co_initialize_apartment()
+    0
+  } catch {
+    HResultError(hr) => hr
+    _ => 0
+  }
+  assert_eq(init_res, (0x80004001U).reinterpret_as_int())
+  co_uninitialize()
+  let inst_res = try {
+    let _ = co_create_instance(iid_iunknown(), iid_iunknown())
+    0
+  } catch {
+    HResultError(hr) => hr
+    _ => 0
+  }
+  assert_eq(inst_res, (0x80004001U).reinterpret_as_int())
+}

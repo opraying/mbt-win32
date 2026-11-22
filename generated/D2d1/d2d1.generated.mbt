@@ -46,6 +46,11 @@ pub const SIZEOF_D2D1_BRUSH_PROPERTIES : Int = 28
 /// Docs: <https://learn.microsoft.com/windows/win32/Direct2D/d2d1-color-f>
 pub const SIZEOF_D2D1_COLOR_F : Int = 16
 ///|
+/// `sizeof(D2D1_CREATION_PROPERTIES)` (x64 bytes).
+/// Specifies the options with which the Direct2D device, factory, and device context are created.
+/// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1_1/ns-d2d1_1-d2d1_creation_properties>
+pub const SIZEOF_D2D1_CREATION_PROPERTIES : Int = 12
+///|
 /// `sizeof(D2D1_DRAWING_STATE_DESCRIPTION)` (x64 bytes).
 /// Describes the drawing state of a render target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_drawing_state_description>
@@ -295,6 +300,15 @@ pub const OFF_D2D1_COLOR_F_b : Int = 8
 ///|
 /// `offsetof(D2D1_COLOR_F, a)` (x64 bytes).
 pub const OFF_D2D1_COLOR_F_a : Int = 12
+///|
+/// `offsetof(D2D1_CREATION_PROPERTIES, threadingMode)` (x64 bytes).
+pub const OFF_D2D1_CREATION_PROPERTIES_threadingMode : Int = 0
+///|
+/// `offsetof(D2D1_CREATION_PROPERTIES, debugLevel)` (x64 bytes).
+pub const OFF_D2D1_CREATION_PROPERTIES_debugLevel : Int = 4
+///|
+/// `offsetof(D2D1_CREATION_PROPERTIES, options)` (x64 bytes).
+pub const OFF_D2D1_CREATION_PROPERTIES_options : Int = 8
 ///|
 /// `offsetof(D2D1_DRAWING_STATE_DESCRIPTION, antialiasMode)` (x64 bytes).
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION_antialiasMode : Int = 0
@@ -1105,6 +1119,26 @@ pub const D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE : Int32 = 2
 ///|
 /// Win32 constant `D2D1_RENDER_TARGET_USAGE_NONE`.
 pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
+
+///|
+/// Win32 API `D2D1CreateDevice` (`d2d1.dll`).
+/// Creates a new Direct2D device associated with the provided DXGI device.
+/// - `creation_properties`: `*D2D1_CREATION_PROPERTIES` (addr; optional, 0=NULL)
+/// - `d2d_device`: `*ID2D1Device` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1_1/nf-d2d1_1-d2d1createdevice>
+#cfg(platform="windows")
+#borrow(d2d_device)
+pub extern "C" fn d2d1_create_device(dxgi_device : UInt64, creation_properties : UInt64, d2d_device : Bytes) -> Int32 = "D2D1CreateDevice"
+
+///|
+/// Win32 API `D2D1CreateDeviceContext` (`d2d1.dll`).
+/// Creates a new Direct2D device context associated with a DXGI surface.
+/// - `creation_properties`: `*D2D1_CREATION_PROPERTIES` (addr; optional, 0=NULL)
+/// - `d2d_device_context`: `*ID2D1DeviceContext` (buffer)
+/// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1_1/nf-d2d1_1-d2d1createdevicecontext>
+#cfg(platform="windows")
+#borrow(d2d_device_context)
+pub extern "C" fn d2d1_create_device_context(dxgi_surface : UInt64, creation_properties : UInt64, d2d_device_context : Bytes) -> Int32 = "D2D1CreateDeviceContext"
 
 ///|
 /// Win32 API `D2D1CreateFactory` (`d2d1.dll`).

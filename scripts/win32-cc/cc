@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ARCH_RAW="${WIN32_ARCH:-${MBT_TARGET:-x86_64}}"
+ARCH_LOWER="$(printf '%s' "${ARCH_RAW}" | tr '[:upper:]' '[:lower:]')"
+case "${ARCH_LOWER}" in
+  *aarch64*|*arm64*)
+    ARCH="aarch64"
+    ;;
+  *)
+    ARCH="x86_64"
+    ;;
+esac
+
+USE_MSVC=0
+if [[ "${WIN32_TOOLCHAIN:-}" == "msvc" || -n "${XWIN_DIR:-}" || -n "${XWIN_SDK_DIR:-}" ]]; then
+  USE_MSVC=1
+fi
+
+XWIN_BASE="${XWIN_DIR:-${XWIN_SDK_DIR:-}}"
+
+# Pass through version/target probes cleanly.
+if [[ $# -eq 1 ]]; then
+  case "$1" in
+    -dumpmachine)
+      if [[ "${USE_MSVC}" -eq 1 ]]; then
+        echo "${ARCH}-pc-windows-msvc"
+      else
+        echo "${ARCH}-windows-gnu"
+      fi
+      exit 0
+      ;;
+    --version|-v)
+      if [[ "${USE_MSVC}" -eq 1 ]]; then
+        CLANG_BIN="${CLANG:-$(command -v clang 2>/dev/null || ls -d /nix/store/*llvm*/bin/clang /nix/store/*clang*/bin/clang 2>/dev/null | tail -1 || true)}"
+        if [[ -n "${CLANG_BIN}" && -x "${CLANG_BIN}" ]]; then
+          exec "${CLANG_BIN}" "--target=${ARCH}-pc-windows-msvc" "$1"
+        fi
+      fi
+      ZIG_BIN="${ZIG:-$(command -v zig 2>/dev/null || ls -d /nix/store/*zig*/bin/zig 2>/dev/null | tail -1 || true)}"
+      if [[ -n "${ZIG_BIN}" && -x "${ZIG_BIN}" ]]; then
+        exec "${ZIG_BIN}" cc -target "${ARCH}-windows-gnu" "$1"
+      fi
+      ;;
+  esac
+fi
+
+# Pass 1: classify compile vs link and whether compiling MoonBit's runtime C files.
+is_compile=0
+is_runtime_c=0
+for arg in "$@"; do
+  case "${arg}" in
+    -c|-E|-M|-MM)
+      is_compile=1
+      ;;
+    */lib/runtime/*.c)
+      is_runtime_c=1
+      ;;
+  esac
+done
+
+# Pass 2: filter host-only flags and (in zig/gnu mode) translate bare *.lib tokens.
+filtered=()
+skip_next=0
+for arg in "$@"; do
+  if [[ "${skip_next}" -eq 1 ]]; then
+    skip_next=0
+    continue
+  fi
+  case "${arg}" in
+    -arch)
+      skip_next=1
+      continue
+      ;;
+    -lm|-lpthread|-ldl)
+      continue
+      ;;
+    -DMOONBIT_ALLOW_STACKTRACE)
+      if [[ "${is_runtime_c}" -eq 1 ]]; then
+        continue
+      fi
+      ;;
+  esac
+
+  if [[ "${USE_MSVC}" -eq 0 && "${arg}" != */* && "${arg}" != *\\* && ! -e "${arg}" ]]; then
+    arg_lower="$(printf '%s' "${arg}" | tr '[:upper:]' '[:lower:]')"
+    if [[ "${arg_lower}" == *.lib ]]; then
+      stem="${arg_lower%.lib}"
+      filtered+=("-l${stem}")
+      continue
+    fi
+  fi
+
+  filtered+=("${arg}")
+done
+
+if [[ "${USE_MSVC}" -eq 1 ]]; then
+  if [[ -z "${XWIN_BASE}" ]]; then
+    echo "win32-cc/cc: WIN32_TOOLCHAIN=msvc requires XWIN_DIR or XWIN_SDK_DIR" >&2
+    exit 1
+  fi
+  CLANG_BIN="${CLANG:-$(command -v clang 2>/dev/null || ls -d /nix/store/*llvm*/bin/clang /nix/store/*clang*/bin/clang 2>/dev/null | tail -1 || true)}"
+  if [[ -z "${CLANG_BIN}" || ! -x "${CLANG_BIN}" ]]; then
+    echo "win32-cc/cc: clang not found for MSVC/xwin mode" >&2
+    exit 1
+  fi
+  LLD_LINK_BIN="${LLD_LINK:-$(command -v lld-link 2>/dev/null || ls -d /nix/store/*llvm*/bin/lld-link /nix/store/*lld*/bin/lld-link 2>/dev/null | tail -1 || true)}"
+  if [[ -n "${LLD_LINK_BIN}" ]]; then
+    export PATH="$(dirname "${LLD_LINK_BIN}"):${PATH}"
+  fi
+
+  msvc_flags=(
+    "--target=${ARCH}-pc-windows-msvc"
+    "-D_MT"
+    "-Xclang" "--dependent-lib=libcmt"
+    "-isystem" "${XWIN_BASE}/crt/include"
+    "-isystem" "${XWIN_BASE}/sdk/include/ucrt"
+    "-isystem" "${XWIN_BASE}/sdk/include/um"
+    "-isystem" "${XWIN_BASE}/sdk/include/shared"
+  )
+  link_flags=()
+  if [[ "${is_compile}" -eq 0 ]]; then
+    link_flags+=(
+      "-fuse-ld=lld"
+      "-Wl,/libpath:${XWIN_BASE}/crt/lib/${ARCH}"
+      "-Wl,/libpath:${XWIN_BASE}/sdk/lib/ucrt/${ARCH}"
+      "-Wl,/libpath:${XWIN_BASE}/sdk/lib/um/${ARCH}"
+      "ws2_32.lib"
+      "advapi32.lib"
+      "userenv.lib"
+      "ntdll.lib"
+      "bcrypt.lib"
+      "crypt32.lib"
+      "secur32.lib"
+      "shell32.lib"
+      "ole32.lib"
+      "oleaut32.lib"
+      "uuid.lib"
+    )
+    if [[ "${WIN32_SUBSYSTEM:-}" == "windows" ]]; then
+      link_flags+=("-Wl,/subsystem:windows")
+    fi
+  fi
+  exec "${CLANG_BIN}" "${msvc_flags[@]}" ${filtered[@]+"${filtered[@]}"} ${link_flags[@]+"${link_flags[@]}"}
+fi
+
+ZIG_BIN="${ZIG:-$(command -v zig 2>/dev/null || ls -d /nix/store/*zig*/bin/zig 2>/dev/null | tail -1 || true)}"
+if [[ -z "${ZIG_BIN}" || ! -x "${ZIG_BIN}" ]]; then
+  echo "win32-cc/cc: zig not found (set ZIG=/path/to/zig)" >&2
+  exit 1
+fi
+
+zig_flags=()
+if [[ "${is_runtime_c}" -eq 1 ]]; then
+  zig_flags+=(
+    "-D_MSC_VER=1930"
+    "-D_MSC_EXTENSIONS"
+    "-D__CRT__NO_INLINE=1"
+    "-DSO_REUSE_MULTICASTPORT=0x3007"
+    "-fms-extensions"
+    "-Wno-unknown-pragmas"
+  )
+fi
+
+link_flags=()
+if [[ "${is_compile}" -eq 0 ]]; then
+  link_flags+=(
+    "-lws2_32"
+    "-ladvapi32"
+    "-luserenv"
+    "-lntdll"
+    "-lbcrypt"
+    "-lcrypt32"
+    "-lsecur32"
+    "-lshell32"
+    "-lole32"
+    "-loleaut32"
+    "-luuid"
+    "-ldbghelp"
+  )
+  if [[ "${WIN32_SUBSYSTEM:-}" == "windows" ]]; then
+    link_flags+=("-Wl,--subsystem,windows")
+  fi
+fi
+
+exec "${ZIG_BIN}" cc -target "${ARCH}-windows-gnu" ${zig_flags[@]+"${zig_flags[@]}"} ${filtered[@]+"${filtered[@]}"} ${link_flags[@]+"${link_flags[@]}"}

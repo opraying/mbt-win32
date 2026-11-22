@@ -9,6 +9,10 @@ import {
 // Values
 pub const ASYNC_WAIT_INFINITE : UInt32 = 0xFFFFFFFF
 
+pub const CLSCTX_ALL : UInt32 = 0x17
+
+pub const CLSCTX_INPROC_SERVER : UInt32 = 0x1
+
 pub const E_ASYNC_CANCELED : Int32 = 0x800704C7
 
 pub const E_ASYNC_TIMEOUT : Int32 = 0x800705B4
@@ -124,6 +128,12 @@ pub fn check_win32_error(UInt32) -> Unit raise Win32Failure
 pub fn check_win32_handle(UInt64) -> UInt64 raise Win32Failure
 
 pub fn close_fd_bits(UInt64) -> Unit
+
+pub fn co_create_instance(Guid, Guid, clsctx? : UInt32) -> ComPtr raise Win32Failure
+
+pub fn co_initialize_apartment(multithreaded? : Bool) -> Unit raise Win32Failure
+
+pub fn co_uninitialize() -> Unit
 
 pub fn com_result(ComPtr) -> UInt64
 

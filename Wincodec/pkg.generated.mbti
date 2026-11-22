@@ -280,6 +280,8 @@ pub fn clsid_wic_jpeg_decoder() -> @Win32Runtime.Guid
 
 pub fn clsid_wic_png_decoder() -> @Win32Runtime.Guid
 
+pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32Failure
+
 pub fn guid_container_format_gif() -> @Win32Runtime.Guid
 
 pub fn guid_container_format_jpeg() -> @Win32Runtime.Guid

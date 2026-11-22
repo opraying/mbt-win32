@@ -14,6 +14,7 @@ Usage:
   ./scripts/win32-build.sh test     [Pkg ...]
   ./scripts/win32-build.sh build    <path>
   ./scripts/win32-build.sh run      <path>
+  ./scripts/win32-build.sh cross-build [--arch x86_64|aarch64] [Pkg]
   ./scripts/win32-build.sh pack     [--generate] [--check] [-j N]
   ./scripts/win32-build.sh publish-check
 
@@ -27,6 +28,7 @@ Commands:
   test      — Run host unit tests (default: Win32Tools Win32Runtime Winsock2
               WinRT Winhttp Win32Async).
   build/run — moon build/run --target native (on Windows: use vcvars64 first).
+  cross-build — Cross-compile a Windows PE32+ executable on macOS via zig cc.
   pack      — Stage consumer SDK tarball under _release/ via scripts/pack-sdk.sh.
   publish-check — Tree + 0-warning check + stubs present + .moonignore dry run.
 
@@ -289,6 +291,69 @@ case "$CMD" in
   run)
     PKG="${1:-examples/hello}"
     moon run --target native "${PKG}"
+    ;;
+  cross-build)
+    ARCH="x86_64"
+    PKG="examples/hello"
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        --arch)
+          if [[ $# -lt 2 ]]; then
+            echo "error: --arch requires x86_64 or aarch64" >&2
+            exit 1
+          fi
+          ARCH="$2"
+          shift 2
+          ;;
+        --arch=*)
+          ARCH="${1#--arch=}"
+          shift
+          ;;
+        -h|--help)
+          usage
+          exit 0
+          ;;
+        -*)
+          echo "error: unknown flag $1" >&2
+          usage >&2
+          exit 1
+          ;;
+        *)
+          PKG="$1"
+          shift
+          ;;
+      esac
+    done
+    case "${ARCH}" in
+      x86_64|aarch64) ;;
+      arm64) ARCH="aarch64" ;;
+      *)
+        echo "error: unsupported arch '${ARCH}' (expected x86_64 or aarch64)" >&2
+        exit 1
+        ;;
+    esac
+    WT="${ROOT}/_build/win32-cfgswap"
+    mkdir -p "${WT}"
+    rsync -a --delete \
+      --exclude '/_build/' \
+      --exclude '/_cache/' \
+      --exclude '/_release/' \
+      --exclude '/.git/' \
+      --exclude '/.direnv/' \
+      --exclude '/.worktrees/' \
+      --exclude '*.mbt' \
+      "${ROOT}/" "${WT}/"
+    python3 "${ROOT}/scripts/sync-windows-cfg.py" "${ROOT}" "${WT}"
+    chmod +x "${ROOT}/scripts/win32-cc/cc" "${ROOT}/scripts/win32-cc/ar"
+    (
+      cd "${WT}"
+      MBT_TARGET="windows-${ARCH}" \
+        WIN32_LINK_GNU="${WIN32_LINK_GNU:-1}" \
+        WIN32_ARCH="${ARCH}" \
+        MOON_CC="${ROOT}/scripts/win32-cc/cc" \
+        MOON_AR="${ROOT}/scripts/win32-cc/ar" \
+        moon build --target native --target-dir "${WT}/_build/windows-${ARCH}" "${PKG}"
+    )
     ;;
   pack)
     exec ./scripts/pack-sdk.sh "$@"

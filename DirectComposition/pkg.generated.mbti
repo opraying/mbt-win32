@@ -212,6 +212,14 @@ pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 pub const WIN32_PACKAGE : String = "DirectComposition"
 
+pub fn create_desktop_device(rendering_device? : UInt64) -> IDCompositionDesktopDevice raise @Win32Runtime.Win32Failure
+
+pub fn create_device(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn create_device2(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn create_device3(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
 pub fn iid_id_composition_clip() -> @Win32Runtime.Guid
 
 pub fn iid_id_composition_desktop_device() -> @Win32Runtime.Guid

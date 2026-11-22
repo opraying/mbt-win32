@@ -969,3 +969,64 @@ pub fn ComPtr::callf_f64(
 ) -> Double {
   win32_com_callf_f64_ffi(self, slot, a0, a1, a2, a3, a4, a5, fp_mask)
 }
+
+///|
+/// `CLSCTX_INPROC_SERVER` (`0x1`) for `co_create_instance`.
+pub const CLSCTX_INPROC_SERVER : UInt32 = 0x1U
+
+///|
+/// `CLSCTX_ALL` (`0x17`) for `co_create_instance`.
+pub const CLSCTX_ALL : UInt32 = 0x17U
+
+///|
+extern "C" fn win32_co_initialize_ex_ffi(dw_co_init : UInt32) -> Int32 = "win32_co_initialize_ex"
+
+///|
+extern "C" fn win32_co_uninitialize_ffi() -> Unit = "win32_co_uninitialize"
+
+///|
+#borrow(clsid16, iid16, out8)
+extern "C" fn win32_co_create_instance_ffi(
+  clsid16 : Bytes,
+  clsctx : UInt32,
+  iid16 : Bytes,
+  out8 : FixedArray[Byte],
+) -> Int32 = "win32_co_create_instance"
+
+///|
+/// Initialize COM on the current thread (`CoInitializeEx`).
+/// `multithreaded=false` uses `COINIT_APARTMENTTHREADED` (`0x2U`),
+/// `multithreaded=true` uses `COINIT_MULTITHREADED` (`0x0U`).
+/// Both `S_OK` (`0`) and `S_FALSE` (`1`) succeed.
+pub fn co_initialize_apartment(
+  multithreaded? : Bool = false,
+) -> Unit raise Win32Failure {
+  let flags = if multithreaded { 0x0U } else { 0x2U }
+  let hr = win32_co_initialize_ex_ffi(flags)
+  check_hresult(hr)
+}
+
+///|
+/// Uninitialize COM on the current thread (`CoUninitialize`).
+pub fn co_uninitialize() -> Unit {
+  win32_co_uninitialize_ffi()
+}
+
+///|
+/// Create a COM object via `CoCreateInstance(clsid, NULL, clsctx, iid)`.
+pub fn co_create_instance(
+  clsid : Guid,
+  iid : Guid,
+  clsctx? : UInt32 = CLSCTX_ALL,
+) -> ComPtr raise Win32Failure {
+  let clsid_b = clsid.to_bytes()
+  let iid_b = iid.to_bytes()
+  let out8 = FixedArray::make(8, b'\x00')
+  let hr = win32_co_create_instance_ffi(clsid_b, clsctx, iid_b, out8)
+  check_hresult(hr)
+  let raw = read_u64_le(Bytes::from_array(out8), 0)
+  if raw == 0UL {
+    raise HResultError((0x80004003U).reinterpret_as_int())
+  }
+  win32_com_wrap_ffi(raw)
+}

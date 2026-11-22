@@ -66,6 +66,36 @@ pub fn D2d1RectF::to_bytes(self : D2d1RectF) -> Bytes {
 }
 
 ///|
+/// `D2D1_ROUNDED_RECT` (24-byte layout: `rect: D2d1RectF` (16B) + `radius_x: Float` (4B) + `radius_y: Float` (4B)).
+pub struct D2d1RoundedRect {
+  rect : D2d1RectF
+  radius_x : Float
+  radius_y : Float
+}
+
+///|
+pub fn D2d1RoundedRect::new(
+  rect : D2d1RectF,
+  radius_x : Float,
+  radius_y : Float,
+) -> D2d1RoundedRect {
+  { rect, radius_x, radius_y }
+}
+
+///|
+/// Encode as 24-byte native `D2D1_ROUNDED_RECT` buffer.
+pub fn D2d1RoundedRect::to_bytes(self : D2d1RoundedRect) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  @Win32Runtime.write_u32_le(buf, 0, self.rect.left.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 4, self.rect.top.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 8, self.rect.right.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 12, self.rect.bottom.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 16, self.radius_x.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(buf, 20, self.radius_y.reinterpret_as_uint())
+  Bytes::from_array(buf)
+}
+
+///|
 /// Default `D2D1_RENDER_TARGET_PROPERTIES` (28 zero bytes, equivalent to
 /// `D2D1::RenderTargetProperties()`).
 pub fn render_target_properties_default() -> Bytes {
@@ -102,6 +132,37 @@ pub fn create_factory(
   ignore(iid)
   @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
   abort("unreachable")
+}
+
+///|
+/// Create an `ID2D1Device` associated with `dxgi_device` (`D2D1CreateDevice`).
+#cfg(platform="windows")
+pub fn create_device(
+  dxgi_device : @Win32Runtime.ComPtr,
+  creation_properties? : Bytes,
+) -> ID2D1Device raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(dxgi_device)
+  defer @Win32Runtime.keep_alive_opt(creation_properties)
+  let props_ptr = match creation_properties {
+    Some(p) => @Win32Runtime.bytes_ptr(p)
+    None => 0UL
+  }
+  let out = Bytes::make(8, b'\x00')
+  defer @Win32Runtime.keep_alive(out)
+  let hr = d2d1_create_device(dxgi_device.raw(), props_ptr, out)
+  @Win32Runtime.check_hresult(hr)
+  ID2D1Device::from_com_ptr(d2d_out_com(out))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn create_device(
+  dxgi_device : @Win32Runtime.ComPtr,
+  creation_properties? : Bytes,
+) -> ID2D1Device raise @Win32Runtime.Win32Failure {
+  ignore(dxgi_device)
+  ignore(creation_properties)
+  @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int())
 }
 
 ///|
@@ -200,6 +261,70 @@ pub fn ID2D1RenderTarget::stroke_rect(
   let r = rect.to_bytes()
   defer @Win32Runtime.keep_alive(r)
   self.draw_rectangle(
+    @Win32Runtime.bytes_ptr(r),
+    brush.raw_ptr(),
+    stroke_width,
+    @Win32Runtime.null_ptr(),
+  )
+}
+
+///|
+/// `ID2D1RenderTarget::FillRoundedRectangle(&rounded_rect, brush)` with buffers pinned.
+pub fn ID2D1RenderTarget::fill_rounded_rect(
+  self : ID2D1RenderTarget,
+  rounded_rect : D2d1RoundedRect,
+  brush : ID2D1SolidColorBrush,
+) -> Unit {
+  let r = rounded_rect.to_bytes()
+  defer @Win32Runtime.keep_alive(r)
+  defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
+  self.fill_rounded_rectangle(@Win32Runtime.bytes_ptr(r), brush.raw_ptr())
+}
+
+///|
+/// `ID2D1RenderTarget::DrawRoundedRectangle(&rounded_rect, brush, stroke_width, NULL)` with buffers pinned.
+pub fn ID2D1RenderTarget::stroke_rounded_rect(
+  self : ID2D1RenderTarget,
+  rounded_rect : D2d1RoundedRect,
+  brush : ID2D1SolidColorBrush,
+  stroke_width : Float,
+) -> Unit {
+  let r = rounded_rect.to_bytes()
+  defer @Win32Runtime.keep_alive(r)
+  defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
+  self.draw_rounded_rectangle(
+    @Win32Runtime.bytes_ptr(r),
+    brush.raw_ptr(),
+    stroke_width,
+    @Win32Runtime.null_ptr(),
+  )
+}
+
+///|
+/// `ID2D1DeviceContext::FillRoundedRectangle(&rounded_rect, brush)` with buffers pinned.
+pub fn ID2D1DeviceContext::fill_rounded_rect(
+  self : ID2D1DeviceContext,
+  rounded_rect : D2d1RoundedRect,
+  brush : ID2D1SolidColorBrush,
+) -> Unit {
+  let r = rounded_rect.to_bytes()
+  defer @Win32Runtime.keep_alive(r)
+  defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
+  self.fill_rounded_rectangle(@Win32Runtime.bytes_ptr(r), brush.raw_ptr())
+}
+
+///|
+/// `ID2D1DeviceContext::DrawRoundedRectangle(&rounded_rect, brush, stroke_width, NULL)` with buffers pinned.
+pub fn ID2D1DeviceContext::stroke_rounded_rect(
+  self : ID2D1DeviceContext,
+  rounded_rect : D2d1RoundedRect,
+  brush : ID2D1SolidColorBrush,
+  stroke_width : Float,
+) -> Unit {
+  let r = rounded_rect.to_bytes()
+  defer @Win32Runtime.keep_alive(r)
+  defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
+  self.draw_rounded_rectangle(
     @Win32Runtime.bytes_ptr(r),
     brush.raw_ptr(),
     stroke_width,

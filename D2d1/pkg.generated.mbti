@@ -100,6 +100,12 @@ pub const OFF_D2D1_COLOR_F_g : Int32 = 4
 
 pub const OFF_D2D1_COLOR_F_r : Int32 = 0
 
+pub const OFF_D2D1_CREATION_PROPERTIES_debugLevel : Int32 = 4
+
+pub const OFF_D2D1_CREATION_PROPERTIES_options : Int32 = 8
+
+pub const OFF_D2D1_CREATION_PROPERTIES_threadingMode : Int32 = 0
+
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_antialiasMode : Int32 = 0
 
 pub const OFF_D2D1_DRAWING_STATE_DESCRIPTION1_primitiveBlend : Int32 = 48
@@ -418,6 +424,8 @@ pub const SIZEOF_D2D1_BRUSH_PROPERTIES : Int32 = 28
 
 pub const SIZEOF_D2D1_COLOR_F : Int32 = 16
 
+pub const SIZEOF_D2D1_CREATION_PROPERTIES : Int32 = 12
+
 pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION : Int32 = 48
 
 pub const SIZEOF_D2D1_DRAWING_STATE_DESCRIPTION1 : Int32 = 56
@@ -501,6 +509,8 @@ pub fn clsid_d2d1_gaussian_blur() -> @Win32Runtime.Guid
 pub fn clsid_d2d1_scale() -> @Win32Runtime.Guid
 
 pub fn clsid_d2d1_shadow() -> @Win32Runtime.Guid
+
+pub fn create_device(@Win32Runtime.ComPtr, creation_properties? : Bytes) -> ID2D1Device raise @Win32Runtime.Win32Failure
 
 pub fn create_factory(Int32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
@@ -640,6 +650,14 @@ pub struct D2d1RectF {
 }
 pub fn D2d1RectF::new(Float, Float, Float, Float) -> Self
 pub fn D2d1RectF::to_bytes(Self) -> Bytes
+
+pub struct D2d1RoundedRect {
+  rect : D2d1RectF
+  radius_x : Float
+  radius_y : Float
+}
+pub fn D2d1RoundedRect::new(D2d1RectF, Float, Float) -> Self
+pub fn D2d1RoundedRect::to_bytes(Self) -> Bytes
 
 pub struct ID2D1Bitmap {
   // private fields
@@ -849,6 +867,7 @@ pub fn ID2D1DeviceContext::fill_mesh(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::fill_opacity_mask(Self, UInt64, UInt64, Int32, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::fill_opacity_mask_v91(Self, UInt64, UInt64, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::fill_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::fill_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidColorBrush) -> Unit
 pub fn ID2D1DeviceContext::fill_rounded_rectangle(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::flush(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::flush_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -910,6 +929,7 @@ pub fn ID2D1DeviceContext::set_text_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_unit_mode(Self, Int32) -> Unit
+pub fn ID2D1DeviceContext::stroke_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidColorBrush, Float) -> Unit
 pub fn ID2D1DeviceContext::to_id2d1_render_target(Self) -> ID2D1RenderTarget
 pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext
 pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
@@ -1468,6 +1488,7 @@ pub fn ID2D1RenderTarget::fill_mesh(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_opacity_mask(Self, UInt64, UInt64, Int32, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_rect(Self, D2d1RectF, ID2D1SolidColorBrush) -> Unit
 pub fn ID2D1RenderTarget::fill_rectangle(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1RenderTarget::fill_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidColorBrush) -> Unit
 pub fn ID2D1RenderTarget::fill_rounded_rectangle(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::flush(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::flush_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -1505,6 +1526,7 @@ pub fn ID2D1RenderTarget::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::solid_brush(Self, D2d1ColorF) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::stroke_rect(Self, D2d1RectF, ID2D1SolidColorBrush, Float) -> Unit
+pub fn ID2D1RenderTarget::stroke_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidColorBrush, Float) -> Unit
 pub fn ID2D1RenderTarget::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1RenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget

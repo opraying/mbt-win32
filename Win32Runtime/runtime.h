@@ -99,6 +99,10 @@ MOONBIT_FFI_EXPORT void *win32_com_clone(void *obj);
 MOONBIT_FFI_EXPORT uint32_t win32_com_release(void *obj);
 int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out_ptr);
 MOONBIT_FFI_EXPORT int64_t win32_live_com_ptrs(void);
+MOONBIT_FFI_EXPORT int32_t win32_co_initialize_ex(uint32_t dw_co_init);
+MOONBIT_FFI_EXPORT void win32_co_uninitialize(void);
+MOONBIT_FFI_EXPORT int32_t win32_co_create_instance(
+    const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr);
 
 /*
  * Generic COM vtable invoke trampolines (x64 fastcall / Windows ABI).

@@ -5,6 +5,8 @@ stub = "d2d1.generated"
 
 [allowlist]
 D2D1CreateFactory = true
+D2D1CreateDevice = true
+D2D1CreateDeviceContext = true
 D2D1MakeRotateMatrix = true
 D2D1MakeSkewMatrix = true
 D2D1InvertMatrix = true
@@ -61,6 +63,7 @@ D2D_RECT_F = true
 D2D_COLOR_F = true
 D2D1_PIXEL_FORMAT = true
 D2D_MATRIX_3X2_F = true
+D2D1_ROUNDED_RECT = true
 
 [typed_structs]
 D2D_POINT_2F = true

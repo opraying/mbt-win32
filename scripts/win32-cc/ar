@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ZIG_BIN="${ZIG:-$(command -v zig 2>/dev/null || ls -d /nix/store/*zig*/bin/zig 2>/dev/null | tail -1 || true)}"
+if [[ -n "${ZIG_BIN}" && -x "${ZIG_BIN}" ]]; then
+  exec "${ZIG_BIN}" ar "$@"
+fi
+
+LLVM_AR="${LLVM_AR:-$(command -v llvm-ar 2>/dev/null || ls -d /nix/store/*llvm*/bin/llvm-ar 2>/dev/null | tail -1 || true)}"
+if [[ -n "${LLVM_AR}" && -x "${LLVM_AR}" ]]; then
+  exec "${LLVM_AR}" "$@"
+fi
+
+echo "win32-cc/ar: neither zig nor llvm-ar found (set ZIG=/path/to/zig)" >&2
+exit 1

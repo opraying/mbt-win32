@@ -8,6 +8,7 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
+#include <objbase.h>
 #define WIN32_COM_CALL __stdcall
 #else
 #include <pthread.h>
@@ -54,7 +55,11 @@ static int64_t atomic_load_i64(volatile int64_t *p) {
 #ifdef _WIN32
 static INIT_ONCE g_gil_once = INIT_ONCE_STATIC_INIT;
 static CRITICAL_SECTION g_gil_cs;
+#ifdef _MSC_VER
 #define GIL_TLS __declspec(thread)
+#else
+#define GIL_TLS _Thread_local
+#endif
 
 static BOOL CALLBACK gil_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
   (void)once;
@@ -1060,6 +1065,56 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
 MOONBIT_FFI_EXPORT
 int64_t win32_live_com_ptrs(void) {
   return atomic_load_i64(&g_live_com_ptrs);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_co_initialize_ex(uint32_t dw_co_init) {
+#ifdef _WIN32
+  int32_t tok = win32_gil_release();
+  HRESULT hr = CoInitializeEx(NULL, (DWORD)dw_co_init);
+  win32_gil_restore(tok);
+  return (int32_t)hr;
+#else
+  (void)dw_co_init;
+  return (int32_t)0x80004001u; /* E_NOTIMPL */
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+void win32_co_uninitialize(void) {
+#ifdef _WIN32
+  int32_t tok = win32_gil_release();
+  CoUninitialize();
+  win32_gil_restore(tok);
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_co_create_instance(
+    const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr) {
+  if (out_ptr != NULL) {
+    uint64_t zero = 0;
+    memcpy(out_ptr, &zero, sizeof(zero));
+  }
+  if (clsid16 == NULL || iid16 == NULL || out_ptr == NULL) {
+    return (int32_t)0x80004003u; /* E_POINTER */
+  }
+#ifdef _WIN32
+  CLSID clsid;
+  IID iid;
+  memcpy(&clsid, clsid16, sizeof(CLSID));
+  memcpy(&iid, iid16, sizeof(IID));
+  void *out = NULL;
+  int32_t tok = win32_gil_release();
+  HRESULT hr = CoCreateInstance(&clsid, NULL, (DWORD)clsctx, &iid, &out);
+  win32_gil_restore(tok);
+  uint64_t out_u64 = (uint64_t)(uintptr_t)out;
+  memcpy(out_ptr, &out_u64, sizeof(out_u64));
+  return (int32_t)hr;
+#else
+  (void)clsctx;
+  return (int32_t)0x80004001u; /* E_NOTIMPL */
+#endif
 }
 
 #define COM_TRAMPOLINE_PREAMBLE(obj, slot)                                     \
