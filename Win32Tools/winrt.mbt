@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "21"
+pub const WINRT_EMIT_SCHEMA : String = "22"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -904,6 +904,93 @@ fn RtEmitter::async_map(self : RtEmitter, t : RtType, opt : Bool) -> RtMap? {
 }
 
 ///|
+/// Unwrapped `(result_type, progress_type?)` for an async return, else `None`.
+fn RtEmitter::async_result_info(
+  self : RtEmitter,
+  t : RtType,
+  opt : Bool,
+) -> (String, String?)? {
+  guard self.async_map(t, opt) is Some(mp) else { return None }
+  let prefix_p = "@Win32Runtime.AsyncOperationWithProgress["
+  if mp.mbt.has_prefix(prefix_p) && mp.mbt.has_suffix("]") {
+    let inner = mp.mbt[prefix_p.length():mp.mbt.length() - 1].to_owned()
+    match inner.rev_find(", ") {
+      Some(idx) => {
+        let ty = inner[:idx].to_owned()
+        let pty = inner[idx + 2:].to_owned()
+        return Some((ty, Some(pty)))
+      }
+      None => ()
+    }
+  }
+  let prefix_a = "@Win32Runtime.AsyncOperation["
+  if mp.mbt.has_prefix(prefix_a) && mp.mbt.has_suffix("]") {
+    let ty = mp.mbt[prefix_a.length():mp.mbt.length() - 1].to_owned()
+    return Some((ty, None))
+  }
+  None
+}
+
+///|
+/// Operation-returning name (`load_async` -> `load_op`, `open` -> `open_op`).
+fn rt_async_op_name(base : String) -> String {
+  if base.has_suffix("_async") {
+    base[:base.length() - 6].to_owned() + "_op"
+  } else {
+    base + "_op"
+  }
+}
+
+///|
+/// Emit the `async fn` awaitable companion wrapping `<op_name>`.
+fn RtEmitter::emit_async_wrapper(
+  self : RtEmitter,
+  td : RtTypeDef,
+  wrapper : String,
+  mname : String,
+  op_name : String,
+  abi : String,
+  sig_params : Array[String],
+  call_args : Array[String],
+  ret_ty : String,
+  progress_ty : String?,
+) -> Unit {
+  self.line("")
+  self.line("///|")
+  self.line("/// Await `\{td.name}::\{abi}` (`\{wrapper}::\{op_name}`).")
+  self.line(
+    "/// Cancelling the task cancels the underlying WinRT async operation.",
+  )
+  self.out.write_string(doc_line(winrt_member_summary(td.ns, td.name, abi)))
+  self.out.write_string(winrt_member_link(td.full_name(), abi))
+  let all_params = sig_params.copy()
+  match progress_ty {
+    Some(pty) => all_params.push("on_progress? : (\{pty}) -> Unit")
+    None => ()
+  }
+  let params_s = if all_params.is_empty() {
+    ""
+  } else {
+    ", " + all_params.join(", ")
+  }
+  self.line(
+    "pub async fn \{wrapper}::\{mname}(self : \{wrapper}\{params_s}) -> \{ret_ty} {",
+  )
+  self.line("  let w_op = self.\{op_name}(\{call_args.join(", ")})")
+  self.line("  defer w_op.release()")
+  match progress_ty {
+    Some(_) => {
+      self.line("  match on_progress {")
+      self.line("    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)")
+      self.line("    None => @Win32Runtime.wait_async(w_op.operation())")
+      self.line("  }")
+    }
+    None => self.line("  @Win32Runtime.wait_async(w_op)")
+  }
+  self.line("}")
+}
+
+///|
 /// Multi-field struct of plain-data fields → a generated MoonBit struct
 /// (natural x64 layout). `None` for structs holding strings / references.
 fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
@@ -1186,7 +1273,17 @@ fn RtEmitter::out_expr(
 
 ///|
 fn rt_reserved_methods() -> Array[String] {
-  ["iid", "from_com", "query", "as_com", "release", "completed_handler_iid"]
+  [
+    "iid",
+    "from_com",
+    "query",
+    "query_available",
+    "cast",
+    "as_com",
+    "as_com_ptr",
+    "release",
+    "completed_handler_iid",
+  ]
 }
 
 ///|
@@ -1561,6 +1658,12 @@ fn RtEmitter::emit_method(
       }
     _ => "(" + outs.map(o => o.mbt).join(", ") + ")"
   }
+  let mut async_info : (String, String?)? = None
+  if m.ret.k != "void" && !try_opt {
+    async_info = self.async_result_info(rt_subst(m.ret, targs), false)
+  }
+  let emit_op_async = vis == "pub " && async_info is Some(_)
+  let op_name = if emit_op_async { rt_async_op_name(mname) } else { mname }
   let kind = if propget {
     " [propget]"
   } else if m.special && m.abi.has_prefix("put_") {
@@ -1581,7 +1684,7 @@ fn RtEmitter::emit_method(
     ", " + sig_params.join(", ")
   }
   self.line(
-    "\{vis}fn \{wrapper}::\{mname}(self : \{wrapper}\{params_s}) -> \{ret_ty} raise @Win32Runtime.Win32Failure {",
+    "\{vis}fn \{wrapper}::\{op_name}(self : \{wrapper}\{params_s}) -> \{ret_ty} raise @Win32Runtime.Win32Failure {",
   )
   for s in prelude {
     self.line("  " + s)
@@ -1633,6 +1736,26 @@ fn RtEmitter::emit_method(
     _ => self.line("  (" + outs.map(o => o.expr).join(", ") + ")")
   }
   self.line("}")
+  match async_info {
+    Some((async_ty, progress_ty)) if emit_op_async => {
+      let call_args = sig_params.map(s => match s.split(" : ").next() {
+        Some(n) => n.to_owned()
+        None => s
+      })
+      self.emit_async_wrapper(
+        td,
+        wrapper,
+        mname,
+        op_name,
+        m.abi,
+        sig_params,
+        call_args,
+        async_ty,
+        progress_ty,
+      )
+    }
+    _ => ()
+  }
   if !iids {
     ()
   } else if try_opt {
@@ -1809,16 +1932,24 @@ fn RtEmitter::recv_out(
 }
 
 ///|
-/// `/// - Since: …` for a type with `[ContractVersion]` (nothing otherwise).
+/// `/// Since: …` for a type with `[ContractVersion]` above the floor (D9).
 fn RtEmitter::since_doc(self : RtEmitter, full : String) -> Unit {
   guard self.contracts.get(full) is Some((c, major)) else { return }
   if contract_above_floor(c, major, self.min_build) {
     self.line(
-      "/// - Since: \{contract_label(c, major)}. Newer than the floor (build \{self.min_build}): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.",
+      "/// Since: \{contract_label(c, major)} (floor build \{self.min_build}); older systems raise Win32Failure (is_unavailable()).",
     )
-  } else {
-    self.line("/// - Since: \{contract_label(c, major)}.")
   }
+}
+
+///|
+/// Runtime availability predicate for `full` if above the floor, else `None`.
+fn RtEmitter::contract_cond(self : RtEmitter, full : String) -> String? {
+  guard self.contracts.get(full) is Some((c, major)) else { return None }
+  if !contract_above_floor(c, major, self.min_build) {
+    return None
+  }
+  Some("@Win32Runtime.api_contract_present(\"\{c}\", \{major})")
 }
 
 ///|
@@ -1905,6 +2036,14 @@ fn RtEmitter::emit_wrapper(
   }
   self.line("  \{wrapper}::{ ptr: obj.query_interface(\{wrapper}::iid()) }")
   self.line("}")
+  if targs.is_empty() && self.contract_cond(td.full_name()) is Some(cond) {
+    self.line("")
+    self.line("///|")
+    self.line("/// Whether `\{td.name}` is available on the running Windows.")
+    self.line("pub fn \{wrapper}::query_available() -> Bool {")
+    self.line("  \{cond}")
+    self.line("}")
+  }
   self.line("")
   self.line("///|")
   self.line("/// The underlying `ComPtr` (still owned by `self`).")
@@ -1912,6 +2051,56 @@ fn RtEmitter::emit_wrapper(
     "pub fn \{wrapper}::as_com(self : \{wrapper}) -> @Win32Runtime.ComPtr {",
   )
   self.line("  self.ptr")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("/// Expose the underlying `ComPtr` for generic casting.")
+  self.line(
+    "pub fn \{wrapper}::as_com_ptr(self : \{wrapper}) -> @Win32Runtime.ComPtr {",
+  )
+  self.line("  self.ptr")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.AsComPtr for \{wrapper} with as_com_ptr(self) {",
+  )
+  self.line("  self.ptr")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.ComInterface for \{wrapper} with com_iid(_) {",
+  )
+  self.line("  \{wrapper}::iid()")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.ComInterface for \{wrapper} with com_from_ptr(p) {",
+  )
+  self.line("  \{wrapper}::from_com(p)")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("#deprecated(\"use \{wrapper}::iid / \{wrapper}::from_com\")")
+  self.line(
+    "pub extend \{wrapper} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}",
+  )
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `\{wrapper}`",
+  )
+  self.line(
+    "/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).",
+  )
+  self.line(
+    "pub fn[T : @Win32Runtime.AsComPtr] \{wrapper}::cast(x : T) -> \{wrapper}? {",
+  )
+  self.line("  try Some(\{wrapper}::query(x.as_com_ptr())) catch {")
+  self.line("    _ => None")
+  self.line("  }")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2205,6 +2394,11 @@ fn RtEmitter::emit_one(
   emitted : Map[String, String],
 ) -> Unit {
   let mname = rt_take_name(taken, winrt_method_name(m.name, m.special), m.slot)
+  if m.ret.k != "void" && !m.name.has_prefix("Try") {
+    if self.async_result_info(rt_subst(m.ret, targs), false) is Some(_) {
+      taken.set(rt_async_op_name(mname), true)
+    }
+  }
   if self.emit_method(td, wrapper, m, mname, targs) is Some((ret, _)) {
     emitted.set(mname, ret)
   }
@@ -2308,6 +2502,18 @@ fn RtEmitter::emit_family(
   self.nmethods = nm + 1
   self.out.write_string(body)
   taken.set(public, true)
+  let fam_async = if longest.ret.k != "void" {
+    self.async_result_info(rt_subst(longest.ret, targs), false)
+  } else {
+    None
+  }
+  let public_op = if fam_async is Some(_) {
+    let opn = rt_async_op_name(public)
+    taken.set(opn, true)
+    opn
+  } else {
+    public
+  }
   let all = sigs[sigs.length() - 1].1
   let base_n = sigs[0].1.length()
   let names = all.map(s => match s.split(" : ").next() { Some(n) => n.to_owned(); None => s })
@@ -2335,7 +2541,7 @@ fn RtEmitter::emit_family(
   self.out.write_string(winrt_member_link(td.full_name(), longest.abi))
   let params_s = if sig_s.is_empty() { "" } else { ", " + sig_s.join(", ") }
   self.line(
-    "pub fn \{wrapper}::\{public}(self : \{wrapper}\{params_s}) -> \{ret} raise @Win32Runtime.Win32Failure {",
+    "pub fn \{wrapper}::\{public_op}(self : \{wrapper}\{params_s}) -> \{ret} raise @Win32Runtime.Win32Failure {",
   )
   let extras = names[base_n:].to_owned()
   if extras.length() == 1 {
@@ -2358,6 +2564,26 @@ fn RtEmitter::emit_family(
     self.line("  }")
   }
   self.line("}")
+  match fam_async {
+    Some((async_ty, progress_ty)) => {
+      let call_args : Array[String] = []
+      for i, n in names {
+        call_args.push(if i < base_n { n } else { "\{n}?" })
+      }
+      self.emit_async_wrapper(
+        td,
+        wrapper,
+        public,
+        public_op,
+        longest.abi,
+        sig_s,
+        call_args,
+        async_ty,
+        progress_ty,
+      )
+    }
+    None => ()
+  }
   // IID helpers under the public name (the result type is shared).
   if self.async_map(rt_subst(longest.ret, targs), false) is Some(_) ||
     rt_subst(longest.ret, targs).k == "ginst" {
@@ -2806,6 +3032,14 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           self.line("  defer ignore(obj.release())")
           self.line("  \{w}::query(obj)")
           self.line("}")
+          if self.contract_cond(td.full_name()) is Some(cond) {
+            self.line("")
+            self.line("///|")
+            self.line("/// Whether `\{td.name}` is available on the running Windows.")
+            self.line("pub fn \{snake}_new_available() -> Bool {")
+            self.line("  \{cond}")
+            self.line("}")
+          }
         }
         None => {
           self.line(
@@ -2814,6 +3048,14 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           self.out.write_string(self.contract_guard(td.full_name(), "  "))
           self.line("  @Roapi.ro_activate_instance(\{cls_const})")
           self.line("}")
+          if self.contract_cond(td.full_name()) is Some(cond) {
+            self.line("")
+            self.line("///|")
+            self.line("/// Whether `\{td.name}` is available on the running Windows.")
+            self.line("pub fn \{snake}_new_available() -> Bool {")
+            self.line("  \{cond}")
+            self.line("}")
+          }
         }
       }
     } else {
@@ -2849,6 +3091,21 @@ fn RtEmitter::emit_factory(
         "  \{w}::from_com(@Roapi.ro_get_activation_factory(\{cls_const}, \{w}::iid()))",
       )
       self.line("}")
+      let conds : Array[String] = []
+      if self.contract_cond(td.full_name()) is Some(c1) {
+        conds.push(c1)
+      }
+      if self.contract_cond(iface) is Some(c2) && !conds.contains(c2) {
+        conds.push(c2)
+      }
+      if !conds.is_empty() {
+        self.line("")
+        self.line("///|")
+        self.line("/// Whether `\{acc}` is available on the running Windows.")
+        self.line("pub fn \{acc}_available() -> Bool {")
+        self.line("  \{conds.join(" && ")}")
+        self.line("}")
+      }
     }
     None => self.line("// \{acc}: `\{iface}` not projected in this package")
   }

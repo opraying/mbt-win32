@@ -91,7 +91,6 @@ pub const ELEM_SIZE_CATALOG_INFO_wszCatalogFile : Int = 2
 /// Acquires a handle to a catalog administrator context.
 /// - `ph_cat_admin`: ptr (buffer)
 /// - `pg_subsystem`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
@@ -104,7 +103,6 @@ pub extern "C" fn crypt_cat_admin_acquire_context(ph_cat_admin : Bytes, pg_subsy
 /// - `pg_subsystem`: `*Guid` (addr; optional, 0=NULL)
 /// - `pwsz_hash_algorithm`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_strong_hash_policy`: `*CERT_STRONG_SIGN_PARA` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminacquirecontext2>
 #cfg(platform="windows")
 #borrow(ph_cat_admin)
@@ -115,7 +113,6 @@ pub extern "C" fn crypt_cat_admin_acquire_context2(ph_cat_admin : Bytes, pg_subs
 /// Adds a catalog to the catalog database.
 /// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_select_base_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminaddcatalog>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_add_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, pwsz_select_base_name : UInt64, dw_flags : UInt32) -> Int64 = "CryptCATAdminAddCatalog"
@@ -125,7 +122,6 @@ pub extern "C" fn crypt_cat_admin_add_catalog(h_cat_admin : Int64, pwsz_catalog_
 /// Calculates the hash for a file.
 /// - `pcb_hash`: ptr (buffer)
 /// - `pb_hash`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle>
 #cfg(platform="windows")
 #borrow(pcb_hash)
@@ -136,7 +132,6 @@ pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle(h_file : UInt64, pc
 /// Calculates the hash for a file by using the specified algorithm.
 /// - `pcb_hash`: ptr (buffer)
 /// - `pb_hash`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadmincalchashfromfilehandle2>
 #cfg(platform="windows")
 #borrow(pcb_hash)
@@ -147,7 +142,6 @@ pub extern "C" fn crypt_cat_admin_calc_hash_from_file_handle2(h_cat_admin : Int6
 /// Enumerates the catalogs that contain a specified hash.
 /// - `pb_hash`: ptr (addr; 0=NULL)
 /// - `ph_prev_cat_info`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminenumcatalogfromhash>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_enum_catalog_from_hash(h_cat_admin : Int64, pb_hash : UInt64, cb_hash : UInt32, dw_flags : UInt32, ph_prev_cat_info : UInt64) -> Int64 = "CryptCATAdminEnumCatalogFromHash"
@@ -155,7 +149,6 @@ pub extern "C" fn crypt_cat_admin_enum_catalog_from_hash(h_cat_admin : Int64, pb
 ///|
 /// Win32 API `CryptCATAdminReleaseCatalogContext` (`WINTRUST.dll`).
 /// Releases a handle to a catalog context previously returned by the CryptCATAdminAddCatalog function.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecatalogcontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_release_catalog_context(h_cat_admin : Int64, h_cat_info : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseCatalogContext"
@@ -163,7 +156,6 @@ pub extern "C" fn crypt_cat_admin_release_catalog_context(h_cat_admin : Int64, h
 ///|
 /// Win32 API `CryptCATAdminReleaseContext` (`WINTRUST.dll`).
 /// Releases the handle previously assigned by the CryptCATAdminAcquireContext function.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_release_context(h_cat_admin : Int64, dw_flags : UInt32) -> Int32 = "CryptCATAdminReleaseContext"
@@ -172,7 +164,6 @@ pub extern "C" fn crypt_cat_admin_release_context(h_cat_admin : Int64, dw_flags 
 /// Win32 API `CryptCATAdminRemoveCatalog` (`WINTRUST.dll`).
 /// Deletes a catalog file and removes that catalog's entry from the Windows catalog database.
 /// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminremovecatalog>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_admin_remove_catalog(h_cat_admin : Int64, pwsz_catalog_file : UInt64, dw_flags : UInt32) -> Int32 = "CryptCATAdminRemoveCatalog"
@@ -182,7 +173,6 @@ pub extern "C" fn crypt_cat_admin_remove_catalog(h_cat_admin : Int64, pwsz_catal
 /// Retrieves the fully qualified path of the specified catalog.
 /// - `pwsz_catalog_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ps_cat_info`: `*CATALOG_INFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatadminresolvecatalogpath>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
@@ -192,7 +182,6 @@ pub extern "C" fn crypt_cat_admin_resolve_catalog_path(h_cat_admin : Int64, pwsz
 /// Win32 API `CryptCATCatalogInfoFromContext` (`WINTRUST.dll`).
 /// Retrieves catalog information from a specified catalog context.
 /// - `ps_cat_info`: `*CATALOG_INFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatcataloginfofromcontext>
 #cfg(platform="windows")
 #borrow(ps_cat_info)
@@ -201,7 +190,6 @@ pub extern "C" fn crypt_cat_catalog_info_from_context(h_cat_info : Int64, ps_cat
 ///|
 /// Win32 API `CryptCATClose` (`WINTRUST.dll`).
 /// Closes a catalog handle opened previously by the CryptCATOpen function.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatclose>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_close(h_catalog : UInt64) -> Int32 = "CryptCATClose"
@@ -210,7 +198,6 @@ pub extern "C" fn crypt_cat_close(h_catalog : UInt64) -> Int32 = "CryptCATClose"
 /// Win32 API `CryptCATEnumerateMember` (`WINTRUST.dll`).
 /// Enumerates the members of a catalog.
 /// - `p_prev_member`: `*CRYPTCATMEMBER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatenumeratemember>
 #cfg(platform="windows")
 #borrow(p_prev_member)
@@ -220,7 +207,6 @@ pub extern "C" fn crypt_cat_enumerate_member(h_catalog : UInt64, p_prev_member :
 /// Win32 API `CryptCATGetMemberInfo` (`WINTRUST.dll`).
 /// Retrieves member information from the catalog's PKCS
 /// - `pwsz_reference_tag`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatgetmemberinfo>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_get_member_info(h_catalog : UInt64, pwsz_reference_tag : UInt64) -> UInt64 = "CryptCATGetMemberInfo"
@@ -229,7 +215,6 @@ pub extern "C" fn crypt_cat_get_member_info(h_catalog : UInt64, pwsz_reference_t
 /// Win32 API `CryptCATOpen` (`WINTRUST.dll`).
 /// Opens a catalog and returns a context handle to the open catalog.
 /// - `pwsz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatopen>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_open(pwsz_file_name : UInt64, fdw_open_flags : UInt32, h_prov : UInt64, dw_public_version : UInt32, dw_encoding_type : UInt32) -> UInt64 = "CryptCATOpen"
@@ -237,7 +222,6 @@ pub extern "C" fn crypt_cat_open(pwsz_file_name : UInt64, fdw_open_flags : UInt3
 ///|
 /// Win32 API `CryptCATPersistStore` (`WINTRUST.dll`).
 /// Saves the information in the specified catalog store to an unsigned catalog file.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mscat/nf-mscat-cryptcatpersiststore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_cat_persist_store(h_catalog : UInt64) -> Int32 = "CryptCATPersistStore"

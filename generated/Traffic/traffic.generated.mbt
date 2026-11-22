@@ -125,7 +125,6 @@ pub const ELEM_SIZE_TC_GEN_FLOW_TcObjects : Int = 8
 /// The TcAddFilter function associates a new filter with an existing flow that allows packets matching the filter to be directed to the associated flow.
 /// - `p_generic_filter`: `*TC_GEN_FILTER` (buffer)
 /// - `p_filter_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddfilter>
 #cfg(platform="windows")
 #borrow(p_generic_filter, p_filter_handle)
@@ -136,7 +135,6 @@ pub extern "C" fn tc_add_filter(flow_handle : UInt64, p_generic_filter : Bytes, 
 /// The TcAddFlow function adds a new flow on the specified interface.
 /// - `p_generic_flow`: `*TC_GEN_FLOW` (buffer)
 /// - `p_flow_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddflow>
 #cfg(platform="windows")
 #borrow(p_generic_flow, p_flow_handle)
@@ -145,7 +143,6 @@ pub extern "C" fn tc_add_flow(ifc_handle : UInt64, cl_flow_ctx : UInt64, flags :
 ///|
 /// Win32 API `TcCloseInterface` (`TRAFFIC.dll`).
 /// The TcCloseInterface function closes an interface previously opened with a call to TcOpenInterface. All flows and filters on a particular interface should be closed before closing the interface with a call to TcCloseInterface.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tccloseinterface>
 #cfg(platform="windows")
 pub extern "C" fn tc_close_interface(ifc_handle : UInt64) -> UInt32 = "TcCloseInterface"
@@ -153,7 +150,6 @@ pub extern "C" fn tc_close_interface(ifc_handle : UInt64) -> UInt32 = "TcCloseIn
 ///|
 /// Win32 API `TcDeleteFilter` (`TRAFFIC.dll`).
 /// The TcDeleteFilter function deletes a filter previously added with the TcAddFilter function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeletefilter>
 #cfg(platform="windows")
 pub extern "C" fn tc_delete_filter(filter_handle : UInt64) -> UInt32 = "TcDeleteFilter"
@@ -161,7 +157,6 @@ pub extern "C" fn tc_delete_filter(filter_handle : UInt64) -> UInt32 = "TcDelete
 ///|
 /// Win32 API `TcDeleteFlow` (`TRAFFIC.dll`).
 /// The TcDeleteFlow function deletes a flow that has been added with the TcAddFlow function. Clients should delete all filters associated with a flow before deleting it, otherwise, an error will be returned and the function will not delete the flow.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeleteflow>
 #cfg(platform="windows")
 pub extern "C" fn tc_delete_flow(flow_handle : UInt64) -> UInt32 = "TcDeleteFlow"
@@ -169,7 +164,6 @@ pub extern "C" fn tc_delete_flow(flow_handle : UInt64) -> UInt32 = "TcDeleteFlow
 ///|
 /// Win32 API `TcDeregisterClient` (`TRAFFIC.dll`).
 /// The TcDeregisterClient function deregisters a client with the Traffic Control Interface (TCI).
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcderegisterclient>
 #cfg(platform="windows")
 pub extern "C" fn tc_deregister_client(client_handle : UInt64) -> UInt32 = "TcDeregisterClient"
@@ -181,7 +175,6 @@ pub extern "C" fn tc_deregister_client(client_handle : UInt64) -> UInt32 = "TcDe
 /// - `p_flow_count`: ptr (buffer)
 /// - `p_buf_size`: ptr (buffer)
 /// - `buffer`: `*ENUMERATION_BUFFER` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateflows>
 #cfg(platform="windows")
 #borrow(p_enum_handle, p_flow_count, p_buf_size, buffer)
@@ -192,7 +185,6 @@ pub extern "C" fn tc_enumerate_flows(ifc_handle : UInt64, p_enum_handle : Bytes,
 /// The TcEnumerateInterfaces function enumerates all traffic control�enabled network interfaces. Clients are notified of interface changes through the ClNotifyHandler function.
 /// - `p_buffer_size`: ptr (buffer)
 /// - `interface_buffer`: `*TC_IFC_DESCRIPTOR` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateinterfaces>
 #cfg(platform="windows")
 #borrow(p_buffer_size, interface_buffer)
@@ -202,7 +194,6 @@ pub extern "C" fn tc_enumerate_interfaces(client_handle : UInt64, p_buffer_size 
 /// Win32 API `TcGetFlowNameW` (`TRAFFIC.dll`).
 /// The TcGetFlowName function provides the name of a flow that has been created by the calling client. (Unicode)
 /// - `p_flow_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcgetflownamew>
 #cfg(platform="windows")
 pub extern "C" fn tc_get_flow_name_w(flow_handle : UInt64, str_size : UInt32, p_flow_name : UInt64) -> UInt32 = "TcGetFlowNameW"
@@ -211,7 +202,6 @@ pub extern "C" fn tc_get_flow_name_w(flow_handle : UInt64, str_size : UInt32, p_
 /// Win32 API `TcModifyFlow` (`TRAFFIC.dll`).
 /// The TcModifyFlow function modifies an existing flow. When calling TcModifyFlow, new Flowspec parameters and any traffic control objects should be filled.
 /// - `p_generic_flow`: `*TC_GEN_FLOW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcmodifyflow>
 #cfg(platform="windows")
 #borrow(p_generic_flow)
@@ -222,7 +212,6 @@ pub extern "C" fn tc_modify_flow(flow_handle : UInt64, p_generic_flow : Bytes) -
 /// The TcOpenInterface function opens an interface. (Unicode)
 /// - `p_interface_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_ifc_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcopeninterfacew>
 #cfg(platform="windows")
 #borrow(p_ifc_handle)
@@ -233,7 +222,6 @@ pub extern "C" fn tc_open_interface_w(p_interface_name : UInt64, client_handle :
 /// The TcRegisterClient function is used to register a client with the traffic control interface (TCI). The TcRegisterClient function must be the first function call a client makes to the TCI.
 /// - `client_handler_list`: `*TCI_CLIENT_FUNC_LIST` (buffer)
 /// - `p_client_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcregisterclient>
 #cfg(platform="windows")
 #borrow(client_handler_list, p_client_handle)

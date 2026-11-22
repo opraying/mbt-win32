@@ -91,6 +91,11 @@ pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with com_from_ptr(p
 pub extend IAudioEndpointVolume with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IAudioEndpointVolume with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IAudioEndpointVolume::query_interface(self : IAudioEndpointVolume, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)

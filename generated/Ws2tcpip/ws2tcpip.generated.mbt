@@ -87,7 +87,6 @@ pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
 /// Win32 API `FreeAddrInfoW` (`WS2_32.dll`).
 /// Frees address information that the GetAddrInfoW function dynamically allocates in addrinfoW structures.
 /// - `p_addr_info`: `*ADDRINFOW` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-freeaddrinfow>
 #cfg(platform="windows")
 pub extern "C" fn free_addr_info_w(p_addr_info : UInt64) -> Unit = "FreeAddrInfoW"
@@ -99,7 +98,6 @@ pub extern "C" fn free_addr_info_w(p_addr_info : UInt64) -> Unit = "FreeAddrInfo
 /// - `p_service_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_hints`: `*ADDRINFOW` (addr; optional, 0=NULL)
 /// - `pp_result`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfow>
 #cfg(platform="windows")
 #borrow(pp_result)
@@ -111,7 +109,6 @@ pub extern "C" fn get_addr_info_w(p_node_name : UInt64, p_service_name : UInt64,
 /// - `p_sockaddr`: `*SOCKADDR` (buffer)
 /// - `p_node_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_service_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getnameinfow>
 #cfg(platform="windows")
 #borrow(p_sockaddr)
@@ -122,7 +119,6 @@ pub extern "C" fn get_name_info_w(p_sockaddr : Bytes, sockaddr_length : Int32, p
 /// The InetNtop function converts an IPv4 or IPv6 Internet network address into a string in Internet standard format. The ANSI version of this function is inet_ntop. (InetNtopW)
 /// - `p_addr`: ptr (addr; 0=NULL)
 /// - `p_string_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetntopw>
 #cfg(platform="windows")
 pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "InetNtopW"
@@ -132,7 +128,6 @@ pub extern "C" fn inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UI
 /// The InetPton function converts an IPv4 or IPv6 Internet network address in its standard text presentation form into its numeric binary form. The ANSI version of this function is inet_pton. (InetPtonW)
 /// - `psz_addr_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inetptonw>
 #cfg(platform="windows")
 pub extern "C" fn inet_pton_w_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "InetPtonW"
@@ -141,7 +136,6 @@ pub extern "C" fn inet_pton_w_sys(family : Int32, psz_addr_string : UInt64, p_ad
 /// Win32 API `freeaddrinfo` (`WS2_32.dll`).
 /// Frees address information that the getaddrinfo function dynamically allocates in addrinfo structures.
 /// - `p_addr_info`: `*ADDRINFOA` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-freeaddrinfo>
 #cfg(platform="windows")
 pub extern "C" fn freeaddrinfo(p_addr_info : UInt64) -> Unit = "freeaddrinfo"
@@ -153,7 +147,6 @@ pub extern "C" fn freeaddrinfo(p_addr_info : UInt64) -> Unit = "freeaddrinfo"
 /// - `p_service_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `p_hints`: `*ADDRINFOA` (addr; optional, 0=NULL)
 /// - `pp_result`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-getaddrinfo>
 #cfg(platform="windows")
 #borrow(pp_result)
@@ -164,7 +157,6 @@ pub extern "C" fn getaddrinfo_sys(p_node_name : UInt64, p_service_name : UInt64,
 /// The InetNtop function converts an IPv4 or IPv6 Internet network address into a string in Internet standard format. The ANSI version of this function is inet_ntop. (InetNtopA or inet_ntop)
 /// - `p_addr`: ptr (addr; 0=NULL)
 /// - `p_string_buf`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_ntop>
 #cfg(platform="windows")
 pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> UInt64 = "inet_ntop"
@@ -174,7 +166,6 @@ pub extern "C" fn inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt
 /// The InetPton function converts an IPv4 or IPv6 Internet network address in its standard text presentation form into its numeric binary form. The ANSI version of this function is inet_pton. (InetPtonA or inet_pton)
 /// - `psz_addr_string`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `p_addr_buf`: ptr (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ws2tcpip/nf-ws2tcpip-inet_pton>
 #cfg(platform="windows")
 pub extern "C" fn inet_pton_sys(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Int32 = "inet_pton"

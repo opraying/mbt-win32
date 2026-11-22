@@ -375,7 +375,6 @@ pub const OFF_WINTRUST_DATA_pSignatureSettings : Int = 80
 /// Win32 API `OpenPersonalTrustDBDialog` (`WINTRUST.dll`).
 /// Displays the Certificates dialog box. (OpenPersonalTrustDBDialog)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialog>
 #cfg(platform="windows")
 pub extern "C" fn open_personal_trust_db_dialog(hwnd_parent : UInt64) -> Int32 = "OpenPersonalTrustDBDialog"
@@ -385,7 +384,6 @@ pub extern "C" fn open_personal_trust_db_dialog(hwnd_parent : UInt64) -> Int32 =
 /// Displays the Certificates dialog box. (OpenPersonalTrustDBDialogEx)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialogex>
 #cfg(platform="windows")
 pub extern "C" fn open_personal_trust_db_dialog_ex(hwnd_parent : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "OpenPersonalTrustDBDialogEx"
@@ -394,7 +392,6 @@ pub extern "C" fn open_personal_trust_db_dialog_ex(hwnd_parent : UInt64, dw_flag
 /// Win32 API `WTHelperCertCheckValidSignature` (`WINTRUST.dll`).
 /// Checks whether a signature is valid.
 /// - `p_prov_data`: `*CRYPT_PROVIDER_DATA` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature>
 #cfg(platform="windows")
 #borrow(p_prov_data)
@@ -404,7 +401,6 @@ pub extern "C" fn wt_helper_cert_check_valid_signature_sys(p_prov_data : Bytes) 
 /// Win32 API `WTHelperCertIsSelfSigned` (`WINTRUST.dll`).
 /// Checks whether a certificate is self-signed.
 /// - `p_cert`: `*CERT_INFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertisselfsigned>
 #cfg(platform="windows")
 #borrow(p_cert)
@@ -414,7 +410,6 @@ pub extern "C" fn wt_helper_cert_is_self_signed(dw_encoding : UInt32, p_cert : B
 /// Win32 API `WTHelperGetProvCertFromChain` (`WINTRUST.dll`).
 /// Retrieves a trust provider certificate from the certificate chain.
 /// - `p_sgnr`: `*CRYPT_PROVIDER_SGNR` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovcertfromchain>
 #cfg(platform="windows")
 #borrow(p_sgnr)
@@ -424,7 +419,6 @@ pub extern "C" fn wt_helper_get_prov_cert_from_chain(p_sgnr : Bytes, idx_cert : 
 /// Win32 API `WTHelperGetProvSignerFromChain` (`WINTRUST.dll`).
 /// Retrieves a signer or countersigner by index from the chain.
 /// - `p_prov_data`: `*CRYPT_PROVIDER_DATA` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovsignerfromchain>
 #cfg(platform="windows")
 #borrow(p_prov_data)
@@ -433,7 +427,6 @@ pub extern "C" fn wt_helper_get_prov_signer_from_chain(p_prov_data : Bytes, idx_
 ///|
 /// Win32 API `WTHelperProvDataFromStateData` (`WINTRUST.dll`).
 /// Retrieves trust provider information from a specified handle.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelperprovdatafromstatedata>
 #cfg(platform="windows")
 pub extern "C" fn wt_helper_prov_data_from_state_data(h_state_data : UInt64) -> UInt64 = "WTHelperProvDataFromStateData"
@@ -443,7 +436,6 @@ pub extern "C" fn wt_helper_prov_data_from_state_data(h_state_data : UInt64) -> 
 /// Performs a trust verification action on a specified object.
 /// - `pg_action_id`: `*Guid` (buffer)
 /// - `p_wvt_data`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrust>
 #cfg(platform="windows")
 #borrow(pg_action_id)
@@ -454,7 +446,6 @@ pub extern "C" fn win_verify_trust(hwnd : UInt64, pg_action_id : Bytes, p_wvt_da
 /// Performs a trust verification action on a specified object and takes a pointer to a WINTRUST_DATA structure.
 /// - `pg_action_id`: `*Guid` (buffer)
 /// - `p_win_trust_data`: `*WINTRUST_DATA` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrustex>
 #cfg(platform="windows")
 #borrow(pg_action_id, p_win_trust_data)
@@ -465,7 +456,6 @@ pub extern "C" fn win_verify_trust_ex(hwnd : UInt64, pg_action_id : Bytes, p_win
 /// Adds a trust provider action to the user's system.
 /// - `pg_action_id`: `*Guid` (buffer)
 /// - `ps_prov_info`: `*CRYPT_REGISTER_ACTIONID` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid>
 #cfg(platform="windows")
 #borrow(pg_action_id, ps_prov_info)
@@ -476,7 +466,6 @@ pub extern "C" fn wintrust_add_action_id_sys(pg_action_id : Bytes, fdw_flags : U
 /// Specifies the default usage identifier and callback information for a provider.
 /// - `psz_usage_oid`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `ps_def_usage`: `*CRYPT_PROVIDER_REGDEFUSAGE` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustadddefaultforusage>
 #cfg(platform="windows")
 #borrow(ps_def_usage)
@@ -487,7 +476,6 @@ pub extern "C" fn wintrust_add_default_for_usage(psz_usage_oid : UInt64, ps_def_
 /// Retrieves the default usage identifier and callback information.
 /// - `psz_usage_oid`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `ps_usage`: `*CRYPT_PROVIDER_DEFUSAGE` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetdefaultforusage>
 #cfg(platform="windows")
 #borrow(ps_usage)
@@ -497,7 +485,6 @@ pub extern "C" fn wintrust_get_default_for_usage(dw_action : UInt32, psz_usage_o
 /// Win32 API `WintrustGetRegPolicyFlags` (`WINTRUST.dll`).
 /// Retrieves policy flags for a policy provider.
 /// - `pdw_policy_flags`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetregpolicyflags>
 #cfg(platform="windows")
 #borrow(pdw_policy_flags)
@@ -507,7 +494,6 @@ pub extern "C" fn wintrust_get_reg_policy_flags(pdw_policy_flags : Bytes) -> Uni
 /// Win32 API `WintrustRemoveActionID` (`WINTRUST.dll`).
 /// Removes an action added by the WintrustAddActionID function. This function has no associated import library.
 /// - `pg_action_id`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustremoveactionid>
 #cfg(platform="windows")
 #borrow(pg_action_id)
@@ -516,7 +502,6 @@ pub extern "C" fn wintrust_remove_action_id(pg_action_id : Bytes) -> Int32 = "Wi
 ///|
 /// Win32 API `WintrustSetDefaultIncludePEPageHashes` (`WINTRUST.dll`).
 /// Sets the default setting that determines whether page hashes are included when creating subject interface package (SIP) indirect data for PE files.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetdefaultincludepepagehashes>
 #cfg(platform="windows")
 pub extern "C" fn wintrust_set_default_include_pe_page_hashes(f_include_pe_page_hashes : Int32) -> Unit = "WintrustSetDefaultIncludePEPageHashes"
@@ -524,7 +509,6 @@ pub extern "C" fn wintrust_set_default_include_pe_page_hashes(f_include_pe_page_
 ///|
 /// Win32 API `WintrustSetRegPolicyFlags` (`WINTRUST.dll`).
 /// Sets policy flags for a policy provider.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetregpolicyflags>
 #cfg(platform="windows")
 pub extern "C" fn wintrust_set_reg_policy_flags(dw_policy_flags : UInt32) -> Int32 = "WintrustSetRegPolicyFlags"

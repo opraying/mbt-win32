@@ -68,7 +68,6 @@ pub const OFF_WS_XML_WRITER_PROPERTY_valueSize : Int = 16
 /// Copies an error object from a specified source to a specified destination.
 /// - `source`: ptr (buffer)
 /// - `destination`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscopyerror>
 #cfg(platform="windows")
 #borrow(source, destination)
@@ -79,7 +78,6 @@ pub extern "C" fn ws_copy_error(source : Bytes, destination : Bytes) -> Int32 = 
 /// Creates an error object that can passed to functions to record rich error information.
 /// - `properties`: `*WS_ERROR_PROPERTY` (addr; optional, 0=NULL)
 /// - `error`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateerror>
 #cfg(platform="windows")
 #borrow(error)
@@ -91,7 +89,6 @@ pub extern "C" fn ws_create_error(properties : UInt64, property_count : UInt32, 
 /// - `properties`: `*WS_HEAP_PROPERTY` (addr; optional, 0=NULL)
 /// - `heap`: ptr (buffer)
 /// - `error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreateheap>
 #cfg(platform="windows")
 #borrow(heap)
@@ -103,7 +100,6 @@ pub extern "C" fn ws_create_heap(max_size : UInt64, trim_size : UInt64, properti
 /// - `properties`: `*WS_XML_READER_PROPERTY` (addr; optional, 0=NULL)
 /// - `reader`: ptr (buffer)
 /// - `error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatereader>
 #cfg(platform="windows")
 #borrow(reader)
@@ -115,7 +111,6 @@ pub extern "C" fn ws_create_reader(properties : UInt64, property_count : UInt32,
 /// - `properties`: `*WS_XML_WRITER_PROPERTY` (addr; optional, 0=NULL)
 /// - `writer`: ptr (buffer)
 /// - `error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wscreatewriter>
 #cfg(platform="windows")
 #borrow(writer)
@@ -125,7 +120,6 @@ pub extern "C" fn ws_create_writer(properties : UInt64, property_count : UInt32,
 /// Win32 API `WsFreeChannel` (`webservices.dll`).
 /// Releases the memory resource associated with a Channel object.
 /// - `channel`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreechannel>
 #cfg(platform="windows")
 #borrow(channel)
@@ -135,7 +129,6 @@ pub extern "C" fn ws_free_channel(channel : Bytes) -> Unit = "WsFreeChannel"
 /// Win32 API `WsFreeError` (`webservices.dll`).
 /// Releases the memory resource associated with an Error object created using WsCreateError. This releases the object and its constituent information.
 /// - `error`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeerror>
 #cfg(platform="windows")
 #borrow(error)
@@ -145,7 +138,6 @@ pub extern "C" fn ws_free_error(error : Bytes) -> Unit = "WsFreeError"
 /// Win32 API `WsFreeHeap` (`webservices.dll`).
 /// This frees the heap object, and the memory associated with any allocations made on it using WsAlloc.
 /// - `heap`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeheap>
 #cfg(platform="windows")
 #borrow(heap)
@@ -155,7 +147,6 @@ pub extern "C" fn ws_free_heap(heap : Bytes) -> Unit = "WsFreeHeap"
 /// Win32 API `WsFreeListener` (`webservices.dll`).
 /// Releases the memory resource associated with a Listener object.
 /// - `listener`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreelistener>
 #cfg(platform="windows")
 #borrow(listener)
@@ -165,7 +156,6 @@ pub extern "C" fn ws_free_listener(listener : Bytes) -> Unit = "WsFreeListener"
 /// Win32 API `WsFreeMessage` (`webservices.dll`).
 /// Releases the memory resource associated with a Message object.
 /// - `message`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreemessage>
 #cfg(platform="windows")
 #borrow(message)
@@ -175,7 +165,6 @@ pub extern "C" fn ws_free_message(message : Bytes) -> Unit = "WsFreeMessage"
 /// Win32 API `WsFreeMetadata` (`webservices.dll`).
 /// Releases the memory resource associated with a metadata object.
 /// - `metadata`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreemetadata>
 #cfg(platform="windows")
 #borrow(metadata)
@@ -185,7 +174,6 @@ pub extern "C" fn ws_free_metadata(metadata : Bytes) -> Unit = "WsFreeMetadata"
 /// Win32 API `WsFreeReader` (`webservices.dll`).
 /// Releases the memory resource associated with an XML_Reader object.
 /// - `reader`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreereader>
 #cfg(platform="windows")
 #borrow(reader)
@@ -195,7 +183,6 @@ pub extern "C" fn ws_free_reader(reader : Bytes) -> Unit = "WsFreeReader"
 /// Win32 API `WsFreeServiceHost` (`webservices.dll`).
 /// Releases the memory associated with a Service Host object.
 /// - `service_host`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeservicehost>
 #cfg(platform="windows")
 #borrow(service_host)
@@ -205,7 +192,6 @@ pub extern "C" fn ws_free_service_host(service_host : Bytes) -> Unit = "WsFreeSe
 /// Win32 API `WsFreeServiceProxy` (`webservices.dll`).
 /// Releases the memory associated with a Service Proxy resource.
 /// - `service_proxy`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreeserviceproxy>
 #cfg(platform="windows")
 #borrow(service_proxy)
@@ -215,7 +201,6 @@ pub extern "C" fn ws_free_service_proxy(service_proxy : Bytes) -> Unit = "WsFree
 /// Win32 API `WsFreeWriter` (`webservices.dll`).
 /// Releases the memory resource associated with an XML Writer object.
 /// - `writer`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsfreewriter>
 #cfg(platform="windows")
 #borrow(writer)
@@ -225,7 +210,6 @@ pub extern "C" fn ws_free_writer(writer : Bytes) -> Unit = "WsFreeWriter"
 /// Win32 API `WsResetError` (`webservices.dll`).
 /// Releases the content of the error object parameter but does not release the resource allocated to the error object parameter.
 /// - `error`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsreseterror>
 #cfg(platform="windows")
 #borrow(error)
@@ -236,7 +220,6 @@ pub extern "C" fn ws_reset_error(error : Bytes) -> Int32 = "WsResetError"
 /// Releases all Heap allocations. Allocations made on the Heap using WsAlloc are no longer valid. Allocation for the Heap object itself is not released.
 /// - `heap`: ptr (buffer)
 /// - `error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/webservices/nf-webservices-wsresetheap>
 #cfg(platform="windows")
 #borrow(heap)

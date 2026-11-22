@@ -63,13 +63,13 @@ fn sync_benches() -> Array[(String, Int64)] raise @Win32Runtime.Win32Failure {
   })))
   out.push(("win32_nogil_WaitForSingleObject", measure(500_000, n => {
     for _ in 0..<n {
-      sink.val += @Synchapi.wait_for_single_object(ev, 0U).to_uint64()
+      sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
     }
   })))
   out.push(("win32_nogil_WaitForSingleObject_gil_held", @Win32Runtime.with_threads(() => {
     measure(500_000, n => {
       for _ in 0..<n {
-        sink.val += @Synchapi.wait_for_single_object(ev, 0U).to_uint64()
+        sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
       }
     })
   })))
@@ -168,7 +168,7 @@ async fn async_benches() -> Array[(String, Int64)] {
     for _ in 0..<n {
       let op = os.flush_async()
       defer op.release()
-      ignore(@Win32Async.wait_async(op))
+      ignore(@Win32Runtime.wait_async(op))
     }
     let t1 = @Win32Runtime.monotonic_now_ns()
     for _ in 0..<n {

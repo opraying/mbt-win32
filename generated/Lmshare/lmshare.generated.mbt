@@ -14,7 +14,6 @@ pub const WIN32_PACKAGE : String = "Lmshare"
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netconnectionenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -24,7 +23,6 @@ pub extern "C" fn net_connection_enum(servername : UInt64, qualifier : UInt64, l
 /// Win32 API `NetFileClose` (`NETAPI32.dll`).
 /// Forces a resource to close. This function can be used when an error prevents closure by any other means. You should use NetFileClose with caution because it does not write data cached on the client system to the file before closing the file.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfileclose>
 #cfg(platform="windows")
 pub extern "C" fn net_file_close(servername : UInt64, fileid : UInt32) -> UInt32 = "NetFileClose"
@@ -39,7 +37,6 @@ pub extern "C" fn net_file_close(servername : UInt64, fileid : UInt32) -> UInt32
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfileenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -50,7 +47,6 @@ pub extern "C" fn net_file_enum(servername : UInt64, basepath : UInt64, username
 /// Retrieves information about a particular opening of a server resource.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `bufptr`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netfilegetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -87,7 +83,6 @@ pub extern "C" fn net_server_alias_enum(servername : UInt64, level : UInt32, buf
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `unc_client_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessiondel>
 #cfg(platform="windows")
 pub extern "C" fn net_session_del(servername : UInt64, unc_client_name : UInt64, username : UInt64) -> UInt32 = "NetSessionDel"
@@ -102,7 +97,6 @@ pub extern "C" fn net_session_del(servername : UInt64, unc_client_name : UInt64,
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessionenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -115,7 +109,6 @@ pub extern "C" fn net_session_enum(servername : UInt64, unc_client_name : UInt64
 /// - `unc_client_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsessiongetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -127,7 +120,6 @@ pub extern "C" fn net_session_get_info(servername : UInt64, unc_client_name : UI
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netshareadd>
 #cfg(platform="windows")
 pub extern "C" fn net_share_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetShareAdd"
@@ -138,7 +130,6 @@ pub extern "C" fn net_share_add(servername : UInt64, level : UInt32, buf : UInt6
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `device`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `type_`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharecheck>
 #cfg(platform="windows")
 #borrow(type_)
@@ -149,7 +140,6 @@ pub extern "C" fn net_share_check(servername : UInt64, device : UInt64, type_ : 
 /// Deletes a share name from a server's list of shared resources, disconnecting all connections to the shared resource.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `netname`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharedel>
 #cfg(platform="windows")
 pub extern "C" fn net_share_del(servername : UInt64, netname : UInt64, reserved : UInt32) -> UInt32 = "NetShareDel"
@@ -159,7 +149,6 @@ pub extern "C" fn net_share_del(servername : UInt64, netname : UInt64, reserved 
 /// Deletes a share name from a server's list of shared resources, which disconnects all connections to that share.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharedelex>
 #cfg(platform="windows")
 pub extern "C" fn net_share_del_ex(servername : UInt64, level : UInt32, buf : UInt64) -> UInt32 = "NetShareDelEx"
@@ -179,7 +168,6 @@ pub extern "C" fn net_share_del_sticky(servername : UInt64, netname : UInt64, re
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netshareenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -202,7 +190,6 @@ pub extern "C" fn net_share_enum_sticky(servername : UInt64, level : UInt32, buf
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `netname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharegetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -215,7 +202,6 @@ pub extern "C" fn net_share_get_info(servername : UInt64, netname : UInt64, leve
 /// - `netname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmshare/nf-lmshare-netsharesetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_share_set_info(servername : UInt64, netname : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetShareSetInfo"

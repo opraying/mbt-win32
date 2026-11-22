@@ -38,7 +38,7 @@ pub const WIN32_PACKAGE : String = "Debugapi"
 
 pub fn break_() -> Unit
 
-pub fn check_remote_debugger_present(UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn check_remote_debugger_present(@Win32Runtime.OwnedHandle) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn continue_debug_event(UInt32, UInt32, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -46,13 +46,13 @@ pub fn debug_active_process(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn debug_active_process_stop(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn debug_break_process(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn debug_break_process(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn debug_set_process_kill_on_exit(Bool) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn debugger_present() -> Bool
 
-pub fn flush_instruction_cache(UInt64, UInt64, base_address? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_instruction_cache(@Win32Runtime.OwnedHandle, UInt64, base_address? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn output_debug_string(output_string? : String) -> Unit
 

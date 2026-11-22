@@ -20,7 +20,6 @@ pub const OFF_CSEDB_RSTMAPW_pwszNewDatabaseName : Int = 8
 /// Win32 API `CertSrvBackupClose` (`certadm.dll`).
 /// Closes the file opened by the CertSrvBackupOpenFile function.
 /// - `hbc`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupclose>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_close(hbc : UInt64) -> Int32 = "CertSrvBackupClose"
@@ -29,7 +28,6 @@ pub extern "C" fn cert_srv_backup_close(hbc : UInt64) -> Int32 = "CertSrvBackupC
 /// Win32 API `CertSrvBackupEnd` (`certadm.dll`).
 /// Ends a Certificate Services backup session.
 /// - `hbc`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupend>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_end(hbc : UInt64) -> Int32 = "CertSrvBackupEnd"
@@ -38,7 +36,6 @@ pub extern "C" fn cert_srv_backup_end(hbc : UInt64) -> Int32 = "CertSrvBackupEnd
 /// Win32 API `CertSrvBackupFree` (`certadm.dll`).
 /// Used to free memory allocated from certain Certificate Services Backup APIs.
 /// - `pv`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupfree>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_free(pv : UInt64) -> Unit = "CertSrvBackupFree"
@@ -49,7 +46,6 @@ pub extern "C" fn cert_srv_backup_free(pv : UInt64) -> Unit = "CertSrvBackupFree
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `ppwszz_backup_log_files`: ptr (buffer)
 /// - `pcb_size`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetbackuplogsw>
 #cfg(platform="windows")
 #borrow(ppwszz_backup_log_files, pcb_size)
@@ -61,7 +57,6 @@ pub extern "C" fn cert_srv_backup_get_backup_logs_w(hbc : UInt64, ppwszz_backup_
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `ppwszz_attachment_information`: ptr (buffer)
 /// - `pcb_size`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetdatabasenamesw>
 #cfg(platform="windows")
 #borrow(ppwszz_attachment_information, pcb_size)
@@ -73,7 +68,6 @@ pub extern "C" fn cert_srv_backup_get_database_names_w(hbc : UInt64, ppwszz_atta
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `ppwszz_file_list`: ptr (buffer)
 /// - `pcb_size`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupgetdynamicfilelistw>
 #cfg(platform="windows")
 #borrow(ppwszz_file_list, pcb_size)
@@ -85,7 +79,6 @@ pub extern "C" fn cert_srv_backup_get_dynamic_file_list_w(hbc : UInt64, ppwszz_f
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `pwsz_attachment_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pli_file_size`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupopenfilew>
 #cfg(platform="windows")
 #borrow(pli_file_size)
@@ -96,7 +89,6 @@ pub extern "C" fn cert_srv_backup_open_file_w(hbc : UInt64, pwsz_attachment_name
 /// Used to prepare a Certificate Services server for backup operations.
 /// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `phbc`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackuppreparew>
 #cfg(platform="windows")
 #borrow(phbc)
@@ -108,7 +100,6 @@ pub extern "C" fn cert_srv_backup_prepare_w(pwsz_server_name : UInt64, grbit_jet
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `pv_buffer`: ptr (addr; 0=NULL)
 /// - `pcb_read`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackupread>
 #cfg(platform="windows")
 #borrow(pcb_read)
@@ -118,7 +109,6 @@ pub extern "C" fn cert_srv_backup_read(hbc : UInt64, pv_buffer : UInt64, cb_buff
 /// Win32 API `CertSrvBackupTruncateLogs` (`certadm.dll`).
 /// Eliminates redundant records and reduces the disk storage space used by log files.
 /// - `hbc`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvbackuptruncatelogs>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_backup_truncate_logs(hbc : UInt64) -> Int32 = "CertSrvBackupTruncateLogs"
@@ -128,7 +118,6 @@ pub extern "C" fn cert_srv_backup_truncate_logs(hbc : UInt64) -> Int32 = "CertSr
 /// Determines if a Certificate Services server is online; if the Certificate Services server is not online, backup operations will not be successful.
 /// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pf_server_online`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvisserveronlinew>
 #cfg(platform="windows")
 #borrow(pf_server_online)
@@ -138,7 +127,6 @@ pub extern "C" fn cert_srv_is_server_online_w(pwsz_server_name : UInt64, pf_serv
 /// Win32 API `CertSrvRestoreEnd` (`certadm.dll`).
 /// Ends a Certificate Services restore session.
 /// - `hbc`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreend>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_restore_end(hbc : UInt64) -> Int32 = "CertSrvRestoreEnd"
@@ -149,7 +137,6 @@ pub extern "C" fn cert_srv_restore_end(hbc : UInt64) -> Int32 = "CertSrvRestoreE
 /// - `hbc`: ptr (addr; 0=NULL)
 /// - `ppwszz_database_location_list`: ptr (buffer)
 /// - `pcb_size`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoregetdatabaselocationsw>
 #cfg(platform="windows")
 #borrow(ppwszz_database_location_list, pcb_size)
@@ -160,7 +147,6 @@ pub extern "C" fn cert_srv_restore_get_database_locations_w(hbc : UInt64, ppwszz
 /// Prepares a Certificate Services instance for restore operations.
 /// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `phbc`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestorepreparew>
 #cfg(platform="windows")
 #borrow(phbc)
@@ -170,7 +156,6 @@ pub extern "C" fn cert_srv_restore_prepare_w(pwsz_server_name : UInt64, dw_resto
 /// Win32 API `CertSrvRestoreRegisterComplete` (`certadm.dll`).
 /// Completes a registered Certificate Services restore operation.
 /// - `hbc`: ptr (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreregistercomplete>
 #cfg(platform="windows")
 pub extern "C" fn cert_srv_restore_register_complete(hbc : UInt64, hr_restore_state : Int32) -> Int32 = "CertSrvRestoreRegisterComplete"
@@ -183,7 +168,6 @@ pub extern "C" fn cert_srv_restore_register_complete(hbc : UInt64, hr_restore_st
 /// - `pwsz_log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `rgrstmap`: `*CSEDB_RSTMAPW` (buffer)
 /// - `pwsz_backup_log_path`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvrestoreregisterw>
 #cfg(platform="windows")
 #borrow(rgrstmap)
@@ -195,7 +179,6 @@ pub extern "C" fn cert_srv_restore_register_w(hbc : UInt64, pwsz_check_point_fil
 /// - `pwsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pcb_out`: ptr (buffer)
 /// - `ppb_out`: ptr (buffer)
-/// - Since: Windows server2003
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/certbcli/nf-certbcli-certsrvservercontrolw>
 #cfg(platform="windows")
 #borrow(pcb_out, ppb_out)

@@ -16,9 +16,9 @@ pub fn bad_write_ptr(UInt64, UInt64) -> Bool
 
 pub fn beep(UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn decode_remote_pointer(UInt64, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn decode_remote_pointer(@Win32Runtime.OwnedHandle, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn encode_remote_pointer(UInt64, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn encode_remote_pointer(@Win32Runtime.OwnedHandle, ptr? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_beep(UInt32, UInt32) -> Result[Unit, UInt32]

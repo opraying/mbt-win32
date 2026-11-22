@@ -95,7 +95,6 @@ pub const OFF_DHCPV6PrefixLeaseInformation_ServerIdLen : Int = 72
 ///|
 /// Win32 API `DhcpCApiCleanup` (`dhcpcsvc.dll`).
 /// The DhcpCApiCleanup function enables DHCP to properly clean up resources allocated throughout the use of DHCP function calls. The DhcpCApiCleanup function must only be called if a previous call to DhcpCApiInitialize executed successfully.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpcapicleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_c_api_cleanup() -> Unit = "DhcpCApiCleanup"
@@ -104,7 +103,6 @@ pub extern "C" fn dhcp_c_api_cleanup() -> Unit = "DhcpCApiCleanup"
 /// Win32 API `DhcpCApiInitialize` (`dhcpcsvc.dll`).
 /// The DhcpCApiInitialize function must be the first function call made by users of DHCP; it prepares the system for all other DHCP function calls. Other DHCP functions should only be called if the DhcpCApiInitialize function executes successfully.
 /// - `version`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpcapiinitialize>
 #cfg(platform="windows")
 #borrow(version)
@@ -115,7 +113,6 @@ pub extern "C" fn dhcp_c_api_initialize(version : Bytes) -> UInt32 = "DhcpCApiIn
 /// The DhcpDeRegisterParamChange function releases resources associated with previously registered event notifications, and closes the associated event handle.
 /// - `reserved`: ptr (addr; 0=NULL)
 /// - `event`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpderegisterparamchange>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_de_register_param_change(flags : UInt32, reserved : UInt64, event : UInt64) -> UInt32 = "DhcpDeRegisterParamChange"
@@ -136,7 +133,6 @@ pub extern "C" fn dhcp_get_original_subnet_mask(s_adapter_name : UInt64, dw_subn
 /// - `class_id`: `*DHCPCAPI_CLASSID` (buffer)
 /// - `params`: `DHCPCAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPCAPI_PARAMS_ARRAY` buffer, the callee may modify it)
 /// - `handle`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpregisterparamchange>
 #cfg(platform="windows")
 #borrow(class_id, params)
@@ -145,7 +141,6 @@ pub extern "C" fn dhcp_register_param_change(flags : UInt32, reserved : UInt64, 
 ///|
 /// Win32 API `DhcpRemoveDNSRegistrations` (`dhcpcsvc.dll`).
 /// The DhcpRemoveDNSRegistrations function removes all DHCP-initiated DNS registrations for the client.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpremovednsregistrations>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_remove_dns_registrations() -> UInt32 = "DhcpRemoveDNSRegistrations"
@@ -161,7 +156,6 @@ pub extern "C" fn dhcp_remove_dns_registrations() -> UInt32 = "DhcpRemoveDNSRegi
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `p_size`: ptr (buffer)
 /// - `request_id_str`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcprequestparams>
 #cfg(platform="windows")
 #borrow(class_id, send_params, recd_params, p_size)
@@ -173,7 +167,6 @@ pub extern "C" fn dhcp_request_params(flags : UInt32, reserved : UInt64, adapter
 /// - `reserved`: ptr (addr; reserved, pass 0)
 /// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `request_id_str`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpcsdk/nf-dhcpcsdk-dhcpundorequestparams>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_undo_request_params(flags : UInt32, reserved : UInt64, adapter_name : UInt64, request_id_str : UInt64) -> UInt32 = "DhcpUndoRequestParams"
@@ -181,7 +174,6 @@ pub extern "C" fn dhcp_undo_request_params(flags : UInt32, reserved : UInt64, ad
 ///|
 /// Win32 API `Dhcpv6CApiCleanup` (`dhcpcsvc6.dll`).
 /// The Dhcpv6CApiCleanup function enables DHCPv6 to properly clean up resources allocated throughout the use of DHCPv6 function calls. The Dhcpv6CApiCleanup function must only be called if a previous call to Dhcpv6CApiInitialize executed successfully.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6capicleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcpv6c_api_cleanup() -> Unit = "Dhcpv6CApiCleanup"
@@ -190,7 +182,6 @@ pub extern "C" fn dhcpv6c_api_cleanup() -> Unit = "Dhcpv6CApiCleanup"
 /// Win32 API `Dhcpv6CApiInitialize` (`dhcpcsvc6.dll`).
 /// The Dhcpv6CApiInitialize function must be the first function call made by users of DHCPv6.
 /// - `version`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6capiinitialize>
 #cfg(platform="windows")
 #borrow(version)
@@ -202,7 +193,6 @@ pub extern "C" fn dhcpv6c_api_initialize(version : Bytes) -> Unit = "Dhcpv6CApiI
 /// - `adapter_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `class_id`: `*DHCPV6CAPI_CLASSID` (buffer)
 /// - `lease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6releaseprefix>
 #cfg(platform="windows")
 #borrow(class_id, lease_info)
@@ -215,7 +205,6 @@ pub extern "C" fn dhcpv6_release_prefix(adapter_name : UInt64, class_id : Bytes,
 /// - `pclass_id`: `*DHCPV6CAPI_CLASSID` (buffer)
 /// - `prefixlease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
 /// - `pdw_time_to_wait`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6renewprefix>
 #cfg(platform="windows")
 #borrow(pclass_id, prefixlease_info, pdw_time_to_wait)
@@ -230,7 +219,6 @@ pub extern "C" fn dhcpv6_renew_prefix(adapter_name : UInt64, pclass_id : Bytes, 
 /// - `recd_params`: `DHCPV6CAPI_PARAMS_ARRAY` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCPV6CAPI_PARAMS_ARRAY` buffer, the callee may modify it)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `p_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6requestparams>
 #cfg(platform="windows")
 #borrow(class_id, recd_params, p_size)
@@ -243,7 +231,6 @@ pub extern "C" fn dhcpv6_request_params(force_new_inform : Int32, reserved : UIn
 /// - `pclass_id`: `*DHCPV6CAPI_CLASSID` (buffer)
 /// - `prefixlease_info`: `*DHCPV6PrefixLeaseInformation` (buffer)
 /// - `pdw_time_to_wait`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpv6csdk/nf-dhcpv6csdk-dhcpv6requestprefix>
 #cfg(platform="windows")
 #borrow(pclass_id, prefixlease_info, pdw_time_to_wait)

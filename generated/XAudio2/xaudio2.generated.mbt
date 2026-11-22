@@ -516,6 +516,11 @@ pub impl @Win32Runtime.ComInterface for IXAudio2 with com_from_ptr(p) {
 pub extend IXAudio2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IXAudio2::query_interface(self : IXAudio2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -716,6 +721,11 @@ pub fn IXAudio2EngineCallback::release(self : IXAudio2EngineCallback) -> UInt32 
 }
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2EngineCallback with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IXAudio2EngineCallback::query_interface(self : IXAudio2EngineCallback, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -790,6 +800,11 @@ pub fn IXAudio2MasteringVoice::raw_ptr(self : IXAudio2MasteringVoice) -> UInt64 
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IXAudio2MasteringVoice::release(self : IXAudio2MasteringVoice) -> UInt32 {
   self.ptr.release()
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2MasteringVoice with as_com_ptr(self) {
+  self.ptr
 }
 
 ///|
@@ -1040,6 +1055,11 @@ pub fn IXAudio2SourceVoice::raw_ptr(self : IXAudio2SourceVoice) -> UInt64 {
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IXAudio2SourceVoice::release(self : IXAudio2SourceVoice) -> UInt32 {
   self.ptr.release()
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2SourceVoice with as_com_ptr(self) {
+  self.ptr
 }
 
 ///|
@@ -1406,6 +1426,11 @@ pub fn IXAudio2SubmixVoice::release(self : IXAudio2SubmixVoice) -> UInt32 {
 }
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2SubmixVoice with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IXAudio2SubmixVoice::query_interface(self : IXAudio2SubmixVoice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1636,6 +1661,11 @@ pub fn IXAudio2Voice::raw_ptr(self : IXAudio2Voice) -> UInt64 {
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IXAudio2Voice::release(self : IXAudio2Voice) -> UInt32 {
   self.ptr.release()
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2Voice with as_com_ptr(self) {
+  self.ptr
 }
 
 ///|
@@ -1901,6 +1931,11 @@ pub fn IXAudio2VoiceCallback::raw_ptr(self : IXAudio2VoiceCallback) -> UInt64 {
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IXAudio2VoiceCallback::release(self : IXAudio2VoiceCallback) -> UInt32 {
   self.ptr.release()
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXAudio2VoiceCallback with as_com_ptr(self) {
+  self.ptr
 }
 
 ///|

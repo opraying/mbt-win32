@@ -285,7 +285,6 @@ pub const ELEM_SIZE_tACMFORMATDETAILSW_szFormat : Int = 2
 ///|
 /// Win32 API `acmDriverClose` (`MSACM32.dll`).
 /// The acmDriverClose function closes a previously opened ACM driver instance. If the function is successful, the handle is invalidated.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverclose>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_close(had : UInt64, fdw_close : UInt32) -> UInt32 = "acmDriverClose"
@@ -294,7 +293,6 @@ pub extern "C" fn acm_driver_close(had : UInt64, fdw_close : UInt32) -> UInt32 =
 /// Win32 API `acmDriverDetailsW` (`MSACM32.dll`).
 /// The acmDriverDetails (Unicode) function queries a specified ACM driver to determine its capabilities. (acmDriverDetailsW)
 /// - `padd`: `*ACMDRIVERDETAILSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverdetailsw>
 #cfg(platform="windows")
 #borrow(padd)
@@ -304,7 +302,6 @@ pub extern "C" fn acm_driver_details_w(hadid : UInt64, padd : Bytes, fdw_details
 /// Win32 API `acmDriverID` (`MSACM32.dll`).
 /// The acmDriverID function returns the handle of an ACM driver identifier associated with an open ACM driver instance or stream handle.
 /// - `phadid`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverid>
 #cfg(platform="windows")
 #borrow(phadid)
@@ -313,7 +310,6 @@ pub extern "C" fn acm_driver_id(hao : UInt64, phadid : Bytes, fdw_driver_id : UI
 ///|
 /// Win32 API `acmDriverMessage` (`MSACM32.dll`).
 /// The acmDriverMessage function sends a user-defined message to a given ACM driver instance.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdrivermessage>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_message(had : UInt64, u_msg : UInt32, l_param1 : Int64, l_param2 : Int64) -> Int64 = "acmDriverMessage"
@@ -322,7 +318,6 @@ pub extern "C" fn acm_driver_message(had : UInt64, u_msg : UInt32, l_param1 : In
 /// Win32 API `acmDriverOpen` (`MSACM32.dll`).
 /// The acmDriverOpen function opens the specified ACM driver and returns a driver instance handle that can be used to communicate with the driver.
 /// - `phad`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriveropen>
 #cfg(platform="windows")
 #borrow(phad)
@@ -331,7 +326,6 @@ pub extern "C" fn acm_driver_open(phad : Bytes, hadid : UInt64, fdw_open : UInt3
 ///|
 /// Win32 API `acmDriverPriority` (`MSACM32.dll`).
 /// The acmDriverPriority function modifies the priority and state of an ACM driver.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverpriority>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_priority(hadid : UInt64, dw_priority : UInt32, fdw_priority : UInt32) -> UInt32 = "acmDriverPriority"
@@ -339,7 +333,6 @@ pub extern "C" fn acm_driver_priority(hadid : UInt64, dw_priority : UInt32, fdw_
 ///|
 /// Win32 API `acmDriverRemove` (`MSACM32.dll`).
 /// The acmDriverRemove function removes an ACM driver from the list of available ACM drivers. The driver will be removed for the calling application only. If the driver is globally installed, other applications will still be able to use it.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverremove>
 #cfg(platform="windows")
 pub extern "C" fn acm_driver_remove(hadid : UInt64, fdw_remove : UInt32) -> UInt32 = "acmDriverRemove"
@@ -348,7 +341,6 @@ pub extern "C" fn acm_driver_remove(hadid : UInt64, fdw_remove : UInt32) -> UInt
 /// Win32 API `acmFilterDetailsW` (`MSACM32.dll`).
 /// The acmFilterDetails (Unicode) function queries the ACM for details about a filter with a specific waveform-audio filter tag. (acmFilterDetailsW)
 /// - `pafd`: `*ACMFILTERDETAILSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterdetailsw>
 #cfg(platform="windows")
 #borrow(pafd)
@@ -358,7 +350,6 @@ pub extern "C" fn acm_filter_details_w(had : UInt64, pafd : Bytes, fdw_details :
 /// Win32 API `acmFilterTagDetailsW` (`MSACM32.dll`).
 /// The acmFilterTagDetails (Unicode) function queries the ACM for details about a specific waveform-audio filter tag. (acmFilterTagDetailsW)
 /// - `paftd`: `*ACMFILTERTAGDETAILSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagdetailsw>
 #cfg(platform="windows")
 #borrow(paftd)
@@ -368,7 +359,6 @@ pub extern "C" fn acm_filter_tag_details_w(had : UInt64, paftd : Bytes, fdw_deta
 /// Win32 API `acmFormatDetailsW` (`MSACM32.dll`).
 /// The acmFormatDetails (Unicode) function queries the ACM for format details for a specific waveform-audio format tag. (acmFormatDetailsW)
 /// - `pafd`: `*tACMFORMATDETAILSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatdetailsw>
 #cfg(platform="windows")
 #borrow(pafd)
@@ -379,7 +369,6 @@ pub extern "C" fn acm_format_details_w(had : UInt64, pafd : Bytes, fdw_details :
 /// The acmFormatSuggest function queries the ACM or a specified ACM driver to suggest a destination format for the supplied source format.
 /// - `pwfx_src`: `*WAVEFORMATEX` (buffer)
 /// - `pwfx_dst`: `*WAVEFORMATEX` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatsuggest>
 #cfg(platform="windows")
 #borrow(pwfx_src, pwfx_dst)
@@ -389,7 +378,6 @@ pub extern "C" fn acm_format_suggest(had : UInt64, pwfx_src : Bytes, pwfx_dst : 
 /// Win32 API `acmFormatTagDetailsW` (`MSACM32.dll`).
 /// The acmFormatTagDetails (Unicode) function queries the ACM for details on a specific waveform-audio format tag. (acmFormatTagDetailsW)
 /// - `paftd`: `*ACMFORMATTAGDETAILSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagdetailsw>
 #cfg(platform="windows")
 #borrow(paftd)
@@ -398,7 +386,6 @@ pub extern "C" fn acm_format_tag_details_w(had : UInt64, paftd : Bytes, fdw_deta
 ///|
 /// Win32 API `acmGetVersion` (`MSACM32.dll`).
 /// The acmGetVersion function returns the version number of the ACM.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmgetversion>
 #cfg(platform="windows")
 pub extern "C" fn acm_get_version() -> UInt32 = "acmGetVersion"
@@ -407,7 +394,6 @@ pub extern "C" fn acm_get_version() -> UInt32 = "acmGetVersion"
 /// Win32 API `acmMetrics` (`MSACM32.dll`).
 /// The acmMetrics function returns various metrics for the ACM or related ACM objects.
 /// - `p_metric`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmmetrics>
 #cfg(platform="windows")
 pub extern "C" fn acm_metrics(hao : UInt64, u_metric : UInt32, p_metric : UInt64) -> UInt32 = "acmMetrics"
@@ -415,7 +401,6 @@ pub extern "C" fn acm_metrics(hao : UInt64, u_metric : UInt32, p_metric : UInt64
 ///|
 /// Win32 API `acmStreamClose` (`MSACM32.dll`).
 /// The acmStreamClose function closes an ACM conversion stream. If the function is successful, the handle is invalidated.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamclose>
 #cfg(platform="windows")
 pub extern "C" fn acm_stream_close(has : UInt64, fdw_close : UInt32) -> UInt32 = "acmStreamClose"
@@ -424,7 +409,6 @@ pub extern "C" fn acm_stream_close(has : UInt64, fdw_close : UInt32) -> UInt32 =
 /// Win32 API `acmStreamConvert` (`MSACM32.dll`).
 /// The acmStreamConvert function requests the ACM to perform a conversion on the specified conversion stream. A conversion may be synchronous or asynchronous, depending on how the stream was opened.
 /// - `pash`: `*ACMSTREAMHEADER` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamconvert>
 #cfg(platform="windows")
 #borrow(pash)
@@ -434,7 +418,6 @@ pub extern "C" fn acm_stream_convert(has : UInt64, pash : Bytes, fdw_convert : U
 /// Win32 API `acmStreamPrepareHeader` (`MSACM32.dll`).
 /// The acmStreamPrepareHeader function prepares an ACMSTREAMHEADER structure for an ACM stream conversion.
 /// - `pash`: `*ACMSTREAMHEADER` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamprepareheader>
 #cfg(platform="windows")
 #borrow(pash)
@@ -443,7 +426,6 @@ pub extern "C" fn acm_stream_prepare_header(has : UInt64, pash : Bytes, fdw_prep
 ///|
 /// Win32 API `acmStreamReset` (`MSACM32.dll`).
 /// The acmStreamReset function stops conversions for a given ACM stream. All pending buffers are marked as done and returned to the application.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamreset>
 #cfg(platform="windows")
 pub extern "C" fn acm_stream_reset(has : UInt64, fdw_reset : UInt32) -> UInt32 = "acmStreamReset"
@@ -452,7 +434,6 @@ pub extern "C" fn acm_stream_reset(has : UInt64, fdw_reset : UInt32) -> UInt32 =
 /// Win32 API `acmStreamSize` (`MSACM32.dll`).
 /// The acmStreamSize function returns a recommended size for a source or destination buffer on an ACM stream.
 /// - `pdw_output_bytes`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamsize>
 #cfg(platform="windows")
 #borrow(pdw_output_bytes)
@@ -462,7 +443,6 @@ pub extern "C" fn acm_stream_size(has : UInt64, cb_input : UInt32, pdw_output_by
 /// Win32 API `acmStreamUnprepareHeader` (`MSACM32.dll`).
 /// The acmStreamUnprepareHeader function cleans up the preparation performed by the acmStreamPrepareHeader function for an ACM stream.
 /// - `pash`: `*ACMSTREAMHEADER` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamunprepareheader>
 #cfg(platform="windows")
 #borrow(pash)

@@ -183,6 +183,7 @@ pub fn IXAudio2::start_engine(Self) -> Int32
 pub fn IXAudio2::start_engine_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXAudio2::stop_engine(Self) -> Unit
 pub fn IXAudio2::unregister_for_callbacks(Self, UInt64) -> Unit
+pub impl @Win32Runtime.AsComPtr for IXAudio2
 pub impl @Win32Runtime.ComInterface for IXAudio2
 
 pub struct IXAudio2EngineCallback {
@@ -198,6 +199,7 @@ pub fn IXAudio2EngineCallback::on_processing_pass_start(Self) -> Unit
 pub fn IXAudio2EngineCallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IXAudio2EngineCallback::raw_ptr(Self) -> UInt64
 pub fn IXAudio2EngineCallback::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IXAudio2EngineCallback
 
 pub struct IXAudio2MasteringVoice {
   // private fields
@@ -240,6 +242,7 @@ pub fn IXAudio2MasteringVoice::set_output_voices(Self, UInt64) -> Int32
 pub fn IXAudio2MasteringVoice::set_volume(Self, Float, UInt32) -> Int32
 pub fn IXAudio2MasteringVoice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXAudio2MasteringVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2MasteringVoice
 
 pub struct IXAudio2SourceVoice {
   // private fields
@@ -298,6 +301,7 @@ pub fn IXAudio2SourceVoice::stop_checked(Self, UInt32, UInt32) -> Unit raise @Wi
 pub fn IXAudio2SourceVoice::submit_source_buffer(Self, UInt64, UInt64) -> Int32
 pub fn IXAudio2SourceVoice::submit_source_buffer_checked(Self, XAUDIO2_BUFFER, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXAudio2SourceVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2SourceVoice
 
 pub struct IXAudio2SubmixVoice {
   // private fields
@@ -338,6 +342,7 @@ pub fn IXAudio2SubmixVoice::set_output_voices(Self, UInt64) -> Int32
 pub fn IXAudio2SubmixVoice::set_volume(Self, Float, UInt32) -> Int32
 pub fn IXAudio2SubmixVoice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXAudio2SubmixVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2SubmixVoice
 
 pub struct IXAudio2Voice {
   // private fields
@@ -377,6 +382,7 @@ pub fn IXAudio2Voice::set_output_matrix_checked(Self, Self, UInt32, UInt32, UInt
 pub fn IXAudio2Voice::set_output_voices(Self, UInt64) -> Int32
 pub fn IXAudio2Voice::set_volume(Self, Float, UInt32) -> Int32
 pub fn IXAudio2Voice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IXAudio2Voice
 
 pub struct IXAudio2VoiceCallback {
   // private fields
@@ -395,6 +401,7 @@ pub fn IXAudio2VoiceCallback::on_voice_processing_pass_start(Self, UInt32) -> Un
 pub fn IXAudio2VoiceCallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IXAudio2VoiceCallback::raw_ptr(Self) -> UInt64
 pub fn IXAudio2VoiceCallback::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IXAudio2VoiceCallback
 
 pub(all) struct XAUDIO2_BUFFER {
   flags : UInt32

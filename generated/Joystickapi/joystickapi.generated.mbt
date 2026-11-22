@@ -272,7 +272,6 @@ pub extern "C" fn joy_get_dev_caps_a(u_joy_id : UInt64, pjc : Bytes, cbjc : UInt
 /// Win32 API `joyGetDevCapsW` (`WINMM.dll`).
 /// The joyGetDevCapsW (Unicode) function queries a joystick to determine its comprehensive capabilities.
 /// - `pjc`: `*JOYCAPSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetdevcapsw>
 #cfg(platform="windows")
 #borrow(pjc)
@@ -281,7 +280,6 @@ pub extern "C" fn joy_get_dev_caps_w(u_joy_id : UInt64, pjc : Bytes, cbjc : UInt
 ///|
 /// Win32 API `joyGetNumDevs` (`WINMM.dll`).
 /// The joyGetNumDevs function queries the joystick driver for the number of joysticks it supports.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn joy_get_num_devs() -> UInt32 = "joyGetNumDevs"
@@ -290,7 +288,6 @@ pub extern "C" fn joy_get_num_devs() -> UInt32 = "joyGetNumDevs"
 /// Win32 API `joyGetPos` (`WINMM.dll`).
 /// The joyGetPos function queries a joystick for its position and button status.
 /// - `pji`: `*JOYINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetpos>
 #cfg(platform="windows")
 #borrow(pji)
@@ -300,7 +297,6 @@ pub extern "C" fn joy_get_pos(u_joy_id : UInt32, pji : Bytes) -> UInt32 = "joyGe
 /// Win32 API `joyGetPosEx` (`WINMM.dll`).
 /// The joyGetPosEx function queries a joystick for its position and button status.
 /// - `pji`: `*JOYINFOEX` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetposex>
 #cfg(platform="windows")
 #borrow(pji)
@@ -310,7 +306,6 @@ pub extern "C" fn joy_get_pos_ex(u_joy_id : UInt32, pji : Bytes) -> UInt32 = "jo
 /// Win32 API `joyGetThreshold` (`WINMM.dll`).
 /// The joyGetThreshold function queries a joystick for its current movement threshold.
 /// - `pu_threshold`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joygetthreshold>
 #cfg(platform="windows")
 #borrow(pu_threshold)
@@ -319,7 +314,6 @@ pub extern "C" fn joy_get_threshold(u_joy_id : UInt32, pu_threshold : Bytes) -> 
 ///|
 /// Win32 API `joyReleaseCapture` (`WINMM.dll`).
 /// The joyReleaseCapture function releases the specified captured joystick.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joyreleasecapture>
 #cfg(platform="windows")
 pub extern "C" fn joy_release_capture(u_joy_id : UInt32) -> UInt32 = "joyReleaseCapture"
@@ -327,7 +321,6 @@ pub extern "C" fn joy_release_capture(u_joy_id : UInt32) -> UInt32 = "joyRelease
 ///|
 /// Win32 API `joySetCapture` (`WINMM.dll`).
 /// The joySetCapture function captures a joystick by causing its messages to be sent to the specified window.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joysetcapture>
 #cfg(platform="windows")
 pub extern "C" fn joy_set_capture(hwnd : UInt64, u_joy_id : UInt32, u_period : UInt32, f_changed : Int32) -> UInt32 = "joySetCapture"
@@ -335,7 +328,6 @@ pub extern "C" fn joy_set_capture(hwnd : UInt64, u_joy_id : UInt32, u_period : U
 ///|
 /// Win32 API `joySetThreshold` (`WINMM.dll`).
 /// The joySetThreshold function sets the movement threshold of a joystick.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/joystickapi/nf-joystickapi-joysetthreshold>
 #cfg(platform="windows")
 pub extern "C" fn joy_set_threshold(u_joy_id : UInt32, u_threshold : UInt32) -> UInt32 = "joySetThreshold"

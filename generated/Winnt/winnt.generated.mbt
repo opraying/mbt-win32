@@ -345,7 +345,6 @@ pub extern "C" fn rtl_add_function_table(function_table : Bytes, entry_count : U
 /// Win32 API `RtlCaptureContext` (`KERNEL32.dll`).
 /// Retrieves a context record in the context of the caller.
 /// - `context_record`: `*CONTEXT` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturecontext>
 #cfg(platform="windows")
 #borrow(context_record)
@@ -356,7 +355,6 @@ pub extern "C" fn rtl_capture_context(context_record : Bytes) -> Unit = "RtlCapt
 /// The RtlCaptureStackBackTrace routine captures a stack back trace by walking up the stack and recording the information for each frame.
 /// - `back_trace`: ptr (buffer)
 /// - `back_trace_hash`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlcapturestackbacktrace>
 #cfg(platform="windows")
 #borrow(back_trace)
@@ -394,7 +392,6 @@ pub extern "C" fn rtl_delete_function_table(function_table : Bytes) -> Byte = "R
 /// Win32 API `RtlFreeUnicodeString` (`ntdll.dll`).
 /// Frees the string buffer allocated by RtlAnsiStringToUnicodeString or by RtlUpcaseUnicodeString.
 /// - `unicode_string`: `*UNICODE_STRING` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring>
 #cfg(platform="windows")
 #borrow(unicode_string)
@@ -412,7 +409,6 @@ pub extern "C" fn rtl_get_product_info_sys(os_major_version : UInt32, os_minor_v
 /// Initializes a counted Unicode string.
 /// - `destination_string`: `*UNICODE_STRING` (buffer)
 /// - `source_string`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitunicodestring>
 #cfg(platform="windows")
 #borrow(destination_string)
@@ -441,7 +437,6 @@ pub extern "C" fn rtl_lookup_function_entry(control_pc : UInt64, image_base : By
 ///|
 /// Win32 API `RtlNtStatusToDosError` (`ntdll.dll`).
 /// Converts the specified NTSTATUS code to its equivalent system error code.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlntstatustodoserror>
 #cfg(platform="windows")
 pub extern "C" fn rtl_nt_status_to_dos_error(status : Int32) -> UInt32 = "RtlNtStatusToDosError"

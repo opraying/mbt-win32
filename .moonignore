@@ -1,15 +1,25 @@
-_cache/
-_build/
-_release/
-spikes/
-metadata/
-scripts/*
-!scripts/prebuild.mjs
-*.md
-!README.md
-Win32Tools/
-examples/
+# Filter for `moon package` / `moon publish`.
+#
+# In this directory `.moonignore` replaces `.gitignore` (they are not merged).
+# Ship `scripts/prebuild.mjs` + generated bindings/native stubs; exclude
+# repo-only tooling, examples, metadata caches, and docs other than `README.md`.
+
+# Build products, caches, and local metadata
+/_cache/
+/_build/
+/_release/
+/spikes/
+/metadata/
+/scripts/*
+!/scripts/prebuild.mjs
+/*.md
+!/README.md
+/Win32Tools/
+/examples/
 **/pkg.generated.mbti
+
+# Generated bindings & C stubs ship in the registry archive.
+!/generated/
 !/generated/**
 !**/*.generated.mbt
 !**/*.generated.c

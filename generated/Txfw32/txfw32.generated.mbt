@@ -45,7 +45,6 @@ pub extern "C" fn txf_get_thread_mini_version_for_create(mini_version : UInt64) 
 /// - `ending_lsn`: `CLS_LSN` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `txf_file_id`: `*TXF_ID` (buffer)
 /// - `txf_log_context`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogcreatefilereadcontext>
 #cfg(platform="windows")
 #borrow(txf_file_id, txf_log_context)
@@ -69,7 +68,6 @@ pub extern "C" fn txf_log_create_range_read_context_sys(log_path : UInt64, begin
 /// Win32 API `TxfLogDestroyReadContext` (`txfw32.dll`).
 /// Closes a read context created by the TxfLogCreateFileReadContext function.
 /// - `txf_log_context`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogdestroyreadcontext>
 #cfg(platform="windows")
 pub extern "C" fn txf_log_destroy_read_context_sys(txf_log_context : UInt64) -> Int32 = "TxfLogDestroyReadContext"
@@ -81,7 +79,6 @@ pub extern "C" fn txf_log_destroy_read_context_sys(txf_log_context : UInt64) -> 
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `bytes_used`: ptr (buffer)
 /// - `record_count`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/txfw32/nf-txfw32-txflogreadrecords>
 #cfg(platform="windows")
 #borrow(bytes_used, record_count)
@@ -265,15 +262,16 @@ pub fn txf_log_record_get_generic_type(record_buffer : UInt64, record_buffer_len
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn txf_read_metadata_info(file_handle : UInt64, txf_file_id : Bytes, last_lsn : Bytes, locking_transaction : Bytes) -> UInt32? {
+pub fn txf_read_metadata_info(file_handle : @Win32Runtime.OwnedHandle, txf_file_id : Bytes, last_lsn : Bytes, locking_transaction : Bytes) -> UInt32? {
+  defer @Win32Runtime.keep_alive_handle(file_handle)
   let transaction_state_out = Bytes::make(8, b'\x00')
-  let ok = txf_read_metadata_info_sys(file_handle, txf_file_id, last_lsn, transaction_state_out, locking_transaction) != 0
+  let ok = txf_read_metadata_info_sys(file_handle.raw(), txf_file_id, last_lsn, transaction_state_out, locking_transaction) != 0
   if ok { Some(@Win32Runtime.read_u32_le(transaction_state_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn txf_read_metadata_info(file_handle : UInt64, txf_file_id : Bytes, last_lsn : Bytes, locking_transaction : Bytes) -> UInt32? {
+pub fn txf_read_metadata_info(file_handle : @Win32Runtime.OwnedHandle, txf_file_id : Bytes, last_lsn : Bytes, locking_transaction : Bytes) -> UInt32? {
   ignore(file_handle)
   ignore(txf_file_id)
   ignore(last_lsn)

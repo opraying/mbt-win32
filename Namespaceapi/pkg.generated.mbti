@@ -20,7 +20,7 @@ pub fn add_integrity_label_to_boundary_descriptor(Bytes, UInt64) -> Unit raise @
 
 pub fn add_sid_to_boundary_descriptor(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn close_private_namespace(UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn close_private_namespace(@Win32Runtime.OwnedHandle, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn create_boundary_descriptor(String, flags? : UInt32) -> UInt64
 

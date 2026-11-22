@@ -138,6 +138,7 @@ pub fn IAudioCaptureClient::release(Self) -> UInt32
 pub fn IAudioCaptureClient::release_buffer(Self, UInt32) -> Int32
 pub fn IAudioCaptureClient::release_buffer_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioCaptureClient::release_packet(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAudioCaptureClient
 pub impl @Win32Runtime.ComInterface for IAudioCaptureClient
 
 pub struct IAudioClient {
@@ -193,6 +194,7 @@ pub fn IAudioClient::start_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::stop(Self) -> Int32
 pub fn IAudioClient::stop_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::stop_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAudioClient
 pub impl @Win32Runtime.ComInterface for IAudioClient
 
 pub struct IAudioClock {
@@ -219,6 +221,7 @@ pub fn IAudioClock::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.C
 pub fn IAudioClock::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IAudioClock::raw_ptr(Self) -> UInt64
 pub fn IAudioClock::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IAudioClock
 pub impl @Win32Runtime.ComInterface for IAudioClock
 
 pub struct IAudioRenderClient {
@@ -246,6 +249,7 @@ pub fn IAudioRenderClient::release(Self) -> UInt32
 pub fn IAudioRenderClient::release_buffer(Self, UInt32, UInt32) -> Int32
 pub fn IAudioRenderClient::release_buffer_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioRenderClient::write_silence(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAudioRenderClient
 pub impl @Win32Runtime.ComInterface for IAudioRenderClient
 
 pub struct ISimpleAudioVolume {
@@ -276,6 +280,7 @@ pub fn ISimpleAudioVolume::set_master_volume(Self, Float, UInt64) -> Int32
 pub fn ISimpleAudioVolume::set_master_volume_checked(Self, Float, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ISimpleAudioVolume::set_mute(Self, Int32, UInt64) -> Int32
 pub fn ISimpleAudioVolume::set_mute_checked(Self, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ISimpleAudioVolume
 pub impl @Win32Runtime.ComInterface for ISimpleAudioVolume
 
 pub struct MixFormat {

@@ -43,7 +43,6 @@ pub const ELEM_SIZE_MAGCOLOREFFECT_transform : Int = 4
 /// Win32 API `MagGetColorEffect` (`MAGNIFICATION.dll`).
 /// Gets the color transformation matrix for a magnifier control.
 /// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetcoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
@@ -53,7 +52,6 @@ pub extern "C" fn mag_get_color_effect(hwnd : UInt64, p_effect : Bytes) -> Int32
 /// Win32 API `MagGetFullscreenColorEffect` (`MAGNIFICATION.dll`).
 /// Retrieves the color transformation matrix associated with the full-screen magnifier.
 /// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreencoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
@@ -65,7 +63,6 @@ pub extern "C" fn mag_get_fullscreen_color_effect(p_effect : Bytes) -> Int32 = "
 /// - `p_mag_level`: ptr (buffer)
 /// - `px_offset`: ptr (buffer)
 /// - `py_offset`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreentransform>
 #cfg(platform="windows")
 #borrow(p_mag_level, px_offset, py_offset)
@@ -77,7 +74,6 @@ pub extern "C" fn mag_get_fullscreen_transform(p_mag_level : Bytes, px_offset : 
 /// - `pf_enabled`: ptr (buffer)
 /// - `p_rect_source`: `*RECT` (buffer)
 /// - `p_rect_dest`: `*RECT` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetinputtransform>
 #cfg(platform="windows")
 #borrow(pf_enabled, p_rect_source, p_rect_dest)
@@ -86,7 +82,6 @@ pub extern "C" fn mag_get_input_transform(pf_enabled : Bytes, p_rect_source : By
 ///|
 /// Win32 API `MagInitialize` (`MAGNIFICATION.dll`).
 /// Creates and initializes the magnifier run-time objects.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maginitialize>
 #cfg(platform="windows")
 pub extern "C" fn mag_initialize() -> Int32 = "MagInitialize"
@@ -95,7 +90,6 @@ pub extern "C" fn mag_initialize() -> Int32 = "MagInitialize"
 /// Win32 API `MagSetColorEffect` (`MAGNIFICATION.dll`).
 /// Sets the color transformation matrix for a magnifier control.
 /// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetcoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
@@ -105,7 +99,6 @@ pub extern "C" fn mag_set_color_effect(hwnd : UInt64, p_effect : Bytes) -> Int32
 /// Win32 API `MagSetFullscreenColorEffect` (`MAGNIFICATION.dll`).
 /// Changes the color transformation matrix associated with the full-screen magnifier.
 /// - `p_effect`: `*MAGCOLOREFFECT` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreencoloreffect>
 #cfg(platform="windows")
 #borrow(p_effect)
@@ -114,7 +107,6 @@ pub extern "C" fn mag_set_fullscreen_color_effect(p_effect : Bytes) -> Int32 = "
 ///|
 /// Win32 API `MagSetFullscreenTransform` (`MAGNIFICATION.dll`).
 /// Changes the magnification settings for the full-screen magnifier.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreentransform>
 #cfg(platform="windows")
 pub extern "C" fn mag_set_fullscreen_transform(mag_level : Float, x_offset : Int32, y_offset : Int32) -> Int32 = "MagSetFullscreenTransform"
@@ -124,7 +116,6 @@ pub extern "C" fn mag_set_fullscreen_transform(mag_level : Float, x_offset : Int
 /// Sets the current active input transformation for pen and touch input, represented as a source rectangle and a destination rectangle.
 /// - `p_rect_source`: `*RECT` (buffer)
 /// - `p_rect_dest`: `*RECT` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetinputtransform>
 #cfg(platform="windows")
 #borrow(p_rect_source, p_rect_dest)
@@ -133,7 +124,6 @@ pub extern "C" fn mag_set_input_transform(f_enabled : Int32, p_rect_source : Byt
 ///|
 /// Win32 API `MagShowSystemCursor` (`MAGNIFICATION.dll`).
 /// Shows or hides the system cursor.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magshowsystemcursor>
 #cfg(platform="windows")
 pub extern "C" fn mag_show_system_cursor(f_show_cursor : Int32) -> Int32 = "MagShowSystemCursor"
@@ -141,7 +131,6 @@ pub extern "C" fn mag_show_system_cursor(f_show_cursor : Int32) -> Int32 = "MagS
 ///|
 /// Win32 API `MagUninitialize` (`MAGNIFICATION.dll`).
 /// Destroys the magnifier run-time objects.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maguninitialize>
 #cfg(platform="windows")
 pub extern "C" fn mag_uninitialize() -> Int32 = "MagUninitialize"

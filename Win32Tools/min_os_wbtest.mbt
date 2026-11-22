@@ -50,18 +50,21 @@ fn min_os_test_ir() -> UnitIr {
         name: "GetNetworkConnectivityHint",
         dll: "IPHLPAPI.dll",
         ret: ty_named("u4", "WIN32_ERROR"),
+        ret_flags: 0,
         params: [make_param("connectivityHint", ty_ptr(ty_valuetype("NL_NETWORK_CONNECTIVITY_HINT")), flags=PARAM_FLAG_OUT)],
       },
       {
         name: "GetTickCount64",
         dll: "KERNEL32.dll",
         ret: ty_simple("u8"),
+        ret_flags: 0,
         params: [],
       },
       {
         name: "Sleep",
         dll: "KERNEL32.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [make_param("dwMilliseconds", ty_simple("u4"))],
       },
     ],
@@ -100,7 +103,8 @@ test "emit_mbt binds above-floor APIs lazily, never as a static extern" {
   assert_false(out.contains("= \"GetNetworkConnectivityHint\""))
   assert_true(out.contains("win32_lazy_Netioapi_GetNetworkConnectivityHint"))
   assert_true(out.contains("@Win32Runtime.requires_windows(\"GetNetworkConnectivityHint\", 19041)"))
-  assert_true(out.contains("/// - Since: Windows 10 2004"))
+  assert_true(out.contains("/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable())."))
+  assert_true(out.contains("pub fn get_network_connectivity_hint_available() -> Bool {"))
   // Floor-or-older APIs stay static.
   assert_true(out.contains("= \"GetTickCount64\""))
   let c = emit_lazy_c(

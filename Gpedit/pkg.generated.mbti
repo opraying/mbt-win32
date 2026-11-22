@@ -155,7 +155,7 @@ pub fn export_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
 
 pub fn free_gpo_list(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_gpo_list(token? : UInt64, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn import_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
 

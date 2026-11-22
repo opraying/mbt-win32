@@ -74,18 +74,18 @@ pub const WIN32_PACKAGE : String = "Clfs"
 
 pub fn block_offset(Bytes) -> UInt32
 
-pub fn close_and_reset_log_file(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn close_and_reset_log_file(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn container(Bytes) -> UInt32
 
 #deprecated
 pub fn create_log(Bytes, UInt32, UInt32, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
 
-pub fn create_log_file(String, UInt32, UInt32, UInt64, UInt32, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_log_file(String, UInt32, UInt32, UInt64, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
 pub fn create_lsn(UInt32, UInt32, UInt32) -> UInt64
 
-pub fn delete_log_by_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn delete_log_by_handle(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn delete_log_file(String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -93,7 +93,7 @@ pub fn equal(Bytes, Bytes) -> Bool
 
 pub fn flush_log_buffers(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_log_file_information(UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_log_file_information(@Win32Runtime.OwnedHandle, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn greater(Bytes, Bytes) -> Bool
 
@@ -107,7 +107,7 @@ pub fn less(Bytes, Bytes) -> Bool
 
 pub fn record_sequence(Bytes) -> UInt32
 
-pub fn set_log_archive_mode(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_log_archive_mode(@Win32Runtime.OwnedHandle, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn terminate_log_archive(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

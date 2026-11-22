@@ -63,7 +63,6 @@ pub const ELEM_SIZE_TOKEN_PRIVILEGES_Privileges : Int = 12
 /// Win32 API `AddAccessAllowedAce` (`ADVAPI32.dll`).
 /// Adds an access-allowed access control entry (ACE) to an access control list (ACL). The access is granted to a specified security identifier (SID).
 /// - `p_acl`: `*ACL` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessallowedace>
 #cfg(platform="windows")
 #borrow(p_acl)
@@ -75,7 +74,6 @@ pub extern "C" fn add_access_allowed_ace(p_acl : Bytes, dw_ace_revision : UInt32
 /// - `new_state`: `*TOKEN_PRIVILEGES` (addr; optional, 0=NULL)
 /// - `previous_state`: `*TOKEN_PRIVILEGES` (addr; optional, 0=NULL)
 /// - `return_length`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges>
 #cfg(platform="windows")
 pub extern "C" fn adjust_token_privileges(token_handle : UInt64, disable_all_privileges : Int32, new_state : UInt64, buffer_length : UInt32, previous_state : UInt64, return_length : UInt64) -> Int32 = "AdjustTokenPrivileges"
@@ -85,7 +83,6 @@ pub extern "C" fn adjust_token_privileges(token_handle : UInt64, disable_all_pri
 /// Allocates and initializes a security identifier (SID) with up to eight subauthorities.
 /// - `p_identifier_authority`: ptr (buffer)
 /// - `p_sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-allocateandinitializesid>
 #cfg(platform="windows")
 #borrow(p_identifier_authority, p_sid)
@@ -94,7 +91,6 @@ pub extern "C" fn allocate_and_initialize_sid(p_identifier_authority : Bytes, n_
 ///|
 /// Win32 API `AreAllAccessesGranted` (`ADVAPI32.dll`).
 /// Checks whether a set of requested access rights has been granted. The access rights are represented as bit flags in an access mask.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areallaccessesgranted>
 #cfg(platform="windows")
 pub extern "C" fn are_all_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Int32 = "AreAllAccessesGranted"
@@ -102,7 +98,6 @@ pub extern "C" fn are_all_accesses_granted(granted_access : UInt32, desired_acce
 ///|
 /// Win32 API `AreAnyAccessesGranted` (`ADVAPI32.dll`).
 /// Tests whether any of a set of requested access rights has been granted. The access rights are represented as bit flags in an access mask.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areanyaccessesgranted>
 #cfg(platform="windows")
 pub extern "C" fn are_any_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Int32 = "AreAnyAccessesGranted"
@@ -112,7 +107,6 @@ pub extern "C" fn are_any_accesses_granted(granted_access : UInt32, desired_acce
 /// Determines whether a specified security identifier (SID) is enabled in an access token.
 /// - `token_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `is_member`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokenmembership>
 #cfg(platform="windows")
 #borrow(is_member)
@@ -121,7 +115,6 @@ pub extern "C" fn check_token_membership(token_handle : UInt64, sid_to_check : U
 ///|
 /// Win32 API `CopySid` (`ADVAPI32.dll`).
 /// Copies a security identifier (SID) to a buffer.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-copysid>
 #cfg(platform="windows")
 pub extern "C" fn copy_sid(n_destination_sid_length : UInt32, p_destination_sid : UInt64, p_source_sid : UInt64) -> Int32 = "CopySid"
@@ -132,7 +125,6 @@ pub extern "C" fn copy_sid(n_destination_sid_length : UInt32, p_destination_sid 
 /// - `domain_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `cb_sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createwellknownsid>
 #cfg(platform="windows")
 #borrow(cb_sid)
@@ -142,7 +134,6 @@ pub extern "C" fn create_well_known_sid(well_known_sid_type : Int32, domain_sid 
 /// Win32 API `DuplicateToken` (`ADVAPI32.dll`).
 /// Creates a new access token that duplicates one already in existence.
 /// - `duplicate_token_handle`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetoken>
 #cfg(platform="windows")
 #borrow(duplicate_token_handle)
@@ -153,7 +144,6 @@ pub extern "C" fn duplicate_token(existing_token_handle : UInt64, impersonation_
 /// Creates a new access token that duplicates an existing token. This function can create either a primary token or an impersonation token.
 /// - `lp_token_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `ph_new_token`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetokenex>
 #cfg(platform="windows")
 #borrow(ph_new_token)
@@ -162,7 +152,6 @@ pub extern "C" fn duplicate_token_ex(h_existing_token : UInt64, dw_desired_acces
 ///|
 /// Win32 API `EqualSid` (`ADVAPI32.dll`).
 /// Tests two security identifier (SID) values for equality. Two SIDs must match exactly to be considered equal.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-equalsid>
 #cfg(platform="windows")
 pub extern "C" fn equal_sid(p_sid1 : UInt64, p_sid2 : UInt64) -> Int32 = "EqualSid"
@@ -170,7 +159,6 @@ pub extern "C" fn equal_sid(p_sid1 : UInt64, p_sid2 : UInt64) -> Int32 = "EqualS
 ///|
 /// Win32 API `FreeSid` (`ADVAPI32.dll`).
 /// Frees a security identifier (SID) previously allocated by using the AllocateAndInitializeSid function.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-freesid>
 #cfg(platform="windows")
 pub extern "C" fn free_sid(p_sid : UInt64) -> UInt64 = "FreeSid"
@@ -178,7 +166,6 @@ pub extern "C" fn free_sid(p_sid : UInt64) -> UInt64 = "FreeSid"
 ///|
 /// Win32 API `GetLengthSid` (`ADVAPI32.dll`).
 /// Returns the length, in bytes, of a valid security identifier (SID).
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getlengthsid>
 #cfg(platform="windows")
 pub extern "C" fn get_length_sid(p_sid : UInt64) -> UInt32 = "GetLengthSid"
@@ -186,7 +173,6 @@ pub extern "C" fn get_length_sid(p_sid : UInt64) -> UInt32 = "GetLengthSid"
 ///|
 /// Win32 API `GetSecurityDescriptorLength` (`ADVAPI32.dll`).
 /// Returns the length, in bytes, of a structurally valid security descriptor. The length includes the length of all associated structures.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorlength>
 #cfg(platform="windows")
 pub extern "C" fn get_security_descriptor_length(p_security_descriptor : UInt64) -> UInt32 = "GetSecurityDescriptorLength"
@@ -194,7 +180,6 @@ pub extern "C" fn get_security_descriptor_length(p_security_descriptor : UInt64)
 ///|
 /// Win32 API `GetSidLengthRequired` (`ADVAPI32.dll`).
 /// Returns the length, in bytes, of the buffer required to store a SID with a specified number of subauthorities.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidlengthrequired>
 #cfg(platform="windows")
 pub extern "C" fn get_sid_length_required(n_sub_authority_count : Byte) -> UInt32 = "GetSidLengthRequired"
@@ -202,7 +187,6 @@ pub extern "C" fn get_sid_length_required(n_sub_authority_count : Byte) -> UInt3
 ///|
 /// Win32 API `GetSidSubAuthorityCount` (`ADVAPI32.dll`).
 /// Returns a pointer to the member in a security identifier (SID) structure that contains the subauthority count.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidsubauthoritycount>
 #cfg(platform="windows")
 pub extern "C" fn get_sid_sub_authority_count(p_sid : UInt64) -> UInt64 = "GetSidSubAuthorityCount"
@@ -212,7 +196,6 @@ pub extern "C" fn get_sid_sub_authority_count(p_sid : UInt64) -> UInt64 = "GetSi
 /// Retrieves a specified type of information about an access token. The calling process must have appropriate access rights to obtain the information.
 /// - `token_information`: ptr (addr; optional, 0=NULL)
 /// - `return_length`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation>
 #cfg(platform="windows")
 #borrow(return_length)
@@ -221,7 +204,6 @@ pub extern "C" fn get_token_information(token_handle : UInt64, token_information
 ///|
 /// Win32 API `ImpersonateLoggedOnUser` (`ADVAPI32.dll`).
 /// Lets the calling thread impersonate the security context of a logged-on user. The user is represented by a token handle.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_logged_on_user_sys(h_token : UInt64) -> Int32 = "ImpersonateLoggedOnUser"
@@ -229,7 +211,6 @@ pub extern "C" fn impersonate_logged_on_user_sys(h_token : UInt64) -> Int32 = "I
 ///|
 /// Win32 API `ImpersonateSelf` (`ADVAPI32.dll`).
 /// Obtains an access token that impersonates the security context of the calling process. The token is assigned to the calling thread.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_self_sys(impersonation_level : Int32) -> Int32 = "ImpersonateSelf"
@@ -238,7 +219,6 @@ pub extern "C" fn impersonate_self_sys(impersonation_level : Int32) -> Int32 = "
 /// Win32 API `InitializeAcl` (`ADVAPI32.dll`).
 /// Initializes a new ACL structure.
 /// - `p_acl`: `*ACL` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializeacl>
 #cfg(platform="windows")
 #borrow(p_acl)
@@ -247,7 +227,6 @@ pub extern "C" fn initialize_acl(p_acl : Bytes, n_acl_length : UInt32, dw_acl_re
 ///|
 /// Win32 API `InitializeSecurityDescriptor` (`ADVAPI32.dll`).
 /// Initializes a new security descriptor.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializesecuritydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn initialize_security_descriptor(p_security_descriptor : UInt64, dw_revision : UInt32) -> Int32 = "InitializeSecurityDescriptor"
@@ -255,7 +234,6 @@ pub extern "C" fn initialize_security_descriptor(p_security_descriptor : UInt64,
 ///|
 /// Win32 API `IsTokenRestricted` (`ADVAPI32.dll`).
 /// Indicates whether a token contains a list of restricted security identifiers (SIDs).
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-istokenrestricted>
 #cfg(platform="windows")
 pub extern "C" fn is_token_restricted(token_handle : UInt64) -> Int32 = "IsTokenRestricted"
@@ -264,7 +242,6 @@ pub extern "C" fn is_token_restricted(token_handle : UInt64) -> Int32 = "IsToken
 /// Win32 API `IsValidAcl` (`ADVAPI32.dll`).
 /// Validates an access control list (ACL).
 /// - `p_acl`: `*ACL` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidacl>
 #cfg(platform="windows")
 #borrow(p_acl)
@@ -273,7 +250,6 @@ pub extern "C" fn is_valid_acl(p_acl : Bytes) -> Int32 = "IsValidAcl"
 ///|
 /// Win32 API `IsValidSecurityDescriptor` (`ADVAPI32.dll`).
 /// Determines whether the components of a security descriptor are valid.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsecuritydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_security_descriptor(p_security_descriptor : UInt64) -> Int32 = "IsValidSecurityDescriptor"
@@ -281,7 +257,6 @@ pub extern "C" fn is_valid_security_descriptor(p_security_descriptor : UInt64) -
 ///|
 /// Win32 API `IsValidSid` (`ADVAPI32.dll`).
 /// Validates a security identifier (SID) by verifying that the revision number is within a known range, and that the number of subauthorities is less than the maximum.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsid>
 #cfg(platform="windows")
 pub extern "C" fn is_valid_sid(p_sid : UInt64) -> Int32 = "IsValidSid"
@@ -289,7 +264,6 @@ pub extern "C" fn is_valid_sid(p_sid : UInt64) -> Int32 = "IsValidSid"
 ///|
 /// Win32 API `RevertToSelf` (`ADVAPI32.dll`).
 /// Terminates the impersonation of a client application.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself>
 #cfg(platform="windows")
 pub extern "C" fn revert_to_self_sys() -> Int32 = "RevertToSelf"
@@ -301,13 +275,14 @@ pub extern "C" fn revert_to_self_sys() -> Int32 = "RevertToSelf"
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser>
 #cfg(platform="windows")
-pub fn impersonate_logged_on_user(token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(impersonate_logged_on_user_sys(token))
+pub fn impersonate_logged_on_user(token : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(token)
+  @Win32Runtime.check_win32_bool(impersonate_logged_on_user_sys(token.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn impersonate_logged_on_user(token : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn impersonate_logged_on_user(token : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(token)
   @Win32Runtime.raise_not_implemented()
 }

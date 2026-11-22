@@ -107,7 +107,6 @@ pub const SOCK_STREAM : Int32 = 1
 ///|
 /// Win32 API `WSACleanup` (`WS2_32.dll`).
 /// The WSACleanup function (winsock.h) terminates use of the WS2_32.dll.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsacleanup>
 #cfg(platform="windows")
 pub extern "C" fn wsa_cleanup() -> Int32 = "WSACleanup"
@@ -115,7 +114,6 @@ pub extern "C" fn wsa_cleanup() -> Int32 = "WSACleanup"
 ///|
 /// Win32 API `WSACloseEvent` (`WS2_32.dll`).
 /// The WSACloseEvent function closes an open event object handle.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-wsacloseevent>
 #cfg(platform="windows")
 pub extern "C" fn wsa_close_event(h_event : UInt64) -> Int32 = "WSACloseEvent"
@@ -123,7 +121,6 @@ pub extern "C" fn wsa_close_event(h_event : UInt64) -> Int32 = "WSACloseEvent"
 ///|
 /// Win32 API `WSACreateEvent` (`WS2_32.dll`).
 /// The WSACreateEvent function creates a new event object.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-wsacreateevent>
 #cfg(platform="windows")
 pub extern "C" fn wsa_create_event() -> UInt64 = "WSACreateEvent"
@@ -131,7 +128,6 @@ pub extern "C" fn wsa_create_event() -> UInt64 = "WSACreateEvent"
 ///|
 /// Win32 API `WSAGetLastError` (`WS2_32.dll`).
 /// The WSAGetLastError function (winsock.h) returns the error status for the last Windows Sockets operation that failed.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsagetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn wsa_get_last_error() -> Int32 = "WSAGetLastError"
@@ -140,7 +136,6 @@ pub extern "C" fn wsa_get_last_error() -> Int32 = "WSAGetLastError"
 /// Win32 API `WSAStartup` (`WS2_32.dll`).
 /// The WSAStartup function (winsock.h) initiates use of the Winsock DLL by a process.
 /// - `lp_wsa_data`: `*WSADATA` (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-wsastartup>
 #cfg(platform="windows")
 #borrow(lp_wsa_data)
@@ -151,7 +146,6 @@ pub extern "C" fn wsa_startup(w_version_requested : UInt16, lp_wsa_data : Bytes)
 /// The accept function permits an incoming connection attempt on a socket.
 /// - `addr`: `*SOCKADDR` (addr; optional, 0=NULL)
 /// - `addrlen`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-accept>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -161,7 +155,6 @@ pub extern "C" fn accept(s : UInt64, addr : UInt64, addrlen : UInt64) -> UInt64 
 /// Win32 API `bind` (`WS2_32.dll`).
 /// The bind function (winsock.h) associates a local address with a socket.
 /// - `name`: `*SOCKADDR` (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-bind>
 #cfg(platform="windows")
 #borrow(name)
@@ -170,7 +163,6 @@ pub extern "C" fn bind(s : UInt64, name : Bytes, namelen : Int32) -> Int32 = "bi
 ///|
 /// Win32 API `closesocket` (`WS2_32.dll`).
 /// The closesocket function (winsock.h) closes an existing socket.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-closesocket>
 #cfg(platform="windows")
 pub extern "C" fn closesocket(s : UInt64) -> Int32 = "closesocket"
@@ -179,7 +171,6 @@ pub extern "C" fn closesocket(s : UInt64) -> Int32 = "closesocket"
 /// Win32 API `connect` (`WS2_32.dll`).
 /// The connect function establishes a connection to a specified socket.
 /// - `name`: `*SOCKADDR` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-connect>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -190,7 +181,6 @@ pub extern "C" fn connect(s : UInt64, name : Bytes, namelen : Int32) -> Int32 = 
 /// Win32 API `gethostname` (`WS2_32.dll`).
 /// The gethostname function (winsock.h) retrieves the standard host name for the local computer.
 /// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-gethostname>
 #cfg(platform="windows")
 pub extern "C" fn gethostname(name : UInt64, namelen : Int32) -> Int32 = "gethostname"
@@ -200,7 +190,6 @@ pub extern "C" fn gethostname(name : UInt64, namelen : Int32) -> Int32 = "gethos
 /// The getpeername function (winsock.h) retrieves the address of the peer to which a socket is connected.
 /// - `name`: `*SOCKADDR` (buffer)
 /// - `namelen`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getpeername>
 #cfg(platform="windows")
 #borrow(name, namelen)
@@ -211,7 +200,6 @@ pub extern "C" fn getpeername(s : UInt64, name : Bytes, namelen : Bytes) -> Int3
 /// The getsockname function (winsock.h) retrieves the local name for a socket.
 /// - `name`: `*SOCKADDR` (buffer)
 /// - `namelen`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getsockname>
 #cfg(platform="windows")
 #borrow(name, namelen)
@@ -222,7 +210,6 @@ pub extern "C" fn getsockname(s : UInt64, name : Bytes, namelen : Bytes) -> Int3
 /// The getsockopt function (winsock.h) retrieves a socket option.
 /// - `optval`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `optlen`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-getsockopt>
 #cfg(platform="windows")
 #borrow(optlen)
@@ -231,7 +218,6 @@ pub extern "C" fn getsockopt(s : UInt64, level : Int32, optname : Int32, optval 
 ///|
 /// Win32 API `htonl` (`WS2_32.dll`).
 /// The htonl function (winsock.h) converts a u_long from host to TCP/IP network byte order (which is big-endian).
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-htonl>
 #cfg(platform="windows")
 pub extern "C" fn htonl(hostlong : UInt32) -> UInt32 = "htonl"
@@ -239,7 +225,6 @@ pub extern "C" fn htonl(hostlong : UInt32) -> UInt32 = "htonl"
 ///|
 /// Win32 API `htons` (`WS2_32.dll`).
 /// The htons function (winsock.h) converts a u_short from host to TCP/IP network byte order (which is big-endian).
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-htons>
 #cfg(platform="windows")
 pub extern "C" fn htons(hostshort : UInt16) -> UInt16 = "htons"
@@ -248,7 +233,6 @@ pub extern "C" fn htons(hostshort : UInt16) -> UInt16 = "htons"
 /// Win32 API `ioctlsocket` (`WS2_32.dll`).
 /// The ioctlsocket function (winsock.h) controls the I/O mode of a socket.
 /// - `argp`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ioctlsocket>
 #cfg(platform="windows")
 #borrow(argp)
@@ -257,7 +241,6 @@ pub extern "C" fn ioctlsocket(s : UInt64, cmd : Int32, argp : Bytes) -> Int32 = 
 ///|
 /// Win32 API `listen` (`WS2_32.dll`).
 /// The listen function places a socket in a state in which it is listening for an incoming connection.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-listen>
 #cfg(platform="windows")
 pub extern "C" fn listen(s : UInt64, backlog : Int32) -> Int32 = "listen"
@@ -265,7 +248,6 @@ pub extern "C" fn listen(s : UInt64, backlog : Int32) -> Int32 = "listen"
 ///|
 /// Win32 API `ntohl` (`WS2_32.dll`).
 /// The ntohl function (winsock.h) converts a u_long from TCP/IP network order to host byte order, which is little-endian on Intel processors.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ntohl>
 #cfg(platform="windows")
 pub extern "C" fn ntohl(netlong : UInt32) -> UInt32 = "ntohl"
@@ -273,7 +255,6 @@ pub extern "C" fn ntohl(netlong : UInt32) -> UInt32 = "ntohl"
 ///|
 /// Win32 API `ntohs` (`WS2_32.dll`).
 /// The ntohs function (winsock.h) converts a u_short from TCP/IP network byte order to host byte order, which is little-endian on Intel processors.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-ntohs>
 #cfg(platform="windows")
 pub extern "C" fn ntohs(netshort : UInt16) -> UInt16 = "ntohs"
@@ -282,7 +263,6 @@ pub extern "C" fn ntohs(netshort : UInt16) -> UInt16 = "ntohs"
 /// Win32 API `recv` (`WS2_32.dll`).
 /// The recv function (winsock.h) receives data from a connected socket or a bound connectionless socket.
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-recv>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -294,7 +274,6 @@ pub extern "C" fn recv(s : UInt64, buf : UInt64, len : Int32, flags : Int32) -> 
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `from`: `*SOCKADDR` (addr; optional, 0=NULL)
 /// - `fromlen`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-recvfrom>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -307,7 +286,6 @@ pub extern "C" fn recvfrom(s : UInt64, buf : UInt64, len : Int32, flags : Int32,
 /// - `writefds`: `*FD_SET` (addr; optional, 0=NULL)
 /// - `exceptfds`: `*FD_SET` (addr; optional, 0=NULL)
 /// - `timeout`: `*TIMEVAL` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-select>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -317,7 +295,6 @@ pub extern "C" fn select(nfds : Int32, readfds : UInt64, writefds : UInt64, exce
 /// Win32 API `send` (`WS2_32.dll`).
 /// Sends data on a connected socket. (send)
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-send>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -328,7 +305,6 @@ pub extern "C" fn send(s : UInt64, buf : UInt64, len : Int32, flags : Int32) -> 
 /// The sendto function (winsock.h) sends data to a specific destination.
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `to`: `*SOCKADDR` (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-sendto>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -339,7 +315,6 @@ pub extern "C" fn sendto(s : UInt64, buf : UInt64, len : Int32, flags : Int32, t
 /// Win32 API `setsockopt` (`WS2_32.dll`).
 /// The setsockopt function (winsock.h) sets a socket option.
 /// - `optval`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-setsockopt>
 #cfg(platform="windows")
 pub extern "C" fn setsockopt(s : UInt64, level : Int32, optname : Int32, optval : UInt64, optlen : Int32) -> Int32 = "setsockopt"
@@ -347,7 +322,6 @@ pub extern "C" fn setsockopt(s : UInt64, level : Int32, optname : Int32, optval 
 ///|
 /// Win32 API `shutdown` (`WS2_32.dll`).
 /// The shutdown function (winsock.h) disables sends or receives on a socket.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock/nf-winsock-shutdown>
 #cfg(platform="windows")
 pub extern "C" fn shutdown(s : UInt64, how : Int32) -> Int32 = "shutdown"
@@ -355,7 +329,6 @@ pub extern "C" fn shutdown(s : UInt64, how : Int32) -> Int32 = "shutdown"
 ///|
 /// Win32 API `socket` (`WS2_32.dll`).
 /// The socket function creates a socket that is bound to a specific transport service provider.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsock2/nf-winsock2-socket>
 #cfg(platform="windows")
 pub extern "C" fn socket(af : Int32, type_ : Int32, protocol : Int32) -> UInt64 = "socket"

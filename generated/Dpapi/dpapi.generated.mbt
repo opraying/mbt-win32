@@ -54,7 +54,6 @@ pub const CRYPTPROTECT_UI_FORBIDDEN : UInt32 = 1U
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
 /// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
@@ -64,7 +63,6 @@ pub extern "C" fn crypt_protect_data(p_data_in : Bytes, sz_data_descr : UInt64, 
 /// Win32 API `CryptProtectMemory` (`CRYPT32.dll`).
 /// encrypts memory to prevent others from viewing sensitive information in your process.
 /// - `p_data_in`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_protect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptProtectMemory"
@@ -78,7 +76,6 @@ pub extern "C" fn crypt_protect_memory(p_data_in : UInt64, cb_data_in : UInt32, 
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
 /// - `p_prompt_struct`: `*CRYPTPROTECT_PROMPTSTRUCT` (addr; optional, 0=NULL)
 /// - `p_data_out`: `*CRYPT_INTEGER_BLOB` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata>
 #cfg(platform="windows")
 #borrow(p_data_in, p_data_out)
@@ -88,7 +85,6 @@ pub extern "C" fn crypt_unprotect_data(p_data_in : Bytes, ppsz_data_descr : UInt
 /// Win32 API `CryptUnprotectMemory` (`CRYPT32.dll`).
 /// Decrypts memory that was encrypted using the CryptProtectMemory function.
 /// - `p_data_in`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptunprotectmemory>
 #cfg(platform="windows")
 pub extern "C" fn crypt_unprotect_memory(p_data_in : UInt64, cb_data_in : UInt32, dw_flags : UInt32) -> Int32 = "CryptUnprotectMemory"

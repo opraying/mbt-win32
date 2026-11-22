@@ -40,7 +40,7 @@ pub const WIN32_PACKAGE : String = "Securitybaseapi"
 
 pub fn current_user_sid() -> String raise @Win32Runtime.Win32Failure
 
-pub fn impersonate_logged_on_user(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn impersonate_logged_on_user(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn impersonate_self(Int32) -> Unit raise @Win32Runtime.Win32Failure
 

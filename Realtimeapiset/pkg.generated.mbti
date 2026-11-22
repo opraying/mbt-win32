@@ -14,9 +14,9 @@ pub fn convert_performance_counter_to_auxiliary_counter(UInt64) -> (UInt64, UInt
 
 pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn query_process_cycle_time(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn query_process_cycle_time(@Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn query_thread_cycle_time(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn query_thread_cycle_time(@Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn query_unbiased_interrupt_time() -> UInt64?
 

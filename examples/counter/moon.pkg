@@ -1,0 +1,8 @@
+import {
+  "opraying/win32/Winuser",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

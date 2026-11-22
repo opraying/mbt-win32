@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Mprapi"
 /// Win32 API `MprAdminBufferFree` (`MPRAPI.dll`).
 /// The MprAdminBufferFree function frees memory buffers returned by _MprAdminDeviceEnum, MprAdminInterfaceGetInfo, MprAdminInterfaceDeviceGetInfo, MprAdminInterfaceEnum, MprAdminServerGetInfo, MprAdminInterfaceTransportGetInfo, and MprAdminTransportGetInfo.
 /// - `p_buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminbufferfree>
 #cfg(platform="windows")
 pub extern "C" fn mpr_admin_buffer_free(p_buffer : UInt64) -> UInt32 = "MprAdminBufferFree"
@@ -18,7 +17,6 @@ pub extern "C" fn mpr_admin_buffer_free(p_buffer : UInt64) -> UInt32 = "MprAdmin
 /// Win32 API `MprAdminGetErrorString` (`MPRAPI.dll`).
 /// The MprAdminGetErrorString function returns the string associated with a router error from Mprerror.h.
 /// - `lplpws_error_string`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradmingeterrorstring>
 #cfg(platform="windows")
 #borrow(lplpws_error_string)
@@ -29,7 +27,6 @@ pub extern "C" fn mpr_admin_get_error_string(dw_error : UInt32, lplpws_error_str
 /// The MprAdminIsServiceInitialized function checks whether the RRAS service is running on a specified server if the calling process has access.
 /// - `lpws_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `f_is_service_initialized`: ptr (buffer)
-/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminisserviceinitialized>
 #cfg(platform="windows")
 #borrow(f_is_service_initialized)
@@ -39,7 +36,6 @@ pub extern "C" fn mpr_admin_is_service_initialized(lpws_server_name : UInt64, f_
 /// Win32 API `MprAdminIsServiceRunning` (`MPRAPI.dll`).
 /// The MprAdminIsServiceRunning function checks whether the RRAS service is running on a specified server if the calling process has access.
 /// - `lpws_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mpradminisservicerunning>
 #cfg(platform="windows")
 pub extern "C" fn mpr_admin_is_service_running(lpws_server_name : UInt64) -> Int32 = "MprAdminIsServiceRunning"
@@ -48,7 +44,6 @@ pub extern "C" fn mpr_admin_is_service_running(lpws_server_name : UInt64) -> Int
 /// Win32 API `MprConfigBufferFree` (`MPRAPI.dll`).
 /// The MprConfigBufferFree function frees buffers. MprConfigXEnum, MprConfigXGetInfo
 /// - `p_buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprconfigbufferfree>
 #cfg(platform="windows")
 pub extern "C" fn mpr_config_buffer_free(p_buffer : UInt64) -> UInt32 = "MprConfigBufferFree"
@@ -56,7 +51,6 @@ pub extern "C" fn mpr_config_buffer_free(p_buffer : UInt64) -> UInt32 = "MprConf
 ///|
 /// Win32 API `MprConfigServerDisconnect` (`MPRAPI.dll`).
 /// The MprConfigServerDisconnect function disconnects a connection made by a previous call to MprConfigServerConnect.
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprconfigserverdisconnect>
 #cfg(platform="windows")
 pub extern "C" fn mpr_config_server_disconnect(h_mpr_config : UInt64) -> Unit = "MprConfigServerDisconnect"
@@ -65,7 +59,6 @@ pub extern "C" fn mpr_config_server_disconnect(h_mpr_config : UInt64) -> Unit = 
 /// Win32 API `MprInfoBlockQuerySize` (`MPRAPI.dll`).
 /// The MprInfoBlockQuerySize function returns the returns the size of the information header.
 /// - `lp_header`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfoblockquerysize>
 #cfg(platform="windows")
 pub extern "C" fn mpr_info_block_query_size(lp_header : UInt64) -> UInt32 = "MprInfoBlockQuerySize"
@@ -74,7 +67,6 @@ pub extern "C" fn mpr_info_block_query_size(lp_header : UInt64) -> UInt32 = "Mpr
 /// Win32 API `MprInfoCreate` (`MPRAPI.dll`).
 /// The MprInfoCreate function creates a new information header.
 /// - `lplp_new_header`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfocreate>
 #cfg(platform="windows")
 #borrow(lplp_new_header)
@@ -84,7 +76,6 @@ pub extern "C" fn mpr_info_create(dw_version : UInt32, lplp_new_header : Bytes) 
 /// Win32 API `MprInfoDelete` (`MPRAPI.dll`).
 /// The MprInfoDelete function deletes an information header created using MprInfoCreate, or retrieved by MprInfoBlockAdd, MprInfoBlockRemove, or MprInfoBlockSet.
 /// - `lp_header`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfodelete>
 #cfg(platform="windows")
 pub extern "C" fn mpr_info_delete(lp_header : UInt64) -> UInt32 = "MprInfoDelete"
@@ -94,7 +85,6 @@ pub extern "C" fn mpr_info_delete(lp_header : UInt64) -> UInt32 = "MprInfoDelete
 /// The MprInfoDuplicate function duplicates an existing information header.
 /// - `lp_header`: ptr (addr; 0=NULL)
 /// - `lplp_new_header`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinfoduplicate>
 #cfg(platform="windows")
 #borrow(lplp_new_header)
@@ -105,7 +95,6 @@ pub extern "C" fn mpr_info_duplicate(lp_header : UInt64, lplp_new_header : Bytes
 /// The MprInfoRemoveAll function removes all information blocks from the specified header.
 /// - `lp_header`: ptr (addr; 0=NULL)
 /// - `lplp_new_header`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mprapi/nf-mprapi-mprinforemoveall>
 #cfg(platform="windows")
 #borrow(lplp_new_header)

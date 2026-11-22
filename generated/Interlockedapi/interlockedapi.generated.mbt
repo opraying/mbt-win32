@@ -71,7 +71,6 @@ pub const BITLEN_SLIST_HEADER_NextEntry : Int = 60
 /// Win32 API `InitializeSListHead` (`KERNEL32.dll`).
 /// Initializes the head of a singly linked list. (InitializeSListHead)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-initializeslisthead>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -81,7 +80,6 @@ pub extern "C" fn initialize_s_list_head(list_head : Bytes) -> Unit = "Initializ
 /// Win32 API `InterlockedFlushSList` (`KERNEL32.dll`).
 /// Removes all items from a singly linked list. Access to the list is synchronized on a multiprocessor system. (InterlockedFlushSList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedflushslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -91,7 +89,6 @@ pub extern "C" fn interlocked_flush_s_list(list_head : Bytes) -> UInt64 = "Inter
 /// Win32 API `InterlockedPopEntrySList` (`KERNEL32.dll`).
 /// Removes an item from the front of a singly linked list. Access to the list is synchronized on a multiprocessor system. (InterlockedPopEntrySList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpopentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -102,7 +99,6 @@ pub extern "C" fn interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 = "I
 /// Inserts an item at the front of a singly linked list. Access to the list is synchronized on a multiprocessor system. (InterlockedPushEntrySList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
 /// - `list_entry`: `*SLIST_ENTRY` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
@@ -114,7 +110,6 @@ pub extern "C" fn interlocked_push_entry_s_list(list_head : Bytes, list_entry : 
 /// - `list_head`: `*SLIST_HEADER` (buffer)
 /// - `list`: `*SLIST_ENTRY` (buffer)
 /// - `list_end`: `*SLIST_ENTRY` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-interlockedpushlistslistex>
 #cfg(platform="windows")
 #borrow(list_head, list, list_end)
@@ -124,7 +119,6 @@ pub extern "C" fn interlocked_push_list_s_list_ex(list_head : Bytes, list : Byte
 /// Win32 API `QueryDepthSList` (`KERNEL32.dll`).
 /// Retrieves the number of entries in the specified singly linked list. (QueryDepthSList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/interlockedapi/nf-interlockedapi-querydepthslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -134,7 +128,6 @@ pub extern "C" fn query_depth_s_list(list_head : Bytes) -> UInt16 = "QueryDepthS
 /// Win32 API `RtlFirstEntrySList` (`ntdll.dll`).
 /// Retrieves the first entry in a singly linked list. Access to the list is synchronized on a multiprocessor system.
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlfirstentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -144,7 +137,6 @@ pub extern "C" fn rtl_first_entry_s_list(list_head : Bytes) -> UInt64 = "RtlFirs
 /// Win32 API `RtlInitializeSListHead` (`ntdll.dll`).
 /// Initializes the head of a singly linked list. (RtlInitializeSListHead)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinitializeslisthead>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -154,7 +146,6 @@ pub extern "C" fn rtl_initialize_s_list_head(list_head : Bytes) -> Unit = "RtlIn
 /// Win32 API `RtlInterlockedFlushSList` (`ntdll.dll`).
 /// Removes all items from a singly linked list. Access to the list is synchronized on a multiprocessor system. (RtlInterlockedFlushSList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedflushslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -164,7 +155,6 @@ pub extern "C" fn rtl_interlocked_flush_s_list(list_head : Bytes) -> UInt64 = "R
 /// Win32 API `RtlInterlockedPopEntrySList` (`ntdll.dll`).
 /// Removes an item from the front of a singly linked list. Access to the list is synchronized on a multiprocessor system. (RtlInterlockedPopEntrySList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpopentryslist>
 #cfg(platform="windows")
 #borrow(list_head)
@@ -175,7 +165,6 @@ pub extern "C" fn rtl_interlocked_pop_entry_s_list(list_head : Bytes) -> UInt64 
 /// Inserts an item at the front of a singly linked list. Access to the list is synchronized on a multiprocessor system. (RtlInterlockedPushEntrySList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
 /// - `list_entry`: `*SLIST_ENTRY` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpushentryslist>
 #cfg(platform="windows")
 #borrow(list_head, list_entry)
@@ -194,7 +183,6 @@ pub extern "C" fn rtl_interlocked_push_list_s_list_ex(list_head : Bytes, list : 
 /// Win32 API `RtlQueryDepthSList` (`ntdll.dll`).
 /// Retrieves the number of entries in the specified singly linked list. (RtlQueryDepthSList)
 /// - `list_head`: `*SLIST_HEADER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlquerydepthslist>
 #cfg(platform="windows")
 #borrow(list_head)

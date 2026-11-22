@@ -87,7 +87,6 @@ pub const OFF_SOCKET_ADDRESS_iSockaddrLength : Int = 8
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dsa_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dns_host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsderegisterdnshostrecordsw>
 #cfg(platform="windows")
 pub extern "C" fn ds_deregister_dns_host_records_w(server_name : UInt64, dns_domain_name : UInt64, domain_guid : UInt64, dsa_guid : UInt64, dns_host_name : UInt64) -> UInt32 = "DsDeregisterDnsHostRecordsW"
@@ -98,7 +97,6 @@ pub extern "C" fn ds_deregister_dns_host_records_w(server_name : UInt64, dns_dom
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domains`: ptr (buffer)
 /// - `domain_count`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsenumeratedomaintrustsw>
 #cfg(platform="windows")
 #borrow(domains, domain_count)
@@ -107,7 +105,6 @@ pub extern "C" fn ds_enumerate_domain_trusts_w(server_name : UInt64, flags : UIn
 ///|
 /// Win32 API `DsGetDcCloseW` (`NETAPI32.dll`).
 /// Closes a domain controller enumeration operation.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcclosew>
 #cfg(platform="windows")
 pub extern "C" fn ds_get_dc_close_w(get_dc_context_handle : UInt64) -> Unit = "DsGetDcCloseW"
@@ -120,7 +117,6 @@ pub extern "C" fn ds_get_dc_close_w(get_dc_context_handle : UInt64) -> Unit = "D
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `site_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_controller_info`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew>
 #cfg(platform="windows")
 #borrow(domain_controller_info)
@@ -132,7 +128,6 @@ pub extern "C" fn ds_get_dc_name_w(computer_name : UInt64, domain_name : UInt64,
 /// - `sock_address_count`: ptr (addr; optional, 0=NULL)
 /// - `sock_addresses`: ptr (addr; optional, 0=NULL)
 /// - `dns_host_name`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnextw>
 #cfg(platform="windows")
 pub extern "C" fn ds_get_dc_next_w(get_dc_context_handle : UInt64, sock_address_count : UInt64, sock_addresses : UInt64, dns_host_name : UInt64) -> UInt32 = "DsGetDcNextW"
@@ -145,7 +140,6 @@ pub extern "C" fn ds_get_dc_next_w(get_dc_context_handle : UInt64, sock_address_
 /// - `domain_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dns_forest_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ret_get_dc_context`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcopenw>
 #cfg(platform="windows")
 #borrow(ret_get_dc_context)
@@ -157,7 +151,6 @@ pub extern "C" fn ds_get_dc_open_w(dns_name : UInt64, option_flags : UInt32, sit
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `entry_count`: ptr (buffer)
 /// - `site_names`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcsitecoveragew>
 #cfg(platform="windows")
 #borrow(entry_count, site_names)
@@ -168,7 +161,6 @@ pub extern "C" fn ds_get_dc_site_coverage_w(server_name : UInt64, entry_count : 
 /// The DsGetSiteName function returns the name of the site where a computer resides. (Unicode)
 /// - `computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `site_name`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetsitenamew>
 #cfg(platform="windows")
 #borrow(site_name)
@@ -178,7 +170,6 @@ pub extern "C" fn ds_get_site_name_w(computer_name : UInt64, site_name : Bytes) 
 /// Win32 API `DsValidateSubnetNameW` (`NETAPI32.dll`).
 /// The DsValidateSubnetName function validates a subnet name in the form xxx.xxx.xxx.xxx/YY. (Unicode)
 /// - `subnet_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsgetdc/nf-dsgetdc-dsvalidatesubnetnamew>
 #cfg(platform="windows")
 pub extern "C" fn ds_validate_subnet_name_w(subnet_name : UInt64) -> UInt32 = "DsValidateSubnetNameW"

@@ -1112,7 +1112,6 @@ pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
 /// - `riid`: `*Guid` (buffer)
 /// - `p_factory_options`: `*D2D1_FACTORY_OPTIONS` (addr; optional, 0=NULL)
 /// - `pp_i_factory`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1createfactory>
 #cfg(platform="windows")
 #borrow(riid, pp_i_factory)
@@ -1122,7 +1121,6 @@ pub extern "C" fn d2d1_create_factory(factory_type : Int32, riid : Bytes, p_fact
 /// Win32 API `D2D1InvertMatrix` (`d2d1.dll`).
 /// Tries to invert the specified matrix.
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1invertmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -1132,7 +1130,6 @@ pub extern "C" fn d2d1_invert_matrix(matrix : Bytes) -> Int32 = "D2D1InvertMatri
 /// Win32 API `D2D1IsMatrixInvertible` (`d2d1.dll`).
 /// Indicates whether the specified matrix is invertible.
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1ismatrixinvertible>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -1143,7 +1140,6 @@ pub extern "C" fn d2d1_is_matrix_invertible(matrix : Bytes) -> Int32 = "D2D1IsMa
 /// Creates a rotation transformation that rotates by the specified angle about the specified point.
 /// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makerotatematrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -1154,7 +1150,6 @@ pub extern "C" fn d2d1_make_rotate_matrix(angle : Float, center : UInt64, matrix
 /// Creates a skew transformation that has the specified x-axis angle, y-axis angle, and center point.
 /// - `center`: `D2D_POINT_2F` by-value (8 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 8)`)
 /// - `matrix`: `*D2D_MATRIX_3X2_F` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/d2d1/nf-d2d1-d2d1makeskewmatrix>
 #cfg(platform="windows")
 #borrow(matrix)
@@ -1292,6 +1287,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Bitmap with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Bitmap::iid / ID2D1Bitmap::from_com_ptr")
 pub extend ID2D1Bitmap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1503,6 +1503,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Bitmap1::iid / ID2D1Bitmap1::from_com_ptr")
 pub extend ID2D1Bitmap1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1763,6 +1768,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1CommandList with com_from_ptr(p) {
 pub extend ID2D1CommandList with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1CommandList with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1CommandList::query_interface(self : ID2D1CommandList, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1912,6 +1922,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Device with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Device::iid / ID2D1Device::from_com_ptr")
 pub extend ID2D1Device with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Device with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2093,6 +2108,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext with com_from_ptr(p) 
 ///|
 #deprecated("use ID2D1DeviceContext::iid / ID2D1DeviceContext::from_com_ptr")
 pub extend ID2D1DeviceContext with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3141,6 +3161,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Effect with com_from_ptr(p) {
 pub extend ID2D1Effect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Effect with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1Effect::query_interface(self : ID2D1Effect, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3405,6 +3430,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Factory with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Factory::iid / ID2D1Factory::from_com_ptr")
 pub extend ID2D1Factory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Factory with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3745,6 +3775,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Factory1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Factory1::iid / ID2D1Factory1::from_com_ptr")
 pub extend ID2D1Factory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Factory1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4231,6 +4266,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Geometry with com_from_ptr(p) {
 pub extend ID2D1Geometry with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Geometry with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1Geometry::query_interface(self : ID2D1Geometry, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4573,6 +4613,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1GeometrySink with com_from_ptr(p) {
 pub extend ID2D1GeometrySink with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1GeometrySink with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1GeometrySink::query_interface(self : ID2D1GeometrySink, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4780,6 +4825,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection with com_fro
 pub extend ID2D1GradientStopCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1GradientStopCollection::query_interface(self : ID2D1GradientStopCollection, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4933,6 +4983,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection1 with com_fr
 ///|
 #deprecated("use ID2D1GradientStopCollection1::iid / ID2D1GradientStopCollection1::from_com_ptr")
 pub extend ID2D1GradientStopCollection1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5120,6 +5175,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget with com_from_ptr(
 ///|
 #deprecated("use ID2D1HwndRenderTarget::iid / ID2D1HwndRenderTarget::from_com_ptr")
 pub extend ID2D1HwndRenderTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1HwndRenderTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5734,6 +5794,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Image with com_from_ptr(p) {
 pub extend ID2D1Image with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Image with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1Image::query_interface(self : ID2D1Image, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -5855,6 +5920,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Layer with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Layer::iid / ID2D1Layer::from_com_ptr")
 pub extend ID2D1Layer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Layer with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5990,6 +6060,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1PathGeometry with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1PathGeometry::iid / ID2D1PathGeometry::from_com_ptr")
 pub extend ID2D1PathGeometry with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1PathGeometry with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6372,6 +6447,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1RenderTarget::iid / ID2D1RenderTarget::from_com_ptr")
 pub extend ID2D1RenderTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1RenderTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -7060,6 +7140,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1Resource with com_from_ptr(p) {
 pub extend ID2D1Resource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1Resource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1Resource::query_interface(self : ID2D1Resource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -7177,6 +7262,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1SimplifiedGeometrySink with com_fro
 ///|
 #deprecated("use ID2D1SimplifiedGeometrySink::iid / ID2D1SimplifiedGeometrySink::from_com_ptr")
 pub extend ID2D1SimplifiedGeometrySink with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1SimplifiedGeometrySink with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -7353,6 +7443,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1SolidColorBrush with com_from_ptr(p
 pub extend ID2D1SolidColorBrush with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ID2D1SolidColorBrush with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ID2D1SolidColorBrush::query_interface(self : ID2D1SolidColorBrush, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -7512,6 +7607,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1StrokeStyle::iid / ID2D1StrokeStyle::from_com_ptr")
 pub extend ID2D1StrokeStyle with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -7707,6 +7807,11 @@ pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1StrokeStyle1::iid / ID2D1StrokeStyle1::from_com_ptr")
 pub extend ID2D1StrokeStyle1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

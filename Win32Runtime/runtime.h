@@ -210,6 +210,15 @@ MOONBIT_FFI_EXPORT int32_t win32_gil_held(void);
 MOONBIT_FFI_EXPORT void win32_gil_adopt(void);
 
 /*
+ * Main/UI thread identity (W6).
+ * Process startup thread is recorded once via `win32_init_main_thread`;
+ * `win32_mark_main_thread` updates it to the thread entering the UI loop.
+ */
+MOONBIT_FFI_EXPORT void win32_init_main_thread(void);
+MOONBIT_FFI_EXPORT void win32_mark_main_thread(void);
+MOONBIT_FFI_EXPORT int32_t win32_is_main_thread(void);
+
+/*
  * HString: MoonBit external object wrapping a WinRT `HSTRING`.
  * Finalizer calls `WindowsDeleteString` on Windows (dynamically resolved from
  * `api-ms-win-core-winrt-string-l1-1-0.dll`) or frees the UTF-16 mock buffer
@@ -218,6 +227,8 @@ MOONBIT_FFI_EXPORT void win32_gil_adopt(void);
 MOONBIT_FFI_EXPORT int32_t win32_hstring_create_from_utf16(
     moonbit_bytes_t utf16_bytes, int32_t code_units, moonbit_bytes_t out8);
 MOONBIT_FFI_EXPORT void *win32_hstring_from_string(moonbit_string_t s);
+int32_t win32_hstring_create_utf16_raw(
+    const uint16_t *buf, uint32_t len, uint64_t *out);
 MOONBIT_FFI_EXPORT int32_t win32_hstring_last_hr(void);
 MOONBIT_FFI_EXPORT moonbit_string_t win32_hstring_to_string(void *obj);
 MOONBIT_FFI_EXPORT void *win32_hstring_from_raw(uint64_t raw_hstr);

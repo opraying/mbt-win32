@@ -122,7 +122,7 @@ pub fn win_usb_get_descriptor(UInt64, Byte, Byte, UInt16, UInt32, buffer? : Fixe
 
 pub fn win_usb_get_pipe_policy(UInt64, Byte, UInt32, Bytes, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn win_usb_initialize(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn win_usb_initialize(@Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn win_usb_query_device_information(UInt64, UInt32, Bytes, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
 

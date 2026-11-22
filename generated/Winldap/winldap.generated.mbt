@@ -141,7 +141,6 @@ pub const ELEM_SIZE_LDAP_Reserved3 : Int = 1
 ///|
 /// Win32 API `LdapGetLastError` (`WLDAP32.dll`).
 /// The LdapGetLastError function retrieves the last error code returned by an LDAP call.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldapgetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn ldap_get_last_error() -> UInt32 = "LdapGetLastError"
@@ -149,7 +148,6 @@ pub extern "C" fn ldap_get_last_error() -> UInt32 = "LdapGetLastError"
 ///|
 /// Win32 API `LdapMapErrorToWin32` (`WLDAP32.dll`).
 /// The LdapMapErrorToWin32 function translates an LdapError value to the closest Win32 error code.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldapmaperrortowin32>
 #cfg(platform="windows")
 pub extern "C" fn ldap_map_error_to_win32(ldap_error : UInt32) -> UInt32 = "LdapMapErrorToWin32"
@@ -158,7 +156,6 @@ pub extern "C" fn ldap_map_error_to_win32(ldap_error : UInt32) -> UInt32 = "Ldap
 /// Win32 API `ldap_abandon` (`WLDAP32.dll`).
 /// A client calls ldap_abandon to cancel an in-process asynchronous LDAP call.
 /// - `ld`: `*LDAP` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_abandon>
 #cfg(platform="windows")
 #borrow(ld)
@@ -167,7 +164,6 @@ pub extern "C" fn ldap_abandon(ld : Bytes, msgid : UInt32) -> UInt32 = "ldap_aba
 ///|
 /// Win32 API `ldap_cleanup` (`WLDAP32.dll`).
 /// Warning The ldap_cleanup function may cause unpredictable behavior at DLL unload time so, there is no way to safely clean up resources when dynamically loading and unloading the wldap32.dll.Because of this, resource leaks can occur on unload of the library.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_cleanup>
 #cfg(platform="windows")
 pub extern "C" fn ldap_cleanup(h_instance : UInt64) -> UInt32 = "ldap_cleanup"
@@ -177,7 +173,6 @@ pub extern "C" fn ldap_cleanup(h_instance : UInt64) -> UInt32 = "ldap_cleanup"
 /// The ldap_count_entries function counts the number of search entries that a server returned.
 /// - `ld`: `*LDAP` (buffer)
 /// - `res`: `*LDAPMessage` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_count_entries>
 #cfg(platform="windows")
 #borrow(ld, res)
@@ -188,7 +183,6 @@ pub extern "C" fn ldap_count_entries(ld : Bytes, res : Bytes) -> UInt32 = "ldap_
 /// The ldap_count_references function counts the number of subordinate references that were returned by the server in a response to a search request.
 /// - `ld`: `*LDAP` (buffer)
 /// - `res`: `*LDAPMessage` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_count_references>
 #cfg(platform="windows")
 #borrow(ld, res)
@@ -197,7 +191,6 @@ pub extern "C" fn ldap_count_references(ld : Bytes, res : Bytes) -> UInt32 = "ld
 ///|
 /// Win32 API `ldap_err2stringW` (`WLDAP32.dll`).
 /// The ldap_err2stringW (Unicode) function (winldap.h) converts a numeric LDAP error code into a null-terminated character string that describes the error.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_err2stringw>
 #cfg(platform="windows")
 pub extern "C" fn ldap_err2string_w(err : UInt32) -> UInt64 = "ldap_err2stringW"
@@ -206,7 +199,6 @@ pub extern "C" fn ldap_err2string_w(err : UInt32) -> UInt64 = "ldap_err2stringW"
 /// Win32 API `ldap_memfree` (`WLDAP32.dll`).
 /// The ldap_memfree function (winldap.h) frees memory allocated from the LDAP heap.
 /// - `block`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_memfree>
 #cfg(platform="windows")
 pub extern "C" fn ldap_memfree(block : UInt64) -> Unit = "ldap_memfree"
@@ -215,7 +207,6 @@ pub extern "C" fn ldap_memfree(block : UInt64) -> Unit = "ldap_memfree"
 /// Win32 API `ldap_msgfree` (`WLDAP32.dll`).
 /// The ldap_msgfree function frees the results obtained from a previous call to ldap_result, or to one of the synchronous search routines.
 /// - `res`: `*LDAPMessage` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_msgfree>
 #cfg(platform="windows")
 #borrow(res)
@@ -230,7 +221,6 @@ pub extern "C" fn ldap_set_dbg_flags(new_flags : UInt32) -> UInt32 = "ldap_set_d
 /// Win32 API `ldap_unbind` (`WLDAP32.dll`).
 /// The ldap_unbind function frees resources associated with an LDAP session.
 /// - `ld`: `*LDAP` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_unbind>
 #cfg(platform="windows")
 #borrow(ld)
@@ -240,7 +230,6 @@ pub extern "C" fn ldap_unbind(ld : Bytes) -> UInt32 = "ldap_unbind"
 /// Win32 API `ldap_unbind_s` (`WLDAP32.dll`).
 /// The ldap_unbind_s function synchronously frees resources associated with an LDAP session.
 /// - `ld`: `*LDAP` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winldap/nf-winldap-ldap_unbind_s>
 #cfg(platform="windows")
 #borrow(ld)

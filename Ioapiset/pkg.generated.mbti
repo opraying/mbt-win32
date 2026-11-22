@@ -34,25 +34,25 @@ pub const SIZEOF_OVERLAPPED_ENTRY : Int32 = 32
 
 pub const WIN32_PACKAGE : String = "Ioapiset"
 
-pub fn cancel_io(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cancel_io(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cancel_io_ex(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cancel_io_ex(@Win32Runtime.OwnedHandle, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn cancel_synchronous_io(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cancel_synchronous_io(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_io_completion_port(UInt64, UInt64, UInt32, existing_completion_port? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_io_completion_port(UInt64, UInt64, UInt32, existing_completion_port? : UInt64) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
-pub fn device_io_control(UInt64, UInt32, UInt32, UInt32, in_buffer? : UInt64, out_buffer? : FixedArray[Byte], overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn device_io_control(@Win32Runtime.OwnedHandle, UInt32, UInt32, UInt32, in_buffer? : UInt64, out_buffer? : FixedArray[Byte], overlapped? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn get_overlapped_result(UInt64, UInt64, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn get_overlapped_result(@Win32Runtime.OwnedHandle, UInt64, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn get_overlapped_result_ex(UInt64, UInt64, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn get_overlapped_result_ex(@Win32Runtime.OwnedHandle, UInt64, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn get_queued_completion_status(UInt64, UInt32) -> (UInt32, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+pub fn get_queued_completion_status(@Win32Runtime.OwnedHandle, UInt32) -> (UInt32, UInt64, UInt64) raise @Win32Runtime.Win32Failure
 
-pub fn get_queued_completion_status_ex(UInt64, Bytes, UInt32, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn get_queued_completion_status_ex(@Win32Runtime.OwnedHandle, Bytes, UInt32, UInt32, Bool) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn post_queued_completion_status(UInt64, UInt32, UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn post_queued_completion_status(@Win32Runtime.OwnedHandle, UInt32, UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_cancel_io(UInt64) -> Result[Unit, UInt32]

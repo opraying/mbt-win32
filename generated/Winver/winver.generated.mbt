@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Winver"
 /// Retrieves version information for the specified file. (GetFileVersionInfoA)
 /// - `lptstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_a(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoA"
@@ -20,7 +19,6 @@ pub extern "C" fn get_file_version_info_a(lptstr_filename : UInt64, dw_handle : 
 /// Retrieves version information for the specified file. (GetFileVersionInfoExA)
 /// - `lpwstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexa>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_ex_a(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExA"
@@ -30,7 +28,6 @@ pub extern "C" fn get_file_version_info_ex_a(dw_flags : UInt32, lpwstr_filename 
 /// Retrieves version information for the specified file. (GetFileVersionInfoExW)
 /// - `lpwstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfoexw>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_ex_w(dw_flags : UInt32, lpwstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoExW"
@@ -40,7 +37,6 @@ pub extern "C" fn get_file_version_info_ex_w(dw_flags : UInt32, lpwstr_filename 
 /// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSize returns the size, in bytes, of that information. (ANSI)
 /// - `lptstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizea>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_size_a(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeA"
@@ -50,7 +46,6 @@ pub extern "C" fn get_file_version_info_size_a(lptstr_filename : UInt64, lpdw_ha
 /// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (ANSI)
 /// - `lpwstr_filename`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexa>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
@@ -61,7 +56,6 @@ pub extern "C" fn get_file_version_info_size_ex_a(dw_flags : UInt32, lpwstr_file
 /// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSizeEx returns the size, in bytes, of that information. (Unicode)
 /// - `lpwstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizeexw>
 #cfg(platform="windows")
 #borrow(lpdw_handle)
@@ -72,7 +66,6 @@ pub extern "C" fn get_file_version_info_size_ex_w(dw_flags : UInt32, lpwstr_file
 /// Determines whether the operating system can retrieve version information for a specified file. If version information is available, GetFileVersionInfoSize returns the size, in bytes, of that information. (Unicode)
 /// - `lptstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpdw_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfosizew>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_handle : UInt64) -> UInt32 = "GetFileVersionInfoSizeW"
@@ -82,7 +75,6 @@ pub extern "C" fn get_file_version_info_size_w(lptstr_filename : UInt64, lpdw_ha
 /// Retrieves version information for the specified file. (GetFileVersionInfoW)
 /// - `lptstr_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-getfileversioninfow>
 #cfg(platform="windows")
 pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : UInt32, dw_len : UInt32, lp_data : UInt64) -> Int32 = "GetFileVersionInfoW"
@@ -97,7 +89,6 @@ pub extern "C" fn get_file_version_info_w(lptstr_filename : UInt64, dw_handle : 
 /// - `pu_cur_dir_len`: ptr (buffer)
 /// - `sz_dest_dir`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pu_dest_dir_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilea>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
@@ -113,7 +104,6 @@ pub extern "C" fn ver_find_file_a(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - `pu_cur_dir_len`: ptr (buffer)
 /// - `sz_dest_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pu_dest_dir_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verfindfilew>
 #cfg(platform="windows")
 #borrow(pu_cur_dir_len, pu_dest_dir_len)
@@ -129,7 +119,6 @@ pub extern "C" fn ver_find_file_w(u_flags : UInt32, sz_file_name : UInt64, sz_wi
 /// - `sz_cur_dir`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sz_tmp_file`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pu_tmp_file_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilea>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
@@ -145,7 +134,6 @@ pub extern "C" fn ver_install_file_a(u_flags : UInt32, sz_src_file_name : UInt64
 /// - `sz_cur_dir`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_tmp_file`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pu_tmp_file_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verinstallfilew>
 #cfg(platform="windows")
 #borrow(pu_tmp_file_len)
@@ -155,7 +143,6 @@ pub extern "C" fn ver_install_file_w(u_flags : UInt32, sz_src_file_name : UInt64
 /// Win32 API `VerLanguageNameA` (`KERNEL32.dll`).
 /// Retrieves a description string for the language associated with a specified binary Microsoft language identifier. (ANSI)
 /// - `sz_lang`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamea>
 #cfg(platform="windows")
 pub extern "C" fn ver_language_name_a(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameA"
@@ -164,7 +151,6 @@ pub extern "C" fn ver_language_name_a(w_lang : UInt32, sz_lang : UInt64, cch_lan
 /// Win32 API `VerLanguageNameW` (`KERNEL32.dll`).
 /// Retrieves a description string for the language associated with a specified binary Microsoft language identifier. (Unicode)
 /// - `sz_lang`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verlanguagenamew>
 #cfg(platform="windows")
 pub extern "C" fn ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lang : UInt32) -> UInt32 = "VerLanguageNameW"
@@ -176,7 +162,6 @@ pub extern "C" fn ver_language_name_w(w_lang : UInt32, sz_lang : UInt64, cch_lan
 /// - `lp_sub_block`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lplp_buffer`: ptr (buffer)
 /// - `pu_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluea>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)
@@ -189,7 +174,6 @@ pub extern "C" fn ver_query_value_a(p_block : UInt64, lp_sub_block : UInt64, lpl
 /// - `lp_sub_block`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lplp_buffer`: ptr (buffer)
 /// - `pu_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winver/nf-winver-verqueryvaluew>
 #cfg(platform="windows")
 #borrow(lplp_buffer, pu_len)

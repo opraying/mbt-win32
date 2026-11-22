@@ -49,7 +49,7 @@ pub const ELEM_SIZE_WCM_PROFILE_INFO_LIST_ProfileInfo : Int = 532
 /// Win32 API `GetNetworkConnectivityHint` (`IPHLPAPI.dll`).
 /// Retrieves the aggregate level and cost of network connectivity that an application or service is likely to experience.
 /// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)
-/// - Since: Windows 10 2004 (build 19041). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhint>
 #cfg(platform="windows")
 pub fn get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -69,10 +69,17 @@ extern "C" fn lazy_get_network_connectivity_hint_ready() -> Int = "win32_lazy_Wc
 extern "C" fn lazy_get_network_connectivity_hint(connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHint"
 
 ///|
+/// Whether `GetNetworkConnectivityHint` is available on the running Windows.
+#cfg(platform="windows")
+pub fn get_network_connectivity_hint_available() -> Bool {
+  lazy_get_network_connectivity_hint_ready() != 0
+}
+
+///|
 /// Win32 API `GetNetworkConnectivityHintForInterface` (`IPHLPAPI.dll`).
 /// Retrieves the level and cost of network connectivity for the specified interface.
 /// - `connectivity_hint`: `*NL_NETWORK_CONNECTIVITY_HINT` (buffer)
-/// - Since: Windows 10 2004 (build 19041). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getnetworkconnectivityhintforinterface>
 #cfg(platform="windows")
 pub fn get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -92,12 +99,19 @@ extern "C" fn lazy_get_network_connectivity_hint_for_interface_ready() -> Int = 
 extern "C" fn lazy_get_network_connectivity_hint_for_interface(interface_index : UInt32, connectivity_hint : Bytes) -> UInt32 = "win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface"
 
 ///|
+/// Whether `GetNetworkConnectivityHintForInterface` is available on the running Windows.
+#cfg(platform="windows")
+pub fn get_network_connectivity_hint_for_interface_available() -> Bool {
+  lazy_get_network_connectivity_hint_for_interface_ready() != 0
+}
+
+///|
 /// Win32 API `NotifyNetworkConnectivityHintChange` (`IPHLPAPI.dll`).
 /// Registers an application-defined callback function, to be called when the aggregate network connectivity level and cost hints change.
 /// - `callback`: callback `PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK` (code address)
 /// - `caller_context`: ptr (addr; optional, 0=NULL)
 /// - `notification_handle`: ptr (buffer)
-/// - Since: Windows 10 2004 (build 19041). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-notifynetworkconnectivityhintchange>
 #cfg(platform="windows")
 pub fn notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -117,11 +131,17 @@ extern "C" fn lazy_notify_network_connectivity_hint_change_ready() -> Int = "win
 extern "C" fn lazy_notify_network_connectivity_hint_change(callback : UInt64, caller_context : UInt64, initial_notification : Byte, notification_handle : Bytes) -> UInt32 = "win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange"
 
 ///|
+/// Whether `NotifyNetworkConnectivityHintChange` is available on the running Windows.
+#cfg(platform="windows")
+pub fn notify_network_connectivity_hint_change_available() -> Bool {
+  lazy_notify_network_connectivity_hint_change_ready() != 0
+}
+
+///|
 /// Win32 API `OnDemandGetRoutingHint` (`OnDemandConnRouteHelper.dll`).
 /// The OnDemandGetRoutingHint function looks up a destination in the Route Request cache and, if a match is found, return the corresponding Interface ID.
 /// - `destination_host_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `interface_index`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandgetroutinghint>
 #cfg(platform="windows")
 #borrow(interface_index)
@@ -133,7 +153,6 @@ pub extern "C" fn on_demand_get_routing_hint(destination_host_name : UInt64, int
 /// - `callback`: callback `ONDEMAND_NOTIFICATION_CALLBACK` (code address)
 /// - `callback_context`: ptr (addr; optional, 0=NULL)
 /// - `registration_handle`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandregisternotification>
 #cfg(platform="windows")
 #borrow(registration_handle)
@@ -142,7 +161,6 @@ pub extern "C" fn on_demand_register_notification(callback : UInt64, callback_co
 ///|
 /// Win32 API `OnDemandUnRegisterNotification` (`OnDemandConnRouteHelper.dll`).
 /// The OnDemandUnregisterNotification function allows an application to unregister for notifications and clean up resources.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ondemandconnroutehelper/nf-ondemandconnroutehelper-ondemandunregisternotification>
 #cfg(platform="windows")
 pub extern "C" fn on_demand_un_register_notification(registration_handle : UInt64) -> Int32 = "OnDemandUnRegisterNotification"
@@ -151,7 +169,6 @@ pub extern "C" fn on_demand_un_register_notification(registration_handle : UInt6
 /// Win32 API `WcmFreeMemory` (`wcmapi.dll`).
 /// Is used to release memory resources allocated by the WCM functions.
 /// - `p_memory`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wcm_free_memory(p_memory : UInt64) -> Unit = "WcmFreeMemory"
@@ -161,7 +178,6 @@ pub extern "C" fn wcm_free_memory(p_memory : UInt64) -> Unit = "WcmFreeMemory"
 /// Retrieves a list of profiles in preferred order.
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - `pp_profile_list`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmgetprofilelist>
 #cfg(platform="windows")
 #borrow(pp_profile_list)
@@ -175,7 +191,6 @@ pub extern "C" fn wcm_get_profile_list(p_reserved : UInt64, pp_profile_list : By
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - `pdw_data_size`: ptr (buffer)
 /// - `pp_data`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmqueryproperty>
 #cfg(platform="windows")
 #borrow(pdw_data_size, pp_data)
@@ -186,7 +201,6 @@ pub extern "C" fn wcm_query_property(p_interface : UInt64, str_profile_name : UI
 /// Reorders a profile list or a subset of a profile list.
 /// - `p_profile_list`: `*WCM_PROFILE_INFO_LIST` (buffer)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetprofilelist>
 #cfg(platform="windows")
 #borrow(p_profile_list)
@@ -199,7 +213,6 @@ pub extern "C" fn wcm_set_profile_list(p_profile_list : Bytes, dw_position : UIn
 /// - `str_profile_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
 /// - `pb_data`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wcmapi/nf-wcmapi-wcmsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn wcm_set_property(p_interface : UInt64, str_profile_name : UInt64, property : Int32, p_reserved : UInt64, dw_data_size : UInt32, pb_data : UInt64) -> UInt32 = "WcmSetProperty"

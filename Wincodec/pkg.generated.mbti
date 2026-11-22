@@ -359,6 +359,7 @@ pub fn IWICBitmap::set_palette_checked(Self, UInt64) -> Unit raise @Win32Runtime
 pub fn IWICBitmap::set_resolution(Self, Double, Double) -> Int32
 pub fn IWICBitmap::set_resolution_checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IWICBitmap::to_iwic_bitmap_source(Self) -> IWICBitmapSource
+pub impl @Win32Runtime.AsComPtr for IWICBitmap
 pub impl @Win32Runtime.ComInterface for IWICBitmap
 
 pub struct IWICBitmapDecoder {
@@ -401,6 +402,7 @@ pub fn IWICBitmapDecoder::query_interface(Self, @Win32Runtime.Guid) -> @Win32Run
 pub fn IWICBitmapDecoder::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapDecoder::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapDecoder::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IWICBitmapDecoder
 pub impl @Win32Runtime.ComInterface for IWICBitmapDecoder
 
 pub struct IWICBitmapEncoder {
@@ -442,6 +444,7 @@ pub fn IWICBitmapEncoder::set_preview(Self, UInt64) -> Int32
 pub fn IWICBitmapEncoder::set_preview_checked(Self, IWICBitmapSource) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IWICBitmapEncoder::set_thumbnail(Self, UInt64) -> Int32
 pub fn IWICBitmapEncoder::set_thumbnail_checked(Self, IWICBitmapSource) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IWICBitmapEncoder
 pub impl @Win32Runtime.ComInterface for IWICBitmapEncoder
 
 pub struct IWICBitmapFrameDecode {
@@ -479,6 +482,7 @@ pub fn IWICBitmapFrameDecode::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapFrameDecode::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapFrameDecode::release(Self) -> UInt32
 pub fn IWICBitmapFrameDecode::to_iwic_bitmap_source(Self) -> IWICBitmapSource
+pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameDecode
 pub impl @Win32Runtime.ComInterface for IWICBitmapFrameDecode
 
 pub struct IWICBitmapFrameEncode {
@@ -521,6 +525,7 @@ pub fn IWICBitmapFrameEncode::write_pixels(Self, UInt32, UInt32, UInt32, UInt64)
 pub fn IWICBitmapFrameEncode::write_pixels_checked(Self, UInt32, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IWICBitmapFrameEncode::write_source(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapFrameEncode::write_source_checked(Self, IWICBitmapSource, WICRect) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameEncode
 pub impl @Win32Runtime.ComInterface for IWICBitmapFrameEncode
 
 pub struct IWICBitmapLock {
@@ -549,6 +554,7 @@ pub fn IWICBitmapLock::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtim
 pub fn IWICBitmapLock::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapLock::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapLock::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IWICBitmapLock
 pub impl @Win32Runtime.ComInterface for IWICBitmapLock
 
 pub struct IWICBitmapScaler {
@@ -582,6 +588,7 @@ pub fn IWICBitmapScaler::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapScaler::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapScaler::release(Self) -> UInt32
 pub fn IWICBitmapScaler::to_iwic_bitmap_source(Self) -> IWICBitmapSource
+pub impl @Win32Runtime.AsComPtr for IWICBitmapScaler
 pub impl @Win32Runtime.ComInterface for IWICBitmapScaler
 
 pub struct IWICBitmapSource {
@@ -612,6 +619,7 @@ pub fn IWICBitmapSource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runt
 pub fn IWICBitmapSource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICBitmapSource::raw_ptr(Self) -> UInt64
 pub fn IWICBitmapSource::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IWICBitmapSource
 pub impl @Win32Runtime.ComInterface for IWICBitmapSource
 
 pub struct IWICFormatConverter {
@@ -647,6 +655,7 @@ pub fn IWICFormatConverter::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICFormatConverter::raw_ptr(Self) -> UInt64
 pub fn IWICFormatConverter::release(Self) -> UInt32
 pub fn IWICFormatConverter::to_iwic_bitmap_source(Self) -> IWICBitmapSource
+pub impl @Win32Runtime.AsComPtr for IWICFormatConverter
 pub impl @Win32Runtime.ComInterface for IWICFormatConverter
 
 pub struct IWICImagingFactory {
@@ -721,6 +730,7 @@ pub fn IWICImagingFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICImagingFactory::raw_ptr(Self) -> UInt64
 pub fn IWICImagingFactory::release(Self) -> UInt32
 pub fn IWICImagingFactory::save_bitmap_png(Self, UInt64, UInt32, UInt32, @Win32Runtime.Guid, String) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IWICImagingFactory
 pub impl @Win32Runtime.ComInterface for IWICImagingFactory
 
 pub struct IWICImagingFactory2 {
@@ -794,6 +804,7 @@ pub fn IWICImagingFactory2::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICImagingFactory2::raw_ptr(Self) -> UInt64
 pub fn IWICImagingFactory2::release(Self) -> UInt32
 pub fn IWICImagingFactory2::to_iwic_imaging_factory(Self) -> IWICImagingFactory
+pub impl @Win32Runtime.AsComPtr for IWICImagingFactory2
 pub impl @Win32Runtime.ComInterface for IWICImagingFactory2
 
 pub struct IWICMetadataQueryReader {
@@ -822,6 +833,7 @@ pub fn IWICMetadataQueryReader::query_interface(Self, @Win32Runtime.Guid) -> @Wi
 pub fn IWICMetadataQueryReader::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWICMetadataQueryReader::raw_ptr(Self) -> UInt64
 pub fn IWICMetadataQueryReader::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IWICMetadataQueryReader
 pub impl @Win32Runtime.ComInterface for IWICMetadataQueryReader
 
 pub struct IWICStream {
@@ -873,6 +885,7 @@ pub fn IWICStream::unlock_region(Self, UInt64, UInt64, UInt32) -> Int32
 pub fn IWICStream::unlock_region_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IWICStream::write(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IWICStream::write_checked(Self, UInt64, UInt32, pcb_written? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IWICStream
 pub impl @Win32Runtime.ComInterface for IWICStream
 
 pub(all) struct WICRect {

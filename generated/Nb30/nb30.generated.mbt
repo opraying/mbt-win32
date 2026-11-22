@@ -80,7 +80,6 @@ pub const ELEM_SIZE_NCB_ncb_reserve : Int = 1
 /// Win32 API `Netbios` (`NETAPI32.dll`).
 /// The Netbios function interprets and executes the specified network control block (NCB).
 /// - `pncb`: `*NCB` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nb30/nf-nb30-netbios>
 #cfg(platform="windows")
 #borrow(pncb)

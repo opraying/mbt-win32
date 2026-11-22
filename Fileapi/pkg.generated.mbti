@@ -68,7 +68,7 @@ pub fn close_find(UInt64) -> Result[Unit, UInt32]
 
 pub fn create_directory(String, security_attributes? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_file(String, UInt32, UInt32, UInt32, UInt32, security_attributes? : UInt64, template_file? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_file(String, UInt32, UInt32, UInt32, UInt32, security_attributes? : UInt64, template_file? : @Win32Runtime.OwnedHandle) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
 pub fn create_file_owned(String, UInt32, UInt32, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
@@ -86,13 +86,13 @@ pub fn find_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn flush(UInt64) -> Result[Unit, UInt32]
 
-pub fn flush_file_buffers(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn flush_file_buffers(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_disk_free_space_ex(directory_name? : String) -> (UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
 
 pub fn get_file_attributes(String) -> UInt32
 
-pub fn get_file_size_ex(UInt64) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn get_file_size_ex(@Win32Runtime.OwnedHandle) -> Int64 raise @Win32Runtime.Win32Failure
 
 pub fn logical_drive_mask() -> UInt32 raise @Win32Runtime.Win32Failure
 
@@ -112,9 +112,9 @@ pub fn remove_directory(String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_end(UInt64) -> Result[Unit, UInt32]
 
-pub fn set_end_of_file(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_end_of_file(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn set_file_pointer_ex(UInt64, Int64, UInt32) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn set_file_pointer_ex(@Win32Runtime.OwnedHandle, Int64, UInt32) -> Int64 raise @Win32Runtime.Win32Failure
 
 pub fn temp_path_string() -> String
 

@@ -183,7 +183,6 @@ pub const ELEM_SIZE_RASENTRYDLGW_szEntry : Int = 2
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_phone_number`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASDIALDLG` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -196,7 +195,6 @@ pub extern "C" fn ras_dial_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, l
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_phone_number`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASDIALDLG` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasdialdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -208,7 +206,6 @@ pub extern "C" fn ras_dial_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, l
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASENTRYDLGA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -220,7 +217,6 @@ pub extern "C" fn ras_entry_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt64, 
 /// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASENTRYDLGW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasentrydlgw>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -232,7 +228,6 @@ pub extern "C" fn ras_entry_dlg_w(lpsz_phonebook : UInt64, lpsz_entry : UInt64, 
 /// - `lpsz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASPBDLGA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlga>
 #cfg(platform="windows")
 #borrow(lp_info)
@@ -244,7 +239,6 @@ pub extern "C" fn ras_phonebook_dlg_a(lpsz_phonebook : UInt64, lpsz_entry : UInt
 /// - `lpsz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpsz_entry`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_info`: `*RASPBDLGW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rasdlg/nf-rasdlg-rasphonebookdlgw>
 #cfg(platform="windows")
 #borrow(lp_info)

@@ -55,7 +55,6 @@ pub const OFF_SID_AND_ATTRIBUTES_Attributes : Int = 8
 /// The NetworkIsolationDiagnoseConnectFailureAndGetInfo function gets information about a network isolation connection failure due to a missing capability.
 /// - `wsz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `net_iso_error`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationdiagnoseconnectfailureandgetinfo>
 #cfg(platform="windows")
 #borrow(net_iso_error)
@@ -66,7 +65,6 @@ pub extern "C" fn network_isolation_diagnose_connect_failure_and_get_info(wsz_se
 /// The NetworkIsolationEnumAppContainers function enumerates all of the app containers that have been created in the system.
 /// - `pdw_num_public_app_cs`: ptr (buffer)
 /// - `pp_public_app_cs`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationenumappcontainers>
 #cfg(platform="windows")
 #borrow(pdw_num_public_app_cs, pp_public_app_cs)
@@ -76,7 +74,6 @@ pub extern "C" fn network_isolation_enum_app_containers(flags : UInt32, pdw_num_
 /// Win32 API `NetworkIsolationEnumerateAppContainerRules` (`Firewallapi.dll`).
 /// Enumerates all of the rules related to app containers.
 /// - `new_enum`: `*IEnumVARIANT` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationenumerateappcontainerrules>
 #cfg(platform="windows")
 #borrow(new_enum)
@@ -86,7 +83,6 @@ pub extern "C" fn network_isolation_enumerate_app_container_rules(new_enum : Byt
 /// Win32 API `NetworkIsolationFreeAppContainers` (`api-ms-win-net-isolation-l1-1-0.dll`).
 /// The NetworkIsolationFreeAppContainers function is used to release memory resources allocated to one or more app containers.
 /// - `p_public_app_cs`: `*INET_FIREWALL_APP_CONTAINER` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationfreeappcontainers>
 #cfg(platform="windows")
 #borrow(p_public_app_cs)
@@ -97,7 +93,6 @@ pub extern "C" fn network_isolation_free_app_containers(p_public_app_cs : Bytes)
 /// The NetworkIsolationGetAppContainerConfig function is used to retrieve configuration information about one or more app containers.
 /// - `pdw_num_public_app_cs`: ptr (buffer)
 /// - `app_container_sids`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetappcontainerconfig>
 #cfg(platform="windows")
 #borrow(pdw_num_public_app_cs, app_container_sids)
@@ -110,7 +105,6 @@ pub extern "C" fn network_isolation_get_app_container_config(pdw_num_public_app_
 /// - `context`: ptr (addr; optional, 0=NULL)
 /// - `callback`: callback `PNETISO_EDP_ID_CALLBACK_FN` (code address)
 /// - `h_operation`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetenterpriseidasync>
 #cfg(platform="windows")
 #borrow(h_operation)
@@ -119,7 +113,6 @@ pub extern "C" fn network_isolation_get_enterprise_id_async(wsz_server_name : UI
 ///|
 /// Win32 API `NetworkIsolationGetEnterpriseIdClose` (`Firewallapi.dll`).
 /// This API is used for closing the handle returned by NetworkIsolationGetEnterpriseIdAsync as well as for synchronizing the operation.
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationgetenterpriseidclose>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_get_enterprise_id_close(h_operation : UInt64, b_wait_for_operation : Int32) -> UInt32 = "NetworkIsolationGetEnterpriseIdClose"
@@ -130,7 +123,6 @@ pub extern "C" fn network_isolation_get_enterprise_id_close(h_operation : UInt64
 /// - `callback`: callback `PAC_CHANGES_CALLBACK_FN` (code address)
 /// - `context`: ptr (addr; optional, 0=NULL)
 /// - `registration_object`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationregisterforappcontainerchanges>
 #cfg(platform="windows")
 #borrow(registration_object)
@@ -140,7 +132,6 @@ pub extern "C" fn network_isolation_register_for_app_container_changes(flags : U
 /// Win32 API `NetworkIsolationSetAppContainerConfig` (`api-ms-win-net-isolation-l1-1-0.dll`).
 /// The NetworkIsolationSetAppContainerConfig function is used to set the configuration of one or more app containers.
 /// - `app_container_sids`: `*SID_AND_ATTRIBUTES` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationsetappcontainerconfig>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_set_app_container_config(dw_num_public_app_cs : UInt32, app_container_sids : UInt64) -> UInt32 = "NetworkIsolationSetAppContainerConfig"
@@ -152,7 +143,6 @@ pub extern "C" fn network_isolation_set_app_container_config(dw_num_public_app_c
 /// - `package_folder`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `display_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `binaries`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationsetupappcontainerbinaries>
 #cfg(platform="windows")
 #borrow(binaries)
@@ -161,7 +151,6 @@ pub extern "C" fn network_isolation_setup_app_container_binaries(application_con
 ///|
 /// Win32 API `NetworkIsolationUnregisterForAppContainerChanges` (`api-ms-win-net-isolation-l1-1-0.dll`).
 /// The NetworkIsolationUnregisterForAppContainerChanges function is used to cancel an app container change registration and stop receiving notifications.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/netfw/nf-netfw-networkisolationunregisterforappcontainerchanges>
 #cfg(platform="windows")
 pub extern "C" fn network_isolation_unregister_for_app_container_changes(registration_object : UInt64) -> UInt32 = "NetworkIsolationUnregisterForAppContainerChanges"

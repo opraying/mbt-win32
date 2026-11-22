@@ -689,7 +689,6 @@ pub extern "C" fn safe_array_access_data(psa : Bytes, ppv_data : Bytes) -> Int32
 /// Increases the pinning reference count of the descriptor for the specified safe array by one, and may increase the pinning reference count of the data for the specified safe array by one if that data was dynamically allocated, as determined by the descriptor of the safe array.
 /// - `psa`: `*SAFEARRAY` (buffer)
 /// - `pp_data_to_release`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayaddref>
 #cfg(platform="windows")
 #borrow(psa, pp_data_to_release)
@@ -927,7 +926,6 @@ pub extern "C" fn safe_array_redim(psa : Bytes, psabound_new : Bytes) -> Int32 =
 /// Win32 API `SafeArrayReleaseData` (`OLEAUT32.dll`).
 /// Decreases the pinning reference count for the specified safe array data by one. When that count reaches 0, the memory for that data is no longer prevented from being freed.
 /// - `p_data`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayreleasedata>
 #cfg(platform="windows")
 pub extern "C" fn safe_array_release_data(p_data : UInt64) -> Unit = "SafeArrayReleaseData"
@@ -936,7 +934,6 @@ pub extern "C" fn safe_array_release_data(p_data : UInt64) -> Unit = "SafeArrayR
 /// Win32 API `SafeArrayReleaseDescriptor` (`OLEAUT32.dll`).
 /// Decreases the pinning reference count for the descriptor of the specified safe array by one. When that count reaches 0, the memory for that descriptor is no longer prevented from being freed.
 /// - `psa`: `*SAFEARRAY` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-safearrayreleasedescriptor>
 #cfg(platform="windows")
 #borrow(psa)
@@ -990,7 +987,6 @@ pub extern "C" fn set_error_info(dw_reserved : UInt32, perrinfo : UInt64) -> Int
 /// Win32 API `SysAddRefString` (`OLEAUT32.dll`).
 /// Increases the pinning reference count for the specified string by one.
 /// - `bstr_string`: pointer typedef `BSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-sysaddrefstring>
 #cfg(platform="windows")
 pub extern "C" fn sys_add_ref_string(bstr_string : UInt64) -> Int32 = "SysAddRefString"
@@ -1051,7 +1047,6 @@ pub extern "C" fn sys_re_alloc_string_len(pbstr : Bytes, psz : UInt64, len : UIn
 /// Win32 API `SysReleaseString` (`OLEAUT32.dll`).
 /// Decreases the pinning reference count for the specified string by one. When that count reaches 0, the memory for that string is no longer prevented from being freed.
 /// - `bstr_string`: pointer typedef `BSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-sysreleasestring>
 #cfg(platform="windows")
 pub extern "C" fn sys_release_string(bstr_string : UInt64) -> Unit = "SysReleaseString"

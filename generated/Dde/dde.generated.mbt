@@ -107,7 +107,6 @@ pub const OFF_SECURITY_QUALITY_OF_SERVICE_EffectiveOnly : Int = 9
 /// Win32 API `DdeAccessData` (`USER32.dll`).
 /// Provides access to the data in the specified Dynamic Data Exchange (DDE) object. An application must call the DdeUnaccessData function when it has finished accessing the data in the object.
 /// - `pcb_data_size`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeaccessdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_access_data(h_data : UInt64, pcb_data_size : UInt64) -> UInt64 = "DdeAccessData"
@@ -116,7 +115,6 @@ pub extern "C" fn dde_access_data(h_data : UInt64, pcb_data_size : UInt64) -> UI
 /// Win32 API `DdeAddData` (`USER32.dll`).
 /// Adds data to the specified Dynamic Data Exchange (DDE) object.
 /// - `p_src`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeadddata>
 #cfg(platform="windows")
 pub extern "C" fn dde_add_data(h_data : UInt64, p_src : UInt64, cb : UInt32, cb_off : UInt32) -> UInt64 = "DdeAddData"
@@ -127,7 +125,6 @@ pub extern "C" fn dde_add_data(h_data : UInt64, p_src : UInt64, cb : UInt32, cb_
 /// - `p_data`: ptr (addr; optional, 0=NULL)
 /// - `hsz_item`: pointer typedef `HSZ` (addr; optional, 0=NULL)
 /// - `pdw_result`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeclienttransaction>
 #cfg(platform="windows")
 pub extern "C" fn dde_client_transaction(p_data : UInt64, cb_data : UInt32, h_conv : UInt64, hsz_item : UInt64, w_fmt : UInt32, w_type : UInt32, dw_timeout : UInt32, pdw_result : UInt64) -> UInt64 = "DdeClientTransaction"
@@ -136,7 +133,6 @@ pub extern "C" fn dde_client_transaction(p_data : UInt64, cb_data : UInt32, h_co
 /// Win32 API `DdeConnect` (`USER32.dll`).
 /// Establishes a conversation with a server application that supports the specified service name and topic name pair. If more than one such server exists, the system selects only one.
 /// - `p_cc`: `*CONVCONTEXT` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_connect(id_inst : UInt32, hsz_service : UInt64, hsz_topic : UInt64, p_cc : UInt64) -> UInt64 = "DdeConnect"
@@ -145,7 +141,6 @@ pub extern "C" fn dde_connect(id_inst : UInt32, hsz_service : UInt64, hsz_topic 
 /// Win32 API `DdeConnectList` (`USER32.dll`).
 /// Establishes a conversation with all server applications that support the specified service name and topic name pair.
 /// - `p_cc`: `*CONVCONTEXT` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnectlist>
 #cfg(platform="windows")
 pub extern "C" fn dde_connect_list(id_inst : UInt32, hsz_service : UInt64, hsz_topic : UInt64, h_conv_list : UInt64, p_cc : UInt64) -> UInt64 = "DdeConnectList"
@@ -155,7 +150,6 @@ pub extern "C" fn dde_connect_list(id_inst : UInt32, hsz_service : UInt64, hsz_t
 /// Creates a Dynamic Data Exchange (DDE) object and fills the object with data from the specified buffer. A DDE application uses this function during transactions that involve passing data to the partner application.
 /// - `p_src`: ptr (addr; optional, 0=NULL)
 /// - `hsz_item`: pointer typedef `HSZ` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatedatahandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_create_data_handle(id_inst : UInt32, p_src : UInt64, cb : UInt32, cb_off : UInt32, hsz_item : UInt64, w_fmt : UInt32, af_cmd : UInt32) -> UInt64 = "DdeCreateDataHandle"
@@ -164,7 +158,6 @@ pub extern "C" fn dde_create_data_handle(id_inst : UInt32, p_src : UInt64, cb : 
 /// Win32 API `DdeGetData` (`USER32.dll`).
 /// Copies data from the specified Dynamic Data Exchange (DDE) object to the specified local buffer.
 /// - `p_dst`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_get_data(h_data : UInt64, p_dst : UInt64, cb_max : UInt32, cb_off : UInt32) -> UInt32 = "DdeGetData"
@@ -174,7 +167,6 @@ pub extern "C" fn dde_get_data(h_data : UInt64, p_dst : UInt64, cb_max : UInt32,
 /// Registers an application with the Dynamic Data Exchange Management Library (DDEML). An application must call this function before calling any other Dynamic Data Exchange Management Library (DDEML) function. (Unicode)
 /// - `pid_inst`: ptr (buffer)
 /// - `pfn_callback`: callback `PFNCALLBACK` (code address)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeinitializew>
 #cfg(platform="windows")
 #borrow(pid_inst)
@@ -185,7 +177,6 @@ pub extern "C" fn dde_initialize_w(pid_inst : Bytes, pfn_callback : UInt64, af_c
 /// Registers or unregisters the service names a Dynamic Data Exchange (DDE) server supports.
 /// - `hsz1`: pointer typedef `HSZ` (addr; optional, 0=NULL)
 /// - `hsz2`: pointer typedef `HSZ` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddenameservice>
 #cfg(platform="windows")
 pub extern "C" fn dde_name_service(id_inst : UInt32, hsz1 : UInt64, hsz2 : UInt64, af_cmd : UInt32) -> UInt64 = "DdeNameService"
@@ -193,7 +184,6 @@ pub extern "C" fn dde_name_service(id_inst : UInt32, hsz1 : UInt64, hsz2 : UInt6
 ///|
 /// Win32 API `DdePostAdvise` (`USER32.dll`).
 /// Causes the system to send an XTYP_ADVREQ transaction to the calling (server) application's Dynamic Data Exchange (DDE) callback function for each client with an active advise loop on the specified topic and item.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddepostadvise>
 #cfg(platform="windows")
 pub extern "C" fn dde_post_advise(id_inst : UInt32, hsz_topic : UInt64, hsz_item : UInt64) -> Int32 = "DdePostAdvise"
@@ -202,7 +192,6 @@ pub extern "C" fn dde_post_advise(id_inst : UInt32, hsz_topic : UInt64, hsz_item
 /// Win32 API `DdeQueryConvInfo` (`USER32.dll`).
 /// Retrieves information about a Dynamic Data Exchange (DDE) transaction and about the conversation in which the transaction takes place.
 /// - `p_conv_info`: `*CONVINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequeryconvinfo>
 #cfg(platform="windows")
 #borrow(p_conv_info)
@@ -213,7 +202,6 @@ pub extern "C" fn dde_query_conv_info(h_conv : UInt64, id_transaction : UInt32, 
 /// Specifies the quality of service (QOS) a raw Dynamic Data Exchange (DDE) application desires for future DDE conversations it initiates.
 /// - `pqos_new`: `*SECURITY_QUALITY_OF_SERVICE` (buffer)
 /// - `pqos_prev`: `*SECURITY_QUALITY_OF_SERVICE` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-ddesetqualityofservice>
 #cfg(platform="windows")
 #borrow(pqos_new, pqos_prev)
@@ -222,7 +210,6 @@ pub extern "C" fn dde_set_quality_of_service(hwnd_client : UInt64, pqos_new : By
 ///|
 /// Win32 API `DdeSetUserHandle` (`USER32.dll`).
 /// Associates an application-defined value with a conversation handle or a transaction identifier. This is useful for simplifying the processing of asynchronous transactions. An application can use the DdeQueryConvInfo function to retrieve this value.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddesetuserhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_set_user_handle(h_conv : UInt64, id : UInt32, h_user : UInt64) -> Int32 = "DdeSetUserHandle"
@@ -230,7 +217,6 @@ pub extern "C" fn dde_set_user_handle(h_conv : UInt64, id : UInt32, h_user : UIn
 ///|
 /// Win32 API `FreeDDElParam` (`USER32.dll`).
 /// Frees the memory specified by the lParam parameter of a posted Dynamic Data Exchange (DDE) message. An application receiving a posted DDE message should call this function after it has used the UnpackDDElParam function to unpack the lParam value.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-freeddelparam>
 #cfg(platform="windows")
 pub extern "C" fn free_dd_el_param(msg : UInt32, l_param : Int64) -> Int32 = "FreeDDElParam"
@@ -238,7 +224,6 @@ pub extern "C" fn free_dd_el_param(msg : UInt32, l_param : Int64) -> Int32 = "Fr
 ///|
 /// Win32 API `ImpersonateDdeClientWindow` (`USER32.dll`).
 /// Enables a Dynamic Data Exchange (DDE) server application to impersonate a DDE client application's security context. This protects secure server data from unauthorized DDE clients.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow>
 #cfg(platform="windows")
 pub extern "C" fn impersonate_dde_client_window_sys(h_wnd_client : UInt64, h_wnd_server : UInt64) -> Int32 = "ImpersonateDdeClientWindow"
@@ -246,7 +231,6 @@ pub extern "C" fn impersonate_dde_client_window_sys(h_wnd_client : UInt64, h_wnd
 ///|
 /// Win32 API `PackDDElParam` (`USER32.dll`).
 /// Packs a Dynamic Data Exchange (DDE) lParam value into an internal structure used for sharing DDE data between processes.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-packddelparam>
 #cfg(platform="windows")
 pub extern "C" fn pack_dd_el_param(msg : UInt32, ui_lo : UInt64, ui_hi : UInt64) -> Int64 = "PackDDElParam"
@@ -254,7 +238,6 @@ pub extern "C" fn pack_dd_el_param(msg : UInt32, ui_lo : UInt64, ui_hi : UInt64)
 ///|
 /// Win32 API `ReuseDDElParam` (`USER32.dll`).
 /// Enables an application to reuse a packed Dynamic Data Exchange (DDE) lParam parameter, rather than allocating a new packed lParam. Using this function reduces reallocations for applications that pass packed DDE messages.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-reuseddelparam>
 #cfg(platform="windows")
 pub extern "C" fn reuse_dd_el_param(l_param : Int64, msg_in : UInt32, msg_out : UInt32, ui_lo : UInt64, ui_hi : UInt64) -> Int64 = "ReuseDDElParam"
@@ -264,7 +247,6 @@ pub extern "C" fn reuse_dd_el_param(l_param : Int64, msg_in : UInt32, msg_out : 
 /// Unpacks a Dynamic Data Exchange (DDE)lParam value received from a posted DDE message.
 /// - `pui_lo`: ptr (buffer)
 /// - `pui_hi`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam>
 #cfg(platform="windows")
 #borrow(pui_lo, pui_hi)

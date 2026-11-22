@@ -238,6 +238,12 @@ void win32_winrt_waker_rearm(uint64_t raw) {
   }
 }
 
+/* Signal the waker directly (used by W6 dispatch_main wakeup). */
+MOONBIT_FFI_EXPORT
+void win32_winrt_waker_signal(uint64_t raw) {
+  waker_signal((winrt_waker *)(uintptr_t)raw);
+}
+
 /* Close the write end (the reader sees EOF; later signals are dropped) and
  * drop the caller's reference. */
 MOONBIT_FFI_EXPORT

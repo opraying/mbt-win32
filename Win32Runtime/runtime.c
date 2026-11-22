@@ -2292,6 +2292,28 @@ uint64_t win32_hstring_raw_from_string(moonbit_string_t s) {
   return g_hstring_last_hr < 0 ? 0 : (uint64_t)(uintptr_t)raw;
 }
 
+/* Internal C helper (used by co_get_class_name on arbitrary COM threads):
+ * creates a raw HSTRING directly from UTF-16 code units without touching the
+ * MoonBit heap or GIL. */
+int32_t win32_hstring_create_utf16_raw(
+    const uint16_t *buf, uint32_t len, uint64_t *out) {
+  void *raw = NULL;
+  if (out == NULL) {
+    return (int32_t)0x80004003u; /* E_POINTER */
+  }
+  *out = 0;
+  g_hstring_last_hr = 0;
+  if (len == 0 || buf == NULL) {
+    return 0;
+  }
+  g_hstring_last_hr = hstring_create_raw(buf, len, &raw);
+  if (g_hstring_last_hr < 0) {
+    return g_hstring_last_hr;
+  }
+  *out = (uint64_t)(uintptr_t)raw;
+  return 0;
+}
+
 MOONBIT_FFI_EXPORT
 int32_t win32_live_hstrings(void) {
   return (int32_t)atomic_load_i64(&g_live_hstrings);
@@ -2430,5 +2452,62 @@ int32_t win32_get_message_w_nogil(
   (void)filter_min;
   (void)filter_max;
   return 0; /* host: behave as if WM_QUIT was received */
+}
+#endif
+
+/* ============================================================================
+ * Main/UI thread identity (W6)
+ * ============================================================================ */
+
+#ifdef _WIN32
+static volatile LONG64 g_main_tid = 0;
+
+MOONBIT_FFI_EXPORT
+void win32_init_main_thread(void) {
+  InterlockedCompareExchange64(&g_main_tid, (LONG64)GetCurrentThreadId(), 0);
+}
+
+MOONBIT_FFI_EXPORT
+void win32_mark_main_thread(void) {
+  InterlockedExchange64(&g_main_tid, (LONG64)GetCurrentThreadId());
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_is_main_thread(void) {
+  LONG64 main_tid = InterlockedCompareExchange64(&g_main_tid, 0, 0);
+  if (main_tid == 0) {
+    return 0;
+  }
+  return main_tid == (LONG64)GetCurrentThreadId() ? 1 : 0;
+}
+#else
+static pthread_mutex_t g_main_tid_mu = PTHREAD_MUTEX_INITIALIZER;
+static int g_has_main_tid = 0;
+static pthread_t g_main_tid;
+
+MOONBIT_FFI_EXPORT
+void win32_init_main_thread(void) {
+  pthread_mutex_lock(&g_main_tid_mu);
+  if (!g_has_main_tid) {
+    g_main_tid = pthread_self();
+    g_has_main_tid = 1;
+  }
+  pthread_mutex_unlock(&g_main_tid_mu);
+}
+
+MOONBIT_FFI_EXPORT
+void win32_mark_main_thread(void) {
+  pthread_mutex_lock(&g_main_tid_mu);
+  g_main_tid = pthread_self();
+  g_has_main_tid = 1;
+  pthread_mutex_unlock(&g_main_tid_mu);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_is_main_thread(void) {
+  pthread_mutex_lock(&g_main_tid_mu);
+  int32_t ok = (g_has_main_tid && pthread_equal(g_main_tid, pthread_self())) ? 1 : 0;
+  pthread_mutex_unlock(&g_main_tid_mu);
+  return ok;
 }
 #endif

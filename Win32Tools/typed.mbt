@@ -350,6 +350,28 @@ pub fn emit_typed_wrapper(
           arg: "@Win32Runtime.fixed_bytes_ptr(\{pname})",
         })
       }
+    } else if sys_ty == "UInt64" &&
+      (p.flags & PARAM_FLAG_OUT) == 0 &&
+      (p.flags & PARAM_FLAG_RAII_CLOSE_HANDLE) != 0 &&
+      (p.flags & PARAM_FLAG_DO_NOT_RELEASE) == 0 &&
+      m.name != "FindClose" &&
+      m.name != "SetStdHandle" &&
+      m.name != "CreateIoCompletionPort" {
+      if p.nullable() {
+        params.push({
+          sig: "\{pname}? : @Win32Runtime.OwnedHandle",
+          name: pname,
+          pre: ["defer @Win32Runtime.keep_alive_handle_opt(\{pname})"],
+          arg: "@Win32Runtime.owned_handle_raw_opt(\{pname})",
+        })
+      } else {
+        params.push({
+          sig: "\{pname} : @Win32Runtime.OwnedHandle",
+          name: pname,
+          pre: ["defer @Win32Runtime.keep_alive_handle(\{pname})"],
+          arg: "\{pname}.raw()",
+        })
+      }
     } else if p.nullable() && sys_ty == "UInt64" && nt.kind == "ptr" {
       params.push({
         sig: "\{pname}? : UInt64 = 0UL",
@@ -397,6 +419,11 @@ pub fn emit_typed_wrapper(
   } else {
     ("raw", sig.ret)
   }
+  let is_raii_handle_ret = ret_kind == "handle" &&
+    (m.ret_flags & PARAM_FLAG_RAII_CLOSE_HANDLE) != 0 &&
+    (m.ret_flags & PARAM_FLAG_DO_NOT_RELEASE) == 0 &&
+    m.name != "GetStdHandle"
+  let ret_ty = if is_raii_handle_ret { "@Win32Runtime.OwnedHandle" } else { ret_ty }
   // `sys_raises`: the Sys binding is lazy (newer than the floor) and raises
   // `RequiresWindows` itself, so the wrapper raises too.
   let raises = sys_raises ||
@@ -472,7 +499,13 @@ pub fn emit_typed_wrapper(
     "ntstatus" => body.push("@Win32Runtime.check_ntstatus(\{call})")
     "configret" => body.push("@Win32Runtime.check_configret(\{call})")
     "handle" =>
-      if shape == "tuple" {
+      if is_raii_handle_ret {
+        if shape == "tuple" {
+          body.push("let r = @Win32Runtime.OwnedHandle::from_raw_checked(\{call})")
+        } else {
+          body.push("@Win32Runtime.OwnedHandle::from_raw_checked(\{call})")
+        }
+      } else if shape == "tuple" {
         body.push("let r = @Win32Runtime.check_win32_handle(\{call})")
       } else {
         body.push("@Win32Runtime.check_win32_handle(\{call})")
@@ -523,6 +556,11 @@ pub fn emit_typed_wrapper(
   if !doc_url.is_empty() {
     doc = doc + "/// Docs: <\{doc_url}>\n"
   }
+  let body = if m.name == "CloseHandle" && params.length() == 1 && !params[0].name.is_empty() {
+    ["@Win32Runtime.unwrap_win32(\{params[0].name}.close())"]
+  } else {
+    body
+  }
   let win = "\{doc}#cfg(platform=\"windows\")\npub fn \{name}(\{sig_s}) -> \{ret_s} {\n  \{body.join("\n  ")}\n}\n"
   // Host stub.
   let host_body : Array[String] = []
@@ -549,7 +587,12 @@ pub fn emit_typed_wrapper(
   let host_ret_s = ret_s
   host_body.push(host_ret)
   let host = "///|\n#cfg(not(platform=\"windows\"))\npub fn \{name}(\{sig_s}) -> \{host_ret_s} {\n  \{host_body.join("\n  ")}\n}\n"
-  Ok(win + "\n" + host)
+  let avail = if sys_raises && name != sys_name {
+    "\n///|\n/// Whether `\{m.name}` is available on the running OS.\n#cfg(platform=\"windows\")\npub fn \{name}_available() -> Bool {\n  \{sys_name}_available()\n}\n\n///|\n#cfg(not(platform=\"windows\"))\npub fn \{name}_available() -> Bool {\n  false\n}\n"
+  } else {
+    ""
+  }
+  Ok(win + "\n" + host + avail)
 }
 ///|
 /// `renames` plus `<snake>_sys` for every non-`W` `[typed]` API whose

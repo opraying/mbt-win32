@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Lmalert"
 /// The NetAlertRaise function notifies all registered clients when a particular event occurs.
 /// - `alert_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmalert/nf-lmalert-netalertraise>
 #cfg(platform="windows")
 pub extern "C" fn net_alert_raise(alert_type : UInt64, buffer : UInt64, buffer_size : UInt32) -> UInt32 = "NetAlertRaise"
@@ -21,7 +20,6 @@ pub extern "C" fn net_alert_raise(alert_type : UInt64, buffer : UInt64, buffer_s
 /// - `alert_type`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `variable_info`: ptr (addr; 0=NULL)
 /// - `service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmalert/nf-lmalert-netalertraiseex>
 #cfg(platform="windows")
 pub extern "C" fn net_alert_raise_ex(alert_type : UInt64, variable_info : UInt64, variable_info_size : UInt32, service_name : UInt64) -> UInt32 = "NetAlertRaiseEx"

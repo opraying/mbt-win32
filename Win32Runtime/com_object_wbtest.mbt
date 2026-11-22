@@ -225,3 +225,68 @@ test "ComObject: up to 12 arguments and f32/f64 fp_masks dispatch" {
   obj.close()
   assert_eq(co_counters(), base)
 }
+
+///|
+test "ComObject: GetRuntimeClassName from GIL-released worker and AsComPtr" {
+  let base = co_counters()
+  let iid = Guid::parse("12345678-1234-1234-1234-123456789abf").unwrap()
+  let obj = ComObject::new(
+    [iid],
+    [_ => ()],
+    inspectable=true,
+    class_name="Test.WorkerClassName",
+  )
+  // AsComPtr works on both ComObject and ComPtr
+  let cp_from_obj : ComPtr = AsComPtr::as_com_ptr(obj)
+  let cp_from_ptr : ComPtr = AsComPtr::as_com_ptr(cp_from_obj)
+  assert_eq(cp_from_obj.raw(), cp_from_ptr.raw())
+  let p = obj.com().query_interface(iid)
+  let out = FixedArray::make(8, b'\x00')
+  let p_clone = p.clone()
+  let t = spawn_thread(fn() {
+    // call1 releases the MoonBit GIL before calling co_get_class_name (slot 4)
+    let hr = p_clone.call1(4, fixed_bytes_ptr(out))
+    hr.reinterpret_as_uint()
+  })
+  assert_eq(wait_handle(t, 5000U), WAIT_OBJECT_0_RAW)
+  assert_eq(thread_exit_code(t), 0U)
+  ignore(p_clone.release())
+  let cls = HString::from_raw(read_u64_le_fixed(out, 0))
+  assert_eq(cls.to_string(), "Test.WorkerClassName")
+  cls.delete()
+  ignore(p.release())
+  obj.close()
+  assert_eq(co_counters(), base)
+}
+
+///|
+test "ComObject: IStringable QI / cast returns Some vs E_NOINTERFACE returns None (W5)" {
+  let base = co_counters()
+  let iid_str = Guid::parse("96369f54-8eb6-48f0-abce-c1b211e627c3").unwrap()
+  let iid_closable = Guid::parse("30d5a829-7fa4-4026-83bb-d75bae4ea99e").unwrap()
+  let obj = ComObject::new(
+    [iid_str],
+    [args => write_result_u64(args[0], hstring_result("fake stringable"))],
+    inspectable=true,
+    class_name="Test.FakeStringable",
+  )
+  fn cast_to(x : ComObject, iid : Guid) -> ComPtr? {
+    try Some(AsComPtr::as_com_ptr(x).query_interface(iid)) catch {
+      _ => None
+    }
+  }
+  match cast_to(obj, iid_str) {
+    Some(p) => {
+      let out = FixedArray::make(8, b'\x00')
+      assert_eq(p.call1(6, fixed_bytes_ptr(out)), 0)
+      let hs = HString::from_raw(read_u64_le_fixed(out, 0))
+      assert_eq(hs.to_string(), "fake stringable")
+      hs.delete()
+      ignore(p.release())
+    }
+    None => fail("expected IStringable QI to succeed")
+  }
+  assert_true(cast_to(obj, iid_closable) is None)
+  obj.close()
+  assert_eq(co_counters(), base)
+}

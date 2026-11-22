@@ -13,7 +13,6 @@ pub extern "C" fn cmp_wait_no_pending_install_events(dw_timeout : UInt32) -> UIn
 ///|
 /// Win32 API `CM_Disable_DevNode` (`CFGMGR32.dll`).
 /// The CM_Disable_DevNode function disables a device.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_disable_devnode>
 #cfg(platform="windows")
 pub extern "C" fn cm_disable_dev_node_sys(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Disable_DevNode"
@@ -27,7 +26,6 @@ pub extern "C" fn cm_disable_dev_node_ex_sys(dn_dev_inst : UInt32, ul_flags : UI
 ///|
 /// Win32 API `CM_Enable_DevNode` (`CFGMGR32.dll`).
 /// The CM_Enable_DevNode function enables a device.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_enable_devnode>
 #cfg(platform="windows")
 pub extern "C" fn cm_enable_dev_node_sys(dn_dev_inst : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Enable_DevNode"
@@ -42,7 +40,6 @@ pub extern "C" fn cm_enable_dev_node_ex_sys(dn_dev_inst : UInt32, ul_flags : UIn
 /// Win32 API `CM_Get_Child` (`CFGMGR32.dll`).
 /// The CM_Get_Child function is used to retrieve a device instance handle to the first child node of a specified device node (devnode) in the local machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -52,7 +49,6 @@ pub extern "C" fn cm_get_child_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, u
 /// Win32 API `CM_Get_Child_Ex` (`CFGMGR32.dll`).
 /// The CM_Get_Child_Ex function is used to retrieve a device instance handle to the first child node of a specified device node (devnode) in a local or a remote machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_child_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -62,7 +58,6 @@ pub extern "C" fn cm_get_child_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32
 /// Win32 API `CM_Get_Depth` (`CFGMGR32.dll`).
 /// The CM_Get_Depth function is used to obtain the depth of a specified device node (devnode) within the local machine's device tree.
 /// - `pul_depth`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth>
 #cfg(platform="windows")
 #borrow(pul_depth)
@@ -72,7 +67,6 @@ pub extern "C" fn cm_get_depth_sys(pul_depth : Bytes, dn_dev_inst : UInt32, ul_f
 /// Win32 API `CM_Get_Depth_Ex` (`CFGMGR32.dll`).
 /// The CM_Get_Depth_Ex function is used to obtain the depth of a specified device node (devnode) within a local or a remote machine's device tree.
 /// - `pul_depth`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_depth_ex>
 #cfg(platform="windows")
 #borrow(pul_depth)
@@ -83,7 +77,6 @@ pub extern "C" fn cm_get_depth_ex_sys(pul_depth : Bytes, dn_dev_inst : UInt32, u
 /// The CM_Get_DevNode_Status function obtains the status of a device instance from its device node (devnode) in the local machine's device tree.
 /// - `pul_status`: ptr (buffer)
 /// - `pul_problem_number`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_devnode_status>
 #cfg(platform="windows")
 #borrow(pul_status, pul_problem_number)
@@ -101,7 +94,6 @@ pub extern "C" fn cm_get_device_ida_sys(dn_dev_inst : UInt32, buffer : UInt64, b
 /// Win32 API `CM_Get_Device_IDW` (`CFGMGR32.dll`).
 /// The CM_Get_Device_ID function retrieves the device instance ID for a specified device instance on the local machine. (Unicode)
 /// - `buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_idw>
 #cfg(platform="windows")
 pub extern "C" fn cm_get_device_idw_sys(dn_dev_inst : UInt32, buffer : UInt64, buffer_len : UInt32, ul_flags : UInt32) -> UInt32 = "CM_Get_Device_IDW"
@@ -110,7 +102,6 @@ pub extern "C" fn cm_get_device_idw_sys(dn_dev_inst : UInt32, buffer : UInt64, b
 /// Win32 API `CM_Get_Device_ID_Size` (`CFGMGR32.dll`).
 /// The CM_Get_Device_ID_Size function retrieves the buffer size required to hold a device instance ID for a device instance on the local machine.
 /// - `pul_len`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_device_id_size>
 #cfg(platform="windows")
 #borrow(pul_len)
@@ -120,7 +111,6 @@ pub extern "C" fn cm_get_device_id_size_sys(pul_len : Bytes, dn_dev_inst : UInt3
 /// Win32 API `CM_Get_Parent` (`CFGMGR32.dll`).
 /// The CM_Get_Parent function obtains a device instance handle to the parent node of a specified device node (devnode) in the local machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -130,7 +120,6 @@ pub extern "C" fn cm_get_parent_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32, 
 /// Win32 API `CM_Get_Parent_Ex` (`CFGMGR32.dll`).
 /// The CM_Get_Parent_Ex function obtains a device instance handle to the parent node of a specified device node (devnode) in a local or a remote machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_parent_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -140,7 +129,6 @@ pub extern "C" fn cm_get_parent_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt3
 /// Win32 API `CM_Get_Sibling` (`CFGMGR32.dll`).
 /// The CM_Get_Sibling function obtains a device instance handle to the next sibling node of a specified device node (devnode) in the local machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -150,7 +138,6 @@ pub extern "C" fn cm_get_sibling_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt32,
 /// Win32 API `CM_Get_Sibling_Ex` (`CFGMGR32.dll`).
 /// The CM_Get_Sibling_Ex function obtains a device instance handle to the next sibling node of a specified device node, in a local or a remote machine's device tree.
 /// - `pdn_dev_inst`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_get_sibling_ex>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -160,7 +147,6 @@ pub extern "C" fn cm_get_sibling_ex_sys(pdn_dev_inst : Bytes, dn_dev_inst : UInt
 /// Win32 API `CM_Is_Dock_Station_Present` (`CFGMGR32.dll`).
 /// The CM_Is_Dock_Station_Present function identifies whether a docking station is present in a local machine.
 /// - `pb_present`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present>
 #cfg(platform="windows")
 #borrow(pb_present)
@@ -170,7 +156,6 @@ pub extern "C" fn cm_is_dock_station_present_sys(pb_present : Bytes) -> UInt32 =
 /// Win32 API `CM_Is_Dock_Station_Present_Ex` (`CFGMGR32.dll`).
 /// The CM_Is_Dock_Station_Present_Ex function identifies whether a docking station is present in a local or a remote machine.
 /// - `pb_present`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_is_dock_station_present_ex>
 #cfg(platform="windows")
 #borrow(pb_present)
@@ -181,7 +166,6 @@ pub extern "C" fn cm_is_dock_station_present_ex_sys(pb_present : Bytes, h_machin
 /// The CM_Locate_DevNode function obtains a device instance handle to the device node that is associated with a specified device instance ID on the local machine. (ANSI)
 /// - `pdn_dev_inst`: ptr (buffer)
 /// - `p_device_id`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodea>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -192,7 +176,6 @@ pub extern "C" fn cm_locate_dev_node_a(pdn_dev_inst : Bytes, p_device_id : UInt6
 /// The CM_Locate_DevNode function obtains a device instance handle to the device node that is associated with a specified device instance ID on the local machine. (Unicode)
 /// - `pdn_dev_inst`: ptr (buffer)
 /// - `p_device_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_locate_devnodew>
 #cfg(platform="windows")
 #borrow(pdn_dev_inst)
@@ -201,7 +184,6 @@ pub extern "C" fn cm_locate_dev_node_w(pdn_dev_inst : Bytes, p_device_id : UInt6
 ///|
 /// Win32 API `CM_MapCrToWin32Err` (`CFGMGR32.dll`).
 /// Converts a specified CONFIGRET code to its equivalent system error code.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cfgmgr32/nf-cfgmgr32-cm_mapcrtowin32err>
 #cfg(platform="windows")
 pub extern "C" fn cm_map_cr_to_win32_err(cm_return_code : UInt32, default_err : UInt32) -> UInt32 = "CM_MapCrToWin32Err"

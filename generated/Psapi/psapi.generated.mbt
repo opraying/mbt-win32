@@ -231,15 +231,16 @@ pub extern "C" fn k32_initialize_process_for_ws_watch(h_process : UInt64) -> Int
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/psapi/nf-psapi-enumprocessmodules>
 #cfg(platform="windows")
-pub fn k32_enum_process_modules(process : UInt64, lph_module : Bytes, cb : UInt32) -> UInt32? {
+pub fn k32_enum_process_modules(process : @Win32Runtime.OwnedHandle, lph_module : Bytes, cb : UInt32) -> UInt32? {
+  defer @Win32Runtime.keep_alive_handle(process)
   let lpcb_needed_out = Bytes::make(8, b'\x00')
-  let ok = k32_enum_process_modules_sys(process, lph_module, cb, lpcb_needed_out) != 0
+  let ok = k32_enum_process_modules_sys(process.raw(), lph_module, cb, lpcb_needed_out) != 0
   if ok { Some(@Win32Runtime.read_u32_le(lpcb_needed_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn k32_enum_process_modules(process : UInt64, lph_module : Bytes, cb : UInt32) -> UInt32? {
+pub fn k32_enum_process_modules(process : @Win32Runtime.OwnedHandle, lph_module : Bytes, cb : UInt32) -> UInt32? {
   ignore(process)
   ignore(lph_module)
   ignore(cb)

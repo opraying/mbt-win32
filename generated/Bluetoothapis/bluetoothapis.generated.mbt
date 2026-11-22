@@ -235,7 +235,6 @@ pub const ELEM_SIZE_BLUETOOTH_RADIO_INFO_szName : Int = 2
 /// - `h_radio_in`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `pbtdi_inout`: `*BLUETOOTH_DEVICE_INFO` (buffer)
 /// - `pbt_oob_data`: `*BLUETOOTH_OOB_DATA_INFO` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothauthenticatedeviceex>
 #cfg(platform="windows")
 #borrow(pbtdi_inout)
@@ -246,7 +245,6 @@ pub extern "C" fn bluetooth_authenticate_device_ex(hwnd_parent_in : UInt64, h_ra
 /// Starts Control Panel device information property sheet.
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothdisplaydeviceproperties>
 #cfg(platform="windows")
 #borrow(pbtdi)
@@ -256,7 +254,6 @@ pub extern "C" fn bluetooth_display_device_properties_sys(hwnd_parent : UInt64, 
 /// Win32 API `BluetoothEnableDiscovery` (`BluetoothApis.dll`).
 /// The BluetoothEnableDiscovery function changes the discovery state of a local Bluetooth radio or radios.
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenablediscovery>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_enable_discovery(h_radio : UInt64, f_enabled : Int32) -> Int32 = "BluetoothEnableDiscovery"
@@ -265,7 +262,6 @@ pub extern "C" fn bluetooth_enable_discovery(h_radio : UInt64, f_enabled : Int32
 /// Win32 API `BluetoothEnableIncomingConnections` (`BluetoothApis.dll`).
 /// The BluetoothEnableIncomingConnections function modifies whether a local Bluetooth radio accepts incoming connections.
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenableincomingconnections>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_enable_incoming_connections(h_radio : UInt64, f_enabled : Int32) -> Int32 = "BluetoothEnableIncomingConnections"
@@ -277,7 +273,6 @@ pub extern "C" fn bluetooth_enable_incoming_connections(h_radio : UInt64, f_enab
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
 /// - `pc_service_inout`: ptr (buffer)
 /// - `p_guid_services`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenumerateinstalledservices>
 #cfg(platform="windows")
 #borrow(pbtdi, pc_service_inout)
@@ -286,7 +281,6 @@ pub extern "C" fn bluetooth_enumerate_installed_services(h_radio : UInt64, pbtdi
 ///|
 /// Win32 API `BluetoothFindDeviceClose` (`BluetoothApis.dll`).
 /// The BluetoothFindDeviceClose function closes an enumeration handle associated with a device query.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfinddeviceclose>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_find_device_close_sys(h_find : UInt64) -> Int32 = "BluetoothFindDeviceClose"
@@ -296,7 +290,6 @@ pub extern "C" fn bluetooth_find_device_close_sys(h_find : UInt64) -> Int32 = "B
 /// The BluetoothFindFirstDevice function begins the enumeration Bluetooth devices.
 /// - `pbtsp`: `*BLUETOOTH_DEVICE_SEARCH_PARAMS` (buffer)
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstdevice>
 #cfg(platform="windows")
 #borrow(pbtsp, pbtdi)
@@ -307,7 +300,6 @@ pub extern "C" fn bluetooth_find_first_device_sys(pbtsp : Bytes, pbtdi : Bytes) 
 /// The BluetoothFindFirstRadio function begins the enumeration of local Bluetooth radios.
 /// - `pbtfrp`: `*BLUETOOTH_FIND_RADIO_PARAMS` (buffer)
 /// - `ph_radio`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstradio>
 #cfg(platform="windows")
 #borrow(pbtfrp, ph_radio)
@@ -317,7 +309,6 @@ pub extern "C" fn bluetooth_find_first_radio_sys(pbtfrp : Bytes, ph_radio : Byte
 /// Win32 API `BluetoothFindNextDevice` (`BluetoothApis.dll`).
 /// The BluetoothFindNextDevice function finds the next Bluetooth device.
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextdevice>
 #cfg(platform="windows")
 #borrow(pbtdi)
@@ -327,7 +318,6 @@ pub extern "C" fn bluetooth_find_next_device_sys(h_find : UInt64, pbtdi : Bytes)
 /// Win32 API `BluetoothFindNextRadio` (`BluetoothApis.dll`).
 /// The BluetoothFindNextRadio function finds the next Bluetooth radio.
 /// - `ph_radio`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextradio>
 #cfg(platform="windows")
 #borrow(ph_radio)
@@ -336,7 +326,6 @@ pub extern "C" fn bluetooth_find_next_radio_sys(h_find : UInt64, ph_radio : Byte
 ///|
 /// Win32 API `BluetoothFindRadioClose` (`BluetoothApis.dll`).
 /// The BluetoothFindRadioClose function closes the enumeration handle associated with finding Bluetooth radios.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindradioclose>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_find_radio_close_sys(h_find : UInt64) -> Int32 = "BluetoothFindRadioClose"
@@ -346,7 +335,6 @@ pub extern "C" fn bluetooth_find_radio_close_sys(h_find : UInt64) -> Int32 = "Bl
 /// Retrieves information about a remote Bluetooth device.
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetdeviceinfo>
 #cfg(platform="windows")
 #borrow(pbtdi)
@@ -356,7 +344,6 @@ pub extern "C" fn bluetooth_get_device_info(h_radio : UInt64, pbtdi : Bytes) -> 
 /// Win32 API `BluetoothGetRadioInfo` (`BluetoothApis.dll`).
 /// Obtains information about a Bluetooth radio.
 /// - `p_radio_info`: `*BLUETOOTH_RADIO_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetradioinfo>
 #cfg(platform="windows")
 #borrow(p_radio_info)
@@ -366,7 +353,6 @@ pub extern "C" fn bluetooth_get_radio_info(h_radio : UInt64, p_radio_info : Byte
 /// Win32 API `BluetoothIsConnectable` (`BluetoothApis.dll`).
 /// The BluetoothIsConnectable function determines whether a Bluetooth radio or radios is connectable.
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisconnectable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_connectable(h_radio : UInt64) -> Int32 = "BluetoothIsConnectable"
@@ -375,7 +361,6 @@ pub extern "C" fn bluetooth_is_connectable(h_radio : UInt64) -> Int32 = "Bluetoo
 /// Win32 API `BluetoothIsDiscoverable` (`BluetoothApis.dll`).
 /// The BluetoothIsDiscoverable function determines whether a Bluetooth radio or radios is discoverable.
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisdiscoverable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_discoverable(h_radio : UInt64) -> Int32 = "BluetoothIsDiscoverable"
@@ -383,7 +368,6 @@ pub extern "C" fn bluetooth_is_discoverable(h_radio : UInt64) -> Int32 = "Blueto
 ///|
 /// Win32 API `BluetoothIsVersionAvailable` (`BluetoothApis.dll`).
 /// BluetoothIsVersionAvailable function indicates if the installed Bluetooth binary set supports the requested version.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisversionavailable>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_is_version_available(major_version : Byte, minor_version : Byte) -> Int32 = "BluetoothIsVersionAvailable"
@@ -392,7 +376,6 @@ pub extern "C" fn bluetooth_is_version_available(major_version : Byte, minor_ver
 /// Win32 API `BluetoothRemoveDevice` (`BluetoothApis.dll`).
 /// Removes authentication between a Bluetooth device and the computer and clears cached service information for the device.
 /// - `p_address`: `*BLUETOOTH_ADDRESS` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothremovedevice>
 #cfg(platform="windows")
 #borrow(p_address)
@@ -402,7 +385,6 @@ pub extern "C" fn bluetooth_remove_device(p_address : Bytes) -> UInt32 = "Blueto
 /// Win32 API `BluetoothSelectDevicesFree` (`bthprops.cpl`).
 /// Frees resources associated with a previous call to BluetoothSelectDevices.
 /// - `pbtsdp`: `*BLUETOOTH_SELECT_DEVICE_PARAMS` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothselectdevicesfree>
 #cfg(platform="windows")
 #borrow(pbtsdp)
@@ -414,7 +396,6 @@ pub extern "C" fn bluetooth_select_devices_free(pbtsdp : Bytes) -> Int32 = "Blue
 /// - `h_radio_in`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `p_class_guid`: `*Guid` (buffer)
 /// - `p_service_info_in`: `*BLUETOOTH_LOCAL_SERVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetlocalserviceinfo>
 #cfg(platform="windows")
 #borrow(p_class_guid, p_service_info_in)
@@ -426,7 +407,6 @@ pub extern "C" fn bluetooth_set_local_service_info(h_radio_in : UInt64, p_class_
 /// - `h_radio`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
 /// - `p_guid_service`: `*Guid` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetservicestate>
 #cfg(platform="windows")
 #borrow(pbtdi, p_guid_service)
@@ -435,7 +415,6 @@ pub extern "C" fn bluetooth_set_service_state(h_radio : UInt64, pbtdi : Bytes, p
 ///|
 /// Win32 API `BluetoothUnregisterAuthentication` (`BluetoothApis.dll`).
 /// The BluetoothUnregisterAuthentication function removes registration for a callback routine that was previously registered with a call to the BluetoothRegisterForAuthentication function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothunregisterauthentication>
 #cfg(platform="windows")
 pub extern "C" fn bluetooth_unregister_authentication_sys(h_reg_handle : Int64) -> Int32 = "BluetoothUnregisterAuthentication"
@@ -444,7 +423,6 @@ pub extern "C" fn bluetooth_unregister_authentication_sys(h_reg_handle : Int64) 
 /// Win32 API `BluetoothUpdateDeviceRecord` (`BluetoothApis.dll`).
 /// Updates the local computer cache about a Bluetooth device.
 /// - `pbtdi`: `*BLUETOOTH_DEVICE_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothupdatedevicerecord>
 #cfg(platform="windows")
 #borrow(pbtdi)

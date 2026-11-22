@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Jobapi"
 /// Determines whether the process is running in the specified job.
 /// - `job_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `result`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/jobapi/nf-jobapi-isprocessinjob>
 #cfg(platform="windows")
 #borrow(result)

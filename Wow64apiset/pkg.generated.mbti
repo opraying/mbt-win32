@@ -74,9 +74,9 @@ pub fn guest_machine_supported(UInt16, Bytes) -> Result[Unit, Int32]
 
 pub fn is_wow64_guest_machine_supported(UInt16) -> Bool raise @Win32Runtime.Win32Failure
 
-pub fn is_wow64_process(UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn is_wow64_process(@Win32Runtime.OwnedHandle) -> Bool raise @Win32Runtime.Win32Failure
 
-pub fn is_wow64_process2(UInt64) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure
+pub fn is_wow64_process2(@Win32Runtime.OwnedHandle) -> (UInt16, UInt16) raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn process_is_wow64(UInt64, Bytes) -> Result[Unit, UInt32]
@@ -107,11 +107,11 @@ pub fn try_wow64_set_thread_context(UInt64, Bytes) -> Result[Unit, UInt32]
 
 pub fn wow64_disable_wow64_fs_redirection() -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn wow64_get_thread_context(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wow64_get_thread_context(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn wow64_revert_wow64_fs_redirection(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn wow64_set_thread_context(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn wow64_set_thread_context(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Ddeml"
 ///|
 /// Win32 API `DdeAbandonTransaction` (`USER32.dll`).
 /// Abandons the specified asynchronous transaction and releases all resources associated with the transaction.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeabandontransaction>
 #cfg(platform="windows")
 pub extern "C" fn dde_abandon_transaction(id_inst : UInt32, h_conv : UInt64, id_transaction : UInt32) -> Int32 = "DdeAbandonTransaction"
@@ -16,7 +15,6 @@ pub extern "C" fn dde_abandon_transaction(id_inst : UInt32, h_conv : UInt64, id_
 ///|
 /// Win32 API `DdeCmpStringHandles` (`USER32.dll`).
 /// Compares the values of two string handles. The value of a string handle is not related to the case of the associated string.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecmpstringhandles>
 #cfg(platform="windows")
 pub extern "C" fn dde_cmp_string_handles(hsz1 : UInt64, hsz2 : UInt64) -> Int32 = "DdeCmpStringHandles"
@@ -25,7 +23,6 @@ pub extern "C" fn dde_cmp_string_handles(hsz1 : UInt64, hsz2 : UInt64) -> Int32 
 /// Win32 API `DdeCreateStringHandleW` (`USER32.dll`).
 /// Creates a handle that identifies the specified string. A Dynamic Data Exchange (DDE) client or server application can pass the string handle as a parameter to other Dynamic Data Exchange Management Library (DDEML) functions. (Unicode)
 /// - `psz`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatestringhandlew>
 #cfg(platform="windows")
 pub extern "C" fn dde_create_string_handle_w(id_inst : UInt32, psz : UInt64, i_code_page : Int32) -> UInt64 = "DdeCreateStringHandleW"
@@ -33,7 +30,6 @@ pub extern "C" fn dde_create_string_handle_w(id_inst : UInt32, psz : UInt64, i_c
 ///|
 /// Win32 API `DdeDisconnect` (`USER32.dll`).
 /// Terminates a conversation started by either the DdeConnect or DdeConnectList function and invalidates the specified conversation handle.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_disconnect(h_conv : UInt64) -> Int32 = "DdeDisconnect"
@@ -41,7 +37,6 @@ pub extern "C" fn dde_disconnect(h_conv : UInt64) -> Int32 = "DdeDisconnect"
 ///|
 /// Win32 API `DdeDisconnectList` (`USER32.dll`).
 /// Destroys the specified conversation list and terminates all conversations associated with the list.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnectlist>
 #cfg(platform="windows")
 pub extern "C" fn dde_disconnect_list(h_conv_list : UInt64) -> Int32 = "DdeDisconnectList"
@@ -49,7 +44,6 @@ pub extern "C" fn dde_disconnect_list(h_conv_list : UInt64) -> Int32 = "DdeDisco
 ///|
 /// Win32 API `DdeEnableCallback` (`USER32.dll`).
 /// Enables or disables transactions for a specific conversation or for all conversations currently established by the calling application.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeenablecallback>
 #cfg(platform="windows")
 pub extern "C" fn dde_enable_callback(id_inst : UInt32, h_conv : UInt64, w_cmd : UInt32) -> Int32 = "DdeEnableCallback"
@@ -57,7 +51,6 @@ pub extern "C" fn dde_enable_callback(id_inst : UInt32, h_conv : UInt64, w_cmd :
 ///|
 /// Win32 API `DdeFreeDataHandle` (`USER32.dll`).
 /// Frees a Dynamic Data Exchange (DDE) object and deletes the data handle associated with the object.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreedatahandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_free_data_handle(h_data : UInt64) -> Int32 = "DdeFreeDataHandle"
@@ -65,7 +58,6 @@ pub extern "C" fn dde_free_data_handle(h_data : UInt64) -> Int32 = "DdeFreeDataH
 ///|
 /// Win32 API `DdeFreeStringHandle` (`USER32.dll`).
 /// Frees a string handle in the calling application.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreestringhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_free_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeFreeStringHandle"
@@ -73,7 +65,6 @@ pub extern "C" fn dde_free_string_handle(id_inst : UInt32, hsz : UInt64) -> Int3
 ///|
 /// Win32 API `DdeGetLastError` (`USER32.dll`).
 /// Retrieves the most recent error code set by the failure of a Dynamic Data Exchange Management Library (DDEML) function and resets the error code to DMLERR_NO_ERROR.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn dde_get_last_error(id_inst : UInt32) -> UInt32 = "DdeGetLastError"
@@ -81,7 +72,6 @@ pub extern "C" fn dde_get_last_error(id_inst : UInt32) -> UInt32 = "DdeGetLastEr
 ///|
 /// Win32 API `DdeImpersonateClient` (`USER32.dll`).
 /// Impersonates a Dynamic Data Exchange (DDE) client application in a DDE client conversation.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient>
 #cfg(platform="windows")
 pub extern "C" fn dde_impersonate_client_sys(h_conv : UInt64) -> Int32 = "DdeImpersonateClient"
@@ -89,7 +79,6 @@ pub extern "C" fn dde_impersonate_client_sys(h_conv : UInt64) -> Int32 = "DdeImp
 ///|
 /// Win32 API `DdeKeepStringHandle` (`USER32.dll`).
 /// Increments the usage count associated with the specified handle.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddekeepstringhandle>
 #cfg(platform="windows")
 pub extern "C" fn dde_keep_string_handle(id_inst : UInt32, hsz : UInt64) -> Int32 = "DdeKeepStringHandle"
@@ -98,7 +87,6 @@ pub extern "C" fn dde_keep_string_handle(id_inst : UInt32, hsz : UInt64) -> Int3
 /// Win32 API `DdeQueryStringW` (`USER32.dll`).
 /// Copies text associated with a string handle into a buffer. (Unicode)
 /// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerystringw>
 #cfg(platform="windows")
 pub extern "C" fn dde_query_string_w(id_inst : UInt32, hsz : UInt64, psz : UInt64, cch_max : UInt32, i_code_page : Int32) -> UInt32 = "DdeQueryStringW"
@@ -106,7 +94,6 @@ pub extern "C" fn dde_query_string_w(id_inst : UInt32, hsz : UInt64, psz : UInt6
 ///|
 /// Win32 API `DdeReconnect` (`USER32.dll`).
 /// Enables a client Dynamic Data Exchange Management Library (DDEML) application to attempt to reestablish a conversation with a service that has terminated a conversation with the client.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddereconnect>
 #cfg(platform="windows")
 pub extern "C" fn dde_reconnect(h_conv : UInt64) -> UInt64 = "DdeReconnect"
@@ -114,7 +101,6 @@ pub extern "C" fn dde_reconnect(h_conv : UInt64) -> UInt64 = "DdeReconnect"
 ///|
 /// Win32 API `DdeUnaccessData` (`USER32.dll`).
 /// Unaccesses a Dynamic Data Exchange (DDE) object. An application must call this function after it has finished accessing the object.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeunaccessdata>
 #cfg(platform="windows")
 pub extern "C" fn dde_unaccess_data(h_data : UInt64) -> Int32 = "DdeUnaccessData"
@@ -122,7 +108,6 @@ pub extern "C" fn dde_unaccess_data(h_data : UInt64) -> Int32 = "DdeUnaccessData
 ///|
 /// Win32 API `DdeUninitialize` (`USER32.dll`).
 /// Frees all Dynamic Data Exchange Management Library (DDEML) resources associated with the calling application.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn dde_uninitialize(id_inst : UInt32) -> Int32 = "DdeUninitialize"

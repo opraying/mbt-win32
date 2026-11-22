@@ -724,7 +724,6 @@ pub extern "C" fn choose_font_w(param0 : Bytes) -> Int32 = "ChooseFontW"
 ///|
 /// Win32 API `CommDlgExtendedError` (`COMDLG32.dll`).
 /// The CommDlgExtendedError function (commdlg.h) returns a common dialog box error code.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-commdlgextendederror>
 #cfg(platform="windows")
 pub extern "C" fn comm_dlg_extended_error() -> UInt32 = "CommDlgExtendedError"
@@ -733,7 +732,6 @@ pub extern "C" fn comm_dlg_extended_error() -> UInt32 = "CommDlgExtendedError"
 /// Win32 API `FindTextA` (`COMDLG32.dll`).
 /// Creates a system-defined modeless Find dialog box that lets the user specify a string to search for and options to use when searching for text in a document. (ANSI)
 /// - `param0`: `*FINDREPLACEA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtexta>
 #cfg(platform="windows")
 #borrow(param0)
@@ -743,7 +741,6 @@ pub extern "C" fn find_text_a(param0 : Bytes) -> UInt64 = "FindTextA"
 /// Win32 API `FindTextW` (`COMDLG32.dll`).
 /// Creates a system-defined modeless Find dialog box that lets the user specify a string to search for and options to use when searching for text in a document. (Unicode)
 /// - `param0`: `*FINDREPLACEW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtextw>
 #cfg(platform="windows")
 #borrow(param0)
@@ -754,7 +751,6 @@ pub extern "C" fn find_text_w(param0 : Bytes) -> UInt64 = "FindTextW"
 /// Retrieves the name of the specified file. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlea>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_a(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleA"
@@ -764,7 +760,6 @@ pub extern "C" fn get_file_title_a(param0 : UInt64, buf : UInt64, cch_size : UIn
 /// Retrieves the name of the specified file. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew>
 #cfg(platform="windows")
 pub extern "C" fn get_file_title_w(param0 : UInt64, buf : UInt64, cch_size : UInt16) -> Int16 = "GetFileTitleW"
@@ -773,7 +768,6 @@ pub extern "C" fn get_file_title_w(param0 : UInt64, buf : UInt64, cch_size : UIn
 /// Win32 API `GetOpenFileNameA` (`COMDLG32.dll`).
 /// Creates an Open dialog box that lets the user specify the drive, directory, and the name of a file or set of files to be opened. (ANSI)
 /// - `param0`: `*OPENFILENAMEA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamea>
 #cfg(platform="windows")
 #borrow(param0)
@@ -783,7 +777,6 @@ pub extern "C" fn get_open_file_name_a(param0 : Bytes) -> Int32 = "GetOpenFileNa
 /// Win32 API `GetOpenFileNameW` (`COMDLG32.dll`).
 /// Creates an Open dialog box that lets the user specify the drive, directory, and the name of a file or set of files to be opened. (Unicode)
 /// - `param0`: `*OPENFILENAMEW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamew>
 #cfg(platform="windows")
 #borrow(param0)
@@ -793,7 +786,6 @@ pub extern "C" fn get_open_file_name_w(param0 : Bytes) -> Int32 = "GetOpenFileNa
 /// Win32 API `GetSaveFileNameA` (`COMDLG32.dll`).
 /// Creates a Save dialog box that lets the user specify the drive, directory, and name of a file to save. (ANSI)
 /// - `param0`: `*OPENFILENAMEA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamea>
 #cfg(platform="windows")
 #borrow(param0)
@@ -803,7 +795,6 @@ pub extern "C" fn get_save_file_name_a(param0 : Bytes) -> Int32 = "GetSaveFileNa
 /// Win32 API `GetSaveFileNameW` (`COMDLG32.dll`).
 /// Creates a Save dialog box that lets the user specify the drive, directory, and name of a file to save. (Unicode)
 /// - `param0`: `*OPENFILENAMEW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamew>
 #cfg(platform="windows")
 #borrow(param0)
@@ -858,7 +849,6 @@ pub extern "C" fn print_dlg_w(p_pd : Bytes) -> Int32 = "PrintDlgW"
 /// Win32 API `ReplaceTextA` (`COMDLG32.dll`).
 /// Creates a system-defined modeless dialog box that lets the user specify a string to search for and a replacement string, as well as options to control the find and replace operations. (ANSI)
 /// - `param0`: `*FINDREPLACEA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetexta>
 #cfg(platform="windows")
 #borrow(param0)
@@ -868,7 +858,6 @@ pub extern "C" fn replace_text_a(param0 : Bytes) -> UInt64 = "ReplaceTextA"
 /// Win32 API `ReplaceTextW` (`COMDLG32.dll`).
 /// Creates a system-defined modeless dialog box that lets the user specify a string to search for and a replacement string, as well as options to control the find and replace operations. (Unicode)
 /// - `param0`: `*FINDREPLACEW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetextw>
 #cfg(platform="windows")
 #borrow(param0)

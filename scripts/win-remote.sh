@@ -37,7 +37,7 @@ fi
 CLOSURE=()
 while IFS= read -r line; do CLOSURE+=("${line}"); done < <(python3 - <<'PY'
 import glob, os, re
-todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation"]
+todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation"]
 seen, pkgs = set(), set()
 while todo:
     d = todo.pop()
@@ -64,22 +64,22 @@ fi
 
 DEFAULT_STEPS=(
   test:Win32Runtime test:Winsock2 test:WinRT test:Winhttp test:Win32Async
-  examples/hello examples/typed_smoke examples/error_smoke examples/ptr_smoke
-  examples/file_smoke examples/runtime_smoke examples/window_smoke
-  examples/com_smoke examples/winrt_smoke examples/gfx_smoke
-  examples/desktop_smoke examples/d2d_offscreen examples/net_smoke
-  examples/system_smoke examples/iocp_smoke examples/d2d_png_demo
-  examples/callback_smoke examples/com_abi_smoke examples/winui_smoke
-  examples/threadpool_smoke examples/shell_smoke
-  examples/audio_smoke examples/winrt_async_smoke examples/nogil_smoke
-  examples/audio_capture_smoke examples/procinfo_smoke examples/winrt_coll_smoke
-  examples/winrt_gen_smoke examples/winrt_ns_smoke examples/winrt_enum_async_smoke
-  examples/winrt_await_smoke examples/winrt_impl_smoke
-  examples/min_os_smoke examples/runtime_bench
-  examples/gdi_smoke
-  examples/security_smoke examples/gil_scope_smoke
-  examples/admin_smoke examples/http_smoke examples/sysmon_app
-  examples/stress_win_e2e
+  examples/hello examples/counter examples/habits examples/showcase
+  examples/d2d_offscreen examples/d2d_png_demo examples/runtime_bench examples/stress_win_e2e
+  examples/smoke/typed_smoke examples/smoke/error_smoke examples/smoke/ptr_smoke
+  examples/smoke/file_smoke examples/smoke/runtime_smoke examples/smoke/window_smoke
+  examples/smoke/com_smoke examples/smoke/winrt_smoke examples/smoke/gfx_smoke
+  examples/smoke/desktop_smoke examples/smoke/net_smoke
+  examples/smoke/system_smoke examples/smoke/iocp_smoke
+  examples/smoke/callback_smoke examples/smoke/com_abi_smoke examples/smoke/winui_smoke
+  examples/smoke/threadpool_smoke examples/smoke/shell_smoke
+  examples/smoke/audio_smoke examples/smoke/winrt_async_smoke examples/smoke/nogil_smoke
+  examples/smoke/audio_capture_smoke examples/smoke/procinfo_smoke examples/smoke/winrt_coll_smoke
+  examples/smoke/winrt_gen_smoke examples/smoke/winrt_ns_smoke examples/smoke/winrt_enum_async_smoke
+  examples/smoke/winrt_await_smoke examples/smoke/winrt_impl_smoke
+  examples/smoke/min_os_smoke examples/smoke/gdi_smoke
+  examples/smoke/security_smoke examples/smoke/gil_scope_smoke
+  examples/smoke/admin_smoke examples/smoke/http_smoke
 )
 if [[ $# -gt 0 ]]; then STEPS=("$@"); else STEPS=("${DEFAULT_STEPS[@]}"); fi
 

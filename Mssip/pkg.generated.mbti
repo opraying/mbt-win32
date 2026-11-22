@@ -138,9 +138,9 @@ pub fn crypt_sip_remove_provider(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn crypt_sip_remove_signed_data_msg(Bytes, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_sip_retrieve_subject_guid(String, UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_sip_retrieve_subject_guid(String, @Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(String, UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(String, @Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn crypt_sip_verify_indirect_data(Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 

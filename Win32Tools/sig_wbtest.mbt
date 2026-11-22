@@ -144,6 +144,7 @@ test "emit has no P*-prefix pointer heuristic and maps optional / callback / LPA
         name: "Legacy",
         dll: "KERNEL32.dll",
         ret: ty_named("isize", "LRESULT"),
+        ret_flags: 0,
         params: [
           // Unresolved enum spelled P*: must not become a pointer any more.
           make_param("dwFlags", ty_valuetype("PROCESS_CREATION_FLAGS")),
@@ -280,6 +281,7 @@ test "WIR5 roundtrip keeps param flags and typedef names on primitive kinds" {
         name: "F",
         dll: "X.dll",
         ret: ty_named("i4", "HRESULT"),
+        ret_flags: 0,
         params: [
           make_param("a", ty_named("u4", "PROCESS_CREATION_FLAGS"), flags=0x13),
           make_param(

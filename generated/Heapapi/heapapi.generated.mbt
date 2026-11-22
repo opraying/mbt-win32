@@ -84,7 +84,6 @@ pub const ELEM_SIZE_PROCESS_HEAP_ENTRY_dwReserved : Int = 4
 ///|
 /// Win32 API `GetProcessHeap` (`KERNEL32.dll`).
 /// Retrieves a handle to the default heap of the calling process.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-getprocessheap>
 #cfg(platform="windows")
 pub extern "C" fn get_process_heap() -> UInt64 = "GetProcessHeap"
@@ -93,7 +92,6 @@ pub extern "C" fn get_process_heap() -> UInt64 = "GetProcessHeap"
 /// Win32 API `GetProcessHeaps` (`KERNEL32.dll`).
 /// Returns the number of active heaps and retrieves handles to all of the active heaps for the calling process.
 /// - `process_heaps`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-getprocessheaps>
 #cfg(platform="windows")
 #borrow(process_heaps)
@@ -102,7 +100,6 @@ pub extern "C" fn get_process_heaps(number_of_heaps : UInt32, process_heaps : By
 ///|
 /// Win32 API `HeapAlloc` (`KERNEL32.dll`).
 /// Allocates a block of memory from a heap. The allocated memory is not movable.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapalloc>
 #cfg(platform="windows")
 pub extern "C" fn heap_alloc(h_heap : UInt64, dw_flags : UInt32, dw_bytes : UInt64) -> UInt64 = "HeapAlloc"
@@ -110,7 +107,6 @@ pub extern "C" fn heap_alloc(h_heap : UInt64, dw_flags : UInt32, dw_bytes : UInt
 ///|
 /// Win32 API `HeapCompact` (`KERNEL32.dll`).
 /// Returns the size of the largest committed free block in the specified heap. If the Disable heap coalesce on free global flag is set, this function also coalesces adjacent free blocks of memory in the heap.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcompact>
 #cfg(platform="windows")
 pub extern "C" fn heap_compact(h_heap : UInt64, dw_flags : UInt32) -> UInt64 = "HeapCompact"
@@ -118,7 +114,6 @@ pub extern "C" fn heap_compact(h_heap : UInt64, dw_flags : UInt32) -> UInt64 = "
 ///|
 /// Win32 API `HeapCreate` (`KERNEL32.dll`).
 /// Creates a private heap object that can be used by the calling process. The function reserves space in the virtual address space of the process and allocates physical storage for a specified initial portion of this block.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate>
 #cfg(platform="windows")
 pub extern "C" fn heap_create_sys(fl_options : UInt32, dw_initial_size : UInt64, dw_maximum_size : UInt64) -> UInt64 = "HeapCreate"
@@ -126,7 +121,6 @@ pub extern "C" fn heap_create_sys(fl_options : UInt32, dw_initial_size : UInt64,
 ///|
 /// Win32 API `HeapDestroy` (`KERNEL32.dll`).
 /// Destroys the specified heap object. It decommits and releases all the pages of a private heap object, and it invalidates the handle to the heap.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
 #cfg(platform="windows")
 pub extern "C" fn heap_destroy_sys(h_heap : UInt64) -> Int32 = "HeapDestroy"
@@ -135,7 +129,6 @@ pub extern "C" fn heap_destroy_sys(h_heap : UInt64) -> Int32 = "HeapDestroy"
 /// Win32 API `HeapFree` (`KERNEL32.dll`).
 /// Frees a memory block allocated from a heap by the HeapAlloc or HeapReAlloc function.
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree>
 #cfg(platform="windows")
 pub extern "C" fn heap_free_sys(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapFree"
@@ -143,7 +136,6 @@ pub extern "C" fn heap_free_sys(h_heap : UInt64, dw_flags : UInt32, lp_mem : UIn
 ///|
 /// Win32 API `HeapLock` (`KERNEL32.dll`).
 /// Attempts to acquire the critical section object, or lock, that is associated with a specified heap.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
 #cfg(platform="windows")
 pub extern "C" fn heap_lock_sys(h_heap : UInt64) -> Int32 = "HeapLock"
@@ -154,7 +146,6 @@ pub extern "C" fn heap_lock_sys(h_heap : UInt64) -> Int32 = "HeapLock"
 /// - `heap_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `heap_information`: ptr (addr; optional, 0=NULL)
 /// - `return_length`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapqueryinformation>
 #cfg(platform="windows")
 pub extern "C" fn heap_query_information(heap_handle : UInt64, heap_information_class : Int32, heap_information : UInt64, heap_information_length : UInt64, return_length : UInt64) -> Int32 = "HeapQueryInformation"
@@ -163,7 +154,6 @@ pub extern "C" fn heap_query_information(heap_handle : UInt64, heap_information_
 /// Win32 API `HeapReAlloc` (`KERNEL32.dll`).
 /// Reallocates a block of memory from a heap. This function enables you to resize a memory block and change other memory block properties.
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaprealloc>
 #cfg(platform="windows")
 pub extern "C" fn heap_re_alloc(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64, dw_bytes : UInt64) -> UInt64 = "HeapReAlloc"
@@ -173,7 +163,6 @@ pub extern "C" fn heap_re_alloc(h_heap : UInt64, dw_flags : UInt32, lp_mem : UIn
 /// Enables features for a specified heap.
 /// - `heap_handle`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `heap_information`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsetinformation>
 #cfg(platform="windows")
 pub extern "C" fn heap_set_information(heap_handle : UInt64, heap_information_class : Int32, heap_information : UInt64, heap_information_length : UInt64) -> Int32 = "HeapSetInformation"
@@ -182,7 +171,6 @@ pub extern "C" fn heap_set_information(heap_handle : UInt64, heap_information_cl
 /// Win32 API `HeapSize` (`KERNEL32.dll`).
 /// Retrieves the size of a memory block allocated from a heap by the HeapAlloc or HeapReAlloc function.
 /// - `lp_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsize>
 #cfg(platform="windows")
 pub extern "C" fn heap_size(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> UInt64 = "HeapSize"
@@ -199,7 +187,6 @@ pub extern "C" fn heap_summary(h_heap : UInt64, dw_flags : UInt32, lp_summary : 
 ///|
 /// Win32 API `HeapUnlock` (`KERNEL32.dll`).
 /// Releases ownership of the critical section object, or lock, that is associated with a specified heap.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
 #cfg(platform="windows")
 pub extern "C" fn heap_unlock_sys(h_heap : UInt64) -> Int32 = "HeapUnlock"
@@ -208,7 +195,6 @@ pub extern "C" fn heap_unlock_sys(h_heap : UInt64) -> Int32 = "HeapUnlock"
 /// Win32 API `HeapValidate` (`KERNEL32.dll`).
 /// Validates the specified heap. The function scans all the memory blocks in the heap and verifies that the heap control structures maintained by the heap manager are in a consistent state.
 /// - `lp_mem`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapvalidate>
 #cfg(platform="windows")
 pub extern "C" fn heap_validate(h_heap : UInt64, dw_flags : UInt32, lp_mem : UInt64) -> Int32 = "HeapValidate"
@@ -217,7 +203,6 @@ pub extern "C" fn heap_validate(h_heap : UInt64, dw_flags : UInt32, lp_mem : UIn
 /// Win32 API `HeapWalk` (`KERNEL32.dll`).
 /// Enumerates the memory blocks in the specified heap.
 /// - `lp_entry`: `*PROCESS_HEAP_ENTRY` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
 #cfg(platform="windows")
 #borrow(lp_entry)
@@ -250,13 +235,14 @@ pub fn heap_create(fl_options : UInt32, initial_size : UInt64, maximum_size : UI
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy>
 #cfg(platform="windows")
-pub fn heap_destroy(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_destroy_sys(heap))
+pub fn heap_destroy(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(heap)
+  @Win32Runtime.check_win32_bool(heap_destroy_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_destroy(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_destroy(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -288,13 +274,14 @@ pub fn heap_free(heap : UInt64, flags? : UInt32 = 0U, mem? : UInt64 = 0UL) -> Un
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock>
 #cfg(platform="windows")
-pub fn heap_lock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_lock_sys(heap))
+pub fn heap_lock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(heap)
+  @Win32Runtime.check_win32_bool(heap_lock_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_lock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_lock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -306,13 +293,14 @@ pub fn heap_lock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock>
 #cfg(platform="windows")
-pub fn heap_unlock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_unlock_sys(heap))
+pub fn heap_unlock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(heap)
+  @Win32Runtime.check_win32_bool(heap_unlock_sys(heap.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_unlock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_unlock(heap : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   @Win32Runtime.raise_not_implemented()
 }
@@ -324,13 +312,14 @@ pub fn heap_unlock(heap : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk>
 #cfg(platform="windows")
-pub fn heap_walk(heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(heap_walk_sys(heap, entry))
+pub fn heap_walk(heap : @Win32Runtime.OwnedHandle, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(heap)
+  @Win32Runtime.check_win32_bool(heap_walk_sys(heap.raw(), entry))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn heap_walk(heap : UInt64, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn heap_walk(heap : @Win32Runtime.OwnedHandle, entry : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(heap)
   ignore(entry)
   @Win32Runtime.raise_not_implemented()

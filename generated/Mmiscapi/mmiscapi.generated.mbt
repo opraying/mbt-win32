@@ -89,7 +89,6 @@ pub const ELEM_SIZE_MMIOINFO_adwInfo : Int = 4
 /// Win32 API `mmioAscend` (`WINMM.dll`).
 /// The mmioAscend function ascends out of a chunk in a RIFF file descended into with the mmioDescend function or created with the mmioCreateChunk function.
 /// - `pmmcki`: `*MMCKINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioascend>
 #cfg(platform="windows")
 #borrow(pmmcki)
@@ -98,7 +97,6 @@ pub extern "C" fn mmio_ascend(hmmio : UInt64, pmmcki : Bytes, fu_ascend : UInt32
 ///|
 /// Win32 API `mmioClose` (`WINMM.dll`).
 /// The mmioClose function closes a file that was opened by using the mmioOpen function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioclose>
 #cfg(platform="windows")
 pub extern "C" fn mmio_close(hmmio : UInt64, fu_close : UInt32) -> UInt32 = "mmioClose"
@@ -107,7 +105,6 @@ pub extern "C" fn mmio_close(hmmio : UInt64, fu_close : UInt32) -> UInt32 = "mmi
 /// Win32 API `mmioCreateChunk` (`WINMM.dll`).
 /// The mmioCreateChunk function creates a chunk in a RIFF file that was opened by using the mmioOpen function.
 /// - `pmmcki`: `*MMCKINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiocreatechunk>
 #cfg(platform="windows")
 #borrow(pmmcki)
@@ -118,7 +115,6 @@ pub extern "C" fn mmio_create_chunk(hmmio : UInt64, pmmcki : Bytes, fu_create : 
 /// The mmioDescend function descends into a chunk of a RIFF file that was opened by using the mmioOpen function. It can also search for a given chunk.
 /// - `pmmcki`: `*MMCKINFO` (buffer)
 /// - `pmmcki_parent`: `*MMCKINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiodescend>
 #cfg(platform="windows")
 #borrow(pmmcki)
@@ -127,7 +123,6 @@ pub extern "C" fn mmio_descend(hmmio : UInt64, pmmcki : Bytes, pmmcki_parent : U
 ///|
 /// Win32 API `mmioFlush` (`WINMM.dll`).
 /// The mmioFlush function writes the I/O buffer of a file to disk if the buffer has been written to.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioflush>
 #cfg(platform="windows")
 pub extern "C" fn mmio_flush(hmmio : UInt64, fu_flush : UInt32) -> UInt32 = "mmioFlush"
@@ -136,7 +131,6 @@ pub extern "C" fn mmio_flush(hmmio : UInt64, fu_flush : UInt32) -> UInt32 = "mmi
 /// Win32 API `mmioGetInfo` (`WINMM.dll`).
 /// The mmioGetInfo function retrieves information about a file opened by using the mmioOpen function. This information allows the application to directly access the I/O buffer, if the file is opened for buffered I/O.
 /// - `pmmioinfo`: `*MMIOINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiogetinfo>
 #cfg(platform="windows")
 #borrow(pmmioinfo)
@@ -147,7 +141,6 @@ pub extern "C" fn mmio_get_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UIn
 /// The mmioOpen function opens a file for unbuffered or buffered I/O; creates a file; deletes a file; or checks whether a file exists. (mmioOpenA)
 /// - `psz_file_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioopena>
 #cfg(platform="windows")
 pub extern "C" fn mmio_open_a(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_open : UInt32) -> UInt64 = "mmioOpenA"
@@ -157,7 +150,6 @@ pub extern "C" fn mmio_open_a(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_op
 /// The mmioOpenW (Unicode) function opens a file for unbuffered or buffered I/O; creates a file; deletes a file; or checks whether a file exists. (mmioOpenW)
 /// - `psz_file_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioopenw>
 #cfg(platform="windows")
 pub extern "C" fn mmio_open_w(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_open : UInt32) -> UInt64 = "mmioOpenW"
@@ -166,7 +158,6 @@ pub extern "C" fn mmio_open_w(psz_file_name : UInt64, pmmioinfo : UInt64, fdw_op
 /// Win32 API `mmioRead` (`WINMM.dll`).
 /// The mmioRead function reads a specified number of bytes from a file opened by using the mmioOpen function.
 /// - `pch`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioread>
 #cfg(platform="windows")
 pub extern "C" fn mmio_read(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32 = "mmioRead"
@@ -177,7 +168,6 @@ pub extern "C" fn mmio_read(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32 
 /// - `psz_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `psz_new_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiorenamea>
 #cfg(platform="windows")
 pub extern "C" fn mmio_rename_a(psz_file_name : UInt64, psz_new_file_name : UInt64, pmmioinfo : UInt64, fdw_rename : UInt32) -> UInt32 = "mmioRenameA"
@@ -188,7 +178,6 @@ pub extern "C" fn mmio_rename_a(psz_file_name : UInt64, psz_new_file_name : UInt
 /// - `psz_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_new_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pmmioinfo`: `*MMIOINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiorenamew>
 #cfg(platform="windows")
 pub extern "C" fn mmio_rename_w(psz_file_name : UInt64, psz_new_file_name : UInt64, pmmioinfo : UInt64, fdw_rename : UInt32) -> UInt32 = "mmioRenameW"
@@ -196,7 +185,6 @@ pub extern "C" fn mmio_rename_w(psz_file_name : UInt64, psz_new_file_name : UInt
 ///|
 /// Win32 API `mmioSeek` (`WINMM.dll`).
 /// The mmioSeek function changes the current file position in a file opened by using the mmioOpen function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmioseek>
 #cfg(platform="windows")
 pub extern "C" fn mmio_seek(hmmio : UInt64, l_offset : Int32, i_origin : Int32) -> Int32 = "mmioSeek"
@@ -205,7 +193,6 @@ pub extern "C" fn mmio_seek(hmmio : UInt64, l_offset : Int32, i_origin : Int32) 
 /// Win32 API `mmioSetInfo` (`WINMM.dll`).
 /// The mmioSetInfo function updates the information retrieved by the mmioGetInfo function about a file opened by using the mmioOpen function. Use this function to terminate direct buffer access of a file opened for buffered I/O.
 /// - `pmmioinfo`: `*MMIOINFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiosetinfo>
 #cfg(platform="windows")
 #borrow(pmmioinfo)
@@ -215,7 +202,6 @@ pub extern "C" fn mmio_set_info(hmmio : UInt64, pmmioinfo : Bytes, fu_info : UIn
 /// Win32 API `mmioStringToFOURCCA` (`WINMM.dll`).
 /// The mmioStringToFOURCC function converts a null-terminated string to a four-character code. (mmioStringToFOURCCA)
 /// - `sz`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiostringtofourcca>
 #cfg(platform="windows")
 pub extern "C" fn mmio_string_to_fourcca(sz : UInt64, u_flags : UInt32) -> UInt32 = "mmioStringToFOURCCA"
@@ -224,7 +210,6 @@ pub extern "C" fn mmio_string_to_fourcca(sz : UInt64, u_flags : UInt32) -> UInt3
 /// Win32 API `mmioStringToFOURCCW` (`WINMM.dll`).
 /// The mmioStringToFOURCCW (Unicode) function converts a null-terminated string to a four-character code. (mmioStringToFOURCCW)
 /// - `sz`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiostringtofourccw>
 #cfg(platform="windows")
 pub extern "C" fn mmio_string_to_fourccw(sz : UInt64, u_flags : UInt32) -> UInt32 = "mmioStringToFOURCCW"
@@ -233,7 +218,6 @@ pub extern "C" fn mmio_string_to_fourccw(sz : UInt64, u_flags : UInt32) -> UInt3
 /// Win32 API `mmioWrite` (`WINMM.dll`).
 /// The mmioWrite function writes a specified number of bytes to a file opened by using the mmioOpen function.
 /// - `pch`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-mmiowrite>
 #cfg(platform="windows")
 pub extern "C" fn mmio_write(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32 = "mmioWrite"
@@ -244,7 +228,6 @@ pub extern "C" fn mmio_write(hmmio : UInt64, pch : UInt64, cch : Int32) -> Int32
 /// - `event_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `app_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `file_handle`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmiscapi/nf-mmiscapi-sndopensound>
 #cfg(platform="windows")
 #borrow(file_handle)

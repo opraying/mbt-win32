@@ -22,7 +22,6 @@ pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 /// Win32 API `ReportFault` (`faultrep.dll`).
 /// Enables an application that performs its own exception handling to report faults to Microsoft.
 /// - `pep`: `*EXCEPTION_POINTERS` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault>
 #cfg(platform="windows")
 #borrow(pep)

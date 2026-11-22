@@ -131,7 +131,6 @@ pub extern "C" fn create_file_from_app_w(lp_file_name : UInt64, dw_desired_acces
 /// Creates or opens a named or unnamed file mapping object for a specified file from a Windows Store app.
 /// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
 pub extern "C" fn create_file_mapping_from_app_sys(h_file : UInt64, security_attributes : UInt64, page_protection : UInt32, maximum_size : UInt64, name : UInt64) -> UInt64 = "CreateFileMappingFromApp"
@@ -169,7 +168,6 @@ pub extern "C" fn get_file_attributes_ex_from_app_w(lp_file_name : UInt64, f_inf
 /// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3fromapp>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file3_from_app(file_mapping : UInt64, process : UInt64, base_address : UInt64, offset : UInt64, view_size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "MapViewOfFile3FromApp"
@@ -177,7 +175,6 @@ pub extern "C" fn map_view_of_file3_from_app(file_mapping : UInt64, process : UI
 ///|
 /// Win32 API `MapViewOfFileFromApp` (`KERNEL32.dll`).
 /// Maps a view of a file mapping into the address space of a calling Windows Store app. (MapViewOfFileFromApp)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffilefromapp>
 #cfg(platform="windows")
 pub extern "C" fn map_view_of_file_from_app(h_file_mapping_object : UInt64, desired_access : UInt32, file_offset : UInt64, number_of_bytes_to_map : UInt64) -> UInt64 = "MapViewOfFileFromApp"
@@ -195,7 +192,6 @@ pub extern "C" fn move_file_from_app_w(lp_existing_file_name : UInt64, lp_new_fi
 /// Win32 API `OpenFileMappingFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
 /// Opens a named file mapping object. (OpenFileMappingFromApp)
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingfromapp>
 #cfg(platform="windows")
 pub extern "C" fn open_file_mapping_from_app(desired_access : UInt32, inherit_handle : Int32, name : UInt64) -> UInt64 = "OpenFileMappingFromApp"
@@ -234,7 +230,6 @@ pub extern "C" fn set_file_attributes_from_app_w(lp_file_name : UInt64, dw_file_
 /// - `process`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
 /// - `extended_parameters`: `*MEM_EXTENDED_PARAMETER` (addr; optional, 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2fromapp>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc2_from_app(process : UInt64, base_address : UInt64, size : UInt64, allocation_type : UInt32, page_protection : UInt32, extended_parameters : UInt64, parameter_count : UInt32) -> UInt64 = "VirtualAlloc2FromApp"
@@ -243,7 +238,6 @@ pub extern "C" fn virtual_alloc2_from_app(process : UInt64, base_address : UInt6
 /// Win32 API `VirtualAllocFromApp` (`api-ms-win-core-memory-l1-1-3.dll`).
 /// Reserves, commits, or changes the state of a region of pages in the virtual address space of the calling process. (VirtualAllocFromApp)
 /// - `base_address`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocfromapp>
 #cfg(platform="windows")
 pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, allocation_type : UInt32, protection : UInt32) -> UInt64 = "VirtualAllocFromApp"
@@ -253,7 +247,6 @@ pub extern "C" fn virtual_alloc_from_app(base_address : UInt64, size : UInt64, a
 /// Changes the protection on a region of committed pages in the virtual address space of the calling process. (VirtualProtectFromApp)
 /// - `address`: ptr (addr; 0=NULL)
 /// - `old_protection`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp>
 #cfg(platform="windows")
 #borrow(old_protection)
@@ -331,15 +324,16 @@ pub fn create_file2_from_app(file_name : String, desired_access : UInt32, share_
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/fileapifromapp/nf-fileapifromapp-createfilefromappw>
 #cfg(platform="windows")
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : @Win32Runtime.OwnedHandle) -> UInt64 {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, template_file)
+  defer @Win32Runtime.keep_alive_handle_opt(template_file)
+  create_file_from_app_w(@Win32Runtime.wide_cstr_ptr(file_name_w), desired_access, share_mode, security_attributes, creation_disposition, flags_and_attributes, @Win32Runtime.owned_handle_raw_opt(template_file))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : UInt64 = 0UL) -> UInt64 {
+pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_mode : UInt32, creation_disposition : UInt32, flags_and_attributes : UInt32, security_attributes? : UInt64 = 0UL, template_file? : @Win32Runtime.OwnedHandle) -> UInt64 {
   ignore(file_name)
   ignore(desired_access)
   ignore(share_mode)
@@ -357,15 +351,16 @@ pub fn create_file_from_app(file_name : String, desired_access : UInt32, share_m
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp>
 #cfg(platform="windows")
-pub fn create_file_mapping_from_app(file : UInt64, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_file_mapping_from_app(file : @Win32Runtime.OwnedHandle, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(file)
   let name_w = name.map(@Win32Runtime.to_wide_cstr)
   defer @Win32Runtime.keep_alive_opt(name_w)
-  @Win32Runtime.check_win32_handle(create_file_mapping_from_app_sys(file, security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
+  @Win32Runtime.OwnedHandle::from_raw_checked(create_file_mapping_from_app_sys(file.raw(), security_attributes, page_protection, maximum_size, @Win32Runtime.wide_cstr_ptr_opt(name_w)))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_file_mapping_from_app(file : UInt64, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_file_mapping_from_app(file : @Win32Runtime.OwnedHandle, page_protection : UInt32, maximum_size : UInt64, security_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(file)
   ignore(security_attributes)
   ignore(page_protection)

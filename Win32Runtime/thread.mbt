@@ -236,3 +236,136 @@ pub fn[T] with_threads(f : () -> T raise?) -> T raise? {
   defer scope.close()
   f()
 }
+
+// ---------------------------------------------------------------------------
+// Main / UI thread identity & dispatching (W6)
+// ---------------------------------------------------------------------------
+
+///|
+extern "C" fn win32_init_main_thread_ffi() -> Unit = "win32_init_main_thread"
+
+///|
+extern "C" fn win32_mark_main_thread_ffi() -> Unit = "win32_mark_main_thread"
+
+///|
+extern "C" fn win32_is_main_thread_ffi() -> Int32 = "win32_is_main_thread"
+
+///|
+fn init {
+  win32_init_main_thread_ffi()
+}
+
+///|
+/// Mark the calling OS thread as the UI / main thread (called by `@Winuser`
+/// when entering `run_message_loop` / `run_app`).
+pub fn mark_main_thread() -> Unit {
+  win32_mark_main_thread_ffi()
+}
+
+///|
+/// Whether the current OS thread is the process main / UI thread.
+pub fn is_main_thread() -> Bool {
+  win32_is_main_thread_ffi() != 0
+}
+
+///|
+/// Zero-sized token witnessing execution on the main / UI thread.
+pub struct MainThreadMarker {
+  priv _unit : Unit
+}
+
+///|
+/// Obtain `Some(MainThreadMarker)` iff called on the main / UI thread.
+pub fn MainThreadMarker::obtain() -> MainThreadMarker? {
+  if is_main_thread() {
+    Some({ _unit: () })
+  } else {
+    None
+  }
+}
+
+///|
+/// Obtain `MainThreadMarker` on the main / UI thread or abort if called off it.
+pub fn MainThreadMarker::assert_main() -> MainThreadMarker {
+  match MainThreadMarker::obtain() {
+    Some(m) => m
+    None => abort("MainThreadMarker::assert_main called off the main thread")
+  }
+}
+
+///|
+/// Execute synchronous `f` on the main / UI thread with a verified `MainThreadMarker`.
+pub fn[X] MainThreadMarker::run_on_main(
+  f : (MainThreadMarker) -> X raise?,
+) -> X raise? {
+  f(MainThreadMarker::assert_main())
+}
+
+///|
+let main_dispatch_queue : Array[() -> Unit] = []
+
+///|
+let main_dispatcher_wake : Ref[(() -> Unit)?] = { val: None }
+
+///|
+/// Install (or clear with `None`) the wake hook used by `dispatch_main` to
+/// notify the active UI message loop (`@Winuser`'s hidden `HWND_MESSAGE` window).
+pub fn set_main_dispatcher(wake : (() -> Unit)?) -> Unit {
+  main_dispatcher_wake.val = wake
+}
+
+///|
+/// Enqueue `f` to run on the main / UI thread and wake the UI dispatcher if
+/// registered. Safe to call from any thread holding the MoonBit GIL.
+pub fn dispatch_main(f : () -> Unit) -> Unit {
+  main_dispatch_queue.push(f)
+  match main_dispatcher_wake.val {
+    Some(wake) => wake()
+    None => ()
+  }
+}
+
+///|
+/// Run all queued `dispatch_main` callbacks on the main / UI thread and return
+/// the number of callbacks executed. Called by `@Winuser`'s message loop.
+pub fn drain_main_dispatches() -> Int {
+  let mut count = 0
+  while !main_dispatch_queue.is_empty() {
+    let batch = main_dispatch_queue.copy()
+    main_dispatch_queue.clear()
+    for cb in batch {
+      cb()
+      count = count + 1
+    }
+  }
+  count
+}
+
+///|
+/// Execute `f` on the main / UI thread with a `MainThreadMarker` and await its
+/// result. If already on the main thread, runs immediately; otherwise posts via
+/// `dispatch_main` and suspends until the UI loop executes it.
+pub async fn[X] MainThreadMarker::run_on_main_async(
+  f : (MainThreadMarker) -> X raise,
+) -> X {
+  if is_main_thread() {
+    return f({ _unit: () })
+  }
+  let (waker, r) = open_waker()
+  defer r.close()
+  defer waker.close()
+  let slot : Ref[Result[X, Error]?] = { val: None }
+  dispatch_main(fn() {
+    let res : Result[X, Error] = try Ok(f({ _unit: () })) catch {
+      e => Err(e)
+    }
+    slot.val = Some(res)
+    waker.signal()
+  })
+  ignore(r.read_exactly(1))
+  match slot.val {
+    Some(Ok(v)) => v
+    Some(Err(e)) => raise e
+    None => abort("MainThreadMarker::run_on_main_async: missing result")
+  }
+}

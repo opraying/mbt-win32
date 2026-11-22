@@ -343,6 +343,14 @@ pub fn ComObject::ref_count(self : ComObject) -> Int {
 }
 
 ///|
+pub impl AsComPtr for ComObject with as_com_ptr(self) {
+  self.com
+}
+
+///|
+pub extend ComObject with AsComPtr::{as_com_ptr}
+
+///|
 /// Native MoonBit-implemented COM objects still referenced (leak checks).
 pub fn live_com_objects() -> Int64 {
   live_comobjs_ffi()

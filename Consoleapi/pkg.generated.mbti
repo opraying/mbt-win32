@@ -49,7 +49,7 @@ pub fn free() -> Result[Unit, UInt32]
 
 pub fn free_console() -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_console_mode(UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn get_console_mode(@Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn input_cp() -> UInt32
 
@@ -58,11 +58,11 @@ pub fn mode(UInt64) -> Result[UInt32, UInt32]
 
 pub fn output_cp() -> UInt32
 
-pub fn read_console(UInt64, UInt64, UInt32, input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn read_console(@Win32Runtime.OwnedHandle, UInt64, UInt32, input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn set_console_ctrl_handler(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn set_console_mode(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_console_mode(@Win32Runtime.OwnedHandle, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn set_mode(UInt64, UInt32) -> Result[Unit, UInt32]
@@ -82,7 +82,7 @@ pub fn try_write_console_a(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Uni
 #deprecated
 pub fn try_write_console_w(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
 
-pub fn write_console(UInt64, String, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn write_console(@Win32Runtime.OwnedHandle, String, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
 // Errors
 

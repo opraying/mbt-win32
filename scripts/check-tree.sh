@@ -86,7 +86,7 @@ if collisions:
 # (Typed code is mostly #cfg(platform="windows"), so a missing import is invisible on macOS).
 import_errors = []
 BUILTIN = {"moonbitlang", "builtin"}
-for pkgfile in sorted(glob.glob("*/moon.pkg") + glob.glob("examples/*/moon.pkg")):
+for pkgfile in sorted(glob.glob("*/moon.pkg") + glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")):
     pkg = os.path.dirname(pkgfile)
     src = open(pkgfile).read()
     aliases = set()

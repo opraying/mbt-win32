@@ -88,7 +88,6 @@ pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int = 30
 ///|
 /// Win32 API `CancelThreadpoolIo` (`KERNEL32.dll`).
 /// Cancels the notification from the StartThreadpoolIo function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-cancelthreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn cancel_threadpool_io(pio : UInt64) -> Unit = "CancelThreadpoolIo"
@@ -96,7 +95,6 @@ pub extern "C" fn cancel_threadpool_io(pio : UInt64) -> Unit = "CancelThreadpool
 ///|
 /// Win32 API `CloseThreadpool` (`KERNEL32.dll`).
 /// Closes the specified thread pool.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpool>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool(ptpp : UInt64) -> Unit = "CloseThreadpool"
@@ -104,7 +102,6 @@ pub extern "C" fn close_threadpool(ptpp : UInt64) -> Unit = "CloseThreadpool"
 ///|
 /// Win32 API `CloseThreadpoolCleanupGroup` (`KERNEL32.dll`).
 /// Closes the specified cleanup group.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolcleanupgroup>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit = "CloseThreadpoolCleanupGroup"
@@ -113,7 +110,6 @@ pub extern "C" fn close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit = "Clos
 /// Win32 API `CloseThreadpoolCleanupGroupMembers` (`KERNEL32.dll`).
 /// Releases the members of the specified cleanup group, waits for all callback functions to complete, and optionally cancels any outstanding callback functions.
 /// - `pv_cleanup_context`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolcleanupgroupmembers>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cancel_pending_callbacks : Int32, pv_cleanup_context : UInt64) -> Unit = "CloseThreadpoolCleanupGroupMembers"
@@ -121,7 +117,6 @@ pub extern "C" fn close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cance
 ///|
 /// Win32 API `CloseThreadpoolIo` (`KERNEL32.dll`).
 /// Releases the specified I/O completion object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_io(pio : UInt64) -> Unit = "CloseThreadpoolIo"
@@ -129,7 +124,6 @@ pub extern "C" fn close_threadpool_io(pio : UInt64) -> Unit = "CloseThreadpoolIo
 ///|
 /// Win32 API `CloseThreadpoolTimer` (`KERNEL32.dll`).
 /// Releases the specified timer object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_timer(pti : UInt64) -> Unit = "CloseThreadpoolTimer"
@@ -137,7 +131,6 @@ pub extern "C" fn close_threadpool_timer(pti : UInt64) -> Unit = "CloseThreadpoo
 ///|
 /// Win32 API `CloseThreadpoolWait` (`KERNEL32.dll`).
 /// Releases the specified wait object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_wait(pwa : UInt64) -> Unit = "CloseThreadpoolWait"
@@ -145,7 +138,6 @@ pub extern "C" fn close_threadpool_wait(pwa : UInt64) -> Unit = "CloseThreadpool
 ///|
 /// Win32 API `CloseThreadpoolWork` (`KERNEL32.dll`).
 /// Releases the specified work object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-closethreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn close_threadpool_work(pwk : UInt64) -> Unit = "CloseThreadpoolWork"
@@ -154,7 +146,6 @@ pub extern "C" fn close_threadpool_work(pwk : UInt64) -> Unit = "CloseThreadpool
 /// Win32 API `CreateThreadpool` (`KERNEL32.dll`).
 /// Allocates a new pool of threads to execute callbacks.
 /// - `reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpool>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool(reserved : UInt64) -> UInt64 = "CreateThreadpool"
@@ -162,7 +153,6 @@ pub extern "C" fn create_threadpool(reserved : UInt64) -> UInt64 = "CreateThread
 ///|
 /// Win32 API `CreateThreadpoolCleanupGroup` (`KERNEL32.dll`).
 /// Creates a cleanup group that applications can use to track one or more thread pool callbacks.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolcleanupgroup>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_cleanup_group() -> UInt64 = "CreateThreadpoolCleanupGroup"
@@ -173,7 +163,6 @@ pub extern "C" fn create_threadpool_cleanup_group() -> UInt64 = "CreateThreadpoo
 /// - `pfnti`: callback `PTP_TIMER_CALLBACK` (code address)
 /// - `pv`: ptr (addr; optional, 0=NULL)
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_timer(pfnti : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolTimer"
@@ -184,7 +173,6 @@ pub extern "C" fn create_threadpool_timer(pfnti : UInt64, pv : UInt64, pcbe : UI
 /// - `pfnwa`: callback `PTP_WAIT_CALLBACK` (code address)
 /// - `pv`: ptr (addr; optional, 0=NULL)
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_wait(pfnwa : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWait"
@@ -195,7 +183,6 @@ pub extern "C" fn create_threadpool_wait(pfnwa : UInt64, pv : UInt64, pcbe : UIn
 /// - `pfnwk`: callback `PTP_WORK_CALLBACK` (code address)
 /// - `pv`: ptr (addr; optional, 0=NULL)
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-createthreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn create_threadpool_work(pfnwk : UInt64, pv : UInt64, pcbe : UInt64) -> UInt64 = "CreateThreadpoolWork"
@@ -203,7 +190,6 @@ pub extern "C" fn create_threadpool_work(pfnwk : UInt64, pv : UInt64, pcbe : UIn
 ///|
 /// Win32 API `IsThreadpoolTimerSet` (`KERNEL32.dll`).
 /// Determines whether the specified timer object is currently set.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-isthreadpooltimerset>
 #cfg(platform="windows")
 pub extern "C" fn is_threadpool_timer_set(pti : UInt64) -> Int32 = "IsThreadpoolTimerSet"
@@ -211,7 +197,6 @@ pub extern "C" fn is_threadpool_timer_set(pti : UInt64) -> Int32 = "IsThreadpool
 ///|
 /// Win32 API `SetThreadpoolThreadMaximum` (`KERNEL32.dll`).
 /// Sets the maximum number of threads that the specified thread pool can allocate to process callbacks.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadmaximum>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> Unit = "SetThreadpoolThreadMaximum"
@@ -219,7 +204,6 @@ pub extern "C" fn set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt
 ///|
 /// Win32 API `SetThreadpoolThreadMinimum` (`KERNEL32.dll`).
 /// Sets the minimum number of threads that the specified thread pool must make available to process callbacks.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolthreadminimum>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_thread_minimum_sys(ptpp : UInt64, cthrd_mic : UInt32) -> Int32 = "SetThreadpoolThreadMinimum"
@@ -228,7 +212,6 @@ pub extern "C" fn set_threadpool_thread_minimum_sys(ptpp : UInt64, cthrd_mic : U
 /// Win32 API `SetThreadpoolTimer` (`KERNEL32.dll`).
 /// Sets the timer object�, replacing the previous timer, if any. A worker thread calls the timer object's callback after the specified timeout expires. (SetThreadpoolTimer)
 /// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimer>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_timer(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Unit = "SetThreadpoolTimer"
@@ -237,7 +220,6 @@ pub extern "C" fn set_threadpool_timer(pti : UInt64, pft_due_time : UInt64, ms_p
 /// Win32 API `SetThreadpoolTimerEx` (`KERNEL32.dll`).
 /// Sets the timer object�, replacing the previous timer, if any. A worker thread calls the timer object's callback after the specified timeout expires. (SetThreadpoolTimerEx)
 /// - `pft_due_time`: `*FILETIME` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpooltimerex>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_timer_ex(pti : UInt64, pft_due_time : UInt64, ms_period : UInt32, ms_window_length : UInt32) -> Int32 = "SetThreadpoolTimerEx"
@@ -247,7 +229,6 @@ pub extern "C" fn set_threadpool_timer_ex(pti : UInt64, pft_due_time : UInt64, m
 /// Sets the wait object�replacing the previous wait object, if any. A worker thread calls the wait object's callback function after the handle becomes signaled or after the specified timeout expires. (SetThreadpoolWait)
 /// - `h`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `pft_timeout`: `*FILETIME` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-setthreadpoolwait>
 #cfg(platform="windows")
 pub extern "C" fn set_threadpool_wait(pwa : UInt64, h : UInt64, pft_timeout : UInt64) -> Unit = "SetThreadpoolWait"
@@ -255,7 +236,6 @@ pub extern "C" fn set_threadpool_wait(pwa : UInt64, h : UInt64, pft_timeout : UI
 ///|
 /// Win32 API `StartThreadpoolIo` (`KERNEL32.dll`).
 /// Notifies the thread pool that I/O operations may possibly begin for the specified I/O completion object. A worker thread calls the I/O completion object's callback function after the operation completes on the file handle bound to this object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-startthreadpoolio>
 #cfg(platform="windows")
 pub extern "C" fn start_threadpool_io(pio : UInt64) -> Unit = "StartThreadpoolIo"
@@ -263,7 +243,6 @@ pub extern "C" fn start_threadpool_io(pio : UInt64) -> Unit = "StartThreadpoolIo
 ///|
 /// Win32 API `SubmitThreadpoolWork` (`KERNEL32.dll`).
 /// Posts a work object to the thread pool. A worker thread calls the work object's callback function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-submitthreadpoolwork>
 #cfg(platform="windows")
 pub extern "C" fn submit_threadpool_work(pwk : UInt64) -> Unit = "SubmitThreadpoolWork"
@@ -274,7 +253,6 @@ pub extern "C" fn submit_threadpool_work(pwk : UInt64) -> Unit = "SubmitThreadpo
 /// - `pfns`: callback `PTP_SIMPLE_CALLBACK` (code address)
 /// - `pv`: ptr (addr; optional, 0=NULL)
 /// - `pcbe`: `*TP_CALLBACK_ENVIRON_V3` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-trysubmitthreadpoolcallback>
 #cfg(platform="windows")
 pub extern "C" fn try_submit_threadpool_callback(pfns : UInt64, pv : UInt64, pcbe : UInt64) -> Int32 = "TrySubmitThreadpoolCallback"
@@ -282,7 +260,6 @@ pub extern "C" fn try_submit_threadpool_callback(pfns : UInt64, pv : UInt64, pcb
 ///|
 /// Win32 API `WaitForThreadpoolIoCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding I/O completion callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooliocallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolIoCallbacks"
@@ -290,7 +267,6 @@ pub extern "C" fn wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pendin
 ///|
 /// Win32 API `WaitForThreadpoolTimerCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding timer callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpooltimercallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolTimerCallbacks"
@@ -298,7 +274,6 @@ pub extern "C" fn wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pen
 ///|
 /// Win32 API `WaitForThreadpoolWaitCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding wait callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolwaitcallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWaitCallbacks"
@@ -306,7 +281,6 @@ pub extern "C" fn wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pend
 ///|
 /// Win32 API `WaitForThreadpoolWorkCallbacks` (`KERNEL32.dll`).
 /// Waits for outstanding work callbacks to complete and optionally cancels pending callbacks that have not yet started to execute.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/threadpoolapiset/nf-threadpoolapiset-waitforthreadpoolworkcallbacks>
 #cfg(platform="windows")
 pub extern "C" fn wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit = "WaitForThreadpoolWorkCallbacks"

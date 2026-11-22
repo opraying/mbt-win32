@@ -108,6 +108,7 @@ fn HirBuf::put_method(self : HirBuf, m : MethodIr) -> Unit {
   self.put_str(m.name)
   self.put_str(m.dll)
   self.put_type(m.ret)
+  self.put_u32(m.ret_flags)
   self.put_u32(m.params.length())
   for p in m.params {
     self.put_str(p.name)
@@ -348,26 +349,36 @@ fn HirReader::read_method(self : HirReader) -> Result[MethodIr, String] {
             Ok(ret) =>
               match self.u32() {
                 Err(e) => Err(e)
-                Ok(np) => {
-                  let params : Array[ParamIr] = []
-                  let mut i = 0
-                  while i < np {
-                    let pname = match self.str() {
-                      Err(e) => return Err(e)
-                      Ok(s) => s
+                Ok(ret_flags) =>
+                  match self.u32() {
+                    Err(e) => Err(e)
+                    Ok(np) => {
+                      let params : Array[ParamIr] = []
+                      let mut i = 0
+                      while i < np {
+                        let pname = match self.str() {
+                          Err(e) => return Err(e)
+                          Ok(s) => s
+                        }
+                        let flags = match self.u32() {
+                          Err(e) => return Err(e)
+                          Ok(f) => f
+                        }
+                        match self.ty() {
+                          Err(e) => return Err(e)
+                          Ok(t) => params.push({ name: pname, ty: t, flags })
+                        }
+                        i = i + 1
+                      }
+                      Ok({
+                        name: name,
+                        dll: dll,
+                        ret: ret,
+                        ret_flags: ret_flags,
+                        params: params,
+                      })
                     }
-                    let flags = match self.u32() {
-                      Err(e) => return Err(e)
-                      Ok(f) => f
-                    }
-                    match self.ty() {
-                      Err(e) => return Err(e)
-                      Ok(t) => params.push({ name: pname, ty: t, flags })
-                    }
-                    i = i + 1
                   }
-                  Ok({ name: name, dll: dll, ret: ret, params: params })
-                }
               }
           }
       }

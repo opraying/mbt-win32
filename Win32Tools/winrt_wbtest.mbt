@@ -103,9 +103,11 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
       // adopt into the wrapper before the flag is checked (no leak on false).
        "pub fn IFoo::try_get(self : IFoo, key : Kind) -> IFoo? raise", "key.to_int().reinterpret_as_uint().to_uint64()", "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
       "if w_out1[0] != b'\\x00' { w_r0 } else { None }",
-      // IAsyncOperation<String> -> typed AsyncOperation + parameterized IID helpers.
-       "pub fn IFoo::load_async(self : IFoo) -> @Win32Runtime.AsyncOperation[String] raise",
+      // IAsyncOperation<String> -> async fn load_async -> String + load_op + IID helpers.
+       "pub fn IFoo::load_op(self : IFoo) -> @Win32Runtime.AsyncOperation[String] raise",
       "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), [\"string\"])",
+      "pub async fn IFoo::load_async(self : IFoo) -> String {",
+      "pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo? {",
       "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
       // UInt8 pass-array -> Bytes (length + pointer).
        "pub fn IFoo::bytes(self : IFoo, data : Bytes) -> Unit raise", "self.ptr.call2(11, data.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(data))",
@@ -467,15 +469,16 @@ test "winrt emitter: flags enums, overload families, async shapes" {
        "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs",
       "pub impl BitOr for Attrs", "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
       "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
-      // Overload family -> one public fn with labelled optional extras.
-       "pub fn IBar::open(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",
+      // Overload family -> *_op + awaitable async fn.
+       "pub fn IBar::open_op(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",
+      "pub async fn IBar::open(self : IBar, name : String, attrs? : Attrs) -> Unit {",
       "Some(attrs) => self.open_slot8(name, attrs)", "None => self.open_slot7(name)",
       "fn IBar::open_slot7(", "attrs.bits().to_uint64()",
       // IAsyncAction: handler a4ed5c81, slots 6/8, no result.
        "handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ()",
-      // A single [Overload]-named method keeps the plain ABI name;
-      // WithProgress<UInt, UInt>: typed progress (handler IID per instance).
-       "pub fn IBar::fetch(self : IBar) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise",
+      // WithProgress<UInt, UInt>: fetch_op + async fn fetch(on_progress?).
+       "pub fn IBar::fetch_op(self : IBar) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise",
+      "pub async fn IBar::fetch(self : IBar, on_progress? : (UInt) -> Unit) -> UInt {",
       "@Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(",
       "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), [\"u4\", \"u4\"]), result_size=8, w_b => ",
       ", v => v.to_uint())",
@@ -525,4 +528,19 @@ test "winrt emitter: [winrt] implement" {
   // Not requested: no implement helpers.
   let plain = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture")
   assert_false(plain.contains("IFooImpl"))
+}
+
+///|
+test "winrt emitter: ContractVersion > floor emits D9 Since line and _available twins (W8)" {
+  let json =
+    #|{"types":[{"kind":"interface","ns":"Test.Ns","name":"IFuture","guid":"22222222-3333-4444-5555-666666666666","generic":false,"contract":"Windows.Foundation.UniversalApiContract","contract_ver":655360,"methods":[]},{"kind":"class","ns":"Test.Ns","name":"Future","default":"Test.Ns.IFuture","default_guid":"22222222-3333-4444-5555-666666666666","sig":"rc(Test.Ns.Future;{22222222-3333-4444-5555-666666666666})","contract":"Windows.Foundation.UniversalApiContract","contract_ver":655360,"activatable":[""],"statics":["Test.Ns.IFutureStatics"]},{"kind":"interface","ns":"Test.Ns","name":"IFutureStatics","guid":"33333333-4444-5555-6666-777777777777","generic":false,"contract":"Windows.Foundation.UniversalApiContract","contract_ver":655360,"methods":[]}],"missing":[]}
+  let unit = match RtUnit::from_json_text(json) {
+    Ok(u) => u
+    Err(e) => fail(e)
+  }
+  let out = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture", min_build=17763)
+  assert_true(out.contains("/// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable())."))
+  assert_true(out.contains("pub fn IFuture::query_available() -> Bool"))
+  assert_true(out.contains("pub fn future_new_available() -> Bool"))
+  assert_true(out.contains("pub fn future_statics_available() -> Bool"))
 }

@@ -11,7 +11,6 @@ pub const WIN32_PACKAGE : String = "Lmstats"
 /// - `server_name`: ptr (addr; 0=NULL)
 /// - `service`: ptr (addr; 0=NULL)
 /// - `buffer`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmstats/nf-lmstats-netstatisticsget>
 #cfg(platform="windows")
 #borrow(buffer)

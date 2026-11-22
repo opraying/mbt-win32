@@ -11,7 +11,6 @@ pub const WIN32_PACKAGE : String = "Lmat"
 /// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `job_id`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobadd>
 #cfg(platform="windows")
 #borrow(job_id)
@@ -21,7 +20,6 @@ pub extern "C" fn net_schedule_job_add(servername : UInt64, buffer : UInt64, job
 /// Win32 API `NetScheduleJobDel` (`NETAPI32.dll`).
 /// The NetScheduleJobDel function deletes a range of jobs queued to run at a computer. This function requires that the schedule service be started at the computer to which the job deletion request is being sent.
 /// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobdel>
 #cfg(platform="windows")
 pub extern "C" fn net_schedule_job_del(servername : UInt64, min_job_id : UInt32, max_job_id : UInt32) -> UInt32 = "NetScheduleJobDel"
@@ -34,7 +32,6 @@ pub extern "C" fn net_schedule_job_del(servername : UInt64, min_job_id : UInt32,
 /// - `entries_read`: ptr (buffer)
 /// - `total_entries`: ptr (buffer)
 /// - `resume_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobenum>
 #cfg(platform="windows")
 #borrow(pointer_to_buffer, entries_read, total_entries, resume_handle)
@@ -45,7 +42,6 @@ pub extern "C" fn net_schedule_job_enum(servername : UInt64, pointer_to_buffer :
 /// The NetScheduleJobGetInfo function retrieves information about a particular job queued on a specified computer. This function requires that the schedule service be started.
 /// - `servername`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pointer_to_buffer`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmat/nf-lmat-netschedulejobgetinfo>
 #cfg(platform="windows")
 #borrow(pointer_to_buffer)

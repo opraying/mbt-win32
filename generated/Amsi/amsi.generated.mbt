@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Amsi"
 ///|
 /// Win32 API `AmsiCloseSession` (`Amsi.dll`).
 /// Close a session that was opened by AmsiOpenSession.
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiclosesession>
 #cfg(platform="windows")
 pub extern "C" fn amsi_close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit = "AmsiCloseSession"
@@ -18,7 +17,6 @@ pub extern "C" fn amsi_close_session(amsi_context : UInt64, amsi_session : UInt6
 /// Initialize the AMSI API.
 /// - `app_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `amsi_context`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiinitialize>
 #cfg(platform="windows")
 #borrow(amsi_context)
@@ -39,7 +37,6 @@ pub extern "C" fn amsi_notify_operation_sys(amsi_context : UInt64, buffer : UInt
 /// Win32 API `AmsiOpenSession` (`Amsi.dll`).
 /// Opens a session within which multiple scan requests can be correlated.
 /// - `amsi_session`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiopensession>
 #cfg(platform="windows")
 #borrow(amsi_session)
@@ -52,7 +49,6 @@ pub extern "C" fn amsi_open_session_sys(amsi_context : UInt64, amsi_session : By
 /// - `content_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `amsi_session`: pointer typedef `HAMSISESSION` (addr; optional, 0=NULL)
 /// - `result`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanbuffer>
 #cfg(platform="windows")
 #borrow(result)
@@ -65,7 +61,6 @@ pub extern "C" fn amsi_scan_buffer_sys(amsi_context : UInt64, buffer : UInt64, l
 /// - `content_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `amsi_session`: pointer typedef `HAMSISESSION` (addr; optional, 0=NULL)
 /// - `result`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiscanstring>
 #cfg(platform="windows")
 #borrow(result)
@@ -74,7 +69,6 @@ pub extern "C" fn amsi_scan_string_sys(amsi_context : UInt64, string : UInt64, c
 ///|
 /// Win32 API `AmsiUninitialize` (`Amsi.dll`).
 /// Remove the instance of the AMSI API that was originally opened by AmsiInitialize.
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/amsi/nf-amsi-amsiuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn amsi_uninitialize(amsi_context : UInt64) -> Unit = "AmsiUninitialize"

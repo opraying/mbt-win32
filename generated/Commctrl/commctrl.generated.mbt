@@ -153,7 +153,6 @@ pub const TDCBF_YES_BUTTON : Int32 = 2
 ///|
 /// Win32 API `DefSubclassProc` (`COMCTL32.dll`).
 /// Calls the next handler in a window's subclass chain. The last handler in the subclass chain calls the original window procedure for the window.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-defsubclassproc>
 #cfg(platform="windows")
 pub extern "C" fn def_subclass_proc(h_wnd : UInt64, u_msg : UInt32, w_param : UInt64, l_param : Int64) -> Int64 = "DefSubclassProc"
@@ -162,7 +161,6 @@ pub extern "C" fn def_subclass_proc(h_wnd : UInt64, u_msg : UInt32, w_param : UI
 /// Win32 API `InitCommonControlsEx` (`COMCTL32.dll`).
 /// Ensures that the common control DLL (Comctl32.dll) is loaded, and registers specific common control classes from the DLL. An application must call this function before creating a common control.
 /// - `picce`: `*INITCOMMONCONTROLSEX` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-initcommoncontrolsex>
 #cfg(platform="windows")
 #borrow(picce)
@@ -172,7 +170,6 @@ pub extern "C" fn init_common_controls_ex(picce : Bytes) -> Int32 = "InitCommonC
 /// Win32 API `RemoveWindowSubclass` (`COMCTL32.dll`).
 /// Removes a subclass callback from a window.
 /// - `pfn_subclass`: callback `SUBCLASSPROC` (code address)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-removewindowsubclass>
 #cfg(platform="windows")
 pub extern "C" fn remove_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, u_id_subclass : UInt64) -> Int32 = "RemoveWindowSubclass"
@@ -181,7 +178,6 @@ pub extern "C" fn remove_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, 
 /// Win32 API `SetWindowSubclass` (`COMCTL32.dll`).
 /// Installs or updates a window subclass callback.
 /// - `pfn_subclass`: callback `SUBCLASSPROC` (code address)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-setwindowsubclass>
 #cfg(platform="windows")
 pub extern "C" fn set_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, u_id_subclass : UInt64, dw_ref_data : UInt64) -> Int32 = "SetWindowSubclass"
@@ -196,7 +192,6 @@ pub extern "C" fn set_window_subclass(h_wnd : UInt64, pfn_subclass : UInt64, u_i
 /// - `psz_content`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_icon`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pn_button`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-taskdialog>
 #cfg(platform="windows")
 pub extern "C" fn task_dialog(hwnd_owner : UInt64, h_instance : UInt64, psz_window_title : UInt64, psz_main_instruction : UInt64, psz_content : UInt64, dw_common_buttons : Int32, psz_icon : UInt64, pn_button : UInt64) -> Int32 = "TaskDialog"

@@ -9,12 +9,14 @@ test "wir2_roundtrip" {
         name: "GetTickCount",
         dll: "KERNEL32.dll",
         ret: ty_simple("u4"),
+        ret_flags: 0,
         params: [],
       },
       {
         name: "GetSystemInfo",
         dll: "KERNEL32.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [
           { name: "lpSystemInfo", ty: ty_ptr(ty_valuetype("SYSTEM_INFO")), flags: 0 },
         ],

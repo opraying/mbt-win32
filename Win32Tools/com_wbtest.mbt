@@ -169,7 +169,7 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     schema: "mbtwin-ir5",
     source: "test",
     methods: [
-      { name: "GetTickCount", dll: "KERNEL32.dll", ret: ty_simple("u4"), params: [] },
+      { name: "GetTickCount", dll: "KERNEL32.dll", ret: ty_simple("u4"), ret_flags: 0, params: [] },
     ],
     struct_sizes: Map([]),
     constants: [],
@@ -392,6 +392,7 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
         name: "TestDupParams",
         dll: "KERNEL32.dll",
         ret: ty_simple("u4"),
+        ret_flags: 0,
         params: [
           { name: "x_2", ty: ty_simple("u4"), flags: 0 },
           { name: "x", ty: ty_simple("u4"), flags: 0 },

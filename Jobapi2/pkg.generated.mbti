@@ -16,17 +16,17 @@ pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
 pub const WIN32_PACKAGE : String = "Jobapi2"
 
-pub fn assign_process_to_job_object(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn assign_process_to_job_object(@Win32Runtime.OwnedHandle, @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_job_object(job_attributes? : UInt64, name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_job_object(job_attributes? : UInt64, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
-pub fn open_job_object(UInt32, Bool, String) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn open_job_object(UInt32, Bool, String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
-pub fn query_information_job_object(Int32, FixedArray[Byte], UInt32, job? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn query_information_job_object(Int32, FixedArray[Byte], UInt32, job? : @Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn set_information_job_object(UInt64, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_information_job_object(@Win32Runtime.OwnedHandle, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn terminate_job_object(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn terminate_job_object(@Win32Runtime.OwnedHandle, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_assign_process_to_job_object(UInt64, UInt64) -> Result[Unit, UInt32]

@@ -42,7 +42,6 @@ pub const OFF_SYSTEMTIME_wMilliseconds : Int = 14
 /// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformata>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_a(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatA"
@@ -55,7 +54,6 @@ pub extern "C" fn get_date_format_a(locale : UInt32, dw_flags : UInt32, lp_date 
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_calendar`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32, lp_calendar : UInt64) -> Int32 = "GetDateFormatEx"
@@ -66,7 +64,6 @@ pub extern "C" fn get_date_format_ex_sys(lp_locale_name : UInt64, dw_flags : UIn
 /// - `lp_date`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_date_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-getdateformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_date_format_w(locale : UInt32, dw_flags : UInt32, lp_date : UInt64, lp_format : UInt64, lp_date_str : UInt64, cch_date : Int32) -> Int32 = "GetDateFormatW"
@@ -78,7 +75,6 @@ pub extern "C" fn get_date_format_w(locale : UInt32, dw_flags : UInt32, lp_date 
 /// - `lp_duration`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_duration_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnls/nf-winnls-getdurationformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_duration_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_duration : UInt64, ull_duration : UInt64, lp_format : UInt64, lp_duration_str : UInt64, cch_duration : Int32) -> Int32 = "GetDurationFormatEx"
@@ -89,7 +85,6 @@ pub extern "C" fn get_duration_format_ex_sys(lp_locale_name : UInt64, dw_flags :
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformata>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_a(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatA"
@@ -101,7 +96,6 @@ pub extern "C" fn get_time_format_a(locale : UInt32, dw_flags : UInt32, lp_time 
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatex>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_ex_sys(lp_locale_name : UInt64, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatEx"
@@ -112,7 +106,6 @@ pub extern "C" fn get_time_format_ex_sys(lp_locale_name : UInt64, dw_flags : UIn
 /// - `lp_time`: `*SYSTEMTIME` (addr; optional, 0=NULL)
 /// - `lp_format`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_time_str`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/datetimeapi/nf-datetimeapi-gettimeformatw>
 #cfg(platform="windows")
 pub extern "C" fn get_time_format_w(locale : UInt32, dw_flags : UInt32, lp_time : UInt64, lp_format : UInt64, lp_time_str : UInt64, cch_time : Int32) -> Int32 = "GetTimeFormatW"

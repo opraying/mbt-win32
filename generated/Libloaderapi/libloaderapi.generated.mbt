@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Libloaderapi"
 /// Win32 API `AddDllDirectory` (`KERNEL32.dll`).
 /// Adds a directory to the process DLL search path.
 /// - `new_directory`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn add_dll_directory_sys(new_directory : UInt64) -> UInt64 = "AddDllDirectory"
@@ -17,7 +16,6 @@ pub extern "C" fn add_dll_directory_sys(new_directory : UInt64) -> UInt64 = "Add
 ///|
 /// Win32 API `DisableThreadLibraryCalls` (`KERNEL32.dll`).
 /// Disables the DLL_THREAD_ATTACH and DLL_THREAD_DETACH notifications for the specified dynamic-link library (DLL).
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls>
 #cfg(platform="windows")
 pub extern "C" fn disable_thread_library_calls_sys(h_lib_module : UInt64) -> Int32 = "DisableThreadLibraryCalls"
@@ -45,7 +43,6 @@ pub extern "C" fn find_resource_w(h_module : UInt64, lp_name : UInt64, lp_type :
 ///|
 /// Win32 API `FreeLibrary` (`KERNEL32.dll`).
 /// Frees the loaded dynamic-link library (DLL) module and, if necessary, decrements its reference count.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freelibrary>
 #cfg(platform="windows")
 pub extern "C" fn free_library(h_lib_module : UInt64) -> Int32 = "FreeLibrary"
@@ -55,7 +52,6 @@ pub extern "C" fn free_library(h_lib_module : UInt64) -> Int32 = "FreeLibrary"
 /// Retrieves the fully qualified path for the file that contains the specified module. The module must have been loaded by the current process. (ANSI)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_a(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameA"
@@ -65,7 +61,6 @@ pub extern "C" fn get_module_file_name_a(h_module : UInt64, lp_filename : UInt64
 /// Retrieves the fully qualified path for the file that contains the specified module. The module must have been loaded by the current process. (Unicode)
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
 /// - `lp_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_file_name_w(h_module : UInt64, lp_filename : UInt64, n_size : UInt32) -> UInt32 = "GetModuleFileNameW"
@@ -74,7 +69,6 @@ pub extern "C" fn get_module_file_name_w(h_module : UInt64, lp_filename : UInt64
 /// Win32 API `GetModuleHandleA` (`KERNEL32.dll`).
 /// Retrieves a module handle for the specified module. The module must have been loaded by the calling process. (ANSI)
 /// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_a(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleA"
@@ -84,7 +78,6 @@ pub extern "C" fn get_module_handle_a(lp_module_name : UInt64) -> UInt64 = "GetM
 /// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (ANSI)
 /// - `lp_module_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `ph_module`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexa>
 #cfg(platform="windows")
 #borrow(ph_module)
@@ -95,7 +88,6 @@ pub extern "C" fn get_module_handle_ex_a(dw_flags : UInt32, lp_module_name : UIn
 /// Retrieves a module handle for the specified module and increments the module's reference count unless GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT is specified. The module must have been loaded by the calling process. (Unicode)
 /// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_module`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw>
 #cfg(platform="windows")
 #borrow(ph_module)
@@ -105,7 +97,6 @@ pub extern "C" fn get_module_handle_ex_w(dw_flags : UInt32, lp_module_name : UIn
 /// Win32 API `GetModuleHandleW` (`KERNEL32.dll`).
 /// Retrieves a module handle for the specified module. The module must have been loaded by the calling process. (Unicode)
 /// - `lp_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew>
 #cfg(platform="windows")
 pub extern "C" fn get_module_handle_w(lp_module_name : UInt64) -> UInt64 = "GetModuleHandleW"
@@ -114,7 +105,6 @@ pub extern "C" fn get_module_handle_w(lp_module_name : UInt64) -> UInt64 = "GetM
 /// Win32 API `GetProcAddress` (`KERNEL32.dll`).
 /// Retrieves the address of an exported function or variable from the specified dynamic-link library (DLL).
 /// - `lp_proc_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress>
 #cfg(platform="windows")
 pub extern "C" fn get_proc_address_sys(h_module : UInt64, lp_proc_name : UInt64) -> UInt64 = "GetProcAddress"
@@ -123,7 +113,6 @@ pub extern "C" fn get_proc_address_sys(h_module : UInt64, lp_proc_name : UInt64)
 /// Win32 API `LoadLibraryA` (`KERNEL32.dll`).
 /// Loads the specified module into the address space of the calling process. (LoadLibraryA)
 /// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya>
 #cfg(platform="windows")
 pub extern "C" fn load_library_a(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryA"
@@ -133,7 +122,6 @@ pub extern "C" fn load_library_a(lp_lib_file_name : UInt64) -> UInt64 = "LoadLib
 /// Loads the specified module into the address space of the calling process. (LoadLibraryExA)
 /// - `lp_lib_file_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexa>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_a(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExA"
@@ -143,7 +131,6 @@ pub extern "C" fn load_library_ex_a(lp_lib_file_name : UInt64, h_file : UInt64, 
 /// Loads the specified module into the address space of the calling process. (LoadLibraryExW)
 /// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `h_file`: pointer typedef `HANDLE` (addr; reserved, pass 0)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_ex_w(lp_lib_file_name : UInt64, h_file : UInt64, dw_flags : UInt32) -> UInt64 = "LoadLibraryExW"
@@ -152,7 +139,6 @@ pub extern "C" fn load_library_ex_w(lp_lib_file_name : UInt64, h_file : UInt64, 
 /// Win32 API `LoadLibraryW` (`KERNEL32.dll`).
 /// Loads the specified module into the address space of the calling process. (LoadLibraryW)
 /// - `lp_lib_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryw>
 #cfg(platform="windows")
 pub extern "C" fn load_library_w(lp_lib_file_name : UInt64) -> UInt64 = "LoadLibraryW"
@@ -161,7 +147,6 @@ pub extern "C" fn load_library_w(lp_lib_file_name : UInt64) -> UInt64 = "LoadLib
 /// Win32 API `LoadResource` (`KERNEL32.dll`).
 /// Retrieves a handle that can be used to obtain a pointer to the first byte of the specified resource in memory.
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource>
 #cfg(platform="windows")
 pub extern "C" fn load_resource_sys(h_module : UInt64, h_res_info : UInt64) -> UInt64 = "LoadResource"
@@ -170,7 +155,6 @@ pub extern "C" fn load_resource_sys(h_module : UInt64, h_res_info : UInt64) -> U
 /// Win32 API `RemoveDllDirectory` (`KERNEL32.dll`).
 /// Removes a directory that was added to the process DLL search path by using AddDllDirectory.
 /// - `cookie`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory>
 #cfg(platform="windows")
 pub extern "C" fn remove_dll_directory_sys(cookie : UInt64) -> Int32 = "RemoveDllDirectory"
@@ -178,7 +162,6 @@ pub extern "C" fn remove_dll_directory_sys(cookie : UInt64) -> Int32 = "RemoveDl
 ///|
 /// Win32 API `SetDefaultDllDirectories` (`KERNEL32.dll`).
 /// Specifies a default set of directories to search when the calling process loads a DLL. This search path is used when LoadLibraryEx is called with no LOAD_LIBRARY_SEARCH flags.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories>
 #cfg(platform="windows")
 pub extern "C" fn set_default_dll_directories_sys(directory_flags : UInt32) -> Int32 = "SetDefaultDllDirectories"
@@ -187,7 +170,6 @@ pub extern "C" fn set_default_dll_directories_sys(directory_flags : UInt32) -> I
 /// Win32 API `SizeofResource` (`KERNEL32.dll`).
 /// Retrieves the size, in bytes, of the specified resource.
 /// - `h_module`: pointer typedef `HMODULE` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource>
 #cfg(platform="windows")
 pub extern "C" fn sizeof_resource(h_module : UInt64, h_res_info : UInt64) -> UInt32 = "SizeofResource"

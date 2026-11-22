@@ -33,7 +33,6 @@ pub const OFF_GdiplusStartupOutput_NotificationUnhook : Int = 8
 
 ///|
 /// Win32 API `GdiplusShutdown` (`gdiplus.dll`).
-/// - Since: Windows XP
 #cfg(platform="windows")
 pub extern "C" fn gdiplus_shutdown(token : UInt64) -> Unit = "GdiplusShutdown"
 
@@ -42,7 +41,6 @@ pub extern "C" fn gdiplus_shutdown(token : UInt64) -> Unit = "GdiplusShutdown"
 /// - `token`: ptr (buffer)
 /// - `input`: `*GdiplusStartupInput` (buffer)
 /// - `output`: `*GdiplusStartupOutput` (buffer)
-/// - Since: Windows XP
 #cfg(platform="windows")
 #borrow(token, input, output)
 pub extern "C" fn gdiplus_startup(token : Bytes, input : Bytes, output : Bytes) -> Int32 = "GdiplusStartup"

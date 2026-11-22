@@ -15,7 +15,6 @@ pub extern "C" fn wts_active_session_exists_sys(pb_active_session_exists : Bytes
 ///|
 /// Win32 API `WTSCloseServer` (`WTSAPI32.dll`).
 /// Closes an open handle to a Remote Desktop Session Host (RD Session Host) server.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtscloseserver>
 #cfg(platform="windows")
 pub extern "C" fn wts_close_server(h_server : UInt64) -> Unit = "WTSCloseServer"
@@ -24,7 +23,6 @@ pub extern "C" fn wts_close_server(h_server : UInt64) -> Unit = "WTSCloseServer"
 /// Win32 API `WTSDisconnectSession` (`WTSAPI32.dll`).
 /// Disconnects the logged-on user from the specified Remote Desktop Services session without closing the session.
 /// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
 #cfg(platform="windows")
 pub extern "C" fn wts_disconnect_session_sys(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSDisconnectSession"
@@ -32,7 +30,6 @@ pub extern "C" fn wts_disconnect_session_sys(h_server : UInt64, session_id : UIn
 ///|
 /// Win32 API `WTSEnableChildSessions` (`WTSAPI32.dll`).
 /// Enables or disables Child Sessions.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenablechildsessions>
 #cfg(platform="windows")
 pub extern "C" fn wts_enable_child_sessions(b_enable : Int32) -> Int32 = "WTSEnableChildSessions"
@@ -41,7 +38,6 @@ pub extern "C" fn wts_enable_child_sessions(b_enable : Int32) -> Int32 = "WTSEna
 /// Win32 API `WTSFreeMemory` (`WTSAPI32.dll`).
 /// Frees memory allocated by a Remote Desktop Services function.
 /// - `p_memory`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsfreememory>
 #cfg(platform="windows")
 pub extern "C" fn wts_free_memory(p_memory : UInt64) -> Unit = "WTSFreeMemory"
@@ -50,7 +46,6 @@ pub extern "C" fn wts_free_memory(p_memory : UInt64) -> Unit = "WTSFreeMemory"
 /// Win32 API `WTSGetChildSessionId` (`WTSAPI32.dll`).
 /// Retrieves the child session identifier, if present.
 /// - `p_session_id`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid>
 #cfg(platform="windows")
 #borrow(p_session_id)
@@ -60,7 +55,6 @@ pub extern "C" fn wts_get_child_session_id_sys(p_session_id : Bytes) -> Int32 = 
 /// Win32 API `WTSIsChildSessionsEnabled` (`WTSAPI32.dll`).
 /// Determines whether child sessions are enabled.
 /// - `pb_enabled`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled>
 #cfg(platform="windows")
 #borrow(pb_enabled)
@@ -70,7 +64,6 @@ pub extern "C" fn wts_is_child_sessions_enabled_sys(pb_enabled : Bytes) -> Int32
 /// Win32 API `WTSLogoffSession` (`WTSAPI32.dll`).
 /// Logs off a specified Remote Desktop Services session.
 /// - `h_server`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
 #cfg(platform="windows")
 pub extern "C" fn wts_logoff_session_sys(h_server : UInt64, session_id : UInt32, b_wait : Int32) -> Int32 = "WTSLogoffSession"
@@ -79,7 +72,6 @@ pub extern "C" fn wts_logoff_session_sys(h_server : UInt64, session_id : UInt32,
 /// Win32 API `WTSOpenServerA` (`WTSAPI32.dll`).
 /// Opens a handle to the specified Remote Desktop Session Host (RD Session Host) server. (ANSI)
 /// - `p_server_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenservera>
 #cfg(platform="windows")
 pub extern "C" fn wts_open_server_a(p_server_name : UInt64) -> UInt64 = "WTSOpenServerA"
@@ -88,7 +80,6 @@ pub extern "C" fn wts_open_server_a(p_server_name : UInt64) -> UInt64 = "WTSOpen
 /// Win32 API `WTSOpenServerW` (`WTSAPI32.dll`).
 /// Opens a handle to the specified Remote Desktop Session Host (RD Session Host) server. (Unicode)
 /// - `p_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverw>
 #cfg(platform="windows")
 pub extern "C" fn wts_open_server_w(p_server_name : UInt64) -> UInt64 = "WTSOpenServerW"
@@ -96,7 +87,6 @@ pub extern "C" fn wts_open_server_w(p_server_name : UInt64) -> UInt64 = "WTSOpen
 ///|
 /// Win32 API `WTSUnRegisterSessionNotification` (`WTSAPI32.dll`).
 /// Unregisters the specified window so that it receives no further session change notifications. (WTSUnRegisterSessionNotification)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification>
 #cfg(platform="windows")
 pub extern "C" fn wts_un_register_session_notification_sys(h_wnd : UInt64) -> Int32 = "WTSUnRegisterSessionNotification"
@@ -104,7 +94,6 @@ pub extern "C" fn wts_un_register_session_notification_sys(h_wnd : UInt64) -> In
 ///|
 /// Win32 API `WTSVirtualChannelClose` (`WTSAPI32.dll`).
 /// Closes an open virtual channel handle.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
 #cfg(platform="windows")
 pub extern "C" fn wts_virtual_channel_close_sys(h_channel_handle : UInt64) -> Int32 = "WTSVirtualChannelClose"
@@ -133,13 +122,14 @@ pub fn wts_active_session_exists() -> Bool? {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession>
 #cfg(platform="windows")
-pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_disconnect_session_sys(server, session_id, if wait { 1 } else { 0 }))
+pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle_opt(server)
+  @Win32Runtime.check_win32_bool(wts_disconnect_session_sys(@Win32Runtime.owned_handle_raw_opt(server), session_id, if wait { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wts_disconnect_session(session_id : UInt32, wait : Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(server)
   ignore(session_id)
   ignore(wait)
@@ -191,13 +181,14 @@ pub fn wts_is_child_sessions_enabled() -> Bool? {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession>
 #cfg(platform="windows")
-pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_logoff_session_sys(server, session_id, if wait { 1 } else { 0 }))
+pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle_opt(server)
+  @Win32Runtime.check_win32_bool(wts_logoff_session_sys(@Win32Runtime.owned_handle_raw_opt(server), session_id, if wait { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wts_logoff_session(session_id : UInt32, wait : Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(server)
   ignore(session_id)
   ignore(wait)
@@ -248,13 +239,14 @@ pub fn wts_un_register_session_notification(hwnd : UInt64) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose>
 #cfg(platform="windows")
-pub fn wts_virtual_channel_close(channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(wts_virtual_channel_close_sys(channel_handle))
+pub fn wts_virtual_channel_close(channel_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(channel_handle)
+  @Win32Runtime.check_win32_bool(wts_virtual_channel_close_sys(channel_handle.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn wts_virtual_channel_close(channel_handle : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn wts_virtual_channel_close(channel_handle : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(channel_handle)
   @Win32Runtime.raise_not_implemented()
 }

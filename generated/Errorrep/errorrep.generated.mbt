@@ -22,7 +22,6 @@ pub const OFF_EXCEPTION_POINTERS_ContextRecord : Int = 8
 /// Win32 API `AddERExcludedApplicationA` (`faultrep.dll`).
 /// Excludes the specified application from error reporting. (ANSI)
 /// - `sz_application`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationa>
 #cfg(platform="windows")
 pub extern "C" fn add_er_excluded_application_a(sz_application : UInt64) -> Int32 = "AddERExcludedApplicationA"
@@ -31,7 +30,6 @@ pub extern "C" fn add_er_excluded_application_a(sz_application : UInt64) -> Int3
 /// Win32 API `AddERExcludedApplicationW` (`faultrep.dll`).
 /// Excludes the specified application from error reporting. (Unicode)
 /// - `wsz_application`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationw>
 #cfg(platform="windows")
 pub extern "C" fn add_er_excluded_application_w(wsz_application : UInt64) -> Int32 = "AddERExcludedApplicationW"
@@ -40,7 +38,6 @@ pub extern "C" fn add_er_excluded_application_w(wsz_application : UInt64) -> Int
 /// Win32 API `ReportFault` (`faultrep.dll`).
 /// Enables an application that performs its own exception handling to report faults to Microsoft.
 /// - `pep`: `*EXCEPTION_POINTERS` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault>
 #cfg(platform="windows")
 #borrow(pep)
@@ -50,7 +47,6 @@ pub extern "C" fn report_fault(pep : Bytes, dw_opt : UInt32) -> Int32 = "ReportF
 /// Win32 API `WerReportHang` (`faultrep.dll`).
 /// Initiates "no response" reporting on the specified window.
 /// - `pwz_hung_application_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang>
 #cfg(platform="windows")
 pub extern "C" fn wer_report_hang_sys(hwnd_hung_app : UInt64, pwz_hung_application_name : UInt64) -> Int32 = "WerReportHang"

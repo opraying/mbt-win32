@@ -246,3 +246,21 @@ pub fn keep_alive_handle(h : OwnedHandle) -> Unit {
 pub fn live_handles_of(kind : HandleKind) -> Int64 {
   win32_live_handles_kind_ffi(kind.to_code())
 }
+
+///|
+/// Borrow raw `HANDLE` from an optional `OwnedHandle` (`0UL` when `None`).
+pub fn owned_handle_raw_opt(h : OwnedHandle?) -> UInt64 {
+  match h {
+    Some(x) => x.raw()
+    None => 0UL
+  }
+}
+
+///|
+/// Keep an optional `OwnedHandle` alive across a raw call.
+pub fn keep_alive_handle_opt(h : OwnedHandle?) -> Unit {
+  match h {
+    Some(x) => keep_alive_handle(x)
+    None => ()
+  }
+}

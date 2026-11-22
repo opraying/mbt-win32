@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Realtimeapiset"
 /// Converts the specified auxiliary counter value to the corresponding performance counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// - `lp_performance_counter_value`: ptr (buffer)
 /// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_counter_value)
@@ -21,7 +20,6 @@ pub extern "C" fn convert_auxiliary_counter_to_performance_counter_sys(ull_auxil
 /// Converts the specified performance counter value to the corresponding auxiliary counter value; optionally provides the estimated conversion error in nanoseconds due to latencies and maximum possible drift.
 /// - `lp_auxiliary_counter_value`: ptr (buffer)
 /// - `lp_conversion_error`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_value)
@@ -31,7 +29,6 @@ pub extern "C" fn convert_performance_counter_to_auxiliary_counter_sys(ull_perfo
 /// Win32 API `QueryAuxiliaryCounterFrequency` (`api-ms-win-core-realtime-l1-1-2.dll`).
 /// Queries the auxiliary counter frequency.
 /// - `lp_auxiliary_counter_frequency`: ptr (buffer)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency>
 #cfg(platform="windows")
 #borrow(lp_auxiliary_counter_frequency)
@@ -41,7 +38,6 @@ pub extern "C" fn query_auxiliary_counter_frequency_sys(lp_auxiliary_counter_fre
 /// Win32 API `QueryInterruptTime` (`api-ms-win-core-realtime-l1-1-1.dll`).
 /// Gets the current interrupt-time count.
 /// - `lp_interrupt_time`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time)
@@ -51,7 +47,6 @@ pub extern "C" fn query_interrupt_time(lp_interrupt_time : Bytes) -> Unit = "Que
 /// Win32 API `QueryInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
 /// Gets the current interrupt-time count, in a more precise form than QueryInterruptTime does.
 /// - `lp_interrupt_time_precise`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_interrupt_time_precise)
@@ -61,7 +56,6 @@ pub extern "C" fn query_interrupt_time_precise(lp_interrupt_time_precise : Bytes
 /// Win32 API `QueryProcessCycleTime` (`KERNEL32.dll`).
 /// Retrieves the sum of the cycle time of all threads of the specified process.
 /// - `cycle_time`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
@@ -71,7 +65,6 @@ pub extern "C" fn query_process_cycle_time_sys(process_handle : UInt64, cycle_ti
 /// Win32 API `QueryThreadCycleTime` (`KERNEL32.dll`).
 /// Retrieves the cycle time for the specified thread.
 /// - `cycle_time`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
 #cfg(platform="windows")
 #borrow(cycle_time)
@@ -81,7 +74,6 @@ pub extern "C" fn query_thread_cycle_time_sys(thread_handle : UInt64, cycle_time
 /// Win32 API `QueryUnbiasedInterruptTime` (`KERNEL32.dll`).
 /// Gets the current unbiased interrupt-time count, in units of 100 nanoseconds. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// - `unbiased_time`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime>
 #cfg(platform="windows")
 #borrow(unbiased_time)
@@ -91,7 +83,6 @@ pub extern "C" fn query_unbiased_interrupt_time_sys(unbiased_time : Bytes) -> In
 /// Win32 API `QueryUnbiasedInterruptTimePrecise` (`api-ms-win-core-realtime-l1-1-1.dll`).
 /// Gets the current unbiased interrupt-time count, in a more precise form than QueryUnbiasedInterruptTime does. The unbiased interrupt-time count does not include time the system spends in sleep or hibernation.
 /// - `lp_unbiased_interrupt_time_precise`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttimeprecise>
 #cfg(platform="windows")
 #borrow(lp_unbiased_interrupt_time_precise)
@@ -171,15 +162,16 @@ pub fn query_auxiliary_counter_frequency() -> UInt64 raise @Win32Runtime.Win32Fa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime>
 #cfg(platform="windows")
-pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn query_process_cycle_time(process_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(process_handle)
   let cycle_time_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_process_cycle_time_sys(process_handle, cycle_time_out))
+  @Win32Runtime.check_win32_bool(query_process_cycle_time_sys(process_handle.raw(), cycle_time_out))
   @Win32Runtime.read_u64_le(cycle_time_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn query_process_cycle_time(process_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(process_handle)
   @Win32Runtime.raise_not_implemented()
 }
@@ -192,15 +184,16 @@ pub fn query_process_cycle_time(process_handle : UInt64) -> UInt64 raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime>
 #cfg(platform="windows")
-pub fn query_thread_cycle_time(thread_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn query_thread_cycle_time(thread_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(thread_handle)
   let cycle_time_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(query_thread_cycle_time_sys(thread_handle, cycle_time_out))
+  @Win32Runtime.check_win32_bool(query_thread_cycle_time_sys(thread_handle.raw(), cycle_time_out))
   @Win32Runtime.read_u64_le(cycle_time_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn query_thread_cycle_time(thread_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn query_thread_cycle_time(thread_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(thread_handle)
   @Win32Runtime.raise_not_implemented()
 }

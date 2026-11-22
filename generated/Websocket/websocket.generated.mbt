@@ -50,7 +50,6 @@ pub const OFF_WEB_SOCKET_PROPERTY_ulValueSize : Int = 16
 ///|
 /// Win32 API `WebSocketAbortHandle` (`websocket.dll`).
 /// Aborts a WebSocket session handle created by WebSocketCreateClientHandle or WebSocketCreateServerHandle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketaborthandle>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_abort_handle(h_web_socket : UInt64) -> Unit = "WebSocketAbortHandle"
@@ -59,7 +58,6 @@ pub extern "C" fn web_socket_abort_handle(h_web_socket : UInt64) -> Unit = "WebS
 /// Win32 API `WebSocketCompleteAction` (`websocket.dll`).
 /// Completes an action started by WebSocketGetAction.
 /// - `pv_action_context`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcompleteaction>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_complete_action(h_web_socket : UInt64, pv_action_context : UInt64, ul_bytes_transferred : UInt32) -> Unit = "WebSocketCompleteAction"
@@ -69,7 +67,6 @@ pub extern "C" fn web_socket_complete_action(h_web_socket : UInt64, pv_action_co
 /// Creates a client-side WebSocket session handle.
 /// - `p_properties`: `*WEB_SOCKET_PROPERTY` (buffer)
 /// - `ph_web_socket`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateclienthandle>
 #cfg(platform="windows")
 #borrow(p_properties, ph_web_socket)
@@ -80,7 +77,6 @@ pub extern "C" fn web_socket_create_client_handle(p_properties : Bytes, ul_prope
 /// Creates a server-side WebSocket session handle.
 /// - `p_properties`: `*WEB_SOCKET_PROPERTY` (buffer)
 /// - `ph_web_socket`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateserverhandle>
 #cfg(platform="windows")
 #borrow(p_properties, ph_web_socket)
@@ -89,7 +85,6 @@ pub extern "C" fn web_socket_create_server_handle(p_properties : Bytes, ul_prope
 ///|
 /// Win32 API `WebSocketDeleteHandle` (`websocket.dll`).
 /// Deletes a WebSocket session handle created by WebSocketCreateClientHandle or WebSocketCreateServerHandle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketdeletehandle>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_delete_handle(h_web_socket : UInt64) -> Unit = "WebSocketDeleteHandle"
@@ -97,7 +92,6 @@ pub extern "C" fn web_socket_delete_handle(h_web_socket : UInt64) -> Unit = "Web
 ///|
 /// Win32 API `WebSocketEndServerHandshake` (`websocket.dll`).
 /// Completes the server-side handshake.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketendserverhandshake>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_end_server_handshake(h_web_socket : UInt64) -> Int32 = "WebSocketEndServerHandshake"
@@ -107,7 +101,6 @@ pub extern "C" fn web_socket_end_server_handshake(h_web_socket : UInt64) -> Int3
 /// Gets a single WebSocket property.
 /// - `pv_value`: ptr (addr; 0=NULL)
 /// - `ul_size`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketgetglobalproperty>
 #cfg(platform="windows")
 #borrow(ul_size)
@@ -118,7 +111,6 @@ pub extern "C" fn web_socket_get_global_property(e_type : Int32, pv_value : UInt
 /// Adds a receive operation to the protocol component operation queue.
 /// - `p_buffer`: `*WEB_SOCKET_BUFFER` (addr; optional, 0=NULL)
 /// - `pv_context`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketreceive>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_receive(h_web_socket : UInt64, p_buffer : UInt64, pv_context : UInt64) -> Int32 = "WebSocketReceive"
@@ -128,7 +120,6 @@ pub extern "C" fn web_socket_receive(h_web_socket : UInt64, p_buffer : UInt64, p
 /// Adds a send operation to the protocol component operation queue.
 /// - `p_buffer`: `*WEB_SOCKET_BUFFER` (addr; optional, 0=NULL)
 /// - `context`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketsend>
 #cfg(platform="windows")
 pub extern "C" fn web_socket_send(h_web_socket : UInt64, buffer_type : Int32, p_buffer : UInt64, context : UInt64) -> Int32 = "WebSocketSend"

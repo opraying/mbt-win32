@@ -106,7 +106,6 @@ pub const OFF_SnmpVarBindList_len : Int = 8
 /// The SnmpUtilAsnAnyCpy function copies the variable pointed to by the pAnySrc parameter to the pAnyDst parameter. The function allocates any necessary memory for the destination's copy. The SnmpUtilAsnAnyCpy function is an element of the SNMP Utility API.
 /// - `p_any_dst`: `*AsnAny` (buffer)
 /// - `p_any_src`: `*AsnAny` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanycpy>
 #cfg(platform="windows")
 #borrow(p_any_dst, p_any_src)
@@ -116,7 +115,6 @@ pub extern "C" fn snmp_util_asn_any_cpy(p_any_dst : Bytes, p_any_src : Bytes) ->
 /// Win32 API `SnmpUtilAsnAnyFree` (`snmpapi.dll`).
 /// The SnmpUtilAsnAnyFree function frees the memory allocated for the specified AsnAny structure. This function is an element of the SNMP Utility API.
 /// - `p_any`: `*AsnAny` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanyfree>
 #cfg(platform="windows")
 #borrow(p_any)
@@ -126,7 +124,6 @@ pub extern "C" fn snmp_util_asn_any_free(p_any : Bytes) -> Unit = "SnmpUtilAsnAn
 /// Win32 API `SnmpUtilIdsToA` (`snmpapi.dll`).
 /// The SnmpUtilIdsToA function converts an object identifier (OID) to a null-terminated string. This function is an element of the SNMP Utility API.
 /// - `ids`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilidstoa>
 #cfg(platform="windows")
 #borrow(ids)
@@ -135,7 +132,6 @@ pub extern "C" fn snmp_util_ids_to_a(ids : Bytes, id_length : UInt32) -> UInt64 
 ///|
 /// Win32 API `SnmpUtilMemAlloc` (`snmpapi.dll`).
 /// The SnmpUtilMemAlloc function allocates dynamic memory from the process heap. This function is an element of the SNMP Utility API.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemalloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_alloc(n_bytes : UInt32) -> UInt64 = "SnmpUtilMemAlloc"
@@ -144,7 +140,6 @@ pub extern "C" fn snmp_util_mem_alloc(n_bytes : UInt32) -> UInt64 = "SnmpUtilMem
 /// Win32 API `SnmpUtilMemFree` (`snmpapi.dll`).
 /// The SnmpUtilMemFree function frees the specified memory object. This function is an element of the SNMP Utility API.
 /// - `p_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemfree>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_free(p_mem : UInt64) -> Unit = "SnmpUtilMemFree"
@@ -153,7 +148,6 @@ pub extern "C" fn snmp_util_mem_free(p_mem : UInt64) -> Unit = "SnmpUtilMemFree"
 /// Win32 API `SnmpUtilMemReAlloc` (`snmpapi.dll`).
 /// The SnmpUtilMemReAlloc function changes the size of the specified memory object. This function is an element of the SNMP Utility API.
 /// - `p_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemrealloc>
 #cfg(platform="windows")
 pub extern "C" fn snmp_util_mem_re_alloc(p_mem : UInt64, n_bytes : UInt32) -> UInt64 = "SnmpUtilMemReAlloc"
@@ -163,7 +157,6 @@ pub extern "C" fn snmp_util_mem_re_alloc(p_mem : UInt64, n_bytes : UInt32) -> UI
 /// The SnmpUtilOctetsCmp function compares two octet strings. This function is an element of the SNMP Utility API.
 /// - `p_octets1`: `*AsnOctetString` (buffer)
 /// - `p_octets2`: `*AsnOctetString` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscmp>
 #cfg(platform="windows")
 #borrow(p_octets1, p_octets2)
@@ -174,7 +167,6 @@ pub extern "C" fn snmp_util_octets_cmp(p_octets1 : Bytes, p_octets2 : Bytes) -> 
 /// The SnmpUtilOctetsCpy function copies the variable pointed to by the pOctetsSrc parameter to the variable pointed to by the pOctetsDst parameter.
 /// - `p_octets_dst`: `*AsnOctetString` (buffer)
 /// - `p_octets_src`: `*AsnOctetString` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscpy>
 #cfg(platform="windows")
 #borrow(p_octets_dst, p_octets_src)
@@ -184,7 +176,6 @@ pub extern "C" fn snmp_util_octets_cpy(p_octets_dst : Bytes, p_octets_src : Byte
 /// Win32 API `SnmpUtilOctetsFree` (`snmpapi.dll`).
 /// The SnmpUtilOctetsFree function frees the memory allocated for the specified octet string. This function is an element of the SNMP Utility API.
 /// - `p_octets`: `*AsnOctetString` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsfree>
 #cfg(platform="windows")
 #borrow(p_octets)
@@ -195,7 +186,6 @@ pub extern "C" fn snmp_util_octets_free(p_octets : Bytes) -> Unit = "SnmpUtilOct
 /// The SnmpUtilOctetsNCmp function compares two octet strings. The function compares the subidentifiers in the strings until it reaches the number of subidentifiers specified by the nChars parameter. SnmpUtilOctetsNCmp is an element of the SNMP Utility API.
 /// - `p_octets1`: `*AsnOctetString` (buffer)
 /// - `p_octets2`: `*AsnOctetString` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsncmp>
 #cfg(platform="windows")
 #borrow(p_octets1, p_octets2)
@@ -206,7 +196,6 @@ pub extern "C" fn snmp_util_octets_n_cmp(p_octets1 : Bytes, p_octets2 : Bytes, n
 /// The SnmpUtilOidAppend function appends the source object identifier to the destination object identifier. This function is an element of the SNMP Utility API.
 /// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidappend>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
@@ -217,7 +206,6 @@ pub extern "C" fn snmp_util_oid_append(p_oid_dst : Bytes, p_oid_src : Bytes) -> 
 /// The SnmpUtilOidCmp function compares two object identifiers. This function is an element of the SNMP Utility API.
 /// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
@@ -228,7 +216,6 @@ pub extern "C" fn snmp_util_oid_cmp(p_oid1 : Bytes, p_oid2 : Bytes) -> Int32 = "
 /// The SnmpUtilOidCpy function copies the variable pointed to by the pOidSrc parameter to the pOidDst parameter, allocating any necessary memory for the destination's copy. This function is an element of the SNMP Utility API.
 /// - `p_oid_dst`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid_src`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy>
 #cfg(platform="windows")
 #borrow(p_oid_dst, p_oid_src)
@@ -238,7 +225,6 @@ pub extern "C" fn snmp_util_oid_cpy(p_oid_dst : Bytes, p_oid_src : Bytes) -> Int
 /// Win32 API `SnmpUtilOidFree` (`snmpapi.dll`).
 /// The SnmpUtilOidFree function frees the memory allocated for the specified object identifier. This function is an element of the SNMP Utility API.
 /// - `p_oid`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidfree>
 #cfg(platform="windows")
 #borrow(p_oid)
@@ -249,7 +235,6 @@ pub extern "C" fn snmp_util_oid_free(p_oid : Bytes) -> Unit = "SnmpUtilOidFree"
 /// The SnmpUtilOidNCmp function compares two object identifiers.
 /// - `p_oid1`: `*AsnObjectIdentifier` (buffer)
 /// - `p_oid2`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidncmp>
 #cfg(platform="windows")
 #borrow(p_oid1, p_oid2)
@@ -259,7 +244,6 @@ pub extern "C" fn snmp_util_oid_n_cmp(p_oid1 : Bytes, p_oid2 : Bytes, n_sub_ids 
 /// Win32 API `SnmpUtilOidToA` (`snmpapi.dll`).
 /// The SnmpUtilOidToA function converts an object identifier (OID) to a null-terminated string. This function is an element of the SNMP Utility API.
 /// - `oid`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidtoa>
 #cfg(platform="windows")
 #borrow(oid)
@@ -269,7 +253,6 @@ pub extern "C" fn snmp_util_oid_to_a(oid : Bytes) -> UInt64 = "SnmpUtilOidToA"
 /// Win32 API `SnmpUtilPrintAsnAny` (`snmpapi.dll`).
 /// The SnmpUtilPrintAsnAny function prints the value of the Any parameter to the standard output. This function is an element of the SNMP Utility API.
 /// - `p_any`: `*AsnAny` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintasnany>
 #cfg(platform="windows")
 #borrow(p_any)
@@ -279,7 +262,6 @@ pub extern "C" fn snmp_util_print_asn_any(p_any : Bytes) -> Unit = "SnmpUtilPrin
 /// Win32 API `SnmpUtilPrintOid` (`snmpapi.dll`).
 /// The SnmpUtilPrintOid function formats the specified object identifier (OID) and prints the result to the standard output device. This function is an element of the SNMP Utility API.
 /// - `oid`: `*AsnObjectIdentifier` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintoid>
 #cfg(platform="windows")
 #borrow(oid)
@@ -290,7 +272,6 @@ pub extern "C" fn snmp_util_print_oid(oid : Bytes) -> Unit = "SnmpUtilPrintOid"
 /// The SnmpUtilVarBindCpy function copies the specified SnmpVarBind structure, and allocates any memory necessary for the destination structure. The SnmpUtilVarBindCpy function is an element of the SNMP Utility API.
 /// - `p_vb_dst`: `*SnmpVarBind` (buffer)
 /// - `p_vb_src`: `*SnmpVarBind` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindcpy>
 #cfg(platform="windows")
 #borrow(p_vb_dst, p_vb_src)
@@ -300,7 +281,6 @@ pub extern "C" fn snmp_util_var_bind_cpy(p_vb_dst : Bytes, p_vb_src : Bytes) -> 
 /// Win32 API `SnmpUtilVarBindFree` (`snmpapi.dll`).
 /// The SnmpUtilVarBindFree function frees the memory allocated for an SnmpVarBind structure. This function is an element of the SNMP Utility API.
 /// - `p_vb`: `*SnmpVarBind` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindfree>
 #cfg(platform="windows")
 #borrow(p_vb)
@@ -311,7 +291,6 @@ pub extern "C" fn snmp_util_var_bind_free(p_vb : Bytes) -> Unit = "SnmpUtilVarBi
 /// The SnmpUtilVarBindListCpy function copies the specified SnmpVarBindList structure, and allocates any necessary memory for the destination's copy. This function is an element of the SNMP Utility API.
 /// - `p_vbl_dst`: `*SnmpVarBindList` (buffer)
 /// - `p_vbl_src`: `*SnmpVarBindList` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistcpy>
 #cfg(platform="windows")
 #borrow(p_vbl_dst, p_vbl_src)
@@ -321,7 +300,6 @@ pub extern "C" fn snmp_util_var_bind_list_cpy(p_vbl_dst : Bytes, p_vbl_src : Byt
 /// Win32 API `SnmpUtilVarBindListFree` (`snmpapi.dll`).
 /// The SnmpUtilVarBindListFree function frees the memory allocated for an SnmpVarBindList structure. This function is an element of the SNMP Utility API.
 /// - `p_vbl`: `*SnmpVarBindList` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistfree>
 #cfg(platform="windows")
 #borrow(p_vbl)

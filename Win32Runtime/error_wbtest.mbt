@@ -80,3 +80,34 @@ test "Win32Failure Show / code / message and Result bridges" {
   }
   assert_eq(caught, -2147467259)
 }
+
+///|
+test "Win32Failure domain, is_unavailable, is_timeout, is_cancelled (W1)" {
+  let req : Win32Failure = RequiresWindows("Foo", 22621, 17763)
+  assert_eq(req.domain(), "requires-windows")
+  assert_true(req.is_unavailable())
+  assert_true(!req.is_timeout())
+  assert_true(!req.is_cancelled())
+
+  let not_impl : Win32Failure = Win32ErrorCode(120U)
+  assert_eq(not_impl.domain(), "win32")
+  assert_true(not_impl.is_unavailable())
+  assert_true(Win32ErrorCode(127U).is_unavailable())
+  assert_true(HResultError((0x80004001U).reinterpret_as_int()).is_unavailable())
+  assert_true(HResultError((0x80070078U).reinterpret_as_int()).is_unavailable())
+  assert_true(HResultError((0x8007007FU).reinterpret_as_int()).is_unavailable())
+
+  assert_eq(HResultError(E_ASYNC_TIMEOUT).domain(), "hresult")
+  assert_true(Win32ErrorCode(258U).is_timeout())
+  assert_true(Win32ErrorCode(1460U).is_timeout())
+  assert_true(Win32ErrorCode(12002U).is_timeout())
+  assert_true(HResultError(E_ASYNC_TIMEOUT).is_timeout())
+  assert_true(HResultError((0x8001011FU).reinterpret_as_int()).is_timeout())
+  assert_true(!Win32ErrorCode(5U).is_timeout())
+
+  assert_true(Win32ErrorCode(1223U).is_cancelled())
+  assert_true(Win32ErrorCode(995U).is_cancelled())
+  assert_true(HResultError(E_ASYNC_CANCELED).is_cancelled())
+  assert_true(HResultError((0x80004004U).reinterpret_as_int()).is_cancelled())
+  assert_true(!Win32ErrorCode(5U).is_cancelled())
+}

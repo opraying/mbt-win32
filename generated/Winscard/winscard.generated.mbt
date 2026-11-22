@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Winscard"
 ///|
 /// Win32 API `SCardAudit` (`WinSCard.dll`).
 /// Writes event messages to the Windows application log Microsoft-Windows-SmartCard-Audit/Authentication.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardaudit>
 #cfg(platform="windows")
 pub extern "C" fn s_card_audit(h_context : UInt64, dw_event : UInt32) -> Int32 = "SCardAudit"
@@ -16,7 +15,6 @@ pub extern "C" fn s_card_audit(h_context : UInt64, dw_event : UInt32) -> Int32 =
 ///|
 /// Win32 API `SCardBeginTransaction` (`WinSCard.dll`).
 /// Starts a transaction.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardbegintransaction>
 #cfg(platform="windows")
 pub extern "C" fn s_card_begin_transaction(h_card : UInt64) -> Int32 = "SCardBeginTransaction"
@@ -24,7 +22,6 @@ pub extern "C" fn s_card_begin_transaction(h_card : UInt64) -> Int32 = "SCardBeg
 ///|
 /// Win32 API `SCardCancel` (`WinSCard.dll`).
 /// Terminates all outstanding actions within a specific resource manager context.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardcancel>
 #cfg(platform="windows")
 pub extern "C" fn s_card_cancel(h_context : UInt64) -> Int32 = "SCardCancel"
@@ -32,7 +29,6 @@ pub extern "C" fn s_card_cancel(h_context : UInt64) -> Int32 = "SCardCancel"
 ///|
 /// Win32 API `SCardDisconnect` (`WinSCard.dll`).
 /// Terminates a connection previously opened between the calling application and a smart card in the target reader.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scarddisconnect>
 #cfg(platform="windows")
 pub extern "C" fn s_card_disconnect(h_card : UInt64, dw_disposition : UInt32) -> Int32 = "SCardDisconnect"
@@ -40,7 +36,6 @@ pub extern "C" fn s_card_disconnect(h_card : UInt64, dw_disposition : UInt32) ->
 ///|
 /// Win32 API `SCardEndTransaction` (`WinSCard.dll`).
 /// Completes a previously declared transaction, allowing other applications to resume interactions with the card.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardendtransaction>
 #cfg(platform="windows")
 pub extern "C" fn s_card_end_transaction(h_card : UInt64, dw_disposition : UInt32) -> Int32 = "SCardEndTransaction"
@@ -51,7 +46,6 @@ pub extern "C" fn s_card_end_transaction(h_card : UInt64, dw_disposition : UInt3
 /// - `pv_reserved1`: ptr (addr; reserved, pass 0)
 /// - `pv_reserved2`: ptr (addr; reserved, pass 0)
 /// - `ph_context`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardestablishcontext>
 #cfg(platform="windows")
 #borrow(ph_context)
@@ -61,7 +55,6 @@ pub extern "C" fn s_card_establish_context(dw_scope : UInt32, pv_reserved1 : UIn
 /// Win32 API `SCardFreeMemory` (`WinSCard.dll`).
 /// Releases memory that has been returned from the resource manager using the SCARD_AUTOALLOCATE length designator.
 /// - `pv_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardfreememory>
 #cfg(platform="windows")
 pub extern "C" fn s_card_free_memory(h_context : UInt64, pv_mem : UInt64) -> Int32 = "SCardFreeMemory"
@@ -70,7 +63,6 @@ pub extern "C" fn s_card_free_memory(h_context : UInt64, pv_mem : UInt64) -> Int
 /// Win32 API `SCardGetTransmitCount` (`WinSCard.dll`).
 /// Retrieves the number of transmit operations that have completed since the specified card reader was inserted.
 /// - `pc_transmit_count`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardgettransmitcount>
 #cfg(platform="windows")
 #borrow(pc_transmit_count)
@@ -79,7 +71,6 @@ pub extern "C" fn s_card_get_transmit_count(h_card : UInt64, pc_transmit_count :
 ///|
 /// Win32 API `SCardIsValidContext` (`WinSCard.dll`).
 /// Determines whether a smart card context handle is valid.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardisvalidcontext>
 #cfg(platform="windows")
 pub extern "C" fn s_card_is_valid_context(h_context : UInt64) -> Int32 = "SCardIsValidContext"
@@ -88,7 +79,6 @@ pub extern "C" fn s_card_is_valid_context(h_context : UInt64) -> Int32 = "SCardI
 /// Win32 API `SCardReconnect` (`WinSCard.dll`).
 /// Reestablishes an existing connection between the calling application and a smart card.
 /// - `pdw_active_protocol`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardreconnect>
 #cfg(platform="windows")
 pub extern "C" fn s_card_reconnect(h_card : UInt64, dw_share_mode : UInt32, dw_preferred_protocols : UInt32, dw_initialization : UInt32, pdw_active_protocol : UInt64) -> Int32 = "SCardReconnect"
@@ -96,7 +86,6 @@ pub extern "C" fn s_card_reconnect(h_card : UInt64, dw_share_mode : UInt32, dw_p
 ///|
 /// Win32 API `SCardReleaseContext` (`WinSCard.dll`).
 /// Closes an established resource manager context, freeing any resources allocated under that context, including SCARDHANDLE objects and memory allocated using the SCARD_AUTOALLOCATE length designator.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winscard/nf-winscard-scardreleasecontext>
 #cfg(platform="windows")
 pub extern "C" fn s_card_release_context(h_context : UInt64) -> Int32 = "SCardReleaseContext"

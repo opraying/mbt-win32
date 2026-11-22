@@ -108,7 +108,6 @@ pub const OFF_PERF_PROVIDER_CONTEXT_pMemContext : Int = 32
 /// Win32 API `PerfAddCounters` (`ADVAPI32.dll`).
 /// Adds performance counter specifications to the specified query.
 /// - `p_counters`: `*PERF_COUNTER_IDENTIFIER` (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfaddcounters>
 #cfg(platform="windows")
 #borrow(p_counters)
@@ -117,7 +116,6 @@ pub extern "C" fn perf_add_counters(h_query : UInt64, p_counters : Bytes, cb_cou
 ///|
 /// Win32 API `PerfCloseQueryHandle` (`ADVAPI32.dll`).
 /// Closes a query handle that you opened by calling PerfOpenQueryHandle.
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfclosequeryhandle>
 #cfg(platform="windows")
 pub extern "C" fn perf_close_query_handle(h_query : UInt64) -> UInt32 = "PerfCloseQueryHandle"
@@ -127,7 +125,6 @@ pub extern "C" fn perf_close_query_handle(h_query : UInt64) -> UInt32 = "PerfClo
 /// Creates an instance of the specified counter set.
 /// - `counter_set_guid`: `*Guid` (buffer)
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfcreateinstance>
 #cfg(platform="windows")
 #borrow(counter_set_guid)
@@ -137,7 +134,6 @@ pub extern "C" fn perf_create_instance(provider_handle : UInt64, counter_set_gui
 /// Win32 API `PerfDecrementULongCounterValue` (`ADVAPI32.dll`).
 /// Decrements the value of a counter whose value is a 4-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -147,7 +143,6 @@ pub extern "C" fn perf_decrement_u_long_counter_value(provider : UInt64, instanc
 /// Win32 API `PerfDecrementULongLongCounterValue` (`ADVAPI32.dll`).
 /// Decrements the value of a counter whose value is an 8-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -157,7 +152,6 @@ pub extern "C" fn perf_decrement_u_long_long_counter_value(provider : UInt64, in
 /// Win32 API `PerfDeleteCounters` (`ADVAPI32.dll`).
 /// Removes the specified performance counter specifications from the specified query.
 /// - `p_counters`: `*PERF_COUNTER_IDENTIFIER` (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeletecounters>
 #cfg(platform="windows")
 #borrow(p_counters)
@@ -167,7 +161,6 @@ pub extern "C" fn perf_delete_counters(h_query : UInt64, p_counters : Bytes, cb_
 /// Win32 API `PerfDeleteInstance` (`ADVAPI32.dll`).
 /// Deletes an instance of the counter set created by the PerfCreateInstance function.
 /// - `instance_block`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeleteinstance>
 #cfg(platform="windows")
 #borrow(instance_block)
@@ -179,7 +172,6 @@ pub extern "C" fn perf_delete_instance(provider : UInt64, instance_block : Bytes
 /// - `sz_machine`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_counter_set_ids`: `*Guid` (addr; optional, 0=NULL)
 /// - `pc_counter_set_ids_actual`: ptr (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecounterset>
 #cfg(platform="windows")
 #borrow(pc_counter_set_ids_actual)
@@ -192,7 +184,6 @@ pub extern "C" fn perf_enumerate_counter_set(sz_machine : UInt64, p_counter_set_
 /// - `p_counter_set_id`: `*Guid` (buffer)
 /// - `p_instances`: `*PERF_INSTANCE_HEADER` (addr; optional, 0=NULL)
 /// - `pcb_instances_actual`: ptr (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecountersetinstances>
 #cfg(platform="windows")
 #borrow(p_counter_set_id, pcb_instances_actual)
@@ -202,7 +193,6 @@ pub extern "C" fn perf_enumerate_counter_set_instances(sz_machine : UInt64, p_co
 /// Win32 API `PerfIncrementULongCounterValue` (`ADVAPI32.dll`).
 /// Increments the value of a counter whose value is a 4-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -212,7 +202,6 @@ pub extern "C" fn perf_increment_u_long_counter_value(provider : UInt64, instanc
 /// Win32 API `PerfIncrementULongLongCounterValue` (`ADVAPI32.dll`).
 /// Increments the value of a counter whose value is an 8-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -223,7 +212,6 @@ pub extern "C" fn perf_increment_u_long_long_counter_value(provider : UInt64, in
 /// Creates a handle that references a query on the specified system. A query is a list of counter specifications.
 /// - `sz_machine`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `ph_query`: ptr (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfopenqueryhandle>
 #cfg(platform="windows")
 #borrow(ph_query)
@@ -234,7 +222,6 @@ pub extern "C" fn perf_open_query_handle(sz_machine : UInt64, ph_query : Bytes) 
 /// Gets the counter specifications in the specified query.
 /// - `p_counters`: `*PERF_COUNTER_IDENTIFIER` (addr; optional, 0=NULL)
 /// - `pcb_counters_actual`: ptr (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycounterinfo>
 #cfg(platform="windows")
 #borrow(pcb_counters_actual)
@@ -247,7 +234,6 @@ pub extern "C" fn perf_query_counter_info(h_query : UInt64, p_counters : UInt64,
 /// - `p_counter_set_id`: `*Guid` (buffer)
 /// - `pb_reg_info`: ptr (addr; optional, 0=NULL)
 /// - `pcb_reg_info_actual`: ptr (buffer)
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycountersetregistrationinfo>
 #cfg(platform="windows")
 #borrow(p_counter_set_id, pcb_reg_info_actual)
@@ -258,7 +244,6 @@ pub extern "C" fn perf_query_counter_set_registration_info(sz_machine : UInt64, 
 /// Retrieves a pointer to the specified counter set instance. Providers use this function.
 /// - `counter_set_guid`: `*Guid` (buffer)
 /// - `name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfqueryinstance>
 #cfg(platform="windows")
 #borrow(counter_set_guid)
@@ -269,7 +254,6 @@ pub extern "C" fn perf_query_instance(provider_handle : UInt64, counter_set_guid
 /// Updates the value of a counter whose value is a pointer to the actual data. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
 /// - `address`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcounterrefvalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -279,7 +263,6 @@ pub extern "C" fn perf_set_counter_ref_value(provider : UInt64, instance : Bytes
 /// Win32 API `PerfSetCounterSetInfo` (`ADVAPI32.dll`).
 /// Specifies the layout of a particular counter set.
 /// - `template`: `*PERF_COUNTERSET_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcountersetinfo>
 #cfg(platform="windows")
 #borrow(template)
@@ -289,7 +272,6 @@ pub extern "C" fn perf_set_counter_set_info(provider_handle : UInt64, template :
 /// Win32 API `PerfSetULongCounterValue` (`ADVAPI32.dll`).
 /// Updates the value of a counter whose value is a 4-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -299,7 +281,6 @@ pub extern "C" fn perf_set_u_long_counter_value(provider : UInt64, instance : By
 /// Win32 API `PerfSetULongLongCounterValue` (`ADVAPI32.dll`).
 /// Updates the value of a counter whose value is an 8-byte unsigned integer. Providers use this function.
 /// - `instance`: `*PERF_COUNTERSET_INSTANCE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulonglongcountervalue>
 #cfg(platform="windows")
 #borrow(instance)
@@ -311,7 +292,6 @@ pub extern "C" fn perf_set_u_long_long_counter_value(provider : UInt64, instance
 /// - `provider_guid`: `*Guid` (buffer)
 /// - `control_callback`: callback `PERFLIBREQUEST` (code address)
 /// - `ph_provider`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartprovider>
 #cfg(platform="windows")
 #borrow(provider_guid, ph_provider)
@@ -323,7 +303,6 @@ pub extern "C" fn perf_start_provider(provider_guid : Bytes, control_callback : 
 /// - `provider_guid`: `*Guid` (buffer)
 /// - `provider_context`: `*PERF_PROVIDER_CONTEXT` (addr; optional, 0=NULL)
 /// - `provider`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartproviderex>
 #cfg(platform="windows")
 #borrow(provider_guid, provider)
@@ -332,7 +311,6 @@ pub extern "C" fn perf_start_provider_ex(provider_guid : Bytes, provider_context
 ///|
 /// Win32 API `PerfStopProvider` (`ADVAPI32.dll`).
 /// Removes the provider's registration from the list of registered providers and frees all resources associated with the provider.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstopprovider>
 #cfg(platform="windows")
 pub extern "C" fn perf_stop_provider(provider_handle : UInt64) -> UInt32 = "PerfStopProvider"

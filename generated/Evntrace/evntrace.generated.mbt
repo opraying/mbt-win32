@@ -146,7 +146,6 @@ pub const OFF_TRACE_GUID_PROPERTIES_IsEnable : Int = 32
 ///|
 /// Win32 API `CloseTrace` (`ADVAPI32.dll`).
 /// The CloseTrace function closes a trace processing session that was created with OpenTrace.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-closetrace>
 #cfg(platform="windows")
 pub extern "C" fn close_trace_sys(trace_handle : UInt64) -> UInt32 = "CloseTrace"
@@ -156,7 +155,6 @@ pub extern "C" fn close_trace_sys(trace_handle : UInt64) -> UInt32 = "CloseTrace
 /// The ControlTraceA (ANSI) function (evntrace.h) flushes, queries, updates, or stops the specified event tracing session.
 /// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracea>
 #cfg(platform="windows")
 #borrow(properties)
@@ -167,7 +165,6 @@ pub extern "C" fn control_trace_a(trace_id : UInt64, instance_name : UInt64, pro
 /// The ControlTraceW (Unicode) function (evntrace.h) flushes, queries, updates, or stops the specified event tracing session.
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracew>
 #cfg(platform="windows")
 #borrow(properties)
@@ -177,7 +174,6 @@ pub extern "C" fn control_trace_w(trace_id : UInt64, instance_name : UInt64, pro
 /// Win32 API `CreateTraceInstanceId` (`ADVAPI32.dll`).
 /// A RegisterTraceGuids-based ("Classic") event provider uses the CreateTraceInstanceId function to create a unique transaction identifier and map it to a registration handle. The provider can then use the transaction identifier when calling the TraceEventInstance function.
 /// - `inst_info`: `*EVENT_INSTANCE_INFO` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid>
 #cfg(platform="windows")
 #borrow(inst_info)
@@ -187,7 +183,6 @@ pub extern "C" fn create_trace_instance_id_sys(reg_handle : UInt64, inst_info : 
 /// Win32 API `EnableTrace` (`ADVAPI32.dll`).
 /// A trace session controller calls EnableTrace to configure how an ETW event provider logs events to a trace session. The EnableTraceEx2 function supersedes this function.
 /// - `control_guid`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletrace>
 #cfg(platform="windows")
 #borrow(control_guid)
@@ -199,7 +194,6 @@ pub extern "C" fn enable_trace_sys(enable : UInt32, enable_flag : UInt32, enable
 /// - `provider_id`: `*Guid` (buffer)
 /// - `source_id`: `*Guid` (addr; optional, 0=NULL)
 /// - `enable_filter_desc`: `*EVENT_FILTER_DESCRIPTOR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex>
 #cfg(platform="windows")
 #borrow(provider_id)
@@ -210,7 +204,6 @@ pub extern "C" fn enable_trace_ex_sys(provider_id : Bytes, source_id : UInt64, t
 /// A trace session controller calls EnableTraceEx2 to configure how an ETW event provider logs events to a trace session.
 /// - `provider_id`: `*Guid` (buffer)
 /// - `enable_parameters`: `*ENABLE_TRACE_PARAMETERS` (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex2>
 #cfg(platform="windows")
 #borrow(provider_id)
@@ -221,7 +214,6 @@ pub extern "C" fn enable_trace_ex2_sys(trace_id : UInt64, provider_id : Bytes, c
 /// Retrieves information about event trace providers that are currently running on the computer. The EnumerateTraceGuidsEx function supersedes this function.
 /// - `guid_properties_array`: ptr (buffer)
 /// - `guid_count`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids>
 #cfg(platform="windows")
 #borrow(guid_properties_array, guid_count)
@@ -232,7 +224,6 @@ pub extern "C" fn enumerate_trace_guids_sys(guid_properties_array : Bytes, prope
 /// The FlushTraceA (ANSI) function (evntrace.h) causes an event tracing session to immediately deliver buffered events for the specified session.
 /// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracea>
 #cfg(platform="windows")
 #borrow(properties)
@@ -243,7 +234,6 @@ pub extern "C" fn flush_trace_a(trace_id : UInt64, instance_name : UInt64, prope
 /// The FlushTraceW (Unicode) function (evntrace.h) causes an event tracing session to immediately deliver buffered events for the specified session.
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracew>
 #cfg(platform="windows")
 #borrow(properties)
@@ -252,7 +242,6 @@ pub extern "C" fn flush_trace_w(trace_id : UInt64, instance_name : UInt64, prope
 ///|
 /// Win32 API `GetTraceEnableFlags` (`ADVAPI32.dll`).
 /// A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceEnableFlags function to retrieve the enable flags specified by the trace controller to indicate which category of events to trace. Providers call this function from their ControlCallback function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenableflags>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_enable_flags(trace_handle : UInt64) -> UInt32 = "GetTraceEnableFlags"
@@ -260,7 +249,6 @@ pub extern "C" fn get_trace_enable_flags(trace_handle : UInt64) -> UInt32 = "Get
 ///|
 /// Win32 API `GetTraceEnableLevel` (`ADVAPI32.dll`).
 /// A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceEnableLevel function to retrieve the enable level specified by the trace controller to indicate which level of events to trace. Providers call this function from their ControlCallback function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenablelevel>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_enable_level(trace_handle : UInt64) -> Byte = "GetTraceEnableLevel"
@@ -269,7 +257,6 @@ pub extern "C" fn get_trace_enable_level(trace_handle : UInt64) -> Byte = "GetTr
 /// Win32 API `GetTraceLoggerHandle` (`ADVAPI32.dll`).
 /// A RegisterTraceGuids-based ("Classic") event provider uses the GetTraceLoggerHandle function to retrieve the handle of the event tracing session to which it should write events. Providers call this function from their ControlCallback function.
 /// - `buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceloggerhandle>
 #cfg(platform="windows")
 pub extern "C" fn get_trace_logger_handle(buffer : UInt64) -> UInt64 = "GetTraceLoggerHandle"
@@ -279,7 +266,6 @@ pub extern "C" fn get_trace_logger_handle(buffer : UInt64) -> UInt64 = "GetTrace
 /// The QueryAllTracesW (Unicode) function (evntrace.h) function retrieves the properties and statistics for all event tracing sessions that the caller can query.
 /// - `property_array`: ptr (buffer)
 /// - `logger_count`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesw>
 #cfg(platform="windows")
 #borrow(property_array, logger_count)
@@ -290,7 +276,6 @@ pub extern "C" fn query_all_traces_w(property_array : Bytes, property_array_coun
 /// The QueryTraceA (ANSI) function (evntrace.h) retrieves the property settings and session statistics for the specified event tracing session.
 /// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracea>
 #cfg(platform="windows")
 #borrow(properties)
@@ -301,7 +286,6 @@ pub extern "C" fn query_trace_a(trace_id : UInt64, instance_name : UInt64, prope
 /// The QueryTraceW (Unicode) function (evntrace.h) retrieves the property settings and session statistics for the specified event tracing session.
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracew>
 #cfg(platform="windows")
 #borrow(properties)
@@ -311,7 +295,6 @@ pub extern "C" fn query_trace_w(trace_id : UInt64, instance_name : UInt64, prope
 /// Win32 API `RemoveTraceCallback` (`ADVAPI32.dll`).
 /// The RemoveTraceCallback function stops an EventCallback function from receiving events for an event trace class. This function is obsolete.
 /// - `p_guid`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-removetracecallback>
 #cfg(platform="windows")
 #borrow(p_guid)
@@ -323,7 +306,6 @@ pub extern "C" fn remove_trace_callback_sys(p_guid : Bytes) -> UInt32 = "RemoveT
 /// - `trace_id`: ptr (buffer)
 /// - `instance_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracea>
 #cfg(platform="windows")
 #borrow(trace_id, properties)
@@ -335,7 +317,6 @@ pub extern "C" fn start_trace_a(trace_id : Bytes, instance_name : UInt64, proper
 /// - `trace_id`: ptr (buffer)
 /// - `instance_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracew>
 #cfg(platform="windows")
 #borrow(trace_id, properties)
@@ -346,7 +327,6 @@ pub extern "C" fn start_trace_w(trace_id : Bytes, instance_name : UInt64, proper
 /// The StopTraceA (ANSI) function (evntrace.h) stops the specified event tracing session. The ControlTrace function supersedes this function.
 /// - `instance_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracea>
 #cfg(platform="windows")
 #borrow(properties)
@@ -357,7 +337,6 @@ pub extern "C" fn stop_trace_a(trace_id : UInt64, instance_name : UInt64, proper
 /// The StopTraceW (Unicode) function (evntrace.h) stops the specified event tracing session. The ControlTrace function supersedes this function.
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `properties`: `*EVENT_TRACE_PROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracew>
 #cfg(platform="windows")
 #borrow(properties)
@@ -366,7 +345,6 @@ pub extern "C" fn stop_trace_w(trace_id : UInt64, instance_name : UInt64, proper
 ///|
 /// Win32 API `UnregisterTraceGuids` (`ADVAPI32.dll`).
 /// Unregisters a "Classic" (Windows 2000-style) ETW event trace provider that was registered using RegisterTraceGuids.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-unregistertraceguids>
 #cfg(platform="windows")
 pub extern "C" fn unregister_trace_guids(registration_handle : UInt64) -> UInt32 = "UnregisterTraceGuids"
@@ -419,13 +397,14 @@ pub fn control_trace(trace_id : UInt64, properties : Bytes, control_code : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid>
 #cfg(platform="windows")
-pub fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(create_trace_instance_id_sys(reg_handle, inst_info))
+pub fn create_trace_instance_id(reg_handle : @Win32Runtime.OwnedHandle, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(reg_handle)
+  @Win32Runtime.check_win32_error(create_trace_instance_id_sys(reg_handle.raw(), inst_info))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_trace_instance_id(reg_handle : UInt64, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn create_trace_instance_id(reg_handle : @Win32Runtime.OwnedHandle, inst_info : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(reg_handle)
   ignore(inst_info)
   @Win32Runtime.raise_not_implemented()

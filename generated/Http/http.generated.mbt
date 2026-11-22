@@ -165,7 +165,6 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// Win32 API `HttpAddUrlToUrlGroup` (`HTTPAPI.dll`).
 /// Adds the specified URL to the URL Group identified by the URL Group ID.
 /// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddurltourlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_add_url_to_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, url_context : UInt64, reserved : UInt32) -> UInt32 = "HttpAddUrlToUrlGroup"
@@ -173,7 +172,6 @@ pub extern "C" fn http_add_url_to_url_group(url_group_id : UInt64, p_fully_quali
 ///|
 /// Win32 API `HttpCloseRequestQueue` (`HTTPAPI.dll`).
 /// Closes the handle to the specified request queue created by HttpCreateRequestQueue.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloserequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_close_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpCloseRequestQueue"
@@ -181,7 +179,6 @@ pub extern "C" fn http_close_request_queue(request_queue_handle : UInt64) -> UIn
 ///|
 /// Win32 API `HttpCloseServerSession` (`HTTPAPI.dll`).
 /// Deletes the server session identified by the server session ID.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseserversession>
 #cfg(platform="windows")
 pub extern "C" fn http_close_server_session(server_session_id : UInt64) -> UInt32 = "HttpCloseServerSession"
@@ -189,7 +186,6 @@ pub extern "C" fn http_close_server_session(server_session_id : UInt64) -> UInt3
 ///|
 /// Win32 API `HttpCloseUrlGroup` (`HTTPAPI.dll`).
 /// Closes the URL Group identified by the URL Group ID.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_close_url_group(url_group_id : UInt64) -> UInt32 = "HttpCloseUrlGroup"
@@ -201,7 +197,6 @@ pub extern "C" fn http_close_url_group(url_group_id : UInt64) -> UInt32 = "HttpC
 /// - `name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `request_queue_handle`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreaterequestqueue>
 #cfg(platform="windows")
 #borrow(request_queue_handle)
@@ -212,7 +207,6 @@ pub extern "C" fn http_create_request_queue(version : UInt32, name : UInt64, sec
 /// Creates a server session for the specified version.
 /// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
 /// - `server_session_id`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateserversession>
 #cfg(platform="windows")
 #borrow(server_session_id)
@@ -222,7 +216,6 @@ pub extern "C" fn http_create_server_session(version : UInt32, server_session_id
 /// Win32 API `HttpCreateUrlGroup` (`HTTPAPI.dll`).
 /// Creates a URL Group under the specified server session.
 /// - `p_url_group_id`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateurlgroup>
 #cfg(platform="windows")
 #borrow(p_url_group_id)
@@ -233,7 +226,6 @@ pub extern "C" fn http_create_url_group(server_session_id : UInt64, p_url_group_
 /// The HttpInitialize function initializes the HTTP Server API driver, starts it, if it has not already been started, and allocates data structures for the calling application to support response-queue creation and other operations.
 /// - `version`: `HTTPAPI_VERSION` by-value (4 bytes in an integer register; `@Win32Runtime.struct_arg(bytes, 4)`)
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpinitialize>
 #cfg(platform="windows")
 pub extern "C" fn http_initialize(version : UInt32, flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpInitialize"
@@ -251,7 +243,6 @@ pub extern "C" fn http_is_feature_supported(feature_id : Int32) -> Int32 = "Http
 /// - `request_buffer`: `*HTTP_REQUEST_V2` (buffer)
 /// - `bytes_returned`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceivehttprequest>
 #cfg(platform="windows")
 #borrow(request_buffer)
@@ -263,7 +254,6 @@ pub extern "C" fn http_receive_http_request(request_queue_handle : UInt64, reque
 /// - `entity_buffer`: ptr (addr; 0=NULL)
 /// - `bytes_returned`: ptr (addr; optional, 0=NULL)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceiverequestentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_receive_request_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_buffer : UInt64, entity_buffer_length : UInt32, bytes_returned : UInt64, overlapped : UInt64) -> UInt32 = "HttpReceiveRequestEntityBody"
@@ -272,7 +262,6 @@ pub extern "C" fn http_receive_request_entity_body(request_queue_handle : UInt64
 /// Win32 API `HttpRemoveUrlFromUrlGroup` (`HTTPAPI.dll`).
 /// Removes the specified URL from the group identified by the URL Group ID.
 /// - `p_fully_qualified_url`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpremoveurlfromurlgroup>
 #cfg(platform="windows")
 pub extern "C" fn http_remove_url_from_url_group(url_group_id : UInt64, p_fully_qualified_url : UInt64, flags : UInt32) -> UInt32 = "HttpRemoveUrlFromUrlGroup"
@@ -286,7 +275,6 @@ pub extern "C" fn http_remove_url_from_url_group(url_group_id : UInt64, p_fully_
 /// - `reserved1`: ptr (addr; reserved, pass 0)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendhttpresponse>
 #cfg(platform="windows")
 #borrow(http_response)
@@ -300,7 +288,6 @@ pub extern "C" fn http_send_http_response(request_queue_handle : UInt64, request
 /// - `reserved1`: ptr (addr; reserved, pass 0)
 /// - `overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `log_data`: `*HTTP_LOG_DATA` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendresponseentitybody>
 #cfg(platform="windows")
 pub extern "C" fn http_send_response_entity_body(request_queue_handle : UInt64, request_id : UInt64, flags : UInt32, entity_chunk_count : UInt16, entity_chunks : UInt64, bytes_sent : UInt64, reserved1 : UInt64, reserved2 : UInt32, overlapped : UInt64, log_data : UInt64) -> UInt32 = "HttpSendResponseEntityBody"
@@ -308,7 +295,6 @@ pub extern "C" fn http_send_response_entity_body(request_queue_handle : UInt64, 
 ///|
 /// Win32 API `HttpShutdownRequestQueue` (`HTTPAPI.dll`).
 /// Stops queuing requests for the specified request queue process.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpshutdownrequestqueue>
 #cfg(platform="windows")
 pub extern "C" fn http_shutdown_request_queue(request_queue_handle : UInt64) -> UInt32 = "HttpShutdownRequestQueue"
@@ -317,7 +303,6 @@ pub extern "C" fn http_shutdown_request_queue(request_queue_handle : UInt64) -> 
 /// Win32 API `HttpTerminate` (`HTTPAPI.dll`).
 /// Cleans up resources used by the HTTP Server API to process calls by an application.
 /// - `p_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/http/nf-http-httpterminate>
 #cfg(platform="windows")
 pub extern "C" fn http_terminate(flags : UInt32, p_reserved : UInt64) -> UInt32 = "HttpTerminate"

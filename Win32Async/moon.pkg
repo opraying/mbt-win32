@@ -1,10 +1,7 @@
-// Bridge from WinRT async objects (@Win32Runtime.AsyncOperation[T]) to
-// moonbitlang/core/async tasks.
+// Deprecated compatibility shim: winrt/async primitives moved to Win32Runtime (W4).
 
 import {
   "opraying/win32/Win32Runtime",
-  "moonbitlang/core/async/raw_fd",
-  "moonbitlang/core/async/types",
 }
 
 import {
@@ -14,12 +11,7 @@ import {
 options(
   "allow-experimental-packages": [
     "moonbitlang/core/async",
-    "moonbitlang/core/async/raw_fd",
-    "moonbitlang/core/async/types",
   ],
 )
 
 supported_targets = "native"
-
-// @types is used only by the #cfg(platform="windows") descriptor conversion.
-warnings = "-unused_package"

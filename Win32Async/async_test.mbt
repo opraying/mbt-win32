@@ -81,16 +81,16 @@ async fn settle(base : (Int64, Int64, Int64, Int64, Int64)) -> Unit {
 async fn finished_and_errors() -> Unit {
   let base = counters()
   let done = fake_op(1, 7UL)
-  assert_eq(@Win32Async.wait_async(done), 7UL)
+  assert_eq(@Win32Runtime.wait_async(done), 7UL)
   done.release()
   let later = fake_op(0, 0UL)
   assert_eq(fake_async_complete(later.as_com().raw(), 1, 0, 42UL, 20U), 1)
-  assert_eq(@Win32Async.wait_async(later), 42UL)
+  assert_eq(@Win32Runtime.wait_async(later), 42UL)
   later.release()
   let bad = fake_op(0, 0UL)
   assert_eq(fake_async_complete(bad.as_com().raw(), 3, 0x80070005, 0UL, 10U), 1)
   let code = try {
-    ignore(@Win32Async.wait_async(bad))
+    ignore(@Win32Runtime.wait_async(bad))
     0
   } catch {
     @Win32Runtime.HResultError(hr) => hr
@@ -112,8 +112,8 @@ async fn concurrent_awaits() -> Unit {
   let ticks : Ref[Int] = { val: 0 }
   let order : Array[UInt64] = []
   @async.with_task_group(g => {
-    g.spawn_bg(() => order.push(@Win32Async.wait_async(a)))
-    g.spawn_bg(() => order.push(@Win32Async.wait_async(b)))
+    g.spawn_bg(() => order.push(@Win32Runtime.wait_async(a)))
+    g.spawn_bg(() => order.push(@Win32Runtime.wait_async(b)))
     g.spawn_bg(() => for _ in 0..<5 {
       @async.sleep(5)
       ticks.val += 1
@@ -131,14 +131,14 @@ async fn concurrent_awaits() -> Unit {
 async fn cancellation() -> Unit {
   let base = counters()
   let never = fake_op(0, 0UL)
-  let r = @async.with_timeout_opt(20, () => @Win32Async.wait_async(never))
+  let r = @async.with_timeout_opt(20, () => @Win32Runtime.wait_async(never))
   assert_eq(r, None)
   assert_eq(never.status(), Canceled)
   never.release()
   // A timeout racing a slow completion: whichever wins, nothing leaks.
   let slow = fake_op(0, 0UL)
   assert_eq(fake_async_complete(slow.as_com().raw(), 1, 0, 5UL, 30U), 1)
-  ignore(@async.with_timeout_opt(10, () => @Win32Async.wait_async(slow)))
+  ignore(@async.with_timeout_opt(10, () => @Win32Runtime.wait_async(slow)))
   slow.release()
   settle(base)
   assert_eq(counters(), base)
@@ -153,7 +153,7 @@ async fn progress_reports() -> Unit {
     1,
   )
   let seen : Array[UInt64] = []
-  let v = @Win32Async.wait_async_with_progress(op, p => seen.push(p))
+  let v = @Win32Runtime.wait_async_with_progress(op, p => seen.push(p))
   assert_eq(v, 99UL)
   assert_true(seen.length() >= 1)
   assert_eq(seen[seen.length() - 1], 40UL)

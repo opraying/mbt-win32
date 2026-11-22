@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Shellscalingapi"
 /// Queries the dots per inch (dpi) of a display.
 /// - `dpi_x`: ptr (buffer)
 /// - `dpi_y`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor>
 #cfg(platform="windows")
 #borrow(dpi_x, dpi_y)
@@ -19,7 +18,6 @@ pub extern "C" fn get_dpi_for_monitor(hmonitor : UInt64, dpi_type : Int32, dpi_x
 ///|
 /// Win32 API `GetDpiForShellUIComponent` (`api-ms-win-shcore-scaling-l1-1-2.dll`).
 /// Retrieves the dots per inch (dpi) occupied by a SHELL_UI_COMPONENT based on the current scale factor and PROCESS_DPI_AWARENESS.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiforshelluicomponent>
 #cfg(platform="windows")
 pub extern "C" fn get_dpi_for_shell_ui_component(param0 : Int32) -> UInt32 = "GetDpiForShellUIComponent"
@@ -27,7 +25,6 @@ pub extern "C" fn get_dpi_for_shell_ui_component(param0 : Int32) -> UInt32 = "Ge
 ///|
 /// Win32 API `GetDpiForSystem` (`USER32.dll`).
 /// Returns the system DPI.
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforsystem>
 #cfg(platform="windows")
 pub extern "C" fn get_dpi_for_system() -> UInt32 = "GetDpiForSystem"
@@ -35,7 +32,6 @@ pub extern "C" fn get_dpi_for_system() -> UInt32 = "GetDpiForSystem"
 ///|
 /// Win32 API `GetDpiForWindow` (`USER32.dll`).
 /// Returns the dots per inch (dpi) value for the specified window.
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforwindow>
 #cfg(platform="windows")
 pub extern "C" fn get_dpi_for_window(hwnd : UInt64) -> UInt32 = "GetDpiForWindow"
@@ -45,7 +41,6 @@ pub extern "C" fn get_dpi_for_window(hwnd : UInt64) -> UInt32 = "GetDpiForWindow
 /// Retrieves the dots per inch (dpi) awareness of the specified process.
 /// - `hprocess`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `value`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getprocessdpiawareness>
 #cfg(platform="windows")
 #borrow(value)
@@ -54,7 +49,6 @@ pub extern "C" fn get_process_dpi_awareness(hprocess : UInt64, value : Bytes) ->
 ///|
 /// Win32 API `GetScaleFactorForDevice` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
 /// Gets the preferred scale factor for a display device.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getscalefactorfordevice>
 #cfg(platform="windows")
 pub extern "C" fn get_scale_factor_for_device(device_type : Int32) -> Int32 = "GetScaleFactorForDevice"
@@ -63,7 +57,6 @@ pub extern "C" fn get_scale_factor_for_device(device_type : Int32) -> Int32 = "G
 /// Win32 API `GetScaleFactorForMonitor` (`api-ms-win-shcore-scaling-l1-1-1.dll`).
 /// Gets the scale factor of a specific monitor. This function replaces GetScaleFactorForDevice.
 /// - `p_scale`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getscalefactorformonitor>
 #cfg(platform="windows")
 #borrow(p_scale)
@@ -72,7 +65,6 @@ pub extern "C" fn get_scale_factor_for_monitor(h_mon : UInt64, p_scale : Bytes) 
 ///|
 /// Win32 API `GetSystemDpiForProcess` (`USER32.dll`).
 /// Retrieves the system DPI associated with a given process. This is useful for avoiding compatibility issues that arise from sharing DPI-sensitive information between multiple system-aware processes with different system DPI values.
-/// - Since: Windows 10 1803 (build 17134)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemdpiforprocess>
 #cfg(platform="windows")
 pub extern "C" fn get_system_dpi_for_process(h_process : UInt64) -> UInt32 = "GetSystemDpiForProcess"
@@ -80,7 +72,6 @@ pub extern "C" fn get_system_dpi_for_process(h_process : UInt64) -> UInt32 = "Ge
 ///|
 /// Win32 API `GetThreadDpiAwarenessContext` (`USER32.dll`).
 /// Gets the DPI_AWARENESS_CONTEXT for the current thread.
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddpiawarenesscontext>
 #cfg(platform="windows")
 pub extern "C" fn get_thread_dpi_awareness_context() -> UInt64 = "GetThreadDpiAwarenessContext"
@@ -89,7 +80,6 @@ pub extern "C" fn get_thread_dpi_awareness_context() -> UInt64 = "GetThreadDpiAw
 /// Win32 API `RegisterScaleChangeEvent` (`api-ms-win-shcore-scaling-l1-1-1.dll`).
 /// Registers for an event that is triggered when the scale has possibly changed. This function replaces RegisterScaleChangeNotifications.
 /// - `pdw_cookie`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-registerscalechangeevent>
 #cfg(platform="windows")
 #borrow(pdw_cookie)
@@ -99,7 +89,6 @@ pub extern "C" fn register_scale_change_event(h_event : UInt64, pdw_cookie : Byt
 /// Win32 API `RegisterScaleChangeNotifications` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
 /// Registers a window to receive callbacks when scaling information changes.
 /// - `pdw_cookie`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-registerscalechangenotifications>
 #cfg(platform="windows")
 #borrow(pdw_cookie)
@@ -108,7 +97,6 @@ pub extern "C" fn register_scale_change_notifications(display_device : Int32, hw
 ///|
 /// Win32 API `RevokeScaleChangeNotifications` (`api-ms-win-shcore-scaling-l1-1-0.dll`).
 /// Revokes the registration of a window, preventing it from receiving callbacks when scaling information changes.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-revokescalechangenotifications>
 #cfg(platform="windows")
 pub extern "C" fn revoke_scale_change_notifications(display_device : Int32, dw_cookie : UInt32) -> Int32 = "RevokeScaleChangeNotifications"
@@ -116,7 +104,6 @@ pub extern "C" fn revoke_scale_change_notifications(display_device : Int32, dw_c
 ///|
 /// Win32 API `SetProcessDpiAwarenessContext` (`USER32.dll`).
 /// Sets the current process to a specified dots per inch (dpi) awareness context. The DPI awareness contexts are from the DPI_AWARENESS_CONTEXT value.
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocessdpiawarenesscontext>
 #cfg(platform="windows")
 pub extern "C" fn set_process_dpi_awareness_context(value : UInt64) -> Int32 = "SetProcessDpiAwarenessContext"
@@ -124,7 +111,6 @@ pub extern "C" fn set_process_dpi_awareness_context(value : UInt64) -> Int32 = "
 ///|
 /// Win32 API `SetThreadDpiAwarenessContext` (`USER32.dll`).
 /// Set the DPI awareness for the current thread to the provided value.
-/// - Since: Windows 10 1607 (build 14393)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_dpi_awareness_context(dpi_context : UInt64) -> UInt64 = "SetThreadDpiAwarenessContext"
@@ -132,7 +118,6 @@ pub extern "C" fn set_thread_dpi_awareness_context(dpi_context : UInt64) -> UInt
 ///|
 /// Win32 API `UnregisterScaleChangeEvent` (`api-ms-win-shcore-scaling-l1-1-1.dll`).
 /// Unregisters for the scale change event registered through RegisterScaleChangeEvent. This function replaces RevokeScaleChangeNotifications.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-unregisterscalechangeevent>
 #cfg(platform="windows")
 pub extern "C" fn unregister_scale_change_event(dw_cookie : UInt64) -> Int32 = "UnregisterScaleChangeEvent"

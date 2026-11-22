@@ -44,7 +44,6 @@ pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pvCallbackCtxt : Int = 8
 ///|
 /// Win32 API `NCryptCloseProtectionDescriptor` (`ncrypt.dll`).
 /// Zeros and frees a protection descriptor object and releases its handle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcloseprotectiondescriptor>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_close_protection_descriptor(h_descriptor : UInt64) -> Int32 = "NCryptCloseProtectionDescriptor"
@@ -54,7 +53,6 @@ pub extern "C" fn n_crypt_close_protection_descriptor(h_descriptor : UInt64) -> 
 /// Retrieves a handle to a protection descriptor object.
 /// - `pwsz_descriptor_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_descriptor`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptcreateprotectiondescriptor>
 #cfg(platform="windows")
 #borrow(ph_descriptor)
@@ -65,7 +63,6 @@ pub extern "C" fn n_crypt_create_protection_descriptor(pwsz_descriptor_string : 
 /// Retrieves a protection descriptor rule string.
 /// - `p_mem_para`: `*NCRYPT_ALLOC_PARA` (addr; optional, 0=NULL)
 /// - `ppv_info`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptgetprotectiondescriptorinfo>
 #cfg(platform="windows")
 #borrow(ppv_info)
@@ -79,7 +76,6 @@ pub extern "C" fn n_crypt_get_protection_descriptor_info(h_descriptor : UInt64, 
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `ppb_protected_blob`: ptr (buffer)
 /// - `pcb_protected_blob`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptprotectsecret>
 #cfg(platform="windows")
 #borrow(ppb_protected_blob, pcb_protected_blob)
@@ -91,7 +87,6 @@ pub extern "C" fn n_crypt_protect_secret(h_descriptor : UInt64, dw_flags : UInt3
 /// - `pwsz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_descriptor_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pc_descriptor_string`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptqueryprotectiondescriptorname>
 #cfg(platform="windows")
 #borrow(pc_descriptor_string)
@@ -102,7 +97,6 @@ pub extern "C" fn n_crypt_query_protection_descriptor_name(pwsz_name : UInt64, p
 /// Registers the display name and the associated rule string for a protection descriptor.
 /// - `pwsz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_descriptor_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptregisterprotectiondescriptorname>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_register_protection_descriptor_name(pwsz_name : UInt64, pwsz_descriptor_string : UInt64, dw_flags : UInt32) -> Int32 = "NCryptRegisterProtectionDescriptorName"
@@ -110,7 +104,6 @@ pub extern "C" fn n_crypt_register_protection_descriptor_name(pwsz_name : UInt64
 ///|
 /// Win32 API `NCryptStreamClose` (`ncrypt.dll`).
 /// Closes a data protection stream object opened by using the NCryptStreamOpenToProtect or NCryptStreamOpenToUnprotect functions.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamclose>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_stream_close(h_stream : UInt64) -> Int32 = "NCryptStreamClose"
@@ -121,7 +114,6 @@ pub extern "C" fn n_crypt_stream_close(h_stream : UInt64) -> Int32 = "NCryptStre
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `p_stream_info`: `*NCRYPT_PROTECT_STREAM_INFO` (buffer)
 /// - `ph_stream`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentoprotect>
 #cfg(platform="windows")
 #borrow(p_stream_info, ph_stream)
@@ -133,7 +125,6 @@ pub extern "C" fn n_crypt_stream_open_to_protect(h_descriptor : UInt64, dw_flags
 /// - `p_stream_info`: `*NCRYPT_PROTECT_STREAM_INFO` (buffer)
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `ph_stream`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamopentounprotect>
 #cfg(platform="windows")
 #borrow(p_stream_info, ph_stream)
@@ -154,7 +145,6 @@ pub extern "C" fn n_crypt_stream_open_to_unprotect_ex(p_stream_info : Bytes, dw_
 /// Win32 API `NCryptStreamUpdate` (`ncrypt.dll`).
 /// Encrypts and decrypts blocks of data.
 /// - `pb_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptstreamupdate>
 #cfg(platform="windows")
 pub extern "C" fn n_crypt_stream_update(h_stream : UInt64, pb_data : UInt64, cb_data : UInt64, f_final : Int32) -> Int32 = "NCryptStreamUpdate"
@@ -168,7 +158,6 @@ pub extern "C" fn n_crypt_stream_update(h_stream : UInt64, pb_data : UInt64, cb_
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `ppb_data`: ptr (buffer)
 /// - `pcb_data`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ncryptprotect/nf-ncryptprotect-ncryptunprotectsecret>
 #cfg(platform="windows")
 #borrow(ppb_data, pcb_data)

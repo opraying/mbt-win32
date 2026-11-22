@@ -64,7 +64,6 @@ pub const RRF_RT_REG_SZ : UInt32 = 2U
 /// Win32 API `AbortSystemShutdownW` (`ADVAPI32.dll`).
 /// Stops a system shutdown that has been initiated. (Unicode)
 /// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-abortsystemshutdownw>
 #cfg(platform="windows")
 pub extern "C" fn abort_system_shutdown_w(lp_machine_name : UInt64) -> Int32 = "AbortSystemShutdownW"
@@ -72,7 +71,6 @@ pub extern "C" fn abort_system_shutdown_w(lp_machine_name : UInt64) -> Int32 = "
 ///|
 /// Win32 API `RegCloseKey` (`ADVAPI32.dll`).
 /// Closes a handle to the specified registry key.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey>
 #cfg(platform="windows")
 pub extern "C" fn reg_close_key_sys(h_key : UInt64) -> UInt32 = "RegCloseKey"
@@ -82,7 +80,6 @@ pub extern "C" fn reg_close_key_sys(h_key : UInt64) -> UInt32 = "RegCloseKey"
 /// Establishes a connection to a predefined registry key on another computer. (Unicode)
 /// - `lp_machine_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `phk_result`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistryw>
 #cfg(platform="windows")
 #borrow(phk_result)
@@ -96,7 +93,6 @@ pub extern "C" fn reg_connect_registry_w(lp_machine_name : UInt64, h_key : UInt6
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `phk_result`: ptr (buffer)
 /// - `lpdw_disposition`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexw>
 #cfg(platform="windows")
 #borrow(phk_result)
@@ -106,7 +102,6 @@ pub extern "C" fn reg_create_key_ex_w(h_key : UInt64, lp_sub_key : UInt64, reser
 /// Win32 API `RegDeleteKeyA` (`ADVAPI32.dll`).
 /// Deletes a subkey and its values. (ANSI)
 /// - `lp_sub_key`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeya>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_key_a(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteKeyA"
@@ -115,7 +110,6 @@ pub extern "C" fn reg_delete_key_a(h_key : UInt64, lp_sub_key : UInt64) -> UInt3
 /// Win32 API `RegDeleteKeyW` (`ADVAPI32.dll`).
 /// Deletes a subkey and its values. (Unicode)
 /// - `lp_sub_key`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyw>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_key_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteKeyW"
@@ -124,7 +118,6 @@ pub extern "C" fn reg_delete_key_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt3
 /// Win32 API `RegDeleteTreeW` (`ADVAPI32.dll`).
 /// Deletes the subkeys and values of the specified key recursively. (Unicode)
 /// - `lp_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreew>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_tree_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt32 = "RegDeleteTreeW"
@@ -133,7 +126,6 @@ pub extern "C" fn reg_delete_tree_w(h_key : UInt64, lp_sub_key : UInt64) -> UInt
 /// Win32 API `RegDeleteValueW` (`ADVAPI32.dll`).
 /// Removes a named value from the specified registry key. (Unicode)
 /// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluew>
 #cfg(platform="windows")
 pub extern "C" fn reg_delete_value_w(h_key : UInt64, lp_value_name : UInt64) -> UInt32 = "RegDeleteValueW"
@@ -141,7 +133,6 @@ pub extern "C" fn reg_delete_value_w(h_key : UInt64, lp_value_name : UInt64) -> 
 ///|
 /// Win32 API `RegDisablePredefinedCacheEx` (`ADVAPI32.dll`).
 /// Disables handle caching for all predefined registry handles for the current process.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcacheex>
 #cfg(platform="windows")
 pub extern "C" fn reg_disable_predefined_cache_ex() -> UInt32 = "RegDisablePredefinedCacheEx"
@@ -155,7 +146,6 @@ pub extern "C" fn reg_disable_predefined_cache_ex() -> UInt32 = "RegDisablePrede
 /// - `lp_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpcch_class`: ptr (addr; optional, 0=NULL)
 /// - `lpft_last_write_time`: `*FILETIME` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexw>
 #cfg(platform="windows")
 #borrow(lpcch_name)
@@ -170,7 +160,6 @@ pub extern "C" fn reg_enum_key_ex_w(h_key : UInt64, dw_index : UInt32, lp_name :
 /// - `lp_type`: ptr (addr; optional, 0=NULL)
 /// - `lp_data`: ptr (addr; optional, 0=NULL)
 /// - `lpcb_data`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluew>
 #cfg(platform="windows")
 #borrow(lpcch_value_name)
@@ -179,7 +168,6 @@ pub extern "C" fn reg_enum_value_w(h_key : UInt64, dw_index : UInt32, lp_value_n
 ///|
 /// Win32 API `RegFlushKey` (`ADVAPI32.dll`).
 /// Writes all the attributes of the specified open registry key into the registry.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey>
 #cfg(platform="windows")
 pub extern "C" fn reg_flush_key_sys(h_key : UInt64) -> UInt32 = "RegFlushKey"
@@ -192,7 +180,6 @@ pub extern "C" fn reg_flush_key_sys(h_key : UInt64) -> UInt32 = "RegFlushKey"
 /// - `pdw_type`: ptr (addr; optional, 0=NULL)
 /// - `pv_data`: ptr (addr; optional, 0=NULL)
 /// - `pcb_data`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluew>
 #cfg(platform="windows")
 pub extern "C" fn reg_get_value_w(hkey : UInt64, lp_sub_key : UInt64, lp_value : UInt64, dw_flags : UInt32, pdw_type : UInt64, pv_data : UInt64, pcb_data : UInt64) -> UInt32 = "RegGetValueW"
@@ -202,7 +189,6 @@ pub extern "C" fn reg_get_value_w(hkey : UInt64, lp_sub_key : UInt64, lp_value :
 /// Opens the specified registry key. Note that key names are not case sensitive. (ANSI)
 /// - `lp_sub_key`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `phk_result`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexa>
 #cfg(platform="windows")
 #borrow(phk_result)
@@ -213,7 +199,6 @@ pub extern "C" fn reg_open_key_ex_a(h_key : UInt64, lp_sub_key : UInt64, ul_opti
 /// Opens the specified registry key. Note that key names are not case sensitive. (Unicode)
 /// - `lp_sub_key`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `phk_result`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw>
 #cfg(platform="windows")
 #borrow(phk_result)
@@ -227,7 +212,6 @@ pub extern "C" fn reg_open_key_ex_w(h_key : UInt64, lp_sub_key : UInt64, ul_opti
 /// - `lp_type`: ptr (addr; optional, 0=NULL)
 /// - `lp_data`: ptr (addr; optional, 0=NULL)
 /// - `lpcb_data`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexw>
 #cfg(platform="windows")
 pub extern "C" fn reg_query_value_ex_w(h_key : UInt64, lp_value_name : UInt64, lp_reserved : UInt64, lp_type : UInt64, lp_data : UInt64, lpcb_data : UInt64) -> UInt32 = "RegQueryValueExW"
@@ -237,7 +221,6 @@ pub extern "C" fn reg_query_value_ex_w(h_key : UInt64, lp_value_name : UInt64, l
 /// Sets the data and type of a specified value under a registry key. (Unicode)
 /// - `lp_value_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_data`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexw>
 #cfg(platform="windows")
 pub extern "C" fn reg_set_value_ex_w(h_key : UInt64, lp_value_name : UInt64, reserved : UInt32, dw_type : UInt32, lp_data : UInt64, cb_data : UInt32) -> UInt32 = "RegSetValueExW"

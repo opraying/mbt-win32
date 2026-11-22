@@ -1,6 +1,11 @@
 ///|
-fn typed_m(name : String, ret : TypeIr, params : Array[ParamIr]) -> MethodIr {
-  { name, dll: "KERNEL32.dll", ret, params }
+fn typed_m(
+  name : String,
+  ret : TypeIr,
+  params : Array[ParamIr],
+  ret_flags? : Int = 0,
+) -> MethodIr {
+  { name, dll: "KERNEL32.dll", ret, ret_flags, params }
 }
 
 ///|
@@ -196,4 +201,56 @@ test "typed: [Out] string / array buffers stay caller-sized; optionals go last" 
   assert_eq(strip_hungarian("pwz_base_url"), "base_url")
   assert_eq(strip_hungarian("h_wnd"), "hwnd")
   assert_eq(strip_hungarian("w_param"), "w_param")
+}
+
+///|
+test "typed: RAIIFree(CloseHandle) maps HANDLE returns and params to OwnedHandle (W2)" {
+  let ev = typed_m(
+    "CreateEventW",
+    ty_named("isize", "HANDLE"),
+    [
+      make_param("lpEventAttributes", ty_ptr(ty_void()), flags=PARAM_FLAG_OPTIONAL),
+      make_param("bManualReset", ty_named("i4", "BOOL")),
+      make_param("bInitialState", ty_named("i4", "BOOL")),
+      make_param("lpName", pwstr(), flags=PARAM_FLAG_OPTIONAL),
+    ],
+    ret_flags=PARAM_FLAG_RAII_CLOSE_HANDLE,
+  )
+  let ev_out = emit_typed_wrapper(ev, "create_event", "create_event_w", true).unwrap()
+  assert_true(
+    ev_out.contains(
+      "pub fn create_event(manual_reset : Bool, initial_state : Bool, event_attributes? : UInt64 = 0UL, name? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {",
+    ),
+  )
+  assert_true(ev_out.contains("@Win32Runtime.OwnedHandle::from_raw_checked("))
+  let ch = typed_m("CloseHandle", ty_named("i4", "BOOL"), [
+    make_param("hObject", ty_named("isize", "HANDLE"), flags=PARAM_FLAG_RAII_CLOSE_HANDLE),
+  ])
+  let ch_out = emit_typed_wrapper(ch, "close_handle", "close_handle_sys", true).unwrap()
+  assert_true(
+    ch_out.contains(
+      "pub fn close_handle(object : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {",
+    ),
+  )
+  assert_true(ch_out.contains("@Win32Runtime.unwrap_win32(object.close())"))
+  let se = typed_m("SetEvent", ty_named("i4", "BOOL"), [
+    make_param("hEvent", ty_named("isize", "HANDLE"), flags=PARAM_FLAG_RAII_CLOSE_HANDLE),
+  ])
+  let se_out = emit_typed_wrapper(se, "set_event", "set_event_sys", true).unwrap()
+  assert_true(se_out.contains("pub fn set_event(event : @Win32Runtime.OwnedHandle) -> Unit"))
+  assert_true(se_out.contains("defer @Win32Runtime.keep_alive_handle(event)"))
+  assert_true(se_out.contains("set_event_sys(event.raw())"))
+  // DoNotRelease stays UInt64.
+  let cp = typed_m(
+    "GetCurrentProcess",
+    ty_named("isize", "HANDLE"),
+    [],
+    ret_flags=PARAM_FLAG_DO_NOT_RELEASE,
+  )
+  let cp_out = emit_typed_wrapper(cp, "get_current_process", "get_current_process_sys", true).unwrap()
+  assert_true(cp_out.contains("-> UInt64 raise @Win32Runtime.Win32Failure"))
+  assert_false(cp_out.contains("OwnedHandle"))
+  // Lazy typed wrapper emits _available() twin (W8).
+  let lazy_out = emit_typed_wrapper(se, "set_event", "set_event_sys", true, sys_raises=true).unwrap()
+  assert_true(lazy_out.contains("pub fn set_event_available() -> Bool"))
 }

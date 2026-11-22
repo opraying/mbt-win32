@@ -2176,6 +2176,8 @@ static void collect_com_sig_typedefs(const Winmd *w, char **ifilt, int ni,
 /* [NativeArrayInfo] / [MemorySize]: the pointer is a caller-sized buffer,
  * never a single scalar. */
 #define PARAM_FLAG_ARRAY 0x20000u
+#define PARAM_FLAG_RAII_CLOSE_HANDLE 0x40000u
+#define PARAM_FLAG_DO_NOT_RELEASE 0x80000u
 
 static void wir_u8(Buf *b, uint8_t v) { bputc(b, (char)v); }
 static void wir_u16(Buf *b, uint16_t v) {
@@ -2200,8 +2202,9 @@ static void buf_append(Buf *dst, const Buf *src) {
 }
 
 /* Per-winmd memo (TypeRef -> TypeDef, Param -> reserved). Keyed by table shape. */
-static uint32_t *g_tr_memo = NULL;      /* 1-based; 0 unset, 0xffffffff none */
-static uint8_t *g_param_reserved = NULL; /* 1-based Param rows */
+static uint32_t *g_tr_memo = NULL;       /* 1-based; 0 unset, 0xffffffff none */
+static uint8_t *g_param_reserved = NULL;  /* 1-based Param rows */
+static uint8_t *g_typedef_raii_close = NULL; /* 1-based TypeDef rows */
 static uint32_t g_memo_key[4] = {0, 0, 0, 0};
 
 static void memo_sync(const Winmd *w) {
@@ -2209,9 +2212,10 @@ static void memo_sync(const Winmd *w) {
   key[0] = rows(w, T_TypeRef); key[1] = rows(w, T_TypeDef);
   key[2] = rows(w, T_Param); key[3] = w->strings_sz;
   if (memcmp(key, g_memo_key, sizeof(key)) == 0 && g_tr_memo) return;
-  free(g_tr_memo); free(g_param_reserved);
+  free(g_tr_memo); free(g_param_reserved); free(g_typedef_raii_close);
   g_tr_memo = (uint32_t *)calloc((size_t)key[0] + 1u, sizeof(uint32_t));
   g_param_reserved = NULL;
+  g_typedef_raii_close = NULL;
   memcpy(g_memo_key, key, sizeof(key));
 }
 
@@ -2227,16 +2231,32 @@ static uint32_t typeref_td_cached(const Winmd *w, uint32_t tr) {
   return g_tr_memo[tr] == 0xffffffffu ? 0u : g_tr_memo[tr];
 }
 
-/* Build the Param attribute bitmap (1 = [Reserved], 2 = [NativeArrayInfo] or
- * [MemorySize]) in one CustomAttribute pass. */
+/* Decode ECMA-335 CustomAttribute SerString argument; returns 1 if equal to `want`. */
+static int ca_blob_eq_str(const Winmd *w, uint32_t val_idx, const char *want) {
+  uint32_t blen = 0, slen = 0;
+  const uint8_t *blob = blob_at(w, val_idx, &blen);
+  const uint8_t *bp, *bend;
+  size_t wlen = strlen(want);
+  if (!blob || blen < 3u || blob[0] != 0x01u || blob[1] != 0x00u) return 0;
+  bp = blob + 2;
+  bend = blob + blen;
+  if (bp >= bend || *bp == 0xffu) return 0;
+  if (dec_u(&bp, bend, &slen)) return 0;
+  return slen == wlen && (size_t)(bend - bp) >= wlen && memcmp(bp, want, wlen) == 0;
+}
+
+/* Build the Param attribute bitmap (1=[Reserved], 2=[NativeArrayInfo]/[MemorySize],
+ * 4=[DoNotRelease]/non-CloseHandle RAIIFree, 8=[RAIIFree("CloseHandle")]) and
+ * TypeDef RAIIFree("CloseHandle") table in one CustomAttribute pass. */
 static void build_param_reserved(const Winmd *w) {
   uint32_t nca = rows(w, T_CustomAttribute), np = rows(w, T_Param);
   uint32_t ntdef = rows(w, T_TypeDef);
-  uint32_t hca_max, has_ca, ca_type, mrp_sz, i;
+  uint32_t hca_max, has_ca, ca_type, mrp_sz, B = bsz(w), i;
   memo_sync(w);
-  if (g_param_reserved) return;
-  g_param_reserved = (uint8_t *)calloc((size_t)np + 1u, 1u);
-  if (!g_param_reserved) return;
+  if (g_param_reserved && g_typedef_raii_close) return;
+  if (!g_param_reserved) g_param_reserved = (uint8_t *)calloc((size_t)np + 1u, 1u);
+  if (!g_typedef_raii_close) g_typedef_raii_close = (uint8_t *)calloc((size_t)ntdef + 1u, 1u);
+  if (!g_param_reserved || !g_typedef_raii_close) return;
   hca_max = max3(rows(w, T_MethodDef), rows(w, T_Field), rows(w, T_TypeRef));
   hca_max = max3(hca_max, ntdef, np);
   hca_max = max3(hca_max, rows(w, T_Module), rows(w, T_ModuleRef));
@@ -2250,9 +2270,11 @@ static void build_param_reserved(const Winmd *w) {
   for (i = 0; i < nca; i++) {
     const uint8_t *row = w->tdata[T_CustomAttribute] + (size_t)i * w->rsz[T_CustomAttribute];
     uint32_t parent = ridx(row, has_ca);
+    uint32_t ptag = parent & 0x1fu;
     uint32_t pidx = parent >> 5, catype, cidx;
     const char *aname = "";
-    if ((parent & 0x1fu) != 4u || pidx < 1u || pidx > np) continue; /* Param */
+    if (!((ptag == 4u && pidx >= 1u && pidx <= np) ||
+          (ptag == 3u && pidx >= 1u && pidx <= ntdef))) continue;
     catype = ridx(row + has_ca, ca_type);
     cidx = catype >> 3;
     if ((catype & 7u) == 3u && cidx >= 1u && cidx <= rows(w, T_MemberRef)) {
@@ -2262,10 +2284,24 @@ static void build_param_reserved(const Winmd *w) {
       if ((mcls & 7u) == 0u) aname = typedef_name_at(w, midx);
       else if ((mcls & 7u) == 1u) aname = typeref_name_at(w, midx);
     }
-    if (strcmp(aname, "ReservedAttribute") == 0) g_param_reserved[pidx] |= 1u;
-    else if (strcmp(aname, "NativeArrayInfoAttribute") == 0 ||
-             strcmp(aname, "MemorySizeAttribute") == 0)
-      g_param_reserved[pidx] |= 2u;
+    if (ptag == 4u) {
+      if (strcmp(aname, "ReservedAttribute") == 0) g_param_reserved[pidx] |= 1u;
+      else if (strcmp(aname, "NativeArrayInfoAttribute") == 0 ||
+               strcmp(aname, "MemorySizeAttribute") == 0)
+        g_param_reserved[pidx] |= 2u;
+      else if (strcmp(aname, "DoNotReleaseAttribute") == 0)
+        g_param_reserved[pidx] |= 4u;
+      else if (strcmp(aname, "RAIIFreeAttribute") == 0) {
+        uint32_t val_idx = ridx(row + has_ca + ca_type, B);
+        if (ca_blob_eq_str(w, val_idx, "CloseHandle")) g_param_reserved[pidx] |= 8u;
+        else g_param_reserved[pidx] |= 4u;
+      }
+    } else if (ptag == 3u && strcmp(aname, "RAIIFreeAttribute") == 0) {
+      uint32_t val_idx = ridx(row + has_ca + ca_type, B);
+      if (ca_blob_eq_str(w, val_idx, "CloseHandle")) {
+        g_typedef_raii_close[pidx] = 1u;
+      }
+    }
   }
 }
 
@@ -2282,6 +2318,8 @@ static uint32_t param_flags_seq(const Winmd *w, uint32_t param_start,
     build_param_reserved(w);
     if (g_param_reserved && (g_param_reserved[pi] & 1u)) flags |= PARAM_FLAG_RESERVED;
     if (g_param_reserved && (g_param_reserved[pi] & 2u)) flags |= PARAM_FLAG_ARRAY;
+    if (g_param_reserved && (g_param_reserved[pi] & 4u)) flags |= PARAM_FLAG_DO_NOT_RELEASE;
+    if (g_param_reserved && (g_param_reserved[pi] & 8u)) flags |= PARAM_FLAG_RAII_CLOSE_HANDLE;
     return flags;
   }
   return 0;
@@ -2406,28 +2444,67 @@ static int tw_type(const Winmd *w, const uint8_t **pp, const uint8_t *end, Buf *
   return 0;
 }
 
-/* Method signature -> JSON {"cc":0,"ret":T,"params":[{"name","flags","ty"}...]}
- * or WIR (ret T, u32 n, (str name, u32 flags, T)...). Writes into a scratch
- * buffer so a malformed blob never leaves a half-written record. */
+/* Check whether a top-level signature slot resolves to a TypeDef marked [RAIIFree("CloseHandle")]. */
+static int tw_top_raii_close(const Winmd *w, const uint8_t *p, const uint8_t *end) {
+  uint8_t et;
+  uint32_t coded, tag, idx, td = 0;
+  build_param_reserved(w);
+  if (!g_typedef_raii_close) return 0;
+  while (p < end && (*p == 0x1fu || *p == 0x20u)) {
+    uint32_t dummy;
+    p++;
+    if (dec_u(&p, end, &dummy)) return 0;
+  }
+  if (p >= end) return 0;
+  et = *p++;
+  if (et != 0x11u) return 0;
+  if (dec_u(&p, end, &coded)) return 0;
+  tag = coded & 3u;
+  idx = coded >> 2;
+  if (tag == 0u && idx >= 1u && idx <= rows(w, T_TypeDef)) td = idx;
+  else if (tag == 1u && idx >= 1u && idx <= rows(w, T_TypeRef)) td = typeref_td_cached(w, idx);
+  if (td >= 1u && td <= rows(w, T_TypeDef)) {
+    return g_typedef_raii_close[td] ? 1 : 0;
+  }
+  return 0;
+}
+
+/* Method signature -> JSON {"cc":0,"ret":T,"ret_flags":F,"params":[{"name","flags","ty"}...]}
+ * or WIR (ret T, u32 ret_flags, u32 n, (str name, u32 flags, T)...); COM mode omits ret_flags. */
 static int sig_write(const Winmd *w, uint32_t blob_idx, Buf *out, int mode,
-                     uint32_t param_start, uint32_t param_end) {
-  uint32_t blen = 0, nparams, i;
+                     int is_com, uint32_t param_start, uint32_t param_end) {
+  uint32_t blen = 0, nparams, i, ret_flags = 0;
   const uint8_t *p = blob_at(w, blob_idx, &blen), *end;
   Buf b = {0};
   if (!p || blen < 2) return -1;
   end = p + blen; p++;
   if (dec_u(&p, end, &nparams)) return -1;
+  if (!is_com) {
+    ret_flags = param_flags_seq(w, param_start, param_end, 0);
+    if (tw_top_raii_close(w, p, end) && !(ret_flags & PARAM_FLAG_DO_NOT_RELEASE)) {
+      ret_flags |= PARAM_FLAG_RAII_CLOSE_HANDLE;
+    }
+  }
   if (mode) {
     if (tw_type(w, &p, end, &b, mode, NULL, 0)) goto fail;
+    if (!is_com) wir_u32(&b, ret_flags);
     wir_u32(&b, nparams);
   } else {
     bputs(&b, "{\"cc\":0,\"ret\":");
     if (tw_type(w, &p, end, &b, mode, NULL, 0)) goto fail;
+    if (!is_com) {
+      char rbuf[24];
+      snprintf(rbuf, sizeof(rbuf), "%u", (unsigned)ret_flags);
+      bputs(&b, ",\"ret_flags\":"); bputs(&b, rbuf);
+    }
     bputs(&b, ",\"params\":[");
   }
   for (i = 0; i < nparams; i++) {
     const char *pname = param_name_seq(w, param_start, param_end, i + 1);
     uint32_t flags = param_flags_seq(w, param_start, param_end, i + 1);
+    if (!is_com && tw_top_raii_close(w, p, end) && !(flags & PARAM_FLAG_DO_NOT_RELEASE)) {
+      flags |= PARAM_FLAG_RAII_CLOSE_HANDLE;
+    }
     if (mode) {
       wir_str(&b, pname ? pname : "");
       wir_u32(&b, flags);
@@ -2454,19 +2531,19 @@ fail:
 
 static int emit_sig(const Winmd *w, uint32_t blob_idx, Buf *b,
                     uint32_t param_start, uint32_t param_end) {
-  return sig_write(w, blob_idx, b, 0, param_start, param_end);
+  return sig_write(w, blob_idx, b, 0, 0, param_start, param_end);
 }
 static int com_emit_sig(const Winmd *w, uint32_t blob_idx, Buf *b,
                         uint32_t param_start, uint32_t param_end) {
-  return sig_write(w, blob_idx, b, 0, param_start, param_end);
+  return sig_write(w, blob_idx, b, 0, 1, param_start, param_end);
 }
 static int wir_sig(const Winmd *w, uint32_t blob_idx, Buf *b,
                    uint32_t param_start, uint32_t param_end) {
-  return sig_write(w, blob_idx, b, 1, param_start, param_end);
+  return sig_write(w, blob_idx, b, 1, 0, param_start, param_end);
 }
 static int com_wir_sig(const Winmd *w, uint32_t blob_idx, Buf *b,
                        uint32_t param_start, uint32_t param_end) {
-  return sig_write(w, blob_idx, b, 1, param_start, param_end);
+  return sig_write(w, blob_idx, b, 1, 1, param_start, param_end);
 }
 
 static char **split_csv(char *s, int *out_n) {
@@ -3647,8 +3724,9 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       wir_str(&b, name);
       wir_str(&b, dll);
       if (wir_sig(&w, sig_idx, &b, param_start, param_end) != 0) {
-        /* void ret, 0 params */
+        /* void ret, 0 ret_flags, 0 params */
         wir_str(&b, "void"); wir_str(&b, ""); wir_u8(&b, 0);
+        wir_u32(&b, 0);
         wir_u32(&b, 0);
       }
     }

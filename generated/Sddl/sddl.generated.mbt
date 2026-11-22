@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Sddl"
 /// Converts a security descriptor to a string format. You can use the string format to store or transmit the security descriptor. (ANSI)
 /// - `string_security_descriptor`: ptr (buffer)
 /// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptora>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
@@ -21,7 +20,6 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_a(se
 /// Converts a security descriptor to a string format. You can use the string format to store or transmit the security descriptor. (Unicode)
 /// - `string_security_descriptor`: ptr (buffer)
 /// - `string_security_descriptor_len`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsecuritydescriptortostringsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(string_security_descriptor)
@@ -31,7 +29,6 @@ pub extern "C" fn convert_security_descriptor_to_string_security_descriptor_w(se
 /// Win32 API `ConvertSidToStringSidA` (`ADVAPI32.dll`).
 /// Converts a security identifier (SID) to a string format suitable for display, storage, or transmission. (ANSI)
 /// - `string_sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsida>
 #cfg(platform="windows")
 #borrow(string_sid)
@@ -41,7 +38,6 @@ pub extern "C" fn convert_sid_to_string_sid_a(sid : UInt64, string_sid : Bytes) 
 /// Win32 API `ConvertSidToStringSidW` (`ADVAPI32.dll`).
 /// Converts a security identifier (SID) to a string format suitable for display, storage, or transmission. (Unicode)
 /// - `string_sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertsidtostringsidw>
 #cfg(platform="windows")
 #borrow(string_sid)
@@ -53,7 +49,6 @@ pub extern "C" fn convert_sid_to_string_sid_w(sid : UInt64, string_sid : Bytes) 
 /// - `string_security_descriptor`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `security_descriptor`: ptr (buffer)
 /// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptora>
 #cfg(platform="windows")
 #borrow(security_descriptor)
@@ -65,7 +60,6 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_a(st
 /// - `string_security_descriptor`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `security_descriptor`: ptr (buffer)
 /// - `security_descriptor_size`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(security_descriptor)
@@ -76,7 +70,6 @@ pub extern "C" fn convert_string_security_descriptor_to_security_descriptor_w(st
 /// Converts a string-format security identifier (SID) into a valid, functional SID. You can use this function to retrieve a SID that the ConvertSidToStringSid function converted to string format. (ANSI)
 /// - `string_sid`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosida>
 #cfg(platform="windows")
 #borrow(sid)
@@ -87,7 +80,6 @@ pub extern "C" fn convert_string_sid_to_sid_a(string_sid : UInt64, sid : Bytes) 
 /// Converts a string-format security identifier (SID) into a valid, functional SID. You can use this function to retrieve a SID that the ConvertSidToStringSid function converted to string format. (Unicode)
 /// - `string_sid`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sid`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sddl/nf-sddl-convertstringsidtosidw>
 #cfg(platform="windows")
 #borrow(sid)

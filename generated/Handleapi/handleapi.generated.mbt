@@ -12,7 +12,6 @@ pub const HANDLE_FLAG_INHERIT : UInt32 = 1U
 ///|
 /// Win32 API `CloseHandle` (`KERNEL32.dll`).
 /// Closes an open object handle.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
 pub extern "C" fn close_handle_sys(h_object : UInt64) -> Int32 = "CloseHandle"
@@ -21,7 +20,6 @@ pub extern "C" fn close_handle_sys(h_object : UInt64) -> Int32 = "CloseHandle"
 /// Win32 API `DuplicateHandle` (`KERNEL32.dll`).
 /// Duplicates an object handle.
 /// - `lp_target_handle`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-duplicatehandle>
 #cfg(platform="windows")
 #borrow(lp_target_handle)
@@ -31,7 +29,6 @@ pub extern "C" fn duplicate_handle(h_source_process_handle : UInt64, h_source_ha
 /// Win32 API `GetHandleInformation` (`KERNEL32.dll`).
 /// Retrieves certain properties of an object handle.
 /// - `lpdw_flags`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-gethandleinformation>
 #cfg(platform="windows")
 #borrow(lpdw_flags)
@@ -40,7 +37,6 @@ pub extern "C" fn get_handle_information(h_object : UInt64, lpdw_flags : Bytes) 
 ///|
 /// Win32 API `SetHandleInformation` (`KERNEL32.dll`).
 /// Sets certain properties of an object handle.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-sethandleinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw_flags : UInt32) -> Int32 = "SetHandleInformation"
@@ -52,13 +48,13 @@ pub extern "C" fn set_handle_information(h_object : UInt64, dw_mask : UInt32, dw
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/handleapi/nf-handleapi-closehandle>
 #cfg(platform="windows")
-pub fn close_handle(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_handle_sys(object))
+pub fn close_handle(object : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.unwrap_win32(object.close())
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_handle(object : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_handle(object : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(object)
   @Win32Runtime.raise_not_implemented()
 }

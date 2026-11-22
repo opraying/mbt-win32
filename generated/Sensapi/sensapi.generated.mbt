@@ -29,7 +29,6 @@ pub const OFF_QOCINFO_dwOutSpeed : Int = 12
 /// The IsDestinationReachable function determines whether or not a specified destination can be reached, and provides Quality of Connection (QOC) information for a destination. (Unicode)
 /// - `lpsz_destination`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_qoc_info`: `*QOCINFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isdestinationreachablew>
 #cfg(platform="windows")
 #borrow(lp_qoc_info)
@@ -39,7 +38,6 @@ pub extern "C" fn is_destination_reachable_w(lpsz_destination : UInt64, lp_qoc_i
 /// Win32 API `IsNetworkAlive` (`SensApi.dll`).
 /// The IsNetworkAlive function determines whether or not a local system is connected to a network, and identifies the type of network connection, for example, a LAN, WAN, or both.
 /// - `lpdw_flags`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/sensapi/nf-sensapi-isnetworkalive>
 #cfg(platform="windows")
 #borrow(lpdw_flags)

@@ -713,7 +713,7 @@ pub const WS_VISIBLE : UInt32 = 268435456
 pub const WS_VSCROLL : UInt32 = 2097152
 
 #deprecated
-pub fn beep(UInt32) -> Result[Unit, UInt32]
+pub fn beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn child_windows(UInt64) -> Array[UInt64] raise @Win32Runtime.Win32Failure
 
@@ -747,9 +747,12 @@ pub fn frame_rect_with(UInt64, @Win32Runtime.Rect, UInt64) -> Unit raise @Win32R
 
 pub fn gdi_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn get_window_text(UInt64) -> String
 
 pub fn gui_resources(UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn is_window(UInt64) -> Bool
 
 pub fn live_window_classes() -> Int32
 
@@ -768,15 +771,17 @@ pub fn post_quit(Int32) -> Unit
 
 pub fn pump_messages() -> Int32?
 
+pub fn run_app(String, on_create~ : (Window) -> Unit raise @Win32Runtime.Win32Failure, on_message? : (UInt64, UInt32, UInt64, UInt64) -> Int64, rect? : @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn run_message_loop() -> Int32 raise @Win32Runtime.Win32Failure
 
 #deprecated
-pub fn set_cursor(Int32, Int32) -> Result[Unit, UInt32]
+pub fn set_cursor(Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_cursor_pos(Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
-pub fn set_foreground(UInt64) -> Result[Unit, UInt32]
+pub fn set_foreground(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_foreground_window(UInt64) -> Bool
 
@@ -792,15 +797,26 @@ pub fn top_level_windows() -> Array[UInt64] raise @Win32Runtime.Win32Failure
 
 pub fn user_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
 
+#deprecated
 pub fn window_is(UInt64) -> Bool
 
 pub fn window_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+
+pub fn window_text(UInt64) -> String
 
 pub fn[T] with_window_class(String, (UInt64, UInt32, UInt64, UInt64) -> Int64, (WindowClass) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 
 // Errors
 
 // Types and methods
+pub struct Control {
+  // private fields
+}
+pub fn Control::click(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::hwnd(Self) -> UInt64
+pub fn Control::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::text(Self) -> String raise @Win32Runtime.Win32Failure
+
 pub(all) struct MINMAXINFO {
   pt_reserved : POINT
   pt_max_size : POINT
@@ -919,17 +935,23 @@ pub fn TRACKMOUSEEVENT::zero() -> Self
 pub struct Window {
   // private fields
 }
+pub fn Window::add_button(Self, String, on_click~ : () -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::add_label(Self, String, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::bounds(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 pub fn Window::class_name(Self) -> String
 pub fn Window::client_rect(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 pub fn Window::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
 pub fn Window::create(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
 pub fn Window::dpi(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+#deprecated
 pub fn Window::get_title(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn Window::hwnd(Self) -> UInt64
 pub fn Window::invalidate(Self, erase? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::is_alive(Self) -> Bool
 pub fn Window::kill_timer(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::new(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::on_message(Self, UInt32, (UInt64, UInt64) -> Int64?) -> @Win32Runtime.Subscription
 pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure
@@ -937,6 +959,7 @@ pub fn Window::set_bounds(Self, @Win32Runtime.Rect) -> Unit raise @Win32Runtime.
 pub fn Window::set_timer(Self, UInt64, UInt32, on_tick? : () -> Unit) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::set_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::show(Self, cmd? : Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn Window::title(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn Window::update(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn[T] Window::with_dc(Self, (UInt64) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 

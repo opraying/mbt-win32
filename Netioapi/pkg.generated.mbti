@@ -206,7 +206,7 @@ pub const SIZEOF_NL_NETWORK_CONNECTIVITY_HINT : Int32 = 8
 
 pub const WIN32_PACKAGE : String = "Netioapi"
 
-pub fn cancel_mib_change_notify2(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn cancel_mib_change_notify2(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn convert_interface_alias_to_luid(String, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -229,6 +229,8 @@ pub fn get_if_entry2(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 pub fn get_if_table2() -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn get_network_connectivity_hint(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_network_connectivity_hint_available() -> Bool
 
 pub fn set_current_thread_compartment_id(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 

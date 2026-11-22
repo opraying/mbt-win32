@@ -43,6 +43,7 @@ test "emit_create_event_a_null_abi" {
         name: "CreateEventA",
         dll: "KERNEL32.dll",
         ret: ty_simple("usize"),
+        ret_flags: 0,
         params: [
           {
             name: "lpEventAttributes",
@@ -107,6 +108,7 @@ test "emit_methods_sorted_by_name" {
         name: "WaitForSingleObject",
         dll: "KERNEL32.dll",
         ret: ty_simple("u4"),
+        ret_flags: 0,
         params: [
           { name: "hHandle", ty: ty_simple("usize"), flags: 0 },
           { name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0 },
@@ -116,12 +118,14 @@ test "emit_methods_sorted_by_name" {
         name: "Sleep",
         dll: "KERNEL32.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [{ name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0 }],
       },
       {
         name: "CreateEventA",
         dll: "KERNEL32.dll",
         ret: ty_simple("usize"),
+        ret_flags: 0,
         params: [],
       },
     ],
@@ -169,6 +173,7 @@ test "emit_coord_by_value_abi" {
         name: "SetConsoleCursorPosition",
         dll: "KERNEL32.dll",
         ret: ty_valuetype("BOOL"),
+        ret_flags: 0,
         params: [
           { name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0 },
           { name: "dwCursorPosition", ty: ty_valuetype("COORD"), flags: 0 },
@@ -178,6 +183,7 @@ test "emit_coord_by_value_abi" {
         name: "GetLargestConsoleWindowSize",
         dll: "KERNEL32.dll",
         ret: ty_valuetype("COORD"),
+        ret_flags: 0,
         params: [{ name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0 }],
       },
     ],
@@ -220,12 +226,14 @@ test "emit_small_rect_and_point_by_value" {
         name: "FakeSmallRectIn",
         dll: "KERNEL32.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [{ name: "rc", ty: ty_valuetype("SMALL_RECT"), flags: 0 }],
       },
       {
         name: "FakePointRet",
         dll: "USER32.dll",
         ret: ty_valuetype("POINT"),
+        ret_flags: 0,
         params: [],
       },
     ],

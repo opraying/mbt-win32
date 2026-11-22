@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Winnetwk"
 /// Win32 API `WNetCancelConnection2A` (`MPR.dll`).
 /// The WNetCancelConnection2 function cancels an existing network connection. You can also call the function to remove remembered network connections that are not currently connected. (ANSI)
 /// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnection2a>
 #cfg(platform="windows")
 pub extern "C" fn w_net_cancel_connection2a(lp_name : UInt64, dw_flags : UInt32, f_force : Int32) -> UInt32 = "WNetCancelConnection2A"
@@ -18,7 +17,6 @@ pub extern "C" fn w_net_cancel_connection2a(lp_name : UInt64, dw_flags : UInt32,
 /// Win32 API `WNetCancelConnection2W` (`MPR.dll`).
 /// The WNetCancelConnection2 function cancels an existing network connection. You can also call the function to remove remembered network connections that are not currently connected. (Unicode)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnection2w>
 #cfg(platform="windows")
 pub extern "C" fn w_net_cancel_connection2w(lp_name : UInt64, dw_flags : UInt32, f_force : Int32) -> UInt32 = "WNetCancelConnection2W"
@@ -27,7 +25,6 @@ pub extern "C" fn w_net_cancel_connection2w(lp_name : UInt64, dw_flags : UInt32,
 /// Win32 API `WNetCancelConnectionA` (`MPR.dll`).
 /// The WNetCancelConnection function cancels an existing network connection. (ANSI)
 /// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnectiona>
 #cfg(platform="windows")
 pub extern "C" fn w_net_cancel_connection_a(lp_name : UInt64, f_force : Int32) -> UInt32 = "WNetCancelConnectionA"
@@ -36,7 +33,6 @@ pub extern "C" fn w_net_cancel_connection_a(lp_name : UInt64, f_force : Int32) -
 /// Win32 API `WNetCancelConnectionW` (`MPR.dll`).
 /// The WNetCancelConnection function cancels an existing network connection. (Unicode)
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcancelconnectionw>
 #cfg(platform="windows")
 pub extern "C" fn w_net_cancel_connection_w(lp_name : UInt64, f_force : Int32) -> UInt32 = "WNetCancelConnectionW"
@@ -44,7 +40,6 @@ pub extern "C" fn w_net_cancel_connection_w(lp_name : UInt64, f_force : Int32) -
 ///|
 /// Win32 API `WNetCloseEnum` (`MPR.dll`).
 /// The WNetCloseEnum function ends a network resource enumeration started by a call to the WNetOpenEnum function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetcloseenum>
 #cfg(platform="windows")
 pub extern "C" fn w_net_close_enum(h_enum : UInt64) -> UInt32 = "WNetCloseEnum"
@@ -55,7 +50,6 @@ pub extern "C" fn w_net_close_enum(h_enum : UInt64) -> UInt32 = "WNetCloseEnum"
 /// - `lp_local_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_remote_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpn_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetconnectiona>
 #cfg(platform="windows")
 #borrow(lpn_length)
@@ -67,7 +61,6 @@ pub extern "C" fn w_net_get_connection_a(lp_local_name : UInt64, lp_remote_name 
 /// - `lp_local_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_remote_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpn_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetconnectionw>
 #cfg(platform="windows")
 #borrow(lpn_length)
@@ -79,7 +72,6 @@ pub extern "C" fn w_net_get_connection_w(lp_local_name : UInt64, lp_remote_name 
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_user_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lpn_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetusera>
 #cfg(platform="windows")
 #borrow(lpn_length)
@@ -91,7 +83,6 @@ pub extern "C" fn w_net_get_user_a(lp_name : UInt64, lp_user_name : UInt64, lpn_
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_user_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpn_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winnetwk/nf-winnetwk-wnetgetuserw>
 #cfg(platform="windows")
 #borrow(lpn_length)

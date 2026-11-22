@@ -251,7 +251,8 @@ generated idiomatic wrapper whose signature comes from winmd metadata
 | other `[Optional]` pointer, `*flags` integer | labelled optional, default 0 |
 | `[Out]` scalar / handle pointer (`DWORD*`, `PHKEY`, `LARGE_INTEGER*`) | returned (up to 6, as a tuple) |
 | `[Out] PWSTR` / `PSTR` buffer, `[Out]` pointer with `[NativeArrayInfo]` / `[MemorySize]` | caller-sized `FixedArray[Byte]` (`name? : FixedArray[Byte]` when `[Optional]`; `@Win32Runtime.wide_buffer(units)` makes one, `from_wide_fixed` / `from_cstr_fixed` decode it), kept alive with `keep_alive_fixed(_opt)`; never decoded as a scalar. Optional out-scalar scratch is a `FixedArray` too. The Sys externs keep `UInt64` / `Bytes`. |
-| `BOOL` / `BOOLEAN` / `H*` / pointer return + `SetLastError` | `raise Win32Failure` (`check_win32_bool` / `check_win32_handle`) |
+| `BOOL` / `BOOLEAN` / `H*` / pointer return + `SetLastError` | `raise Win32Failure` (`check_win32_bool` / `check_win32_handle`, or `@Win32Runtime.OwnedHandle::from_raw_checked` when `[RAIIFree("CloseHandle")]` applies without `[DoNotRelease]`) |
+| `HANDLE` in-param with `[RAIIFree("CloseHandle")]` | `@Win32Runtime.OwnedHandle` (`@Win32Runtime.OwnedHandle?` if `[Optional]`; `CloseHandle` calls `unwrap_win32(object.close())`) |
 | `HRESULT` / `WIN32_ERROR` / `NTSTATUS` / `CONFIGRET` | `raise Win32Failure` (`check_hresult` / `check_win32_error` / `check_ntstatus` / `check_configret`) |
 | `BOOL` without `SetLastError` | `Bool`; with `[Out]` values: `T?` (`Some` when `TRUE`) |
 | any other value with `[Out]` values | `(ret, outs…)` |
@@ -267,7 +268,7 @@ unless that yields a keyword or a duplicate. Every wrapper has a non-Windows twi
 `ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
 Unprojectable entries and name collisions stop the generator. Hand-written
 `try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
-`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 25.
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 27 (`IR_CACHE_SCHEMA` is `wir12`).
 
 ### Minimum OS (`windows-target.toml`, `[since]`)
 
@@ -278,10 +279,7 @@ with the extern's name that raises `RequiresWindows` when
 `lazy_<fn>_ready()` (generated `lazy.generated.c`, `win32_lazy_resolve`) finds
 no export, then calls the trampoline; `[nogil]` lazies release the GIL in the
 trampoline. The package `moon.pkg` must list `lazy.generated.c` as a
-`native-stub` and import `Win32Runtime` (generate fails with the exact fix
-otherwise). Typed wrappers over a lazy Sys fn raise. WinRT: `RtTypeDef.contract`
-/ `contract_ver` from `[ContractVersion]`; `contract_above_floor` types get a
-`require_api_contract` guard in `query`, `_new` and factory / statics accessors.
+`native-stub` and import `Win32Runtime` (generate fails with the exact fix otherwise). Above-floor exports also get `<name>_available() -> Bool` twins and a `/// Since: ... (floor build N); older systems raise Win32Failure (is_unavailable()).` doc line. Typed wrappers over a lazy Sys fn raise and carry `<name>_available() -> Bool`. WinRT: `RtTypeDef.contract` / `contract_ver` from `[ContractVersion]`; `contract_above_floor` types get a `require_api_contract` guard in `query`, `_new`, and factory / statics accessors, plus `<name>_available() -> Bool` twins (`query_available()`, `foo_new_available()`, `foo_<factory>_available()`).
 
 ### API docs
 
@@ -304,7 +302,7 @@ generates with the IR cache off, cold and warm (no emit stamp) and diffs.
 
 GUID literals are emitted as `winrt_guid(d1, d2, d3, d4)` integers (never a
 string parsed per call); `@Win32Runtime.winrt_parameterized_iid` memoizes
-pinterface IIDs. Bump `WINRT_EMIT_SCHEMA` (now 20) on emitter changes.
+pinterface IIDs. Bump `WINRT_EMIT_SCHEMA` (now 22) on emitter changes. Every WinRT interface wrapper also implements `@Win32Runtime.AsComPtr` and `@Win32Runtime.ComInterface` and exposes `pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo?` (`E_NOINTERFACE` → `None`).
 
 `winrt_ir.c` (self-contained ECMA-335 reader; every table sized) reads
 `_cache/Windows.winmd` → JSON; `winrt.mbt` parses it (`RtUnit`) and emits
@@ -389,17 +387,7 @@ callback). Errors raise `HResultError`: the operation's `ErrorCode`,
 like `on_completed`) and `attach_progress_waker` (native, GIL-free; used by
 `@Win32Async`); one progress consumer per operation.
 
-**Awaiting from `moonbitlang/core/async`** (`Win32Async`): `wait_async(op)` /
-`wait_async_with_progress(op, on_progress)` suspend the calling task instead of
-blocking the thread. The completion (and progress) handler is native and never
-enters MoonBit: it writes one byte to a private OS pipe (`AsyncWaker`) that the
-task reads through `@raw_fd.RawFdStream`, so the event loop never needs the GIL
-and other tasks keep running. Cancelling the task (`with_timeout`, a failing
-sibling in a task group) calls `IAsyncInfo::Cancel` before the cancellation
-propagates; closing the waker drops late signals. Progress runs on the awaiting
-task, coalesced to the newest report. The caller still `release()`s the
-operation. `live_winrt_async_wakers()` counts leaks; WinRT may release a
-cancelled operation's handlers (and their waker refs) a few ms after `Cancel`.
+**Awaiting from `moonbitlang/core/async`** (`@Win32Runtime.wait_async` / `@Win32Runtime.wait_async_with_progress`; `Win32Async` is a `#deprecated` shim): generated WinRT `*_async` methods emit an `async fn -> T` (optional `on_progress?` for `*WithProgress`) wrapping `*_op` (`AsyncOperation` / `AsyncOperationWithProgress`). The completion (and progress) handler is native and never enters MoonBit: it writes one byte to a private OS pipe (`AsyncWaker`) that the task reads through `@raw_fd.RawFdStream`, so the event loop never needs the GIL and other tasks keep running. Cancelling the task (`with_timeout`, a failing sibling in a task group) calls `IAsyncInfo::Cancel` before the cancellation propagates; closing the waker drops late signals. Progress runs on the awaiting task, coalesced to the newest report. Calling `*_op` directly still requires `release()` on the returned operation; `*_async` releases it with `defer`. `live_winrt_async_wakers()` counts leaks; WinRT may release a cancelled operation's handlers (and their waker refs) a few ms after `Cancel`.
 
 **Cross-namespace types (`[winrt] deps`):** `deps = ["Windows_Foundation", "Windows_Storage_Streams"]`
 lists packages whose `translation-config.toml` `types` this package may

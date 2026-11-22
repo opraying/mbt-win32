@@ -54,6 +54,9 @@ extern "C" fn winrt_close_fd_bits_ffi(fd : UInt64) -> Unit = "win32_winrt_close_
 extern "C" fn winrt_waker_rearm_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_rearm"
 
 ///|
+extern "C" fn winrt_waker_signal_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_signal"
+
+///|
 extern "C" fn winrt_waker_close_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_close"
 
 ///|
@@ -533,6 +536,14 @@ pub fn close_fd_bits(fd : UInt64) -> Unit {
 pub fn AsyncWaker::rearm(self : AsyncWaker) -> Unit {
   if !self.closed.val {
     winrt_waker_rearm_ffi(self.raw)
+  }
+}
+
+///|
+/// Signal the waker (safe to call when closed: becomes a no-op).
+pub fn AsyncWaker::signal(self : AsyncWaker) -> Unit {
+  if !self.closed.val {
+    winrt_waker_signal_ffi(self.raw)
   }
 }
 

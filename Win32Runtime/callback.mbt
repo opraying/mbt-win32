@@ -221,3 +221,34 @@ pub fn get_message_nogil(
 ) -> Int32 {
   win32_get_message_w_nogil(msg, hwnd, filter_min, filter_max)
 }
+
+///|
+/// Handle to an active listener or message hook; `cancel()` detaches it
+/// (idempotent).
+pub struct Subscription {
+  priv mut cancel_fn : (() -> Unit)?
+}
+
+///|
+/// Create a `Subscription` backed by `on_cancel`.
+pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
+  { cancel_fn: Some(on_cancel) }
+}
+
+///|
+/// Detach the underlying listener. Safe to call more than once.
+pub fn Subscription::cancel(self : Subscription) -> Unit {
+  match self.cancel_fn {
+    Some(f) => {
+      self.cancel_fn = None
+      f()
+    }
+    None => ()
+  }
+}
+
+///|
+/// True until `cancel()` has run.
+pub fn Subscription::is_active(self : Subscription) -> Bool {
+  self.cancel_fn is Some(_)
+}

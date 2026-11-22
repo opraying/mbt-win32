@@ -86,7 +86,7 @@ def strip_c(text):
     return re.sub(r'"(?:\\.|[^"\\])*"', '""', text)
 
 glue = 0
-for f in sorted(glob.glob("*/*.c") + glob.glob("*/*.h") + glob.glob("examples/*/*.c")):
+for f in sorted(glob.glob("*/*.c") + glob.glob("*/*.h") + glob.glob("examples/*/*.c") + glob.glob("examples/smoke/*/*.c")):
     if os.path.islink(f) or f.startswith(("generated/", "_build/", "_release/", "spikes/", "Win32Tools/")):
         continue
     glue += 1
@@ -94,7 +94,7 @@ for f in sorted(glob.glob("*/*.c") + glob.glob("*/*.h") + glob.glob("examples/*/
     for api in re.findall(r"\b([A-Za-z_]\w*)\s*\(", body):
         if api in above:
             flag(f, api)
-for f in sorted(glob.glob("*/*.mbt") + glob.glob("examples/*/*.mbt")):
+for f in sorted(glob.glob("*/*.mbt") + glob.glob("examples/*/*.mbt") + glob.glob("examples/smoke/*/*.mbt")):
     if f.endswith(".generated.mbt") or os.path.islink(f):
         continue
     for n, line in enumerate(open(f, encoding="utf-8"), 1):

@@ -25,7 +25,6 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// Win32 API `AddIntegrityLabelToBoundaryDescriptor` (`KERNEL32.dll`).
 /// Adds a new required security identifier (SID) to the specified boundary descriptor.
 /// - `boundary_descriptor`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addintegritylabeltoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
@@ -35,7 +34,6 @@ pub extern "C" fn add_integrity_label_to_boundary_descriptor_sys(boundary_descri
 /// Win32 API `AddSIDToBoundaryDescriptor` (`KERNEL32.dll`).
 /// Adds a security identifier (SID) to the specified boundary descriptor.
 /// - `boundary_descriptor`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-addsidtoboundarydescriptor>
 #cfg(platform="windows")
 #borrow(boundary_descriptor)
@@ -44,7 +42,6 @@ pub extern "C" fn add_sid_to_boundary_descriptor_sys(boundary_descriptor : Bytes
 ///|
 /// Win32 API `ClosePrivateNamespace` (`KERNEL32.dll`).
 /// Closes an open namespace handle.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
 pub extern "C" fn close_private_namespace_sys(handle : UInt64, flags : UInt32) -> Byte = "ClosePrivateNamespace"
@@ -53,7 +50,6 @@ pub extern "C" fn close_private_namespace_sys(handle : UInt64, flags : UInt32) -
 /// Win32 API `CreateBoundaryDescriptorA` (`KERNEL32.dll`).
 /// The CreateBoundaryDescriptorA (ANSI) function (winbase.h) creates a boundary descriptor.
 /// - `name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createboundarydescriptora>
 #cfg(platform="windows")
 pub extern "C" fn create_boundary_descriptor_a(name : UInt64, flags : UInt32) -> UInt64 = "CreateBoundaryDescriptorA"
@@ -72,7 +68,6 @@ pub extern "C" fn create_boundary_descriptor_w(name : UInt64, flags : UInt32) ->
 /// - `lp_private_namespace_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
 /// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createprivatenamespacea>
 #cfg(platform="windows")
 pub extern "C" fn create_private_namespace_a(lp_private_namespace_attributes : UInt64, lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "CreatePrivateNamespaceA"
@@ -90,7 +85,6 @@ pub extern "C" fn create_private_namespace_w(lp_private_namespace_attributes : U
 ///|
 /// Win32 API `DeleteBoundaryDescriptor` (`KERNEL32.dll`).
 /// Deletes the specified boundary descriptor.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-deleteboundarydescriptor>
 #cfg(platform="windows")
 pub extern "C" fn delete_boundary_descriptor(boundary_descriptor : UInt64) -> Unit = "DeleteBoundaryDescriptor"
@@ -105,7 +99,6 @@ pub extern "C" fn ie_get_user_private_namespace_name() -> UInt64 = "IEGetUserPri
 /// The OpenPrivateNamespaceA (ANSI) function (winbase.h) opens a private namespace.
 /// - `lp_boundary_descriptor`: ptr (addr; 0=NULL)
 /// - `lp_alias_prefix`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openprivatenamespacea>
 #cfg(platform="windows")
 pub extern "C" fn open_private_namespace_a(lp_boundary_descriptor : UInt64, lp_alias_prefix : UInt64) -> UInt64 = "OpenPrivateNamespaceA"
@@ -164,13 +157,14 @@ pub fn add_sid_to_boundary_descriptor(boundary_descriptor : Bytes, required_sid 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/namespaceapi/nf-namespaceapi-closeprivatenamespace>
 #cfg(platform="windows")
-pub fn close_private_namespace(handle : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(close_private_namespace_sys(handle, flags).to_int())
+pub fn close_private_namespace(handle : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(handle)
+  @Win32Runtime.check_win32_bool(close_private_namespace_sys(handle.raw(), flags).to_int())
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn close_private_namespace(handle : UInt64, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn close_private_namespace(handle : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(handle)
   ignore(flags)
   @Win32Runtime.raise_not_implemented()

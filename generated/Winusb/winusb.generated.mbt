@@ -385,15 +385,16 @@ pub fn win_usb_get_pipe_policy(interface_handle : UInt64, pipe_id : Byte, policy
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winusb/nf-winusb-winusb_initialize>
 #cfg(platform="windows")
-pub fn win_usb_initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_initialize(device_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(device_handle)
   let interface_handle_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(win_usb_initialize_sys(device_handle, interface_handle_out))
+  @Win32Runtime.check_win32_bool(win_usb_initialize_sys(device_handle.raw(), interface_handle_out))
   @Win32Runtime.read_u64_le(interface_handle_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn win_usb_initialize(device_handle : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn win_usb_initialize(device_handle : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(device_handle)
   @Win32Runtime.raise_not_implemented()
 }

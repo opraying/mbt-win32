@@ -217,7 +217,6 @@ pub const OFF_DHCP_SUBNET_INFO_V6_ScopeId : Int = 44
 /// - `new_server`: `*DHCPDS_SERVER` (buffer)
 /// - `callback_fn`: ptr (addr; 0=NULL)
 /// - `callback_data`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpaddserver>
 #cfg(platform="windows")
 #borrow(new_server)
@@ -228,7 +227,6 @@ pub extern "C" fn dhcp_add_server(flags : UInt32, id_info : UInt64, new_server :
 /// The DhcpCreateClientInfo function creates a client information record on the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `client_info`: `*DHCP_CLIENT_INFO` (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreateclientinfo>
 #cfg(platform="windows")
 #borrow(client_info)
@@ -239,7 +237,6 @@ pub extern "C" fn dhcp_create_client_info(server_ip_address : UInt64, client_inf
 /// The DhcpCreateSubnet function creates a new subnet on the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `subnet_info`: `*DHCP_SUBNET_INFO` (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreatesubnet>
 #cfg(platform="windows")
 #borrow(subnet_info)
@@ -251,7 +248,6 @@ pub extern "C" fn dhcp_create_subnet(server_ip_address : UInt64, subnet_address 
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `subnet_address`: `DHCP_IPV6_ADDRESS` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCP_IPV6_ADDRESS` buffer, the callee may modify it)
 /// - `subnet_info`: `*DHCP_SUBNET_INFO_V6` (buffer)
-/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpcreatesubnetv6>
 #cfg(platform="windows")
 #borrow(subnet_address, subnet_info)
@@ -262,7 +258,6 @@ pub extern "C" fn dhcp_create_subnet_v6(server_ip_address : UInt64, subnet_addre
 /// The DhcpDeleteClientInfo function deletes a client information record from the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `client_info`: `*DHCP_SEARCH_INFO` (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeleteclientinfo>
 #cfg(platform="windows")
 #borrow(client_info)
@@ -275,7 +270,6 @@ pub extern "C" fn dhcp_delete_client_info(server_ip_address : UInt64, client_inf
 /// - `new_server`: `*DHCPDS_SERVER` (buffer)
 /// - `callback_fn`: ptr (addr; 0=NULL)
 /// - `callback_data`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeleteserver>
 #cfg(platform="windows")
 #borrow(new_server)
@@ -285,7 +279,6 @@ pub extern "C" fn dhcp_delete_server(flags : UInt32, id_info : UInt64, new_serve
 /// Win32 API `DhcpDeleteSubnet` (`DHCPSAPI.dll`).
 /// The DhcpDeleteSubnet function deletes a subnet from the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeletesubnet>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_delete_subnet(server_ip_address : UInt64, subnet_address : UInt32, force_flag : Int32) -> UInt32 = "DhcpDeleteSubnet"
@@ -295,7 +288,6 @@ pub extern "C" fn dhcp_delete_subnet(server_ip_address : UInt64, subnet_address 
 /// The DhcpDeleteSubnetV6 function deletes a subnet from the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `subnet_address`: `DHCP_IPV6_ADDRESS` by-value (16 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_DHCP_IPV6_ADDRESS` buffer, the callee may modify it)
-/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdeletesubnetv6>
 #cfg(platform="windows")
 #borrow(subnet_address)
@@ -304,7 +296,6 @@ pub extern "C" fn dhcp_delete_subnet_v6(server_ip_address : UInt64, subnet_addre
 ///|
 /// Win32 API `DhcpDsCleanup` (`DHCPSAPI.dll`).
 /// The DhcpDsCleanup function frees up directory service resources allocated for DHCP services by DhcpDsInit. This function should be called exactly once for each corresponding DHCP service process, and only when the process is terminated.
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdscleanup>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_ds_cleanup() -> Unit = "DhcpDsCleanup"
@@ -312,7 +303,6 @@ pub extern "C" fn dhcp_ds_cleanup() -> Unit = "DhcpDsCleanup"
 ///|
 /// Win32 API `DhcpDsInit` (`DHCPSAPI.dll`).
 /// The DhcpDsInit function initializes memory within the directory service for a new DHCP server process.
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpdsinit>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_ds_init() -> UInt32 = "DhcpDsInit"
@@ -324,7 +314,6 @@ pub extern "C" fn dhcp_ds_init() -> UInt32 = "DhcpDsInit"
 /// - `servers`: ptr (buffer)
 /// - `callback_fn`: ptr (addr; 0=NULL)
 /// - `callback_data`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumservers>
 #cfg(platform="windows")
 #borrow(servers)
@@ -338,7 +327,6 @@ pub extern "C" fn dhcp_enum_servers(flags : UInt32, id_info : UInt64, servers : 
 /// - `client_info`: ptr (buffer)
 /// - `clients_read`: ptr (buffer)
 /// - `clients_total`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumsubnetclients>
 #cfg(platform="windows")
 #borrow(resume_handle, client_info, clients_read, clients_total)
@@ -352,7 +340,6 @@ pub extern "C" fn dhcp_enum_subnet_clients(server_ip_address : UInt64, subnet_ad
 /// - `enum_info`: ptr (buffer)
 /// - `elements_read`: ptr (buffer)
 /// - `elements_total`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpenumsubnets>
 #cfg(platform="windows")
 #borrow(resume_handle, enum_info, elements_read, elements_total)
@@ -364,7 +351,6 @@ pub extern "C" fn dhcp_enum_subnets(server_ip_address : UInt64, resume_handle : 
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `search_info`: `*DHCP_SEARCH_INFO` (buffer)
 /// - `client_info`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetclientinfo>
 #cfg(platform="windows")
 #borrow(search_info, client_info)
@@ -376,7 +362,6 @@ pub extern "C" fn dhcp_get_client_info(server_ip_address : UInt64, search_info :
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `scope_info`: `*DHCP_OPTION_SCOPE_INFO` (buffer)
 /// - `option_value`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetoptionvalue>
 #cfg(platform="windows")
 #borrow(scope_info, option_value)
@@ -387,7 +372,6 @@ pub extern "C" fn dhcp_get_option_value(server_ip_address : UInt64, option_id : 
 /// Retrieves the names of the default vendor class and user class.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `server_specific_strings`: ptr (buffer)
-/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetserverspecificstrings>
 #cfg(platform="windows")
 #borrow(server_specific_strings)
@@ -398,7 +382,6 @@ pub extern "C" fn dhcp_get_server_specific_strings(server_ip_address : UInt64, s
 /// The DhcpGetSubnetInfo function returns information on a specific subnet.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `subnet_info`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetsubnetinfo>
 #cfg(platform="windows")
 #borrow(subnet_info)
@@ -410,7 +393,6 @@ pub extern "C" fn dhcp_get_subnet_info(server_ip_address : UInt64, subnet_addres
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `major_version`: ptr (buffer)
 /// - `minor_version`: ptr (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpgetversion>
 #cfg(platform="windows")
 #borrow(major_version, minor_version)
@@ -420,7 +402,6 @@ pub extern "C" fn dhcp_get_version(server_ip_address : UInt64, major_version : B
 /// Win32 API `DhcpRpcFreeMemory` (`DHCPSAPI.dll`).
 /// The DhcpRpcFreeMemory function frees a block of buffer space returned as a parameter.
 /// - `buffer_pointer`: ptr (addr; 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcprpcfreememory>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_rpc_free_memory(buffer_pointer : UInt64) -> Unit = "DhcpRpcFreeMemory"
@@ -429,7 +410,6 @@ pub extern "C" fn dhcp_rpc_free_memory(buffer_pointer : UInt64) -> Unit = "DhcpR
 /// Win32 API `DhcpServerRedoAuthorization` (`DHCPSAPI.dll`).
 /// The DhcpServerRedoAuthorization function attempts to determine whether the DHCP server is authorized and restores leasing operations if it is not.
 /// - `server_ip_addr`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpserverredoauthorization>
 #cfg(platform="windows")
 pub extern "C" fn dhcp_server_redo_authorization(server_ip_addr : UInt64, dw_reserved : UInt32) -> UInt32 = "DhcpServerRedoAuthorization"
@@ -440,7 +420,6 @@ pub extern "C" fn dhcp_server_redo_authorization(server_ip_addr : UInt64, dw_res
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `scope_info`: `*DHCP_OPTION_SCOPE_INFO` (buffer)
 /// - `option_value`: `*DHCP_OPTION_DATA` (buffer)
-/// - Since: Windows server2008
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpsetoptionvalue>
 #cfg(platform="windows")
 #borrow(scope_info, option_value)
@@ -451,7 +430,6 @@ pub extern "C" fn dhcp_set_option_value(server_ip_address : UInt64, option_id : 
 /// The DhcpSetSubnetInfo function sets information about a subnet defined on the DHCP server.
 /// - `server_ip_address`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `subnet_info`: `*DHCP_SUBNET_INFO` (buffer)
-/// - Since: Windows server2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dhcpsapi/nf-dhcpsapi-dhcpsetsubnetinfo>
 #cfg(platform="windows")
 #borrow(subnet_info)

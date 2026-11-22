@@ -11,7 +11,6 @@ pub const WIN32_PACKAGE : String = "Lmaccess"
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgetanydcname>
 #cfg(platform="windows")
 #borrow(buffer)
@@ -23,7 +22,6 @@ pub extern "C" fn net_get_any_dc_name(server_name : UInt64, domain_name : UInt64
 /// - `server_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `domain_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgetdcname>
 #cfg(platform="windows")
 #borrow(buffer)
@@ -35,7 +33,6 @@ pub extern "C" fn net_get_dc_name(server_name : UInt64, domain_name : UInt64, bu
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupadd>
 #cfg(platform="windows")
 pub extern "C" fn net_group_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetGroupAdd"
@@ -46,7 +43,6 @@ pub extern "C" fn net_group_add(servername : UInt64, level : UInt32, buf : UInt6
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupadduser>
 #cfg(platform="windows")
 pub extern "C" fn net_group_add_user(servername : UInt64, group_name : UInt64, username : UInt64) -> UInt32 = "NetGroupAddUser"
@@ -56,7 +52,6 @@ pub extern "C" fn net_group_add_user(servername : UInt64, group_name : UInt64, u
 /// The NetGroupDel function deletes a global group from the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupdel>
 #cfg(platform="windows")
 pub extern "C" fn net_group_del(servername : UInt64, groupname : UInt64) -> UInt32 = "NetGroupDel"
@@ -67,7 +62,6 @@ pub extern "C" fn net_group_del(servername : UInt64, groupname : UInt64) -> UInt
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `group_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netgroupdeluser>
 #cfg(platform="windows")
 pub extern "C" fn net_group_del_user(servername : UInt64, group_name : UInt64, username : UInt64) -> UInt32 = "NetGroupDelUser"
@@ -78,7 +72,6 @@ pub extern "C" fn net_group_del_user(servername : UInt64, group_name : UInt64, u
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupadd>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetLocalGroupAdd"
@@ -89,7 +82,6 @@ pub extern "C" fn net_local_group_add(servername : UInt64, level : UInt32, buf :
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupaddmembers>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_add_members(servername : UInt64, groupname : UInt64, level : UInt32, buf : UInt64, totalentries : UInt32) -> UInt32 = "NetLocalGroupAddMembers"
@@ -99,7 +91,6 @@ pub extern "C" fn net_local_group_add_members(servername : UInt64, groupname : U
 /// The NetLocalGroupDel function deletes a local group account and all its members from the security database, which is the security accounts manager (SAM) database or, in the case of domain controllers, the Active Directory.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupdel>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_del(servername : UInt64, groupname : UInt64) -> UInt32 = "NetLocalGroupDel"
@@ -110,7 +101,6 @@ pub extern "C" fn net_local_group_del(servername : UInt64, groupname : UInt64) -
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `groupname`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netlocalgroupdelmembers>
 #cfg(platform="windows")
 pub extern "C" fn net_local_group_del_members(servername : UInt64, groupname : UInt64, level : UInt32, buf : UInt64, totalentries : UInt32) -> UInt32 = "NetLocalGroupDelMembers"
@@ -121,7 +111,6 @@ pub extern "C" fn net_local_group_del_members(servername : UInt64, groupname : U
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuseradd>
 #cfg(platform="windows")
 pub extern "C" fn net_user_add(servername : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUserAdd"
@@ -133,7 +122,6 @@ pub extern "C" fn net_user_add(servername : UInt64, level : UInt32, buf : UInt64
 /// - `username`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `oldpassword`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `newpassword`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserchangepassword>
 #cfg(platform="windows")
 pub extern "C" fn net_user_change_password(domainname : UInt64, username : UInt64, oldpassword : UInt64, newpassword : UInt64) -> UInt32 = "NetUserChangePassword"
@@ -143,7 +131,6 @@ pub extern "C" fn net_user_change_password(domainname : UInt64, username : UInt6
 /// The NetUserDel function deletes a user account from a server.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserdel>
 #cfg(platform="windows")
 pub extern "C" fn net_user_del(servername : UInt64, username : UInt64) -> UInt32 = "NetUserDel"
@@ -156,7 +143,6 @@ pub extern "C" fn net_user_del(servername : UInt64, username : UInt64) -> UInt32
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netuserenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -168,7 +154,6 @@ pub extern "C" fn net_user_enum(servername : UInt64, level : UInt32, filter : UI
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `bufptr`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netusergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -181,7 +166,6 @@ pub extern "C" fn net_user_get_info(servername : UInt64, username : UInt64, leve
 /// - `username`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmaccess/nf-lmaccess-netusersetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_user_set_info(servername : UInt64, username : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetUserSetInfo"

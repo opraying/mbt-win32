@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "opraying/win32/Hidsdi"
 
+import {
+  "opraying/win32/Win32Runtime",
+}
+
 // Values
 pub const OFF_HIDD_ATTRIBUTES_ProductID : Int32 = 6
 
@@ -38,9 +42,9 @@ pub fn get_product_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn get_serial_number_string(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 
-pub fn hid_d_get_num_input_buffers(UInt64) -> UInt32?
+pub fn hid_d_get_num_input_buffers(@Win32Runtime.OwnedHandle) -> UInt32?
 
-pub fn hid_d_get_preparsed_data(UInt64) -> UInt64?
+pub fn hid_d_get_preparsed_data(@Win32Runtime.OwnedHandle) -> UInt64?
 
 pub fn set_feature(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
 

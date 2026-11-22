@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Winbase"
 /// Win32 API `AddAtomW` (`KERNEL32.dll`).
 /// Adds a character string to the local atom table and returns a unique value (an atom) identifying the string. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addatomw>
 #cfg(platform="windows")
 pub extern "C" fn add_atom_w(lp_string : UInt64) -> UInt16 = "AddAtomW"
@@ -17,7 +16,6 @@ pub extern "C" fn add_atom_w(lp_string : UInt64) -> UInt16 = "AddAtomW"
 ///|
 /// Win32 API `ConvertFiberToThread` (`KERNEL32.dll`).
 /// Converts the current fiber into a thread.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-convertfibertothread>
 #cfg(platform="windows")
 pub extern "C" fn convert_fiber_to_thread_sys() -> Int32 = "ConvertFiberToThread"
@@ -25,7 +23,6 @@ pub extern "C" fn convert_fiber_to_thread_sys() -> Int32 = "ConvertFiberToThread
 ///|
 /// Win32 API `DeleteAtom` (`KERNEL32.dll`).
 /// Decrements the reference count of a local string atom. If the atom's reference count is reduced to zero, DeleteAtom removes the string associated with the atom from the local atom table.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-deleteatom>
 #cfg(platform="windows")
 pub extern "C" fn delete_atom(n_atom : UInt16) -> UInt16 = "DeleteAtom"
@@ -34,7 +31,6 @@ pub extern "C" fn delete_atom(n_atom : UInt16) -> UInt16 = "DeleteAtom"
 /// Win32 API `FindAtomW` (`KERNEL32.dll`).
 /// Searches the local atom table for the specified character string and retrieves the atom associated with that string. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findatomw>
 #cfg(platform="windows")
 pub extern "C" fn find_atom_w(lp_string : UInt64) -> UInt16 = "FindAtomW"
@@ -42,7 +38,6 @@ pub extern "C" fn find_atom_w(lp_string : UInt64) -> UInt16 = "FindAtomW"
 ///|
 /// Win32 API `GetActiveProcessorCount` (`KERNEL32.dll`).
 /// Returns the number of active processors in a processor group or in the system.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getactiveprocessorcount>
 #cfg(platform="windows")
 pub extern "C" fn get_active_processor_count(group_number : UInt16) -> UInt32 = "GetActiveProcessorCount"
@@ -50,7 +45,6 @@ pub extern "C" fn get_active_processor_count(group_number : UInt16) -> UInt32 = 
 ///|
 /// Win32 API `GetActiveProcessorGroupCount` (`KERNEL32.dll`).
 /// Returns the number of active processor groups in the system.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getactiveprocessorgroupcount>
 #cfg(platform="windows")
 pub extern "C" fn get_active_processor_group_count() -> UInt16 = "GetActiveProcessorGroupCount"
@@ -59,7 +53,6 @@ pub extern "C" fn get_active_processor_group_count() -> UInt16 = "GetActiveProce
 /// Win32 API `GetAtomNameW` (`KERNEL32.dll`).
 /// Retrieves a copy of the character string associated with the specified local atom. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getatomnamew>
 #cfg(platform="windows")
 pub extern "C" fn get_atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt32 = "GetAtomNameW"
@@ -67,7 +60,6 @@ pub extern "C" fn get_atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : 
 ///|
 /// Win32 API `GetEnabledXStateFeatures` (`KERNEL32.dll`).
 /// Gets a mask of enabled XState features on x86 or x64 processors.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getenabledxstatefeatures>
 #cfg(platform="windows")
 pub extern "C" fn get_enabled_x_state_features() -> UInt64 = "GetEnabledXStateFeatures"
@@ -75,7 +67,6 @@ pub extern "C" fn get_enabled_x_state_features() -> UInt64 = "GetEnabledXStateFe
 ///|
 /// Win32 API `GetMaximumProcessorCount` (`KERNEL32.dll`).
 /// Returns the maximum number of logical processors that a processor group or the system can have.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getmaximumprocessorcount>
 #cfg(platform="windows")
 pub extern "C" fn get_maximum_processor_count(group_number : UInt16) -> UInt32 = "GetMaximumProcessorCount"
@@ -83,7 +74,6 @@ pub extern "C" fn get_maximum_processor_count(group_number : UInt16) -> UInt32 =
 ///|
 /// Win32 API `GetMaximumProcessorGroupCount` (`KERNEL32.dll`).
 /// Returns the maximum number of processor groups that the system can have.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getmaximumprocessorgroupcount>
 #cfg(platform="windows")
 pub extern "C" fn get_maximum_processor_group_count() -> UInt16 = "GetMaximumProcessorGroupCount"
@@ -91,7 +81,6 @@ pub extern "C" fn get_maximum_processor_group_count() -> UInt16 = "GetMaximumPro
 ///|
 /// Win32 API `GetSystemDEPPolicy` (`KERNEL32.dll`).
 /// Gets the data execution prevention (DEP) policy setting for the system.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getsystemdeppolicy>
 #cfg(platform="windows")
 pub extern "C" fn get_system_dep_policy() -> Int32 = "GetSystemDEPPolicy"
@@ -101,7 +90,6 @@ pub extern "C" fn get_system_dep_policy() -> Int32 = "GetSystemDEPPolicy"
 /// Retrieves the name of the user associated with the current thread. (Unicode)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcb_buffer`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getusernamew>
 #cfg(platform="windows")
 #borrow(pcb_buffer)
@@ -111,7 +99,6 @@ pub extern "C" fn get_user_name_w(lp_buffer : UInt64, pcb_buffer : Bytes) -> Int
 /// Win32 API `GlobalAddAtomW` (`KERNEL32.dll`).
 /// Adds a character string to the global atom table and returns a unique value (an atom) identifying the string. (GlobalAddAtomW)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomw>
 #cfg(platform="windows")
 pub extern "C" fn global_add_atom_w(lp_string : UInt64) -> UInt16 = "GlobalAddAtomW"
@@ -119,7 +106,6 @@ pub extern "C" fn global_add_atom_w(lp_string : UInt64) -> UInt16 = "GlobalAddAt
 ///|
 /// Win32 API `GlobalDeleteAtom` (`KERNEL32.dll`).
 /// Decrements the reference count of a global string atom. If the atom's reference count reaches zero, GlobalDeleteAtom removes the string associated with the atom from the global atom table.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaldeleteatom>
 #cfg(platform="windows")
 pub extern "C" fn global_delete_atom(n_atom : UInt16) -> UInt16 = "GlobalDeleteAtom"
@@ -128,7 +114,6 @@ pub extern "C" fn global_delete_atom(n_atom : UInt16) -> UInt16 = "GlobalDeleteA
 /// Win32 API `GlobalFindAtomW` (`KERNEL32.dll`).
 /// Searches the global atom table for the specified character string and retrieves the global atom associated with that string. (Unicode)
 /// - `lp_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalfindatomw>
 #cfg(platform="windows")
 pub extern "C" fn global_find_atom_w(lp_string : UInt64) -> UInt16 = "GlobalFindAtomW"
@@ -136,7 +121,6 @@ pub extern "C" fn global_find_atom_w(lp_string : UInt64) -> UInt16 = "GlobalFind
 ///|
 /// Win32 API `InitAtomTable` (`KERNEL32.dll`).
 /// Initializes the local atom table and sets the number of hash buckets to the specified size.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-initatomtable>
 #cfg(platform="windows")
 pub extern "C" fn init_atom_table(n_size : UInt32) -> Int32 = "InitAtomTable"
@@ -144,7 +128,6 @@ pub extern "C" fn init_atom_table(n_size : UInt32) -> Int32 = "InitAtomTable"
 ///|
 /// Win32 API `IsSystemResumeAutomatic` (`KERNEL32.dll`).
 /// Determines the current state of the computer.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-issystemresumeautomatic>
 #cfg(platform="windows")
 pub extern "C" fn is_system_resume_automatic() -> Int32 = "IsSystemResumeAutomatic"
@@ -153,7 +136,6 @@ pub extern "C" fn is_system_resume_automatic() -> Int32 = "IsSystemResumeAutomat
 /// Win32 API `LocalFree` (`KERNEL32.dll`).
 /// Frees the specified local memory object and invalidates its handle.
 /// - `h_mem`: pointer typedef `HLOCAL` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localfree>
 #cfg(platform="windows")
 pub extern "C" fn local_free(h_mem : UInt64) -> UInt64 = "LocalFree"
@@ -161,7 +143,6 @@ pub extern "C" fn local_free(h_mem : UInt64) -> UInt64 = "LocalFree"
 ///|
 /// Win32 API `MulDiv` (`KERNEL32.dll`).
 /// Multiplies two 32-bit values and then divides the 64-bit result by a third 32-bit value.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-muldiv>
 #cfg(platform="windows")
 pub extern "C" fn mul_div(n_number : Int32, n_numerator : Int32, n_denominator : Int32) -> Int32 = "MulDiv"
@@ -169,7 +150,6 @@ pub extern "C" fn mul_div(n_number : Int32, n_numerator : Int32, n_denominator :
 ///|
 /// Win32 API `PulseEvent` (`KERNEL32.dll`).
 /// Sets the specified event object to the signaled state and then resets it to the nonsignaled state after releasing the appropriate number of waiting threads.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
 pub extern "C" fn pulse_event_sys(h_event : UInt64) -> Int32 = "PulseEvent"
@@ -179,7 +159,6 @@ pub extern "C" fn pulse_event_sys(h_event : UInt64) -> Int32 = "PulseEvent"
 /// Retrieves the full name of the executable image for the specified process. (Unicode)
 /// - `lp_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpdw_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-queryfullprocessimagenamew>
 #cfg(platform="windows")
 #borrow(lpdw_size)
@@ -195,7 +174,6 @@ pub extern "C" fn set_handle_count(u_number : UInt32) -> UInt32 = "SetHandleCoun
 ///|
 /// Win32 API `SetThreadExecutionState` (`KERNEL32.dll`).
 /// Enables an application to inform the system that it is in use, thereby preventing the system from entering sleep or turning off the display while the application is running.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate>
 #cfg(platform="windows")
 pub extern "C" fn set_thread_execution_state(es_flags : UInt32) -> UInt32 = "SetThreadExecutionState"
@@ -300,13 +278,14 @@ pub fn global_find_atom(string? : String) -> UInt16 {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-pulseevent>
 #cfg(platform="windows")
-pub fn pulse_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(pulse_event_sys(event))
+pub fn pulse_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(event)
+  @Win32Runtime.check_win32_bool(pulse_event_sys(event.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pulse_event(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn pulse_event(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }

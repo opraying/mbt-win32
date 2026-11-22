@@ -482,7 +482,6 @@ pub const MF_VERSION : UInt32 = 131184U
 /// Win32 API `MFCreateAttributes` (`MFPlat.dll`).
 /// Creates an empty attribute store.
 /// - `pp_mf_attributes`: `*IMFAttributes` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfcreateattributes>
 #cfg(platform="windows")
 #borrow(pp_mf_attributes)
@@ -493,7 +492,6 @@ pub extern "C" fn mf_create_attributes(pp_mf_attributes : Bytes, c_initial_size 
 /// Creates an instance of the Microsoft DirectX Graphics Infrastructure (DXGI) Device Manager.
 /// - `reset_token`: ptr (buffer)
 /// - `pp_device_manager`: `*IMFDXGIDeviceManager` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfcreatedxgidevicemanager>
 #cfg(platform="windows")
 #borrow(reset_token, pp_device_manager)
@@ -503,7 +501,6 @@ pub extern "C" fn mf_create_dxgi_device_manager(reset_token : Bytes, pp_device_m
 /// Win32 API `MFCreateMediaType` (`MFPlat.dll`).
 /// Creates an empty media type.
 /// - `pp_mf_type`: `*IMFMediaType` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfcreatemediatype>
 #cfg(platform="windows")
 #borrow(pp_mf_type)
@@ -513,7 +510,6 @@ pub extern "C" fn mf_create_media_type(pp_mf_type : Bytes) -> Int32 = "MFCreateM
 /// Win32 API `MFCreateMemoryBuffer` (`MFPlat.dll`).
 /// Allocates system memory and creates a media buffer to manage it.
 /// - `pp_buffer`: `*IMFMediaBuffer` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfcreatememorybuffer>
 #cfg(platform="windows")
 #borrow(pp_buffer)
@@ -523,7 +519,6 @@ pub extern "C" fn mf_create_memory_buffer(cb_max_length : UInt32, pp_buffer : By
 /// Win32 API `MFCreateSample` (`MFPlat.dll`).
 /// Creates an empty media sample.
 /// - `pp_imf_sample`: `*IMFSample` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfcreatesample>
 #cfg(platform="windows")
 #borrow(pp_imf_sample)
@@ -533,7 +528,6 @@ pub extern "C" fn mf_create_sample(pp_imf_sample : Bytes) -> Int32 = "MFCreateSa
 /// Win32 API `MFCreateSourceReaderFromByteStream` (`MFReadWrite.dll`).
 /// Creates the source reader from a byte stream.
 /// - `pp_source_reader`: `*IMFSourceReader` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-mfcreatesourcereaderfrombytestream>
 #cfg(platform="windows")
 #borrow(pp_source_reader)
@@ -544,7 +538,6 @@ pub extern "C" fn mf_create_source_reader_from_byte_stream(p_byte_stream : UInt6
 /// Creates the source reader from a URL.
 /// - `pwsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_source_reader`: `*IMFSourceReader` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-mfcreatesourcereaderfromurl>
 #cfg(platform="windows")
 #borrow(pp_source_reader)
@@ -553,7 +546,6 @@ pub extern "C" fn mf_create_source_reader_from_url(pwsz_url : UInt64, p_attribut
 ///|
 /// Win32 API `MFShutdown` (`MFPlat.dll`).
 /// Shuts down the Microsoft Media Foundation platform.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfshutdown>
 #cfg(platform="windows")
 pub extern "C" fn mf_shutdown() -> Int32 = "MFShutdown"
@@ -561,7 +553,6 @@ pub extern "C" fn mf_shutdown() -> Int32 = "MFShutdown"
 ///|
 /// Win32 API `MFStartup` (`MFPlat.dll`).
 /// Initializes Microsoft Media Foundation.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mfapi/nf-mfapi-mfstartup>
 #cfg(platform="windows")
 pub extern "C" fn mf_startup(version : UInt32, dw_flags : UInt32) -> Int32 = "MFStartup"
@@ -722,6 +713,11 @@ pub impl @Win32Runtime.ComInterface for IMFAttributes with com_from_ptr(p) {
 ///|
 #deprecated("use IMFAttributes::iid / IMFAttributes::from_com_ptr")
 pub extend IMFAttributes with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFAttributes with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1295,6 +1291,11 @@ pub impl @Win32Runtime.ComInterface for IMFDXGIDeviceManager with com_from_ptr(p
 pub extend IMFDXGIDeviceManager with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMFDXGIDeviceManager with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFDXGIDeviceManager::query_interface(self : IMFDXGIDeviceManager, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1513,6 +1514,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaBuffer with com_from_ptr(p) {
 pub extend IMFMediaBuffer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaBuffer with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaBuffer::query_interface(self : IMFMediaBuffer, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1698,6 +1704,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngine with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaEngine::iid / IMFMediaEngine::from_com_ptr")
 pub extend IMFMediaEngine with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngine with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2315,6 +2326,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineClassFactory with com_from
 pub extend IMFMediaEngineClassFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineClassFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngineClassFactory::query_interface(self : IMFMediaEngineClassFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2476,6 +2492,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineEx with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaEngineEx::iid / IMFMediaEngineEx::from_com_ptr")
 pub extend IMFMediaEngineEx with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineEx with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3548,6 +3569,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineNotify with com_from_ptr(p
 pub extend IMFMediaEngineNotify with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineNotify with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngineNotify::query_interface(self : IMFMediaEngineNotify, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3671,6 +3697,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaSource with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaSource::iid / IMFMediaSource::from_com_ptr")
 pub extend IMFMediaSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaSource with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3926,6 +3957,11 @@ pub impl @Win32Runtime.ComInterface for IMFMediaType with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaType::iid / IMFMediaType::from_com_ptr")
 pub extend IMFMediaType with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFMediaType with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4531,6 +4567,11 @@ pub impl @Win32Runtime.ComInterface for IMFSample with com_from_ptr(p) {
 ///|
 #deprecated("use IMFSample::iid / IMFSample::from_com_ptr")
 pub extend IMFSample with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFSample with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5267,6 +5308,11 @@ pub impl @Win32Runtime.ComInterface for IMFSourceReader with com_from_ptr(p) {
 ///|
 #deprecated("use IMFSourceReader::iid / IMFSourceReader::from_com_ptr")
 pub extend IMFSourceReader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMFSourceReader with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

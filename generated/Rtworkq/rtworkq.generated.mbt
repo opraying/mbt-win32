@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Rtworkq"
 /// Sets a callback function to be called at a fixed interval. (RtwqAddPeriodicCallback)
 /// - `callback`: callback `RTWQPERIODICCALLBACK` (code address)
 /// - `key`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqaddperiodiccallback>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_add_periodic_callback(callback : UInt64, context : UInt64, key : UInt64) -> Int32 = "RtwqAddPeriodicCallback"
@@ -19,7 +18,6 @@ pub extern "C" fn rtwq_add_periodic_callback(callback : UInt64, context : UInt64
 /// Win32 API `RtwqAllocateSerialWorkQueue` (`RTWorkQ.dll`).
 /// Creates a virtual work queue on top of another work queue that is guaranteed to serialize work items. The serial work queue wraps an existing multithreaded work queue. The serial work queue enforces a first-in, first-out (FIFO) execution order.
 /// - `work_queue_id_out`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqallocateserialworkqueue>
 #cfg(platform="windows")
 #borrow(work_queue_id_out)
@@ -29,7 +27,6 @@ pub extern "C" fn rtwq_allocate_serial_work_queue(work_queue_id_in : UInt32, wor
 /// Win32 API `RtwqAllocateWorkQueue` (`RTWorkQ.dll`).
 /// Creates a new work queue. (RtwqAllocateWorkQueue)
 /// - `work_queue_id`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqallocateworkqueue>
 #cfg(platform="windows")
 #borrow(work_queue_id)
@@ -39,7 +36,6 @@ pub extern "C" fn rtwq_allocate_work_queue(work_queue_type : Int32, work_queue_i
 /// Win32 API `RtwqBeginRegisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
 /// Associates a work queue with a Multimedia Class Scheduler Service (MMCSS) task. (RtwqBeginRegisterWorkQueueWithMMCSS)
 /// - `usage_class`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqbeginregisterworkqueuewithmmcss>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_begin_register_work_queue_with_mmcss(work_queue_id : UInt32, usage_class : UInt64, dw_task_id : UInt32, l_priority : Int32, done_callback : UInt64, done_state : UInt64) -> Int32 = "RtwqBeginRegisterWorkQueueWithMMCSS"
@@ -47,7 +43,6 @@ pub extern "C" fn rtwq_begin_register_work_queue_with_mmcss(work_queue_id : UInt
 ///|
 /// Win32 API `RtwqBeginUnregisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
 /// Unregisters a work queue from a Multimedia Class Scheduler Service (MMCSS) task. (RtwqBeginUnregisterWorkQueueWithMMCSS)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqbeginunregisterworkqueuewithmmcss>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_begin_unregister_work_queue_with_mmcss(work_queue_id : UInt32, done_callback : UInt64, done_state : UInt64) -> Int32 = "RtwqBeginUnregisterWorkQueueWithMMCSS"
@@ -62,7 +57,6 @@ pub extern "C" fn rtwq_cancel_deadline(p_request : UInt64) -> Int32 = "RtwqCance
 ///|
 /// Win32 API `RtwqCancelWorkItem` (`RTWorkQ.dll`).
 /// Attempts to cancel an asynchronous operation that was scheduled with RtwqScheduleWorkItem.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqcancelworkitem>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_cancel_work_item(key : UInt64) -> Int32 = "RtwqCancelWorkItem"
@@ -71,7 +65,6 @@ pub extern "C" fn rtwq_cancel_work_item(key : UInt64) -> Int32 = "RtwqCancelWork
 /// Win32 API `RtwqCreateAsyncResult` (`RTWorkQ.dll`).
 /// Creates an asynchronous result object. Use this function if you are implementing an asynchronous method. (RtwqCreateAsyncResult)
 /// - `async_result`: `*IRtwqAsyncResult` (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqcreateasyncresult>
 #cfg(platform="windows")
 #borrow(async_result)
@@ -81,7 +74,6 @@ pub extern "C" fn rtwq_create_async_result(app_object : UInt64, callback : UInt6
 /// Win32 API `RtwqEndRegisterWorkQueueWithMMCSS` (`RTWorkQ.dll`).
 /// Completes an asynchronous request to associate a work queue with a Multimedia Class Scheduler Service (MMCSS) task. (RtwqEndRegisterWorkQueueWithMMCSS)
 /// - `task_id`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqendregisterworkqueuewithmmcss>
 #cfg(platform="windows")
 #borrow(task_id)
@@ -92,7 +84,6 @@ pub extern "C" fn rtwq_end_register_work_queue_with_mmcss(result : UInt64, task_
 /// Retrieves the Multimedia Class Scheduler Service (MMCSS) class currently associated with this work queue. (RtwqGetWorkQueueMMCSSClass)
 /// - `usage_class`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `usage_class_length`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcssclass>
 #cfg(platform="windows")
 #borrow(usage_class_length)
@@ -102,7 +93,6 @@ pub extern "C" fn rtwq_get_work_queue_mmcss_class(work_queue_id : UInt32, usage_
 /// Win32 API `RtwqGetWorkQueueMMCSSPriority` (`RTWorkQ.dll`).
 /// Gets the relative thread priority of a work queue. (RtwqGetWorkQueueMMCSSPriority)
 /// - `priority`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcsspriority>
 #cfg(platform="windows")
 #borrow(priority)
@@ -112,7 +102,6 @@ pub extern "C" fn rtwq_get_work_queue_mmcss_priority(work_queue_id : UInt32, pri
 /// Win32 API `RtwqGetWorkQueueMMCSSTaskId` (`RTWorkQ.dll`).
 /// Retrieves the Multimedia Class Scheduler Service (MMCSS) task identifier currently associated with this work queue. (RtwqGetWorkQueueMMCSSTaskId)
 /// - `task_id`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqgetworkqueuemmcsstaskid>
 #cfg(platform="windows")
 #borrow(task_id)
@@ -121,7 +110,6 @@ pub extern "C" fn rtwq_get_work_queue_mmcss_task_id(work_queue_id : UInt32, task
 ///|
 /// Win32 API `RtwqInvokeCallback` (`RTWorkQ.dll`).
 /// Invokes a callback method to complete an asynchronous operation. (RtwqInvokeCallback)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqinvokecallback>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_invoke_callback(result : UInt64) -> Int32 = "RtwqInvokeCallback"
@@ -130,7 +118,6 @@ pub extern "C" fn rtwq_invoke_callback(result : UInt64) -> Int32 = "RtwqInvokeCa
 /// Win32 API `RtwqJoinWorkQueue` (`RTWorkQ.dll`).
 /// Associates a work queue with an input/output (I/O) handle.
 /// - `out`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqjoinworkqueue>
 #cfg(platform="windows")
 #borrow(out)
@@ -139,7 +126,6 @@ pub extern "C" fn rtwq_join_work_queue(work_queue_id : UInt32, h_file : UInt64, 
 ///|
 /// Win32 API `RtwqLockPlatform` (`RTWorkQ.dll`).
 /// Adds a reference to indicate to the platform that there are still pending asynchronous items. Blocks the RtwqShutdown function if there are active asynchronous items.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqlockplatform>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_lock_platform() -> Int32 = "RtwqLockPlatform"
@@ -150,7 +136,6 @@ pub extern "C" fn rtwq_lock_platform() -> Int32 = "RtwqLockPlatform"
 /// - `usage_class`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `task_id`: ptr (buffer)
 /// - `id`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqlocksharedworkqueue>
 #cfg(platform="windows")
 #borrow(task_id, id)
@@ -159,7 +144,6 @@ pub extern "C" fn rtwq_lock_shared_work_queue(usage_class : UInt64, base_priorit
 ///|
 /// Win32 API `RtwqLockWorkQueue` (`RTWorkQ.dll`).
 /// Locks a work queue. (RtwqLockWorkQueue)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqlockworkqueue>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_lock_work_queue(work_queue_id : UInt32) -> Int32 = "RtwqLockWorkQueue"
@@ -168,7 +152,6 @@ pub extern "C" fn rtwq_lock_work_queue(work_queue_id : UInt32) -> Int32 = "RtwqL
 /// Win32 API `RtwqPutWaitingWorkItem` (`RTWorkQ.dll`).
 /// Queues a work item that waits for an event to be signaled. (RtwqPutWaitingWorkItem)
 /// - `key`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqputwaitingworkitem>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_put_waiting_work_item(h_event : UInt64, l_priority : Int32, result : UInt64, key : UInt64) -> Int32 = "RtwqPutWaitingWorkItem"
@@ -176,7 +159,6 @@ pub extern "C" fn rtwq_put_waiting_work_item(h_event : UInt64, l_priority : Int3
 ///|
 /// Win32 API `RtwqPutWorkItem` (`RTWorkQ.dll`).
 /// Puts an asynchronous operation on a work queue. (RtwqPutWorkItem)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqputworkitem>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_put_work_item(dw_queue : UInt32, l_priority : Int32, result : UInt64) -> Int32 = "RtwqPutWorkItem"
@@ -184,7 +166,6 @@ pub extern "C" fn rtwq_put_work_item(dw_queue : UInt32, l_priority : Int32, resu
 ///|
 /// Win32 API `RtwqRegisterPlatformEvents` (`RTWorkQ.dll`).
 /// Enables an app to listen to the RtwqStartup and RtwqShutdown functions.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqregisterplatformevents>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_register_platform_events(platform_events : UInt64) -> Int32 = "RtwqRegisterPlatformEvents"
@@ -194,7 +175,6 @@ pub extern "C" fn rtwq_register_platform_events(platform_events : UInt64) -> Int
 /// Registers the standard platform work queues with the Multimedia Class Scheduler Service (MMCSS).
 /// - `usage_class`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `task_id`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqregisterplatformwithmmcss>
 #cfg(platform="windows")
 #borrow(task_id)
@@ -203,7 +183,6 @@ pub extern "C" fn rtwq_register_platform_with_mmcss(usage_class : UInt64, task_i
 ///|
 /// Win32 API `RtwqRemovePeriodicCallback` (`RTWorkQ.dll`).
 /// Cancels a callback function that was set by the RtwqAddPeriodicCallback function.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqremoveperiodiccallback>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_remove_periodic_callback(dw_key : UInt32) -> Int32 = "RtwqRemovePeriodicCallback"
@@ -212,7 +191,6 @@ pub extern "C" fn rtwq_remove_periodic_callback(dw_key : UInt32) -> Int32 = "Rtw
 /// Win32 API `RtwqScheduleWorkItem` (`RTWorkQ.dll`).
 /// Schedules an asynchronous operation to be completed after a specified interval. (RtwqScheduleWorkItem)
 /// - `key`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqscheduleworkitem>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_schedule_work_item(result : UInt64, timeout : Int64, key : UInt64) -> Int32 = "RtwqScheduleWorkItem"
@@ -221,7 +199,6 @@ pub extern "C" fn rtwq_schedule_work_item(result : UInt64, timeout : Int64, key 
 /// Win32 API `RtwqSetDeadline` (`RTWorkQ.dll`).
 /// Sets a deadline by which the work in a work queue must be completed. (RtwqSetDeadline)
 /// - `p_request`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetdeadline>
 #cfg(platform="windows")
 #borrow(p_request)
@@ -231,7 +208,6 @@ pub extern "C" fn rtwq_set_deadline(work_queue_id : UInt32, deadline_in_hns : In
 /// Win32 API `RtwqSetDeadline2` (`RTWorkQ.dll`).
 /// Sets a deadline by which the work in a work queue must be completed. (RtwqSetDeadline2)
 /// - `p_request`: ptr (buffer)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetdeadline2>
 #cfg(platform="windows")
 #borrow(p_request)
@@ -240,7 +216,6 @@ pub extern "C" fn rtwq_set_deadline2(work_queue_id : UInt32, deadline_in_hns : I
 ///|
 /// Win32 API `RtwqSetLongRunning` (`RTWorkQ.dll`).
 /// Indicates that the app will be submitting a hint that long running work will occur on this work queue.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqsetlongrunning>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_set_long_running(work_queue_id : UInt32, enable : Int32) -> Int32 = "RtwqSetLongRunning"
@@ -248,7 +223,6 @@ pub extern "C" fn rtwq_set_long_running(work_queue_id : UInt32, enable : Int32) 
 ///|
 /// Win32 API `RtwqShutdown` (`RTWorkQ.dll`).
 /// Shuts down the platform. Call this function once for every call to RtwqStartup. Do not call this function from work queue threads.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqshutdown>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_shutdown() -> Int32 = "RtwqShutdown"
@@ -256,7 +230,6 @@ pub extern "C" fn rtwq_shutdown() -> Int32 = "RtwqShutdown"
 ///|
 /// Win32 API `RtwqStartup` (`RTWorkQ.dll`).
 /// Initializes the platform.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqstartup>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_startup() -> Int32 = "RtwqStartup"
@@ -264,7 +237,6 @@ pub extern "C" fn rtwq_startup() -> Int32 = "RtwqStartup"
 ///|
 /// Win32 API `RtwqUnjoinWorkQueue` (`RTWorkQ.dll`).
 /// Disassociates a work queue from an input/output (I/O) handle.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunjoinworkqueue>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unjoin_work_queue(work_queue_id : UInt32, h_file : UInt64) -> Int32 = "RtwqUnjoinWorkQueue"
@@ -272,7 +244,6 @@ pub extern "C" fn rtwq_unjoin_work_queue(work_queue_id : UInt32, h_file : UInt64
 ///|
 /// Win32 API `RtwqUnlockPlatform` (`RTWorkQ.dll`).
 /// Unlocks the platform after it was locked by a call to the RtwqLockPlatform function.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunlockplatform>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unlock_platform() -> Int32 = "RtwqUnlockPlatform"
@@ -280,7 +251,6 @@ pub extern "C" fn rtwq_unlock_platform() -> Int32 = "RtwqUnlockPlatform"
 ///|
 /// Win32 API `RtwqUnlockWorkQueue` (`RTWorkQ.dll`).
 /// Unlocks a work queue. (RtwqUnlockWorkQueue)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunlockworkqueue>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unlock_work_queue(work_queue_id : UInt32) -> Int32 = "RtwqUnlockWorkQueue"
@@ -288,7 +258,6 @@ pub extern "C" fn rtwq_unlock_work_queue(work_queue_id : UInt32) -> Int32 = "Rtw
 ///|
 /// Win32 API `RtwqUnregisterPlatformEvents` (`RTWorkQ.dll`).
 /// Unregisters a listener event from the callback platform.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunregisterplatformevents>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unregister_platform_events(platform_events : UInt64) -> Int32 = "RtwqUnregisterPlatformEvents"
@@ -296,7 +265,6 @@ pub extern "C" fn rtwq_unregister_platform_events(platform_events : UInt64) -> I
 ///|
 /// Win32 API `RtwqUnregisterPlatformFromMMCSS` (`RTWorkQ.dll`).
 /// Unregisters the platform work queues from a Multimedia Class Scheduler Service (MMCSS) task.
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/rtworkq/nf-rtworkq-rtwqunregisterplatformfrommmcss>
 #cfg(platform="windows")
 pub extern "C" fn rtwq_unregister_platform_from_mmcss() -> Int32 = "RtwqUnregisterPlatformFromMMCSS"

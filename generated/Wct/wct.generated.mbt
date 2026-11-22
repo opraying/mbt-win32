@@ -59,7 +59,6 @@ pub const ELEM_SIZE_WAITCHAIN_NODE_INFO_ObjectName : Int = 2
 /// Win32 API `CloseThreadWaitChainSession` (`ADVAPI32.dll`).
 /// Closes the specified WCT session and cancels any outstanding asynchronous operations.
 /// - `wct_handle`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-closethreadwaitchainsession>
 #cfg(platform="windows")
 pub extern "C" fn close_thread_wait_chain_session(wct_handle : UInt64) -> Unit = "CloseThreadWaitChainSession"
@@ -71,7 +70,6 @@ pub extern "C" fn close_thread_wait_chain_session(wct_handle : UInt64) -> Unit =
 /// - `node_count`: ptr (buffer)
 /// - `node_info_array`: `*WAITCHAIN_NODE_INFO` (buffer)
 /// - `is_cycle`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-getthreadwaitchain>
 #cfg(platform="windows")
 #borrow(node_count, node_info_array, is_cycle)
@@ -81,7 +79,6 @@ pub extern "C" fn get_thread_wait_chain(wct_handle : UInt64, context : UInt64, f
 /// Win32 API `OpenThreadWaitChainSession` (`ADVAPI32.dll`).
 /// Creates a new WCT session.
 /// - `callback`: callback `PWAITCHAINCALLBACK` (code address)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-openthreadwaitchainsession>
 #cfg(platform="windows")
 pub extern "C" fn open_thread_wait_chain_session(flags : UInt32, callback : UInt64) -> UInt64 = "OpenThreadWaitChainSession"
@@ -91,7 +88,6 @@ pub extern "C" fn open_thread_wait_chain_session(flags : UInt32, callback : UInt
 /// Register COM callback functions for WCT.
 /// - `call_state_callback`: callback `PCOGETCALLSTATE` (code address)
 /// - `activation_state_callback`: callback `PCOGETACTIVATIONSTATE` (code address)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wct/nf-wct-registerwaitchaincomcallback>
 #cfg(platform="windows")
 pub extern "C" fn register_wait_chain_com_callback(call_state_callback : UInt64, activation_state_callback : UInt64) -> Unit = "RegisterWaitChainCOMCallback"

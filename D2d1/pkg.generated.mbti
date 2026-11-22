@@ -671,6 +671,7 @@ pub fn ID2D1Bitmap::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Bitmap::raw_ptr(Self) -> UInt64
 pub fn ID2D1Bitmap::release(Self) -> UInt32
 pub fn ID2D1Bitmap::to_id2d1_image(Self) -> ID2D1Image
+pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap
 
 pub struct ID2D1Bitmap1 {
@@ -711,6 +712,7 @@ pub fn ID2D1Bitmap1::release(Self) -> UInt32
 pub fn ID2D1Bitmap1::to_id2d1_bitmap(Self) -> ID2D1Bitmap
 pub fn ID2D1Bitmap1::unmap(Self) -> Int32
 pub fn ID2D1Bitmap1::unmap_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap1
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1
 
 pub struct ID2D1CommandList {
@@ -737,6 +739,7 @@ pub fn ID2D1CommandList::release(Self) -> UInt32
 pub fn ID2D1CommandList::stream(Self, UInt64) -> Int32
 pub fn ID2D1CommandList::stream_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1CommandList::to_id2d1_image(Self) -> ID2D1Image
+pub impl @Win32Runtime.AsComPtr for ID2D1CommandList
 pub impl @Win32Runtime.ComInterface for ID2D1CommandList
 
 pub struct ID2D1Device {
@@ -766,6 +769,7 @@ pub fn ID2D1Device::raw_ptr(Self) -> UInt64
 pub fn ID2D1Device::release(Self) -> UInt32
 pub fn ID2D1Device::set_maximum_texture_memory(Self, UInt64) -> Unit
 pub fn ID2D1Device::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1Device
 pub impl @Win32Runtime.ComInterface for ID2D1Device
 
 pub struct ID2D1DeviceContext {
@@ -907,6 +911,7 @@ pub fn ID2D1DeviceContext::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_unit_mode(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext
 pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
 
 pub struct ID2D1Effect {
@@ -950,6 +955,7 @@ pub fn ID2D1Effect::set_value(Self, UInt32, Int32, UInt64, UInt32) -> Int32
 pub fn ID2D1Effect::set_value_by_name(Self, UInt64, Int32, UInt64, UInt32) -> Int32
 pub fn ID2D1Effect::set_value_by_name_checked(Self, String, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Effect::set_value_checked(Self, UInt32, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1Effect
 pub impl @Win32Runtime.ComInterface for ID2D1Effect
 
 pub struct ID2D1Factory {
@@ -998,6 +1004,7 @@ pub fn ID2D1Factory::release(Self) -> UInt32
 pub fn ID2D1Factory::reload_system_metrics(Self) -> Int32
 pub fn ID2D1Factory::reload_system_metrics_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::wic_render_target(Self, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1Factory
 pub impl @Win32Runtime.ComInterface for ID2D1Factory
 
 pub struct ID2D1Factory1 {
@@ -1066,6 +1073,7 @@ pub fn ID2D1Factory1::reload_system_metrics_checked(Self) -> Unit raise @Win32Ru
 pub fn ID2D1Factory1::to_id2d1_factory(Self) -> ID2D1Factory
 pub fn ID2D1Factory1::unregister_effect(Self, UInt64) -> Int32
 pub fn ID2D1Factory1::unregister_effect_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1Factory1
 pub impl @Win32Runtime.ComInterface for ID2D1Factory1
 
 pub struct ID2D1Geometry {
@@ -1114,6 +1122,7 @@ pub fn ID2D1Geometry::tessellate_checked(Self, UInt64, Float, UInt64) -> Unit ra
 pub fn ID2D1Geometry::to_id2d1_resource(Self) -> ID2D1Resource
 pub fn ID2D1Geometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
 pub fn ID2D1Geometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1Geometry
 pub impl @Win32Runtime.ComInterface for ID2D1Geometry
 
 pub struct ID2D1GeometrySink {
@@ -1148,6 +1157,7 @@ pub fn ID2D1GeometrySink::release(Self) -> UInt32
 pub fn ID2D1GeometrySink::set_fill_mode(Self, Int32) -> Unit
 pub fn ID2D1GeometrySink::set_segment_flags(Self, Int32) -> Unit
 pub fn ID2D1GeometrySink::to_id2d1_simplified_geometry_sink(Self) -> ID2D1SimplifiedGeometrySink
+pub impl @Win32Runtime.AsComPtr for ID2D1GeometrySink
 pub impl @Win32Runtime.ComInterface for ID2D1GeometrySink
 
 pub struct ID2D1GradientStopCollection {
@@ -1174,6 +1184,7 @@ pub fn ID2D1GradientStopCollection::query_interface_v0(Self, UInt64, UInt64) -> 
 pub fn ID2D1GradientStopCollection::raw_ptr(Self) -> UInt64
 pub fn ID2D1GradientStopCollection::release(Self) -> UInt32
 pub fn ID2D1GradientStopCollection::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection
 pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection
 
 pub struct ID2D1GradientStopCollection1 {
@@ -1205,6 +1216,7 @@ pub fn ID2D1GradientStopCollection1::query_interface_v0(Self, UInt64, UInt64) ->
 pub fn ID2D1GradientStopCollection1::raw_ptr(Self) -> UInt64
 pub fn ID2D1GradientStopCollection1::release(Self) -> UInt32
 pub fn ID2D1GradientStopCollection1::to_id2d1_gradient_stop_collection(Self) -> ID2D1GradientStopCollection
+pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection1
 pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection1
 
 pub struct ID2D1HwndRenderTarget {
@@ -1297,6 +1309,7 @@ pub fn ID2D1HwndRenderTarget::set_text_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1HwndRenderTarget::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub impl @Win32Runtime.AsComPtr for ID2D1HwndRenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget
 
 pub struct ID2D1Image {
@@ -1319,6 +1332,7 @@ pub fn ID2D1Image::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Image::raw_ptr(Self) -> UInt64
 pub fn ID2D1Image::release(Self) -> UInt32
 pub fn ID2D1Image::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1Image
 pub impl @Win32Runtime.ComInterface for ID2D1Image
 
 pub struct ID2D1Layer {
@@ -1342,6 +1356,7 @@ pub fn ID2D1Layer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Layer::raw_ptr(Self) -> UInt64
 pub fn ID2D1Layer::release(Self) -> UInt32
 pub fn ID2D1Layer::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1Layer
 pub impl @Win32Runtime.ComInterface for ID2D1Layer
 
 pub struct ID2D1PathGeometry {
@@ -1398,6 +1413,7 @@ pub fn ID2D1PathGeometry::tessellate_checked(Self, UInt64, Float, UInt64) -> Uni
 pub fn ID2D1PathGeometry::to_id2d1_geometry(Self) -> ID2D1Geometry
 pub fn ID2D1PathGeometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
 pub fn ID2D1PathGeometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1PathGeometry
 pub impl @Win32Runtime.ComInterface for ID2D1PathGeometry
 
 pub struct ID2D1RenderTarget {
@@ -1490,6 +1506,7 @@ pub fn ID2D1RenderTarget::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::solid_brush(Self, D2d1ColorF) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::stroke_rect(Self, D2d1RectF, ID2D1SolidColorBrush, Float) -> Unit
 pub fn ID2D1RenderTarget::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1RenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget
 
 pub struct ID2D1Resource {
@@ -1511,6 +1528,7 @@ pub fn ID2D1Resource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime
 pub fn ID2D1Resource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Resource::raw_ptr(Self) -> UInt64
 pub fn ID2D1Resource::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for ID2D1Resource
 pub impl @Win32Runtime.ComInterface for ID2D1Resource
 
 pub struct ID2D1SimplifiedGeometrySink {
@@ -1541,6 +1559,7 @@ pub fn ID2D1SimplifiedGeometrySink::release(Self) -> UInt32
 pub fn ID2D1SimplifiedGeometrySink::set_fill_mode(Self, Int32) -> Unit
 pub fn ID2D1SimplifiedGeometrySink::set_segment_flags(Self, Int32) -> Unit
 pub fn ID2D1SimplifiedGeometrySink::vtable_spec(ID2D1SimplifiedGeometrySinkImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.AsComPtr for ID2D1SimplifiedGeometrySink
 pub impl @Win32Runtime.ComInterface for ID2D1SimplifiedGeometrySink
 
 pub(all) struct ID2D1SimplifiedGeometrySinkImpl {
@@ -1579,6 +1598,7 @@ pub fn ID2D1SolidColorBrush::release(Self) -> UInt32
 pub fn ID2D1SolidColorBrush::set_color(Self, UInt64) -> Unit
 pub fn ID2D1SolidColorBrush::set_opacity(Self, Float) -> Unit
 pub fn ID2D1SolidColorBrush::set_transform(Self, UInt64) -> Unit
+pub impl @Win32Runtime.AsComPtr for ID2D1SolidColorBrush
 pub impl @Win32Runtime.ComInterface for ID2D1SolidColorBrush
 
 pub struct ID2D1StrokeStyle {
@@ -1610,6 +1630,7 @@ pub fn ID2D1StrokeStyle::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1StrokeStyle::raw_ptr(Self) -> UInt64
 pub fn ID2D1StrokeStyle::release(Self) -> UInt32
 pub fn ID2D1StrokeStyle::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle
 pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle
 
 pub struct ID2D1StrokeStyle1 {
@@ -1642,6 +1663,7 @@ pub fn ID2D1StrokeStyle1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1StrokeStyle1::raw_ptr(Self) -> UInt64
 pub fn ID2D1StrokeStyle1::release(Self) -> UInt32
 pub fn ID2D1StrokeStyle1::to_id2d1_stroke_style(Self) -> ID2D1StrokeStyle
+pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle1
 pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle1
 
 // Type aliases

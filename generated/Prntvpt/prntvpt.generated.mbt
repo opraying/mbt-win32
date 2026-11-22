@@ -148,7 +148,6 @@ pub const ELEM_SIZE_DEVMODEA_dmFormName : Int = 1
 ///|
 /// Win32 API `PTCloseProvider` (`prntvpt.dll`).
 /// Closes a print ticket provider handle.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptcloseprovider>
 #cfg(platform="windows")
 pub extern "C" fn pt_close_provider(h_provider : UInt64) -> Int32 = "PTCloseProvider"
@@ -157,7 +156,6 @@ pub extern "C" fn pt_close_provider(h_provider : UInt64) -> Int32 = "PTCloseProv
 /// Win32 API `PTConvertDevModeToPrintTicket` (`prntvpt.dll`).
 /// Converts a DEVMODE structure to a print ticket inside an IStream.
 /// - `p_devmode`: `*DEVMODEA` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertdevmodetoprintticket>
 #cfg(platform="windows")
 #borrow(p_devmode)
@@ -169,7 +167,6 @@ pub extern "C" fn pt_convert_dev_mode_to_print_ticket(h_provider : UInt64, cb_de
 /// - `pcb_devmode`: ptr (buffer)
 /// - `pp_devmode`: ptr (buffer)
 /// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertprinttickettodevmode>
 #cfg(platform="windows")
 #borrow(pcb_devmode, pp_devmode)
@@ -179,7 +176,6 @@ pub extern "C" fn pt_convert_print_ticket_to_dev_mode(h_provider : UInt64, p_pri
 /// Win32 API `PTGetPrintCapabilities` (`prntvpt.dll`).
 /// Retrieves the printer's capabilities formatted in compliance with the XML Print Schema.
 /// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintcapabilities>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_capabilities(h_provider : UInt64, p_print_ticket : UInt64, p_capabilities : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintCapabilities"
@@ -188,7 +184,6 @@ pub extern "C" fn pt_get_print_capabilities(h_provider : UInt64, p_print_ticket 
 /// Win32 API `PTGetPrintDeviceCapabilities` (`prntvpt.dll`).
 /// Retrieves the device printer's capabilities formatted in compliance with the XML Print Schema.
 /// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdevicecapabilities>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_device_capabilities(h_provider : UInt64, p_print_ticket : UInt64, p_device_capabilities : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintDeviceCapabilities"
@@ -198,7 +193,6 @@ pub extern "C" fn pt_get_print_device_capabilities(h_provider : UInt64, p_print_
 /// It retrieves the print devices resources for a printer formatted in compliance with the XML Print Schema.
 /// - `psz_locale_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdeviceresources>
 #cfg(platform="windows")
 pub extern "C" fn pt_get_print_device_resources(h_provider : UInt64, psz_locale_name : UInt64, p_print_ticket : UInt64, p_device_resources : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTGetPrintDeviceResources"
@@ -207,7 +201,6 @@ pub extern "C" fn pt_get_print_device_resources(h_provider : UInt64, psz_locale_
 /// Win32 API `PTMergeAndValidatePrintTicket` (`prntvpt.dll`).
 /// Merges two print tickets and returns a valid, viable print ticket.
 /// - `pbstr_error_message`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptmergeandvalidateprintticket>
 #cfg(platform="windows")
 pub extern "C" fn pt_merge_and_validate_print_ticket(h_provider : UInt64, p_base_ticket : UInt64, p_delta_ticket : UInt64, scope : Int32, p_result_ticket : UInt64, pbstr_error_message : UInt64) -> Int32 = "PTMergeAndValidatePrintTicket"
@@ -217,7 +210,6 @@ pub extern "C" fn pt_merge_and_validate_print_ticket(h_provider : UInt64, p_base
 /// Opens an instance of a print ticket provider. (PTOpenProvider)
 /// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_provider`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenprovider>
 #cfg(platform="windows")
 #borrow(ph_provider)
@@ -229,7 +221,6 @@ pub extern "C" fn pt_open_provider(psz_printer_name : UInt64, dw_version : UInt3
 /// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_provider`: ptr (buffer)
 /// - `p_used_version`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenproviderex>
 #cfg(platform="windows")
 #borrow(ph_provider, p_used_version)
@@ -240,7 +231,6 @@ pub extern "C" fn pt_open_provider_ex(psz_printer_name : UInt64, dw_max_version 
 /// Retrieves the highest (latest) version of the Print Schema that the specified printer supports.
 /// - `psz_printer_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_max_version`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptqueryschemaversionsupport>
 #cfg(platform="windows")
 #borrow(p_max_version)
@@ -250,7 +240,6 @@ pub extern "C" fn pt_query_schema_version_support(psz_printer_name : UInt64, p_m
 /// Win32 API `PTReleaseMemory` (`prntvpt.dll`).
 /// Releases buffers associated with print tickets and print capabilities.
 /// - `p_buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptreleasememory>
 #cfg(platform="windows")
 pub extern "C" fn pt_release_memory(p_buffer : UInt64) -> Int32 = "PTReleaseMemory"

@@ -130,6 +130,10 @@ fn method_from_json(json : Json) -> Result[MethodIr, String] {
             Ok(t) => t
           }
       }
+      let ret_flags = match sig.get("ret_flags") {
+        Some(Number(n, ..)) => n.to_int()
+        _ => 0
+      }
       let params : Array[ParamIr] = []
       match req(sig, "params") {
         Err(_) => ()
@@ -145,7 +149,7 @@ fn method_from_json(json : Json) -> Result[MethodIr, String] {
               }
           }
       }
-      Ok({ name: name, dll: dll, ret: ret, params: params })
+      Ok({ name: name, dll: dll, ret: ret, ret_flags: ret_flags, params: params })
     }
   }
 }

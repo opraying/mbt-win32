@@ -29,4 +29,10 @@ echo "==> 4. moon check with Windows branches enabled (host type-check)"
 echo "==> 5. minimum OS target (no static import above windows-target.toml)"
 ./scripts/check-min-os.sh || fail=1
 
+BASELINE_DIR="${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/win32/0.1.0}"
+if [[ -d "${BASELINE_DIR}" ]]; then
+  echo "==> 5b. API snapshot diff against ${BASELINE_DIR}"
+  ./scripts/api-snapshot.sh diff "${BASELINE_DIR}" || fail=1
+fi
+
 exit "${fail}"

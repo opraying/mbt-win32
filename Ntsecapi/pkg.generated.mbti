@@ -47,7 +47,7 @@ pub fn free_return_buffer(UInt64) -> Result[Unit, UInt32]
 
 pub fn lsa_connect_untrusted() -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn lsa_deregister_logon_process(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn lsa_deregister_logon_process(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn lsa_enumerate_logon_sessions() -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
 

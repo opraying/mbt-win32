@@ -79,7 +79,6 @@ pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int = 2
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `driver_info_data`: `*SP_DRVINFO_DATA_V2_W` (addr; optional, 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -91,7 +90,6 @@ pub extern "C" fn di_install_device_sys(hwnd_parent : UInt64, device_info_set : 
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diinstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiInstallDriverW"
@@ -102,7 +100,6 @@ pub extern "C" fn di_install_driver_w(hwnd_parent : UInt64, inf_path : UInt64, f
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dirollbackdriver>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -114,7 +111,6 @@ pub extern "C" fn di_rollback_driver_sys(device_info_set : UInt64, device_info_d
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-dishowupdatedevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -125,7 +121,6 @@ pub extern "C" fn di_show_update_device_sys(hwnd_parent : UInt64, device_info_se
 /// The DiUninstallDevice function uninstalls a device and removes its device node (devnode) from the system.
 /// - `device_info_data`: `*SP_DEVINFO_DATA` (buffer)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldevice>
 #cfg(platform="windows")
 #borrow(device_info_data)
@@ -137,7 +132,6 @@ pub extern "C" fn di_uninstall_device_sys(hwnd_parent : UInt64, device_info_set 
 /// - `hwnd_parent`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `need_reboot`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-diuninstalldriverw>
 #cfg(platform="windows")
 pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64, flags : UInt32, need_reboot : UInt64) -> Int32 = "DiUninstallDriverW"
@@ -149,7 +143,6 @@ pub extern "C" fn di_uninstall_driver_w(hwnd_parent : UInt64, inf_path : UInt64,
 /// - `hardware_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `full_inf_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `b_reboot_required`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/newdev/nf-newdev-updatedriverforplugandplaydevicesw>
 #cfg(platform="windows")
 pub extern "C" fn update_driver_for_plug_and_play_devices_w(hwnd_parent : UInt64, hardware_id : UInt64, full_inf_path : UInt64, install_flags : UInt32, b_reboot_required : UInt64) -> Int32 = "UpdateDriverForPlugAndPlayDevicesW"

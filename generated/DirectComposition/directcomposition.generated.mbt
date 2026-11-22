@@ -363,7 +363,6 @@ pub extern "C" fn d_composition_boost_compositor_clock(enable : Int32) -> Int32 
 /// Creates a new device object that can be used to create other Microsoft DirectComposition objects. (DCompositionCreateDevice)
 /// - `iid`: `*Guid` (buffer)
 /// - `dcomposition_device`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatedevice>
 #cfg(platform="windows")
 #borrow(iid, dcomposition_device)
@@ -374,7 +373,6 @@ pub extern "C" fn d_composition_create_device(dxgi_device : UInt64, iid : Bytes,
 /// Creates a new device object that can be used to create other Microsoft DirectComposition objects. (DCompositionCreateDevice2)
 /// - `iid`: `*Guid` (buffer)
 /// - `dcomposition_device`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatedevice2>
 #cfg(platform="windows")
 #borrow(iid, dcomposition_device)
@@ -395,7 +393,6 @@ pub extern "C" fn d_composition_create_device3(rendering_device : UInt64, iid : 
 /// Creates a new composition surface object that can be bound to a Microsoft DirectX swap chain or swap buffer and associated with a visual.
 /// - `security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
 /// - `surface_handle`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatesurfacehandle>
 #cfg(platform="windows")
 #borrow(surface_handle)
@@ -523,6 +520,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionClip with com_from_ptr(p) {
 pub extend IDCompositionClip with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionClip with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionClip::query_interface(self : IDCompositionClip, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -632,6 +634,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDesktopDevice with com_from
 ///|
 #deprecated("use IDCompositionDesktopDevice::iid / IDCompositionDesktopDevice::from_com_ptr")
 pub extend IDCompositionDesktopDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionDesktopDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1106,6 +1113,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice with com_from_ptr(p)
 ///|
 #deprecated("use IDCompositionDevice::iid / IDCompositionDevice::from_com_ptr")
 pub extend IDCompositionDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1618,6 +1630,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice2 with com_from_ptr(p
 pub extend IDCompositionDevice2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionDevice2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionDevice2::query_interface(self : IDCompositionDevice2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2075,6 +2092,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice3 with com_from_ptr(p
 ///|
 #deprecated("use IDCompositionDevice3::iid / IDCompositionDevice3::from_com_ptr")
 pub extend IDCompositionDevice3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionDevice3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2721,6 +2743,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionEffect with com_from_ptr(p)
 pub extend IDCompositionEffect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionEffect with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionEffect::query_interface(self : IDCompositionEffect, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2830,6 +2857,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionEffectGroup with com_from_p
 ///|
 #deprecated("use IDCompositionEffectGroup::iid / IDCompositionEffectGroup::from_com_ptr")
 pub extend IDCompositionEffectGroup with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionEffectGroup with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2990,6 +3022,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionGaussianBlurEffect with com
 ///|
 #deprecated("use IDCompositionGaussianBlurEffect::iid / IDCompositionGaussianBlurEffect::from_com_ptr")
 pub extend IDCompositionGaussianBlurEffect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionGaussianBlurEffect with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3155,6 +3192,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionRectangleClip with com_from
 ///|
 #deprecated("use IDCompositionRectangleClip::iid / IDCompositionRectangleClip::from_com_ptr")
 pub extend IDCompositionRectangleClip with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionRectangleClip with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3610,6 +3652,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionSurface with com_from_ptr(p
 pub extend IDCompositionSurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionSurface with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionSurface::query_interface(self : IDCompositionSurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3794,6 +3841,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionSurfaceFactory with com_fro
 pub extend IDCompositionSurfaceFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionSurfaceFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionSurfaceFactory::query_interface(self : IDCompositionSurfaceFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3939,6 +3991,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTarget with com_from_ptr(p)
 pub extend IDCompositionTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionTarget with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTarget::query_interface(self : IDCompositionTarget, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4065,6 +4122,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTransform with com_from_ptr
 pub extend IDCompositionTransform with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionTransform with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTransform::query_interface(self : IDCompositionTransform, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4182,6 +4244,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTransform3D with com_from_p
 pub extend IDCompositionTransform3D with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionTransform3D with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTransform3D::query_interface(self : IDCompositionTransform3D, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4297,6 +4364,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVirtualSurface with com_fro
 ///|
 #deprecated("use IDCompositionVirtualSurface::iid / IDCompositionVirtualSurface::from_com_ptr")
 pub extend IDCompositionVirtualSurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionVirtualSurface with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4505,6 +4577,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual with com_from_ptr(p)
 ///|
 #deprecated("use IDCompositionVisual::iid / IDCompositionVisual::from_com_ptr")
 pub extend IDCompositionVisual with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionVisual with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4863,6 +4940,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual2 with com_from_ptr(p
 pub extend IDCompositionVisual2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionVisual2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionVisual2::query_interface(self : IDCompositionVisual2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -5217,6 +5299,11 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual3 with com_from_ptr(p
 ///|
 #deprecated("use IDCompositionVisual3::iid / IDCompositionVisual3::from_com_ptr")
 pub extend IDCompositionVisual3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDCompositionVisual3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

@@ -30,7 +30,6 @@ pub const OFF_SERVICE_ASYNC_INFO_hAsyncTaskHandle : Int = 16
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lp_alias_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpdw_alias_buffer_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
@@ -41,7 +40,6 @@ pub extern "C" fn get_address_by_name_w(dw_name_space : UInt32, lp_service_type 
 /// The GetNameByType function retrieves the name of a network service for the specified service type. (Unicode)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -55,7 +53,6 @@ pub extern "C" fn get_name_by_type_w(lp_service_type : Bytes, lp_service_name : 
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_size`: ptr (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
@@ -66,7 +63,6 @@ pub extern "C" fn get_service_w(dw_name_space : UInt32, lp_guid : Bytes, lp_serv
 /// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (Unicode)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_service_type`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type)

@@ -444,7 +444,6 @@ pub const SIGDN_URL : Int32 = -2147057664
 /// - `psz_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateitemfromparsingname>
 #cfg(platform="windows")
 #borrow(riid, ppv)
@@ -455,7 +454,6 @@ pub extern "C" fn sh_create_item_from_parsing_name(psz_path : UInt64, pbc : UInt
 /// Opens a Windows Explorer window with specified items in a particular folder selected.
 /// - `pidl_folder`: `*ITEMIDLIST` (buffer)
 /// - `apidl`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shopenfolderandselectitems>
 #cfg(platform="windows")
 #borrow(pidl_folder)
@@ -557,6 +555,11 @@ pub impl @Win32Runtime.ComInterface for IFileDialog with com_from_ptr(p) {
 ///|
 #deprecated("use IFileDialog::iid / IFileDialog::from_com_ptr")
 pub extend IFileDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IFileDialog with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1041,6 +1044,11 @@ pub impl @Win32Runtime.ComInterface for IFileOpenDialog with com_from_ptr(p) {
 pub extend IFileOpenDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IFileOpenDialog with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileOpenDialog::query_interface(self : IFileOpenDialog, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1511,6 +1519,11 @@ pub impl @Win32Runtime.ComInterface for IFileOperation with com_from_ptr(p) {
 pub extend IFileOperation with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IFileOperation with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileOperation::query_interface(self : IFileOperation, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1930,6 +1943,11 @@ pub impl @Win32Runtime.ComInterface for IFileSaveDialog with com_from_ptr(p) {
 ///|
 #deprecated("use IFileSaveDialog::iid / IFileSaveDialog::from_com_ptr")
 pub extend IFileSaveDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IFileSaveDialog with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2443,6 +2461,11 @@ pub impl @Win32Runtime.ComInterface for IModalWindow with com_from_ptr(p) {
 pub extend IModalWindow with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IModalWindow with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IModalWindow::query_interface(self : IModalWindow, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2566,6 +2589,11 @@ pub impl @Win32Runtime.ComInterface for IShellItem with com_from_ptr(p) {
 ///|
 #deprecated("use IShellItem::iid / IShellItem::from_com_ptr")
 pub extend IShellItem with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IShellItem with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2760,6 +2788,11 @@ pub impl @Win32Runtime.ComInterface for IShellItem2 with com_from_ptr(p) {
 ///|
 #deprecated("use IShellItem2::iid / IShellItem2::from_com_ptr")
 pub extend IShellItem2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IShellItem2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3158,6 +3191,11 @@ pub impl @Win32Runtime.ComInterface for IShellItemArray with com_from_ptr(p) {
 pub extend IShellItemArray with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IShellItemArray with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IShellItemArray::query_interface(self : IShellItemArray, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3386,6 +3424,11 @@ pub impl @Win32Runtime.ComInterface for IShellLinkW with com_from_ptr(p) {
 ///|
 #deprecated("use IShellLinkW::iid / IShellLinkW::from_com_ptr")
 pub extend IShellLinkW with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IShellLinkW with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

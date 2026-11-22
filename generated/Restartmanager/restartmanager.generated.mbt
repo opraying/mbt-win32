@@ -63,7 +63,6 @@ pub const ELEM_SIZE_RM_PROCESS_INFO_strServiceShortName : Int = 2
 /// - `str_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_process`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
 /// - `str_service_short_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmaddfilter>
 #cfg(platform="windows")
 pub extern "C" fn rm_add_filter(dw_session_handle : UInt32, str_module_name : UInt64, p_process : UInt64, str_service_short_name : UInt64, filter_action : Int32) -> UInt32 = "RmAddFilter"
@@ -71,7 +70,6 @@ pub extern "C" fn rm_add_filter(dw_session_handle : UInt32, str_module_name : UI
 ///|
 /// Win32 API `RmCancelCurrentTask` (`RstrtMgr.dll`).
 /// Cancels the current RmShutdown or RmRestart operation. This function must be called from the application that has started the session by calling the RmStartSession function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmcancelcurrenttask>
 #cfg(platform="windows")
 pub extern "C" fn rm_cancel_current_task(dw_session_handle : UInt32) -> UInt32 = "RmCancelCurrentTask"
@@ -79,7 +77,6 @@ pub extern "C" fn rm_cancel_current_task(dw_session_handle : UInt32) -> UInt32 =
 ///|
 /// Win32 API `RmEndSession` (`rstrtmgr.dll`).
 /// Ends the Restart Manager session.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmendsession>
 #cfg(platform="windows")
 pub extern "C" fn rm_end_session(dw_session_handle : UInt32) -> UInt32 = "RmEndSession"
@@ -89,7 +86,6 @@ pub extern "C" fn rm_end_session(dw_session_handle : UInt32) -> UInt32 = "RmEndS
 /// Lists the modifications to shutdown and restart actions that have already been applied by the RmAddFilter function.
 /// - `pb_filter_buf`: ptr (addr; optional, 0=NULL)
 /// - `cb_filter_buf_needed`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetfilterlist>
 #cfg(platform="windows")
 #borrow(cb_filter_buf_needed)
@@ -102,7 +98,6 @@ pub extern "C" fn rm_get_filter_list(dw_session_handle : UInt32, pb_filter_buf :
 /// - `pn_proc_info`: ptr (buffer)
 /// - `rg_affected_apps`: `*RM_PROCESS_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_reboot_reasons`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetlist>
 #cfg(platform="windows")
 #borrow(pn_proc_info_needed, pn_proc_info, lpdw_reboot_reasons)
@@ -113,7 +108,6 @@ pub extern "C" fn rm_get_list(dw_session_handle : UInt32, pn_proc_info_needed : 
 /// Joins a secondary installer to an existing Restart Manager session.
 /// - `p_session_handle`: ptr (buffer)
 /// - `str_session_key`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmjoinsession>
 #cfg(platform="windows")
 #borrow(p_session_handle)
@@ -125,7 +119,6 @@ pub extern "C" fn rm_join_session(p_session_handle : Bytes, str_session_key : UI
 /// - `rgs_file_names`: ptr (addr; optional, 0=NULL)
 /// - `rg_applications`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
 /// - `rgs_service_names`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmregisterresources>
 #cfg(platform="windows")
 pub extern "C" fn rm_register_resources(dw_session_handle : UInt32, n_files : UInt32, rgs_file_names : UInt64, n_applications : UInt32, rg_applications : UInt64, n_services : UInt32, rgs_service_names : UInt64) -> UInt32 = "RmRegisterResources"
@@ -136,7 +129,6 @@ pub extern "C" fn rm_register_resources(dw_session_handle : UInt32, n_files : UI
 /// - `str_module_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_process`: `*RM_UNIQUE_PROCESS` (addr; optional, 0=NULL)
 /// - `str_service_short_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmremovefilter>
 #cfg(platform="windows")
 pub extern "C" fn rm_remove_filter(dw_session_handle : UInt32, str_module_name : UInt64, p_process : UInt64, str_service_short_name : UInt64) -> UInt32 = "RmRemoveFilter"
@@ -145,7 +137,6 @@ pub extern "C" fn rm_remove_filter(dw_session_handle : UInt32, str_module_name :
 /// Win32 API `RmRestart` (`rstrtmgr.dll`).
 /// Restarts applications and services that have been shut down by the RmShutdown function and that have been registered to be restarted using the RegisterApplicationRestart function.
 /// - `fn_status`: callback `RM_WRITE_STATUS_CALLBACK` (code address)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmrestart>
 #cfg(platform="windows")
 pub extern "C" fn rm_restart(dw_session_handle : UInt32, dw_restart_flags : UInt32, fn_status : UInt64) -> UInt32 = "RmRestart"
@@ -154,7 +145,6 @@ pub extern "C" fn rm_restart(dw_session_handle : UInt32, dw_restart_flags : UInt
 /// Win32 API `RmShutdown` (`rstrtmgr.dll`).
 /// Initiates the shutdown of applications.
 /// - `fn_status`: callback `RM_WRITE_STATUS_CALLBACK` (code address)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmshutdown>
 #cfg(platform="windows")
 pub extern "C" fn rm_shutdown(dw_session_handle : UInt32, l_action_flags : UInt32, fn_status : UInt64) -> UInt32 = "RmShutdown"
@@ -164,7 +154,6 @@ pub extern "C" fn rm_shutdown(dw_session_handle : UInt32, l_action_flags : UInt3
 /// Starts a new Restart Manager session.
 /// - `p_session_handle`: ptr (buffer)
 /// - `str_session_key`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmstartsession>
 #cfg(platform="windows")
 #borrow(p_session_handle)

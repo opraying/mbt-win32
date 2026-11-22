@@ -8,7 +8,7 @@
 /// Error raised by Typed wrappers: a Win32 error code (`GetLastError`) or a
 /// failing `HRESULT`. `Show` includes the system message on Windows.
 #derive(Eq, Debug)
-pub suberror Win32Failure {
+pub(all) suberror Win32Failure {
   Win32ErrorCode(UInt32)
   HResultError(Int32)
   /// An API newer than the running Windows: (API name, first Windows build
@@ -49,6 +49,62 @@ pub fn Win32Failure::code(self : Win32Failure) -> UInt32 {
 /// The system message text for this failure (see `format_message`).
 pub fn Win32Failure::message(self : Win32Failure) -> String {
   format_message(self.code())
+}
+
+///|
+/// Error domain matching the other platform runtimes: `"win32"`, `"hresult"`,
+/// or `"requires-windows"`.
+pub fn Win32Failure::domain(self : Win32Failure) -> String {
+  match self {
+    Win32ErrorCode(_) => "win32"
+    HResultError(_) => "hresult"
+    RequiresWindows(_, _, _) => "requires-windows"
+  }
+}
+
+///|
+/// Whether the failure indicates an API missing or unavailable on the host/OS
+/// (`RequiresWindows`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`,
+/// or `E_NOTIMPL` / `HRESULT_FROM_WIN32` equivalents).
+pub fn Win32Failure::is_unavailable(self : Win32Failure) -> Bool {
+  match self {
+    RequiresWindows(_, _, _) => true
+    Win32ErrorCode(code) => code == 120U || code == 127U
+    HResultError(hr) => {
+      let u = hr.reinterpret_as_uint()
+      u == 0x80004001U || u == 0x80070078U || u == 0x8007007FU
+    }
+  }
+}
+
+///|
+/// Whether the failure represents a timeout (`WAIT_TIMEOUT`, `ERROR_TIMEOUT`,
+/// `ERROR_WINHTTP_TIMEOUT`, `E_ASYNC_TIMEOUT`, `RPC_E_TIMEOUT`, or WinHTTP
+/// HRESULT timeout).
+pub fn Win32Failure::is_timeout(self : Win32Failure) -> Bool {
+  match self {
+    RequiresWindows(_, _, _) => false
+    Win32ErrorCode(code) => code == 258U || code == 1460U || code == 12002U
+    HResultError(hr) => {
+      let u = hr.reinterpret_as_uint()
+      hr == E_ASYNC_TIMEOUT || u == 0x8001011FU || u == 0x80072EE2U
+    }
+  }
+}
+
+///|
+/// Whether the failure represents cancellation (`ERROR_CANCELLED`,
+/// `ERROR_OPERATION_ABORTED`, `E_ABORT`, `E_ASYNC_CANCELED`, or aborted
+/// Win32-mapped HRESULT).
+pub fn Win32Failure::is_cancelled(self : Win32Failure) -> Bool {
+  match self {
+    RequiresWindows(_, _, _) => false
+    Win32ErrorCode(code) => code == 1223U || code == 995U
+    HResultError(hr) => {
+      let u = hr.reinterpret_as_uint()
+      hr == E_ASYNC_CANCELED || u == 0x80004004U || u == 0x800703E3U
+    }
+  }
 }
 
 ///|

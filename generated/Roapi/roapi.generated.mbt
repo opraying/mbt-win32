@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Roapi"
 ///|
 /// Win32 API `RoInitialize` (`api-ms-win-core-winrt-l1-1-0.dll`).
 /// Initializes the Windows Runtime on the current thread with the specified concurrency model.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roinitialize>
 #cfg(platform="windows")
 pub extern "C" fn ro_initialize(init_type : Int32) -> Int32 = "RoInitialize"
@@ -16,7 +15,6 @@ pub extern "C" fn ro_initialize(init_type : Int32) -> Int32 = "RoInitialize"
 ///|
 /// Win32 API `RoUninitialize` (`api-ms-win-core-winrt-l1-1-0.dll`).
 /// Closes the Windows Runtime on the current thread.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rouninitialize>
 #cfg(platform="windows")
 pub extern "C" fn ro_uninitialize() -> Unit = "RoUninitialize"

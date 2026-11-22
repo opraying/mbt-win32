@@ -11,7 +11,6 @@ pub const WIN32_PACKAGE : String = "Shcore"
 /// - `file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamonfile>
 #cfg(platform="windows")
 #borrow(riid, ppv)
@@ -22,7 +21,6 @@ pub extern "C" fn create_random_access_stream_on_file(file_path : UInt64, access
 /// Creates a Windows Runtime random access stream around an IStream base implementation.
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamoverstream>
 #cfg(platform="windows")
 #borrow(riid, ppv)
@@ -33,7 +31,6 @@ pub extern "C" fn create_random_access_stream_over_stream(stream : UInt64, optio
 /// Creates an IStream around a Windows Runtime IRandomAccessStream object.
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createstreamoverrandomaccessstream>
 #cfg(platform="windows")
 #borrow(riid, ppv)

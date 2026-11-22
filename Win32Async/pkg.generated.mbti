@@ -6,8 +6,10 @@ import {
 }
 
 // Values
+#deprecated
 pub async fn[T] wait_async(@Win32Runtime.AsyncOperation[T]) -> T
 
+#deprecated
 pub async fn[T, P] wait_async_with_progress(@Win32Runtime.AsyncOperationWithProgress[T, P], (P) -> Unit) -> T
 
 // Errors
@@ -17,8 +19,3 @@ pub async fn[T, P] wait_async_with_progress(@Win32Runtime.AsyncOperationWithProg
 // Type aliases
 
 // Traits
-pub trait FdBits {
-  fn from_bits(UInt64) -> Self
-}
-pub impl FdBits for Int32
-pub impl FdBits for UInt64

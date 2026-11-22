@@ -18,7 +18,6 @@ pub const BCRYPT_USE_SYSTEM_PREFERRED_RNG : UInt32 = 2U
 ///|
 /// Win32 API `BCryptCloseAlgorithmProvider` (`bcrypt.dll`).
 /// Closes an algorithm provider.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptclosealgorithmprovider>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_close_algorithm_provider_sys(h_algorithm : UInt64, dw_flags : UInt32) -> Int32 = "BCryptCloseAlgorithmProvider"
@@ -29,7 +28,6 @@ pub extern "C" fn b_crypt_close_algorithm_provider_sys(h_algorithm : UInt64, dw_
 /// - `ph_hash`: ptr (buffer)
 /// - `pb_hash_object`: ptr (addr; optional, 0=NULL)
 /// - `pb_secret`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptcreatehash>
 #cfg(platform="windows")
 #borrow(ph_hash)
@@ -43,7 +41,6 @@ pub extern "C" fn b_crypt_create_hash(h_algorithm : UInt64, ph_hash : Bytes, pb_
 /// - `pb_iv`: ptr (addr; optional, 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -52,7 +49,6 @@ pub extern "C" fn b_crypt_decrypt_sys(h_key : UInt64, pb_input : UInt64, cb_inpu
 ///|
 /// Win32 API `BCryptDestroyHash` (`bcrypt.dll`).
 /// Destroys a hash or Message Authentication Code (MAC) object.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroyhash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_hash(h_hash : UInt64) -> Int32 = "BCryptDestroyHash"
@@ -60,7 +56,6 @@ pub extern "C" fn b_crypt_destroy_hash(h_hash : UInt64) -> Int32 = "BCryptDestro
 ///|
 /// Win32 API `BCryptDestroyKey` (`bcrypt.dll`).
 /// Destroys a key.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroykey>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_key(h_key : UInt64) -> Int32 = "BCryptDestroyKey"
@@ -68,7 +63,6 @@ pub extern "C" fn b_crypt_destroy_key(h_key : UInt64) -> Int32 = "BCryptDestroyK
 ///|
 /// Win32 API `BCryptDestroySecret` (`bcrypt.dll`).
 /// Destroys a secret agreement handle that was created by using the BCryptSecretAgreement function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroysecret>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_destroy_secret(h_secret : UInt64) -> Int32 = "BCryptDestroySecret"
@@ -78,7 +72,6 @@ pub extern "C" fn b_crypt_destroy_secret(h_secret : UInt64) -> Int32 = "BCryptDe
 /// Duplicates an existing hash or Message Authentication Code (MAC) object.
 /// - `ph_new_hash`: ptr (buffer)
 /// - `pb_hash_object`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatehash>
 #cfg(platform="windows")
 #borrow(ph_new_hash)
@@ -89,7 +82,6 @@ pub extern "C" fn b_crypt_duplicate_hash_sys(h_hash : UInt64, ph_new_hash : Byte
 /// Creates a duplicate of a symmetric key.
 /// - `ph_new_key`: ptr (buffer)
 /// - `pb_key_object`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatekey>
 #cfg(platform="windows")
 #borrow(ph_new_key)
@@ -103,7 +95,6 @@ pub extern "C" fn b_crypt_duplicate_key_sys(h_key : UInt64, ph_new_key : Bytes, 
 /// - `pb_iv`: ptr (addr; optional, 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -113,7 +104,6 @@ pub extern "C" fn b_crypt_encrypt_sys(h_key : UInt64, pb_input : UInt64, cb_inpu
 /// Win32 API `BCryptFinishHash` (`bcrypt.dll`).
 /// Retrieves the hash or Message Authentication Code (MAC) value for the data accumulated from prior calls to BCryptHashData.
 /// - `pb_output`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptfinishhash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_finish_hash(h_hash : UInt64, pb_output : UInt64, cb_output : UInt32, dw_flags : UInt32) -> Int32 = "BCryptFinishHash"
@@ -122,7 +112,6 @@ pub extern "C" fn b_crypt_finish_hash(h_hash : UInt64, pb_output : UInt64, cb_ou
 /// Win32 API `BCryptFreeBuffer` (`bcrypt.dll`).
 /// Used to free memory that was allocated by one of the CNG functions.
 /// - `pv_buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptfreebuffer>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_free_buffer(pv_buffer : UInt64) -> Unit = "BCryptFreeBuffer"
@@ -132,7 +121,6 @@ pub extern "C" fn b_crypt_free_buffer(pv_buffer : UInt64) -> Unit = "BCryptFreeB
 /// Generates a random number.
 /// - `h_algorithm`: pointer typedef `BCRYPT_ALG_HANDLE` (addr; optional, 0=NULL)
 /// - `pb_buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_gen_random(h_algorithm : UInt64, pb_buffer : UInt64, cb_buffer : UInt32, dw_flags : UInt32) -> Int32 = "BCryptGenRandom"
@@ -143,7 +131,6 @@ pub extern "C" fn b_crypt_gen_random(h_algorithm : UInt64, pb_buffer : UInt64, c
 /// - `ph_key`: ptr (buffer)
 /// - `pb_key_object`: ptr (addr; optional, 0=NULL)
 /// - `pb_secret`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratesymmetrickey>
 #cfg(platform="windows")
 #borrow(ph_key)
@@ -155,7 +142,6 @@ pub extern "C" fn b_crypt_generate_symmetric_key_sys(h_algorithm : UInt64, ph_ke
 /// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_output`: ptr (addr; optional, 0=NULL)
 /// - `pcb_result`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptgetproperty>
 #cfg(platform="windows")
 #borrow(pcb_result)
@@ -167,7 +153,6 @@ pub extern "C" fn b_crypt_get_property(h_object : UInt64, psz_property : UInt64,
 /// - `pb_secret`: ptr (addr; optional, 0=NULL)
 /// - `pb_input`: ptr (addr; 0=NULL)
 /// - `pb_output`: ptr (addr; 0=NULL)
-/// - Since: Windows 10 1507 (build 10240)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcrypthash>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_hash_sys(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : UInt64, cb_output : UInt32) -> Int32 = "BCryptHash"
@@ -176,7 +161,6 @@ pub extern "C" fn b_crypt_hash_sys(h_algorithm : UInt64, pb_secret : UInt64, cb_
 /// Win32 API `BCryptHashData` (`bcrypt.dll`).
 /// Performs a one way hash or Message Authentication Code (MAC) on a data buffer.
 /// - `pb_input`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcrypthashdata>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_hash_data(h_hash : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptHashData"
@@ -189,7 +173,6 @@ pub extern "C" fn b_crypt_hash_data(h_hash : UInt64, pb_input : UInt64, cb_input
 /// - `ph_key`: ptr (buffer)
 /// - `pb_key_object`: ptr (addr; optional, 0=NULL)
 /// - `pb_input`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptimportkey>
 #cfg(platform="windows")
 #borrow(ph_key)
@@ -201,7 +184,6 @@ pub extern "C" fn b_crypt_import_key_sys(h_algorithm : UInt64, h_import_key : UI
 /// - `ph_algorithm`: ptr (buffer)
 /// - `psz_alg_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_implementation`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptopenalgorithmprovider>
 #cfg(platform="windows")
 #borrow(ph_algorithm)
@@ -211,7 +193,6 @@ pub extern "C" fn b_crypt_open_algorithm_provider_sys(ph_algorithm : Bytes, psz_
 /// Win32 API `BCryptSecretAgreement` (`bcrypt.dll`).
 /// Creates a secret agreement value from a private and a public key. (BCryptSecretAgreement)
 /// - `ph_agreed_secret`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptsecretagreement>
 #cfg(platform="windows")
 #borrow(ph_agreed_secret)
@@ -222,7 +203,6 @@ pub extern "C" fn b_crypt_secret_agreement_sys(h_priv_key : UInt64, h_pub_key : 
 /// Sets the value of a named property for a CNG object.
 /// - `psz_property`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_input`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/bcrypt/nf-bcrypt-bcryptsetproperty>
 #cfg(platform="windows")
 pub extern "C" fn b_crypt_set_property_sys(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Int32 = "BCryptSetProperty"

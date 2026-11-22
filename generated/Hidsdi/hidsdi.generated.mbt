@@ -111,15 +111,16 @@ pub extern "C" fn hid_d_set_output_report(hid_device_object : UInt64, report_buf
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn hid_d_get_num_input_buffers(hid_device_object : UInt64) -> UInt32? {
+pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt32? {
+  defer @Win32Runtime.keep_alive_handle(hid_device_object)
   let number_buffers_out = Bytes::make(8, b'\x00')
-  let ok = hid_d_get_num_input_buffers_sys(hid_device_object, number_buffers_out) != b'\x00'
+  let ok = hid_d_get_num_input_buffers_sys(hid_device_object.raw(), number_buffers_out) != b'\x00'
   if ok { Some(@Win32Runtime.read_u32_le(number_buffers_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hid_d_get_num_input_buffers(hid_device_object : UInt64) -> UInt32? {
+pub fn hid_d_get_num_input_buffers(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt32? {
   ignore(hid_device_object)
   None
 }
@@ -129,15 +130,16 @@ pub fn hid_d_get_num_input_buffers(hid_device_object : UInt64) -> UInt32? {
 /// Returns the `[Out]` value when the call returns `TRUE`, else `None`.
 /// Off Windows: returns a zero value.
 #cfg(platform="windows")
-pub fn hid_d_get_preparsed_data(hid_device_object : UInt64) -> UInt64? {
+pub fn hid_d_get_preparsed_data(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt64? {
+  defer @Win32Runtime.keep_alive_handle(hid_device_object)
   let preparsed_data_out = Bytes::make(8, b'\x00')
-  let ok = hid_d_get_preparsed_data_sys(hid_device_object, preparsed_data_out) != b'\x00'
+  let ok = hid_d_get_preparsed_data_sys(hid_device_object.raw(), preparsed_data_out) != b'\x00'
   if ok { Some(@Win32Runtime.read_u64_le(preparsed_data_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hid_d_get_preparsed_data(hid_device_object : UInt64) -> UInt64? {
+pub fn hid_d_get_preparsed_data(hid_device_object : @Win32Runtime.OwnedHandle) -> UInt64? {
   ignore(hid_device_object)
   None
 }

@@ -130,7 +130,6 @@ pub const OFF_uCLSSPEC_PolicyId : Int = 16
 /// Locates an object by means of its moniker, activates the object if it is inactive, and retrieves a pointer to the specified interface on that object.
 /// - `iid_result`: `*Guid` (buffer)
 /// - `ppv_result`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-bindmoniker>
 #cfg(platform="windows")
 #borrow(iid_result, ppv_result)
@@ -140,7 +139,6 @@ pub extern "C" fn bind_moniker(pmk : UInt64, grf_opt : UInt32, iid_result : Byte
 /// Win32 API `CoAllowSetForegroundWindow` (`OLE32.dll`).
 /// This function passes the foreground privilege (the privilege to set the foreground window) from one process to another. The process that has the foreground privilege can call this function to pass that privilege on to a local COM server process.
 /// - `lpv_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coallowsetforegroundwindow>
 #cfg(platform="windows")
 pub extern "C" fn co_allow_set_foreground_window(p_unk : UInt64, lpv_reserved : UInt64) -> Int32 = "CoAllowSetForegroundWindow"
@@ -154,7 +152,6 @@ pub extern "C" fn co_build_version() -> UInt32 = "CoBuildVersion"
 /// Win32 API `CoDosDateTimeToFileTime` (`OLE32.dll`).
 /// Converts the MS-DOS representation of the time and date to a FILETIME structure used by Windows.
 /// - `lp_file_time`: `*FILETIME` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-codosdatetimetofiletime>
 #cfg(platform="windows")
 #borrow(lp_file_time)
@@ -166,7 +163,6 @@ pub extern "C" fn co_dos_date_time_to_file_time(n_dos_date : UInt16, n_dos_time 
 /// - `lp_file_time`: `*FILETIME` (buffer)
 /// - `lp_dos_date`: ptr (addr; 0=NULL)
 /// - `lp_dos_time`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofiletimetodosdatetime>
 #cfg(platform="windows")
 #borrow(lp_file_time)
@@ -175,7 +171,6 @@ pub extern "C" fn co_file_time_to_dos_date_time(lp_file_time : Bytes, lp_dos_dat
 ///|
 /// Win32 API `CoFreeAllLibraries` (`OLE32.dll`).
 /// Frees all the DLLs that have been loaded with the CoLoadLibrary function (called internally by CoGetClassObject), regardless of whether they are currently in use.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreealllibraries>
 #cfg(platform="windows")
 pub extern "C" fn co_free_all_libraries() -> Unit = "CoFreeAllLibraries"
@@ -183,7 +178,6 @@ pub extern "C" fn co_free_all_libraries() -> Unit = "CoFreeAllLibraries"
 ///|
 /// Win32 API `CoFreeLibrary` (`OLE32.dll`).
 /// Frees a library that, when loaded, was specified to be freed explicitly.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreelibrary>
 #cfg(platform="windows")
 pub extern "C" fn co_free_library(h_inst : UInt64) -> Unit = "CoFreeLibrary"
@@ -195,7 +189,6 @@ pub extern "C" fn co_free_library(h_inst : UInt64) -> Unit = "CoFreeLibrary"
 /// - `p_clsid`: `*Guid` (addr; optional, 0=NULL)
 /// - `pwsz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_results`: `*MULTI_QI` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromfile>
 #cfg(platform="windows")
 #borrow(p_results)
@@ -207,7 +200,6 @@ pub extern "C" fn co_get_instance_from_file(p_server_info : UInt64, p_clsid : UI
 /// - `p_server_info`: `*COSERVERINFO` (addr; optional, 0=NULL)
 /// - `p_clsid`: `*Guid` (addr; optional, 0=NULL)
 /// - `p_results`: `*MULTI_QI` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromistorage>
 #cfg(platform="windows")
 #borrow(p_results)
@@ -220,7 +212,6 @@ pub extern "C" fn co_get_instance_from_i_storage(p_server_info : UInt64, p_clsid
 /// - `p_bind_options`: `*BIND_OPTS` (addr; optional, 0=NULL)
 /// - `riid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetobject>
 #cfg(platform="windows")
 #borrow(riid, ppv)
@@ -230,7 +221,6 @@ pub extern "C" fn co_get_object(psz_name : UInt64, p_bind_options : UInt64, riid
 /// Win32 API `CoGetSystemSecurityPermissions` (`OLE32.dll`).
 /// Returns the default values of the Security Descriptors of the machine-wide launch and access permissions, as well as launch and access limits.
 /// - `pp_sd`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetsystemsecuritypermissions>
 #cfg(platform="windows")
 #borrow(pp_sd)
@@ -240,7 +230,6 @@ pub extern "C" fn co_get_system_security_permissions(com_sd_type : Int32, pp_sd 
 /// Win32 API `CoInitialize` (`OLE32.dll`).
 /// Initializes the COM library on the current thread and identifies the concurrency model as single-thread apartment (STA).
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coinitialize>
 #cfg(platform="windows")
 pub extern "C" fn co_initialize(pv_reserved : UInt64) -> Int32 = "CoInitialize"
@@ -260,7 +249,6 @@ pub extern "C" fn co_install(pbc : UInt64, dw_flags : UInt32, p_class_spec : Byt
 /// Win32 API `CoIsOle1Class` (`ole32.dll`).
 /// Determines whether the specified CLSID represents an OLE 1 object.
 /// - `rclsid`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coisole1class>
 #cfg(platform="windows")
 #borrow(rclsid)
@@ -270,7 +258,6 @@ pub extern "C" fn co_is_ole1_class(rclsid : Bytes) -> Int32 = "CoIsOle1Class"
 /// Win32 API `CoLoadLibrary` (`OLE32.dll`).
 /// Loads a specific DLL into the caller's process.
 /// - `lpsz_lib_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coloadlibrary>
 #cfg(platform="windows")
 pub extern "C" fn co_load_library(lpsz_lib_name : UInt64, b_auto_free : Int32) -> UInt64 = "CoLoadLibrary"
@@ -288,7 +275,6 @@ pub extern "C" fn co_register_channel_hook(extension_uuid : Bytes, p_channel_hoo
 /// Win32 API `CoRegisterInitializeSpy` (`OLE32.dll`).
 /// Registers an implementation of the IInitializeSpy interface. The IInitializeSpy interface is defied to allow developers to perform initialization and cleanup on COM apartments.
 /// - `puli_cookie`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregisterinitializespy>
 #cfg(platform="windows")
 #borrow(puli_cookie)
@@ -297,7 +283,6 @@ pub extern "C" fn co_register_initialize_spy(p_spy : UInt64, puli_cookie : Bytes
 ///|
 /// Win32 API `CoRegisterMallocSpy` (`OLE32.dll`).
 /// Registers an implementation of the IMallocSpy interface, thereafter requiring OLE to call its wrapper methods around every call to the corresponding IMalloc method.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermallocspy>
 #cfg(platform="windows")
 pub extern "C" fn co_register_malloc_spy(p_malloc_spy : UInt64) -> Int32 = "CoRegisterMallocSpy"
@@ -306,7 +291,6 @@ pub extern "C" fn co_register_malloc_spy(p_malloc_spy : UInt64) -> Int32 = "CoRe
 /// Win32 API `CoRegisterMessageFilter` (`OLE32.dll`).
 /// Registers with OLE the instance of an IMessageFilter interface, which is to be used for handling concurrency issues on the current thread.
 /// - `lplp_message_filter`: `*IMessageFilter` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermessagefilter>
 #cfg(platform="windows")
 pub extern "C" fn co_register_message_filter(lp_message_filter : UInt64, lplp_message_filter : UInt64) -> Int32 = "CoRegisterMessageFilter"
@@ -314,7 +298,6 @@ pub extern "C" fn co_register_message_filter(lp_message_filter : UInt64, lplp_me
 ///|
 /// Win32 API `CoRevokeInitializeSpy` (`OLE32.dll`).
 /// Revokes a registered implementation of the IInitializeSpy interface.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokeinitializespy>
 #cfg(platform="windows")
 pub extern "C" fn co_revoke_initialize_spy(uli_cookie : UInt64) -> Int32 = "CoRevokeInitializeSpy"
@@ -322,7 +305,6 @@ pub extern "C" fn co_revoke_initialize_spy(uli_cookie : UInt64) -> Int32 = "CoRe
 ///|
 /// Win32 API `CoRevokeMallocSpy` (`OLE32.dll`).
 /// Revokes a registered IMallocSpy object.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokemallocspy>
 #cfg(platform="windows")
 pub extern "C" fn co_revoke_malloc_spy() -> Int32 = "CoRevokeMallocSpy"
@@ -332,7 +314,6 @@ pub extern "C" fn co_revoke_malloc_spy() -> Int32 = "CoRevokeMallocSpy"
 /// Establishes or removes an emulation, in which objects of one class are treated as objects of a different class.
 /// - `clsid_old`: `*Guid` (buffer)
 /// - `clsid_new`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cotreatasclass>
 #cfg(platform="windows")
 #borrow(clsid_old, clsid_new)
@@ -342,7 +323,6 @@ pub extern "C" fn co_treat_as_class(clsid_old : Bytes, clsid_new : Bytes) -> Int
 /// Win32 API `CreateAntiMoniker` (`OLE32.dll`).
 /// Creates and returns a new anti-moniker.
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createantimoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
@@ -352,7 +332,6 @@ pub extern "C" fn create_anti_moniker(ppmk : Bytes) -> Int32 = "CreateAntiMonike
 /// Win32 API `CreateBindCtx` (`OLE32.dll`).
 /// Returns a pointer to an implementation of IBindCtx (a bind context object). This object stores information about a particular moniker-binding operation.
 /// - `ppbc`: `*IBindCtx` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createbindctx>
 #cfg(platform="windows")
 #borrow(ppbc)
@@ -363,7 +342,6 @@ pub extern "C" fn create_bind_ctx(reserved : UInt32, ppbc : Bytes) -> Int32 = "C
 /// Creates a class moniker that refers to the specified class.
 /// - `rclsid`: `*Guid` (buffer)
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createclassmoniker>
 #cfg(platform="windows")
 #borrow(rclsid, ppmk)
@@ -375,7 +353,6 @@ pub extern "C" fn create_class_moniker(rclsid : Bytes, ppmk : Bytes) -> Int32 = 
 /// - `rclsid`: `*Guid` (buffer)
 /// - `iid`: `*Guid` (buffer)
 /// - `ppv`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createdatacache>
 #cfg(platform="windows")
 #borrow(rclsid, iid, ppv)
@@ -386,7 +363,6 @@ pub extern "C" fn create_data_cache(p_unk_outer : UInt64, rclsid : Bytes, iid : 
 /// Creates a file moniker based on the specified path.
 /// - `lpsz_path_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createfilemoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
@@ -396,7 +372,6 @@ pub extern "C" fn create_file_moniker(lpsz_path_name : UInt64, ppmk : Bytes) -> 
 /// Win32 API `CreateGenericComposite` (`OLE32.dll`).
 /// Performs a generic composition of two monikers and supplies a pointer to the resulting composite moniker.
 /// - `ppmk_composite`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-creategenericcomposite>
 #cfg(platform="windows")
 #borrow(ppmk_composite)
@@ -408,7 +383,6 @@ pub extern "C" fn create_generic_composite(pmk_first : UInt64, pmk_rest : UInt64
 /// - `lpsz_delim`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lpsz_item`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createitemmoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
@@ -418,7 +392,6 @@ pub extern "C" fn create_item_moniker(lpsz_delim : UInt64, lpsz_item : UInt64, p
 /// Win32 API `CreateObjrefMoniker` (`OLE32.dll`).
 /// Creates an OBJREF moniker based on a pointer to an object.
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createobjrefmoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
@@ -428,7 +401,6 @@ pub extern "C" fn create_objref_moniker(punk : UInt64, ppmk : Bytes) -> Int32 = 
 /// Win32 API `CreatePointerMoniker` (`OLE32.dll`).
 /// Creates a pointer moniker based on a pointer to an object.
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createpointermoniker>
 #cfg(platform="windows")
 #borrow(ppmk)
@@ -454,7 +426,6 @@ pub extern "C" fn dcom_channel_set_h_result(pv_reserved : UInt64, pul_reserved :
 /// Returns the CLSID associated with the specified file name.
 /// - `sz_filename`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pclsid`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getclassfile>
 #cfg(platform="windows")
 #borrow(pclsid)
@@ -464,7 +435,6 @@ pub extern "C" fn get_class_file(sz_filename : UInt64, pclsid : Bytes) -> Int32 
 /// Win32 API `GetRunningObjectTable` (`OLE32.dll`).
 /// Returns a pointer to the IRunningObjectTable interface on the local running object table (ROT).
 /// - `pprot`: `*IRunningObjectTable` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getrunningobjecttable>
 #cfg(platform="windows")
 #borrow(pprot)
@@ -476,7 +446,6 @@ pub extern "C" fn get_running_object_table(reserved : UInt32, pprot : Bytes) -> 
 /// - `sz_user_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pch_eaten`: ptr (buffer)
 /// - `ppmk`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-mkparsedisplayname>
 #cfg(platform="windows")
 #borrow(pch_eaten, ppmk)
@@ -486,7 +455,6 @@ pub extern "C" fn mk_parse_display_name(pbc : UInt64, sz_user_name : UInt64, pch
 /// Win32 API `MonikerCommonPrefixWith` (`ole32.dll`).
 /// Creates a new moniker based on the common prefix that this moniker (the one comprising the data of this moniker object) shares with another moniker.
 /// - `ppmk_common`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikercommonprefixwith>
 #cfg(platform="windows")
 #borrow(ppmk_common)
@@ -496,7 +464,6 @@ pub extern "C" fn moniker_common_prefix_with(pmk_this : UInt64, pmk_other : UInt
 /// Win32 API `MonikerRelativePathTo` (`ole32.dll`).
 /// Provides a moniker that, when composed onto the end of the first specified moniker (or one with a similar structure), yields the second specified moniker.
 /// - `ppmk_rel_path`: `*IMoniker` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikerrelativepathto>
 #cfg(platform="windows")
 #borrow(ppmk_rel_path)

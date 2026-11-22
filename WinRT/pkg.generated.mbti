@@ -262,6 +262,7 @@ pub struct MapChangedRegistration {
   delegate : @Win32Runtime.WinRtDelegate
 }
 pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MapChangedRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
 pub fn MapChangedRegistration::token(Self) -> Int64
 
 pub struct PropertySet {

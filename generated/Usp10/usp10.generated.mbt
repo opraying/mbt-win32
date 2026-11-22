@@ -645,7 +645,6 @@ pub const BITLEN_SCRIPT_VISATTR_fShapeReserved : Int = 8
 /// - `psds`: `*SCRIPT_DIGITSUBSTITUTE` (buffer)
 /// - `psc`: `*SCRIPT_CONTROL` (buffer)
 /// - `pss`: `*SCRIPT_STATE` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptapplydigitsubstitution>
 #cfg(platform="windows")
 #borrow(psds, psc, pss)
@@ -657,7 +656,6 @@ pub extern "C" fn script_apply_digit_substitution(psds : Bytes, psc : Bytes, pss
 /// - `pwc_chars`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psa`: `*SCRIPT_ANALYSIS` (buffer)
 /// - `psla`: `*SCRIPT_LOGATTR` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptbreak>
 #cfg(platform="windows")
 #borrow(psa, psla)
@@ -668,7 +666,6 @@ pub extern "C" fn script_break(pwc_chars : UInt64, c_chars : Int32, psa : Bytes,
 /// Retrieves the height of the currently cached font.
 /// - `psc`: ptr (buffer)
 /// - `tm_height`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptcachegetheight>
 #cfg(platform="windows")
 #borrow(psc, tm_height)
@@ -678,7 +675,6 @@ pub extern "C" fn script_cache_get_height(hdc : UInt64, psc : Bytes, tm_height :
 /// Win32 API `ScriptFreeCache` (`USP10.dll`).
 /// Frees a script cache.
 /// - `psc`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptfreecache>
 #cfg(platform="windows")
 #borrow(psc)
@@ -689,7 +685,6 @@ pub extern "C" fn script_free_cache(psc : Bytes) -> Int32 = "ScriptFreeCache"
 /// Retrieves information from the font cache on the special glyphs used by a font.
 /// - `psc`: ptr (buffer)
 /// - `sfp`: `*SCRIPT_FONTPROPERTIES` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptgetfontproperties>
 #cfg(platform="windows")
 #borrow(psc, sfp)
@@ -700,7 +695,6 @@ pub extern "C" fn script_get_font_properties(hdc : UInt64, psc : Bytes, sfp : By
 /// Retrieves information about the current scripts.
 /// - `pp_sp`: ptr (buffer)
 /// - `pi_num_scripts`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptgetproperties>
 #cfg(platform="windows")
 #borrow(pp_sp, pi_num_scripts)
@@ -710,7 +704,6 @@ pub extern "C" fn script_get_properties(pp_sp : Bytes, pi_num_scripts : Bytes) -
 /// Win32 API `ScriptIsComplex` (`USP10.dll`).
 /// Determines whether a Unicode string requires complex script processing.
 /// - `pwc_in_chars`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptiscomplex>
 #cfg(platform="windows")
 pub extern "C" fn script_is_complex(pwc_in_chars : UInt64, c_in_chars : Int32, dw_flags : UInt32) -> Int32 = "ScriptIsComplex"
@@ -721,7 +714,6 @@ pub extern "C" fn script_is_complex(pwc_in_chars : UInt64, c_in_chars : Int32, d
 /// - `psva`: `*SCRIPT_VISATTR` (buffer)
 /// - `pi_advance`: ptr (buffer)
 /// - `pi_justify`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptjustify>
 #cfg(platform="windows")
 #borrow(psva, pi_advance, pi_justify)
@@ -733,7 +725,6 @@ pub extern "C" fn script_justify(psva : Bytes, pi_advance : Bytes, c_glyphs : In
 /// - `pb_level`: ptr (addr; 0=NULL)
 /// - `pi_visual_to_logical`: ptr (addr; optional, 0=NULL)
 /// - `pi_logical_to_visual`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptlayout>
 #cfg(platform="windows")
 pub extern "C" fn script_layout(c_runs : Int32, pb_level : UInt64, pi_visual_to_logical : UInt64, pi_logical_to_visual : UInt64) -> Int32 = "ScriptLayout"
@@ -742,7 +733,6 @@ pub extern "C" fn script_layout(c_runs : Int32, pb_level : UInt64, pi_visual_to_
 /// Win32 API `ScriptRecordDigitSubstitution` (`USP10.dll`).
 /// Reads the National Language Support (NLS) native digit and digit substitution settings and records them in a SCRIPT_DIGITSUBSTITUTE structure. For more information, see Digit Shapes.
 /// - `psds`: `*SCRIPT_DIGITSUBSTITUTE` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptrecorddigitsubstitution>
 #cfg(platform="windows")
 #borrow(psds)
@@ -752,7 +742,6 @@ pub extern "C" fn script_record_digit_substitution(locale : UInt32, psds : Bytes
 /// Win32 API `ScriptStringFree` (`USP10.dll`).
 /// Frees a SCRIPT_STRING_ANALYSIS structure.
 /// - `pssa`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptstringfree>
 #cfg(platform="windows")
 #borrow(pssa)
@@ -762,7 +751,6 @@ pub extern "C" fn script_string_free(pssa : Bytes) -> Int32 = "ScriptStringFree"
 /// Win32 API `ScriptStringValidate` (`USP10.dll`).
 /// Checks a SCRIPT_STRING_ANALYSIS structure for invalid sequences.
 /// - `ssa`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/usp10/nf-usp10-scriptstringvalidate>
 #cfg(platform="windows")
 pub extern "C" fn script_string_validate(ssa : UInt64) -> Int32 = "ScriptStringValidate"

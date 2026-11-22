@@ -31,6 +31,7 @@ test "raw pointer read/write and offset" {
   assert_eq(copied.length(), 8)
   assert_eq(copied[0], b'\xAB')
   assert_eq(read_u32_le(copied, 4), 0x11223344U)
+  assert_eq(buf[0], b'\xAB')
   // Null pointer safety
   assert_eq(ptr_offset(0UL, 8), 0UL)
   assert_eq(ptr_read_u32(0UL), 0U)

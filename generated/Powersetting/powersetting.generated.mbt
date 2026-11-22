@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Powersetting"
 /// Retrieves the active power scheme and returns a GUID that identifies the scheme.
 /// - `user_root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
 /// - `active_policy_guid`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powergetactivescheme>
 #cfg(platform="windows")
 #borrow(active_policy_guid)
@@ -24,7 +23,6 @@ pub extern "C" fn power_get_active_scheme(user_root_power_key : UInt64, active_p
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (buffer)
 /// - `ac_default_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, ac_default_index)
@@ -40,7 +38,6 @@ pub extern "C" fn power_read_ac_default_index(root_power_key : UInt64, scheme_pe
 /// - `type_`: ptr (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreadacvalue>
 #cfg(platform="windows")
 pub extern "C" fn power_read_ac_value(root_power_key : UInt64, scheme_guid : UInt64, sub_group_of_power_settings_guid : UInt64, power_setting_guid : UInt64, type_ : UInt64, buffer : UInt64, buffer_size : UInt64) -> UInt32 = "PowerReadACValue"
@@ -53,7 +50,6 @@ pub extern "C" fn power_read_ac_value(root_power_key : UInt64, scheme_guid : UIn
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `ac_value_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacvalueindex>
 #cfg(platform="windows")
 #borrow(ac_value_index)
@@ -67,7 +63,6 @@ pub extern "C" fn power_read_ac_value_index(root_power_key : UInt64, scheme_guid
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (buffer)
 /// - `dc_default_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid, dc_default_index)
@@ -83,7 +78,6 @@ pub extern "C" fn power_read_dc_default_index(root_power_key : UInt64, scheme_pe
 /// - `type_`: ptr (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreaddcvalue>
 #cfg(platform="windows")
 #borrow(buffer_size)
@@ -97,7 +91,6 @@ pub extern "C" fn power_read_dc_value(root_power_key : UInt64, scheme_guid : UIn
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `dc_value_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcvalueindex>
 #cfg(platform="windows")
 #borrow(dc_value_index)
@@ -112,7 +105,6 @@ pub extern "C" fn power_read_dc_value_index(root_power_key : UInt64, scheme_guid
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddescription>
 #cfg(platform="windows")
 #borrow(buffer_size)
@@ -127,7 +119,6 @@ pub extern "C" fn power_read_description(root_power_key : UInt64, scheme_guid : 
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `buffer_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadfriendlyname>
 #cfg(platform="windows")
 #borrow(buffer_size)
@@ -138,7 +129,6 @@ pub extern "C" fn power_read_friendly_name(root_power_key : UInt64, scheme_guid 
 /// Returns the current attribute of the specified power setting.
 /// - `sub_group_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadsettingattributes>
 #cfg(platform="windows")
 pub extern "C" fn power_read_setting_attributes(sub_group_guid : UInt64, power_setting_guid : UInt64) -> UInt32 = "PowerReadSettingAttributes"
@@ -148,7 +138,6 @@ pub extern "C" fn power_read_setting_attributes(sub_group_guid : UInt64, power_s
 /// Sets the active power scheme for the current user.
 /// - `user_root_power_key`: pointer typedef `HKEY` (addr; optional, 0=NULL)
 /// - `scheme_guid`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersetactivescheme>
 #cfg(platform="windows")
 pub extern "C" fn power_set_active_scheme(user_root_power_key : UInt64, scheme_guid : UInt64) -> UInt32 = "PowerSetActiveScheme"
@@ -157,7 +146,6 @@ pub extern "C" fn power_set_active_scheme(user_root_power_key : UInt64, scheme_g
 /// Win32 API `PowerSettingAccessCheck` (`POWRPROF.dll`).
 /// Queries for a group policy override for specified power settings.
 /// - `power_guid`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheck>
 #cfg(platform="windows")
 pub extern "C" fn power_setting_access_check(access_flags : Int32, power_guid : UInt64) -> UInt32 = "PowerSettingAccessCheck"
@@ -169,7 +157,6 @@ pub extern "C" fn power_setting_access_check(access_flags : Int32, power_guid : 
 /// - `scheme_personality_guid`: `*Guid` (buffer)
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwriteacdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
@@ -182,7 +169,6 @@ pub extern "C" fn power_write_ac_default_index(root_system_power_key : UInt64, s
 /// - `scheme_guid`: `*Guid` (buffer)
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwriteacvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)
@@ -195,7 +181,6 @@ pub extern "C" fn power_write_ac_value_index(root_power_key : UInt64, scheme_gui
 /// - `scheme_personality_guid`: `*Guid` (buffer)
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritedcdefaultindex>
 #cfg(platform="windows")
 #borrow(scheme_personality_guid, power_setting_guid)
@@ -208,7 +193,6 @@ pub extern "C" fn power_write_dc_default_index(root_system_power_key : UInt64, s
 /// - `scheme_guid`: `*Guid` (buffer)
 /// - `sub_group_of_power_settings_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `power_setting_guid`: `*Guid` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwritedcvalueindex>
 #cfg(platform="windows")
 #borrow(scheme_guid)

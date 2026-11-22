@@ -4,15 +4,19 @@ package "opraying/win32/Win32Tools"
 // Values
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const EMIT_SCHEMA : String = "26"
+pub const EMIT_SCHEMA : String = "27"
 
-pub const IR_CACHE_SCHEMA : String = "wir11"
+pub const IR_CACHE_SCHEMA : String = "wir12"
 
 pub const PARAM_FLAG_ARRAY : Int32 = 0x20000
+
+pub const PARAM_FLAG_DO_NOT_RELEASE : Int32 = 0x80000
 
 pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
 
 pub const PARAM_FLAG_OUT : Int32 = 0x2
+
+pub const PARAM_FLAG_RAII_CLOSE_HANDLE : Int32 = 0x40000
 
 pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
@@ -22,7 +26,7 @@ pub const WIN32_DOCS_PATH : String = "_cache/win32-docs.tsv"
 
 pub const WINRT_DOCS_PATH : String = "_cache/winrt-docs.tsv"
 
-pub const WINRT_EMIT_SCHEMA : String = "21"
+pub const WINRT_EMIT_SCHEMA : String = "22"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 
@@ -300,6 +304,7 @@ pub struct MethodIr {
   name : String
   dll : String
   ret : TypeIr
+  ret_flags : Int32
   params : Array[ParamIr]
 }
 

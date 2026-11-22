@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Userenv"
 /// Retrieves the environment variables for the specified user. This block can then be passed to the CreateProcessAsUser function.
 /// - `lp_environment`: ptr (buffer)
 /// - `h_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
 #borrow(lp_environment)
@@ -22,7 +21,6 @@ pub extern "C" fn create_environment_block_sys(lp_environment : Bytes, h_token :
 /// - `lp_sid_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_profile_path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_computer_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-deleteprofilew>
 #cfg(platform="windows")
 pub extern "C" fn delete_profile_w(lp_sid_string : UInt64, lp_profile_path : UInt64, lp_computer_name : UInt64) -> Int32 = "DeleteProfileW"
@@ -31,7 +29,6 @@ pub extern "C" fn delete_profile_w(lp_sid_string : UInt64, lp_profile_path : UIn
 /// Win32 API `DestroyEnvironmentBlock` (`USERENV.dll`).
 /// Frees environment variables created by the CreateEnvironmentBlock function.
 /// - `lp_environment`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-destroyenvironmentblock>
 #cfg(platform="windows")
 pub extern "C" fn destroy_environment_block_sys(lp_environment : UInt64) -> Int32 = "DestroyEnvironmentBlock"
@@ -39,7 +36,6 @@ pub extern "C" fn destroy_environment_block_sys(lp_environment : UInt64) -> Int3
 ///|
 /// Win32 API `EnterCriticalPolicySection` (`USERENV.dll`).
 /// The EnterCriticalPolicySection function pauses the application of policy to allow applications to safely read policy settings.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn enter_critical_policy_section_sys(b_machine : Int32) -> UInt64 = "EnterCriticalPolicySection"
@@ -54,7 +50,6 @@ pub extern "C" fn generate_gp_notification(b_machine : Int32, lpwsz_mgmt_product
 /// Win32 API `GetProfileType` (`USERENV.dll`).
 /// Retrieves the type of profile loaded for the current user.
 /// - `dw_flags`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-getprofiletype>
 #cfg(platform="windows")
 #borrow(dw_flags)
@@ -63,7 +58,6 @@ pub extern "C" fn get_profile_type_sys(dw_flags : Bytes) -> Int32 = "GetProfileT
 ///|
 /// Win32 API `LeaveCriticalPolicySection` (`USERENV.dll`).
 /// The LeaveCriticalPolicySection function resumes the background application of policy. This function closes the handle to the policy section.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
 #cfg(platform="windows")
 pub extern "C" fn leave_critical_policy_section_sys(h_section : UInt64) -> Int32 = "LeaveCriticalPolicySection"
@@ -71,7 +65,6 @@ pub extern "C" fn leave_critical_policy_section_sys(h_section : UInt64) -> Int32
 ///|
 /// Win32 API `RefreshPolicy` (`USERENV.dll`).
 /// The RefreshPolicy function causes policy to be applied immediately on the client computer.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicy>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy_sys(b_machine : Int32) -> Int32 = "RefreshPolicy"
@@ -79,7 +72,6 @@ pub extern "C" fn refresh_policy_sys(b_machine : Int32) -> Int32 = "RefreshPolic
 ///|
 /// Win32 API `RefreshPolicyEx` (`USERENV.dll`).
 /// The RefreshPolicyEx function causes policy to be applied immediately on the computer. The extended function allows you to specify the type of policy refresh to apply.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-refreshpolicyex>
 #cfg(platform="windows")
 pub extern "C" fn refresh_policy_ex_sys(b_machine : Int32, dw_options : UInt32) -> Int32 = "RefreshPolicyEx"
@@ -87,7 +79,6 @@ pub extern "C" fn refresh_policy_ex_sys(b_machine : Int32, dw_options : UInt32) 
 ///|
 /// Win32 API `RegisterGPNotification` (`USERENV.dll`).
 /// The RegisterGPNotification function enables an application to receive notification when there is a change in policy. When a policy change occurs, the specified event object is set to the signaled state.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn register_gp_notification_sys(h_event : UInt64, b_machine : Int32) -> Int32 = "RegisterGPNotification"
@@ -95,7 +86,6 @@ pub extern "C" fn register_gp_notification_sys(h_event : UInt64, b_machine : Int
 ///|
 /// Win32 API `UnloadUserProfile` (`USERENV.dll`).
 /// Unloads a user's profile that was loaded by the LoadUserProfile function. The caller must have administrative privileges on the computer. For more information, see the Remarks section of the LoadUserProfile function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
 #cfg(platform="windows")
 pub extern "C" fn unload_user_profile_sys(h_token : UInt64, h_profile : UInt64) -> Int32 = "UnloadUserProfile"
@@ -103,7 +93,6 @@ pub extern "C" fn unload_user_profile_sys(h_token : UInt64, h_profile : UInt64) 
 ///|
 /// Win32 API `UnregisterGPNotification` (`USERENV.dll`).
 /// The UnregisterGPNotification function unregisters the specified policy-notification handle from receiving policy change notifications.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>
 #cfg(platform="windows")
 pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "UnregisterGPNotification"
@@ -116,15 +105,16 @@ pub extern "C" fn unregister_gp_notification_sys(h_event : UInt64) -> Int32 = "U
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock>
 #cfg(platform="windows")
-pub fn create_environment_block(b_inherit : Bool, token? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_environment_block(b_inherit : Bool, token? : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   let environment_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_environment_block_sys(environment_out, token, if b_inherit { 1 } else { 0 }))
+  defer @Win32Runtime.keep_alive_handle_opt(token)
+  @Win32Runtime.check_win32_bool(create_environment_block_sys(environment_out, @Win32Runtime.owned_handle_raw_opt(token), if b_inherit { 1 } else { 0 }))
   @Win32Runtime.read_u64_le(environment_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn create_environment_block(b_inherit : Bool, token? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn create_environment_block(b_inherit : Bool, token? : @Win32Runtime.OwnedHandle) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(token)
   ignore(b_inherit)
   @Win32Runtime.raise_not_implemented()
@@ -181,13 +171,13 @@ pub fn destroy_environment_block(environment : UInt64) -> Unit raise @Win32Runti
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-entercriticalpolicysection>
 #cfg(platform="windows")
-pub fn enter_critical_policy_section(machine : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_handle(enter_critical_policy_section_sys(if machine { 1 } else { 0 }))
+pub fn enter_critical_policy_section(machine : Bool) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.OwnedHandle::from_raw_checked(enter_critical_policy_section_sys(if machine { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn enter_critical_policy_section(machine : Bool) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn enter_critical_policy_section(machine : Bool) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(machine)
   @Win32Runtime.raise_not_implemented()
 }
@@ -219,13 +209,14 @@ pub fn get_profile_type() -> UInt32 raise @Win32Runtime.Win32Failure {
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-leavecriticalpolicysection>
 #cfg(platform="windows")
-pub fn leave_critical_policy_section(section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(leave_critical_policy_section_sys(section))
+pub fn leave_critical_policy_section(section : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(section)
+  @Win32Runtime.check_win32_bool(leave_critical_policy_section_sys(section.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn leave_critical_policy_section(section : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn leave_critical_policy_section(section : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(section)
   @Win32Runtime.raise_not_implemented()
 }
@@ -274,13 +265,14 @@ pub fn refresh_policy_ex(machine : Bool, options : UInt32) -> Unit raise @Win32R
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-registergpnotification>
 #cfg(platform="windows")
-pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(register_gp_notification_sys(event, if machine { 1 } else { 0 }))
+pub fn register_gp_notification(event : @Win32Runtime.OwnedHandle, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(event)
+  @Win32Runtime.check_win32_bool(register_gp_notification_sys(event.raw(), if machine { 1 } else { 0 }))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn register_gp_notification(event : @Win32Runtime.OwnedHandle, machine : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   ignore(machine)
   @Win32Runtime.raise_not_implemented()
@@ -293,13 +285,15 @@ pub fn register_gp_notification(event : UInt64, machine : Bool) -> Unit raise @W
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unloaduserprofile>
 #cfg(platform="windows")
-pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(unload_user_profile_sys(token, profile))
+pub fn unload_user_profile(token : @Win32Runtime.OwnedHandle, profile : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(token)
+  defer @Win32Runtime.keep_alive_handle(profile)
+  @Win32Runtime.check_win32_bool(unload_user_profile_sys(token.raw(), profile.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn unload_user_profile(token : @Win32Runtime.OwnedHandle, profile : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(token)
   ignore(profile)
   @Win32Runtime.raise_not_implemented()
@@ -312,13 +306,14 @@ pub fn unload_user_profile(token : UInt64, profile : UInt64) -> Unit raise @Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-unregistergpnotification>
 #cfg(platform="windows")
-pub fn unregister_gp_notification(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(unregister_gp_notification_sys(event))
+pub fn unregister_gp_notification(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(event)
+  @Win32Runtime.check_win32_bool(unregister_gp_notification_sys(event.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unregister_gp_notification(event : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn unregister_gp_notification(event : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(event)
   @Win32Runtime.raise_not_implemented()
 }

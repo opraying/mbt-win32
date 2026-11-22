@@ -74,7 +74,6 @@ pub const ELEM_SIZE_IN6_ADDR_Word : Int = 2
 /// Converts an IPv4 address to a string in Internet standard dotted-decimal format. (ANSI)
 /// - `addr`: `*IN_ADDR` (buffer)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
@@ -97,7 +96,6 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_a(address : Bytes, port : UInt16
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
@@ -108,7 +106,6 @@ pub extern "C" fn rtl_ipv4_address_to_string_ex_w(address : Bytes, port : UInt16
 /// Converts an IPv4 address to a string in Internet standard dotted-decimal format. (Unicode)
 /// - `addr`: `*IN_ADDR` (buffer)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
@@ -120,7 +117,6 @@ pub extern "C" fn rtl_ipv4_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN_ADDR` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -143,7 +139,6 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_a(address_string : UInt64, stric
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address`: `*IN_ADDR` (buffer)
 /// - `port`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address)
@@ -155,7 +150,6 @@ pub extern "C" fn rtl_ipv4_string_to_address_ex_w(address_string : UInt64, stric
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN_ADDR` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv4stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -166,7 +160,6 @@ pub extern "C" fn rtl_ipv4_string_to_address_w(s : UInt64, strict : Byte, termin
 /// Converts an IPv6 address to a string in Internet standard format. (ANSI)
 /// - `addr`: `*IN6_ADDR` (buffer)
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringa>
 #cfg(platform="windows")
 #borrow(addr)
@@ -189,7 +182,6 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_a(address : Bytes, scope_id : UI
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `address_string`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `address_string_length`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringexw>
 #cfg(platform="windows")
 #borrow(address, address_string_length)
@@ -200,7 +192,6 @@ pub extern "C" fn rtl_ipv6_address_to_string_ex_w(address : Bytes, scope_id : UI
 /// Converts an IPv6 address to a string in Internet standard format. (Unicode)
 /// - `addr`: `*IN6_ADDR` (buffer)
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6addresstostringw>
 #cfg(platform="windows")
 #borrow(addr)
@@ -212,7 +203,6 @@ pub extern "C" fn rtl_ipv6_address_to_string_w(addr : Bytes, s : UInt64) -> UInt
 /// - `s`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN6_ADDR` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressa>
 #cfg(platform="windows")
 #borrow(terminator, addr)
@@ -237,7 +227,6 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_a(address_string : UInt64, addre
 /// - `address`: `*IN6_ADDR` (buffer)
 /// - `scope_id`: ptr (buffer)
 /// - `port`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressexw>
 #cfg(platform="windows")
 #borrow(address, scope_id)
@@ -249,7 +238,6 @@ pub extern "C" fn rtl_ipv6_string_to_address_ex_w(address_string : UInt64, addre
 /// - `s`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `terminator`: ptr (buffer)
 /// - `addr`: `*IN6_ADDR` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ip2string/nf-ip2string-rtlipv6stringtoaddressw>
 #cfg(platform="windows")
 #borrow(terminator, addr)

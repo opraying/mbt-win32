@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Avrt"
 /// Win32 API `AvQuerySystemResponsiveness` (`AVRT.dll`).
 /// Retrieves the system responsiveness setting used by the multimedia class scheduler service.
 /// - `system_responsiveness_value`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avquerysystemresponsiveness>
 #cfg(platform="windows")
 #borrow(system_responsiveness_value)
@@ -18,7 +17,6 @@ pub extern "C" fn av_query_system_responsiveness_sys(avrt_handle : UInt64, syste
 ///|
 /// Win32 API `AvRevertMmThreadCharacteristics` (`AVRT.dll`).
 /// Indicates that a thread is no longer performing work associated with the specified task.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrevertmmthreadcharacteristics>
 #cfg(platform="windows")
 pub extern "C" fn av_revert_mm_thread_characteristics_sys(avrt_handle : UInt64) -> Int32 = "AvRevertMmThreadCharacteristics"
@@ -30,7 +28,6 @@ pub extern "C" fn av_revert_mm_thread_characteristics_sys(avrt_handle : UInt64) 
 /// - `period`: ptr (buffer)
 /// - `thread_ordering_guid`: `*Guid` (buffer)
 /// - `timeout`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
@@ -44,7 +41,6 @@ pub extern "C" fn av_rt_create_thread_ordering_group_sys(context : Bytes, period
 /// - `thread_ordering_guid`: `*Guid` (buffer)
 /// - `timeout`: ptr (addr; optional, 0=NULL)
 /// - `task_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexa>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
@@ -58,7 +54,6 @@ pub extern "C" fn av_rt_create_thread_ordering_group_ex_a(context : Bytes, perio
 /// - `thread_ordering_guid`: `*Guid` (buffer)
 /// - `timeout`: ptr (addr; optional, 0=NULL)
 /// - `task_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtcreatethreadorderinggroupexw>
 #cfg(platform="windows")
 #borrow(context, period, thread_ordering_guid)
@@ -67,7 +62,6 @@ pub extern "C" fn av_rt_create_thread_ordering_group_ex_w(context : Bytes, perio
 ///|
 /// Win32 API `AvRtDeleteThreadOrderingGroup` (`AVRT.dll`).
 /// Deletes the specified thread ordering group created by the caller. It cleans up resources for the thread ordering group, including the context information, and returns.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtdeletethreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_delete_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtDeleteThreadOrderingGroup"
@@ -77,7 +71,6 @@ pub extern "C" fn av_rt_delete_thread_ordering_group_sys(context : UInt64) -> In
 /// Joins client threads to a thread ordering group.
 /// - `context`: ptr (buffer)
 /// - `thread_ordering_guid`: `*Guid` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtjointhreadorderinggroup>
 #cfg(platform="windows")
 #borrow(context, thread_ordering_guid)
@@ -86,7 +79,6 @@ pub extern "C" fn av_rt_join_thread_ordering_group_sys(context : Bytes, thread_o
 ///|
 /// Win32 API `AvRtLeaveThreadOrderingGroup` (`AVRT.dll`).
 /// Enables client threads to leave a thread ordering group.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtleavethreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_leave_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtLeaveThreadOrderingGroup"
@@ -94,7 +86,6 @@ pub extern "C" fn av_rt_leave_thread_ordering_group_sys(context : UInt64) -> Int
 ///|
 /// Win32 API `AvRtWaitOnThreadOrderingGroup` (`AVRT.dll`).
 /// Enables client threads of a thread ordering group to wait until they should execute.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avrtwaitonthreadorderinggroup>
 #cfg(platform="windows")
 pub extern "C" fn av_rt_wait_on_thread_ordering_group_sys(context : UInt64) -> Int32 = "AvRtWaitOnThreadOrderingGroup"
@@ -105,7 +96,6 @@ pub extern "C" fn av_rt_wait_on_thread_ordering_group_sys(context : UInt64) -> I
 /// - `first_task`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `second_task`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `task_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
@@ -117,7 +107,6 @@ pub extern "C" fn av_set_mm_max_thread_characteristics_a(first_task : UInt64, se
 /// - `first_task`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `second_task`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `task_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmmaxthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
@@ -128,7 +117,6 @@ pub extern "C" fn av_set_mm_max_thread_characteristics_w(first_task : UInt64, se
 /// Associates the calling thread with the specified task. (ANSI)
 /// - `task_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `task_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsa>
 #cfg(platform="windows")
 #borrow(task_index)
@@ -139,7 +127,6 @@ pub extern "C" fn av_set_mm_thread_characteristics_a(task_name : UInt64, task_in
 /// Associates the calling thread with the specified task. (Unicode)
 /// - `task_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `task_index`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadcharacteristicsw>
 #cfg(platform="windows")
 #borrow(task_index)
@@ -148,7 +135,6 @@ pub extern "C" fn av_set_mm_thread_characteristics_w(task_name : UInt64, task_in
 ///|
 /// Win32 API `AvSetMmThreadPriority` (`AVRT.dll`).
 /// Adjusts the thread priority of the calling thread relative to other threads performing the same task.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/avrt/nf-avrt-avsetmmthreadpriority>
 #cfg(platform="windows")
 pub extern "C" fn av_set_mm_thread_priority_sys(avrt_handle : UInt64, priority : Int32) -> Int32 = "AvSetMmThreadPriority"

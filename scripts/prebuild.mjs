@@ -6,12 +6,20 @@ import { fileURLToPath } from "node:url";
 
 const backend = process.env.MOON_BACKEND || "native";
 if (backend !== "native" && backend !== "llvm") {
-  console.log(JSON.stringify({ vars: {} }));
+  console.log(JSON.stringify({ vars: { WIN32_TARGET: "host" } }));
   process.exit(0);
 }
 
-if (process.platform !== "win32") {
-  console.log(JSON.stringify({ vars: { WIN32_HOST: process.platform } }));
+const mbtTarget = (process.env.MBT_TARGET || "").toLowerCase();
+if (mbtTarget && !mbtTarget.startsWith("win")) {
+  // Cross-compiling for a non-Windows target: return silently without link_configs.
+  console.log(JSON.stringify({ vars: { WIN32_TARGET: "host", WIN32_HOST: process.platform } }));
+  process.exit(0);
+}
+
+const win32Target = process.env.WIN32_TARGET || (process.platform === "win32" ? "windows" : "host");
+if (win32Target !== "windows") {
+  console.log(JSON.stringify({ vars: { WIN32_TARGET: win32Target, WIN32_HOST: process.platform } }));
   process.exit(0);
 }
 
@@ -44,4 +52,12 @@ if (fs.existsSync(gen)) {
   }
 }
 
-console.log(JSON.stringify({ vars: { WIN32_HOST: "windows" }, link_configs }));
+console.log(
+  JSON.stringify({
+    vars: {
+      WIN32_TARGET: win32Target,
+      WIN32_HOST: process.platform === "win32" ? "windows" : process.platform,
+    },
+    link_configs,
+  }),
+);

@@ -204,3 +204,15 @@ pub fn MapChangedRegistration::remove(
   defer self.delegate.close()
   observable_map(self.map).remove_map_changed(self.token)
 }
+
+///|
+/// Wrap this WinRT event registration as a `@Win32Runtime.Subscription` (`W7`).
+pub fn MapChangedRegistration::to_subscription(
+  self : MapChangedRegistration,
+) -> @Win32Runtime.Subscription {
+  @Win32Runtime.Subscription::new(fn() {
+    self.remove() catch {
+      _ => ()
+    }
+  })
+}

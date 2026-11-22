@@ -1359,7 +1359,6 @@ pub const UIA_Window_WindowOpenedEventId : Int32 = 20016
 ///|
 /// Win32 API `UiaClientsAreListening` (`UIAutomationCore.dll`).
 /// Gets a value that indicates whether any client application is subscribed to Microsoft UI Automation events.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiaclientsarelistening>
 #cfg(platform="windows")
 pub extern "C" fn uia_clients_are_listening() -> Int32 = "UiaClientsAreListening"
@@ -1368,7 +1367,6 @@ pub extern "C" fn uia_clients_are_listening() -> Int32 = "UiaClientsAreListening
 /// Win32 API `UiaHostProviderFromHwnd` (`UIAutomationCore.dll`).
 /// Gets the host provider for a window.
 /// - `pp_provider`: `*IRawElementProviderSimple` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiahostproviderfromhwnd>
 #cfg(platform="windows")
 #borrow(pp_provider)
@@ -1377,7 +1375,6 @@ pub extern "C" fn uia_host_provider_from_hwnd(hwnd : UInt64, pp_provider : Bytes
 ///|
 /// Win32 API `UiaRaiseAutomationEvent` (`UIAutomationCore.dll`).
 /// Notifies listeners of an event.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiaraiseautomationevent>
 #cfg(platform="windows")
 pub extern "C" fn uia_raise_automation_event(p_provider : UInt64, id : Int32) -> Int32 = "UiaRaiseAutomationEvent"
@@ -1387,7 +1384,6 @@ pub extern "C" fn uia_raise_automation_event(p_provider : UInt64, id : Int32) ->
 /// Called by providers to notify the Microsoft UI Automation core that an element property has changed.
 /// - `old_value`: `VARIANT` by-value (24 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_VARIANT` buffer, the callee may modify it)
 /// - `new_value`: `VARIANT` by-value (24 bytes, passed as a pointer to a caller copy: pass a `SIZEOF_VARIANT` buffer, the callee may modify it)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiaraiseautomationpropertychangedevent>
 #cfg(platform="windows")
 #borrow(old_value, new_value)
@@ -1397,7 +1393,6 @@ pub extern "C" fn uia_raise_automation_property_changed_event(p_provider : UInt6
 /// Win32 API `UiaRaiseStructureChangedEvent` (`UIAutomationCore.dll`).
 /// Called by a provider to notify the Microsoft UI Automation core that the tree structure has changed.
 /// - `p_runtime_id`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiaraisestructurechangedevent>
 #cfg(platform="windows")
 #borrow(p_runtime_id)
@@ -1406,7 +1401,6 @@ pub extern "C" fn uia_raise_structure_changed_event(p_provider : UInt64, structu
 ///|
 /// Win32 API `UiaReturnRawElementProvider` (`UIAutomationCore.dll`).
 /// Gets an interface to the UI Automation provider for a window.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcoreapi/nf-uiautomationcoreapi-uiareturnrawelementprovider>
 #cfg(platform="windows")
 pub extern "C" fn uia_return_raw_element_provider(hwnd : UInt64, w_param : UInt64, l_param : Int64, el : UInt64) -> Int64 = "UiaReturnRawElementProvider"
@@ -1507,6 +1501,11 @@ pub impl @Win32Runtime.ComInterface for IExpandCollapseProvider with com_from_pt
 ///|
 #deprecated("use IExpandCollapseProvider::iid / IExpandCollapseProvider::from_com_ptr")
 pub extend IExpandCollapseProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IExpandCollapseProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1663,6 +1662,11 @@ pub impl @Win32Runtime.ComInterface for IGridItemProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IGridItemProvider::iid / IGridItemProvider::from_com_ptr")
 pub extend IGridItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IGridItemProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1861,6 +1865,11 @@ pub impl @Win32Runtime.ComInterface for IGridProvider with com_from_ptr(p) {
 pub extend IGridProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IGridProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IGridProvider::query_interface(self : IGridProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2023,6 +2032,11 @@ pub impl @Win32Runtime.ComInterface for IInvokeProvider with com_from_ptr(p) {
 pub extend IInvokeProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IInvokeProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IInvokeProvider::query_interface(self : IInvokeProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2146,6 +2160,11 @@ pub impl @Win32Runtime.ComInterface for IRangeValueProvider with com_from_ptr(p)
 ///|
 #deprecated("use IRangeValueProvider::iid / IRangeValueProvider::from_com_ptr")
 pub extend IRangeValueProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IRangeValueProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2375,6 +2394,11 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderAdviseEvents with com
 pub extend IRawElementProviderAdviseEvents with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IRawElementProviderAdviseEvents with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderAdviseEvents::query_interface(self : IRawElementProviderAdviseEvents, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2512,6 +2536,11 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderFragment with com_fro
 ///|
 #deprecated("use IRawElementProviderFragment::iid / IRawElementProviderFragment::from_com_ptr")
 pub extend IRawElementProviderFragment with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragment with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2718,6 +2747,11 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderFragmentRoot with com
 pub extend IRawElementProviderFragmentRoot with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragmentRoot with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderFragmentRoot::query_interface(self : IRawElementProviderFragmentRoot, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2861,6 +2895,11 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple with com_from_
 ///|
 #deprecated("use IRawElementProviderSimple::iid / IRawElementProviderSimple::from_com_ptr")
 pub extend IRawElementProviderSimple with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3037,6 +3076,11 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple2 with com_from
 ///|
 #deprecated("use IRawElementProviderSimple2::iid / IRawElementProviderSimple2::from_com_ptr")
 pub extend IRawElementProviderSimple2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3227,6 +3271,11 @@ pub impl @Win32Runtime.ComInterface for IScrollItemProvider with com_from_ptr(p)
 pub extend IScrollItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IScrollItemProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IScrollItemProvider::query_interface(self : IScrollItemProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3350,6 +3399,11 @@ pub impl @Win32Runtime.ComInterface for IScrollProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IScrollProvider::iid / IScrollProvider::from_com_ptr")
 pub extend IScrollProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IScrollProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3593,6 +3647,11 @@ pub impl @Win32Runtime.ComInterface for ISelectionItemProvider with com_from_ptr
 pub extend ISelectionItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ISelectionItemProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ISelectionItemProvider::query_interface(self : ISelectionItemProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3780,6 +3839,11 @@ pub impl @Win32Runtime.ComInterface for ISelectionProvider with com_from_ptr(p) 
 pub extend ISelectionProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ISelectionProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ISelectionProvider::query_interface(self : ISelectionProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3939,6 +4003,11 @@ pub impl @Win32Runtime.ComInterface for IToggleProvider with com_from_ptr(p) {
 pub extend IToggleProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IToggleProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IToggleProvider::query_interface(self : IToggleProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4079,6 +4148,11 @@ pub impl @Win32Runtime.ComInterface for ITransformProvider with com_from_ptr(p) 
 ///|
 #deprecated("use ITransformProvider::iid / ITransformProvider::from_com_ptr")
 pub extend ITransformProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ITransformProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4283,6 +4357,11 @@ pub impl @Win32Runtime.ComInterface for IUIAutomation with com_from_ptr(p) {
 ///|
 #deprecated("use IUIAutomation::iid / IUIAutomation::from_com_ptr")
 pub extend IUIAutomation with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IUIAutomation with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5317,6 +5396,11 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationCondition with com_from_ptr
 pub extend IUIAutomationCondition with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IUIAutomationCondition with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomationCondition::query_interface(self : IUIAutomationCondition, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -5426,6 +5510,11 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationElement with com_from_ptr(p
 ///|
 #deprecated("use IUIAutomationElement::iid / IUIAutomationElement::from_com_ptr")
 pub extend IUIAutomationElement with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IUIAutomationElement with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6835,6 +6924,11 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationTreeWalker with com_from_pt
 pub extend IUIAutomationTreeWalker with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IUIAutomationTreeWalker with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomationTreeWalker::query_interface(self : IUIAutomationTreeWalker, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -7179,6 +7273,11 @@ pub impl @Win32Runtime.ComInterface for IValueProvider with com_from_ptr(p) {
 pub extend IValueProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IValueProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IValueProvider::query_interface(self : IValueProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -7335,6 +7434,11 @@ pub impl @Win32Runtime.ComInterface for IWindowProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IWindowProvider::iid / IWindowProvider::from_com_ptr")
 pub extend IWindowProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWindowProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

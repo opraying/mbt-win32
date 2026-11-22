@@ -147,7 +147,6 @@ pub extern "C" fn get_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 /// Retrieves the processor group affinity of the specified process.
 /// - `group_count`: ptr (addr; 0=NULL)
 /// - `group_array`: ptr (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getprocessgroupaffinity>
 #cfg(platform="windows")
 pub extern "C" fn get_process_group_affinity(h_process : UInt64, group_count : UInt64, group_array : UInt64) -> Int32 = "GetProcessGroupAffinity"
@@ -167,7 +166,6 @@ pub extern "C" fn get_system_cpu_set_information(information : UInt64, buffer_le
 /// Win32 API `GetThreadGroupAffinity` (`KERNEL32.dll`).
 /// Retrieves the processor group affinity of the specified thread.
 /// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-getthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
@@ -220,7 +218,6 @@ pub extern "C" fn set_process_default_cpu_sets(process : UInt64, cpu_set_ids : U
 /// Sets the processor group affinity for the specified thread.
 /// - `group_affinity`: `*GROUP_AFFINITY` (buffer)
 /// - `previous_group_affinity`: `*GROUP_AFFINITY` (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processtopologyapi/nf-processtopologyapi-setthreadgroupaffinity>
 #cfg(platform="windows")
 #borrow(group_affinity)
@@ -250,17 +247,18 @@ pub extern "C" fn set_thread_selected_cpu_sets(thread : UInt64, cpu_set_ids : By
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocessdefaultcpusetmasks>
 #cfg(platform="windows")
-pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(process : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+  defer @Win32Runtime.keep_alive_handle(process)
   defer @Win32Runtime.keep_alive_fixed_opt(cpu_set_masks)
   let required_mask_count_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
-  let ok = get_process_default_cpu_set_masks_sys(process, @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
+  let ok = get_process_default_cpu_set_masks_sys(process.raw(), @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
   if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_process_default_cpu_set_masks(process : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
   ignore(process)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)
@@ -274,17 +272,18 @@ pub fn get_process_default_cpu_set_masks(process : UInt64, cpu_set_mask_count : 
 /// Off Windows: returns a zero value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getthreadselectedcpusetmasks>
 #cfg(platform="windows")
-pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(thread : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+  defer @Win32Runtime.keep_alive_handle(thread)
   defer @Win32Runtime.keep_alive_fixed_opt(cpu_set_masks)
   let required_mask_count_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(required_mask_count_out)
-  let ok = get_thread_selected_cpu_set_masks_sys(thread, @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
+  let ok = get_thread_selected_cpu_set_masks_sys(thread.raw(), @Win32Runtime.fixed_bytes_ptr_opt(cpu_set_masks), cpu_set_mask_count, @Win32Runtime.fixed_bytes_ptr(required_mask_count_out)) != 0
   if ok { Some(@Win32Runtime.read_u16_le_fixed(required_mask_count_out, 0)) } else { None }
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_thread_selected_cpu_set_masks(thread : UInt64, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
+pub fn get_thread_selected_cpu_set_masks(thread : @Win32Runtime.OwnedHandle, cpu_set_mask_count : UInt16, cpu_set_masks? : FixedArray[Byte]) -> UInt16? {
   ignore(thread)
   ignore(cpu_set_masks)
   ignore(cpu_set_mask_count)

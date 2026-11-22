@@ -73,7 +73,6 @@ pub const ELEM_SIZE_SAFER_CODE_PROPERTIES_V2_ImageHash : Int = 1
 ///|
 /// Win32 API `SaferCloseLevel` (`ADVAPI32.dll`).
 /// Closes a SAFER_LEVEL_HANDLE that was opened by using the SaferIdentifyLevel function or the SaferCreateLevel function.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel>
 #cfg(platform="windows")
 pub extern "C" fn safer_close_level_sys(h_level_handle : UInt64) -> Int32 = "SaferCloseLevel"
@@ -84,7 +83,6 @@ pub extern "C" fn safer_close_level_sys(h_level_handle : UInt64) -> Int32 = "Saf
 /// - `in_access_token`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
 /// - `out_access_token`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
 #borrow(out_access_token)
@@ -95,7 +93,6 @@ pub extern "C" fn safer_compute_token_from_level_sys(level_handle : UInt64, in_a
 /// Opens a SAFER_LEVEL_HANDLE.
 /// - `p_level_handle`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
@@ -107,7 +104,6 @@ pub extern "C" fn safer_create_level_sys(dw_scope_id : UInt32, dw_level_id : UIn
 /// - `p_code_properties`: `*SAFER_CODE_PROPERTIES_V2` (addr; optional, 0=NULL)
 /// - `p_level_handle`: ptr (buffer)
 /// - `lp_reserved`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel>
 #cfg(platform="windows")
 #borrow(p_level_handle)
@@ -118,7 +114,6 @@ pub extern "C" fn safer_identify_level_sys(dw_num_properties : UInt32, p_code_pr
 /// Saves messages to an event log.
 /// - `sz_target_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry>
 #cfg(platform="windows")
 pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_path : UInt64, lp_reserved : UInt64) -> Int32 = "SaferRecordEventLogEntry"
@@ -127,7 +122,6 @@ pub extern "C" fn safer_record_event_log_entry_sys(h_level : UInt64, sz_target_p
 /// Win32 API `SaferiIsExecutableFileType` (`ADVAPI32.dll`).
 /// Determines whether a specified file is an executable file.
 /// - `sz_full_pathname`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype>
 #cfg(platform="windows")
 pub extern "C" fn saferi_is_executable_file_type(sz_full_pathname : UInt64, b_from_shell_execute : Byte) -> Int32 = "SaferiIsExecutableFileType"
@@ -158,15 +152,16 @@ pub fn safer_close_level(level_handle : UInt64) -> Unit raise @Win32Runtime.Win3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel>
 #cfg(platform="windows")
-pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : UInt64 = 0UL, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle_opt(in_access_token)
   let out_access_token_out = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_sys(level_handle, in_access_token, out_access_token_out, flags, reserved))
+  @Win32Runtime.check_win32_bool(safer_compute_token_from_level_sys(level_handle, @Win32Runtime.owned_handle_raw_opt(in_access_token), out_access_token_out, flags, reserved))
   @Win32Runtime.read_u64_le(out_access_token_out, 0)
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : UInt64 = 0UL, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
+pub fn safer_compute_token_from_level(level_handle : UInt64, in_access_token? : @Win32Runtime.OwnedHandle, flags? : UInt32 = 0U, reserved? : UInt64 = 0UL) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(level_handle)
   ignore(in_access_token)
   ignore(flags)

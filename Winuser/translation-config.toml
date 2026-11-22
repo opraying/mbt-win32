@@ -98,6 +98,7 @@ PrintWindow = true
 [rename]
 EnumWindows = "enum_windows_sys"
 EnumChildWindows = "enum_child_windows_sys"
+IsWindow = "is_window_sys"
 
 [constants]
 WM_NULL = true

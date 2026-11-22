@@ -88,9 +88,9 @@ pub fn enclave_get_enclave_information(UInt32, Bytes) -> Unit raise @Win32Runtim
 
 pub fn enclave_restrict_containing_process_access(Bool) -> Bool raise @Win32Runtime.Win32Failure
 
-pub fn initialize_enclave(UInt64, UInt64, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn initialize_enclave(@Win32Runtime.OwnedHandle, UInt64, UInt64, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
-pub fn load_enclave_data(UInt64, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+pub fn load_enclave_data(@Win32Runtime.OwnedHandle, UInt64, UInt64, UInt64, UInt32, UInt64, UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
 
 pub fn load_enclave_image(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
 

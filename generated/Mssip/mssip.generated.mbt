@@ -186,7 +186,6 @@ pub const OFF_SIP_SUBJECTINFO_pClientData : Int = 120
 /// Win32 API `CryptSIPAddProvider` (`CRYPT32.dll`).
 /// The CryptSIPAddProvider function registers functions that are exported by a given DLL file that implements a Subject Interface Package (SIP).
 /// - `ps_new_prov`: `*SIP_ADD_NEWPROVIDER` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipaddprovider>
 #cfg(platform="windows")
 #borrow(ps_new_prov)
@@ -198,7 +197,6 @@ pub extern "C" fn crypt_sip_add_provider_sys(ps_new_prov : Bytes) -> Int32 = "Cr
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `pcb_indirect_data`: ptr (buffer)
 /// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipcreateindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, pcb_indirect_data, p_indirect_data)
@@ -209,7 +207,6 @@ pub extern "C" fn crypt_sip_create_indirect_data_sys(p_subject_info : Bytes, pcb
 /// Retrieves the capabilities of a subject interface package (SIP).
 /// - `p_subj_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `p_caps`: `*SIP_CAP_SET_V3` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetcaps>
 #cfg(platform="windows")
 #borrow(p_subj_info, p_caps)
@@ -232,7 +229,6 @@ pub extern "C" fn crypt_sip_get_sealed_digest(p_subject_info : Bytes, p_sig : UI
 /// - `pdw_encoding_type`: ptr (buffer)
 /// - `pcb_signed_data_msg`: ptr (buffer)
 /// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipgetsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_encoding_type, pcb_signed_data_msg)
@@ -243,7 +239,6 @@ pub extern "C" fn crypt_sip_get_signed_data_msg_sys(p_subject_info : Bytes, pdw_
 /// Loads the dynamic-link library (DLL) that implements a subject interface package (SIP) and assigns appropriate library export functions to a SIP_DISPATCH_INFO structure.
 /// - `pg_subject`: `*Guid` (buffer)
 /// - `p_sip_dispatch`: `*SIP_DISPATCH_INFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipload>
 #cfg(platform="windows")
 #borrow(pg_subject, p_sip_dispatch)
@@ -255,7 +250,6 @@ pub extern "C" fn crypt_sip_load_sys(pg_subject : Bytes, dw_flags : UInt32, p_si
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `pdw_index`: ptr (buffer)
 /// - `pb_signed_data_msg`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipputsigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info, pdw_index)
@@ -265,7 +259,6 @@ pub extern "C" fn crypt_sip_put_signed_data_msg_sys(p_subject_info : Bytes, dw_e
 /// Win32 API `CryptSIPRemoveProvider` (`CRYPT32.dll`).
 /// Removes registry details of a Subject Interface Package (SIP) DLL file added by a previous call to the CryptSIPAddProvider function.
 /// - `pg_prov`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremoveprovider>
 #cfg(platform="windows")
 #borrow(pg_prov)
@@ -275,7 +268,6 @@ pub extern "C" fn crypt_sip_remove_provider_sys(pg_prov : Bytes) -> Int32 = "Cry
 /// Win32 API `CryptSIPRemoveSignedDataMsg` (`WINTRUST.dll`).
 /// Removes a specified Authenticode signature.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipremovesigneddatamsg>
 #cfg(platform="windows")
 #borrow(p_subject_info)
@@ -286,7 +278,6 @@ pub extern "C" fn crypt_sip_remove_signed_data_msg_sys(p_subject_info : Bytes, d
 /// Retrieves a GUID based on the header information in a specified file.
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pg_subject`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
 #borrow(pg_subject)
@@ -297,7 +288,6 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_sys(file_name : UInt64, h_file
 /// Retrieves the subject GUID associated with the specified file.
 /// - `file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pg_subject`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
 #borrow(pg_subject)
@@ -308,7 +298,6 @@ pub extern "C" fn crypt_sip_retrieve_subject_guid_for_catalog_file_sys(file_name
 /// Validates the indirect hashed data against the supplied subject.
 /// - `p_subject_info`: `*SIP_SUBJECTINFO` (buffer)
 /// - `p_indirect_data`: `*SIP_INDIRECT_DATA` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipverifyindirectdata>
 #cfg(platform="windows")
 #borrow(p_subject_info, p_indirect_data)
@@ -460,15 +449,16 @@ pub fn crypt_sip_remove_signed_data_msg(subject_info : Bytes, index : UInt32) ->
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguid>
 #cfg(platform="windows")
-pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in, pg_subject))
+  defer @Win32Runtime.keep_alive_handle(file_in)
+  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in.raw(), pg_subject))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(file_in)
   ignore(pg_subject)
@@ -482,15 +472,16 @@ pub fn crypt_sip_retrieve_subject_guid(file_name : String, file_in : UInt64, pg_
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mssip/nf-mssip-cryptsipretrievesubjectguidforcatalogfile>
 #cfg(platform="windows")
-pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   let file_name_w = @Win32Runtime.to_wide_cstr(file_name)
   defer @Win32Runtime.keep_alive(file_name_w)
-  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_for_catalog_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in, pg_subject))
+  defer @Win32Runtime.keep_alive_handle(file_in)
+  @Win32Runtime.check_win32_bool(crypt_sip_retrieve_subject_guid_for_catalog_file_sys(@Win32Runtime.wide_cstr_ptr(file_name_w), file_in.raw(), pg_subject))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : UInt64, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn crypt_sip_retrieve_subject_guid_for_catalog_file(file_name : String, file_in : @Win32Runtime.OwnedHandle, pg_subject : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(file_name)
   ignore(file_in)
   ignore(pg_subject)

@@ -85,21 +85,21 @@ pub fn get_console_history_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_console_selection_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_console_font(UInt64, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_current_console_font(@Win32Runtime.OwnedHandle, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn get_current_console_font_ex(UInt64, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn get_current_console_font_ex(@Win32Runtime.OwnedHandle, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_number_of_console_mouse_buttons() -> UInt32 raise @Win32Runtime.Win32Failure
 
 pub fn process_list(Bytes, UInt32) -> UInt32
 
-pub fn set_console_display_mode(UInt64, flags? : UInt32, new_screen_buffer_dimensions? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_console_display_mode(@Win32Runtime.OwnedHandle, flags? : UInt32, new_screen_buffer_dimensions? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_console_history_info(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_console_number_of_commands(UInt32, String) -> Bool
 
-pub fn set_current_console_font_ex(UInt64, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_current_console_font_ex(@Win32Runtime.OwnedHandle, Bool, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_add_alias_w(Bytes, Bytes, Bytes) -> Result[Unit, UInt32]

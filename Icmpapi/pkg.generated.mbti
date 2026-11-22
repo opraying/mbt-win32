@@ -41,7 +41,7 @@ pub fn icmp6_create_file() -> UInt64 raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn icmp_close(UInt64) -> Result[Unit, UInt32]
 
-pub fn icmp_close_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn icmp_close_handle(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn icmp_create_file() -> UInt64 raise @Win32Runtime.Win32Failure
 

@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Processenv"
 /// Expands environment-variable strings and replaces them with the values defined for the current user. (ANSI)
 /// - `lp_src`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_dst`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa>
 #cfg(platform="windows")
 pub extern "C" fn expand_environment_strings_a(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsA"
@@ -20,7 +19,6 @@ pub extern "C" fn expand_environment_strings_a(lp_src : UInt64, lp_dst : UInt64,
 /// Expands environment-variable strings and replaces them with the values defined for the current user. (Unicode)
 /// - `lp_src`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_dst`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn expand_environment_strings_w(lp_src : UInt64, lp_dst : UInt64, n_size : UInt32) -> UInt32 = "ExpandEnvironmentStringsW"
@@ -29,7 +27,6 @@ pub extern "C" fn expand_environment_strings_w(lp_src : UInt64, lp_dst : UInt64,
 /// Win32 API `FreeEnvironmentStringsA` (`KERNEL32.dll`).
 /// Frees a block of environment strings. (ANSI)
 /// - `penv`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsa>
 #cfg(platform="windows")
 pub extern "C" fn free_environment_strings_a(penv : UInt64) -> Int32 = "FreeEnvironmentStringsA"
@@ -38,7 +35,6 @@ pub extern "C" fn free_environment_strings_a(penv : UInt64) -> Int32 = "FreeEnvi
 /// Win32 API `FreeEnvironmentStringsW` (`KERNEL32.dll`).
 /// Frees a block of environment strings. (Unicode)
 /// - `penv`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn free_environment_strings_w(penv : UInt64) -> Int32 = "FreeEnvironmentStringsW"
@@ -46,7 +42,6 @@ pub extern "C" fn free_environment_strings_w(penv : UInt64) -> Int32 = "FreeEnvi
 ///|
 /// Win32 API `GetCommandLineA` (`KERNEL32.dll`).
 /// Retrieves the command-line string for the current process. (ANSI)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinea>
 #cfg(platform="windows")
 pub extern "C" fn get_command_line_a() -> UInt64 = "GetCommandLineA"
@@ -54,7 +49,6 @@ pub extern "C" fn get_command_line_a() -> UInt64 = "GetCommandLineA"
 ///|
 /// Win32 API `GetCommandLineW` (`KERNEL32.dll`).
 /// Retrieves the command-line string for the current process. (Unicode)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinew>
 #cfg(platform="windows")
 pub extern "C" fn get_command_line_w() -> UInt64 = "GetCommandLineW"
@@ -78,7 +72,6 @@ pub extern "C" fn get_current_directory_w(n_buffer_length : UInt32, lp_buffer : 
 ///|
 /// Win32 API `GetEnvironmentStrings` (`KERNEL32.dll`).
 /// The GetEnvironmentStrings function (processenv.h) retrieves the environment variables for the current process.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstrings>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_strings() -> UInt64 = "GetEnvironmentStrings"
@@ -86,7 +79,6 @@ pub extern "C" fn get_environment_strings() -> UInt64 = "GetEnvironmentStrings"
 ///|
 /// Win32 API `GetEnvironmentStringsW` (`KERNEL32.dll`).
 /// The GetEnvironmentStringsW (Unicode) function (processenv.h) retrieves the environment variables for the current process.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstringsw>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_strings_w() -> UInt64 = "GetEnvironmentStringsW"
@@ -96,7 +88,6 @@ pub extern "C" fn get_environment_strings_w() -> UInt64 = "GetEnvironmentStrings
 /// Retrieves the contents of the specified variable from the environment block of the calling process. (GetEnvironmentVariableA)
 /// - `lp_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_variable_a(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableA"
@@ -106,7 +97,6 @@ pub extern "C" fn get_environment_variable_a(lp_name : UInt64, lp_buffer : UInt6
 /// The GetEnvironmentVariableW (Unicode) function (processenv.h) retrieves the contents of the specified variable from the environment block of the calling process.
 /// - `lp_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew>
 #cfg(platform="windows")
 pub extern "C" fn get_environment_variable_w(lp_name : UInt64, lp_buffer : UInt64, n_size : UInt32) -> UInt32 = "GetEnvironmentVariableW"
@@ -122,7 +112,6 @@ pub extern "C" fn get_std_handle_sys(n_std_handle : UInt32) -> UInt64 = "GetStdH
 /// Win32 API `NeedCurrentDirectoryForExePathA` (`KERNEL32.dll`).
 /// Determines whether the current directory should be included in the search path for the specified executable. (ANSI)
 /// - `exe_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepatha>
 #cfg(platform="windows")
 pub extern "C" fn need_current_directory_for_exe_path_a(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathA"
@@ -131,7 +120,6 @@ pub extern "C" fn need_current_directory_for_exe_path_a(exe_name : UInt64) -> In
 /// Win32 API `NeedCurrentDirectoryForExePathW` (`KERNEL32.dll`).
 /// Determines whether the current directory should be included in the search path for the specified executable. (Unicode)
 /// - `exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepathw>
 #cfg(platform="windows")
 pub extern "C" fn need_current_directory_for_exe_path_w(exe_name : UInt64) -> Int32 = "NeedCurrentDirectoryForExePathW"
@@ -144,7 +132,6 @@ pub extern "C" fn need_current_directory_for_exe_path_w(exe_name : UInt64) -> In
 /// - `lp_extension`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lp_file_part`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpatha>
 #cfg(platform="windows")
 pub extern "C" fn search_path_a(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathA"
@@ -157,7 +144,6 @@ pub extern "C" fn search_path_a(lp_path : UInt64, lp_file_name : UInt64, lp_exte
 /// - `lp_extension`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_file_part`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-searchpathw>
 #cfg(platform="windows")
 pub extern "C" fn search_path_w(lp_path : UInt64, lp_file_name : UInt64, lp_extension : UInt64, n_buffer_length : UInt32, lp_buffer : UInt64, lp_file_part : UInt64) -> UInt32 = "SearchPathW"
@@ -183,7 +169,6 @@ pub extern "C" fn set_current_directory_w(lp_path_name : UInt64) -> Int32 = "Set
 /// Sets the contents of the specified environment variable for the current process. (SetEnvironmentVariableA)
 /// - `lp_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_value`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablea>
 #cfg(platform="windows")
 pub extern "C" fn set_environment_variable_a(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableA"
@@ -193,7 +178,6 @@ pub extern "C" fn set_environment_variable_a(lp_name : UInt64, lp_value : UInt64
 /// The SetEnvironmentVariableW (Unicode) function (processenv.h) sets the contents of the specified environment variable for the current process.
 /// - `lp_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_value`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew>
 #cfg(platform="windows")
 pub extern "C" fn set_environment_variable_w(lp_name : UInt64, lp_value : UInt64) -> Int32 = "SetEnvironmentVariableW"

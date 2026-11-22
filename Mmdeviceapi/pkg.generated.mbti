@@ -274,6 +274,7 @@ pub fn IMMDevice::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDevice::raw_ptr(Self) -> UInt64
 pub fn IMMDevice::release(Self) -> UInt32
 pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMMDevice
 pub impl @Win32Runtime.ComInterface for IMMDevice
 
 pub struct IMMDeviceCollection {
@@ -300,6 +301,7 @@ pub fn IMMDeviceCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IMMDeviceCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceCollection::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection
 pub impl @Win32Runtime.ComInterface for IMMDeviceCollection
 
 pub struct IMMDeviceEnumerator {
@@ -333,6 +335,7 @@ pub fn IMMDeviceEnumerator::register_endpoint_notification_callback_checked(Self
 pub fn IMMDeviceEnumerator::release(Self) -> UInt32
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt64) -> Int32
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator
 pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator
 
 pub struct IMMEndpoint {
@@ -355,6 +358,7 @@ pub fn IMMEndpoint::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.C
 pub fn IMMEndpoint::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
 pub fn IMMEndpoint::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IMMEndpoint
 pub impl @Win32Runtime.ComInterface for IMMEndpoint
 
 pub struct IPropertyStore {
@@ -386,6 +390,7 @@ pub fn IPropertyStore::raw_ptr(Self) -> UInt64
 pub fn IPropertyStore::release(Self) -> UInt32
 pub fn IPropertyStore::set_value(Self, UInt64, UInt64) -> Int32
 pub fn IPropertyStore::set_value_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IPropertyStore
 pub impl @Win32Runtime.ComInterface for IPropertyStore
 
 // Type aliases

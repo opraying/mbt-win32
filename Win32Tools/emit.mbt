@@ -515,9 +515,7 @@ fn emit_method(
     params_s = params_s + "\{p.0} : \{p.1}"
   }
   let mut notes = sig.notes
-  if !since.is_empty() {
-    notes = notes + "/// - Since: \{since}\n"
-  }
+  ignore(since)
   if !doc_url.is_empty() {
     notes = notes + "/// - Docs: <\{doc_url}>\n"
   }
@@ -609,8 +607,13 @@ fn emit_lazy_method(
     args_s = args_s + p.0
   }
   let mut notes = sig.notes
+  let since_head = if since.is_empty() {
+    "Windows build \{build}"
+  } else {
+    since
+  }
   notes = notes +
-    "/// - Since: \{since}. Newer than the floor (build \{min_build}): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing\n"
+    "/// Since: \{since_head} (floor build \{min_build}); older systems raise Win32Failure (is_unavailable()).\n"
   if !doc_url.is_empty() {
     notes = notes + "/// - Docs: <\{doc_url}>\n"
   }
@@ -645,6 +648,9 @@ fn emit_lazy_method(
   buf.write_string("///|\n#cfg(platform=\"windows\")\n\{borrow}")
   buf.write_string(
     "extern \"C\" fn \{raw_fn}(\{params_s}) -> \{sig.ret} = \"\{sym}\"\n",
+  )
+  buf.write_string(
+    "\n///|\n/// Whether `\{m.name}` is available on the running Windows.\n#cfg(platform=\"windows\")\npub fn \{sig.fn_name}_available() -> Bool {\n  \{ready_fn}() != 0\n}\n",
   )
   buf.to_string()
 }
@@ -1663,6 +1669,9 @@ fn emit_interface(
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
     out = out + "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
+  } else {
+    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
   }
   out = out + "\n///|\n/// `IUnknown::QueryInterface` for an arbitrary IID.\n"
   out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface(iid)\n}\n"

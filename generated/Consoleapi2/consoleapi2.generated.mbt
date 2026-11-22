@@ -139,13 +139,14 @@ pub extern "C" fn set_console_title_w(lp_console_title : UInt64) -> Int32 = "Set
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/flushconsoleinputbuffer>
 #cfg(platform="windows")
-pub fn flush_console_input_buffer(console_input : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(flush_console_input_buffer_sys(console_input))
+pub fn flush_console_input_buffer(console_input : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(console_input)
+  @Win32Runtime.check_win32_bool(flush_console_input_buffer_sys(console_input.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn flush_console_input_buffer(console_input : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn flush_console_input_buffer(console_input : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_input)
   @Win32Runtime.raise_not_implemented()
 }
@@ -176,13 +177,14 @@ pub fn generate_console_ctrl_event(ctrl_event : UInt32, process_group_id : UInt3
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer>
 #cfg(platform="windows")
-pub fn set_console_active_screen_buffer(console_output : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_active_screen_buffer_sys(console_output))
+pub fn set_console_active_screen_buffer(console_output : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(console_output)
+  @Win32Runtime.check_win32_bool(set_console_active_screen_buffer_sys(console_output.raw()))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_active_screen_buffer(console_output : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_active_screen_buffer(console_output : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   @Win32Runtime.raise_not_implemented()
 }
@@ -212,13 +214,14 @@ pub fn set_console_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.Win32Fa
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolecursorposition>
 #cfg(platform="windows")
-pub fn set_console_cursor_position(console_output : UInt64, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_cursor_position_sys(console_output, cursor_position))
+pub fn set_console_cursor_position(console_output : @Win32Runtime.OwnedHandle, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(console_output)
+  @Win32Runtime.check_win32_bool(set_console_cursor_position_sys(console_output.raw(), cursor_position))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_cursor_position(console_output : UInt64, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_cursor_position(console_output : @Win32Runtime.OwnedHandle, cursor_position : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(cursor_position)
   @Win32Runtime.raise_not_implemented()
@@ -249,13 +252,14 @@ pub fn set_console_output_cp(code_page_id : UInt32) -> Unit raise @Win32Runtime.
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsolescreenbuffersize>
 #cfg(platform="windows")
-pub fn set_console_screen_buffer_size(console_output : UInt64, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_screen_buffer_size_sys(console_output, size))
+pub fn set_console_screen_buffer_size(console_output : @Win32Runtime.OwnedHandle, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(console_output)
+  @Win32Runtime.check_win32_bool(set_console_screen_buffer_size_sys(console_output.raw(), size))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_screen_buffer_size(console_output : UInt64, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_screen_buffer_size(console_output : @Win32Runtime.OwnedHandle, size : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(size)
   @Win32Runtime.raise_not_implemented()
@@ -268,13 +272,14 @@ pub fn set_console_screen_buffer_size(console_output : UInt64, size : Int32) -> 
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/console/setconsoletextattribute>
 #cfg(platform="windows")
-pub fn set_console_text_attribute(console_output : UInt64, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_console_text_attribute_sys(console_output, attributes))
+pub fn set_console_text_attribute(console_output : @Win32Runtime.OwnedHandle, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(console_output)
+  @Win32Runtime.check_win32_bool(set_console_text_attribute_sys(console_output.raw(), attributes))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_console_text_attribute(console_output : UInt64, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_console_text_attribute(console_output : @Win32Runtime.OwnedHandle, attributes : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(console_output)
   ignore(attributes)
   @Win32Runtime.raise_not_implemented()

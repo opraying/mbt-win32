@@ -467,7 +467,6 @@ pub const WICDecodeMetadataCacheOnLoad : Int32 = 1
 /// Obtains a IWICBitmapSource in the desired pixel format from a given IWICBitmapSource.
 /// - `dst_format`: `*Guid` (buffer)
 /// - `pp_i_dst`: `*IWICBitmapSource` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicconvertbitmapsource>
 #cfg(platform="windows")
 #borrow(dst_format, pp_i_dst)
@@ -478,7 +477,6 @@ pub extern "C" fn wic_convert_bitmap_source(dst_format : Bytes, p_i_src : UInt64
 /// Returns a IWICBitmapSource that is backed by the pixels of a Windows Graphics Device Interface (GDI) section handle. (WICCreateBitmapFromSection)
 /// - `pixel_format`: `*Guid` (buffer)
 /// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsection>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
@@ -489,7 +487,6 @@ pub extern "C" fn wic_create_bitmap_from_section(width : UInt32, height : UInt32
 /// Returns a IWICBitmapSource that is backed by the pixels of a Windows Graphics Device Interface (GDI) section handle. (WICCreateBitmapFromSectionEx)
 /// - `pixel_format`: `*Guid` (buffer)
 /// - `pp_i_bitmap`: `*IWICBitmap` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wiccreatebitmapfromsectionex>
 #cfg(platform="windows")
 #borrow(pixel_format, pp_i_bitmap)
@@ -500,7 +497,6 @@ pub extern "C" fn wic_create_bitmap_from_section_ex(width : UInt32, height : UIn
 /// Returns the size of the metadata content contained by the specified IWICMetadataWriter. The returned size accounts for the header and the length of the metadata.
 /// - `guid_container_format`: `*Guid` (buffer)
 /// - `pcb_size`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicgetmetadatacontentsize>
 #cfg(platform="windows")
 #borrow(guid_container_format, pcb_size)
@@ -512,7 +508,6 @@ pub extern "C" fn wic_get_metadata_content_size(guid_container_format : Bytes, p
 /// - `guid`: `*Guid` (buffer)
 /// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_actual`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapguidtoshortname>
 #cfg(platform="windows")
 #borrow(guid, pcch_actual)
@@ -525,7 +520,6 @@ pub extern "C" fn wic_map_guid_to_short_name(guid : Bytes, cch_name : UInt32, wz
 /// - `pwz_schema`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `wz_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_actual`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapschematoname>
 #cfg(platform="windows")
 #borrow(guid_metadata_format, pcch_actual)
@@ -536,7 +530,6 @@ pub extern "C" fn wic_map_schema_to_name(guid_metadata_format : Bytes, pwz_schem
 /// Obtains the GUID associated with the given short name.
 /// - `wz_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pguid`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodec/nf-wincodec-wicmapshortnametoguid>
 #cfg(platform="windows")
 #borrow(pguid)
@@ -546,7 +539,6 @@ pub extern "C" fn wic_map_short_name_to_guid(wz_name : UInt64, pguid : Bytes) ->
 /// Win32 API `WICSerializeMetadataContent` (`WindowsCodecs.dll`).
 /// Writes metadata into a given stream.
 /// - `guid_container_format`: `*Guid` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincodecsdk/nf-wincodecsdk-wicserializemetadatacontent>
 #cfg(platform="windows")
 #borrow(guid_container_format)
@@ -684,6 +676,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmap with com_from_ptr(p) {
 ///|
 #deprecated("use IWICBitmap::iid / IWICBitmap::from_com_ptr")
 pub extend IWICBitmap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmap with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -920,6 +917,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapDecoder with com_from_ptr(p) {
 ///|
 #deprecated("use IWICBitmapDecoder::iid / IWICBitmapDecoder::from_com_ptr")
 pub extend IWICBitmapDecoder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapDecoder with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1211,6 +1213,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapEncoder with com_from_ptr(p) {
 pub extend IWICBitmapEncoder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapEncoder with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICBitmapEncoder::query_interface(self : IWICBitmapEncoder, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1473,6 +1480,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapFrameDecode with com_from_ptr(
 pub extend IWICBitmapFrameDecode with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameDecode with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICBitmapFrameDecode::query_interface(self : IWICBitmapFrameDecode, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1711,6 +1723,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapFrameEncode with com_from_ptr(
 ///|
 #deprecated("use IWICBitmapFrameEncode::iid / IWICBitmapFrameEncode::from_com_ptr")
 pub extend IWICBitmapFrameEncode with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameEncode with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1985,6 +2002,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapLock with com_from_ptr(p) {
 pub extend IWICBitmapLock with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapLock with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICBitmapLock::query_interface(self : IWICBitmapLock, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2161,6 +2183,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapScaler with com_from_ptr(p) {
 ///|
 #deprecated("use IWICBitmapScaler::iid / IWICBitmapScaler::from_com_ptr")
 pub extend IWICBitmapScaler with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapScaler with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2367,6 +2394,11 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapSource with com_from_ptr(p) {
 pub extend IWICBitmapSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICBitmapSource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICBitmapSource::query_interface(self : IWICBitmapSource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2558,6 +2590,11 @@ pub impl @Win32Runtime.ComInterface for IWICFormatConverter with com_from_ptr(p)
 ///|
 #deprecated("use IWICFormatConverter::iid / IWICFormatConverter::from_com_ptr")
 pub extend IWICFormatConverter with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICFormatConverter with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2779,6 +2816,11 @@ pub impl @Win32Runtime.ComInterface for IWICImagingFactory with com_from_ptr(p) 
 ///|
 #deprecated("use IWICImagingFactory::iid / IWICImagingFactory::from_com_ptr")
 pub extend IWICImagingFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICImagingFactory with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3324,6 +3366,11 @@ pub impl @Win32Runtime.ComInterface for IWICImagingFactory2 with com_from_ptr(p)
 pub extend IWICImagingFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICImagingFactory2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICImagingFactory2::query_interface(self : IWICImagingFactory2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3840,6 +3887,11 @@ pub impl @Win32Runtime.ComInterface for IWICMetadataQueryReader with com_from_pt
 pub extend IWICMetadataQueryReader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IWICMetadataQueryReader with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWICMetadataQueryReader::query_interface(self : IWICMetadataQueryReader, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -4013,6 +4065,11 @@ pub impl @Win32Runtime.ComInterface for IWICStream with com_from_ptr(p) {
 ///|
 #deprecated("use IWICStream::iid / IWICStream::from_com_ptr")
 pub extend IWICStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IWICStream with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

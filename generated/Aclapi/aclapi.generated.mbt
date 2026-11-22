@@ -140,7 +140,6 @@ pub const OFF_TRUSTEE_W_ptstrName : Int = 24
 /// Initializes an EXPLICIT_ACCESS structure with data specified by the caller. The trustee is identified by a name string. (ANSI)
 /// - `p_explicit_access`: `*EXPLICIT_ACCESS_A` (buffer)
 /// - `p_trustee_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamea>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
@@ -151,7 +150,6 @@ pub extern "C" fn build_explicit_access_with_name_a(p_explicit_access : Bytes, p
 /// Initializes an EXPLICIT_ACCESS structure with data specified by the caller. The trustee is identified by a name string. (Unicode)
 /// - `p_explicit_access`: `*EXPLICIT_ACCESS_W` (buffer)
 /// - `p_trustee_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildexplicitaccesswithnamew>
 #cfg(platform="windows")
 #borrow(p_explicit_access)
@@ -167,7 +165,6 @@ pub extern "C" fn build_explicit_access_with_name_w(p_explicit_access : Bytes, p
 /// - `p_old_sd`: pointer typedef `PSECURITY_DESCRIPTOR` (addr; optional, 0=NULL)
 /// - `p_size_new_sd`: ptr (buffer)
 /// - `p_new_sd`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildsecuritydescriptorw>
 #cfg(platform="windows")
 #borrow(p_size_new_sd, p_new_sd)
@@ -178,7 +175,6 @@ pub extern "C" fn build_security_descriptor_w(p_owner : UInt64, p_group : UInt64
 /// Initializes a TRUSTEE structure. The caller specifies the trustee name. The function sets other members of the structure to default values. (ANSI)
 /// - `p_trustee`: `*TRUSTEE_A` (buffer)
 /// - `p_name`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamea>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -189,7 +185,6 @@ pub extern "C" fn build_trustee_with_name_a(p_trustee : Bytes, p_name : UInt64) 
 /// Initializes a TRUSTEE structure. The caller specifies the trustee name. The function sets other members of the structure to default values. (Unicode)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithnamew>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -200,7 +195,6 @@ pub extern "C" fn build_trustee_with_name_w(p_trustee : Bytes, p_name : UInt64) 
 /// Initializes a TRUSTEE structure. The caller specifies the security identifier (SID) of the trustee. The function sets other members of the structure to default values and does not look up the name associated with the SID. (ANSI)
 /// - `p_trustee`: `*TRUSTEE_A` (buffer)
 /// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsida>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -211,7 +205,6 @@ pub extern "C" fn build_trustee_with_sid_a(p_trustee : Bytes, p_sid : UInt64) ->
 /// Initializes a TRUSTEE structure. The caller specifies the security identifier (SID) of the trustee. The function sets other members of the structure to default values and does not look up the name associated with the SID. (Unicode)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_sid`: pointer typedef `PSID` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-buildtrusteewithsidw>
 #cfg(platform="windows")
 #borrow(p_trustee)
@@ -222,7 +215,6 @@ pub extern "C" fn build_trustee_with_sid_w(p_trustee : Bytes, p_sid : UInt64) ->
 /// Frees memory allocated by the GetInheritanceSource function.
 /// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
 /// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-freeinheritedfromarray>
 #cfg(platform="windows")
 #borrow(p_inherit_array)
@@ -235,7 +227,6 @@ pub extern "C" fn free_inherited_from_array_sys(p_inherit_array : Bytes, ace_cnt
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_successful_audited_rights`: ptr (buffer)
 /// - `p_failed_audit_rights`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getauditedpermissionsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_successful_audited_rights, p_failed_audit_rights)
@@ -247,7 +238,6 @@ pub extern "C" fn get_audited_permissions_from_acl_w(pacl : Bytes, p_trustee : B
 /// - `pacl`: `*ACL` (buffer)
 /// - `p_trustee`: `*TRUSTEE_W` (buffer)
 /// - `p_access_rights`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-geteffectiverightsfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, p_trustee, p_access_rights)
@@ -259,7 +249,6 @@ pub extern "C" fn get_effective_rights_from_acl_w(pacl : Bytes, p_trustee : Byte
 /// - `pacl`: `*ACL` (buffer)
 /// - `pc_count_of_explicit_entries`: ptr (buffer)
 /// - `p_list_of_explicit_entries`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromacla>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
@@ -271,7 +260,6 @@ pub extern "C" fn get_explicit_entries_from_acl_a(pacl : Bytes, pc_count_of_expl
 /// - `pacl`: `*ACL` (buffer)
 /// - `pc_count_of_explicit_entries`: ptr (buffer)
 /// - `p_list_of_explicit_entries`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getexplicitentriesfromaclw>
 #cfg(platform="windows")
 #borrow(pacl, pc_count_of_explicit_entries, p_list_of_explicit_entries)
@@ -286,7 +274,6 @@ pub extern "C" fn get_explicit_entries_from_acl_w(pacl : Bytes, pc_count_of_expl
 /// - `pfn_array`: `*FN_OBJECT_MGR_FUNCTS` (addr; optional, 0=NULL)
 /// - `p_generic_mapping`: `*GENERIC_MAPPING` (buffer)
 /// - `p_inherit_array`: `*INHERITED_FROMW` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getinheritancesourcew>
 #cfg(platform="windows")
 #borrow(p_acl, p_generic_mapping, p_inherit_array)
@@ -301,7 +288,6 @@ pub extern "C" fn get_inheritance_source_w(p_object_name : UInt64, object_type :
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfoa>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
@@ -316,7 +302,6 @@ pub extern "C" fn get_named_security_info_a(p_object_name : UInt64, object_type 
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getnamedsecurityinfow>
 #cfg(platform="windows")
 #borrow(pp_security_descriptor)
@@ -330,7 +315,6 @@ pub extern "C" fn get_named_security_info_w(p_object_name : UInt64, object_type 
 /// - `pp_dacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_sacl`: ptr (addr; optional, 0=NULL)
 /// - `pp_security_descriptor`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn get_security_info_sys(handle : UInt64, object_type : Int32, security_info : UInt32, ppsid_owner : UInt64, ppsid_group : UInt64, pp_dacl : UInt64, pp_sacl : UInt64, pp_security_descriptor : UInt64) -> UInt32 = "GetSecurityInfo"
@@ -344,7 +328,6 @@ pub extern "C" fn get_security_info_sys(handle : UInt64, object_type : Int32, se
 /// - `pp_list_of_access_entries`: ptr (buffer)
 /// - `pc_count_of_audit_entries`: ptr (addr; optional, 0=NULL)
 /// - `pp_list_of_audit_entries`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-lookupsecuritydescriptorpartsw>
 #cfg(platform="windows")
 #borrow(pp_list_of_access_entries, pp_list_of_audit_entries)
@@ -356,7 +339,6 @@ pub extern "C" fn lookup_security_descriptor_parts_w(pp_owner : UInt64, pp_group
 /// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_A` (addr; optional, 0=NULL)
 /// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
 /// - `new_acl`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinacla>
 #cfg(platform="windows")
 #borrow(new_acl)
@@ -368,7 +350,6 @@ pub extern "C" fn set_entries_in_acl_a(c_count_of_explicit_entries : UInt32, p_l
 /// - `p_list_of_explicit_entries`: `*EXPLICIT_ACCESS_W` (addr; optional, 0=NULL)
 /// - `old_acl`: `*ACL` (addr; optional, 0=NULL)
 /// - `new_acl`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setentriesinaclw>
 #cfg(platform="windows")
 #borrow(new_acl)
@@ -382,7 +363,6 @@ pub extern "C" fn set_entries_in_acl_w(c_count_of_explicit_entries : UInt32, p_l
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfoa>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_a(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoA"
@@ -395,7 +375,6 @@ pub extern "C" fn set_named_security_info_a(p_object_name : UInt64, object_type 
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow>
 #cfg(platform="windows")
 pub extern "C" fn set_named_security_info_w(p_object_name : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetNamedSecurityInfoW"
@@ -407,7 +386,6 @@ pub extern "C" fn set_named_security_info_w(p_object_name : UInt64, object_type 
 /// - `psid_group`: pointer typedef `PSID` (addr; optional, 0=NULL)
 /// - `p_dacl`: `*ACL` (addr; optional, 0=NULL)
 /// - `p_sacl`: `*ACL` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>
 #cfg(platform="windows")
 pub extern "C" fn set_security_info_sys(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner : UInt64, psid_group : UInt64, p_dacl : UInt64, p_sacl : UInt64) -> UInt32 = "SetSecurityInfo"
@@ -640,7 +618,8 @@ pub fn get_named_security_info(object_name : String, object_type : Int32, securi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo>
 #cfg(platform="windows")
-pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn get_security_info(handle : @Win32Runtime.OwnedHandle, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(handle)
   let ppsid_owner_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(ppsid_owner_out)
   let ppsid_group_out = FixedArray::make(8, b'\x00')
@@ -651,13 +630,13 @@ pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : U
   defer @Win32Runtime.keep_alive_fixed(pp_sacl_out)
   let pp_security_descriptor_out = FixedArray::make(8, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(pp_security_descriptor_out)
-  @Win32Runtime.check_win32_error(get_security_info_sys(handle, object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), @Win32Runtime.fixed_bytes_ptr(pp_security_descriptor_out)))
+  @Win32Runtime.check_win32_error(get_security_info_sys(handle.raw(), object_type, security_info, @Win32Runtime.fixed_bytes_ptr(ppsid_owner_out), @Win32Runtime.fixed_bytes_ptr(ppsid_group_out), @Win32Runtime.fixed_bytes_ptr(pp_dacl_out), @Win32Runtime.fixed_bytes_ptr(pp_sacl_out), @Win32Runtime.fixed_bytes_ptr(pp_security_descriptor_out)))
   (@Win32Runtime.read_u64_le_fixed(ppsid_owner_out, 0), @Win32Runtime.read_u64_le_fixed(ppsid_group_out, 0), @Win32Runtime.read_u64_le_fixed(pp_dacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_sacl_out, 0), @Win32Runtime.read_u64_le_fixed(pp_security_descriptor_out, 0))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn get_security_info(handle : UInt64, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
+pub fn get_security_info(handle : @Win32Runtime.OwnedHandle, object_type : Int32, security_info : UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure {
   ignore(handle)
   ignore(object_type)
   ignore(security_info)
@@ -750,13 +729,14 @@ pub fn set_named_security_info(object_name : String, object_type : Int32, securi
 /// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/aclapi/nf-aclapi-setsecurityinfo>
 #cfg(platform="windows")
-pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_error(set_security_info_sys(handle, object_type, security_info, psid_owner, psid_group, dacl, sacl))
+pub fn set_security_info(handle : @Win32Runtime.OwnedHandle, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(handle)
+  @Win32Runtime.check_win32_error(set_security_info_sys(handle.raw(), object_type, security_info, psid_owner, psid_group, dacl, sacl))
 }
 
 ///|
 #cfg(not(platform="windows"))
-pub fn set_security_info(handle : UInt64, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn set_security_info(handle : @Win32Runtime.OwnedHandle, object_type : Int32, security_info : UInt32, psid_owner? : UInt64 = 0UL, psid_group? : UInt64 = 0UL, dacl? : UInt64 = 0UL, sacl? : UInt64 = 0UL) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(handle)
   ignore(object_type)
   ignore(security_info)

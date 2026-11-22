@@ -28,7 +28,7 @@ pub fn handle_count(UInt32) -> UInt32
 
 pub fn local_free_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn pulse_event(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn pulse_event(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn thread_execution_state(UInt32) -> UInt32
 

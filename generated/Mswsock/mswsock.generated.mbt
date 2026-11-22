@@ -156,7 +156,6 @@ pub const ELEM_SIZE_SOCKADDR_sa_data : Int = 1
 /// - `lp_output_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_bytes_received`: ptr (buffer)
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-acceptex>
 #cfg(platform="windows")
 #borrow(lpdw_bytes_received)
@@ -168,7 +167,6 @@ pub extern "C" fn accept_ex_sys(s_listen_socket : UInt64, s_accept_socket : UInt
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
 /// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsa>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -180,7 +178,6 @@ pub extern "C" fn enum_protocols_a(lpi_protocols : UInt64, lp_protocol_buffer : 
 /// - `lpi_protocols`: ptr (addr; optional, 0=NULL)
 /// - `lp_protocol_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-enumprotocolsw>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -194,7 +191,6 @@ pub extern "C" fn enum_protocols_w(lpi_protocols : UInt64, lp_protocol_buffer : 
 /// - `local_sockaddr_length`: ptr (buffer)
 /// - `remote_sockaddr`: ptr (buffer)
 /// - `remote_sockaddr_length`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-getacceptexsockaddrs>
 #cfg(platform="windows")
 #borrow(local_sockaddr, local_sockaddr_length, remote_sockaddr, remote_sockaddr_length)
@@ -211,7 +207,6 @@ pub extern "C" fn get_accept_ex_sockaddrs(lp_output_buffer : UInt64, dw_receive_
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lp_alias_buffer`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `lpdw_alias_buffer_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
@@ -228,7 +223,6 @@ pub extern "C" fn get_address_by_name_a(dw_name_space : UInt32, lp_service_type 
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lp_alias_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lpdw_alias_buffer_length`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getaddressbynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type, lpdw_buffer_length, lpdw_alias_buffer_length)
@@ -239,7 +233,6 @@ pub extern "C" fn get_address_by_name_w(dw_name_space : UInt32, lp_service_type 
 /// The GetNameByType function retrieves the name of a network service for the specified service type. (ANSI)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -250,7 +243,6 @@ pub extern "C" fn get_name_by_type_a(lp_service_type : Bytes, lp_service_name : 
 /// The GetNameByType function retrieves the name of a network service for the specified service type. (Unicode)
 /// - `lp_service_type`: `*Guid` (buffer)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getnamebytypew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -264,7 +256,6 @@ pub extern "C" fn get_name_by_type_w(lp_service_type : Bytes, lp_service_name : 
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_size`: ptr (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicea>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
@@ -278,7 +269,6 @@ pub extern "C" fn get_service_a(dw_name_space : UInt32, lp_guid : Bytes, lp_serv
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_buffer_size`: ptr (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-getservicew>
 #cfg(platform="windows")
 #borrow(lp_guid, lpdw_buffer_size)
@@ -289,7 +279,6 @@ pub extern "C" fn get_service_w(dw_name_space : UInt32, lp_guid : Bytes, lp_serv
 /// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (ANSI)
 /// - `lp_service_name`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `lp_service_type`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamea>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -300,7 +289,6 @@ pub extern "C" fn get_type_by_name_a(lp_service_name : UInt64, lp_service_type :
 /// The GetTypeByName function retrieves a service type GUID for a network service specified by name. (Unicode)
 /// - `lp_service_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_service_type`: `*Guid` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-gettypebynamew>
 #cfg(platform="windows")
 #borrow(lp_service_type)
@@ -312,7 +300,6 @@ pub extern "C" fn get_type_by_name_w(lp_service_name : UInt64, lp_service_type :
 /// - `lp_service_info`: `*SERVICE_INFOA` (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_status_flags`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicea>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
@@ -324,7 +311,6 @@ pub extern "C" fn set_service_a(dw_name_space : UInt32, dw_operation : UInt32, d
 /// - `lp_service_info`: `*SERVICE_INFOW` (buffer)
 /// - `lp_service_async_info`: `*SERVICE_ASYNC_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_status_flags`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/nspapi/nf-nspapi-setservicew>
 #cfg(platform="windows")
 #borrow(lp_service_info, lpdw_status_flags)
@@ -335,7 +321,6 @@ pub extern "C" fn set_service_w(dw_name_space : UInt32, dw_operation : UInt32, d
 /// The TransmitFile function (mswsock.h) transmits file data over a connected socket handle.
 /// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)
 /// - `lp_transmit_buffers`: `*TRANSMIT_FILE_BUFFERS` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-transmitfile>
 #cfg(platform="windows")
 pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_bytes_to_write : UInt32, n_number_of_bytes_per_send : UInt32, lp_overlapped : UInt64, lp_transmit_buffers : UInt64, dw_reserved : UInt32) -> Int32 = "TransmitFile"
@@ -345,7 +330,6 @@ pub extern "C" fn transmit_file(h_socket : UInt64, h_file : UInt64, n_number_of_
 /// The WSARecvEx function (mswsock.h) receives data from a connected socket or a bound connectionless socket.
 /// - `buf`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `flags`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mswsock/nf-mswsock-wsarecvex>
 #cfg(platform="windows")
 #borrow(flags)

@@ -162,6 +162,11 @@ pub impl @Win32Runtime.ComInterface for IAudioCaptureClient with com_from_ptr(p)
 pub extend IAudioCaptureClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IAudioCaptureClient with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IAudioCaptureClient::query_interface(self : IAudioCaptureClient, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -321,6 +326,11 @@ pub impl @Win32Runtime.ComInterface for IAudioClient with com_from_ptr(p) {
 ///|
 #deprecated("use IAudioClient::iid / IAudioClient::from_com_ptr")
 pub extend IAudioClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IAudioClient with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -614,6 +624,11 @@ pub impl @Win32Runtime.ComInterface for IAudioClock with com_from_ptr(p) {
 pub extend IAudioClock with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IAudioClock with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IAudioClock::query_interface(self : IAudioClock, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -776,6 +791,11 @@ pub impl @Win32Runtime.ComInterface for IAudioRenderClient with com_from_ptr(p) 
 pub extend IAudioRenderClient with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IAudioRenderClient with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IAudioRenderClient::query_interface(self : IAudioRenderClient, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -913,6 +933,11 @@ pub impl @Win32Runtime.ComInterface for ISimpleAudioVolume with com_from_ptr(p) 
 ///|
 #deprecated("use ISimpleAudioVolume::iid / ISimpleAudioVolume::from_com_ptr")
 pub extend ISimpleAudioVolume with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ISimpleAudioVolume with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

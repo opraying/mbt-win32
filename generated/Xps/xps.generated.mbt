@@ -227,7 +227,6 @@ pub fn DOCINFOW::to_bytes(self : DOCINFOW) -> Bytes {
 ///|
 /// Win32 API `AbortDoc` (`GDI32.dll`).
 /// The AbortDoc function stops the current print job and erases everything drawn since the last call to the StartDoc function.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-abortdoc>
 #cfg(platform="windows")
 pub extern "C" fn abort_doc(hdc : UInt64) -> Int32 = "AbortDoc"
@@ -239,7 +238,6 @@ pub extern "C" fn abort_doc(hdc : UInt64) -> Int32 = "AbortDoc"
 /// - `p_port`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_output`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_dev_mode`: `*DEVMODEW` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-devicecapabilitiesw>
 #cfg(platform="windows")
 pub extern "C" fn device_capabilities_w(p_device : UInt64, p_port : UInt64, fw_capability : UInt16, p_output : UInt64, p_dev_mode : UInt64) -> Int32 = "DeviceCapabilitiesW"
@@ -247,7 +245,6 @@ pub extern "C" fn device_capabilities_w(p_device : UInt64, p_port : UInt64, fw_c
 ///|
 /// Win32 API `EndDoc` (`GDI32.dll`).
 /// The EndDoc function ends a print job.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-enddoc>
 #cfg(platform="windows")
 pub extern "C" fn end_doc(hdc : UInt64) -> Int32 = "EndDoc"
@@ -255,7 +252,6 @@ pub extern "C" fn end_doc(hdc : UInt64) -> Int32 = "EndDoc"
 ///|
 /// Win32 API `EndPage` (`GDI32.dll`).
 /// The EndPage function notifies the device that the application has finished writing to a page. This function is typically used to direct the device driver to advance to a new page.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-endpage>
 #cfg(platform="windows")
 pub extern "C" fn end_page(hdc : UInt64) -> Int32 = "EndPage"
@@ -263,7 +259,6 @@ pub extern "C" fn end_page(hdc : UInt64) -> Int32 = "EndPage"
 ///|
 /// Win32 API `PrintWindow` (`USER32.dll`).
 /// The PrintWindow function copies a visual window into the specified device context (DC), typically a printer DC.
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-printwindow>
 #cfg(platform="windows")
 pub extern "C" fn print_window(hwnd : UInt64, hdc_blt : UInt64, n_flags : UInt32) -> Int32 = "PrintWindow"
@@ -272,7 +267,6 @@ pub extern "C" fn print_window(hwnd : UInt64, hdc_blt : UInt64, n_flags : UInt32
 /// Win32 API `StartDocW` (`GDI32.dll`).
 /// The StartDoc function starts a print job. (Unicode)
 /// - `lpdi`: `*DOCINFOW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-startdocw>
 #cfg(platform="windows")
 #borrow(lpdi)
@@ -281,7 +275,6 @@ pub extern "C" fn start_doc_w(hdc : UInt64, lpdi : Bytes) -> Int32 = "StartDocW"
 ///|
 /// Win32 API `StartPage` (`GDI32.dll`).
 /// The StartPage function prepares the printer driver to accept data.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-startpage>
 #cfg(platform="windows")
 pub extern "C" fn start_page(hdc : UInt64) -> Int32 = "StartPage"

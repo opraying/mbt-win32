@@ -45,7 +45,6 @@ pub extern "C" fn check_is_msix_package_sys(package_full_name : UInt64, is_msix_
 /// Win32 API `ClosePackageInfo` (`KERNEL32.dll`).
 /// Closes a reference to the specified package information.
 /// - `package_info_reference`: `*_PACKAGE_INFO_REFERENCE` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-closepackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference)
@@ -58,7 +57,6 @@ pub extern "C" fn close_package_info_sys(package_info_reference : Bytes) -> UInt
 /// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `application_user_model_id_length`: ptr (buffer)
 /// - `application_user_model_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-formatapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(application_user_model_id_length)
@@ -79,7 +77,6 @@ pub extern "C" fn get_current_application_user_model_id_sys(application_user_mod
 /// Gets the package family name for the calling process.
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefamilyname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
@@ -90,7 +87,6 @@ pub extern "C" fn get_current_package_family_name_sys(package_family_name_length
 /// Gets the package full name for the calling process.
 /// - `package_full_name_length`: ptr (buffer)
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagefullname>
 #cfg(platform="windows")
 #borrow(package_full_name_length)
@@ -101,7 +97,6 @@ pub extern "C" fn get_current_package_full_name_sys(package_full_name_length : B
 /// Gets the package identifier (ID) for the calling process.
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackageid>
 #cfg(platform="windows")
 #borrow(buffer_length)
@@ -112,7 +107,6 @@ pub extern "C" fn get_current_package_id_sys(buffer_length : Bytes, buffer : UIn
 /// Gets the package path for the calling process. (GetCurrentPackagePath)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getcurrentpackagepath>
 #cfg(platform="windows")
 #borrow(path_length)
@@ -125,7 +119,6 @@ pub extern "C" fn get_current_package_path_sys(path_length : Bytes, path : UInt6
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
 /// - `count`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackageinfo>
 #cfg(platform="windows")
 #borrow(package_info_reference, buffer_length)
@@ -137,7 +130,6 @@ pub extern "C" fn get_package_info(package_info_reference : Bytes, flags : UInt3
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepath>
 #cfg(platform="windows")
 #borrow(package_id, path_length)
@@ -149,7 +141,6 @@ pub extern "C" fn get_package_path(package_id : Bytes, reserved : UInt32, path_l
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `path_length`: ptr (buffer)
 /// - `path`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagepathbyfullname>
 #cfg(platform="windows")
 #borrow(path_length)
@@ -163,7 +154,6 @@ pub extern "C" fn get_package_path_by_full_name_sys(package_full_name : UInt64, 
 /// - `package_full_names`: ptr (addr; optional, 0=NULL)
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-getpackagesbypackagefamily>
 #cfg(platform="windows")
 #borrow(count, buffer_length)
@@ -174,7 +164,6 @@ pub extern "C" fn get_packages_by_package_family(package_family_name : UInt64, c
 /// Opens the package information of the specified package.
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_info_reference`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-openpackageinfobyfullname>
 #cfg(platform="windows")
 #borrow(package_info_reference)
@@ -186,7 +175,6 @@ pub extern "C" fn open_package_info_by_full_name_sys(package_full_name : UInt64,
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname>
 #cfg(platform="windows")
 #borrow(package_family_name_length)
@@ -198,7 +186,6 @@ pub extern "C" fn package_family_name_from_full_name_sys(package_full_name : UIn
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `package_family_name_length`: ptr (buffer)
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_family_name_length)
@@ -210,7 +197,6 @@ pub extern "C" fn package_family_name_from_id(package_id : Bytes, package_family
 /// - `package_id`: `*PACKAGE_ID` (buffer)
 /// - `package_full_name_length`: ptr (buffer)
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packagefullnamefromid>
 #cfg(platform="windows")
 #borrow(package_id, package_full_name_length)
@@ -222,7 +208,6 @@ pub extern "C" fn package_full_name_from_id(package_id : Bytes, package_full_nam
 /// - `package_full_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buffer_length`: ptr (buffer)
 /// - `buffer`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-packageidfromfullname>
 #cfg(platform="windows")
 #borrow(buffer_length)
@@ -236,7 +221,6 @@ pub extern "C" fn package_id_from_full_name(package_full_name : UInt64, flags : 
 /// - `package_family_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `package_relative_application_id_length`: ptr (buffer)
 /// - `package_relative_application_id`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/appmodel/nf-appmodel-parseapplicationusermodelid>
 #cfg(platform="windows")
 #borrow(package_family_name_length, package_relative_application_id_length)

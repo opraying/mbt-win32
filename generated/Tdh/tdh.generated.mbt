@@ -46,7 +46,6 @@ pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int = 24
 /// Win32 API `TdhCleanupPayloadEventFilterDescriptor` (`tdh.dll`).
 /// Frees the aggregated structure of payload filters created using the TdhAggregatePayloadFilters function.
 /// - `event_filter_descriptor`: `*EVENT_FILTER_DESCRIPTOR` (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhcleanuppayloadeventfilterdescriptor>
 #cfg(platform="windows")
 #borrow(event_filter_descriptor)
@@ -55,7 +54,6 @@ pub extern "C" fn tdh_cleanup_payload_event_filter_descriptor(event_filter_descr
 ///|
 /// Win32 API `TdhCloseDecodingHandle` (`tdh.dll`).
 /// Frees any resources associated with the input decoding handle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhclosedecodinghandle>
 #cfg(platform="windows")
 pub extern "C" fn tdh_close_decoding_handle(handle : UInt64) -> UInt32 = "TdhCloseDecodingHandle"
@@ -64,7 +62,6 @@ pub extern "C" fn tdh_close_decoding_handle(handle : UInt64) -> UInt32 = "TdhClo
 /// Win32 API `TdhDeletePayloadFilter` (`tdh.dll`).
 /// Frees the memory allocated for a single payload filter by the TdhCreatePayloadFilter function.
 /// - `payload_filter`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhdeletepayloadfilter>
 #cfg(platform="windows")
 #borrow(payload_filter)
@@ -75,7 +72,6 @@ pub extern "C" fn tdh_delete_payload_filter(payload_filter : Bytes) -> UInt32 = 
 /// Retrieves a list of providers that have registered a MOF class or manifest file on the computer.
 /// - `p_buffer`: `*PROVIDER_ENUMERATION_INFO` (addr; optional, 0=NULL)
 /// - `p_buffer_size`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviders>
 #cfg(platform="windows")
 #borrow(p_buffer_size)
@@ -85,7 +81,6 @@ pub extern "C" fn tdh_enumerate_providers(p_buffer : UInt64, p_buffer_size : Byt
 /// Win32 API `TdhLoadManifest` (`TDH.dll`).
 /// Loads the manifest used to decode a log file.
 /// - `manifest`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifest>
 #cfg(platform="windows")
 pub extern "C" fn tdh_load_manifest(manifest : UInt64) -> UInt32 = "TdhLoadManifest"
@@ -94,7 +89,7 @@ pub extern "C" fn tdh_load_manifest(manifest : UInt64) -> UInt32 = "TdhLoadManif
 /// Win32 API `TdhLoadManifestFromMemory` (`TDH.dll`).
 /// Loads the manifest from memory.
 /// - `p_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 10 1903 (build 18362; `[since]`). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+/// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifestfrommemory>
 #cfg(platform="windows")
 pub fn tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -113,10 +108,16 @@ extern "C" fn lazy_tdh_load_manifest_from_memory_ready() -> Int = "win32_lazy_Td
 extern "C" fn lazy_tdh_load_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "win32_lazy_Tdh_TdhLoadManifestFromMemory"
 
 ///|
+/// Whether `TdhLoadManifestFromMemory` is available on the running Windows.
+#cfg(platform="windows")
+pub fn tdh_load_manifest_from_memory_available() -> Bool {
+  lazy_tdh_load_manifest_from_memory_ready() != 0
+}
+
+///|
 /// Win32 API `TdhOpenDecodingHandle` (`tdh.dll`).
 /// Opens a decoding handle.
 /// - `handle`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhopendecodinghandle>
 #cfg(platform="windows")
 #borrow(handle)
@@ -126,7 +127,6 @@ pub extern "C" fn tdh_open_decoding_handle(handle : Bytes) -> UInt32 = "TdhOpenD
 /// Win32 API `TdhUnloadManifest` (`TDH.dll`).
 /// Unloads the manifest that was loaded by the TdhLoadManifest function.
 /// - `manifest`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifest>
 #cfg(platform="windows")
 pub extern "C" fn tdh_unload_manifest(manifest : UInt64) -> UInt32 = "TdhUnloadManifest"
@@ -135,7 +135,7 @@ pub extern "C" fn tdh_unload_manifest(manifest : UInt64) -> UInt32 = "TdhUnloadM
 /// Win32 API `TdhUnloadManifestFromMemory` (`TDH.dll`).
 /// Unloads the manifest from memory.
 /// - `p_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 10 1903 (build 18362; `[since]`). Newer than the floor (build 17763): bound with `GetProcAddress` on first use (no static import; `lazy.generated.c`), raises `@Win32Runtime.Win32Failure::RequiresWindows` where the export is missing
+/// Since: Windows 10 1903 (build 18362; `[since]`) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifestfrommemory>
 #cfg(platform="windows")
 pub fn tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure {
@@ -152,4 +152,11 @@ extern "C" fn lazy_tdh_unload_manifest_from_memory_ready() -> Int = "win32_lazy_
 ///|
 #cfg(platform="windows")
 extern "C" fn lazy_tdh_unload_manifest_from_memory(p_data : UInt64, cb_data : UInt32) -> UInt32 = "win32_lazy_Tdh_TdhUnloadManifestFromMemory"
+
+///|
+/// Whether `TdhUnloadManifestFromMemory` is available on the running Windows.
+#cfg(platform="windows")
+pub fn tdh_unload_manifest_from_memory_available() -> Bool {
+  lazy_tdh_unload_manifest_from_memory_ready() != 0
+}
 

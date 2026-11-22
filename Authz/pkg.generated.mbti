@@ -100,7 +100,7 @@ pub fn authz_initialize_context_from_authz_context(UInt64, UInt64, UInt64, flags
 
 pub fn authz_initialize_context_from_sid(UInt64, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn authz_initialize_context_from_token(UInt64, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn authz_initialize_context_from_token(@Win32Runtime.OwnedHandle, UInt64, UInt64, flags? : UInt32, expiration_time? : UInt64, dynamic_group_args? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn authz_initialize_remote_resource_manager(Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
 

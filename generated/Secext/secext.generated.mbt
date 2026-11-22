@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Secext"
 /// Retrieves the local computer's name in a specified format. (Unicode)
 /// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getcomputerobjectnamew>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -21,7 +20,6 @@ pub extern "C" fn get_computer_object_name_w(name_format : Int32, lp_name_buffer
 /// Retrieves the name of the user or other security principal associated with the calling thread. You can specify the format of the returned name. (Unicode)
 /// - `lp_name_buffer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-getusernameexw>
 #cfg(platform="windows")
 #borrow(n_size)
@@ -33,7 +31,6 @@ pub extern "C" fn get_user_name_ex_w(name_format : Int32, lp_name_buffer : UInt6
 /// - `lp_account_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_translated_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `n_size`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/secext/nf-secext-translatenamew>
 #cfg(platform="windows")
 #borrow(n_size)

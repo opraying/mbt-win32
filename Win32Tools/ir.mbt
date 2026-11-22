@@ -30,6 +30,14 @@ pub const PARAM_FLAG_RESERVED : Int = 0x10000
 pub const PARAM_FLAG_ARRAY : Int = 0x20000
 
 ///|
+/// `[RAIIFree("CloseHandle")]` (on Param or resolved `HANDLE` TypeDef).
+pub const PARAM_FLAG_RAII_CLOSE_HANDLE : Int = 0x40000
+
+///|
+/// `[DoNotRelease]` or a non-`CloseHandle` `[RAIIFree]`.
+pub const PARAM_FLAG_DO_NOT_RELEASE : Int = 0x80000
+
+///|
 /// `[Optional]` or `[Reserved]` (NULL must be passable).
 pub fn ParamIr::nullable(self : ParamIr) -> Bool {
   (self.flags & (PARAM_FLAG_OPTIONAL | PARAM_FLAG_RESERVED)) != 0
@@ -152,6 +160,7 @@ pub struct MethodIr {
   name : String
   dll : String
   ret : TypeIr
+  ret_flags : Int
   params : Array[ParamIr]
 }
 

@@ -290,7 +290,6 @@ pub const TYMED_NULL : Int32 = 0
 /// Creates a stream object that uses an HGLOBAL memory handle to store the stream contents.
 /// - `h_global`: pointer typedef `HGLOBAL` (addr; optional, 0=NULL)
 /// - `ppstm`: `*IStream` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal>
 #cfg(platform="windows")
 #borrow(ppstm)
@@ -300,7 +299,6 @@ pub extern "C" fn create_stream_on_h_global(h_global : UInt64, f_delete_on_relea
 /// Win32 API `DoDragDrop` (`OLE32.dll`).
 /// Carries out an OLE drag and drop operation.
 /// - `pdw_effect`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-dodragdrop>
 #cfg(platform="windows")
 #borrow(pdw_effect)
@@ -310,7 +308,6 @@ pub extern "C" fn do_drag_drop(p_data_obj : UInt64, p_drop_source : UInt64, dw_o
 /// Win32 API `GetHGlobalFromStream` (`OLE32.dll`).
 /// The GetHGlobalFromStream function retrieves the global memory handle to a stream that was created through a call to the CreateStreamOnHGlobal function.
 /// - `phglobal`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-gethglobalfromstream>
 #cfg(platform="windows")
 #borrow(phglobal)
@@ -320,7 +317,6 @@ pub extern "C" fn get_h_global_from_stream(pstm : UInt64, phglobal : Bytes) -> I
 /// Win32 API `OleInitialize` (`OLE32.dll`).
 /// Initializes the COM library on the current apartment, identifies the concurrency model as single-thread apartment (STA), and enables additional functionality described in the Remarks section below.
 /// - `pv_reserved`: ptr (addr; reserved, pass 0)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleinitialize>
 #cfg(platform="windows")
 pub extern "C" fn ole_initialize(pv_reserved : UInt64) -> Int32 = "OleInitialize"
@@ -328,7 +324,6 @@ pub extern "C" fn ole_initialize(pv_reserved : UInt64) -> Int32 = "OleInitialize
 ///|
 /// Win32 API `OleUninitialize` (`OLE32.dll`).
 /// Closes the COM library on the apartment, releases any class factories, other COM objects, or servers held by the apartment, disables RPC on the apartment, and frees any resources the apartment maintains.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleuninitialize>
 #cfg(platform="windows")
 pub extern "C" fn ole_uninitialize() -> Unit = "OleUninitialize"
@@ -336,7 +331,6 @@ pub extern "C" fn ole_uninitialize() -> Unit = "OleUninitialize"
 ///|
 /// Win32 API `RegisterDragDrop` (`OLE32.dll`).
 /// Registers the specified window as one that can be the target of an OLE drag-and-drop operation and specifies the IDropTarget instance to use for drop operations.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-registerdragdrop>
 #cfg(platform="windows")
 pub extern "C" fn register_drag_drop(hwnd : UInt64, p_drop_target : UInt64) -> Int32 = "RegisterDragDrop"
@@ -345,7 +339,6 @@ pub extern "C" fn register_drag_drop(hwnd : UInt64, p_drop_target : UInt64) -> I
 /// Win32 API `ReleaseStgMedium` (`OLE32.dll`).
 /// Frees the specified storage medium.
 /// - `param0`: `*STGMEDIUM` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-releasestgmedium>
 #cfg(platform="windows")
 #borrow(param0)
@@ -354,7 +347,6 @@ pub extern "C" fn release_stg_medium(param0 : Bytes) -> Unit = "ReleaseStgMedium
 ///|
 /// Win32 API `RevokeDragDrop` (`OLE32.dll`).
 /// Revokes the registration of the specified application window as a potential target for OLE drag-and-drop operations.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-revokedragdrop>
 #cfg(platform="windows")
 pub extern "C" fn revoke_drag_drop(hwnd : UInt64) -> Int32 = "RevokeDragDrop"
@@ -443,6 +435,11 @@ pub impl @Win32Runtime.ComInterface for IDataObject with com_from_ptr(p) {
 ///|
 #deprecated("use IDataObject::iid / IDataObject::from_com_ptr")
 pub extend IDataObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDataObject with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -706,6 +703,11 @@ pub impl @Win32Runtime.ComInterface for IDropSource with com_from_ptr(p) {
 pub extend IDropSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDropSource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDropSource::query_interface(self : IDropSource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -843,6 +845,11 @@ pub impl @Win32Runtime.ComInterface for IDropTarget with com_from_ptr(p) {
 ///|
 #deprecated("use IDropTarget::iid / IDropTarget::from_com_ptr")
 pub extend IDropTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDropTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1017,6 +1024,11 @@ pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with com_from_ptr(p) {
 pub extend IEnumFORMATETC with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IEnumFORMATETC::query_interface(self : IEnumFORMATETC, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1187,6 +1199,11 @@ pub impl @Win32Runtime.ComInterface for ISequentialStream with com_from_ptr(p) {
 pub extend ISequentialStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for ISequentialStream with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ISequentialStream::query_interface(self : ISequentialStream, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1324,6 +1341,11 @@ pub impl @Win32Runtime.ComInterface for IStream with com_from_ptr(p) {
 ///|
 #deprecated("use IStream::iid / IStream::from_com_ptr")
 pub extend IStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IStream with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

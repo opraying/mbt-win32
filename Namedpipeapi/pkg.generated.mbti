@@ -44,7 +44,7 @@ pub fn create_pipe(UInt32, pipe_attributes? : UInt64) -> (UInt64, UInt64) raise 
 #deprecated
 pub fn disconnect(UInt64) -> Result[Unit, UInt32]
 
-pub fn disconnect_named_pipe(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn disconnect_named_pipe(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn get_info(UInt64, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
 

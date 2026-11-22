@@ -236,6 +236,7 @@ test "flat by-value structs: register ints for 1/2/4/8, hidden pointers otherwis
         name: "D2D1MakeRotateMatrix",
         dll: "d2d1.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [
           make_param("angle", ty_simple("r4")),
           make_param("center", ty_valuetype("D2D_POINT_2F")),
@@ -246,18 +247,21 @@ test "flat by-value structs: register ints for 1/2/4/8, hidden pointers otherwis
         name: "GetColor",
         dll: "test.dll",
         ret: ty_valuetype("D2D1_COLOR_F"),
+        ret_flags: 0,
         params: [make_param("in", ty_valuetype("D2D1_COLOR_F"))],
       },
       {
         name: "GetSmall",
         dll: "test.dll",
         ret: ty_valuetype("WORD2"),
+        ret_flags: 0,
         params: [],
       },
       {
         name: "GdipCreateEffect",
         dll: "gdiplus.dll",
         ret: ty_named("i4", "Status"),
+        ret_flags: 0,
         params: [make_param("guid", ty_valuetype("Guid"))],
       },
     ],
@@ -310,6 +314,7 @@ test "[rename] maps Sys extern names and COM struct sizes are scoped" {
         name: "EnumWindows",
         dll: "USER32.dll",
         ret: ty_named("i4", "BOOL"),
+        ret_flags: 0,
         params: [
           make_param("lpEnumFunc", ty_named("fnptr", "WNDENUMPROC")),
           make_param("lParam", ty_named("isize", "LPARAM")),

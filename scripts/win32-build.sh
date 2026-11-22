@@ -15,6 +15,7 @@ Usage:
   ./scripts/win32-build.sh build    <path>
   ./scripts/win32-build.sh run      <path>
   ./scripts/win32-build.sh pack     [--generate] [--check] [-j N]
+  ./scripts/win32-build.sh publish-check
 
 Commands:
   generate  — Run Win32Tools to emit generated/<Pkg>/*.generated.mbt and symlinks.
@@ -27,6 +28,7 @@ Commands:
               WinRT Winhttp Win32Async).
   build/run — moon build/run --target native (on Windows: use vcvars64 first).
   pack      — Stage consumer SDK tarball under _release/ via scripts/pack-sdk.sh.
+  publish-check — Tree + 0-warning check + stubs present + .moonignore dry run.
 
 See BUILD.md for timings and caches.
 USAGE
@@ -290,6 +292,41 @@ case "$CMD" in
     ;;
   pack)
     exec ./scripts/pack-sdk.sh "$@"
+    ;;
+  publish-check)
+    if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+      usage
+      exit 0
+    fi
+    echo "==> 1. tree integrity check"
+    ./scripts/check-tree.sh
+    echo "==> 2. 0-warning check"
+    ./scripts/win32-build.sh check
+    echo "==> 3. verify generated stubs & .moonignore dry run"
+    test -d generated/Sysinfoapi
+    test -f scripts/prebuild.mjs
+    rm -rf _build/publish-check
+    mkdir -p _build/publish-check
+    moon package --list --target-dir _build/publish-check 2>&1 | python3 -c '
+import sys
+files = [
+    l.strip()
+    for l in sys.stdin
+    if l.strip()
+    and not l.startswith(("Running ", "Finished.", "Check passed", "Package to "))
+]
+assert files, "publish-check: moon package --list returned empty"
+leaks = [
+    f for f in files
+    if f.startswith(("Win32Tools/", "examples/", "spikes/", "metadata/", "_cache/", "_build/", "_release/"))
+    or (f.startswith("scripts/") and f != "scripts/prebuild.mjs")
+]
+assert not leaks, f"publish-check: excluded paths leaked into package: {leaks[:10]}"
+assert "scripts/prebuild.mjs" in files, "publish-check: scripts/prebuild.mjs missing from moon package --list"
+assert any(f.startswith("generated/") for f in files), "publish-check: generated/ missing from moon package --list"
+print(f"publish-check: ok ({len(files)} files in moon package --list)")
+'
+    rm -rf _build/publish-check
     ;;
   -h|--help|help)
     usage

@@ -42,6 +42,7 @@ test "wir3 roundtrip preserves constants and struct_offsets" {
         name: "GetWindowRect",
         dll: "USER32.dll",
         ret: ty_valuetype("BOOL"),
+        ret_flags: 0,
         params: [
           { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0 },
           { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0 },
@@ -136,6 +137,7 @@ test "emit_mbt emits sorted constants and scoped struct offsets" {
         name: "GetWindowRect",
         dll: "USER32.dll",
         ret: ty_valuetype("BOOL"),
+        ret_flags: 0,
         params: [
           { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0 },
           { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0 },

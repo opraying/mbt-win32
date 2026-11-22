@@ -174,6 +174,7 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
             name: name,
             dll: dll,
             ret: map_rdl_type(ret_s),
+            ret_flags: 0,
             params: parse_params(params_s),
           },
         )

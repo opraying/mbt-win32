@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Werapi"
 /// Win32 API `WerAddExcludedApplication` (`wer.dll`).
 /// Adds the specified application to the list of applications that are to be excluded from error reporting.
 /// - `pwz_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-weraddexcludedapplication>
 #cfg(platform="windows")
 pub extern "C" fn wer_add_excluded_application(pwz_exe_name : UInt64, b_all_users : Int32) -> Int32 = "WerAddExcludedApplication"
@@ -18,7 +17,6 @@ pub extern "C" fn wer_add_excluded_application(pwz_exe_name : UInt64, b_all_user
 /// Win32 API `WerGetFlags` (`KERNEL32.dll`).
 /// Retrieves the fault reporting settings for the specified process.
 /// - `pdw_flags`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-wergetflags>
 #cfg(platform="windows")
 #borrow(pdw_flags)
@@ -28,7 +26,6 @@ pub extern "C" fn wer_get_flags(h_process : UInt64, pdw_flags : Bytes) -> Int32 
 /// Win32 API `WerRegisterFile` (`KERNEL32.dll`).
 /// Registers a file to be collected when WER creates an error report.
 /// - `pwz_file`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterfile>
 #cfg(platform="windows")
 pub extern "C" fn wer_register_file(pwz_file : UInt64, reg_file_type : Int32, dw_flags : UInt32) -> Int32 = "WerRegisterFile"
@@ -37,7 +34,6 @@ pub extern "C" fn wer_register_file(pwz_file : UInt64, reg_file_type : Int32, dw
 /// Win32 API `WerRegisterMemoryBlock` (`KERNEL32.dll`).
 /// Registers a memory block to be collected when WER creates an error report.
 /// - `pv_address`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregistermemoryblock>
 #cfg(platform="windows")
 pub extern "C" fn wer_register_memory_block(pv_address : UInt64, dw_size : UInt32) -> Int32 = "WerRegisterMemoryBlock"
@@ -46,7 +42,6 @@ pub extern "C" fn wer_register_memory_block(pv_address : UInt64, dw_size : UInt3
 /// Win32 API `WerRemoveExcludedApplication` (`wer.dll`).
 /// Removes the specified application from the list of applications that are to be excluded from error reporting.
 /// - `pwz_exe_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werremoveexcludedapplication>
 #cfg(platform="windows")
 pub extern "C" fn wer_remove_excluded_application(pwz_exe_name : UInt64, b_all_users : Int32) -> Int32 = "WerRemoveExcludedApplication"
@@ -54,7 +49,6 @@ pub extern "C" fn wer_remove_excluded_application(pwz_exe_name : UInt64, b_all_u
 ///|
 /// Win32 API `WerReportCloseHandle` (`wer.dll`).
 /// Closes the specified report.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn wer_report_close_handle(h_report_handle : UInt64) -> Int32 = "WerReportCloseHandle"
@@ -62,7 +56,6 @@ pub extern "C" fn wer_report_close_handle(h_report_handle : UInt64) -> Int32 = "
 ///|
 /// Win32 API `WerSetFlags` (`KERNEL32.dll`).
 /// Sets the fault reporting settings for the current process.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-wersetflags>
 #cfg(platform="windows")
 pub extern "C" fn wer_set_flags(dw_flags : UInt32) -> Int32 = "WerSetFlags"
@@ -71,7 +64,6 @@ pub extern "C" fn wer_set_flags(dw_flags : UInt32) -> Int32 = "WerSetFlags"
 /// Win32 API `WerStoreClose` (`wer.dll`).
 /// Closes the collection of stored reports.
 /// - `h_report_store`: pointer typedef `HREPORTSTORE` (addr; optional, 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoreclose>
 #cfg(platform="windows")
 pub extern "C" fn wer_store_close(h_report_store : UInt64) -> Unit = "WerStoreClose"
@@ -80,7 +72,6 @@ pub extern "C" fn wer_store_close(h_report_store : UInt64) -> Unit = "WerStoreCl
 /// Win32 API `WerStoreOpen` (`wer.dll`).
 /// Opens the collection of stored error reports.
 /// - `ph_report_store`: ptr (buffer)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoreopen>
 #cfg(platform="windows")
 #borrow(ph_report_store)
@@ -95,7 +86,6 @@ pub extern "C" fn wer_store_purge() -> Int32 = "WerStorePurge"
 /// Win32 API `WerUnregisterFile` (`KERNEL32.dll`).
 /// Removes a file from the list of files to be added to reports generated for the current process.
 /// - `pwz_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisterfile>
 #cfg(platform="windows")
 pub extern "C" fn wer_unregister_file(pwz_file_path : UInt64) -> Int32 = "WerUnregisterFile"
@@ -104,7 +94,6 @@ pub extern "C" fn wer_unregister_file(pwz_file_path : UInt64) -> Int32 = "WerUnr
 /// Win32 API `WerUnregisterMemoryBlock` (`KERNEL32.dll`).
 /// Removes a memory block from the list of data to be collected during error reporting for the application.
 /// - `pv_address`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregistermemoryblock>
 #cfg(platform="windows")
 pub extern "C" fn wer_unregister_memory_block(pv_address : UInt64) -> Int32 = "WerUnregisterMemoryBlock"

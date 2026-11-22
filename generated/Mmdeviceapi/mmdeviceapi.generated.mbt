@@ -304,7 +304,6 @@ pub const ERender : Int32 = 0
 /// Win32 API `PropVariantClear` (`OLE32.dll`).
 /// Frees all elements that can be freed in a given PROPVARIANT structure.
 /// - `pvar`: `*PROPVARIANT` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-propvariantclear>
 #cfg(platform="windows")
 #borrow(pvar)
@@ -394,6 +393,11 @@ pub impl @Win32Runtime.ComInterface for IMMDevice with com_from_ptr(p) {
 ///|
 #deprecated("use IMMDevice::iid / IMMDevice::from_com_ptr")
 pub extend IMMDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMMDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -572,6 +576,11 @@ pub impl @Win32Runtime.ComInterface for IMMDeviceCollection with com_from_ptr(p)
 pub extend IMMDeviceCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMDeviceCollection::query_interface(self : IMMDeviceCollection, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -715,6 +724,11 @@ pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator with com_from_ptr(p)
 ///|
 #deprecated("use IMMDeviceEnumerator::iid / IMMDeviceEnumerator::from_com_ptr")
 pub extend IMMDeviceEnumerator with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -909,6 +923,11 @@ pub impl @Win32Runtime.ComInterface for IMMEndpoint with com_from_ptr(p) {
 pub extend IMMEndpoint with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IMMEndpoint with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMEndpoint::query_interface(self : IMMEndpoint, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -1035,6 +1054,11 @@ pub impl @Win32Runtime.ComInterface for IPropertyStore with com_from_ptr(p) {
 ///|
 #deprecated("use IPropertyStore::iid / IPropertyStore::from_com_ptr")
 pub extend IPropertyStore with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IPropertyStore with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

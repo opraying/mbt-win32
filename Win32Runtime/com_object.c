@@ -40,7 +40,7 @@ int32_t win32_gil_callback_enter(void);
 void win32_gil_callback_exit(int32_t acquired);
 void win32_gil_source_acquire(void);
 void win32_gil_source_release(void);
-uint64_t win32_hstring_raw_from_string(moonbit_string_t s);
+int32_t win32_hstring_create_utf16_raw(const uint16_t *buf, uint32_t len, uint64_t *out);
 
 #define COMOBJ_S_OK ((int32_t)0)
 #define COMOBJ_E_NOINTERFACE ((int32_t)0x80004002u)
@@ -248,10 +248,10 @@ static int32_t co_get_class_name(comobj_root *o, uint64_t out_ptr) {
   }
   *out = 0;
   if (o->name_len > 0) {
-    moonbit_string_t s = moonbit_make_string(o->name_len, 0);
-    memcpy(s, o->name, (size_t)o->name_len * sizeof(uint16_t));
-    *out = win32_hstring_raw_from_string(s);
-    moonbit_decref(s);
+    int32_t hr = win32_hstring_create_utf16_raw(o->name, (uint32_t)o->name_len, out);
+    if (hr < 0) {
+      return hr;
+    }
     if (*out == 0) {
       return COMOBJ_E_OUTOFMEMORY;
     }

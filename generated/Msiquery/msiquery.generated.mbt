@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Msiquery"
 ///|
 /// Win32 API `MsiCreateRecord` (`msi.dll`).
 /// The MsiCreateRecord function creates a new record object with the specified number of fields. This function returns a handle that should be closed using MsiCloseHandle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msicreaterecord>
 #cfg(platform="windows")
 pub extern "C" fn msi_create_record(c_params : UInt32) -> UInt32 = "MsiCreateRecord"
@@ -16,7 +15,6 @@ pub extern "C" fn msi_create_record(c_params : UInt32) -> UInt32 = "MsiCreateRec
 ///|
 /// Win32 API `MsiDatabaseCommit` (`msi.dll`).
 /// The MsiDatabaseCommit function commits changes to a database.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabasecommit>
 #cfg(platform="windows")
 pub extern "C" fn msi_database_commit(h_database : UInt32) -> UInt32 = "MsiDatabaseCommit"
@@ -26,7 +24,6 @@ pub extern "C" fn msi_database_commit(h_database : UInt32) -> UInt32 = "MsiDatab
 /// The MsiDatabaseGetPrimaryKeys function returns a record containing the names of all the primary key columns for a specified table. This function returns a handle that should be closed using MsiCloseHandle. (Unicode)
 /// - `sz_table_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_record`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabasegetprimarykeysw>
 #cfg(platform="windows")
 #borrow(ph_record)
@@ -36,7 +33,6 @@ pub extern "C" fn msi_database_get_primary_keys_w(h_database : UInt32, sz_table_
 /// Win32 API `MsiDatabaseIsTablePersistentW` (`msi.dll`).
 /// The MsiDatabaseIsTablePersistent function returns an enumeration that describes the state of a specific table. (Unicode)
 /// - `sz_table_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabaseistablepersistentw>
 #cfg(platform="windows")
 pub extern "C" fn msi_database_is_table_persistent_w(h_database : UInt32, sz_table_name : UInt64) -> Int32 = "MsiDatabaseIsTablePersistentW"
@@ -46,7 +42,6 @@ pub extern "C" fn msi_database_is_table_persistent_w(h_database : UInt32, sz_tab
 /// The MsiDatabaseOpenView function prepares a database query and creates a view object. This function returns a handle that should be closed using MsiCloseHandle. (Unicode)
 /// - `sz_query`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ph_view`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidatabaseopenvieww>
 #cfg(platform="windows")
 #borrow(ph_view)
@@ -56,7 +51,6 @@ pub extern "C" fn msi_database_open_view_w(h_database : UInt32, sz_query : UInt6
 /// Win32 API `MsiDoActionW` (`msi.dll`).
 /// The MsiDoAction function executes a built-in action, custom action, or user-interface wizard action. (Unicode)
 /// - `sz_action`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msidoactionw>
 #cfg(platform="windows")
 pub extern "C" fn msi_do_action_w(h_install : UInt32, sz_action : UInt64) -> UInt32 = "MsiDoActionW"
@@ -65,7 +59,6 @@ pub extern "C" fn msi_do_action_w(h_install : UInt32, sz_action : UInt64) -> UIn
 /// Win32 API `MsiEvaluateConditionW` (`msi.dll`).
 /// The MsiEvaluateCondition function evaluates a conditional expression containing property names and values. (Unicode)
 /// - `sz_condition`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msievaluateconditionw>
 #cfg(platform="windows")
 pub extern "C" fn msi_evaluate_condition_w(h_install : UInt32, sz_condition : UInt64) -> Int32 = "MsiEvaluateConditionW"
@@ -75,7 +68,6 @@ pub extern "C" fn msi_evaluate_condition_w(h_install : UInt32, sz_condition : UI
 /// The MsiFormatRecord function formats record field data and properties using a format string. (Unicode)
 /// - `sz_result_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_result_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiformatrecordw>
 #cfg(platform="windows")
 pub extern "C" fn msi_format_record_w(h_install : UInt32, h_record : UInt32, sz_result_buf : UInt64, pcch_result_buf : UInt64) -> UInt32 = "MsiFormatRecordW"
@@ -83,7 +75,6 @@ pub extern "C" fn msi_format_record_w(h_install : UInt32, h_record : UInt32, sz_
 ///|
 /// Win32 API `MsiGetActiveDatabase` (`msi.dll`).
 /// The MsiGetActiveDatabase function returns the active database for the installation. This function returns a read-only handle that should be closed using MsiCloseHandle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msigetactivedatabase>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_active_database(h_install : UInt32) -> UInt32 = "MsiGetActiveDatabase"
@@ -91,7 +82,6 @@ pub extern "C" fn msi_get_active_database(h_install : UInt32) -> UInt32 = "MsiGe
 ///|
 /// Win32 API `MsiProcessMessage` (`msi.dll`).
 /// The MsiProcessMessage function sends an error record to the installer for processing.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiprocessmessage>
 #cfg(platform="windows")
 pub extern "C" fn msi_process_message(h_install : UInt32, e_message_type : Int32, h_record : UInt32) -> Int32 = "MsiProcessMessage"
@@ -99,7 +89,6 @@ pub extern "C" fn msi_process_message(h_install : UInt32, e_message_type : Int32
 ///|
 /// Win32 API `MsiRecordClearData` (`msi.dll`).
 /// The MsiRecordClearData function sets all fields in a record to null.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordcleardata>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_clear_data(h_record : UInt32) -> UInt32 = "MsiRecordClearData"
@@ -107,7 +96,6 @@ pub extern "C" fn msi_record_clear_data(h_record : UInt32) -> UInt32 = "MsiRecor
 ///|
 /// Win32 API `MsiRecordGetFieldCount` (`msi.dll`).
 /// Returns the number of fields in a record.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordgetfieldcount>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_get_field_count(h_record : UInt32) -> UInt32 = "MsiRecordGetFieldCount"
@@ -115,7 +103,6 @@ pub extern "C" fn msi_record_get_field_count(h_record : UInt32) -> UInt32 = "Msi
 ///|
 /// Win32 API `MsiRecordGetInteger` (`msi.dll`).
 /// The MsiRecordGetInteger function returns the integer value from a record field.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordgetinteger>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_get_integer(h_record : UInt32, i_field : UInt32) -> Int32 = "MsiRecordGetInteger"
@@ -125,7 +112,6 @@ pub extern "C" fn msi_record_get_integer(h_record : UInt32, i_field : UInt32) ->
 /// The MsiRecordGetString function returns the string value of a record field. (Unicode)
 /// - `sz_value_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_value_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordgetstringw>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_get_string_w(h_record : UInt32, i_field : UInt32, sz_value_buf : UInt64, pcch_value_buf : UInt64) -> UInt32 = "MsiRecordGetStringW"
@@ -133,7 +119,6 @@ pub extern "C" fn msi_record_get_string_w(h_record : UInt32, i_field : UInt32, s
 ///|
 /// Win32 API `MsiRecordIsNull` (`msi.dll`).
 /// Reports a null record field.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordisnull>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_is_null(h_record : UInt32, i_field : UInt32) -> Int32 = "MsiRecordIsNull"
@@ -141,7 +126,6 @@ pub extern "C" fn msi_record_is_null(h_record : UInt32, i_field : UInt32) -> Int
 ///|
 /// Win32 API `MsiRecordSetInteger` (`msi.dll`).
 /// Sets a record field to an integer field.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordsetinteger>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_set_integer(h_record : UInt32, i_field : UInt32, i_value : Int32) -> UInt32 = "MsiRecordSetInteger"
@@ -150,7 +134,6 @@ pub extern "C" fn msi_record_set_integer(h_record : UInt32, i_field : UInt32, i_
 /// Win32 API `MsiRecordSetStringW` (`msi.dll`).
 /// The MsiRecordSetString function copies a string into the designated field. (Unicode)
 /// - `sz_value`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msirecordsetstringw>
 #cfg(platform="windows")
 pub extern "C" fn msi_record_set_string_w(h_record : UInt32, i_field : UInt32, sz_value : UInt64) -> UInt32 = "MsiRecordSetStringW"
@@ -158,7 +141,6 @@ pub extern "C" fn msi_record_set_string_w(h_record : UInt32, i_field : UInt32, s
 ///|
 /// Win32 API `MsiViewClose` (`msi.dll`).
 /// The MsiViewClose function releases the result set for an executed view.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewclose>
 #cfg(platform="windows")
 pub extern "C" fn msi_view_close(h_view : UInt32) -> UInt32 = "MsiViewClose"
@@ -166,7 +148,6 @@ pub extern "C" fn msi_view_close(h_view : UInt32) -> UInt32 = "MsiViewClose"
 ///|
 /// Win32 API `MsiViewExecute` (`msi.dll`).
 /// The MsiViewExecute function executes a SQL view query and supplies any required parameters.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewexecute>
 #cfg(platform="windows")
 pub extern "C" fn msi_view_execute(h_view : UInt32, h_record : UInt32) -> UInt32 = "MsiViewExecute"
@@ -175,7 +156,6 @@ pub extern "C" fn msi_view_execute(h_view : UInt32, h_record : UInt32) -> UInt32
 /// Win32 API `MsiViewFetch` (`msi.dll`).
 /// The MsiViewFetch function fetches the next sequential record from the view. This function returns a handle that should be closed using MsiCloseHandle.
 /// - `ph_record`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewfetch>
 #cfg(platform="windows")
 #borrow(ph_record)
@@ -185,7 +165,6 @@ pub extern "C" fn msi_view_fetch(h_view : UInt32, ph_record : Bytes) -> UInt32 =
 /// Win32 API `MsiViewGetColumnInfo` (`msi.dll`).
 /// The MsiViewGetColumnInfo function returns a record containing column names or definitions. This function returns a handle that should be closed using MsiCloseHandle.
 /// - `ph_record`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msiquery/nf-msiquery-msiviewgetcolumninfo>
 #cfg(platform="windows")
 #borrow(ph_record)

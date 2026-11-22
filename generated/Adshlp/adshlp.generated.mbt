@@ -268,7 +268,6 @@ pub const OFF_VARIANT_pRecInfo : Int = 16
 /// The ADsBuildVarArrayInt function builds a variant array of integers from an array of DWORD values.
 /// - `lpdw_object_types`: ptr (buffer)
 /// - `p_var`: `*VARIANT` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsbuildvararrayint>
 #cfg(platform="windows")
 #borrow(lpdw_object_types, p_var)
@@ -279,7 +278,6 @@ pub extern "C" fn a_ds_build_var_array_int(lpdw_object_types : Bytes, dw_object_
 /// The ADsBuildVarArrayStr function builds a variant array from an array of Unicode strings.
 /// - `lpp_path_names`: ptr (buffer)
 /// - `p_var`: `*VARIANT` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsbuildvararraystr>
 #cfg(platform="windows")
 #borrow(lpp_path_names, p_var)
@@ -299,7 +297,6 @@ pub extern "C" fn a_ds_decode_binary_data_sys(sz_src_data : UInt64, ppb_dest_dat
 /// The ADsEncodeBinaryData function converts a binary large object (BLOB) to the Unicode format suitable to be embedded in a search filter.
 /// - `pb_src_data`: ptr (addr; 0=NULL)
 /// - `ppsz_dest_data`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsencodebinarydata>
 #cfg(platform="windows")
 #borrow(ppsz_dest_data)
@@ -308,7 +305,6 @@ pub extern "C" fn a_ds_encode_binary_data_sys(pb_src_data : UInt64, dw_src_len :
 ///|
 /// Win32 API `ADsFreeEnumerator` (`ACTIVEDS.dll`).
 /// Frees an enumerator object created with the ADsBuildEnumerator function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsfreeenumerator>
 #cfg(platform="windows")
 pub extern "C" fn a_ds_free_enumerator(p_enum_variant : UInt64) -> Int32 = "ADsFreeEnumerator"
@@ -319,7 +315,6 @@ pub extern "C" fn a_ds_free_enumerator(p_enum_variant : UInt64) -> Int32 = "ADsF
 /// - `lp_error`: ptr (buffer)
 /// - `lp_error_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_name_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adsgetlasterror>
 #cfg(platform="windows")
 #borrow(lp_error)
@@ -330,7 +325,6 @@ pub extern "C" fn a_ds_get_last_error_sys(lp_error : Bytes, lp_error_buf : UInt6
 /// The ADsSetLastError sets the last-error code value for the calling thread.
 /// - `psz_error`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_provider`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-adssetlasterror>
 #cfg(platform="windows")
 pub extern "C" fn a_ds_set_last_error(dw_err : UInt32, psz_error : UInt64, psz_provider : UInt64) -> Unit = "ADsSetLastError"
@@ -345,7 +339,6 @@ pub extern "C" fn ads_free_ads_values(p_ads_values : Bytes, dw_num_values : UInt
 ///|
 /// Win32 API `AllocADsMem` (`ACTIVEDS.dll`).
 /// Allocates a block of memory of the specified size.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-allocadsmem>
 #cfg(platform="windows")
 pub extern "C" fn alloc_a_ds_mem(cb : UInt32) -> UInt64 = "AllocADsMem"
@@ -354,7 +347,6 @@ pub extern "C" fn alloc_a_ds_mem(cb : UInt32) -> UInt64 = "AllocADsMem"
 /// Win32 API `AllocADsStr` (`ACTIVEDS.dll`).
 /// Allocates memory for and copies a specified string.
 /// - `p_str`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-allocadsstr>
 #cfg(platform="windows")
 pub extern "C" fn alloc_a_ds_str_sys(p_str : UInt64) -> UInt64 = "AllocADsStr"
@@ -366,7 +358,6 @@ pub extern "C" fn alloc_a_ds_str_sys(p_str : UInt64) -> UInt64 = "AllocADsStr"
 /// - `psz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `user_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pass_word`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-binarysdtosecuritydescriptor>
 #cfg(platform="windows")
 #borrow(p_varsec)
@@ -376,7 +367,6 @@ pub extern "C" fn binary_sd_to_security_descriptor(p_security_descriptor : UInt6
 /// Win32 API `FreeADsMem` (`ACTIVEDS.dll`).
 /// Frees the memory allocated by AllocADsMem or ReallocADsMem.
 /// - `p_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-freeadsmem>
 #cfg(platform="windows")
 pub extern "C" fn free_a_ds_mem(p_mem : UInt64) -> Int32 = "FreeADsMem"
@@ -385,7 +375,6 @@ pub extern "C" fn free_a_ds_mem(p_mem : UInt64) -> Int32 = "FreeADsMem"
 /// Win32 API `FreeADsStr` (`ACTIVEDS.dll`).
 /// Frees the memory of a string allocated by AllocADsStr or ReallocADsStr.
 /// - `p_str`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-freeadsstr>
 #cfg(platform="windows")
 pub extern "C" fn free_a_ds_str_sys(p_str : UInt64) -> Int32 = "FreeADsStr"
@@ -394,7 +383,6 @@ pub extern "C" fn free_a_ds_str_sys(p_str : UInt64) -> Int32 = "FreeADsStr"
 /// Win32 API `ReallocADsMem` (`ACTIVEDS.dll`).
 /// Reallocates and copies an existing memory block.
 /// - `p_old_mem`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsmem>
 #cfg(platform="windows")
 pub extern "C" fn realloc_a_ds_mem(p_old_mem : UInt64, cb_old : UInt32, cb_new : UInt32) -> UInt64 = "ReallocADsMem"
@@ -404,7 +392,6 @@ pub extern "C" fn realloc_a_ds_mem(p_old_mem : UInt64, cb_old : UInt32, cb_new :
 /// Creates a copy of a Unicode string.
 /// - `pp_str`: ptr (buffer)
 /// - `p_str`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-reallocadsstr>
 #cfg(platform="windows")
 #borrow(pp_str)
@@ -419,7 +406,6 @@ pub extern "C" fn realloc_a_ds_str_sys(pp_str : Bytes, p_str : UInt64) -> Int32 
 /// - `psz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `user_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pass_word`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/adshlp/nf-adshlp-securitydescriptortobinarysd>
 #cfg(platform="windows")
 #borrow(v_var_sec_des, pp_security_descriptor, pdw_sd_length)

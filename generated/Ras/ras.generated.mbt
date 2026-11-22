@@ -1137,7 +1137,6 @@ pub const ELEM_SIZE_RASSUBENTRYW_szLocalPhoneNumber : Int = 2
 ///|
 /// Win32 API `RasClearConnectionStatistics` (`RASAPI32.dll`).
 /// The RasClearConnectionStatistics functions clears any accumulated statistics for the specified RAS connection.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasclearconnectionstatistics>
 #cfg(platform="windows")
 pub extern "C" fn ras_clear_connection_statistics(h_ras_conn : UInt64) -> UInt32 = "RasClearConnectionStatistics"
@@ -1145,7 +1144,6 @@ pub extern "C" fn ras_clear_connection_statistics(h_ras_conn : UInt64) -> UInt32
 ///|
 /// Win32 API `RasClearLinkStatistics` (`RASAPI32.dll`).
 /// The RasClearLinkStatistics functions clears any accumulated statistics for the specified link in a RAS multilink connection.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasclearlinkstatistics>
 #cfg(platform="windows")
 pub extern "C" fn ras_clear_link_statistics(h_ras_conn : UInt64, dw_sub_entry : UInt32) -> UInt32 = "RasClearLinkStatistics"
@@ -1153,7 +1151,6 @@ pub extern "C" fn ras_clear_link_statistics(h_ras_conn : UInt64, dw_sub_entry : 
 ///|
 /// Win32 API `RasConnectionNotificationA` (`RASAPI32.dll`).
 /// The RasConnectionNotification function specifies an event object that the system sets to the signaled state when a RAS connection is created or terminated. (ANSI)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasconnectionnotificationa>
 #cfg(platform="windows")
 pub extern "C" fn ras_connection_notification_a(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasConnectionNotificationA"
@@ -1161,7 +1158,6 @@ pub extern "C" fn ras_connection_notification_a(param0 : UInt64, param1 : UInt64
 ///|
 /// Win32 API `RasConnectionNotificationW` (`RASAPI32.dll`).
 /// The RasConnectionNotification function specifies an event object that the system sets to the signaled state when a RAS connection is created or terminated. (Unicode)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasconnectionnotificationw>
 #cfg(platform="windows")
 pub extern "C" fn ras_connection_notification_w(param0 : UInt64, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasConnectionNotificationW"
@@ -1170,7 +1166,6 @@ pub extern "C" fn ras_connection_notification_w(param0 : UInt64, param1 : UInt64
 /// Win32 API `RasCreatePhonebookEntryA` (`RASAPI32.dll`).
 /// The RasCreatePhonebookEntry function creates a new phone-book entry. The function displays a dialog box in which the user types information for the phone-book entry. (ANSI)
 /// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rascreatephonebookentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_create_phonebook_entry_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasCreatePhonebookEntryA"
@@ -1179,7 +1174,6 @@ pub extern "C" fn ras_create_phonebook_entry_a(param0 : UInt64, param1 : UInt64)
 /// Win32 API `RasCreatePhonebookEntryW` (`RASAPI32.dll`).
 /// The RasCreatePhonebookEntry function creates a new phone-book entry. The function displays a dialog box in which the user types information for the phone-book entry. (Unicode)
 /// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rascreatephonebookentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_create_phonebook_entry_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasCreatePhonebookEntryW"
@@ -1189,7 +1183,6 @@ pub extern "C" fn ras_create_phonebook_entry_w(param0 : UInt64, param1 : UInt64)
 /// The RasDeleteEntry function deletes an entry from a phone book. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeleteentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_entry_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasDeleteEntryA"
@@ -1199,7 +1192,6 @@ pub extern "C" fn ras_delete_entry_a(param0 : UInt64, param1 : UInt64) -> UInt32
 /// The RasDeleteEntry function deletes an entry from a phone book. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeleteentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_entry_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasDeleteEntryW"
@@ -1209,7 +1201,6 @@ pub extern "C" fn ras_delete_entry_w(param0 : UInt64, param1 : UInt64) -> UInt32
 /// The RasDeleteSubEntry function deletes the specified subentry from the specified phone-book entry. (ANSI)
 /// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeletesubentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_sub_entry_a(psz_phonebook : UInt64, psz_entry : UInt64, dw_subentry_id : UInt32) -> UInt32 = "RasDeleteSubEntryA"
@@ -1219,7 +1210,6 @@ pub extern "C" fn ras_delete_sub_entry_a(psz_phonebook : UInt64, psz_entry : UIn
 /// The RasDeleteSubEntry function deletes the specified subentry from the specified phone-book entry. (Unicode)
 /// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdeletesubentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_delete_sub_entry_w(psz_phonebook : UInt64, psz_entry : UInt64, dw_sub_entry_id : UInt32) -> UInt32 = "RasDeleteSubEntryW"
@@ -1232,7 +1222,6 @@ pub extern "C" fn ras_delete_sub_entry_w(psz_phonebook : UInt64, psz_entry : UIn
 /// - `param2`: `*RASDIALPARAMSA` (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdiala>
 #cfg(platform="windows")
 #borrow(param2, param5)
@@ -1246,7 +1235,6 @@ pub extern "C" fn ras_dial_a(param0 : UInt64, param1 : UInt64, param2 : Bytes, p
 /// - `param2`: `*RASDIALPARAMSW` (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasdialw>
 #cfg(platform="windows")
 #borrow(param2, param5)
@@ -1257,7 +1245,6 @@ pub extern "C" fn ras_dial_w(param0 : UInt64, param1 : UInt64, param2 : Bytes, p
 /// The RasEditPhonebookEntry function edits an existing phone-book entry. The function displays a dialog box in which the user can modify the existing information. (ANSI)
 /// - `param1`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param2`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-raseditphonebookentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_edit_phonebook_entry_a(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasEditPhonebookEntryA"
@@ -1267,7 +1254,6 @@ pub extern "C" fn ras_edit_phonebook_entry_a(param0 : UInt64, param1 : UInt64, p
 /// The RasEditPhonebookEntry function edits an existing phone-book entry. The function displays a dialog box in which the user can modify the existing information. (Unicode)
 /// - `param1`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param2`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-raseditphonebookentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_edit_phonebook_entry_w(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasEditPhonebookEntryW"
@@ -1278,7 +1264,6 @@ pub extern "C" fn ras_edit_phonebook_entry_w(param0 : UInt64, param1 : UInt64, p
 /// - `lpp_ras_autodial_addresses`: ptr (addr; optional, 0=NULL)
 /// - `lpdwcb_ras_autodial_addresses`: ptr (buffer)
 /// - `lpdwc_ras_autodial_addresses`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumautodialaddressesa>
 #cfg(platform="windows")
 #borrow(lpdwcb_ras_autodial_addresses, lpdwc_ras_autodial_addresses)
@@ -1290,7 +1275,6 @@ pub extern "C" fn ras_enum_autodial_addresses_a(lpp_ras_autodial_addresses : UIn
 /// - `lpp_ras_autodial_addresses`: ptr (addr; optional, 0=NULL)
 /// - `lpdwcb_ras_autodial_addresses`: ptr (buffer)
 /// - `lpdwc_ras_autodial_addresses`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumautodialaddressesw>
 #cfg(platform="windows")
 #borrow(lpdwcb_ras_autodial_addresses, lpdwc_ras_autodial_addresses)
@@ -1302,7 +1286,6 @@ pub extern "C" fn ras_enum_autodial_addresses_w(lpp_ras_autodial_addresses : UIn
 /// - `param0`: `*RASCONNA` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumconnectionsa>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1314,7 +1297,6 @@ pub extern "C" fn ras_enum_connections_a(param0 : UInt64, param1 : Bytes, param2
 /// - `param0`: `*RASCONNW` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumconnectionsw>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1326,7 +1308,6 @@ pub extern "C" fn ras_enum_connections_w(param0 : UInt64, param1 : Bytes, param2
 /// - `param0`: `*RASDEVINFOA` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumdevicesa>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1338,7 +1319,6 @@ pub extern "C" fn ras_enum_devices_a(param0 : UInt64, param1 : Bytes, param2 : B
 /// - `param0`: `*RASDEVINFOW` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumdevicesw>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1352,7 +1332,6 @@ pub extern "C" fn ras_enum_devices_w(param0 : UInt64, param1 : Bytes, param2 : B
 /// - `param2`: `*RASENTRYNAMEA` (addr; optional, 0=NULL)
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumentriesa>
 #cfg(platform="windows")
 #borrow(param3, param4)
@@ -1366,7 +1345,6 @@ pub extern "C" fn ras_enum_entries_a(param0 : UInt64, param1 : UInt64, param2 : 
 /// - `param2`: `*RASENTRYNAMEW` (addr; optional, 0=NULL)
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasenumentriesw>
 #cfg(platform="windows")
 #borrow(param3, param4)
@@ -1376,7 +1354,6 @@ pub extern "C" fn ras_enum_entries_w(param0 : UInt64, param1 : UInt64, param2 : 
 /// Win32 API `RasFreeEapUserIdentityA` (`RASAPI32.dll`).
 /// Use the RasFreeEapUserIdentity function to free the memory buffer returned by RasGetEapUserIdentity. (ANSI)
 /// - `p_ras_eap_user_identity`: `*RASEAPUSERIDENTITYA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasfreeeapuseridentitya>
 #cfg(platform="windows")
 #borrow(p_ras_eap_user_identity)
@@ -1386,7 +1363,6 @@ pub extern "C" fn ras_free_eap_user_identity_a(p_ras_eap_user_identity : Bytes) 
 /// Win32 API `RasFreeEapUserIdentityW` (`RASAPI32.dll`).
 /// Use the RasFreeEapUserIdentity function to free the memory buffer returned by RasGetEapUserIdentity. (Unicode)
 /// - `p_ras_eap_user_identity`: `*RASEAPUSERIDENTITYW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasfreeeapuseridentityw>
 #cfg(platform="windows")
 #borrow(p_ras_eap_user_identity)
@@ -1400,7 +1376,6 @@ pub extern "C" fn ras_free_eap_user_identity_w(p_ras_eap_user_identity : Bytes) 
 /// - `param2`: `*RASAUTODIALENTRYA` (addr; optional, 0=NULL)
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialaddressa>
 #cfg(platform="windows")
 #borrow(param3, param4)
@@ -1414,7 +1389,6 @@ pub extern "C" fn ras_get_autodial_address_a(param0 : UInt64, param1 : UInt64, p
 /// - `param2`: `*RASAUTODIALENTRYW` (addr; optional, 0=NULL)
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialaddressw>
 #cfg(platform="windows")
 #borrow(param3, param4)
@@ -1424,7 +1398,6 @@ pub extern "C" fn ras_get_autodial_address_w(param0 : UInt64, param1 : UInt64, p
 /// Win32 API `RasGetAutodialEnableA` (`RASAPI32.dll`).
 /// The RasGetAutodialEnable function indicates whether the AutoDial feature is enabled for a specified TAPI dialing location. (ANSI)
 /// - `param1`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialenablea>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1434,7 +1407,6 @@ pub extern "C" fn ras_get_autodial_enable_a(param0 : UInt32, param1 : Bytes) -> 
 /// Win32 API `RasGetAutodialEnableW` (`RASAPI32.dll`).
 /// The RasGetAutodialEnable function indicates whether the AutoDial feature is enabled for a specified TAPI dialing location. (Unicode)
 /// - `param1`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialenablew>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1445,7 +1417,6 @@ pub extern "C" fn ras_get_autodial_enable_w(param0 : UInt32, param1 : Bytes) -> 
 /// The RasGetAutodialParam function retrieves the value of an AutoDial parameter. (ANSI)
 /// - `param1`: ptr (addr; 0=NULL)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialparama>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1456,7 +1427,6 @@ pub extern "C" fn ras_get_autodial_param_a(param0 : UInt32, param1 : UInt64, par
 /// The RasGetAutodialParam function retrieves the value of an AutoDial parameter. (Unicode)
 /// - `param1`: ptr (addr; 0=NULL)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetautodialparamw>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1466,7 +1436,6 @@ pub extern "C" fn ras_get_autodial_param_w(param0 : UInt32, param1 : UInt64, par
 /// Win32 API `RasGetConnectStatusA` (`RASAPI32.dll`).
 /// The RasGetConnectStatus function retrieves information on the current status of the specified remote access connection. An application can use this call to determine when an asynchronous RasDial call is complete. (ANSI)
 /// - `param1`: `*RASCONNSTATUSA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectstatusa>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1476,7 +1445,6 @@ pub extern "C" fn ras_get_connect_status_a(param0 : UInt64, param1 : Bytes) -> U
 /// Win32 API `RasGetConnectStatusW` (`RASAPI32.dll`).
 /// The RasGetConnectStatus function retrieves information on the current status of the specified remote access connection. An application can use this call to determine when an asynchronous RasDial call is complete. (Unicode)
 /// - `param1`: `*RASCONNSTATUSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectstatusw>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1486,7 +1454,6 @@ pub extern "C" fn ras_get_connect_status_w(param0 : UInt64, param1 : Bytes) -> U
 /// Win32 API `RasGetConnectionStatistics` (`RASAPI32.dll`).
 /// The RasGetConnectionStatistics function retrieves accumulated connection statistics for the specified connection.
 /// - `lp_statistics`: `*RAS_STATS` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetconnectionstatistics>
 #cfg(platform="windows")
 #borrow(lp_statistics)
@@ -1497,7 +1464,6 @@ pub extern "C" fn ras_get_connection_statistics(h_ras_conn : UInt64, lp_statisti
 /// The RasGetCountryInfo function retrieves country/region-specific dialing information from the Windows Telephony list of countries/regions. (ANSI)
 /// - `param0`: `*RASCTRYINFO` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcountryinfoa>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1508,7 +1474,6 @@ pub extern "C" fn ras_get_country_info_a(param0 : UInt64, param1 : Bytes) -> UIn
 /// The RasGetCountryInfo function retrieves country/region-specific dialing information from the Windows Telephony list of countries/regions. (Unicode)
 /// - `param0`: `*RASCTRYINFO` (addr; optional, 0=NULL)
 /// - `param1`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcountryinfow>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1520,7 +1485,6 @@ pub extern "C" fn ras_get_country_info_w(param0 : UInt64, param1 : Bytes) -> UIn
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `param2`: `*RASCREDENTIALSA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcredentialsa>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1532,7 +1496,6 @@ pub extern "C" fn ras_get_credentials_a(param0 : UInt64, param1 : UInt64, param2
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `param2`: `*RASCREDENTIALSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcredentialsw>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1545,7 +1508,6 @@ pub extern "C" fn ras_get_credentials_w(param0 : UInt64, param1 : UInt64, param2
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pb_custom_auth_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_sizeof_custom_auth_data`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcustomauthdataa>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_custom_auth_data)
@@ -1558,7 +1520,6 @@ pub extern "C" fn ras_get_custom_auth_data_a(psz_phonebook : UInt64, psz_entry :
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_custom_auth_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_sizeof_custom_auth_data`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetcustomauthdataw>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_custom_auth_data)
@@ -1572,7 +1533,6 @@ pub extern "C" fn ras_get_custom_auth_data_w(psz_phonebook : UInt64, psz_entry :
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pb_eap_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_sizeof_eap_data`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuserdataa>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_eap_data)
@@ -1586,7 +1546,6 @@ pub extern "C" fn ras_get_eap_user_data_a(h_token : UInt64, psz_phonebook : UInt
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_eap_data`: ptr (addr; optional, 0=NULL)
 /// - `pdw_sizeof_eap_data`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuserdataw>
 #cfg(platform="windows")
 #borrow(pdw_sizeof_eap_data)
@@ -1598,7 +1557,6 @@ pub extern "C" fn ras_get_eap_user_data_w(h_token : UInt64, psz_phonebook : UInt
 /// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pp_ras_eap_user_identity`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuseridentitya>
 #cfg(platform="windows")
 #borrow(pp_ras_eap_user_identity)
@@ -1610,7 +1568,6 @@ pub extern "C" fn ras_get_eap_user_identity_a(psz_phonebook : UInt64, psz_entry 
 /// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pp_ras_eap_user_identity`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeteapuseridentityw>
 #cfg(platform="windows")
 #borrow(pp_ras_eap_user_identity)
@@ -1622,7 +1579,6 @@ pub extern "C" fn ras_get_eap_user_identity_w(psz_phonebook : UInt64, psz_entry 
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: `*RASDIALPARAMSA` (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrydialparamsa>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1634,7 +1590,6 @@ pub extern "C" fn ras_get_entry_dial_params_a(param0 : UInt64, param1 : Bytes, p
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: `*RASDIALPARAMSW` (buffer)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrydialparamsw>
 #cfg(platform="windows")
 #borrow(param1, param2)
@@ -1649,7 +1604,6 @@ pub extern "C" fn ras_get_entry_dial_params_w(param0 : UInt64, param1 : Bytes, p
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param3)
@@ -1664,7 +1618,6 @@ pub extern "C" fn ras_get_entry_properties_a(param0 : UInt64, param1 : UInt64, p
 /// - `param3`: ptr (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param3)
@@ -1674,7 +1627,6 @@ pub extern "C" fn ras_get_entry_properties_w(param0 : UInt64, param1 : UInt64, p
 /// Win32 API `RasGetErrorStringA` (`RASAPI32.dll`).
 /// The RasGetErrorString function obtains an error message string for a specified RAS error value. (ANSI)
 /// - `lpsz_string`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeterrorstringa>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_error_string_a(resource_id : UInt32, lpsz_string : UInt64, in_buf_size : UInt32) -> UInt32 = "RasGetErrorStringA"
@@ -1683,7 +1635,6 @@ pub extern "C" fn ras_get_error_string_a(resource_id : UInt32, lpsz_string : UIn
 /// Win32 API `RasGetErrorStringW` (`RASAPI32.dll`).
 /// The RasGetErrorString function obtains an error message string for a specified RAS error value. (Unicode)
 /// - `lpsz_string`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgeterrorstringw>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_error_string_w(resource_id : UInt32, lpsz_string : UInt64, in_buf_size : UInt32) -> UInt32 = "RasGetErrorStringW"
@@ -1692,7 +1643,6 @@ pub extern "C" fn ras_get_error_string_w(resource_id : UInt32, lpsz_string : UIn
 /// Win32 API `RasGetLinkStatistics` (`RASAPI32.dll`).
 /// The RasGetLinkStatistics function retrieves accumulated statistics for the specified link in a RAS multilink connection.
 /// - `lp_statistics`: `*RAS_STATS` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetlinkstatistics>
 #cfg(platform="windows")
 #borrow(lp_statistics)
@@ -1709,7 +1659,6 @@ pub extern "C" fn ras_get_p_cscf(lpsz_p_cscf : UInt64) -> UInt32 = "RasGetPCscf"
 /// The RasGetProjectionInfo function obtains information about a remote access projection operation for a specified remote access component protocol.
 /// - `param2`: ptr (addr; 0=NULL)
 /// - `param3`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfoa>
 #cfg(platform="windows")
 #borrow(param3)
@@ -1720,7 +1669,6 @@ pub extern "C" fn ras_get_projection_info_a(param0 : UInt64, param1 : Int32, par
 /// Obtains information about Point-to-Point Protocol (PPP) or Internet Key Exchange version 2 (IKEv2) remote access projection operations for all RAS connections on the local client.
 /// - `p_ras_projection`: `*RAS_PROJECTION_INFO` (addr; optional, 0=NULL)
 /// - `lpdw_size`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfoex>
 #cfg(platform="windows")
 #borrow(lpdw_size)
@@ -1731,7 +1679,6 @@ pub extern "C" fn ras_get_projection_info_ex(hrasconn : UInt64, p_ras_projection
 /// The RasGetProjectionInfo function obtains information about a remote access projection operation for a specified remote access component protocol.
 /// - `param2`: ptr (addr; 0=NULL)
 /// - `param3`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetprojectioninfow>
 #cfg(platform="windows")
 #borrow(param3)
@@ -1741,7 +1688,6 @@ pub extern "C" fn ras_get_projection_info_w(param0 : UInt64, param1 : Int32, par
 /// Win32 API `RasGetSubEntryHandleA` (`RASAPI32.dll`).
 /// The RasGetSubEntryHandle function retrieves a connection handle for a specified subentry of a multilink connection. (ANSI)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentryhandlea>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1751,7 +1697,6 @@ pub extern "C" fn ras_get_sub_entry_handle_a(param0 : UInt64, param1 : UInt32, p
 /// Win32 API `RasGetSubEntryHandleW` (`RASAPI32.dll`).
 /// The RasGetSubEntryHandle function retrieves a connection handle for a specified subentry of a multilink connection. (Unicode)
 /// - `param2`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentryhandlew>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1766,7 +1711,6 @@ pub extern "C" fn ras_get_sub_entry_handle_w(param0 : UInt64, param1 : UInt32, p
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (addr; optional, 0=NULL)
 /// - `param6`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentrypropertiesa>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_sub_entry_properties_a(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : UInt64, param4 : UInt64, param5 : UInt64, param6 : UInt64) -> UInt32 = "RasGetSubEntryPropertiesA"
@@ -1780,7 +1724,6 @@ pub extern "C" fn ras_get_sub_entry_properties_a(param0 : UInt64, param1 : UInt6
 /// - `param4`: ptr (addr; optional, 0=NULL)
 /// - `param5`: ptr (addr; optional, 0=NULL)
 /// - `param6`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasgetsubentrypropertiesw>
 #cfg(platform="windows")
 pub extern "C" fn ras_get_sub_entry_properties_w(param0 : UInt64, param1 : UInt64, param2 : UInt32, param3 : UInt64, param4 : UInt64, param5 : UInt64, param6 : UInt64) -> UInt32 = "RasGetSubEntryPropertiesW"
@@ -1788,7 +1731,6 @@ pub extern "C" fn ras_get_sub_entry_properties_w(param0 : UInt64, param1 : UInt6
 ///|
 /// Win32 API `RasHangUpA` (`RASAPI32.dll`).
 /// The RasHangUp function terminates a remote access connection. The connection is specified with a RAS connection handle. The function releases all RASAPI32.DLL resources associated with the handle. (ANSI)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rashangupa>
 #cfg(platform="windows")
 pub extern "C" fn ras_hang_up_a(param0 : UInt64) -> UInt32 = "RasHangUpA"
@@ -1796,7 +1738,6 @@ pub extern "C" fn ras_hang_up_a(param0 : UInt64) -> UInt32 = "RasHangUpA"
 ///|
 /// Win32 API `RasHangUpW` (`RASAPI32.dll`).
 /// The RasHangUp function terminates a remote access connection. The connection is specified with a RAS connection handle. The function releases all RASAPI32.DLL resources associated with the handle. (Unicode)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rashangupw>
 #cfg(platform="windows")
 pub extern "C" fn ras_hang_up_w(param0 : UInt64) -> UInt32 = "RasHangUpW"
@@ -1805,7 +1746,6 @@ pub extern "C" fn ras_hang_up_w(param0 : UInt64) -> UInt32 = "RasHangUpW"
 /// Win32 API `RasInvokeEapUI` (`RASAPI32.dll`).
 /// The RasInvokeEapUI function displays a custom user interface to obtain Extensible Authentication Protocol (EAP) information from the user.
 /// - `param2`: `*RASDIALEXTENSIONS` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasinvokeeapui>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1817,7 +1757,6 @@ pub extern "C" fn ras_invoke_eap_ui(param0 : UInt64, param1 : UInt32, param2 : B
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `param2`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasrenameentrya>
 #cfg(platform="windows")
 pub extern "C" fn ras_rename_entry_a(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasRenameEntryA"
@@ -1828,7 +1767,6 @@ pub extern "C" fn ras_rename_entry_a(param0 : UInt64, param1 : UInt64, param2 : 
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `param2`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasrenameentryw>
 #cfg(platform="windows")
 pub extern "C" fn ras_rename_entry_w(param0 : UInt64, param1 : UInt64, param2 : UInt64) -> UInt32 = "RasRenameEntryW"
@@ -1838,7 +1776,6 @@ pub extern "C" fn ras_rename_entry_w(param0 : UInt64, param1 : UInt64, param2 : 
 /// The RasSetAutodialAddress function can add an address to the AutoDial mapping database. Alternatively, the function can delete or modify the data associated with an existing address in the database. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param2`: `*RASAUTODIALENTRYA` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialaddressa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_address_a(param0 : UInt64, param1 : UInt32, param2 : UInt64, param3 : UInt32, param4 : UInt32) -> UInt32 = "RasSetAutodialAddressA"
@@ -1848,7 +1785,6 @@ pub extern "C" fn ras_set_autodial_address_a(param0 : UInt64, param1 : UInt32, p
 /// The RasSetAutodialAddress function can add an address to the AutoDial mapping database. Alternatively, the function can delete or modify the data associated with an existing address in the database. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param2`: `*RASAUTODIALENTRYW` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialaddressw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_address_w(param0 : UInt64, param1 : UInt32, param2 : UInt64, param3 : UInt32, param4 : UInt32) -> UInt32 = "RasSetAutodialAddressW"
@@ -1856,7 +1792,6 @@ pub extern "C" fn ras_set_autodial_address_w(param0 : UInt64, param1 : UInt32, p
 ///|
 /// Win32 API `RasSetAutodialEnableA` (`RASAPI32.dll`).
 /// The RasSetAutodialEnable function enables or disables the AutoDial feature for a specified TAPI dialing location. (ANSI)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialenablea>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_enable_a(param0 : UInt32, param1 : Int32) -> UInt32 = "RasSetAutodialEnableA"
@@ -1864,7 +1799,6 @@ pub extern "C" fn ras_set_autodial_enable_a(param0 : UInt32, param1 : Int32) -> 
 ///|
 /// Win32 API `RasSetAutodialEnableW` (`RASAPI32.dll`).
 /// The RasSetAutodialEnable function enables or disables the AutoDial feature for a specified TAPI dialing location. (Unicode)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialenablew>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_enable_w(param0 : UInt32, param1 : Int32) -> UInt32 = "RasSetAutodialEnableW"
@@ -1873,7 +1807,6 @@ pub extern "C" fn ras_set_autodial_enable_w(param0 : UInt32, param1 : Int32) -> 
 /// Win32 API `RasSetAutodialParamA` (`RASAPI32.dll`).
 /// The RasSetAutodialParam function sets the value of an AutoDial parameter. (ANSI)
 /// - `param1`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialparama>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_param_a(param0 : UInt32, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasSetAutodialParamA"
@@ -1882,7 +1815,6 @@ pub extern "C" fn ras_set_autodial_param_a(param0 : UInt32, param1 : UInt64, par
 /// Win32 API `RasSetAutodialParamW` (`RASAPI32.dll`).
 /// The RasSetAutodialParam function sets the value of an AutoDial parameter. (Unicode)
 /// - `param1`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetautodialparamw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_autodial_param_w(param0 : UInt32, param1 : UInt64, param2 : UInt32) -> UInt32 = "RasSetAutodialParamW"
@@ -1893,7 +1825,6 @@ pub extern "C" fn ras_set_autodial_param_w(param0 : UInt32, param1 : UInt64, par
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `param2`: `*RASCREDENTIALSA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcredentialsa>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1905,7 +1836,6 @@ pub extern "C" fn ras_set_credentials_a(param0 : UInt64, param1 : UInt64, param2
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `param2`: `*RASCREDENTIALSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcredentialsw>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1917,7 +1847,6 @@ pub extern "C" fn ras_set_credentials_w(param0 : UInt64, param1 : UInt64, param2
 /// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pb_custom_auth_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcustomauthdataa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_custom_auth_data_a(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, dw_sizeof_custom_auth_data : UInt32) -> UInt32 = "RasSetCustomAuthDataA"
@@ -1928,7 +1857,6 @@ pub extern "C" fn ras_set_custom_auth_data_a(psz_phonebook : UInt64, psz_entry :
 /// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_custom_auth_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetcustomauthdataw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_custom_auth_data_w(psz_phonebook : UInt64, psz_entry : UInt64, pb_custom_auth_data : UInt64, dw_sizeof_custom_auth_data : UInt32) -> UInt32 = "RasSetCustomAuthDataW"
@@ -1940,7 +1868,6 @@ pub extern "C" fn ras_set_custom_auth_data_w(psz_phonebook : UInt64, psz_entry :
 /// - `psz_phonebook`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `pb_eap_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasseteapuserdataa>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_eap_user_data_a(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, dw_sizeof_eap_data : UInt32) -> UInt32 = "RasSetEapUserDataA"
@@ -1952,7 +1879,6 @@ pub extern "C" fn ras_set_eap_user_data_a(h_token : UInt64, psz_phonebook : UInt
 /// - `psz_phonebook`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_entry`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pb_eap_data`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasseteapuserdataw>
 #cfg(platform="windows")
 pub extern "C" fn ras_set_eap_user_data_w(h_token : UInt64, psz_phonebook : UInt64, psz_entry : UInt64, pb_eap_data : UInt64, dw_sizeof_eap_data : UInt32) -> UInt32 = "RasSetEapUserDataW"
@@ -1962,7 +1888,6 @@ pub extern "C" fn ras_set_eap_user_data_w(h_token : UInt64, psz_phonebook : UInt
 /// The RasSetEntryDialParams function changes the connection information saved by the last successful call to the RasDial or RasSetEntryDialParams function for a specified phone-book entry. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: `*RASDIALPARAMSA` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrydialparamsa>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1973,7 +1898,6 @@ pub extern "C" fn ras_set_entry_dial_params_a(param0 : UInt64, param1 : Bytes, p
 /// The RasSetEntryDialParams function changes the connection information saved by the last successful call to the RasDial or RasSetEntryDialParams function for a specified phone-book entry. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: `*RASDIALPARAMSW` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrydialparamsw>
 #cfg(platform="windows")
 #borrow(param1)
@@ -1986,7 +1910,6 @@ pub extern "C" fn ras_set_entry_dial_params_w(param0 : UInt64, param1 : Bytes, p
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `param2`: `*RASENTRYA` (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param2)
@@ -1999,7 +1922,6 @@ pub extern "C" fn ras_set_entry_properties_a(param0 : UInt64, param1 : UInt64, p
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `param2`: `*RASENTRYW` (buffer)
 /// - `param4`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param2)
@@ -2012,7 +1934,6 @@ pub extern "C" fn ras_set_entry_properties_w(param0 : UInt64, param1 : UInt64, p
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
 /// - `param3`: `*RASSUBENTRYA` (buffer)
 /// - `param5`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetsubentrypropertiesa>
 #cfg(platform="windows")
 #borrow(param3)
@@ -2025,7 +1946,6 @@ pub extern "C" fn ras_set_sub_entry_properties_a(param0 : UInt64, param1 : UInt6
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `param3`: `*RASSUBENTRYW` (buffer)
 /// - `param5`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rassetsubentrypropertiesw>
 #cfg(platform="windows")
 #borrow(param3)
@@ -2035,7 +1955,6 @@ pub extern "C" fn ras_set_sub_entry_properties_w(param0 : UInt64, param1 : UInt6
 /// Win32 API `RasUpdateConnection` (`RASAPI32.dll`).
 /// The RasUpdateConnection function updates the tunnel endpoints of an Internet Key Exchange version 2 (IKEv2) connection.
 /// - `lprasupdateconn`: `*RASUPDATECONN` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasupdateconnection>
 #cfg(platform="windows")
 #borrow(lprasupdateconn)
@@ -2046,7 +1965,6 @@ pub extern "C" fn ras_update_connection(hrasconn : UInt64, lprasupdateconn : Byt
 /// The RasValidateEntryName function validates the format of a connection entry name. The name must contain at least one non-white-space alphanumeric character. (ANSI)
 /// - `param0`: pointer typedef `PSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasvalidateentrynamea>
 #cfg(platform="windows")
 pub extern "C" fn ras_validate_entry_name_a(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasValidateEntryNameA"
@@ -2056,7 +1974,6 @@ pub extern "C" fn ras_validate_entry_name_a(param0 : UInt64, param1 : UInt64) ->
 /// The RasValidateEntryName function validates the format of a connection entry name. The name must contain at least one non-white-space alphanumeric character. (Unicode)
 /// - `param0`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `param1`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/ras/nf-ras-rasvalidateentrynamew>
 #cfg(platform="windows")
 pub extern "C" fn ras_validate_entry_name_w(param0 : UInt64, param1 : UInt64) -> UInt32 = "RasValidateEntryNameW"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold a new Windows example app under examples/<name>/.
+# Scaffold a new Windows example app under examples/<name>/ (W10 counter template).
 # Usage: ./scripts/new-app.sh <name>
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -25,8 +25,8 @@ mkdir -p "${dir}"
 
 cat > "${dir}/moon.pkg" <<'EOF'
 import {
-  "opraying/win32/Win32Runtime",
-  "opraying/win32/Sysinfoapi",
+  "opraying/win32/Winuser",
+  "moonbitlang/core/env",
 }
 
 pkgtype(kind: "executable")
@@ -35,23 +35,39 @@ EOF
 
 cat > "${dir}/main.mbt" <<EOF
 ///|
-#cfg(platform="windows")
-fn run_app() -> Unit {
-  let _ = @Win32Runtime.to_wide_cstr("${name}")
-  println("${name}: tick=\{@Sysinfoapi.tick_ms()} cpus=\{@Sysinfoapi.number_of_processors()}")
-}
-
-///|
-#cfg(not(platform="windows"))
-fn run_app() -> Unit {
-  let _ = @Win32Runtime.to_wide_cstr("${name}")
-  let _ = @Sysinfoapi.WIN32_PACKAGE
-  println("${name}: generate/check on host; build and run on Windows (MSVC + vcvars64)")
-}
-
-///|
+/// ${name} counter app (\`@Winuser.run_app\`, \`add_label\`, \`add_button\`).
+/// Pass \`--smoke\` (or \`WIN32_SMOKE=1\`) to click twice and exit 0.
 fn main {
-  run_app()
+  let smoke = @env.args().contains("--smoke") ||
+    @env.get_env_var("WIN32_SMOKE") == Some("1")
+  let count = Ref(0)
+  @Winuser.run_app("${name}", on_create=win => {
+    let label = win.add_label("Count: 0")
+    let button = win.add_button("Increment", on_click=fn() {
+      count.val += 1
+      try label.set_text("Count: \\{count.val}") catch {
+        _ => ()
+      }
+    })
+    if smoke {
+      button.click()
+      button.click()
+      if count.val != 2 || label.text() != "Count: 2" {
+        abort("${name} smoke mismatch: count=\\{count.val}")
+      }
+      println("${name}: ok (Count: \\{count.val})")
+      win.close()
+    } else {
+      ignore(win.show())
+    }
+  }) catch {
+    e =>
+      if smoke && e.is_unavailable() {
+        println("${name}: host skip (\\{e})")
+      } else {
+        abort("\\{e}")
+      }
+  }
 }
 EOF
 

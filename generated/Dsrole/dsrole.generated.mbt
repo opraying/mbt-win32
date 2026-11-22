@@ -9,7 +9,6 @@ pub const WIN32_PACKAGE : String = "Dsrole"
 /// Win32 API `DsRoleFreeMemory` (`NETAPI32.dll`).
 /// Frees memory allocated by the DsRoleGetPrimaryDomainInformation function.
 /// - `buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsrole/nf-dsrole-dsrolefreememory>
 #cfg(platform="windows")
 pub extern "C" fn ds_role_free_memory(buffer : UInt64) -> Unit = "DsRoleFreeMemory"
@@ -19,7 +18,6 @@ pub extern "C" fn ds_role_free_memory(buffer : UInt64) -> Unit = "DsRoleFreeMemo
 /// Retrieves state data for the computer.
 /// - `lp_server`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `buffer`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsrole/nf-dsrole-dsrolegetprimarydomaininformation>
 #cfg(platform="windows")
 #borrow(buffer)

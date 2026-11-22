@@ -96,7 +96,7 @@ pub fn close_trace(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn control_trace(UInt64, Bytes, UInt32, instance_name? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_trace_instance_id(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn create_trace_instance_id(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn enable_trace(UInt32, UInt32, UInt32, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 

@@ -15,7 +15,6 @@ pub const SIZEOF_LARGE_INTEGER : Int = 8
 /// Win32 API `QueryPerformanceCounter` (`KERNEL32.dll`).
 /// Retrieves the current value of the performance counter, which is a high resolution (<1us) time stamp that can be used for time-interval measurements.
 /// - `lp_performance_count`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter>
 #cfg(platform="windows")
 #borrow(lp_performance_count)
@@ -25,7 +24,6 @@ pub extern "C" fn query_performance_counter_sys(lp_performance_count : Bytes) ->
 /// Win32 API `QueryPerformanceFrequency` (`KERNEL32.dll`).
 /// Retrieves the frequency of the performance counter.
 /// - `lp_frequency`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency>
 #cfg(platform="windows")
 #borrow(lp_frequency)

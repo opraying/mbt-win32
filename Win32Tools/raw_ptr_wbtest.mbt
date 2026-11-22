@@ -8,6 +8,7 @@ fn raw_ptr_test_ir() -> UnitIr {
         name: "CertGetNameStringW",
         dll: "CRYPT32.dll",
         ret: ty_simple("u4"),
+        ret_flags: 0,
         params: [
           make_param("pCertContext", ty_ptr(ty_valuetype("CERT_CONTEXT"))),
           make_param("dwType", ty_simple("u4")),
@@ -19,6 +20,7 @@ fn raw_ptr_test_ir() -> UnitIr {
         name: "CertGetCertificateContextProperty",
         dll: "CRYPT32.dll",
         ret: ty_named("i4", "BOOL"),
+        ret_flags: 0,
         params: [
           make_param("pCertContext", ty_ptr(ty_valuetype("CERT_CONTEXT"))),
           make_param("dwPropId", ty_simple("u4")),

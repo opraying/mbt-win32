@@ -68,7 +68,6 @@ pub const CRED_TYPE_GENERIC : UInt32 = 1U
 /// Win32 API `CredDeleteW` (`ADVAPI32.dll`).
 /// Deletes a credential from the user's credential set. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-creddeletew>
 #cfg(platform="windows")
 pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UInt32) -> Int32 = "CredDeleteW"
@@ -79,7 +78,6 @@ pub extern "C" fn cred_delete_w(target_name : UInt64, type_ : UInt32, flags : UI
 /// - `filter`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `count`: ptr (buffer)
 /// - `credential`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credenumeratew>
 #cfg(platform="windows")
 #borrow(count, credential)
@@ -90,7 +88,6 @@ pub extern "C" fn cred_enumerate_w(filter : UInt64, flags : UInt32, count : Byte
 /// Searches the Credentials Management (CredMan) database for the set of generic credentials that are associated with the current logon session and that best match the specified target resource. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `credential`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfindbestcredentialw>
 #cfg(platform="windows")
 #borrow(credential)
@@ -100,7 +97,6 @@ pub extern "C" fn cred_find_best_credential_w(target_name : UInt64, type_ : UInt
 /// Win32 API `CredFree` (`ADVAPI32.dll`).
 /// The CredFree function frees a buffer returned by any of the credentials management functions.
 /// - `buffer`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credfree>
 #cfg(platform="windows")
 pub extern "C" fn cred_free(buffer : UInt64) -> Unit = "CredFree"
@@ -109,7 +105,6 @@ pub extern "C" fn cred_free(buffer : UInt64) -> Unit = "CredFree"
 /// Win32 API `CredGetSessionTypes` (`ADVAPI32.dll`).
 /// The CredGetSessionTypes function returns the maximum persistence supported by the current logon session. A separate maximum persistence is returned for each credential type.
 /// - `maximum_persist`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credgetsessiontypes>
 #cfg(platform="windows")
 #borrow(maximum_persist)
@@ -119,7 +114,6 @@ pub extern "C" fn cred_get_session_types_sys(maximum_persist_count : UInt32, max
 /// Win32 API `CredIsMarshaledCredentialW` (`ADVAPI32.dll`).
 /// Determines whether a specified user name string is a marshaled credential previously marshaled by CredMarshalCredential. (Unicode)
 /// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credismarshaledcredentialw>
 #cfg(platform="windows")
 pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) -> Int32 = "CredIsMarshaledCredentialW"
@@ -129,7 +123,6 @@ pub extern "C" fn cred_is_marshaled_credential_w(marshaled_credential : UInt64) 
 /// Specifies whether the specified credentials are encrypted by a previous call to the CredProtect function. (Unicode)
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_protection_type`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credisprotectedw>
 #cfg(platform="windows")
 #borrow(p_protection_type)
@@ -140,7 +133,6 @@ pub extern "C" fn cred_is_protected_w(psz_protected_credentials : UInt64, p_prot
 /// The CredMarshalCredential function transforms a credential into a text string. (Unicode)
 /// - `credential`: ptr (addr; 0=NULL)
 /// - `marshaled_credential`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(marshaled_credential)
@@ -153,7 +145,6 @@ pub extern "C" fn cred_marshal_credential_w(cred_type : Int32, credential : UInt
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pcch_max_chars`: ptr (buffer)
 /// - `protection_type`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
@@ -164,7 +155,6 @@ pub extern "C" fn cred_protect_w(f_as_self : Int32, psz_credentials : UInt64, cc
 /// Reads a credential from the user's credential set. (Unicode)
 /// - `target_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `credential`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credreadw>
 #cfg(platform="windows")
 #borrow(credential)
@@ -176,7 +166,6 @@ pub extern "C" fn cred_read_w(target_name : UInt64, type_ : UInt32, flags : UInt
 /// - `marshaled_credential`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `cred_type`: ptr (buffer)
 /// - `credential`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunmarshalcredentialw>
 #cfg(platform="windows")
 #borrow(cred_type, credential)
@@ -188,7 +177,6 @@ pub extern "C" fn cred_unmarshal_credential_w(marshaled_credential : UInt64, cre
 /// - `psz_protected_credentials`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `psz_credentials`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_max_chars`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credunprotectw>
 #cfg(platform="windows")
 #borrow(pcch_max_chars)
@@ -198,7 +186,6 @@ pub extern "C" fn cred_unprotect_w(f_as_self : Int32, psz_protected_credentials 
 /// Win32 API `CredWriteW` (`ADVAPI32.dll`).
 /// Creates a new credential or modifies an existing credential in the user's credential set. (Unicode)
 /// - `credential`: `*CREDENTIALW` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/wincred/nf-wincred-credwritew>
 #cfg(platform="windows")
 #borrow(credential)

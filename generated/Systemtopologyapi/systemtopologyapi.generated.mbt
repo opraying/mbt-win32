@@ -46,7 +46,6 @@ pub const ELEM_SIZE_GROUP_AFFINITY_Reserved : Int = 2
 /// Win32 API `GetNumaAvailableMemoryNode` (`KERNEL32.dll`).
 /// Retrieves the amount of memory available in the specified node.
 /// - `available_bytes`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynode>
 #cfg(platform="windows")
 #borrow(available_bytes)
@@ -56,7 +55,6 @@ pub extern "C" fn get_numa_available_memory_node(node : Byte, available_bytes : 
 /// Win32 API `GetNumaAvailableMemoryNodeEx` (`KERNEL32.dll`).
 /// Retrieves the amount of memory that is available in a node specified as a USHORT value.
 /// - `available_bytes`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaavailablememorynodeex>
 #cfg(platform="windows")
 #borrow(available_bytes)
@@ -66,7 +64,6 @@ pub extern "C" fn get_numa_available_memory_node_ex(node : UInt16, available_byt
 /// Win32 API `GetNumaHighestNodeNumber` (`KERNEL32.dll`).
 /// Retrieves the node that currently has the highest number.
 /// - `highest_node_number`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumahighestnodenumber>
 #cfg(platform="windows")
 #borrow(highest_node_number)
@@ -76,7 +73,6 @@ pub extern "C" fn get_numa_highest_node_number_sys(highest_node_number : Bytes) 
 /// Win32 API `GetNumaNodeNumberFromHandle` (`KERNEL32.dll`).
 /// Retrieves the NUMA node associated with the file or I/O device represented by the specified file handle.
 /// - `node_number`: ptr (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodenumberfromhandle>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_node_number_from_handle(h_file : UInt64, node_number : UInt64) -> Int32 = "GetNumaNodeNumberFromHandle"
@@ -85,7 +81,6 @@ pub extern "C" fn get_numa_node_number_from_handle(h_file : UInt64, node_number 
 /// Win32 API `GetNumaNodeProcessorMask` (`KERNEL32.dll`).
 /// Retrieves the processor mask for the specified node.
 /// - `processor_mask`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumanodeprocessormask>
 #cfg(platform="windows")
 #borrow(processor_mask)
@@ -104,7 +99,6 @@ pub extern "C" fn get_numa_node_processor_mask2_sys(node_number : UInt16, proces
 /// Win32 API `GetNumaNodeProcessorMaskEx` (`KERNEL32.dll`).
 /// Retrieves the processor mask for a node regardless of the processor group the node belongs to.
 /// - `processor_mask`: `*GROUP_AFFINITY` (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumanodeprocessormaskex>
 #cfg(platform="windows")
 #borrow(processor_mask)
@@ -114,7 +108,6 @@ pub extern "C" fn get_numa_node_processor_mask_ex(node : UInt16, processor_mask 
 /// Win32 API `GetNumaProcessorNode` (`KERNEL32.dll`).
 /// Retrieves the node number for the specified processor.
 /// - `node_number`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornode>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_processor_node(processor : Byte, node_number : UInt64) -> Int32 = "GetNumaProcessorNode"
@@ -124,7 +117,6 @@ pub extern "C" fn get_numa_processor_node(processor : Byte, node_number : UInt64
 /// Retrieves the node number as a USHORT value for the specified logical processor.
 /// - `processor`: `*PROCESSOR_NUMBER` (buffer)
 /// - `node_number`: ptr (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaprocessornodeex>
 #cfg(platform="windows")
 #borrow(processor)
@@ -134,7 +126,6 @@ pub extern "C" fn get_numa_processor_node_ex(processor : Bytes, node_number : UI
 /// Win32 API `GetNumaProximityNode` (`KERNEL32.dll`).
 /// Retrieves the NUMA node number that corresponds to the specified proximity domain identifier.
 /// - `node_number`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumaproximitynode>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNode"
@@ -143,7 +134,6 @@ pub extern "C" fn get_numa_proximity_node(proximity_id : UInt32, node_number : U
 /// Win32 API `GetNumaProximityNodeEx` (`KERNEL32.dll`).
 /// Retrieves the NUMA node number that corresponds to the specified proximity identifier as a USHORT value.
 /// - `node_number`: ptr (addr; 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/systemtopologyapi/nf-systemtopologyapi-getnumaproximitynodeex>
 #cfg(platform="windows")
 pub extern "C" fn get_numa_proximity_node_ex_sys(proximity_id : UInt32, node_number : UInt64) -> Int32 = "GetNumaProximityNodeEx"

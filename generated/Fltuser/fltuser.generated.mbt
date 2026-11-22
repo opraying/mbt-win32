@@ -254,7 +254,6 @@ pub extern "C" fn filter_load(lp_filter_name : UInt64) -> Int32 = "FilterLoad"
 /// Win32 API `FilterReplyMessage` (`FLTLIB.dll`).
 /// The FilterReplyMessage function replies to a message from a kernel-mode minifilter.
 /// - `lp_reply_buffer`: `*FILTER_REPLY_HEADER` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fltuser/nf-fltuser-filterreplymessage>
 #cfg(platform="windows")
 #borrow(lp_reply_buffer)

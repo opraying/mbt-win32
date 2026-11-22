@@ -687,6 +687,7 @@ pub fn IDWriteFactory::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory
 pub impl @Win32Runtime.ComInterface for IDWriteFactory
 
 pub struct IDWriteFactory1 {
@@ -754,6 +755,7 @@ pub fn IDWriteFactory1::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory1::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory1::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory1
 pub impl @Win32Runtime.ComInterface for IDWriteFactory1
 
 pub struct IDWriteFactory2 {
@@ -831,6 +833,7 @@ pub fn IDWriteFactory2::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory2
 pub impl @Win32Runtime.ComInterface for IDWriteFactory2
 
 pub struct IDWriteFactory3 {
@@ -926,6 +929,7 @@ pub fn IDWriteFactory3::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory3
 pub impl @Win32Runtime.ComInterface for IDWriteFactory3
 
 pub struct IDWriteFactory4 {
@@ -1027,6 +1031,7 @@ pub fn IDWriteFactory4::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory4
 pub impl @Win32Runtime.ComInterface for IDWriteFactory4
 
 pub struct IDWriteFactory5 {
@@ -1137,6 +1142,7 @@ pub fn IDWriteFactory5::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::unregister_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::unregister_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory5
 pub impl @Win32Runtime.ComInterface for IDWriteFactory5
 
 pub struct IDWriteFontCollection {
@@ -1164,6 +1170,7 @@ pub fn IDWriteFontCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win3
 pub fn IDWriteFontCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontCollection::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontCollection::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IDWriteFontCollection
 pub impl @Win32Runtime.ComInterface for IDWriteFontCollection
 
 pub struct IDWriteFontFace {
@@ -1207,6 +1214,7 @@ pub fn IDWriteFontFace::release(Self) -> UInt32
 pub fn IDWriteFontFace::release_font_table(Self, UInt64) -> Unit
 pub fn IDWriteFontFace::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFace
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace
 
 pub struct IDWriteFontFace3 {
@@ -1297,6 +1305,7 @@ pub fn IDWriteFontFace3::release(Self) -> UInt32
 pub fn IDWriteFontFace3::release_font_table(Self, UInt64) -> Unit
 pub fn IDWriteFontFace3::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFace3
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace3
 
 pub struct IDWriteFontFallback {
@@ -1319,6 +1328,7 @@ pub fn IDWriteFontFallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IDWriteFontFallback::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFallback::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontFallback::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFallback
 pub impl @Win32Runtime.ComInterface for IDWriteFontFallback
 
 pub struct IDWriteInMemoryFontFileLoader {
@@ -1344,6 +1354,7 @@ pub fn IDWriteInMemoryFontFileLoader::query_interface(Self, @Win32Runtime.Guid) 
 pub fn IDWriteInMemoryFontFileLoader::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInMemoryFontFileLoader::raw_ptr(Self) -> UInt64
 pub fn IDWriteInMemoryFontFileLoader::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IDWriteInMemoryFontFileLoader
 pub impl @Win32Runtime.ComInterface for IDWriteInMemoryFontFileLoader
 
 pub struct IDWriteInlineObject {
@@ -1374,6 +1385,7 @@ pub fn IDWriteInlineObject::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInlineObject::raw_ptr(Self) -> UInt64
 pub fn IDWriteInlineObject::release(Self) -> UInt32
 pub fn IDWriteInlineObject::vtable_spec(IDWriteInlineObjectImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.AsComPtr for IDWriteInlineObject
 pub impl @Win32Runtime.ComInterface for IDWriteInlineObject
 
 pub(all) struct IDWriteInlineObjectImpl {
@@ -1413,6 +1425,7 @@ pub fn IDWriteLocalizedStrings::query_interface(Self, @Win32Runtime.Guid) -> @Wi
 pub fn IDWriteLocalizedStrings::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteLocalizedStrings::raw_ptr(Self) -> UInt64
 pub fn IDWriteLocalizedStrings::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IDWriteLocalizedStrings
 pub impl @Win32Runtime.ComInterface for IDWriteLocalizedStrings
 
 pub struct IDWritePixelSnapping {
@@ -1439,6 +1452,7 @@ pub fn IDWritePixelSnapping::query_interface(Self, @Win32Runtime.Guid) -> @Win32
 pub fn IDWritePixelSnapping::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWritePixelSnapping::raw_ptr(Self) -> UInt64
 pub fn IDWritePixelSnapping::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for IDWritePixelSnapping
 pub impl @Win32Runtime.ComInterface for IDWritePixelSnapping
 
 pub struct IDWriteTextFormat {
@@ -1497,6 +1511,7 @@ pub fn IDWriteTextFormat::set_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextFormat::set_trimming_checked(Self, UInt64, IDWriteInlineObject) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextFormat::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextFormat::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDWriteTextFormat
 pub impl @Win32Runtime.ComInterface for IDWriteTextFormat
 
 pub struct IDWriteTextLayout {
@@ -1632,6 +1647,7 @@ pub fn IDWriteTextLayout::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) -
 pub fn IDWriteTextLayout::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextLayout::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::to_id_write_text_format(Self) -> IDWriteTextFormat
+pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout
 pub impl @Win32Runtime.ComInterface for IDWriteTextLayout
 
 pub struct IDWriteTextLayout1 {
@@ -1775,6 +1791,7 @@ pub fn IDWriteTextLayout1::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) 
 pub fn IDWriteTextLayout1::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextLayout1::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::to_id_write_text_layout(Self) -> IDWriteTextLayout
+pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout1
 pub impl @Win32Runtime.ComInterface for IDWriteTextLayout1
 
 pub struct IDWriteTextRenderer {
@@ -1812,6 +1829,7 @@ pub fn IDWriteTextRenderer::raw_ptr(Self) -> UInt64
 pub fn IDWriteTextRenderer::release(Self) -> UInt32
 pub fn IDWriteTextRenderer::to_id_write_pixel_snapping(Self) -> IDWritePixelSnapping
 pub fn IDWriteTextRenderer::vtable_spec(IDWriteTextRendererImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.AsComPtr for IDWriteTextRenderer
 pub impl @Win32Runtime.ComInterface for IDWriteTextRenderer
 
 pub(all) struct IDWriteTextRendererImpl {

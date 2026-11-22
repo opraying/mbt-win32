@@ -135,7 +135,6 @@ pub const WINHTTP_QUERY_STATUS_TEXT : UInt32 = 20U
 /// Adds one or more HTTP request headers to the HTTP request handle. (WinHttpAddRequestHeaders)
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpaddrequestheaders>
 #cfg(platform="windows")
 pub extern "C" fn win_http_add_request_headers(h_request : UInt64, lpsz_headers : UInt64, dw_headers_length : UInt32, dw_modifiers : UInt32) -> Int32 = "WinHttpAddRequestHeaders"
@@ -143,7 +142,6 @@ pub extern "C" fn win_http_add_request_headers(h_request : UInt64, lpsz_headers 
 ///|
 /// Win32 API `WinHttpCheckPlatform` (`WINHTTP.dll`).
 /// The WinHttpCheckPlatform function determines whether the current platform is supported by this version of Microsoft Windows HTTP Services (WinHTTP).
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcheckplatform>
 #cfg(platform="windows")
 pub extern "C" fn win_http_check_platform() -> Int32 = "WinHttpCheckPlatform"
@@ -152,7 +150,6 @@ pub extern "C" fn win_http_check_platform() -> Int32 = "WinHttpCheckPlatform"
 /// Win32 API `WinHttpCloseHandle` (`WINHTTP.dll`).
 /// The WinHttpCloseHandle function closes a single **HINTERNET** handle.
 /// - `h_internet`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn win_http_close_handle(h_internet : UInt64) -> Int32 = "WinHttpCloseHandle"
@@ -162,7 +159,6 @@ pub extern "C" fn win_http_close_handle(h_internet : UInt64) -> Int32 = "WinHttp
 /// The WinHttpConnect function specifies the initial target server of an HTTP request and returns an HINTERNET connection handle to an HTTP session for that initial target.
 /// - `h_session`: ptr (addr; 0=NULL)
 /// - `pswz_server_name`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpconnect>
 #cfg(platform="windows")
 pub extern "C" fn win_http_connect(h_session : UInt64, pswz_server_name : UInt64, n_server_port : UInt16, dw_reserved : UInt32) -> UInt64 = "WinHttpConnect"
@@ -172,7 +168,6 @@ pub extern "C" fn win_http_connect(h_session : UInt64, pswz_server_name : UInt64
 /// The WinHttpCrackUrl function separates a URL into its component parts such as host name and path.
 /// - `pwsz_url`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_url_components`: `*URL_COMPONENTS` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcrackurl>
 #cfg(platform="windows")
 #borrow(lp_url_components)
@@ -184,7 +179,6 @@ pub extern "C" fn win_http_crack_url(pwsz_url : UInt64, dw_url_length : UInt32, 
 /// - `psz_agent_w`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_proxy_w`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_proxy_bypass_w`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopen>
 #cfg(platform="windows")
 pub extern "C" fn win_http_open(psz_agent_w : UInt64, dw_access_type : UInt32, psz_proxy_w : UInt64, psz_proxy_bypass_w : UInt64, dw_flags : UInt32) -> UInt64 = "WinHttpOpen"
@@ -198,7 +192,6 @@ pub extern "C" fn win_http_open(psz_agent_w : UInt64, dw_access_type : UInt32, p
 /// - `pwsz_version`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pwsz_referrer`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `ppwsz_accept_types`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest>
 #cfg(platform="windows")
 #borrow(ppwsz_accept_types)
@@ -209,7 +202,6 @@ pub extern "C" fn win_http_open_request(h_connect : UInt64, pwsz_verb : UInt64, 
 /// Returns the amount of data, in bytes, available to be read with WinHttpReadData.
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpdw_number_of_bytes_available`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpquerydataavailable>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -224,7 +216,6 @@ pub extern "C" fn win_http_query_data_available(h_request : UInt64, lpdw_number_
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
 /// - `lpdw_index`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryheaders>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length, lpdw_index)
@@ -236,7 +227,6 @@ pub extern "C" fn win_http_query_headers(h_request : UInt64, dw_info_level : UIn
 /// - `h_internet`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
 /// - `lpdw_buffer_length`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryoption>
 #cfg(platform="windows")
 #borrow(lpdw_buffer_length)
@@ -248,7 +238,6 @@ pub extern "C" fn win_http_query_option(h_internet : UInt64, dw_option : UInt32,
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lp_buffer`: ptr (addr; 0=NULL)
 /// - `lpdw_number_of_bytes_read`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreaddata>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -260,7 +249,6 @@ pub extern "C" fn win_http_read_data(h_request : UInt64, lp_buffer : UInt64, dw_
 /// The WinHttpReceiveResponse function waits to receive the response to an HTTP request initiated by WinHttpSendRequest.
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lp_reserved`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -272,7 +260,6 @@ pub extern "C" fn win_http_receive_response(h_request : UInt64, lp_reserved : UI
 /// - `h_request`: ptr (addr; 0=NULL)
 /// - `lpsz_headers`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `lp_optional`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsendrequest>
 /// - nogil: releases the MoonBit GIL around the call (`GetLastError` preserved; `nogil.generated.c`)
 #cfg(platform="windows")
@@ -283,7 +270,6 @@ pub extern "C" fn win_http_send_request(h_request : UInt64, lpsz_headers : UInt6
 /// The WinHttpSetOption function sets an Internet option.
 /// - `h_internet`: ptr (addr; optional, 0=NULL)
 /// - `lp_buffer`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetoption>
 #cfg(platform="windows")
 pub extern "C" fn win_http_set_option(h_internet : UInt64, dw_option : UInt32, lp_buffer : UInt64, dw_buffer_length : UInt32) -> Int32 = "WinHttpSetOption"
@@ -292,7 +278,6 @@ pub extern "C" fn win_http_set_option(h_internet : UInt64, dw_option : UInt32, l
 /// Win32 API `WinHttpSetTimeouts` (`WINHTTP.dll`).
 /// Sets time-outs involved with HTTP transactions.
 /// - `h_internet`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsettimeouts>
 #cfg(platform="windows")
 pub extern "C" fn win_http_set_timeouts(h_internet : UInt64, n_resolve_timeout : Int32, n_connect_timeout : Int32, n_send_timeout : Int32, n_receive_timeout : Int32) -> Int32 = "WinHttpSetTimeouts"

@@ -38,7 +38,7 @@ pub fn large_page_minimum() -> UInt64
 
 pub fn memory_basic_information(UInt64) -> Result[Bytes, UInt32]
 
-pub fn set_process_working_set_size(UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_process_working_set_size(@Win32Runtime.OwnedHandle, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn set_working_set(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]

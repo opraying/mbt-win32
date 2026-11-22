@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Dpa_dsa"
 ///|
 /// Win32 API `DPA_Clone` (`COMCTL32.dll`).
 /// Duplicates a dynamic pointer array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_clone>
 #cfg(platform="windows")
 pub extern "C" fn dpa_clone(hdpa : UInt64, hdpa_new : UInt64) -> UInt64 = "DPA_Clone"
@@ -16,7 +15,6 @@ pub extern "C" fn dpa_clone(hdpa : UInt64, hdpa_new : UInt64) -> UInt64 = "DPA_C
 ///|
 /// Win32 API `DPA_Create` (`COMCTL32.dll`).
 /// Creates a dynamic pointer array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_create>
 #cfg(platform="windows")
 pub extern "C" fn dpa_create(c_item_grow : Int32) -> UInt64 = "DPA_Create"
@@ -25,7 +23,6 @@ pub extern "C" fn dpa_create(c_item_grow : Int32) -> UInt64 = "DPA_Create"
 /// Win32 API `DPA_CreateEx` (`COMCTL32.dll`).
 /// Creates a dynamic pointer array (DPA) using a given specified size and heap location.
 /// - `hheap`: pointer typedef `HANDLE` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_createex>
 #cfg(platform="windows")
 pub extern "C" fn dpa_create_ex(cp_grow : Int32, hheap : UInt64) -> UInt64 = "DPA_CreateEx"
@@ -33,7 +30,6 @@ pub extern "C" fn dpa_create_ex(cp_grow : Int32, hheap : UInt64) -> UInt64 = "DP
 ///|
 /// Win32 API `DPA_DeleteAllPtrs` (`COMCTL32.dll`).
 /// Removes all items from a dynamic pointer array (DPA) and shrinks the DPA accordingly.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_deleteallptrs>
 #cfg(platform="windows")
 pub extern "C" fn dpa_delete_all_ptrs(hdpa : UInt64) -> Int32 = "DPA_DeleteAllPtrs"
@@ -41,7 +37,6 @@ pub extern "C" fn dpa_delete_all_ptrs(hdpa : UInt64) -> Int32 = "DPA_DeleteAllPt
 ///|
 /// Win32 API `DPA_DeletePtr` (`COMCTL32.dll`).
 /// Removes an item from a dynamic pointer array (DPA). The DPA shrinks if necessary to accommodate the removed item.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_deleteptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa_delete_ptr(hdpa : UInt64, i : Int32) -> UInt64 = "DPA_DeletePtr"
@@ -49,7 +44,6 @@ pub extern "C" fn dpa_delete_ptr(hdpa : UInt64, i : Int32) -> UInt64 = "DPA_Dele
 ///|
 /// Win32 API `DPA_Destroy` (`COMCTL32.dll`).
 /// Frees a Dynamic Pointer Array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_destroy>
 #cfg(platform="windows")
 pub extern "C" fn dpa_destroy(hdpa : UInt64) -> Int32 = "DPA_Destroy"
@@ -57,7 +51,6 @@ pub extern "C" fn dpa_destroy(hdpa : UInt64) -> Int32 = "DPA_Destroy"
 ///|
 /// Win32 API `DPA_GetPtr` (`COMCTL32.dll`).
 /// Gets an item from a dynamic pointer array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa_get_ptr(hdpa : UInt64, i : Int64) -> UInt64 = "DPA_GetPtr"
@@ -66,7 +59,6 @@ pub extern "C" fn dpa_get_ptr(hdpa : UInt64, i : Int64) -> UInt64 = "DPA_GetPtr"
 /// Win32 API `DPA_GetPtrIndex` (`COMCTL32.dll`).
 /// Gets the index of a matching item found in a dynamic pointer array (DPA).
 /// - `p`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getptrindex>
 #cfg(platform="windows")
 pub extern "C" fn dpa_get_ptr_index(hdpa : UInt64, p : UInt64) -> Int32 = "DPA_GetPtrIndex"
@@ -74,7 +66,6 @@ pub extern "C" fn dpa_get_ptr_index(hdpa : UInt64, p : UInt64) -> Int32 = "DPA_G
 ///|
 /// Win32 API `DPA_GetSize` (`COMCTL32.dll`).
 /// Gets the size of a dynamic pointer array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_getsize>
 #cfg(platform="windows")
 pub extern "C" fn dpa_get_size(hdpa : UInt64) -> UInt64 = "DPA_GetSize"
@@ -82,7 +73,6 @@ pub extern "C" fn dpa_get_size(hdpa : UInt64) -> UInt64 = "DPA_GetSize"
 ///|
 /// Win32 API `DPA_Grow` (`COMCTL32.dll`).
 /// Changes the number of pointers in a dynamic pointer array (DPA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_grow>
 #cfg(platform="windows")
 pub extern "C" fn dpa_grow(pdpa : UInt64, cp : Int32) -> Int32 = "DPA_Grow"
@@ -91,7 +81,6 @@ pub extern "C" fn dpa_grow(pdpa : UInt64, cp : Int32) -> Int32 = "DPA_Grow"
 /// Win32 API `DPA_InsertPtr` (`COMCTL32.dll`).
 /// Inserts a new item at a specified position in a dynamic pointer array (DPA). If necessary, the DPA expands to accommodate the new item.
 /// - `p`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_insertptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa_insert_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 = "DPA_InsertPtr"
@@ -100,7 +89,6 @@ pub extern "C" fn dpa_insert_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 
 /// Win32 API `DPA_SetPtr` (`COMCTL32.dll`).
 /// Assigns a value to an item in a dynamic pointer array (DPA).
 /// - `p`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dpa_setptr>
 #cfg(platform="windows")
 pub extern "C" fn dpa_set_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 = "DPA_SetPtr"
@@ -108,7 +96,6 @@ pub extern "C" fn dpa_set_ptr(hdpa : UInt64, i : Int32, p : UInt64) -> Int32 = "
 ///|
 /// Win32 API `DSA_Clone` (`COMCTL32.dll`).
 /// Duplicates a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_clone>
 #cfg(platform="windows")
 pub extern "C" fn dsa_clone(hdsa : UInt64) -> UInt64 = "DSA_Clone"
@@ -116,7 +103,6 @@ pub extern "C" fn dsa_clone(hdsa : UInt64) -> UInt64 = "DSA_Clone"
 ///|
 /// Win32 API `DSA_Create` (`COMCTL32.dll`).
 /// Creates a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_create>
 #cfg(platform="windows")
 pub extern "C" fn dsa_create(cb_item : Int32, c_item_grow : Int32) -> UInt64 = "DSA_Create"
@@ -124,7 +110,6 @@ pub extern "C" fn dsa_create(cb_item : Int32, c_item_grow : Int32) -> UInt64 = "
 ///|
 /// Win32 API `DSA_DeleteAllItems` (`COMCTL32.dll`).
 /// Deletes all items from a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_deleteallitems>
 #cfg(platform="windows")
 pub extern "C" fn dsa_delete_all_items(hdsa : UInt64) -> Int32 = "DSA_DeleteAllItems"
@@ -132,7 +117,6 @@ pub extern "C" fn dsa_delete_all_items(hdsa : UInt64) -> Int32 = "DSA_DeleteAllI
 ///|
 /// Win32 API `DSA_DeleteItem` (`COMCTL32.dll`).
 /// Deletes an item from a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_deleteitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa_delete_item(hdsa : UInt64, i : Int32) -> Int32 = "DSA_DeleteItem"
@@ -140,7 +124,6 @@ pub extern "C" fn dsa_delete_item(hdsa : UInt64, i : Int32) -> Int32 = "DSA_Dele
 ///|
 /// Win32 API `DSA_Destroy` (`COMCTL32.dll`).
 /// Frees a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_destroy>
 #cfg(platform="windows")
 pub extern "C" fn dsa_destroy(hdsa : UInt64) -> Int32 = "DSA_Destroy"
@@ -149,7 +132,6 @@ pub extern "C" fn dsa_destroy(hdsa : UInt64) -> Int32 = "DSA_Destroy"
 /// Win32 API `DSA_GetItem` (`COMCTL32.dll`).
 /// Gets an element from a dynamic structure array (DSA).
 /// - `pitem`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa_get_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_GetItem"
@@ -157,7 +139,6 @@ pub extern "C" fn dsa_get_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int3
 ///|
 /// Win32 API `DSA_GetItemPtr` (`COMCTL32.dll`).
 /// Gets a pointer to an element from a dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getitemptr>
 #cfg(platform="windows")
 pub extern "C" fn dsa_get_item_ptr(hdsa : UInt64, i : Int32) -> UInt64 = "DSA_GetItemPtr"
@@ -165,7 +146,6 @@ pub extern "C" fn dsa_get_item_ptr(hdsa : UInt64, i : Int32) -> UInt64 = "DSA_Ge
 ///|
 /// Win32 API `DSA_GetSize` (`COMCTL32.dll`).
 /// Gets the size of the dynamic structure array (DSA).
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_getsize>
 #cfg(platform="windows")
 pub extern "C" fn dsa_get_size(hdsa : UInt64) -> UInt64 = "DSA_GetSize"
@@ -174,7 +154,6 @@ pub extern "C" fn dsa_get_size(hdsa : UInt64) -> UInt64 = "DSA_GetSize"
 /// Win32 API `DSA_InsertItem` (`COMCTL32.dll`).
 /// Inserts a new item into a dynamic structure array (DSA). If necessary, the DSA expands to accommodate the new item.
 /// - `pitem`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_insertitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa_insert_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_InsertItem"
@@ -183,7 +162,6 @@ pub extern "C" fn dsa_insert_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> I
 /// Win32 API `DSA_SetItem` (`COMCTL32.dll`).
 /// Sets the contents of an element in a dynamic structure array (DSA).
 /// - `pitem`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-dsa_setitem>
 #cfg(platform="windows")
 pub extern "C" fn dsa_set_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int32 = "DSA_SetItem"
@@ -193,7 +171,6 @@ pub extern "C" fn dsa_set_item(hdsa : UInt64, i : Int32, pitem : UInt64) -> Int3
 /// Sets ppszCurrent to a copy of pszNew and frees the previous value, if necessary.
 /// - `ppsz`: ptr (buffer)
 /// - `psz`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dpa_dsa/nf-dpa_dsa-str_setptrw>
 #cfg(platform="windows")
 #borrow(ppsz)

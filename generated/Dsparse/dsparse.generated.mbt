@@ -62,7 +62,6 @@ pub extern "C" fn ds_crack_spn4w(psz_spn : UInt64, c_spn : UInt32, pc_host_name 
 /// - `pc_instance_name`: ptr (addr; optional, 0=NULL)
 /// - `instance_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_instance_port`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackspnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_crack_spn_w(psz_spn : UInt64, pc_service_class : UInt64, service_class : UInt64, pc_service_name : UInt64, service_name : UInt64, pc_instance_name : UInt64, instance_name : UInt64, p_instance_port : UInt64) -> UInt32 = "DsCrackSpnW"
@@ -73,7 +72,6 @@ pub extern "C" fn ds_crack_spn_w(psz_spn : UInt64, pc_service_class : UInt64, se
 /// - `psz_rdn`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_guid`: `*Guid` (addr; optional, 0=NULL)
 /// - `pe_ds_mangle_for`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dscrackunquotedmangledrdnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(psz_rdn : UInt64, cch_rdn : UInt32, p_guid : UInt64, pe_ds_mangle_for : UInt64) -> Int32 = "DsCrackUnquotedMangledRdnW"
@@ -87,7 +85,6 @@ pub extern "C" fn ds_crack_unquoted_mangled_rdn_w(psz_rdn : UInt64, cch_rdn : UI
 /// - `pc_key`: ptr (buffer)
 /// - `pp_val`: ptr (buffer)
 /// - `pc_val`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsgetrdnw>
 #cfg(platform="windows")
 #borrow(pp_dn, pc_dn, pp_key, pc_key, pp_val, pc_val)
@@ -97,7 +94,6 @@ pub extern "C" fn ds_get_rdn_w(pp_dn : Bytes, pc_dn : Bytes, pp_key : Bytes, pc_
 /// Win32 API `DsIsMangledDnW` (`DSPARSE.dll`).
 /// The DsIsMangledDn function determines if the first relative distinguished name (RDN) in a distinguished name (DN) is a mangled name of a given type. (Unicode)
 /// - `psz_dn`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangleddnw>
 #cfg(platform="windows")
 pub extern "C" fn ds_is_mangled_dn_w(psz_dn : UInt64, e_ds_mangle_for : Int32) -> Int32 = "DsIsMangledDnW"
@@ -106,7 +102,6 @@ pub extern "C" fn ds_is_mangled_dn_w(psz_dn : UInt64, e_ds_mangle_for : Int32) -
 /// Win32 API `DsIsMangledRdnValueW` (`DSPARSE.dll`).
 /// Determines if a given relative distinguished name value is a mangled name of the given type. (Unicode)
 /// - `psz_rdn`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsismangledrdnvaluew>
 #cfg(platform="windows")
 pub extern "C" fn ds_is_mangled_rdn_value_w(psz_rdn : UInt64, c_rdn : UInt32, e_ds_mangle_for_desired : Int32) -> Int32 = "DsIsMangledRdnValueW"
@@ -120,7 +115,6 @@ pub extern "C" fn ds_is_mangled_rdn_value_w(psz_rdn : UInt64, c_rdn : UInt32, e_
 /// - `referrer`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pc_spn_length`: ptr (buffer)
 /// - `psz_spn`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsmakespnw>
 #cfg(platform="windows")
 #borrow(pc_spn_length)
@@ -132,7 +126,6 @@ pub extern "C" fn ds_make_spn_w(service_class : UInt64, service_name : UInt64, i
 /// - `ps_unquoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pc_quoted_rdn_value_length`: ptr (buffer)
 /// - `ps_quoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_quoted_rdn_value_length)
@@ -144,7 +137,6 @@ pub extern "C" fn ds_quote_rdn_value_w(c_unquoted_rdn_value_length : UInt32, ps_
 /// - `ps_quoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `pc_unquoted_rdn_value_length`: ptr (buffer)
 /// - `ps_unquoted_rdn_value`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dsparse/nf-dsparse-dsunquoterdnvaluew>
 #cfg(platform="windows")
 #borrow(pc_unquoted_rdn_value_length)

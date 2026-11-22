@@ -8,15 +8,15 @@ import {
 // Values
 pub const WIN32_PACKAGE : String = "Threadpoollegacyapiset"
 
-pub fn change_timer_queue_timer(UInt64, UInt32, UInt32, timer_queue? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn change_timer_queue_timer(UInt64, UInt32, UInt32, timer_queue? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn create_timer_queue() -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn create_timer_queue() -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
 
-pub fn delete_timer_queue(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn delete_timer_queue(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn delete_timer_queue_ex(UInt64, completion_event? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn delete_timer_queue_ex(@Win32Runtime.OwnedHandle, completion_event? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn delete_timer_queue_timer(UInt64, timer_queue? : UInt64, completion_event? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn delete_timer_queue_timer(@Win32Runtime.OwnedHandle, timer_queue? : @Win32Runtime.OwnedHandle, completion_event? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_change_timer_queue_timer(UInt64, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
@@ -36,7 +36,7 @@ pub fn try_delete_timer_queue_timer(UInt64, UInt64, UInt64) -> Result[Unit, UInt
 #deprecated
 pub fn try_unregister_wait_ex(UInt64, UInt64) -> Result[Unit, UInt32]
 
-pub fn unregister_wait_ex(UInt64, completion_event? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn unregister_wait_ex(@Win32Runtime.OwnedHandle, completion_event? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 // Errors
 

@@ -260,7 +260,6 @@ pub const OFF_CRYPTUI_WIZ_IMPORT_SRC_INFO_pwszPassword : Int = 24
 /// - `pcsi`: `*CERT_SELECTUI_INPUT` (buffer)
 /// - `pp_out_buffer`: ptr (buffer)
 /// - `pul_out_buffer_size`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-certselectiongetserializedblob>
 #cfg(platform="windows")
 #borrow(pcsi, pp_out_buffer, pul_out_buffer_size)
@@ -270,7 +269,6 @@ pub extern "C" fn cert_selection_get_serialized_blob_sys(pcsi : Bytes, pp_out_bu
 /// Win32 API `CryptUIDlgCertMgr` (`CRYPTUI.dll`).
 /// Displays a dialog box that allows the user to manage certificates.
 /// - `p_crypt_ui_cert_mgr`: `*CRYPTUI_CERT_MGR_STRUCT` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgcertmgr>
 #cfg(platform="windows")
 #borrow(p_crypt_ui_cert_mgr)
@@ -283,7 +281,6 @@ pub extern "C" fn crypt_ui_dlg_cert_mgr(p_crypt_ui_cert_mgr : Bytes) -> Int32 = 
 /// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pwsz_display_string`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgselectcertificatefromstore>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store : UInt64, hwnd : UInt64, pwsz_title : UInt64, pwsz_display_string : UInt64, dw_dont_use_column : UInt32, dw_flags : UInt32, pv_reserved : UInt64) -> UInt64 = "CryptUIDlgSelectCertificateFromStore"
@@ -293,7 +290,6 @@ pub extern "C" fn crypt_ui_dlg_select_certificate_from_store_sys(h_cert_store : 
 /// Presents a dialog box that displays a specified certificate. (Unicode)
 /// - `p_cert_view_info`: `*CRYPTUI_VIEWCERTIFICATE_STRUCTW` (buffer)
 /// - `pf_properties_changed`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcertificatew>
 #cfg(platform="windows")
 #borrow(p_cert_view_info, pf_properties_changed)
@@ -306,7 +302,6 @@ pub extern "C" fn crypt_ui_dlg_view_certificate_w(p_cert_view_info : Bytes, pf_p
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `pwsz_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pv_reserved`: ptr (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuidlgviewcontext>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_dlg_view_context_sys(dw_context_type : UInt32, pv_context : UInt64, hwnd : UInt64, pwsz_title : UInt64, dw_flags : UInt32, pv_reserved : UInt64) -> Int32 = "CryptUIDlgViewContext"
@@ -318,7 +313,6 @@ pub extern "C" fn crypt_ui_dlg_view_context_sys(dw_context_type : UInt32, pv_con
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_digital_sign_info`: `*CRYPTUI_WIZ_DIGITAL_SIGN_INFO` (buffer)
 /// - `pp_sign_context`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizdigitalsign>
 #cfg(platform="windows")
 #borrow(p_digital_sign_info)
@@ -331,7 +325,6 @@ pub extern "C" fn crypt_ui_wiz_digital_sign_sys(dw_flags : UInt32, hwnd_parent :
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_export_info`: `*CRYPTUI_WIZ_EXPORT_INFO` (buffer)
 /// - `pvoid`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizexport>
 #cfg(platform="windows")
 #borrow(p_export_info)
@@ -341,7 +334,6 @@ pub extern "C" fn crypt_ui_wiz_export_sys(dw_flags : UInt32, hwnd_parent : UInt6
 /// Win32 API `CryptUIWizFreeDigitalSignContext` (`CRYPTUI.dll`).
 /// Frees the CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT structure allocated by the CryptUIWizDigitalSign function.
 /// - `p_sign_context`: `*CRYPTUI_WIZ_DIGITAL_SIGN_CONTEXT` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizfreedigitalsigncontext>
 #cfg(platform="windows")
 #borrow(p_sign_context)
@@ -354,7 +346,6 @@ pub extern "C" fn crypt_ui_wiz_free_digital_sign_context(p_sign_context : Bytes)
 /// - `pwsz_wizard_title`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `p_import_src`: `*CRYPTUI_WIZ_IMPORT_SRC_INFO` (addr; optional, 0=NULL)
 /// - `h_dest_cert_store`: pointer typedef `HCERTSTORE` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/cryptuiapi/nf-cryptuiapi-cryptuiwizimport>
 #cfg(platform="windows")
 pub extern "C" fn crypt_ui_wiz_import_sys(dw_flags : UInt32, hwnd_parent : UInt64, pwsz_wizard_title : UInt64, p_import_src : UInt64, h_dest_cert_store : UInt64) -> Int32 = "CryptUIWizImport"

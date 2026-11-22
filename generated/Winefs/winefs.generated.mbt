@@ -79,7 +79,6 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int = 16
 /// Adds user keys to the specified encrypted file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_encryption_certificates`: `*ENCRYPTION_CERTIFICATE_LIST` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-adduserstoencryptedfile>
 #cfg(platform="windows")
 #borrow(p_encryption_certificates)
@@ -91,7 +90,6 @@ pub extern "C" fn add_users_to_encrypted_file_sys(lp_file_name : UInt64, p_encry
 /// - `src_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `dst_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_security_attributes`: `*SECURITY_ATTRIBUTES` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-duplicateencryptioninfofile>
 #cfg(platform="windows")
 pub extern "C" fn duplicate_encryption_info_file_sys(src_file_name : UInt64, dst_file_name : UInt64, dw_creation_distribution : UInt32, dw_attributes : UInt32, lp_security_attributes : UInt64) -> UInt32 = "DuplicateEncryptionInfoFile"
@@ -100,7 +98,6 @@ pub extern "C" fn duplicate_encryption_info_file_sys(src_file_name : UInt64, dst
 /// Win32 API `EncryptionDisable` (`ADVAPI32.dll`).
 /// Disables or enables encryption of the specified directory and the files in it.
 /// - `dir_path`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-encryptiondisable>
 #cfg(platform="windows")
 pub extern "C" fn encryption_disable_sys(dir_path : UInt64, disable : Int32) -> Int32 = "EncryptionDisable"
@@ -115,7 +112,6 @@ pub extern "C" fn free_encrypted_file_metadata(pb_metadata : UInt64) -> Unit = "
 /// Win32 API `FreeEncryptionCertificateHashList` (`ADVAPI32.dll`).
 /// Frees a certificate hash list.
 /// - `p_users`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-freeencryptioncertificatehashlist>
 #cfg(platform="windows")
 #borrow(p_users)
@@ -135,7 +131,6 @@ pub extern "C" fn get_encrypted_file_metadata_sys(lp_file_name : UInt64, pcb_met
 /// Retrieves a list of recovery agents for the specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_recovery_agents`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryrecoveryagentsonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_recovery_agents)
@@ -146,7 +141,6 @@ pub extern "C" fn query_recovery_agents_on_encrypted_file_sys(lp_file_name : UIn
 /// Retrieves a list of users for the specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_users`: ptr (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-queryusersonencryptedfile>
 #cfg(platform="windows")
 #borrow(p_users)
@@ -157,7 +151,6 @@ pub extern "C" fn query_users_on_encrypted_file_sys(lp_file_name : UInt64, p_use
 /// Removes specified certificate hashes from a specified file.
 /// - `lp_file_name`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_hashes`: `*ENCRYPTION_CERTIFICATE_HASH_LIST` (buffer)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-removeusersfromencryptedfile>
 #cfg(platform="windows")
 #borrow(p_hashes)
@@ -178,7 +171,6 @@ pub extern "C" fn set_encrypted_file_metadata_sys(lp_file_name : UInt64, pb_old_
 /// Win32 API `SetUserFileEncryptionKey` (`ADVAPI32.dll`).
 /// Sets the user's current key to the specified certificate.
 /// - `p_encryption_certificate`: `*ENCRYPTION_CERTIFICATE` (addr; optional, 0=NULL)
-/// - Since: Windows XP
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winefs/nf-winefs-setuserfileencryptionkey>
 #cfg(platform="windows")
 pub extern "C" fn set_user_file_encryption_key(p_encryption_certificate : UInt64) -> UInt32 = "SetUserFileEncryptionKey"

@@ -10,7 +10,6 @@ pub const WIN32_PACKAGE : String = "Lmwksta"
 /// The NetWkstaGetInfo function returns information about the configuration of a workstation.
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `bufptr`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstagetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_get_info(servername : UInt64, level : UInt32, bufptr : UInt64) -> UInt32 = "NetWkstaGetInfo"
@@ -21,7 +20,6 @@ pub extern "C" fn net_wksta_get_info(servername : UInt64, level : UInt32, bufptr
 /// - `servername`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buffer`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstasetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_set_info(servername : UInt64, level : UInt32, buffer : UInt64, parm_err : UInt64) -> UInt32 = "NetWkstaSetInfo"
@@ -53,7 +51,6 @@ pub extern "C" fn net_wksta_transport_del(servername : UInt64, transportname : U
 /// - `entriesread`: ptr (buffer)
 /// - `totalentries`: ptr (buffer)
 /// - `resume_handle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstatransportenum>
 #cfg(platform="windows")
 #borrow(bufptr, entriesread, totalentries)
@@ -67,7 +64,6 @@ pub extern "C" fn net_wksta_transport_enum(servername : UInt64, level : UInt32, 
 /// - `entriesread`: ptr (addr; optional, 0=NULL)
 /// - `totalentries`: ptr (buffer)
 /// - `resumehandle`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstauserenum>
 #cfg(platform="windows")
 #borrow(totalentries)
@@ -78,7 +74,6 @@ pub extern "C" fn net_wksta_user_enum(servername : UInt64, level : UInt32, bufpt
 /// The NetWkstaUserGetInfo function returns information about the currently logged-on user. This function must be called in the context of the logged-on user.
 /// - `reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `bufptr`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstausergetinfo>
 #cfg(platform="windows")
 #borrow(bufptr)
@@ -90,7 +85,6 @@ pub extern "C" fn net_wksta_user_get_info(reserved : UInt64, level : UInt32, buf
 /// - `reserved`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `buf`: ptr (addr; 0=NULL)
 /// - `parm_err`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/lmwksta/nf-lmwksta-netwkstausersetinfo>
 #cfg(platform="windows")
 pub extern "C" fn net_wksta_user_set_info(reserved : UInt64, level : UInt32, buf : UInt64, parm_err : UInt64) -> UInt32 = "NetWkstaUserSetInfo"

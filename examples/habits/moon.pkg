@@ -1,0 +1,11 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Winhttp",
+  "opraying/win32/Winuser",
+  "opraying/win32/WinRT",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

@@ -13,7 +13,7 @@ if [[ -n "${WIN32_SSH_HOST:-}" ]]; then
   : "${WIN32_REMOTE_DIR:=C:\\mbt-win32-stress}"
   export WIN32_REMOTE_DIR
   echo "==> Running Windows stress suite remotely on ${WIN32_SSH_HOST} (${WIN32_REMOTE_DIR})"
-  exec ./scripts/win-remote.sh test:Win32Runtime test:WinRT test:Win32Async examples/stress_win_e2e examples/gil_scope_smoke examples/winrt_gen_smoke examples/winrt_enum_async_smoke examples/winrt_await_smoke examples/winrt_impl_smoke
+  exec ./scripts/win-remote.sh test:Win32Runtime test:WinRT test:Win32Async examples/stress_win_e2e examples/smoke/gil_scope_smoke examples/smoke/winrt_gen_smoke examples/smoke/winrt_enum_async_smoke examples/smoke/winrt_await_smoke examples/smoke/winrt_impl_smoke
 fi
 
 case "$(uname -s 2>/dev/null || echo unknown)" in
@@ -22,11 +22,11 @@ case "$(uname -s 2>/dev/null || echo unknown)" in
     moon test -p opraying/win32/Win32Runtime --target native --release
     moon test -p opraying/win32/WinRT --target native --release
     moon run examples/stress_win_e2e --target native --release
-    moon run examples/gil_scope_smoke --target native --release
-    moon run examples/winrt_gen_smoke --target native --release
+    moon run examples/smoke/gil_scope_smoke --target native --release
+    moon run examples/smoke/winrt_gen_smoke --target native --release
     moon test -p opraying/win32/Win32Async --target native --release
-    moon run examples/winrt_await_smoke --target native --release
-    moon run examples/winrt_impl_smoke --target native --release
+    moon run examples/smoke/winrt_await_smoke --target native --release
+    moon run examples/smoke/winrt_impl_smoke --target native --release
     ;;
   *)
     echo "Host is $(uname -s) (not Windows) and WIN32_SSH_HOST is not set."

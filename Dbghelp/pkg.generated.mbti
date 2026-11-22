@@ -38,21 +38,21 @@ pub fn module_base64(UInt64, UInt64) -> UInt64
 
 pub fn nt_header(UInt64) -> UInt64
 
-pub fn sym_cleanup(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_cleanup(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_get_search_path(UInt64, FixedArray[Byte], UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_get_search_path(@Win32Runtime.OwnedHandle, FixedArray[Byte], UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_initialize_w(UInt64, Bool, user_search_path? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_initialize_w(@Win32Runtime.OwnedHandle, Bool, user_search_path? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_refresh_module_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_refresh_module_list(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn sym_set_parent_window(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_set_search_path(UInt64, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_set_search_path(@Win32Runtime.OwnedHandle, search_path_a? : String) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_unload_module(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_unload_module(@Win32Runtime.OwnedHandle, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn sym_unload_module64(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn sym_unload_module64(@Win32Runtime.OwnedHandle, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn try_make_sure_directory_path_exists(UInt64) -> Result[Unit, UInt32]

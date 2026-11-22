@@ -28,7 +28,6 @@ pub const ELEM_SIZE_MSIFILEHASHINFO_dwData : Int = 4
 ///|
 /// Win32 API `MsiCloseAllHandles` (`msi.dll`).
 /// The MsiCloseAllHandles function closes all open installation handles allocated by the current thread. This is a diagnostic function and should not be used for cleanup.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msicloseallhandles>
 #cfg(platform="windows")
 pub extern "C" fn msi_close_all_handles() -> UInt32 = "MsiCloseAllHandles"
@@ -36,7 +35,6 @@ pub extern "C" fn msi_close_all_handles() -> UInt32 = "MsiCloseAllHandles"
 ///|
 /// Win32 API `MsiCloseHandle` (`msi.dll`).
 /// The MsiCloseHandle function closes an open installation handle.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiclosehandle>
 #cfg(platform="windows")
 pub extern "C" fn msi_close_handle(h_any : UInt32) -> UInt32 = "MsiCloseHandle"
@@ -46,7 +44,6 @@ pub extern "C" fn msi_close_handle(h_any : UInt32) -> UInt32 = "MsiCloseHandle"
 /// Installs or uninstalls a product. (MsiConfigureProductExW)
 /// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiconfigureproductexw>
 #cfg(platform="windows")
 pub extern "C" fn msi_configure_product_ex_w(sz_product : UInt64, i_install_level : Int32, e_install_state : Int32, sz_command_line : UInt64) -> UInt32 = "MsiConfigureProductExW"
@@ -55,7 +52,6 @@ pub extern "C" fn msi_configure_product_ex_w(sz_product : UInt64, i_install_leve
 /// Win32 API `MsiConfigureProductW` (`msi.dll`).
 /// The MsiConfigureProduct function installs or uninstalls a product. (Unicode)
 /// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiconfigureproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_configure_product_w(sz_product : UInt64, i_install_level : Int32, e_install_state : Int32) -> UInt32 = "MsiConfigureProductW"
@@ -64,7 +60,6 @@ pub extern "C" fn msi_configure_product_w(sz_product : UInt64, i_install_level :
 /// Win32 API `MsiEnableLogW` (`msi.dll`).
 /// The MsiEnableLog function sets the log mode for all subsequent installations that are initiated in the calling process. (Unicode)
 /// - `sz_log_file`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienablelogw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enable_log_w(dw_log_mode : UInt32, sz_log_file : UInt64, dw_log_attributes : UInt32) -> UInt32 = "MsiEnableLogW"
@@ -73,7 +68,6 @@ pub extern "C" fn msi_enable_log_w(dw_log_mode : UInt32, sz_log_file : UInt64, d
 /// Win32 API `MsiEnumComponentsW` (`msi.dll`).
 /// The MsiEnumComponents function enumerates the installed components for all products. This function retrieves one component code each time it is called. (Unicode)
 /// - `lp_component_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumcomponentsw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_components_w(i_component_index : UInt32, lp_component_buf : UInt64) -> UInt32 = "MsiEnumComponentsW"
@@ -84,7 +78,6 @@ pub extern "C" fn msi_enum_components_w(i_component_index : UInt32, lp_component
 /// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_feature_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_parent_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumfeaturesw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_features_w(sz_product : UInt64, i_feature_index : UInt32, lp_feature_buf : UInt64, lp_parent_buf : UInt64) -> UInt32 = "MsiEnumFeaturesW"
@@ -93,7 +86,6 @@ pub extern "C" fn msi_enum_features_w(sz_product : UInt64, i_feature_index : UIn
 /// Win32 API `MsiEnumProductsW` (`msi.dll`).
 /// The MsiEnumProducts function enumerates through all the products currently advertised or installed. Products that are installed in both the per-user and per-machine installation context and advertisements are enumerated. (Unicode)
 /// - `lp_product_buf`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msienumproductsw>
 #cfg(platform="windows")
 pub extern "C" fn msi_enum_products_w(i_product_index : UInt32, lp_product_buf : UInt64) -> UInt32 = "MsiEnumProductsW"
@@ -105,7 +97,6 @@ pub extern "C" fn msi_enum_products_w(i_product_index : UInt32, lp_product_buf :
 /// - `sz_component`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_path_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetcomponentpathw>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_component_path_w(sz_product : UInt64, sz_component : UInt64, lp_path_buf : UInt64, pcch_buf : UInt64) -> Int32 = "MsiGetComponentPathW"
@@ -115,7 +106,6 @@ pub extern "C" fn msi_get_component_path_w(sz_product : UInt64, sz_component : U
 /// The MsiGetFileHash function takes the path to a file and returns a 128-bit hash of that file. Authoring tools may use MsiGetFileHash to obtain the file hash needed to populate the MsiFileHash table. (Unicode)
 /// - `sz_file_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `p_hash`: `*MSIFILEHASHINFO` (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetfilehashw>
 #cfg(platform="windows")
 #borrow(p_hash)
@@ -129,7 +119,6 @@ pub extern "C" fn msi_get_file_hash_w(sz_file_path : UInt64, dw_options : UInt32
 /// - `pcch_version_buf`: ptr (addr; optional, 0=NULL)
 /// - `lp_lang_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_lang_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetfileversionw>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_file_version_w(sz_file_path : UInt64, lp_version_buf : UInt64, pcch_version_buf : UInt64, lp_lang_buf : UInt64, pcch_lang_buf : UInt64) -> UInt32 = "MsiGetFileVersionW"
@@ -141,7 +130,6 @@ pub extern "C" fn msi_get_file_version_w(sz_file_path : UInt64, lp_version_buf :
 /// - `sz_attribute`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_value_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_value_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetproductinfow>
 #cfg(platform="windows")
 pub extern "C" fn msi_get_product_info_w(sz_product : UInt64, sz_attribute : UInt64, lp_value_buf : UInt64, pcch_value_buf : UInt64) -> UInt32 = "MsiGetProductInfoW"
@@ -151,7 +139,6 @@ pub extern "C" fn msi_get_product_info_w(sz_product : UInt64, sz_attribute : UIn
 /// Installs or uninstalls a product. (MsiInstallProductW)
 /// - `sz_package_path`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `sz_command_line`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiinstallproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_install_product_w(sz_package_path : UInt64, sz_command_line : UInt64) -> UInt32 = "MsiInstallProductW"
@@ -162,7 +149,6 @@ pub extern "C" fn msi_install_product_w(sz_package_path : UInt64, sz_command_lin
 /// - `sz_component`: pointer typedef `PWSTR` (addr; 0=NULL)
 /// - `lp_path_buf`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `pcch_buf`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msilocatecomponentw>
 #cfg(platform="windows")
 pub extern "C" fn msi_locate_component_w(sz_component : UInt64, lp_path_buf : UInt64, pcch_buf : UInt64) -> Int32 = "MsiLocateComponentW"
@@ -171,7 +157,6 @@ pub extern "C" fn msi_locate_component_w(sz_component : UInt64, lp_path_buf : UI
 /// Win32 API `MsiQueryProductStateW` (`msi.dll`).
 /// The MsiQueryProductState function returns the installed state for a product. (Unicode)
 /// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiqueryproductstatew>
 #cfg(platform="windows")
 pub extern "C" fn msi_query_product_state_w(sz_product : UInt64) -> Int32 = "MsiQueryProductStateW"
@@ -180,7 +165,6 @@ pub extern "C" fn msi_query_product_state_w(sz_product : UInt64) -> Int32 = "Msi
 /// Win32 API `MsiReinstallProductW` (`msi.dll`).
 /// Reinstalls products. (Unicode)
 /// - `sz_product`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msireinstallproductw>
 #cfg(platform="windows")
 pub extern "C" fn msi_reinstall_product_w(sz_product : UInt64, sz_reinstall_mode : UInt32) -> UInt32 = "MsiReinstallProductW"
@@ -189,7 +173,6 @@ pub extern "C" fn msi_reinstall_product_w(sz_product : UInt64, sz_reinstall_mode
 /// Win32 API `MsiSetInternalUI` (`msi.dll`).
 /// The MsiSetInternalUI function enables the installer's internal user interface. Then this user interface is used for all subsequent calls to user-interface-generating installer functions in this process. For more information, see User Interface Levels.
 /// - `ph_wnd`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msisetinternalui>
 #cfg(platform="windows")
 pub extern "C" fn msi_set_internal_ui(dw_ui_level : Int32, ph_wnd : UInt64) -> Int32 = "MsiSetInternalUI"
@@ -198,7 +181,6 @@ pub extern "C" fn msi_set_internal_ui(dw_ui_level : Int32, ph_wnd : UInt64) -> I
 /// Win32 API `MsiVerifyPackageW` (`msi.dll`).
 /// The MsiVerifyPackage function verifies that the given file is an installation package. (Unicode)
 /// - `sz_package_path`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msiverifypackagew>
 #cfg(platform="windows")
 pub extern "C" fn msi_verify_package_w(sz_package_path : UInt64) -> UInt32 = "MsiVerifyPackageW"

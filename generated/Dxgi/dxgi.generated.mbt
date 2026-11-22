@@ -1093,7 +1093,6 @@ pub extern "C" fn create_dxgi_factory(riid : Bytes, pp_factory : Bytes) -> Int32
 /// Creates a DXGI 1.1 factory that you can use to generate other DXGI objects.
 /// - `riid`: `*Guid` (buffer)
 /// - `pp_factory`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory1>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
@@ -1104,7 +1103,6 @@ pub extern "C" fn create_dxgi_factory1(riid : Bytes, pp_factory : Bytes) -> Int3
 /// Creates a DXGI 1.3 factory that you can use to generate other DXGI objects.
 /// - `riid`: `*Guid` (buffer)
 /// - `pp_factory`: ptr (buffer)
-/// - Since: Windows 8.1
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2>
 #cfg(platform="windows")
 #borrow(riid, pp_factory)
@@ -1113,7 +1111,6 @@ pub extern "C" fn create_dxgi_factory2(flags : UInt32, riid : Bytes, pp_factory 
 ///|
 /// Win32 API `DXGIDeclareAdapterRemovalSupport` (`dxgi.dll`).
 /// Allows a process to indicate that it's resilient to any of its graphics devices being removed.
-/// - Since: Windows 10 1803 (build 17134)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-dxgideclareadapterremovalsupport>
 #cfg(platform="windows")
 pub extern "C" fn dxgi_declare_adapter_removal_support() -> Int32 = "DXGIDeclareAdapterRemovalSupport"
@@ -1202,6 +1199,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIAdapter with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIAdapter::iid / IDXGIAdapter::from_com_ptr")
 pub extend IDXGIAdapter with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIAdapter with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1418,6 +1420,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIAdapter1::iid / IDXGIAdapter1::from_com_ptr")
 pub extend IDXGIAdapter1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1642,6 +1649,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIDevice::iid / IDXGIDevice::from_com_ptr")
 pub extend IDXGIDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1886,6 +1898,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIDevice1::iid / IDXGIDevice1::from_com_ptr")
 pub extend IDXGIDevice1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIDevice1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2153,6 +2170,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory with com_from_ptr(p) {
 pub extend IDXGIFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIFactory::query_interface(self : IDXGIFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2403,6 +2425,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIFactory1::iid / IDXGIFactory1::from_com_ptr")
 pub extend IDXGIFactory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2670,6 +2697,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIFactory2::iid / IDXGIFactory2::from_com_ptr")
 pub extend IDXGIFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIFactory2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3101,6 +3133,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIObject with com_from_ptr(p) {
 pub extend IDXGIObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDXGIObject with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIObject::query_interface(self : IDXGIObject, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3269,6 +3306,11 @@ pub impl @Win32Runtime.ComInterface for IDXGIOutput with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIOutput::iid / IDXGIOutput::from_com_ptr")
 pub extend IDXGIOutput with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGIOutput with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3608,6 +3650,11 @@ pub impl @Win32Runtime.ComInterface for IDXGISurface with com_from_ptr(p) {
 pub extend IDXGISurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDXGISurface with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGISurface::query_interface(self : IDXGISurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -3825,6 +3872,11 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain::iid / IDXGISwapChain::from_com_ptr")
 pub extend IDXGISwapChain with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4160,6 +4212,11 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain1::iid / IDXGISwapChain1::from_com_ptr")
 pub extend IDXGISwapChain1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4644,6 +4701,11 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain3::iid / IDXGISwapChain3::from_com_ptr")
 pub extend IDXGISwapChain3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

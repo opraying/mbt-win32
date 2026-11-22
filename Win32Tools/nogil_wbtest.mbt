@@ -8,6 +8,7 @@ fn nogil_test_ir() -> UnitIr {
         name: "WaitForSingleObject",
         dll: "KERNEL32.dll",
         ret: ty_named("u4", "WAIT_EVENT"),
+        ret_flags: 0,
         params: [
           make_param("hHandle", ty_named("usize", "HANDLE")),
           make_param("dwMilliseconds", ty_simple("u4")),
@@ -17,6 +18,7 @@ fn nogil_test_ir() -> UnitIr {
         name: "GetMessageW",
         dll: "USER32.dll",
         ret: ty_named("i4", "BOOL"),
+        ret_flags: 0,
         params: [
           make_param("lpMsg", ty_ptr(ty_valuetype("MSG")), flags=PARAM_FLAG_OUT),
           make_param("hWnd", ty_named("usize", "HWND")),
@@ -28,12 +30,14 @@ fn nogil_test_ir() -> UnitIr {
         name: "Sleep",
         dll: "KERNEL32.dll",
         ret: ty_void(),
+        ret_flags: 0,
         params: [make_param("dwMilliseconds", ty_simple("u4"))],
       },
       {
         name: "SetEvent",
         dll: "KERNEL32.dll",
         ret: ty_named("i4", "BOOL"),
+        ret_flags: 0,
         params: [make_param("hEvent", ty_named("usize", "HANDLE"))],
       },
     ],

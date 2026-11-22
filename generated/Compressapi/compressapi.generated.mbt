@@ -127,7 +127,6 @@ pub const ELEM_SIZE_CCAB_szDisk : Int = 1
 ///|
 /// Win32 API `CloseCompressor` (`Cabinet.dll`).
 /// Call to close an open COMPRESSOR_HANDLE.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closecompressor>
 #cfg(platform="windows")
 pub extern "C" fn close_compressor_sys(compressor_handle : UInt64) -> Int32 = "CloseCompressor"
@@ -135,7 +134,6 @@ pub extern "C" fn close_compressor_sys(compressor_handle : UInt64) -> Int32 = "C
 ///|
 /// Win32 API `CloseDecompressor` (`Cabinet.dll`).
 /// Call to close an open DECOMPRESSOR_HANDLE.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closedecompressor>
 #cfg(platform="windows")
 pub extern "C" fn close_decompressor_sys(decompressor_handle : UInt64) -> Int32 = "CloseDecompressor"
@@ -146,7 +144,6 @@ pub extern "C" fn close_decompressor_sys(decompressor_handle : UInt64) -> Int32 
 /// - `uncompressed_data`: ptr (addr; optional, 0=NULL)
 /// - `compressed_buffer`: ptr (addr; optional, 0=NULL)
 /// - `compressed_data_size`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress>
 #cfg(platform="windows")
 #borrow(compressed_data_size)
@@ -157,7 +154,6 @@ pub extern "C" fn compress_sys(compressor_handle : UInt64, uncompressed_data : U
 /// Generates a new COMPRESSOR_HANDLE.
 /// - `allocation_routines`: `*COMPRESS_ALLOCATION_ROUTINES` (addr; optional, 0=NULL)
 /// - `compressor_handle`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor>
 #cfg(platform="windows")
 #borrow(compressor_handle)
@@ -168,7 +164,6 @@ pub extern "C" fn create_compressor_sys(algorithm : UInt32, allocation_routines 
 /// Generates a new DECOMPRESSOR_HANDLE.
 /// - `allocation_routines`: `*COMPRESS_ALLOCATION_ROUTINES` (addr; optional, 0=NULL)
 /// - `decompressor_handle`: ptr (buffer)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor>
 #cfg(platform="windows")
 #borrow(decompressor_handle)
@@ -180,7 +175,6 @@ pub extern "C" fn create_decompressor_sys(algorithm : UInt32, allocation_routine
 /// - `compressed_data`: ptr (addr; optional, 0=NULL)
 /// - `uncompressed_buffer`: ptr (addr; optional, 0=NULL)
 /// - `uncompressed_data_size`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress>
 #cfg(platform="windows")
 pub extern "C" fn decompress_sys(decompressor_handle : UInt64, compressed_data : UInt64, compressed_data_size : UInt64, uncompressed_buffer : UInt64, uncompressed_buffer_size : UInt64, uncompressed_data_size : UInt64) -> Int32 = "Decompress"
@@ -256,7 +250,6 @@ pub extern "C" fn fci_flush_folder(hfci : UInt64, pfnfcignc : UInt64, pfnfcis : 
 /// - `pfnfdin`: callback `PFNFDINOTIFY` (code address)
 /// - `pfnfdid`: callback `PFNFDIDECRYPT` (code address)
 /// - `pv_user`: ptr (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicopy>
 #cfg(platform="windows")
 pub extern "C" fn fdi_copy(hfdi : UInt64, psz_cabinet : UInt64, psz_cab_path : UInt64, flags : Int32, pfnfdin : UInt64, pfnfdid : UInt64, pv_user : UInt64) -> Int32 = "FDICopy"
@@ -272,7 +265,6 @@ pub extern "C" fn fdi_copy(hfdi : UInt64, psz_cabinet : UInt64, psz_cab_path : U
 /// - `pfnclose`: callback `PFNCLOSE` (code address)
 /// - `pfnseek`: callback `PFNSEEK` (code address)
 /// - `perf`: `*ERF` (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicreate>
 #cfg(platform="windows")
 #borrow(perf)
@@ -282,7 +274,6 @@ pub extern "C" fn fdi_create(pfnalloc : UInt64, pfnfree : UInt64, pfnopen : UInt
 /// Win32 API `FDIDestroy` (`Cabinet.dll`).
 /// The FDIDestroy function deletes an open FDI context.
 /// - `hfdi`: ptr (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdidestroy>
 #cfg(platform="windows")
 pub extern "C" fn fdi_destroy(hfdi : UInt64) -> Int32 = "FDIDestroy"
@@ -292,7 +283,6 @@ pub extern "C" fn fdi_destroy(hfdi : UInt64) -> Int32 = "FDIDestroy"
 /// The FDIIsCabinet function determines whether a file is a cabinet and, if it is, returns information about it.
 /// - `hfdi`: ptr (addr; 0=NULL)
 /// - `pfdici`: `*FDICABINETINFO` (addr; optional, 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdiiscabinet>
 #cfg(platform="windows")
 pub extern "C" fn fdi_is_cabinet(hfdi : UInt64, hf : Int64, pfdici : UInt64) -> Int32 = "FDIIsCabinet"
@@ -310,7 +300,6 @@ pub extern "C" fn fdi_truncate_cabinet(hfdi : UInt64, psz_cabinet_name : UInt64,
 /// Win32 API `QueryCompressorInformation` (`Cabinet.dll`).
 /// Queries a compressor for information for a particular compression algorithm.
 /// - `compress_information`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn query_compressor_information_sys(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryCompressorInformation"
@@ -319,7 +308,6 @@ pub extern "C" fn query_compressor_information_sys(compressor_handle : UInt64, c
 /// Win32 API `QueryDecompressorInformation` (`Cabinet.dll`).
 /// Use this function to query information about a particular compression algorithm.
 /// - `compress_information`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn query_decompressor_information_sys(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "QueryDecompressorInformation"
@@ -327,7 +315,6 @@ pub extern "C" fn query_decompressor_information_sys(decompressor_handle : UInt6
 ///|
 /// Win32 API `ResetCompressor` (`Cabinet.dll`).
 /// Prepares the compressor for the compression of a new stream.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetcompressor>
 #cfg(platform="windows")
 pub extern "C" fn reset_compressor_sys(compressor_handle : UInt64) -> Int32 = "ResetCompressor"
@@ -335,7 +322,6 @@ pub extern "C" fn reset_compressor_sys(compressor_handle : UInt64) -> Int32 = "R
 ///|
 /// Win32 API `ResetDecompressor` (`Cabinet.dll`).
 /// Prepares the decompressor for the decompression of a new stream.
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetdecompressor>
 #cfg(platform="windows")
 pub extern "C" fn reset_decompressor_sys(decompressor_handle : UInt64) -> Int32 = "ResetDecompressor"
@@ -344,7 +330,6 @@ pub extern "C" fn reset_decompressor_sys(decompressor_handle : UInt64) -> Int32 
 /// Win32 API `SetCompressorInformation` (`Cabinet.dll`).
 /// Sets information in a compressor for a particular compression algorithm.
 /// - `compress_information`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setcompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_compressor_information_sys(compressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetCompressorInformation"
@@ -353,7 +338,6 @@ pub extern "C" fn set_compressor_information_sys(compressor_handle : UInt64, com
 /// Win32 API `SetDecompressorInformation` (`Cabinet.dll`).
 /// Sets information in a decompressor for a particular compression algorithm.
 /// - `compress_information`: ptr (addr; 0=NULL)
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setdecompressorinformation>
 #cfg(platform="windows")
 pub extern "C" fn set_decompressor_information_sys(decompressor_handle : UInt64, compress_information_class : Int32, compress_information : UInt64, compress_information_size : UInt64) -> Int32 = "SetDecompressorInformation"

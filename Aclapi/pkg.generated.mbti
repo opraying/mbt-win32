@@ -110,7 +110,7 @@ pub fn get_inheritance_source(String, Int32, UInt32, Bool, UInt32, Bytes, Bytes,
 
 pub fn get_named_security_info(String, Int32, UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
 
-pub fn get_security_info(UInt64, Int32, UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
+pub fn get_security_info(@Win32Runtime.OwnedHandle, Int32, UInt32) -> (UInt64, UInt64, UInt64, UInt64, UInt64) raise @Win32Runtime.Win32Failure
 
 pub fn lookup_security_descriptor_parts(UInt64) -> (UInt64, UInt64, UInt32, UInt64, UInt32, UInt64) raise @Win32Runtime.Win32Failure
 
@@ -118,7 +118,7 @@ pub fn set_entries_in_acl(UInt32, list_of_explicit_entries? : UInt64, old_acl? :
 
 pub fn set_named_security_info(String, Int32, UInt32, psid_owner? : UInt64, psid_group? : UInt64, dacl? : UInt64, sacl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
-pub fn set_security_info(UInt64, Int32, UInt32, psid_owner? : UInt64, psid_group? : UInt64, dacl? : UInt64, sacl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn set_security_info(@Win32Runtime.OwnedHandle, Int32, UInt32, psid_owner? : UInt64, psid_group? : UInt64, dacl? : UInt64, sacl? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn try_build_explicit_access_with_name_a(Bytes, UInt64, UInt32, Int32, UInt32) -> Result[Unit, UInt32]
 

@@ -52,7 +52,7 @@ pub fn txf_log_record_get_file_name(UInt64, UInt32, FixedArray[Byte], Bytes, txf
 
 pub fn txf_log_record_get_generic_type(UInt64, UInt32) -> (UInt32, Int64)?
 
-pub fn txf_read_metadata_info(UInt64, Bytes, Bytes, Bytes) -> UInt32?
+pub fn txf_read_metadata_info(@Win32Runtime.OwnedHandle, Bytes, Bytes, Bytes) -> UInt32?
 
 // Errors
 

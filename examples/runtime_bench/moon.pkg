@@ -1,6 +1,5 @@
 import {
   "opraying/win32/Win32Runtime",
-  "opraying/win32/Win32Async",
   "opraying/win32/Roapi",
   "opraying/win32/Sysinfoapi",
   "opraying/win32/Processthreadsapi",

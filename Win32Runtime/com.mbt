@@ -925,6 +925,20 @@ pub fn PropertyKey::from_bytes(b : Bytes, off? : Int = 0) -> PropertyKey? {
 }
 
 ///|
+/// Trait implemented by COM/WinRT objects and wrappers exposing a borrowed `ComPtr`.
+pub(open) trait AsComPtr {
+  as_com_ptr(Self) -> ComPtr
+}
+
+///|
+pub impl AsComPtr for ComPtr with as_com_ptr(self) {
+  self
+}
+
+///|
+pub extend ComPtr with AsComPtr::{as_com_ptr}
+
+///|
 /// Trait implemented by generated COM interface wrappers to enable generic
 /// `com_cast` / `ComPtr::query_as[T]`.
 pub(open) trait ComInterface {

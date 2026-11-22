@@ -36,7 +36,7 @@ pub const WIN32_PACKAGE : String = "Minidumpapiset"
 
 pub fn mini_dump_read_dump_stream(UInt64, UInt32) -> (UInt64, UInt64, UInt32)?
 
-pub fn mini_dump_write_dump(UInt64, UInt32, UInt64, Int32, exception_param? : UInt64, user_stream_param? : UInt64, callback_param? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn mini_dump_write_dump(@Win32Runtime.OwnedHandle, UInt32, @Win32Runtime.OwnedHandle, Int32, exception_param? : UInt64, user_stream_param? : UInt64, callback_param? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn read_dump_stream(UInt64, UInt32, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]

@@ -91,6 +91,11 @@ pub impl @Win32Runtime.ComInterface for IPersistFile with com_from_ptr(p) {
 pub extend IPersistFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IPersistFile with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IPersistFile::query_interface(self : IPersistFile, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)

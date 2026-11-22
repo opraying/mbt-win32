@@ -2,6 +2,9 @@
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/raw_fd",
+  "moonbitlang/core/async/types",
   "opraying/win32/Errhandlingapi",
   "opraying/win32/Foundation",
 }
@@ -9,6 +12,11 @@ import {
 supported_targets = "native"
 
 options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/raw_fd",
+    "moonbitlang/core/async/types",
+  ],
   "native-stub": [ "ptr.c", "runtime.c", "winrt_async.c", "winrt_event.c", "com_object.c", "availability.c", "ole_types.c" ],
   link: {
     "native": {
@@ -18,3 +26,6 @@ options(
     },
   },
 )
+
+// @types is used only by the #cfg(platform="windows") descriptor conversion.
+warnings = "-unused_package"

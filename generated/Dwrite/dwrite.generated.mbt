@@ -1140,7 +1140,6 @@ pub const DWRITE_WORD_WRAPPING_WRAP : Int32 = 0
 /// Creates a DirectWrite factory object that is used for subsequent creation of individual DirectWrite objects.
 /// - `iid`: `*Guid` (buffer)
 /// - `factory`: ptr (buffer)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwrite/nf-dwrite-dwritecreatefactory>
 #cfg(platform="windows")
 #borrow(iid, factory)
@@ -1230,6 +1229,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory::iid / IDWriteFactory::from_com_ptr")
 pub extend IDWriteFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -1704,6 +1708,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory1 with com_from_ptr(p) {
 pub extend IDWriteFactory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory1 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDWriteFactory1::query_interface(self : IDWriteFactory1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -2174,6 +2183,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory2 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory2::iid / IDWriteFactory2::from_com_ptr")
 pub extend IDWriteFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -2731,6 +2745,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory3::iid / IDWriteFactory3::from_com_ptr")
 pub extend IDWriteFactory3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -3439,6 +3458,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory4 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory4::iid / IDWriteFactory4::from_com_ptr")
 pub extend IDWriteFactory4 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory4 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4167,6 +4191,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory5 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory5::iid / IDWriteFactory5::from_com_ptr")
 pub extend IDWriteFactory5 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFactory5 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -4971,6 +5000,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontCollection with com_from_ptr(
 pub extend IDWriteFontCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDWriteFontCollection::query_interface(self : IDWriteFontCollection, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -5144,6 +5178,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFace with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFontFace::iid / IDWriteFontFace::from_com_ptr")
 pub extend IDWriteFontFace with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFace with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -5438,6 +5477,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFace3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFontFace3::iid / IDWriteFontFace3::from_com_ptr")
 pub extend IDWriteFontFace3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFace3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6058,6 +6102,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFallback with com_from_ptr(p)
 pub extend IDWriteFontFallback with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFallback with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDWriteFontFallback::query_interface(self : IDWriteFontFallback, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -6189,6 +6238,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteInMemoryFontFileLoader with com_f
 ///|
 #deprecated("use IDWriteInMemoryFontFileLoader::iid / IDWriteInMemoryFontFileLoader::from_com_ptr")
 pub extend IDWriteInMemoryFontFileLoader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteInMemoryFontFileLoader with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6341,6 +6395,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteInlineObject with com_from_ptr(p)
 ///|
 #deprecated("use IDWriteInlineObject::iid / IDWriteInlineObject::from_com_ptr")
 pub extend IDWriteInlineObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteInlineObject with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6514,6 +6573,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteLocalizedStrings with com_from_pt
 ///|
 #deprecated("use IDWriteLocalizedStrings::iid / IDWriteLocalizedStrings::from_com_ptr")
 pub extend IDWriteLocalizedStrings with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteLocalizedStrings with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -6718,6 +6782,11 @@ pub impl @Win32Runtime.ComInterface for IDWritePixelSnapping with com_from_ptr(p
 pub extend IDWritePixelSnapping with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDWritePixelSnapping with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDWritePixelSnapping::query_interface(self : IDWritePixelSnapping, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -6873,6 +6942,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextFormat with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteTextFormat::iid / IDWriteTextFormat::from_com_ptr")
 pub extend IDWriteTextFormat with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTextFormat with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -7276,6 +7350,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextLayout with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteTextLayout::iid / IDWriteTextLayout::from_com_ptr")
 pub extend IDWriteTextLayout with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
@@ -8303,6 +8382,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextLayout1 with com_from_ptr(p) 
 pub extend IDWriteTextLayout1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout1 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDWriteTextLayout1::query_interface(self : IDWriteTextLayout1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   self.ptr.query_interface(iid)
@@ -9302,6 +9386,11 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextRenderer with com_from_ptr(p)
 ///|
 #deprecated("use IDWriteTextRenderer::iid / IDWriteTextRenderer::from_com_ptr")
 pub extend IDWriteTextRenderer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDWriteTextRenderer with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.

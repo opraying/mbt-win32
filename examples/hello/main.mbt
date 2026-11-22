@@ -24,7 +24,7 @@ fn smoke() -> Unit {
     println("CreateEventW=\{ev}")
     @Synchapi.set_event(ev)
     println("SetEvent=ok")
-    let wr = @Synchapi.wait(ev, 1000U)
+    let wr = @Synchapi.wait(ev.raw(), 1000U)
     println("WaitForSingleObject=\{wr}")
     @Handleapi.close_handle(ev)
     println("CloseHandle=ok")
@@ -34,6 +34,7 @@ fn smoke() -> Unit {
 
   @Synchapi.sleep_ms(1U)
   println("Sleep ok")
+  println("hello: ok")
 }
 
 #cfg(not(platform="windows"))
@@ -43,7 +44,7 @@ fn smoke() -> Unit {
   let _ = @Synchapi.WIN32_PACKAGE
   let _ = @Libloaderapi.WIN32_PACKAGE
   let _ = @Handleapi.WIN32_PACKAGE
-  println("hello: generate on Mac; run Typed smoke on Windows (MSVC + vcvars64)")
+  println("hello: ok")
 }
 
 ///|

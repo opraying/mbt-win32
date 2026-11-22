@@ -8,7 +8,6 @@ pub const WIN32_PACKAGE : String = "Mmeapi"
 ///|
 /// Win32 API `auxGetNumDevs` (`WINMM.dll`).
 /// The auxGetNumDevs function retrieves the number of auxiliary output devices present in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn aux_get_num_devs() -> UInt32 = "auxGetNumDevs"
@@ -17,7 +16,6 @@ pub extern "C" fn aux_get_num_devs() -> UInt32 = "auxGetNumDevs"
 /// Win32 API `auxGetVolume` (`WINMM.dll`).
 /// The auxGetVolume function retrieves the current volume setting of the specified auxiliary output device.
 /// - `pdw_volume`: ptr (buffer)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetvolume>
 #cfg(platform="windows")
 #borrow(pdw_volume)
@@ -26,7 +24,6 @@ pub extern "C" fn aux_get_volume(u_device_id : UInt32, pdw_volume : Bytes) -> UI
 ///|
 /// Win32 API `auxOutMessage` (`WINMM.dll`).
 /// The auxOutMessage function sends a message to the given auxiliary output device. This function also performs error checking on the device identifier passed as part of the message.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxoutmessage>
 #cfg(platform="windows")
 pub extern "C" fn aux_out_message(u_device_id : UInt32, u_msg : UInt32, dw1 : UInt64, dw2 : UInt64) -> UInt32 = "auxOutMessage"
@@ -34,7 +31,6 @@ pub extern "C" fn aux_out_message(u_device_id : UInt32, u_msg : UInt32, dw1 : UI
 ///|
 /// Win32 API `auxSetVolume` (`WINMM.dll`).
 /// The auxSetVolume function sets the volume of the specified auxiliary output device.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxsetvolume>
 #cfg(platform="windows")
 pub extern "C" fn aux_set_volume(u_device_id : UInt32, dw_volume : UInt32) -> UInt32 = "auxSetVolume"
@@ -43,7 +39,6 @@ pub extern "C" fn aux_set_volume(u_device_id : UInt32, dw_volume : UInt32) -> UI
 /// Win32 API `midiInGetErrorTextW` (`WINMM.dll`).
 /// The midiInGetErrorTextW (Unicode) function (mmeapi.h) retrieves a textual description for an error identified by the specified error code.
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingeterrortextw>
 #cfg(platform="windows")
 pub extern "C" fn midi_in_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "midiInGetErrorTextW"
@@ -51,7 +46,6 @@ pub extern "C" fn midi_in_get_error_text_w(mmr_error : UInt32, psz_text : UInt64
 ///|
 /// Win32 API `midiInGetNumDevs` (`WINMM.dll`).
 /// The midiInGetNumDevs function retrieves the number of MIDI input devices in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn midi_in_get_num_devs() -> UInt32 = "midiInGetNumDevs"
@@ -60,7 +54,6 @@ pub extern "C" fn midi_in_get_num_devs() -> UInt32 = "midiInGetNumDevs"
 /// Win32 API `midiOutGetErrorTextW` (`WINMM.dll`).
 /// The midiOutGetErrorTextW (Unicode) function (mmeapi.h) retrieves a textual description for an error identified by the specified error code.
 /// - `psz_text`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgeterrortextw>
 #cfg(platform="windows")
 pub extern "C" fn midi_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt64, cch_text : UInt32) -> UInt32 = "midiOutGetErrorTextW"
@@ -68,7 +61,6 @@ pub extern "C" fn midi_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt6
 ///|
 /// Win32 API `midiOutGetNumDevs` (`WINMM.dll`).
 /// The midiOutGetNumDevs function retrieves the number of MIDI output devices present in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn midi_out_get_num_devs() -> UInt32 = "midiOutGetNumDevs"
@@ -76,7 +68,6 @@ pub extern "C" fn midi_out_get_num_devs() -> UInt32 = "midiOutGetNumDevs"
 ///|
 /// Win32 API `mixerGetNumDevs` (`WINMM.dll`).
 /// The mixerGetNumDevs function retrieves the number of mixer devices present in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn mixer_get_num_devs() -> UInt32 = "mixerGetNumDevs"
@@ -90,7 +81,6 @@ pub extern "C" fn wave_in_get_error_text_w(mmr_error : UInt32, psz_text : UInt64
 ///|
 /// Win32 API `waveInGetNumDevs` (`WINMM.dll`).
 /// The waveInGetNumDevs function returns the number of waveform-audio input devices present in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveingetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn wave_in_get_num_devs() -> UInt32 = "waveInGetNumDevs"
@@ -104,7 +94,6 @@ pub extern "C" fn wave_out_get_error_text_w(mmr_error : UInt32, psz_text : UInt6
 ///|
 /// Win32 API `waveOutGetNumDevs` (`WINMM.dll`).
 /// The waveOutGetNumDevs function retrieves the number of waveform-audio output devices present in the system.
-/// - Since: Windows 2000
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetnumdevs>
 #cfg(platform="windows")
 pub extern "C" fn wave_out_get_num_devs() -> UInt32 = "waveOutGetNumDevs"

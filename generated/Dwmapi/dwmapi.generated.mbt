@@ -351,7 +351,6 @@ pub const DWMWA_WINDOW_CORNER_PREFERENCE : Int32 = 33
 ///|
 /// Win32 API `DwmAttachMilContent` (`dwmapi.dll`).
 /// This function is not implemented. (DwmAttachMilContent)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmattachmilcontent>
 #cfg(platform="windows")
 pub extern "C" fn dwm_attach_mil_content(hwnd : UInt64) -> Int32 = "DwmAttachMilContent"
@@ -360,7 +359,6 @@ pub extern "C" fn dwm_attach_mil_content(hwnd : UInt64) -> Int32 = "DwmAttachMil
 /// Win32 API `DwmDefWindowProc` (`dwmapi.dll`).
 /// Default window procedure for Desktop Window Manager (DWM) hit testing within the non-client area.
 /// - `pl_result`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdefwindowproc>
 #cfg(platform="windows")
 #borrow(pl_result)
@@ -369,7 +367,6 @@ pub extern "C" fn dwm_def_window_proc(h_wnd : UInt64, msg : UInt32, w_param : UI
 ///|
 /// Win32 API `DwmDetachMilContent` (`dwmapi.dll`).
 /// This function is not implemented. (DwmDetachMilContent)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdetachmilcontent>
 #cfg(platform="windows")
 pub extern "C" fn dwm_detach_mil_content(hwnd : UInt64) -> Int32 = "DwmDetachMilContent"
@@ -378,7 +375,6 @@ pub extern "C" fn dwm_detach_mil_content(hwnd : UInt64) -> Int32 = "DwmDetachMil
 /// Win32 API `DwmEnableBlurBehindWindow` (`dwmapi.dll`).
 /// Enables the blur effect on a specified window.
 /// - `p_blur_behind`: `*DWM_BLURBEHIND` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenableblurbehindwindow>
 #cfg(platform="windows")
 #borrow(p_blur_behind)
@@ -387,7 +383,6 @@ pub extern "C" fn dwm_enable_blur_behind_window(h_wnd : UInt64, p_blur_behind : 
 ///|
 /// Win32 API `DwmEnableComposition` (`dwmapi.dll`).
 /// Enables or disables Desktop Window Manager (DWM) composition.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablecomposition>
 #cfg(platform="windows")
 pub extern "C" fn dwm_enable_composition(u_composition_action : UInt32) -> Int32 = "DwmEnableComposition"
@@ -395,7 +390,6 @@ pub extern "C" fn dwm_enable_composition(u_composition_action : UInt32) -> Int32
 ///|
 /// Win32 API `DwmEnableMMCSS` (`dwmapi.dll`).
 /// Notifies the Desktop Window Manager (DWM) to opt in to or out of Multimedia Class Schedule Service (MMCSS) scheduling while the calling process is alive.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablemmcss>
 #cfg(platform="windows")
 pub extern "C" fn dwm_enable_mmcss(f_enable_mmcss : Int32) -> Int32 = "DwmEnableMMCSS"
@@ -404,7 +398,6 @@ pub extern "C" fn dwm_enable_mmcss(f_enable_mmcss : Int32) -> Int32 = "DwmEnable
 /// Win32 API `DwmExtendFrameIntoClientArea` (`dwmapi.dll`).
 /// Extends the window frame into the client area.
 /// - `p_mar_inset`: `*MARGINS` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmextendframeintoclientarea>
 #cfg(platform="windows")
 #borrow(p_mar_inset)
@@ -413,7 +406,6 @@ pub extern "C" fn dwm_extend_frame_into_client_area(h_wnd : UInt64, p_mar_inset 
 ///|
 /// Win32 API `DwmFlush` (`dwmapi.dll`).
 /// Issues a flush call that blocks the caller until the next present, when all of the Microsoft DirectX surface updates that are currently outstanding have been made. This compensates for very complex scenes or calling processes with very low priority.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmflush>
 #cfg(platform="windows")
 pub extern "C" fn dwm_flush() -> Int32 = "DwmFlush"
@@ -423,7 +415,6 @@ pub extern "C" fn dwm_flush() -> Int32 = "DwmFlush"
 /// Retrieves the current color used for Desktop Window Manager (DWM) glass composition.
 /// - `pcr_colorization`: ptr (buffer)
 /// - `pf_opaque_blend`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcolorizationcolor>
 #cfg(platform="windows")
 #borrow(pcr_colorization, pf_opaque_blend)
@@ -433,7 +424,6 @@ pub extern "C" fn dwm_get_colorization_color(pcr_colorization : Bytes, pf_opaque
 /// Win32 API `DwmGetCompositionTimingInfo` (`dwmapi.dll`).
 /// Retrieves the current composition timing information for a specified window.
 /// - `p_timing_info`: `*DWM_TIMING_INFO` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcompositiontiminginfo>
 #cfg(platform="windows")
 #borrow(p_timing_info)
@@ -445,7 +435,6 @@ pub extern "C" fn dwm_get_composition_timing_info(hwnd : UInt64, p_timing_info :
 /// - `pf_is_remoting`: ptr (buffer)
 /// - `pf_is_connected`: ptr (buffer)
 /// - `p_dw_generation`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgettransportattributes>
 #cfg(platform="windows")
 #borrow(pf_is_remoting, pf_is_connected, p_dw_generation)
@@ -456,7 +445,6 @@ pub extern "C" fn dwm_get_transport_attributes(pf_is_remoting : Bytes, pf_is_con
 /// This function was part of an experimental feature that was never implemented in Windows. It has no effect and should not be used.
 /// - `app_window`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `value`: ptr (buffer)
-/// - Since: Windows 10 1803 (build 17134)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetunmettabrequirements>
 #cfg(platform="windows")
 #borrow(value)
@@ -466,7 +454,6 @@ pub extern "C" fn dwm_get_unmet_tab_requirements(app_window : UInt64, value : By
 /// Win32 API `DwmGetWindowAttribute` (`dwmapi.dll`).
 /// Retrieves the current value of a specified Desktop Window Manager (DWM) attribute applied to a window.
 /// - `pv_attribute`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetwindowattribute>
 #cfg(platform="windows")
 pub extern "C" fn dwm_get_window_attribute(hwnd : UInt64, dw_attribute : UInt32, pv_attribute : UInt64, cb_attribute : UInt32) -> Int32 = "DwmGetWindowAttribute"
@@ -474,7 +461,6 @@ pub extern "C" fn dwm_get_window_attribute(hwnd : UInt64, dw_attribute : UInt32,
 ///|
 /// Win32 API `DwmInvalidateIconicBitmaps` (`dwmapi.dll`).
 /// Called by an application to indicate that all previously provided iconic bitmaps from a window, both thumbnails and peek representations, should be refreshed.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwminvalidateiconicbitmaps>
 #cfg(platform="windows")
 pub extern "C" fn dwm_invalidate_iconic_bitmaps(hwnd : UInt64) -> Int32 = "DwmInvalidateIconicBitmaps"
@@ -483,7 +469,6 @@ pub extern "C" fn dwm_invalidate_iconic_bitmaps(hwnd : UInt64) -> Int32 = "DwmIn
 /// Win32 API `DwmIsCompositionEnabled` (`dwmapi.dll`).
 /// Obtains a value that indicates whether Desktop Window Manager (DWM) composition is enabled. Applications on machines running Windows 7 or earlier can listen for composition state changes by handling the WM_DWMCOMPOSITIONCHANGED notification.
 /// - `pf_enabled`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmiscompositionenabled>
 #cfg(platform="windows")
 #borrow(pf_enabled)
@@ -493,7 +478,6 @@ pub extern "C" fn dwm_is_composition_enabled(pf_enabled : Bytes) -> Int32 = "Dwm
 /// Win32 API `DwmQueryThumbnailSourceSize` (`dwmapi.dll`).
 /// Retrieves the source size of the Desktop Window Manager (DWM) thumbnail.
 /// - `p_size`: `*SIZE` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmquerythumbnailsourcesize>
 #cfg(platform="windows")
 #borrow(p_size)
@@ -503,7 +487,6 @@ pub extern "C" fn dwm_query_thumbnail_source_size(h_thumbnail : Int64, p_size : 
 /// Win32 API `DwmRegisterThumbnail` (`dwmapi.dll`).
 /// Creates a Desktop Window Manager (DWM) thumbnail relationship between the destination and source windows.
 /// - `ph_thumbnail_id`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmregisterthumbnail>
 #cfg(platform="windows")
 #borrow(ph_thumbnail_id)
@@ -513,7 +496,6 @@ pub extern "C" fn dwm_register_thumbnail(hwnd_destination : UInt64, hwnd_source 
 /// Win32 API `DwmSetIconicLivePreviewBitmap` (`dwmapi.dll`).
 /// Sets a static, iconic bitmap to display a live preview (also known as a Peek preview) of a window or tab. The taskbar can use this bitmap to show a full-sized preview of a window or tab.
 /// - `ppt_client`: `*POINT` (addr; optional, 0=NULL)
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticoniclivepreviewbitmap>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_iconic_live_preview_bitmap(hwnd : UInt64, hbmp : UInt64, ppt_client : UInt64, dw_sit_flags : UInt32) -> Int32 = "DwmSetIconicLivePreviewBitmap"
@@ -521,7 +503,6 @@ pub extern "C" fn dwm_set_iconic_live_preview_bitmap(hwnd : UInt64, hbmp : UInt6
 ///|
 /// Win32 API `DwmSetIconicThumbnail` (`dwmapi.dll`).
 /// Sets a static, iconic bitmap on a window or tab to use as a thumbnail representation. The taskbar can use this bitmap as a thumbnail switch target for the window or tab.
-/// - Since: Windows 7
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticonicthumbnail>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_iconic_thumbnail(hwnd : UInt64, hbmp : UInt64, dw_sit_flags : UInt32) -> Int32 = "DwmSetIconicThumbnail"
@@ -530,7 +511,6 @@ pub extern "C" fn dwm_set_iconic_thumbnail(hwnd : UInt64, hbmp : UInt64, dw_sit_
 /// Win32 API `DwmSetWindowAttribute` (`dwmapi.dll`).
 /// Sets the value of Desktop Window Manager (DWM) non-client rendering attributes for a window.
 /// - `pv_attribute`: ptr (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetwindowattribute>
 #cfg(platform="windows")
 pub extern "C" fn dwm_set_window_attribute(hwnd : UInt64, dw_attribute : UInt32, pv_attribute : UInt64, cb_attribute : UInt32) -> Int32 = "DwmSetWindowAttribute"
@@ -538,7 +518,6 @@ pub extern "C" fn dwm_set_window_attribute(hwnd : UInt64, dw_attribute : UInt32,
 ///|
 /// Win32 API `DwmTransitionOwnedWindow` (`dwmapi.dll`).
 /// Coordinates the animations of tool windows with the Desktop Window Manager (DWM).
-/// - Since: Windows 8
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtransitionownedwindow>
 #cfg(platform="windows")
 pub extern "C" fn dwm_transition_owned_window(hwnd : UInt64, target : Int32) -> Int32 = "DwmTransitionOwnedWindow"
@@ -546,7 +525,6 @@ pub extern "C" fn dwm_transition_owned_window(hwnd : UInt64, target : Int32) -> 
 ///|
 /// Win32 API `DwmUnregisterThumbnail` (`dwmapi.dll`).
 /// Removes a Desktop Window Manager (DWM) thumbnail relationship created by the DwmRegisterThumbnail function.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmunregisterthumbnail>
 #cfg(platform="windows")
 pub extern "C" fn dwm_unregister_thumbnail(h_thumbnail_id : Int64) -> Int32 = "DwmUnregisterThumbnail"
@@ -555,7 +533,6 @@ pub extern "C" fn dwm_unregister_thumbnail(h_thumbnail_id : Int64) -> Int32 = "D
 /// Win32 API `DwmUpdateThumbnailProperties` (`dwmapi.dll`).
 /// Updates the properties for a Desktop Window Manager (DWM) thumbnail.
 /// - `ptn_properties`: `*DWM_THUMBNAIL_PROPERTIES` (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmupdatethumbnailproperties>
 #cfg(platform="windows")
 #borrow(ptn_properties)

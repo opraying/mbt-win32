@@ -27,7 +27,6 @@ pub const OFF_RECT_bottom : Int = 12
 ///|
 /// Win32 API `BufferedPaintInit` (`UXTHEME.dll`).
 /// Initialize buffered painting for the current thread.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-bufferedpaintinit>
 #cfg(platform="windows")
 pub extern "C" fn buffered_paint_init_sys() -> Int32 = "BufferedPaintInit"
@@ -35,7 +34,6 @@ pub extern "C" fn buffered_paint_init_sys() -> Int32 = "BufferedPaintInit"
 ///|
 /// Win32 API `BufferedPaintUnInit` (`UXTHEME.dll`).
 /// Closes down buffered painting for the current thread. Called once for each call to BufferedPaintInit after calls to BeginBufferedPaint are no longer needed.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-bufferedpaintuninit>
 #cfg(platform="windows")
 pub extern "C" fn buffered_paint_un_init_sys() -> Int32 = "BufferedPaintUnInit"
@@ -43,7 +41,6 @@ pub extern "C" fn buffered_paint_un_init_sys() -> Int32 = "BufferedPaintUnInit"
 ///|
 /// Win32 API `CloseThemeData` (`UXTHEME.dll`).
 /// Closes the theme data handle.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-closethemedata>
 #cfg(platform="windows")
 pub extern "C" fn close_theme_data_sys(h_theme : UInt64) -> Int32 = "CloseThemeData"
@@ -52,7 +49,6 @@ pub extern "C" fn close_theme_data_sys(h_theme : UInt64) -> Int32 = "CloseThemeD
 /// Win32 API `DrawThemeParentBackground` (`UXTHEME.dll`).
 /// Draws the part of a parent control that is covered by a partially-transparent or alpha-blended child control.
 /// - `prc`: `*RECT` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-drawthemeparentbackground>
 #cfg(platform="windows")
 pub extern "C" fn draw_theme_parent_background_sys(hwnd : UInt64, hdc : UInt64, prc : UInt64) -> Int32 = "DrawThemeParentBackground"
@@ -60,7 +56,6 @@ pub extern "C" fn draw_theme_parent_background_sys(hwnd : UInt64, hdc : UInt64, 
 ///|
 /// Win32 API `EnableTheming` (`UxTheme.dll`).
 /// Windows Vista through Windows 7:_Enables or disables visual styles for the current user in the current and later sessions.Windows 8 and later:_This function does nothing. Visual styles are always enabled in Windows 8 and later.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-enabletheming>
 #cfg(platform="windows")
 pub extern "C" fn enable_theming_sys(f_enable : Int32) -> Int32 = "EnableTheming"
@@ -68,7 +63,6 @@ pub extern "C" fn enable_theming_sys(f_enable : Int32) -> Int32 = "EnableTheming
 ///|
 /// Win32 API `GetThemeAppProperties` (`UXTHEME.dll`).
 /// Retrieves the property flags that control how visual styles are applied in the current application.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeappproperties>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_app_properties() -> UInt32 = "GetThemeAppProperties"
@@ -77,7 +71,6 @@ pub extern "C" fn get_theme_app_properties() -> UInt32 = "GetThemeAppProperties"
 /// Win32 API `GetThemeBool` (`UxTheme.dll`).
 /// Retrieves the value of a BOOL property from the SysMetrics section of theme data.
 /// - `pf_val`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemebool>
 #cfg(platform="windows")
 #borrow(pf_val)
@@ -87,7 +80,6 @@ pub extern "C" fn get_theme_bool_sys(h_theme : UInt64, i_part_id : Int32, i_stat
 /// Win32 API `GetThemeColor` (`UXTHEME.dll`).
 /// Retrieves the value of a color property.
 /// - `p_color`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemecolor>
 #cfg(platform="windows")
 #borrow(p_color)
@@ -97,7 +89,6 @@ pub extern "C" fn get_theme_color_sys(h_theme : UInt64, i_part_id : Int32, i_sta
 /// Win32 API `GetThemeInt` (`UXTHEME.dll`).
 /// Retrieves the value of an int property.
 /// - `pi_val`: ptr (buffer)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemeint>
 #cfg(platform="windows")
 #borrow(pi_val)
@@ -106,7 +97,6 @@ pub extern "C" fn get_theme_int_sys(h_theme : UInt64, i_part_id : Int32, i_state
 ///|
 /// Win32 API `GetThemeSysBool` (`UxTheme.dll`).
 /// Retrieves the Boolean value of a system metric.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesysbool>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_sys_bool(h_theme : UInt64, i_bool_id : Int32) -> Int32 = "GetThemeSysBool"
@@ -114,7 +104,6 @@ pub extern "C" fn get_theme_sys_bool(h_theme : UInt64, i_bool_id : Int32) -> Int
 ///|
 /// Win32 API `GetThemeSysColor` (`UxTheme.dll`).
 /// Retrieves the value of a system color.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getthemesyscolor>
 #cfg(platform="windows")
 pub extern "C" fn get_theme_sys_color(h_theme : UInt64, i_color_id : Int32) -> UInt32 = "GetThemeSysColor"
@@ -122,7 +111,6 @@ pub extern "C" fn get_theme_sys_color(h_theme : UInt64, i_color_id : Int32) -> U
 ///|
 /// Win32 API `GetWindowTheme` (`UXTHEME.dll`).
 /// Retrieves a theme handle to a window that has visual styles applied.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-getwindowtheme>
 #cfg(platform="windows")
 pub extern "C" fn get_window_theme(hwnd : UInt64) -> UInt64 = "GetWindowTheme"
@@ -130,7 +118,6 @@ pub extern "C" fn get_window_theme(hwnd : UInt64) -> UInt64 = "GetWindowTheme"
 ///|
 /// Win32 API `IsAppThemed` (`UXTHEME.dll`).
 /// Reports whether the current application's user interface displays using visual styles.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isappthemed>
 #cfg(platform="windows")
 pub extern "C" fn is_app_themed() -> Int32 = "IsAppThemed"
@@ -138,7 +125,6 @@ pub extern "C" fn is_app_themed() -> Int32 = "IsAppThemed"
 ///|
 /// Win32 API `IsThemeActive` (`UXTHEME.dll`).
 /// Tests if a visual style for the current application is active.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemeactive>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_active() -> Int32 = "IsThemeActive"
@@ -146,7 +132,6 @@ pub extern "C" fn is_theme_active() -> Int32 = "IsThemeActive"
 ///|
 /// Win32 API `IsThemeBackgroundPartiallyTransparent` (`UxTheme.dll`).
 /// Retrieves whether the background specified by the visual style has transparent pieces or alpha-blended pieces.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemebackgroundpartiallytransparent>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_background_partially_transparent(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemeBackgroundPartiallyTransparent"
@@ -154,7 +139,6 @@ pub extern "C" fn is_theme_background_partially_transparent(h_theme : UInt64, i_
 ///|
 /// Win32 API `IsThemeDialogTextureEnabled` (`UxTheme.dll`).
 /// Reports whether a specified dialog window supports background texturing.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemedialogtextureenabled>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_dialog_texture_enabled(hwnd : UInt64) -> Int32 = "IsThemeDialogTextureEnabled"
@@ -162,7 +146,6 @@ pub extern "C" fn is_theme_dialog_texture_enabled(hwnd : UInt64) -> Int32 = "IsT
 ///|
 /// Win32 API `IsThemePartDefined` (`UXTHEME.dll`).
 /// Retrieves whether a visual style has defined parameters for the specified part and state.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-isthemepartdefined>
 #cfg(platform="windows")
 pub extern "C" fn is_theme_part_defined(h_theme : UInt64, i_part_id : Int32, i_state_id : Int32) -> Int32 = "IsThemePartDefined"
@@ -172,7 +155,6 @@ pub extern "C" fn is_theme_part_defined(h_theme : UInt64, i_part_id : Int32, i_s
 /// Opens the theme data for a window and its associated class.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedata>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data_sys(hwnd : UInt64, psz_class_list : UInt64) -> UInt64 = "OpenThemeData"
@@ -182,7 +164,6 @@ pub extern "C" fn open_theme_data_sys(hwnd : UInt64, psz_class_list : UInt64) ->
 /// Opens the theme data associated with a window for specified theme classes.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedataex>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data_ex_sys(hwnd : UInt64, psz_class_list : UInt64, dw_flags : UInt32) -> UInt64 = "OpenThemeDataEx"
@@ -192,7 +173,6 @@ pub extern "C" fn open_theme_data_ex_sys(hwnd : UInt64, psz_class_list : UInt64,
 /// A variant of OpenThemeData that opens a theme handle associated with a specific DPI.
 /// - `hwnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - `psz_class_list`: pointer typedef `PWSTR` (addr; 0=NULL)
-/// - Since: Windows 10 1703 (build 15063)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi>
 #cfg(platform="windows")
 pub extern "C" fn open_theme_data_for_dpi_sys(hwnd : UInt64, psz_class_list : UInt64, dpi : UInt32) -> UInt64 = "OpenThemeDataForDpi"
@@ -200,7 +180,6 @@ pub extern "C" fn open_theme_data_for_dpi_sys(hwnd : UInt64, psz_class_list : UI
 ///|
 /// Win32 API `SetThemeAppProperties` (`UxTheme.dll`).
 /// Sets the flags that determine how visual styles are implemented in the calling application.
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setthemeappproperties>
 #cfg(platform="windows")
 pub extern "C" fn set_theme_app_properties(dw_flags : UInt32) -> Unit = "SetThemeAppProperties"
@@ -210,7 +189,6 @@ pub extern "C" fn set_theme_app_properties(dw_flags : UInt32) -> Unit = "SetThem
 /// Causes a window to use a different set of visual style information than its class normally uses.
 /// - `psz_sub_app_name`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
 /// - `psz_sub_id_list`: pointer typedef `PWSTR` (addr; optional, 0=NULL)
-/// - Since: Windows Vista
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-setwindowtheme>
 #cfg(platform="windows")
 pub extern "C" fn set_window_theme_sys(hwnd : UInt64, psz_sub_app_name : UInt64, psz_sub_id_list : UInt64) -> Int32 = "SetWindowTheme"
