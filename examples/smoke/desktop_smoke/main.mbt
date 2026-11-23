@@ -56,6 +56,13 @@ fn run_smoke() -> Unit {
       abort("set_window_dark_mode failed: \{err}")
     }
   }
+  if !@Dwmapi.set_immersive_dark_mode(hwnd, true) {
+    @Winuser.destroy_message_window(hwnd, class_name)
+    abort("set_immersive_dark_mode failed")
+  }
+  let _ = @Dwmapi.set_window_corner_preference(hwnd, @Dwmapi.DWMWCP_ROUND)
+  let _ = @Dwmapi.set_system_backdrop(hwnd, @Dwmapi.DWMSBT_MAINWINDOW)
+  let _ = @Dwmapi.extend_frame_into_client_area_margins(hwnd, 0, 0, 0, 0)
   let _ = @Dwmapi.is_composition_enabled()
 
   let dpi = @Winuser.dpi_for_window(hwnd)
@@ -137,6 +144,10 @@ fn run_smoke() -> Unit {
   let _ = @Winuser.set_process_dpi_awareness_per_monitor_v2()
   let _ = @Winuser.dpi_for_window(0UL)
   let _ = @Dwmapi.is_composition_enabled()
+  let _ = @Dwmapi.set_immersive_dark_mode(0UL, true)
+  let _ = @Dwmapi.set_window_corner_preference(0UL, @Dwmapi.DWMWCP_ROUND)
+  let _ = @Dwmapi.set_system_backdrop(0UL, @Dwmapi.DWMSBT_MAINWINDOW)
+  let _ = @Dwmapi.extend_frame_into_client_area_margins(0UL, 0, 0, 0, 0)
   let _ = @Win32Runtime.registered_wndproc_count()
   println("desktop_smoke: run on Windows 11 x64 (MSVC + vcvars64)")
 }

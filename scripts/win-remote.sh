@@ -37,7 +37,7 @@ fi
 CLOSURE=()
 while IFS= read -r line; do CLOSURE+=("${line}"); done < <(python3 - <<'PY'
 import glob, os, re
-todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation"]
+todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation", "Winsqlite", "Dwmapi"]
 seen, pkgs = set(), set()
 while todo:
     d = todo.pop()
@@ -63,7 +63,7 @@ if [[ -n "${WIN32_EXTRA_PKGS:-}" ]]; then
 fi
 
 DEFAULT_STEPS=(
-  test:Win32Runtime test:Winsock2 test:WinRT test:Winhttp test:Win32Async
+  test:Win32Runtime test:Winsock2 test:WinRT test:Winhttp test:Win32Async test:Winsqlite test:Dwmapi
   examples/hello examples/counter examples/habits examples/showcase
   examples/d2d_offscreen examples/d2d_png_demo examples/runtime_bench examples/stress_win_e2e
   examples/smoke/typed_smoke examples/smoke/error_smoke examples/smoke/ptr_smoke

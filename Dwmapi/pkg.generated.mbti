@@ -6,6 +6,16 @@ import {
 }
 
 // Values
+pub const DWMSBT_AUTO : Int32 = 0
+
+pub const DWMSBT_MAINWINDOW : Int32 = 2
+
+pub const DWMSBT_NONE : Int32 = 1
+
+pub const DWMSBT_TABBEDWINDOW : Int32 = 4
+
+pub const DWMSBT_TRANSIENTWINDOW : Int32 = 3
+
 pub const DWMWA_ALLOW_NCPAINT : Int32 = 4
 
 pub const DWMWA_BORDER_COLOR : Int32 = 34
@@ -59,6 +69,14 @@ pub const DWMWA_USE_IMMERSIVE_DARK_MODE : Int32 = 20
 pub const DWMWA_VISIBLE_FRAME_BORDER_THICKNESS : Int32 = 37
 
 pub const DWMWA_WINDOW_CORNER_PREFERENCE : Int32 = 33
+
+pub const DWMWCP_DEFAULT : Int32 = 0
+
+pub const DWMWCP_DONOTROUND : Int32 = 1
+
+pub const DWMWCP_ROUND : Int32 = 2
+
+pub const DWMWCP_ROUNDSMALL : Int32 = 3
 
 pub const OFF_DWM_BLURBEHIND_dwFlags : Int32 = 0
 
@@ -204,6 +222,8 @@ pub fn enable_mmcss(Int32) -> Result[Unit, Int32]
 
 pub fn extend_frame_into_client_area(UInt64, Bytes) -> Result[Unit, Int32]
 
+pub fn extend_frame_into_client_area_margins(UInt64, Int32, Int32, Int32, Int32) -> Bool
+
 pub fn flush() -> Result[Unit, Int32]
 
 pub fn get_colorization_color(Bytes, Bytes) -> Result[Unit, Int32]
@@ -226,7 +246,13 @@ pub fn set_iconic_live_preview_bitmap(UInt64, UInt64, UInt64, UInt32) -> Result[
 
 pub fn set_iconic_thumbnail(UInt64, UInt64, UInt32) -> Result[Unit, Int32]
 
+pub fn set_immersive_dark_mode(UInt64, Bool) -> Bool
+
+pub fn set_system_backdrop(UInt64, Int32) -> Bool
+
 pub fn set_window_attribute(UInt64, UInt32, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn set_window_corner_preference(UInt64, Int32) -> Bool
 
 pub fn set_window_dark_mode(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
 
