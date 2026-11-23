@@ -110,6 +110,8 @@ pub fn number_of_processors() -> UInt32
 
 pub fn os_version() -> OsVersion raise @Win32Runtime.Win32Failure
 
+pub fn processor_architecture_name() -> String
+
 pub fn set_local_time(Bytes) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_system_time(Bytes) -> Unit raise @Win32Runtime.Win32Failure

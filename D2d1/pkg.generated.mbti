@@ -642,12 +642,25 @@ pub struct D2d1ColorF {
 pub fn D2d1ColorF::new(Float, Float, Float, Float) -> Self
 pub fn D2d1ColorF::to_bytes(Self) -> Bytes
 
+pub struct D2d1LayerParameters {
+  content_bounds : D2d1RectF
+  geometric_mask : UInt64
+  mask_antialias_mode : Int32
+  mask_transform : (Float, Float, Float, Float, Float, Float)
+  opacity : Float
+  opacity_brush : UInt64
+  layer_options : Int32
+}
+pub fn D2d1LayerParameters::new(content_bounds? : D2d1RectF, geometric_mask? : UInt64, mask_antialias_mode? : Int32, mask_transform? : (Float, Float, Float, Float, Float, Float), opacity? : Float, opacity_brush? : UInt64, layer_options? : Int32) -> Self
+pub fn D2d1LayerParameters::to_bytes(Self) -> Bytes
+
 pub struct D2d1RectF {
   left : Float
   top : Float
   right : Float
   bottom : Float
 }
+pub fn D2d1RectF::infinite() -> Self
 pub fn D2d1RectF::new(Float, Float, Float, Float) -> Self
 pub fn D2d1RectF::to_bytes(Self) -> Bytes
 

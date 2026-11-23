@@ -72,6 +72,20 @@ pub const DT_WORD_ELLIPSIS : UInt32 = 262144
 
 pub const ELEM_SIZE_PAINTSTRUCT_rgbReserved : Int32 = 1
 
+pub const EM_GETSEL : UInt32 = 0x00B0
+
+pub const EM_SETSEL : UInt32 = 0x00B1
+
+pub const ES_AUTOVSCROLL : UInt32 = 0x0040
+
+pub const ES_MULTILINE : UInt32 = 0x0004
+
+pub const ES_PASSWORD : UInt32 = 0x0020
+
+pub const ES_READONLY : UInt32 = 0x0800
+
+pub const ES_WANTRETURN : UInt32 = 0x1000
+
 pub const GR_GDIOBJECTS : UInt32 = 0
 
 pub const GR_GDIOBJECTS_PEAK : UInt32 = 2
@@ -839,8 +853,15 @@ pub struct Control {
   // private fields
 }
 pub fn Control::click(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::close(Self) -> Unit
 pub fn Control::hwnd(Self) -> UInt64
+pub fn Control::selection(Self) -> (Int32, Int32)
+pub fn Control::set_bounds(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn Control::set_enabled(Self, Bool) -> Unit
+pub fn Control::set_focus(Self) -> Unit
+pub fn Control::set_selection(Self, Int32, Int32) -> Unit
 pub fn Control::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::set_visible(Self, Bool) -> Unit
 pub fn Control::text(Self) -> String raise @Win32Runtime.Win32Failure
 
 pub(all) struct MINMAXINFO {
@@ -973,7 +994,7 @@ pub struct Window {
   // private fields
 }
 pub fn Window::add_button(Self, String, on_click~ : () -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
-pub fn Window::add_edit(Self, text? : String, on_change? : (String) -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::add_edit(Self, text? : String, on_change? : (String) -> Unit, rect? : @Win32Runtime.Rect, multiline? : Bool, secure? : Bool, read_only? : Bool, border? : Bool, on_submit? : () -> Unit, on_focus_change? : (Bool) -> Unit) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::add_label(Self, String, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::bounds(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 pub fn Window::class_name(Self) -> String

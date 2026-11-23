@@ -22,6 +22,8 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
     msg_hooks: Map([]),
     commands: Map([]),
     edit_changes: Map([]),
+    edit_focuses: Map([]),
+    edit_subclasses: Map([]),
     next_hook_id: 1,
     next_cmd_id: 1001,
     next_child_y: 16,
@@ -140,12 +142,20 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   clip_sub.cancel()
   assert_true(!clip_sub.is_active())
 
-  // EN_CHANGE routing
+  // EN_CHANGE / EN_SETFOCUS / EN_KILLFOCUS routing
   let edit_hits : Ref[Int] = { val: 0 }
   win.edit_changes.set(1005, fn() { edit_hits.val += 1 })
   let wp_en = 1005UL | (TK_EN_CHANGE.to_uint64() << 16)
   assert_eq(win.dispatch(default_proc, win.hwnd, WM_COMMAND, wp_en, 0UL), 0L)
   assert_eq(edit_hits.val, 1)
+
+  let focus_events : Array[Bool] = []
+  win.edit_focuses.set(1005, fn(focused) { focus_events.push(focused) })
+  let wp_focus = 1005UL | (TK_EN_SETFOCUS.to_uint64() << 16)
+  let wp_blur = 1005UL | (TK_EN_KILLFOCUS.to_uint64() << 16)
+  assert_eq(win.dispatch(default_proc, win.hwnd, WM_COMMAND, wp_focus, 0UL), 0L)
+  assert_eq(win.dispatch(default_proc, win.hwnd, WM_COMMAND, wp_blur, 0UL), 0L)
+  assert_eq(focus_events, [true, false])
 
   // on_display_frame
   let frame_sub = win.on_display_frame(fn(_ts) { () })
@@ -319,4 +329,95 @@ fn run_winuser_wave12_platform_checks(win : Window) -> Unit raise {
   // standard_cursor_idc directly.
   ignore(win)
   assert_eq(standard_cursor_idc("pointer"), Some(32649UL))
+}
+
+///|
+test "Winuser Wave 18 edit constants, style flags, submit proc, and Control lifecycle" {
+  assert_eq(ES_MULTILINE, 0x0004U)
+  assert_eq(ES_PASSWORD, 0x0020U)
+  assert_eq(ES_AUTOVSCROLL, 0x0040U)
+  assert_eq(ES_READONLY, 0x0800U)
+  assert_eq(ES_WANTRETURN, 0x1000U)
+  assert_eq(EM_GETSEL, 0x00B0U)
+  assert_eq(EM_SETSEL, 0x00B1U)
+
+  // Default single-line with border
+  assert_eq(
+    edit_style_flags(false, false, false, true),
+    WS_TABSTOP | WS_BORDER | TK_ES_AUTOHSCROLL,
+  )
+  // Multiline + readonly + borderless
+  assert_eq(
+    edit_style_flags(true, false, true, false),
+    WS_TABSTOP | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | ES_READONLY,
+  )
+  // Secure single-line
+  assert_eq(
+    edit_style_flags(false, true, false, true),
+    WS_TABSTOP | WS_BORDER | TK_ES_AUTOHSCROLL | ES_PASSWORD,
+  )
+
+  // Single-line VK_RETURN submit subclass proc
+  let submits : Ref[Int] = { val: 0 }
+  let prev_calls : Array[(UInt64, UInt32, UInt64)] = []
+  let destroyed : Array[UInt64] = []
+  let proc = make_edit_submit_wndproc(
+    0xDEADUL,
+    fn() { submits.val += 1 },
+    fn(orig, _h, msg, wp, _lp) {
+      prev_calls.push((orig, msg, wp))
+      42L
+    },
+    fn(h) { destroyed.push(h) },
+  )
+  assert_eq(proc(0x55UL, WM_KEYDOWN, TK_VK_RETURN, 0UL), 0L)
+  assert_eq(proc(0x55UL, WM_CHAR, TK_VK_RETURN, 0UL), 0L)
+  assert_eq(submits.val, 1)
+  assert_eq(proc(0x55UL, WM_KEYDOWN, 0x41UL, 0UL), 42L)
+  assert_eq(proc(0x55UL, TK_WM_NCDESTROY, 0UL, 0UL), 42L)
+  assert_eq(
+    prev_calls,
+    [(0xDEADUL, WM_KEYDOWN, 0x41UL), (0xDEADUL, TK_WM_NCDESTROY, 0UL)],
+  )
+  assert_eq(destroyed, [0x55UL])
+
+  // Control methods & close cleanup
+  let win : Window = {
+    class_name: "TestWin",
+    hwnd: 0x4321UL,
+    alive: true,
+    timers: Map([]),
+    msg_hooks: Map([]),
+    commands: Map([]),
+    edit_changes: Map([]),
+    edit_focuses: Map([]),
+    edit_subclasses: Map([]),
+    next_hook_id: 1,
+    next_cmd_id: 1001,
+    next_child_y: 16,
+    children: [0x9999UL],
+    current_cursor: 0UL,
+    hide_cursor: false,
+    drop_listeners: 0,
+    hotkeys: Map([]),
+  }
+  win.edit_changes.set(1001, fn() { () })
+  win.edit_focuses.set(1001, fn(_) { () })
+  win.edit_subclasses.set(0x9999UL, 0xBEEFUL)
+  let ctrl : Control = { hwnd: 0x9999UL, parent: win, cmd_id: 1001, closed: false }
+  ctrl.set_bounds(10, 20, 200, 30)
+  ctrl.set_visible(false)
+  ctrl.set_visible(true)
+  ctrl.set_enabled(false)
+  ctrl.set_enabled(true)
+  ctrl.set_focus()
+  ctrl.set_selection(0, -1)
+  assert_eq(ctrl.selection(), (0, 0))
+  ctrl.close()
+  ctrl.close() // idempotent
+  assert_true(ctrl.closed)
+  assert_true(win.edit_changes.get(1001) is None)
+  assert_true(win.edit_focuses.get(1001) is None)
+  assert_true(win.edit_subclasses.get(0x9999UL) is None)
+  assert_eq(win.children.length(), 0)
 }

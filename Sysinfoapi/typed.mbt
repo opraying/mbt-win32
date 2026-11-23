@@ -301,3 +301,32 @@ pub fn uptime_ms() -> UInt64 {
 pub fn uptime_ms() -> UInt64 {
   0UL
 }
+
+///|
+fn processor_architecture_name_from_id(arch : UInt16) -> String {
+  match arch.to_int() {
+    12 => "arm64"
+    9 => "x64"
+    0 => "x86"
+    _ => "unknown"
+  }
+}
+
+///|
+/// Human-readable Windows processor architecture from `GetSystemInfo`
+/// (`SYSTEM_INFO.wProcessorArchitecture`): `"arm64"` (`12`), `"x64"` (`9`),
+/// `"x86"` (`0`), or `"unknown"`.
+#cfg(platform="windows")
+pub fn processor_architecture_name() -> String {
+  let buf = system_info_bytes()
+  processor_architecture_name_from_id(
+    @Win32Runtime.read_u16_le(buf, OFF_SYSTEM_INFO_wProcessorArchitecture),
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn processor_architecture_name() -> String {
+  let _ = processor_architecture_name_from_id
+  "unknown"
+}

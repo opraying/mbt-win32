@@ -291,3 +291,62 @@ pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32F
   )
   IWICImagingFactory::from_com_ptr(ptr)
 }
+
+///|
+/// Decode an encoded image buffer (PNG, JPEG, GIF, WebP, BMP, TIFF, ICO) in
+/// memory into `(width, height, rgba_pixels)` with 32bpp RGBA layout
+/// (`GUID_WICPixelFormat32bppRGBA`, tightly packed `width * 4` stride).
+/// Releases all intermediate WIC COM objects before returning (also on failure).
+pub fn decode_image_rgba(
+  data : Bytes,
+) -> (UInt32, UInt32, Bytes) raise @Win32Runtime.Win32Failure {
+  if data.length() == 0 {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int()) // E_INVALIDARG
+  }
+  let factory = create_imaging_factory()
+  defer ignore(factory.release())
+  let stream = factory.new_stream()
+  defer ignore(stream.release())
+  defer @Win32Runtime.keep_alive(data)
+  stream.initialize_from_memory_checked(
+    @Win32Runtime.bytes_ptr(data),
+    data.length().reinterpret_as_uint(),
+  )
+  let decoder = factory.create_decoder_from_stream_checked(
+    stream.raw_ptr(),
+    @Win32Runtime.null_ptr(),
+    WICDecodeMetadataCacheOnLoad,
+  )
+  defer ignore(decoder.release())
+  let frame = decoder.get_frame_checked(0U)
+  defer ignore(frame.release())
+  let (width, height) = frame.get_size_checked()
+  let total_u64 = width.to_uint64() * height.to_uint64() * 4UL
+  if total_u64 > 0x7FFF_FFFFUL {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int()) // E_INVALIDARG
+  }
+  let converter = factory.create_format_converter_checked()
+  defer ignore(converter.release())
+  let dst_fmt = guid_wic_pixel_format32bpp_rgba().to_bytes()
+  defer @Win32Runtime.keep_alive(dst_fmt)
+  let source = frame.to_iwic_bitmap_source()
+  defer ignore(source.release())
+  converter.initialize_checked(
+    source,
+    @Win32Runtime.bytes_ptr(dst_fmt),
+    WICBitmapDitherTypeNone,
+    @Win32Runtime.null_ptr(),
+    0.0,
+    WICBitmapPaletteTypeCustom,
+  )
+  let stride = width * 4U
+  let byte_len = total_u64.to_uint()
+  let pixels = FixedArray::make(byte_len.reinterpret_as_int(), b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(pixels)
+  converter.copy_pixels_checked(
+    stride,
+    byte_len,
+    @Win32Runtime.fixed_bytes_ptr(pixels),
+  )
+  (width, height, Bytes::from_array(pixels))
+}

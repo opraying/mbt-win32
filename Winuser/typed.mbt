@@ -200,6 +200,24 @@ extern "C" fn set_cursor_raw(h_cursor : UInt64) -> UInt64 = "SetCursor"
 extern "C" fn client_to_screen_raw(hwnd : UInt64, lp_point : FixedArray[Byte]) -> Int32 = "ClientToScreen"
 
 ///|
+#cfg(platform="windows")
+extern "C" fn enable_window_raw(hwnd : UInt64, b_enable : Int32) -> Int32 = "EnableWindow"
+
+///|
+#cfg(platform="windows")
+extern "C" fn set_focus_raw(hwnd : UInt64) -> UInt64 = "SetFocus"
+
+///|
+#cfg(platform="windows")
+extern "C" fn call_window_proc_w_raw(
+  lp_prev_wnd_func : UInt64,
+  h_wnd : UInt64,
+  msg : UInt32,
+  w_param : UInt64,
+  l_param : Int64,
+) -> Int64 = "CallWindowProcW"
+
+///|
 extern "C" fn win32_winuser_drag_accept_files_ffi(
   hwnd : UInt64,
   accept : Int32,
@@ -1673,6 +1691,8 @@ pub struct Window {
   priv msg_hooks : Map[UInt32, Array[(Int, (UInt64, UInt64) -> Int64?)]]
   priv commands : Map[Int, () -> Unit]
   priv edit_changes : Map[Int, () -> Unit]
+  priv edit_focuses : Map[Int, (Bool) -> Unit]
+  priv edit_subclasses : Map[UInt64, UInt64]
   priv mut next_hook_id : Int
   priv mut next_cmd_id : Int
   priv mut next_child_y : Int32
@@ -1713,6 +1733,8 @@ pub fn Window::new(
     msg_hooks: Map([]),
     commands: Map([]),
     edit_changes: Map([]),
+    edit_focuses: Map([]),
+    edit_subclasses: Map([]),
     next_hook_id: 1,
     next_cmd_id: 1001,
     next_child_y: 16,
@@ -1796,6 +1818,22 @@ fn Window::dispatch(
         }
         None => ()
       }
+    } else if notif == TK_EN_SETFOCUS {
+      match self.edit_focuses.get(cmd_id) {
+        Some(on_focus) => {
+          on_focus(true)
+          return 0L
+        }
+        None => ()
+      }
+    } else if notif == TK_EN_KILLFOCUS {
+      match self.edit_focuses.get(cmd_id) {
+        Some(on_focus) => {
+          on_focus(false)
+          return 0L
+        }
+        None => ()
+      }
     } else if notif == TK_EN_CHANGE {
       match self.edit_changes.get(cmd_id) {
         Some(on_change) => {
@@ -1852,6 +1890,11 @@ fn Window::mark_destroyed(self : Window) -> Unit {
   self.msg_hooks.clear()
   self.commands.clear()
   self.edit_changes.clear()
+  self.edit_focuses.clear()
+  for ch, _ in self.edit_subclasses {
+    @Win32Runtime.unregister_wndproc(ch)
+  }
+  self.edit_subclasses.clear()
   self.children.clear()
   self.current_cursor = 0UL
   self.hide_cursor = false
@@ -2468,7 +2511,48 @@ const TK_BS_PUSHBUTTON : UInt32 = 0x0000U
 const TK_ES_AUTOHSCROLL : UInt32 = 0x0080U
 
 ///|
+/// Edit control style: multiline edit (`ES_MULTILINE`).
+pub const ES_MULTILINE : UInt32 = 0x0004U
+
+///|
+/// Edit control style: password masking (`ES_PASSWORD`).
+pub const ES_PASSWORD : UInt32 = 0x0020U
+
+///|
+/// Edit control style: automatic vertical scrolling (`ES_AUTOVSCROLL`).
+pub const ES_AUTOVSCROLL : UInt32 = 0x0040U
+
+///|
+/// Edit control style: read-only (`ES_READONLY`).
+pub const ES_READONLY : UInt32 = 0x0800U
+
+///|
+/// Edit control style: insert carriage return on Enter in multiline edits (`ES_WANTRETURN`).
+pub const ES_WANTRETURN : UInt32 = 0x1000U
+
+///|
+/// Edit control message: get current selection range `(start, end)` (`EM_GETSEL`).
+pub const EM_GETSEL : UInt32 = 0x00B0U
+
+///|
+/// Edit control message: set selection range `(start, end)` (`EM_SETSEL`).
+pub const EM_SETSEL : UInt32 = 0x00B1U
+
+///|
+const TK_EN_SETFOCUS : Int = 0x0100
+
+///|
+const TK_EN_KILLFOCUS : Int = 0x0200
+
+///|
 const TK_EN_CHANGE : Int = 0x0300
+
+///|
+const TK_VK_RETURN : UInt64 = 0x0DUL
+
+///|
+#cfg(platform="windows")
+const TK_GWLP_WNDPROC : Int32 = -4
 
 ///|
 const TK_WM_SETTINGCHANGE : UInt32 = 0x001AU
@@ -2541,12 +2625,238 @@ fn tk_unregister_hot_key(hwnd : UInt64, id : Int) -> Unit {
 }
 
 ///|
-/// Child Win32 control (`STATIC` label or `BUTTON` control) created via
-/// `Window::add_label` / `Window::add_button`.
+#cfg(platform="windows")
+fn tk_move_window(
+  hwnd : UInt64,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+) -> Unit {
+  if hwnd != 0UL {
+    ignore(move_window(hwnd, x, y, w, h, 1))
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_move_window(
+  hwnd : UInt64,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+) -> Unit {
+  ignore(hwnd)
+  ignore(x)
+  ignore(y)
+  ignore(w)
+  ignore(h)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_enable_window(hwnd : UInt64, enabled : Bool) -> Unit {
+  if hwnd != 0UL {
+    ignore(enable_window_raw(hwnd, if enabled { 1 } else { 0 }))
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_enable_window(hwnd : UInt64, enabled : Bool) -> Unit {
+  ignore(hwnd)
+  ignore(enabled)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_set_focus(hwnd : UInt64) -> Unit {
+  if hwnd != 0UL {
+    ignore(set_focus_raw(hwnd))
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_set_focus(hwnd : UInt64) -> Unit {
+  ignore(hwnd)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_destroy_control(hwnd : UInt64) -> Unit {
+  if hwnd != 0UL {
+    ignore(destroy_window(hwnd))
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_destroy_control(hwnd : UInt64) -> Unit {
+  ignore(hwnd)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_edit_get_sel(hwnd : UInt64) -> (Int32, Int32) {
+  if hwnd == 0UL {
+    return (0, 0)
+  }
+  let start_buf = FixedArray::make(4, b'\x00')
+  let end_buf = FixedArray::make(4, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(start_buf)
+  defer @Win32Runtime.keep_alive_fixed(end_buf)
+  let wp = @Win32Runtime.fixed_bytes_ptr(start_buf)
+  let lp = @Win32Runtime.fixed_bytes_ptr(end_buf).reinterpret_as_int64()
+  ignore(tk_send_message(hwnd, EM_GETSEL, wp, lp))
+  (
+    @Win32Runtime.read_i32_le_fixed(start_buf, 0),
+    @Win32Runtime.read_i32_le_fixed(end_buf, 0),
+  )
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_edit_get_sel(hwnd : UInt64) -> (Int32, Int32) {
+  ignore(hwnd)
+  (0, 0)
+}
+
+///|
+#cfg(platform="windows")
+fn tk_edit_set_sel(hwnd : UInt64, start : Int32, end : Int32) -> Unit {
+  if hwnd != 0UL {
+    ignore(
+      tk_send_message(
+        hwnd,
+        EM_SETSEL,
+        start.to_int64().reinterpret_as_uint64(),
+        end.to_int64(),
+      ),
+    )
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_edit_set_sel(hwnd : UInt64, start : Int32, end : Int32) -> Unit {
+  ignore(hwnd)
+  ignore(start)
+  ignore(end)
+}
+
+///|
+fn make_edit_submit_wndproc(
+  orig_proc : UInt64,
+  on_submit : () -> Unit,
+  call_prev : (UInt64, UInt64, UInt32, UInt64, UInt64) -> Int64,
+  on_destroy : (UInt64) -> Unit,
+) -> @Win32Runtime.WndProc {
+  fn(h, msg, wp, lp) {
+    if msg == WM_KEYDOWN && wp == TK_VK_RETURN {
+      on_submit()
+      return 0L
+    }
+    if msg == WM_CHAR && wp == TK_VK_RETURN {
+      return 0L
+    }
+    if msg == TK_WM_NCDESTROY {
+      on_destroy(h)
+      return call_prev(orig_proc, h, msg, wp, lp)
+    }
+    call_prev(orig_proc, h, msg, wp, lp)
+  }
+}
+
+///|
+#cfg(platform="windows")
+fn tk_subclass_edit_submit(
+  hwnd : UInt64,
+  on_submit : () -> Unit,
+  on_destroy : (UInt64) -> Unit,
+) -> UInt64 {
+  if hwnd == 0UL {
+    return 0UL
+  }
+  let orig_cell : Ref[UInt64] = { val: 0UL }
+  let proc = make_edit_submit_wndproc(
+    0UL,
+    on_submit,
+    fn(_orig, h, msg, wp, lp) {
+      let prev = orig_cell.val
+      if prev != 0UL {
+        call_window_proc_w_raw(prev, h, msg, wp, lp.reinterpret_as_int64())
+      } else {
+        @Win32Runtime.WNDPROC_DEFAULT
+      }
+    },
+    fn(h) {
+      @Win32Runtime.unregister_wndproc(h)
+      let prev = orig_cell.val
+      if prev != 0UL {
+        ignore(set_window_long_ptr_w(h, TK_GWLP_WNDPROC, prev.reinterpret_as_int64()))
+      }
+      on_destroy(h)
+    },
+  )
+  @Win32Runtime.register_wndproc(hwnd, proc)
+  let prev = set_window_long_ptr_w(
+    hwnd,
+    TK_GWLP_WNDPROC,
+    @Win32Runtime.wndproc_addr().reinterpret_as_int64(),
+  ).reinterpret_as_uint64()
+  orig_cell.val = prev
+  prev
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_subclass_edit_submit(
+  hwnd : UInt64,
+  on_submit : () -> Unit,
+  on_destroy : (UInt64) -> Unit,
+) -> UInt64 {
+  ignore(hwnd)
+  ignore(on_submit)
+  ignore(on_destroy)
+  let _ = make_edit_submit_wndproc
+  0UL
+}
+
+///|
+#cfg(platform="windows")
+fn tk_unsubclass_edit(hwnd : UInt64, orig_proc : UInt64) -> Unit {
+  if hwnd != 0UL {
+    @Win32Runtime.unregister_wndproc(hwnd)
+    if orig_proc != 0UL {
+      ignore(
+        set_window_long_ptr_w(
+          hwnd,
+          TK_GWLP_WNDPROC,
+          orig_proc.reinterpret_as_int64(),
+        ),
+      )
+    }
+  }
+}
+
+///|
+#cfg(not(platform="windows"))
+fn tk_unsubclass_edit(hwnd : UInt64, orig_proc : UInt64) -> Unit {
+  ignore(hwnd)
+  ignore(orig_proc)
+}
+
+///|
+/// Child Win32 control (`STATIC` label, `BUTTON` control, or `EDIT` text
+/// control) created via `Window::add_label` / `Window::add_button` /
+/// `Window::add_edit`.
 pub struct Control {
   priv hwnd : UInt64
   priv parent : Window
   priv cmd_id : Int
+  priv mut closed : Bool
 }
 
 ///|
@@ -2568,6 +2878,96 @@ pub fn Control::set_text(
   text : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   set_window_text(self.hwnd, text)
+}
+
+///|
+/// Move and resize the control within its parent client area (`MoveWindow`).
+pub fn Control::set_bounds(
+  self : Control,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+) -> Unit {
+  if !self.closed {
+    tk_move_window(self.hwnd, x, y, w, h)
+  }
+}
+
+///|
+/// Show (`SW_SHOW`) or hide (`SW_HIDE`) the control (`ShowWindow`).
+pub fn Control::set_visible(self : Control, visible : Bool) -> Unit {
+  if !self.closed && self.hwnd != 0UL {
+    ignore(show(self.hwnd, if visible { SW_SHOW } else { SW_HIDE }))
+  }
+}
+
+///|
+/// Enable or disable user input on the control (`EnableWindow`).
+pub fn Control::set_enabled(self : Control, enabled : Bool) -> Unit {
+  if !self.closed {
+    tk_enable_window(self.hwnd, enabled)
+  }
+}
+
+///|
+/// Give keyboard focus to the control (`SetFocus`).
+pub fn Control::set_focus(self : Control) -> Unit {
+  if !self.closed {
+    tk_set_focus(self.hwnd)
+  }
+}
+
+///|
+/// Destroy the control (`DestroyWindow`) and detach any registered callbacks.
+/// Idempotent.
+pub fn Control::close(self : Control) -> Unit {
+  if self.closed {
+    return
+  }
+  self.closed = true
+  if self.cmd_id > 0 {
+    self.parent.commands.remove(self.cmd_id)
+    self.parent.edit_changes.remove(self.cmd_id)
+    self.parent.edit_focuses.remove(self.cmd_id)
+  }
+  match self.parent.edit_subclasses.get(self.hwnd) {
+    Some(orig_proc) => {
+      self.parent.edit_subclasses.remove(self.hwnd)
+      tk_unsubclass_edit(self.hwnd, orig_proc)
+    }
+    None => ()
+  }
+  if self.hwnd != 0UL {
+    let idx = self.parent.children.search(self.hwnd)
+    match idx {
+      Some(i) => ignore(self.parent.children.remove(i))
+      None => ()
+    }
+  }
+  tk_destroy_control(self.hwnd)
+}
+
+///|
+/// Read the current character selection range `(start, end)` (`EM_GETSEL`).
+pub fn Control::selection(self : Control) -> (Int32, Int32) {
+  if self.closed {
+    return (0, 0)
+  }
+  tk_edit_get_sel(self.hwnd)
+}
+
+///|
+/// Set the character selection range `(start, end)` (`EM_SETSEL`).
+/// Pass `(0, -1)` to select all, or `(-1, 0)` to clear selection.
+pub fn Control::set_selection(
+  self : Control,
+  start : Int32,
+  end : Int32,
+) -> Unit {
+  if !self.closed {
+    tk_edit_set_sel(self.hwnd, start, end)
+  }
 }
 
 ///|
@@ -2654,6 +3054,31 @@ fn Window::add_child(
 }
 
 ///|
+fn edit_style_flags(
+  multiline : Bool,
+  secure : Bool,
+  read_only : Bool,
+  border : Bool,
+) -> UInt32 {
+  let mut style = WS_TABSTOP
+  if border {
+    style = style | WS_BORDER
+  }
+  if multiline {
+    style = style | ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN
+  } else {
+    style = style | TK_ES_AUTOHSCROLL
+  }
+  if secure {
+    style = style | ES_PASSWORD
+  }
+  if read_only {
+    style = style | ES_READONLY
+  }
+  style
+}
+
+///|
 /// Add a `STATIC` label child control to `self`.
 pub fn Window::add_label(
   self : Window,
@@ -2661,7 +3086,7 @@ pub fn Window::add_label(
   rect? : @Win32Runtime.Rect,
 ) -> Control raise @Win32Runtime.Win32Failure {
   let hwnd = self.add_child("STATIC", text, 0U, rect, 0)
-  { hwnd, parent: self, cmd_id: 0 }
+  { hwnd, parent: self, cmd_id: 0, closed: false }
 }
 
 ///|
@@ -2677,28 +3102,30 @@ pub fn Window::add_button(
   self.next_cmd_id = cmd_id + 1
   self.commands.set(cmd_id, on_click)
   let hwnd = self.add_child("BUTTON", text, TK_BS_PUSHBUTTON, rect, cmd_id)
-  { hwnd, parent: self, cmd_id }
+  { hwnd, parent: self, cmd_id, closed: false }
 }
 
 ///|
-/// Add an `EDIT` single-line text control to `self`, routing `WM_COMMAND`
-/// (`EN_CHANGE`) to `on_change` with the updated text.
+/// Add an `EDIT` text control to `self`, routing `WM_COMMAND` (`EN_CHANGE`) to
+/// `on_change` with the updated text, `EN_SETFOCUS` / `EN_KILLFOCUS` to
+/// `on_focus_change`, and single-line Enter (`VK_RETURN`) to `on_submit`.
 pub fn Window::add_edit(
   self : Window,
   text? : String = "",
   on_change? : (String) -> Unit,
   rect? : @Win32Runtime.Rect,
+  multiline? : Bool = false,
+  secure? : Bool = false,
+  read_only? : Bool = false,
+  border? : Bool = true,
+  on_submit? : () -> Unit,
+  on_focus_change? : (Bool) -> Unit,
 ) -> Control raise @Win32Runtime.Win32Failure {
   let cmd_id = self.next_cmd_id
   self.next_cmd_id = cmd_id + 1
-  let hwnd = self.add_child(
-    "EDIT",
-    text,
-    WS_BORDER | WS_TABSTOP | TK_ES_AUTOHSCROLL,
-    rect,
-    cmd_id,
-  )
-  let ctrl : Control = { hwnd, parent: self, cmd_id }
+  let style = edit_style_flags(multiline, secure, read_only, border)
+  let hwnd = self.add_child("EDIT", text, style, rect, cmd_id)
+  let ctrl : Control = { hwnd, parent: self, cmd_id, closed: false }
   match on_change {
     Some(cb) =>
       self.edit_changes.set(cmd_id, fn() {
@@ -2706,6 +3133,23 @@ pub fn Window::add_edit(
         cb(s)
       })
     None => ()
+  }
+  match on_focus_change {
+    Some(cb) => self.edit_focuses.set(cmd_id, cb)
+    None => ()
+  }
+  if !multiline {
+    match on_submit {
+      Some(cb) => {
+        let orig = tk_subclass_edit_submit(hwnd, cb, fn(h) {
+          self.edit_subclasses.remove(h)
+        })
+        if orig != 0UL {
+          self.edit_subclasses.set(hwnd, orig)
+        }
+      }
+      None => ()
+    }
   }
   ctrl
 }

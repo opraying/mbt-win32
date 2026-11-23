@@ -96,6 +96,101 @@ pub fn D2d1RoundedRect::to_bytes(self : D2d1RoundedRect) -> Bytes {
 }
 
 ///|
+/// Unbounded `D2D1_RECT_F` (`D2D1::InfiniteRect()`).
+pub fn D2d1RectF::infinite() -> D2d1RectF {
+  let flt_max = Float::reinterpret_from_uint(0x7F7FFFFFU)
+  let neg_flt_max = Float::reinterpret_from_uint(0xFF7FFFFFU)
+  { left: neg_flt_max, top: neg_flt_max, right: flt_max, bottom: flt_max }
+}
+
+///|
+/// `D2D1_LAYER_PARAMETERS` (72-byte layout on x64/arm64 matching
+/// `OFF_D2D1_LAYER_PARAMETERS_*`).
+pub struct D2d1LayerParameters {
+  content_bounds : D2d1RectF
+  geometric_mask : UInt64
+  mask_antialias_mode : Int32
+  mask_transform : (Float, Float, Float, Float, Float, Float)
+  opacity : Float
+  opacity_brush : UInt64
+  layer_options : Int32
+}
+
+///|
+/// Construct `D2d1LayerParameters` with `D2D1::LayerParameters()` defaults:
+/// `content_bounds = InfiniteRect()`, `geometric_mask = 0UL`,
+/// `mask_antialias_mode = 0` (`D2D1_ANTIALIAS_MODE_PER_PRIMITIVE`),
+/// `mask_transform = identity`, `opacity = 1.0`, `opacity_brush = 0UL`,
+/// `layer_options = 0` (`D2D1_LAYER_OPTIONS_NONE`).
+pub fn D2d1LayerParameters::new(
+  content_bounds? : D2d1RectF = D2d1RectF::infinite(),
+  geometric_mask? : UInt64 = 0UL,
+  mask_antialias_mode? : Int32 = 0,
+  mask_transform? : (Float, Float, Float, Float, Float, Float) = (
+    1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+  ),
+  opacity? : Float = 1.0,
+  opacity_brush? : UInt64 = 0UL,
+  layer_options? : Int32 = 0,
+) -> D2d1LayerParameters {
+  {
+    content_bounds,
+    geometric_mask,
+    mask_antialias_mode,
+    mask_transform,
+    opacity,
+    opacity_brush,
+    layer_options,
+  }
+}
+
+///|
+/// Encode as 72-byte native `D2D1_LAYER_PARAMETERS` buffer matching
+/// `SIZEOF_D2D1_LAYER_PARAMETERS` and `OFF_D2D1_LAYER_PARAMETERS_*`.
+pub fn D2d1LayerParameters::to_bytes(self : D2d1LayerParameters) -> Bytes {
+  let buf = FixedArray::make(SIZEOF_D2D1_LAYER_PARAMETERS, b'\x00')
+  let cb = OFF_D2D1_LAYER_PARAMETERS_contentBounds
+  @Win32Runtime.write_f32_le(buf, cb + 0, self.content_bounds.left)
+  @Win32Runtime.write_f32_le(buf, cb + 4, self.content_bounds.top)
+  @Win32Runtime.write_f32_le(buf, cb + 8, self.content_bounds.right)
+  @Win32Runtime.write_f32_le(buf, cb + 12, self.content_bounds.bottom)
+  @Win32Runtime.write_u64_le(
+    buf,
+    OFF_D2D1_LAYER_PARAMETERS_geometricMask,
+    self.geometric_mask,
+  )
+  @Win32Runtime.write_i32_le(
+    buf,
+    OFF_D2D1_LAYER_PARAMETERS_maskAntialiasMode,
+    self.mask_antialias_mode,
+  )
+  let (m11, m12, m21, m22, dx, dy) = self.mask_transform
+  let mt = OFF_D2D1_LAYER_PARAMETERS_maskTransform
+  @Win32Runtime.write_f32_le(buf, mt + 0, m11)
+  @Win32Runtime.write_f32_le(buf, mt + 4, m12)
+  @Win32Runtime.write_f32_le(buf, mt + 8, m21)
+  @Win32Runtime.write_f32_le(buf, mt + 12, m22)
+  @Win32Runtime.write_f32_le(buf, mt + 16, dx)
+  @Win32Runtime.write_f32_le(buf, mt + 20, dy)
+  @Win32Runtime.write_f32_le(
+    buf,
+    OFF_D2D1_LAYER_PARAMETERS_opacity,
+    self.opacity,
+  )
+  @Win32Runtime.write_u64_le(
+    buf,
+    OFF_D2D1_LAYER_PARAMETERS_opacityBrush,
+    self.opacity_brush,
+  )
+  @Win32Runtime.write_i32_le(
+    buf,
+    OFF_D2D1_LAYER_PARAMETERS_layerOptions,
+    self.layer_options,
+  )
+  Bytes::from_array(buf)
+}
+
+///|
 /// Default `D2D1_RENDER_TARGET_PROPERTIES` (28 zero bytes, equivalent to
 /// `D2D1::RenderTargetProperties()`).
 pub fn render_target_properties_default() -> Bytes {

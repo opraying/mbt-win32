@@ -299,6 +299,8 @@ pub fn clsid_shell_link() -> @Win32Runtime.Guid
 
 pub fn file_open_dialog_new() -> IFileOpenDialog raise @Win32Runtime.Win32Failure
 
+pub fn file_save_dialog_new() -> IFileSaveDialog raise @Win32Runtime.Win32Failure
+
 pub fn iid_i_file_dialog() -> @Win32Runtime.Guid
 
 pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid

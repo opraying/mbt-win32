@@ -290,6 +290,19 @@ pub fn file_open_dialog_new() -> IFileOpenDialog raise @Win32Runtime.Win32Failur
 }
 
 ///|
+/// `CoCreateInstance(CLSID_FileSaveDialog, IID_IFileSaveDialog)`: a new,
+/// not-yet-shown Common Item Save Dialog. Requires COM on the calling thread
+/// (STA if the dialog will ever be shown). `show` blocks on user input.
+pub fn file_save_dialog_new() -> IFileSaveDialog raise @Win32Runtime.Win32Failure {
+  IFileSaveDialog::from_com_ptr(
+    @Combaseapi.create_instance(
+      clsid_file_save_dialog(),
+      iid_i_file_save_dialog(),
+    ),
+  )
+}
+
+///|
 /// `IFileDialog::SetTitle`.
 pub fn IFileOpenDialog::put_title(
   self : IFileOpenDialog,
