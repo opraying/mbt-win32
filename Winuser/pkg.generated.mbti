@@ -2,6 +2,7 @@
 package "opraying/win32/Winuser"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -11,6 +12,8 @@ pub const CF_DIBV5 : UInt32 = 17
 pub const CF_UNICODETEXT : UInt32 = 13
 
 pub const CW_USEDEFAULT : Int32 = -2147483648
+
+pub const DEFAULT_DPI : UInt32 = 96
 
 pub const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE : Int32 = -3
 
@@ -172,15 +175,31 @@ pub const MB_YESNO : UInt32 = 4
 
 pub const MB_YESNOCANCEL : UInt32 = 3
 
+pub const MDT_ANGULAR_DPI : Int32 = 1
+
+pub const MDT_EFFECTIVE_DPI : Int32 = 0
+
+pub const MDT_RAW_DPI : Int32 = 2
+
 pub const MOD_ALT : UInt32 = 0x0001
 
 pub const MOD_CONTROL : UInt32 = 0x0002
+
+pub const MOD_NONE : UInt32 = 0
 
 pub const MOD_NOREPEAT : UInt32 = 0x4000
 
 pub const MOD_SHIFT : UInt32 = 0x0004
 
 pub const MOD_WIN : UInt32 = 0x0008
+
+pub const MONITORINFOF_PRIMARY : UInt32 = 1
+
+pub const MONITOR_DEFAULTTONEAREST : UInt32 = 2
+
+pub const MONITOR_DEFAULTTONULL : UInt32 = 0
+
+pub const MONITOR_DEFAULTTOPRIMARY : UInt32 = 1
 
 pub const MOUSE_BUTTON_LEFT : Int32 = 0
 
@@ -747,6 +766,8 @@ pub const WS_VSCROLL : UInt32 = 2097152
 #deprecated
 pub fn beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
+pub fn center_rect_in_work_area(@Win32Runtime.Rect, Int32, Int32) -> @Win32Runtime.Rect
+
 pub fn child_windows(UInt64) -> Array[UInt64] raise @Win32Runtime.Win32Failure
 
 pub fn client_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
@@ -767,17 +788,29 @@ pub fn clipboard_text() -> String? raise @Win32Runtime.Win32Failure
 
 pub fn create_message_window(String, String, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> (UInt64, UInt16) raise @Win32Runtime.Win32Failure
 
+pub fn decode_wm_hotkey(UInt64, UInt64) -> HotkeyEvent
+
 pub fn desktop_is_interactive() -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn desktop_window() -> UInt64
 
 pub fn destroy_message_window(UInt64, String) -> Unit
 
+pub fn dpi_for_monitor(UInt64, dpi_type? : Int32) -> (UInt32, UInt32)
+
 pub fn dpi_for_window(UInt64) -> UInt32
+
+pub fn dpi_scale_for_monitor(UInt64, dpi_type? : Int32) -> Double
+
+pub fn dpi_scale_for_window(UInt64) -> Double
+
+pub fn dpi_to_scale(UInt32) -> Double
 
 pub fn draw_text_in(UInt64, String, @Win32Runtime.Rect, UInt32) -> (Int32, @Win32Runtime.Rect) raise @Win32Runtime.Win32Failure
 
 pub fn enum_child_windows(UInt64, (UInt64) -> Bool raise @Win32Runtime.Win32Failure) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn enum_display_monitors() -> Array[DisplayMonitorInfo] raise @Win32Runtime.Win32Failure
 
 pub fn enum_windows((UInt64) -> Bool raise @Win32Runtime.Win32Failure) -> Bool raise @Win32Runtime.Win32Failure
 
@@ -811,9 +844,19 @@ pub fn message_beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn message_box(String, String, style? : UInt32, owner? : UInt64) -> Int32 raise @Win32Runtime.Win32Failure
 
+pub fn monitor_for_window(UInt64, flags? : UInt32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
+
+pub fn monitor_from_point(Int32, Int32, flags? : UInt32) -> UInt64
+
+pub fn monitor_from_rect(@Win32Runtime.Rect, flags? : UInt32) -> UInt64
+
+pub fn monitor_info(UInt64, dpi_type? : Int32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
+
 pub fn post_quit(Int32) -> Unit
 
 pub fn pump_messages() -> Int32?
+
+pub fn register_hot_key(UInt64, Int32, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn run_app(String, on_create~ : (Window) -> Unit raise @Win32Runtime.Win32Failure, on_message? : (UInt64, UInt32, UInt64, UInt64) -> Int64, rect? : @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -840,6 +883,8 @@ pub fn system_is_dark_mode() -> Bool
 pub fn system_metrics(Int32) -> Int32
 
 pub fn top_level_windows() -> Array[UInt64] raise @Win32Runtime.Win32Failure
+
+pub fn unregister_hot_key(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn user_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
 
@@ -869,6 +914,47 @@ pub fn Control::set_selection(Self, Int32, Int32) -> Unit
 pub fn Control::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Control::set_visible(Self, Bool) -> Unit
 pub fn Control::text(Self) -> String raise @Win32Runtime.Win32Failure
+
+pub(all) struct DisplayMonitorInfo {
+  hmonitor : UInt64
+  bounds : @Win32Runtime.Rect
+  work_area : @Win32Runtime.Rect
+  is_primary : Bool
+  dpi_x : UInt32
+  dpi_y : UInt32
+  scale_factor : Double
+  device_name : String
+}
+pub fn DisplayMonitorInfo::height(Self) -> Int32
+pub fn DisplayMonitorInfo::scale_x(Self) -> Double
+pub fn DisplayMonitorInfo::scale_y(Self) -> Double
+pub fn DisplayMonitorInfo::width(Self) -> Int32
+pub fn DisplayMonitorInfo::work_height(Self) -> Int32
+pub fn DisplayMonitorInfo::work_width(Self) -> Int32
+
+pub struct GlobalHotkey {
+  // private fields
+}
+pub fn GlobalHotkey::id(Self) -> Int32
+pub fn GlobalHotkey::is_registered(Self) -> Bool
+pub fn GlobalHotkey::modifiers(Self) -> UInt32
+pub fn GlobalHotkey::register(UInt64, Int32, UInt32, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn GlobalHotkey::unregister(Self) -> Unit
+pub fn GlobalHotkey::virtual_key(Self) -> UInt32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HotkeyEvent {
+  id : Int32
+  modifiers : UInt32
+  virtual_key : UInt32
+}
+pub fn HotkeyEvent::equal(Self, Self) -> Bool
+pub fn HotkeyEvent::has_alt(Self) -> Bool
+pub fn HotkeyEvent::has_control(Self) -> Bool
+pub fn HotkeyEvent::has_shift(Self) -> Bool
+pub fn HotkeyEvent::has_win(Self) -> Bool
+pub fn HotkeyEvent::not_equal(Self, Self) -> Bool
+pub fn HotkeyEvent::to_repr(Self) -> @debug.Repr
 
 pub(all) struct MINMAXINFO {
   pt_reserved : POINT
@@ -1003,18 +1089,22 @@ pub fn Window::add_button(Self, String, on_click~ : () -> Unit, rect? : @Win32Ru
 pub fn Window::add_edit(Self, text? : String, on_change? : (String) -> Unit, rect? : @Win32Runtime.Rect, multiline? : Bool, secure? : Bool, read_only? : Bool, border? : Bool, on_submit? : () -> Unit, on_focus_change? : (Bool) -> Unit) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::add_label(Self, String, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
 pub fn Window::bounds(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+pub fn Window::center_on_monitor(Self, monitor? : DisplayMonitorInfo) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::class_name(Self) -> String
 pub fn Window::client_rect(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
 pub fn Window::close(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn Window::create(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::create_secondary(WindowClass, String, owner? : Self, rect? : @Win32Runtime.Rect, monitor? : DisplayMonitorInfo, centered? : Bool, style? : UInt32, ex_style? : UInt32, visible? : Bool, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
 pub fn Window::dpi(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn Window::dpi_scale(Self) -> Double raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn Window::get_title(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn Window::hwnd(Self) -> UInt64
 pub fn Window::invalidate(Self, erase? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::is_alive(Self) -> Bool
 pub fn Window::kill_timer(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::monitor(Self, flags? : UInt32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
 pub fn Window::new(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
 pub fn Window::on_char(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_clipboard_update(Self, () -> Unit) -> @Win32Runtime.Subscription
@@ -1055,6 +1145,18 @@ pub fn WindowClass::is_registered(Self) -> Bool
 pub fn WindowClass::name(Self) -> String
 pub fn WindowClass::register(String, (UInt64, UInt32, UInt64, UInt64) -> Int64, style? : UInt32) -> Self raise @Win32Runtime.Win32Failure
 pub fn WindowClass::unregister(Self) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct WindowManager {
+  // private fields
+}
+pub fn WindowManager::close_all(Self) -> Unit
+pub fn WindowManager::create_window(Self, String, owner? : Window, rect? : @Win32Runtime.Rect, monitor? : DisplayMonitorInfo, centered? : Bool, style? : UInt32, ex_style? : UInt32, visible? : Bool, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Window raise @Win32Runtime.Win32Failure
+pub fn WindowManager::dispose(Self) -> Unit
+pub fn WindowManager::live_count(Self) -> Int32
+pub fn WindowManager::new(String, quit_when_empty? : Bool, style? : UInt32, default_handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn WindowManager::run_loop(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn WindowManager::window_by_hwnd(Self, UInt64) -> Window?
+pub fn WindowManager::windows(Self) -> Array[Window]
 
 // Type aliases
 

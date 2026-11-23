@@ -14,6 +14,50 @@ pub const D2D1_ALPHA_MODE_STRAIGHT : Int32 = 2
 
 pub const D2D1_ALPHA_MODE_UNKNOWN : Int32 = 0
 
+pub const D2D1_ANTIALIAS_MODE_ALIASED : Int32 = 1
+
+pub const D2D1_ANTIALIAS_MODE_PER_PRIMITIVE : Int32 = 0
+
+pub const D2D1_BATCH_OP_CLEAR : Byte = b'\x01'
+
+pub const D2D1_BATCH_OP_DRAW_BITMAP : Byte = b'\x0D'
+
+pub const D2D1_BATCH_OP_DRAW_LINE : Byte = b'\x0C'
+
+pub const D2D1_BATCH_OP_DRAW_TEXT_LAYOUT : Byte = b'\x0E'
+
+pub const D2D1_BATCH_OP_FILL_ELLIPSE : Byte = b'\x0A'
+
+pub const D2D1_BATCH_OP_FILL_GEOMETRY : Byte = b'\x11'
+
+pub const D2D1_BATCH_OP_FILL_RECT : Byte = b'\x06'
+
+pub const D2D1_BATCH_OP_FILL_ROUNDED_RECT : Byte = b'\x08'
+
+pub const D2D1_BATCH_OP_POP_CLIP : Byte = b'\x05'
+
+pub const D2D1_BATCH_OP_POP_LAYER : Byte = b'\x10'
+
+pub const D2D1_BATCH_OP_PUSH_CLIP : Byte = b'\x04'
+
+pub const D2D1_BATCH_OP_PUSH_OPACITY_LAYER : Byte = b'\x0F'
+
+pub const D2D1_BATCH_OP_RESET_TRANSFORM : Byte = b'\x03'
+
+pub const D2D1_BATCH_OP_SET_TRANSFORM : Byte = b'\x02'
+
+pub const D2D1_BATCH_OP_STROKE_ELLIPSE : Byte = b'\x0B'
+
+pub const D2D1_BATCH_OP_STROKE_GEOMETRY : Byte = b'\x12'
+
+pub const D2D1_BATCH_OP_STROKE_RECT : Byte = b'\x07'
+
+pub const D2D1_BATCH_OP_STROKE_ROUNDED_RECT : Byte = b'\x09'
+
+pub const D2D1_BITMAP_INTERPOLATION_MODE_LINEAR : Int32 = 1
+
+pub const D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR : Int32 = 0
+
 pub const D2D1_BITMAP_OPTIONS_CANNOT_DRAW : Int32 = 2
 
 pub const D2D1_BITMAP_OPTIONS_CPU_READ : Int32 = 4
@@ -59,6 +103,10 @@ pub const D2D1_RENDER_TARGET_USAGE_FORCE_BITMAP_REMOTING : Int32 = 1
 pub const D2D1_RENDER_TARGET_USAGE_GDI_COMPATIBLE : Int32 = 2
 
 pub const D2D1_RENDER_TARGET_USAGE_NONE : Int32 = 0
+
+pub const DXGI_FORMAT_B8G8R8A8_UNORM : UInt32 = 87
+
+pub const DXGI_FORMAT_R8G8B8A8_UNORM : UInt32 = 28
 
 pub const ELEM_SIZE_D2D_MATRIX_3X2_F_m : Int32 = 4
 
@@ -584,6 +632,8 @@ pub fn iid_id2d1_stroke_style1() -> @Win32Runtime.Guid
 
 pub fn render_target_properties_default() -> Bytes
 
+pub fn validate_draw_batch(Bytes) -> Int32
+
 // Errors
 
 // Types and methods
@@ -696,6 +746,35 @@ pub struct D2d1RoundedRect {
 pub fn D2d1RoundedRect::new(D2d1RectF, Float, Float) -> Self
 pub fn D2d1RoundedRect::to_bytes(Self) -> Bytes
 
+pub struct DrawBatch {
+  // private fields
+}
+pub fn DrawBatch::byte_length(Self) -> Int32
+pub fn DrawBatch::clear(Self) -> Unit
+pub fn DrawBatch::clear_color(Self, Float, Float, Float, a? : Float) -> Unit
+pub fn DrawBatch::command_count(Self) -> Int32
+pub fn DrawBatch::draw_bitmap(Self, UInt64, Float, Float, Float, Float, opacity? : Float, interpolation_mode? : Int32, src_rect? : D2d1RectF) -> Unit
+pub fn DrawBatch::draw_line(Self, Float, Float, Float, Float, Float, Float, Float, a? : Float, stroke_width? : Float) -> Unit
+pub fn DrawBatch::draw_text_layout(Self, UInt64, Float, Float, Float, Float, Float, a? : Float, options? : Int32) -> Unit
+pub fn DrawBatch::execute_on_device_context(Self, ID2D1DeviceContext, brush? : ID2D1SolidColorBrush) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn DrawBatch::execute_on_render_target(Self, ID2D1RenderTarget, brush? : ID2D1SolidColorBrush) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn DrawBatch::fill_ellipse(Self, Float, Float, Float, Float, Float, Float, Float, a? : Float) -> Unit
+pub fn DrawBatch::fill_geometry(Self, UInt64, Float, Float, Float, a? : Float) -> Unit
+pub fn DrawBatch::fill_rect(Self, Float, Float, Float, Float, Float, Float, Float, a? : Float) -> Unit
+pub fn DrawBatch::fill_rounded_rect(Self, Float, Float, Float, Float, Float, Float, Float, Float, Float, a? : Float) -> Unit
+pub fn DrawBatch::new(capacity? : Int32) -> Self
+pub fn DrawBatch::pop_clip(Self) -> Unit
+pub fn DrawBatch::pop_layer(Self) -> Unit
+pub fn DrawBatch::push_clip(Self, Float, Float, Float, Float, antialias_mode? : Int32) -> Unit
+pub fn DrawBatch::push_opacity_layer(Self, Float, Float, Float, Float, Float) -> Unit
+pub fn DrawBatch::reset_transform(Self) -> Unit
+pub fn DrawBatch::set_transform(Self, Float, Float, Float, Float, Float, Float) -> Unit
+pub fn DrawBatch::stroke_ellipse(Self, Float, Float, Float, Float, Float, Float, Float, a? : Float, stroke_width? : Float) -> Unit
+pub fn DrawBatch::stroke_geometry(Self, UInt64, Float, Float, Float, a? : Float, stroke_width? : Float) -> Unit
+pub fn DrawBatch::stroke_rect(Self, Float, Float, Float, Float, Float, Float, Float, a? : Float, stroke_width? : Float) -> Unit
+pub fn DrawBatch::stroke_rounded_rect(Self, Float, Float, Float, Float, Float, Float, Float, Float, Float, a? : Float, stroke_width? : Float) -> Unit
+pub fn DrawBatch::to_bytes(Self) -> Bytes
+
 pub struct ID2D1Bitmap {
   // private fields
 }
@@ -726,6 +805,8 @@ pub fn ID2D1Bitmap::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Bitmap::raw_ptr(Self) -> UInt64
 pub fn ID2D1Bitmap::release(Self) -> UInt32
 pub fn ID2D1Bitmap::to_id2d1_image(Self) -> ID2D1Image
+pub fn ID2D1Bitmap::upload_rgba8(Self, Bytes, UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap::upload_rgba8_fixed(Self, FixedArray[Byte], UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap
 
@@ -767,6 +848,8 @@ pub fn ID2D1Bitmap1::release(Self) -> UInt32
 pub fn ID2D1Bitmap1::to_id2d1_bitmap(Self) -> ID2D1Bitmap
 pub fn ID2D1Bitmap1::unmap(Self) -> Int32
 pub fn ID2D1Bitmap1::unmap_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::upload_rgba8(Self, Bytes, UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1Bitmap1::upload_rgba8_fixed(Self, FixedArray[Byte], UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap1
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1
 
@@ -880,6 +963,7 @@ pub fn ID2D1DeviceContext::create_mesh(Self, UInt64) -> Int32
 pub fn ID2D1DeviceContext::create_mesh_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_radial_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::create_radial_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_rgba8_bitmap(Self, UInt32, UInt32, pixels? : Bytes, stride? : UInt32, premultiplied? : Bool, bgra? : Bool, options? : Int32, dpi_x? : Float, dpi_y? : Float) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
@@ -901,6 +985,7 @@ pub fn ID2D1DeviceContext::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) 
 pub fn ID2D1DeviceContext::draw_text_layout_at(Self, Float, Float, UInt64, ID2D1SolidColorBrush, options? : Int32) -> Unit
 pub fn ID2D1DeviceContext::end_draw(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::execute_batch(Self, Bytes, brush? : ID2D1SolidColorBrush) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::fill_ellipse(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::fill_geometry(Self, UInt64, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::fill_mesh(Self, UInt64, UInt64) -> Unit
@@ -1508,6 +1593,7 @@ pub fn ID2D1RenderTarget::create_mesh(Self, UInt64) -> Int32
 pub fn ID2D1RenderTarget::create_mesh_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_radial_gradient_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::create_radial_gradient_brush_checked(Self, UInt64, UInt64, ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::create_rgba8_bitmap(Self, UInt32, UInt32, pixels? : Bytes, stride? : UInt32, premultiplied? : Bool, bgra? : Bool, dpi_x? : Float, dpi_y? : Float) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
@@ -1523,6 +1609,7 @@ pub fn ID2D1RenderTarget::draw_text(Self, UInt64, UInt32, UInt64, UInt64, UInt64
 pub fn ID2D1RenderTarget::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) -> Unit
 pub fn ID2D1RenderTarget::end_draw(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1RenderTarget::execute_batch(Self, Bytes, brush? : ID2D1SolidColorBrush) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::fill_ellipse(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_geometry(Self, UInt64, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::fill_mesh(Self, UInt64, UInt64) -> Unit

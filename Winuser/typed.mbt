@@ -2593,7 +2593,7 @@ fn tk_register_hot_key(
   modifiers : UInt,
   vk : UInt,
 ) -> Bool {
-  register_hot_key(hwnd, id, modifiers, vk) != 0
+  register_hot_key_sys(hwnd, id, modifiers, vk) != 0
 }
 
 ///|
@@ -2614,7 +2614,7 @@ fn tk_register_hot_key(
 ///|
 #cfg(platform="windows")
 fn tk_unregister_hot_key(hwnd : UInt64, id : Int) -> Unit {
-  ignore(unregister_hot_key(hwnd, id))
+  ignore(unregister_hot_key_sys(hwnd, id))
 }
 
 ///|

@@ -1,0 +1,106 @@
+///|
+test "Audioclient Wave 21 PcmOutputStream mock lifecycle, ring wrap, and clock" {
+  let before = live_pcm_streams()
+  let stream = PcmOutputStream::open_mock(
+    sample_rate=48000U,
+    channels=2U,
+    ring_frames=8U,
+  )
+  assert_eq(live_pcm_streams(), before + 1L)
+  assert_eq(stream.sample_rate(), 48000U)
+  assert_eq(stream.channels(), 2U)
+  assert_true(stream.is_mock())
+  assert_eq(stream.state(), Created)
+
+  // Push 5 stereo frames via FixedArray[Float] (capacity is 8 -> 5 accepted)
+  let samples = FixedArray::make(10, (0.0 : Float))
+  for i in 0..<5 {
+    let v = Float::from_int(i + 1) * (0.1 : Float)
+    samples[i * 2] = v
+    samples[i * 2 + 1] = -v
+  }
+  assert_eq(stream.push_f32_samples(samples), 5)
+  assert_eq(stream.queued_frames(), 5U)
+
+  // Push 6 more -> backpressure caps at 3 remaining frames
+  let extra = FixedArray::make(12, (0.5 : Float))
+  assert_eq(stream.push_f32_samples(extra), 3)
+  assert_eq(stream.queued_frames(), 8U)
+
+  // Suspended/Created cannot drain
+  assert_eq(stream.drain_mock_f32_bytes(4).length(), 0)
+
+  // Start -> drain 4 frames (advances read_pos to 4), then push 4 more to wrap ring
+  stream.start()
+  assert_eq(stream.state(), Running)
+  let drained1 = stream.drain_mock_f32_bytes(4)
+  assert_eq(drained1.length(), 4 * 8)
+  assert_eq(@Win32Runtime.read_f32_le(drained1, 0), (0.1 : Float))
+  assert_eq(@Win32Runtime.read_f32_le(drained1, 4), (-0.1 : Float))
+  assert_eq(stream.queued_frames(), 4U)
+
+  // Wrap-around push via push_f32_array & push_f32_bytes
+  assert_eq(stream.push_f32_array([0.75, -0.75, 0.25, -0.25]), 2)
+  let raw_frame = FixedArray::make(8, b'\x00')
+  @Win32Runtime.write_f32_le(raw_frame, 0, (0.9 : Float))
+  @Win32Runtime.write_f32_le(raw_frame, 4, (-0.9 : Float))
+  assert_eq(stream.push_f32_bytes(Bytes::from_array(raw_frame)), 1)
+  assert_eq(stream.queued_frames(), 7U)
+
+  // Suspend -> resume_stream -> drain remaining 7 frames
+  stream.suspend()
+  assert_eq(stream.state(), Suspended)
+  assert_eq(stream.drain_mock_f32_bytes(4).length(), 0)
+  stream.resume_stream()
+  assert_eq(stream.state(), Running)
+  let drained2 = stream.drain_mock_f32_bytes(7)
+  assert_eq(drained2.length(), 7 * 8)
+  assert_eq(@Win32Runtime.read_f32_le(drained2, 6 * 8), (0.9 : Float))
+  assert_eq(@Win32Runtime.read_f32_le(drained2, 6 * 8 + 4), (-0.9 : Float))
+
+  let clk = stream.clock()
+  assert_eq(clk.frames_written, 11UL)
+  assert_eq(clk.frames_played, 11UL)
+  assert_eq(clk.clock_position, 11UL)
+  assert_eq(clk.clock_frequency, 48000UL)
+  assert_eq(clk.queued_frames, 0U)
+  assert_true(stream.current_time() > 0.0)
+  assert_true(clk.output_latency_sec() > 0.0)
+
+  stream.clear_buffer()
+  stream.close()
+  stream.close() // idempotent
+  assert_eq(stream.state(), Closed)
+  assert_eq(live_pcm_streams(), before)
+
+  // Invalid config fails cleanly without leaking
+  let bad_cfg = try {
+    ignore(PcmOutputStream::open_mock(sample_rate=0U, channels=2U))
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(bad_cfg)
+  assert_eq(live_pcm_streams(), before)
+
+  check_audioclient_open_platform()
+}
+
+///|
+#cfg(not(platform="windows"))
+fn check_audioclient_open_platform() -> Unit raise {
+  let req = try {
+    ignore(PcmOutputStream::open())
+    false
+  } catch {
+    @Win32Runtime.RequiresWindows(_, _, _) => true
+    _ => false
+  }
+  assert_true(req)
+}
+
+///|
+#cfg(platform="windows")
+fn check_audioclient_open_platform() -> Unit {
+  ()
+}

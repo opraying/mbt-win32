@@ -2088,7 +2088,7 @@ pub extern "C" fn register_clipboard_format_w(lpsz_format : UInt64) -> UInt32 = 
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerhotkey>
 #cfg(platform="windows")
-pub extern "C" fn register_hot_key(h_wnd : UInt64, id : Int32, fs_modifiers : UInt32, vk : UInt32) -> Int32 = "RegisterHotKey"
+pub extern "C" fn register_hot_key_sys(h_wnd : UInt64, id : Int32, fs_modifiers : UInt32, vk : UInt32) -> Int32 = "RegisterHotKey"
 
 ///|
 /// Win32 API `ReleaseCapture` (`USER32.dll`).
@@ -2267,7 +2267,7 @@ pub extern "C" fn unregister_class_w(lp_class_name : UInt64, h_instance : UInt64
 /// - `h_wnd`: pointer typedef `HWND` (addr; optional, 0=NULL)
 /// - Docs: <https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterhotkey>
 #cfg(platform="windows")
-pub extern "C" fn unregister_hot_key(h_wnd : UInt64, id : Int32) -> Int32 = "UnregisterHotKey"
+pub extern "C" fn unregister_hot_key_sys(h_wnd : UInt64, id : Int32) -> Int32 = "UnregisterHotKey"
 
 ///|
 /// Win32 API `UpdateWindow` (`USER32.dll`).

@@ -62,7 +62,29 @@ fn run_audio() -> String raise @Win32Runtime.Win32Failure {
       defer ignore(dev.release())
       let name = dev.friendly_name()
       let render = render_silence(dev)
-      "devices=\{devices.length()} default=\"\{name}\" \{render}"
+      let pcm = @Audioclient.PcmOutputStream::open(
+        sample_rate=48000U,
+        channels=2U,
+        buffer_ms=40U,
+      )
+      defer pcm.close()
+      let zero_samples = FixedArray::make(2048, (0.0 : Float))
+      let pushed = pcm.push_f32_samples(zero_samples)
+      if pushed != 1024 {
+        abort("PcmOutputStream pushed \{pushed} frames, expected 1024")
+      }
+      pcm.start()
+      @Synchapi.sleep_ms(40U)
+      let clk = pcm.clock()
+      pcm.suspend()
+      pcm.resume_stream()
+      @Synchapi.sleep_ms(20U)
+      let t = pcm.current_time()
+      pcm.close()
+      if @Audioclient.live_pcm_streams() != 0L {
+        abort("live_pcm_streams leak detected")
+      }
+      "devices=\{devices.length()} default=\"\{name}\" \{render} pcm_frames=\{clk.frames_played} pcm_t=\{t}"
     }
   }
 }

@@ -2,6 +2,7 @@
 package "opraying/win32/Dwrite"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -674,6 +675,10 @@ pub fn IDWriteFactory::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr rai
 pub fn IDWriteFactory::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::iid() -> @Win32Runtime.Guid
+pub fn IDWriteFactory::measure_text(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch(Self, IDWriteTextFormat, Array[(String, Float, Float)]) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch_metrics(Self, TextMeasureBatch) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_metrics(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> TextMeasureMetrics raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
@@ -1843,6 +1848,31 @@ pub(all) struct IDWriteTextRendererImpl {
   draw_inline_object : (UInt64, Float, Float, UInt64, Bool, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 }
 pub fn IDWriteTextRendererImpl::default() -> Self
+
+pub struct TextMeasureBatch {
+  // private fields
+}
+pub fn TextMeasureBatch::clear(Self) -> Unit
+pub fn TextMeasureBatch::length(Self) -> Int32
+pub fn TextMeasureBatch::new(capacity? : Int32) -> Self
+pub fn TextMeasureBatch::push(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> Unit
+pub fn TextMeasureBatch::push_raw(Self, UInt64, String, max_width? : Float, max_height? : Float) -> Unit
+pub fn TextMeasureBatch::to_bytes(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TextMeasureMetrics {
+  width : Float
+  height : Float
+  baseline : Float
+  line_count : UInt32
+}
+pub fn TextMeasureMetrics::as_tuple(Self) -> (Float, Float, Float)
+pub fn TextMeasureMetrics::equal(Self, Self) -> Bool
+pub fn TextMeasureMetrics::not_equal(Self, Self) -> Bool
+pub fn TextMeasureMetrics::output(Self, &Logger) -> Unit
+pub fn TextMeasureMetrics::to_repr(Self) -> @debug.Repr
+pub fn TextMeasureMetrics::to_string(Self) -> String
+pub impl Show for TextMeasureMetrics
 
 // Type aliases
 

@@ -121,7 +121,56 @@ fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Fai
   rt.end_draw_checked()
   check_stroke_pixels(bitmap)
 
-  // DirectWrite: system font collection must not be empty.
+  // Batched DrawBatch replay + zero-copy RGBA8/BGRA8 upload on a second WIC bitmap.
+  let batch_bmp = wic.new_bitmap(64U, 64U, pbgra)
+  defer ignore(batch_bmp.release())
+  let rt2 = d2d.wic_render_target(batch_bmp.raw_ptr())
+  defer ignore(rt2.release())
+  let blue_bgra = Bytes::from_array([
+    b'\xFF', b'\x00', b'\x00', b'\xFF',
+    b'\xFF', b'\x00', b'\x00', b'\xFF',
+    b'\xFF', b'\x00', b'\x00', b'\xFF',
+    b'\xFF', b'\x00', b'\x00', b'\xFF',
+  ])
+  let tex = rt2.create_rgba8_bitmap(2U, 2U, pixels=blue_bgra, bgra=true)
+  defer ignore(tex.release())
+  let green_bgra = Bytes::from_array([
+    b'\x00', b'\xFF', b'\x00', b'\xFF',
+    b'\x00', b'\xFF', b'\x00', b'\xFF',
+    b'\x00', b'\xFF', b'\x00', b'\xFF',
+    b'\x00', b'\xFF', b'\x00', b'\xFF',
+  ])
+  tex.upload_rgba8(green_bgra, 2U, 2U)
+  let batch = @D2d1.DrawBatch::new()
+  batch.clear_color(0.0, 0.0, 0.0, a=1.0)
+  batch.fill_rect(4.0, 4.0, 28.0, 28.0, 1.0, 0.0, 0.0)
+  batch.fill_rounded_rect(32.0, 4.0, 60.0, 28.0, 4.0, 4.0, 0.0, 0.0, 1.0)
+  batch.draw_bitmap(
+    tex.raw_ptr(),
+    4.0,
+    32.0,
+    28.0,
+    56.0,
+    interpolation_mode=@D2d1.D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR,
+  )
+  rt2.begin_draw()
+  let batch_ops = batch.execute_on_render_target(rt2)
+  rt2.end_draw_checked()
+  if batch_ops != 4 {
+    abort("DrawBatch executed \{batch_ops} ops, expected 4")
+  }
+  let px_red = batch_bmp.read_pixel_u32(16, 16)
+  let px_blue = batch_bmp.read_pixel_u32(46, 16)
+  let px_green = batch_bmp.read_pixel_u32(16, 44)
+  if (px_red & 0x00FFFFFFU) != 0x00FF0000U ||
+    (px_blue & 0x00FFFFFFU) != 0x000000FFU ||
+    (px_green & 0x00FFFFFFU) != 0x0000FF00U {
+    abort(
+      "DrawBatch/upload_rgba8 pixel mismatch: red=\{px_red} blue=\{px_blue} green=\{px_green}",
+    )
+  }
+
+  // DirectWrite: system font collection + fast batched text measurement.
   let dw = @Dwrite.IDWriteFactory::from_com_ptr(
     @Dwrite.create_factory(
       @Dwrite.DWRITE_FACTORY_TYPE_SHARED,
@@ -132,6 +181,19 @@ fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Fai
   let fonts = dw.system_font_collection()
   defer ignore(fonts.release())
   let families = fonts.get_font_family_count()
+  let fmt = dw.create_system_text_format("Segoe UI", 16.0)
+  defer ignore(fmt.release())
+  let (tw, th, tb) = dw.measure_text(fmt, "Wave 21 DirectWrite")
+  if tw <= (0.0 : Float) || th <= (0.0 : Float) || tb <= (0.0 : Float) {
+    abort("Dwrite measure_text invalid metrics: (\{tw}, \{th}, \{tb})")
+  }
+  let batch_m = dw.measure_text_batch(fmt, [
+    ("Hello", 400.0, 200.0),
+    ("Hello World!", 400.0, 200.0),
+  ])
+  if batch_m.length() != 2 || batch_m[1].0 <= batch_m[0].0 {
+    abort("Dwrite measure_text_batch unexpected widths")
+  }
   let fmt = wic.save_bitmap_png(bitmap.raw_ptr(), WIDTH, HEIGHT, pbgra, path)
   let fmt_name = if fmt == pbgra {
     "PBGRA"

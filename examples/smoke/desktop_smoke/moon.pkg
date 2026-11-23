@@ -2,6 +2,7 @@ import {
   "opraying/win32/Win32Runtime",
   "opraying/win32/Winuser",
   "opraying/win32/Dwmapi",
+  "opraying/win32/Shellapi",
 }
 
 supported_targets = "native"

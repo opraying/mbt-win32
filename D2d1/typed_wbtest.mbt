@@ -111,3 +111,69 @@ test "D2d1 Wave 19 constants and struct codecs" {
   assert_true(inf.left < 0.0 && inf.top < 0.0)
   assert_true(inf.right > 0.0 && inf.bottom > 0.0)
 }
+
+///|
+#borrow(buf, out_stats_16b)
+extern "C" fn win32_d2d1_batch_self_test_ffi(
+  buf : Bytes,
+  len : Int32,
+  out_stats_16b : FixedArray[Byte],
+) -> Int32 = "win32_d2d1_batch_self_test"
+
+///|
+test "D2d1 Wave 21 DrawBatch wire encoding, validation, and C mock COM replay" {
+  let batch = DrawBatch::new()
+  batch.clear_color(0.1, 0.2, 0.3, a=1.0)
+  batch.set_transform(1.0, 0.0, 0.0, 1.0, 4.0, 8.0)
+  batch.push_clip(0.0, 0.0, 100.0, 100.0)
+  batch.fill_rect(10.0, 20.0, 50.0, 60.0, 1.0, 0.0, 0.0, a=1.0)
+  // Same color -> brush SetColor is deduplicated in C replay loop.
+  batch.stroke_rect(10.0, 20.0, 50.0, 60.0, 1.0, 0.0, 0.0, a=1.0, stroke_width=2.0)
+  batch.fill_rounded_rect(5.0, 5.0, 25.0, 25.0, 4.0, 4.0, 0.0, 1.0, 0.0)
+  batch.stroke_rounded_rect(5.0, 5.0, 25.0, 25.0, 4.0, 4.0, 0.0, 0.0, 1.0, stroke_width=1.5)
+  batch.fill_ellipse(30.0, 30.0, 10.0, 12.0, 0.5, 0.5, 0.5)
+  batch.stroke_ellipse(30.0, 30.0, 10.0, 12.0, 0.5, 0.5, 0.5, stroke_width=1.0)
+  batch.draw_line(0.0, 0.0, 40.0, 40.0, 1.0, 1.0, 0.0, stroke_width=3.0)
+  batch.draw_bitmap(0x1111UL, 0.0, 0.0, 16.0, 16.0, opacity=0.8)
+  batch.draw_text_layout(0x2222UL, 12.0, 14.0, 1.0, 1.0, 1.0)
+  batch.push_opacity_layer(0.0, 0.0, 80.0, 80.0, 0.5)
+  batch.fill_geometry(0x3333UL, 0.25, 0.5, 0.75)
+  batch.stroke_geometry(0x3333UL, 0.25, 0.5, 0.75, stroke_width=2.0)
+  batch.pop_layer()
+  batch.pop_clip()
+  batch.reset_transform()
+
+  assert_eq(batch.command_count(), 18)
+  let raw = batch.to_bytes()
+  assert_eq(validate_draw_batch(raw), 18)
+
+  let stats = FixedArray::make(16, b'\x00')
+  let dispatched = win32_d2d1_batch_self_test_ffi(raw, raw.length(), stats)
+  assert_eq(dispatched, 18)
+  // [0]=dispatched, [1]=SetColor calls, [2]=created temp brushes, [3]=released
+  assert_eq(@Win32Runtime.read_i32_le_fixed(stats, 0), 18)
+  // 10 brush-using ops, 3 consecutive same-color pairs -> 1 initial Create + 6 SetColor changes
+  assert_eq(@Win32Runtime.read_i32_le_fixed(stats, 4), 6)
+  assert_eq(@Win32Runtime.read_i32_le_fixed(stats, 8), 1)
+  assert_eq(@Win32Runtime.read_i32_le_fixed(stats, 12), 1)
+
+  // Unknown opcode & truncated payload checks
+  assert_eq(validate_draw_batch(b"\xFF\x00"), -1)
+  assert_eq(validate_draw_batch(b"\x01\x00\x00"), -2)
+  assert_eq(validate_draw_batch(Bytes::make(0, b'\x00')), 0)
+
+  // RGBA8 span validation
+  assert_eq(validate_rgba8_span(16, 2U, 2U, None), 8U)
+  assert_eq(validate_rgba8_span(28, 2U, 2U, Some(16U)), 16U)
+  let bad_span = try {
+    ignore(validate_rgba8_span(15, 2U, 2U, None))
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(bad_span)
+
+  batch.clear()
+  assert_eq(batch.command_count(), 0)
+  assert_eq(batch.byte_length(), 0)
+}

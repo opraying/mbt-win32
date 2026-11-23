@@ -1,5 +1,6 @@
 ///|
-test "Winuser clipboard & dark mode host defaults" {
+#cfg(not(platform="windows"))
+fn assert_winuser_host_defaults() -> Unit raise {
   assert_true(!clipboard_has_text())
   assert_true(!system_is_dark_mode())
   assert_true(!is_reduce_motion_enabled())
@@ -10,6 +11,19 @@ test "Winuser clipboard & dark mode host defaults" {
     e => e.is_unavailable()
   }
   assert_true(unavailable)
+}
+
+///|
+#cfg(platform="windows")
+fn assert_winuser_host_defaults() -> Unit {
+  let _ = clipboard_has_text()
+  let _ = system_is_dark_mode()
+  let _ = is_reduce_motion_enabled()
+}
+
+///|
+test "Winuser clipboard & dark mode host defaults" {
+  assert_winuser_host_defaults()
 }
 
 ///|
@@ -528,4 +542,95 @@ test "Winuser Wave 19 mouse and char hooks" {
   assert_true(!s_up.is_active())
   assert_true(!s_move.is_active())
   assert_true(!s_char.is_active())
+}
+
+///|
+#cfg(not(platform="windows"))
+fn check_winuser_wave21_platform() -> Unit raise {
+  let req_hk = try {
+    register_hot_key(0UL, 1, MOD_CONTROL, 0x41U)
+    false
+  } catch {
+    @Win32Runtime.RequiresWindows(_, _, _) => true
+    _ => false
+  }
+  assert_true(req_hk)
+  let req_mon = try {
+    ignore(enum_display_monitors())
+    false
+  } catch {
+    @Win32Runtime.RequiresWindows(_, _, _) => true
+    _ => false
+  }
+  assert_true(req_mon)
+  assert_eq(dpi_for_monitor(0UL), (96U, 96U))
+  assert_eq(dpi_scale_for_monitor(0UL), 1.0)
+  assert_eq(dpi_scale_for_window(0UL), 1.0)
+}
+
+///|
+#cfg(platform="windows")
+fn check_winuser_wave21_platform() -> Unit raise {
+  let monitors = enum_display_monitors()
+  assert_true(monitors.length() >= 1)
+  let m0 = monitors[0]
+  assert_true(m0.hmonitor != 0UL)
+  assert_true(m0.width() > 0 && m0.height() > 0)
+  assert_true(m0.dpi_x >= 72U && m0.dpi_y >= 72U)
+  assert_true(m0.scale_factor > 0.0)
+  let by_pt = monitor_from_point(m0.bounds.left + 1, m0.bounds.top + 1)
+  assert_true(by_pt != 0UL)
+  assert_eq(dpi_scale_for_window(0UL), 1.0)
+}
+
+///|
+test "Winuser Wave 21 DPI scale, monitor rect centering, and WM_HOTKEY decoder" {
+  assert_eq(dpi_to_scale(0U), 1.0)
+  assert_eq(dpi_to_scale(96U), 1.0)
+  assert_eq(dpi_to_scale(144U), 1.5)
+  assert_eq(dpi_to_scale(192U), 2.0)
+
+  let work = @Win32Runtime.Rect::new(100, 50, 1900, 1050)
+  let centered = center_rect_in_work_area(work, 800, 600)
+  assert_eq(centered, @Win32Runtime.Rect::new(600, 250, 1400, 850))
+
+  // Positive id + Alt|Control|Shift + VK_F9 (0x78)
+  let ev = decode_wm_hotkey(
+    42UL,
+    (MOD_ALT | MOD_CONTROL | MOD_SHIFT).to_uint64() | (0x78UL << 16),
+  )
+  assert_eq(ev, {
+    id: 42,
+    modifiers: MOD_ALT | MOD_CONTROL | MOD_SHIFT,
+    virtual_key: 0x78U,
+  })
+  assert_true(ev.has_alt() && ev.has_control() && ev.has_shift() && !ev.has_win())
+
+  // Negative hotkey id (-1 = IDHOT_SNAPWINDOW, 0xFFFF_FFFF)
+  let ev_neg = decode_wm_hotkey(
+    0xFFFF_FFFFUL,
+    MOD_WIN.to_uint64() | (0x4BUL << 16),
+  )
+  assert_eq(ev_neg.id, -1)
+  assert_true(ev_neg.has_win() && !ev_neg.has_alt())
+  assert_eq(ev_neg.virtual_key, 0x4BU)
+
+  let fake_mon : DisplayMonitorInfo = {
+    hmonitor: 0x10UL,
+    bounds: @Win32Runtime.Rect::new(0, 0, 2560, 1440),
+    work_area: @Win32Runtime.Rect::new(0, 0, 2560, 1400),
+    is_primary: true,
+    dpi_x: 144U,
+    dpi_y: 144U,
+    scale_factor: 1.5,
+    device_name: "\\\\.\\DISPLAY1",
+  }
+  assert_eq(fake_mon.scale_x(), 1.5)
+  assert_eq(fake_mon.scale_y(), 1.5)
+  assert_eq(fake_mon.width(), 2560)
+  assert_eq(fake_mon.height(), 1440)
+  assert_eq(fake_mon.work_width(), 2560)
+  assert_eq(fake_mon.work_height(), 1400)
+
+  check_winuser_wave21_platform()
 }

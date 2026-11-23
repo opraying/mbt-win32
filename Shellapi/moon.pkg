@@ -1,7 +1,17 @@
 supported_targets = "native"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
   "opraying/win32/Winbase",
   "opraying/win32/Processenv",
 }
+
+options(
+  "native-stub": [ "shell_tray.c" ],
+  link: {
+    "native": {
+      "stub-cc-flags": "-O2 -DNDEBUG",
+    },
+  },
+)

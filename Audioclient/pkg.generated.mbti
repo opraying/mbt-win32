@@ -2,6 +2,7 @@
 package "opraying/win32/Audioclient"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Mmdeviceapi",
   "opraying/win32/Synchapi",
   "opraying/win32/Win32Runtime",
@@ -72,9 +73,30 @@ pub fn iid_i_audio_render_client() -> @Win32Runtime.Guid
 
 pub fn iid_i_simple_audio_volume() -> @Win32Runtime.Guid
 
+pub fn live_pcm_streams() -> Int64
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioFrameClock {
+  frames_written : UInt64
+  frames_played : UInt64
+  clock_position : UInt64
+  clock_frequency : UInt64
+  qpc_position : UInt64
+  queued_frames : UInt32
+  buffer_frames : UInt32
+  sample_rate : UInt32
+  channels : UInt32
+  underruns : UInt64
+}
+pub fn AudioFrameClock::current_time_sec(Self) -> Double
+pub fn AudioFrameClock::equal(Self, Self) -> Bool
+pub fn AudioFrameClock::not_equal(Self, Self) -> Bool
+pub fn AudioFrameClock::output_latency_sec(Self) -> Double
+pub fn AudioFrameClock::to_repr(Self) -> @debug.Repr
+
 pub struct CapturePacket {
   data : UInt64
   frames : UInt32
@@ -297,6 +319,44 @@ pub struct MixFormat {
   raw : Bytes
 }
 pub fn MixFormat::from_bytes(Bytes) -> Self raise @Win32Runtime.Win32Failure
+
+pub struct PcmOutputStream {
+  // private fields
+}
+pub fn PcmOutputStream::channels(Self) -> UInt32
+pub fn PcmOutputStream::clear_buffer(Self) -> Unit
+pub fn PcmOutputStream::clock(Self) -> AudioFrameClock raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::close(Self) -> Unit
+pub fn PcmOutputStream::current_time(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::drain_mock_f32_bytes(Self, Int32) -> Bytes
+pub fn PcmOutputStream::is_mock(Self) -> Bool
+pub fn PcmOutputStream::open(sample_rate? : UInt32, channels? : UInt32, buffer_ms? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::open_mock(sample_rate? : UInt32, channels? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::push_f32_array(Self, Array[Float]) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::push_f32_bytes(Self, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::push_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::queued_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::resume_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::sample_rate(Self) -> UInt32
+pub fn PcmOutputStream::start(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::state(Self) -> PcmStreamState
+pub fn PcmOutputStream::suspend(Self) -> Unit raise @Win32Runtime.Win32Failure
+
+type PcmStreamHandle
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PcmStreamState {
+  Created
+  Running
+  Suspended
+  Closed
+}
+pub fn PcmStreamState::equal(Self, Self) -> Bool
+pub fn PcmStreamState::not_equal(Self, Self) -> Bool
+pub fn PcmStreamState::output(Self, &Logger) -> Unit
+pub fn PcmStreamState::to_repr(Self) -> @debug.Repr
+pub fn PcmStreamState::to_string(Self) -> String
+pub impl Show for PcmStreamState
 
 pub struct RenderSession {
   client : IAudioClient

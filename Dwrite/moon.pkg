@@ -1,5 +1,15 @@
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
 supported_targets = "native"
+
+options(
+  "native-stub": [ "dwrite_batch.c" ],
+  link: {
+    "native": {
+      "stub-cc-flags": "-O2 -DNDEBUG",
+    },
+  },
+)

@@ -449,3 +449,11 @@ non-plain-data types, composable/derived classes, events beyond raw
 `add_x`/`remove_x` (delegates are `ComPtr`). Example:
 `examples/winrt_gen_smoke`. Tests: `winrt_wbtest.mbt` (JSON fixtures always; real
 winmd when present).
+
+## WIN-02 External .winmd Audit (`D3d12` / `WebView2`)
+
+Audited on 2026-11-23 against `_cache/Windows.Win32.winmd` and local dependency caches:
+
+- **`D3d12`**: `_cache/Windows.Win32.winmd` includes only 39 `ID3D12*` interop/video types (`ID3D12Device`, `ID3D12CommandQueue`, `ID3D12Resource`, `ID3D12Fence`, `ID3D12Video*`) and **0** `D3D12*` DLL exports (`D3D12CreateDevice`, `D3D12GetDebugInterface`, `D3D12SerializeRootSignature`, `d3d12.dll` are all absent), and lacks core graphics interfaces such as `ID3D12GraphicsCommandList`, `ID3D12PipelineState`, `ID3D12RootSignature`, and `ID3D12DescriptorHeap`. Full `D3d12` generation requires the external NuGet `Microsoft.Direct3D.D3D12` `.winmd` (not present in `_cache/` or `/Users/kee/Workspace/mbt-platforms/deps/`).
+- **`WebView2`**: `_cache/Windows.Win32.winmd` has **0** `WebView2` / `CoreWebView2` types or exports. Generation requires the external NuGet `Microsoft.Web.WebView2` `.winmd` (`WebView2.winmd`), which is likewise not vendored locally.
+- **Next step when vendored**: Place the external `.winmd` files under `_cache/` (offline, no network fetch during build) and extend `Win32Tools` `[unit] winmd = ...` to support multiple/layered winmd inputs alongside `_cache/Windows.Win32.winmd`.
