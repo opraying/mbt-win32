@@ -182,6 +182,12 @@ pub const MOD_SHIFT : UInt32 = 0x0004
 
 pub const MOD_WIN : UInt32 = 0x0008
 
+pub const MOUSE_BUTTON_LEFT : Int32 = 0
+
+pub const MOUSE_BUTTON_MIDDLE : Int32 = 2
+
+pub const MOUSE_BUTTON_RIGHT : Int32 = 1
+
 pub const OFF_MINMAXINFO_ptMaxPosition : Int32 = 16
 
 pub const OFF_MINMAXINFO_ptMaxSize : Int32 = 8
@@ -1010,6 +1016,7 @@ pub fn Window::invalidate(Self, erase? : Bool) -> Unit raise @Win32Runtime.Win32
 pub fn Window::is_alive(Self) -> Bool
 pub fn Window::kill_timer(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::new(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::on_char(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_clipboard_update(Self, () -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_close(Self, () -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_display_frame(Self, (Double) -> Unit) -> @Win32Runtime.Subscription
@@ -1018,6 +1025,9 @@ pub fn Window::on_file_drop(Self, (Array[String], Int32, Int32) -> Unit) -> @Win
 pub fn Window::on_key_down(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_key_up(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_message(Self, UInt32, (UInt64, UInt64) -> Int64?) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_down(Self, (Int32, Int32, Int32) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_move(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_up(Self, (Int32, Int32, Int32) -> Bool) -> @Win32Runtime.Subscription
 pub fn Window::on_mouse_wheel(Self, (Int32, Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription

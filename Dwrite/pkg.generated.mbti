@@ -658,6 +658,7 @@ pub fn IDWriteFactory::create_number_substitution(Self, Int32, UInt64, Int32, UI
 pub fn IDWriteFactory::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_rendering_params(Self, UInt64) -> Int32
 pub fn IDWriteFactory::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_system_text_format(Self, String, Float, weight? : Int32, style? : Int32, stretch? : Int32, locale? : String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_text_analyzer(Self, UInt64) -> Int32
 pub fn IDWriteFactory::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32

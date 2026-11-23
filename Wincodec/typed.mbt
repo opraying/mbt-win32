@@ -293,12 +293,9 @@ pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32F
 }
 
 ///|
-/// Decode an encoded image buffer (PNG, JPEG, GIF, WebP, BMP, TIFF, ICO) in
-/// memory into `(width, height, rgba_pixels)` with 32bpp RGBA layout
-/// (`GUID_WICPixelFormat32bppRGBA`, tightly packed `width * 4` stride).
-/// Releases all intermediate WIC COM objects before returning (also on failure).
-pub fn decode_image_rgba(
+fn decode_image_with_format(
   data : Bytes,
+  dst_format : @Win32Runtime.Guid,
 ) -> (UInt32, UInt32, Bytes) raise @Win32Runtime.Win32Failure {
   if data.length() == 0 {
     @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int()) // E_INVALIDARG
@@ -327,7 +324,7 @@ pub fn decode_image_rgba(
   }
   let converter = factory.create_format_converter_checked()
   defer ignore(converter.release())
-  let dst_fmt = guid_wic_pixel_format32bpp_rgba().to_bytes()
+  let dst_fmt = dst_format.to_bytes()
   defer @Win32Runtime.keep_alive(dst_fmt)
   let source = frame.to_iwic_bitmap_source()
   defer ignore(source.release())
@@ -349,4 +346,67 @@ pub fn decode_image_rgba(
     @Win32Runtime.fixed_bytes_ptr(pixels),
   )
   (width, height, Bytes::from_array(pixels))
+}
+
+///|
+/// Decode an encoded image buffer (PNG, JPEG, GIF, WebP, BMP, TIFF, ICO) in
+/// memory into `(width, height, rgba_pixels)` with 32bpp RGBA layout
+/// (`GUID_WICPixelFormat32bppRGBA`, tightly packed `width * 4` stride).
+/// Releases all intermediate WIC COM objects before returning (also on failure).
+pub fn decode_image_rgba(
+  data : Bytes,
+) -> (UInt32, UInt32, Bytes) raise @Win32Runtime.Win32Failure {
+  decode_image_with_format(data, guid_wic_pixel_format32bpp_rgba())
+}
+
+///|
+/// Convert tightly-packed 32bpp straight RGBA bytes into 32bpp premultiplied
+/// BGRA (`GUID_WICPixelFormat32bppPBGRA`) bytes (`(B', G', R', A)`).
+pub fn rgba_to_pbgra(rgba : Bytes) -> Bytes {
+  let pixel_count = rgba.length() / 4
+  let out = FixedArray::make(pixel_count * 4, b'\x00')
+  for i = 0; i < pixel_count; i = i + 1 {
+    let base = i * 4
+    let r = rgba[base].to_int()
+    let g = rgba[base + 1].to_int()
+    let b = rgba[base + 2].to_int()
+    let a = rgba[base + 3].to_int()
+    if a == 0 {
+      ()
+    } else if a == 255 {
+      out[base] = b.to_byte()
+      out[base + 1] = g.to_byte()
+      out[base + 2] = r.to_byte()
+      out[base + 3] = b'\xFF'
+    } else {
+      out[base] = ((b * a + 127) / 255).to_byte()
+      out[base + 1] = ((g * a + 127) / 255).to_byte()
+      out[base + 2] = ((r * a + 127) / 255).to_byte()
+      out[base + 3] = a.to_byte()
+    }
+  }
+  Bytes::from_array(out)
+}
+
+///|
+/// Decode an encoded image buffer in memory into `(width, height, pbgra_pixels)`
+/// with premultiplied 32bpp BGRA layout (`GUID_WICPixelFormat32bppPBGRA`).
+/// Returns `None` on empty/invalid data, oversized dimensions, or failure.
+pub fn decode_image_pbgra(data : Bytes) -> (Int, Int, Bytes)? {
+  if data.length() == 0 {
+    return None
+  }
+  try {
+    let (w, h, px) = decode_image_with_format(
+      data,
+      guid_wic_pixel_format_32bpp_pbgra(),
+    )
+    if w > 0x7FFF_FFFFU || h > 0x7FFF_FFFFU {
+      None
+    } else {
+      Some((w.reinterpret_as_int(), h.reinterpret_as_int(), px))
+    }
+  } catch {
+    _ => None
+  }
 }

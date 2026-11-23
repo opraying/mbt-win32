@@ -2,6 +2,7 @@
 package "opraying/win32/DirectComposition"
 
 import {
+  "opraying/win32/D2d1",
   "opraying/win32/Win32Runtime",
 }
 
@@ -727,6 +728,7 @@ pub fn IDCompositionSurface::add_ref(Self) -> UInt32
 pub fn IDCompositionSurface::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IDCompositionSurface::begin_draw(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn IDCompositionSurface::begin_draw_checked(Self, UInt64, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDCompositionSurface::begin_draw_d2d(Self, left? : Int32, top? : Int32, right? : Int32, bottom? : Int32) -> (@D2d1.ID2D1DeviceContext, Int32, Int32) raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionSurface::cast(Self) -> T raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IDCompositionSurface::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -885,6 +887,7 @@ pub struct IDCompositionVisual {
 pub fn IDCompositionVisual::add_ref(Self) -> UInt32
 pub fn IDCompositionVisual::add_visual(Self, UInt64, Int32, UInt64) -> Int32
 pub fn IDCompositionVisual::add_visual_checked(Self, Self, Bool, Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDCompositionVisual::add_visual_simple(Self, Self, insert_above? : Bool, reference? : Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual::cast(Self) -> T raise @Win32Runtime.Win32Failure
 #deprecated
@@ -940,6 +943,7 @@ pub struct IDCompositionVisual2 {
 pub fn IDCompositionVisual2::add_ref(Self) -> UInt32
 pub fn IDCompositionVisual2::add_visual(Self, UInt64, Int32, UInt64) -> Int32
 pub fn IDCompositionVisual2::add_visual_checked(Self, IDCompositionVisual, Bool, IDCompositionVisual) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDCompositionVisual2::add_visual_simple(Self, IDCompositionVisual, insert_above? : Bool, reference? : IDCompositionVisual) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual2::cast(Self) -> T raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1000,6 +1004,7 @@ pub struct IDCompositionVisual3 {
 pub fn IDCompositionVisual3::add_ref(Self) -> UInt32
 pub fn IDCompositionVisual3::add_visual(Self, UInt64, Int32, UInt64) -> Int32
 pub fn IDCompositionVisual3::add_visual_checked(Self, IDCompositionVisual, Bool, IDCompositionVisual) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDCompositionVisual3::add_visual_simple(Self, IDCompositionVisual, insert_above? : Bool, reference? : IDCompositionVisual) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual3::cast(Self) -> T raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1040,6 +1045,7 @@ pub fn IDCompositionVisual3::set_composite_mode(Self, Int32) -> Int32
 pub fn IDCompositionVisual3::set_composite_mode_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual3::set_content(Self, UInt64) -> Int32
 pub fn IDCompositionVisual3::set_content_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDCompositionVisual3::set_content_com(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual3::set_depth_mode(Self, Int32) -> Int32
 pub fn IDCompositionVisual3::set_depth_mode_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual3::set_effect(Self, UInt64) -> Int32
@@ -1074,6 +1080,7 @@ pub fn IDCompositionVisual3::set_transform_v8(Self, UInt64) -> Int32
 pub fn IDCompositionVisual3::set_transform_v8_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDCompositionVisual3::set_visible(Self, Int32) -> Int32
 pub fn IDCompositionVisual3::set_visible_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDCompositionVisual3::to_id_composition_visual(Self) -> IDCompositionVisual
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual3
 pub impl @Win32Runtime.ComInterface for IDCompositionVisual3
 

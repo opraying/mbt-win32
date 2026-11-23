@@ -67,3 +67,28 @@ pub fn IDWriteFactory::system_font_collection(
     }
   }
 }
+
+///|
+/// `IDWriteFactory::CreateTextFormat` against `self.system_font_collection()`,
+/// releasing the temporary font collection before returning.
+pub fn IDWriteFactory::create_system_text_format(
+  self : IDWriteFactory,
+  font_family : String,
+  font_size : Float,
+  weight~ : Int32 = DWRITE_FONT_WEIGHT_NORMAL,
+  style~ : Int32 = DWRITE_FONT_STYLE_NORMAL,
+  stretch~ : Int32 = DWRITE_FONT_STRETCH_NORMAL,
+  locale~ : String = "en-us",
+) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure {
+  let fonts = self.system_font_collection()
+  defer ignore(fonts.release())
+  self.create_text_format_checked(
+    font_family,
+    fonts,
+    weight,
+    style,
+    stretch,
+    font_size,
+    locale,
+  )
+}

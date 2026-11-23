@@ -421,3 +421,111 @@ test "Winuser Wave 18 edit constants, style flags, submit proc, and Control life
   assert_true(win.edit_subclasses.get(0x9999UL) is None)
   assert_eq(win.children.length(), 0)
 }
+
+///|
+test "Winuser Wave 19 mouse and char hooks" {
+  let default_proc : @Win32Runtime.WndProc = fn(_h, _msg, _wp, _lp) {
+    @Win32Runtime.WNDPROC_DEFAULT
+  }
+  let win : Window = {
+    class_name: "TestWin",
+    hwnd: 0x4321UL,
+    alive: true,
+    timers: Map([]),
+    msg_hooks: Map([]),
+    commands: Map([]),
+    edit_changes: Map([]),
+    edit_focuses: Map([]),
+    edit_subclasses: Map([]),
+    next_hook_id: 1,
+    next_cmd_id: 1001,
+    next_child_y: 16,
+    children: [],
+    current_cursor: 0UL,
+    hide_cursor: false,
+    drop_listeners: 0,
+    hotkeys: Map([]),
+  }
+
+  let downs : Array[(Int, Int, Int)] = []
+  let ups : Array[(Int, Int, Int)] = []
+  let moves : Array[(Int, Int)] = []
+  let chars : Array[(UInt32, UInt64)] = []
+
+  let s_down = win.on_mouse_down(fn(btn, x, y) {
+    downs.push((btn, x, y))
+    btn == MOUSE_BUTTON_LEFT
+  })
+  let s_up = win.on_mouse_up(fn(btn, x, y) {
+    ups.push((btn, x, y))
+    true
+  })
+  let s_move = win.on_mouse_move(fn(x, y) { moves.push((x, y)) })
+  let s_char = win.on_char(fn(ch, lp) {
+    chars.push((ch, lp))
+    ch == 0x41U
+  })
+
+  // Pack (x=120, y=-5) into lParam: (-5 & 0xFFFF) = 0xFFFB
+  let lp_neg = 120UL | (0xFFFBUL << 16)
+  assert_eq(win.dispatch(default_proc, win.hwnd, WM_LBUTTONDOWN, 0UL, lp_neg), 0L)
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_RBUTTONDOWN, 0UL, 10UL | (20UL << 16)),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_MBUTTONDOWN, 0UL, 30UL | (40UL << 16)),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(
+    downs,
+    [
+      (MOUSE_BUTTON_LEFT, 120, -5),
+      (MOUSE_BUTTON_RIGHT, 10, 20),
+      (MOUSE_BUTTON_MIDDLE, 30, 40),
+    ],
+  )
+
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_LBUTTONUP, 0UL, 1UL | (2UL << 16)),
+    0L,
+  )
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_RBUTTONUP, 0UL, 3UL | (4UL << 16)),
+    0L,
+  )
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_MBUTTONUP, 0UL, 5UL | (6UL << 16)),
+    0L,
+  )
+  assert_eq(
+    ups,
+    [
+      (MOUSE_BUTTON_LEFT, 1, 2),
+      (MOUSE_BUTTON_RIGHT, 3, 4),
+      (MOUSE_BUTTON_MIDDLE, 5, 6),
+    ],
+  )
+
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_MOUSEMOVE, 0UL, lp_neg),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(moves, [(120, -5)])
+
+  assert_eq(win.dispatch(default_proc, win.hwnd, WM_CHAR, 0x41UL, 1UL), 0L)
+  assert_eq(
+    win.dispatch(default_proc, win.hwnd, WM_CHAR, 0x42UL, 2UL),
+    @Win32Runtime.WNDPROC_DEFAULT,
+  )
+  assert_eq(chars, [(0x41U, 1UL), (0x42U, 2UL)])
+
+  s_down.cancel()
+  s_up.cancel()
+  s_move.cancel()
+  s_char.cancel()
+  assert_true(!s_down.is_active())
+  assert_true(!s_up.is_active())
+  assert_true(!s_move.is_active())
+  assert_true(!s_char.is_active())
+}

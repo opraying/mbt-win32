@@ -57,6 +57,8 @@ pub const FOS_STRICTFILETYPES : UInt32 = 4
 
 pub const FOS_SUPPORTSTREAMABLEITEMS : UInt32 = 2147483648
 
+pub const HRESULT_ERROR_CANCELLED : Int32 = -2147023673
+
 pub const LEN_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 14
 
 pub const LEN_WIN32_FIND_DATAW_cFileName : Int32 = 260
@@ -448,6 +450,8 @@ pub fn IFileOpenDialog::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runti
 pub fn IFileOpenDialog::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IFileOpenDialog::raw_ptr(Self) -> UInt64
 pub fn IFileOpenDialog::release(Self) -> UInt32
+pub fn IFileOpenDialog::result_path(Self, hwnd_owner? : UInt64) -> String? raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::results_paths(Self, hwnd_owner? : UInt64) -> Array[String] raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::set_client_guid(Self, UInt64) -> Int32
 pub fn IFileOpenDialog::set_client_guid_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::set_default_extension(Self, UInt64) -> Int32
@@ -578,11 +582,16 @@ pub fn IFileSaveDialog::get_properties_checked(Self) -> @Win32Runtime.ComPtr rai
 pub fn IFileSaveDialog::get_result(Self, UInt64) -> Int32
 pub fn IFileSaveDialog::get_result_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::iid() -> @Win32Runtime.Guid
+pub fn IFileSaveDialog::put_file_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_file_types(Self, Array[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_options(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IFileSaveDialog::raw_ptr(Self) -> UInt64
 pub fn IFileSaveDialog::release(Self) -> UInt32
+pub fn IFileSaveDialog::result_path(Self, hwnd_owner? : UInt64) -> String? raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::set_client_guid(Self, UInt64) -> Int32
 pub fn IFileSaveDialog::set_client_guid_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::set_collected_properties(Self, UInt64, Int32) -> Int32

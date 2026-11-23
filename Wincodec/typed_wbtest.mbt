@@ -16,3 +16,46 @@ test "Wincodec decode_image_rgba rejects empty input and verifies RGBA GUID" {
   }
   assert_true(empty_failed)
 }
+
+///|
+test "Wincodec decode_image_pbgra and rgba_to_pbgra conversion" {
+  assert_eq(
+    guid_wic_pixel_format_32bpp_pbgra(),
+    @Win32Runtime.Guid::new(
+      0x6fddc324U, 0x4e03, 0x4bfe, b'\xb1', b'\x85', b'\x3d', b'\x77', b'\x76', b'\x8d',
+      b'\xc9', b'\x10',
+    ),
+  )
+  assert_true(decode_image_pbgra(b"") is None)
+  assert_true(decode_image_pbgra(b"not-a-valid-image") is None)
+
+  // 4 RGBA pixels: opaque red, transparent blue, semi-transparent white, mixed RGB
+  let rgba = Bytes::from_array([
+    b'\xFF', b'\x10', b'\x20', b'\xFF',
+    b'\x12', b'\x34', b'\x56', b'\x00',
+    b'\xFF', b'\xFF', b'\xFF', b'\x80',
+    b'\xC8', b'\x64', b'\x32', b'\x80',
+  ])
+  let pbgra = rgba_to_pbgra(rgba)
+  assert_eq(pbgra.length(), 16)
+  // Pixel 0 (alpha=255): B=0x20, G=0x10, R=0xFF, A=0xFF
+  assert_eq(pbgra[0], b'\x20')
+  assert_eq(pbgra[1], b'\x10')
+  assert_eq(pbgra[2], b'\xFF')
+  assert_eq(pbgra[3], b'\xFF')
+  // Pixel 1 (alpha=0): zeroed
+  assert_eq(pbgra[4], b'\x00')
+  assert_eq(pbgra[5], b'\x00')
+  assert_eq(pbgra[6], b'\x00')
+  assert_eq(pbgra[7], b'\x00')
+  // Pixel 2 (255,255,255,128): (255*128 + 127) / 255 = 128 = 0x80
+  assert_eq(pbgra[8], b'\x80')
+  assert_eq(pbgra[9], b'\x80')
+  assert_eq(pbgra[10], b'\x80')
+  assert_eq(pbgra[11], b'\x80')
+  // Pixel 3 (200,100,50,128): B=(50*128+127)/255=25, G=(100*128+127)/255=50, R=(200*128+127)/255=100
+  assert_eq(pbgra[12], (25).to_byte())
+  assert_eq(pbgra[13], (50).to_byte())
+  assert_eq(pbgra[14], (100).to_byte())
+  assert_eq(pbgra[15], b'\x80')
+}

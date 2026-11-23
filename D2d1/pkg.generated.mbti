@@ -14,6 +14,30 @@ pub const D2D1_ALPHA_MODE_STRAIGHT : Int32 = 2
 
 pub const D2D1_ALPHA_MODE_UNKNOWN : Int32 = 0
 
+pub const D2D1_BITMAP_OPTIONS_CANNOT_DRAW : Int32 = 2
+
+pub const D2D1_BITMAP_OPTIONS_CPU_READ : Int32 = 4
+
+pub const D2D1_BITMAP_OPTIONS_GDI_COMPATIBLE : Int32 = 8
+
+pub const D2D1_BITMAP_OPTIONS_NONE : Int32 = 0
+
+pub const D2D1_BITMAP_OPTIONS_TARGET : Int32 = 1
+
+pub const D2D1_DEVICE_CONTEXT_OPTIONS_ENABLE_MULTITHREADED_OPTIMIZATIONS : Int32 = 1
+
+pub const D2D1_DEVICE_CONTEXT_OPTIONS_NONE : Int32 = 0
+
+pub const D2D1_DRAW_TEXT_OPTIONS_CLIP : Int32 = 2
+
+pub const D2D1_DRAW_TEXT_OPTIONS_DISABLE_COLOR_BITMAP_SNAPPING : Int32 = 8
+
+pub const D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT : Int32 = 4
+
+pub const D2D1_DRAW_TEXT_OPTIONS_NONE : Int32 = 0
+
+pub const D2D1_DRAW_TEXT_OPTIONS_NO_SNAP : Int32 = 1
+
 pub const D2D1_FACTORY_TYPE_MULTI_THREADED : Int32 = 1
 
 pub const D2D1_FACTORY_TYPE_SINGLE_THREADED : Int32 = 0
@@ -811,6 +835,7 @@ pub fn ID2D1DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1DeviceContext::begin_draw(Self) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1DeviceContext::cast(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::clear(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::clear_rgba(Self, Float, Float, Float, a? : Float) -> Unit
 #deprecated
 pub fn ID2D1DeviceContext::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -859,6 +884,7 @@ pub fn ID2D1DeviceContext::create_shared_bitmap(Self, UInt64, UInt64, UInt64, UI
 pub fn ID2D1DeviceContext::create_shared_bitmap_checked(Self, UInt64, UInt64, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
+pub fn ID2D1DeviceContext::create_solid_color_brush_rgba(Self, Float, Float, Float, a? : Float) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
 pub fn ID2D1DeviceContext::draw_bitmap_v85(Self, UInt64, UInt64, Float, Int32, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
@@ -872,6 +898,7 @@ pub fn ID2D1DeviceContext::draw_rectangle(Self, UInt64, UInt64, Float, UInt64) -
 pub fn ID2D1DeviceContext::draw_rounded_rectangle(Self, UInt64, UInt64, Float, UInt64) -> Unit
 pub fn ID2D1DeviceContext::draw_text(Self, UInt64, UInt32, UInt64, UInt64, UInt64, Int32, Int32) -> Unit
 pub fn ID2D1DeviceContext::draw_text_layout(Self, Bytes, UInt64, UInt64, Int32) -> Unit
+pub fn ID2D1DeviceContext::draw_text_layout_at(Self, Float, Float, UInt64, ID2D1SolidColorBrush, options? : Int32) -> Unit
 pub fn ID2D1DeviceContext::end_draw(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::end_draw_checked(Self, tag1? : UInt64, tag2? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::fill_ellipse(Self, UInt64, UInt64) -> Unit
@@ -924,6 +951,7 @@ pub fn ID2D1DeviceContext::pop_axis_aligned_clip(Self) -> Unit
 pub fn ID2D1DeviceContext::pop_layer(Self) -> Unit
 pub fn ID2D1DeviceContext::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
 pub fn ID2D1DeviceContext::push_layer(Self, UInt64, UInt64) -> Unit
+pub fn ID2D1DeviceContext::push_layer_rect(Self, D2d1RectF, opacity? : Float, layer? : ID2D1Layer) -> Unit
 pub fn ID2D1DeviceContext::push_layer_v86(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure

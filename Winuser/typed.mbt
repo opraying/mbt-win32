@@ -3241,6 +3241,119 @@ pub fn Window::on_key_up(
 }
 
 ///|
+/// Mouse button identifier for `Window::on_mouse_down` / `Window::on_mouse_up`: left button (`0`).
+pub const MOUSE_BUTTON_LEFT : Int = 0
+
+///|
+/// Mouse button identifier for `Window::on_mouse_down` / `Window::on_mouse_up`: right button (`1`).
+pub const MOUSE_BUTTON_RIGHT : Int = 1
+
+///|
+/// Mouse button identifier for `Window::on_mouse_down` / `Window::on_mouse_up`: middle button (`2`).
+pub const MOUSE_BUTTON_MIDDLE : Int = 2
+
+///|
+fn decode_lparam_xy(lp : UInt64) -> (Int, Int) {
+  let raw_x = (lp & 0xFFFFUL).to_int()
+  let x = (raw_x << 16) >> 16
+  let raw_y = ((lp >> 16) & 0xFFFFUL).to_int()
+  let y = (raw_y << 16) >> 16
+  (x, y)
+}
+
+///|
+fn Window::on_mouse_buttons(
+  self : Window,
+  msgs : Array[(UInt32, Int)],
+  handler : (Int, Int, Int) -> Bool,
+) -> @Win32Runtime.Subscription {
+  let subs : Array[@Win32Runtime.Subscription] = []
+  for pair in msgs {
+    let msg = pair.0
+    let button = pair.1
+    subs.push(
+      self.on_message(msg, fn(_wp, lp) {
+        let (x, y) = decode_lparam_xy(lp)
+        if handler(button, x, y) {
+          Some(0L)
+        } else {
+          None
+        }
+      }),
+    )
+  }
+  @Win32Runtime.Subscription::combine(subs)
+}
+
+///|
+/// Subscribe to `WM_CHAR` with `(char_code, lparam_flags)`. Return `true`
+/// if handled (`Some(0L)`), `false` to pass to subsequent handlers.
+pub fn Window::on_char(
+  self : Window,
+  handler : (UInt32, UInt64) -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_CHAR, fn(wp, lp) {
+    let ch = (wp & 0xFFFFFFFFUL).to_uint()
+    if handler(ch, lp) {
+      Some(0L)
+    } else {
+      None
+    }
+  })
+}
+
+///|
+/// Subscribe to `WM_LBUTTONDOWN` / `WM_RBUTTONDOWN` / `WM_MBUTTONDOWN` with
+/// `(button, client_x, client_y)` where `button` is `MOUSE_BUTTON_LEFT` (`0`),
+/// `MOUSE_BUTTON_RIGHT` (`1`), or `MOUSE_BUTTON_MIDDLE` (`2`). Return `true`
+/// if handled (`Some(0L)`), `false` to pass to subsequent handlers.
+pub fn Window::on_mouse_down(
+  self : Window,
+  handler : (Int, Int, Int) -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_mouse_buttons(
+    [
+      (WM_LBUTTONDOWN, MOUSE_BUTTON_LEFT),
+      (WM_RBUTTONDOWN, MOUSE_BUTTON_RIGHT),
+      (WM_MBUTTONDOWN, MOUSE_BUTTON_MIDDLE),
+    ],
+    handler,
+  )
+}
+
+///|
+/// Subscribe to `WM_LBUTTONUP` / `WM_RBUTTONUP` / `WM_MBUTTONUP` with
+/// `(button, client_x, client_y)` where `button` is `MOUSE_BUTTON_LEFT` (`0`),
+/// `MOUSE_BUTTON_RIGHT` (`1`), or `MOUSE_BUTTON_MIDDLE` (`2`). Return `true`
+/// if handled (`Some(0L)`), `false` to pass to subsequent handlers.
+pub fn Window::on_mouse_up(
+  self : Window,
+  handler : (Int, Int, Int) -> Bool,
+) -> @Win32Runtime.Subscription {
+  self.on_mouse_buttons(
+    [
+      (WM_LBUTTONUP, MOUSE_BUTTON_LEFT),
+      (WM_RBUTTONUP, MOUSE_BUTTON_RIGHT),
+      (WM_MBUTTONUP, MOUSE_BUTTON_MIDDLE),
+    ],
+    handler,
+  )
+}
+
+///|
+/// Subscribe to `WM_MOUSEMOVE` with `(client_x, client_y)`.
+pub fn Window::on_mouse_move(
+  self : Window,
+  handler : (Int, Int) -> Unit,
+) -> @Win32Runtime.Subscription {
+  self.on_message(WM_MOUSEMOVE, fn(_wp, lp) {
+    let (x, y) = decode_lparam_xy(lp)
+    handler(x, y)
+    None
+  })
+}
+
+///|
 /// Subscribe to `WM_MOUSEWHEEL` with `(wheel_delta, screen_x, screen_y)`.
 pub fn Window::on_mouse_wheel(
   self : Window,
@@ -3249,10 +3362,7 @@ pub fn Window::on_mouse_wheel(
   self.on_message(WM_MOUSEWHEEL, fn(wp, lp) {
     let raw_delta = ((wp >> 16) & 0xFFFFUL).to_int()
     let delta = (raw_delta << 16) >> 16
-    let raw_x = (lp & 0xFFFFUL).to_int()
-    let x = (raw_x << 16) >> 16
-    let raw_y = ((lp >> 16) & 0xFFFFUL).to_int()
-    let y = (raw_y << 16) >> 16
+    let (x, y) = decode_lparam_xy(lp)
     handler(delta, x, y)
     None
   })

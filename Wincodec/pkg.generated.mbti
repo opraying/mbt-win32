@@ -282,6 +282,8 @@ pub fn clsid_wic_png_decoder() -> @Win32Runtime.Guid
 
 pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32Failure
 
+pub fn decode_image_pbgra(Bytes) -> (Int32, Int32, Bytes)?
+
 pub fn decode_image_rgba(Bytes) -> (UInt32, UInt32, Bytes) raise @Win32Runtime.Win32Failure
 
 pub fn guid_container_format_gif() -> @Win32Runtime.Guid
@@ -323,6 +325,8 @@ pub fn iid_iwic_imaging_factory2() -> @Win32Runtime.Guid
 pub fn iid_iwic_metadata_query_reader() -> @Win32Runtime.Guid
 
 pub fn iid_iwic_stream() -> @Win32Runtime.Guid
+
+pub fn rgba_to_pbgra(Bytes) -> Bytes
 
 // Errors
 

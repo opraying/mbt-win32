@@ -6,6 +6,54 @@
 /// COM signature closure (e.g. `SIZEOF_D2D1_RENDER_TARGET_PROPERTIES`).
 
 ///|
+/// `D2D1_DEVICE_CONTEXT_OPTIONS_NONE` (`0`).
+pub const D2D1_DEVICE_CONTEXT_OPTIONS_NONE : Int32 = 0
+
+///|
+/// `D2D1_DEVICE_CONTEXT_OPTIONS_ENABLE_MULTITHREADED_OPTIMIZATIONS` (`1`).
+pub const D2D1_DEVICE_CONTEXT_OPTIONS_ENABLE_MULTITHREADED_OPTIMIZATIONS : Int32 = 1
+
+///|
+/// `D2D1_DRAW_TEXT_OPTIONS_NONE` (`0`).
+pub const D2D1_DRAW_TEXT_OPTIONS_NONE : Int32 = 0
+
+///|
+/// `D2D1_DRAW_TEXT_OPTIONS_NO_SNAP` (`1`).
+pub const D2D1_DRAW_TEXT_OPTIONS_NO_SNAP : Int32 = 1
+
+///|
+/// `D2D1_DRAW_TEXT_OPTIONS_CLIP` (`2`).
+pub const D2D1_DRAW_TEXT_OPTIONS_CLIP : Int32 = 2
+
+///|
+/// `D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT` (`4`).
+pub const D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT : Int32 = 4
+
+///|
+/// `D2D1_DRAW_TEXT_OPTIONS_DISABLE_COLOR_BITMAP_SNAPPING` (`8`).
+pub const D2D1_DRAW_TEXT_OPTIONS_DISABLE_COLOR_BITMAP_SNAPPING : Int32 = 8
+
+///|
+/// `D2D1_BITMAP_OPTIONS_NONE` (`0`).
+pub const D2D1_BITMAP_OPTIONS_NONE : Int32 = 0
+
+///|
+/// `D2D1_BITMAP_OPTIONS_TARGET` (`1`).
+pub const D2D1_BITMAP_OPTIONS_TARGET : Int32 = 1
+
+///|
+/// `D2D1_BITMAP_OPTIONS_CANNOT_DRAW` (`2`).
+pub const D2D1_BITMAP_OPTIONS_CANNOT_DRAW : Int32 = 2
+
+///|
+/// `D2D1_BITMAP_OPTIONS_CPU_READ` (`4`).
+pub const D2D1_BITMAP_OPTIONS_CPU_READ : Int32 = 4
+
+///|
+/// `D2D1_BITMAP_OPTIONS_GDI_COMPATIBLE` (`8`).
+pub const D2D1_BITMAP_OPTIONS_GDI_COMPATIBLE : Int32 = 8
+
+///|
 /// `D2D1_COLOR_F` (16-byte layout: 4 x IEEE 754 `Float` LE `{ r, g, b, a }`).
 pub struct D2d1ColorF {
   r : Float
@@ -425,6 +473,78 @@ pub fn ID2D1DeviceContext::stroke_rounded_rect(
     stroke_width,
     @Win32Runtime.null_ptr(),
   )
+}
+
+///|
+/// `ID2D1DeviceContext::CreateSolidColorBrush({r, g, b, a}, NULL)` returning an
+/// owned brush (release it with `.release()`).
+pub fn ID2D1DeviceContext::create_solid_color_brush_rgba(
+  self : ID2D1DeviceContext,
+  r : Float,
+  g : Float,
+  b : Float,
+  a~ : Float = 1.0,
+) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure {
+  let c = D2d1ColorF::new(r, g, b, a).to_bytes()
+  defer @Win32Runtime.keep_alive(c)
+  self.create_solid_color_brush_checked(
+    @Win32Runtime.bytes_ptr(c),
+    @Win32Runtime.null_ptr(),
+  )
+}
+
+///|
+/// `ID2D1DeviceContext::Clear(&color)` from RGBA float components.
+pub fn ID2D1DeviceContext::clear_rgba(
+  self : ID2D1DeviceContext,
+  r : Float,
+  g : Float,
+  b : Float,
+  a~ : Float = 1.0,
+) -> Unit {
+  let c = D2d1ColorF::new(r, g, b, a).to_bytes()
+  defer @Win32Runtime.keep_alive(c)
+  self.clear(@Win32Runtime.bytes_ptr(c))
+}
+
+///|
+/// `ID2D1DeviceContext::DrawTextLayout({x, y}, text_layout, brush, options)`.
+/// `text_layout` is a raw `IDWriteTextLayout*` (`raw_ptr()`).
+pub fn ID2D1DeviceContext::draw_text_layout_at(
+  self : ID2D1DeviceContext,
+  x : Float,
+  y : Float,
+  text_layout : UInt64,
+  brush : ID2D1SolidColorBrush,
+  options~ : Int32 = D2D1_DRAW_TEXT_OPTIONS_NONE,
+) -> Unit {
+  let origin = D2D_POINT_2F::{ x, y }.to_bytes()
+  defer @Win32Runtime.keep_alive(origin)
+  defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
+  self.draw_text_layout(origin, text_layout, brush.raw_ptr(), options)
+}
+
+///|
+/// `ID2D1DeviceContext::PushLayer` bounded to `rect` with optional `opacity`
+/// and optional `ID2D1Layer` (`NULL` allocates an internal layer in D2D 1.1+).
+/// Pair with `ID2D1DeviceContext::pop_layer()`.
+pub fn ID2D1DeviceContext::push_layer_rect(
+  self : ID2D1DeviceContext,
+  rect : D2d1RectF,
+  opacity~ : Float = 1.0,
+  layer? : ID2D1Layer,
+) -> Unit {
+  let params = D2d1LayerParameters::new(content_bounds=rect, opacity~).to_bytes()
+  defer @Win32Runtime.keep_alive(params)
+  let layer_ptr = match layer {
+    Some(l) => l.raw_ptr()
+    None => 0UL
+  }
+  self.push_layer(@Win32Runtime.bytes_ptr(params), layer_ptr)
+  match layer {
+    Some(l) => @Win32Runtime.keep_alive_com(l.as_com_ptr())
+    None => ()
+  }
 }
 
 // `ID2D1RenderTarget::end_draw_checked(self, tag1?=0UL, tag2?=0UL)` is auto-generated in `d2d1.generated.mbt`.

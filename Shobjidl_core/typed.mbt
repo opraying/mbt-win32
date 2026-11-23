@@ -355,12 +355,8 @@ pub fn IFileOpenDialog::options(
   @Win32Runtime.read_u32_le(out, 0)
 }
 
-///|
-/// `IFileDialog::SetFileTypes` from `(display name, pattern)` pairs, e.g.
-/// `[("Text files", "*.txt"), ("All files", "*.*")]`. The `COMDLG_FILTERSPEC`
-/// array and its strings are pinned for the call (the dialog copies them).
-pub fn IFileOpenDialog::put_file_types(
-  self : IFileOpenDialog,
+fn file_dialog_put_file_types(
+  set_fn : (UInt32, UInt64) -> Int32,
   types : Array[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let n = types.length()
@@ -387,12 +383,26 @@ pub fn IFileOpenDialog::put_file_types(
     )
   }
   let spec_b = Bytes::from_array(spec)
-  let hr = self.set_file_types(n.reinterpret_as_uint(), @Win32Runtime.bytes_ptr(spec_b))
+  let hr = set_fn(n.reinterpret_as_uint(), @Win32Runtime.bytes_ptr(spec_b))
   @Win32Runtime.keep_alive(spec_b)
   for s in strings {
     @Win32Runtime.keep_alive(s)
   }
   @Win32Runtime.check_hresult(hr)
+}
+
+///|
+/// `IFileDialog::SetFileTypes` from `(display name, pattern)` pairs, e.g.
+/// `[("Text files", "*.txt"), ("All files", "*.*")]`. The `COMDLG_FILTERSPEC`
+/// array and its strings are pinned for the call (the dialog copies them).
+pub fn IFileOpenDialog::put_file_types(
+  self : IFileOpenDialog,
+  types : Array[(String, String)],
+) -> Unit raise @Win32Runtime.Win32Failure {
+  file_dialog_put_file_types(
+    fn(c, p) { self.set_file_types(c, p) },
+    types,
+  )
 }
 
 ///|
@@ -414,4 +424,122 @@ pub fn IFileOpenDialog::file_type_index(
   let hr = self.get_file_type_index(@Win32Runtime.bytes_ptr(out))
   @Win32Runtime.check_hresult(hr)
   @Win32Runtime.read_u32_le(out, 0)
+}
+
+///|
+/// `HRESULT_FROM_WIN32(ERROR_CANCELLED)` (`0x800704C7`): returned by
+/// `IModalWindow::Show` when the user cancels the dialog.
+pub const HRESULT_ERROR_CANCELLED : Int32 = -2147023673
+
+///|
+fn is_cancelled_hresult(hr : Int32) -> Bool {
+  hr == HRESULT_ERROR_CANCELLED
+}
+
+///|
+fn file_dialog_show_and_result_path(
+  show_fn : (UInt64) -> Int32,
+  get_result_fn : () -> IShellItem raise @Win32Runtime.Win32Failure,
+  hwnd_owner : UInt64,
+) -> String? raise @Win32Runtime.Win32Failure {
+  let hr = show_fn(hwnd_owner)
+  if is_cancelled_hresult(hr) {
+    return None
+  }
+  @Win32Runtime.check_hresult(hr)
+  let item = get_result_fn()
+  defer ignore(item.release())
+  Some(item.display_name(SIGDN_FILESYSPATH))
+}
+
+///|
+/// Show the open dialog and return the chosen filesystem path (`SIGDN_FILESYSPATH`),
+/// or `None` when the user cancels (`HRESULT_FROM_WIN32(ERROR_CANCELLED)` = `0x800704C7`).
+pub fn IFileOpenDialog::result_path(
+  self : IFileOpenDialog,
+  hwnd_owner~ : UInt64 = 0UL,
+) -> String? raise @Win32Runtime.Win32Failure {
+  file_dialog_show_and_result_path(
+    fn(h) { self.show(h) },
+    () => self.get_result_checked(),
+    hwnd_owner,
+  )
+}
+
+///|
+/// Show the open dialog (typically with `FOS_ALLOWMULTISELECT`) and return all
+/// chosen filesystem paths (`SIGDN_FILESYSPATH`), or `[]` when the user cancels
+/// (`HRESULT_FROM_WIN32(ERROR_CANCELLED)` = `0x800704C7`).
+pub fn IFileOpenDialog::results_paths(
+  self : IFileOpenDialog,
+  hwnd_owner~ : UInt64 = 0UL,
+) -> Array[String] raise @Win32Runtime.Win32Failure {
+  let hr = self.show(hwnd_owner)
+  if is_cancelled_hresult(hr) {
+    return []
+  }
+  @Win32Runtime.check_hresult(hr)
+  let arr = self.get_results_checked()
+  defer ignore(arr.release())
+  let count = arr.get_count_checked()
+  let paths : Array[String] = []
+  for i = 0U; i < count; i = i + 1U {
+    let item = arr.get_item_at_checked(i)
+    defer ignore(item.release())
+    paths.push(item.display_name(SIGDN_FILESYSPATH))
+  }
+  paths
+}
+
+///|
+/// `IFileDialog::SetTitle` on `IFileSaveDialog`.
+pub fn IFileSaveDialog::put_title(
+  self : IFileSaveDialog,
+  title : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  self.set_title_checked(title)
+}
+
+///|
+/// `IFileDialog::SetFileName` on `IFileSaveDialog` (initial text of the file-name box).
+pub fn IFileSaveDialog::put_file_name(
+  self : IFileSaveDialog,
+  name : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  self.set_file_name_checked(name)
+}
+
+///|
+/// `IFileDialog::SetFileTypes` on `IFileSaveDialog` from `(display name, pattern)` pairs.
+pub fn IFileSaveDialog::put_file_types(
+  self : IFileSaveDialog,
+  types : Array[(String, String)],
+) -> Unit raise @Win32Runtime.Win32Failure {
+  file_dialog_put_file_types(
+    fn(c, p) { self.set_file_types(c, p) },
+    types,
+  )
+}
+
+///|
+/// `IFileDialog::SetOptions` on `IFileSaveDialog` (`FOS_*` bit set).
+pub fn IFileSaveDialog::put_options(
+  self : IFileSaveDialog,
+  fos : UInt,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  self.set_options_checked(fos)
+}
+
+///|
+/// Show the save dialog and return the chosen filesystem path (`SIGDN_FILESYSPATH`),
+/// or `None` when the user cancels (`HRESULT_FROM_WIN32(ERROR_CANCELLED)` = `0x800704C7`).
+pub fn IFileSaveDialog::result_path(
+  self : IFileSaveDialog,
+  hwnd_owner~ : UInt64 = 0UL,
+) -> String? raise @Win32Runtime.Win32Failure {
+  file_dialog_show_and_result_path(
+    fn(h) { self.show(h) },
+    () => self.get_result_checked(),
+    hwnd_owner,
+  )
 }
