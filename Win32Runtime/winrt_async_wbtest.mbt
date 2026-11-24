@@ -206,3 +206,77 @@ test "AsyncOperation::on_completed: immediate, cross-thread, dropped on release"
   assert_eq(seen.length(), 2)
   assert_eq(async_counters(), base)
 }
+
+///|
+test "AsyncOperationWithProgress::new_struct_progress (>8B ptr & <=8B inline)" {
+  let base = async_counters()
+  let base_com = live_com_ptrs()
+  let iid_op = rt_guid("22222222-3333-4444-5555-666677778888")
+  let iid_h = rt_guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5")
+  let iid_p = rt_guid("11111111-2222-3333-4444-555566667777")
+
+  let mut captured_prog : ComPtr? = None
+  let obj = ComObject::new(
+    [iid_op],
+    [
+      // slot 6: put_Progress(handler)
+      args => captured_prog = Some(borrow_com(args[0])),
+      _ => (),
+      _ => (),
+      _ => (),
+      _ => (),
+    ],
+    inspectable=true,
+  )
+  let op = AsyncOperationWithProgress::new_struct_progress(
+    obj.com().clone(),
+    handler_iid=iid_h,
+    progress_iid=iid_p,
+    result_size=8,
+    progress_size=24,
+    b => read_u64_le_fixed(b, 0),
+    fn(bytes) { (read_u32_le(bytes, 0), read_u64_le(bytes, 8), read_u64_le(bytes, 16)) },
+  )
+  let reports : Array[(UInt32, UInt64, UInt64)] = []
+  op.on_progress(r => reports.push(r))
+  let prog_ptr = captured_prog.unwrap()
+  let payload = FixedArray::make(24, b'\x00')
+  write_u32_le(payload, 0, 7U)
+  write_u64_le(payload, 8, 1024UL)
+  write_u64_le(payload, 16, 4096UL)
+  let pbytes = Bytes::from_array(payload)
+  assert_eq(prog_ptr.call2(3, obj.com().raw(), bytes_ptr(pbytes)), 0)
+  keep_alive(pbytes)
+  assert_eq(reports, [(7U, 1024UL, 4096UL)])
+  ignore(prog_ptr.release())
+  op.release()
+  obj.close()
+
+  // <= 8 byte struct packed in register.
+  let mut captured_small : ComPtr? = None
+  let obj2 = ComObject::new(
+    [iid_op],
+    [args => captured_small = Some(borrow_com(args[0]))],
+    inspectable=true,
+  )
+  let op2 = AsyncOperationWithProgress::new_struct_progress(
+    obj2.com().clone(),
+    handler_iid=iid_h,
+    progress_iid=iid_p,
+    result_size=8,
+    progress_size=4,
+    b => read_u64_le_fixed(b, 0),
+    fn(bytes) { (bytes.length(), read_u32_le(bytes, 0)) },
+  )
+  let small_reports : Array[(Int, UInt32)] = []
+  op2.on_progress(r => small_reports.push(r))
+  let small_ptr = captured_small.unwrap()
+  assert_eq(small_ptr.call2(3, obj2.com().raw(), 0x12345678UL), 0)
+  assert_eq(small_reports, [(4, 0x12345678U)])
+  ignore(small_ptr.release())
+  op2.release()
+  obj2.close()
+
+  assert_eq(async_counters(), base)
+  assert_eq(live_com_ptrs(), base_com)
+}

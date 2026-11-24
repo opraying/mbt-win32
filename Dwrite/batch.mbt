@@ -58,6 +58,17 @@ extern "C" fn win32_dwrite_measure_batch_ffi(
 ) -> Int32 = "win32_dwrite_measure_batch"
 
 ///|
+#borrow(req_buf, out_buf)
+extern "C" fn win32_dwrite_measure_batch_parallel_ffi(
+  factory_raw : UInt64,
+  req_buf : Bytes,
+  req_len : Int32,
+  out_buf : FixedArray[Byte],
+  out_cap : Int32,
+  max_threads : Int32,
+) -> Int32 = "win32_dwrite_measure_batch_parallel"
+
+///|
 fn dw_push_u32_le(buf : Array[Byte], v : UInt32) -> Unit {
   buf.push((v & 0xFFU).reinterpret_as_int().to_byte())
   buf.push(((v >> 8) & 0xFFU).reinterpret_as_int().to_byte())
@@ -258,4 +269,136 @@ pub fn IDWriteFactory::measure_text_batch(
   }
   let metrics = self.measure_text_batch_metrics(batch)
   metrics.map(m => m.as_tuple())
+}
+
+///|
+fn keep_batch_alive(
+  factory : IDWriteFactory,
+  batch : TextMeasureBatch,
+  req : Bytes,
+) -> Unit {
+  @Win32Runtime.keep_alive(req)
+  @Win32Runtime.keep_alive_com(factory.as_com_ptr())
+  for fmt in batch.kept_formats {
+    @Win32Runtime.keep_alive_com(fmt)
+  }
+}
+
+///|
+fn decode_flat_floats(buf : FixedArray[Byte], count : Int) -> FixedArray[Float] {
+  let floats = FixedArray::make(count * 3, (0.0 : Float))
+  for i in 0..<count {
+    let off = i * 16
+    floats[i * 3] = @Win32Runtime.read_f32_le_fixed(buf, off)
+    floats[i * 3 + 1] = @Win32Runtime.read_f32_le_fixed(buf, off + 4)
+    floats[i * 3 + 2] = @Win32Runtime.read_f32_le_fixed(buf, off + 8)
+  }
+  @Win32Runtime.keep_alive_fixed(buf)
+  floats
+}
+
+///|
+/// Measure every item in `batch` in parallel across the OS thread pool
+/// (Win32 `CreateThreadpoolWork` / `WaitForThreadpoolWorkCallbacks`, under one
+/// GIL-released window). `max_threads <= 0` chooses up to 16 workers based on
+/// active CPU count; worker results keep exact batch order.
+pub fn IDWriteFactory::measure_text_batch_parallel_metrics(
+  self : IDWriteFactory,
+  batch : TextMeasureBatch,
+  max_threads? : Int = 0,
+) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure {
+  let n = batch.length()
+  if n == 0 {
+    return []
+  }
+  let req = batch.to_bytes()
+  let out = FixedArray::make(n * 16, b'\x00')
+  let hr = win32_dwrite_measure_batch_parallel_ffi(
+    self.raw_ptr(),
+    req,
+    req.length(),
+    out,
+    out.length(),
+    max_threads,
+  )
+  keep_batch_alive(self, batch, req)
+  @Win32Runtime.check_hresult(hr)
+  let res : Array[TextMeasureMetrics] = Array(capacity=n)
+  for i in 0..<n {
+    res.push(decode_measure_metrics(out, i * 16))
+  }
+  @Win32Runtime.keep_alive_fixed(out)
+  res
+}
+
+///|
+/// Parallel `measure_text_batch` convenience wrapper returning
+/// `Array[(width, height, baseline)]` in exact input order.
+pub fn IDWriteFactory::measure_text_batch_parallel(
+  self : IDWriteFactory,
+  format : IDWriteTextFormat,
+  items : Array[(String, Float, Float)],
+  max_threads? : Int = 0,
+) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure {
+  if items.length() == 0 {
+    return []
+  }
+  let batch = TextMeasureBatch::new(capacity=items.length() * 48)
+  for item in items {
+    batch.push(format, item.0, max_width=item.1, max_height=item.2)
+  }
+  let metrics = self.measure_text_batch_parallel_metrics(batch, max_threads~)
+  metrics.map(m => m.as_tuple())
+}
+
+///|
+/// Serial batch measurement returning flat `[width, height, baseline, ...]`
+/// `FixedArray[Float]` of length `3 * batch.length()` with minimal allocation.
+pub fn IDWriteFactory::measure_text_batch_flat(
+  self : IDWriteFactory,
+  batch : TextMeasureBatch,
+) -> FixedArray[Float] raise @Win32Runtime.Win32Failure {
+  let n = batch.length()
+  if n == 0 {
+    return []
+  }
+  let req = batch.to_bytes()
+  let out = FixedArray::make(n * 16, b'\x00')
+  let hr = win32_dwrite_measure_batch_ffi(
+    self.raw_ptr(),
+    req,
+    req.length(),
+    out,
+    out.length(),
+  )
+  keep_batch_alive(self, batch, req)
+  @Win32Runtime.check_hresult(hr)
+  decode_flat_floats(out, n)
+}
+
+///|
+/// Parallel batch measurement returning flat `[width, height, baseline, ...]`
+/// `FixedArray[Float]` of length `3 * batch.length()`.
+pub fn IDWriteFactory::measure_text_batch_parallel_flat(
+  self : IDWriteFactory,
+  batch : TextMeasureBatch,
+  max_threads? : Int = 0,
+) -> FixedArray[Float] raise @Win32Runtime.Win32Failure {
+  let n = batch.length()
+  if n == 0 {
+    return []
+  }
+  let req = batch.to_bytes()
+  let out = FixedArray::make(n * 16, b'\x00')
+  let hr = win32_dwrite_measure_batch_parallel_ffi(
+    self.raw_ptr(),
+    req,
+    req.length(),
+    out,
+    out.length(),
+    max_threads,
+  )
+  keep_batch_alive(self, batch, req)
+  @Win32Runtime.check_hresult(hr)
+  decode_flat_floats(out, n)
 }

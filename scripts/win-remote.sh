@@ -37,7 +37,7 @@ fi
 CLOSURE=()
 while IFS= read -r line; do CLOSURE+=("${line}"); done < <(python3 - <<'PY'
 import glob, os, re
-todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation", "Winsqlite", "Dwmapi", "D2d1", "Dwrite", "Winuser", "Shellapi", "Audioclient"]
+todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation", "Winsqlite", "Dwmapi", "D2d1", "Dwrite", "Winuser", "Shellapi", "Audioclient", "D3d12"]
 seen, pkgs = set(), set()
 while todo:
     d = todo.pop()
@@ -64,13 +64,13 @@ fi
 
 DEFAULT_STEPS=(
   test:Win32Runtime test:Winsock2 test:WinRT test:Winhttp test:Win32Async test:Winsqlite test:Dwmapi
-  test:D2d1 test:Dwrite test:Winuser test:Shellapi test:Audioclient
+  test:D2d1 test:Dwrite test:Winuser test:Shellapi test:Audioclient test:D3d12
   examples/hello examples/counter examples/habits examples/showcase
   examples/d2d_offscreen examples/d2d_png_demo examples/runtime_bench examples/stress_win_e2e
   examples/smoke/typed_smoke examples/smoke/error_smoke examples/smoke/ptr_smoke
   examples/smoke/file_smoke examples/smoke/runtime_smoke examples/smoke/window_smoke
   examples/smoke/com_smoke examples/smoke/winrt_smoke examples/smoke/gfx_smoke
-  examples/smoke/desktop_smoke examples/smoke/net_smoke
+  examples/smoke/d3d12_smoke examples/smoke/desktop_smoke examples/smoke/net_smoke
   examples/smoke/system_smoke examples/smoke/iocp_smoke
   examples/smoke/callback_smoke examples/smoke/com_abi_smoke examples/smoke/winui_smoke
   examples/smoke/threadpool_smoke examples/smoke/shell_smoke

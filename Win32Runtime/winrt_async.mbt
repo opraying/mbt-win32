@@ -605,6 +605,48 @@ pub fn[T, P] AsyncOperationWithProgress::new(
 }
 
 ///|
+/// Adopt `ptr` (`IAsyncOperationWithProgress<T, P>`) whose progress type `P`
+/// is a struct (e.g. `HttpProgress` > 8 bytes). On x64 WinRT ABI, `Invoke`
+/// receives `P` by pointer when `progress_size > 8` or in the 64-bit register
+/// when `progress_size <= 8`; `decode_progress` always receives a `Bytes` view
+/// of size `progress_size`.
+pub fn[T, P] AsyncOperationWithProgress::new_struct_progress(
+  ptr : ComPtr,
+  handler_iid~ : Guid,
+  progress_iid~ : Guid,
+  result_size~ : Int,
+  progress_size~ : Int,
+  decode : (FixedArray[Byte]) -> T raise Win32Failure,
+  decode_progress : (Bytes) -> P,
+) -> AsyncOperationWithProgress[T, P] {
+  AsyncOperationWithProgress::new(
+    ptr,
+    handler_iid~,
+    progress_iid~,
+    result_size~,
+    decode,
+    fn(raw) {
+      let sz = if progress_size < 0 { 0 } else { progress_size }
+      if sz == 0 {
+        decode_progress(Bytes::make(0, b'\x00'))
+      } else if sz > 8 {
+        if raw == 0UL {
+          decode_progress(Bytes::make(sz, b'\x00'))
+        } else {
+          decode_progress(ptr_read_bytes(raw, sz))
+        }
+      } else {
+        let buf = FixedArray::make(8, b'\x00')
+        write_u64_le(buf, 0, raw)
+        let res = Bytes::from_array(buf[:sz])
+        keep_alive_fixed(buf)
+        decode_progress(res)
+      }
+    },
+  )
+}
+
+///|
 /// The underlying operation (shares ownership; `release` either one once).
 pub fn[T, P] AsyncOperationWithProgress::operation(
   self : AsyncOperationWithProgress[T, P],

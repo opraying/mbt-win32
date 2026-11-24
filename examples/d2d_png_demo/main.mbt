@@ -194,6 +194,36 @@ fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Fai
   if batch_m.length() != 2 || batch_m[1].0 <= batch_m[0].0 {
     abort("Dwrite measure_text_batch unexpected widths")
   }
+  let par_items : Array[(String, Float, Float)] = Array(capacity=32)
+  let par_batch = @Dwrite.TextMeasureBatch::new(capacity=2048)
+  for i in 0..<32 {
+    let text = if i % 3 == 0 {
+      "Wave 22 Parallel Item #\{i}"
+    } else if i % 3 == 1 {
+      "Short \{i}"
+    } else {
+      "Multi-line text measurement parity check #\{i} on Windows 11 DirectWrite"
+    }
+    let mw : Float = if i % 2 == 0 { 220.0 } else { 480.0 }
+    par_items.push((text, mw, 200.0))
+    par_batch.push(fmt, text, max_width=mw, max_height=200.0)
+  }
+  let ser_res = dw.measure_text_batch(fmt, par_items)
+  let par_res = dw.measure_text_batch_parallel(fmt, par_items, max_threads=4)
+  let par_flat = dw.measure_text_batch_parallel_flat(par_batch, max_threads=4)
+  if ser_res.length() != 32 ||
+    par_res.length() != 32 ||
+    par_flat.length() != 32 * 3 {
+    abort("Dwrite parallel batch length mismatch")
+  }
+  for i in 0..<32 {
+    if par_res[i] != ser_res[i] ||
+      par_flat[i * 3] != ser_res[i].0 ||
+      par_flat[i * 3 + 1] != ser_res[i].1 ||
+      par_flat[i * 3 + 2] != ser_res[i].2 {
+      abort("Dwrite parallel batch parity mismatch at index \{i}")
+    }
+  }
   let fmt = wic.save_bitmap_png(bitmap.raw_ptr(), WIDTH, HEIGHT, pbgra, path)
   let fmt_name = if fmt == pbgra {
     "PBGRA"

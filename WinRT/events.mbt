@@ -216,3 +216,219 @@ pub fn MapChangedRegistration::to_subscription(
     }
   })
 }
+
+///|
+/// Return the typed `EventRegistrationToken` for this `MapChanged` registration.
+pub fn MapChangedRegistration::registration_token(
+  self : MapChangedRegistration,
+) -> EventRegistrationToken {
+  EventRegistrationToken::from_int64(self.token)
+}
+
+// ---------------------------------------------------------------------------
+// Generic Typed WinRT Event Delegates & RAII EventRegistration (WIN-09)
+// ---------------------------------------------------------------------------
+
+///|
+/// Typed `Windows.Foundation.EventRegistrationToken`.
+#derive(Eq, Debug)
+pub(all) struct EventRegistrationToken {
+  value : Int64
+}
+
+///|
+pub extend EventRegistrationToken with Eq::{equal, not_equal}
+
+///|
+pub extend EventRegistrationToken with @debug.Debug::{to_repr}
+
+///|
+pub fn EventRegistrationToken::from_int64(
+  value : Int64,
+) -> EventRegistrationToken {
+  { value, }
+}
+
+///|
+pub fn EventRegistrationToken::to_int64(self : EventRegistrationToken) -> Int64 {
+  self.value
+}
+
+///|
+pub fn EventRegistrationToken::is_valid(self : EventRegistrationToken) -> Bool {
+  self.value != 0L
+}
+
+///|
+/// Generic `Windows.Foundation.TypedEventHandler\`2` {9de1c534-6ae1-11e0-84e1-18a905bcc53f}.
+pub fn iid_typed_event_handler_generic() -> @Win32Runtime.Guid {
+  guid("9de1c534-6ae1-11e0-84e1-18a905bcc53f")
+}
+
+///|
+/// Parameterized `Windows.Foundation.TypedEventHandler<TSender, TArgs>`.
+pub fn iid_typed_event_handler(
+  sender_sig : String,
+  args_sig : String,
+) -> @Win32Runtime.Guid {
+  @Win32Runtime.winrt_parameterized_iid(
+    iid_typed_event_handler_generic(),
+    [sender_sig, args_sig],
+  )
+}
+
+///|
+/// Generic `Windows.Foundation.EventHandler\`1` {9de1c535-6ae1-11e0-84e1-18a905bcc53f}.
+pub fn iid_event_handler_generic() -> @Win32Runtime.Guid {
+  guid("9de1c535-6ae1-11e0-84e1-18a905bcc53f")
+}
+
+///|
+/// Parameterized `Windows.Foundation.EventHandler<T>`.
+pub fn iid_event_handler(args_sig : String) -> @Win32Runtime.Guid {
+  @Win32Runtime.winrt_parameterized_iid(iid_event_handler_generic(), [args_sig])
+}
+
+///|
+/// Generic `Windows.Foundation.Collections.VectorChangedEventHandler\`1` {0c051752-9fbf-4c70-aa0c-0e4c82d9a761}.
+pub fn iid_vector_changed_event_handler_generic() -> @Win32Runtime.Guid {
+  guid("0c051752-9fbf-4c70-aa0c-0e4c82d9a761")
+}
+
+///|
+/// Parameterized `Windows.Foundation.Collections.VectorChangedEventHandler<T>`.
+pub fn iid_vector_changed_event_handler(
+  elem_sig : String,
+) -> @Win32Runtime.Guid {
+  @Win32Runtime.winrt_parameterized_iid(
+    iid_vector_changed_event_handler_generic(),
+    [elem_sig],
+  )
+}
+
+///|
+fn wrap_fallible_delegate(
+  iid : @Win32Runtime.Guid,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventDelegate raise @Win32Runtime.Win32Failure {
+  EventDelegate::new(iid, fn(sender, args) {
+    handler(sender, args) catch {
+      HResultError(hr) => return hr
+      Win32ErrorCode(code) => return @Win32Runtime.hresult_from_win32(code)
+      RequiresWindows(_, _, _) => return 0x80004001U.reinterpret_as_int()
+    }
+    0
+  })
+}
+
+///|
+/// Build a free-threaded `TypedEventHandler<TSender, TArgs>` native delegate.
+/// Any raised `Win32Failure` is translated back to an `HRESULT` return code.
+pub fn typed_event_delegate(
+  sender_sig : String,
+  args_sig : String,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventDelegate raise @Win32Runtime.Win32Failure {
+  wrap_fallible_delegate(iid_typed_event_handler(sender_sig, args_sig), handler)
+}
+
+///|
+/// Build a free-threaded `EventHandler<T>` native delegate.
+pub fn event_handler_delegate(
+  args_sig : String,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventDelegate raise @Win32Runtime.Win32Failure {
+  wrap_fallible_delegate(iid_event_handler(args_sig), handler)
+}
+
+///|
+/// Generic RAII WinRT event subscription combining a `EventDelegate`,
+/// `EventRegistrationToken`, and caller-supplied unsubscribe callback.
+pub struct EventRegistration {
+  priv token : EventRegistrationToken
+  priv delegate : EventDelegate
+  priv remover : (Int64) -> Unit raise @Win32Runtime.Win32Failure
+}
+
+///|
+/// Subscribe using an explicit delegate `iid`, closing the delegate automatically
+/// if `add` raises or when `remove()` runs.
+pub fn EventRegistration::subscribe(
+  iid : @Win32Runtime.Guid,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+  add : (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure,
+  remove : (Int64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventRegistration raise @Win32Runtime.Win32Failure {
+  let delegate = wrap_fallible_delegate(iid, handler)
+  errdefer delegate.close()
+  let token = EventRegistrationToken::from_int64(add(delegate.com()))
+  { token, delegate, remover: remove }
+}
+
+///|
+/// Subscribe to a `TypedEventHandler<TSender, TArgs>` event.
+pub fn EventRegistration::subscribe_typed(
+  sender_sig : String,
+  args_sig : String,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+  add : (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure,
+  remove : (Int64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventRegistration raise @Win32Runtime.Win32Failure {
+  EventRegistration::subscribe(
+    iid_typed_event_handler(sender_sig, args_sig),
+    handler,
+    add,
+    remove,
+  )
+}
+
+///|
+/// Subscribe to an `EventHandler<T>` event.
+pub fn EventRegistration::subscribe_event_handler(
+  args_sig : String,
+  handler : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure,
+  add : (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure,
+  remove : (Int64) -> Unit raise @Win32Runtime.Win32Failure,
+) -> EventRegistration raise @Win32Runtime.Win32Failure {
+  EventRegistration::subscribe(
+    iid_event_handler(args_sig),
+    handler,
+    add,
+    remove,
+  )
+}
+
+///|
+pub fn EventRegistration::token(
+  self : EventRegistration,
+) -> EventRegistrationToken {
+  self.token
+}
+
+///|
+pub fn EventRegistration::is_active(self : EventRegistration) -> Bool {
+  !self.delegate.is_closed()
+}
+
+///|
+/// Invoke `remover(token)`, then close the delegate even if `remover` fails. Idempotent.
+pub fn EventRegistration::remove(
+  self : EventRegistration,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  if self.delegate.is_closed() {
+    return
+  }
+  defer self.delegate.close()
+  (self.remover)(self.token.to_int64())
+}
+
+///|
+pub fn EventRegistration::to_subscription(
+  self : EventRegistration,
+) -> @Win32Runtime.Subscription {
+  @Win32Runtime.Subscription::new(fn() {
+    self.remove() catch {
+      _ => ()
+    }
+  })
+}

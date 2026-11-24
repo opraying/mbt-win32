@@ -1,0 +1,12 @@
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/D3d12",
+  "opraying/win32/Dxgi",
+  "opraying/win32/Synchapi",
+}
+
+supported_targets = "native"
+
+options(
+  "is-main": true,
+)

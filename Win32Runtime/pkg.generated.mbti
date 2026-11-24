@@ -552,6 +552,7 @@ pub fn[T, P] AsyncOperationWithProgress::as_com(Self[T, P]) -> ComPtr
 pub fn[T, P] AsyncOperationWithProgress::attach_progress_waker(Self[T, P], AsyncWaker) -> AsyncProgressProbe[P] raise Win32Failure
 pub fn[T, P] AsyncOperationWithProgress::cancel(Self[T, P]) -> Unit raise Win32Failure
 pub fn[T, P] AsyncOperationWithProgress::new(ComPtr, handler_iid~ : Guid, progress_iid~ : Guid, result_size~ : Int32, (FixedArray[Byte]) -> T raise Win32Failure, (UInt64) -> P) -> Self[T, P]
+pub fn[T, P] AsyncOperationWithProgress::new_struct_progress(ComPtr, handler_iid~ : Guid, progress_iid~ : Guid, result_size~ : Int32, progress_size~ : Int32, (FixedArray[Byte]) -> T raise Win32Failure, (Bytes) -> P) -> Self[T, P]
 pub fn[T, P] AsyncOperationWithProgress::on_completed(Self[T, P], (Result[T, Win32Failure]) -> Unit) -> Unit raise Win32Failure
 pub fn[T, P] AsyncOperationWithProgress::on_progress(Self[T, P], (P) -> Unit) -> Unit raise Win32Failure
 pub fn[T, P] AsyncOperationWithProgress::operation(Self[T, P]) -> AsyncOperation[T]

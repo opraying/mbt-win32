@@ -677,7 +677,11 @@ pub fn IDWriteFactory::get_system_font_collection_checked(Self, Bool) -> IDWrite
 pub fn IDWriteFactory::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory::measure_text(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::measure_text_batch(Self, IDWriteTextFormat, Array[(String, Float, Float)]) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch_flat(Self, TextMeasureBatch) -> FixedArray[Float] raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::measure_text_batch_metrics(Self, TextMeasureBatch) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch_parallel(Self, IDWriteTextFormat, Array[(String, Float, Float)], max_threads? : Int32) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch_parallel_flat(Self, TextMeasureBatch, max_threads? : Int32) -> FixedArray[Float] raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::measure_text_batch_parallel_metrics(Self, TextMeasureBatch, max_threads? : Int32) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::measure_text_metrics(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> TextMeasureMetrics raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure

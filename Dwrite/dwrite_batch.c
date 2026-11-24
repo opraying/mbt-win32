@@ -12,10 +12,48 @@
 #include <string.h>
 
 #ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
 #define WIN32_COM_CALL __stdcall
 #else
+#include <pthread.h>
 #define WIN32_COM_CALL
 #endif
+
+static inline long dw_atomic_inc(volatile long *p) {
+#ifdef _WIN32
+  return InterlockedIncrement(p);
+#else
+  return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static inline long dw_atomic_fetch_add1(volatile long *p) {
+#ifdef _WIN32
+  return InterlockedIncrement(p) - 1;
+#else
+  return __atomic_fetch_add(p, 1, __ATOMIC_RELAXED);
+#endif
+}
+
+static inline long dw_atomic_load(volatile long *p) {
+#ifdef _WIN32
+  return InterlockedCompareExchange(p, 0, 0);
+#else
+  return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+#endif
+}
+
+static inline void dw_atomic_record_err(volatile long *p, int32_t hr) {
+#ifdef _WIN32
+  InterlockedCompareExchange(p, (long)hr, 0);
+#else
+  long expected = 0;
+  __atomic_compare_exchange_n(p, &expected, (long)hr, 0, __ATOMIC_RELEASE, __ATOMIC_RELAXED);
+#endif
+}
 
 extern int32_t win32_gil_release(void);
 extern void win32_gil_restore(int32_t token);
@@ -273,28 +311,260 @@ MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_batch(
 }
 
 /* ----------------------------------------------------------------------------
- * In-process COM vtable self-test (runs on both macOS and Windows 11).
+ * Parallel ThreadPool batch measurement (P4-3).
+ * Calling thread pre-parses/validates item headers once; worker threads never
+ * touch MoonBit heap/RC and write each result to its disjoint slot i * 16.
  * ------------------------------------------------------------------------- */
 typedef struct {
+  void *format;
+  const uint8_t *utf16_bytes;
+  uint32_t u16_len;
+  float max_w;
+  float max_h;
+} dw_parsed_item_t;
+
+typedef struct {
+  void *factory;
+  void **fvtbl;
+  const dw_parsed_item_t *items;
+  uint32_t count;
+  uint8_t *out;
+  volatile long next_idx;
+  volatile long first_hr;
+} dw_parallel_ctx_t;
+
+static void dw_parallel_worker_run(dw_parallel_ctx_t *ctx) {
+  uint16_t empty_wstr[1] = {0};
+  uint16_t stack_wstr[256];
+  for (;;) {
+    if (dw_atomic_load(&ctx->first_hr) < 0) {
+      break;
+    }
+    long raw_idx = dw_atomic_fetch_add1(&ctx->next_idx);
+    if (raw_idx < 0 || (uint32_t)raw_idx >= ctx->count) {
+      break;
+    }
+    uint32_t idx = (uint32_t)raw_idx;
+    const dw_parsed_item_t *it = &ctx->items[idx];
+    uint16_t *dyn_wstr = NULL;
+    const uint16_t *wstr = empty_wstr;
+    if (it->u16_len > 0u) {
+      size_t byte_len = (size_t)it->u16_len * 2u;
+      if (it->u16_len <= 255u) {
+        memcpy(stack_wstr, it->utf16_bytes, byte_len);
+        stack_wstr[it->u16_len] = 0;
+        wstr = stack_wstr;
+      } else {
+        dyn_wstr = (uint16_t *)malloc(byte_len + 2u);
+        if (dyn_wstr == NULL) {
+          dw_atomic_record_err(&ctx->first_hr, (int32_t)0x8007000Eu);
+          break;
+        }
+        memcpy(dyn_wstr, it->utf16_bytes, byte_len);
+        dyn_wstr[it->u16_len] = 0;
+        wstr = dyn_wstr;
+      }
+    }
+    dw_measure_out_t item_out;
+    memset(&item_out, 0, sizeof(item_out));
+    int32_t hr = dw_measure_item(
+        ctx->factory, ctx->fvtbl, it->format, wstr, it->u16_len, it->max_w,
+        it->max_h, &item_out);
+    if (dyn_wstr != NULL) {
+      free(dyn_wstr);
+    }
+    if (hr < 0) {
+      dw_atomic_record_err(&ctx->first_hr, hr);
+      break;
+    }
+    memcpy(ctx->out + (size_t)idx * 16u, &item_out, sizeof(item_out));
+  }
+}
+
+#ifdef _WIN32
+static VOID CALLBACK dw_tp_work_cb(
+    PTP_CALLBACK_INSTANCE inst, PVOID context, PTP_WORK work) {
+  (void)inst;
+  (void)work;
+  dw_parallel_worker_run((dw_parallel_ctx_t *)context);
+}
+#else
+static void *dw_pthread_cb(void *arg) {
+  dw_parallel_worker_run((dw_parallel_ctx_t *)arg);
+  return NULL;
+}
+#endif
+
+static uint32_t dw_pick_worker_count(uint32_t count, int32_t max_threads) {
+  uint32_t workers = 0;
+  if (max_threads <= 0) {
+#ifdef _WIN32
+    DWORD ncpu = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+    workers = ncpu == 0u ? 4u : (ncpu > 16u ? 16u : (uint32_t)ncpu);
+#else
+    workers = 4u;
+#endif
+  } else if (max_threads > 64) {
+    workers = 64u;
+  } else {
+    workers = (uint32_t)max_threads;
+  }
+  if (workers > count) {
+    workers = count;
+  }
+  return workers == 0u ? 1u : workers;
+}
+
+static int32_t dw_measure_batch_parallel_internal(
+    void *factory, const uint8_t *req, int32_t req_len, uint8_t *out,
+    int32_t out_cap, int32_t max_threads) {
+  if (req == NULL || req_len < 4) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
+  uint32_t count = dw_read_u32_le(req);
+  if ((uint64_t)count * 16u > (uint64_t)out_cap ||
+      (count > 0u && out == NULL)) {
+    return (int32_t)0x80070057u;
+  }
+  if (count == 0u) {
+    return 0;
+  }
+
+  dw_parsed_item_t stack_items[64];
+  dw_parsed_item_t *dyn_items = NULL;
+  dw_parsed_item_t *items = stack_items;
+  if (count > 64u) {
+    dyn_items = (dw_parsed_item_t *)malloc(
+        (size_t)count * sizeof(dw_parsed_item_t));
+    if (dyn_items == NULL) {
+      return (int32_t)0x8007000Eu;
+    }
+    items = dyn_items;
+  }
+
+  int32_t off = 4;
+  for (uint32_t i = 0; i < count; i++) {
+    if (20 > req_len - off) {
+      if (dyn_items != NULL) {
+        free(dyn_items);
+      }
+      return (int32_t)0x80070057u;
+    }
+    uint64_t fmt_raw = dw_read_u64_le(req + off);
+    float max_w = dw_read_f32_le(req + off + 8);
+    float max_h = dw_read_f32_le(req + off + 12);
+    uint32_t u16_len = dw_read_u32_le(req + off + 16);
+    off += 20;
+
+    if (fmt_raw == 0) {
+      if (dyn_items != NULL) {
+        free(dyn_items);
+      }
+      return (int32_t)0x80004003u;
+    }
+    uint64_t byte_len64 = (uint64_t)u16_len * 2u;
+    if (byte_len64 > (uint64_t)(req_len - off)) {
+      if (dyn_items != NULL) {
+        free(dyn_items);
+      }
+      return (int32_t)0x80070057u;
+    }
+    items[i].format = (void *)(uintptr_t)fmt_raw;
+    items[i].utf16_bytes = req + off;
+    items[i].u16_len = u16_len;
+    items[i].max_w = max_w;
+    items[i].max_h = max_h;
+    off += (int32_t)byte_len64;
+  }
+
+  dw_parallel_ctx_t ctx;
+  ctx.factory = factory;
+  ctx.fvtbl = *(void ***)factory;
+  ctx.items = items;
+  ctx.count = count;
+  ctx.out = out;
+  ctx.next_idx = 0;
+  ctx.first_hr = 0;
+
+  uint32_t workers = dw_pick_worker_count(count, max_threads);
+  if (workers <= 1u) {
+    dw_parallel_worker_run(&ctx);
+  } else {
+#ifdef _WIN32
+    PTP_WORK tp = CreateThreadpoolWork(dw_tp_work_cb, &ctx, NULL);
+    if (tp == NULL) {
+      dw_parallel_worker_run(&ctx);
+    } else {
+      for (uint32_t w = 1u; w < workers; w++) {
+        SubmitThreadpoolWork(tp);
+      }
+      dw_parallel_worker_run(&ctx);
+      WaitForThreadpoolWorkCallbacks(tp, FALSE);
+      CloseThreadpoolWork(tp);
+    }
+#else
+    pthread_t tids[63];
+    uint32_t spawned = 0;
+    for (uint32_t w = 1u; w < workers && spawned < 63u; w++) {
+      if (pthread_create(&tids[spawned], NULL, dw_pthread_cb, &ctx) == 0) {
+        spawned += 1u;
+      }
+    }
+    dw_parallel_worker_run(&ctx);
+    for (uint32_t w = 0u; w < spawned; w++) {
+      pthread_join(tids[w], NULL);
+    }
+#endif
+  }
+
+  if (dyn_items != NULL) {
+    free(dyn_items);
+  }
+  return (int32_t)dw_atomic_load(&ctx.first_hr);
+}
+
+MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_batch_parallel(
+    uint64_t factory_raw, moonbit_bytes_t req_buf, int32_t req_len,
+    moonbit_bytes_t out_buf, int32_t out_cap, int32_t max_threads) {
+  if (factory_raw == 0) {
+    return (int32_t)0x80004003u; /* E_POINTER */
+  }
+  if (req_buf == NULL || req_len < 4 || out_cap < 0) {
+    return (int32_t)0x80070057u;
+  }
+  int32_t tok = win32_gil_release();
+  int32_t hr = dw_measure_batch_parallel_internal(
+      (void *)(uintptr_t)factory_raw, (const uint8_t *)req_buf, req_len,
+      (uint8_t *)out_buf, out_cap, max_threads);
+  win32_gil_restore(tok);
+  return hr;
+}
+
+/* ----------------------------------------------------------------------------
+ * In-process COM vtable self-test (thread-safe across macOS & Windows 11).
+ * ------------------------------------------------------------------------- */
+typedef struct dw_mock_factory_s {
   void **vtbl;
+  volatile long created;
+  volatile long released;
+  int32_t fail_on_len;
+} dw_mock_factory_t;
+
+typedef struct {
+  void **vtbl;
+  dw_mock_factory_t *owner;
   uint32_t len;
   float max_w;
   float max_h;
   uint32_t line_count;
 } dw_mock_layout_t;
 
-typedef struct {
-  void **vtbl;
-  int32_t created;
-  int32_t released;
-} dw_mock_factory_t;
-
-static dw_mock_factory_t *g_dw_mock_factory = NULL;
-
 static uint32_t WIN32_COM_CALL mock_dw_layout_release(void *self) {
-  free(self);
-  if (g_dw_mock_factory != NULL) {
-    g_dw_mock_factory->released += 1;
+  dw_mock_layout_t *l = (dw_mock_layout_t *)self;
+  dw_mock_factory_t *owner = l->owner;
+  free(l);
+  if (owner != NULL) {
+    dw_atomic_inc(&owner->released);
   }
   return 0u;
 }
@@ -337,47 +607,86 @@ static int32_t WIN32_COM_CALL mock_dw_create_layout(
   (void)str;
   (void)fmt;
   dw_mock_factory_t *f = (dw_mock_factory_t *)self;
+  if (f->fail_on_len >= 0 && (int32_t)len == f->fail_on_len) {
+    *out_layout = NULL;
+    return (int32_t)0x80004005u; /* E_FAIL */
+  }
   dw_mock_layout_t *l = (dw_mock_layout_t *)calloc(1, sizeof(dw_mock_layout_t));
   if (l == NULL) {
     return (int32_t)0x8007000Eu;
   }
   l->vtbl = g_mock_dw_layout_vtbl;
+  l->owner = f;
   l->len = len;
   l->max_w = max_w;
   l->max_h = max_h;
   /* Trigger >8-line fallback when len >= 20 so both GetLineMetrics paths run. */
   l->line_count = len == 0u ? 1u : (len >= 20u ? 10u : 2u);
-  f->created += 1;
+  dw_atomic_inc(&f->created);
   *out_layout = l;
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_self_test(
-    moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
-    int32_t out_cap) {
+static void dw_init_mock_vtbls(void *fvtbl[20]) {
   memset(g_mock_dw_layout_vtbl, 0, sizeof(g_mock_dw_layout_vtbl));
   g_mock_dw_layout_vtbl[2] = (void *)mock_dw_layout_release;
   g_mock_dw_layout_vtbl[59] = (void *)mock_dw_get_line_metrics;
   g_mock_dw_layout_vtbl[60] = (void *)mock_dw_get_metrics;
 
-  void *fvtbl[20];
-  memset(fvtbl, 0, sizeof(fvtbl));
+  memset(fvtbl, 0, sizeof(void *) * 20u);
   fvtbl[18] = (void *)mock_dw_create_layout;
+}
+
+MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_self_test(
+    moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
+    int32_t out_cap) {
+  void *fvtbl[20];
+  dw_init_mock_vtbls(fvtbl);
 
   dw_mock_factory_t fac;
   fac.vtbl = fvtbl;
   fac.created = 0;
   fac.released = 0;
-  g_dw_mock_factory = &fac;
+  fac.fail_on_len = -1;
 
   int32_t hr = dw_measure_batch_internal(
       &fac, (const uint8_t *)req_buf, req_len, (uint8_t *)out_buf, out_cap);
-  g_dw_mock_factory = NULL;
   if (hr < 0) {
     return hr;
   }
-  if (fac.created != fac.released) {
+  long created = dw_atomic_load(&fac.created);
+  long released = dw_atomic_load(&fac.released);
+  if (created != released) {
     return (int32_t)0x8000FFFFu; /* E_UNEXPECTED */
   }
-  return fac.created;
+  return (int32_t)created;
+}
+
+MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_parallel_self_test(
+    moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
+    int32_t out_cap, int32_t max_threads, int32_t fail_on_len) {
+  void *fvtbl[20];
+  dw_init_mock_vtbls(fvtbl);
+
+  dw_mock_factory_t fac;
+  fac.vtbl = fvtbl;
+  fac.created = 0;
+  fac.released = 0;
+  fac.fail_on_len = fail_on_len;
+
+  int32_t tok = win32_gil_release();
+  int32_t hr = dw_measure_batch_parallel_internal(
+      &fac, (const uint8_t *)req_buf, req_len, (uint8_t *)out_buf, out_cap,
+      max_threads);
+  win32_gil_restore(tok);
+
+  long created = dw_atomic_load(&fac.created);
+  long released = dw_atomic_load(&fac.released);
+  if (created != released) {
+    return (int32_t)0x8000FFFFu; /* E_UNEXPECTED */
+  }
+  if (hr < 0) {
+    return hr;
+  }
+  return (int32_t)created;
 }

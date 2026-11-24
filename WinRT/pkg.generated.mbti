@@ -66,11 +66,17 @@ pub fn await_async_with(@Win32Runtime.ComPtr, AsyncWaitMode, @Win32Runtime.Guid,
 
 pub fn borrow_com(UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
+pub fn event_handler_delegate(String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure) -> @Win32Runtime.WinRtDelegate raise @Win32Runtime.Win32Failure
+
 pub fn iid_async_action_completed_handler() -> @Win32Runtime.Guid
 
 pub fn iid_async_operation_completed_handler(String) -> @Win32Runtime.Guid
 
 pub fn iid_async_operation_completed_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_event_handler(String) -> @Win32Runtime.Guid
+
+pub fn iid_event_handler_generic() -> @Win32Runtime.Guid
 
 pub fn iid_iasync_action() -> @Win32Runtime.Guid
 
@@ -142,6 +148,14 @@ pub fn iid_map_changed_event_handler(String, String) -> @Win32Runtime.Guid
 
 pub fn iid_map_changed_event_handler_generic() -> @Win32Runtime.Guid
 
+pub fn iid_typed_event_handler(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_typed_event_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_vector_changed_event_handler(String) -> @Win32Runtime.Guid
+
+pub fn iid_vector_changed_event_handler_generic() -> @Win32Runtime.Guid
+
 pub fn json_get_named_boolean(@Win32Runtime.ComPtr, String) -> Bool raise @Win32Runtime.Win32Failure
 
 pub fn json_get_named_number(@Win32Runtime.ComPtr, String) -> Double raise @Win32Runtime.Win32Failure
@@ -208,6 +222,8 @@ pub fn string_iterable(Array[String]) -> @Win32Runtime.ComObject raise @Win32Run
 
 pub fn string_iterable_to_array(@Win32Runtime.ComPtr) -> Array[String] raise @Win32Runtime.Win32Failure
 
+pub fn typed_event_delegate(String, String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure) -> @Win32Runtime.WinRtDelegate raise @Win32Runtime.Win32Failure
+
 // Errors
 
 // Types and methods
@@ -233,6 +249,28 @@ pub fn CollectionChange::from_int(Int32) -> Self?
 pub fn CollectionChange::name(Self) -> String
 pub fn CollectionChange::not_equal(Self, Self) -> Bool
 pub fn CollectionChange::to_repr(Self) -> @debug.Repr
+
+pub struct EventRegistration {
+  // private fields
+}
+pub fn EventRegistration::is_active(Self) -> Bool
+pub fn EventRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe(@Win32Runtime.Guid, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe_event_handler(String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe_typed(String, String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
+pub fn EventRegistration::token(Self) -> EventRegistrationToken
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EventRegistrationToken {
+  value : Int64
+}
+pub fn EventRegistrationToken::equal(Self, Self) -> Bool
+pub fn EventRegistrationToken::from_int64(Int64) -> Self
+pub fn EventRegistrationToken::is_valid(Self) -> Bool
+pub fn EventRegistrationToken::not_equal(Self, Self) -> Bool
+pub fn EventRegistrationToken::to_int64(Self) -> Int64
+pub fn EventRegistrationToken::to_repr(Self) -> @debug.Repr
 
 pub struct InspectableMapView {
   // private fields
@@ -261,6 +299,7 @@ pub struct MapChangedRegistration {
   token : Int64
   delegate : @Win32Runtime.WinRtDelegate
 }
+pub fn MapChangedRegistration::registration_token(Self) -> EventRegistrationToken
 pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn MapChangedRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
 pub fn MapChangedRegistration::token(Self) -> Int64

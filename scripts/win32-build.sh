@@ -37,7 +37,7 @@ USAGE
 }
 
 CHECK_FLAGS=(--deny-warn --warn-list -29)
-DEFAULT_TEST_PKGS=(Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async Winsqlite Dwmapi D2d1 Dwrite Winuser Shellapi Audioclient)
+DEFAULT_TEST_PKGS=(Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async Winsqlite Dwmapi D2d1 Dwrite Winuser Shellapi Audioclient D3d12)
 
 strip_pkg_prefix() {
   local p="$1"

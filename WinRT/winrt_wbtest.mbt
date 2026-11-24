@@ -106,3 +106,69 @@ test "AsyncStatus / constants" {
     "6be9e7d7-e83a-5cbc-802c-1768960b52c3",
   )
 }
+
+///|
+test "WIN-09 typed delegate IIDs and EventRegistration lifecycle" {
+  // Exact SDK UUID match from windows.foundation.h for TypedEventHandler<IMemoryBufferReference, Object>.
+  let mem_ref_closed = iid_typed_event_handler(
+    "{fbc4dd29-245b-11e4-af98-689423260cf8}",
+    @Win32Runtime.WINRT_SIG_OBJECT,
+  )
+  assert_eq(mem_ref_closed.to_string(), "f4637d4a-0760-5431-bfc0-24eb1d4f6c4f")
+  assert_eq(
+    iid_event_handler(@Win32Runtime.WINRT_SIG_OBJECT).to_string(),
+    "c50898f6-c536-5f47-8583-8b2c2438a13b",
+  )
+  assert_eq(
+    iid_vector_changed_event_handler(@Win32Runtime.WINRT_SIG_STRING).to_string(),
+    "cb6c396f-4861-5296-b14b-bd90b941a3e0",
+  )
+
+  let base_h = live_event_handlers()
+  let base_d = live_event_delegates()
+  let base_com = @Win32Runtime.live_com_ptrs()
+
+  let calls : Array[(UInt64, UInt64)] = []
+  let removed_tokens : Array[Int64] = []
+  let mut captured_com : @Win32Runtime.ComPtr? = None
+  let reg = EventRegistration::subscribe_typed(
+    @Win32Runtime.WINRT_SIG_OBJECT,
+    @Win32Runtime.WINRT_SIG_STRING,
+    (sender, args) => {
+      if args == 0xBADUL {
+        @Win32Runtime.raise_hresult(E_BOUNDS)
+      }
+      calls.push((sender, args))
+    },
+    fn(com) {
+      captured_com = Some(com.clone())
+      4242L
+    },
+    fn(tok) { removed_tokens.push(tok) },
+  )
+  assert_true(reg.is_active())
+  assert_eq(reg.token(), EventRegistrationToken::from_int64(4242L))
+  assert_true(reg.token().is_valid())
+  assert_eq(live_event_handlers(), base_h + 1)
+  assert_eq(live_event_delegates(), base_d + 1L)
+
+  let evt_ptr = captured_com.unwrap()
+  // Invoke slot 3 succeeds and delivers (sender, args).
+  assert_eq(evt_ptr.call2(3, 0x10UL, 0x20UL), 0)
+  // Raised Win32Failure maps to its HRESULT.
+  assert_eq(evt_ptr.call2(3, 0x10UL, 0xBADUL), E_BOUNDS)
+  assert_eq(calls, [(0x10UL, 0x20UL)])
+
+  let sub = reg.to_subscription()
+  sub.cancel()
+  assert_true(!reg.is_active())
+  assert_eq(removed_tokens, [4242L])
+  // Idempotent remove after dispose.
+  reg.remove()
+  assert_eq(removed_tokens, [4242L])
+
+  ignore(evt_ptr.release())
+  assert_eq(live_event_handlers(), base_h)
+  assert_eq(live_event_delegates(), base_d)
+  assert_eq(@Win32Runtime.live_com_ptrs(), base_com)
+}

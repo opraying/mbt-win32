@@ -8,6 +8,17 @@ extern "C" fn win32_dwrite_batch_self_test_ffi(
 ) -> Int32 = "win32_dwrite_batch_self_test"
 
 ///|
+#borrow(req_buf, out_buf)
+extern "C" fn win32_dwrite_batch_parallel_self_test_ffi(
+  req_buf : Bytes,
+  req_len : Int32,
+  out_buf : FixedArray[Byte],
+  out_cap : Int32,
+  max_threads : Int32,
+  fail_on_len : Int32,
+) -> Int32 = "win32_dwrite_batch_parallel_self_test"
+
+///|
 test "Dwrite Wave 21 TextMeasureBatch encoding and C mock COM replay" {
   let batch = TextMeasureBatch::new()
   batch.push_raw(0x1234UL, "Hi", max_width=200.0, max_height=100.0)
@@ -64,4 +75,120 @@ test "Dwrite Wave 21 TextMeasureBatch encoding and C mock COM replay" {
   batch.clear()
   assert_eq(batch.length(), 0)
   assert_eq(batch.to_bytes().length(), 4)
+}
+
+///|
+test "Dwrite Wave 22 parallel ThreadPool batch shaper parity & error handling" {
+  let batch = TextMeasureBatch::new(capacity=4096)
+  let long_300 = String::make(300, 'W')
+  for i in 0..<64 {
+    let text = match i % 4 {
+      0 => ""
+      1 => "Hello \{i}"
+      2 => "012345678901234567890123" // >= 20 code units (>8-line fallback)
+      _ => long_300 // >= 256 code units (dyn_wstr malloc path)
+    }
+    let max_w : Float = if i % 5 == 0 { 100.0 } else { 500.0 }
+    batch.push_raw(0xABCDUL + i.to_uint64(), text, max_width=max_w, max_height=300.0)
+  }
+  assert_eq(batch.length(), 64)
+  let req = batch.to_bytes()
+
+  let out_serial = FixedArray::make(64 * 16, b'\x00')
+  let out_par4 = FixedArray::make(64 * 16, b'\x00')
+  let out_par0 = FixedArray::make(64 * 16, b'\x00')
+  assert_eq(
+    win32_dwrite_batch_self_test_ffi(
+      req,
+      req.length(),
+      out_serial,
+      out_serial.length(),
+    ),
+    64,
+  )
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      req,
+      req.length(),
+      out_par4,
+      out_par4.length(),
+      4,
+      -1,
+    ),
+    64,
+  )
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      req,
+      req.length(),
+      out_par0,
+      out_par0.length(),
+      0,
+      -1,
+    ),
+    64,
+  )
+  for i in 0..<64 {
+    let m_ser = decode_measure_metrics(out_serial, i * 16)
+    let m_p4 = decode_measure_metrics(out_par4, i * 16)
+    let m_p0 = decode_measure_metrics(out_par0, i * 16)
+    assert_eq(m_p4, m_ser)
+    assert_eq(m_p0, m_ser)
+  }
+
+  // Empty batch and single-item batch.
+  let empty = TextMeasureBatch::new()
+  let empty_req = empty.to_bytes()
+  let empty_out = FixedArray::make(16, b'\x00')
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      empty_req,
+      empty_req.length(),
+      empty_out,
+      empty_out.length(),
+      4,
+      -1,
+    ),
+    0,
+  )
+  empty.push_raw(0x1111UL, "Solo", max_width=200.0, max_height=100.0)
+  let solo_req = empty.to_bytes()
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      solo_req,
+      solo_req.length(),
+      empty_out,
+      empty_out.length(),
+      4,
+      -1,
+    ),
+    1,
+  )
+  assert_eq(decode_measure_metrics(empty_out, 0).width, 32.0)
+
+  // Mid-batch error injection: fails on len==24 with E_FAIL (0x80004005), 0 leaks.
+  let err_out = FixedArray::make(64 * 16, b'\x00')
+  let err_rc = win32_dwrite_batch_parallel_self_test_ffi(
+    req,
+    req.length(),
+    err_out,
+    err_out.length(),
+    4,
+    24,
+  )
+  assert_eq(err_rc, 0x80004005U.reinterpret_as_int())
+
+  // Truncated request rejected with E_INVALIDARG (0x80070057).
+  let bad = Bytes::make(8, b'\x01')
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      bad,
+      bad.length(),
+      err_out,
+      err_out.length(),
+      4,
+      -1,
+    ),
+    0x80070057U.reinterpret_as_int(),
+  )
 }
